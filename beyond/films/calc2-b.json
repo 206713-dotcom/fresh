@@ -9,7 +9,7 @@
      "kind": "title",
      "title": "Sequences and their limits",
      "sub": "Does the list settle down?",
-     "say": "A sequence is an endless list of numbers, one for each positive integer. Today we ask a single question: do the terms settle down to one value, and how can we be sure?"
+     "say": "Imagine writing down numbers for ever, one after another. Sometimes the list wanders about. Sometimes it closes in on one value and stays there. Which one have you got? And how could you be sure, if you never reach the end?"
     },
     {
      "kind": "list",
@@ -19,7 +19,8 @@
       "Recursive: $a_1=1,\\ a_{n+1}=2a_n+1$",
       "Only the tail matters for the limit"
      ],
-     "say": "A sequence can be given by a formula for the nth term, or recursively, each term built from the one before. For limits, only the far-out tail of the list matters."
+     "say": "A sequence is a list with a first number, a second number, and so on, for ever. You can give a formula for each one. Or you can say how to get the next one from the last. For the limit, the start doesn't matter. Change the first million terms, and nothing happens.",
+     "h": "What a sequence is"
     },
     {
      "kind": "series",
@@ -27,7 +28,8 @@
      "n": 30,
      "show": "terms",
      "limit": 2,
-     "say": "Here are the first thirty terms of two n plus one over n plus three, drawn as bars. They grow steadily taller and crowd in towards height two, without ever reaching it."
+     "say": "Here are thirty terms, as bars. They get taller and taller, but they're running out of room. They're crowding in under height two. So we think the limit is two. But looking at a picture isn't proof.",
+     "h": "Getting close to two"
     },
     {
      "kind": "equation",
@@ -36,7 +38,8 @@
       "\\frac{5}{n+3}<\\varepsilon \\text{ whenever } n>\\frac{5}{\\varepsilon}",
       "\\text{so } \\lim_{n\\to\\infty}\\frac{2n+1}{n+3}=2"
      ],
-     "say": "To prove it, measure the distance from two: it is five over n plus three. That is below any tolerance epsilon once n exceeds five over epsilon, so the limit is two."
+     "say": "So measure how far each one is from two. It's five over n plus three. Now you give me any tiny gap you like. I go far enough along, and I'm inside it. That's all a limit means.",
+     "h": "Proving it"
     },
     {
      "kind": "graph",
@@ -50,7 +53,8 @@
       2.5
      ],
      "label": "y = (2x+1)/(x+3)",
-     "say": "The same formula as a function of a real variable x gives this curve, which approaches the horizontal line y equals two. When the function has a limit, the sequence of its values at integers has the same limit."
+     "say": "Often it's easier to swap n for x, and look at the curve. This one flattens out at two. If the curve gets there, then the points on it must get there as well.",
+     "h": "Use the curve"
     },
     {
      "kind": "series",
@@ -58,14 +62,28 @@
      "n": 30,
      "show": "terms",
      "limit": 0,
-     "say": "Now the geometric sequence minus zero point eight to the power n. The bars jump above and below zero, but they shrink, so the terms still converge to zero."
+     "say": "This one keeps jumping over the line and back. But every jump is smaller than the last. So it does settle down, at zero. A sequence is allowed to swing about, as long as the swings die out.",
+     "h": "Jumping, but shrinking"
     },
     {
      "kind": "series",
      "term": "(-1)^n",
      "n": 20,
      "show": "terms",
-     "say": "With ratio minus one, the bars flip between minus one and plus one forever. The even terms tend to one and the odd terms to minus one, so this sequence diverges."
+     "say": "Now make the ratio exactly minus one. Up, down, up, down, and it never gets any smaller. It's not going off to infinity either. It just can't choose. We say it diverges.",
+     "h": "Never settling"
+    },
+    {
+     "k": "q",
+     "q": "Find $\\displaystyle\\lim_{n\\to\\infty}\\frac{3n^2+1}{n^2-4n}$.",
+     "qn": "Find the limit of three n squared plus one, over n squared minus four n.",
+     "a": "$3$",
+     "m": 1,
+     "w": [
+      "$\\dfrac{3+1/n^2}{1-4/n}$",
+      "$\\to\\dfrac{3}{1}$"
+     ],
+     "an": "It's three. Divide the top and bottom by n squared, and everything else dies away."
     },
     {
      "kind": "equation",
@@ -74,7 +92,8 @@
       "=\\lim_{x\\to\\infty}\\frac{1/x}{1/(2\\sqrt x)}",
       "=\\lim_{x\\to\\infty}\\frac{2}{\\sqrt x}=0"
      ],
-     "say": "For log n over root n, switch to the function of x and use L'Hopital's rule. Differentiating top and bottom gives two over root x, which tends to zero."
+     "say": "What about log n over root n? Both of them grow, so who wins? Swap to x and use L'Hopital. You get two over root x, and that goes to zero. So the root wins.",
+     "h": "Log against root"
     },
     {
      "kind": "graph",
@@ -88,7 +107,8 @@
       0.8
      ],
      "label": "y = ln x / √x",
-     "say": "The graph rises to a peak near x equals seven point four, where the value is about zero point seven four, then sinks slowly towards zero. Logarithms grow more slowly than any power."
+     "say": "Look how slowly, though. It climbs until about seven, and only then starts to sink. If you'd only worked out the first few terms, you'd have guessed wrong. Logs lose to any power, but not quickly.",
+     "h": "It takes its time"
     },
     {
      "kind": "equation",
@@ -97,7 +117,8 @@
       "\\ln a_n=n\\ln\\left(1+\\frac{2}{n}\\right)\\to2",
       "a_n=e^{\\ln a_n}\\to e^2"
      ],
-     "say": "A one to the infinity form needs care. Take logarithms: n times log of one plus two over n tends to two. Since the exponential is continuous, the sequence tends to e squared."
+     "say": "One plus something tiny, to a huge power. It looks like it should be one, or maybe infinity. It's neither. Take logs, and the log goes to two. So the answer's e squared.",
+     "h": "One to the infinity"
     },
     {
      "kind": "compare",
@@ -119,7 +140,8 @@
        "$a_n=n^2$"
       ]
      },
-     "say": "On the left, sequences that settle on a single value. On the right, sequences that oscillate without settling or grow beyond every bound. Bounded is not enough: minus one to the n is bounded but divergent."
+     "say": "On the left, they settle. On the right, they don't. Notice minus one to the n. It's stuck between two walls, and it still doesn't settle. So staying inside a box isn't enough.",
+     "h": "Which ones settle?"
     },
     {
      "kind": "steps",
@@ -130,7 +152,8 @@
       "Take logs for $1^\\infty$ forms",
       "Split into subsequences to prove divergence"
      ],
-     "say": "Your toolkit: divide by the dominant term, move to a function and use L'Hopital, squeeze bounded oscillations, take logarithms for powers, and use subsequences to show divergence."
+     "say": "Divide by the biggest power. Or swap to a curve. If something's wobbling, squeeze it. If there's n in the power, take logs. And to show it doesn't settle, find two parts of the list heading for different places.",
+     "h": "What to remember"
     }
    ]
   },
@@ -142,7 +165,7 @@
      "kind": "title",
      "title": "Monotone and bounded sequences",
      "sub": "Climbing, but trapped under a ceiling",
-     "say": "Some sequences cannot be solved by a formula, yet we can still prove they converge. The key is a sequence that only moves one way and can never pass a fixed wall."
+     "say": "Think of climbing stairs in a house with a ceiling. You only ever go up, and you can't go through the roof. So your height has to settle somewhere, even if nobody tells you where. That's today's idea."
     },
     {
      "kind": "compare",
@@ -162,7 +185,8 @@
        "need not converge"
       ]
      },
-     "say": "Neither property is enough on its own. The sequence n only climbs, but runs off to infinity. Minus one to the n stays bounded, but flips for ever and never settles."
+     "say": "Is going up enough? No. One, two, three, four goes up and never stops. Is having a ceiling enough? No again. You could just bounce about under it. You need both together.",
+     "h": "You need both"
     },
     {
      "kind": "series",
@@ -170,7 +194,8 @@
      "n": 25,
      "show": "terms",
      "limit": 3,
-     "say": "Here are the terms of three n plus one over n plus two, drawn as bars. Every bar is taller than the one before, yet every bar stays below height three."
+     "say": "Here's one that has both. Every bar is taller than the last one, and none of them gets past three. So it must settle. And it looks like three is the place.",
+     "h": "Going up, under a roof"
     },
     {
      "kind": "equation",
@@ -179,7 +204,8 @@
       "=\\frac{5}{(n+2)(n+3)}>0",
       "a_n=3-\\frac{5}{n+2}<3"
      ],
-     "say": "The difference of consecutive terms is five over n plus two times n plus three, which is positive, so the sequence increases. Writing it as three minus five over n plus two shows it stays below three."
+     "say": "Always going up? Take one from the next, and you get something positive. Good. Always under three? Write it as three minus a bit, and you can see it. Both boxes ticked.",
+     "h": "Check both"
     },
     {
      "kind": "steps",
@@ -190,7 +216,8 @@
       "Upper bound: $a_n\\le L$",
       "So $\\lvert a_n-L\\rvert<\\varepsilon$ for $n\\ge N$"
      ],
-     "say": "The proof of the Monotone Convergence Theorem. Take the least upper bound L. Some term beats L minus epsilon, every later term is higher still, and none passes L."
+     "say": "Let L be the lowest possible ceiling. If you drop just under L, some term must poke above you, or that would be a lower ceiling. After that, they only go up, and they can't pass L. So they're trapped as close as you like.",
+     "h": "Why it works"
     },
     {
      "kind": "graph",
@@ -207,7 +234,8 @@
       "point 2"
      ],
      "label": "y = √(2+x) and y = x",
-     "say": "For the recursion a n plus one equals the square root of two plus a n, plot the curve y equals root of two plus x and the line y equals x. They cross at the point two, two."
+     "say": "Now start with one, add two, and take the square root. Then do it again with the answer. Where does it end up? If it settles, the number going in must equal the number coming out. That's where these two cross. Two.",
+     "h": "Feeding it back in"
     },
     {
      "kind": "equation",
@@ -217,7 +245,8 @@
       "a_{n+1}^2-a_n^2=(2-a_n)(1+a_n)>0",
       "L=\\sqrt{2+L}\\ \\Rightarrow\\ L=2"
      ],
-     "say": "Induction shows every term lies between zero and two. Comparing squares shows the terms increase. So the limit exists, and solving L equals root of two plus L gives two."
+     "say": "But we said if it settles. So check. Every term is under two. And each one is bigger than the one before. So yes, it settles. Only now are you allowed to solve for L.",
+     "h": "Proving it settles"
     },
     {
      "kind": "series",
@@ -225,7 +254,8 @@
      "n": 30,
      "show": "terms",
      "limit": 2.71828,
-     "say": "The terms of one plus one over n, all to the power n. They rise at every step, but more and more slowly, towards the number e, about two point seven one eight."
+     "say": "One plus one over n, to the power n. It goes up every time, but by less and less. Where does it stop? At a number that nobody had a name for. We call it e, about two point seven two.",
+     "h": "How e is made"
     },
     {
      "kind": "equation",
@@ -233,7 +263,20 @@
       "\\left(1+\\frac1n\\right)^n=\\sum_{k=0}^{n}\\frac{1}{k!}\\left(1-\\frac1n\\right)\\cdots\\left(1-\\frac{k-1}{n}\\right)",
       "\\le\\sum_{k=0}^{n}\\frac1{k!}\\le1+1+\\frac12+\\frac14+\\cdots<3"
      ],
-     "say": "The binomial theorem shows why. Each bracket grows with n, so the terms increase. Each product of brackets is at most one, and the factorials beat powers of two, so the terms stay below three."
+     "say": "How do we know there's a ceiling? Multiply it out. Each piece grows as n grows. But each one is less than one over a factorial, and those shrink faster than halves. So the total stays under three.",
+     "h": "Why it can't pass three"
+    },
+    {
+     "k": "q",
+     "q": "$a_1=1$ and $a_{n+1}=\\sqrt{6+a_n}$ is increasing and bounded. Find its limit.",
+     "qn": "a one is one, and each term is the root of six plus the term before. It's increasing, and it's bounded. Find its limit.",
+     "a": "$3$",
+     "m": 1,
+     "w": [
+      "$L^2=6+L$",
+      "$(L-3)(L+2)=0$, and $L>0$"
+     ],
+     "an": "It's three. Set L equal to the root of six plus L, and take the positive answer."
     },
     {
      "kind": "series",
@@ -241,7 +284,8 @@
      "n": 15,
      "show": "terms",
      "limit": 0,
-     "say": "The terms of n over two to the n. The first two are both one half, and from then on each bar is shorter than the last, sinking towards zero. Eventually monotone is enough."
+     "say": "This one goes level first, and then only goes down. That's fine. Going down with a floor works just as well. And it doesn't matter what happens at the start, only from some point on.",
+     "h": "Only the end counts"
     },
     {
      "kind": "list",
@@ -252,7 +296,8 @@
       "Bolzano–Weierstrass",
       "Cauchy sequences converge"
      ],
-     "say": "These five statements are equivalent forms of completeness. Each one says, in its own way, that the real number line has no holes for a sequence to fall into."
+     "say": "All of this depends on one thing. The number line has no holes in it. If it only had fractions on it, you could climb towards root two for ever, and there'd be nothing there. These five sentences all say that.",
+     "h": "No holes in the line"
     },
     {
      "kind": "steps",
@@ -263,7 +308,8 @@
       "Apply the MCT",
       "Solve for $L$, using the bound to choose the root"
      ],
-     "say": "The recipe for a recursive sequence: guess the limit from the fixed point equation, prove a bound by induction, prove monotonicity, apply the theorem, and only then solve for the limit."
+     "say": "Find what the limit would have to be. Use that to guess a ceiling, and prove it. Show it only goes one way. Then you know it settles, and you can solve for L. Don't do that last step first.",
+     "h": "What to remember"
     }
    ]
   },
@@ -275,7 +321,7 @@
      "kind": "title",
      "title": "Series and partial sums",
      "sub": "Adding infinitely many numbers",
-     "say": "What could it mean to add infinitely many numbers? We add the first n of them, and ask whether these partial sums settle down as n grows."
+     "say": "Eat half a pizza. Then half of what's left. Then half of that. You keep eating for ever, and you never eat more than one pizza. So you can add up infinitely many things, and get something ordinary. How do we make sense of that?"
     },
     {
      "kind": "list",
@@ -285,7 +331,8 @@
       "$\\sum a_n=S$ means $S_n\\to S$",
       "$a_n=S_n-S_{n-1}$"
      ],
-     "say": "Two sequences are involved. The terms are the pieces we add. The partial sums are the running totals. The series converges when the running totals have a limit."
+     "say": "You can't add infinitely many numbers in one go. But you can keep a running total. So there are two lists. The numbers you're adding, and the totals so far. If the totals settle down, that's the sum. If they don't, there isn't one.",
+     "h": "Keep a running total"
     },
     {
      "kind": "series",
@@ -293,7 +340,8 @@
      "n": 12,
      "show": "both",
      "limit": 1,
-     "say": "Starting from n equals one, the terms one half, one quarter, one eighth shrink by half each time, while the partial sums climb towards one, closing half of the remaining gap at every step."
+     "say": "There it is. The low bars are the slices, and the climbing ones are how much you've eaten. Each time, you close half of the gap that's left. So the total goes to one.",
+     "h": "The pizza"
     },
     {
      "kind": "equation",
@@ -303,14 +351,16 @@
       "S_n=\\frac{a(1-r^n)}{1-r}",
       "\\lvert r\\rvert<1:\\ S_n\\to\\frac{a}{1-r}"
      ],
-     "say": "For a geometric series, multiply the partial sum by r and subtract. Everything cancels except the first and last terms. When the ratio has size less than one, r to the n vanishes, leaving a over one minus r."
+     "say": "When each term is r times the last, there's a lovely trick. Write down the total, and write down r times the total. Now subtract. Nearly everything cancels. And if r is smaller than one, the last bit dies away as well.",
+     "h": "A trick for the total"
     },
     {
      "kind": "series",
      "term": "(-1)^(n+1)",
      "n": 16,
      "show": "partial",
-     "say": "Now the series one minus one plus one minus one. Its partial sums jump between one and zero for ever, so they have no limit and the series diverges."
+     "say": "What about one, minus one, plus one, minus one? The total's one, then nought, then one again. It never settles. So it hasn't got a sum. People argued about this for years, but that's the answer.",
+     "h": "One, take away one"
     },
     {
      "kind": "series",
@@ -318,7 +368,8 @@
      "n": 20,
      "show": "partial",
      "limit": 2,
-     "say": "The geometric series with first term two thirds and ratio two thirds, starting at n equals one. Its partial sums rise towards two thirds divided by one third, which is two."
+     "say": "Start with two thirds, and keep multiplying by two thirds. The first term, over one minus the ratio. Two thirds over one third is two. The bars agree.",
+     "h": "Another one"
     },
     {
      "kind": "series",
@@ -326,7 +377,8 @@
      "n": 16,
      "show": "partial",
      "limit": -0.3333,
-     "say": "With ratio minus one half, the partial sums step down, up, down, overshooting less each time, and close in from both sides on minus one third."
+     "say": "With a minus in the ratio, the total swings. It goes too far, comes back, goes a little too far again. But less each time. It ends up at minus a third.",
+     "h": "With a minus"
     },
     {
      "kind": "graph",
@@ -340,7 +392,8 @@
       10
      ],
      "label": "1/(1−x) and 1+x+x²+x³",
-     "say": "One over one minus x is the sum of all powers of x for x between minus one and one. The partial sum up to x cubed matches it near zero, but falls far short as x nears one."
+     "say": "If you call the ratio x, you've got a function. One over one minus x is the same as adding up all the powers of x. But only between minus one and one. Near one, four terms aren't nearly enough.",
+     "h": "A function in disguise"
     },
     {
      "kind": "equation",
@@ -349,7 +402,8 @@
       "=10+2\\cdot\\frac{7.5}{1-3/4}",
       "=10+60=70\\text{ m}"
      ],
-     "say": "A ball dropped from ten metres rebounds to three quarters of each height. It falls ten metres, then each rebound height is travelled twice. The geometric series gives a total of seventy metres."
+     "say": "Drop a ball from ten metres. Each time it bounces, it gets back to three quarters of the height. How far does it go altogether? It falls ten once. After that every height counts twice, up and down. Seventy metres.",
+     "h": "A bouncing ball"
     },
     {
      "kind": "equation",
@@ -357,7 +411,20 @@
       "0.\\overline{27}=\\frac{27}{100}+\\frac{27}{100^2}+\\cdots",
       "=\\frac{27/100}{1-1/100}=\\frac{27}{99}=\\frac{3}{11}"
      ],
-     "say": "A repeating decimal is a geometric series. Nought point two seven recurring has first term twenty seven hundredths and ratio one hundredth, so it equals twenty seven over ninety nine, which is three elevenths."
+     "say": "A decimal that repeats is one of these too. Twenty-seven hundredths, then a hundredth of that, and so on. So it's twenty-seven over ninety-nine, which is three elevenths. That's where the trick with nines comes from.",
+     "h": "Repeating decimals"
+    },
+    {
+     "k": "q",
+     "q": "Find the sum $4+2+1+\\tfrac12+\\cdots$",
+     "qn": "Find the sum of four, plus two, plus one, plus a half, and so on.",
+     "a": "$8$",
+     "m": 1,
+     "w": [
+      "$r=\\tfrac12$",
+      "$\\dfrac{4}{1-\\frac12}$"
+     ],
+     "an": "It's eight. The first term is four, and the ratio is a half, so it's four over a half."
     },
     {
      "kind": "compare",
@@ -377,7 +444,8 @@
        "$\\sum 1^n$"
       ]
      },
-     "say": "The whole story of geometric series in one picture. A ratio of size less than one gives a finite sum. A ratio of size one or more gives divergence, by growth or by oscillation."
+     "say": "So it's all about the ratio. Smaller than one in size, and you get a sum. Even nought point nine nine works. It's just slow. One or more, and you don't.",
+     "h": "When it works"
     },
     {
      "kind": "steps",
@@ -387,7 +455,8 @@
       "Check $\\lvert r\\rvert<1$",
       "Sum $=\\frac{\\text{first term}}{1-r}$"
      ],
-     "say": "To sum a geometric series: find the first term actually present, find the common ratio, check that its size is less than one, then divide the first term by one minus the ratio."
+     "say": "Find the first term that's really there. Watch out for that, because some sums start at one and some start at nought. Find the ratio, and check its size. Then it's first term over one minus ratio.",
+     "h": "What to remember"
     }
    ]
   },
@@ -399,7 +468,7 @@
      "kind": "title",
      "title": "Telescoping series and the divergence test",
      "sub": "Collapsing sums, and terms that refuse to vanish",
-     "say": "Two quick ideas settle many series. Some collapse like a folding telescope, leaving a short formula. Others fail at once because their terms do not shrink to zero."
+     "say": "A folding telescope is long, and then you push it, and all the middle disappears into itself. Some sums do that. Thousands of terms, and only the two ends are left. Let's find one."
     },
     {
      "kind": "equation",
@@ -408,7 +477,8 @@
       "S_N=\\left(1-\\tfrac12\\right)+\\left(\\tfrac12-\\tfrac13\\right)+\\dots+\\left(\\tfrac1N-\\tfrac1{N+1}\\right)",
       "S_N=1-\\frac{1}{N+1}\\to1"
      ],
-     "say": "Partial fractions split one over n times n plus one into one over n minus one over n plus one. In the partial sum, each negative piece cancels the next positive piece, leaving one minus one over N plus one."
+     "say": "Split this fraction into two. One minus a half. A half minus a third. A third minus a quarter. Look, each one cancels with the next. After N terms, all you've got is one, minus one tiny bit.",
+     "h": "It folds up"
     },
     {
      "kind": "series",
@@ -416,7 +486,8 @@
      "n": 20,
      "show": "partial",
      "limit": 1,
-     "say": "The partial sums of this telescoping series, starting at n equals one: one half, two thirds, three quarters, and so on, rising steadily towards one."
+     "say": "A half, two thirds, three quarters. The total climbs, and closes in on one. And we didn't need to add anything up. We just looked at which bits were left over.",
+     "h": "And there it is"
     },
     {
      "kind": "equation",
@@ -425,7 +496,8 @@
       "S_n\\to S,\\ S_{n-1}\\to S",
       "a_n\\to S-S=0"
      ],
-     "say": "Why must the terms of a convergent series tend to zero? Each term is the gap between two consecutive partial sums. If both tend to the same limit, the gap tends to zero."
+     "say": "If the total's settling down, then the bits you're adding must be getting tiny. Each one is just the jump from one total to the next. If the totals are nearly the same, the jump is nearly nothing.",
+     "h": "The terms must shrink"
     },
     {
      "kind": "series",
@@ -433,14 +505,16 @@
      "n": 20,
      "show": "terms",
      "limit": 0.5,
-     "say": "The terms of n over two n plus one approach one half, not zero. Every step adds almost one half to the running total, so this series must diverge."
+     "say": "These bars don't go to nought. They go to a half. So each step adds nearly a half more. The total can't possibly settle. Check this first, because it only takes a few seconds, and you might be finished.",
+     "h": "So this one's hopeless"
     },
     {
      "kind": "series",
      "term": "1/n",
      "n": 50,
      "show": "partial",
-     "say": "The harmonic series. Its terms shrink to zero, yet the partial sums keep climbing. After fifty terms they are only about four and a half, but they never level off."
+     "say": "Now careful. One, plus a half, plus a third, plus a quarter. The terms do go to zero. So does it settle? After fifty terms it's only four and a half. It looks like it's slowing down. But it never stops.",
+     "h": "A sneaky one"
     },
     {
      "kind": "equation",
@@ -449,7 +523,20 @@
       "\\ge1+\\tfrac12+\\tfrac12+\\tfrac12+\\cdots",
       "=1+\\frac k2\\to\\infty"
      ],
-     "say": "Oresme's proof. Group the terms in blocks of length one, two, four, eight. Each block adds at least one half, so after two to the k terms the total is at least one plus k over two."
+     "say": "Here's a proof from the thirteen hundreds. A third and a quarter are more than a half. The next four are more than a half as well. So are the next eight. You can always find another half. So the total passes any number you like.",
+     "h": "Why it never stops"
+    },
+    {
+     "k": "q",
+     "q": "Does $\\displaystyle\\sum\\frac{2n}{5n+3}$ converge?",
+     "qn": "Does the sum of two n over five n plus three converge?",
+     "a": "No",
+     "m": 1,
+     "w": [
+      "$\\dfrac{2}{5+3/n}\\to\\dfrac25$",
+      "$\\dfrac25\\ne0$"
+     ],
+     "an": "No, it diverges. The terms go to two fifths, and not to zero. So the total can't settle."
     },
     {
      "kind": "graph",
@@ -466,7 +553,8 @@
       "riemann 1 9 8 left"
      ],
      "label": "y = 1/x",
-     "say": "Eight rectangles of width one with heights one, one half, down to one eighth. They sit above the curve y equals one over x, so their total, the eighth harmonic number, exceeds the area log nine."
+     "say": "You can see how fast it grows. Put it next to the curve one over x. The blocks stick out above the curve. So the sum is bigger than the area, and the area is a log.",
+     "h": "Next to a curve"
     },
     {
      "kind": "equation",
@@ -475,14 +563,16 @@
       "H_n-\\ln n\\to\\gamma\\approx0.5772",
       "H_{10^6}\\approx13.8155+0.5772\\approx14.39"
      ],
-     "say": "So the harmonic numbers grow like the logarithm. The difference tends to Euler's constant gamma, about zero point five seven seven. A million terms add up to only about fourteen point four."
+     "say": "So it grows like a log. After a million terms, it's only about fourteen. That's why nobody would ever find out with a calculator. You need the proof.",
+     "h": "Incredibly slow"
     },
     {
      "kind": "series",
      "term": "ln(1+1/n)",
      "n": 40,
      "show": "partial",
-     "say": "Another series whose terms tend to zero but whose sum diverges. These partial sums telescope to the log of n plus one, which grows without bound, just like the harmonic series."
+     "say": "Here's another. The terms shrink to zero, and this one folds up like a telescope. What's left is the log of n plus one. And that goes to infinity. So shrinking wasn't enough here either.",
+     "h": "One more like it"
     },
     {
      "kind": "compare",
@@ -502,7 +592,8 @@
        "$\\sum\\left(\\sqrt{n+1}-\\sqrt n\\right)$"
       ]
      },
-     "say": "Terms tending to zero is necessary for convergence, but never sufficient. Both columns have terms tending to zero; only the series on the left converge."
+     "say": "Every one of these has terms going to zero. The left ones settle, and the right ones don't. So if the terms don't go to zero, you're done. If they do, you know nothing yet.",
+     "h": "It only works one way"
     },
     {
      "kind": "steps",
@@ -512,7 +603,8 @@
       "Write $S_N$ explicitly, find survivors",
       "Otherwise, use a convergence test"
      ],
-     "say": "First look at the limit of the terms. If it is not zero, stop: the series diverges. Next, look for a geometric or telescoping form and write the partial sum out. Otherwise, reach for a test."
+     "say": "Look at the terms first. If they don't go to zero, stop there. If they do, see if it's geometric, or if it folds up. Write out a few terms, and see what's left. If not, you need one of the tests that are coming.",
+     "h": "What to remember"
     }
    ]
   },
@@ -524,7 +616,7 @@
      "kind": "title",
      "title": "The integral test",
      "sub": "Sums as areas",
-     "say": "When the terms of a series are positive and decreasing, the sum is an area made of rectangles. Comparing those rectangles with the area under a curve decides convergence."
+     "say": "Is this sum finite? You can't add for ever to find out. But here's a trick. Turn each number into a block, and stand the blocks next to a curve. Now it's a question about area, and you're good at area."
     },
     {
      "kind": "graph",
@@ -541,7 +633,8 @@
       "riemann 1 8 7 left"
      ],
      "label": "y = 1/x²",
-     "say": "Seven rectangles of width one, with heights taken at the left ends: one, a quarter, a ninth, and so on. Because the curve falls, every rectangle pokes out above it."
+     "say": "Each block is one wide, and as tall as one of our terms. One, then a quarter, then a ninth. Line them up like this, and they all stick out above the curve. So the sum is more than the area.",
+     "h": "Blocks above"
     },
     {
      "kind": "graph",
@@ -558,7 +651,8 @@
       "riemann 1 8 7 right"
      ],
      "label": "y = 1/x²",
-     "say": "Now take heights at the right ends. These rectangles, with areas a quarter, a ninth and onwards, all sit under the curve. The series is trapped around the area."
+     "say": "Now shift them. These are the same blocks, without the first one, and they fit underneath. So the sum is trapped. It's more than one area, and less than another.",
+     "h": "Blocks below"
     },
     {
      "kind": "equation",
@@ -566,7 +660,8 @@
       "a_k\\le\\int_{k-1}^{k}f(x)\\,dx\\le a_{k-1}",
       "S_n-a_1\\le\\int_1^n f(x)\\,dx\\le S_{n-1}"
      ],
-     "say": "On each unit interval the area under the curve lies between two neighbouring terms. Adding these up, the partial sums and the integral can never drift more than one term apart."
+     "say": "That's what this says. The sum and the area can never be more than the first block apart. So if the area's finite, so is the sum. And if the area runs off to infinity, it takes the sum with it.",
+     "h": "They go together"
     },
     {
      "kind": "graph",
@@ -583,7 +678,8 @@
       "area 1 8"
      ],
      "label": "y = 1/x²",
-     "say": "The shaded area from one to eight is seven eighths. Letting the right end run off to infinity the area tends to one, which is finite, so the series converges."
+     "say": "Here the area from one to eight is seven eighths. Keep going for ever, and it only gets to one. So the sum of one over n squared is finite. Done.",
+     "h": "So this one's finite"
     },
     {
      "kind": "series",
@@ -591,14 +687,16 @@
      "n": 30,
      "show": "partial",
      "limit": 1.6449,
-     "say": "The partial sums of one over n squared climb quickly, then level off. After thirty terms they reach about one point six one, still below the limit pi squared over six, about one point six four five."
+     "say": "What does it add up to, though? Not one. The area isn't the sum. It turns out to be pi squared over six, which is about one point six four. Why pi? Euler worked that out, and it made him famous.",
+     "h": "But what is it?"
     },
     {
      "kind": "series",
      "term": "1/n",
      "n": 40,
      "show": "partial",
-     "say": "The harmonic series behaves differently. Its partial sums keep climbing, slowly but without limit, just like the logarithm. After forty terms they are about four point three and still rising."
+     "say": "Do the same for one over n. The area is a log, and that never stops growing. So the sum doesn't either. It's slow, but it goes past everything.",
+     "h": "Not this one"
     },
     {
      "kind": "equation",
@@ -607,7 +705,8 @@
       "\\to\\frac{1}{p-1}\\ \\text{ if } p>1",
       "\\to\\infty\\ \\text{ if } p<1,\\qquad \\int_1^t\\frac{dx}{x}=\\ln t\\to\\infty"
      ],
-     "say": "For the p-series, integrate x to the minus p. If p is bigger than one the integral tends to one over p minus one. Otherwise it grows without bound, including p equals one."
+     "say": "Let's do every power at once. If p is more than one, the area is finite. If it's one or less, it isn't. So one is exactly the border.",
+     "h": "Any power"
     },
     {
      "kind": "compare",
@@ -627,7 +726,20 @@
        "$\\sum\\frac{1}{n^{0.99}}$"
       ]
      },
-     "say": "So the p-series converges exactly when p is greater than one. Exponents just above one converge, exponents of one or less diverge, however slowly."
+     "say": "And it's a sharp one. Nought point nine nine, infinite. One point nought one, finite. Learn this, because you'll be comparing other sums with these all the time.",
+     "h": "A sharp border"
+    },
+    {
+     "k": "q",
+     "q": "Does $\\displaystyle\\sum\\frac{1}{\\sqrt[3]{n^4}}$ converge?",
+     "qn": "Does the sum of one, over the cube root of n to the fourth, converge?",
+     "a": "Yes",
+     "m": 1,
+     "w": [
+      "$\\sqrt[3]{n^4}=n^{4/3}$",
+      "$p=\\tfrac43>1$"
+     ],
+     "an": "Yes. The power is four thirds, and that's more than one."
     },
     {
      "kind": "equation",
@@ -636,7 +748,8 @@
       "S_{10}+\\frac{1}{242}\\le\\sum\\frac{1}{n^3}\\le S_{10}+\\frac{1}{200}",
       "1.20166\\le\\sum\\frac1{n^3}\\le1.20253"
      ],
-     "say": "The same rectangles bound the tail. For one over n cubed, ten terms plus the two tail integrals trap the sum between one point two zero one seven and one point two zero two five."
+     "say": "Here's a bonus. If you stop after ten terms, how much did you miss? The missing part is trapped between two areas as well. So with only ten terms, you know the sum to about a thousandth.",
+     "h": "How far off are you?"
     },
     {
      "kind": "graph",
@@ -653,7 +766,8 @@
       "area 2 40"
      ],
      "label": "y = 1/(x ln x)",
-     "say": "The curve one over x log x looks thin, but the area under it from two onwards grows like the log of log x, which is unbounded. So the series of one over n log n diverges."
+     "say": "This curve looks thin enough. But its area is the log of a log. To get that up to three, you'd have to go past five hundred million. It still never stops. So the sum is infinite.",
+     "h": "Barely infinite"
     },
     {
      "kind": "steps",
@@ -664,7 +778,8 @@
       "Infinite integral: series diverges",
       "Use tail integrals to bound the error"
      ],
-     "say": "The method: check the three hypotheses, compute the improper integral, read off convergence or divergence, and use the tail integrals to estimate the sum. Remember the sum is not the integral."
+     "say": "Make sure the terms are positive and going down. Turn n into x, and find the area out to infinity. Finite area, finite sum. But don't write that the sum equals the area, because it doesn't.",
+     "h": "What to remember"
     }
    ]
   },
@@ -676,7 +791,7 @@
      "kind": "title",
      "title": "Comparison tests",
      "sub": "Judge a series by its benchmark",
-     "say": "Most series are not exactly geometric or p-series, but they behave like one for large n. Comparison tests turn that resemblance into proof, for series with non-negative terms."
+     "say": "If you're shorter than your brother, and your brother can fit through the door, then so can you. You don't need to measure. That's nearly the whole idea of today's lesson."
     },
     {
      "kind": "graph",
@@ -690,14 +805,16 @@
       1.1
      ],
      "label": "1/(x²+5) below 1/x²",
-     "say": "Two curves: one over x squared, and below it one over x squared plus five. Every term of our series is smaller than the matching term of the convergent benchmark."
+     "say": "Here's one over n squared, which we know is finite. And underneath it, one over n squared plus five. Every single term is smaller. So its sum has to be finite too.",
+     "h": "Under a curve we know"
     },
     {
      "kind": "series",
      "term": "1/(n^2+5)",
      "n": 30,
      "show": "partial",
-     "say": "So the partial sums of one over n squared plus five rise and level off. After thirty terms they are about zero point five seven, and the full sum is about zero point six zero."
+     "say": "And there it goes, levelling off at about nought point six. We didn't find that number from the comparison. We only found out that there is one. Often that's all you're asked.",
+     "h": "It settles"
     },
     {
      "kind": "steps",
@@ -708,7 +825,8 @@
       "$A_n$ increasing and bounded",
       "So $\\sum a_n$ converges"
      ],
-     "say": "The proof is a chain. Smaller terms give smaller partial sums, which sit under the total of the benchmark. An increasing sequence that is bounded above must converge."
+     "say": "Smaller terms make smaller totals. The totals only go up, because the terms are positive. And they've got a ceiling, which is the other sum. Going up, with a ceiling. We know what happens then.",
+     "h": "Why it's true"
     },
     {
      "kind": "compare",
@@ -726,7 +844,8 @@
        "bigger than convergent: no conclusion"
       ]
      },
-     "say": "Only two directions give information. Smaller than convergent, or bigger than divergent. An inequality pointing the other way tells you nothing at all, however true it is."
+     "say": "But be careful. If you're taller than someone who fits through the door, do you fit? Nobody knows. Smaller than finite is good. Bigger than infinite is good. The other two tell you nothing.",
+     "h": "The way round matters"
     },
     {
      "kind": "equation",
@@ -735,7 +854,8 @@
       "=\\frac{n^3+n^2}{n^3+2}",
       "=\\frac{1+1/n}{1+2/n^3}\\to1"
      ],
-     "say": "Limit comparison avoids inequalities. Divide the terms by the benchmark one over n squared. The ratio tends to one, so both series share the same fate, and here both converge."
+     "say": "Getting the inequality right can be a pain. So here's an easier way. Divide your term by one you know. If the answer settles on a positive number, they're the same size in the long run. So they do the same thing.",
+     "h": "Just divide"
     },
     {
      "kind": "equation",
@@ -744,14 +864,16 @@
       "\\sum\\frac1n\\ \\text{diverges}",
       "\\Rightarrow\\ \\sum\\sin\\frac1n\\ \\text{diverges}"
      ],
-     "say": "For sine of one over n, the ratio with one over n tends to one, because sine x over x tends to one. The harmonic series diverges, so this series diverges too."
+     "say": "What about sine of one over n? For small numbers, sine x is nearly x. So this is nearly one over n. The ratio goes to one. And one over n adds up to infinity, so this does too.",
+     "h": "Sine of one over n"
     },
     {
      "kind": "series",
      "term": "sin(1/n)",
      "n": 40,
      "show": "partial",
-     "say": "Its partial sums confirm it: they keep climbing, just like the harmonic sums. After forty terms they have reached about four point one and show no sign of levelling off."
+     "say": "You can see it here. Forty terms, a bit over four, and still going. It's almost the same picture as for one over n.",
+     "h": "And it keeps climbing"
     },
     {
      "kind": "equation",
@@ -760,7 +882,20 @@
       "\\sum\\frac{1}{n^{5/4}}\\ \\text{converges}",
       "\\Rightarrow\\ \\sum\\frac{\\ln n}{n^{3/2}}\\ \\text{converges}"
      ],
-     "say": "With a logarithm, give up a little power. Compare with n to the minus five quarters. The ratio tends to zero and the benchmark converges, so the original series converges."
+     "say": "A log on top is a nuisance. But logs are weak. So give away a little bit of the power to pay for it. Compare with n to the five quarters, not three halves. That's still more than one, so it's finite.",
+     "h": "A log in the way"
+    },
+    {
+     "k": "q",
+     "q": "Does $\\displaystyle\\sum\\frac{n+2}{n^3-n+4}$ converge?",
+     "qn": "Does the sum of n plus two, over n cubed minus n plus four, converge?",
+     "a": "Yes",
+     "m": 1,
+     "w": [
+      "Compare with $\\dfrac1{n^2}$",
+      "Ratio $\\to1$"
+     ],
+     "an": "Yes. In the long run it's like n over n cubed, which is one over n squared. And that one's finite."
     },
     {
      "kind": "list",
@@ -770,7 +905,8 @@
       "$\\frac{1}{3^n-n}\\sim\\frac1{3^n}$: converges",
       "$1-\\cos\\frac1n\\sim\\frac{1}{2n^2}$: converges"
      ],
-     "say": "The recipe: keep the dominant term on top and bottom, or use a standard small angle limit, to find the benchmark. Then confirm it by computing the limit of the ratio."
+     "say": "So how do you find something to compare with? Keep the biggest thing on the top, and the biggest thing on the bottom, and throw away the rest. What's left is nearly always a power, or geometric.",
+     "h": "Finding a partner"
     },
     {
      "kind": "steps",
@@ -781,7 +917,8 @@
       "Decide $\\sum b_n$ (p-series or geometric)",
       "Conclude by name of the test"
      ],
-     "say": "Summary: check positivity, guess a benchmark, compute the limit of the ratio, decide the benchmark, and conclude, naming the test. Without positivity none of this is valid."
+     "say": "Check the terms aren't negative. Pick your partner. Divide, and find the limit. Say what the partner does. And finish with a sentence, giving the name of the test. In an exam, that sentence is worth marks.",
+     "h": "What to remember"
     }
    ]
   },
@@ -793,14 +930,15 @@
      "kind": "title",
      "title": "Alternating series",
      "sub": "Cancellation that converges",
-     "say": "When terms alternate in sign and shrink steadily to zero, each term partly cancels the last. Today we see why such series converge and how accurately we can estimate them."
+     "say": "Walk forward a metre. Walk back half a metre. Forward a third, back a quarter. Where do you end up? One plus a half plus a third went to infinity. But now every step undoes some of the last one."
     },
     {
      "kind": "series",
      "term": "(-1)^(n+1)/n",
      "n": 20,
      "show": "terms",
-     "say": "These are the terms of the alternating harmonic series: one, minus a half, a third, minus a quarter. They flip sign every time, and their size shrinks towards zero."
+     "say": "Here are the steps. Plus, minus, plus, minus. And each one is a bit smaller than the one before. So you're never quite cancelling, but you're not running away either.",
+     "h": "Up, then down"
     },
     {
      "kind": "series",
@@ -808,7 +946,8 @@
      "n": 30,
      "show": "partial",
      "limit": 0.6931,
-     "say": "Now the partial sums. They zigzag above and below the line at zero point six nine three, the value of log two, and each swing is smaller than the one before."
+     "say": "And here's where you are after each step. Always too far, and then not far enough. But the swings get smaller. You're closing in on log two, about nought point six nine three.",
+     "h": "Closing in"
     },
     {
      "kind": "steps",
@@ -819,7 +958,8 @@
       "The gap $b_{n+1}$ tends to $0$",
       "Both families meet at $S$"
      ],
-     "say": "The proof is a vice. Even partial sums move up, odd partial sums move down, and the evens stay below the odds. The gap between them shrinks to zero, so they meet."
+     "say": "Look at every second point. The top ones are coming down. The bottom ones are going up. They can't cross. And the gap between them is just the next step, which shrinks to zero. So there's nowhere to go but the middle.",
+     "h": "Trapped between two walls"
     },
     {
      "kind": "equation",
@@ -828,7 +968,8 @@
       "\\le b_1",
       "S_{2m}\\uparrow S,\\qquad S_{2m+1}=S_{2m}+b_{2m+1}\\to S"
      ],
-     "say": "Grouping the terms in brackets shows every even partial sum is at most b one. Increasing and bounded, they converge, and adding a vanishing term shows the odd ones converge too."
+     "say": "This is that argument in symbols. Put the terms in pairs, and each pair is positive. So the total never gets past the first term. It goes up, and it's got a ceiling. So it settles.",
+     "h": "The same with brackets"
     },
     {
      "kind": "equation",
@@ -837,7 +978,19 @@
       "S_{10}\\approx0.6456,\\quad b_{11}=\\tfrac{1}{11}\\approx0.091",
       "S=\\ln2\\approx0.6931,\\quad S-S_{10}\\approx0.048"
      ],
-     "say": "The error after n terms is at most the first term left out. For ten terms of the alternating harmonic series the bound is one eleventh. The actual error is about zero point zero four eight."
+     "say": "This is the really useful part. When you stop, the answer is somewhere between here and the next step. So your mistake is less than the next term. You get that for free.",
+     "h": "How far off?"
+    },
+    {
+     "k": "q",
+     "q": "For $\\displaystyle\\sum\\frac{(-1)^{n+1}}{n^2}$, how big can the error be after $9$ terms?",
+     "qn": "For the alternating sum of one over n squared, how big can the error be after nine terms?",
+     "a": "At most $\\tfrac1{100}$",
+     "m": 1,
+     "w": [
+      "$b_{10}=\\dfrac{1}{10^2}$"
+     ],
+     "an": "At most a hundredth. It's the first term you left out, which is the tenth one."
     },
     {
      "kind": "series",
@@ -845,7 +998,8 @@
      "n": 12,
      "show": "partial",
      "limit": 0.9015,
-     "say": "With cubes in the denominator the swings shrink much faster. After a dozen terms the partial sums are already within a thousandth of the sum, about zero point nine zero one five."
+     "say": "With cubes, the swings die much faster. Twelve terms, and you can hardly see it move. It's right to about a thousandth already.",
+     "h": "Cubes are quicker"
     },
     {
      "kind": "equation",
@@ -854,7 +1008,8 @@
       "\\approx0.367857,\\qquad b_8=\\frac{1}{40320}\\approx0.0000248",
       "e^{-1}\\approx0.3679"
      ],
-     "say": "Factorials make the bound tiny. Eight terms of the series for one over e give zero point three six seven eight five seven, with error under zero point zero zero zero zero two five."
+     "say": "With factorials, it's almost cheating. Here are eight terms of one over e. The next one is about one over forty thousand. So you've got four decimal places, and you could do it on paper.",
+     "h": "Factorials are quicker still"
     },
     {
      "kind": "compare",
@@ -872,7 +1027,8 @@
        "$b_{2k-1}=\\frac1k,\\ b_{2k}=\\frac1{k^2}$ not decreasing"
       ]
      },
-     "say": "Both conditions matter. If the sizes do not tend to zero the series diverges. If they tend to zero but do not decrease, the series can still diverge, like the mixed example on the right."
+     "say": "There are two things to check. The sizes go to zero. And they go down each time. If you skip the first, it's hopeless. If you skip the second, it can still go wrong, even though the signs alternate.",
+     "h": "Two things to check"
     },
     {
      "kind": "equation",
@@ -881,7 +1037,8 @@
       "\\text{convergent}-\\text{divergent}",
       "\\Rightarrow\\ \\text{diverges}"
      ],
-     "say": "A striking example: rationalising splits this alternating series into a convergent alternating part minus a harmonic part. So it diverges, even though its terms alternate and tend to zero."
+     "say": "Here's one that catches people. The signs alternate, and the terms go to zero. But the sizes keep hopping up and down. Split it, and there's one over n hidden inside. So it's infinite.",
+     "h": "One that goes wrong"
     },
     {
      "kind": "equation",
@@ -890,7 +1047,8 @@
       "\\left\\lvert\\sum_{k=1}^n\\sin k\\right\\rvert\\le\\frac{1}{\\sin(1/2)}",
       "\\Rightarrow\\ \\sum\\frac{\\sin n}{n}\\ \\text{converges}"
      ],
-     "say": "Going deeper, summation by parts gives Dirichlet's test: bounded partial sums times terms decreasing to zero converge. Since the partial sums of sine n are bounded, sine n over n converges."
+     "say": "What if the signs don't take turns? Sine n over n goes plus plus plus, minus minus minus, not quite regularly. If the signs balance out well enough, it still works. That's Dirichlet's test.",
+     "h": "Messy signs"
     },
     {
      "kind": "steps",
@@ -901,7 +1059,8 @@
       "Conclude convergence",
       "Error at most $b_{n+1}$, sign of that term"
      ],
-     "say": "Summary: separate the sign from the size, check the size tends to zero and eventually decreases, conclude convergence, and bound the error by the first omitted term."
+     "say": "Take off the sign, and look at the size. Does it go to zero? Does it go down? Then it settles. And your error is less than the first term you didn't use.",
+     "h": "What to remember"
     }
    ]
   },
@@ -913,7 +1072,7 @@
      "kind": "title",
      "title": "Absolute and conditional convergence",
      "sub": "Two very different ways to converge",
-     "say": "A series with positive and negative terms can converge because its sizes add up to something finite, or only because its terms cancel. Today we learn to tell these apart."
+     "say": "Two friends each end the month with fifty dollars. One hardly spent anything. The other earned a fortune and spent nearly all of it. Same answer, but one of them is living much closer to the edge. Sums can be like that too."
     },
     {
      "kind": "compare",
@@ -933,7 +1092,8 @@
        "order matters"
       ]
      },
-     "say": "On the left, the sizes alone have a finite total, as with plus and minus one over n squared. On the right, the series converges but the sizes do not, as with the alternating harmonic series."
+     "say": "On the left, forget the signs, and the sum is still finite. Nice and safe. On the right, it only works because the pluses and minuses cancel. Take the signs away, and it's infinite.",
+     "h": "Two kinds"
     },
     {
      "kind": "series",
@@ -941,14 +1101,16 @@
      "n": 40,
      "show": "partial",
      "limit": 0.6931,
-     "say": "These are the partial sums of the alternating harmonic series. They zigzag above and below the line at about zero point six nine three, which is the natural log of two, and close in on it."
+     "say": "Here's the one we know. Plus one, minus a half, plus a third. It swings in on log two. Everything looks fine.",
+     "h": "With signs"
     },
     {
      "kind": "series",
      "term": "1/n",
      "n": 40,
      "show": "partial",
-     "say": "Now drop the signs. The partial sums of the harmonic series climb steadily, passing four by the fortieth term, and they never stop climbing. So the convergence above is only conditional."
+     "say": "Now make every term positive. That's one over n, and it climbs for ever. So the first one was only holding together because of its signs. We call that conditional.",
+     "h": "Without them"
     },
     {
      "kind": "equation",
@@ -958,7 +1120,8 @@
       "\\sum(a_n+\\lvert a_n\\rvert)\\ \\text{converges by comparison}",
       "a_n=(a_n+\\lvert a_n\\rvert)-\\lvert a_n\\rvert"
      ],
-     "say": "Why absolute convergence implies convergence: adding the size of a term gives something between zero and twice the size. Comparison makes that series converge, and subtracting the sizes back leaves our series."
+     "say": "If the sizes add up to something finite, then the sum with signs is finite too. Why? Add the size on to each term. Now nothing's negative, and nothing's more than twice the size. So that's finite. Then take the sizes off again.",
+     "h": "If it's safe, it works"
     },
     {
      "kind": "series",
@@ -966,7 +1129,8 @@
      "n": 30,
      "show": "both",
      "limit": 0.3241,
-     "say": "The signs of cosine n follow no pattern, so the alternating series test is useless. But each term is at most one over n squared in size, so the series converges absolutely, here to about zero point three two four."
+     "say": "Cosine n has signs in no order at all. So you can't use the alternating test. But who cares? It's never more than one over n squared in size. The sizes are finite, so it's finite. Nice and quick.",
+     "h": "Signs all over the place"
     },
     {
      "kind": "steps",
@@ -976,7 +1140,20 @@
       "Otherwise test $\\sum a_n$, often by the alternating series test",
       "Converges: conditionally convergent; otherwise divergent"
      ],
-     "say": "The classification procedure: check that the terms tend to zero, test the series of absolute values, and only if that fails, test the original series, usually with the alternating series test."
+     "say": "So here's what to do. Do the terms go to zero? If not, stop. Then take off the signs and test the sizes. If that works, it's absolutely convergent, and you're done. If it doesn't, put the signs back and try again.",
+     "h": "What to do"
+    },
+    {
+     "k": "q",
+     "q": "Is $\\displaystyle\\sum\\frac{(-1)^n}{n^{3/2}}$ absolutely convergent, conditionally convergent, or divergent?",
+     "qn": "Is the alternating sum of one over n to the three halves absolutely convergent, conditionally convergent, or divergent?",
+     "a": "Absolutely convergent",
+     "m": 1,
+     "w": [
+      "$\\left\\lvert\\dfrac{(-1)^n}{n^{3/2}}\\right\\rvert=\\dfrac1{n^{3/2}}$",
+      "$p=\\tfrac32>1$"
+     ],
+     "an": "Absolutely. Without the signs it's a p series, and three halves is more than one."
     },
     {
      "kind": "series",
@@ -984,7 +1161,8 @@
      "n": 40,
      "show": "partial",
      "limit": -0.6049,
-     "say": "Minus one to the n over root n: the sizes form a divergent p series with p one half, yet these partial sums zigzag towards about minus zero point six zero five. Conditionally convergent."
+     "say": "Try one over root n, with alternating signs. Without them, the power's a half, so it's infinite. With them, it goes down to zero, so it settles. So this one's conditional.",
+     "h": "One over root n"
     },
     {
      "kind": "equation",
@@ -993,7 +1171,8 @@
       "a_n=a_n^+-a_n^-,\\quad \\lvert a_n\\rvert=a_n^++a_n^-",
       "\\text{conditional}\\Rightarrow\\sum a_n^+=\\sum a_n^-=\\infty"
      ],
-     "say": "Split each term into its positive and negative parts. If the series converges only conditionally, both parts must add up to infinity: two infinite piles balanced only by the order of the terms."
+     "say": "What's going on inside? Put the positives in one pile, and the negatives in another. If it's conditional, both piles are infinite. They only balance because of the order you take them in.",
+     "h": "Two infinite piles"
     },
     {
      "kind": "equation",
@@ -1002,7 +1181,8 @@
       "\\tfrac12\\ln2=0+\\tfrac12+0-\\tfrac14+\\cdots",
       "\\tfrac32\\ln2=1+\\tfrac13-\\tfrac12+\\tfrac15+\\tfrac17-\\tfrac14+\\cdots"
      ],
-     "say": "Halve the alternating harmonic series, space it out with zeros, and add it to the original. The result uses the same terms, two positive then one negative, yet sums to three halves of log two."
+     "say": "So what if you change the order? Take two pluses, then one minus. They're exactly the same numbers. But now it adds up to one and a half times log two. It isn't a mistake. The order really does matter.",
+     "h": "Change the order"
     },
     {
      "kind": "list",
@@ -1011,7 +1191,8 @@
       "Riemann: a conditionally convergent series can be reordered to any sum",
       "Mertens: Cauchy products need one factor absolutely convergent"
      ],
-     "say": "This is no accident. Absolutely convergent series keep their sum under every reordering, but a conditionally convergent series can be reordered to give any real number at all, or even infinity."
+     "say": "It gets stranger. Riemann showed that you can pick any number. Take pluses until you're above it, then minuses until you're below, and so on. With a safe sum, you can't do that. Any order gives you the same.",
+     "h": "Any answer you like"
     },
     {
      "kind": "list",
@@ -1020,7 +1201,8 @@
       "Conditional: converges only through cancellation",
       "Divergent $\\sum\\lvert a_n\\rvert$ does not mean divergent $\\sum a_n$"
      ],
-     "say": "To summarise: test the sizes first. Absolute convergence is robust and behaves like a finite sum. Conditional convergence depends on cancellation, so it is fragile and order dependent."
+     "say": "Test the sizes first. If they're finite, you can do nearly anything with it. If they're not, it might still settle, but only because of cancelling. So leave the order alone.",
+     "h": "What to remember"
     }
    ]
   },
@@ -1032,7 +1214,7 @@
      "kind": "title",
      "title": "The ratio and root tests",
      "sub": "How geometric is your series?",
-     "say": "Many series are nearly geometric far out: each term is roughly a fixed multiple of the one before. The ratio and root tests measure that multiple and compare it with one."
+     "say": "In a geometric sum, each term is a fixed number times the last. That number tells you everything. Most sums aren't geometric. But a lot of them get closer and closer to it. So we can ask what the number's turning into."
     },
     {
      "kind": "equation",
@@ -1041,14 +1223,16 @@
       "\\frac{a_{n+1}}{a_n}=\\frac13\\left(1+\\frac1n\\right)^3",
       "\\to\\frac13<1"
      ],
-     "say": "Take n cubed over three to the n. The ratio of consecutive terms is one third times one plus one over n, cubed, which tends to one third, comfortably below one."
+     "say": "Take n cubed over three to the n. Divide each term by the one before it. The threes give a third. The cubes give something that goes to one. So in the end, each term is about a third of the last. That's good news.",
+     "h": "Divide by the one before"
     },
     {
      "kind": "series",
      "term": "n^3/3^n",
      "n": 20,
      "show": "terms",
-     "say": "Here are the terms. They rise at first, reaching exactly one at n equals three, but after that each term is roughly a third of the one before, and they die away quickly."
+     "say": "Look at the terms. They get bigger to begin with. If you'd only looked at the first three, you'd have been worried. But the three to the n takes over, and then they collapse.",
+     "h": "It goes up first"
     },
     {
      "kind": "series",
@@ -1056,7 +1240,8 @@
      "n": 20,
      "show": "partial",
      "limit": 4.125,
-     "say": "So the partial sums level off fast. This series converges, and its sum turns out to be four point one two five, marked by the line, though the ratio test alone only proves convergence."
+     "say": "So the total settles quickly, at four and an eighth. The test didn't tell us that number. It just told us there is one.",
+     "h": "And it settles"
     },
     {
      "kind": "equation",
@@ -1065,7 +1250,20 @@
       "=\\left(\\frac{n}{n+1}\\right)^n=\\frac{1}{\\left(1+\\frac1n\\right)^n}",
       "\\to\\frac1e<1"
      ],
-     "say": "With n factorial over n to the n, cancel the factorials. The ratio becomes one over one plus one over n, all to the n, which tends to one over e. So the series converges."
+     "say": "This is what the ratio test is best at. Factorials cancel. n plus one factorial over n factorial is just n plus one. Tidy up, and there's e again. The ratio is one over e, which is less than one. So it's finite.",
+     "h": "Factorials"
+    },
+    {
+     "k": "q",
+     "q": "Use the ratio test on $\\displaystyle\\sum\\frac{5^n}{n!}$.",
+     "qn": "Use the ratio test on the sum of five to the n, over n factorial.",
+     "a": "Converges ($L=0$)",
+     "m": 1,
+     "w": [
+      "$\\dfrac{5^{n+1}}{(n+1)!}\\cdot\\dfrac{n!}{5^n}=\\dfrac{5}{n+1}$",
+      "$\\to0<1$"
+     ],
+     "an": "It converges. The ratio is five over n plus one, and that goes to zero."
     },
     {
      "kind": "compare",
@@ -1083,7 +1281,8 @@
        "converges"
       ]
      },
-     "say": "When the limit is exactly one the test says nothing. The harmonic series and the sum of one over n squared both have ratio limit one, yet one diverges and the other converges."
+     "say": "If the ratio goes to exactly one, the test has nothing to say. Look at these two. Both give one. One's infinite, and the other's finite. So don't write converges, and don't write diverges. Try something else.",
+     "h": "When it gives one"
     },
     {
      "kind": "series",
@@ -1091,7 +1290,8 @@
      "n": 40,
      "show": "partial",
      "limit": 1.6449,
-     "say": "Here are the partial sums of one over n squared, approaching pi squared over six, about one point six four five. The ratio test could never have told us this; the p series test does."
+     "say": "One over n squared is finite, and we knew that already from the p series. The ratio test will never tell you. It's no use for plain powers of n. So don't start with it there.",
+     "h": "Wrong tool"
     },
     {
      "kind": "equation",
@@ -1100,7 +1300,8 @@
       "\\lvert a_n\\rvert^{1/n}=\\frac{n+1}{2n+5}",
       "\\to\\frac12<1"
      ],
-     "say": "When the whole term is an nth power, take the nth root. For n plus one over two n plus five, all to the n, the root is the base, which tends to one half. The series converges."
+     "say": "If the whole term is something to the power n, take the nth root instead. The power just goes. Here you're left with n plus one, over two n plus five. It goes to a half. So it's finite.",
+     "h": "Take a root"
     },
     {
      "kind": "series",
@@ -1108,7 +1309,8 @@
      "n": 15,
      "show": "partial",
      "limit": 0.4865,
-     "say": "Its partial sums settle almost at once, near zero point four eight six, because the terms shrink at least as fast as a geometric sequence with ratio one half."
+     "say": "It's settled after just a few terms, a little under a half. Each term is less than half of the one before. That's what a small number does for you.",
+     "h": "Very quick"
     },
     {
      "kind": "equation",
@@ -1117,7 +1319,8 @@
       "\\frac{a_{n+1}}{a_n}=\\frac{2n+1}{2n+2}\\to1",
       "2n\\,a_n\\ge1\\ \\Rightarrow\\ a_n\\ge\\frac{1}{2n}"
      ],
-     "say": "A warning case: for this central binomial series the ratio tends to one, so the test is silent. A direct estimate shows each term is at least one over two n, so it diverges."
+     "say": "Here's one full of factorials, so you'd try the ratio test. And you get one. Annoying. But you can show directly that each term is more than one over two n. So it's infinite.",
+     "h": "Back to one again"
     },
     {
      "kind": "list",
@@ -1127,7 +1330,8 @@
       "Raabe's test refines $L=1$",
       "Stirling: $n!\\sim\\sqrt{2\\pi n}\\,(n/e)^n$"
      ],
-     "say": "Going deeper: whenever the ratio limit exists, the root limit equals it, so the root test is stronger. Limsup versions need no limits, Raabe's test probes the case one, and Stirling explains the e's."
+     "say": "If the ratio works, the root gives the same number. Sometimes the root works and the ratio doesn't. And there's a finer test, Raabe's, for when you get one. You won't need it often.",
+     "h": "Which one is stronger?"
     },
     {
      "kind": "steps",
@@ -1138,7 +1342,8 @@
       "$L>1$: divergent",
       "$L=1$: switch tests"
      ],
-     "say": "Use the ratio test for factorials and exponentials, the root test for nth powers. Below one means absolute convergence, above one means divergence, and exactly one means choose another test."
+     "say": "Factorials, or something to the n, use the ratio. The whole thing to the n, use the root. Less than one, it's finite. More than one, it isn't. Exactly one, choose another test.",
+     "h": "What to remember"
     }
    ]
   },
@@ -1150,7 +1355,7 @@
      "kind": "title",
      "title": "Strategy for testing series",
      "sub": "Read the term, choose the test",
-     "say": "You now know many convergence tests. The skill that remains is choosing the right one quickly, by reading what the term looks like when n is very large."
+     "say": "You've got about eight tests now. In an exam, nobody tells you which one to use. So the real skill is looking at the term for ten seconds, and knowing. Let's practise that."
     },
     {
      "kind": "steps",
@@ -1162,7 +1367,8 @@
       "Decreasing $f(n)$, logarithms: integral test",
       "Mixed signs: absolute values, then alternating test"
      ],
-     "say": "A safe order: recognise known series, check the terms tend to zero, use ratio or root for factorials and powers, limit comparison for algebraic terms, the integral test for logarithms, and handle signs last."
+     "say": "Do I already know this one? Do the terms go to zero? Are there factorials or powers of n? Is it just algebra? Is there a log? Are there signs? Go down the list, and stop at the first yes.",
+     "h": "Ask in this order"
     },
     {
      "kind": "list",
@@ -1172,14 +1378,16 @@
       "$\\sum\\frac{1}{n(\\ln n)^p}$: converges iff $p>1$",
       "$\\sum\\frac{(-1)^n}{n^p}$: converges for $p>0$"
      ],
-     "say": "Almost every test is a comparison with a benchmark. Know these by heart: geometric series, p series, logarithmic p series, and alternating p series."
+     "say": "Nearly every test is a comparison with something you know. These are the ones to know. The geometric one, one over n to the p, the one with a log, and the one with alternating signs.",
+     "h": "Know these four"
     },
     {
      "kind": "series",
      "term": "(n^2-1)/(n^3+4*n)",
      "n": 60,
      "show": "partial",
-     "say": "The terms of n squared minus one over n cubed plus four n behave like one over n. Their partial sums creep upwards, past three by the sixtieth term, and keep growing like a logarithm."
+     "say": "Try this. n squared on top, n cubed underneath. So in the long run, it's one over n. And you can see the total creeping up, and not stopping.",
+     "h": "This looks like one over n"
     },
     {
      "kind": "equation",
@@ -1188,14 +1396,16 @@
       "=\\frac{1-1/n^2}{1+4/n^2}\\to1",
       "\\sum\\frac1n\\ \\text{diverges}\\Rightarrow\\sum a_n\\ \\text{diverges}"
      ],
-     "say": "Limit comparison makes this rigorous. Dividing by one over n gives a ratio tending to one, a finite positive number, so the series diverges along with the harmonic series."
+     "say": "Say it properly. Divide by one over n, and the ratio goes to one. One over n is infinite, so this is too. That's two lines, and all the marks.",
+     "h": "Make sure"
     },
     {
      "kind": "series",
      "term": "1/n^(1+1/n)",
      "n": 60,
      "show": "partial",
-     "say": "A trap: every exponent one plus one over n is bigger than one, yet these partial sums also keep climbing, near four after sixty terms. This is not a p series."
+     "say": "Now this one's nasty. The power is one plus one over n. That's always more than one. So it's finite, isn't it? No. Look at it climbing. The power has to be a fixed number, and this one keeps changing.",
+     "h": "A trap"
     },
     {
      "kind": "equation",
@@ -1204,7 +1414,8 @@
       "n^{1/n}\\to1",
       "\\Rightarrow\\ \\sum\\frac{1}{n^{1+1/n}}\\ \\text{diverges}"
      ],
-     "say": "Compare with one over n. The ratio is one over the nth root of n, which tends to one, so the series diverges. The exponents sink to one too quickly to help."
+     "say": "Compare it with one over n. The ratio is one over the nth root of n. And the nth root of n goes to one. So it behaves just like one over n. Infinite.",
+     "h": "What it really is"
     },
     {
      "kind": "graph",
@@ -1221,7 +1432,8 @@
       "area 2 20"
      ],
      "label": "y = 1/(x ln x)",
-     "say": "For one over n log n, use the integral test. The shaded area from two to twenty is log log twenty minus log log two, about one point four six, and it grows without bound."
+     "say": "One over n log n. No factorials, no powers. There's a log, so think of area. The area is the log of a log, and it never stops. So this one's infinite, but only just.",
+     "h": "There's a log"
     },
     {
      "kind": "equation",
@@ -1230,7 +1442,20 @@
       "a_n=\\frac{1}{n(\\ln n)^p}:\\ 2^ka_{2^k}=\\frac{1}{(\\ln2)^p\\,k^p}",
       "\\text{converges}\\iff p>1"
      ],
-     "say": "Cauchy condensation is a shortcut for decreasing positive terms: keep only the terms at powers of two, weighted by two to the k. For one over n log n to the p, this gives a p series in k."
+     "say": "If the terms go down, you only have to look at a few of them. The second, the fourth, the eighth, the sixteenth. Multiply each by where it is. If that sum's finite, so is yours. With logs, it's really quick.",
+     "h": "A shortcut"
+    },
+    {
+     "k": "q",
+     "q": "Which test settles $\\displaystyle\\sum\\frac{n!}{10^n}$, and what is the answer?",
+     "qn": "Which test settles the sum of n factorial over ten to the n, and what's the answer?",
+     "a": "Ratio test: diverges",
+     "m": 1,
+     "w": [
+      "$\\dfrac{a_{n+1}}{a_n}=\\dfrac{n+1}{10}$",
+      "$\\to\\infty$"
+     ],
+     "an": "The ratio test, and it diverges. The ratio is n plus one over ten, and that goes to infinity. Factorials always win in the end."
     },
     {
      "kind": "series",
@@ -1238,7 +1463,8 @@
      "n": 60,
      "show": "partial",
      "limit": 1.0708,
-     "say": "Irregular signs: the partial sums of sine n over n wander, but settle towards pi minus one over two, about one point zero seven. Dirichlet's test proves convergence; it is only conditional."
+     "say": "Sine n over n. The signs don't take turns, so it isn't the alternating test. It's Dirichlet's. It settles at about one point nought seven. But take the signs off, and it's infinite.",
+     "h": "Signs with no order"
     },
     {
      "kind": "compare",
@@ -1258,7 +1484,8 @@
        "$\\frac{1}{(\\ln n)^2}$"
       ]
      },
-     "say": "Logarithms matter only on the knife edge where the power of n is exactly one. Any power above one wins against any power of log n, and any power below one loses."
+     "say": "When does a log make a difference? Only if the power of n is exactly one. If it's a bit more, no log can spoil it. If it's a bit less, no log can save it.",
+     "h": "Logs only matter at one"
     },
     {
      "kind": "list",
@@ -1268,7 +1495,8 @@
       "Compare in the right direction",
       "Limit comparison needs positive terms"
      ],
-     "say": "Avoid the classic traps: terms tending to zero prove nothing, a ratio limit of one proves nothing, comparisons must go the right way, and limit comparison needs positive terms."
+     "say": "Terms going to zero prove nothing. A ratio of one proves nothing. Bigger than finite proves nothing. Watch out for those three, and you'll avoid most of the mistakes that people make here.",
+     "h": "What to remember"
     }
    ]
   },
@@ -1280,7 +1508,7 @@
      "kind": "title",
      "title": "Power series",
      "sub": "Where does an infinite polynomial converge?",
-     "say": "A power series is a polynomial that never stops. For each x it is an ordinary series, and our question is simple: for which x does it converge?"
+     "say": "How does a calculator work out sine, or a log? It can only add and multiply. So it needs a polynomial. A very long one. Today, polynomials that never end, and the question of where you can trust them."
     },
     {
      "kind": "list",
@@ -1291,7 +1519,8 @@
       "Diverges for $\\lvert x-a\\rvert>R$",
       "Endpoints $a\\pm R$: test separately"
      ],
-     "say": "Every power series has a radius R. Inside, it converges absolutely; outside, it diverges. Only the two endpoints, at distance exactly R from the centre, need individual tests."
+     "say": "Put in a value for x, and it's just an ordinary sum. So for some x it settles, and for some it doesn't. Amazingly, it's always simple. There's a distance, R. Inside, it works. Outside, it doesn't. At the two ends, you have to check.",
+     "h": "One number, R"
     },
     {
      "kind": "graph",
@@ -1308,7 +1537,8 @@
       "taylor 0 6"
      ],
      "label": "y = 1/(1−x)",
-     "say": "Here is one over one minus x with the polynomial one plus x up to x to the sixth. Near zero they agree closely, but left of minus one the polynomial shoots upward while the curve stays low."
+     "say": "Here's one over one minus x, with the first few powers of x. In the middle, you can't tell them apart. Go past minus one, and the polynomial shoots off by itself. It never had a chance out there.",
+     "h": "Good near the middle"
     },
     {
      "kind": "equation",
@@ -1318,14 +1548,16 @@
       "\\to\\lvert x\\rvert",
       "R=1"
      ],
-     "say": "For the series of x to the n over n, apply the ratio test to whole terms. The ratio tends to the absolute value of x, so the radius of convergence is one."
+     "say": "How do you find R? The ratio test. But put the x in. Here it goes to the size of x. We need that to be less than one. So R is one.",
+     "h": "Finding R"
     },
     {
      "kind": "series",
      "term": "1/n",
      "n": 40,
      "show": "partial",
-     "say": "At the endpoint x equals one we get the harmonic series. Its partial sums keep climbing, slowly but without bound, so the series diverges at this endpoint."
+     "say": "Now check the ends by hand. At one, you get one plus a half plus a third. We know that one. It's infinite. So one isn't included.",
+     "h": "One end"
     },
     {
      "kind": "series",
@@ -1333,7 +1565,8 @@
      "n": 40,
      "show": "partial",
      "limit": -0.6931,
-     "say": "At x equals minus one the signs alternate. The partial sums zigzag ever more tightly around minus zero point six nine three, which is minus log two. This endpoint converges."
+     "say": "At minus one, the signs take turns, and it settles. So minus one is included. The two ends can do different things. That's why you have to check them both.",
+     "h": "The other end"
     },
     {
      "kind": "equation",
@@ -1342,7 +1575,8 @@
       "\\lvert c_nx^n\\rvert\\le M\\left\\lvert\\frac{x}{x_0}\\right\\rvert^n",
       "\\lvert x\\rvert<\\lvert x_0\\rvert\\Rightarrow \\text{geometric comparison}"
      ],
-     "say": "Why an interval? If the series converges at x nought, its terms are bounded by M. Closer to the centre, the terms are beaten by a convergent geometric series, so convergence is absolute."
+     "say": "Why can't there be gaps? If it works at some point, the terms there can't be too big. Move closer to the middle, and each term gets smaller, like a geometric sum. So everything closer in works as well.",
+     "h": "Why it's always like this"
     },
     {
      "kind": "list",
@@ -1353,7 +1587,8 @@
       "$\\sum \\frac{x^n}{n^2}$: $[-1,1]$",
       "$\\sum \\frac{x^n}{n!}$: all $x$; $\\sum n!\\,x^n$: only $0$"
      ],
-     "say": "All four endpoint patterns really happen, all with radius one. Factorials give the extremes: dividing by n factorial gives every x, multiplying by it gives only the centre."
+     "say": "These all have R equal to one. Neither end, just the left, just the right, both. So you can't guess. And with factorials, you can get every x, or only the middle.",
+     "h": "All four can happen"
     },
     {
      "kind": "equation",
@@ -1364,7 +1599,20 @@
       "x=-1:\\ \\sum\\frac{(-1)^n}{n} \\text{ converges}",
       "\\text{interval } [-1,5)"
      ],
-     "say": "With centre two and radius three, the open interval runs from minus one to five. Five gives the harmonic series and diverges; minus one gives an alternating series and converges."
+     "say": "Here the middle is two. The ratio gives a radius of three. So it's minus one to five. At five, it's one over n, which is infinite. At minus one, it alternates, so it's fine. Square bracket on the left, round on the right.",
+     "h": "A full example"
+    },
+    {
+     "k": "q",
+     "q": "Find the radius of convergence of $\\displaystyle\\sum\\frac{x^n}{5^n}$.",
+     "qn": "Find the radius of convergence of the sum of x to the n over five to the n.",
+     "a": "$5$",
+     "m": 1,
+     "w": [
+      "$\\left\\lvert\\dfrac x5\\right\\rvert<1$",
+      "$\\lvert x\\rvert<5$"
+     ],
+     "an": "It's five. The ratio is the size of x over five, and that has to be less than one."
     },
     {
      "kind": "graph",
@@ -1381,7 +1629,8 @@
       "taylor 0 10"
      ],
      "label": "y = 1/(1+x²)",
-     "say": "The bell curve one over one plus x squared, with its degree ten Taylor polynomial. They agree near zero, drift apart towards plus and minus one, then the polynomial plunges away. Complex singularities at plus and minus i explain this."
+     "say": "This curve is smooth everywhere. Nothing goes wrong at one. So why does its polynomial stop working there? Because there's trouble at i, in the complex numbers. And i is exactly one away. The series knows, even though you can't see it.",
+     "h": "A mystery"
     },
     {
      "kind": "equation",
@@ -1390,7 +1639,8 @@
       "\\frac{\\lvert u_{n+1}\\rvert}{\\lvert u_n\\rvert}=\\frac{x^2}{4}<1",
       "\\lvert x\\rvert<2,\\quad R=2"
      ],
-     "say": "For a series with only even powers, use whole terms in the ratio test. The ratio is x squared over four, so the radius is two, not four."
+     "say": "When there are only even powers, use the ratio of the whole terms. You get x squared over four. So x squared is less than four, and R is two. A lot of people say four here.",
+     "h": "If powers are missing"
     },
     {
      "kind": "steps",
@@ -1401,7 +1651,8 @@
       "Use a named test at each end",
       "Write the interval with correct brackets"
      ],
-     "say": "The method: ratio or root test on the whole term, solve for the radius, then substitute each endpoint and settle it with a named test, and finally write the interval carefully."
+     "say": "Do the ratio test, with x in it. Solve to get the radius. Put in each end, and test it with something that has a name. Then write the interval, and get the brackets right.",
+     "h": "What to remember"
     }
    ]
   },
@@ -1413,7 +1664,7 @@
      "kind": "title",
      "title": "Functions as power series",
      "sub": "Growing a garden from the geometric series",
-     "say": "One series, one over one minus u equals the sum of u to the n, grows into many others. Substitution, differentiation and integration turn it into series for logarithms and arctangents."
+     "say": "You could learn twenty different series by heart. Or you could learn one, and grow the rest from it. I know which I'd choose. The one to learn is one over one minus u."
     },
     {
      "kind": "equation",
@@ -1422,7 +1673,8 @@
       "u=-x^2:\\quad\\frac{1}{1+x^2}=\\sum(-1)^nx^{2n}",
       "\\frac{x}{4+x^2}=\\frac{x}{4}\\cdot\\frac{1}{1-(-x^2/4)}=\\sum\\frac{(-1)^nx^{2n+1}}{4^{n+1}}"
      ],
-     "say": "Substitute minus x squared for u to expand one over one plus x squared. For x over four plus x squared, first factor out a quarter, then substitute minus x squared over four."
+     "say": "You can put anything you like in for u. Put minus x squared, and you've got one over one plus x squared. For the last one, take out a four first, so that the bottom starts with one. Then swap.",
+     "h": "Swap something in"
     },
     {
      "kind": "equation",
@@ -1431,7 +1683,8 @@
       "\\int_0^x\\frac{dt}{1+t}=\\sum\\frac{(-1)^nx^{n+1}}{n+1}",
       "\\ln(1+x)=x-\\frac{x^2}{2}+\\frac{x^3}{3}-\\cdots"
      ],
-     "say": "Integrate the series for one over one plus t from zero to x, term by term. Both sides vanish at zero, so no constant appears, and we get the logarithm series."
+     "say": "You can integrate it one term at a time, just like a polynomial. Do that to one over one plus t. On the left you get a log. On the right you get x, minus x squared over two, and so on. That's a series for the log.",
+     "h": "Integrate it"
     },
     {
      "kind": "graph",
@@ -1448,7 +1701,8 @@
       "taylor 0 5"
      ],
      "label": "y = ln(1+x)",
-     "say": "The logarithm curve with the polynomial x minus x squared over two, up to x to the fifth over five. It follows the curve near zero but peels away beyond x equals one."
+     "say": "Here it is with five terms. Near zero it's really good. But past one, it falls away. Integrating didn't change the radius. It's still one.",
+     "h": "The log and its copy"
     },
     {
      "kind": "series",
@@ -1456,7 +1710,8 @@
      "n": 40,
      "show": "partial",
      "limit": 0.6931,
-     "say": "At x equals one the series becomes one minus a half plus a third and so on. The partial sums zigzag towards zero point six nine three, the value of log two."
+     "say": "What about at one itself? It just about works. One, minus a half, plus a third. And now we finally know why that's log two.",
+     "h": "Exactly at one"
     },
     {
      "kind": "equation",
@@ -1465,7 +1720,8 @@
       "\\arctan x=\\sum_{n\\ge0}\\frac{(-1)^nx^{2n+1}}{2n+1}",
       "x=1:\\quad\\frac{\\pi}{4}=1-\\frac13+\\frac15-\\cdots"
      ],
-     "say": "Integrating the series for one over one plus t squared gives the arctangent series. At x equals one, Abel's theorem lets us conclude that pi over four equals one minus a third plus a fifth."
+     "say": "Do the same with one over one plus t squared, and you get arctan. Put x equal to one. Arctan of one is pi over four. So pi's hiding inside one, minus a third, plus a fifth. Isn't that lovely?",
+     "h": "A series for pi"
     },
     {
      "kind": "series",
@@ -1473,7 +1729,20 @@
      "n": 40,
      "show": "partial",
      "limit": 3.1416,
-     "say": "Four times those terms: the partial sums swing above and below pi, closing in very slowly. After forty terms the error is still about two and a half hundredths."
+     "say": "It's lovely, but it's useless for finding pi. After forty terms it's still wrong in the second decimal place. You'd need millions of terms. There are much better ways.",
+     "h": "Lovely, but slow"
+    },
+    {
+     "k": "q",
+     "q": "Write $\\dfrac{1}{1-2x}$ as a power series, and say where it works.",
+     "qn": "Write one over one minus two x as a power series, and say where it works.",
+     "a": "$\\sum 2^nx^n$, for $\\lvert x\\rvert<\\tfrac12$",
+     "m": 1,
+     "w": [
+      "$u=2x$",
+      "$\\lvert2x\\rvert<1$"
+     ],
+     "an": "It's the sum of two to the n, x to the n. It works when two x is smaller than one in size, so when x is smaller than a half."
     },
     {
      "kind": "equation",
@@ -1482,7 +1751,8 @@
       "\\sum_{n\\ge1}nx^n=\\frac{x}{(1-x)^2}",
       "x=\\tfrac12:\\quad\\sum\\frac{n}{2^n}=\\frac{1/2}{1/4}=2"
      ],
-     "say": "Differentiate the geometric series and multiply by x. Putting x equal to one half shows that the sum of n over two to the n is exactly two."
+     "say": "You can differentiate as well. That brings the n down in front. Multiply by x to tidy up. Now put in a half, and you find that n over two to the n adds up to exactly two.",
+     "h": "Differentiate it"
     },
     {
      "kind": "series",
@@ -1490,7 +1760,8 @@
      "n": 20,
      "show": "partial",
      "limit": 2,
-     "say": "The partial sums of n over two to the n rise quickly and level off at two, just as the differentiated geometric series predicted."
+     "say": "A half, plus two quarters, plus three eighths. It climbs, and settles at two. We added up infinitely many numbers by differentiating. That still surprises me.",
+     "h": "Let's check"
     },
     {
      "kind": "equation",
@@ -1499,7 +1770,8 @@
       "=\\frac12-\\frac{1}{160}+\\frac{1}{4608}-\\cdots",
       "\\approx0.49396"
      ],
-     "say": "An integral with no elementary antiderivative becomes an alternating series of numbers. Four terms already give zero point four nine three nine six, with the error below the next term."
+     "say": "This one's horrible to do by hand. So don't. Write it as a series, integrate each bit, and put in a half. Four terms, and you've got five decimal places.",
+     "h": "An awkward integral"
     },
     {
      "kind": "compare",
@@ -1521,7 +1793,8 @@
        "endpoints need Abel's theorem"
       ]
      },
-     "say": "Inside the radius, all these operations are legal. Afterwards, remember that the radius stays the same, but endpoints may change, constants must be fixed, and endpoint values need Abel's theorem."
+     "say": "Inside the radius, you can treat it like a polynomial. Swap, multiply, differentiate, integrate. The radius stays the same. But the ends might not, so check them again. And don't lose the constant.",
+     "h": "What you're allowed to do"
     },
     {
      "kind": "list",
@@ -1531,7 +1804,8 @@
       "$\\ln(1+x)=\\sum\\frac{(-1)^{n-1}x^n}{n}$",
       "$\\arctan x=\\sum\\frac{(-1)^nx^{2n+1}}{2n+1}$"
      ],
-     "say": "Four series to keep: the derivative of the geometric series, two logarithm series from integrating it, and the arctangent series. Each comes with its own interval of convergence."
+     "say": "These four all came from the same place. If you forget one, you can grow it again in a minute. Just say where each one works.",
+     "h": "What to remember"
     }
    ]
   },
@@ -1543,7 +1817,7 @@
      "kind": "title",
      "title": "Taylor series",
      "sub": "Matching every derivative at one point",
-     "say": "If a function equals a power series, the coefficients are forced by its derivatives at the centre. The result is the Taylor series, the universal recipe for infinite polynomials."
+     "say": "Suppose I tell you everything about a curve at one single point. Its height, its slope, how it bends, how the bend is changing. Could you draw the whole curve? For a lot of functions, you can."
     },
     {
      "kind": "equation",
@@ -1552,7 +1826,8 @@
       "f^{(k)}(a)=k!\\,c_k",
       "c_k=\\frac{f^{(k)}(a)}{k!}"
      ],
-     "say": "Differentiate the series k times and set x equal to a. Every term dies except one, which equals k factorial times c k. So each coefficient is a derivative divided by a factorial."
+     "say": "If a function is a power series, the numbers in front are forced on you. Differentiate k times, and put in the middle point. Everything vanishes except one. So each number is a derivative, divided by a factorial.",
+     "h": "There's no choice"
     },
     {
      "kind": "graph",
@@ -1569,7 +1844,8 @@
       "taylor 0 1"
      ],
      "label": "y = eˣ",
-     "say": "The exponential curve with its degree one Taylor polynomial, the tangent line one plus x. It matches the value and the slope at zero, and nothing more."
+     "say": "Here's e to the x. Use only its height and its slope, and you get the tangent. It's right at one point, and wrong soon after.",
+     "h": "Just the slope"
     },
     {
      "kind": "graph",
@@ -1586,7 +1862,8 @@
       "taylor 0 3"
      ],
      "label": "y = eˣ",
-     "say": "Now the cubic one plus x plus x squared over two plus x cubed over six. Matching three derivatives, it hugs the curve over a much wider stretch around zero."
+     "say": "Now match the bend as well, and how the bend changes. It's a cubic. See how much longer it stays with the curve? Every term buys you a bit more.",
+     "h": "Add the bend"
     },
     {
      "kind": "equation",
@@ -1595,7 +1872,8 @@
       "\\text{at }0:\\ 0,\\ 1,\\ 0,\\ -1,\\ \\dots",
       "\\sin x=x-\\frac{x^3}{3!}+\\frac{x^5}{5!}-\\cdots"
      ],
-     "say": "The derivatives of sine repeat every four steps, and at zero they cycle through zero, one, zero, minus one. Only odd powers survive, with alternating signs."
+     "say": "For sine, the derivatives go round in a circle. Sine, cosine, minus sine, minus cosine. At nought, that's nought, one, nought, minus one. So half of the terms vanish, and the signs take turns.",
+     "h": "Sine"
     },
     {
      "kind": "graph",
@@ -1612,7 +1890,8 @@
       "taylor 0 3"
      ],
      "label": "y = sin x",
-     "say": "The sine wave with x minus x cubed over six. Near zero the cubic is excellent, but after about two units in either direction it bends away."
+     "say": "Two terms of sine already look like a wave. Up to about one, it's excellent. Then the cubic takes over, and it goes its own way.",
+     "h": "Two terms"
     },
     {
      "kind": "graph",
@@ -1629,7 +1908,20 @@
       "taylor 0 9"
      ],
      "label": "y = sin x",
-     "say": "With degree nine the polynomial follows the wave through a whole hump on each side. Because the radius is infinite, higher degrees cover any stretch you choose."
+     "say": "With five terms, it follows a whole hump on each side. And there's no limit to this. Take enough terms, and you can follow it as far as you like.",
+     "h": "Five terms"
+    },
+    {
+     "k": "q",
+     "q": "Find the coefficient of $x^4$ in the Maclaurin series of $\\cos x$.",
+     "qn": "Find the coefficient of x to the fourth in the Maclaurin series of cosine x.",
+     "a": "$\\tfrac1{24}$",
+     "m": 1,
+     "w": [
+      "$f^{(4)}(0)=\\cos0=1$",
+      "$\\dfrac{1}{4!}$"
+     ],
+     "an": "One over twenty-four. The fourth derivative of cosine is cosine again, which is one at nought. Divide by four factorial."
     },
     {
      "kind": "graph",
@@ -1646,7 +1938,8 @@
       "taylor 0 8"
      ],
      "label": "y = ln(1+x)",
-     "say": "Compare the logarithm with its degree eight polynomial. Beyond x equals one the polynomial swings away however high the degree, because this series has radius one."
+     "say": "But not the log. Here are eight terms, and past one it's hopeless. More terms make it worse. The radius is one, and that's that.",
+     "h": "Some won't let you"
     },
     {
      "kind": "equation",
@@ -1655,7 +1948,8 @@
       "(c_1x+c_3x^3+c_5x^5)\\left(1-\\frac{x^2}{2}+\\frac{x^4}{24}\\right)=x-\\frac{x^3}{6}+\\frac{x^5}{120}",
       "c_1=1,\\ c_3=\\frac13,\\ c_5=\\frac{2}{15}"
      ],
-     "say": "To expand tangent, multiply its unknown odd series by the cosine series and match the sine series. Comparing coefficients gives one, one third and two fifteenths."
+     "say": "Differentiating tan over and over is awful. So don't do it. Tan times cos is sine. You know two of those series. Put letters in for the third, and match them up. x, plus a third x cubed, and so on.",
+     "h": "Tan, without the pain"
     },
     {
      "kind": "equation",
@@ -1664,7 +1958,8 @@
       "x^{10}:\\ n=4,\\ c_{10}=\\frac{1}{24}",
       "f^{(10)}(0)=10!\\cdot\\frac{1}{24}=151200"
      ],
-     "say": "Uniqueness also runs backwards. The coefficient of x to the tenth in x squared times e to the minus x squared is one over twenty four, so the tenth derivative at zero is one hundred fifty one thousand two hundred."
+     "say": "What's the tenth derivative of this at nought? You really don't want to do that by hand. But write the series, and find x to the tenth. It's a twenty-fourth. Multiply by ten factorial, and you're done.",
+     "h": "Read it backwards"
     },
     {
      "kind": "graph",
@@ -1678,7 +1973,8 @@
       1.2
      ],
      "label": "y = e^(−1/x²)",
-     "say": "This curve is extraordinarily flat at zero: every derivative there is zero. So its Maclaurin series is the flat line y equals zero, which meets the curve only at the origin."
+     "say": "Now here's a strange one. It's so flat at nought that every derivative there is zero. So its series is just nought. But the curve isn't. So a series can work perfectly, and still give you the wrong function.",
+     "h": "A warning"
     },
     {
      "kind": "list",
@@ -1688,7 +1984,8 @@
       "$\\cos x=\\sum\\frac{(-1)^nx^{2n}}{(2n)!}$, all $x$",
       "new series from old: substitute, multiply, divide"
      ],
-     "say": "Learn the three great series, valid for every x. Build others by substitution, multiplication and division, and remember that equality with the function needs the remainder theorem of the next lecture."
+     "say": "Learn e to the x, sine, and cosine. They work for every x. Make the others from these. And whether a series really equals its function is another question. We'll answer that one next.",
+     "h": "What to remember"
     }
    ]
   },
@@ -1700,7 +1997,7 @@
      "kind": "title",
      "title": "Taylor's theorem",
      "sub": "How big is the error?",
-     "say": "A Taylor polynomial is only useful if we know how far it is from the function. Today we find an exact formula for that error, and a bound we can actually use."
+     "say": "If a builder says a wall is about three metres long, you'd ask, about? Give or take what? An approximation's no good unless you know how wrong it could be. So let's find out."
     },
     {
      "kind": "graph",
@@ -1717,7 +2014,8 @@
       "taylor 0 2"
      ],
      "label": "y = e^x",
-     "say": "Here is e to the x with its degree two Taylor polynomial about zero, the parabola one plus x plus x squared over two. Near zero they agree closely; further out the gap widens."
+     "say": "Here's e to the x, and a parabola that copies it near nought. Between them, there's a gap. It's tiny in the middle, and it grows. That gap is what we're after today.",
+     "h": "The gap"
     },
     {
      "kind": "equation",
@@ -1726,7 +2024,8 @@
       "R_n(x)=\\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}",
       "\\lvert R_n(x)\\rvert\\le\\frac{M}{(n+1)!}\\lvert x-a\\rvert^{n+1}"
      ],
-     "say": "The remainder is the gap between the function and its polynomial. Taylor's theorem says it equals the next term with the derivative taken at some unknown point c, so a bound M on that derivative bounds the error."
+     "say": "The gap has a name, the remainder. And it looks just like the next term would. Except that the derivative is taken at some point c, and we don't know where. That's fine. Just take the worst it could be, and call it M.",
+     "h": "It looks like the next term"
     },
     {
      "kind": "steps",
@@ -1737,7 +2036,8 @@
       "Differentiate: the sum telescopes",
       "Rolle gives $c$ with $g'(c)=0$, so $K=\\frac{f^{(n+1)}(c)}{(n+1)!}$"
      ],
-     "say": "The proof is the mean value idea again. Build a function that vanishes at both ends, differentiate so that almost everything cancels, then Rolle's theorem hands us the point c."
+     "say": "It's Rolle's theorem again. Build a function that's zero at both ends. Differentiate, and nearly everything cancels. Somewhere in between, its slope is zero. That's our c.",
+     "h": "Why it's true"
     },
     {
      "kind": "graph",
@@ -1754,7 +2054,8 @@
       "taylor 0 5"
      ],
      "label": "y = e^x",
-     "say": "With degree five the polynomial is almost indistinguishable from the exponential across this whole window. Raising the degree shrinks the remainder, because the factorial in the bound grows so fast."
+     "say": "With five terms, you can't see the gap any more. The factorial underneath grows so quickly that it crushes everything on top. That's why this works so well.",
+     "h": "More terms"
     },
     {
      "kind": "equation",
@@ -1763,7 +2064,20 @@
       "10!=3\\,628\\,800>3\\times10^{6}",
       "e\\approx T_9(1)\\approx2.7182815"
      ],
-     "say": "To compute e to within one millionth, bound every derivative of e to the t by three on the interval from zero to one. Ten factorial beats three million, so degree nine is enough."
+     "say": "Say you want e to six decimal places. The worst any derivative can be is three. So you need n plus one factorial to beat three million. Ten factorial does. So stop at nine. You knew that before you started adding.",
+     "h": "How many terms for e?"
+    },
+    {
+     "k": "q",
+     "q": "Use $T_1(x)=x$ for $\\sin x$. Bound the error at $x=0.1$ using the third-derivative remainder.",
+     "qn": "Use x for sine x, which is also the degree two polynomial. Bound the error at x equal to nought point one, using the third derivative.",
+     "a": "About $0.00017$",
+     "m": 1,
+     "w": [
+      "$M=1$",
+      "$\\dfrac{0.1^3}{3!}$"
+     ],
+     "an": "It's less than nought point one cubed, over six. That's under two ten-thousandths."
     },
     {
      "kind": "graph",
@@ -1780,7 +2094,8 @@
       "taylor 0 7"
      ],
      "label": "y = sin x",
-     "say": "The degree seven Maclaurin polynomial of sine stays close to the wave from about minus three to three, then peels away. A higher degree would follow the wave further out."
+     "say": "Here's sine with seven as its highest power. It's good from about minus three to three. That's one whole wave. Then it goes off. You could follow it further, but it'd cost you more terms.",
+     "h": "Sine"
     },
     {
      "kind": "equation",
@@ -1789,7 +2104,8 @@
       "\\frac{\\lvert x\\rvert^{n+1}}{(n+1)!}\\to0 \\text{ for every } x",
       "\\sin x=\\sum_{n=0}^{\\infty}\\frac{(-1)^nx^{2n+1}}{(2n+1)!}"
      ],
-     "say": "Every derivative of sine is bounded by one, so the remainder is at most x to the n plus one over n plus one factorial. That tends to zero for every x, so sine equals its series everywhere."
+     "say": "For sine, no derivative is ever more than one. So the gap is less than x to a power, over a factorial. Whatever x is, the factorial wins. The gap goes to zero. So sine really does equal its series, for every x.",
+     "h": "It works everywhere"
     },
     {
      "kind": "series",
@@ -1797,7 +2113,8 @@
      "n": 30,
      "show": "partial",
      "limit": 0.693147,
-     "say": "The same method on log of one plus x at x equals one proves that one minus a half plus a third and so on converges to log two. The partial sums zigzag in towards it."
+     "say": "Do the same for the log, at one. The gap goes to zero there too. So one, minus a half, plus a third, really is log two. No more guessing from pictures.",
+     "h": "And log two"
     },
     {
      "kind": "graph",
@@ -1811,7 +2128,8 @@
       1.2
      ],
      "label": "y = e^(-1/x²)",
-     "say": "A warning. This curve is extremely flat at zero: every derivative there is zero, so its Maclaurin series is zero. Yet the function is positive everywhere else, rising towards one."
+     "say": "Remember this one? All its derivatives at nought are zero. So its series is nought, and the gap is the whole function. It doesn't shrink at all. So you do need to check.",
+     "h": "The strange one"
     },
     {
      "kind": "list",
@@ -1821,7 +2139,8 @@
       "$R_n(x)\\to0$ is exactly what makes the series equal $f$",
       "$e^x$, $\\sin x$, $\\cos x$ equal their series for all $x$"
      ],
-     "say": "To sum up: the remainder looks like the next term, bound the derivative over the whole interval, and remember that a series equals its function exactly when the remainder tends to zero."
+     "say": "The gap looks like the next term. Find the biggest the derivative can be, all the way from a to x, and not just at the end. If the gap goes to zero, the series is the function.",
+     "h": "What to remember"
     }
    ]
   },
@@ -1833,7 +2152,7 @@
      "kind": "title",
      "title": "The binomial series",
      "sub": "Any power, as an infinite sum",
-     "say": "The binomial theorem expands one plus x to a whole-number power. Newton saw that the same coefficients make sense for any real power, if the sum is allowed to go on for ever."
+     "say": "You can multiply out a bracket squared, or cubed. But what about a bracket to the power of a half? Newton was in his early twenties, and he just tried it. It worked, but it never stopped."
     },
     {
      "kind": "equation",
@@ -1842,7 +2161,8 @@
       "\\binom{1/2}{2}=\\frac{\\frac12\\cdot\\left(-\\frac12\\right)}{2}=-\\frac18",
       "\\binom{-1}{n}=(-1)^n"
      ],
-     "say": "The generalised coefficient multiplies n factors, starting at k and stepping down by one, then divides by n factorial. For k equal to a half and n equal to two, that gives minus one eighth."
+     "say": "The numbers in front come from the same pattern as always. Start at k, go down by one each time, and divide by a factorial. For a half, that's a half, times minus a half, over two. Minus an eighth. It looks odd, but it's fine.",
+     "h": "The same numbers"
     },
     {
      "kind": "equation",
@@ -1851,7 +2171,8 @@
       "\\left\\lvert\\frac{u_{n+1}}{u_n}\\right\\rvert=\\frac{\\lvert k-n\\rvert}{n+1}\\lvert x\\rvert\\to\\lvert x\\rvert",
       "R=1"
      ],
-     "say": "The binomial series is the sum of these coefficients times x to the n. The ratio of consecutive terms tends to the size of x, so the radius of convergence is one."
+     "say": "If k is a whole number, one of those factors hits zero, and it stops. If not, it goes on for ever. And then you need to know where it settles. The ratio test says x has to be between minus one and one.",
+     "h": "Where it works"
     },
     {
      "kind": "graph",
@@ -1868,7 +2189,8 @@
       "taylor 0 2"
      ],
      "label": "y = √(1+x)",
-     "say": "The square root curve with its quadratic, one plus x over two minus x squared over eight. They match well near zero and drift apart towards both ends of the window."
+     "say": "Here's root one plus x, and just three terms of the series. One, plus half of x, minus an eighth of x squared. Near zero, it's very good. It's a quick way to do square roots in your head.",
+     "h": "A square root"
     },
     {
      "kind": "graph",
@@ -1885,7 +2207,8 @@
       "taylor 0 6"
      ],
      "label": "y = 1/(1+x)",
-     "say": "For one over one plus x, the degree six polynomial follows the curve between minus one and one, but past x equals one it shoots upward while the curve keeps falling. The series lives inside radius one."
+     "say": "Here k is minus one, so it's one over one plus x. Six terms. Between minus one and one, it's fine. After one, the curve goes down gently, and the polynomial goes through the roof.",
+     "h": "Past one, forget it"
     },
     {
      "kind": "equation",
@@ -1895,7 +2218,20 @@
       "g'(x)=(1+x)^{-k-1}\\left[(1+x)f'-kf\\right]=0",
       "g(x)=g(0)=1"
      ],
-     "say": "To prove the series really equals one plus x to the k, show its sum f satisfies the same differential equation. Then f divided by one plus x to the k has zero derivative, so it is the constant one."
+     "say": "How do we know the series is really the power? Differentiate the series, and it obeys the same rule as the power does. Divide one by the other, and the slope is zero. So it's a constant. And at nought it's one.",
+     "h": "How do we know it's right?"
+    },
+    {
+     "k": "q",
+     "q": "Write the first three terms of $(1+x)^{-2}$.",
+     "qn": "Write the first three terms of one plus x, to the minus two.",
+     "a": "$1-2x+3x^2$",
+     "m": 1,
+     "w": [
+      "$k=-2$",
+      "$\\dfrac{(-2)(-3)}{2}=3$"
+     ],
+     "an": "One, minus two x, plus three x squared. For the last one it's minus two, times minus three, over two."
     },
     {
      "kind": "equation",
@@ -1904,7 +2240,8 @@
       "\\approx1+0.01-0.0001+0.0000017",
       "\\approx1.0099017"
      ],
-     "say": "For the cube root of one point zero three, the terms shrink fast and alternate in sign. Four terms give one point zero zero nine nine zero one seven, with error below four hundred-millionths."
+     "say": "Let's do the cube root of one point nought three. One, plus a hundredth, minus one ten-thousandth, plus a tiny bit more. Four terms, and you're right to seven decimal places. You could do that on the back of an envelope.",
+     "h": "A cube root by hand"
     },
     {
      "kind": "series",
@@ -1912,7 +2249,8 @@
      "n": 25,
      "show": "partial",
      "limit": 0.444444,
-     "say": "These are partial sums of one minus two x plus three x squared and so on, at x equals one half. They settle on four ninths, which is one over one plus a half, squared."
+     "say": "Here's one plus x to the minus two, with a half put in. It should be one over one and a half squared. That's four ninths. And that's where it lands, after a bit of swinging.",
+     "h": "Check with numbers"
     },
     {
      "kind": "list",
@@ -1922,7 +2260,8 @@
       "$k\\le-1$: diverges at both endpoints",
       "Non-negative integer $k$: a polynomial, valid for all $x$"
      ],
-     "say": "At the endpoints the answer depends on k. Positive powers converge at both ends, powers between minus one and zero only conditionally at plus one, and powers at most minus one at neither."
+     "say": "At exactly one or minus one, it depends on k. Positive powers are fine at both. Very negative ones fail at both. In between, one end works. If you need it, look it up here.",
+     "h": "What about the ends?"
     },
     {
      "kind": "equation",
@@ -1931,7 +2270,8 @@
       "\\frac{\\pi}{6}=\\arcsin\\frac12\\approx0.5235258",
       "\\pi\\approx3.14116"
      ],
-     "say": "Integrating the series for one over the square root of one minus t squared gives the arcsine series. At one half it gives pi over six, so four terms already estimate pi as three point one four one one six."
+     "say": "Take one over the root of one minus t squared, and integrate. That's a series for arcsine. And arcsine of a half is pi over six. Four terms give you pi as three point one four one. It's supposed to have been Newton's kind of trick.",
+     "h": "Arcsine"
     },
     {
      "kind": "steps",
@@ -1941,7 +2281,8 @@
       "Remember the radius: $\\lvert x\\rvert<1$, rescaled if needed",
       "Bound the error: alternating, or by a geometric tail"
      ],
-     "say": "The routine: build the coefficients stepping down from k, factor so the small quantity is really small, respect the radius, and bound the error with the alternating test or a geometric tail."
+     "say": "Go down from k, one at a time. Take something out first, so that the bracket starts with one, and what's left is small. Check that it's less than one. And say how big your error is.",
+     "h": "What to remember"
     }
    ]
   },
@@ -1953,7 +2294,7 @@
      "kind": "title",
      "title": "Taylor series at work",
      "sub": "Approximations, limits, integrals and sums",
-     "say": "Taylor series are a toolkit. Today we use them to approximate values with guarantees, crack difficult limits, integrate functions with no formula for their antiderivative, and sum series exactly."
+     "say": "You've done all the hard work. Now what's it for? Today, we use these series to do things that looked impossible. Nasty limits, integrals with no answer, and pi to six places."
     },
     {
      "kind": "graph",
@@ -1967,7 +2308,8 @@
       2
      ],
      "label": "y = sin x and y = x",
-     "say": "The sine curve and the line y equals x almost coincide near zero. The gap is less than x cubed over six, so for a ten degree angle the error is under one thousandth."
+     "say": "In physics, people swap sine x for x all the time. Is that cheating? For a ten degree angle, it's wrong by less than a thousandth. The line and the curve really are on top of each other. That's why the pendulum formula works.",
+     "h": "Sine x is nearly x"
     },
     {
      "kind": "equation",
@@ -1976,7 +2318,8 @@
       "=\\frac{x^3}{2}+O(x^5)",
       "\\lim_{x\\to0}\\frac{\\tan x-\\sin x}{x^3}=\\frac12"
      ],
-     "say": "For tangent minus sine over x cubed, expand both. The x terms cancel, the cubes combine to one half of x cubed, and dividing by x cubed gives the limit one half."
+     "say": "Tan minus sine, over x cubed. With L'Hopital, you'd be there all day. So write out both series. The x's cancel. You're left with a half x cubed. Divide, and it's a half. Three lines.",
+     "h": "A nasty limit"
     },
     {
      "kind": "graph",
@@ -1992,7 +2335,19 @@
      "show": [
       "hole 0"
      ],
-     "say": "The graph of that quotient confirms it. The function is undefined at zero, shown as a hole, but its values close in on one half from both sides."
+     "say": "The graph agrees. There's a hole at nought, because you can't divide by nought. But from both sides, it's heading straight for a half.",
+     "h": "Check it"
+    },
+    {
+     "k": "q",
+     "q": "Find $\\displaystyle\\lim_{x\\to0}\\frac{e^x-1-x}{x^2}$ using series.",
+     "qn": "Find the limit, as x goes to nought, of e to the x minus one minus x, over x squared.",
+     "a": "$\\tfrac12$",
+     "m": 1,
+     "w": [
+      "$e^x-1-x=\\dfrac{x^2}2+\\dfrac{x^3}6+\\cdots$"
+     ],
+     "an": "It's a half. In the series for e to the x, take off one and x, and what's left starts with x squared over two."
     },
     {
      "kind": "graph",
@@ -2009,7 +2364,8 @@
       "area 0 1"
      ],
      "label": "y = e^(-x²)",
-     "say": "The bell curve e to the minus x squared has no elementary antiderivative. The shaded area from zero to one is still easy to compute with a series."
+     "say": "This is the bell curve. It's all over statistics. And nobody can write down a formula for its area, because there isn't one. But there's the area, sitting there. It must be some number.",
+     "h": "No formula for this"
     },
     {
      "kind": "equation",
@@ -2018,7 +2374,8 @@
       "=1-\\frac13+\\frac1{10}-\\frac1{42}+\\frac1{216}-\\cdots",
       "\\approx0.7468"
      ],
-     "say": "Expand the exponential, integrate term by term, and an alternating series appears. Its terms shrink quickly, so a handful of them pins the area down to about zero point seven four six eight."
+     "say": "Swap minus x squared into the series for e. Integrate each bit. One, minus a third, plus a tenth. The signs take turns, so you know how wrong you are. A few terms, and it's nought point seven four six eight.",
+     "h": "So use a series"
     },
     {
      "kind": "series",
@@ -2026,7 +2383,8 @@
      "n": 40,
      "show": "partial",
      "limit": 0.785398,
-     "say": "The arctangent series at one gives one minus a third plus a fifth and so on, which is pi over four. The partial sums zigzag towards it, but painfully slowly."
+     "say": "Here's our series for pi over four again. It's so slow. Look at it, still swinging after forty terms. The trouble is that we put in one, right at the edge.",
+     "h": "Pi, the slow way"
     },
     {
      "kind": "equation",
@@ -2035,7 +2393,8 @@
       "\\pi\\approx3.14159268",
       "\\text{error}<3.1\\times10^{-8}"
      ],
-     "say": "Machin's identity uses the arctangent at small arguments, where the terms shrink geometrically. Just seven terms give pi correct to six decimal places."
+     "say": "In seventeen hundred and six, John Machin found a way round it. Use a fifth, and one over two hundred and thirty-nine. Small numbers, so the terms disappear quickly. Seven terms, and you've got pi to six places.",
+     "h": "Pi, the clever way"
     },
     {
      "kind": "equation",
@@ -2044,7 +2403,8 @@
       "a_{n+2}=-\\frac{a_n}{(n+2)(n+1)}",
       "y=a_0\\cos x+a_1\\sin x"
      ],
-     "say": "Series also solve differential equations. Substitute a power series into y double dash plus y equals zero, equate coefficients, and the recurrence rebuilds the cosine and sine series."
+     "say": "You can even solve a differential equation. Say the answer is a series, but you don't know the numbers. Put it in, and match things up. Each number gives you the next but one. And out come cosine and sine.",
+     "h": "Solve an equation"
     },
     {
      "kind": "graph",
@@ -2061,7 +2421,8 @@
       "taylor 0 6"
      ],
      "label": "y = cos x",
-     "say": "Here is cosine with its degree six Maclaurin polynomial, one of the series the recurrence produces. They agree across the middle of the window and part company near the edges."
+     "say": "Here's cosine, built that way, up to x to the sixth. Right across the middle, it's perfect. If you'd never heard of cosine, the equation would have invented it for you.",
+     "h": "There's cosine"
     },
     {
      "kind": "equation",
@@ -2070,7 +2431,8 @@
       "=\\cos\\theta+i\\sin\\theta",
       "e^{i\\pi}+1=0"
      ],
-     "say": "Put i theta into the exponential series. The real terms form the cosine series and the imaginary terms the sine series, which is Euler's formula. At theta equals pi it gives e to the i pi plus one equals zero."
+     "say": "Now put in i times theta. The powers of i go round and round. So the terms split into two groups. One's cosine, and the other's sine. Put in pi, and e to the i pi plus one is nought.",
+     "h": "The famous one"
     },
     {
      "kind": "list",
@@ -2081,7 +2443,8 @@
       "Sum series by recognising a known one",
       "Read $f^{(n)}(a)=n!\\,c_n$ from coefficients"
      ],
-     "say": "The toolkit in one list: approximations with error bounds, limits by cancellation, term-by-term integration, exact sums, and high derivatives read straight from the coefficients."
+     "say": "If a limit's nasty, write the series. If an integral has no formula, write the series. If a sum looks familiar, it probably is one, with some x put in. And always say how big the error is.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2093,7 +2456,7 @@
      "kind": "title",
      "title": "Parametric curves",
      "sub": "Curves as motion",
-     "say": "A parametric curve gives both coordinates as functions of a parameter t, often thought of as time. As t runs, the point moves and leaves a track behind it."
+     "say": "A fly walks across your desk. It goes round in a loop and crosses its own path. You can't write that as y equals something. But you can say where it was at every second. That's a parametric curve."
     },
     {
      "kind": "list",
@@ -2103,7 +2466,8 @@
       "The orientation is the direction of travel",
       "Circles, loops and cusps are all allowed"
      ],
-     "say": "We write x equals f of t and y equals g of t. The path is the set of points visited, and the orientation is the direction in which the point travels as t increases."
+     "say": "So there's one formula for x, one for y, and a clock, t. Each time gives you one point. And you get more than the shape. You know which way it went, and when. It can stop, go back, and cross itself.",
+     "h": "Two formulas and a clock"
     },
     {
      "kind": "param",
@@ -2113,7 +2477,8 @@
       0,
       6.283
      ],
-     "say": "With x equal to cos t and y equal to sin t, the point starts at one, zero and runs once anticlockwise round the unit circle, a curve no single graph can describe."
+     "say": "Cosine for x, and sine for y. Start the clock. It begins at the right, and goes round the other way from a clock. After two pi, it's home. A whole circle, from two short formulas.",
+     "h": "A circle"
     },
     {
      "kind": "param",
@@ -2123,7 +2488,8 @@
       0,
       6.283
      ],
-     "say": "Stretching the coordinates gives x equals three cos t and y equals two sin t. The point traces an ellipse, three units wide each side and two units high."
+     "say": "Now make x three times as big, and y twice as big. The circle gets stretched, and you've got an ellipse. It's just as easy to write down as the circle was.",
+     "h": "Stretch it"
     },
     {
      "kind": "equation",
@@ -2132,7 +2498,8 @@
       "\\cos^2t+\\sin^2t=1",
       "\\frac{x^2}{9}+\\frac{y^2}{4}=1"
      ],
-     "say": "To eliminate the parameter, solve for cos t and sin t, then use cos squared plus sin squared equals one. The result is the Cartesian equation of the ellipse."
+     "say": "Can you get back to an ordinary equation? Get cosine by itself, get sine by itself, and use the fact that their squares add up to one. The t's gone. But now you don't know which way it was going.",
+     "h": "Get rid of t"
     },
     {
      "kind": "param",
@@ -2142,7 +2509,8 @@
       0,
       6.283
      ],
-     "say": "Now x equals cos t and y equals cos two t. The point slides along an arc of the parabola y equals two x squared minus one, then comes straight back."
+     "say": "Look at this one carefully. It's part of a parabola. It goes along it, and then it comes back the same way. If you'd only found the equation, you'd have thought it was the whole parabola. So check how far x can go.",
+     "h": "There and back"
     },
     {
      "kind": "param",
@@ -2152,7 +2520,8 @@
       0,
       12.566
      ],
-     "say": "A point on the rim of a rolling wheel of radius one traces a cycloid. Here are two arches, each two pi wide and two units high, meeting the ground in sharp cusps."
+     "say": "Now, a small stone stuck in a tyre. Watch it as the wheel rolls. It goes up and over, comes straight down, touches the ground, and goes straight up again. That's a cycloid.",
+     "h": "A stone in a tyre"
     },
     {
      "kind": "equation",
@@ -2161,7 +2530,19 @@
       "P-\\text{centre}=(-r\\sin\\theta,\\ -r\\cos\\theta)",
       "x=r(\\theta-\\sin\\theta),\\quad y=r(1-\\cos\\theta)"
      ],
-     "say": "Rolling without slipping puts the centre at r theta, r. The rim point sits at minus r sin theta, minus r cos theta from the centre. Adding gives the cycloid equations."
+     "say": "To find it, follow the middle of the wheel first. That just goes along in a straight line. Then ask where the stone is, compared with the middle. Add the two together. That's a good way to do lots of these.",
+     "h": "Where it comes from"
+    },
+    {
+     "k": "q",
+     "q": "Which curve is $x=5\\cos t,\\ y=5\\sin t$?",
+     "qn": "Which curve is x equals five cosine t, y equals five sine t?",
+     "a": "A circle of radius $5$",
+     "m": 1,
+     "w": [
+      "$x^2+y^2=25(\\cos^2t+\\sin^2t)$"
+     ],
+     "an": "It's a circle, with radius five. Square both and add, and you get twenty-five."
     },
     {
      "kind": "param",
@@ -2171,7 +2552,8 @@
       0,
       6.283
      ],
-     "say": "Combining two oscillations, x equals sin t and y equals sin two t, gives a Lissajous figure eight. Its only crossing point is the origin, visited at t equals zero and t equals pi."
+     "say": "Make y go up and down twice while x goes across once. You get a figure of eight. It's at the origin twice, at two different times. A curve can cross itself, and nothing's gone wrong.",
+     "h": "A figure of eight"
     },
     {
      "kind": "param",
@@ -2181,7 +2563,8 @@
       0,
       6.283
      ],
-     "say": "Cubing the circle's coordinates gives the astroid, a four pointed star with cusps on the axes. Its Cartesian equation is x to the two thirds plus y to the two thirds equals one."
+     "say": "Cube the cosine and the sine, and the circle gets pulled in to a star. It's called an astroid. You'd get the same shape by letting a ladder slide down a wall, on all four sides.",
+     "h": "A four-pointed star"
     },
     {
      "kind": "param",
@@ -2191,7 +2574,8 @@
       -1.4,
       1.4
      ],
-     "say": "Even very smooth formulas can make a sharp point. For x equals t squared and y equals t cubed, the velocity vanishes at t equals zero and the curve forms a cusp at the origin."
+     "say": "Both of these formulas are perfectly smooth. And yet the curve has a sharp point. How? At nought, both speeds are zero. It stops for a moment. And when it starts again, it can go off another way.",
+     "h": "A sharp point"
     },
     {
      "kind": "steps",
@@ -2202,7 +2586,8 @@
       "Check for parts traced more than once",
       "Look for points where $(x',y')=(0,0)$"
      ],
-     "say": "To describe a parametric curve: eliminate t, restrict to the ranges of x and y, find the direction and end points, check for retracing, and look for points where the velocity vanishes."
+     "say": "Get rid of t. Then see how far x and y can really go. Find where it starts, and which way it moves. Look out for bits it goes over twice. And look for places where it stops.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2214,7 +2599,7 @@
      "kind": "title",
      "title": "Tangents to parametric curves",
      "sub": "Slope as a ratio of rates",
-     "say": "How steep is a curve that is not a graph? For a moving point, the slope is the vertical speed divided by the horizontal speed. Today we use that idea for tangents and concavity."
+     "say": "You're on a roller coaster, going round a loop. How steep is the track right now? You can't use y equals f of x, because it goes back over itself. But you do know how fast you're going up, and how fast you're going along."
     },
     {
      "kind": "equation",
@@ -2222,7 +2607,8 @@
       "\\frac{\\Delta y}{\\Delta x}=\\frac{\\Delta y/\\Delta t}{\\Delta x/\\Delta t}",
       "\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}\\quad\\left(\\frac{dx}{dt}\\neq0\\right)"
      ],
-     "say": "The slope of a short chord is delta y over delta x. Divide top and bottom by delta t and let delta t shrink to zero: the slope is dy by dt over dx by dt."
+     "say": "Steepness is just up over along. So take how fast y is changing, and divide by how fast x is changing. That's the slope. The only problem is when x isn't changing at all.",
+     "h": "Up over along"
     },
     {
      "kind": "param",
@@ -2232,7 +2618,8 @@
       -2.2,
       2.2
      ],
-     "say": "The curve x equals t squared plus one, y equals t cubed minus three t has its leftmost point at one, zero, level tangents at t equals plus and minus one, and crosses itself at four, zero."
+     "say": "Here's one with a loop. At the left, it's going straight up. At the top and the bottom of the loop, it's level. And over here it crosses itself. We can find every one of those.",
+     "h": "A curve with a loop"
     },
     {
      "kind": "equation",
@@ -2241,7 +2628,20 @@
       "t=2:\\ \\frac{dy}{dx}=\\frac{9}{4},\\quad (x,y)=(5,2)",
       "y-2=\\frac94(x-5)"
      ],
-     "say": "Differentiate: x prime is two t and y prime is three t squared minus three. At t equals two the slope is nine quarters at the point five, two, giving this tangent line."
+     "say": "Let's find the tangent when t is two. Differentiate both. Four along, and nine up. So the slope is nine quarters. Put in t to find the point, five, two. And there's your line.",
+     "h": "A tangent"
+    },
+    {
+     "k": "q",
+     "q": "For $x=t^2,\\ y=t^3+t$, find $\\dfrac{dy}{dx}$ at $t=1$.",
+     "qn": "For x equals t squared, y equals t cubed plus t, find the slope at t equals one.",
+     "a": "$2$",
+     "m": 1,
+     "w": [
+      "$\\dfrac{3t^2+1}{2t}$",
+      "$\\dfrac42$"
+     ],
+     "an": "It's two. Up is three t squared plus one, which is four. Along is two t, which is two."
     },
     {
      "kind": "param",
@@ -2251,7 +2651,8 @@
       -2.2,
       2.2
      ],
-     "say": "The curve x equals t squared minus three, y equals t cubed minus three t forms a loop and crosses itself at the origin, at t equals root three and minus root three."
+     "say": "Move it, so that it crosses itself at the origin. It gets there twice, at root three and at minus root three. And each time it's going a different way. So what's the slope there? There isn't just one.",
+     "h": "Two tangents at one point"
     },
     {
      "kind": "equation",
@@ -2260,7 +2661,8 @@
       "t=\\sqrt3:\\ \\frac{6}{2\\sqrt3}=\\sqrt3",
       "t=-\\sqrt3:\\ -\\sqrt3"
      ],
-     "say": "The slope is three t squared minus three over two t. At t equals root three it is root three, and at minus root three it is minus root three: two different tangents."
+     "say": "So work out both. At root three, the slope is root three. At minus root three, it's minus root three. When it crosses itself, always ask at which time.",
+     "h": "Put in each time"
     },
     {
      "kind": "graph",
@@ -2274,7 +2676,8 @@
       4
      ],
      "label": "y = ±√3 x",
-     "say": "These are the two tangent lines at the crossing, y equals root three x and y equals minus root three x, each making sixty degrees with the x axis."
+     "say": "These are those two lines. One leans one way at sixty degrees, and the other leans the other way. They make a neat X through the crossing.",
+     "h": "There they are"
     },
     {
      "kind": "equation",
@@ -2282,7 +2685,8 @@
       "\\frac{d^2y}{dx^2}=\\frac{\\frac{d}{dt}\\left(\\frac{dy}{dx}\\right)}{\\frac{dx}{dt}}",
       "=\\frac{x'y''-y'x''}{(x')^3}"
      ],
-     "say": "For concavity, differentiate the slope with respect to t, then divide by dx by dt. The quotient rule turns this into x prime y double prime minus y prime x double prime, over x prime cubed."
+     "say": "For the bend, there's a trap. You can't just do the second derivative of y over the second derivative of x. Take the slope. Differentiate that with respect to t. And then divide by dx by dt again. People forget that last bit all the time.",
+     "h": "How it bends"
     },
     {
      "kind": "param",
@@ -2292,7 +2696,8 @@
       0,
       6.283
      ],
-     "say": "For the ellipse x equals three cos t, y equals two sin t, the slope is minus two thirds cot t, and the second derivative is minus two ninths cosec cubed t."
+     "say": "On the ellipse, the slope is minus two thirds of cot t. Differentiate, and divide again. On the top half, it comes out negative, so it bends down. And on the bottom half, it bends up. Just as it should.",
+     "h": "Check it on an ellipse"
     },
     {
      "kind": "equation",
@@ -2301,7 +2706,8 @@
       "\\frac{dy}{dx}=\\frac{\\sin\\theta}{1-\\cos\\theta}=\\cot\\frac\\theta2",
       "\\frac{d^2y}{dx^2}=-\\frac{1}{4r\\sin^4(\\theta/2)}<0"
      ],
-     "say": "For the cycloid the slope simplifies to cot of theta over two, zero at the top of each arch. The second derivative is always negative, so every arch is concave down."
+     "say": "For the stone in the tyre, the slope tidies up beautifully. It's cot of half the angle. At the top, it's level. At the ground, it's straight up. And in between, it's always bending down.",
+     "h": "The rolling wheel"
     },
     {
      "kind": "compare",
@@ -2319,7 +2725,8 @@
        "$y'(t_0)\\neq0$"
       ]
      },
-     "say": "A horizontal tangent needs y prime zero with x prime non zero. A vertical tangent needs x prime zero with y prime non zero. If both vanish, the point is singular and needs a limit."
+     "say": "Level means up is zero, but along isn't. Upright means along is zero, but up isn't. And if they're both zero? Then it's stopped, and you can't tell without a limit.",
+     "h": "Level or upright"
     },
     {
      "kind": "steps",
@@ -2330,7 +2737,8 @@
       "Differentiate the slope in $t$, divide by $x'$",
       "Investigate points where both derivatives vanish"
      ],
-     "say": "The routine: find both derivatives, take their ratio for the slope, solve for horizontal and vertical tangents, differentiate the slope and divide by x prime for concavity, and treat singular points with limits."
+     "say": "Find both speeds. Divide up by along. Up is zero for a level tangent, along is zero for an upright one. For the bend, differentiate the slope, and divide by dx by dt again.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2342,7 +2750,7 @@
      "kind": "title",
      "title": "Area and arc length",
      "sub": "Integrals along parametric curves",
-     "say": "Areas and lengths of parametric curves come from familiar integrals after substituting x and y as functions of t. Today we find the classic results for the cycloid and the astroid."
+     "say": "How far does that stone in the tyre travel in one turn? The wheel rolls about six times its radius. But the stone goes up and over, so it's further. The answer turns out to be a whole number. You'll see."
     },
     {
      "kind": "equation",
@@ -2350,7 +2758,8 @@
       "A=\\int_a^b y\\,dx",
       "=\\int_\\alpha^\\beta y(t)\\,x'(t)\\,dt"
      ],
-     "say": "The area under a curve is the integral of y dx. Substituting x equals x of t turns it into the integral of y of t times x prime of t, with limits in t."
+     "say": "You know the area under a curve is the integral of y dx. We've just got x in terms of t now. So swap dx for x dash dt, and change the limits to times. It's a substitution, and nothing more.",
+     "h": "Area, with a clock"
     },
     {
      "kind": "param",
@@ -2360,7 +2769,8 @@
       0,
       6.283
      ],
-     "say": "Here is one arch of the cycloid traced by a wheel of radius one. As t runs from zero to two pi, x increases from zero to two pi and y stays above the axis."
+     "say": "This is one turn of the wheel. It starts on the ground at nought, and it's back on the ground at two pi. x goes forwards all the time, so we don't need to worry about minus signs.",
+     "h": "One arch"
     },
     {
      "kind": "equation",
@@ -2369,7 +2779,8 @@
       "=r^2\\int_0^{2\\pi}\\left(1-2\\cos\\theta+\\cos^2\\theta\\right)d\\theta",
       "=r^2(2\\pi+\\pi)=3\\pi r^2"
      ],
-     "say": "Multiply y by x prime and integrate over one turn. Expanding, the cosine term integrates to zero and cos squared gives pi, so the arch has area three pi r squared, three wheels' worth."
+     "say": "Here y and x dash are the same thing. So it's one minus cosine, squared. Multiply it out and integrate. You get three pi r squared. So under the arch, there's room for exactly three wheels. Galileo tried to find that by weighing pieces of metal.",
+     "h": "Three wheels"
     },
     {
      "kind": "param",
@@ -2379,7 +2790,8 @@
       0,
       6.283
      ],
-     "say": "For a closed curve like this astroid, traced once anticlockwise, the enclosed area is one half the integral of x y prime minus y x prime."
+     "say": "What if it's a closed loop? Then there's a fair way of doing it, using x and y equally. Half of x y dash, minus y x dash. Go round once, the opposite way to a clock.",
+     "h": "Round a loop"
     },
     {
      "kind": "equation",
@@ -2387,7 +2799,8 @@
       "xy'-yx'=3a^2\\sin^2t\\cos^2t=\\frac{3a^2}{4}\\sin^22t",
       "A=\\frac12\\cdot\\frac{3a^2}{4}\\cdot\\pi=\\frac{3\\pi a^2}{8}"
      ],
-     "say": "For the astroid, x y prime minus y x prime simplifies to three a squared over four times sin squared two t. Integrating over a full turn gives area three pi a squared over eight."
+     "say": "For the star, it tidies up to sine squared of two t. Integrate all the way round, and it's three pi a squared over eight. That's three eighths of the circle around it.",
+     "h": "The star"
     },
     {
      "kind": "equation",
@@ -2395,7 +2808,8 @@
       "ds=\\sqrt{(x'\\,dt)^2+(y'\\,dt)^2}",
       "L=\\int_\\alpha^\\beta\\sqrt{x'(t)^2+y'(t)^2}\\,dt"
      ],
-     "say": "For length, a tiny piece of curve has horizontal part x prime dt and vertical part y prime dt. By Pythagoras its length is root of x prime squared plus y prime squared, times dt."
+     "say": "For length, think of one tiny step. A bit along, and a bit up. Pythagoras gives you how far you went. So it's the speed, added up over time. Speed times time is distance. You've known that since you were ten.",
+     "h": "Length"
     },
     {
      "kind": "equation",
@@ -2404,7 +2818,20 @@
       "L=\\int_0^{2\\pi}2r\\sin\\frac\\theta2\\,d\\theta",
       "=\\left[-4r\\cos\\frac\\theta2\\right]_0^{2\\pi}=8r"
      ],
-     "say": "For the cycloid arch, the half angle identity turns the speed into two r sin of theta over two. Integrating from zero to two pi gives exactly eight r, with no pi at all."
+     "say": "Now the stone. There's a half angle hiding in there, and the square root disappears. Integrate, and you get eight r. Exactly eight. No pi anywhere. In a problem about a rolling circle!",
+     "h": "Exactly eight"
+    },
+    {
+     "k": "q",
+     "q": "Find the length of $x=3t,\\ y=4t$ for $0\\le t\\le2$.",
+     "qn": "Find the length of x equals three t, y equals four t, from nought to two.",
+     "a": "$10$",
+     "m": 1,
+     "w": [
+      "$\\sqrt{3^2+4^2}=5$",
+      "$5\\times2$"
+     ],
+     "an": "It's ten. The speed is five, all the time, and it runs for two."
     },
     {
      "kind": "param",
@@ -2414,7 +2841,8 @@
       0,
       6.283
      ],
-     "say": "The ellipse x equals two cos t, y equals sin t has length the integral of root of one plus three sin squared t. No antiderivative exists, and numerically the perimeter is about nine point six nine."
+     "say": "You'd think an ellipse would be easy. It isn't. Nobody can do this integral with ordinary functions. You have to use numbers, and it's about nine point six nine. They're called elliptic integrals, because of this.",
+     "h": "An ellipse says no"
     },
     {
      "kind": "param",
@@ -2424,7 +2852,8 @@
       0,
       3.1416
      ],
-     "say": "Rotate this upper semicircle of radius one about the x axis. Each small piece of length ds at height y sweeps a band of area two pi y ds."
+     "say": "Now take half a circle and spin it round. Every tiny piece draws a ring. The ring is two pi y round, and ds wide. Add up the rings, and you've got the area of a ball.",
+     "h": "Spin it"
     },
     {
      "kind": "equation",
@@ -2432,7 +2861,8 @@
       "S=2\\pi\\int_0^\\pi R\\sin t\\cdot R\\,dt",
       "=2\\pi R^2\\left[-\\cos t\\right]_0^\\pi=4\\pi R^2"
      ],
-     "say": "For radius R the speed is R and the height is R sin t. The surface area integral gives four pi R squared, the area of the sphere."
+     "say": "Along a circle, the speed is just the radius. So this is an easy one. It comes to four pi R squared. That's the formula you've been using for years, and now you know where it's from.",
+     "h": "The ball"
     },
     {
      "kind": "list",
@@ -2442,7 +2872,8 @@
       "Length: $\\int\\sqrt{x'^2+y'^2}\\,dt$, traced once",
       "Surface: $2\\pi\\int y\\sqrt{x'^2+y'^2}\\,dt$"
      ],
-     "say": "To summarise: area uses y times x prime with care over direction, loops use the half x y prime minus y x prime formula, length integrates the speed, and surface area weights it by two pi y."
+     "say": "Area is y times x dash. Check which way it's going. For a loop, use the half formula. For length, add up the speed. And make sure you only go over it once.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2454,7 +2885,7 @@
      "kind": "title",
      "title": "Polar coordinates",
      "sub": "Distance and direction",
-     "say": "Instead of saying how far across and how far up, polar coordinates say how far from the origin and in which direction. Curves that wind around a centre become remarkably simple."
+     "say": "If you're lost and you ring a friend, you might say, I'm two kilometres north-east of the station. You wouldn't say how far across and how far up. How far, and which way. That's polar coordinates."
     },
     {
      "kind": "list",
@@ -2464,7 +2895,8 @@
       "$(r,\\theta)$, $(r,\\theta+2\\pi)$ and $(-r,\\theta+\\pi)$ are the same point",
       "Choose the quadrant of $\\theta$ from the signs of $x$ and $y$"
      ],
-     "say": "The conversion formulas come from a right-angled triangle. Every point has many polar labels: add two pi to the angle, or flip the sign of r and add pi."
+     "say": "It's a right-angled triangle, so you can go between them with sine and cosine. But one point has lots of names. Go round once more, and you're in the same place. Or turn round, and walk backwards. That's a negative r.",
+     "h": "Going back and forth"
     },
     {
      "kind": "equation",
@@ -2474,7 +2906,8 @@
       "x^2+y^2=2y",
       "x^2+(y-1)^2=1"
      ],
-     "say": "To convert r equals two sine theta, multiply by r, replace r squared and r sine theta, and complete the square. The result is a circle of radius one centred at zero, one."
+     "say": "What's r equals two sine theta? Multiply both sides by r. Now it's x's and y's. Complete the square. It's a circle, sitting on top of the origin. You'd never guess.",
+     "h": "A circle in disguise"
     },
     {
      "kind": "polar",
@@ -2483,7 +2916,8 @@
       0,
       3.1416
      ],
-     "say": "Here is that circle being traced as theta runs from zero to pi. It starts at the pole, rises to the top point zero, two, and returns to the pole."
+     "say": "At nought, it's at the origin. As the angle opens up, it swings out, gets to the top at a right angle, and comes back. And it's finished by pi. If you carried on, you'd go round it again.",
+     "h": "Watch it go"
     },
     {
      "kind": "polar",
@@ -2492,7 +2926,8 @@
       0,
       6.2832
      ],
-     "say": "The cardioid r equals one plus cosine theta. The distance falls from two at theta zero to nothing at theta pi, making the cusp at the pole, then grows back."
+     "say": "One plus cosine theta. At nought, you're two away. As you turn, it shrinks, until at pi you're right at the origin. Then it grows again. It's called a cardioid, because it looks like a heart. Shine a light into a mug of tea, and you'll see something like it.",
+     "h": "A heart"
     },
     {
      "kind": "graph",
@@ -2506,7 +2941,8 @@
       3.5
      ],
      "label": "r = 1 + 2cos θ against θ",
-     "say": "Before sketching the limaçon r equals one plus two cosine theta, graph r against theta. It dips below zero between two pi over three and four pi over three."
+     "say": "This one's trickier. So before drawing it, draw r against the angle, as an ordinary graph. Now you can see that r goes negative for a while. That's the part to watch.",
+     "h": "Draw r first"
     },
     {
      "kind": "polar",
@@ -2515,7 +2951,8 @@
       0,
       6.2832
      ],
-     "say": "Where r is negative the points are plotted backwards, through the pole. That stretch of theta draws the small inner loop that sits inside the large outer loop."
+     "say": "When r is negative, you face one way and walk the other. So it draws a little loop, inside the big one. If you ignored the minus sign, you'd miss it completely.",
+     "h": "Going backwards"
     },
     {
      "kind": "polar",
@@ -2524,7 +2961,8 @@
       0,
       6.2832
      ],
-     "say": "The rose r equals cosine two theta needs theta from zero to two pi and has four petals, centred on the four half axes. Even n gives two n petals."
+     "say": "Cosine of two theta gives you a flower. How many petals? You might say two. But it's four. Two of them come from negative r, and they land in new places.",
+     "h": "A flower"
     },
     {
      "kind": "polar",
@@ -2533,7 +2971,20 @@
       0,
       3.1416
      ],
-     "say": "The rose r equals sine three theta is complete after theta reaches pi, with three petals. For odd n the second half of the turn would only retrace them."
+     "say": "And sine of three theta? Three petals, not six. The negative ones land right on top of the old ones. So odd numbers give you that number, and even numbers give you double.",
+     "h": "Three petals"
+    },
+    {
+     "k": "q",
+     "q": "How many petals does $r=\\cos5\\theta$ have?",
+     "qn": "How many petals does r equals cosine five theta have?",
+     "a": "$5$",
+     "m": 1,
+     "w": [
+      "odd $n$: $n$ petals",
+      "even $n$: $2n$ petals"
+     ],
+     "an": "Five. Five is odd, so the second time round goes over the same petals."
     },
     {
      "kind": "polar",
@@ -2542,7 +2993,8 @@
       0,
       12.566
      ],
-     "say": "The Archimedean spiral r equals theta, drawn for two full turns. Along any ray, consecutive crossings are exactly two pi apart, so the turns are evenly spaced."
+     "say": "Let r be the angle itself. The further you turn, the further out you go. It's a spiral, and the gaps are all the same, two pi. Like a rolled-up rope on a deck.",
+     "h": "A spiral"
     },
     {
      "kind": "equation",
@@ -2551,7 +3003,8 @@
       "\\frac{dx}{d\\theta}=r'\\cos\\theta-r\\sin\\theta,\\quad \\frac{dy}{d\\theta}=r'\\sin\\theta+r\\cos\\theta",
       "\\frac{dy}{dx}=\\frac{r'\\sin\\theta+r\\cos\\theta}{r'\\cos\\theta-r\\sin\\theta}"
      ],
-     "say": "For slopes, treat theta as a parameter. The product rule gives the derivatives of x and y with respect to theta, and their quotient is the slope of the tangent."
+     "say": "For the slope, go back to x and y. They're both functions of theta now. So it's just a parametric curve, and theta's the clock. And no, the slope isn't r dash. That's the most common mistake.",
+     "h": "Slopes"
     },
     {
      "kind": "equation",
@@ -2560,7 +3013,8 @@
       "\\frac{dy}{d\\theta}=\\cos2\\theta+\\cos\\theta=(2\\cos\\theta-1)(\\cos\\theta+1)",
       "\\theta=\\tfrac{\\pi}{3}:\\ \\text{horizontal tangent at } \\left(\\tfrac34,\\tfrac{3\\sqrt3}{4}\\right)"
      ],
-     "say": "For the cardioid, dy by d theta factorises. It vanishes at theta equals pi over three, giving a horizontal tangent at the top of the heart, and at pi, which is the cusp."
+     "say": "Where's the heart level? Set the derivative of y to nought. It factorises, and you get pi over three. That's the top. You get pi as well. But that's the sharp point, so be careful.",
+     "h": "The top of the heart"
     },
     {
      "kind": "steps",
@@ -2572,7 +3026,8 @@
       "Slope: differentiate $x$ and $y$ in $\\theta$",
       "Check the pole separately"
      ],
-     "say": "To summarise: convert carefully, graph r against theta before sketching, use symmetry, plot negative r backwards, find slopes parametrically, and always check the pole separately."
+     "say": "Go carefully between the two. Draw r against theta before you draw the curve. A negative r means walk backwards. For slopes, go through x and y. And always check the origin by itself.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2584,7 +3039,7 @@
      "kind": "title",
      "title": "Areas and lengths in polar",
      "sub": "Thin wedges, not thin strips",
-     "say": "In polar coordinates the natural slice of a region is a thin wedge from the pole. Adding up wedges gives areas, and the parametric length formula gives arc lengths."
+     "say": "How do you cut a pizza? You don't cut it into strips. You cut it into slices from the middle. If a shape is built around a point, that's the way to cut it up. So let's do area that way."
     },
     {
      "kind": "equation",
@@ -2593,7 +3048,8 @@
       "A\\approx\\sum\\tfrac12f(\\theta_i)^2\\,\\Delta\\theta",
       "A=\\tfrac12\\int_\\alpha^\\beta r^2\\,d\\theta"
      ],
-     "say": "A sector of radius r and angle delta theta has area one half r squared delta theta. Summing over thin wedges gives a Riemann sum, and in the limit, the area integral."
+     "say": "A thin slice is nearly a slice of a circle. Its area is a half r squared, times the angle. Add up all the slices, and you've got an integral. Don't forget the half, and don't forget the square.",
+     "h": "One thin slice"
     },
     {
      "kind": "polar",
@@ -2602,7 +3058,8 @@
       0,
       6.2832
      ],
-     "say": "The cardioid r equals one plus cosine theta is traced exactly once as theta runs from zero to two pi, so that is the right interval for its area."
+     "say": "Take the heart. It goes round once between nought and two pi. So those are the limits. Always check that. If it went round twice, you'd count everything twice.",
+     "h": "The heart"
     },
     {
      "kind": "equation",
@@ -2611,7 +3068,8 @@
       "=\\tfrac12\\int_0^{2\\pi}\\left(1+2\\cos\\theta+\\cos^2\\theta\\right)d\\theta",
       "=\\tfrac12(2\\pi+0+\\pi)=\\tfrac{3\\pi}{2}"
      ],
-     "say": "Expand the square. Over a full turn the cosine term integrates to zero and cosine squared gives pi, so the cardioid encloses three pi over two."
+     "say": "Square one plus cosine. Over a full turn, the cosine cancels itself out. The cosine squared gives pi. So it's three pi over two. One and a half circles.",
+     "h": "Its area"
     },
     {
      "kind": "polar",
@@ -2620,7 +3078,20 @@
       -0.5236,
       0.5236
      ],
-     "say": "Only one petal of the rose r equals cosine three theta is drawn here, for theta between minus pi over six and pi over six. Its area works out to pi over twelve."
+     "say": "For a flower, do one petal. It starts and ends at the origin, so find where r is zero. That gives you the limits. The area's pi over twelve. If you want all of it, multiply by three.",
+     "h": "One petal"
+    },
+    {
+     "k": "q",
+     "q": "Find the area inside $r=2$ from $\\theta=0$ to $\\theta=\\tfrac\\pi2$.",
+     "qn": "Find the area inside r equals two, from nought to a quarter turn.",
+     "a": "$\\pi$",
+     "m": 1,
+     "w": [
+      "$\\tfrac12\\int_0^{\\pi/2}4\\,d\\theta$",
+      "$2\\cdot\\tfrac\\pi2$"
+     ],
+     "an": "It's pi. A half of four is two, times pi over two. That's a quarter of a circle with radius two."
     },
     {
      "kind": "polar",
@@ -2629,7 +3100,8 @@
       2.0944,
       4.1888
      ],
-     "say": "Here theta runs from two pi over three to four pi over three, where r is negative, so only the inner loop of the limaçon is traced. Its area is pi minus three root three over two."
+     "say": "Here's that small inside loop by itself. r is negative the whole way, but squaring doesn't mind. So the same formula works. You only need the right limits, where r is zero.",
+     "h": "The little loop"
     },
     {
      "kind": "equation",
@@ -2638,7 +3110,8 @@
       "A=\\tfrac12\\int_{-\\pi/3}^{\\pi/3}\\left(9\\cos^2\\theta-(1+\\cos\\theta)^2\\right)d\\theta",
       "=\\tfrac12\\int_{-\\pi/3}^{\\pi/3}(3+4\\cos2\\theta-2\\cos\\theta)\\,d\\theta=\\pi"
      ],
-     "say": "For the region inside the circle r equals three cosine theta and outside the cardioid, find where they meet, subtract the squares, and integrate. The area is exactly pi."
+     "say": "What's inside the circle, but outside the heart? Find where they cross. Then it's the outside squared, minus the inside squared. Not the difference, squared. It comes out as exactly pi.",
+     "h": "Between two curves"
     },
     {
      "kind": "equation",
@@ -2647,7 +3120,8 @@
       "x'^2+y'^2=r^2+r'^2",
       "L=\\int_\\alpha^\\beta\\sqrt{r^2+r'^2}\\,d\\theta"
      ],
-     "say": "For length, treat the curve as parametric. Squaring and adding the two derivatives, the cross terms cancel and leave r squared plus r prime squared under the root."
+     "say": "For length, go through x and y, and use Pythagoras. There's a lot of sine and cosine, but nearly all of it cancels. You're left with r squared plus r dash squared. Going out, and going round.",
+     "h": "How long is it?"
     },
     {
      "kind": "equation",
@@ -2656,7 +3130,8 @@
       "L=2\\int_0^{\\pi}2a\\cos\\tfrac{\\theta}{2}\\,d\\theta",
       "=8a"
      ],
-     "say": "For the cardioid, the integrand simplifies to two a times the absolute value of cosine half theta. Using symmetry to avoid the sign change, the total length is exactly eight a."
+     "say": "Put the heart in, and the root disappears, with a half angle. But be careful, because cosine of the half angle goes negative. So do the top half, and double it. Eight a. Another whole number.",
+     "h": "All round the heart"
     },
     {
      "kind": "polar",
@@ -2665,7 +3140,8 @@
       0,
       6.2832
      ],
-     "say": "The first turn of the spiral r equals theta. Its length is the integral of the square root of theta squared plus one, which comes to about twenty one point two six."
+     "say": "For the first turn of the spiral, it's the root of theta squared plus one. You can do it, with a substitution. It's about twenty-one point three.",
+     "h": "Round the spiral"
     },
     {
      "kind": "polar",
@@ -2674,7 +3150,8 @@
       0,
       25
      ],
-     "say": "This logarithmic spiral, r equals e to the minus zero point one five theta, winds in towards the pole forever, yet its total length from theta zero is finite, about six point seven four."
+     "say": "This spiral goes round the middle infinitely many times. How long is it? You'd say infinite. But each turn's a fixed fraction of the last one, so it adds up. It's six point seven four.",
+     "h": "For ever, but not for ever"
     },
     {
      "kind": "steps",
@@ -2686,7 +3163,8 @@
       "Area: $\\tfrac12\\int r^2\\,d\\theta$",
       "Length: $\\int\\sqrt{r^2+r'^2}\\,d\\theta$"
      ],
-     "say": "The method: sketch, find where r is zero and where curves meet, check the pole, make sure each point is swept once, then apply the area or length formula."
+     "say": "Draw it. Find where r is zero, and where the curves cross. Check that you're only going round once. Then it's a half r squared for area, and the root of r squared plus r dash squared for length.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2698,7 +3176,7 @@
      "kind": "title",
      "title": "Conic sections",
      "sub": "Ellipses, parabolas and hyperbolas",
-     "say": "Slicing a double cone with a plane gives three families of curves: ellipses, parabolas and hyperbolas. They govern orbits, mirrors and satellite dishes, and one eccentricity number classifies them all."
+     "say": "Shine a torch at a wall. Hold it straight, and you get a circle. Tilt it, and it's an ellipse. Tilt it more, and the edge opens up and never closes. You've just made all of the conic sections, with a torch."
     },
     {
      "kind": "compare",
@@ -2720,7 +3198,8 @@
        "$e=c/a>1$"
       ]
      },
-     "say": "An ellipse keeps the sum of distances to two foci fixed; a hyperbola keeps the difference fixed. Notice the relations between a, b and c differ by a sign."
+     "say": "Put two pins in a board, with a loop of string, and draw. That's an ellipse. The two distances always add up to the same. If their difference stays the same instead, you get a hyperbola. So there's a plus in one, and a minus in the other.",
+     "h": "Two pins and some string"
     },
     {
      "kind": "param",
@@ -2730,7 +3209,20 @@
       0,
       6.2832
      ],
-     "say": "The ellipse x equals three cosine t, y equals two sine t, with semi-axes three and two. Its foci sit on the long axis at plus and minus root five."
+     "say": "This one's three across and two up. The two pins are on the long side, at root five from the middle. They're called the foci. The longer and thinner it is, the further apart they are.",
+     "h": "An ellipse"
+    },
+    {
+     "k": "q",
+     "q": "Find the foci of $\\dfrac{x^2}{25}+\\dfrac{y^2}{16}=1$.",
+     "qn": "Find the foci of x squared over twenty-five, plus y squared over sixteen, equals one.",
+     "a": "$(\\pm3,0)$",
+     "m": 1,
+     "w": [
+      "$c^2=25-16=9$",
+      "long axis is along $x$"
+     ],
+     "an": "They're at plus and minus three on the x-axis. For an ellipse, c squared is twenty-five minus sixteen, so c is three."
     },
     {
      "kind": "equation",
@@ -2739,7 +3231,8 @@
       "4(x-2)^2+9(y+1)^2=36",
       "\\frac{(x-2)^2}{9}+\\frac{(y+1)^2}{4}=1"
      ],
-     "say": "A shifted conic: complete the square in x and in y, then divide by thirty six. This is the same shape of ellipse, moved so its centre is at two, minus one."
+     "say": "If there's an x and a y as well as the squares, it's been moved. Complete the square for each. It's the same ellipse as before, with its middle at two, minus one. And watch the four and the nine when you do it.",
+     "h": "One that's been moved"
     },
     {
      "kind": "param",
@@ -2749,7 +3242,8 @@
       -2,
       2
      ],
-     "say": "The right branch of the hyperbola x squared over sixteen minus y squared over nine equals one, drawn using hyperbolic cosine and sine. Its vertex is at four, zero."
+     "say": "Here's one branch of a hyperbola. It's drawn with cosh and sinh, the same way that a circle uses cosine and sine. There's another branch, just like it, on the left.",
+     "h": "A hyperbola"
     },
     {
      "kind": "graph",
@@ -2763,7 +3257,8 @@
       9
      ],
      "label": "x²/16 − y²/9 = 1",
-     "say": "Far from the vertex, the two halves of the branch hug the asymptotes y equals plus and minus three quarters x. The gap between curve and line shrinks to zero."
+     "say": "Go far enough out, and it's nearly straight. It gets closer and closer to these two lines. To find them, swap the one for a nought in the equation. Draw the lines first, and the sketch is easy.",
+     "h": "Straight lines far away"
     },
     {
      "kind": "param",
@@ -2773,7 +3268,8 @@
       -3,
       3
      ],
-     "say": "The parabola y squared equals four x, traced as x equals t squared, y equals two t. Its focus is at one, zero and its directrix is the line x equals minus one."
+     "say": "For a parabola, there's only one pin, and a line. You're always as far from the pin as you are from the line. That's why a satellite dish has this shape. Everything coming in bounces to one point.",
+     "h": "A parabola"
     },
     {
      "kind": "equation",
@@ -2782,7 +3278,8 @@
       "r=e\\,(d-r\\cos\\theta)",
       "r=\\frac{ed}{1+e\\cos\\theta}"
      ],
-     "say": "Put a focus at the pole and the directrix at x equals d. The rule distance to focus equals e times distance to directrix becomes one polar equation for every conic."
+     "say": "Now a beautiful thing. Say your distance from the pin is e times your distance from the line. That one rule gives all three. And in polar, it's one short formula. Only e changes.",
+     "h": "One rule for all three"
     },
     {
      "kind": "polar",
@@ -2791,7 +3288,8 @@
       0,
       6.2832
      ],
-     "say": "With eccentricity zero point eight we get an ellipse, the orbit of a comet with the Sun at the pole. Its closest distance is one and its furthest is nine."
+     "say": "Here e is nought point eight. That's a comet, and the Sun is at the origin. Close in, it's one away. Far out, it's nine. Kepler worked out that planets do this, from years of measurements, by hand.",
+     "h": "A comet"
     },
     {
      "kind": "polar",
@@ -2800,7 +3298,8 @@
       0.5,
       5.78
      ],
-     "say": "With eccentricity exactly one, r equals two over one minus cosine theta is a parabola, y squared equals four times x plus one, with its focus at the pole."
+     "say": "Turn e up to exactly one, and it's a parabola. It never comes back. That's a comet with just enough speed to get away.",
+     "h": "Exactly one"
     },
     {
      "kind": "polar",
@@ -2809,7 +3308,8 @@
       -2,
       2
      ],
-     "say": "With eccentricity two, r equals six over one plus two cosine theta traces one branch of a hyperbola, its vertex at two, zero, shooting off towards its asymptote directions."
+     "say": "And with e at two, it's a hyperbola. It comes in, swings round once, and leaves for good. In twenty seventeen, astronomers saw a rock do this. It had come from another star.",
+     "h": "More than one"
     },
     {
      "kind": "list",
@@ -2820,7 +3320,8 @@
       "$e>1$: hyperbola",
       "$B^2-4AC$: negative, zero or positive"
      ],
-     "say": "Eccentricity sorts them: near zero, almost a circle; below one, an ellipse; exactly one, a parabola; above one, a hyperbola. For a general quadratic equation, the discriminant does the same job."
+     "say": "So e tells you the shape. Nought is a circle. Up to one, an ellipse. One's a parabola. More than one, a hyperbola. If there's an x y in the equation, use the discriminant instead.",
+     "h": "What e tells you"
     },
     {
      "kind": "steps",
@@ -2831,7 +3332,8 @@
       "Compute $e=c/a$",
       "For polar forms, make the denominator start with 1"
      ],
-     "say": "To identify any conic: reduce to standard form, read off a and b, find c with the right sign, locate the foci, and for polar forms divide so the denominator begins with one."
+     "say": "Tidy it up until there's a one on the right. Read off a and b. Get c, with a minus for an ellipse, and a plus for a hyperbola. And in polar, make the bottom start with one before you read off e.",
+     "h": "What to remember"
     }
    ]
   }
