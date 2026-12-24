@@ -234,8 +234,8 @@ appeared, e.g. `'480+90*sin(1.2*t)'` (functions: sin cos tan exp ln sqrt abs sig
   mₑ = 9.11 × 10⁻³¹ kg, g = 9.81 m s⁻²), answers to sensible significant figures; every number computed, not guessed.
 - Original words and problems: never copy textbooks, past papers, OFM papers or Khan Academy.
 
-## 8. Linear Algebra, Probability, Differential Equations and Chaos, The Proof Toolkit and Olympiad Problem Solving
-Courses `linalg` (`src/la*.txt`), `prob` (`src/pr*.txt`), `de` (`src/de*.txt`), `oly-proof` (`src/pf*.txt`) and `oly-ps` (`src/ps*.txt`). They use everything above, and:
+## 8. Linear Algebra, Probability, Differential Equations and Chaos, Relativity and Quantum Physics, The Proof Toolkit and Olympiad Problem Solving
+Courses `linalg` (`src/la*.txt`), `prob` (`src/pr*.txt`), `de` (`src/de*.txt`), `rq` (`src/rq*.txt`), `oly-proof` (`src/pf*.txt`) and `oly-ps` (`src/ps*.txt`). They use everything above, and:
 - **Matrix answers**: `M: [marks] question = [[1],[2]]` (rows first; a column is a list of one-number rows). The student fills in a
   grid, one box an entry; an entry may be typed as a fraction or an expression.
 - **Pictures in the notes**: `!fig {json} | caption`, on a board 960 wide and `h` high (default 380). One item, or
@@ -254,6 +254,9 @@ Courses `linalg` (`src/la*.txt`), `prob` (`src/pr*.txt`), `de` (`src/de*.txt`), 
   `seed`, so a picture is the same every time: look at it before writing what it shows. Also centred on (`cx`, `cy`).
 - js/de-kit.js: `slopes`, `phase`, `flowline`, `cobweb`, `orbit`, `bif`, `lorenz`, `pend`, `spring`, `fourier`, `heat`, `string`, `drum`, `mandel`, `koch`.
   Every path is worked out by Runge–Kutta (`LA.de.path`, `LA.de.curve1`), never drawn by hand. The labs are in js/de-labs.js.
+- js/rq-kit.js: `st`, `lclock`, `lift`, `funnel`, `geod`, `hole`, `slits`, `qbox`, `packet`, `orbital`, `bloch`, `magnets`, `levels`, `fn` (any graph:
+  its functions are `LA.rq.F`). Worked out from the Schwarzschild metric (M = 1), Schrödinger's equation (ħ = m = 1) and the hydrogen
+  functions; horizontal lines in `fn` are `hs`, as `h` is the height. The labs are in js/rq-labs.js.
 - js/geo-kit.js: `geo`, an exact construction. `def` lists the points and circles in order, each worked out from the ones before;
   `draw` says what is shown; `runs` moves a point and the whole figure follows. Never type in a coordinate that can be constructed.
 

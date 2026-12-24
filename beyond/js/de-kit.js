@@ -160,5 +160,6 @@
 
   const MINE = { koch, slopes, phase, flowline, cobweb, orbit, bif, lorenz, pend, spring, fourier, heat, string, drum, mandel };
   Object.keys(MINE).forEach(n => { const f = MINE[n]; ITEMS[n] = (g, it, k, t) => { if (it.cx == null) it.cx = 480; if (it.cy == null) it.cy = 290; f(g, it, k, t); }; KINDS.push(n); });
+  L.tool = { T, inn, run, sans, minus, grid, clip, stroke, dot, stage, paper, COLS };   // shared with js/rq-kit.js
   Object.assign(DE, { fractal, warm }); L.CENTRED = (L.CENTRED || []).concat(Object.keys(MINE));
 })(typeof window !== 'undefined' ? window : globalThis);

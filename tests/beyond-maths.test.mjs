@@ -1,4 +1,4 @@
-// Fresh Beyond: the drawing kits behind Linear Algebra, Probability, Differential Equations and Chaos, The Proof Toolkit and Olympiad Problem Solving are exact.
+// Fresh Beyond: the drawing kits behind Linear Algebra, Probability, Differential Equations and Chaos, Relativity and Quantum Physics, The Proof Toolkit and Olympiad Problem Solving are exact.
 // node --test tests/beyond-maths.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const B = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'beyond');
 const read = f => readFileSync(path.join(B, f), 'utf8');
 const box = vm.createContext({ console, Math }); box.globalThis = box;
-for (const f of ['js/la-kit.js', 'js/ps-kit.js', 'js/geo-kit.js', 'js/pr-kit.js', 'js/de-kit.js']) vm.runInContext(read(f), box, { filename: f });
+for (const f of ['js/la-kit.js', 'js/ps-kit.js', 'js/geo-kit.js', 'js/pr-kit.js', 'js/de-kit.js', 'js/rq-kit.js']) vm.runInContext(read(f), box, { filename: f });
 const LA = box.LA, near = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
 const plain = x => JSON.parse(JSON.stringify(x));
 
@@ -74,6 +74,16 @@ test('de-kit: paths, waves, heat, drums and fractals are worked out exactly enou
   const K = plain(D.koch(3)), len = K.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - K[i][0], p[1] - K[i][1]), 0); assert.equal(K.length, 65); near(len, (4 / 3) ** 3);
 });
 
+test('rq-kit: black holes, wave packets and hydrogen come out of the equations', () => {
+  const R = LA.rq;
+  const [x, t] = plain(R.boost(.6, 3, 5)); near(x, 0, 1e-12); near(t, 4, 1e-12);
+  near(R.bend(1000) * 1000, 4, 3e-2); assert.equal(R.bend(5.19), Infinity); assert.ok(R.bend(5.2) > 2);   // 4M/b far out; caught inside 3√3 M
+  let l = 0, m = 9; for (let r = 5; r < 7; r += .001) { const L2 = r * r / (r - 3), E = R.veff(r, Math.sqrt(L2)); if (E < m) { m = E; l = r; } } near(l, 6, 2e-3); near(1 - Math.sqrt(m), .0572, 1e-4);   // the last stable circle, and what falling to it gives away
+  for (const [n, k] of [[1, 0], [2, 1], [3, 2], [4, 1]]) { let s = 0; for (let r = .005; r < 90; r += .01) s += R.F.radial(r, [n, k]) * .01; near(s, 1, 1e-4); }
+  const w = R.evolve({ x: [-30, 30], x0: -12, s: 3, E: 2, V: 2.5, a: 1, T: 13 }), all = w.P.at(-1).reduce((s, v) => s + v * w.dx, 0); near(all, 1, 1e-6); near(w.right(w.P.length - 1), R.passes(2, 2.5, 1), .03);
+  near(R.passes(2, 2.5, 1), .317, 2e-3);
+});
+
 // What a caption or a voice says about a picture made by chance must be what the picture shows.
 test('Probability: the pictures made by chance show what is said about them', () => {
   const films = JSON.parse(read('films/prob-b.json')).films, items = f => f.scenes.flatMap(s => (s.items || [s]).filter(q => q.t === 'nets' || q.t === 'paths')), of = id => items(films.find(f => f.lecture === id));
@@ -82,7 +92,7 @@ test('Probability: the pictures made by chance show what is said about them', ()
 });
 
 test('a lecture with a lab says so in its tree, so its Lab tag shows and no other lab is guessed from its title', () => {
-  for (const part of ['linalg-a', 'linalg-b', 'proof-a', 'proof-b', 'ps-a', 'ps-b', 'prob-a', 'prob-b', 'de-a', 'de-b']) {
+  for (const part of ['linalg-a', 'linalg-b', 'proof-a', 'proof-b', 'ps-a', 'ps-b', 'prob-a', 'prob-b', 'de-a', 'de-b', 'rq-a', 'rq-b']) {
     const t = JSON.parse(read(`data/tree-${part}.json`)), text = t.files.map(read).join('\n');
     for (const l of t.topics.flatMap(q => q.lectures)) { const body = text.split(`== ${l.id}\n`)[1].split('\n== ')[0], m = body.match(/^!lab (\w+)/m); if (m) assert.ok([].concat(l.lab || []).includes(m[1]), `${l.id} has the lab ${m[1]}`); }
   }

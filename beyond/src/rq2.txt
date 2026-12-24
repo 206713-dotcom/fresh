@@ -1,0 +1,544 @@
+# Fresh Beyond, Relativity and Quantum Physics, topics 3 and 4: the quantum wave, atoms, spin and entanglement.
+== rq-3-1
+S: Send electrons through two slits, one at a time, with minutes in between. Each makes a single dot. After thousands of them there are stripes. Nobody can explain that with little balls, and nobody can explain it with ordinary waves either.
+<<<
+## Two slits
+First take water waves. Behind two slits, two rings of waves spread out. Where two crests meet, the water is high. Where a crest meets a trough, it is still. On a screen you get stripes.
+Now take electrons. They arrive one by one, and each makes one dot at one place. No half electrons. So they look like balls. But wait long enough.
+!fig {"t":"slits","h":430,"w":580,"hh":330,"end":13,"play":1} | Every electron makes one dot. The dots are pure chance, but the chance has stripes.
+!lab twoslit
+Cover one slit, and the stripes are gone. So there are places on the screen where electrons arrive when **one** slit is open, but not when **both** are. Opening a second door keeps them out. With balls that is impossible.
+## The rule
+!def Amplitude | For every way in which something can happen there is a complex number, its **amplitude** $\psi$. The probability is $|\psi|^2$.
+!thm The rule of quantum mechanics | If something can happen in several ways, and nothing in the world shows which one it was, **add the amplitudes** and then square: $P=|\psi_1+\psi_2|^2$. If something shows which way it was, add the probabilities: $P=|\psi_1|^2+|\psi_2|^2$.
+### Worked example 1: with numbers
+Each slit alone gives the amplitude $0.3$ and $0.4$ at some place.
+Step 1. In step (same phase): $P=0.7^2=0.49$.
+Step 2. Opposite: $P=(0.4-0.3)^2=0.01$.
+Step 3. A quarter turn apart: $P=|0.3+0.4i|^2=0.25$.
+Step 4. If you know the slit: $P=0.09+0.16=0.25$, always.
+Write out the square, and you see what makes the stripes:
+$$|\psi_1+\psi_2|^2=|\psi_1|^2+|\psi_2|^2+2\,\text{Re}(\psi_1^*\psi_2).$$
+The last term can be positive or negative. It is called **interference**.
+## How long is the wave?
+!thm De Broglie (1924) | A particle with momentum $p$ has the wavelength $\lambda=\dfrac hp$, with $h=6.63\times10^{-34}$ J s.
+### Worked example 2: electrons and tennis balls
+Step 1. An electron that has run through 100 V has $p=\sqrt{2meV}\approx5.4\times10^{-24}$ kg m/s, so $\lambda\approx0.12$ nm. That is the size of an atom, and so crystals make stripes with electrons. Davisson and Germer saw them in 1927.
+Step 2. A ball of 0.06 kg at 30 m/s: $\lambda\approx4\times10^{-34}$ m. No slit is that narrow. You will never see a tennis ball make stripes.
+Step 3. What about in between? In 2019, molecules of about 2000 atoms still made stripes in Vienna. Nobody has found a size at which it stops.
+### Worked example 3: the distance of the stripes
+Two slits are $d$ apart, and the screen is $L$ away.
+Step 1. At height $y$ one way is longer by about $\frac{yd}L$.
+Step 2. The waves are in step again when that is a whole $\lambda$. So the stripes are $\frac{\lambda L}d$ apart.
+Step 3. With $\lambda=0.05$ nm, $d=0.5\ \mu$m and $L=1$ m: $0.1$ mm.
+## Look, and they are gone
+Put a small lamp behind the slits, so that you can see which one each electron takes. You always find it at one slit, whole. But then the stripes are gone.
+!fig {"t":"slits","h":430,"w":580,"hh":330,"which":1,"end":13} | The same electrons, but something notes which slit they take. The chances add, and there are no stripes.
+It is not because you were clumsy and kicked the electron. It is enough that **somewhere** in the world a trace is left: a scattered photon, a flipped atom. Nobody has to read it. As soon as the two ways end in two different states of the world, there is nothing to add any more.
+!warn "The electron splits and goes through both slits as two halves" is wrong, and so is "it takes one of them, we just do not know which". Neither picture gives the stripes and the dots together. What we have is a rule that always works.
+### Worked example 4: which one was it?
+A detector is not perfect. In a fraction $q$ of all cases it notes the slit, in the rest it notes nothing.
+Step 1. In the cases with a note there are no stripes. In the others there are.
+Step 2. On the whole you see both together: stripes with less contrast, $1-q$ times the full one.
+Step 3. So knowing the way and seeing the stripes are not simply yes or no. The more you have of one, the less you can have of the other.
+### Going deeper: all ways at once
+Make three slits, or a hundred. Put a second wall with slits behind the first, and a third. In the end there is no wall left, only slits, and the electron can go every possible way. Feynman showed that the rule still works: every path has an amplitude of the same size, with the phase $\frac S\hbar$, where $S$ is the action you may know from mechanics. For a ball, $S$ is enormous compared with $\hbar$. Neighbouring paths then have wildly different phases and cancel. Only near one path, where $S$ hardly changes, do they add up. That path is Newton's. So this is why the world looks ordinary: all the other ways are there, and they cancel.
+!exam First ask: can anything in the world tell the ways apart? No: add amplitudes. Yes: add probabilities.
+>>>
+F: P=|\psi_1+\psi_2|^2 :: ways that nothing can tell apart
+F: P=|\psi_1|^2+|\psi_2|^2 :: ways that leave a trace
+F: \lambda=\dfrac hp :: de Broglie
+F: \Delta y=\dfrac{\lambda L}d :: distance of the stripes
+W: Squaring first and adding afterwards. Then there are no stripes.
+W: Thinking that many electrons together make the stripes. They come one by one.
+W: Thinking that a person has to look. A trace in the world is enough.
+N: [1] Two ways have the amplitudes $0.3$ and $0.4$, in step. Nothing tells them apart. Find the probability. = 0.49 ~ 0
+N: [1] And if the two are opposite in sign? = 0.01 ~ 0
+N: [1] And if a detector notes the way? = 0.25 ~ 0
+N: [2] Two ways have the amplitudes $0.5$ and $0.5i$. Nothing tells them apart. Find the probability. = 0.5 ~ 0
+N: [2] An electron has run through $V$ volts: $\lambda=\frac{1.226}{\sqrt V}$ nm. Find $\lambda$ for 100 V in picometres, to 3 significant figures. = 122.6 ~ 0.6
+N: [2] $\lambda=0.05$ nm, $d=0.5\ \mu$m, $L=1$ m. How far apart are the stripes, in mm? = 0.1 ~ 0
+N: [2] An electron ($9.11\times10^{-31}$ kg) flies at $10^6$ m/s. Find its wavelength in nm, with $h=6.63\times10^{-34}$ J s, to 3 significant figures. = 0.727772 ~ 0.004
+N: [2] The probability of a place is 0.36. About how many of 1000 electrons arrive there? = 360 ~ 0
+N: [2] Three equal slits are in step at the centre of the screen. How many times as likely is the centre as with one slit? = 9 ~ 0
+N: [3] Two equal slits. At some place one way is longer by $\frac\lambda3$. How many times as likely is this place as with one slit? = 1 ~ 0.0005
+N: [3] A detector notes the slit in 40% of all cases. The brightest place has 1, in units where the average is $\frac12$. What does the darkest place between the stripes have? = 0.2 ~ 0.0005
+C: [1] What does a single electron leave on the screen? | Weak stripes | *One dot | Two dots | A ring | The stripes are in the chance, not in the electron.
+C: [1] You double the speed of slow electrons. The stripes | stay | get wider | *get closer together | disappear | $\lambda=\frac hp$ is halved.
+C: [2] Both slits are open, and at some place hardly any electrons arrive. You close one slit. Then at this place | nothing arrives | *more electrons arrive | fewer arrive | the same number | The amplitudes cancelled. Now there is nothing to cancel.
+C: [2] A photon scatters at one of the slits and flies off into space. Nobody sees it. The stripes | stay | *are gone | get sharper | depend on whether somebody looks later | The trace is there. That is enough.
+C: [3] Why do we never see a tennis ball interfere? | It has no wave | *Its wavelength is far too short, and it leaves traces everywhere | It is too fast | Quantum mechanics holds only for atoms | Air molecules and light note its way all the time.
+X: [2] Two equal waves with amplitude 1 and the phase difference $x$. Find $|1+e^{ix}|^2$. = 2+2*cos(x)
+X: [2] The two amplitudes are 1 and $a$, in step. Find the contrast $\frac{P_{max}-P_{min}}{P_{max}+P_{min}}$. (in a) = 2*a/(1+a^2)
+Q: [3] Show that $|\psi_1+\psi_2|^2=|\psi_1|^2+|\psi_2|^2+2\,\text{Re}(\psi_1^*\psi_2)$, and say what each part means.
++ $|z|^2=z^*z$ :: z^*z|z^* z|conjugate|\psi^*
++ multiplies out :: multipl|\psi_1^*\psi_2|expand
++ a number plus its conjugate is $2\,\text{Re}$ :: 2\,\text{Re}|2Re|twice the real|conjugate
++ first two: each way alone; last: interference :: interference|alone|stripes
+A: $|\psi_1+\psi_2|^2=(\psi_1^*+\psi_2^*)(\psi_1+\psi_2)=|\psi_1|^2+|\psi_2|^2+\psi_1^*\psi_2+\psi_2^*\psi_1$. The last two are conjugates of each other, so their sum is $2\,\text{Re}(\psi_1^*\psi_2)$. The first two parts are the chances of each way alone. The last one changes its sign along the screen and makes the stripes. If a detector notes the way, only the first two parts are left.
+Q: [3] Explain why "each electron goes through one slit, we just do not know which" does not agree with the experiment.
++ then the pattern would be the sum of the two single patterns :: sum|add|single|each slit
++ closing a slit could never bring more electrons to a place :: closing|more|fewer
++ but there are dark places that get brighter :: dark|brighter|cancel|no electrons|nothing arrives
+A: Suppose each electron took exactly one slit. Then those that take slit 1 would behave just as if slit 2 were closed, and the other way round. So the pattern with both open would be the sum of the two single patterns, and nowhere could there be fewer electrons than with one slit. In the experiment there are dark stripes where almost nothing arrives with both open, although electrons do arrive there with one of them closed. So the assumption is wrong, unless opening a slit somehow influences electrons at the other one.
+Q: [4] A slit is replaced by $N$ equal slits at the distance $d$. Show that the bright stripes become $N^2$ times as bright as with one slit, and also narrower.
++ $\sum e^{ik\delta}$ :: \sum|sum|e^{ik
++ in step: $N$, squared $N^2$ :: N^2|N squared
++ geometric series $\tfrac{\sin^2(N\delta/2)}{\sin^2(\delta/2)}$ :: \sin|sin|geometric
++ first zero at $\delta=\tfrac{2\pi}N$ :: 2\pi}N|2\pi/N|2\pi}{N|1/N
+A: Let $\delta$ be the phase between neighbours. The amplitude is $\sum_{k=0}^{N-1}e^{ik\delta}$. If $\delta$ is a multiple of $2\pi$, every term is 1, so the sum is $N$ and the brightness $N^2$. In general the geometric series gives $\frac{\sin^2(N\delta/2)}{\sin^2(\delta/2)}$, which is 0 for the first time at $\delta=\frac{2\pi}N$. So each bright stripe has a width of about $\frac1N$. All in all the light is $N^2\cdot\frac1N=N$ times as much as from one slit, as it should be. This is a grating, and it is how we read the colours of stars.
+
+== rq-3-2
+S: What makes the wave move? In the Christmas holidays of 1925 Erwin Schrödinger went to the mountains and came back with an equation. Shut a particle in a box, solve it, and energy comes in steps.
+<<<
+## The equation
+A free electron with momentum $p$ and energy $E$ should be the wave $\psi=e^{i(px-Et)/\hbar}$, with $\hbar=\frac h{2\pi}$. Look what happens when you differentiate:
+$$i\hbar\frac{\partial\psi}{\partial t}=E\psi,\qquad -\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2}=\frac{p^2}{2m}\psi.$$
+Now demand that the energy is $E=\frac{p^2}{2m}+V$, and you have it.
+!thm Schrödinger equation | $$i\hbar\frac{\partial\psi}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2}+V(x)\,\psi.$$
+This is not a proof. No equation of this kind can be proved. It is a guess that has been right in every test for a hundred years.
+!def What $\psi$ means | $|\psi(x,t)|^2dx$ is the probability to find the particle between $x$ and $x+dx$. So $\int|\psi|^2dx=1$.
+!thm Nothing gets lost | If $\int|\psi|^2dx=1$ at one time, it is 1 at all times.
+### Why it is true: a flow
+Put the equation into $\frac{\partial}{\partial t}(\psi^*\psi)$. The terms with $V$ cancel, and you get $-\frac{\partial j}{\partial x}$ with $j=\frac\hbar m\,\text{Im}\left(\psi^*\frac{\partial\psi}{\partial x}\right)$. So probability flows like water. What leaves one place arrives at the next, and nothing gets out at the ends, where $\psi$ is 0. $\blacksquare$
+## States that stand still
+Try $\psi(x,t)=\varphi(x)\,e^{-iEt/\hbar}$. Then $|\psi|^2=|\varphi|^2$ does not change with time, and $\varphi$ satisfies
+$$-\frac{\hbar^2}{2m}\varphi''+V\varphi=E\varphi.$$
+Such a **stationary state** has one exact energy. It is an eigenvector, and $E$ is the eigenvalue.
+### Worked example 1: a particle in a box
+The particle may move between $0$ and $L$, with walls that it cannot enter.
+Step 1. Inside, $\varphi''=-k^2\varphi$ with $k=\frac{\sqrt{2mE}}\hbar$. With $\varphi(0)=0$ only $\sin kx$ is left.
+Step 2. $\varphi(L)=0$ needs $kL=n\pi$ with $n=1,2,3,\dots$
+Step 3. So $E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}=\frac{n^2h^2}{8mL^2}$.
+Step 4. $\int_0^L\sin^2\frac{n\pi x}L\,dx=\frac L2$, so $\varphi_n=\sqrt{\frac2L}\sin\frac{n\pi x}L$.
+!fig {"t":"qbox","h":440,"w":440,"hh":340,"lev":4,"end":12,"play":1} | The first four states, each drawn at the height of its energy. It is the string of a guitar. But here every note is an energy.
+!key Shut a wave in, and only some wavelengths fit. That is all there is to "quantum": energy comes in steps because something is confined.
+### Worked example 2: real numbers
+An electron in a box of 1 nm.
+Step 1. $E_1=\frac{h^2}{8mL^2}\approx6.0\times10^{-20}$ J $=0.376$ eV.
+Step 2. From $n=2$ to $n=1$ it gives out $3E_1=1.13$ eV, as a photon with $\lambda\approx\frac{1240\text{ nm eV}}{1.13\text{ eV}}\approx1100$ nm. That is infrared.
+Step 3. A smaller box means larger steps: half the length, four times the energy. In some modern screens tiny crystals of a few nanometres make the colours. Large ones shine red, small ones blue, from the same material. The Nobel Prize in Chemistry of 2023 was for them.
+### Worked example 3: where is it?
+For $n=1$, how likely is the middle half of the box?
+Step 1. $P=\frac2L\int_{L/4}^{3L/4}\sin^2\frac{\pi x}L\,dx$.
+Step 2. With $\sin^2u=\frac{1-\cos2u}2$: $P=\frac12+\frac1\pi\approx0.818$.
+Step 3. A ball that runs to and fro would give $\frac12$. For large $n$ the quantum answer goes there too.
+!warn $E=0$ is not possible. The lowest state still has energy, and it can never be taken out. That is why helium does not freeze at normal pressure, however cold it gets.
+## Mixtures move
+The equation is linear, so states can be added.
+### Worked example 4: to and fro
+$\psi=\frac1{\sqrt2}\left(\varphi_1e^{-iE_1t/\hbar}+\varphi_2e^{-iE_2t/\hbar}\right)$.
+Step 1. $|\psi|^2=\frac12\varphi_1^2+\frac12\varphi_2^2+\varphi_1\varphi_2\cos\frac{(E_2-E_1)t}\hbar$.
+Step 2. The last term changes its sign. The hill swings from the left half to the right half and back.
+Step 3. The frequency is $f=\frac{E_2-E_1}h$. That is just the frequency of the light that is given out in the jump. An atom that shines is a small aerial.
+!fig {"t":"qbox","h":380,"w":500,"hh":270,"mix":[[1,1],[2,1]],"mean":1,"end":14,"play":1} | Each of the two states alone stands still. Their sum swings. The red dot is the average place.
+!thm What you measure | Write $\psi=\sum c_n\varphi_n$. Measure the energy, and you get one of the $E_n$, with the probability $|c_n|^2$. After that the particle is in the state $\varphi_n$.
+### Going deeper: why complex numbers?
+Could you do without $i$? In water waves or on a string, $e^{i\omega t}$ is only a trick, and you take the real part in the end. Here it is different. Look at the first state: its $\psi$ turns all the time, but $|\psi|^2$ stands still. A real wave could not do that. It would be 0 everywhere twice in each period, and at these moments the particle would be nowhere. The complex number carries two things, a size and a phase. The size tells you where the particle probably is, the phase where it is going. In 2021 it was shown in experiments that a theory of the same kind with real numbers only gives wrong results for networks of entangled particles.
+!exam For a box, first draw the sine curves. The number of half waves is $n$. Then the energies follow from $E\propto\frac{n^2}{L^2}$, without any constants.
+>>>
+F: i\hbar\psi_t=-\dfrac{\hbar^2}{2m}\psi_{xx}+V\psi :: Schrödinger equation
+F: E_n=\dfrac{n^2h^2}{8mL^2} :: energies in a box
+F: \varphi_n=\sqrt{\tfrac2L}\sin\tfrac{n\pi x}L :: states in a box
+F: P(E_n)=|c_n|^2 :: chance to measure $E_n$
+W: Saying that $\psi$ is the probability. It is $|\psi|^2$.
+W: Letting $n$ start at 0. Then there would be no particle.
+W: Adding the energies of a mixture. A measurement gives one of them, not the average.
+N: [1] In a box $E_1=2$ eV. Find $E_3$ in eV. = 18 ~ 0
+N: [1] A box becomes half as long. By which factor does $E_1$ grow? = 4 ~ 0
+N: [1] How many zeros does the state $n=5$ have inside the box? = 4 ~ 0
+N: [2] An electron is in a box of 1 nm. $E_1=0.376$ eV. How many eV does it give out from $n=2$ to $n=1$? Give 3 significant figures. = 1.128 ~ 0.006
+N: [2] Find the wavelength of a photon with 1.128 eV in nm, with $hc=1240$ eV nm, to 3 significant figures. = 1099.29 ~ 6
+N: [2] State $n=1$. Find the probability for the left quarter of the box, to 3 significant figures. = 0.0908451 ~ 0.0006
+N: [2] State $n=2$. Find the probability for the left quarter of the box. = 0.25 ~ 0
+N: [2] $\psi=0.6\varphi_1+c\,\varphi_2$ with $c>0$. Find the probability to measure $E_2$. = 0.64 ~ 0.0005
+N: [2] The same state, with $E_1=1$ eV. Find the average energy of many measurements, in eV. = 2.92 ~ 0.005
+N: [3] Equal shares of $n=1$ and $n=2$ swing to and fro. With $\hbar=1$ and $E_1=1$, find the time for once to and fro, to 3 significant figures. = 2.0944 ~ 0.006
+N: [3] At the moment when $\psi=\frac1{\sqrt2}(\varphi_1+\varphi_2)$, find the probability for the left half of the box, to 3 significant figures. = 0.924413 ~ 0.006
+C: [1] What is $|\psi(x)|^2$? | The energy at $x$ | The charge | *How likely the particle is near $x$, for each unit of length | The speed at $x$ | It is a density. Only its integral is a probability.
+C: [1] In the state $n=2$, the particle is found exactly in the middle | most often | *never | half of the time | only at first | There $\sin\pi=0$.
+C: [2] The particle is in a stationary state. What changes with time? | $|\psi|^2$ | The energy | *Only the phase of $\psi$ | The average place | The factor $e^{-iEt/\hbar}$ has size 1.
+C: [2] You measure the energy of $\frac1{\sqrt2}(\varphi_1+\varphi_2)$ and find $E_2$. You measure again at once. You find | $E_1$ | either, half and half | *$E_2$ | the average | After the first measurement the state is $\varphi_2$.
+C: [2] Why is $E=0$ impossible in a box? | The walls are hot | *A flat wave cannot be 0 at both walls without being 0 everywhere | The particle is too heavy | It is possible | It must bend, and bending costs energy.
+X: [2] A box of length 1. Write the normalised state $n=3$. = sqrt(2)*sin(3*pi*x)
+X: [2] A box of length $L=x$ has $E_1=1$ for $x=1$. Find $E_2$ as a function of $x$. = 4/x^2
+Q: [3] Derive the energies of a particle in a box of length $L$.
++ $\varphi''=-k^2\varphi$ with $k^2=\tfrac{2mE}{\hbar^2}$ :: k^2|2mE|''
++ $\varphi(0)=0$: only $\sin kx$ :: \sin kx|sin(kx)|sin kx|cos
++ $\varphi(L)=0$: $kL=n\pi$ :: n\pi|kL
++ $E=\tfrac{n^2\pi^2\hbar^2}{2mL^2}$ :: n^2|\pi^2\hbar^2|h^2/8
+A: Inside the box $V=0$, so $\varphi''=-k^2\varphi$ with $k^2=\frac{2mE}{\hbar^2}$, and $\varphi=A\sin kx+B\cos kx$. At $x=0$ the wave must be 0, so $B=0$. At $x=L$ too, so $\sin kL=0$ and $kL=n\pi$. The number $n=0$ gives no wave at all, and negative $n$ only changes the sign. So $n=1,2,3,\dots$ and $E_n=\frac{\hbar^2k^2}{2m}=\frac{n^2\pi^2\hbar^2}{2mL^2}$.
+Q: [4] Show that two states of a box with different $n$ satisfy $\int_0^L\varphi_m\varphi_n\,dx=0$, and explain why this gives $P(E_n)=|c_n|^2$ with sum 1.
++ product of sines as cosines :: cos|product
++ integrals of $\cos\tfrac{j\pi x}L$ over the box are 0 :: =0|0|vanish|zero
++ $\int|\psi|^2=\sum|c_n|^2$ :: \sum|sum
++ this is 1 :: =1|1|equal to 1|normal
+A: $\sin\frac{m\pi x}L\sin\frac{n\pi x}L=\frac12\left(\cos\frac{(m-n)\pi x}L-\cos\frac{(m+n)\pi x}L\right)$. For $m\ne n$ both cosines run through whole half periods and integrate to 0. So in $\int|\psi|^2dx=\sum_{m,n}c_m^*c_n\int\varphi_m\varphi_n\,dx$ only the terms with $m=n$ are left, and each integral is 1. That gives $\sum|c_n|^2=\int|\psi|^2dx=1$. So the numbers $|c_n|^2$ behave like probabilities. That they really are the probabilities is a rule of the theory, tested by experiment.
+Q: [4] The wall at $x=L$ is suddenly moved to $2L$. The particle was in the lowest state. Find the probability that it is now in the lowest state of the new box.
++ the wave has no time to change :: same|sudden|no time|unchanged
++ $c=\int_0^L\sqrt{\tfrac2L}\sin\tfrac{\pi x}L\sqrt{\tfrac1L}\sin\tfrac{\pi x}{2L}\,dx$ :: \int|integral|2L
++ $c=\tfrac{4\sqrt2}{3\pi}$ :: 4\sqrt2|4sqrt(2)|0.6
++ $P=\tfrac{32}{9\pi^2}\approx0.36$ :: 32|0.36
+A: The change is sudden, so just after it the wave is still $\sqrt{\frac2L}\sin\frac{\pi x}L$ on the left half and 0 on the right. The lowest state of the new box is $\sqrt{\frac1L}\sin\frac{\pi x}{2L}$. So $c=\frac{\sqrt2}L\int_0^L\sin\frac{\pi x}L\sin\frac{\pi x}{2L}\,dx=\frac{\sqrt2}{\pi}\int_0^\pi\sin u\sin\frac u2\,du=\frac{\sqrt2}\pi\cdot\frac43$. So $P=c^2=\frac{32}{9\pi^2}\approx0.360$. The most likely new state is $n=2$, with exactly $\frac12$: its wave has the same shape on the left half.
+
+== rq-3-3
+S: Throw a ball at a wall a million times and it will come back a million times. Throw an electron at a thin wall and sometimes it is simply on the other side. The Sun shines because of this.
+<<<
+## Packets
+A single wave $e^{ikx}$ is equally strong everywhere, so the particle could be anywhere. To say "about here", add many waves with slightly different $k$. In one place they agree, and everywhere else they cancel. That is a **wave packet**.
+!fig {"t":"packet","h":380,"w":560,"hh":260,"V":0,"E":2,"s":1.2,"x0":-14,"T":13,"re":1,"end":10,"max":0.42} | A packet on its way, worked out from Schrödinger's equation. Gold: where the particle probably is. Thin: the wave. It moves, and it gets wider.
+!thm Uncertainty (Heisenberg, 1927) | For every state $\Delta x\cdot\Delta p\ge\dfrac\hbar2$. Here $\Delta$ is the standard deviation.
+To make a narrow packet, you need many different wavelengths, so many different momenta. It is the same with sound: a click has no pitch, and a pure note has no exact moment.
+### Worked example 1: an electron in an atom
+Step 1. Suppose you know its place to $\Delta x=0.1$ nm.
+Step 2. Then $\Delta p\ge\frac{1.05\times10^{-34}}{2\times10^{-10}}\approx5.3\times10^{-25}$ kg m/s, so $\Delta v\ge5.8\times10^5$ m/s.
+Step 3. An electron that you try to hold in one place gets very restless. This is why atoms do not collapse: closer to the nucleus means more energy of motion.
+Step 4. For a ball of 60 g known to a millionth of a metre, $\Delta v\ge10^{-27}$ m/s. Nobody notices.
+!warn Uncertainty does not mean that our instruments are bad, or that measuring gives the particle a kick. There is no state with a sharp place and a sharp momentum. There is nothing there that you could measure better.
+### Worked example 2: why it spreads
+Use $\hbar=m=1$ and a packet with width $s$ at the start.
+Step 1. The speeds have the spread $\Delta v=\frac1{2s}$.
+Step 2. After the time $t$ the fast parts are ahead: $\Delta x(t)=\sqrt{s^2+\left(\frac t{2s}\right)^2}$.
+Step 3. For $s=1$, $t=6$: $\sqrt{1+9}\approx3.16$. A narrower packet spreads even faster.
+## Through the wall
+Now put a wall in the way, with the height $V$ and the width $a$, and let $E<V$. A ball would turn round. What does the wave do?
+!fig {"t":"packet","h":400,"w":560,"hh":280,"E":2,"V":2.5,"a":1,"end":10,"cnt":1,"re":1,"play":1} | The wall is higher than the energy. Most of the wave comes back, but a part of it is on the other side.
+### Worked example 3: inside the wall
+Step 1. There $\varphi''=\kappa^2\varphi$ with $\kappa=\frac{\sqrt{2m(V-E)}}\hbar$.
+Step 2. The solutions are not sines but $e^{-\kappa x}$ and $e^{\kappa x}$. The wave does not stop at the wall. It fades.
+Step 3. If the wall ends before the wave has faded, something is left. And from there it goes on as an ordinary wave.
+!thm Tunnelling | The chance to get through is $$T=\left(1+\frac{V^2\sinh^2\kappa a}{4E(V-E)}\right)^{-1},$$ and for a thick wall it is about $e^{-2\kappa a}$, times a factor that hardly matters.
+!lab tunnel
+### Worked example 4: feeling atoms
+For $V-E=4$ eV and an electron, $\kappa\approx10.2$ per nanometre.
+Step 1. Bring a very sharp needle close to a metal, without touching. Electrons tunnel through the gap.
+Step 2. If the gap grows by $0.1$ nm, the current falls by the factor $e^{2\cdot10.2\cdot0.1}\approx7.8$.
+Step 3. So move the needle across the surface and keep the current steady. Every single atom shows up as a small hill. This is the scanning tunnelling microscope of 1981. With it, people saw atoms one by one, and later pushed them about.
+### Worked example 5: a nucleus that waits
+In a uranium nucleus an alpha particle hits the wall about $10^{21}$ times a second.
+Step 1. Suppose that the chance for each try is $10^{-38}$. Then it needs about $10^{38}$ tries.
+Step 2. That is $10^{17}$ seconds, some three billion years.
+Step 3. Make the chance a thousand times larger, by a slightly lower or thinner wall, and it is three million years. That is why some nuclei live for microseconds and others for longer than the Earth has existed, although the energies differ only by a factor of about 2.
+!key In the exponent, small changes are big changes. Everything about tunnelling follows from that.
+And the Sun? Two protons repel each other. At 15 million degrees almost none of them has enough energy to get over this wall. They tunnel. If they could not, the Sun would not shine.
+### Going deeper: too much energy, and still sent back
+Let $E>V$. Now a ball would always get over, only a little slower. But the wave still meets two edges, and some of it is thrown back at each. The chance to get through is $T=\left(1+\frac{V^2\sin^2k'a}{4E(E-V)}\right)^{-1}$ with $k'=\frac{\sqrt{2m(E-V)}}\hbar$. It is exactly 1 when $k'a=n\pi$. Then the waves thrown back at the two edges cancel each other. The coating on your glasses works in just this way: a thin layer, chosen so that two reflections cancel, and the light goes through. In 1921 Carl Ramsauer found that slow electrons of one particular energy pass through a noble gas as if it were not there. Nobody could explain it until the wave was found.
+!exam For a rough answer use $T\approx e^{-2\kappa a}$. Work out $2\kappa a$ first. Then a change of the wall becomes a change of the exponent.
+>>>
+F: \Delta x\,\Delta p\ge\dfrac\hbar2 :: uncertainty
+F: \kappa=\dfrac{\sqrt{2m(V-E)}}\hbar :: how fast the wave fades in the wall
+F: T\approx e^{-2\kappa a} :: chance to get through a thick wall
+F: \Delta x(t)=\sqrt{s^2+\left(\tfrac t{2s}\right)^2} :: a packet spreads, $\hbar=m=1$
+W: Saying that the particle borrows energy to get over the wall. It goes through, with the same energy as before.
+W: Forgetting the 2 in $e^{-2\kappa a}$. The amplitude fades with $\kappa$, the probability with $2\kappa$.
+W: Saying that uncertainty comes from clumsy measuring.
+N: [2] An electron ($9.109\times10^{-31}$ kg) is known to $0.1$ nm. Find the least $\Delta v$ in units of $10^5$ m/s, with $\hbar=1.0546\times10^{-34}$ J s. Give 3 significant figures. = 5.78878 ~ 0.03
+N: [1] $\hbar=1$ and $\Delta x=3$. Find the least $\Delta p$ to 3 significant figures. = 0.166667 ~ 0.0006
+N: [2] $\hbar=m=1$. A packet starts with the width 1. Find its width at $t=6$ to 3 significant figures. = 3.16228 ~ 0.006
+N: [2] $\hbar=m=1$. A packet starts with the width $0.5$. Find its width at $t=6$ to 3 significant figures. = 6.0208 ~ 0.03
+N: [1] A packet has the average energy 2, with $\hbar=m=1$. How fast does it move? = 2 ~ 0
+N: [2] $\hbar=m=1$, $E=2$, $V=2.5$, $a=1$. Find $T$ to 3 significant figures. = 0.31666 ~ 0.002
+N: [2] A thick wall lets through a hundredth. It becomes twice as thick. How many ten-thousandths does it let through now, using $e^{-2\kappa a}$? = 1 ~ 0
+N: [2] $\kappa=10.2$ per nm. The gap grows by $0.1$ nm. By which factor does the current fall? Give 3 significant figures. = 7.69061 ~ 0.04
+N: [2] In each try the chance is $0.05$. How many tries does it take on average? = 20 ~ 0
+N: [3] $\hbar=m=1$, $V=2$, $a=1$. Find the smallest energy above $V$ at which the wall lets everything through, to 3 significant figures. = 6.9348 ~ 0.04
+N: [3] An alpha particle tries $10^{21}$ times a second with the chance $10^{-38}$. After how many billion years does it get out on average? One year is $3.156\times10^7$ s. Give 3 significant figures. = 3.16857 ~ 0.02
+C: [1] What do you need for a packet that is very narrow in space? | One pure wavelength | *Many different wavelengths | High energy only | A thin wall | Only many waves can cancel everywhere except in one place.
+C: [1] A particle has tunnelled through a wall. Its energy is | smaller | larger | *the same as before | 0 | Nothing in the wall takes energy away. Only the chance is small.
+C: [2] Which change makes tunnelling through a thick wall least likely? | *Twice the width | Twice the height above $E$ | Twice the mass | All the same | The width stands in the exponent itself, the other two under a square root.
+C: [2] Heavy particles tunnel | better | *worse | equally well | never | $\kappa$ grows like $\sqrt m$.
+C: [3] Why does an atom not collapse? | The electron is held by a force | *Holding it closer costs more energy of motion than it gains | The nucleus pushes it away | It does, but slowly | That follows from $\Delta x\,\Delta p\ge\frac\hbar2$.
+X: [2] $\hbar=m=1$. Find $\kappa$ for a particle with energy $E=x$ and a wall of height 5. = sqrt(2*(5-x))
+X: [2] $\hbar=m=1$. A packet starts with the width 1. Find its width at time $t$. (in t) = sqrt(1+t^2/4)
+Q: [3] Use $\Delta x\Delta p\ge\frac\hbar2$ to estimate the lowest energy of a particle in a box of length $L$, and compare with the exact value.
++ $\Delta x\le\tfrac L2$ :: L/2|\tfrac L2|\Delta x|at most
++ $\Delta p\ge\tfrac\hbar L$ :: \hbar L|hbar/L|\hbar/L|\Delta p
++ $E=\tfrac{\Delta p^2}{2m}\ge\tfrac{\hbar^2}{2mL^2}$ :: 2mL^2|hbar^2
++ exact: $\pi^2$ times as much :: \pi^2|pi^2|ten times
+A: In the box the standard deviation of the place is at most $\frac L2$. So $\Delta p\ge\frac\hbar{2\Delta x}\ge\frac\hbar L$. The average momentum is 0, so the average of $p^2$ is $(\Delta p)^2$, and $E\ge\frac{\hbar^2}{2mL^2}$. The exact value is $\frac{\pi^2\hbar^2}{2mL^2}$, about ten times as much. The estimate gives the right dependence on $m$ and $L$ and says clearly that $E$ cannot be 0, without solving any equation.
+Q: [3] Explain why the current in a tunnelling microscope changes so much when the needle moves by the width of one atom.
++ the chance goes like $e^{-2\kappa a}$ :: e^{-2|exponential|exponent
++ $\kappa\approx10$ per nm for metals :: 10|kappa|per nm
++ an atom is $0.2$ to $0.3$ nm: factor of a hundred :: hundred|100|factor|times
+A: Electrons cross the gap by tunnelling, and the chance is about $e^{-2\kappa a}$ with $\kappa\approx10$ per nanometre. A change of $0.1$ nm already gives a factor $e^2\approx7$. The width of an atom is about $0.25$ nm, and $e^{5}\approx150$. So nearly all of the current flows through the one atom of the needle that is closest to the surface. That is why the needle can feel single atoms, although it is itself much thicker.
+Q: [4] Find the size and the energy of the hydrogen atom from the uncertainty relation: minimise $E(r)=\frac{\hbar^2}{2mr^2}-\frac{ke^2}r$, where $\Delta p\approx\frac\hbar r$.
++ kinetic part $\tfrac{\hbar^2}{2mr^2}$ :: 2mr^2|kinetic|\hbar^2
++ derivative $=0$ :: derivative|E'|differentiat
++ $r=\tfrac{\hbar^2}{mke^2}$ :: mke^2|r=
++ $E=-\tfrac{m(ke^2)^2}{2\hbar^2}\approx-13.6$ eV :: 13.6|2\hbar^2|-13
+A: $E'(r)=-\frac{\hbar^2}{mr^3}+\frac{ke^2}{r^2}=0$ gives $r=\frac{\hbar^2}{mke^2}\approx0.053$ nm. Put it in: $E=\frac{m(ke^2)^2}{2\hbar^2}-\frac{m(ke^2)^2}{\hbar^2}=-\frac{m(ke^2)^2}{2\hbar^2}\approx-13.6$ eV. These are exactly the Bohr radius and the true energy. That it is exact is a little luck, because $\Delta p\approx\frac\hbar r$ was only an estimate. But the reason is right: closer in, the energy of motion grows faster than the attraction. That is why there is something and not a flash of light.
+
+== rq-4-1
+S: One proton, one electron, one equation. Out come shapes that nobody would have dreamed up, the colours of the stars, and the whole table of the elements.
+<<<
+## The atom in three dimensions
+An electron with the potential $V(r)=-\frac{ke^2}r$ is a wave shut in by an attraction. As with the box, only some waves fit. In three dimensions you need three numbers to count them.
+!thm Hydrogen | The states are $\psi_{nlm}=R_{nl}(r)\,Y_{lm}(\theta,\varphi)$, with $n=1,2,3,\dots$, with $l=0,1,\dots,n-1$ and with $m=-l,\dots,l$. The energy depends only on $n$: $$E_n=-\frac{13.6\text{ eV}}{n^2}.$$
+- $n$ says how much energy, and roughly how far out.
+- $l$ says how fast it turns: the angular momentum is $\hbar\sqrt{l(l+1)}$. The values $0,1,2,3$ are called s, p, d, f.
+- $m$ says how this turning lies in space.
+!lab atom
+### Worked example 1: the lowest state
+Measure lengths in Bohr radii ($a_0=0.0529$ nm) and energies so that $E\psi=-\frac12\Delta\psi-\frac1r\psi$.
+Step 1. Try a round state $\psi=e^{-cr}$. For round functions $\Delta\psi=\psi''+\frac2r\psi'$.
+Step 2. $\Delta\psi=\left(c^2-\frac{2c}r\right)\psi$, so $E=-\frac{c^2}2+\frac cr-\frac1r$ for all $r$.
+Step 3. That needs $c=1$ and $E=-\frac12$. In ordinary units that is $-13.6$ eV.
+Step 4. Normalised: $\psi_{100}=\frac1{\sqrt\pi}e^{-r}$. The most likely point is the nucleus itself.
+### Worked example 2: how far out?
+Step 1. The chance for a shell between $r$ and $r+dr$ is $|\psi|^2\cdot4\pi r^2dr=4r^2e^{-2r}dr$.
+Step 2. Its derivative is 0 at $r=1$. So the most likely distance is one Bohr radius.
+Step 3. The average is $\int_0^\infty4r^3e^{-2r}dr=\frac32$.
+Step 4. Two questions, two answers: the most likely **point** is the centre, but there is only one centre, and there are many points at $r=1$.
+!fig {"t":"fn","h":400,"w":520,"hh":290,"f":[{"f":"radial","p":[1,0],"lab":"1s","at2":2,"al":"left","dx":10,"dy":-8},{"f":"radial","p":[2,0],"lab":"2s","at2":8.4,"dx":30},{"f":"radial","p":[2,1],"lab":"2p","at2":4.4,"dx":0}],"x":[0,15],"y":[0,0.6],"ticks":[1,4,10],"lx":"distance in Bohr radii","ly":"chance"} | How likely each distance is, for three states.
+## The shapes
+!fig {"t":"orbital","h":470,"w":380,"seq":[{"n":2,"l":1,"m":0},{"n":3,"l":2,"m":0,"t":2.5},{"n":3,"l":2,"m":1,"t":5},{"n":4,"l":3,"m":0,"t":7.5},{"n":4,"l":1,"m":0,"t":10}],"end":13,"play":1} | Cuts through the middle of the atom. Gold and blue are the two signs of the wave. Between them it is 0.
+Count the places where the wave is 0. There are $n-l-1$ spheres, and $l$ planes or cones. Together always $n-1$. More zeros mean more bends, and more bends mean more energy. It is the same as with the string.
+!warn These pictures do not show an electron on its way, or a cloud of matter. They show how likely you are to find it in each place, and with which sign its wave stands there.
+## Light from atoms
+### Worked example 3: the red of the nebulae
+Step 1. From $n=3$ to $n=2$: $\Delta E=13.6\left(\frac14-\frac19\right)=1.89$ eV.
+Step 2. $\lambda=\frac{1240}{1.89}\approx656$ nm. That is red.
+Step 3. From $n=4$ it is 486 nm (blue-green), from $n=5$ 434 nm (violet).
+Step 4. Every glowing cloud of hydrogen in the sky has this red. And helium was found in the light of the Sun, from its lines, 27 years before anybody found it on Earth.
+!fig {"t":"levels","h":430,"w":380,"hh":320,"E":[[-13.6,"n = 1","−13.6 eV"],[-3.4,"n = 2","−3.40"],[-1.51,"n = 3",""],[-0.544,"n = 5",""]],"top":0,"jumps":[[1,0,"violet","122 nm"],[2,0,"violet","103 nm"],[2,1,"rose","656 nm"],[3,1,"blue","434 nm"]]} | Some of the steps. Each jump down gives out one photon with exactly this energy.
+### Worked example 4: how many states?
+Step 1. For each $l$ there are $2l+1$ values of $m$.
+Step 2. For each $n$: $1+3+5+\dots+(2n-1)=n^2$.
+Step 3. The electron also has a spin, with two values (next lecture). So there is room for $2n^2$: 2, 8, 18, 32.
+## The table of the elements
+!thm Pauli principle | No two electrons in an atom can be in the same state.
+So the electrons cannot all sit in the lowest state. They fill up the places from below. After 2, the first shell is full: helium, which reacts with nothing. After 8 more comes neon. With one more, sodium, the last electron sits alone and far out, and is easily lost. All of chemistry is about these last electrons. It is a strange thought: if electrons did not obey this rule, all atoms would be small and similar, and there would be nobody to wonder about it.
+In atoms with several electrons, s states come closer to the nucleus than p and d states, and are screened less. So 4s is filled before 3d. That is why the table has such an odd outline.
+### Going deeper: why do s, p, d and f of the same n have the same energy?
+In a general round potential, the energy depends on $n$ and $l$. For $\frac1r$ it does not. Behind it is a hidden symmetry. You have met it before, in another dress: Newton's planets run on ellipses that close, because one more quantity is conserved, the direction of the long axis. In quantum mechanics the same quantity makes the levels fall together. In 1926 Wolfgang Pauli found the hydrogen energies in this way, in the same weeks in which Schrödinger found them with his equation. In the lecture about black holes the $\frac1r$ was slightly disturbed, and the ellipses began to turn. Here too: relativity shifts the levels by about one part in $10^5$, and in a good spectrometer you see that the red line is really several lines, close together.
+!exam Energies: only $n$ matters, as $\frac1{n^2}$. Zeros: $l$ of angle, $n-l-1$ of distance. Counting: $n^2$, and with spin $2n^2$.
+>>>
+F: E_n=-\dfrac{13.6\text{ eV}}{n^2} :: energies of hydrogen
+F: \lambda=\dfrac{1240\text{ nm eV}}{\Delta E} :: colour of a jump
+F: 4r^2e^{-2r} :: chance of a distance in the lowest state, in Bohr radii
+F: 2n^2 :: places in shell $n$, with spin
+W: Forgetting $4\pi r^2$ when you ask for a distance.
+W: Letting $l$ be as large as $n$. The largest is $n-1$.
+W: Reading an orbital as the path of the electron.
+N: [1] How many eV does a hydrogen atom give out from $n=2$ to $n=1$? Give 3 significant figures. = 10.2 ~ 0.05
+N: [2] Find the wavelength of the jump from $n=3$ to $n=2$ in nm, with $hc=1240$ eV nm, to 3 significant figures. = 656.471 ~ 1
+N: [1] The atom is in the state $n=2$. How many eV do you need to tear the electron off? = 3.4 ~ 0.005
+N: [1] How many different states (without spin) have $n=4$? = 16 ~ 0
+N: [1] What is the largest $l$ for $n=5$? = 4 ~ 0
+N: [2] How many spheres does the state 4d have on which the wave is 0? = 1 ~ 0
+N: [2] Find the average distance in the lowest state, in Bohr radii. = 1.5 ~ 0
+N: [2] The average distance is $\frac{3n^2-l(l+1)}2$ Bohr radii. Find it for 2p. = 5 ~ 0
+N: [3] Find the probability that in the lowest state the electron is closer than one Bohr radius, to 3 significant figures. = 0.323324 ~ 0.0006
+N: [3] A helium ion has one electron and two protons, so the energies are 4 times as large. Find the energy of its lowest state in eV. = -54.4 ~ 0.05
+N: [3] The 2s state is proportional to $(2-r)e^{-r/2}$, in Bohr radii. The chance for the distance has two peaks. How many Bohr radii out is the higher one? Give 3 significant figures. = 5.23607 ~ 0.03
+C: [1] What decides the energy in hydrogen? | $l$ | $m$ | *$n$ | all three | Relativity adds only tiny shifts.
+C: [2] In the lowest state, the most likely single point is | at one Bohr radius | *the nucleus | infinitely far away | at 1.5 Bohr radii | $e^{-2r}$ is largest at 0. The distance is another question.
+C: [2] Why does neon react with nothing? | It is too heavy | *Its shell is full, and the next free place costs much more energy | It has no electrons | It is too cold | 2 and 8 places are filled.
+C: [2] The light of a star shows dark lines at the colours of hydrogen. That means that | the star has no hydrogen | *hydrogen in its outer layers takes these colours out | the star is dark there | the star is hydrogen only | Atoms take in the same energies that they give out.
+C: [3] The state has $m=0$ and $l=1$. In which direction is the electron never found? | Along the axis | *Exactly at right angles to the axis | Everywhere the same | At $45°$ | The wave goes like $\cos\theta$, which is 0 at $90°$.
+X: [2] In the lowest state, find the chance density for the distance $r$, in Bohr radii. (in r) = 4*r^2*exp(-2*r)
+X: [2] Find the energy in eV of a jump from $n=x$ to $n=1$. = 13.6*(1-1/x^2)
+Q: [3] Show that $\psi=e^{-r}$ solves $-\frac12\left(\psi''+\frac2r\psi'\right)-\frac1r\psi=E\psi$, and find $E$.
++ $\psi'=-\psi$, $\psi''=\psi$ :: \psi'=-|\psi''=|derivative|-e^{-r}
++ $-\tfrac12\psi+\tfrac1r\psi-\tfrac1r\psi$ :: 1}{r}|1/r|\tfrac1r
++ the $\tfrac1r$ terms cancel :: cancel|vanish
++ $E=-\tfrac12$ :: -1/2|-\tfrac12|-\frac12|-0.5
+A: $\psi'=-e^{-r}=-\psi$ and $\psi''=\psi$. So the left side is $-\frac12\left(\psi-\frac2r\psi\right)-\frac1r\psi=-\frac12\psi+\frac1r\psi-\frac1r\psi=-\frac12\psi$. The terms with $\frac1r$ cancel, and $E=-\frac12$. In these units one unit of energy is $27.2$ eV, so $E=-13.6$ eV.
+Q: [3] Show that shell $n$ has exactly $n^2$ states, without spin.
++ $l$ runs from 0 to $n-1$ :: 0 to|n-1|l=0
++ $2l+1$ values of $m$ :: 2l+1
++ sum of the first $n$ odd numbers is $n^2$ :: odd|n^2|sum
+A: For given $n$, $l$ runs from 0 to $n-1$, and for each $l$ there are the $2l+1$ values $m=-l,\dots,l$. So the number is $\sum_{l=0}^{n-1}(2l+1)=1+3+5+\dots+(2n-1)$. The sum of the first $n$ odd numbers is $n^2$, since each odd number is the L-shape that turns a square of side $l$ into one of side $l+1$.
+Q: [4] Show that in the lowest state the average of the potential energy is twice the total energy.
++ $\langle-\tfrac1r\rangle=-\int4re^{-2r}dr$ :: \int|integral|1/r|average
++ $=-1$ :: =-1|-1|equals
++ $E=-\tfrac12$ :: -\tfrac12|-1/2|-\frac12|-0.5
++ so kinetic is $+\tfrac12$ :: kinetic|\tfrac12|1/2|twice
+A: $\left\langle-\frac1r\right\rangle=-\int_0^\infty\frac1r\cdot4r^2e^{-2r}dr=-4\int_0^\infty re^{-2r}dr=-4\cdot\frac14=-1$. The total energy is $-\frac12$. So the average kinetic energy is $-\frac12-(-1)=+\frac12$, and the potential energy is twice the total. This holds for every state in a $\frac1r$ potential, and for the average over a planet's orbit as well. It is called the virial theorem. With it astronomers weigh galaxies.
+
+== rq-4-2
+S: The simplest quantum system there is has only two answers, up and down. It is as if somebody had cleared away everything that is only complicated, and left what is strange. And from it people build computers.
+<<<
+## Two answers
+In 1922 Otto Stern and Walther Gerlach sent a beam of silver atoms through an uneven magnetic field. Small magnets that point in all directions should have made a broad smear. Instead they got two spots. Whatever direction you choose, the atom answers either "up" or "down".
+!def Spin one half | The electron has an angular momentum of its own. Along **every** direction, a measurement gives $+\frac\hbar2$ or $-\frac\hbar2$, and nothing in between.
+!def Qubit | A state is $\psi=a|0\rangle+b|1\rangle$ with $|a|^2+|b|^2=1$. Here $|0\rangle$ means up and $|1\rangle$ means down. A measurement gives 0 with probability $|a|^2$ and 1 with $|b|^2$.
+## Magnets in a row
+!fig {"t":"magnets","h":330,"w":530,"a":[0,90,0],"end":7} | Take only what comes out as up. Ask for left or right. Then ask for up or down again. The magnet in the middle has wiped out the first answer.
+### Worked example 1: three magnets
+Step 1. The first magnet lets half through: "up".
+Step 2. If you ask "up?" again, all say yes. So the answer was real.
+Step 3. Now ask across, at $90°$. Half and half.
+Step 4. Take those that said "right", and ask "up?" once more. Again half and half! Half of them now say "down", although every one of them had said "up" before.
+!key "Up" and "right" are not two properties that the atom has at the same time. A definite answer to one question means a coin toss for the other.
+!thm The angle rule | The spin points in some direction. Measure along a direction that differs by the angle $\theta$. You get "yes" with the probability $\cos^2\frac\theta2$, and afterwards the spin points that way.
+### Why it is true: the state with the half angle
+The state that points at the angle $\theta$ from up is $\cos\frac\theta2|0\rangle+e^{i\varphi}\sin\frac\theta2|1\rangle$. For $\theta=0$ that is up, for $180°$ down, and for $90°$ both have the same size. So the chance for up is $\cos^2\frac\theta2$. And no direction in space is special, so only the angle between two directions can matter. $\blacksquare$
+!fig {"t":"bloch","h":450,"s":130,"p":1,"end":12,"play":1,"seq":[{"th":0,"ph":0},{"th":60,"ph":0,"t":2},{"th":90,"ph":0,"t":4.5},{"th":90,"ph":120,"t":7,"dur":2.5},{"th":150,"ph":120,"t":10}]} | Every state of a qubit is a point on a sphere. Turning round the vertical axis changes only the phase, and the chances for up and down stay as they are.
+### Worked example 2: more magnets, more atoms
+Between a magnet at $0°$ and one at $180°$ nothing gets through. Now put others in between.
+Step 1. One at $90°$: $\frac12\cdot\frac12=\frac14$ gets through.
+Step 2. Ten steps of $18°$: $\left(\cos^29°\right)^{10}\approx0.78$.
+Step 3. With very many tiny steps nearly everything gets through. If you ask often enough and gently enough, the questions lead the spin round. You can try something similar with three pairs of polarised sunglasses.
+## States that cancel
+### Worked example 3: the same chances, and still different
+Take $|+\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2}$ and $|-\rangle=\frac{|0\rangle-|1\rangle}{\sqrt2}$.
+Step 1. Ask up or down: both say half and half.
+Step 2. Ask right or left: $|+\rangle$ always says right, $|-\rangle$ always left.
+Step 3. So the sign in the middle can be seen, only not with the first question. Such a state is not "up or down, we just do not know". A box with half ups and half downs would say half and half to **every** question.
+!warn A qubit is not 0 and 1 at the same time in the sense that you could read both. One measurement gives one answer, and the rest is gone.
+## Gates
+A quantum computer turns these arrows. Every gate is a matrix that keeps $|a|^2+|b|^2=1$.
+!def Hadamard gate | $H=\dfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$. It makes $|0\rangle$ into $|+\rangle$, and $|1\rangle$ into $|-\rangle$.
+### Worked example 4: once a coin, twice a certainty
+Step 1. $H|0\rangle=|+\rangle$: measure now, and you have a perfect coin.
+Step 2. Do not measure, but use $H$ again: $H|+\rangle=\frac12\left(|0\rangle+|1\rangle+|0\rangle-|1\rangle\right)=|0\rangle$.
+Step 3. Toss a coin twice, and it is certain to be heads? No coin does that. The two ways to $|1\rangle$ have cancelled. It is the double slit again, in two lines of matrices.
+### Worked example 5: one question instead of two
+A machine works out $f(0)$ or $f(1)$, each 0 or 1. Is $f(0)=f(1)$?
+Step 1. In the ordinary way you must ask twice.
+Step 2. Let the machine work as a gate that gives the sign $(-1)^{f(x)}$ to $|x\rangle$.
+Step 3. $H$, then the machine: $\frac1{\sqrt2}\left((-1)^{f(0)}|0\rangle+(-1)^{f(1)}|1\rangle\right)$. That is $\pm|+\rangle$ if they are equal, and $\pm|-\rangle$ if not.
+Step 4. $H$ again, and measure: 0 means equal, 1 means different. One question was enough. (The idea goes back to David Deutsch, 1985.)
+### Going deeper: turn it once, and it is not the same
+Turn a spin by $360°$. The direction is back, but look at the half angle: $\cos180°=-1$. The state has changed its sign. Alone, you cannot see that. But split a beam of neutrons in two, turn only one half by $360°$, and bring them together: bright becomes dark. This was measured in 1975. Only after $720°$ is everything as before. You can feel this with your own arm. Hold a cup flat on your hand and turn it once round under your arm: the arm is twisted. Turn it once more in the same direction, over your head, and the twist is gone.
+!exam The angle in the formula is half the angle in space. For the polarisation of light it is the full one: $\cos^2\theta$.
+>>>
+F: \psi=a|0\rangle+b|1\rangle,\quad|a|^2+|b|^2=1 :: a qubit
+F: P=\cos^2\dfrac\theta2 :: spin, angle $\theta$ between two directions
+F: \cos\tfrac\theta2|0\rangle+e^{i\varphi}\sin\tfrac\theta2|1\rangle :: the state that points at $(\theta,\varphi)$
+F: H|0\rangle=|+\rangle,\quad H|+\rangle=|0\rangle :: Hadamard gate
+W: Forgetting the half in $\cos^2\frac\theta2$.
+W: Thinking that a mixture of ups and downs is the same as $|+\rangle$.
+W: Thinking that a measurement only reads off what was there before.
+N: [1] A spin points up. You measure along a direction $60°$ away. Find the probability for "yes". = 0.75 ~ 0
+N: [1] $\psi=\frac{3|0\rangle+4i|1\rangle}5$. Find the probability to measure 1. = 0.64 ~ 0
+N: [2] Atoms with random spins go through magnets at $0°$, $90°$ and $0°$, and each time only the "yes" beam goes on. Which fraction of all atoms is left? = 0.125 ~ 0
+N: [2] The same with $0°$, $45°$ and $90°$. Give 3 significant figures. = 0.364277 ~ 0.0006
+N: [2] A spin points up. At which angle in degrees is "yes" measured with probability $\frac14$? = 120 ~ 0
+N: [2] $\psi=0.6|0\rangle+0.8|1\rangle$. Find the probability for $|+\rangle$. = 0.98 ~ 0.0005
+N: [2] $\psi=0.6|0\rangle+0.8|1\rangle$. At which angle from up does it point, in degrees? Give 3 significant figures. = 106.26 ~ 0.6
+N: [2] $\psi=\frac{|0\rangle+i|1\rangle}{\sqrt2}$. Find the probability for $|+\rangle$. = 0.5 ~ 0
+N: [3] A spin is led from $0°$ to $180°$ in ten equal steps. Which fraction comes through all of them? Give 3 significant figures. = 0.780546 ~ 0.0006
+N: [2] By how many degrees must you turn a spin until its state is exactly the same again, with its sign? = 720 ~ 0
+N: [2] Polarised light meets a filter that is turned by $30°$. Which fraction gets through? = 0.75 ~ 0
+C: [1] What did Stern and Gerlach see? | A broad smear | *Two separate spots | One spot | A ring | Every atom answers up or down.
+C: [1] A spin has just been measured as "up". You measure "up or down" again at once. You get | either, half and half | *up, for certain | down, for certain | nothing | The state is now $|0\rangle$.
+C: [2] How can you tell $|+\rangle$ from a box with half ups and half downs? | You cannot | By measuring up or down | *By measuring right or left many times | By its weight | $|+\rangle$ always says right. The box says half and half.
+C: [2] $H$ is used twice on $|1\rangle$. The result is | $|0\rangle$ | $|+\rangle$ | *$|1\rangle$ | random | $H^2=1$.
+C: [3] Why does the state after $360°$ matter, if one spin alone looks the same? | It does not matter | *Its minus sign shows when it meets a part that was not turned | The energy changes | It becomes down | It is interference: $1-1$ instead of $1+1$.
+X: [1] A spin points up. Find the probability for "yes" along a direction at the angle $x$. = cos(x/2)^2
+X: [2] $\psi=\cos x|0\rangle+\sin x|1\rangle$. Find the probability for $|+\rangle$. = (1+sin(2*x))/2
+Q: [3] Show that $H$ keeps the total probability at 1 for every state $a|0\rangle+b|1\rangle$.
++ $H\psi=\tfrac{a+b}{\sqrt2}|0\rangle+\tfrac{a-b}{\sqrt2}|1\rangle$ :: a+b|a-b
++ squares both :: |a+b|^2|square|^2
++ mixed terms cancel :: cancel|mixed|cross
+A: $H\psi=\frac{a+b}{\sqrt2}|0\rangle+\frac{a-b}{\sqrt2}|1\rangle$. The probabilities add up to $\frac12|a+b|^2+\frac12|a-b|^2=\frac12\left(2|a|^2+2|b|^2\right)=|a|^2+|b|^2=1$, because the mixed terms $\pm2\,\text{Re}(a^*b)$ cancel. In the language of matrices: the columns of $H$ have length 1 and are at right angles to each other, so $H$ keeps all lengths.
+Q: [4] Show that no machine can copy an unknown qubit: there is no linear map with $\psi\otimes|0\rangle\to\psi\otimes\psi$ for all $\psi$.
++ it copies $|0\rangle$ and $|1\rangle$ :: |00\rangle|copies|0\rangle
++ linear: $a|0\rangle+b|1\rangle\to a|00\rangle+b|11\rangle$ :: linear|a|00|b|11
++ a true copy is $(a|0\rangle+b|1\rangle)\otimes(a|0\rangle+b|1\rangle)$ :: ab|a^2|both|true copy
++ has terms $ab|01\rangle$, so not equal :: |01\rangle|ab|not equal|different
+A: Suppose there were one. Then $|0\rangle|0\rangle\to|0\rangle|0\rangle$ and $|1\rangle|0\rangle\to|1\rangle|1\rangle$. The map is linear, so $(a|0\rangle+b|1\rangle)|0\rangle\to a|0\rangle|0\rangle+b|1\rangle|1\rangle$. A true copy would be $(a|0\rangle+b|1\rangle)(a|0\rangle+b|1\rangle)=a^2|00\rangle+ab|01\rangle+ab|10\rangle+b^2|11\rangle$. These are equal only if $ab=0$, that is, only for $|0\rangle$ and $|1\rangle$ themselves. So quantum information cannot be copied. It is a problem for quantum computers, and a gift for secret messages: whoever listens leaves a trace.
+Q: [4] A spin is led from $0°$ to $180°$ by $N$ equal steps. Show that the fraction that comes through goes to 1 as $N\to\infty$.
++ each step: $\cos^2\tfrac{\pi}{2N}$ :: \pi}{2N}|pi/(2N)|\cos^2|cos^2
++ $\ge1-\tfrac{\pi^2}{4N^2}$ :: 1-|\pi^2|approx|sin^2
++ $N$ steps: $\ge1-\tfrac{\pi^2}{4N}$ :: 4N|1/N|bernoulli|power
++ $\to1$ :: to 1|\to1|\to 1|limit
+A: Each step turns by $\frac\pi N$, so the chance is $\cos^2\frac\pi{2N}=1-\sin^2\frac\pi{2N}\ge1-\frac{\pi^2}{4N^2}$. For all $N$ steps, Bernoulli's inequality gives at least $1-N\cdot\frac{\pi^2}{4N^2}=1-\frac{\pi^2}{4N}$, and this goes to 1. The same works with all the questions in the same direction: if you ask a state often enough "are you still there?", it cannot change any more. This is called the quantum Zeno effect.
+
+== rq-4-3
+S: Two particles fly apart. Measure one, and you know the other at once, light-years away. Einstein thought that this proved the theory was unfinished. Then John Bell found a way to ask nature. She said no.
+<<<
+## Two that are one
+!def Entangled | Two particles whose joint state cannot be written as one state for the first and one for the second. The most famous one is the **singlet**: $\dfrac{|01\rangle-|10\rangle}{\sqrt2}$.
+Neither of the two spins has a direction. But whatever direction you choose, if you measure both along it, you always get opposite answers.
+!thm Correlation of the singlet | Alice measures along one direction, Bob along another, with the angle $\theta$ between them. Count $+1$ for equal answers and $-1$ for opposite ones. The average is $E(\theta)=-\cos\theta$.
+### Why it is true: one after the other
+Alice gets up or down along her direction, each half of the time. If she gets up, Bob's spin is now down along the same direction. His own direction is $\theta$ away, so he gets up with the probability $\sin^2\frac\theta2$ and down with $\cos^2\frac\theta2$. So $E=\sin^2\frac\theta2-\cos^2\frac\theta2=-\cos\theta$. $\blacksquare$
+### Worked example 1: some angles
+Step 1. $\theta=0°$: always opposite. $\theta=180°$: always equal.
+Step 2. $\theta=90°$: $E=0$, the two know nothing of each other.
+Step 3. $\theta=60°$: equal with probability $\sin^230°=\frac14$.
+## Einstein's objection
+Put a red glove and a green one into two boxes and send them far away. Open one, and you know the other. Nobody finds that strange. Could it be the same with the spins? In 1935 Einstein, Podolsky and Rosen said: since nothing can travel from Alice to Bob in time, Bob's particle must have carried its answer all along. Quantum mechanics just does not tell us. For nearly thirty years this was thought to be a matter of taste. Then in 1964 John Bell showed that it can be measured.
+## Bell's game
+Alice has two settings, $a$ and $a'$, Bob has $b$ and $b'$. Each answer is $+1$ or $-1$. Look at
+$$S=E(a,b)-E(a,b')+E(a',b)+E(a',b').$$
+!thm Bell's inequality (in the form of Clauser, Horne, Shimony and Holt, 1969) | If every particle carries its answers with it, and nothing Alice does can influence Bob in time, then $|S|\le2$.
+### Why it is true: four numbers
+A particle pair carries four numbers $A,A',B,B'$, each $\pm1$. Then
+$$AB-AB'+A'B+A'B'=A(B-B')+A'(B+B').$$
+$B$ and $B'$ are either equal or opposite. So one bracket is 0 and the other is $\pm2$, and the whole thing is $\pm2$ for every single pair. An average of numbers that are all $\pm2$ lies between $-2$ and $2$. $\blacksquare$
+That is all. No quantum mechanics, no probability theory, only $1$ and $-1$.
+### Worked example 2: what quantum mechanics says
+Step 1. Take $a=0°$, $a'=90°$, $b=45°$, $b'=135°$.
+Step 2. $E(a,b)=-\cos45°=-0.707$. $E(a,b')=-\cos135°=+0.707$. $E(a',b)=-0.707$. $E(a',b')=-0.707$.
+Step 3. $S=-4\cdot0.707=-2.83$. In size that is $2\sqrt2$, more than 2.
+!lab bell
+!fig {"t":"fn","h":420,"w":540,"hh":300,"f":[{"f":"qcorr","lab":"quantum","at2":128,"dy":-24,"dx":-6},{"f":"lcorr","dash":1,"col":"blue","lab":"answers carried along","at2":165,"dy":118,"dx":10}],"x":[0,180],"y":[-1.1,1.1],"ticks":[45,90,135,180],"yticks":[-1,1],"lx":"angle","ly":"equal or opposite"} | The difference is not large, but it can be measured. The dashed line is the best that a simple model with answers carried along can do.
+The experiments came: Clauser in 1972, Aspect in 1982 with settings that changed while the particles were in flight, and in 2015 three groups closed the last large gaps at once. Quantum mechanics is right. In 2022 there was the Nobel Prize for it.
+!key The answers were not there before the measurement. Or something is faster than light. Or both. The world is not as Einstein wanted it. This is the deepest thing that experiments have told us about reality.
+## No telephone
+Can Alice send Bob a message in this way, faster than light?
+### Worked example 3: what Bob sees
+Step 1. Alice does not measure: Bob gets up or down, half and half.
+Step 2. Alice measures up or down. Half of the time Bob's spin is now down, half of the time up. He gets half and half.
+Step 3. Alice measures at any other angle: with $\cos^2$ and $\sin^2$ in equal shares, again half and half.
+Step 4. So Bob sees nothing of what Alice does. Only when they meet and compare their lists do they find the pattern. And for that somebody must travel.
+!warn "Measuring one changes the other at once" says more than we know. Nothing that Bob can see changes. Relativity is safe: remember that Alice and Bob may not even agree on who measured first.
+## What it is good for
+- **Secret keys**: measure pairs, compare a part of the results, and check that $S>2$. Then nobody can have listened, because nobody can know answers that did not exist.
+- **Teleportation**: with an entangled pair and two ordinary bits, Alice can move the state of a qubit to Bob without either of them knowing it. The original is destroyed, and the two bits travel at most at the speed of light.
+- **Computing**: $n$ qubits have $2^n$ amplitudes. For $n=300$ that is more numbers than there are atoms in the universe that we can see.
+### Worked example 4: making the pair
+Step 1. Start with $|00\rangle$. $H$ on the first: $\frac{|00\rangle+|10\rangle}{\sqrt2}$.
+Step 2. Now a gate that turns the second qubit over if the first is 1 (CNOT): $\frac{|00\rangle+|11\rangle}{\sqrt2}$.
+Step 3. Two gates, and the pair is entangled. This is the "hello world" of quantum computers. Several companies let you run it on a real one, over the internet.
+### Going deeper: why not even more?
+Could a theory give $S=4$? If $E$ were $-1,+1,-1,-1$ you would have it, and you still could not send a message. So relativity alone allows it. Quantum mechanics stops at $2\sqrt2$, as Boris Tsirelson showed in 1980. Why just there? Nobody really knows. People look for a simple principle that gives this number and no other. Perhaps you will find it.
+!exam Work out the four $E$ values one by one, with their signs. The minus stands in front of only one of them.
+>>>
+F: E(\theta)=-\cos\theta :: correlation of the singlet
+F: P(\text{equal})=\sin^2\dfrac\theta2 :: singlet, angle $\theta$ between the two
+F: |S|\le2 :: if the answers were carried along
+F: |S|\le2\sqrt2 :: the most that quantum mechanics gives
+W: Thinking that entangled particles can send messages.
+W: Taking the glove for the whole story. Gloves never get more than 2.
+W: Losing the minus sign in $S$.
+N: [1] Singlet, both measure along the same direction. Find the probability of opposite answers. = 1 ~ 0
+N: [1] Singlet, $\theta=60°$. Find the probability of equal answers. = 0.25 ~ 0
+N: [2] Singlet, $\theta=120°$. Find the probability of equal answers. = 0.75 ~ 0
+N: [1] Singlet, $\theta=45°$. Find $E$ to 3 significant figures. = -0.707107 ~ 0.0006
+N: [2] Singlet with $a=0°$, $a'=90°$, $b=45°$, $b'=135°$. Find $|S|$ to 3 significant figures. = 2.82843 ~ 0.006
+N: [2] Singlet with $a=0°$, $a'=60°$, $b=30°$, $b'=90°$. Find $|S|$ to 3 significant figures. = 2.59808 ~ 0.006
+N: [1] One pair carries $A=1$, $A'=-1$, $B=1$, $B'=1$. Find $AB-AB'+A'B+A'B'$. = -2 ~ 0
+N: [2] How many amplitudes does a state of 10 qubits have? = 1024 ~ 0
+N: [2] Measure one qubit of $0.6|00\rangle+0.8|11\rangle$ and get 1. What is the probability that the other one gives 1? = 1 ~ 0
+N: [2] And what is the probability that the first one gives 1 at all? = 0.64 ~ 0.0005
+N: [3] Alice and Bob each pick at random one of three directions, $120°$ apart, but never the same one. Suppose that the particles carry answers that are always opposite along the same direction. What is the least possible probability of opposite answers, averaged over the settings? Give 3 significant figures. = 0.333333 ~ 0.0006
+C: [1] Which of these states is entangled? | $|00\rangle$ | $\frac{|00\rangle+|01\rangle}{\sqrt2}$ | *$\frac{|00\rangle+|11\rangle}{\sqrt2}$ | $|+\rangle|-\rangle$ | The others are one state times another.
+C: [1] Alice measures her half of a pair. What does Bob notice at once? | A small kick | His particle disappears | *Nothing | He gets the same answer every time | His results stay half and half.
+C: [2] What do the experiments with $S>2$ rule out? | That nature is random | *That the answers were carried along and nothing travels faster than light | Quantum mechanics | Relativity | One of the two assumptions must go.
+C: [2] Is $\frac{|00\rangle+|01\rangle+|10\rangle+|11\rangle}2$ entangled? | Yes, very much | *No, it is $|+\rangle|+\rangle$ | Yes, but weakly | It is not a state | It is a product.
+C: [3] For which pair of qubits is the outcome for one alone completely random, although the state of the two together is fully known? | $|00\rangle$ | $|+\rangle|0\rangle$ | *The singlet | None | That is what is new about entanglement: the whole is known, the parts are not.
+X: [1] Singlet, angle $x$ between the two directions. Find the probability of equal answers. = sin(x/2)^2
+X: [3] Singlet with $a=0$, $a'=2x$, $b=x$, $b'=3x$. Find $S$. = -3*cos(x)+cos(3*x)
+Q: [3] Prove that $|S|\le2$ if every pair carries four numbers $\pm1$.
++ $A(B-B')+A'(B+B')$ :: B-B'|B+B'|factor
++ one bracket is 0, the other $\pm2$ :: 0|pm2|\pm2|\pm 2
++ so $\pm2$ for each pair :: each pair|every pair|\pm2|pm 2
++ an average lies between :: average|mean
+A: For one pair, $AB-AB'+A'B+A'B'=A(B-B')+A'(B+B')$. Since $B,B'=\pm1$, they are equal or opposite. If equal, the first bracket is 0 and the second $\pm2$. If opposite, the other way round. So the value is $+2$ or $-2$ for each pair. $S$ is the average over many pairs, and an average of numbers between $-2$ and $2$ also lies there. The quiet assumption is that $A$ is the same number whether Bob measures $b$ or $b'$. That is where "nothing travels faster than light" comes in.
+Q: [3] Show that $\frac{|00\rangle+|11\rangle}{\sqrt2}$ cannot be written as $(a|0\rangle+b|1\rangle)\otimes(c|0\rangle+d|1\rangle)$.
++ product has $ac,ad,bc,bd$ :: ac|ad|bc|bd
++ needs $ad=0$ and $bc=0$ :: ad=0|bc=0|=0
++ but $ac\ne0$ and $bd\ne0$ :: ac|bd|not 0|\ne0|\ne 0
++ contradiction :: contradiction|impossible|cannot
+A: The product is $ac|00\rangle+ad|01\rangle+bc|10\rangle+bd|11\rangle$. We need $ac=bd=\frac1{\sqrt2}$ and $ad=bc=0$. But $ac\cdot bd=\frac12$ and $ad\cdot bc=0$, and both are equal to $abcd$. That is a contradiction. In the same way, any state with the numbers $p,q,r,s$ in front of $|00\rangle,|01\rangle,|10\rangle,|11\rangle$ is a product only if $ps=qr$. It is a determinant again: entangled means that it is not 0.
+Q: [4] Three directions, $120°$ apart. In every singlet pair the answers are opposite along the same direction. Show that carried answers give opposite results in at least $\frac13$ of the cases with different directions, and compare with quantum mechanics.
++ three directions, two values: two must agree :: two|agree|same|pigeonhole
++ so for at least 1 of the 3 pairs of directions the results are opposite :: 1/3|one of|at least|third|\tfrac13|\frac13
++ quantum: $\cos^260°=\tfrac14$ :: 1/4|\tfrac14|\frac14|0.25|cos^2
++ $\tfrac14<\tfrac13$ :: less|<|smaller|contradiction
+A: Alice's particle carries an answer for each of three directions, and Bob's carries the opposite ones. There are three answers but only two values, so at least two of Alice's three answers are equal. For that pair of directions, if she measures along one and Bob along the other, the results are opposite. So of the three pairs of different directions at least one gives opposite results, for every particle pair: the average is at least $\frac13$. Quantum mechanics says $\cos^2\frac{120°}2=\frac14$. Since $\frac14<\frac13$, no list of answers can do it. This version is by David Mermin, and it needs no more than counting to three.

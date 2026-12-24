@@ -305,7 +305,7 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 - It is on the homepage under the Practical band, in Explore more and in the footer. Every view has an address (`#solar/mars`, `#learn/moon`; names in places.js). Do not link Twistor to it without its maintainer.
 
 ### Fresh Beyond (beyond/)
-- University and olympiad maths and physics, past the syllabus: Calculus 1 to 3, Linear Algebra, Probability, Differential Equations and Chaos, The Proof Toolkit, Olympiad Problem Solving and Olympiad Physics. The format of lectures, films, pictures and labs is beyond/FORMAT.md; read it first.
+- University and olympiad maths and physics, past the syllabus: Calculus 1 to 3, Linear Algebra, Probability, Differential Equations and Chaos, Relativity and Quantum Physics, The Proof Toolkit, Olympiad Problem Solving and Olympiad Physics. The format of lectures, films, pictures and labs is beyond/FORMAT.md; read it first.
 - Every lecture has notes with proofs, worked examples, at least 20 marked questions and its own film. All of it is original: never copy olympiad papers or textbooks. Work out every number answer a second time by a program before publishing.
 - After changing it run `node scripts/check-beyond.mjs` and `node --test tests/beyond*.test.mjs`, raise the file's `?v=` in beyond/index.html, and rebuild Freshly (`node scripts/build-freshly-index.mjs`, `node scripts/build-freshly-packs.mjs`).
 - The Planner does not list it.
