@@ -9,7 +9,7 @@
      "kind": "title",
      "title": "Double integrals over rectangles",
      "sub": "Volume by columns, computed by slices",
-     "say": "A single integral adds up heights times widths along an interval. Today we add up heights times small areas over a rectangle, and find the volume under a surface."
+     "say": "How much rain fell on a football pitch? It didn't fall evenly. Some bits got more than others. So cut the pitch into little squares, work out each one, and add them up. That's a double integral."
     },
     {
      "kind": "surface",
@@ -26,7 +26,8 @@
       0,
       4
      ],
-     "say": "Here is the surface z equals four minus x squared minus y squared over the unit square. Its height runs from four at the corner nearest the origin down to two at the far corner."
+     "say": "Here's a curved lid over a square. It's four high at this corner, and two high over there. How much space is underneath? If it was flat, you'd just multiply.",
+     "h": "A lid"
     },
     {
      "kind": "list",
@@ -36,7 +37,8 @@
       "Column volume: $f(x_{ij}^*,y_{ij}^*)\\,\\Delta A_{ij}$",
       "Add all the columns: a double Riemann sum"
      ],
-     "say": "To measure that volume, cut the square into small rectangles, stand a column on each one with height f at a sample point, and add the volumes of all the columns."
+     "say": "So chop the floor into tiny squares. On each one, stand a column. A tiny column is nearly a box, and a box is easy. Height times area. Then add up all the columns.",
+     "h": "Lots of columns"
     },
     {
      "kind": "equation",
@@ -44,7 +46,8 @@
       "S(P)=\\sum_{i=1}^{m}\\sum_{j=1}^{n}f(x_{ij}^*,y_{ij}^*)\\,\\Delta A_{ij}",
       "\\iint_R f\\,dA=\\lim_{\\lVert P\\rVert\\to0}S(P)"
      ],
-     "say": "The double Riemann sum is the total of those column volumes. As the mesh of the grid shrinks to zero, the sums tend to the double integral of f over R."
+     "say": "Thinner columns fit better. Keep going, and the total settles down on one number. That's the double integral. It's the same story as before, with one more direction.",
+     "h": "Make them thinner"
     },
     {
      "kind": "contour",
@@ -64,7 +67,8 @@
       "point 1.5 0.5",
       "point 1.5 1.5"
      ],
-     "say": "A level-curve map of x squared plus y on a two by two square, with the midpoints of four unit squares marked. Adding the values there gives a midpoint estimate of nine."
+     "say": "Let's try with only four squares. Take the height in the middle of each one. The four dots are where we measured.",
+     "h": "A rough guess"
     },
     {
      "kind": "equation",
@@ -72,7 +76,8 @@
       "\\text{midpoint sum}=0.75+1.75+2.75+3.75=9",
       "\\text{exact}=\\tfrac{16}{3}+4=\\tfrac{28}{3}\\approx9.333"
      ],
-     "say": "The four midpoint values add to nine, while the exact integral is twenty-eight thirds. The whole error comes from the curved x squared part, which the midpoints underestimate."
+     "say": "Add them up, and you get nine. The real answer's nine and a third. With only four columns, that's pretty close.",
+     "h": "Not bad"
     },
     {
      "kind": "surface",
@@ -92,7 +97,8 @@
      "show": [
       "slice x=0.5"
      ],
-     "say": "Back to the paraboloid. Freeze x at one half and slice the solid with that vertical plane. The cut face is a region under a curve in y, with an ordinary area."
+     "say": "Nobody wants to add up thousands of columns. So think of a loaf of bread. Cut one slice, where x is a half. The face of the slice is just an area under a curve. You know how to do that.",
+     "h": "A better way"
     },
     {
      "kind": "equation",
@@ -100,7 +106,8 @@
       "A(x)=\\int_0^1(4-x^2-y^2)\\,dy=\\tfrac{11}{3}-x^2",
       "V=\\int_0^1\\left(\\tfrac{11}{3}-x^2\\right)dx=\\tfrac{10}{3}"
      ],
-     "say": "That cross-section has area eleven thirds minus x squared. Adding the slices from x equals zero to one gives the volume, ten thirds. This is an iterated integral."
+     "say": "So find the area of a slice. It depends on where you cut, so there's an x in it. Then add up all the slices with another integral. Ten thirds. One hard problem turned into two easy ones.",
+     "h": "Slice by slice"
     },
     {
      "kind": "surface",
@@ -120,7 +127,8 @@
      "show": [
       "slice y=0.5"
      ],
-     "say": "Now slice the other way, freezing y instead. Fubini's theorem says that for a continuous function, adding these slices gives exactly the same volume as before."
+     "say": "You could cut the loaf the other way instead. It's the same loaf, so you get the same amount of bread. That's Fubini's theorem. It sounds obvious, but it does need a condition.",
+     "h": "Or cut it the other way"
     },
     {
      "kind": "region",
@@ -131,7 +139,8 @@
       2
      ],
      "show": "strips-x",
-     "say": "The rectangle from zero to two in x and one to three in y, cut into thin vertical strips. Integrating in y first adds up along each strip, then the strips are added."
+     "say": "On the floor, it looks like this. If you do y first, you go up each strip. Then you add up the strips, from left to right.",
+     "h": "Up first"
     },
     {
      "kind": "region",
@@ -142,7 +151,8 @@
       2
      ],
      "show": "strips-y",
-     "say": "The same rectangle cut into horizontal strips instead. Integrating in x first adds along each horizontal strip. On a rectangle, the limits stay constant either way."
+     "say": "And if you do x first, you go along each strip, and then add them from bottom to top. With a rectangle, the limits are just numbers, whichever way you go.",
+     "h": "Or across first"
     },
     {
      "kind": "equation",
@@ -150,7 +160,20 @@
       "\\int_0^2\\!\\int_1^3(x^2+3y)\\,dy\\,dx=\\int_0^2(2x^2+12)\\,dx=\\tfrac{88}{3}",
       "\\int_1^3\\!\\int_0^2(x^2+3y)\\,dx\\,dy=\\int_1^3\\left(\\tfrac83+6y\\right)dy=\\tfrac{88}{3}"
      ],
-     "say": "For x squared plus three y on that rectangle, both orders give eighty-eight thirds. The inner limits always belong to the inner differential, and the outer limits to the outer one."
+     "say": "Do it both ways, and you get eighty-eight thirds each time. Just be careful with one thing. The inside limits go with the inside letter. Mix them up, and it's all wrong.",
+     "h": "Try both"
+    },
+    {
+     "k": "q",
+     "q": "Find $\\displaystyle\\int_0^1\\!\\int_0^2 xy\\,dy\\,dx$.",
+     "qn": "Find the double integral of x y, with y from nought to two, and x from nought to one.",
+     "a": "$1$",
+     "m": 1,
+     "w": [
+      "$\\int_0^2xy\\,dy=2x$",
+      "$\\int_0^12x\\,dx$"
+     ],
+     "an": "It's one. Do y first, and you get two x. Then integrate that from nought to one."
     },
     {
      "kind": "compare",
@@ -170,7 +193,8 @@
        "orders give $\\frac\\pi4$ and $-\\frac\\pi4$"
       ]
      },
-     "say": "On the left, a continuous function on a closed rectangle: both orders agree, and products split into single integrals. On the right, an unbounded function whose two orders disagree, so the hypothesis matters."
+     "say": "When could the order matter? If the function shoots off to infinity somewhere. On the right, one way gives pi over four, and the other way gives minus that. For ordinary continuous functions, you're safe.",
+     "h": "When it goes wrong"
     }
    ]
   },
@@ -182,7 +206,7 @@
      "kind": "title",
      "title": "Double integrals over general regions",
      "sub": "Curved limits and changing the order",
-     "say": "Most regions are not rectangles. Today we integrate over regions bounded by curves, and learn to slice the same region in two different ways."
+     "say": "Real shapes aren't rectangles. Think of a lake, or a leaf. The edges curve. So how do you add things up over a shape like that? You let the limits curve as well."
     },
     {
      "kind": "list",
@@ -192,7 +216,8 @@
       "Define $\\iint_D f\\,dA=\\iint_R F\\,dA$",
       "Any rectangle containing $D$ gives the same answer"
      ],
-     "say": "The definition: put the region inside a rectangle, extend f by zero outside the region, and integrate over the rectangle. The extra part adds nothing, so any rectangle gives the same answer."
+     "say": "Put the shape inside a rectangle. Say that everything outside the shape counts as nought. Now it's a rectangle, and we know what to do. And it doesn't matter how big a box you use.",
+     "h": "Put it in a box"
     },
     {
      "kind": "region",
@@ -203,14 +228,16 @@
       1
      ],
      "show": "strips-x",
-     "say": "The region between the parabola y equals x squared and the line y equals x, cut into vertical strips. Each strip runs from the parabola at the bottom to the line at the top."
+     "say": "Here's a leaf, between a line and a parabola. Cut it into upright strips. Where does a strip start? On the parabola. Where does it stop? On the line. Those are your inside limits.",
+     "h": "A thin leaf"
     },
     {
      "kind": "equation",
      "lines": [
       "\\int_0^1\\!\\int_{x^2}^{x}xy\\,dy\\,dx=\\int_0^1\\tfrac12\\left(x^3-x^5\\right)dx=\\tfrac1{24}"
      ],
-     "say": "Integrating x times y along each vertical strip gives one half of x cubed minus x to the fifth. Adding the strips from zero to one gives one twenty-fourth."
+     "say": "So y goes from x squared up to x. Do that one first, and the y's disappear. Then x goes from nought to one. One twenty-fourth. Notice the outside limits are just numbers.",
+     "h": "Do it"
     },
     {
      "kind": "region",
@@ -221,7 +248,8 @@
       1
      ],
      "show": "strips-y",
-     "say": "The same region with horizontal strips. Now each strip enters on the line x equals y and leaves on the curve x equals the square root of y, so the region is also type two."
+     "say": "Now cut it the other way. Each strip goes in at the line, and comes out at the curve. But now you need x in terms of y. So it's from y, to root y.",
+     "h": "The other way"
     },
     {
      "kind": "compare",
@@ -241,7 +269,20 @@
        "horizontal strips, $dx\\,dy$"
       ]
      },
-     "say": "Type one regions have constant x limits and y between two curves, sliced by vertical strips. Type two regions have constant y limits and x between two curves, sliced by horizontal strips."
+     "say": "So there are two ways to do it. Up and down, or side to side. The outside limits are always numbers. If you've got a letter out there, something's gone wrong.",
+     "h": "Two ways"
+    },
+    {
+     "k": "q",
+     "q": "Reverse the order: $\\displaystyle\\int_0^1\\!\\int_0^x f\\,dy\\,dx$.",
+     "qn": "Change the order. y goes from nought to x, and x goes from nought to one.",
+     "a": "$\\int_0^1\\!\\int_y^1 f\\,dx\\,dy$",
+     "m": 1,
+     "w": [
+      "triangle $0\\le y\\le x\\le1$",
+      "for fixed $y$: $x$ from $y$ to $1$"
+     ],
+     "an": "Now x goes from y to one, and y goes from nought to one. It's the triangle under the line y equals x."
     },
     {
      "kind": "region",
@@ -252,7 +293,8 @@
       4
      ],
      "show": "strips-y",
-     "say": "The region between the parabola x equals y squared and the line x equals y plus two. Horizontal strips always run from the parabola to the line, so one integral is enough."
+     "say": "Sometimes one way's a lot nicer. Look at these strips. Every one of them goes from the parabola to the line. So it's one integral, and you're done.",
+     "h": "One way's easier"
     },
     {
      "kind": "region",
@@ -263,7 +305,8 @@
       4
      ],
      "show": "strips-x",
-     "say": "With vertical strips, the bottom of a strip is the parabola until x equals one, and then the line. This order needs the region split into two pieces."
+     "say": "Try it with upright strips. For a while, they start on the parabola. Then they start on the line. So you'd have to do it in two pieces. Always draw it first.",
+     "h": "The other's a pain"
     },
     {
      "kind": "region",
@@ -274,7 +317,8 @@
       1
      ],
      "show": "strips-y",
-     "say": "The triangle under the line y equals two x, for x from zero to one. With horizontal strips we would have to integrate e to the x squared in x, which is impossible in elementary terms."
+     "say": "Now this one's a different kind of trouble. With these strips, you'd have to integrate e to the x squared. And nobody can. So are we stuck?",
+     "h": "Stuck"
     },
     {
      "kind": "region",
@@ -285,7 +329,8 @@
       1
      ],
      "show": "strips-x",
-     "say": "Slice the same triangle vertically instead. Each strip has length two x, and that length is exactly the factor the integrand needs."
+     "say": "No. Cut the same triangle the other way. Each strip is two x tall. So a two x appears in front. And that's just what we were missing.",
+     "h": "Turn them round"
     },
     {
      "kind": "equation",
@@ -293,7 +338,8 @@
       "\\int_0^2\\!\\int_{y/2}^{1}e^{x^2}\\,dx\\,dy=\\int_0^1\\!\\int_0^{2x}e^{x^2}\\,dy\\,dx",
       "=\\int_0^1 2x\\,e^{x^2}\\,dx=e-1"
      ],
-     "say": "Changing the order turns the impossible integral into the integral of two x times e to the x squared, which is e to the x squared, so the answer is e minus one."
+     "say": "Two x, times e to the x squared. You can do that in your head. It's e minus one. The question was impossible, and then we turned it round, and it was easy.",
+     "h": "And it falls apart"
     },
     {
      "kind": "surface",
@@ -313,7 +359,8 @@
      "show": [
       "contours"
      ],
-     "say": "The gap between the paraboloid on top and the surface z equals y squared below is two minus x squared minus two y squared. It is positive inside the ellipse where the surfaces meet."
+     "say": "What about the space between two surfaces? Take the top, minus the bottom. That's your height. And where the height hits nought, that's the edge of your shape on the floor.",
+     "h": "Between two surfaces"
     },
     {
      "kind": "steps",
@@ -324,7 +371,8 @@
       "Find where a strip enters and leaves",
       "Split the region if that curve changes"
      ],
-     "say": "To change the order: sketch the region, find its corners, read off the range of the new outer variable, find where each strip enters and leaves, and split if the boundary curve changes."
+     "say": "Draw it. Find the corners. Choose the letter for the outside, and see how far it goes. Then follow one strip, from where it goes in to where it comes out. If that changes half way, split it.",
+     "h": "What to remember"
     }
    ]
   },
@@ -336,7 +384,7 @@
      "kind": "title",
      "title": "Double integrals in polar coordinates",
      "sub": "Round regions, the factor r, and the Gaussian integral",
-     "say": "Discs, rings and petals are clumsy in x and y but simple in polar coordinates. Today we find the area element in polar form and use it to evaluate the Gaussian integral."
+     "say": "Try describing a round table with x and y. You'd have square roots everywhere. Now use how far out, and which way round. Suddenly it's just nought to one, and nought to two pi. Let's use that."
     },
     {
      "kind": "region",
@@ -347,7 +395,8 @@
       0,
       1.5708
      ],
-     "say": "A polar rectangle: the radius runs from one to two and the angle from zero to a right angle. It is a quarter of a ring, not a rectangle in x and y."
+     "say": "Here's a quarter of a ring. With x and y, it'd be horrible. In polar, the distance goes from one to two, and the angle goes through a right angle. So it's as simple as a rectangle.",
+     "h": "A bit of a ring"
     },
     {
      "kind": "equation",
@@ -355,7 +404,8 @@
       "\\text{area}=\\tfrac12\\left(b^2-a^2\\right)(\\beta-\\alpha)",
       "=\\tfrac{a+b}{2}\\,(b-a)\\,(\\beta-\\alpha)=r^*\\,\\Delta r\\,\\Delta\\theta"
      ],
-     "say": "Its area is a big sector minus a small one. Factorising shows the area is exactly the mean radius times the change in radius times the change in angle."
+     "say": "But how big is a little piece? It isn't just dr times d theta. Further out, the piece is wider. Like a slice of pizza, wide at the crust. So you have to multiply by r.",
+     "h": "How big is a piece?"
     },
     {
      "kind": "equation",
@@ -363,7 +413,20 @@
       "dA=r\\,dr\\,d\\theta",
       "\\iint_D f\\,dA=\\int_\\alpha^\\beta\\!\\int_{h_1(\\theta)}^{h_2(\\theta)}f(r\\cos\\theta,r\\sin\\theta)\\,r\\,dr\\,d\\theta"
      ],
-     "say": "So in polar coordinates the area element is r d r d theta. To integrate over a polar region, the radius runs between two curves and the angle between two constants."
+     "say": "So dA is r dr d theta. That little r is the most forgotten letter in calculus. Write it down before you do anything else.",
+     "h": "Never forget the r"
+    },
+    {
+     "k": "q",
+     "q": "Find $\\displaystyle\\iint x^2+y^2\\,dA$ over the disc of radius $1$.",
+     "qn": "Find the double integral of x squared plus y squared, over the disc of radius one.",
+     "a": "$\\dfrac\\pi2$",
+     "m": 1,
+     "w": [
+      "$\\int_0^{2\\pi}\\!\\int_0^1r^3\\,dr\\,d\\theta$",
+      "$2\\pi\\cdot\\tfrac14$"
+     ],
+     "an": "Pi over two. It's r squared times r, so r cubed. That gives a quarter, times two pi."
     },
     {
      "kind": "region",
@@ -374,7 +437,8 @@
       -1.5708,
       1.5708
      ],
-     "say": "The disc bounded by the circle r equals two cos theta, centred at one on the x axis. It is traced once as theta runs from minus a right angle to plus a right angle."
+     "say": "This circle isn't in the middle. It touches the origin. So how far out you go depends on the angle. And you only need half a turn to draw it all.",
+     "h": "A circle that's moved"
     },
     {
      "kind": "region",
@@ -385,7 +449,8 @@
       -1.5708,
       1.5708
      ],
-     "say": "The region inside the cardioid r equals one plus cos theta and outside the unit circle. The curves cross at plus and minus a right angle, and the area is two plus pi over four."
+     "say": "Here we want what's inside the heart, but outside the circle. So go out from the circle to the heart. They cross at right angles up and down. It comes to two, plus pi over four.",
+     "h": "Between two curves"
     },
     {
      "kind": "region",
@@ -396,7 +461,8 @@
       -0.7854,
       0.7854
      ],
-     "say": "One petal of the rose r equals cos two theta, for theta between minus and plus a quarter of pi. Its area is one half the integral of cos squared two theta, which is pi over eight."
+     "say": "And one petal of a flower. It starts and stops at the origin, so find the angles where r is nought. Its area is pi over eight.",
+     "h": "One petal"
     },
     {
      "kind": "surface",
@@ -416,14 +482,16 @@
      "show": [
       "contours"
      ],
-     "say": "The Gaussian bump z equals e to the minus x squared plus y squared. It depends only on the distance from the origin, so its contours are circles."
+     "say": "Now for something special. This is the bell curve, spun round. You remember that nobody can integrate the bell curve. But look, it's perfectly round. That should give you an idea.",
+     "h": "A famous hill"
     },
     {
      "kind": "equation",
      "lines": [
       "\\iint_{r\\le\\rho}e^{-(x^2+y^2)}\\,dA=\\int_0^{2\\pi}\\!\\int_0^\\rho e^{-r^2}r\\,dr\\,d\\theta=\\pi\\left(1-e^{-\\rho^2}\\right)"
      ],
-     "say": "Over a disc of radius rho, the factor r is exactly what e to the minus r squared needs, and the volume is pi times one minus e to the minus rho squared."
+     "say": "In polar, there's an extra r. And r, times e to the minus r squared, you can do. So the volume under the hill's easy. And if you go out for ever, it's pi.",
+     "h": "The r saves us"
     },
     {
      "kind": "equation",
@@ -431,7 +499,8 @@
       "D_a\\subseteq[-a,a]^2\\subseteq D_{a\\sqrt2}",
       "\\pi\\left(1-e^{-a^2}\\right)\\le\\left(\\int_{-a}^a e^{-x^2}dx\\right)^2\\le\\pi\\left(1-e^{-2a^2}\\right)"
      ],
-     "say": "The square of side two a sits between the discs of radius a and a root two. Over the square the integral is the square of a single integral, so it is squeezed between two disc values."
+     "say": "But we want the flat one, not the hill. The hill is the flat one, times itself. Put a square between two circles, and it's trapped. Both circles give pi. So the square does too.",
+     "h": "Squeeze it"
     },
     {
      "kind": "equation",
@@ -439,7 +508,8 @@
       "\\int_{-\\infty}^{\\infty}e^{-x^2}\\,dx=\\sqrt\\pi",
       "\\Gamma\\left(\\tfrac12\\right)=\\sqrt\\pi,\\qquad \\int_{-\\infty}^{\\infty}\\tfrac{1}{\\sqrt{2\\pi}}e^{-x^2/2}\\,dx=1"
      ],
-     "say": "Letting a grow, both bounds tend to pi, so the Gaussian integral is root pi. It follows that gamma of one half is root pi and that the normal density integrates to one."
+     "say": "So the flat one, squared, is pi. That makes it root pi. It's one of the loveliest bits of maths there is. A curve that nobody can integrate, and we've got the exact answer.",
+     "h": "Root pi"
     },
     {
      "kind": "compare",
@@ -459,7 +529,8 @@
        "value $\\frac{\\pi}{p-1}$"
       ]
      },
-     "say": "The power test in the plane. Near the origin, r to the minus two p is integrable exactly when p is less than one; near infinity, exactly when p is greater than one."
+     "say": "What about one over a power of r? Near the middle, you need a small power. Far away, you need a big one. It's like the test for lines, except that the border's moved, because there's more room out there.",
+     "h": "Close in, or far away"
     }
    ]
   },
@@ -471,7 +542,7 @@
      "kind": "title",
      "title": "Mass, moments and probability",
      "sub": "Double integrals with a density",
-     "say": "A double integral adds up anything spread over a region with a density. Today the density is mass, then probability, and the same integrals answer both kinds of question."
+     "say": "You can balance a plate on one finger, if you find the right place. If there's a big potato on one side, that place moves. Let's find it. And then we'll see that chance works in exactly the same way."
     },
     {
      "kind": "region",
@@ -482,7 +553,8 @@
       1
      ],
      "show": "strips-x",
-     "say": "A thin plate occupies the triangle under the line y equals x, for x from zero to one. Each vertical strip carries a little mass, and adding the strips gives the total."
+     "say": "Here's a thin metal plate, a triangle. It's not the same thickness everywhere. So each little piece weighs something different. To get the whole weight, add up density times area.",
+     "h": "A flat plate"
     },
     {
      "kind": "contour",
@@ -499,7 +571,8 @@
      "show": [
       "point 0.8 0.5333"
      ],
-     "say": "Level curves of the density x times y. The plate is heaviest near the corner at one, one, and its centre of mass, marked at four fifths and eight fifteenths, is pulled toward that corner."
+     "say": "This plate's heavier up near that corner. So where's the balance point? Not in the middle. It gets pulled towards the heavy part. There it is.",
+     "h": "Heavier in one corner"
     },
     {
      "kind": "equation",
@@ -508,7 +581,19 @@
       "M_y=\\iint_D x\\cdot xy\\,dA=\\tfrac1{10},\\quad M_x=\\iint_D y\\cdot xy\\,dA=\\tfrac1{15}",
       "(\\bar x,\\bar y)=\\left(\\tfrac45,\\tfrac8{15}\\right)"
      ],
-     "say": "The mass is one eighth. The moments are one tenth and one fifteenth, and dividing each by the mass gives the centre of mass, four fifths and eight fifteenths."
+     "say": "First the mass, one eighth. Then the same again, with an extra x in it. And again, with an extra y. Divide those by the mass, and you've got the point. It's three integrals, and none of them's hard.",
+     "h": "Work it out"
+    },
+    {
+     "k": "q",
+     "q": "A plate has mass $4$ and $\\displaystyle\\iint x\\rho\\,dA=6$. Find $\\bar x$.",
+     "qn": "A plate has mass four, and the integral of x times density is six. Find x bar.",
+     "a": "$\\tfrac32$",
+     "m": 1,
+     "w": [
+      "$\\bar x=\\dfrac{M_y}{m}$"
+     ],
+     "an": "One and a half. It's the moment divided by the mass, six over four."
     },
     {
      "kind": "region",
@@ -519,14 +604,16 @@
       1
      ],
      "show": "strips-x",
-     "say": "A uniform half disc of radius one. It is symmetric about the y axis and so is its density, so the centre of mass lies on that axis."
+     "say": "Half a disc, the same thickness all over. It's the same on both sides, so it balances somewhere on the middle line. So you only need to find how high.",
+     "h": "Half a disc"
     },
     {
      "kind": "equation",
      "lines": [
       "\\bar y=\\frac{1}{\\pi a^2/2}\\int_0^\\pi\\!\\int_0^a r\\sin\\theta\\,r\\,dr\\,d\\theta=\\frac{4a}{3\\pi}"
      ],
-     "say": "In polar coordinates the moment about the x axis is two thirds a cubed. Dividing by the area gives the height of the centroid, four a over three pi."
+     "say": "Use polar. There's an r from the height, and an r from the area. You get four a over three pi. That's a bit under half way. We found that before, a different way.",
+     "h": "How high?"
     },
     {
      "kind": "equation",
@@ -535,7 +622,8 @@
       "I_0=I_x+I_y,\\qquad R=\\sqrt{I/m}",
       "I_{\\mathbf p}=I_{\\mathbf c}+m\\,\\lvert\\mathbf p-\\mathbf c\\rvert^2"
      ],
-     "say": "Second moments measure resistance to spinning. The moment about the origin is the sum of those about the two axes, and the parallel axis theorem moves the axis away from the centre of mass."
+     "say": "An ice skater pulls their arms in, and spins faster. That's because it matters how far out the weight is. Distance squared, in fact. Add that up, and you've got the moment of inertia.",
+     "h": "Hard to spin"
     },
     {
      "kind": "region",
@@ -546,7 +634,8 @@
       -1.5708,
       1.5708
      ],
-     "say": "A disc with a point of its rim at the origin. Integrating r cubed over it gives three halves m a squared, exactly what the parallel axis theorem predicts."
+     "say": "Spin a disc about its middle, and that's one number. Spin it about a point on its rim, and it's three times as hard. The parallel axis theorem tells you that straight away.",
+     "h": "Spin it about the edge"
     },
     {
      "kind": "list",
@@ -556,7 +645,8 @@
       "Volume of revolution $V=2\\pi\\bar d\\,A$",
       "Torus: $V=2\\pi b\\cdot\\pi a^2=2\\pi^2a^2b$"
      ],
-     "say": "Pappus's theorem: revolve a region about a line it does not cross, and the volume is its area times the distance its centroid travels. For a torus that is two pi squared a squared b."
+     "say": "Do you remember Pappus? Area, times how far the balance point travels. Now we can prove it in one line. The integral for the volume is just the one for the balance point.",
+     "h": "Pappus again"
     },
     {
      "kind": "surface",
@@ -573,7 +663,8 @@
       0,
       2
      ],
-     "say": "Now a probability density: two independent exponential lifetimes with rates one and two. The joint density is two e to the minus x minus two y, and its total volume is one."
+     "say": "Now change the subject. Two light bulbs. How long will each one last? This surface shows how likely every pair of times is. And the whole volume under it has to be one.",
+     "h": "Now chance"
     },
     {
      "kind": "region",
@@ -584,7 +675,8 @@
       3
      ],
      "show": "strips-x",
-     "say": "The event that X is less than Y is the region above the line y equals x. For each x, the strip runs from y equals x upward."
+     "say": "What's the chance the first bulb goes first? That's everywhere where x is less than y. So it's the part above this line. Add up the volume there.",
+     "h": "Which goes first?"
     },
     {
      "kind": "equation",
@@ -592,7 +684,8 @@
       "P(X<Y)=\\int_0^\\infty\\!\\int_x^\\infty\\lambda\\mu\\,e^{-\\lambda x-\\mu y}\\,dy\\,dx=\\frac{\\lambda}{\\lambda+\\mu}",
       "\\lambda=1,\\ \\mu=2:\\quad P(X<Y)=\\tfrac13"
      ],
-     "say": "Integrating over that region gives lambda over lambda plus mu. With rates one and two, the first lifetime is the shorter one with probability one third."
+     "say": "It comes out as lambda, over lambda plus mu. So with one and two, it's a third. The second bulb goes twice as quickly, so it's no surprise that it usually goes first.",
+     "h": "One in three"
     },
     {
      "kind": "compare",
@@ -612,7 +705,8 @@
        "$\\operatorname{Var}X+\\operatorname{Var}Y$"
       ]
      },
-     "say": "The dictionary: mass density becomes probability density with total one, the centre of mass becomes the mean, and the moment of inertia about it becomes the total variance."
+     "say": "So look. Mass turns into chance. The balance point turns into the average. And how hard it is to spin turns into how spread out things are. You've learned two subjects for the price of one.",
+     "h": "It's the same thing"
     }
    ]
   },
@@ -624,7 +718,7 @@
      "kind": "title",
      "title": "Surface area",
      "sub": "Tangent parallelograms, added up",
-     "say": "How much area does a curved surface have? We cover it with tiny flat pieces of its tangent planes, find the area of each piece, and add them up with a double integral."
+     "say": "How much paint do you need for a curved roof? You could cover it with lots of little flat tiles. Each tile's easy to measure. Smaller tiles fit better. And you know what comes next."
     },
     {
      "kind": "surface",
@@ -644,7 +738,8 @@
      "show": [
       "tangentplane 0.5 0.5"
      ],
-     "say": "Here is the paraboloid z equals x squared plus y squared, with its tangent plane at the point one half, one half. Over a small rectangle near that point, the surface and the plane almost coincide."
+     "say": "Here's a curved bowl, and a flat tile that just touches it. In a tiny patch, you can't tell the tile from the bowl. So we'll measure the tile.",
+     "h": "A tile"
     },
     {
      "kind": "list",
@@ -654,7 +749,8 @@
       "Its edges are $\\mathbf r_x\\,\\Delta x$ and $\\mathbf r_y\\,\\Delta y$",
       "Add the parallelogram areas and refine the grid"
      ],
-     "say": "The recipe: cut the shadow region into small rectangles, replace the surface above each one by a tangent parallelogram with edges r x delta x and r y delta y, then add their areas."
+     "say": "Cut up the floor underneath into little rectangles. Above each one, there's a tilted tile. We know both of its edges. So we can find how big it is. Then add them all up.",
+     "h": "Lots of tiles"
     },
     {
      "kind": "equation",
@@ -663,7 +759,8 @@
       "\\mathbf r_x\\times\\mathbf r_y=\\langle -f_x,-f_y,1\\rangle",
       "\\lvert\\mathbf r_x\\times\\mathbf r_y\\rvert\\,\\Delta A=\\sqrt{1+f_x^2+f_y^2}\\,\\Delta A"
      ],
-     "say": "The edge vectors are r x and r y. Their cross product is minus f x, minus f y, one, so each parallelogram has area root of one plus f x squared plus f y squared, times delta A."
+     "say": "The tile's a slanted shape, so use the cross product. The length of that is the area. It comes out as the root of one, plus one slope squared, plus the other slope squared.",
+     "h": "How big is a tile?"
     },
     {
      "kind": "equation",
@@ -671,7 +768,8 @@
       "A(S)=\\iint_D\\sqrt{1+f_x^2+f_y^2}\\,dA",
       "\\cos\\gamma=\\frac{1}{\\sqrt{1+f_x^2+f_y^2}},\\qquad dS=\\frac{dA}{\\cos\\gamma}"
      ],
-     "say": "In the limit the sum becomes this double integral. The integrand is one over cos gamma, where gamma is the angle between the normal and the vertical: steep pieces count for more than their shadows."
+     "say": "So the area of the roof is this integral. If it's flat, that root is just one. The steeper it is, the more roof there is for the same bit of floor. Any builder would tell you that.",
+     "h": "Steep means more"
     },
     {
      "kind": "surface",
@@ -688,7 +786,19 @@
       -3,
       3
      ],
-     "say": "A tilted plane is the simplest case. For this plane the integrand is the constant seven halves, so every piece of the plane has seven halves times the area of its shadow."
+     "say": "Try a flat slope first. The root's the same everywhere, three and a half. So the roof is three and a half times as big as the floor. No integral needed.",
+     "h": "A flat slope"
+    },
+    {
+     "k": "q",
+     "q": "Find the area of the part of $z=2x+2y$ above a floor region of area $5$.",
+     "qn": "Find the area of the part of z equals two x plus two y, above a floor of area five.",
+     "a": "$15$",
+     "m": 1,
+     "w": [
+      "$\\sqrt{1+2^2+2^2}=3$"
+     ],
+     "an": "It's fifteen. The root of one plus four plus four is three, and three times five is fifteen."
     },
     {
      "kind": "region",
@@ -699,7 +809,8 @@
       0,
       6.2832
      ],
-     "say": "For the paraboloid below height four, the shadow is the disk of radius two. Both the disk and the integrand are circular, so we switch to polar coordinates."
+     "say": "Now the bowl, up to height four. Its shadow on the floor is a disc, with radius two. It's round, so you know what to do. Go polar.",
+     "h": "A bowl"
     },
     {
      "kind": "equation",
@@ -707,7 +818,8 @@
       "A=\\int_0^{2\\pi}\\!\\int_0^2\\sqrt{1+4r^2}\\,r\\,dr\\,d\\theta",
       "=2\\pi\\left[\\tfrac{1}{12}(1+4r^2)^{3/2}\\right]_0^2=\\tfrac{\\pi}{6}\\left(17^{3/2}-1\\right)\\approx36.18"
      ],
-     "say": "With one plus four r squared under the root and the extra factor r, the substitution w equals one plus four r squared finishes it: about thirty six point one eight, nearly three times the shadow."
+     "say": "One plus four r squared, under a root, with an r outside. That's a gift. It comes to about thirty-six. The disc underneath is about twelve and a half. So there's nearly three times as much.",
+     "h": "Nearly three times"
     },
     {
      "kind": "surface",
@@ -724,7 +836,8 @@
       0,
       2.2
      ],
-     "say": "Part of the upper hemisphere of radius two. Near the rim the surface turns vertical, the slopes blow up, and the area integral over the whole disk becomes improper."
+     "say": "Now a dome. Near the edge, it goes straight up. The slope's infinite there. So we'll have to creep up on it.",
+     "h": "A dome"
     },
     {
      "kind": "equation",
@@ -733,7 +846,8 @@
       "\\int_0^{2\\pi}\\!\\int_0^a\\frac{R\\,r}{\\sqrt{R^2-r^2}}\\,dr\\,d\\theta=2\\pi R\\left(R-\\sqrt{R^2-a^2}\\right)",
       "a\\to R^-:\\quad 2\\pi R^2,\\qquad\\text{sphere: }4\\pi R^2"
      ],
-     "say": "Integrate only out to radius a, less than R, then let a tend to R. The hemisphere has area two pi R squared, and the whole sphere four pi R squared."
+     "say": "So stop just before the edge. Then let it go all the way. Half a ball is two pi R squared, and a whole one's four pi R squared. We've now found that three different ways. And they all agree.",
+     "h": "The area of a ball"
     },
     {
      "kind": "surface",
@@ -753,7 +867,8 @@
      "show": [
       "contours"
      ],
-     "say": "The saddle z equals x y. Its integrand is root of one plus x squared plus y squared, circular even though the saddle is not, so over the unit disk polar coordinates work again."
+     "say": "This one's a saddle, and it isn't round at all. But look at what goes under the root. One, plus x squared, plus y squared. That is round. So polar works anyway.",
+     "h": "A saddle"
     },
     {
      "kind": "graph",
@@ -767,7 +882,8 @@
       2
      ],
      "label": "z = cosh x",
-     "say": "When f depends on x only, the surface is a roof built on this curve. Its area is the width of the roof times the arc length of the curve, two sinh one."
+     "say": "If it only curves one way, it's like a long tunnel. So the area's just the length of the curve, times how long the tunnel is. It's nice when hard formulas turn into easy ones.",
+     "h": "A long roof"
     },
     {
      "kind": "compare",
@@ -787,7 +903,8 @@
        "Schwarz lantern: area can tend to infinity"
       ]
      },
-     "say": "Why tangent pieces? They always point the right way, so their areas converge. Inscribed triangles can fold into pleats, and Schwarz's lantern on a cylinder shows their areas can even diverge."
+     "say": "You might think, why not just use little triangles with their corners on the surface? People did think that. But they can fold up like an accordion, and the area gets bigger and bigger. Tiles that touch never do that.",
+     "h": "Why not triangles?"
     }
    ]
   },
@@ -799,7 +916,7 @@
      "kind": "title",
      "title": "Triple integrals",
      "sub": "Adding up through a solid",
-     "say": "A triple integral adds up a quantity spread through a solid, such as mass from a density. It is a limit of sums over small boxes, computed as three nested single integrals."
+     "say": "How heavy is a mountain? The rock at the bottom's been squashed, so it's denser. You can't just multiply. You have to go through it, one little cube at a time. That's a triple integral."
     },
     {
      "kind": "list",
@@ -809,7 +926,8 @@
       "Add $f(\\text{sample})\\,\\Delta V_{ijk}$ over all the boxes",
       "Let the mesh tend to zero"
      ],
-     "say": "Cut a box into small boxes, evaluate f at a sample point in each, multiply by the small volume and add. As the boxes shrink, the sums tend to the triple integral."
+     "say": "Cut it up into little cubes. For each one, take the density times the volume. Add them all up. Make the cubes smaller. You've heard this story three times now.",
+     "h": "Little cubes"
     },
     {
      "kind": "equation",
@@ -817,7 +935,8 @@
       "\\iiint_B f\\,dV=\\lim_{\\lVert P\\rVert\\to0}\\sum_{i,j,k}f(x^*_{ijk},y^*_{ijk},z^*_{ijk})\\,\\Delta V_{ijk}",
       "\\iiint_B f\\,dV=\\int_r^s\\!\\int_c^d\\!\\int_a^b f\\,dx\\,dy\\,dz\\quad(\\text{any of }3!=6\\text{ orders})"
      ],
-     "say": "That limit is the triple integral. For a continuous function on a box, Fubini's theorem lets us compute it as three single integrals, in any of the six possible orders."
+     "say": "To work it out, it's three integrals, one inside another. If it's a box, you can do them in any order. There are six. Pick the one that looks easiest.",
+     "h": "Any order"
     },
     {
      "kind": "steps",
@@ -827,7 +946,8 @@
       "Describe $D$ by limits, as for a double integral",
       "Outer limits constant, middle limits depend on the outer variable"
      ],
-     "say": "For a general solid, follow four steps: find the floor and roof for the inner variable, project to get the shadow, describe the shadow, and keep the outer limits constant."
+     "say": "If it isn't a box, think of a stick going straight up through it. Where does it go in, and where does it come out? That's the inside. Then look at the shadow on the floor. That's just a double integral.",
+     "h": "If it isn't a box"
     },
     {
      "kind": "region",
@@ -838,7 +958,8 @@
       1
      ],
      "show": "strips-x",
-     "say": "For the tetrahedron under the plane x plus y plus z equals one, the floor and roof meet along the line x plus y equals one, so the shadow is this triangle, cut into vertical strips."
+     "say": "Slice the corner off a cube of cheese. That's our shape. Its shadow on the floor is this triangle. So we know the outside limits straight away.",
+     "h": "A corner"
     },
     {
      "kind": "equation",
@@ -847,7 +968,19 @@
       "=\\int_0^1 x\\,\\frac{(1-x)^2}{2}\\,dx=\\frac{1}{24},\\qquad \\operatorname{vol}(T)=\\frac16",
       "\\bar x=\\bar y=\\bar z=\\frac14"
      ],
-     "say": "Integrating x over the tetrahedron gives one twenty fourth. Dividing by the volume, one sixth, gives x bar equals one quarter, and by symmetry the centroid is a quarter, a quarter, a quarter."
+     "say": "Up from nought to one minus x minus y. Then the triangle. The volume's a sixth. And the balance point is a quarter of the way in, every way. A triangle's was a third. See the pattern?",
+     "h": "A quarter of the way"
+    },
+    {
+     "k": "q",
+     "q": "Find $\\displaystyle\\int_0^1\\!\\int_0^2\\!\\int_0^3 x\\,dz\\,dy\\,dx$.",
+     "qn": "Find the triple integral of x, with z up to three, y up to two, and x up to one.",
+     "a": "$3$",
+     "m": 1,
+     "w": [
+      "$3\\times2\\times\\tfrac12$"
+     ],
+     "an": "It's three. z gives three, y gives two, and x gives a half."
     },
     {
      "kind": "surface",
@@ -864,7 +997,8 @@
       0,
       4
      ],
-     "say": "The roof z equals four minus x squared minus y squared over the square from minus one to one. The solid fills the space between this roof and the floor z equals zero."
+     "say": "Here's a room with a curved roof, on a square floor. How much air's in it? And how high up is the middle of all that air?",
+     "h": "Under a curved roof"
     },
     {
      "kind": "equation",
@@ -873,7 +1007,8 @@
       "M_{xy}=\\iint_D\\tfrac12(4-x^2-y^2)^2\\,dA=\\frac{1016}{45}",
       "\\bar z=\\frac{127}{75}\\approx1.693"
      ],
-     "say": "The volume is forty thirds. Integrating z first gives half the roof height squared, so the moment is one thousand and sixteen forty fifths, and z bar is about one point six nine three."
+     "say": "Do the up direction first, because it's easy. The volume's forty thirds. For the middle, there's an extra z in it. That turns into half the roof squared. So it's at about one point seven.",
+     "h": "Up first"
     },
     {
      "kind": "region",
@@ -884,7 +1019,8 @@
       1
      ],
      "show": "strips-x",
-     "say": "A solid between the parabolic cylinder y equals x squared and the plane y equals one, with roof z equals one minus y. Its shadow on the x y plane is this parabolic region."
+     "say": "This one's a wedge with a curved back. This is its shadow, from above. You could go up first, and use this picture.",
+     "h": "A wedge"
     },
     {
      "kind": "equation",
@@ -892,7 +1028,8 @@
       "V=\\int_{-1}^{1}\\!\\int_{x^2}^{1}(1-y)\\,dy\\,dx=\\int_{-1}^1\\frac{(1-x^2)^2}{2}\\,dx=\\frac{8}{15}",
       "V=\\int_0^1\\!\\int_0^{1-y}2\\sqrt y\\,dz\\,dy=\\int_0^1 2\\sqrt y\\,(1-y)\\,dy=\\frac{8}{15}"
      ],
-     "say": "With z inside, the volume is eight fifteenths. With x inside instead, the shadow on the y z plane is a triangle and the stick has length two root y. Both orders agree."
+     "say": "Or you could look at it from the side. Then the shadow's a triangle, and the stick goes across. It's eight fifteenths both ways. But one of them was a lot less work. So walk round it first.",
+     "h": "Look from the side"
     },
     {
      "kind": "list",
@@ -902,7 +1039,8 @@
       "moment of inertia $I_z=\\iiint_E(x^2+y^2)\\rho\\,dV$",
       "average value $\\frac{1}{\\operatorname{vol}(E)}\\iiint_E f\\,dV$"
      ],
-     "say": "The applications all have the same form: mass, centre of mass, moments of inertia and average values are triple integrals of the density times a suitable weight."
+     "say": "What goes inside? If it's density, you get mass. Density times x gives you the balance point. Distance squared gives you how hard it is to spin. It's always the same integral with something different in it.",
+     "h": "What it's good for"
     },
     {
      "kind": "compare",
@@ -923,7 +1061,8 @@
        "or: the cube splits into $n!$ equal pieces"
       ]
      },
-     "say": "The simplex has volume one over n factorial in n dimensions. Slicing gives a smaller simplex, so induction does it, or notice that the unit cube splits into n factorial equal pieces."
+     "say": "So a triangle's a half. That corner of cheese is a sixth. In four dimensions, it's one over twenty-four. Always one over a factorial. Think of a list of numbers. There are n factorial ways to put them in order, and each way's one equal piece of the cube.",
+     "h": "A beautiful pattern"
     }
    ]
   },
@@ -935,7 +1074,7 @@
      "kind": "title",
      "title": "Cylindrical coordinates",
      "sub": "Polar coordinates with a height",
-     "say": "Cylindrical coordinates describe a point by the polar coordinates of its shadow on the x y plane, together with its height. They make solids with a vertical axis simple."
+     "say": "A tin of beans. A cake. A lampshade. Lots of things are round one way, and straight up the other. For those, keep the height as it is, and use polar for the floor."
     },
     {
      "kind": "list",
@@ -945,7 +1084,8 @@
       "$\\tan\\theta=\\frac yx$, quadrant from the signs of $x$ and $y$",
       "$(-1,1,3)$ has $r=\\sqrt2$, $\\theta=\\frac{3\\pi}4$, $z=3$"
      ],
-     "say": "The conversions: x is r cos theta, y is r sin theta, and z stays. Here r is the distance to the axis, and theta must be read in the right quadrant, as for the point minus one, one, three."
+     "say": "So how far from the middle pole, which way round, and how high. That's all. To change, it's the same sine and cosine as before. And z just stays as z. Watch the quadrant, though.",
+     "h": "Three numbers"
     },
     {
      "kind": "compare",
@@ -966,7 +1106,8 @@
        "$x^2+y^2=2ax$: $r=2a\\cos\\theta$"
       ]
      },
-     "say": "Freezing one coordinate gives a cylinder, a half-plane or a horizontal plane. Cones, paraboloids and spheres about the z axis have equations with no theta at all."
+     "say": "Look how easy these get. r equals a number is a tube. A cone is z equals r. A bowl is z equals r squared. When there's no theta in it, it's round.",
+     "h": "Simple shapes"
     },
     {
      "kind": "equation",
@@ -975,7 +1116,8 @@
       "=\\left(r_0+\\tfrac12\\Delta r\\right)\\Delta r\\,\\Delta\\theta\\,\\Delta z",
       "dV=r\\,dz\\,dr\\,d\\theta"
      ],
-     "say": "A cylindrical box is a prism over a piece of an annulus. Its volume is exactly the mean radius times delta r, delta theta, delta z, so the volume element is r d z d r d theta."
+     "say": "A little piece is a bit of a ring, with a height. So it's wider if you're further out. That means there's an r in there, just as there was before. Don't leave it behind.",
+     "h": "There's that r again"
     },
     {
      "kind": "surface",
@@ -992,7 +1134,8 @@
       0,
       8
      ],
-     "say": "The paraboloid z equals x squared plus y squared, which is z equals r squared. Cap it with the plane z equals four to get a solid bowl."
+     "say": "Here's a bowl. Now fill it with soup, up to height four. How much soup's in it?",
+     "h": "A bowl of soup"
     },
     {
      "kind": "region",
@@ -1003,7 +1146,8 @@
       0,
       6.2832
      ],
-     "say": "The bowl and the plane meet where r equals two, so the shadow of the solid is this disk: theta from zero to two pi, and r from zero to two."
+     "say": "Look down from above, and it's a disc. The soup reaches the edge where r squared is four. So r goes from nought to two, and you go all the way round.",
+     "h": "From above"
     },
     {
      "kind": "equation",
@@ -1012,7 +1156,19 @@
       "M_{xy}=\\int_0^{2\\pi}\\!\\int_0^2\\!\\int_{r^2}^4 z\\,r\\,dz\\,dr\\,d\\theta=\\frac{64\\pi}{3}",
       "\\bar z=\\frac83"
      ],
-     "say": "With z running from r squared up to four, the volume is eight pi and the moment is sixty four pi over three. The centroid is at height eight thirds, two thirds of the way up."
+     "say": "So go up from the bowl to the top of the soup. Out from nought to two. And round. Eight pi. And the middle of the soup is two thirds of the way up, because there's more of it near the top.",
+     "h": "Eight pi"
+    },
+    {
+     "k": "q",
+     "q": "Find $\\displaystyle\\iiint\\sqrt{x^2+y^2}\\,dV$ over the cylinder $r\\le1$, $0\\le z\\le3$.",
+     "qn": "Integrate the root of x squared plus y squared, over the cylinder with r up to one, and z from nought to three.",
+     "a": "$2\\pi$",
+     "m": 1,
+     "w": [
+      "$\\int_0^{2\\pi}\\!\\int_0^3\\!\\int_0^1r\\cdot r\\,dr\\,dz\\,d\\theta$"
+     ],
+     "an": "It's two pi. That root is r, and there's another r from the volume. So r squared gives a third, times two pi, times three."
     },
     {
      "kind": "surface",
@@ -1029,7 +1185,8 @@
       0,
       3
      ],
-     "say": "The cone z equals the square root of x squared plus y squared, which is just z equals r. A solid cone about the axis is a natural cylindrical region."
+     "say": "A cone's even nicer. z equals r. The height's the same as how far out you are. So the limits write themselves.",
+     "h": "A cone"
     },
     {
      "kind": "equation",
@@ -1038,7 +1195,8 @@
       "\\text{cylinder: }\\rho\\,2\\pi h\\tfrac{a^4}{4}=\\tfrac12Ma^2",
       "\\text{cone: }\\rho\\,2\\pi h\\left(\\tfrac{a^4}{4}-\\tfrac{a^4}{5}\\right)=\\tfrac{3}{10}Ma^2"
      ],
-     "say": "The squared distance to the axis is r squared, so moments of inertia are easy. A solid cylinder has one half M a squared, and a solid cone three tenths M a squared."
+     "say": "Which is easier to spin, a solid tube, or a cone of the same weight? The cone, because more of its weight's near the middle. A half, against three tenths. The distance squared is just r squared, so it's a quick one.",
+     "h": "Which spins easier?"
     },
     {
      "kind": "region",
@@ -1049,7 +1207,8 @@
       -1.5708,
       1.5708
      ],
-     "say": "The off centre cylinder x squared plus y squared equals two x has shadow r equals two cos theta, traced once as theta runs from minus a half pi to a half pi."
+     "say": "This tube isn't in the middle. It goes down one side. But we know this circle. r equals two cosine theta, from minus a right angle to a right angle.",
+     "h": "A tube off to one side"
     },
     {
      "kind": "equation",
@@ -1057,7 +1216,8 @@
       "V=\\int_{-\\pi/2}^{\\pi/2}\\!\\int_0^{2\\cos\\theta}2\\sqrt{4-r^2}\\,r\\,dr\\,d\\theta",
       "=\\frac{16}{3}\\int_{-\\pi/2}^{\\pi/2}\\left(1-\\lvert\\sin\\theta\\rvert^3\\right)d\\theta=\\frac{16\\pi}{3}-\\frac{64}{9}"
      ],
-     "say": "Inside the sphere of radius two, the height runs between plus and minus root four minus r squared. Keeping the absolute value of sine cubed gives sixteen pi over three minus sixty four ninths."
+     "say": "So push that tube through a ball. How much comes out? Up and down is easy. But there's a trap at the end. The sine cubed has to be positive on both sides. Miss that, and you lose the sixty-four ninths.",
+     "h": "Drill a hole"
     },
     {
      "kind": "surface",
@@ -1074,7 +1234,8 @@
       0,
       1.1
      ],
-     "say": "The top of the cylinder x squared plus z squared equals one, a half pipe along the y axis. Crossing it with the same pipe along the x axis gives a solid with square slices."
+     "say": "Here's half a pipe. Now push another one through it, going the other way. What shape's inside both? You'd think it would be round. But every level slice is a square.",
+     "h": "Two pipes crossing"
     },
     {
      "kind": "compare",
@@ -1094,7 +1255,8 @@
        "spheres and cones from $O$: spherical"
       ]
      },
-     "say": "Choose cylindrical coordinates when there is one axis of symmetry. With two axes, as for the bicylinder of volume sixteen thirds, slice in Cartesian coordinates, and save spheres for spherical coordinates."
+     "say": "Use it if there's one pole that everything goes round. If there are two, like those pipes, go back to x, y, z and slice. And if it's round in every direction, there's something better. That's next.",
+     "h": "When to use it"
     }
    ]
   },
@@ -1106,7 +1268,7 @@
      "kind": "title",
      "title": "Spherical coordinates",
      "sub": "Distance, then two angles",
-     "say": "Balls, shells and cones have a centre of symmetry. Today we describe points by their distance from the origin and two angles, and integrate over round solids with ease."
+     "say": "To say where a place is on Earth, you give two angles. How far north, and how far round. Add how far you are from the centre, and you can reach anywhere in space. Let's do calculus with that."
     },
     {
      "kind": "equation",
@@ -1115,7 +1277,8 @@
       "\\rho=\\sqrt{x^2+y^2+z^2},\\qquad \\cos\\varphi=\\frac{z}{\\rho}",
       "\\rho\\ge0,\\quad 0\\le\\varphi\\le\\pi,\\quad 0\\le\\theta<2\\pi"
      ],
-     "say": "Rho is the distance from the origin, phi the angle down from the positive z axis, and theta the usual polar angle. The horizontal distance to the axis is rho sine phi."
+     "say": "Rho is how far away. Phi is how far down from the North Pole. Theta is how far round. Careful, phi starts at the top, not at the equator. So it only goes from nought to pi.",
+     "h": "Distance and two angles"
     },
     {
      "kind": "surface",
@@ -1132,7 +1295,8 @@
       0,
       2.2
      ],
-     "say": "Here is part of the upper half of the sphere of radius two. In spherical coordinates the whole sphere has the simplest possible equation: rho equals two."
+     "say": "In these letters, what's a ball? Rho equals two. That's all. No squares, no roots. You can see why people like it.",
+     "h": "A ball"
     },
     {
      "kind": "surface",
@@ -1149,7 +1313,8 @@
       0,
       2.2
      ],
-     "say": "And here is the cone z equals the square root of x squared plus y squared. Every point on it makes an angle of pi over four with the z axis, so it is phi equals pi over four."
+     "say": "And a cone? It's everywhere that's the same angle down from the pole. So phi equals pi over four. One letter, one number.",
+     "h": "A cone"
     },
     {
      "kind": "list",
@@ -1160,7 +1325,8 @@
       "$z=a$ is $\\rho=a\\sec\\varphi$",
       "$x^2+y^2+(z-a)^2=a^2$ is $\\rho=2a\\cos\\varphi$"
      ],
-     "say": "Fixing one coordinate gives a sphere, a cone, or a half-plane. Planes and shifted spheres also have short equations, such as rho equals two a cos phi for a sphere through the origin."
+     "say": "Here's a small dictionary. Even a flat ceiling isn't bad. And look at the last one. It's a ball sitting on the floor. That comes up a lot.",
+     "h": "A little dictionary"
     },
     {
      "kind": "list",
@@ -1170,7 +1336,8 @@
       "along the circle of latitude: $\\rho\\sin\\varphi\\,\\Delta\\theta$",
       "the edges are perpendicular: nearly a box"
      ],
-     "say": "A small spherical wedge has three perpendicular edges: delta rho outwards, rho delta phi along a meridian, and rho sine phi delta theta around a circle of latitude."
+     "say": "How big's a little piece? Outwards, it's d rho. Down, it's rho d phi, because it's part of a circle. Round, it's a smaller circle, so there's a sine in it. Near the pole, that circle's tiny.",
+     "h": "A little piece"
     },
     {
      "kind": "equation",
@@ -1179,7 +1346,19 @@
       "=\\rho_*^2\\sin\\varphi_*\\,\\Delta\\rho\\,\\Delta\\varphi\\,\\Delta\\theta",
       "dV=\\rho^2\\sin\\varphi\\,d\\rho\\,d\\varphi\\,d\\theta"
      ],
-     "say": "The exact volume of the wedge is a third of delta theta, times the difference of cubes, times the difference of cosines. The mean value theorem turns it into rho squared sine phi times the three increments."
+     "say": "Multiply those three. Rho squared, sine phi. That's the one to remember. If you leave it out, you'll never get the right answer.",
+     "h": "Multiply them"
+    },
+    {
+     "k": "q",
+     "q": "Find the volume of the ball $\\rho\\le3$.",
+     "qn": "Find the volume of the ball with radius three.",
+     "a": "$36\\pi$",
+     "m": 1,
+     "w": [
+      "$9\\times2\\times2\\pi$"
+     ],
+     "an": "Thirty-six pi. Rho squared gives nine, sine phi gives two, and theta gives two pi."
     },
     {
      "kind": "region",
@@ -1190,7 +1369,8 @@
       0.7854,
       2.3562
      ],
-     "say": "Slice the ice cream cone with a vertical plane through the z axis. The cut is a sector of radius two, reaching pi over four on either side of the vertical axis."
+     "say": "Here's an ice cream cone, with a round top, cut down the middle. How much ice cream? With x, y and z, you'd cry.",
+     "h": "An ice cream"
     },
     {
      "kind": "equation",
@@ -1198,7 +1378,8 @@
       "V=\\int_0^{2\\pi}\\!\\!\\int_0^{\\pi/4}\\!\\!\\int_0^2\\rho^2\\sin\\varphi\\,d\\rho\\,d\\varphi\\,d\\theta",
       "=2\\pi\\left(1-\\tfrac{\\sqrt2}{2}\\right)\\cdot\\tfrac83\\approx4.907"
      ],
-     "say": "In spherical coordinates the ice cream cone is a box, so the integral splits into three single integrals. The volume is two pi times one minus root two over two, times eight thirds."
+     "say": "But in these letters, it's a box. Nought to two, nought to pi over four, all the way round. So it splits into three easy ones. About four point nine.",
+     "h": "It's just a box"
     },
     {
      "kind": "region",
@@ -1209,7 +1390,8 @@
       0,
       3.1416
      ],
-     "say": "The ball of radius one resting on the origin, cut by a vertical plane. Measured from the vertical axis, its boundary is rho equals two cos phi, with phi from zero to pi over two."
+     "say": "And here's the ball that's sitting on the floor. How far you can go depends on which way you're looking. Straight up, it's two. Along the floor, it's nothing.",
+     "h": "A ball on the floor"
     },
     {
      "kind": "equation",
@@ -1217,7 +1399,8 @@
       "\\lVert P-Q\\rVert^2=\\rho^2+d^2-2\\rho d\\cos\\varphi",
       "\\int_0^\\pi\\frac{\\sin\\varphi\\,d\\varphi}{\\lVert P-Q\\rVert}=\\begin{cases}2/d,&\\rho<d\\\\2/\\rho,&\\rho>d\\end{cases}"
      ],
-     "say": "Newton's shell theorem rests on one angular integral. Outside a shell it gives two over d, a point mass potential. Inside, it gives two over rho, a constant, so the field vanishes."
+     "say": "Newton needed to know this. How does a hollow shell pull on you? Outside, it's as if everything was at the centre. Inside, it doesn't pull at all. This one integral proves it.",
+     "h": "Newton's shell"
     },
     {
      "kind": "graph",
@@ -1231,7 +1414,8 @@
       1.2
      ],
      "label": "field of a uniform ball",
-     "say": "The field strength of a uniform ball of radius one, against distance from its centre. It grows linearly inside the ball, then falls off like one over distance squared outside."
+     "say": "So if you dug a tunnel to the middle of the Earth, what would happen to your weight? It goes down in a straight line, if the rock's the same all through. At the centre, you'd float. Outside, it falls off like one over the distance squared.",
+     "h": "A tunnel through the Earth"
     },
     {
      "kind": "graph",
@@ -1248,7 +1432,8 @@
       "point 5"
      ],
      "label": "volume of the unit ball in n dimensions",
-     "say": "The volume of the unit ball in n dimensions, pi to the n over two divided by a gamma function. It peaks at five dimensions, about five point two six, then shrinks to zero."
+     "say": "One for fun. How big is a ball in four dimensions, or in ten? It gets bigger up to five, and then it shrinks. In twenty dimensions, there's hardly anything there. Nobody guesses that.",
+     "h": "Balls in more dimensions"
     }
    ]
   },
@@ -1260,7 +1445,7 @@
      "kind": "title",
      "title": "Change of variables",
      "sub": "How smooth maps stretch area",
-     "say": "Polar coordinates came with an extra factor r. Today we see where such factors come from, so we can invent coordinates that fit any region or integrand."
+     "say": "Draw on a balloon, and blow it up. Everything gets stretched, but not the same everywhere. If you want to know the area of your drawing, you need to know how much each bit was stretched. That's the Jacobian."
     },
     {
      "kind": "list",
@@ -1270,7 +1455,8 @@
       "$(u^2-v^2,\\,2uv)$: the grid becomes perpendicular parabolas",
       "linear maps: the grid becomes parallelograms"
      ],
-     "say": "A change of variables is a map from the u v plane to the x y plane. It carries the grid lines to curves, and small grid rectangles to small curved quadrilaterals."
+     "say": "Take a sheet of squared paper, and bend it. The lines go curvy. Each little square turns into a little bent shape. You already know one of these. It's polar.",
+     "h": "A map that bends"
     },
     {
      "kind": "equation",
@@ -1279,7 +1465,8 @@
       "\\text{area}^2=(a^2+c^2)(b^2+d^2)-(ab+cd)^2=(ad-bc)^2",
       "\\operatorname{area}T(S)=\\lvert\\det A\\rvert\\operatorname{area}S"
      ],
-     "say": "A linear map sends the unit square to the parallelogram on its columns. Its squared area simplifies to a d minus b c, squared, so every area is multiplied by the absolute determinant."
+     "say": "Start with one that keeps lines straight. A square goes to a slanted box. And how big is that? It's a d minus b c. The determinant. So every area gets multiplied by it.",
+     "h": "If it stays straight"
     },
     {
      "kind": "equation",
@@ -1288,7 +1475,8 @@
       "\\frac{\\partial(x,y)}{\\partial(u,v)}=x_uy_v-x_vy_u",
       "dA=\\left\\lvert\\frac{\\partial(x,y)}{\\partial(u,v)}\\right\\rvert du\\,dv"
      ],
-     "say": "Near any point a smooth map is almost linear, with the partial derivatives as columns. So small areas are multiplied by the absolute value of the Jacobian determinant."
+     "say": "What if it bends? Look closely, and it's nearly straight. So use the determinant of the slopes, at each point. That's the Jacobian. It tells you how much area gets stretched, just there.",
+     "h": "Close up, it's straight"
     },
     {
      "kind": "steps",
@@ -1299,7 +1487,8 @@
       "Jacobian nonzero on the interior of $S$",
       "then $\\iint_D f\\,dA=\\iint_S f(T)\\,\\lvert J\\rvert\\,du\\,dv$"
      ],
-     "say": "The theorem needs a bounded region with a thin boundary, a continuously differentiable map, and on the interior, a one to one map with nonzero Jacobian. Then the formula holds."
+     "say": "When's it allowed? The map has to be smooth. It mustn't fold over itself, or you'd count things twice. And the stretch mustn't be nought. If it's a bit wrong on the edge, that doesn't matter.",
+     "h": "The small print"
     },
     {
      "kind": "region",
@@ -1310,7 +1499,8 @@
       2
      ],
      "show": "strips-x",
-     "say": "The map sending u v to u, v times one plus u squared stretches the rectangle vertically. Each vertical strip grows by the Jacobian, one plus u squared, giving area fourteen thirds."
+     "say": "This one started off as a rectangle. Then it was stretched upwards, more and more as you go right. The stretch is one plus u squared. So add that up, and you've got the area.",
+     "h": "Stretching upwards"
     },
     {
      "kind": "region",
@@ -1320,7 +1510,8 @@
       -1,
       1
      ],
-     "say": "This tilted square has sides on the lines x plus y equals plus or minus one and x minus y equals plus or minus one. In u equals x plus y, v equals x minus y, it becomes a square."
+     "say": "Now a tilted square. Its sides are x plus y, and x minus y. So call those two u and v. In the new letters, it's an ordinary square.",
+     "h": "A tilted square"
     },
     {
      "kind": "equation",
@@ -1328,7 +1519,19 @@
       "\\frac{\\partial(u,v)}{\\partial(x,y)}=-2\\ \\Rightarrow\\ dA=\\tfrac12\\,du\\,dv",
       "\\iint_D(x+y)^2e^{x-y}\\,dA=\\tfrac12\\int_{-1}^1u^2\\,du\\int_{-1}^1e^v\\,dv=\\frac{e-e^{-1}}{3}"
      ],
-     "say": "The Jacobian of u v with respect to x y is minus two, so d A is one half d u d v. The integral splits into a product and equals e minus one over e, all over three."
+     "say": "The Jacobian this way round is minus two. We want the other way round, and no minus sign. So it's a half. And now it splits into two easy bits. That's the whole trick.",
+     "h": "And it's easy"
+    },
+    {
+     "k": "q",
+     "q": "$x=2u+v,\\ y=u-v$. Find $\\lvert J\\rvert$.",
+     "qn": "x is two u plus v, and y is u minus v. Find the size of the Jacobian.",
+     "a": "$3$",
+     "m": 1,
+     "w": [
+      "$\\det\\begin{pmatrix}2&1\\\\1&-1\\end{pmatrix}=-3$"
+     ],
+     "an": "It's three. Two times minus one, minus one times one, is minus three. Then drop the sign."
     },
     {
      "kind": "graph",
@@ -1342,7 +1545,8 @@
       5
      ],
      "label": "xy = 1, xy = 3, y = x, y = 4x",
-     "say": "The hyperbolas x y equals one and three, and the lines y equals x and four x. The four-sided region between them is a rectangle in the coordinates u equals x y, v equals y over x."
+     "say": "How do you know what to choose? Look at the edges. Here they're x y, and y over x. So use those. This odd shape turns into a rectangle.",
+     "h": "Look at the edges"
     },
     {
      "kind": "equation",
@@ -1350,7 +1554,8 @@
       "\\frac{\\partial(u,v)}{\\partial(x,y)}=\\det\\begin{pmatrix}y&x\\\\-y/x^2&1/x\\end{pmatrix}=\\frac{2y}{x}=2v",
       "\\operatorname{area}=\\int_1^3\\!\\int_1^4\\frac{dv}{2v}\\,du=\\ln4"
      ],
-     "say": "The easy Jacobian is two y over x, which is two v. Its reciprocal gives d A equals d u d v over two v, and the area comes out as the natural log of four."
+     "say": "Find the easy Jacobian, and turn it over. Then the area's a quick integral. It's log four. You never even had to solve for x and y.",
+     "h": "Log four"
     },
     {
      "kind": "region",
@@ -1360,7 +1565,8 @@
       -3,
       3
      ],
-     "say": "An ellipse with semi-axes three and two. The scaling x equals three u, y equals two v carries the unit disk onto it with Jacobian six, so its area is six pi."
+     "say": "An ellipse is just a circle that's been stretched. Three one way, two the other. So the area's six times bigger. Six pi. Pi a b, in general, and you never have to learn it again.",
+     "h": "An ellipse"
     },
     {
      "kind": "equation",
@@ -1369,7 +1575,8 @@
       "x=au,\\ y=bv,\\ z=cw:\\quad J=abc",
       "V_{\\text{ellipsoid}}=abc\\cdot\\tfrac43\\pi"
      ],
-     "say": "In three dimensions the Jacobian is a three by three determinant. For spherical coordinates it is rho squared sine phi, and scaling the unit ball by a, b and c gives the ellipsoid's volume."
+     "say": "In three dimensions, it's a three by three determinant. That's where rho squared sine phi comes from. And a stretched ball's just four thirds pi, times a b c.",
+     "h": "Three dimensions"
     },
     {
      "kind": "compare",
@@ -1388,7 +1595,8 @@
        "sign of $J$: orientation"
       ]
      },
-     "say": "In one variable the substitution rule is signed, because reversed limits absorb a negative derivative. Regions have no direction, so in several variables we use the absolute Jacobian."
+     "say": "Choose the letters so that the edges turn into numbers. Find the determinant. Take its size, because an area can't be negative. And check that you're not covering anything twice.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2844,8 +3052,8 @@
       "$\\mathbf F$ of class $C^1$ on an open set containing $E$",
       "Then $\\oiint_{\\partial E}\\mathbf F\\cdot\\mathbf n\\,dS=\\iiint_E\\nabla\\cdot\\mathbf F\\,dV$"
      ],
-     "say": "Now put lots of little boxes together. Where two of them touch, what leaves one goes into the next. So inside, it all cancels. Only the outside's left. That's the theorem.",
-     "h": "Put boxes together"
+     "say": "Put lots of little boxes together. What leaves one goes into the next, so inside it all cancels. Only the outside's left. That's the theorem. You need a solid with a closed skin, arrows pointing out, and a field that behaves itself everywhere inside.",
+     "h": "The theorem"
     },
     {
      "kind": "steps",
