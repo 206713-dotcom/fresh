@@ -23,7 +23,7 @@ return function(Host)
 			Host.tell(run.player, "step", "found", what, run.n)
 			if run.n == COUNT then
 				local t = Host.elapsed(run)
-				Host.finish(run.player, "space", math.max(1, Host.Rules.stars(t, 35, 52, 999)), ("All 8 found in %d seconds."):format(math.ceil(t)))
+				Host.finish(run.player, "space", math.max(1, if run.gold then Host.Rules.stars(t, 70, 100, 999) else Host.Rules.stars(t, 35, 52, 999)), ("All 8 found in %d seconds."):format(math.ceil(t)))
 			end
 		end
 	end

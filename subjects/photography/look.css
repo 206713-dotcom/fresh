@@ -1,0 +1,11 @@
+/* Fresh Photography: near-black, paper white and safelight red-orange. Topics are laid out like strips of film, lessons like prints. Loaded last. */
+:root { --tone: #c2410c; --accent: #a8360a; --accent-2: #1f6f78; --cam: #b8400f; --see: #1f6f78; --lab: #a3224a; --port: #4a5160; --motif: none; }
+body::before { background: linear-gradient(180deg, #e3e0db 0, #efede9 460px, #f7f6f4 1100px, #f7f6f4 100%); }
+#view .wow { --wow-sky: #14161c; --wow-go: #ff9a4d; --wow-go-ink: #2a1204; --wow-sky-chip: #0e1015; }
+/* a topic is a strip of film: dark edges with their holes */
+.topic.panel { position: relative; padding-top: 44px; padding-bottom: 44px; border: 0; border-radius: 10px; background: #fff; overflow: hidden; }
+.topic.panel::before, .topic.panel::after { content: ""; position: absolute; left: 0; right: 0; height: 24px; background: linear-gradient(90deg, #1b1e25 13px, transparent 0) 0 0 / 26px 100%, linear-gradient(#1b1e25 7px, #efedea 0 17px, #1b1e25 0); border-radius: 0; }
+.topic.panel::before { top: 0; } .topic.panel::after { bottom: 0; }
+/* a lesson is a print with a white border */
+.lcard { border-radius: 5px; padding: 10px; background: #fff; box-shadow: 0 1px 2px rgba(20, 22, 28, .16), 0 8px 22px -14px rgba(20, 22, 28, .5); }
+.stg { border-radius: 6px; } .file { border-radius: 6px; }

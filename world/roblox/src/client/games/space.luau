@@ -37,7 +37,7 @@ return function(ctx)
 		Hud.fade(false)
 	end)
 
-	local on = false
+	local on, ping, last, count = false, 0, nil, 0
 	ctx.every(function()
 		local root = ctx.root()
 		if not on or not root then return end
@@ -47,7 +47,17 @@ return function(ctx)
 			if d < near then best, near = i, d end
 		end
 		if not best then return end
-		ctx.point(left[best].Position, left[best]:GetAttribute("Title"))
+		if ctx.gold then -- no beam: pings that quicken, and a word for how close
+			local now = os.clock()
+			if now - ping > math.clamp(near / 45, 0.18, 1.3) then
+				ping = now
+				Hud.sound("tick")
+				Hud.goal(if near < 14 then "Hot!" elseif near < 28 then "Warm" elseif near < 48 then "Cool" else "Cold", ("%d of 8 found. %s"):format(count, if last and near < last - 0.2 then "Getting closer!" elseif last and near > last + 0.2 then "Getting further away." else "The pings speed up as you get close."), if near < 14 then C.coral elseif near < 28 then C.peach else C.say)
+				last = near
+			end
+		else
+			ctx.point(left[best].Position, left[best]:GetAttribute("Title"))
+		end
 		if near < 9 and os.clock() - (asked[best] or 0) > 0.5 then
 			asked[best] = os.clock()
 			ctx.send(best)
@@ -65,6 +75,7 @@ return function(ctx)
 		found = function(i, n)
 			local find = left[i]
 			left[i] = nil
+			count, last = n, nil
 			Hud.tune({ 1 + n * 0.08, 1.3 + n * 0.08 })
 			Hud.goal(("%d of 8 found"):format(n))
 			if find then Hud.shout(find:GetAttribute("Title"), find:GetAttribute("Fact"), C.lime, 2.6) end

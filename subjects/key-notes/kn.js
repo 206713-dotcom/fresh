@@ -4,7 +4,7 @@
    Notes are data/<subject>.json, format in FORMAT.md; the pictures are art.js and scenes.js. Cards a student knows are kept in kn-known:<subject>. */
 (() => {
   'use strict';
-  const V = 6, SUBJECTS = window.KN_SUBJECTS, ART = window.KN_ART || {}, main = document.getElementById('main'), root = document.documentElement;
+  const V = 7, SUBJECTS = window.KN_SUBJECTS, ART = window.KN_ART || {}, main = document.getElementById('main'), root = document.documentElement;
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = { get(k, d) { try { const v = JSON.parse(localStorage.getItem('kn-' + k)); return v == null ? d : v; } catch { return d; } }, set(k, v) { try { localStorage.setItem('kn-' + k, JSON.stringify(v)); } catch { /* private window */ } } };
@@ -12,7 +12,7 @@
   const ARROW = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const data = {};   // subject id -> its notes, once loaded
   // each group of subjects: its address, its short name in the bar and its dot
-  const AREAS = { 'Maths and technology': ['maths', 'Maths and tech', '#1f6fe0'], Sciences: ['sciences', 'Sciences', '#2c7a46'], 'English and Chinese': ['languages', 'English and Chinese', '#b8391f'], Humanities: ['humanities', 'Humanities', '#8a4f22'], Business: ['business', 'Business', '#17634a'], 'Arts and sport': ['arts', 'Arts and sport', '#6b2f86'] };
+  const AREAS = { 'Maths and technology': ['maths', 'Maths and tech', '#1f6fe0'], Sciences: ['sciences', 'Sciences', '#2c7a46'], Languages: ['languages', 'Languages', '#b8391f'], Humanities: ['humanities', 'Humanities', '#8a4f22'], Business: ['business', 'Business', '#17634a'], 'Arts and sport': ['arts', 'Arts and sport', '#6b2f86'] };
   const findBox = $('#knFind'), menu = $('#menu');
   let now = null;    // { s: the subject, d: its notes, ext: Extended shown }
 

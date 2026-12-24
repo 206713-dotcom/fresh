@@ -9,12 +9,15 @@ return function(ctx, info)
 		back[i] = { squares[i].Color, squares[i].Material }
 	end
 	local at, busy, k = info.start, true, 1
+	local shut = {}
+	for _, i in info.shut do shut[i] = true end
 	local function plain()
-		for i, s in squares do s.Color, s.Material = back[i][1], back[i][2] end
+		for i, s in squares do s.Color, s.Material = if shut[i] then C.no else back[i][1], back[i][2] end
 	end
 	local function show()
 		plain()
 		for _, m in Rules.knightMoves(at) do
+			if shut[m] then continue end
 			squares[m].Color, squares[m].Material = if m == info.targets[k] then C.peach else C.yes, Enum.Material.Neon
 		end
 	end
@@ -25,6 +28,7 @@ return function(ctx, info)
 		if t then star:PivotTo(CFrame.new(squares[t].Position + Vector3.new(0, 5.5 + math.sin(spin) * 0.5, 0)) * CFrame.Angles(0, spin, 0)) end
 	end)
 	ctx.after(function()
+		shut = {}
 		plain()
 		star:PivotTo(starHome)
 	end)
@@ -59,7 +63,9 @@ return function(ctx, info)
 		local hit = workspace:Raycast(ray.Origin, ray.Direction * 600, look)
 		local i = hit and tonumber(string.sub(hit.Instance.Name, 3))
 		if not i then return end
-		if table.find(Rules.knightMoves(at), i) then
+		if shut[i] then
+			Hud.shout("Guarded", "Red squares are out of bounds", C.no, 1.2)
+		elseif table.find(Rules.knightMoves(at), i) then
 			busy = true
 			ctx.send(i)
 			task.delay(2, function() busy = false end)

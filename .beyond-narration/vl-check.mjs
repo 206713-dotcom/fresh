@@ -19,7 +19,7 @@ const ids = process.argv.slice(2).length ? process.argv.slice(2) : readdirSync(R
 const KINDS = new Set(['pts', 'def', 'eq', 'draw', 'fx', 'calc', 'q', 'xq', 'tip', 'tbl', 'sum']);
 const ITEMS = { line: ['x1', 'y1', 'x2', 'y2'], arrow: ['x1', 'y1', 'x2', 'y2'], path: ['pts'], circle: ['x', 'y', 'r'], rect: ['x', 'y', 'w', 'h'], text: ['x', 'y', 's'], tex: ['x', 'y', 's'], charge: ['x', 'y'], field: ['charges'], equip: ['charges'], plates: ['x', 'y', 'w', 'h'], bfield: ['x', 'y', 'w', 'h'], sym: ['x', 'y'], wirefield: ['x', 'y'], solenoid: ['x', 'y', 'w', 'h'], circuit: ['parts'], flow: ['pts'], graph: ['x', 'y', 'w', 'h', 'xr', 'yr'], phasor: ['x', 'y', 'r'], particle: ['x', 'y', 'r'], mover: ['x', 'y'], magnet: ['x', 'y'], coil: ['x', 'y', 'w', 'h'], meter: ['x', 'y'], drift: ['x', 'y', 'w', 'h'], hl: ['x', 'y', 'w', 'h'], strike: ['x1', 'y1', 'x2', 'y2'], brace: ['x1', 'y1', 'x2', 'y2'], angle: ['x', 'y', 'a0', 'a1'] };
 const PARTS = new Set(['wire', 'cell', 'battery', 'res', 'var', 'lamp', 'cap', 'switch', 'A', 'V', 'G', 'ind', 'ac', 'diode', 'fuse', 'node']);
-const WPS = 2.75;   // the recorded voice (Kokoro af_heart at speed 1.0) reads about 165 words a minute
+const WPS = 2.75;   // the recorded voice reads about 165 words a minute
 
 // a canvas that checks every number it is given
 function mockCanvas(errs, where) {

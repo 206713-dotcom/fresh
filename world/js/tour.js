@@ -1,6 +1,6 @@
 // The Fresh World page: the game's real islands, flown around in the browser. Nothing moves when off the screen or for reduced motion.
-import { build, dusk, THREE } from './scene.js?v=2';
-import { people } from './people.js?v=2';
+import { build, dusk, THREE } from './scene.js?v=3';
+import { people } from './people.js?v=3';
 import { PLACES } from './places.js';
 
 // When the game is on Roblox, paste its link here (https://www.roblox.com/games/…) and every "opening soon" becomes a Play button.
@@ -56,7 +56,7 @@ function frame(t) {
   if (still.matches) { now.at.copy(want.at); for (const k of ['far', 'yaw', 'pitch', 'ox', 'oy']) now[k] = want[k]; draw(); return; }
   clock += dt; if (!held && open < 0 && !pins.matches(':hover, :focus-within')) want.yaw += dt * 1.1;
   const k = 1 - Math.exp(-dt * (held ? 14 : 2.5)); now.at.lerp(want.at, k); for (const n of ['far', 'yaw', 'pitch', 'ox', 'oy']) now[n] += (want[n] - now[n]) * k;
-  for (const s of world.spinners) s.rotation.y = clock * .28;
+  for (const s of world.spinners) s.rotation.y = clock * s.userData.pace;
   crowd.step(clock); draw();
   if (++frames > 20 && gap < 400) { slow += gap > 36 ? 1 : -.5; slow = Math.max(0, slow); if (slow > 12 && ratio > .7) { ratio = Math.max(.7, ratio * .8); slow = 0; size(); } }     // fewer pixels on a slow device
   wake();
@@ -109,7 +109,7 @@ async function start() {
   r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   ratio = Math.min(devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 1.75);
   r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
-  const parts = await (await fetch(new URL('../world.json?v=1', import.meta.url))).json();
+  const parts = await (await fetch(new URL('../world.json?v=2', import.meta.url))).json();
   scene = new THREE.Scene(); const { sun } = dusk(scene); if (small || matchMedia('(pointer: coarse)').matches) sun.shadow.mapSize.set(2048, 2048);
   world = await build(parts); crowd = people(PLACES); scene.add(world.root, crowd.mesh);
   cam = new THREE.PerspectiveCamera(42, 1, 4, 5200);
