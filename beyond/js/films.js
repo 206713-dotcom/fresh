@@ -156,7 +156,7 @@
     const head = s.h ? `<h4 class="fm-h" data-at="0">${inl(s.h)}</h4>` : '';
     if (MORE[s.kind]) return head + (MORE[s.kind].overlay ? MORE[s.kind].overlay(st) || '' : '');
     switch (s.kind) {
-      case 'title': return `<div class="fm-title"><p class="fm-kick" data-at="0">Fresh Beyond</p><h3 data-at="0">${inl(s.title)}</h3>${s.sub ? `<p class="fm-sub" data-at="0.4">${inl(s.sub)}</p>` : ''}</div>`;
+      case 'title': return `<div class="fm-title${s.title.length > 26 ? ' is-long' : ''}"><p class="fm-kick" data-at="0">Fresh Beyond</p><h3 data-at="0">${inl(s.title)}</h3>${s.sub ? `<p class="fm-sub" data-at="0.4">${inl(s.sub)}</p>` : ''}</div>`;
       case 'list': { const L = s.items || [], n = L.length; return `${head}<div class="fm-list${s.h ? ' has-h' : ''} vl-fit">${s.title && !s.h ? `<h4 data-at="0">${inl(s.title)}</h4>` : ''}<ul>${L.map((x, i) => `<li data-cur${at(i, n, lead(n))}>${inl(x)}</li>`).join('')}</ul></div>`; }
       case 'steps': { const L = (s.steps || []).slice(0, 6), n = L.length; return `${head}<div class="fm-steps${s.h ? ' has-h' : ''} vl-fit"><ol>${L.map((x, i) => `<li data-cur${at(i, n, lead(n))}><b>${i + 1}</b><span>${inl(x)}</span></li>`).join('')}</ol></div>`; }
       case 'compare': { const col = (c, k) => `<div class="fm-col" data-cur${at(k, 2, M > 2 ? lead(2) : 0)}><h4>${inl((c || {}).title || '')}</h4><ul>${((c || {}).items || []).map(x => `<li>${inl(x)}</li>`).join('')}</ul></div>`; return `${head}<div class="fm-compare${s.h ? ' has-h' : ''} vl-fit">${col(s.left, 0)}${col(s.right, 1)}</div>`; }

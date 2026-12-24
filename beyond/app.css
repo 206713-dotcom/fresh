@@ -291,6 +291,7 @@ a.course:hover { border-color: rgba(228, 238, 178, .5); color: var(--text); tran
 .fm-ov .katex { color: inherit; }
 .fm-title { position: absolute; inset: 0; right: 40%; display: grid; align-content: center; justify-items: start; gap: .8em; padding: 0 0 1.5em 3.4em; }
 .fm-kick { font: 500 .95em var(--ui); letter-spacing: .3em; text-transform: uppercase; color: var(--lime); } .fm-title h3 { font-weight: 300; font-size: 3.5em; line-height: 1.06; letter-spacing: -.02em; text-wrap: balance; text-shadow: 0 0 .5em rgba(10, 25, 20, .8); } .fm-sub { font: italic 400 1.5em/1.35 var(--display); color: var(--text-2); text-wrap: balance; text-shadow: 0 0 .6em rgba(10, 25, 20, .9); }
+.fm-title.is-long h3 { font-size: 2.9em; } .fm-title.is-long { gap: .6em; padding-bottom: 0; }
 .fm-h { position: absolute; left: 1.7em; top: .62em; margin: 0; font: 400 calc(1.65em / var(--k, 1))/1.15 var(--display); color: var(--text); max-width: 21em; }
 /* boards: the line being spoken is bright, the ones before it step back */
 .fm-ov .fm-list, .fm-ov .fm-steps, .fm-ov .fm-eq { inset: 5% 6% 6%; justify-content: center; } .fm-ov .fm-list.has-h, .fm-ov .fm-steps.has-h, .fm-ov .fm-eq.has-h { top: 15%; }
@@ -307,7 +308,7 @@ a.course:hover { border-color: rgba(228, 238, 178, .5); color: var(--text); tran
 .fm-line { font-size: 1.8em; color: var(--text-2); transition: color .4s; padding: .1em .6em; border-radius: .4em; border: 1px solid transparent; } .fm-eq.n1 .fm-line, .fm-eq.n2 .fm-line, .fm-eq.n3 .fm-line { font-size: 2.15em; } .fm-line.is-cur { color: var(--text); } .fm-line.is-cur.is-box { color: var(--gold-2); border-color: rgba(232, 189, 98, .6); background: rgba(232, 189, 98, .1); } .fm-line .katex-display { margin: .12em 0; }
 .fm-label { position: absolute; right: 2em; top: .85em; font-size: 1.3em; padding: .2em .7em; border-radius: .6em; background: rgba(10, 25, 20, .75); color: var(--lime); } .fm-label { max-width: 58%; } .fm-label sup, .fm-label sub { font-size: .7em; line-height: 0; } .fm-label.is-under { right: auto; left: 1.4em; top: 2.05em; max-width: calc(100% - 2.8em); padding: .1em .6em; } .fm-label .fm-lim { color: var(--peach); margin-left: .6em; }
 .is-film .vt-q { inset: 8% 9% 10%; justify-content: center; } .is-film .vt-q .vk { font-size: 1em; } .is-film .vt-qq { font: 400 2.1em/1.35 var(--display); text-wrap: balance; }
-.is-film .vt-qq.is-dim { font-size: 1.4em; margin-bottom: .7em; } .is-film .vt-a { font: 400 2.9em/1.2 var(--display); margin-bottom: .45em; } .is-film .vt-why { list-style: none; padding: 0; gap: .5em; font-size: 1.6em; }
+.is-film .vt-qq .katex { white-space: nowrap; } .is-film .vt-qq.is-dim { font-size: 1.4em; margin-bottom: .7em; } .is-film .vt-a { font: 400 2.9em/1.2 var(--display); margin-bottom: .45em; } .is-film .vt-why { list-style: none; padding: 0; gap: .5em; font-size: 1.6em; }
 .fm-label i { margin: 0 .5em; opacity: .5; font-style: normal; }
 .fm-read { position: absolute; right: 2.1em; top: 3.2em; font: 500 1.3em var(--ui); color: var(--gold-2); font-variant-numeric: tabular-nums; }
 .film-wait { aspect-ratio: 16 / 10.4; } .film-host .film-big { top: auto; bottom: 7%; left: auto; right: 5%; transform: none; }
