@@ -1162,8 +1162,8 @@
       track.setAttribute('aria-valuemax', Math.round(TOTAL));
     }
 
-    // ---------- the narration (Kokoro, af_heart), used only if it was made from these captions ----------
-    const MEDIA = 'https://junyi-chai.github.io/fresh-media/riemann/audio/intro.mp3';
+    // ---------- the narration, used only if it was made from these captions ----------
+    const MEDIA = 'https://junyi-chai.github.io/fresh-media/riemann/audio/intro-2.mp3';
     let au = null, wait = 0, sound = true;
     try { sound = localStorage.getItem('rh-film-sound') !== 'off'; } catch (e) { /* private mode */ }
     function soundUI() { sndB.textContent = sound ? '🔊' : '🔇'; sndB.setAttribute('aria-pressed', String(sound)); sndB.setAttribute('aria-label', sound ? 'Sound on' : 'Sound off'); }

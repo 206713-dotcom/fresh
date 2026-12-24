@@ -823,8 +823,8 @@
       track.setAttribute('aria-valuemax', Math.round(TOTAL));
     }
 
-    // ---------- the narration: one recording (Kokoro, af_heart) from the media site, used only if it matches the captions ----------
-    const MEDIA = 'https://junyi-chai.github.io/fresh-media/riemann/audio/film.mp3';
+    // ---------- the narration: one recording from the media site, used only if it matches the captions ----------
+    const MEDIA = 'https://junyi-chai.github.io/fresh-media/riemann/audio/film-2.mp3';
     let au = null, wait = 0, sound = true;
     try { sound = localStorage.getItem('rh-film-sound') !== 'off'; } catch (e) { /* private mode */ }
     function soundUI() { sndB.textContent = sound ? '🔊' : '🔇'; sndB.setAttribute('aria-pressed', String(sound)); sndB.setAttribute('aria-label', sound ? 'Sound on' : 'Sound off'); }
