@@ -1,1 +1,4374 @@
-{"part": "ps-b", "films": []}
+{
+ "part": "ps-b",
+ "films": [
+  {
+   "lecture": "ps-3-1",
+   "title": "Counting without a list",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Counting without a list",
+     "sub": "Multiply, divide, and correct what you counted twice",
+     "items": [
+      {
+       "t": "graph",
+       "size": 1,
+       "cx": 720,
+       "cy": 285,
+       "nodes": [],
+       "edges": [],
+       "arcs": [
+        {
+         "x": -62,
+         "y": -38,
+         "r": 108,
+         "col": "gold",
+         "fill": 1,
+         "t": 0.2
+        },
+        {
+         "x": 62,
+         "y": -38,
+         "r": 108,
+         "col": "blue",
+         "fill": 1,
+         "t": 0.7
+        },
+        {
+         "x": 0,
+         "y": 66,
+         "r": 108,
+         "col": "rose",
+         "fill": 1,
+         "t": 1.2
+        }
+       ]
+      }
+     ],
+     "say": "How many ways are there? You could write them all down. After thirty you'd get confused, and after a hundred you'd give up. Good counters never make a list. They ask, how would I build one of these?"
+    },
+    {
+     "kind": "la",
+     "h": "And, or",
+     "t": "graph",
+     "side": [
+      "And: $3\\cdot4=12$",
+      "Or: $3+4=7$"
+     ],
+     "size": 16,
+     "sat": [
+      2,
+      4
+     ],
+     "nodes": [
+      {
+       "x": -170,
+       "y": -110,
+       "col": "gold"
+      },
+      {
+       "x": -170,
+       "y": 0,
+       "col": "gold"
+      },
+      {
+       "x": -170,
+       "y": 110,
+       "col": "gold"
+      },
+      {
+       "x": 170,
+       "y": -150,
+       "col": "blue"
+      },
+      {
+       "x": 170,
+       "y": -50,
+       "col": "blue"
+      },
+      {
+       "x": 170,
+       "y": 50,
+       "col": "blue"
+      },
+      {
+       "x": 170,
+       "y": 150,
+       "col": "blue"
+      }
+     ],
+     "edges": [
+      {
+       "a": 0,
+       "b": 3,
+       "at": 1.0,
+       "w": 2.4
+      },
+      {
+       "a": 0,
+       "b": 4,
+       "at": 1.12,
+       "w": 2.4
+      },
+      {
+       "a": 0,
+       "b": 5,
+       "at": 1.24,
+       "w": 2.4
+      },
+      {
+       "a": 0,
+       "b": 6,
+       "at": 1.36,
+       "w": 2.4
+      },
+      {
+       "a": 1,
+       "b": 3,
+       "at": 1.48,
+       "w": 2.4
+      },
+      {
+       "a": 1,
+       "b": 4,
+       "at": 1.6,
+       "w": 2.4
+      },
+      {
+       "a": 1,
+       "b": 5,
+       "at": 1.72,
+       "w": 2.4
+      },
+      {
+       "a": 1,
+       "b": 6,
+       "at": 1.84,
+       "w": 2.4
+      },
+      {
+       "a": 2,
+       "b": 3,
+       "at": 1.96,
+       "w": 2.4
+      },
+      {
+       "a": 2,
+       "b": 4,
+       "at": 2.08,
+       "w": 2.4
+      },
+      {
+       "a": 2,
+       "b": 5,
+       "at": 2.2,
+       "w": 2.4
+      },
+      {
+       "a": 2,
+       "b": 6,
+       "at": 2.32,
+       "w": 2.4
+      }
+     ],
+     "say": "You've got three shirts, and four pairs of trousers. Each shirt goes with each pair. That's twelve outfits, because and means times. But if you just want one thing to wash, a shirt or a pair of trousers, that's three plus four. Or means plus."
+    },
+    {
+     "kind": "equation",
+     "h": "Start with the difficult place",
+     "lines": [
+      "\\text{even, three different digits}",
+      "\\text{ends in }0:\\;9\\cdot8=72",
+      "\\text{ends in }2,4,6,8:\\;4\\cdot8\\cdot8=256"
+     ],
+     "say": "How many three-digit numbers are even, with three different digits? The last place is fussy, and so is the first one. So begin there. If the number ends in nought, the first digit is free. If it doesn't, the first digit has one choice less. Two cases, and you add them."
+    },
+    {
+     "k": "q",
+     "q": "How many four-digit numbers have at least one $7$? What is the quickest way?",
+     "qn": "How many four-digit numbers have at least one seven? What's the quickest way?",
+     "o": [
+      "Count one, two, three, four sevens",
+      "Count those with **no** $7$ and subtract",
+      "Try them all"
+     ],
+     "c": 1,
+     "a": "Count those with **no** $7$ and subtract",
+     "w": [
+      "No $7$: $8\\cdot9\\cdot9\\cdot9=5832$",
+      "$9000-5832=3168$"
+     ],
+     "an": "Count the ones without a seven, and take them away. At least one is always awkward, but none is easy. Eight times nine times nine times nine have no seven. The rest do."
+    },
+    {
+     "kind": "la",
+     "h": "Six people, one round table",
+     "t": "graph",
+     "side": [
+      "$6!=720$ in a row",
+      "$6$ turns look the same",
+      "$\\dfrac{720}6=120$"
+     ],
+     "ring": 6,
+     "r": 150,
+     "size": 26,
+     "labs": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+     ],
+     "sat": [
+      1,
+      3,
+      5
+     ],
+     "arcs": [
+      {
+       "x": 0,
+       "y": 0,
+       "r": 95,
+       "col": "lime",
+       "fill": 1
+      }
+     ],
+     "edges": [],
+     "say": "Six people sit down at a round table. In a row, there'd be seven hundred and twenty ways. But turn the table a little, and everybody still has the same neighbours. There are six turns like that. So each seating was counted six times. Divide by six."
+    },
+    {
+     "kind": "list",
+     "h": "Too many, then divide",
+     "items": [
+      "BANANA: $6!$ if all letters were different",
+      "Swap the A's: $3!$. Swap the N's: $2!$",
+      "$\\frac{720}{6\\cdot2}=60$ words"
+     ],
+     "say": "It's the same with words. Take the word banana. If all the letters were different, you'd get seven hundred and twenty words. But you can swap the three A's among themselves, and the two N's, and nobody sees it. So divide by six, and by two. Sixty words."
+    },
+    {
+     "kind": "la",
+     "h": "Stars and bars",
+     "t": "flips",
+     "side": [
+      "$7$ stars, $2$ bars",
+      "$\\binom92=36$ ways"
+     ],
+     "s": 46,
+     "cx": 290,
+     "sat": [
+      2,
+      4.4
+     ],
+     "seq": [
+      {
+       "v": [
+        "★",
+        "★",
+        "|",
+        "★",
+        "★",
+        "★",
+        "★",
+        "|",
+        "★"
+       ],
+       "lab": "2, 4, 1"
+      },
+      {
+       "v": [
+        "★",
+        "|",
+        "★",
+        "★",
+        "★",
+        "|",
+        "★",
+        "★",
+        "★"
+       ],
+       "lab": "1, 3, 3",
+       "at": 4
+      },
+      {
+       "v": [
+        "|",
+        "★",
+        "★",
+        "★",
+        "★",
+        "★",
+        "|",
+        "★",
+        "★"
+       ],
+       "lab": "0, 5, 2",
+       "at": 4.35
+      },
+      {
+       "v": [
+        "★",
+        "★",
+        "★",
+        "|",
+        "|",
+        "★",
+        "★",
+        "★",
+        "★"
+       ],
+       "lab": "3, 0, 4",
+       "at": 4.7
+      }
+     ],
+     "say": "Now give seven sweets to three children. Some may get none. Put the sweets in a row, and lay two sticks between them. Everything before the first stick goes to the first child, and so on. Move the sticks, and you've shared them in another way."
+    },
+    {
+     "k": "q",
+     "q": "$10$ equal sweets for $4$ children, some may get none. How many ways?",
+     "qn": "Ten sweets, four children, and some may get none. How many ways are there?",
+     "o": [
+      "$\\binom{13}3$",
+      "$\\binom{10}4$",
+      "$4^{10}$"
+     ],
+     "c": 0,
+     "a": "$\\binom{13}3$",
+     "w": [
+      "$10$ stars and $3$ bars: $13$ places",
+      "Choose $3$ places for the bars"
+     ],
+     "an": "Choose three out of thirteen. Four children need three sticks. So there are ten sweets and three sticks, thirteen places in a row, and you choose which three are sticks. That's two hundred and eighty-six."
+    },
+    {
+     "kind": "la",
+     "h": "When groups overlap",
+     "t": "graph",
+     "side": [
+      "$500+333+200$",
+      "$-166-66-100$",
+      "$+33$",
+      "$=734$"
+     ],
+     "size": 1,
+     "cx": 285,
+     "sat": [
+      1,
+      2,
+      4,
+      4.4
+     ],
+     "nodes": [],
+     "edges": [],
+     "arcs": [
+      {
+       "x": -68,
+       "y": -42,
+       "r": 118,
+       "col": "gold",
+       "fill": 1,
+       "at": 1
+      },
+      {
+       "x": 68,
+       "y": -42,
+       "r": 118,
+       "col": "blue",
+       "fill": 1,
+       "at": 1.2
+      },
+      {
+       "x": 0,
+       "y": 74,
+       "r": 118,
+       "col": "rose",
+       "fill": 1,
+       "at": 1.4
+      }
+     ],
+     "say": "How many numbers up to a thousand are multiples of two, three or five? Add the three groups. But everything in an overlap has been counted twice, so take the overlaps away. And now the middle has gone three times in, three times out. So put it back once."
+    },
+    {
+     "kind": "la",
+     "h": "Everybody gets the wrong one",
+     "t": "graph",
+     "side": [
+      "$24-24+12-4+1=9$",
+      "More than a third of all ways"
+     ],
+     "size": 24,
+     "sat": [
+      4,
+      5
+     ],
+     "nodes": [
+      {
+       "x": -150,
+       "y": -150,
+       "lab": "A",
+       "col": "gold"
+      },
+      {
+       "x": -150,
+       "y": -50,
+       "lab": "B",
+       "col": "gold"
+      },
+      {
+       "x": -150,
+       "y": 50,
+       "lab": "C",
+       "col": "gold"
+      },
+      {
+       "x": -150,
+       "y": 150,
+       "lab": "D",
+       "col": "gold"
+      },
+      {
+       "x": 150,
+       "y": -150,
+       "lab": "a",
+       "col": "blue"
+      },
+      {
+       "x": 150,
+       "y": -50,
+       "lab": "b",
+       "col": "blue"
+      },
+      {
+       "x": 150,
+       "y": 50,
+       "lab": "c",
+       "col": "blue"
+      },
+      {
+       "x": 150,
+       "y": 150,
+       "lab": "d",
+       "col": "blue"
+      }
+     ],
+     "edges": [
+      {
+       "a": 0,
+       "b": 5,
+       "at": 1,
+       "col": "rose"
+      },
+      {
+       "a": 1,
+       "b": 4,
+       "at": 1.2,
+       "col": "rose"
+      },
+      {
+       "a": 2,
+       "b": 7,
+       "at": 1.4,
+       "col": "rose"
+      },
+      {
+       "a": 3,
+       "b": 6,
+       "at": 1.6,
+       "col": "rose"
+      }
+     ],
+     "say": "Four students swap their tests at random. In how many ways does nobody get their own? There are twenty-four ways to swap. Take away those where somebody does. Correct for pairs, for threes, for all four. You end up with nine."
+    },
+    {
+     "k": "q",
+     "q": "A committee of $4$ from $6$ women and $5$ men, with at least one man. Someone counts $5\\cdot\\binom{10}3$. What is wrong?",
+     "qn": "Pick a committee of four, from six women and five men, with at least one man. Somebody says, choose one of the five men, then any three of the other ten. What's wrong?",
+     "o": [
+      "Nothing",
+      "It counts some committees several times",
+      "It misses some committees"
+     ],
+     "c": 1,
+     "a": "It counts some committees several times",
+     "w": [
+      "Two men on it: either could be \"the first\"",
+      "Right: $\\binom{11}4-\\binom64=315$"
+     ],
+     "an": "It counts too much. If there are two men on the committee, either of them could've been chosen first. So you've counted that committee twice. Better to count all of them, and take away those with only women."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "And: times. Or: plus",
+      "At least one: count none",
+      "Same thing counted often? Divide",
+      "Overlaps: add, subtract, add back"
+     ],
+     "say": "So think about how you'd build one, step by step. Then ask yourself one question, always the same. Have I counted anything twice? And try it with small numbers, where you can still write the list. That catches nearly every mistake."
+    }
+   ]
+  },
+  {
+   "lecture": "ps-3-2",
+   "title": "Look at the last step",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Look at the last step",
+     "sub": "Counting with recursion",
+     "items": [
+      {
+       "t": "stairs",
+       "n": 7,
+       "s": 46,
+       "cx": 720,
+       "cy": 290,
+       "flip2": 99
+      }
+     ],
+     "say": "You're going up the stairs. Sometimes you take one step, and sometimes two at once. In how many ways can you climb twenty stairs? Don't look for a formula. Look at your foot, just before you arrive."
+    },
+    {
+     "kind": "la",
+     "h": "Where were you before?",
+     "t": "numline",
+     "side": [
+      "One stair: from $n-1$",
+      "Two stairs: from $n-2$",
+      "$a_n=a_{n-1}+a_{n-2}$"
+     ],
+     "a": 0,
+     "b": 6,
+     "step": 1,
+     "w": 460,
+     "sat": [
+      1,
+      1.6,
+      4
+     ],
+     "hops": [
+      {
+       "from": 5,
+       "to": 6,
+       "col": "gold",
+       "at": 1
+      },
+      {
+       "from": 4,
+       "to": 6,
+       "col": "blue",
+       "at": 1.6
+      }
+     ],
+     "pts": [
+      {
+       "v": 6,
+       "at": 0,
+       "col": "rose"
+      },
+      {
+       "v": 5,
+       "at": 2
+      },
+      {
+       "v": 4,
+       "at": 2.4,
+       "col": "blue"
+      }
+     ],
+     "say": "You're standing on the top stair. Your last move was either one stair, or two. So just before, you were one below, or two below. Every way up goes through exactly one of those two places. So add the two numbers, and you know the next one."
+    },
+    {
+     "kind": "equation",
+     "h": "Let it run",
+     "lines": [
+      "1,\\;2,\\;3,\\;5,\\;8,\\;13,\\;21,\\;34,\\;55,\\;89,\\dots",
+      "a_{20}=10946"
+     ],
+     "say": "One stair, one way. Two stairs, two ways. And now it runs by itself. Two and one is three. Three and two is five. You add twenty small numbers, and you're there. More than ten thousand ways, and you didn't have to find a single one."
+    },
+    {
+     "k": "q",
+     "q": "In how many ways can you climb $5$ stairs, one or two at a time?",
+     "qn": "How many ways are there up five stairs, one or two at a time?",
+     "o": [
+      "$5$",
+      "$8$",
+      "$10$"
+     ],
+     "c": 1,
+     "a": "$8$",
+     "w": [
+      "$1,2,3,5,8$",
+      "The fifth number is $8$"
+     ],
+     "an": "Eight. One, two, three, five, eight. The fifth number in the row. If you don't believe it, write them down. Eight is still a comfortable number for a list."
+    },
+    {
+     "kind": "la",
+     "h": "The same numbers, somewhere else",
+     "side": [
+      "One standing: $n-1$ left",
+      "Two lying: $n-2$ left"
+     ],
+     "sat": [
+      2,
+      3
+     ],
+     "items": [
+      {
+       "t": "board",
+       "n": 2,
+       "m": 8,
+       "s": 54,
+       "cx": 290,
+       "cy": 200,
+       "tiles": [
+        {
+         "cells": [
+          [
+           0,
+           7
+          ],
+          [
+           1,
+           7
+          ]
+         ],
+         "col": "rose",
+         "at": 2
+        }
+       ]
+      },
+      {
+       "t": "board",
+       "n": 2,
+       "m": 8,
+       "s": 54,
+       "cx": 290,
+       "cy": 385,
+       "tiles": [
+        {
+         "cells": [
+          [
+           0,
+           6
+          ],
+          [
+           0,
+           7
+          ]
+         ],
+         "col": "gold",
+         "at": 3
+        },
+        {
+         "cells": [
+          [
+           1,
+           6
+          ],
+          [
+           1,
+           7
+          ]
+         ],
+         "col": "gold",
+         "at": 3.2
+        }
+       ]
+      }
+     ],
+     "say": "Cover a strip, two squares high, with dominoes. Look at the right end. Either one domino stands there. Or two of them lie on top of each other. So you get exactly the same rule, and the same numbers. The stairs were hiding in it all along."
+    },
+    {
+     "kind": "list",
+     "h": "Words with a rule",
+     "items": [
+      "Letters A and B, no two A's together",
+      "Ends in B: anything good before it",
+      "Ends in A: a B before it, then anything good",
+      "$a_n=a_{n-1}+a_{n-2}$ again"
+     ],
+     "say": "Here's another one. Words made of A and B, but never two A's next to each other. How does the word end? With B, and then anything good may stand before it. Or with A, and then there's a B before that. The same rule for the third time."
+    },
+    {
+     "k": "q",
+     "q": "Letters A, B and C, and no two equal letters next to each other. How many words of length $5$?",
+     "qn": "Now with A, B and C, and no two equal letters next to each other. How many words of length five?",
+     "o": [
+      "$3^5$",
+      "$3\\cdot2^4$",
+      "$5\\cdot3$"
+     ],
+     "c": 1,
+     "a": "$3\\cdot2^4$",
+     "w": [
+      "First letter: $3$ choices",
+      "Every further letter: $2$ choices"
+     ],
+     "an": "Three times two to the power four, so forty-eight. The first letter is free. After that, you may use anything except the letter just before. That's always two. So the rule is, double it. Not every rule needs two terms."
+    },
+    {
+     "kind": "la",
+     "h": "Squares in a spiral",
+     "side": [
+      "$1+1+4+9+25+64$",
+      "$=8\\cdot13=104$"
+     ],
+     "sat": [
+      3,
+      3.5
+     ],
+     "items": [
+      {
+       "t": "geo",
+       "cx": 290,
+       "cy": 290,
+       "def": [
+        [
+         "A0",
+         "xy",
+         -208,
+         -128
+        ],
+        [
+         "B0",
+         "xy",
+         -176,
+         -128
+        ],
+        [
+         "C0",
+         "xy",
+         -176,
+         -96
+        ],
+        [
+         "D0",
+         "xy",
+         -208,
+         -96
+        ],
+        [
+         "A1",
+         "xy",
+         -176,
+         -128
+        ],
+        [
+         "B1",
+         "xy",
+         -144,
+         -128
+        ],
+        [
+         "C1",
+         "xy",
+         -144,
+         -96
+        ],
+        [
+         "D1",
+         "xy",
+         -176,
+         -96
+        ],
+        [
+         "A2",
+         "xy",
+         -208,
+         -96
+        ],
+        [
+         "B2",
+         "xy",
+         -144,
+         -96
+        ],
+        [
+         "C2",
+         "xy",
+         -144,
+         -32
+        ],
+        [
+         "D2",
+         "xy",
+         -208,
+         -32
+        ],
+        [
+         "A3",
+         "xy",
+         -144,
+         -128
+        ],
+        [
+         "B3",
+         "xy",
+         -48,
+         -128
+        ],
+        [
+         "C3",
+         "xy",
+         -48,
+         -32
+        ],
+        [
+         "D3",
+         "xy",
+         -144,
+         -32
+        ],
+        [
+         "A4",
+         "xy",
+         -208,
+         -32
+        ],
+        [
+         "B4",
+         "xy",
+         -48,
+         -32
+        ],
+        [
+         "C4",
+         "xy",
+         -48,
+         128
+        ],
+        [
+         "D4",
+         "xy",
+         -208,
+         128
+        ],
+        [
+         "A5",
+         "xy",
+         -48,
+         -128
+        ],
+        [
+         "B5",
+         "xy",
+         208,
+         -128
+        ],
+        [
+         "C5",
+         "xy",
+         208,
+         128
+        ],
+        [
+         "D5",
+         "xy",
+         -48,
+         128
+        ]
+       ],
+       "draw": [
+        {
+         "s": "poly",
+         "p": [
+          "A0",
+          "B0",
+          "C0",
+          "D0"
+         ],
+         "col": "violet",
+         "at": 0
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A1",
+          "B1",
+          "C1",
+          "D1"
+         ],
+         "col": "lime",
+         "at": 0.3
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A2",
+          "B2",
+          "C2",
+          "D2"
+         ],
+         "col": "green",
+         "at": 1
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A3",
+          "B3",
+          "C3",
+          "D3"
+         ],
+         "col": "rose",
+         "at": 1.4
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A4",
+          "B4",
+          "C4",
+          "D4"
+         ],
+         "col": "gold",
+         "at": 1.8
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A5",
+          "B5",
+          "C5",
+          "D5"
+         ],
+         "col": "blue",
+         "at": 2.2
+        }
+       ],
+       "hide": [
+        "A0",
+        "B0",
+        "C0",
+        "D0",
+        "A1",
+        "B1",
+        "C1",
+        "D1",
+        "A2",
+        "B2",
+        "C2",
+        "D2",
+        "A3",
+        "B3",
+        "C3",
+        "D3",
+        "A4",
+        "B4",
+        "C4",
+        "D4",
+        "A5",
+        "B5",
+        "C5",
+        "D5"
+       ]
+      },
+      {
+       "t": "text",
+       "s": "2",
+       "x": 114.0,
+       "y": 354.0,
+       "px": 26,
+       "at": 1
+      },
+      {
+       "t": "text",
+       "s": "3",
+       "x": 194.0,
+       "y": 370.0,
+       "px": 26,
+       "at": 1.4
+      },
+      {
+       "t": "text",
+       "s": "5",
+       "x": 162.0,
+       "y": 242.0,
+       "px": 26,
+       "at": 1.8
+      },
+      {
+       "t": "text",
+       "s": "8",
+       "x": 370.0,
+       "y": 290.0,
+       "px": 26,
+       "at": 2.2
+      }
+     ],
+     "say": "Put two small squares side by side. Then add a square on the long side, and another, and another. The sides are one, one, two, three, five, eight. And because everything fits without a gap, you can see a theorem: the squares add up to one rectangle."
+    },
+    {
+     "kind": "equation",
+     "h": "From the rule to a formula",
+     "lines": [
+      "a_{n+2}=5a_{n+1}-6a_n",
+      "x^2=5x-6\\;\\Rightarrow\\;x=2,\\,3",
+      "a_n=C\\cdot2^n+D\\cdot3^n"
+     ],
+     "say": "Sometimes you want a formula, so that you don't need all the terms before. Try a power, x to the n. The rule turns into a quadratic, and that has two solutions, two and three. So everything is made of powers of two and three. The first two terms tell you how much of each."
+    },
+    {
+     "kind": "equation",
+     "h": "The first six wins",
+     "lines": [
+      "p=\\tfrac16+\\tfrac56(1-p)",
+      "p=\\tfrac6{11}"
+     ],
+     "say": "It works for games too. Ann and Ben take turns with a die, and the first six wins. Call the chance of whoever throws next p. They win at once, one time in six. If not, the other one is now in their place. So here's one line, and it says that Ann wins a bit more than half the time."
+    },
+    {
+     "k": "q",
+     "q": "Toss a coin until you see the first head. What is the average number of tosses $m$?",
+     "qn": "You toss a coin until the first head comes. How many tosses is that on average? Try an equation.",
+     "o": [
+      "$1.5$",
+      "$2$",
+      "Infinitely many"
+     ],
+     "c": 1,
+     "a": "$2$",
+     "w": [
+      "$m=1+\\tfrac12m$",
+      "So $m=2$"
+     ],
+     "an": "Two. You always need one toss. Then, half of the time, you're back at the beginning, and you need m more. So m is one plus half of m. And that gives two."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Say in words what $a_n$ counts",
+      "Look at the last step",
+      "Enough first values",
+      "Check one term by hand"
+     ],
+     "say": "So first, say exactly what your letter counts. Then look at the last step, and sort by what it was. Every case should be a smaller copy of the same problem. Write down enough first values, and check one by hand. Then just let it run."
+    }
+   ]
+  },
+  {
+   "lecture": "ps-3-3",
+   "title": "Dots, lines and games",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Dots, lines and games",
+     "sub": "Seven bridges, and games that are over before they start",
+     "items": [
+      {
+       "t": "graph",
+       "size": 16,
+       "cx": 725,
+       "cy": 285,
+       "nodes": [
+        {
+         "x": -150,
+         "y": 0
+        },
+        {
+         "x": 40,
+         "y": -140
+        },
+        {
+         "x": 40,
+         "y": 140
+        },
+        {
+         "x": 150,
+         "y": 0
+        },
+        {
+         "x": -75,
+         "y": -110
+        },
+        {
+         "x": -75,
+         "y": 110
+        }
+       ],
+       "per": 0.3,
+       "edges": [
+        {
+         "a": 0,
+         "b": 1
+        },
+        {
+         "a": 0,
+         "b": 4
+        },
+        {
+         "a": 4,
+         "b": 1
+        },
+        {
+         "a": 0,
+         "b": 2
+        },
+        {
+         "a": 0,
+         "b": 5
+        },
+        {
+         "a": 5,
+         "b": 2
+        },
+        {
+         "a": 0,
+         "b": 3
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 3
+        }
+       ]
+      }
+     ],
+     "say": "Three hundred years ago, people in a city by a river had a favourite walk. They wanted to cross each of its seven bridges exactly once. Nobody ever managed it. Then Leonhard Euler came, and proved that nobody ever would."
+    },
+    {
+     "kind": "la",
+     "h": "Throw away the city",
+     "t": "graph",
+     "side": [
+      "Land: a dot",
+      "Bridge: a line",
+      "$5,\\,3,\\,3,\\,3$ bridges"
+     ],
+     "size": 20,
+     "cx": 285,
+     "sat": [
+      2,
+      2.5,
+      5
+     ],
+     "nodes": [
+      {
+       "x": -150,
+       "y": 0,
+       "lab": "5"
+      },
+      {
+       "x": 60,
+       "y": -130,
+       "lab": "3"
+      },
+      {
+       "x": 60,
+       "y": 130,
+       "lab": "3"
+      },
+      {
+       "x": 190,
+       "y": 0,
+       "lab": "3"
+      },
+      {
+       "x": -60,
+       "y": -100,
+       "lab": ""
+      },
+      {
+       "x": -60,
+       "y": 100,
+       "lab": ""
+      }
+     ],
+     "edges": [
+      {
+       "a": 0,
+       "b": 1,
+       "at": 3.0,
+       "col": "lime"
+      },
+      {
+       "a": 0,
+       "b": 4,
+       "at": 3.15,
+       "col": "lime"
+      },
+      {
+       "a": 4,
+       "b": 1,
+       "at": 3.3,
+       "col": "lime"
+      },
+      {
+       "a": 0,
+       "b": 2,
+       "at": 3.45,
+       "col": "lime"
+      },
+      {
+       "a": 0,
+       "b": 5,
+       "at": 3.6,
+       "col": "lime"
+      },
+      {
+       "a": 5,
+       "b": 2,
+       "at": 3.75,
+       "col": "lime"
+      },
+      {
+       "a": 0,
+       "b": 3,
+       "at": 3.9,
+       "col": "gold"
+      },
+      {
+       "a": 1,
+       "b": 3,
+       "at": 4.05,
+       "col": "gold"
+      },
+      {
+       "a": 2,
+       "b": 3,
+       "at": 4.2,
+       "col": "gold"
+      }
+     ],
+     "say": "What matters about the city? Not the houses, not the distances. Only four pieces of land, and seven bridges. Draw dots and lines. Now count at each dot how many lines end there. Five, three, three and three."
+    },
+    {
+     "kind": "list",
+     "h": "In and out",
+     "items": [
+      "Passing a dot uses two lines: in, out",
+      "So a dot in the middle of the walk is **even**",
+      "At most two odd dots: start and end",
+      "Four odd dots: impossible"
+     ],
+     "say": "Each time you pass a dot, you come in on one line and go out on another. That's two. So every dot you pass has an even number of lines. Only the first and the last one may be odd. But here all four are odd. So that walk doesn't exist, and that was the beginning of graph theory."
+    },
+    {
+     "k": "q",
+     "q": "Which picture can you draw in one stroke, without drawing a line twice?",
+     "qn": "Which of these can you draw in one go, without going over a line twice?",
+     "o": [
+      "A square with both diagonals",
+      "The same square with a roof on top",
+      "Neither"
+     ],
+     "c": 1,
+     "a": "The same square with a roof on top",
+     "w": [
+      "Square with diagonals: four dots of degree $3$",
+      "The roof makes the two top dots even: only two odd ones left"
+     ],
+     "an": "The one with the roof. A square with both diagonals has four odd corners. But the roof adds a line to the two top corners. Now only the two at the bottom are odd. So start at one of them, and you'll finish at the other. Try it on paper."
+    },
+    {
+     "kind": "la",
+     "h": "A magic number",
+     "t": "graph",
+     "side": [
+      "$V-E+F=2$",
+      "$6-9+5=2$"
+     ],
+     "size": 9,
+     "cx": 285,
+     "sat": [
+      1,
+      3
+     ],
+     "nodes": [
+      {
+       "x": -190,
+       "y": 130
+      },
+      {
+       "x": 190,
+       "y": 130
+      },
+      {
+       "x": 0,
+       "y": -170
+      },
+      {
+       "x": -70,
+       "y": 60
+      },
+      {
+       "x": 70,
+       "y": 60
+      },
+      {
+       "x": 0,
+       "y": -50
+      }
+     ],
+     "edges": [
+      {
+       "a": 0,
+       "b": 1,
+       "at": 0.2,
+       "col": "gold"
+      },
+      {
+       "a": 1,
+       "b": 2,
+       "at": 0.3,
+       "col": "gold"
+      },
+      {
+       "a": 2,
+       "b": 0,
+       "at": 0.4,
+       "col": "gold"
+      },
+      {
+       "a": 3,
+       "b": 4,
+       "at": 0.5,
+       "col": "gold"
+      },
+      {
+       "a": 4,
+       "b": 5,
+       "at": 0.6,
+       "col": "gold"
+      },
+      {
+       "a": 5,
+       "b": 3,
+       "at": 0.7,
+       "col": "gold"
+      },
+      {
+       "a": 0,
+       "b": 3,
+       "at": 0.8,
+       "col": "gold"
+      },
+      {
+       "a": 1,
+       "b": 4,
+       "at": 0.9,
+       "col": "gold"
+      },
+      {
+       "a": 2,
+       "b": 5,
+       "at": 1.0,
+       "col": "gold"
+      }
+     ],
+     "say": "Draw any connected picture, with no lines crossing. Count the dots, take away the lines, and add the regions. Don't forget the one outside. Here, it's six, minus nine, plus five. That's two. And it's always two, whatever you draw. Try it."
+    },
+    {
+     "kind": "la",
+     "h": "Three houses, three wells",
+     "t": "graph",
+     "side": [
+      "$V=6,\\;E=9\\Rightarrow F=5$",
+      "$4F=20>18=2E$",
+      "Impossible"
+     ],
+     "size": 22,
+     "cx": 285,
+     "sat": [
+      2,
+      4,
+      5
+     ],
+     "nodes": [
+      {
+       "x": -160,
+       "y": -120,
+       "col": "gold"
+      },
+      {
+       "x": 0,
+       "y": -120,
+       "col": "gold"
+      },
+      {
+       "x": 160,
+       "y": -120,
+       "col": "gold"
+      },
+      {
+       "x": -160,
+       "y": 130,
+       "col": "blue",
+       "lab": "W"
+      },
+      {
+       "x": 0,
+       "y": 130,
+       "col": "blue",
+       "lab": "G"
+      },
+      {
+       "x": 160,
+       "y": 130,
+       "col": "blue",
+       "lab": "E"
+      }
+     ],
+     "edges": [
+      {
+       "a": 0,
+       "b": 3,
+       "at": 0.5,
+       "w": 2.4
+      },
+      {
+       "a": 0,
+       "b": 4,
+       "at": 0.6,
+       "w": 2.4
+      },
+      {
+       "a": 0,
+       "b": 5,
+       "at": 0.7,
+       "w": 2.4
+      },
+      {
+       "a": 1,
+       "b": 3,
+       "at": 0.8,
+       "w": 2.4
+      },
+      {
+       "a": 1,
+       "b": 4,
+       "at": 0.9,
+       "w": 2.4
+      },
+      {
+       "a": 1,
+       "b": 5,
+       "at": 1.0,
+       "w": 2.4
+      },
+      {
+       "a": 2,
+       "b": 3,
+       "at": 1.1,
+       "w": 2.4
+      },
+      {
+       "a": 2,
+       "b": 4,
+       "at": 1.2,
+       "w": 2.4
+      },
+      {
+       "a": 2,
+       "b": 5,
+       "at": 1.3,
+       "w": 2.4
+      }
+     ],
+     "say": "Three houses want water, gas and electricity, each. Can you lay the lines so that no two cross? There are six dots and nine lines, so you'd need five regions. Each region has at least four sides. That's twenty sides, but nine lines only have eighteen. So it can't be done."
+    },
+    {
+     "kind": "la",
+     "h": "Now a game",
+     "t": "flips",
+     "side": [
+      "P: bad for whoever must move",
+      "N: good, you can leave a P",
+      "P at $0,2,7,9,14,\\dots$"
+     ],
+     "s": 29,
+     "cx": 290,
+     "up": "P",
+     "down": "N",
+     "sat": [
+      4,
+      5,
+      7
+     ],
+     "seq": [
+      {
+       "v": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+       ]
+      }
+     ],
+     "say": "Here's a row of coins. You may take one, three or four. Whoever takes the last coin wins. Work backwards. With nothing left, you've lost. From one, three or four, you win at once. From two, you can only leave one, so you lose. Go on like that, and mark the bad places."
+    },
+    {
+     "k": "q",
+     "q": "Take $1$, $3$ or $4$ coins, the last one wins. There are $20$. What do you do?",
+     "qn": "Same game, with twenty coins, and it's your turn. What do you do?",
+     "o": [
+      "Take $4$, leave $16$",
+      "Take $3$, leave $17$",
+      "Nothing helps"
+     ],
+     "c": 0,
+     "a": "Take $4$, leave $16$",
+     "w": [
+      "Bad places: remainder $0$ or $2$ modulo $7$",
+      "$16=2\\cdot7+2$"
+     ],
+     "an": "Take four and leave sixteen. The bad places come round every seven, at remainder nought and two. Sixteen leaves two. So now your friend is in a bad place, whatever they do. And you can always put them in one again."
+    },
+    {
+     "kind": "la",
+     "h": "Copy your friend",
+     "t": "holes",
+     "side": [
+      "Equal piles: copy",
+      "Unequal: make them equal"
+     ],
+     "boxes": 2,
+     "w": 380,
+     "bh": 230,
+     "br": 20,
+     "hot": 99,
+     "cy": 300,
+     "sat": [
+      4,
+      3.4
+     ],
+     "labs": [
+      "5",
+      "5"
+     ],
+     "per": 0,
+     "balls": [
+      {
+       "b": 0,
+       "at": 0.0,
+       "col": "gold"
+      },
+      {
+       "b": 0,
+       "at": 0.1,
+       "col": "gold"
+      },
+      {
+       "b": 0,
+       "at": 0.2,
+       "col": "gold"
+      },
+      {
+       "b": 0,
+       "at": 0.30000000000000004,
+       "col": "gold"
+      },
+      {
+       "b": 0,
+       "at": 0.4,
+       "col": "gold"
+      },
+      {
+       "b": 1,
+       "at": 0.0,
+       "col": "blue"
+      },
+      {
+       "b": 1,
+       "at": 0.1,
+       "col": "blue"
+      },
+      {
+       "b": 1,
+       "at": 0.2,
+       "col": "blue"
+      },
+      {
+       "b": 1,
+       "at": 0.30000000000000004,
+       "col": "blue"
+      },
+      {
+       "b": 1,
+       "at": 0.4,
+       "col": "blue"
+      }
+     ],
+     "say": "Two piles of coins. You take as many as you like, but from one pile only. The last coin wins. If the piles are equal, let the other one start. Whatever they do to one pile, you do to the other. You always have an answer, so you can't be the one who's stuck."
+    },
+    {
+     "kind": "la",
+     "h": "Stealing a strategy",
+     "t": "board",
+     "side": [
+      "First move: the far corner",
+      "The reply could have been the first move",
+      "So the first player wins"
+     ],
+     "n": 5,
+     "m": 7,
+     "s": 58,
+     "cx": 285,
+     "sat": [
+      5,
+      5.4,
+      5.8
+     ],
+     "marks": [
+      {
+       "r": 4,
+       "c": 0,
+       "s": "✕",
+       "col": "red",
+       "at": 0
+      }
+     ],
+     "tiles": [
+      {
+       "cells": [
+        [
+         0,
+         6
+        ]
+       ],
+       "col": "gold",
+       "at": 5
+      },
+      {
+       "cells": [
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         5
+        ],
+        [
+         1,
+         4
+        ],
+        [
+         1,
+         5
+        ],
+        [
+         1,
+         6
+        ],
+        [
+         2,
+         4
+        ],
+        [
+         2,
+         5
+        ],
+        [
+         2,
+         6
+        ]
+       ],
+       "col": "blue",
+       "at": 5.5
+      }
+     ],
+     "say": "A bar of chocolate, and the corner piece is poisoned. Pick a square, and eat it with everything above it and to the right. Who wins? The first player, and here's why. Suppose the second one had a perfect plan. Then let the first one just nibble the far corner, wait for the perfect answer, and play that answer first."
+    },
+    {
+     "k": "q",
+     "q": "What does the chocolate argument tell you?",
+     "qn": "What does that argument really tell you?",
+     "o": [
+      "Which square to eat first",
+      "That a winning first move **exists**",
+      "That the second player can win too"
+     ],
+     "c": 1,
+     "a": "That a winning first move **exists**",
+     "w": [
+      "It never says which move it is",
+      "For big bars nobody knows it"
+     ],
+     "an": "Only that a winning first move exists. It doesn't tell you which one. For large bars, nobody knows a general rule. You can be completely sure that you could win, and have no idea how. I love that."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Draw dots and lines, throw away the rest",
+      "Odd or even at each dot",
+      "Games: work backwards from the end",
+      "Bad place: **every** move leads to a good one"
+     ],
+     "say": "So draw it. Dots for the things, lines for what connects them. Look for odd and even. And with a game, start at the end and walk backwards. Find the places where whoever has to move is lost. Then make sure that it's never you."
+    }
+   ]
+  },
+  {
+   "lecture": "ps-4-1",
+   "title": "The hidden circle",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "The hidden circle",
+     "sub": "Angles that jump from one corner to another",
+     "items": [
+      {
+       "t": "geo",
+       "def": [
+        [
+         "O",
+         "xy",
+         0,
+         0
+        ],
+        [
+         "c",
+         "rad",
+         "O",
+         165
+        ],
+        [
+         "P",
+         "on",
+         "c",
+         70
+        ],
+        [
+         "X",
+         "on",
+         "c",
+         215
+        ],
+        [
+         "Y",
+         "on",
+         "c",
+         325
+        ]
+       ],
+       "draw": [
+        {
+         "s": "circ",
+         "c": "c",
+         "col": "lime"
+        },
+        {
+         "s": "seg",
+         "a": "X",
+         "b": "P",
+         "col": "gold"
+        },
+        {
+         "s": "seg",
+         "a": "Y",
+         "b": "P",
+         "col": "gold"
+        },
+        {
+         "s": "seg",
+         "a": "X",
+         "b": "Y"
+        },
+        {
+         "s": "ang",
+         "a": "X",
+         "b": "P",
+         "c": "Y",
+         "col": "gold",
+         "r": 44
+        }
+       ],
+       "cx": 725,
+       "cy": 285,
+       "labs": {
+        "O": "",
+        "P": "",
+        "X": "",
+        "Y": ""
+       },
+       "hide": [
+        "O"
+       ],
+       "runs": [
+        {
+         "p": "P",
+         "to": 150,
+         "t": 1,
+         "dur": 8
+        }
+       ]
+      }
+     ],
+     "say": "Four points on a circle know something about each other. Move one of them, and the angle there doesn't change at all. If you can spot the circle, even one that nobody drew, a hard problem often falls apart in three lines."
+    },
+    {
+     "kind": "la",
+     "h": "Watch the angle",
+     "t": "geo",
+     "side": [
+      "The same arc,",
+      "the same angle"
+     ],
+     "cx": 290,
+     "cy": 295,
+     "sat": [
+      3,
+      5
+     ],
+     "def": [
+      [
+       "O",
+       "xy",
+       0,
+       0
+      ],
+      [
+       "c",
+       "rad",
+       "O",
+       180
+      ],
+      [
+       "A",
+       "on",
+       "c",
+       215
+      ],
+      [
+       "B",
+       "on",
+       "c",
+       325
+      ],
+      [
+       "P",
+       "on",
+       "c",
+       95
+      ]
+     ],
+     "hide": [
+      "O"
+     ],
+     "labs": {
+      "O": ""
+     },
+     "draw": [
+      {
+       "s": "circ",
+       "c": "c",
+       "col": "lime"
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "P"
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "P"
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "B",
+       "col": "dim"
+      },
+      {
+       "s": "ang",
+       "a": "A",
+       "b": "P",
+       "c": "B",
+       "col": "gold",
+       "lab": "deg",
+       "r": 46
+      }
+     ],
+     "runs": [
+      {
+       "p": "P",
+       "to": 30,
+       "at": 3,
+       "dur": 3
+      },
+      {
+       "p": "P",
+       "to": 165,
+       "at": 4,
+       "dur": 4
+      }
+     ],
+     "say": "Fix two points on a circle, A and B. Take a third one, P, and look at the angle there. Now let P run along the arc. The two sides swing round, and the triangle gets thin. But look at the number. It doesn't move."
+    },
+    {
+     "kind": "la",
+     "h": "Why? Ask the centre",
+     "t": "geo",
+     "side": [
+      "Outside: $x+x=2x$",
+      "At $O$: $2x+2y$",
+      "At $P$: $x+y$"
+     ],
+     "cx": 290,
+     "cy": 295,
+     "sat": [
+      2,
+      4,
+      4.4
+     ],
+     "def": [
+      [
+       "O",
+       "xy",
+       0,
+       0
+      ],
+      [
+       "c",
+       "rad",
+       "O",
+       180
+      ],
+      [
+       "A",
+       "on",
+       "c",
+       215
+      ],
+      [
+       "B",
+       "on",
+       "c",
+       330
+      ],
+      [
+       "P",
+       "on",
+       "c",
+       95
+      ],
+      [
+       "Q",
+       "again",
+       "P",
+       "O",
+       "c"
+      ]
+     ],
+     "labs": {
+      "Q": ""
+     },
+     "draw": [
+      {
+       "s": "circ",
+       "c": "c",
+       "col": "lime"
+      },
+      {
+       "s": "seg",
+       "a": "P",
+       "b": "Q",
+       "col": "dim",
+       "dash": 1,
+       "at": 0
+      },
+      {
+       "s": "seg",
+       "a": "P",
+       "b": "A"
+      },
+      {
+       "s": "seg",
+       "a": "P",
+       "b": "B"
+      },
+      {
+       "s": "seg",
+       "a": "O",
+       "b": "A",
+       "col": "gold",
+       "at": 1
+      },
+      {
+       "s": "seg",
+       "a": "O",
+       "b": "B",
+       "col": "blue",
+       "at": 1
+      },
+      {
+       "s": "ang",
+       "a": "A",
+       "b": "P",
+       "c": "O",
+       "col": "gold",
+       "lab": "x",
+       "r": 48,
+       "at": 2
+      },
+      {
+       "s": "ang",
+       "a": "P",
+       "b": "A",
+       "c": "O",
+       "col": "gold",
+       "lab": "x",
+       "r": 44,
+       "at": 2
+      },
+      {
+       "s": "ang",
+       "a": "A",
+       "b": "O",
+       "c": "Q",
+       "col": "gold",
+       "lab": "2x",
+       "r": 38,
+       "at": 2.5
+      },
+      {
+       "s": "ang",
+       "a": "O",
+       "b": "P",
+       "c": "B",
+       "col": "blue",
+       "lab": "y",
+       "r": 60,
+       "at": 3
+      },
+      {
+       "s": "ang",
+       "a": "P",
+       "b": "B",
+       "c": "O",
+       "col": "blue",
+       "lab": "y",
+       "r": 44,
+       "at": 3
+      },
+      {
+       "s": "ang",
+       "a": "Q",
+       "b": "O",
+       "c": "B",
+       "col": "blue",
+       "lab": "2y",
+       "r": 48,
+       "at": 3
+      }
+     ],
+     "say": "Draw a line from P through the centre. All the radii are equal, so you've got two triangles with two equal sides. In each, the angle outside is twice the angle at P. Put the two together. The centre sees exactly twice as much as P. And the centre doesn't move."
+    },
+    {
+     "k": "q",
+     "q": "$AB$ is a diameter, and $C$ lies on the circle. What is $\\angle ACB$?",
+     "qn": "A B is a diameter, and C is somewhere on the circle. What's the angle at C?",
+     "o": [
+      "$90^\\circ$",
+      "$60^\\circ$",
+      "It depends on $C$"
+     ],
+     "c": 0,
+     "a": "$90^\\circ$",
+     "w": [
+      "At the centre: $180^\\circ$",
+      "At the circle: half of it"
+     ],
+     "an": "Ninety degrees, always. At the centre the angle is a straight line, a hundred and eighty. At the circle it's half of that. So a diameter always gives you a right angle, for free."
+    },
+    {
+     "kind": "la",
+     "h": "Four points",
+     "t": "geo",
+     "side": [
+      "$\\angle A+\\angle C=180^\\circ$"
+     ],
+     "cx": 290,
+     "cy": 295,
+     "sat": [
+      3
+     ],
+     "def": [
+      [
+       "O",
+       "xy",
+       0,
+       0
+      ],
+      [
+       "c",
+       "rad",
+       "O",
+       180
+      ],
+      [
+       "A",
+       "on",
+       "c",
+       205
+      ],
+      [
+       "B",
+       "on",
+       "c",
+       325
+      ],
+      [
+       "C",
+       "on",
+       "c",
+       50
+      ],
+      [
+       "D",
+       "on",
+       "c",
+       125
+      ]
+     ],
+     "hide": [
+      "O"
+     ],
+     "labs": {
+      "O": ""
+     },
+     "draw": [
+      {
+       "s": "circ",
+       "c": "c",
+       "col": "lime"
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "B"
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "C"
+      },
+      {
+       "s": "seg",
+       "a": "C",
+       "b": "D"
+      },
+      {
+       "s": "seg",
+       "a": "D",
+       "b": "A"
+      },
+      {
+       "s": "ang",
+       "a": "D",
+       "b": "A",
+       "c": "B",
+       "col": "gold",
+       "lab": "deg",
+       "r": 40,
+       "at": 1
+      },
+      {
+       "s": "ang",
+       "a": "B",
+       "b": "C",
+       "c": "D",
+       "col": "blue",
+       "lab": "deg",
+       "r": 40,
+       "at": 1
+      }
+     ],
+     "runs": [
+      {
+       "p": "C",
+       "to": 10,
+       "at": 4,
+       "dur": 3
+      }
+     ],
+     "say": "Now four points on a circle. The angle at A looks at one arc, and the angle opposite looks at the other. Together the two arcs are the whole circle. So the two angles add up to half of a full turn, a hundred and eighty degrees. Pull D along, and they still do."
+    },
+    {
+     "kind": "list",
+     "h": "How do you find the circle?",
+     "items": [
+      "Two right angles over the same line",
+      "Opposite angles that add up to $180^\\circ$",
+      "Two equal angles over the same line"
+     ],
+     "say": "And here's the best part. It works backwards too. If you find two right angles over the same line, there's a circle. If opposite angles add up to a hundred and eighty, there's a circle. If two points see a line under the same angle, from the same side, there's a circle."
+    },
+    {
+     "kind": "la",
+     "h": "A circle nobody drew",
+     "t": "geo",
+     "side": [
+      "$\\angle ADB=\\angle AEB=90^\\circ$",
+      "So $A,B,D,E$ lie on a circle",
+      "$\\angle CDE=180^\\circ-\\angle BDE=\\angle A$"
+     ],
+     "cx": 290,
+     "cy": 330,
+     "sat": [
+      3,
+      5,
+      6
+     ],
+     "def": [
+      [
+       "A",
+       "xy",
+       -170,
+       -130
+      ],
+      [
+       "B",
+       "xy",
+       170,
+       -130
+      ],
+      [
+       "C",
+       "xy",
+       60,
+       175
+      ],
+      [
+       "D",
+       "foot",
+       "A",
+       "B",
+       "C"
+      ],
+      [
+       "E",
+       "foot",
+       "B",
+       "C",
+       "A"
+      ],
+      [
+       "M",
+       "mid",
+       "A",
+       "B"
+      ],
+      [
+       "c",
+       "circ",
+       "M",
+       "A"
+      ]
+     ],
+     "hide": [
+      "M"
+     ],
+     "labs": {
+      "M": ""
+     },
+     "draw": [
+      {
+       "s": "circ",
+       "c": "c",
+       "col": "gold",
+       "dash": 1,
+       "at": 5
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "B"
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "C"
+      },
+      {
+       "s": "seg",
+       "a": "C",
+       "b": "A"
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "D",
+       "col": "blue"
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "E",
+       "col": "blue"
+      },
+      {
+       "s": "right",
+       "a": "A",
+       "b": "D",
+       "c": "B",
+       "col": "blue",
+       "at": 3
+      },
+      {
+       "s": "right",
+       "a": "A",
+       "b": "E",
+       "c": "B",
+       "col": "blue",
+       "at": 3
+      },
+      {
+       "s": "seg",
+       "a": "D",
+       "b": "E",
+       "col": "rose",
+       "at": 1
+      },
+      {
+       "s": "ang",
+       "a": "B",
+       "b": "A",
+       "c": "C",
+       "col": "gold",
+       "lab": "deg",
+       "r": 42,
+       "at": 1
+      },
+      {
+       "s": "ang",
+       "a": "C",
+       "b": "D",
+       "c": "E",
+       "col": "gold",
+       "lab": "deg",
+       "r": 38,
+       "at": 1
+      }
+     ],
+     "say": "A triangle, and two of its heights. You're asked to show that these two gold angles are equal. Where would you start? Look at the two right angles. Both of them stand over A B. So there's a circle through all four points. And the rest is what you've just learned."
+    },
+    {
+     "kind": "la",
+     "h": "The tangent joins in",
+     "t": "geo",
+     "side": [
+      "Tangent and chord:",
+      "the same angle as at $P$"
+     ],
+     "cx": 290,
+     "cy": 275,
+     "sat": [
+      1,
+      1.5
+     ],
+     "def": [
+      [
+       "O",
+       "xy",
+       0,
+       20
+      ],
+      [
+       "c",
+       "rad",
+       "O",
+       165
+      ],
+      [
+       "T",
+       "on",
+       "c",
+       270
+      ],
+      [
+       "A",
+       "on",
+       "c",
+       25
+      ],
+      [
+       "P",
+       "on",
+       "c",
+       140
+      ],
+      [
+       "S",
+       "xy",
+       230,
+       -145
+      ],
+      [
+       "R",
+       "xy",
+       -230,
+       -145
+      ]
+     ],
+     "hide": [
+      "O",
+      "S",
+      "R"
+     ],
+     "labs": {
+      "O": "",
+      "S": "",
+      "R": ""
+     },
+     "draw": [
+      {
+       "s": "circ",
+       "c": "c",
+       "col": "lime"
+      },
+      {
+       "s": "seg",
+       "a": "R",
+       "b": "S",
+       "col": "blue"
+      },
+      {
+       "s": "seg",
+       "a": "T",
+       "b": "A"
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "P"
+      },
+      {
+       "s": "seg",
+       "a": "P",
+       "b": "T"
+      },
+      {
+       "s": "ang",
+       "a": "S",
+       "b": "T",
+       "c": "A",
+       "col": "gold",
+       "lab": "deg",
+       "r": 48
+      },
+      {
+       "s": "ang",
+       "a": "T",
+       "b": "P",
+       "c": "A",
+       "col": "gold",
+       "lab": "deg",
+       "r": 46
+      }
+     ],
+     "runs": [
+      {
+       "p": "P",
+       "to": 238,
+       "at": 2,
+       "dur": 5
+      }
+     ],
+     "say": "Draw a tangent at T, and a chord from there. The angle between them is the same as the angle at P, over on the other side. You can see why if you slide P towards T. The line from P to T turns into the tangent, and the angle never changes on the way."
+    },
+    {
+     "k": "q",
+     "q": "$ABCD$ lies on a circle, $AB$ is a diameter and $\\angle BAC=35^\\circ$. Find $\\angle ADC$.",
+     "qn": "A, B, C and D lie on a circle, A B is a diameter, and the angle B A C is thirty-five degrees. What's the angle at D?",
+     "o": [
+      "$125^\\circ$",
+      "$145^\\circ$",
+      "$55^\\circ$"
+     ],
+     "c": 0,
+     "a": "$125^\\circ$",
+     "w": [
+      "$\\angle ACB=90^\\circ$, so $\\angle ABC=55^\\circ$",
+      "Opposite: $180^\\circ-55^\\circ$"
+     ],
+     "an": "A hundred and twenty-five. The angle at C is a right angle, because of the diameter. So the angle at B is fifty-five. And D is opposite B, so it's what's missing to a hundred and eighty."
+    },
+    {
+     "kind": "la",
+     "h": "The power of a point",
+     "t": "geo",
+     "side": [
+      "$PA\\cdot PB$ stays the same",
+      "$=PT^2$"
+     ],
+     "cx": 290,
+     "cy": 310,
+     "sat": [
+      4,
+      5
+     ],
+     "def": [
+      [
+       "O",
+       "xy",
+       70,
+       -10
+      ],
+      [
+       "c",
+       "rad",
+       "O",
+       135
+      ],
+      [
+       "P",
+       "xy",
+       -215,
+       -10
+      ],
+      [
+       "B",
+       "on",
+       "c",
+       20
+      ],
+      [
+       "A",
+       "again",
+       "P",
+       "B",
+       "c"
+      ],
+      [
+       "T",
+       "tan",
+       "P",
+       "c",
+       -1
+      ]
+     ],
+     "hide": [
+      "O"
+     ],
+     "labs": {
+      "O": ""
+     },
+     "draw": [
+      {
+       "s": "circ",
+       "c": "c",
+       "col": "lime"
+      },
+      {
+       "s": "seg",
+       "a": "P",
+       "b": "B",
+       "col": "gold"
+      },
+      {
+       "s": "seg",
+       "a": "P",
+       "b": "T",
+       "col": "blue",
+       "at": 5
+      },
+      {
+       "s": "val",
+       "x": 0,
+       "y": 185,
+       "v": "PA · PB = ",
+       "f": "PA*PB",
+       "d": 2,
+       "col": "gold",
+       "at": 2
+      }
+     ],
+     "runs": [
+      {
+       "p": "B",
+       "to": 55,
+       "at": 3,
+       "dur": 3
+      },
+      {
+       "p": "B",
+       "to": -15,
+       "at": 4,
+       "dur": 3
+      }
+     ],
+     "say": "One last surprise. Take a point P outside, and draw a line that cuts the circle twice. Measure to the first point and to the second, and multiply. Now turn the line. Both lengths change, but not the product. And when the line only just touches, it's the tangent, squared."
+    },
+    {
+     "k": "q",
+     "q": "From $P$ the tangent has length $6$. A line through $P$ meets the circle first at distance $4$. Where is the second point?",
+     "qn": "The tangent from P is six long. A line through P meets the circle first at distance four. How far away is the second point?",
+     "o": [
+      "$8$",
+      "$9$",
+      "$12$"
+     ],
+     "c": 1,
+     "a": "$9$",
+     "w": [
+      "$4\\cdot PB=6^2=36$",
+      "$PB=9$"
+     ],
+     "an": "Nine. Four times something is six squared. So it's thirty-six over four. The chord inside is only five long. Careful there: both lengths are measured from P."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Same arc, same angle. Centre: double",
+      "Opposite angles: $180^\\circ$",
+      "Two right angles over one line: a circle!",
+      "Lines through a point: equal products"
+     ],
+     "say": "So when you see a geometry problem, look for the circle first. Two right angles, equal angles, opposite angles. Draw it in, faintly. Then let the angles jump from corner to corner until you get where you want. And write a reason next to every jump."
+    }
+   ]
+  },
+  {
+   "lecture": "ps-4-2",
+   "title": "Same shape, other size",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Same shape, other size",
+     "sub": "Ratios, areas, and three lines through one point",
+     "items": [
+      {
+       "t": "geo",
+       "def": [
+        [
+         "A",
+         "xy",
+         -190,
+         -120
+        ],
+        [
+         "B",
+         "xy",
+         190,
+         -120
+        ],
+        [
+         "C",
+         "xy",
+         190,
+         140
+        ],
+        [
+         "D",
+         "xy",
+         10,
+         -120
+        ],
+        [
+         "F",
+         "xy",
+         10,
+         200
+        ],
+        [
+         "E",
+         "meet",
+         "A",
+         "C",
+         "D",
+         "F"
+        ]
+       ],
+       "draw": [
+        {
+         "s": "poly",
+         "p": [
+          "A",
+          "B",
+          "C"
+         ],
+         "col": "blue"
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A",
+          "D",
+          "E"
+         ],
+         "col": "gold"
+        },
+        {
+         "s": "seg",
+         "a": "B",
+         "b": "C",
+         "col": "blue",
+         "w": 4
+        },
+        {
+         "s": "seg",
+         "a": "D",
+         "b": "E",
+         "col": "gold",
+         "w": 4
+        },
+        {
+         "s": "seg",
+         "a": "A",
+         "b": "B"
+        },
+        {
+         "s": "seg",
+         "a": "A",
+         "b": "C"
+        }
+       ],
+       "cx": 725,
+       "cy": 300,
+       "hide": [
+        "F"
+       ],
+       "labs": {
+        "A": "",
+        "B": "",
+        "C": "",
+        "D": "",
+        "E": "",
+        "F": ""
+       }
+      }
+     ],
+     "say": "How high is that tree? Nobody's going to climb it. You hold up a stick, compare two shadows, and you know. Two triangles with the same shape, and one of them you can measure. That's all we need today."
+    },
+    {
+     "kind": "la",
+     "h": "What similar means",
+     "t": "geo",
+     "side": [
+      "Lengths: $\\times k$",
+      "Areas: $\\times k^2$"
+     ],
+     "cx": 290,
+     "cy": 300,
+     "sat": [
+      1,
+      4
+     ],
+     "def": [
+      [
+       "A",
+       "xy",
+       -190,
+       -130
+      ],
+      [
+       "B",
+       "xy",
+       190,
+       -130
+      ],
+      [
+       "C",
+       "xy",
+       60,
+       150
+      ],
+      [
+       "M",
+       "mid",
+       "A",
+       "B"
+      ],
+      [
+       "N",
+       "mid",
+       "B",
+       "C"
+      ],
+      [
+       "K",
+       "mid",
+       "C",
+       "A"
+      ]
+     ],
+     "labs": {
+      "M": "",
+      "N": "",
+      "K": "",
+      "A": "",
+      "B": "",
+      "C": ""
+     },
+     "draw": [
+      {
+       "s": "poly",
+       "p": [
+        "A",
+        "M",
+        "K"
+       ],
+       "col": "gold"
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "B"
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "C"
+      },
+      {
+       "s": "seg",
+       "a": "C",
+       "b": "A"
+      },
+      {
+       "s": "poly",
+       "p": [
+        "M",
+        "B",
+        "N"
+       ],
+       "col": "blue",
+       "at": 4
+      },
+      {
+       "s": "poly",
+       "p": [
+        "K",
+        "N",
+        "C"
+       ],
+       "col": "rose",
+       "at": 4.2
+      },
+      {
+       "s": "poly",
+       "p": [
+        "M",
+        "N",
+        "K"
+       ],
+       "col": "green",
+       "at": 4.4
+      },
+      {
+       "s": "seg",
+       "a": "M",
+       "b": "K",
+       "col": "gold"
+      }
+     ],
+     "say": "Two triangles are similar if they've got the same angles. Then all lengths are multiplied by the same number. Here it's two. And the area? It's not twice as big. The small one fits in four times. Lengths by two, area by four."
+    },
+    {
+     "kind": "la",
+     "h": "One height, three triangles",
+     "t": "geo",
+     "side": [
+      "$h^2=p\\cdot q$",
+      "$a^2=p\\cdot c$",
+      "$b^2=q\\cdot c$"
+     ],
+     "cx": 290,
+     "cy": 330,
+     "sat": [
+      4,
+      4.4,
+      4.8
+     ],
+     "def": [
+      [
+       "A",
+       "xy",
+       -210,
+       -80
+      ],
+      [
+       "B",
+       "xy",
+       210,
+       -80
+      ],
+      [
+       "M",
+       "mid",
+       "A",
+       "B"
+      ],
+      [
+       "c",
+       "circ",
+       "M",
+       "A"
+      ],
+      [
+       "C",
+       "on",
+       "c",
+       55
+      ],
+      [
+       "D",
+       "foot",
+       "C",
+       "A",
+       "B"
+      ]
+     ],
+     "hide": [
+      "M"
+     ],
+     "labs": {
+      "M": "",
+      "D": ""
+     },
+     "draw": [
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "B"
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "C",
+       "lab": "a",
+       "side": 1
+      },
+      {
+       "s": "seg",
+       "a": "C",
+       "b": "A",
+       "lab": "b",
+       "side": 1
+      },
+      {
+       "s": "poly",
+       "p": [
+        "A",
+        "C",
+        "D"
+       ],
+       "col": "gold",
+       "at": 2
+      },
+      {
+       "s": "poly",
+       "p": [
+        "C",
+        "B",
+        "D"
+       ],
+       "col": "blue",
+       "at": 2
+      },
+      {
+       "s": "seg",
+       "a": "C",
+       "b": "D",
+       "col": "rose",
+       "at": 0,
+       "lab": "h",
+       "side": -1
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "D",
+       "lab": "q",
+       "side": -1
+      },
+      {
+       "s": "seg",
+       "a": "D",
+       "b": "B",
+       "lab": "p",
+       "side": -1
+      },
+      {
+       "s": "right",
+       "a": "A",
+       "b": "C",
+       "c": "B"
+      },
+      {
+       "s": "right",
+       "a": "C",
+       "b": "D",
+       "c": "B",
+       "at": 0
+      }
+     ],
+     "say": "Take a right-angled triangle, and drop the height on the long side. Look at the angles. The two small triangles have the same angles as the big one. So all three have the same shape. And two lovely formulas fall out, without any work."
+    },
+    {
+     "k": "q",
+     "q": "The height cuts the long side into $4$ and $9$. How long is the height?",
+     "qn": "The height cuts the long side into four and nine. How long is it?",
+     "o": [
+      "$6.5$",
+      "$6$",
+      "$36$"
+     ],
+     "c": 1,
+     "a": "$6$",
+     "w": [
+      "$h^2=4\\cdot9=36$",
+      "The geometric mean again"
+     ],
+     "an": "Six. The square of the height is four times nine. That's the geometric mean of the two pieces. And in case you've seen the lecture on inequalities, it's the very same picture."
+    },
+    {
+     "kind": "la",
+     "h": "Areas measure lengths",
+     "t": "geo",
+     "side": [
+      "$\\dfrac{[ABD]}{[ADC]}=\\dfrac{BD}{DC}$"
+     ],
+     "cx": 290,
+     "cy": 320,
+     "sat": [
+      3
+     ],
+     "def": [
+      [
+       "B",
+       "xy",
+       -200,
+       -110
+      ],
+      [
+       "C",
+       "xy",
+       200,
+       -110
+      ],
+      [
+       "A",
+       "xy",
+       40,
+       160
+      ],
+      [
+       "D",
+       "at",
+       "B",
+       "C",
+       0.35
+      ],
+      [
+       "H",
+       "foot",
+       "A",
+       "B",
+       "C"
+      ]
+     ],
+     "hide": [
+      "H"
+     ],
+     "labs": {
+      "H": ""
+     },
+     "draw": [
+      {
+       "s": "poly",
+       "p": [
+        "A",
+        "B",
+        "D"
+       ],
+       "col": "gold",
+       "at": 1
+      },
+      {
+       "s": "poly",
+       "p": [
+        "A",
+        "D",
+        "C"
+       ],
+       "col": "blue",
+       "at": 1
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "B"
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "C"
+      },
+      {
+       "s": "seg",
+       "a": "C",
+       "b": "A"
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "D",
+       "at": 1
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "H",
+       "col": "rose",
+       "dash": 1,
+       "at": 2
+      },
+      {
+       "s": "val",
+       "x": 0,
+       "y": -165,
+       "v": "BD : DC = ",
+       "f": "BD/DC",
+       "d": 2,
+       "col": "gold",
+       "at": 3
+      }
+     ],
+     "runs": [
+      {
+       "p": "D",
+       "to": 0.7,
+       "at": 4,
+       "dur": 3
+      },
+      {
+       "p": "D",
+       "to": 0.4,
+       "at": 5,
+       "dur": 3
+      }
+     ],
+     "say": "Here's a trick that looks like nothing. Put a point D on the side B C, and join it to A. The two triangles have the same height. So their areas are in the same ratio as the pieces of the side. Slide D along. You can now turn a question about lengths into a question about areas."
+    },
+    {
+     "kind": "equation",
+     "h": "The bisector",
+     "lines": [
+      "AD\\text{ halves the angle at }A",
+      "\\frac{BD}{DC}=\\frac{[ABD]}{[ADC]}=\\frac{\\frac12AB\\cdot d}{\\frac12AC\\cdot d}",
+      "=\\frac{AB}{AC}"
+     ],
+     "say": "Suppose that line cuts the angle at A in half. Then D is equally far from both sides. So work out the two areas again, this time with those sides as the base. The distance cancels. The side B C is divided in the same ratio as the two other sides."
+    },
+    {
+     "k": "q",
+     "q": "$AB=6$, $AC=9$, $BC=10$, and $AD$ halves the angle at $A$. Find $BD$.",
+     "qn": "A B is six, A C is nine, B C is ten, and A D cuts the angle in half. How long is B D?",
+     "o": [
+      "$5$",
+      "$4$",
+      "$6$"
+     ],
+     "c": 1,
+     "a": "$4$",
+     "w": [
+      "$BD:DC=6:9=2:3$",
+      "$\\tfrac25$ of $10$"
+     ],
+     "an": "Four. The ratio is six to nine, so two to three. Two fifths of ten is four. It isn't the middle, unless the two sides are equal."
+    },
+    {
+     "kind": "la",
+     "h": "Three lines, one point",
+     "t": "geo",
+     "side": [
+      "$\\dfrac{BD}{DC}\\cdot\\dfrac{CE}{EA}\\cdot\\dfrac{AF}{FB}=1$"
+     ],
+     "cx": 290,
+     "cy": 310,
+     "sat": [
+      4
+     ],
+     "def": [
+      [
+       "A",
+       "xy",
+       -30,
+       175
+      ],
+      [
+       "B",
+       "xy",
+       -210,
+       -130
+      ],
+      [
+       "C",
+       "xy",
+       210,
+       -130
+      ],
+      [
+       "D",
+       "at",
+       "B",
+       "C",
+       0.3
+      ],
+      [
+       "E",
+       "at",
+       "C",
+       "A",
+       0.45
+      ],
+      [
+       "P",
+       "meet",
+       "A",
+       "D",
+       "B",
+       "E"
+      ],
+      [
+       "F",
+       "at",
+       "A",
+       "B",
+       0.3
+      ],
+      [
+       "F1",
+       "meet",
+       "C",
+       "P",
+       "A",
+       "B"
+      ]
+     ],
+     "hide": [
+      "P",
+      "F1"
+     ],
+     "labs": {
+      "P": "",
+      "F1": ""
+     },
+     "draw": [
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "B"
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "C"
+      },
+      {
+       "s": "seg",
+       "a": "C",
+       "b": "A"
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "D",
+       "col": "gold"
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "E",
+       "col": "blue"
+      },
+      {
+       "s": "seg",
+       "a": "C",
+       "b": "F",
+       "col": "rose"
+      },
+      {
+       "s": "val",
+       "x": 120,
+       "y": 195,
+       "v": "product = ",
+       "f": "BD/DC*CE/EA*AF/FB",
+       "d": 2,
+       "col": "gold",
+       "at": 4
+      }
+     ],
+     "runs": [
+      {
+       "p": "F",
+       "to": 0.7404,
+       "at": 5,
+       "dur": 3
+      }
+     ],
+     "say": "Draw a line from each corner to the opposite side. Usually the three make a little triangle. But sometimes they all go through one point. When? Multiply the three ratios as you walk round the triangle. They meet in one point exactly when you get one. That's Ceva's theorem."
+    },
+    {
+     "kind": "list",
+     "h": "One theorem, three famous points",
+     "items": [
+      "Medians: $1\\cdot1\\cdot1=1$",
+      "Bisectors: $\\frac cb\\cdot\\frac ac\\cdot\\frac ba=1$",
+      "Heights: everything cancels too"
+     ],
+     "say": "Now watch how much you get for that. The medians cut each side in half, so all the ratios are one. They meet. The bisectors divide the sides like the neighbours, and everything cancels. They meet. The heights do as well. Three theorems, each in one line."
+    },
+    {
+     "kind": "la",
+     "h": "Masses on a stick",
+     "t": "geo",
+     "side": [
+      "$B:2,\\;C:1,\\;A:1$",
+      "$D$ carries $3$, $A$ carries $1$",
+      "$AP:PD=3:1$"
+     ],
+     "cx": 290,
+     "cy": 310,
+     "sat": [
+      2,
+      6,
+      6.4
+     ],
+     "def": [
+      [
+       "A",
+       "xy",
+       -20,
+       170
+      ],
+      [
+       "B",
+       "xy",
+       -200,
+       -120
+      ],
+      [
+       "C",
+       "xy",
+       205,
+       -120
+      ],
+      [
+       "D",
+       "at",
+       "B",
+       "C",
+       0.3333
+      ],
+      [
+       "E",
+       "mid",
+       "C",
+       "A"
+      ],
+      [
+       "P",
+       "meet",
+       "A",
+       "D",
+       "B",
+       "E"
+      ]
+     ],
+     "draw": [
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "B"
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "C"
+      },
+      {
+       "s": "seg",
+       "a": "C",
+       "b": "A"
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "D",
+       "col": "gold",
+       "at": 1
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "E",
+       "col": "blue",
+       "at": 1
+      }
+     ],
+     "say": "And here's how Archimedes would do it. D cuts B C as one to two, and E is the middle of C A. Hang two weights at B, one at C, and one at A. Then B and C balance at D. A and C balance at E. So the whole thing balances at P, where the lines cross. Three at D, against one at A."
+    },
+    {
+     "k": "q",
+     "q": "The triangle has sides $13$, $14$, $15$. Its area is $84$. How big is the circle inside it?",
+     "qn": "A triangle has the sides thirteen, fourteen and fifteen, and its area is eighty-four. What's the radius of the circle inside?",
+     "o": [
+      "$4$",
+      "$6$",
+      "$8.125$"
+     ],
+     "c": 0,
+     "a": "$4$",
+     "w": [
+      "Area $=r\\cdot s$ with $s=\\tfrac{13+14+15}2=21$",
+      "$84=21r$"
+     ],
+     "an": "Four. Join the centre to the corners. You get three triangles, and all of them have the radius as their height. So the area is the radius times half of the way round. Eighty-four over twenty-one."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Same angles: same ratios, corners in order",
+      "Lengths $\\times k$, areas $\\times k^2$",
+      "Areas can tell you ratios of lengths",
+      "Three lines, one point: Ceva"
+     ],
+     "say": "So look for equal angles, and write the corners in matching order. Then the ratios write themselves. If that doesn't help, compare areas that share a height. And if you're asked whether three lines meet in one point, walk round the triangle and multiply."
+    }
+   ]
+  },
+  {
+   "lecture": "ps-4-3",
+   "title": "Centres, mirrors and turns",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Centres, mirrors and turns",
+     "sub": "Move the figure until it tells you the answer",
+     "items": [
+      {
+       "t": "geo",
+       "def": [
+        [
+         "A",
+         "xy",
+         -90,
+         150
+        ],
+        [
+         "B",
+         "xy",
+         -170,
+         -120
+        ],
+        [
+         "C",
+         "xy",
+         170,
+         -120
+        ],
+        [
+         "O",
+         "circum",
+         "A",
+         "B",
+         "C"
+        ],
+        [
+         "G",
+         "centroid",
+         "A",
+         "B",
+         "C"
+        ],
+        [
+         "H",
+         "ortho",
+         "A",
+         "B",
+         "C"
+        ]
+       ],
+       "draw": [
+        {
+         "s": "seg",
+         "a": "A",
+         "b": "B"
+        },
+        {
+         "s": "seg",
+         "a": "B",
+         "b": "C"
+        },
+        {
+         "s": "seg",
+         "a": "C",
+         "b": "A"
+        },
+        {
+         "s": "line",
+         "a": "O",
+         "b": "H",
+         "col": "gold"
+        }
+       ],
+       "cx": 725,
+       "cy": 300,
+       "labs": {
+        "A": "",
+        "B": "",
+        "C": "",
+        "O": "",
+        "G": "",
+        "H": ""
+       },
+       "runs": [
+        {
+         "p": "A",
+         "to": [
+          90,
+          170
+         ],
+         "t": 1,
+         "dur": 8
+        }
+       ]
+      }
+     ],
+     "say": "Every triangle has a secret. Draw three points in it that have nothing to do with each other, and they'll be standing in a perfectly straight line. Always. Let's find out why, by picking the triangle up and turning it."
+    },
+    {
+     "kind": "list",
+     "h": "Four centres",
+     "items": [
+      "$O$: equally far from the **corners**",
+      "$I$: equally far from the **sides**",
+      "$G$: where the medians meet, the balance point",
+      "$H$: where the heights meet"
+     ],
+     "say": "A triangle has more than one middle. O is the centre of the circle through the corners. I is the centre of the circle inside. G is the point where a cardboard triangle balances on your finger. And H is where the three heights meet. They're usually four different points."
+    },
+    {
+     "kind": "la",
+     "h": "They stand in line",
+     "t": "geo",
+     "side": [
+      "$O,G,H$ on one line",
+      "$GH=2\\cdot OG$"
+     ],
+     "cx": 290,
+     "cy": 310,
+     "sat": [
+      4,
+      5
+     ],
+     "def": [
+      [
+       "A",
+       "xy",
+       -90,
+       165
+      ],
+      [
+       "B",
+       "xy",
+       -205,
+       -120
+      ],
+      [
+       "C",
+       "xy",
+       205,
+       -120
+      ],
+      [
+       "O",
+       "circum",
+       "A",
+       "B",
+       "C"
+      ],
+      [
+       "G",
+       "centroid",
+       "A",
+       "B",
+       "C"
+      ],
+      [
+       "H",
+       "ortho",
+       "A",
+       "B",
+       "C"
+      ]
+     ],
+     "draw": [
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "B"
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "C"
+      },
+      {
+       "s": "seg",
+       "a": "C",
+       "b": "A"
+      },
+      {
+       "s": "line",
+       "a": "O",
+       "b": "H",
+       "col": "gold",
+       "at": 0
+      },
+      {
+       "s": "val",
+       "x": 95,
+       "y": 185,
+       "v": "GH : OG = ",
+       "f": "GH/OG",
+       "d": 2,
+       "col": "gold",
+       "at": 5
+      }
+     ],
+     "runs": [
+      {
+       "p": "A",
+       "to": [
+        70,
+        175
+       ],
+       "at": 1,
+       "dur": 4
+      },
+      {
+       "p": "A",
+       "to": [
+        -60,
+        150
+       ],
+       "at": 4,
+       "dur": 3
+      }
+     ],
+     "say": "Here are three of them: O, G and H. Now pull at the corner A. The triangle leans over, and all three points move. But look at the line. They never leave it. And G always divides the way from O to H in the same ratio, one to two."
+    },
+    {
+     "kind": "la",
+     "h": "Why? Turn it and shrink it",
+     "t": "geo",
+     "side": [
+      "Half a turn about $G$, half the size",
+      "$A\\to$ middle of $BC$",
+      "$H\\to O$"
+     ],
+     "cx": 290,
+     "cy": 310,
+     "sat": [
+      2,
+      3,
+      5
+     ],
+     "def": [
+      [
+       "A",
+       "xy",
+       -90,
+       165
+      ],
+      [
+       "B",
+       "xy",
+       -205,
+       -120
+      ],
+      [
+       "C",
+       "xy",
+       205,
+       -120
+      ],
+      [
+       "M",
+       "mid",
+       "B",
+       "C"
+      ],
+      [
+       "N",
+       "mid",
+       "C",
+       "A"
+      ],
+      [
+       "K",
+       "mid",
+       "A",
+       "B"
+      ],
+      [
+       "G",
+       "centroid",
+       "A",
+       "B",
+       "C"
+      ],
+      [
+       "O",
+       "circum",
+       "A",
+       "B",
+       "C"
+      ],
+      [
+       "H",
+       "ortho",
+       "A",
+       "B",
+       "C"
+      ]
+     ],
+     "labs": {
+      "M": "",
+      "N": "",
+      "K": ""
+     },
+     "draw": [
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "B"
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "C"
+      },
+      {
+       "s": "seg",
+       "a": "C",
+       "b": "A"
+      },
+      {
+       "s": "poly",
+       "p": [
+        "M",
+        "N",
+        "K"
+       ],
+       "col": "blue",
+       "at": 0
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "M",
+       "col": "dim",
+       "dash": 1,
+       "at": 2
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "N",
+       "col": "dim",
+       "dash": 1,
+       "at": 2
+      },
+      {
+       "s": "seg",
+       "a": "C",
+       "b": "K",
+       "col": "dim",
+       "dash": 1,
+       "at": 2
+      },
+      {
+       "s": "seg",
+       "a": "H",
+       "b": "O",
+       "col": "gold",
+       "at": 5
+      }
+     ],
+     "say": "Join the middles of the sides. You get a small triangle, half the size and upside down. So turn the big one by half a turn about G, and shrink it to half. It lands on the small one. And the heights of the small one are exactly the lines that make O. So H lands on O."
+    },
+    {
+     "k": "q",
+     "q": "$OG=4$. How far is $H$ from $O$?",
+     "qn": "The distance from O to G is four. How far is H from O?",
+     "o": [
+      "$8$",
+      "$12$",
+      "$6$"
+     ],
+     "c": 1,
+     "a": "$12$",
+     "w": [
+      "$GH=2\\cdot4=8$",
+      "$OH=4+8$"
+     ],
+     "an": "Twelve. From G to H it's twice as far, so eight. And G lies between them. So four plus eight."
+    },
+    {
+     "kind": "la",
+     "h": "Equal tangents",
+     "t": "geo",
+     "side": [
+      "Half the way round: $s$",
+      "Gold: $s-a$"
+     ],
+     "cx": 290,
+     "cy": 310,
+     "sat": [
+      3,
+      4
+     ],
+     "def": [
+      [
+       "A",
+       "xy",
+       -90,
+       165
+      ],
+      [
+       "B",
+       "xy",
+       -205,
+       -120
+      ],
+      [
+       "C",
+       "xy",
+       205,
+       -120
+      ],
+      [
+       "I",
+       "incentre",
+       "A",
+       "B",
+       "C"
+      ],
+      [
+       "D",
+       "foot",
+       "I",
+       "B",
+       "C"
+      ],
+      [
+       "E",
+       "foot",
+       "I",
+       "C",
+       "A"
+      ],
+      [
+       "F",
+       "foot",
+       "I",
+       "A",
+       "B"
+      ],
+      [
+       "c",
+       "circ",
+       "I",
+       "D"
+      ]
+     ],
+     "draw": [
+      {
+       "s": "circ",
+       "c": "c",
+       "col": "lime"
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "F",
+       "col": "gold",
+       "w": 5,
+       "n": 1
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "E",
+       "col": "gold",
+       "w": 5,
+       "n": 1
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "F",
+       "col": "blue",
+       "w": 5,
+       "n": 2
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "D",
+       "col": "blue",
+       "w": 5,
+       "n": 2
+      },
+      {
+       "s": "seg",
+       "a": "C",
+       "b": "D",
+       "col": "rose",
+       "w": 5,
+       "n": 3
+      },
+      {
+       "s": "seg",
+       "a": "C",
+       "b": "E",
+       "col": "rose",
+       "w": 5,
+       "n": 3
+      }
+     ],
+     "say": "Now the circle inside. From each corner, two tangents run to the circle, and they're equally long. So there are two gold pieces, two blue ones and two rose ones. One of each is half of the way round. Take away the side B C, which is blue and rose, and you know the gold one."
+    },
+    {
+     "k": "q",
+     "q": "All four sides of $ABCD$ touch a circle. $AB=7$, $BC=10$, $CD=12$. Find $DA$.",
+     "qn": "All four sides of a quadrilateral touch a circle. A B is seven, B C is ten, C D is twelve. How long is D A?",
+     "o": [
+      "$9$",
+      "$5$",
+      "$15$"
+     ],
+     "c": 0,
+     "a": "$9$",
+     "w": [
+      "Opposite sides have the same sum",
+      "$7+12=10+DA$"
+     ],
+     "an": "Nine. Each corner gives two equal pieces. If you sort them, both pairs of opposite sides use one piece from each corner. So seven plus twelve is ten plus the last one."
+    },
+    {
+     "kind": "la",
+     "h": "The shortest way to the river",
+     "t": "geo",
+     "side": [
+      "$PB=PB'$",
+      "Shortest: $A,P,B'$ in line"
+     ],
+     "cx": 290,
+     "cy": 290,
+     "sat": [
+      5,
+      6
+     ],
+     "def": [
+      [
+       "L",
+       "xy",
+       -225,
+       -10
+      ],
+      [
+       "R",
+       "xy",
+       225,
+       -10
+      ],
+      [
+       "A",
+       "xy",
+       -180,
+       120
+      ],
+      [
+       "B",
+       "xy",
+       150,
+       85
+      ],
+      [
+       "F",
+       "foot",
+       "B",
+       "L",
+       "R"
+      ],
+      [
+       "B'",
+       "mirror",
+       "B",
+       "F"
+      ],
+      [
+       "P",
+       "at",
+       "L",
+       "R",
+       0.2
+      ]
+     ],
+     "hide": [
+      "L",
+      "R",
+      "F"
+     ],
+     "labs": {
+      "L": "",
+      "R": "",
+      "F": ""
+     },
+     "draw": [
+      {
+       "s": "seg",
+       "a": "L",
+       "b": "R",
+       "col": "blue",
+       "w": 5
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "P",
+       "col": "gold",
+       "w": 3.6
+      },
+      {
+       "s": "seg",
+       "a": "P",
+       "b": "B",
+       "col": "gold",
+       "w": 3.6
+      },
+      {
+       "s": "seg",
+       "a": "P",
+       "b": "B'",
+       "col": "rose",
+       "dash": 1,
+       "at": 5
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "B'",
+       "col": "dim",
+       "dash": 1,
+       "w": 1.8,
+       "at": 4
+      },
+      {
+       "s": "val",
+       "x": 0,
+       "y": 175,
+       "v": "AP + PB = ",
+       "f": "AP+PB",
+       "d": 2,
+       "col": "gold",
+       "at": 1
+      }
+     ],
+     "runs": [
+      {
+       "p": "P",
+       "to": 0.85,
+       "at": 3,
+       "dur": 3
+      },
+      {
+       "p": "P",
+       "to": 0.5237,
+       "at": 6,
+       "dur": 2
+      }
+     ],
+     "say": "Two houses, one river. You walk from A to the river, and then to B. Where should you touch the water? Let P slide, and watch the length. Now the trick. Reflect B in the river. The way to the mirror image is just as long. And the shortest way to that is a straight line."
+    },
+    {
+     "kind": "la",
+     "h": "Turn by sixty degrees",
+     "t": "geo",
+     "side": [
+      "Turn about $A$ by $60^\\circ$",
+      "$X\\to B$ and $C\\to Y$",
+      "So $XC=BY$"
+     ],
+     "cx": 300,
+     "cy": 330,
+     "s": 0.92,
+     "sat": [
+      4,
+      4.4,
+      5
+     ],
+     "def": [
+      [
+       "A",
+       "xy",
+       -30,
+       60
+      ],
+      [
+       "B",
+       "xy",
+       -120,
+       -110
+      ],
+      [
+       "C",
+       "xy",
+       130,
+       -110
+      ],
+      [
+       "X",
+       "xy",
+       -222.2,
+       52.9
+      ],
+      [
+       "Y",
+       "xy",
+       197.2,
+       113.6
+      ]
+     ],
+     "draw": [
+      {
+       "s": "poly",
+       "p": [
+        "A",
+        "B",
+        "X"
+       ],
+       "col": "blue"
+      },
+      {
+       "s": "poly",
+       "p": [
+        "A",
+        "C",
+        "Y"
+       ],
+       "col": "rose"
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "B"
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "C"
+      },
+      {
+       "s": "seg",
+       "a": "C",
+       "b": "A"
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "X",
+       "col": "blue"
+      },
+      {
+       "s": "seg",
+       "a": "X",
+       "b": "B",
+       "col": "blue"
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "Y",
+       "col": "rose"
+      },
+      {
+       "s": "seg",
+       "a": "Y",
+       "b": "C",
+       "col": "rose"
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "Y",
+       "col": "gold",
+       "w": 4.5,
+       "at": 1
+      },
+      {
+       "s": "seg",
+       "a": "C",
+       "b": "X",
+       "col": "gold",
+       "w": 4.5,
+       "at": 1
+      }
+     ],
+     "say": "On two sides of a triangle, stand two equilateral ones. Join their far corners across, like this. Why are the two gold lines equally long? Because they're the same line. Take hold of it at A, turn everything by sixty degrees, and one of them lands on the other. A turn doesn't stretch anything."
+    },
+    {
+     "k": "q",
+     "q": "You see a square, and an equal length starts at one corner. Which movement would you try?",
+     "qn": "There's a square in the figure, and you're looking for equal lengths. Which movement would you try first?",
+     "o": [
+      "Turn by $90^\\circ$ about a corner",
+      "Turn by $60^\\circ$",
+      "Reflect in a diagonal only"
+     ],
+     "c": 0,
+     "a": "Turn by $90^\\circ$ about a corner",
+     "w": [
+      "The two sides at a corner are equal, with $90^\\circ$ between them",
+      "So the turn takes one side to the other"
+     ],
+     "an": "Turn it by ninety degrees about a corner. Two sides meet there, equally long, with a right angle between them. So one of them lands exactly on the other. With equilateral triangles, you'd turn by sixty."
+    },
+    {
+     "kind": "la",
+     "h": "Double the median",
+     "t": "geo",
+     "side": [
+      "$AD=2\\cdot AM$",
+      "$BD=AC$",
+      "$2\\cdot AM<AB+AC$"
+     ],
+     "cx": 290,
+     "cy": 290,
+     "sat": [
+      1,
+      3,
+      4
+     ],
+     "def": [
+      [
+       "A",
+       "xy",
+       -80,
+       165
+      ],
+      [
+       "B",
+       "xy",
+       -190,
+       0
+      ],
+      [
+       "C",
+       "xy",
+       170,
+       0
+      ],
+      [
+       "M",
+       "mid",
+       "B",
+       "C"
+      ],
+      [
+       "D",
+       "mirror",
+       "A",
+       "M"
+      ]
+     ],
+     "draw": [
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "B",
+       "col": "blue",
+       "w": 4
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "C"
+      },
+      {
+       "s": "seg",
+       "a": "C",
+       "b": "A",
+       "col": "rose",
+       "w": 4
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "M",
+       "col": "gold",
+       "w": 4
+      },
+      {
+       "s": "seg",
+       "a": "M",
+       "b": "D",
+       "col": "gold",
+       "w": 4,
+       "at": 1
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "D",
+       "col": "rose",
+       "w": 4,
+       "at": 2
+      },
+      {
+       "s": "seg",
+       "a": "C",
+       "b": "D",
+       "col": "blue",
+       "dash": 1,
+       "at": 2
+      }
+     ],
+     "say": "Is a median shorter than half of the two sides next to it, added up? Go along the median, and then the same distance again. You get a parallelogram. So the side A C turns up again, down here. And now the doubled median is one side of a triangle, and that's shorter than the other two together."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Corners: $O$. Sides: $I$",
+      "$O$, $G$, $H$ in line, $GH=2\\,OG$",
+      "Shortest way: reflect",
+      "Equal lengths at an angle: turn. Median: double"
+     ],
+     "say": "So don't just stare at a figure. Move it. Reflect it when you want a shortest way. Turn it when equal lengths meet at a corner. Double a median. And say which movement you used, where each point goes, and what stays the same. That's a complete proof."
+    }
+   ]
+  }
+ ]
+}
