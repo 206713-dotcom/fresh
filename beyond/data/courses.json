@@ -55,7 +55,10 @@
       "track": "university",
       "title": "Linear Algebra",
       "short": "Lin Alg",
-      "parts": ["linalg-a", "linalg-b"],
+      "parts": [
+        "linalg-a",
+        "linalg-b"
+      ],
       "sub": "Vectors, matrices as movements of space, determinants, eigenvalues, least squares and the SVD, with grids and spaces you can drag.",
       "level": "Year 1"
     },
@@ -92,9 +95,13 @@
       "id": "oly-proof",
       "track": "olympiad",
       "title": "The Proof Toolkit",
-      "soon": true,
-      "sub": "Induction, contradiction, the pigeonhole principle, invariants and extremal arguments, practised on real competition problems.",
-      "level": "Foundations"
+      "sub": "What a proof is and how to find one: contradiction, induction, the pigeonhole principle, counting twice, invariants, colourings and extremal arguments, on competition problems.",
+      "level": "Foundations → UKMT · BMO",
+      "short": "Proof",
+      "parts": [
+        "proof-a",
+        "proof-b"
+      ]
     }
   ]
 }

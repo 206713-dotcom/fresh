@@ -214,15 +214,15 @@
   };
   Object.keys(ITEMS).forEach(n => { const f = ITEMS[n]; ITEMS[n] = (g, it, k, t) => { GA = g.globalAlpha; try { f(g, it, k, t); } finally { GA = 1; } }; });
   // inside a video, "at" (a sentence number) on a move, a vector, a shape or a plane becomes seconds from the item's start
-  function timing(it, toT) { ['seq', 'vecs', 'planes', 'boxes', 'lines', 'dots'].forEach(f => (Array.isArray(it[f]) ? it[f] : []).forEach(q => { if (q && q.at != null) q._t = toT(q.at) - it._t0; })); [].concat(it.shape || []).forEach(q => { if (q && typeof q === 'object' && q.at != null) q._t = toT(q.at) - it._t0; }); if (it.eigAt != null) it.eigT = toT(it.eigAt) - it._t0; ['line', 'res', 'sq', 'axes', 'settle'].forEach(f => { if (it.t === 'scatter' && it[f] && typeof it[f] === 'object' && it[f].at != null) it[f] = toT(it[f].at) - it._t0; }); }
+  function timing(it, toT) { ['seq', 'vecs', 'planes', 'boxes', 'lines', 'dots', 'nodes', 'edges', 'arcs', 'tiles', 'marks', 'balls', 'pts', 'hops'].forEach(f => (Array.isArray(it[f]) ? it[f] : []).forEach(q => { if (q && q.at != null) q._t = toT(q.at) - it._t0; if (q && q.off != null) q._off = toT(q.off) - it._t0; })); if (it.go != null) it._w = toT(it.go) - it._t0; [].concat(it.shape || []).forEach(q => { if (q && typeof q === 'object' && q.at != null) q._t = toT(q.at) - it._t0; }); if (it.eigAt != null) it.eigT = toT(it.eigAt) - it._t0; ['line', 'res', 'sq', 'axes', 'settle'].forEach(f => { if (it.t === 'scatter' && it[f] && typeof it[f] === 'object' && it[f].at != null) it[f] = toT(it[f].at) - it._t0; }); }
   /* ---------- a figure in the notes: { items, h } on a board 960 wide, drawn finished; Play again shows it move ---------- */
   function figure(el) {
     let F; try { F = JSON.parse(el.dataset.fig); } catch (e) { el.remove(); return () => { }; }
     const items = F.items || [F], H = F.h || 380, c = el.querySelector('canvas'), g = c.getContext('2d'), END = F.end || 9; let raf = 0, t0 = 0, run = false;
-    items.forEach(it => { if (it.h == null && it.t === 'plane') it.h = H; });
-    const moves = !STILL && items.some(i => i.seq || i.m || i.t === 'space3' || i.t === 'matmul' || i.t === 'net' || i.t === 'flow2' || (i.ks && i.ks.length > 1) || i.vs);
+    items.forEach(it => { if (it.h == null && it.t === 'plane') it.h = H; if (it.cy == null) it.cy = H / 2; });
+    const moves = !STILL && items.some(i => i.play || /^(tromino|gnomon|stairs|holes|fall|flips)$/.test(i.t) || i.seq || i.m || i.t === 'space3' || i.t === 'matmul' || i.t === 'net' || i.t === 'flow2' || (i.ks && i.ks.length > 1) || i.vs);
     // on a phone one centred picture is cropped to its middle 600, so it is not tiny ("wide": 1 keeps all of it)
-    const one = items.length === 1 && !F.wide && !(F.A && F.A[0].length + F.B[0].length > 4) && /^(plane|space3|matmul)$/.test(F.t) && F.x == null && F.w == null, cx = one && F.ox != null ? F.ox : 480;
+    const one = (F.crop || (items.length === 1 && !F.wide && (root.LA.CENTRED || []).includes(F.t) && (F.cx == null || F.cx === 480))) || items.length === 1 && !F.wide && !(F.A && F.A[0].length + F.B[0].length > 4) && /^(plane|space3|matmul)$/.test(F.t) && F.x == null && F.w == null, cx = one && F.ox != null ? F.ox : 480;
     const draw = t => { const w = c.clientWidth || 600, d = Math.min(root.devicePixelRatio || 1, 2), nar = w < 560 && one, V = nar ? 600 : 960, k = w * d / V, x0 = nar ? cx - 300 : 0; if (c.width !== Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(H * k); } g.setTransform(k, 0, 0, k, -x0 * k, 0); g.fillStyle = '#0e221b'; g.fillRect(x0, 0, V, H); TXT = cl(620 * V / 960 / w, 1, 1.7); items.forEach(it => { const a = t - (it.t0 || 0); if (a < 0) return; g.save(); if (ITEMS[it.t]) ITEMS[it.t](g, it, cl(a / 1), a); else if (it.t === 'text') text(g, it.s, it.x, it.y, col(it.col), it.px || 20, it.al, it.wt || '500'); g.restore(); }); };
     const step = now => { raf = 0; if (!run) return; const t = (now - t0) / 1000; draw(Math.min(t, END)); if (t < END) raf = requestAnimationFrame(step); else { run = false; el.classList.remove('is-run'); } };
     let b = null; if (moves) { b = document.createElement('button'); b.type = 'button'; b.className = 'la-play'; b.innerHTML = '<span aria-hidden="true">▶</span> Play'; b.addEventListener('click', () => { t0 = performance.now(); run = true; el.classList.add('is-run'); if (!raf) raf = requestAnimationFrame(step); }); c.after(b); }
@@ -237,7 +237,7 @@
   if (root.Films && Films.kind) Films.kind('la', {
     build(st) {
       const s = st.s, L = JSON.parse(JSON.stringify(s.items || [s])); if (!s.items) { delete L[0].h; if (s.hh) L[0].h = s.hh; } st.la = L;   // h is the scene's heading, hh a picture's height
-      if (s.side && L.length === 1) { const it = L[0]; if (it.t === 'plane') { if (it.ox == null) it.ox = 300; } else if (it.t === 'flow2' && it.w == null) { it.x = 0; it.y = 0; it.w = 600; it.h = 540; } else if (it.t === 'space3' && it.x == null) it.x = 300; }
+      if (s.side && L.length === 1) { const it = L[0]; if (it.t === 'plane') { if (it.ox == null) it.ox = 300; } else if (it.t === 'flow2' && it.w == null) { it.x = 0; it.y = 0; it.w = 600; it.h = 540; } else if (it.t === 'space3' && it.x == null) it.x = 300; else if (it.cx == null) it.cx = 300; }
     },
     overlay(st) {
       const s = st.s, M = ((st.sc || {}).sen || []).length || 1, inl = x => root.GC ? GC.inline(x) : x, n = (s.side || []).length;

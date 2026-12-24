@@ -1,0 +1,393 @@
+# Fresh Beyond, The Proof Toolkit, topic 3: tools for competitions.
+
+== pf-3-1
+S: A game goes on and on, and everything on the board keeps changing. Find the one thing that does not change, and you know at once which positions can never be reached. That one thing is called an invariant, and looking for it is one of the best habits a problem solver can have.
+<<<
+## What stays the same?
+!def Invariant | A quantity that has the same value before and after every allowed move. If the start and the target have different values, the target can never be reached.
+### Worked example 1: seven cups
+Seven cups stand upright. In one move you turn exactly four of them over. Can you get all seven upside down?
+!lab cups
+Step 1. Look at the number of cups that stand upright, $u$. If a move turns $a$ upright cups and $4-a$ others, then $u$ changes by $-a+(4-a)=4-2a$. That is even.
+Step 2. So $u$ is always odd or always even. It starts at 7, which is odd.
+Step 3. The target is $u=0$, which is even. So it is impossible, whatever you do.
+!fig {"t":"flips","h":300,"up":"U","down":"D","s":58,"seq":[{"v":[1,1,1,1,1,1,1],"lab":"7 up: odd"},{"v":[0,0,0,0,1,1,1],"lab":"3 up: odd","t":1.4},{"v":[0,0,1,1,0,0,1],"lab":"3 up: odd","t":3},{"v":[0,1,0,0,1,0,1],"lab":"3 up: odd","t":4.6}],"end":6.5} | Four cups turn in every move. The number that stand up is always odd, so it is never 0.
+!key Odd or even is the first invariant to try. It costs nothing, and it works surprisingly often.
+### Worked example 2: rub out two numbers
+The numbers $1,2,\dots,10$ are on the board. In one move you rub out two of them, $a$ and $b$, and write $|a-b|$. After nine moves one number is left. Can it be 0?
+!lab erase
+Step 1. How does the sum change? $a+b$ becomes $|a-b|$. The difference $a+b-|a-b|$ is twice the smaller one, so it is even.
+Step 2. So the sum stays odd or stays even. At the start it is $55$, odd.
+Step 3. The last number is odd. So it cannot be 0.
+## Invariants with remainders
+Odd and even is only the remainder modulo 2. Other remainders work as well.
+### Worked example 3: three kinds of chameleons
+On an island there are 13 grey, 15 brown and 17 green chameleons. When two of different colours meet, both change to the third colour. Can they all become the same colour?
+Step 1. When a grey one meets a brown one: $g\to g-1$, $b\to b-1$, $r\to r+2$ (let $r$ be the green ones). The differences change by $0$ or $\pm3$.
+Step 2. So $g-b$, $b-r$ and $g-r$ keep their remainders modulo 3. At the start $13-15=-2\equiv1$, and $15-17\equiv1$, and $13-17=-4\equiv2$.
+Step 3. If all had one colour, the other two counts would both be 0, so one of the differences would be 0. None of the remainders is 0. Impossible.
+### Worked example 4: digit sums
+Take the number $3^{1000}$, write the sum of its digits, then the sum of the digits of that, and go on until one digit is left. Which one?
+Step 1. A number and its digit sum leave the same remainder modulo 9, because $10^k\equiv1$.
+Step 2. $3^{1000}$ is a multiple of 9, so the remainder is 0.
+Step 3. The last digit is a multiple of 9 and not 0, so it is 9.
+## A quantity that only goes one way
+!def Monovariant | A quantity that changes in only one direction with every move. If it is a whole number and cannot go on for ever, the process must stop.
+### Worked example 5: two rooms
+Some people are in a house. Each has at most three enemies, and enemies are always enemies of each other. Prove that you can put the people into two rooms so that nobody has more than one enemy in their own room.
+Step 1. Put them in any way. If somebody has two or more enemies in their room, send that person to the other room, where they have at most one.
+Step 2. Look at $E$, the number of enemy pairs that share a room. The move takes away at least 2 pairs and adds at most 1. So $E$ gets smaller.
+Step 3. $E$ is a whole number and never negative, so you must stop. When you stop, nobody has two enemies in the same room.
+!key An invariant shows that something is impossible. A monovariant shows that something must come to an end.
+### Worked example 6: the breaking of chocolate, in one line
+A bar with 48 squares is broken along its lines, one piece at a time, until 48 single squares are left. How many breaks?
+Step 1. Each break adds exactly one piece. From 1 piece to 48 pieces: 47 breaks, always.
+### Going deeper: the puzzle with a 1000-dollar prize
+Around 1880 a sliding puzzle with fifteen numbered blocks in a 4 by 4 frame drove people mad. The puzzle maker Sam Loyd later offered 1000 dollars to anyone who could swap just the 14 and the 15 and leave the rest in order. Nobody ever won, and nobody ever could. Every slide swaps the empty place with a block. Colour the frame like a chessboard: each slide moves the empty place to the other colour, so if it comes home, the number of slides was even. But an even number of swaps can never add up to one single swap. That last fact is an invariant as well, and it is called the parity of a permutation.
+!exam Name your invariant in the first line: "Let $u$ be the number of cups that stand up. Every move changes $u$ by an even number." Then give its value at the start and at the target. That is a complete solution.
+>>>
+F: \text{start}\ne\text{target}\Rightarrow\text{impossible} :: if the invariant has two different values
+F: a+b\equiv|a-b|\pmod2 :: sum and difference have the same parity
+F: n\equiv\text{digit sum of }n\pmod9 :: because $10^k\equiv1$
+W: Showing that the invariant agrees and saying "so it is possible". An invariant can only forbid.
+W: Checking the invariant for one kind of move and forgetting another kind.
+C: [1] An invariant can prove that something is | possible | *impossible | quick | unique | Equal values do not tell you how to get there.
+C: [1] 9 coins show heads. In a move you turn exactly 2. Which position can you never reach? | 7 heads | 1 head | *0 heads | 5 heads | The number of heads stays odd.
+N: [2] The numbers $1,\dots,20$ are on the board. In each move two are replaced by their sum. What is left at the end? = 210 ~ 0
+C: [2] The numbers $1,\dots,20$ are on the board, and two are replaced by $|a-b|$. The last number is | odd | *even | 0 | it depends on the moves | The sum is 210, which is even.
+N: [2] The numbers $1,\dots,10$ are on the board. In each move $a$ and $b$ are replaced by $a+b-1$. What is left at the end? = 46 ~ 0
+N: [3] The numbers $1,2,3,4$ are on the board. In each move $a$ and $b$ are replaced by $ab+a+b$. What is left at the end? = 119 ~ 0
+N: [2] Take digit sums of $2^{100}$ until one digit is left. Which one? = 7 ~ 0
+N: [2] Take digit sums of $2026^{2026}$ until one digit is left. Which one? = 1 ~ 0
+C: [2] A knight stands on a light square. After 2025 moves it stands on | a light square | *a dark square | either colour | the square where it started | Each move changes the colour, and 2025 is odd.
+C: [2] In the chameleon problem with 12, 15 and 18, can all become one colour? | *yes, the remainders allow it and it can be done | no | only if two are equal | the invariant decides that it is impossible | The differences are multiples of 3. Let one of the 15 meet one of the 18: now there are 14, 14 and 17. Then the two groups of 14 meet in pairs.
+N: [2] A house has 20 people. In the two-room problem at the start $E=17$ enemy pairs share a room. At most how many moves can there be? = 17 ~ 0
+C: [2] Which quantity is a monovariant when you sort a list by swapping neighbours that are in the wrong order? | the sum of the list | *the number of pairs in the wrong order | the largest entry | the length of the list | Each swap takes away exactly one such pair.
+N: [2] How many swaps of neighbours do you need to sort the list $5,4,3,2,1$? = 10 ~ 0
+C: [2] A pawn moves on the number line by $+5$ or $-3$. Which places can it reach from 0? | multiples of 5 | even numbers | *all whole numbers | multiples of 8 | $5+5-3-3-3=1$, so you can go one step, and in the same way $-1$.
+C: [2] A pawn moves by $+6$ or $-10$. Which place can it never reach from 0? | 2 | 4 | -16 | *7 | It is always even.
+N: [3] A dragon has 100 heads. One blow cuts off 15, 17, 20 or 5 heads, and then 24, 2, 14 or 17 grow back in the same order. By which number does the number of heads always change, up to sign and multiples? = 3 ~ 0
+X: [2] $u$ of $n$ cups stand up. A move turns $m$ cups, and $a$ of them were up. How many stand up afterwards? (in u,m,a) = u + m - 2*a
+N: [2] What is the smallest number of moves to turn all of 6 cups, if each move turns exactly 4? = 3 ~ 0
+Q: [3] There are 5 ones and 4 zeros on the board. In one move you rub out two numbers and write 0 if they were equal and 1 if they were different. Prove that the last number is 1.
++ looks at the sum or the number of ones modulo 2 :: parity|odd|even|sum|number of ones
++ checks the three kinds of moves :: 0, 0|1, 1|1 and 1|0 and 1|equal|different
++ 5 is odd, so the last number is odd: it is 1 :: odd
+A: Look at the number of ones. Two equal zeros become 0: no change. Two ones become 0: two fewer. A one and a zero become 1: no change. So the parity of the number of ones never changes. It is 5 at the start, which is odd. At the end one number is left and the number of ones is odd, so it is 1.
+Q: [4] In each square of a $4\times4$ board there is $+1$, except for one corner, where there is $-1$. A move changes all signs in one row or in one column. Prove that you can never get $+1$ everywhere.
++ looks at the product of all numbers, or at the number of minus signs :: product|number of minus|parity
++ each move changes four signs :: four|4
++ so the product stays the same :: same|invariant|does not change|even
++ start $-1$, target $+1$ :: -1|odd
+A: Look at the product of all 16 numbers. A move changes the signs of 4 numbers, so the product is multiplied by $(-1)^4=1$ and stays the same. At the start it is $-1$. If all were $+1$, it would be $+1$. So that is impossible.
+Q: [4] The dragon from above has 100 heads, and it dies when it has 0. The blows are: cut 15 and 24 grow, cut 17 and 2 grow, cut 20 and 14 grow, cut 5 and 17 grow. Can it be killed?
++ computes the changes $+9,-15,-6,+12$ :: 9|15|6|12
++ all are multiples of 3 :: multiple of 3|multiples of 3|mod 3|divisible by 3
++ $100\equiv1$, so it never reaches 0 :: 1|100
+A: The number of heads changes by $+9$, $-15$, $-6$ or $+12$. All are multiples of 3, so the remainder modulo 3 never changes. $100\equiv1$ and $0\equiv0$, so 0 can never be reached. The dragon lives.
+Q: [5] Whole numbers stand in the squares of a rectangular table. If the sum of a row or a column is negative, you may change all signs in it. Prove that after finitely many moves no row and no column has a negative sum.
++ looks at the sum of all numbers in the table :: sum of all|total
++ each move makes it bigger, by at least 2 :: bigger|increase|grows|larger|at least 2
++ only finitely many sign patterns, or the total is bounded :: finite|bounded|at most|maximum|sum of the absolute
++ when it stops, no sum is negative :: stop|end|no negative|cannot
+A: Let $S$ be the total of all numbers. If a row has sum $-m<0$, after the change it is $+m$, so $S$ grows by $2m\ge2$. But $S$ is never bigger than the sum of the absolute values. So there can be only finitely many moves. When no move is possible, no row and no column has a negative sum.
+
+== pf-3-2
+S: Take a chessboard, cut off two opposite corners, and try to cover it with dominoes. You can try for an hour. Then somebody says one word, colours, and it is over in a single line. This lecture is about painting the board so that the answer jumps out.
+<<<
+## The most famous board in mathematics
+!lab tile
+!thm The mutilated chessboard | An $8\times8$ chessboard without two opposite corners cannot be covered by dominoes.
+### Proof: count the colours
+Every domino covers one light and one dark square, wherever you lay it. Opposite corners have the same colour. So the board without them has 30 squares of one colour and 32 of the other. 31 dominoes would cover 31 of each. Impossible.
+!fig {"t":"board","h":400,"n":8,"s":44,"chess":1,"out":[[0,0],[7,7]],"tiles":[{"cells":[[1,1],[1,2]],"t":0.5},{"cells":[[3,4],[4,4]],"t":1.1,"col":"blue"},{"cells":[[5,1],[6,1]],"t":1.7,"col":"rose"},{"cells":[[5,5],[5,6]],"t":2.3,"col":"green"}],"play":1,"end":4} | The two missing corners are both light. Every domino takes one light and one dark square.
+Count squares only, and you see nothing: 62 is even and 31 dominoes would fit. The colour carries the information that the size hides.
+!key A colouring is an invariant that you paint on. Choose it so that every tile covers the colours in the same way.
+### Worked example 1: one of each colour
+Take away one light and one dark square, anywhere. Can you now cover the rest with dominoes?
+Step 1. The colours match, 31 and 31. But that alone proves nothing: a colouring can only forbid.
+Step 2. We need a construction. Draw a closed path that visits all 64 squares, one step at a time. It goes light, dark, light, dark.
+Step 3. Taking away one of each colour cuts the path into two pieces (or one). Each piece starts and ends with different colours, so it has an even number of squares. Lay dominoes along it. So the answer is yes, always.
+## More than two colours
+### Worked example 2: straight tiles of four
+Can a $10\times10$ board be covered by straight tiles of $1\times4$?
+Step 1. Squares: $100=25\cdot4$. No problem there. With two colours each tile covers 2 and 2, and the board has 50 and 50. No contradiction.
+Step 2. Use four colours along the diagonals: give the square in row $r$ and column $c$ the colour $(r+c)\bmod4$. Every straight tile covers each colour exactly once.
+Step 3. So each colour would have to appear 25 times. Count them: with rows and columns 0 to 9 the colours appear $25,26,25,24$ times. Not equal, so it is impossible.
+!fig {"t":"board","h":430,"n":10,"s":38,"cols":[["gold","blue","rose","green"],["blue","rose","green","gold"],["rose","green","gold","blue"],["green","gold","blue","rose"]],"tiles":[{"cells":[[2,1],[2,2],[2,3],[2,4]],"col":"ink","t":0.6},{"cells":[[4,7],[5,7],[6,7],[7,7]],"col":"ink","t":1.2}]} | Four colours along the diagonals. Every straight tile covers one of each, but the board does not have equally many.
+### Worked example 3: T-shapes
+Can a $10\times10$ board be covered by T-shapes of four squares?
+Step 1. On a chessboard colouring, a T covers 3 of one colour and 1 of the other. Both numbers are odd.
+Step 2. You would need 25 tiles. The number of light squares covered is a sum of 25 odd numbers, so it is odd.
+Step 3. But there are 50 light squares. Contradiction.
+## Colour columns, or only some squares
+### Worked example 4: an odd board
+A $5\times5$ classroom has a student at each desk. Everybody must move to a neighbouring desk (front, back, left or right). Is it possible?
+Step 1. Colour like a chessboard: 13 dark and 12 light desks.
+Step 2. Everybody changes colour. So the 13 students from dark desks need 13 light ones.
+Step 3. There are only 12. Impossible. With a $4\times4$ classroom it is easy: swap in pairs.
+### Worked example 5: big square tiles
+A rectangle is covered with tiles of $2\times2$ and $1\times4$. One $2\times2$ tile breaks, and there is only a $1\times4$ to replace it. Can you rearrange the tiles to fit?
+Step 1. Colour the squares whose row number **and** column number are both odd.
+Step 2. A $2\times2$ tile always covers exactly 1 coloured square. A $1\times4$ covers 0 or 2.
+Step 3. So the parity of the number of coloured squares is the parity of the number of $2\times2$ tiles. It is fixed by the rectangle. You cannot have one fewer. Impossible.
+!warn If one colouring gives no contradiction, that does not mean a tiling exists. Try another colouring, or try to build one.
+## Points and lines instead of squares
+### Worked example 6: a trip round the cube
+An ant walks along the edges of a cube. Can it start at one corner, visit every corner exactly once, and finish at the opposite corner?
+Step 1. Colour the corners with two colours so that every edge joins different ones. That works for a cube: $(x+y+z)\bmod2$.
+Step 2. The ant visits 8 corners, so it makes 7 steps. After an odd number of steps it is on the other colour.
+Step 3. Opposite corners differ in all three coordinates, so their colours are different as well. So there is no contradiction. And indeed: 000, 001, 011, 010, 110, 100, 101, 111 works.
+Step 4. Now ask for a neighbour in place of the opposite corner. Colours are different again, and it works too. But a corner across a face has the same colour, so that is impossible.
+### Going deeper: when the colours are numbers
+You can write numbers on the squares in place of colours. Give the square $(r,c)$ the number $x^ry^c$. A horizontal $1\times3$ tile then covers $x^ry^c(1+y+y^2)$. Choose $y$ with $1+y+y^2=0$, a complex number, and every such tile counts zero. The same for vertical tiles with $x$. So the whole board must have sum zero, and that gives a sharp test for which rectangles can be covered. It turns out that $a\times b$ can be covered by $1\times n$ tiles only if $n$ divides $a$ or $n$ divides $b$. The four colours above were the same trick in disguise.
+!exam Draw the colouring, or describe it in one sentence. Then say what one tile covers, count the whole board, and compare. Those are the three marks.
+>>>
+F: \text{domino}=1\text{ light}+1\text{ dark} :: wherever it lies
+F: \text{colour}(r,c)=(r+c)\bmod n :: a $1\times n$ tile covers each colour once
+F: \text{T-shape}=3+1 :: an odd number of each colour
+W: Concluding that a tiling exists because the colours match.
+W: Miscounting the colours. Count them row by row.
+C: [1] A domino on a chessboard covers | two light squares | two dark squares | *one of each | it depends | Neighbouring squares always differ.
+C: [1] Two opposite corners of an $8\times8$ chessboard are | *the same colour | different colours | light | dark | From one to the other you move 7 across and 7 up, 14 steps, an even number.
+N: [1] How many dark squares does a $7\times7$ chessboard have if the corners are dark? = 25 ~ 0
+C: [2] A $7\times7$ board has one square removed. For which can dominoes cover the rest? | any square | *a square of the colour of the corners | a square of the other colour | none | 25 and 24: you must take one of the 25. And then it can be done.
+C: [2] An $8\times8$ board loses two squares of different colours. Dominoes | can never cover the rest | *can always cover the rest | can cover it only if the squares are neighbours | can cover it only if they are far apart | Use the closed path through all squares.
+N: [2] A $10\times10$ board is coloured with $(r+c)\bmod4$, with $r,c$ from 0 to 9. How many squares have colour 1? = 26 ~ 0
+N: [2] The board from 0 to 7 is coloured with $(r+c)\bmod3$. How many squares have colour 0? = 21 ~ 0
+C: [2] An L-shape of four squares (three in a row and one beside the end) covers on a chessboard | *2 light and 2 dark | 3 and 1 | 4 of one colour | it depends | The row of three gives 2 and 1, and the extra one evens it out.
+C: [2] A $10\times10$ board is coloured in stripes, row by row light and dark. An upright L-shape of four squares covers | 2 and 2 | *3 and 1 or 1 and 3 | 4 and 0 | 0 and 4 | Its column of three takes 2 and 1, and the foot lies in the row of an end square, whose colour already counts 2.
+N: [2] How many T-shapes would you need for a $6\times6$ board? = 9 ~ 0
+C: [2] Can T-shapes of four squares cover a $6\times6$ board? | yes | *no: 9 odd numbers have an odd sum, but there are 18 light squares | no: 36 is not a multiple of 4 | nobody knows | The argument with parity works whenever the number of tiles is odd.
+C: [2] Can T-shapes of four squares cover a $4\times4$ board? | *yes | no, by the colours | no, by the area | only with a hole | Four T-shapes, turned like a windmill.
+C: [2] Which rectangle can be covered by $1\times6$ tiles? | $9\times10$ | $4\times15$ | *$12\times7$ | $8\times9$ | 6 must divide one of the sides.
+C: [2] A knight wants to visit every square of a $5\times5$ board exactly once and return to its start. | It can | *It cannot, since 25 is odd | It can if it starts in the middle | It can if it starts in a corner | A closed trip needs equally many light and dark squares.
+N: [2] A knight makes 63 moves and visits all squares of an $8\times8$ board, starting on a light square. How many dark squares has it visited? = 32 ~ 0
+N: [3] A $6\times6$ board is covered with $2\times2$ and $1\times4$ tiles. Colour the squares with odd row and odd column. How many coloured squares are there? = 9 ~ 0
+C: [3] In that covering of the $6\times6$ board, the number of $2\times2$ tiles is | even | *odd | 0 | any number | It has the same parity as 9.
+N: [3] What is the largest number of dominoes that fit on an $8\times8$ board without two opposite corners? = 30 ~ 0
+X: [2] A board has $2n+1$ rows and $2n+1$ columns, with dark corners. How many dark squares are there? (in n) = 2*n^2 + 2*n + 1
+Q: [3] Prove that a $5\times5$ board cannot be covered by dominoes if a square next to a corner is missing.
++ 13 squares have the corner colour, 12 the other :: 13|12
++ a square next to a corner has the other colour :: other colour|different colour|light|12
++ 13 and 11 are left, but dominoes cover equally many :: 11|equal|same number|one of each
+A: Colour it like a chessboard with dark corners: 13 dark, 12 light. The square next to a corner is light. So 13 dark and 11 light ones are left. Each domino covers one of each, so it could only work with equal numbers.
+Q: [4] Prove that an $8\times8$ board cannot be covered by 15 T-shapes and one $2\times2$ square.
++ a T-shape covers an odd number of dark squares :: 3 and 1|odd|1 or 3|3 or 1
++ the $2\times2$ square covers 2 dark :: 2
++ 15 odd numbers and a 2 give an odd total :: odd
++ but there are 32 dark squares :: 32
+A: Colour it like a chessboard. Each T covers 1 or 3 dark squares, an odd number. The square covers 2. So the total is a sum of 15 odd numbers plus 2, which is odd. But there are 32 dark squares, an even number. Contradiction.
+Q: [4] A box of $6\times6\times6$ is to be filled with bricks of $1\times2\times4$. Prove that it is impossible. (Cut the box into 27 cubes of $2\times2\times2$ and colour them like a 3D chessboard.)
++ 14 cubes of one colour and 13 of the other :: 14|13
++ so $112$ and $104$ small cubes :: 112|104
++ every brick covers 4 small cubes of each colour :: 4 of each|four of each|4 and 4|equal
++ so the colours would have to be equal :: 108|equal|contradiction|not equal
+A: The 27 cubes of side 2 are coloured alternately: 14 dark and 13 light. That is $14\cdot8=112$ dark and $13\cdot8=104$ light unit cubes. A brick $1\times2\times4$ has length 4, which crosses blocks in steps of 2, so half of it is dark and half is light: 4 and 4. So bricks would cover equally many of both. $112\ne104$, so it is impossible.
+Q: [5] 25 small squares form a $5\times5$ board. You want to cover all but one with $1\times3$ tiles. Prove that the uncovered square must be the one in the middle.
++ uses three colours along diagonals :: three colours|3 colours|(r+c)|mod 3
++ counts them, for example $8,8,9$ :: 9|8
++ the empty square has the colour that appears 9 times :: nine|9|must be
++ uses the mirrored colouring as well, and only the middle has that colour in both :: mirror|other diagonal|both|(r-c)|r - c|middle
+A: Colour with $(r+c)\bmod3$, $r,c$ from 0 to 4. The colours 0, 1, 2 appear 8, 9, 8 times when you count: colour 1 comes from the diagonals $r+c=1,4,7$ with $2+5+2=9$ squares. Each tile covers one of each, so the empty square has $r+c\equiv1$. The mirrored colouring $(r-c)\bmod3$ has its 9 squares at $r-c\equiv0$. Both together: $2r\equiv1$, so $r\equiv2$ and $c\equiv2$ modulo 3. Within 0 to 4 that is only $r=c=2$, the middle. (And a covering like a windmill round the middle exists.)
+
+== pf-3-3
+S: You have a hundred points, or a million numbers, and no idea where to start. Start with the biggest one. Or the smallest, the nearest, the first. The extreme object has a special property that no other has, and very often that is all you need.
+<<<
+## Why the extremes help
+!def Extremal principle | A finite, non-empty set of real numbers has a largest and a smallest element. Every non-empty set of positive whole numbers has a smallest element, even if it is infinite.
+If you pick the largest, you know something for free: nothing else is larger. That is extra information that you did not have about a general element.
+!key When a problem has many objects and no order, make one: choose the largest, the smallest, the leftmost, the closest pair.
+### Worked example 1: averages of neighbours
+On each square of a $10\times10$ board there is a number that is the average of its neighbours (squares that share a side). Prove that all numbers are equal.
+Step 1. Let $M$ be the largest number on the board, and look at a square that holds it.
+Step 2. Its neighbours are at most $M$, and their average is $M$. So all of them are exactly $M$.
+Step 3. Go on from neighbour to neighbour: you reach every square. So all numbers are $M$.
+### Worked example 2: water balloons
+An odd number of people stand in a field, and all distances between them are different. Everybody throws a water balloon at the nearest person. Prove that somebody stays dry.
+Step 1. Look at the two people who are closest of all. They throw at each other.
+Step 2. If somebody else throws at one of these two, that one is hit twice. Then the balloons do not suffice for everybody, and someone stays dry.
+Step 3. If not, take the two away. The rest is an odd number of people with the same rule among themselves. Repeat. In the end one person is left, and nobody throws at them.
+!fig {"t":"graph","h":400,"size":8,"nodes":[{"x":-200,"y":-90},{"x":-140,"y":-50},{"x":60,"y":-120},{"x":130,"y":-60},{"x":20,"y":100}],"edges":[{"a":0,"b":1,"col":"gold","t":0.8},{"a":2,"b":3,"col":"blue","t":1.8},{"a":4,"b":3,"col":"rose","dash":1,"t":3}],"play":1,"end":4.5} | The closest pair (gold) hit each other. The person at the bottom throws at somebody who is already busy, and stays dry.
+## The smallest counterexample
+Suppose a statement about positive whole numbers is false. Then there is a **smallest** number for which it fails. Below it, everything is true. That is a strong position to argue from, and it is induction seen from the other side.
+### Worked example 3: infinite descent
+Prove that $x^2+y^2=3z^2$ has no solution in positive whole numbers.
+Step 1. Assume there is one, and take the one with the smallest $z$.
+Step 2. Modulo 3 squares are 0 or 1. $x^2+y^2\equiv0$ forces $x\equiv y\equiv0$. So $x=3a$, $y=3b$, and $9a^2+9b^2=3z^2$, so $z^2=3(a^2+b^2)$. So 3 divides $z$, $z=3c$.
+Step 3. Then $9c^2=3(a^2+b^2)$, so $a^2+b^2=3c^2$ with $c<z$. That is a smaller solution. Contradiction.
+Fermat was proud of this method. He called it infinite descent: you cannot go down for ever in the positive whole numbers.
+## Geometry likes it too
+### Worked example 4: a line through exactly two points
+Some points are given, not all on one line. Prove that there is a line through **exactly** two of them.
+Step 1. Look at all pairs (a line through at least two points, a point not on it). There are finitely many, so take the pair $(\ell,P)$ with the smallest distance.
+Step 2. Assume $\ell$ has three or more of the points. Drop the perpendicular from $P$ to its foot $F$. Two of the points on $\ell$ are on the same side of $F$ (one may be $F$ itself): call them $A$ and $B$, with $A$ nearer to $F$.
+Step 3. Then $A$ is closer to the line $PB$ than $P$ is to $\ell$. That contradicts the smallest distance. So $\ell$ has exactly two points.
+!fig {"t":"graph","h":420,"size":7,"nodes":[{"x":-60,"y":-130,"lab":"P"},{"x":-60,"y":90,"lab":"F","ly":24,"col":"dim"},{"x":60,"y":90,"lab":"A","ly":24},{"x":230,"y":90,"lab":"B","ly":24},{"x":-240,"y":90,"col":"dim"},{"x":122,"y":8,"col":"rose"}],"edges":[{"a":4,"b":3,"col":"lime"},{"a":0,"b":1,"col":"gold","dash":1,"t":0.8},{"a":0,"b":3,"col":"blue","t":1.8},{"a":2,"b":5,"col":"rose","w":5,"t":2.8}],"play":1,"end":4.5} | P is as close to the line as any point gets. But A is even closer to the blue line. That cannot be.
+This was asked by Sylvester in 1893 and stayed open for about forty years. This short proof is due to Kelly. Everybody had been looking at general points, and not at the closest one.
+### Worked example 5: no crossing roads
+$n$ red and $n$ blue points are given, no three on a line. Prove that you can join them in red-blue pairs with straight segments that never cross.
+Step 1. There are finitely many ways to pair them up. Take the one with the smallest total length.
+Step 2. Assume two segments $R_1B_1$ and $R_2B_2$ cross at $X$. Swap partners: $R_1B_2$ and $R_2B_1$.
+Step 3. By the triangle inequality $R_1B_2<R_1X+XB_2$ and $R_2B_1<R_2X+XB_1$. So the new total is smaller. Contradiction. So nothing crosses.
+!fig {"t":"graph","h":380,"size":9,"nodes":[{"x":-170,"y":-90,"col":"rose","lab":"R₁"},{"x":-170,"y":90,"col":"rose","lab":"R₂","ly":28},{"x":170,"y":-90,"col":"blue","lab":"B₂"},{"x":170,"y":90,"col":"blue","lab":"B₁","ly":28}],"edges":[{"a":0,"b":3,"col":"dim","dash":1},{"a":1,"b":2,"col":"dim","dash":1},{"a":0,"b":2,"col":"gold","t":1.6},{"a":1,"b":3,"col":"gold","t":1.6}],"play":1,"end":3.5} | Uncrossing makes the total shorter. So the shortest pairing has no crossing.
+### Worked example 6: a tournament has a king
+In a tournament every pair plays once, and there are no draws. Prove that there is a team $K$ such that every other team was beaten by $K$ or by a team that $K$ beat.
+Step 1. Let $K$ be a team with the most wins, $w$.
+Step 2. Assume there is a team $X$ that beat $K$ and also beat every team that $K$ beat.
+Step 3. Then $X$ has at least $w+1$ wins. Contradiction.
+### Going deeper: be careful with infinite sets
+The numbers $1,\tfrac12,\tfrac13,\dots$ have no smallest one. The extremal principle needs a finite set, or whole numbers, or some other reason why the extreme exists. In 1838 Jakob Steiner proved beautifully that if a figure is not a circle, you can change it to enclose more area with the same outline. He said: so the circle is the best. But he had not shown that a best figure exists. By the same logic: "for every whole number bigger than 1, its square is bigger, so 1 is the largest whole number". The gap was closed decades later. First ask whether there is a best one.
+!exam One sentence must be there: "Since there are finitely many …, there is a smallest one." Then use exactly that nothing is smaller. If your proof never uses it, you chose the wrong extreme.
+>>>
+F: \text{finite and not empty}\Rightarrow\text{a largest and a smallest element} :: the extremal principle
+F: \text{no infinite descent }z>z'>z''>\dots>0 :: in the positive whole numbers
+F: R_1B_2<R_1X+XB_2 :: the triangle inequality uncrosses roads
+W: Taking the smallest element of an infinite set of real numbers without a reason.
+W: Forgetting that several objects can be the largest at the same time.
+C: [1] Which set has no smallest element? | $\{3,7,12\}$ | the primes | *the positive fractions | the multiples of 5 that are bigger than 1000 | Half of any positive fraction is a smaller one.
+C: [1] In a proof with the smallest counterexample $n$, you may use that | the statement holds for all numbers | *the statement holds for all smaller numbers | the statement fails for all bigger numbers | $n$ is prime | That is what "smallest" gives you.
+C: [2] In the water balloon problem, why must the number of people be odd? | so that the distances differ | *because with an even number they could all form pairs | because one person throws twice | it does not matter | Two people at each other's nearest: nobody stays dry.
+C: [2] A finite set of points is given, and $A,B$ is the pair with the largest distance. Then all other points lie | on the line $AB$ | outside both circles | *inside or on both circles with centres $A$ and $B$ and radius $AB$ | nowhere in particular | No distance from $A$ or $B$ can be bigger than $AB$.
+N: [2] How many pairs must you compare to find the closest two of 12 points? = 66 ~ 0
+C: [2] On every point of a circle of 20 numbers, each is the average of its two neighbours. Then | they go up and down | *they are all equal | they add up to 0 | half of them are 0 | The largest one forces its neighbours to be equal to it.
+N: [2] 20 numbers stand on a circle. Each is the average of its two neighbours. One of them is 7. Find the sum of all. = 140 ~ 0
+C: [2] Which descent shows that $\sqrt2$ is irrational? From $a^2=2b^2$ you get | $(a+b)^2=2b^2$ | *$b^2=2(\tfrac a2)^2$, a smaller solution | $a=b$ | $a^2=b^2$ | $a$ is even, and $(b,\tfrac a2)$ is again a solution.
+N: [2] A tournament with 10 teams has 45 games. At least how many wins does the best team have? = 5 ~ 0
+C: [2] In the uncrossing proof, what is extremal? | the longest segment | *the total length | the number of points | the angle at $X$ | The pairing with the smallest total length has no crossing.
+N: [2] In how many ways can you pair 5 red points with 5 blue ones? = 120 ~ 0
+C: [2] What is wrong with "every positive number can be halved, so take the smallest positive number"? | nothing | *there is no smallest positive number | halving is not allowed | it must be the largest | The set is infinite and has no smallest element.
+N: [3] What is the smallest whole number $n>1$ that leaves remainder 1 when divided by 2, 3, 4, 5 and 6? = 61 ~ 0
+C: [3] In Kelly's proof, why are there two points on the same side of $F$? | because the line is infinite | *because three points on $\ell$ and only two sides | because $P$ is nearest | because $F$ is one of the points | Pigeonhole: a point at $F$ counts for either side.
+N: [2] 7 points in the plane, no three on a line. How many lines do they give? = 21 ~ 0
+C: [2] A set of whole numbers contains 12 and 18, and with any two numbers also their difference (both ways round). Which element tells you the whole set? | the largest | *the smallest positive one | 12 | 18 | All others are multiples of it, otherwise a division with remainder would give a smaller one.
+N: [3] Find the largest product of positive whole numbers that add up to 20. = 1458 ~ 0
+X: [2] In a tournament with $n$ teams, what is the average number of wins? (in n) = (n-1)/2
+Q: [3] 100 different numbers stand in a circle. Prove that one of them is bigger than both its neighbours.
++ takes the largest number :: largest|biggest|maximum
++ all numbers are different, so the neighbours are smaller :: different|smaller|distinct
+A: There are finitely many numbers, so one is the largest. All the numbers are different, so both its neighbours are strictly smaller.
+Q: [4] Prove that every positive whole number $n\ge2$ has a prime factor, by looking at the smallest divisor of $n$ that is bigger than 1.
++ such a divisor exists, since $n$ is one :: n itself|exists|n is
++ takes the smallest, $d$ :: smallest|least
++ if $d$ were not prime, it would have a smaller divisor bigger than 1 :: not prime|composite|smaller
++ that also divides $n$: contradiction :: divides n|contradiction
+A: The divisors of $n$ that are bigger than 1 form a set that contains $n$, so it has a smallest element $d$. If $d$ were not prime, it would have a divisor $e$ with $1<e<d$. Then $e$ divides $n$ too, and it is smaller. Contradiction. So $d$ is prime.
+Q: [4] A finite number of coins of different sizes lie flat on a table without overlapping. Prove that some coin touches at most 5 others.
++ takes the smallest coin :: smallest
++ if it touches six others, two centres are seen from its centre at an angle of at most 60° :: 60|six
++ the side opposite that angle is not the longest side of the triangle :: longest|opposite|side|distance
++ but the distance between two bigger coins is the largest of the three: contradiction :: overlap|contradiction|bigger|r_1|sum of the radii
+A: Let the smallest coin have centre $O$ and radius $r$. Assume it touches six coins. Then two of their centres $A,B$ have $\angle AOB\le60°$. In triangle $AOB$ the sides are $OA=r+a$, $OB=r+b$ and $AB\ge a+b$, with $a,b>r$. So $AB>OA$ and $AB>OB$, so $AB$ is strictly the longest side and the angle at $O$ is strictly the largest, bigger than $60°$. Contradiction.
+Q: [5] Prove that there are no positive whole numbers with $a^2+b^2+c^2=2abc$. (Look modulo 4 and use descent.)
++ the right side is even, so none or two of them are odd :: even|parity|two of them|odd
++ two odd ones give 2 modulo 4 on the left and 0 on the right, so all are even :: mod 4|2 mod|modulo 4|all even|all three
++ puts $a=2a_1$ and so on, and gets $a_1^2+b_1^2+c_1^2=4a_1b_1c_1$ :: 4a|2a_1|2x|4xyz
++ the same argument works again and again, so there is no end: contradiction :: again|descent|for ever|smaller|contradiction|2^k
+A: More generally look at $a^2+b^2+c^2=2^kabc$ with $k\ge1$. The right side is even, so an even number of the three is odd. If two are odd, the third is even, the left side is $1+1+0=2$ modulo 4, and the right side is $2^kabc\equiv0$ modulo 4. Contradiction. So all three are even: $a=2x$, $b=2y$, $c=2z$. Then $4(x^2+y^2+z^2)=2^k\cdot8xyz$, so $x^2+y^2+z^2=2^{k+1}xyz$. That is a smaller solution of the same type, and you can repeat it for ever. In the positive whole numbers that is impossible.
+
+== pf-3-4
+S: Every solution in a book looks as if it fell from the sky. It did not. Somebody tried small cases, drew bad pictures, went the wrong way and threw most of it away. This lecture is about that part: what to do when you have no idea, and how to write it up when you have one.
+<<<
+## Four questions for a blank page
+!key 1. What exactly is given, and what is asked? 2. What happens for small numbers? 3. What would be the last step? 4. Have I used everything that is given?
+The first question sounds childish. But half of all lost marks come from answering a slightly different question. Write the statement in your own words, and draw it if you can.
+### Worked example 1: small cases find the pattern
+In a corridor there are 100 closed lockers. Student 1 changes every locker (open or shut), student 2 every second one, student 3 every third, and so on up to student 100. Which lockers are open at the end?
+Step 1. Try 10 lockers by hand. Open: $1,4,9$. That looks like the squares.
+Step 2. Why? Locker $n$ is changed once for each divisor of $n$. It ends up open if the number of divisors is odd.
+Step 3. Divisors come in pairs, $d$ and $\tfrac nd$. They are different unless $d^2=n$. So only squares have an odd number of divisors. Open are $1,4,9,\dots,100$: ten lockers.
+!fig {"t":"flips","h":300,"up":"●","down":"","s":46,"seq":[{"v":[0,0,0,0,0,0,0,0,0,0],"lab":"all shut"},{"v":[1,1,1,1,1,1,1,1,1,1],"lab":"student 1","t":1},{"v":[1,0,1,0,1,0,1,0,1,0],"lab":"student 2","t":2.4},{"v":[1,0,0,0,1,1,1,0,0,0],"lab":"student 3","t":3.8},{"v":[1,0,0,1,1,1,1,1,0,0],"lab":"student 4","t":5.2},{"v":[1,0,0,1,0,0,0,0,1,0],"lab":"after student 10","t":6.8}],"end":8.5} | The first ten lockers. At the end 1, 4 and 9 are open.
+## Work backwards
+### Worked example 2: start at the end
+Three sailors share some coconuts. The first takes half of them and one more. The second takes half of the rest and one more. The third does the same. Then one coconut is left. How many were there?
+Step 1. Before the third sailor: half was taken and one more, and 1 was left. So half was 2, and there were 4.
+Step 2. Before the second: half was $4+1=5$, so there were 10.
+Step 3. Before the first: half was 11, so there were 22. Check forwards: $22\to10\to4\to1$. Yes.
+### Worked example 3: which inequality do I need?
+Prove that $\sqrt{n+1}-\sqrt n<\dfrac1{2\sqrt n}$ for $n\ge1$.
+Step 1. Backwards on scrap paper: a difference of roots asks for $(\sqrt{n+1}-\sqrt n)(\sqrt{n+1}+\sqrt n)=1$.
+Step 2. So the left side is $\dfrac1{\sqrt{n+1}+\sqrt n}$.
+Step 3. Now forwards: $\sqrt{n+1}+\sqrt n>2\sqrt n$, so $\dfrac1{\sqrt{n+1}+\sqrt n}<\dfrac1{2\sqrt n}$. Done.
+## Change the problem
+If you cannot solve it, solve something near it.
+| Change | What it gives you |
+| make it smaller | a pattern, or a base case |
+| drop a condition | you see what the condition is for |
+| look at an extreme case | the answer, if there is only one possible |
+| give things names | equations in place of words |
+| look for symmetry | half the work |
+### Worked example 4: use the symmetry
+Two players put round coins of the same size on a round table in turn. Coins may not overlap or hang over the edge. Whoever cannot move loses. Who wins?
+Step 1. The extreme case: a table so small that only one coin fits. The first player wins.
+Step 2. Make it bigger. The first player puts a coin exactly in the middle. After that they answer every coin with one at the opposite point.
+Step 3. If a place is free, the opposite place is free as well, since the table is symmetric after each of the first player's moves. So the first player always has an answer, and wins.
+### Worked example 5: is everything used?
+$a$ and $b$ are positive with $a+b=1$. Find the smallest value of $\tfrac1a+\tfrac1b$.
+Step 1. $\tfrac1a+\tfrac1b=\tfrac{a+b}{ab}=\tfrac1{ab}$. Here we used $a+b=1$.
+Step 2. So $ab$ should be as large as possible. $(a-b)^2\ge0$ gives $4ab\le(a+b)^2=1$, so $ab\le\tfrac14$.
+Step 3. So $\tfrac1a+\tfrac1b\ge4$, with equality at $a=b=\tfrac12$. A smallest value needs both parts: a bound, **and** a case where it is reached.
+!warn "It is at least 4" is not the same as "the smallest value is 4". You must also show a case that gives 4.
+## Writing it so that somebody believes you
+!def A finished proof | Every sentence follows from the ones before, from the given facts, or from a theorem that you name. A reader who doubts everything can check it line by line.
+### Worked example 6: from scrap paper to a solution
+Problem: 10 people sit round a table, and each writes down a whole number. The numbers add up to 95. Prove that two neighbours have numbers that add up to at least 19.
+Step 1. Scrap paper: average 9.5, two neighbours 19. Pigeonhole with pairs.
+Step 2. First version: "On average two people have 19, so some have at least 19." That is the idea, but why should **neighbours** do it?
+Step 3. Final version. "Sit them in the order $a_1,\dots,a_{10}$. The five pairs $(a_1,a_2),(a_3,a_4),\dots,(a_9,a_{10})$ are neighbours, and together their sums make 95. If every pair had a sum of at most 18, the total would be at most 90. So one pair has a sum of at least 19."
+| Say this | Not this |
+| "Let $n$ be an even number, $n=2k$." | "Take an even number like 6." |
+| "Since $x>0$, we may divide by $x$." | "Divide by $x$." |
+| "There are two cases." | "Obviously …" |
+| "So at least one box holds two." | "So box 3 holds two." |
+### Going deeper: how long should you stay stuck?
+Longer than you like. George Pólya, who wrote the best book about this, said that if you cannot solve a problem, there is an easier problem that you cannot solve: find it. Many people find the idea after a break, in the shower or on a walk, but only after they had worked hard on it first. So keep a list of what you have tried and why it failed. And read a solution only after you can say exactly where you are stuck. Then one line of it is worth a page.
+!exam In UKMT and BMO style papers a clear attempt at one problem beats scraps of five. Write what you have proved, even if it is only a special case, and mark clearly what is still missing. Never hide a gap: the marker will find it, and then doubts the rest.
+>>>
+F: n\text{ has an odd number of divisors}\iff n\text{ is a square} :: divisors come in pairs
+F: 4ab\le(a+b)^2 :: for all real $a,b$
+F: \sqrt{n+1}-\sqrt n=\frac1{\sqrt{n+1}+\sqrt n} :: multiply by the sum of the roots
+W: Finding a bound and not showing that it is reached.
+W: Proving a nearby statement, not the one that was asked.
+W: Writing "obviously" at exactly the place where the idea is needed.
+N: [1] 1000 lockers and 1000 students, as in the example. How many lockers are open at the end? = 31 ~ 0
+N: [1] How many divisors does 144 have? = 15 ~ 0
+N: [2] A number is doubled, then 6 is added, then it is divided by 4, and the result is 10. What was the number? = 17 ~ 0
+N: [2] Each day a lily pad covers twice the area of the day before. After 30 days the pond is full. After how many days was it half full? = 29 ~ 0
+N: [2] A monkey takes half of the bananas and half a banana more, three times in a row. Then 1 is left. How many were there? = 15 ~ 0
+N: [2] $a,b>0$ and $a+b=10$. Find the largest value of $ab$. = 25 ~ 0
+N: [2] $a,b>0$ and $a+b=2$. Find the smallest value of $\tfrac1a+\tfrac1b$. = 2 ~ 0
+C: [2] To show that the smallest value of $f$ is 5 you must show | $f(x)\ge5$ for all $x$ | $f(x)=5$ for some $x$ | *both of these | $f'(x)=0$ | A bound, and a case where it is reached.
+C: [2] In the coin game on a round table, the first player wins by | playing at the edge | *playing in the middle and then opposite | copying the last coin next to it | playing fast | The table looks the same from the opposite side.
+C: [2] Which start is right for "prove it for every multiple of 4"? | Take $n=12$. | Take $n=4$ and $n=8$. | *Let $n=4k$ with a whole number $k$. | Let $n$ be even. | It covers every multiple of 4 and nothing else.
+N: [2] How many zeros are at the end of $20!$? = 4 ~ 0
+N: [2] Find the last digit of $1!+2!+3!+\dots+100!$. = 3 ~ 0
+C: [2] You have shown that a tiling could exist by area and by colours. What is still missing for "yes"? | nothing | another colouring | *an actual tiling | a proof by contradiction | "Yes, it can be done" needs an example or a construction.
+N: [3] Find $\dfrac1{\sqrt1+\sqrt2}+\dfrac1{\sqrt2+\sqrt3}+\dots+\dfrac1{\sqrt{99}+\sqrt{100}}$. = 9 ~ 0
+N: [3] How many squares of any size are there on an $8\times8$ chessboard? = 204 ~ 0
+X: [2] Write $\dfrac1{\sqrt{n+1}+\sqrt n}$ without a fraction. (in n) = sqrt(n+1) - sqrt(n)
+X: [3] In a row of lockers, student $k$ changes locker $n$ if $k$ divides $n$. How many students change locker $p^2q$ for two different primes, plus $x$ more? (in x) = 6 + x
+C: [2] A proof uses only four of the five given facts. Then | it is wrong | *it may be right, but check why the fifth is there | it is better | you must use the fifth at the end | Often the unused fact points at a gap, but not always.
+N: [3] 12 people sit round a table, and their whole numbers add up to 100. What is the largest $m$ for which you can be sure that two neighbours add up to at least $m$? = 17 ~ 0
+Q: [3] Prove that a positive whole number has an odd number of divisors exactly when it is a square.
++ pairs $d$ with $n/d$ :: n/d|pair|\frac nd
++ the pair is a single number only if $d^2=n$ :: d^2 = n|d^2=n|equal|itself
++ so the number is odd exactly for squares :: odd|square
+A: Pair each divisor $d$ with $n/d$, which is also a divisor. The two are different unless $d^2=n$. If $n$ is not a square, all divisors fall into pairs, so their number is even. If $n=m^2$, exactly one divisor, $m$, is its own partner, so the number is odd.
+Q: [4] $a,b,c>0$. Prove that $(a+b)(b+c)(c+a)\ge8abc$, and say when they are equal.
++ uses $a+b\ge2\sqrt{ab}$ :: 2\sqrt|2sqrt|2√|AM-GM|2*sqrt|mean
++ for all three pairs :: b+c|b + c|three|each
++ multiplies them, which is allowed as all are positive :: multiply|product|positive
++ equality only for $a=b=c$ :: a=b=c|a = b = c|all equal
+A: $(\sqrt a-\sqrt b)^2\ge0$ gives $a+b\ge2\sqrt{ab}$, and in the same way $b+c\ge2\sqrt{bc}$ and $c+a\ge2\sqrt{ca}$. All sides are positive, so we may multiply: $(a+b)(b+c)(c+a)\ge8\sqrt{a^2b^2c^2}=8abc$. Equality needs it in all three, so $a=b=c$.
+Q: [4] Two players take turns to break a chocolate bar of $m\times n$ squares along a line, one piece at a time. Whoever cannot move loses. Who wins, and why does skill not matter?
++ each move adds one piece :: one piece|one more|adds 1
++ from 1 piece to $mn$ pieces: $mn-1$ moves :: mn - 1|mn-1
++ first player wins exactly if $mn-1$ is odd, so $mn$ even :: odd|even
+A: Each break adds exactly one piece. The game starts with 1 piece and ends with $mn$, so it always lasts $mn-1$ moves, however you play. The first player makes the last move exactly if $mn-1$ is odd, that is if $mn$ is even. If $m$ and $n$ are both odd, the second player wins.
+Q: [5] Find all positive whole numbers $n$ for which $n^2+20n+11$ is a square, and prove that there are no others.
++ writes it as $(n+10)^2-89$ :: (n+10)^2|(n + 10)^2|89
++ factorises $(n+10-k)(n+10+k)=89$ :: 89|factor
++ 89 is prime, so the factors are 1 and 89 :: prime|1 and 89|1, 89
++ finds $n=35$ and checks it: $1936=44^2$ :: 35
+A: Let $n^2+20n+11=k^2$ with $k\ge0$. Then $(n+10)^2-k^2=89$, so $(n+10-k)(n+10+k)=89$. 89 is prime and both factors are positive (the second is positive), so $n+10-k=1$ and $n+10+k=89$. Add: $2(n+10)=90$, so $n=35$ and $k=44$. Check: $1225+700+11=1936=44^2$. So $n=35$ is the only one.

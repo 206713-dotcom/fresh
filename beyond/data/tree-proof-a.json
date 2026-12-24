@@ -1,0 +1,76 @@
+{
+ "course": "oly-proof",
+ "part": "proof-a",
+ "files": [
+  "src/pf1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "What a proof is",
+   "lectures": [
+    {
+     "id": "pf-1-1",
+     "code": "1.1",
+     "title": "Statements and direct proof",
+     "blurb": "Why a million checks are not enough, and how to write a first proof that is.",
+     "mins": 45
+    },
+    {
+     "id": "pf-1-2",
+     "code": "1.2",
+     "title": "Contradiction and the contrapositive",
+     "blurb": "Assume the opposite and watch it fall apart: √2, and primes that never run out.",
+     "mins": 50
+    },
+    {
+     "id": "pf-1-3",
+     "code": "1.3",
+     "title": "Cases and remainders",
+     "blurb": "Infinitely many numbers in a few boxes, and equations that cannot have a solution.",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Induction and counting",
+   "lectures": [
+    {
+     "id": "pf-2-1",
+     "code": "2.1",
+     "title": "Induction",
+     "blurb": "Push one domino and all of them fall.",
+     "mins": 50
+    },
+    {
+     "id": "pf-2-2",
+     "code": "2.2",
+     "title": "Strong induction and recursion",
+     "blurb": "Lean on everything before: L-tiles, the Tower of Hanoi, games.",
+     "mins": 55,
+     "lab": [
+      "tromino"
+     ]
+    },
+    {
+     "id": "pf-2-3",
+     "code": "2.3",
+     "title": "The pigeonhole principle",
+     "blurb": "Too many pigeons, too few holes, and a surprising amount of mathematics.",
+     "mins": 50,
+     "lab": [
+      "party"
+     ]
+    },
+    {
+     "id": "pf-2-4",
+     "code": "2.4",
+     "title": "Counting twice",
+     "blurb": "Count one thing in two ways and get a theorem for free.",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "course": "oly-proof",
+ "part": "proof-b",
+ "files": [
+  "src/pf2.txt"
+ ],
+ "topics": [
+  {
+   "n": "3",
+   "title": "Tools for competitions",
+   "lectures": [
+    {
+     "id": "pf-3-1",
+     "code": "3.1",
+     "title": "Invariants",
+     "blurb": "Find the thing that never changes, and you know what can never happen.",
+     "mins": 50,
+     "lab": [
+      "cups",
+      "erase"
+     ]
+    },
+    {
+     "id": "pf-3-2",
+     "code": "3.2",
+     "title": "Colouring and tiling",
+     "blurb": "Two colours on a board, and an impossible puzzle is over in one line.",
+     "mins": 50,
+     "lab": [
+      "tile"
+     ]
+    },
+    {
+     "id": "pf-3-3",
+     "code": "3.3",
+     "title": "The extremal principle",
+     "blurb": "Look at the biggest, the smallest, the nearest, the first.",
+     "mins": 50
+    },
+    {
+     "id": "pf-3-4",
+     "code": "3.4",
+     "title": "Finding a proof",
+     "blurb": "What to do when you have no idea: small cases, working backwards, and writing it up.",
+     "mins": 55
+    }
+   ]
+  }
+ ]
+}

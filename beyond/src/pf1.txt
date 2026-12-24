@@ -1,0 +1,708 @@
+# Fresh Beyond, The Proof Toolkit, topics 1 and 2: the language of proof, induction and counting.
+
+== pf-1-1
+S: A computer checked a pattern for a billion numbers and it was true every time. That is not a proof. A proof is a short chain of reasons that settles every case at once, for ever. This lecture shows what one looks like and how to write your first ones.
+<<<
+## Why a million checks are not enough
+Take $n^2+n+41$. Put in $n=0,1,2,3$ and you get $41,43,47,53$, all prime. It stays prime for every $n$ up to 39. Then $n=40$ gives $40^2+40+41=40\cdot41+41=41^2$. Not prime. The pattern held forty times and still broke.
+It can be worse. In 1919 George Pólya noticed something about how many prime factors numbers have. It held for every number anybody could try. The first number where it fails is 906 150 257.
+!key Examples tell you what to believe. A proof tells you why it is true.
+## Statements and arrows
+A statement is a sentence that is either true or false. "$7$ is prime" is one. "Is it raining?" is not. Most theorems have the shape **if P, then Q**, written $P\Rightarrow Q$.
+!def Implication | $P\Rightarrow Q$ promises: whenever $P$ is true, $Q$ is true as well. It says nothing about what happens when $P$ is false.
+| From $P\Rightarrow Q$ | Name | Is it also true? |
+| $Q\Rightarrow P$ | converse | not automatically |
+| not $Q$ $\Rightarrow$ not $P$ | contrapositive | always |
+| $P\Rightarrow Q$ and $Q\Rightarrow P$ | "if and only if", $P\Leftrightarrow Q$ | needs two proofs |
+"If it is a square, it has four equal sides" is true. The converse is false: a rhombus has four equal sides as well.
+!warn Do not start from what you want to prove. A proof that begins with the conclusion and ends in $0=0$ has gone the wrong way along the arrows.
+## A direct proof
+You start with what you are given, write it in symbols, and walk to the goal. The first step is nearly always to write down what the words mean.
+!def Even and odd | $n$ is even if $n=2k$ for some whole number $k$, and odd if $n=2k+1$ for some whole number $k$.
+### Worked example 1: the sum of two odd numbers
+Prove that the sum of two odd numbers is even.
+Step 1. Write what "odd" means: the numbers are $2a+1$ and $2b+1$, with $a,b$ whole numbers.
+Step 2. Add: $2a+1+2b+1=2(a+b+1)$.
+Step 3. $a+b+1$ is a whole number, so the sum is even.
+!warn Use two letters. If you write both numbers as $2a+1$, you have only proved it for two equal odd numbers.
+### Worked example 2: a square and a remainder
+Prove that the square of an odd number leaves remainder 1 when divided by 8.
+Step 1. Let $n=2k+1$. Then $n^2=4k^2+4k+1=4k(k+1)+1$.
+Step 2. $k$ and $k+1$ are neighbours, so one of them is even. So $k(k+1)$ is even, and $4k(k+1)$ is a multiple of 8.
+Step 3. So $n^2$ is a multiple of 8 plus 1.
+You have just seen a small idea that comes back all the time: of two neighbours, one is even.
+### Worked example 3: always a multiple of 6
+Prove that $n^3-n$ is a multiple of 6 for every whole number $n$.
+Step 1. Factorise: $n^3-n=(n-1)\,n\,(n+1)$, three numbers in a row.
+Step 2. Among two neighbours one is even, and among three in a row one is a multiple of 3.
+Step 3. 2 and 3 have no common factor, so the product is a multiple of $2\cdot3=6$.
+## Proof by picture, done honestly
+Add the odd numbers: $1$, $1+3$, $1+3+5$. You get $1,4,9$. Why squares?
+!fig {"t":"gnomon","h":440,"n":6,"per":0.9,"end":7} | Each odd number wraps round the square before it. Press Play and watch the square grow.
+The $k$-th odd number is $2k-1$, and that is exactly how many dots it takes to go round a $(k-1)$ by $(k-1)$ square: $k-1$ on each side and one in the corner. That sentence is the proof. The picture only helps you to find it.
+## Killing a statement
+To prove "for all", you need an argument that covers everything. To destroy it, you need one example.
+!def Counterexample | One case where $P$ is true and $Q$ is false. It is enough to show that $P\Rightarrow Q$ is false.
+### Worked example 4: prove or disprove
+"If $a$ divides $bc$, then $a$ divides $b$ or $a$ divides $c$." True?
+Step 1. Try small numbers that are not prime: $a=4$, $b=2$, $c=6$.
+Step 2. $bc=12$ is a multiple of 4. But 4 divides neither 2 nor 6.
+Step 3. False. One counterexample is a complete answer. (For a **prime** $a$ it is true, and that is an important theorem.)
+### Worked example 5: a proof backwards, put right
+Prove that $\dfrac{a+b}2\ge\sqrt{ab}$ for $a,b\ge0$.
+Step 1. On scrap paper, go backwards: $a+b\ge2\sqrt{ab}$, so $a-2\sqrt{ab}+b\ge0$, so $(\sqrt a-\sqrt b)^2\ge0$. That is clearly true.
+Step 2. Now write it forwards. A square is never negative, so $(\sqrt a-\sqrt b)^2\ge0$.
+Step 3. Multiply out: $a-2\sqrt{ab}+b\ge0$, so $a+b\ge2\sqrt{ab}$. Divide by 2. Equality holds exactly when $a=b$.
+!key Think backwards, write forwards.
+### Going deeper: for all, there exists
+Two small phrases decide what you must do. "For all $x$" asks for an argument about a general $x$, about which you assume nothing extra. "There exists an $x$" asks you to show one. The order matters as well. "For every person there is a mother" is true. "There is a mother for every person" says one woman is everybody's mother. When you negate a statement, the two phrases swap: "not every swan is white" means "there is a swan that is not white".
+!exam Start with "Let $n$ be odd, so $n=2k+1$ for some integer $k$." End by saying what you have shown. The marks sit in those two sentences and in the reason between them.
+>>>
+F: n\text{ even}\iff n=2k,\qquad n\text{ odd}\iff n=2k+1 :: with $k$ a whole number
+F: (P\Rightarrow Q)\iff(\text{not }Q\Rightarrow\text{not }P) :: a statement and its contrapositive
+F: 1+3+5+\dots+(2n-1)=n^2 :: the first $n$ odd numbers
+F: \frac{a+b}2\ge\sqrt{ab} :: for $a,b\ge0$, equal only if $a=b$
+W: Using the same letter for two different numbers.
+W: Checking a few cases and writing "and so on".
+W: Proving the converse instead of the statement.
+C: [1] Which is enough to show that "every prime is odd" is false? | a proof for all primes | *the number 2 | the number 9 | a list of odd primes | 2 is prime and even. One counterexample is enough.
+C: [1] The converse of "if $n$ is a multiple of 6, then $n$ is even" is | if $n$ is odd, then $n$ is not a multiple of 6 | *if $n$ is even, then $n$ is a multiple of 6 | $n$ is a multiple of 6 and even | if $n$ is not a multiple of 6, then $n$ is odd | Swap the two parts. This converse is false: 4 is even.
+C: [1] The contrapositive of "if it rains, the match is off" is | if the match is off, it rains | if it does not rain, the match is on | *if the match is on, it is not raining | it rains and the match is on | Turn both parts into their opposites and swap them.
+C: [2] A proof that the sum of two even numbers is even begins "Let the numbers be $2k$ and $2k$". What is wrong? | nothing | even numbers are not $2k$ | *it only covers two equal numbers | it should use $2k+1$ | Two numbers need two letters, $2k$ and $2m$.
+N: [1] Find the smallest $n\ge1$ for which $n^2+n+41$ is not prime. = 40 ~ 0
+N: [2] Find the sum $1+3+5+\dots+99$. = 2500 ~ 0
+N: [2] $n$ is odd. What is the remainder when $n^2+3$ is divided by 8? = 4 ~ 0
+X: [2] The $k$-th odd number is $2k-1$. Find the sum of the first $k$ odd numbers minus the $k$-th one. (in k) = (k-1)^2
+C: [2] For which statement is $n=9$ a counterexample? | every multiple of 9 is a multiple of 3 | *every odd number bigger than 1 is prime | every square is positive | every prime is odd | 9 is odd, bigger than 1 and not prime.
+C: [2] Which statement is true? | $x^2=9\Rightarrow x=3$ | *$x=3\Rightarrow x^2=9$ | $x^2=9\Leftrightarrow x=3$ | $x^2>9\Rightarrow x>3$ | $x=-3$ breaks the first and the third, $x=-4$ breaks the last.
+N: [2] What is the largest whole number that divides $n^3-n$ for **every** whole number $n$? = 6 ~ 0
+N: [3] What is the largest whole number that divides $(n-1)n(n+1)(n+2)$ for every whole number $n$? = 24 ~ 0
+C: [2] "There is a number $M$ with $f(x)\le M$ for all $x$." Its negation is | for all $M$ and all $x$, $f(x)>M$ | there is an $M$ with $f(x)>M$ for all $x$ | *for every $M$ there is an $x$ with $f(x)>M$ | for every $x$ there is an $M$ with $f(x)\le M$ | "There is" becomes "for every", and "for all" becomes "there is".
+C: [2] $P\Rightarrow Q$ is true and $Q$ is false. What do you know about $P$? | nothing | $P$ is true | *$P$ is false | $P$ may be either | That is the contrapositive at work.
+C: [2] $P\Rightarrow Q$ is true and $P$ is false. What do you know about $Q$? | *nothing | $Q$ is false | $Q$ is true | $Q$ is false only if the converse holds | The promise is only made when $P$ is true.
+N: [2] Find the smallest value of $x+\dfrac{9}{x}$ for $x>0$. = 6 ~ 0
+X: [2] Write the product of the two odd numbers $2a+1$ and $2b+1$ minus 1, divided by 2. (in a,b) = 2*a*b + a + b
+Q: [3] Prove that the product of two odd numbers is odd.
++ writes them as $2a+1$ and $2b+1$ with different letters :: 2a+1|2a + 1|2m+1|2k+1
++ multiplies out to $2(2ab+a+b)+1$ :: 2ab + a + b|2ab+a+b|4ab
++ concludes that it is one more than an even number :: odd|2k+1|one more
+A: Let the numbers be $2a+1$ and $2b+1$ with whole numbers $a,b$. Then $(2a+1)(2b+1)=4ab+2a+2b+1=2(2ab+a+b)+1$. Since $2ab+a+b$ is a whole number, the product is odd.
+Q: [3] Prove that the sum of three whole numbers in a row is a multiple of 3. Is the sum of four in a row always a multiple of 4?
++ writes the three as $n-1,n,n+1$ or $n,n+1,n+2$ :: n-1|n+1|n + 1|n+2
++ gets $3n$ or $3(n+1)$ :: 3n|3(n
++ gives a counterexample for four, such as $1+2+3+4=10$ :: 10|4n+6|4n + 6|no
+A: Let them be $n-1,n,n+1$. Their sum is $3n$, a multiple of 3. For four in a row it is false: $1+2+3+4=10$. In general the sum is $4n+6$, which always leaves remainder 2.
+Q: [4] Prove that $x^2+y^2+z^2\ge xy+yz+zx$ for all real $x,y,z$, and say when they are equal.
++ considers the squares of the differences :: (x-y)^2|(x - y)^2|squares
++ shows their sum is twice the difference of the two sides :: 2(|twice|half|1/2
++ says squares are never negative :: never negative|>= 0|≥ 0|non-negative|at least 0
++ equality only when $x=y=z$ :: x=y=z|x = y = z|all equal
+A: $(x-y)^2+(y-z)^2+(z-x)^2=2(x^2+y^2+z^2-xy-yz-zx)$. The left side is a sum of squares, so it is at least 0. So $x^2+y^2+z^2\ge xy+yz+zx$. They are equal only if all three squares are 0, which means $x=y=z$.
+Q: [4] Is it true that if $a+b$ is a multiple of 3 and $ab$ is a multiple of 3, then $a$ and $b$ are both multiples of 3? Prove it or give a counterexample.
++ says it is true :: true|yes
++ uses that 3 is prime, so it divides $a$ or $b$ :: prime|divides a or|one of them
++ uses the sum to get the other one :: sum|a+b|a + b|difference|subtract
+A: True. 3 is prime and divides $ab$, so it divides one of them, say $a$. It also divides $a+b$, so it divides $(a+b)-a=b$. So both are multiples of 3.
+
+== pf-1-2
+S: Suppose the opposite is true, follow it honestly, and watch it destroy itself. That is proof by contradiction. With it you can prove that something does not exist, that something never ends, and that the square root of 2 is not a fraction.
+<<<
+## Assume the opposite
+A detective says: suppose the butler did it. Then he was in the library at nine. But at nine he was seen at the station. So he did not do it. That is the whole method.
+!def Proof by contradiction | To prove $S$, assume that $S$ is false. Reason until you reach something impossible. Then the assumption was wrong, and $S$ is true.
+It is the best tool when the statement says that something is **not** possible, because "not" gives you nothing to hold. The opposite gives you an object to work with.
+### Worked example 1: no largest number of this kind
+Prove that there is no smallest positive fraction.
+Step 1. Assume there is one, and call it $q$.
+Step 2. $\tfrac q2$ is a fraction, it is positive, and it is smaller than $q$.
+Step 3. That contradicts the choice of $q$. So there is none.
+## The square root of 2
+!thm Irrationality of $\sqrt2$ | There are no whole numbers $a,b$ with $\dfrac ab=\sqrt2$.
+### Proof: $\sqrt2$ is not a fraction
+Assume $\sqrt2=\tfrac ab$ in lowest terms, so $a$ and $b$ have no common factor. Then $a^2=2b^2$, so $a^2$ is even. An odd number has an odd square, so $a$ must be even: $a=2c$. Now $4c^2=2b^2$, so $b^2=2c^2$ is even, and $b$ is even too. But then $a$ and $b$ share the factor 2, and we said they had none. Contradiction.
+The Greeks were shocked by this. The diagonal of a square and its side have no common measure, however small a ruler you use.
+### Worked example 2: does it work for $\sqrt3$, and for $\sqrt4$?
+Step 1. For $\sqrt3$: $a^2=3b^2$, so 3 divides $a^2$. 3 is prime, so 3 divides $a$. Then $a=3c$, $b^2=3c^2$, and 3 divides $b$. Contradiction, as before.
+Step 2. For $\sqrt4$: $a^2=4b^2$, so 4 divides $a^2$. Does 4 divide $a$? No: $a=2$ has $a^2=4$. The proof breaks exactly there, and it should, because $\sqrt4=2$.
+!key A good test of a proof: try it on something false. If it still "works", there is a hole in it.
+## Primes never run out
+!thm Euclid | There are infinitely many primes.
+### Proof: a number that needs a new prime
+Assume that $p_1,p_2,\dots,p_k$ are all the primes. Look at $N=p_1p_2\cdots p_k+1$. Every $p_i$ leaves remainder 1 when it divides $N$, so none of them divides $N$. But $N>1$ has some prime factor. So there is a prime that is not on the list. Contradiction.
+!warn $N$ itself does not have to be prime. $2\cdot3\cdot5\cdot7\cdot11\cdot13+1=30031=59\cdot509$. The proof only says that its prime factors are new.
+### Worked example 3: infinitely many primes of a special kind
+Prove that there are infinitely many primes of the form $4m+3$.
+Step 1. Assume there are only finitely many, $p_1,\dots,p_k$. Let $N=4p_1p_2\cdots p_k-1$. It has the form $4m+3$.
+Step 2. Every odd prime has the form $4m+1$ or $4m+3$. A product of numbers of the form $4m+1$ is again of the form $4m+1$. So $N$ must have a prime factor of the form $4m+3$.
+Step 3. That factor is some $p_i$. It divides $N$ and $4p_1\cdots p_k$, so it divides their difference, 1. Impossible.
+## The contrapositive
+Sometimes you do not need a contradiction. You only need to turn the arrow round.
+!thm Contrapositive | $P\Rightarrow Q$ and "not $Q$ $\Rightarrow$ not $P$" are the same statement. Prove whichever is easier.
+### Worked example 4: from the square back to the number
+Prove: if $n^2$ is even, then $n$ is even.
+Step 1. Directly, you would have to take a square root. That is awkward.
+Step 2. Contrapositive: if $n$ is odd, then $n^2$ is odd. Let $n=2k+1$. Then $n^2=2(2k^2+2k)+1$, which is odd. Done.
+### Worked example 5: a sum and its parts
+Prove: if $x+y>100$, then $x>50$ or $y>50$.
+Step 1. The opposite of "$x>50$ or $y>50$" is "$x\le50$ **and** $y\le50$".
+Step 2. Then $x+y\le100$. That is the opposite of what is given, so the contrapositive holds.
+!warn "Not (A or B)" is "not A **and** not B". "Not (A and B)" is "not A **or** not B".
+## Irrational numbers behave badly
+### Worked example 6: add a fraction
+Prove that $5+\sqrt2$ is irrational. What about the sum of two irrational numbers?
+Step 1. Assume $5+\sqrt2=q$ is a fraction. Then $\sqrt2=q-5$ is a difference of fractions, so it is a fraction. Contradiction.
+Step 2. The sum of two irrationals can be anything: $\sqrt2+(-\sqrt2)=0$ is a fraction, and $\sqrt2+\sqrt2$ is not.
+### Going deeper: a proof that does not tell you which
+Is there an irrational number to an irrational power that is a fraction? Look at $x=\sqrt2^{\sqrt2}$. If $x$ is a fraction, we are done. If it is not, then $x^{\sqrt2}=\sqrt2^{\,2}=2$ is a fraction, and we are done as well. So the answer is yes, and the proof never says which of the two cases is the real one. (It is the second, but that is much harder to show.) A proof can be complete and still keep a secret.
+!exam Write "Assume, for contradiction, that …" in full, and say clearly at the end what is contradicted. If your proof never uses the assumption, you had a direct proof all along: take the wrapping off.
+>>>
+F: \text{not }(A\text{ or }B)=\text{not }A\text{ and not }B :: turning "or" round
+F: a^2=2b^2\Rightarrow a,b\text{ both even} :: the heart of the proof for $\sqrt2$
+F: N=p_1p_2\cdots p_k+1 :: Euclid's number has a new prime factor
+W: Forgetting "in lowest terms". Without it there is no contradiction in the $\sqrt2$ proof.
+W: Saying that $p_1\cdots p_k+1$ is always prime.
+W: Negating "or" as "or".
+C: [1] A proof by contradiction of $S$ begins with | assume $S$ | *assume $S$ is false | assume the converse of $S$ | take an example of $S$ | You show that the opposite cannot be.
+C: [1] The negation of "$x>0$ and $y>0$" is | $x\le0$ and $y\le0$ | *$x\le0$ or $y\le0$ | $x<0$ or $y<0$ | $x>0$ or $y>0$ | One failure is enough, and zero counts as a failure.
+C: [1] To prove "if $n^2$ is a multiple of 5, then $n$ is" by the contrapositive, you assume | $n^2$ is a multiple of 5 | $n$ is a multiple of 5 | *$n$ is not a multiple of 5 | $n^2$ is not a multiple of 5 | Start from "not $Q$" and reach "not $P$".
+C: [2] Why does the proof for $\sqrt2$ fail for $\sqrt9$? | 9 is odd | *9 divides $a^2$ does not force 9 to divide $a$ | $\sqrt9$ is too big | it does not fail | $a=3$ gives $a^2=9$. The step needs a number with no repeated prime.
+N: [2] Find the smallest prime factor of $2\cdot3\cdot5\cdot7+1$. = 211 ~ 0
+N: [2] Find the smallest prime factor of $3\cdot5\cdot7+1$. = 2 ~ 0
+N: [2] $30031=59\cdot p$. Find the prime $p$. = 509 ~ 0
+C: [2] Which number is rational? | $\sqrt2+1$ | $\sqrt6$ | *$(\sqrt2+1)(\sqrt2-1)$ | $\sqrt2+\sqrt3$ | It is $2-1=1$.
+C: [2] $x$ is irrational. Which of these must be irrational? | $x^2$ | *$\dfrac1x$ | $x\cdot y$ for irrational $y$ | $x-x$ | If $\tfrac1x=\tfrac ab$, then $x=\tfrac ba$ is rational. But $(\sqrt2)^2=2$.
+C: [2] Euclid's proof shows that the number of primes | is bigger than a billion | *is not finite | grows like $\log n$ | can be computed | It shows that every finite list misses one.
+N: [2] A product of 7 whole numbers of the form $4m+3$ is divided by 4. What is the remainder? = 3 ~ 0
+C: [2] In the proof that $4m+3$ primes never end, why not use $4m+1$ with the same argument? | $4m+1$ primes are finite | *a number of the form $4m+1$ can be a product of primes of the form $4m+3$ | $4m+1$ is never prime | the sum does not work | $3\cdot7=21=4\cdot5+1$. There are infinitely many, but you need a different proof.
+N: [2] $x+y+z=100$ for whole numbers. What is the largest $m$ for which you can be sure that at least one of them is $\ge m$? = 34 ~ 0
+C: [2] The negation of "every student passed at least one exam" is | no student passed any exam | every student failed an exam | *some student failed every exam | some student failed an exam | "Every" becomes "some", and "at least one" becomes "none".
+N: [2] How many of the numbers $\sqrt1,\sqrt2,\dots,\sqrt{100}$ are irrational? = 90 ~ 0
+C: [3] $\log_{10}2$ is irrational. In the proof you assume $\log_{10}2=\tfrac ab$ and get | $2^a=10^b$ | *$10^a=2^b$ | $a^2=2b^2$ | $10a=2b$ | Then 5 divides the left side but not the right side.
+N: [2] A fraction $\tfrac ab$ in lowest terms has $a^2=2b^2+1$. Find the smallest $b>0$ for which that is possible. = 2 ~ 0
+X: [2] Assume $\dfrac{1+\sqrt2}{3}=q$. Express $\sqrt2$ with $q$. (in q) = 3*q - 1
+Q: [4] Prove that $\sqrt5$ is irrational. You may use: if a prime divides $a^2$, it divides $a$.
++ assumes $\sqrt5=\tfrac ab$ in lowest terms :: lowest terms|no common factor|coprime|simplest
++ gets $a^2=5b^2$ and that 5 divides $a$ :: a^2 = 5b^2|a^2=5b^2|5 divides a|multiple of 5
++ puts $a=5c$ and gets that 5 divides $b$ :: 5c|b^2 = 5c^2|5 divides b
++ names the contradiction :: contradiction|common factor|impossible
+A: Assume $\sqrt5=\tfrac ab$ in lowest terms. Then $a^2=5b^2$, so 5 divides $a^2$ and therefore $a$. Let $a=5c$. Then $25c^2=5b^2$, so $b^2=5c^2$ and 5 divides $b$. So $a$ and $b$ have the common factor 5, which contradicts lowest terms. So $\sqrt5$ is irrational.
+Q: [3] Prove that if $a,b,c$ are whole numbers with $a^2+b^2=c^2$, then at least one of them is even.
++ assumes all three are odd :: all odd|all three|odd
++ $a^2+b^2$ is odd plus odd, so even :: even
++ but $c^2$ is odd: contradiction :: c^2 is odd|contradiction|odd
+A: Assume that all three are odd. Then $a^2$ and $b^2$ are odd, so $a^2+b^2$ is even. But $c^2$ is odd. An even number cannot equal an odd one, so at least one of them is even.
+Q: [4] 25 whole numbers add up to 2024. Prove that they cannot all be odd. Then prove that one of them is at least 81.
++ a sum of 25 odd numbers is odd :: odd
++ 2024 is even, contradiction :: even|contradiction
++ assumes every number is at most 80 :: 80
++ then the sum is at most 2000 :: 2000|25 * 80|25 × 80
+A: If all 25 were odd, their sum would be odd, because an odd number of odd numbers has an odd sum. But 2024 is even. For the second part assume that every number is at most 80. Then the sum is at most $25\cdot80=2000<2024$. Contradiction, so one is at least 81.
+Q: [5] Prove that $\sqrt2+\sqrt3$ is irrational. You may use that $\sqrt6$ is irrational.
++ assumes it equals a fraction $q$ :: q|rational|fraction
++ squares: $5+2\sqrt6=q^2$ :: 5 + 2|5+2|square
++ solves $\sqrt6=\tfrac{q^2-5}2$ :: q^2 - 5|q^2-5|(q^2
++ that is rational: contradiction :: contradiction|rational|irrational
+A: Assume $\sqrt2+\sqrt3=q$ is rational. Square both sides: $5+2\sqrt6=q^2$. So $\sqrt6=\tfrac{q^2-5}2$, which is rational because $q$ is. But $\sqrt6$ is irrational. Contradiction.
+
+== pf-1-3
+S: Infinitely many numbers, but only a few kinds of them. Sort them by remainder, or by size, or by which one is biggest, and a hopeless problem falls into three or four easy ones. The art is to choose the right boxes.
+<<<
+## Split it up
+If every case leads to the same conclusion, and the cases cover everything, then the conclusion is always true. That is all there is to a proof by cases. The work lies in choosing few cases and forgetting none.
+!key Two questions about your cases: do they cover everything, and does each one really give you something new to use?
+### Worked example 1: two cases
+Prove that $n^2+n$ is even for every whole number $n$.
+Step 1. $n$ even: then $n^2$ and $n$ are even, and so is the sum.
+Step 2. $n$ odd: then $n^2$ and $n$ are odd, and odd plus odd is even.
+Step 3. Every whole number is even or odd, so we are done.
+## Remainders: infinitely many numbers in a few boxes
+!def Congruence | $a\equiv b\pmod m$ means that $a-b$ is a multiple of $m$. The two numbers leave the same remainder when divided by $m$.
+!thm Remainders behave | If $a\equiv b$ and $c\equiv d\pmod m$, then $a+c\equiv b+d$, $a-c\equiv b-d$ and $ac\equiv bd\pmod m$.
+### Proof: the product rule
+Let $a=b+km$ and $c=d+lm$. Then $ac=bd+m(bl+kd+klm)$, so $ac-bd$ is a multiple of $m$.
+So in any calculation with $+$, $-$ and $\times$ you may swap a number for its remainder. A clock does it: seven hours after nine o'clock is four o'clock.
+!fig {"t":"graph","h":420,"ring":12,"r":160,"labs":["0","1","2","3","4","5","6","7","8","9","10","11"],"size":20,"edges":[{"a":0,"b":7,"t":0.5},{"a":7,"b":2,"t":1.3},{"a":2,"b":9,"t":2.1},{"a":9,"b":4,"t":2.9},{"a":4,"b":11,"t":3.7},{"a":11,"b":6,"t":4.5},{"a":6,"b":1,"t":5.3},{"a":1,"b":8,"t":6.1},{"a":8,"b":3,"t":6.9},{"a":3,"b":10,"t":7.7},{"a":10,"b":5,"t":8.5},{"a":5,"b":0,"t":9.3}],"play":1,"end":10.5} | The remainders modulo 12 on a clock. Go on by 7 each time: you visit all twelve, because 7 and 12 have no common factor.
+## What can a square be?
+This little table solves more competition problems than any clever trick.
+| $n\bmod$ | squares leave only these remainders |
+| 3 | 0, 1 |
+| 4 | 0, 1 |
+| 5 | 0, 1, 4 |
+| 8 | 0, 1, 4 |
+| 16 | 0, 1, 4, 9 |
+### Worked example 2: squares modulo 3
+Step 1. $n\equiv0$: $n^2\equiv0$. $n\equiv1$: $n^2\equiv1$. $n\equiv2$: $n^2\equiv4\equiv1$.
+Step 2. So a square never leaves remainder 2 when you divide by 3.
+Step 3. So $3k+2$ is never a square. 2 000 000 000 000 003 has digit sum 5, so it leaves remainder 2, and it is not a square. No calculator needed.
+### Worked example 3: an equation with no solution
+Prove that $x^2+y^2=4003$ has no whole-number solution.
+Step 1. Modulo 4 a square is 0 or 1. So $x^2+y^2$ is 0, 1 or 2 modulo 4.
+Step 2. $4003=4\cdot1000+3$, so it is 3 modulo 4.
+Step 3. The two sides can never agree. No search is needed.
+!key To show that an equation has no whole-number solution, look for a modulus where the two sides cannot match. Try 3, 4, 5, 7, 8 and 9 first.
+## Cases that shrink the work
+### Worked example 4: last digits
+What is the last digit of $7^{2026}$?
+Step 1. The last digits of $7,7^2,7^3,7^4$ are $7,9,3,1$. After that they repeat, because $7^4$ ends in 1.
+Step 2. $2026=4\cdot506+2$.
+Step 3. So the last digit is that of $7^2$: it is 9.
+### Worked example 5: without loss of generality
+Prove that among any three whole numbers there are two whose sum is even.
+Step 1. Each number is even or odd. There are three numbers and two kinds, so two are of the same kind.
+Step 2. Two evens add up to an even number, and so do two odds. Done.
+"Without loss of generality" means that the other cases are the same with the names swapped. You may say $a\ge b$ if nothing in the problem tells $a$ and $b$ apart. You may not say it if something does.
+### Worked example 6: only finitely many to try
+Find all primes $p$ such that $p+2$ and $p+4$ are prime as well.
+Step 1. Look modulo 3. If $p\equiv1$, then $p+2\equiv0$. If $p\equiv2$, then $p+4\equiv0$. In both cases one of the others is a multiple of 3 and bigger than 3, so it is not prime.
+Step 2. So $p\equiv0$, and the only prime multiple of 3 is $p=3$.
+Step 3. Check: 3, 5, 7 are all prime. That is the only answer.
+### Going deeper: when there are thousands of cases
+In 1976 Kenneth Appel and Wolfgang Haken proved that every map can be coloured with four colours so that neighbours differ. They reduced the problem to nearly two thousand cases, and a computer checked them all. Many mathematicians were unhappy, because no person could read the whole proof. Since then the proof has been checked again by a program that verifies every logical step. Cases are fine, as long as somebody, or something, really checks each one.
+!exam List your cases at the start, and say why they are all of them. A missing case costs more marks than an ugly one. For a modulus, a small table is the clearest way.
+>>>
+F: a\equiv b\pmod m\iff m\mid a-b :: same remainder
+F: n^2\equiv0,1\pmod3 :: squares modulo 3
+F: n^2\equiv0,1\pmod4 :: squares modulo 4
+F: n^2\equiv0,1,4\pmod8 :: squares modulo 8
+W: Forgetting the case 0, or the case where two things are equal.
+W: Dividing in a congruence: $2\cdot1\equiv2\cdot3\pmod4$, but $1\not\equiv3$.
+W: Saying "without loss of generality" when the problem does tell the letters apart.
+N: [1] What is the remainder when $17\cdot23$ is divided by 5? = 1 ~ 0
+N: [1] It is 9 o'clock. What does a 12-hour clock show 100 hours later? = 1 ~ 0
+C: [1] Which number cannot be a square? | 10 201 | 144 | *7 000 001 | 0 | Its digit sum is 8, so it is 2 modulo 3. And $10201=101^2$.
+C: [2] A square is divided by 5. Which remainder is impossible? | 0 | 1 | *2 | 4 | $0,1,4,9,16$ leave $0,1,4,4,1$.
+N: [2] Find the last digit of $3^{2025}$. = 3 ~ 0
+N: [2] Find the last digit of $2^{100}$. = 6 ~ 0
+N: [2] Find the remainder when $10^{50}+5$ is divided by 9. = 6 ~ 0
+C: [2] $n^2\equiv1\pmod8$ holds for | all $n$ | even $n$ | *odd $n$ | multiples of 8 | $n^2-1=(n-1)(n+1)$ is a product of two neighbouring even numbers.
+C: [2] Which modulus shows that $x^2-3y^2=2$ has no whole-number solution? | 2 | *3 | 5 | 7 | $x^2\equiv2\pmod3$ is impossible.
+C: [2] Which equation has no whole-number solution? | $x^2+y^2=25$ | $x^2+y^2=50$ | *$x^2+y^2=1003$ | $x^2+y^2=1000$ | $1003\equiv3\pmod4$.
+N: [2] How many different remainders do squares leave modulo 7? = 4 ~ 0
+N: [2] Find the remainder when $1^2+2^2+\dots+100^2$ is divided by 4. = 2 ~ 0
+N: [3] $n$ is not a multiple of 2 or 3. What is the remainder when $n^2$ is divided by 24? = 1 ~ 0
+C: [2] $6x\equiv6y\pmod{10}$ tells you that | $x\equiv y\pmod{10}$ | *$x\equiv y\pmod5$ | $x=y$ | nothing | $10\mid6(x-y)$ means $5\mid3(x-y)$, so $5\mid x-y$.
+N: [2] A whole number $n$ is chosen. How many cases do you need modulo 6 to cover all $n$? = 6 ~ 0
+C: [2] In "let $a\ge b$ without loss of generality", the proof is fine if | $a$ is known to be positive | *swapping $a$ and $b$ does not change the problem | $a$ and $b$ are whole numbers | $a\ne b$ | Then the other case is the same proof with the names exchanged.
+N: [3] Find the only prime $p$ for which $8p^2+1$ is prime. = 3 ~ 0
+X: [2] $n=3k+2$. Write $n^2-1$ divided by 3. (in k) = 3*k^2 + 4*k + 1
+Q: [3] Prove that $n^2+1$ is never a multiple of 3.
++ looks at $n$ modulo 3 :: mod 3|remainder|3k
++ squares are 0 or 1 modulo 3 :: 0 or 1|0, 1|0,1
++ so $n^2+1$ is 1 or 2 :: 1 or 2|1, 2|never 0|not 0
+A: Modulo 3 the number $n$ is 0, 1 or 2, so $n^2$ is 0, 1 or $4\equiv1$. So $n^2+1$ is 1 or 2 modulo 3, never 0.
+Q: [4] Prove that $n^5-n$ is a multiple of 5 for every whole number $n$.
++ factorises or takes five cases :: (n^2+1)|(n^2 + 1)|cases|mod 5
++ the cases $n\equiv0,1,4$ come from $n(n-1)(n+1)$ :: n-1|n - 1|n+1|0, 1|0,1
++ the cases $n\equiv2,3$ give $n^2+1\equiv0$ :: n^2 + 1|n^2+1|2|3
++ says that these are all cases :: all|every|five
+A: $n^5-n=n(n-1)(n+1)(n^2+1)$. Modulo 5: if $n\equiv0,1,4$, then $n$, $n-1$ or $n+1$ is 0. If $n\equiv2$ or $3$, then $n^2\equiv4$ and $n^2+1\equiv0$. These are all five cases, so the product is always 0 modulo 5.
+Q: [4] Prove that $x^2+y^2+z^2=8007$ has no whole-number solution. (Look modulo 8.)
++ squares are 0, 1 or 4 modulo 8 :: 0, 1, 4|0,1,4|0, 1 or 4|0,1 or 4
++ 8007 is 7 modulo 8 :: remainder 7|7 mod|= 7|≡ 7|is 7|leaves 7
++ checks that three of them cannot give 7 :: cannot|no sum|never|impossible
+A: Modulo 8 a square is 0, 1 or 4. $8007=8\cdot1000+7$, so we need a sum of three of these that is 7 modulo 8. With no 4 the sum is at most 3. With one 4 it is 4, 5 or 6. With two 4s it is 0 or 1. With three it is 4. So 7 never comes up.
+Q: [5] $a,b,c$ are whole numbers with $a^2+b^2=c^2$. Prove that $ab$ is a multiple of 3, and that $abc$ is a multiple of 5.
++ squares modulo 3 are 0 or 1; if neither $a$ nor $b$ is a multiple of 3, the sum is 2 :: 2|mod 3|0 or 1
++ 2 is not a square modulo 3 :: not a square|impossible|contradiction
++ squares modulo 5 are 0, 1, 4 :: 0, 1, 4|0,1,4|mod 5|±1
++ if none is a multiple of 5, $a^2+b^2$ is 0, 2 or 3, and $c^2$ is 1 or 4 :: 0, 2|2 or 3|0,2,3|1 or 4
+A: Modulo 3: if 3 divides neither $a$ nor $b$, then $a^2+b^2\equiv1+1=2$, and 2 is not a square modulo 3. So 3 divides $a$ or $b$. Modulo 5: if 5 divides none of the three, each square is 1 or 4. Then $a^2+b^2$ is $2$, $5\equiv0$ or $8\equiv3$. But $c^2$ is 1 or 4. Contradiction, so 5 divides one of them.
+
+== pf-2-1
+S: Stand a row of dominoes so close that each one knocks over the next. Push the first one. You do not have to watch the rest: they all fall. Induction is that thought, written down, and it proves infinitely many statements with two short steps.
+<<<
+## Two steps for infinitely many statements
+You want to prove a statement $P(n)$ for $n=1,2,3,\dots$ You cannot check them one by one. But you can check the first and show that each one hands its truth on to the next.
+!def Mathematical induction | If (1) $P(1)$ is true, and (2) for every $k\ge1$: $P(k)\Rightarrow P(k+1)$, then $P(n)$ is true for all $n\ge1$.
+!fig {"t":"fall","h":330,"n":11,"end":5} | The first one falls, and each one knocks over the next.
+Step (1) is called the base case, step (2) the induction step. In step (2) you assume $P(k)$. That is not cheating: you do not claim that $P(k)$ is true, you only show that **if** it is, the next one is too.
+### Worked example 1: the sum of the first $n$ numbers
+Prove that $1+2+\dots+n=\dfrac{n(n+1)}2$.
+Step 1. Base case $n=1$: the left side is 1 and the right side is $\tfrac{1\cdot2}2=1$.
+Step 2. Assume it holds for $k$: $1+\dots+k=\tfrac{k(k+1)}2$.
+Step 3. Add $k+1$ on both sides: $1+\dots+k+(k+1)=\tfrac{k(k+1)}2+(k+1)=\tfrac{(k+1)(k+2)}2$. That is the formula for $k+1$. Done.
+!fig {"t":"stairs","h":440,"n":6,"end":8} | The same result as a picture. Two staircases make a rectangle with n rows and n + 1 columns.
+!key In the step, always point to the place where you use the assumption. If you never use it, something is wrong, or you did not need induction.
+## What can go wrong
+### Worked example 2: both parts are needed
+Look at the false formula $1+2+\dots+n=\tfrac{n(n+1)}2+5$.
+Step 1. The step works perfectly: if it holds for $k$, adding $k+1$ gives it for $k+1$.
+Step 2. But the base case fails: $1\ne6$. All the dominoes are close together, and nobody pushed the first one.
+!fig {"t":"fall","h":330,"n":11,"stop":5,"end":5} | One gap is enough. If the step fails for a single k, everything after it stays up.
+### Worked example 3: all horses have the same colour
+Here is a famous false proof. "Any $n$ horses have the same colour. For $n=1$ it is clear. Take $k+1$ horses. The first $k$ have the same colour, and the last $k$ have the same colour. The two groups overlap, so all $k+1$ have the same colour."
+Step 1. Where is the mistake? Try $k=1$. There are two horses. The first group is horse 1, the last group is horse 2.
+Step 2. These groups do not overlap. So the step from 1 to 2 fails.
+Step 3. Every other step is fine. One missing domino, and the whole proof is worth nothing.
+## Not only sums
+### Worked example 4: divisibility
+Prove that $4^n-1$ is a multiple of 3 for all $n\ge1$.
+Step 1. $4^1-1=3$.
+Step 2. Assume $4^k-1=3m$. Then $4^{k+1}-1=4\cdot4^k-1=4(3m+1)-1=12m+3=3(4m+1)$.
+Step 3. That is a multiple of 3. Done.
+### Worked example 5: an inequality that starts late
+Prove that $2^n>n^2$ for all $n\ge5$.
+Step 1. Base case $n=5$: $32>25$. (For $n=2,3,4$ it is false, so we start at 5.)
+Step 2. Assume $2^k>k^2$ with $k\ge5$. Then $2^{k+1}=2\cdot2^k>2k^2$.
+Step 3. We want $2k^2\ge(k+1)^2$, which is $k^2-2k-1\ge0$, or $(k-1)^2\ge2$. For $k\ge5$ that is true. So $2^{k+1}>(k+1)^2$.
+### Worked example 6: regions made by lines
+$n$ straight lines are drawn in the plane, no two parallel and no three through one point. Into how many regions do they cut it?
+Step 1. Try: 1, 2, 4, 7, 11 for $n=0,1,2,3,4$. The jumps are $1,2,3,4$. Guess: $1+\tfrac{n(n+1)}2$.
+Step 2. Why does line number $k+1$ add $k+1$ regions? It meets the $k$ old lines in $k$ different points, so it is cut into $k+1$ pieces. Each piece splits one old region in two.
+Step 3. So by induction the number is $1+(1+2+\dots+n)=1+\tfrac{n(n+1)}2$.
+### Going deeper: make it stronger to make it easier
+Try to prove $\tfrac1{1^2}+\tfrac1{2^2}+\dots+\tfrac1{n^2}<2$. The step fails: if the sum is below 2 and you add something, it might pass 2. Now prove more: $\tfrac1{1^2}+\dots+\tfrac1{n^2}\le2-\tfrac1n$. The step becomes $2-\tfrac1k+\tfrac1{(k+1)^2}\le2-\tfrac1{k+1}$, which is true because $\tfrac1k-\tfrac1{k+1}=\tfrac1{k(k+1)}>\tfrac1{(k+1)^2}$. A stronger statement is harder to believe, but it also gives you a stronger assumption to work with.
+!exam Four parts: base case, "assume it is true for $n=k$", the step to $k+1$ with the place where you use the assumption, and a last sentence: "so by induction it is true for all $n\ge1$". Examiners look for all four.
+>>>
+F: P(1)\text{ and }P(k)\Rightarrow P(k+1)\text{ for all }k\ge1 :: gives $P(n)$ for all $n\ge1$
+F: 1+2+\dots+n=\frac{n(n+1)}2 :: the triangular numbers
+F: 1^2+2^2+\dots+n^2=\frac{n(n+1)(2n+1)}6 :: the sum of the squares
+F: 1+\frac{n(n+1)}2 :: the most regions that $n$ lines can make
+W: Leaving out the base case.
+W: Writing "assume it is true for all $n$" in the step. That is what you want to prove.
+W: A step that quietly needs $k\ge2$ when the base case is $k=1$.
+N: [1] Find $1+2+\dots+200$. = 20100 ~ 0
+N: [1] Find $1^2+2^2+\dots+10^2$. = 385 ~ 0
+C: [1] In the induction step you assume | $P(n)$ for all $n$ | *$P(k)$ for one $k$ | $P(k+1)$ | $P(1)$ only | From $P(k)$ you get to $P(k+1)$.
+C: [1] $P(3)$ is true, and $P(k)\Rightarrow P(k+1)$ for all $k\ge1$. Then $P(n)$ is true for | all $n\ge1$ | *all $n\ge3$ | only $n=3$ | all $n\le3$ | Dominoes fall forwards only.
+C: [2] $P(1)$ and $P(2)$ are true, and $P(k)\Rightarrow P(k+2)$ for all $k\ge1$. Then $P(n)$ is true for | odd $n$ only | even $n$ only | *all $n\ge1$ | $n=1,2,3,4$ only | One push for the odd ones and one for the even ones.
+N: [2] Into how many regions can 10 straight lines cut the plane at most? = 56 ~ 0
+N: [2] What is the smallest $n_0$ such that $2^n>n^2$ for all $n\ge n_0$? = 5 ~ 0
+N: [2] What is the smallest $n\ge1$ with $n!>3^n$? = 7 ~ 0
+X: [2] In the step for $1^3+\dots+n^3=\tfrac{n^2(n+1)^2}4$, what do you add on both sides? (in k) = (k+1)^3
+X: [2] Find $2+4+6+\dots+2n$. (in n) = n*(n+1)
+X: [3] Find $1+2+4+\dots+2^{n}$. (in n) = 2^(n+1) - 1
+X: [3] Find $\dfrac1{1\cdot2}+\dfrac1{2\cdot3}+\dots+\dfrac1{n(n+1)}$. (in n) = n/(n+1)
+C: [2] Where does the horse proof break? | at the base case | *at the step from 1 to 2 | at the step from 2 to 3 | at the last line | With two horses, the two groups do not overlap.
+N: [2] $7^n-1$ is a multiple of $d$ for every $n\ge1$. What is the largest such $d$? = 6 ~ 0
+C: [2] $a_1=1$ and $a_{k+1}=2a_k+1$. Which formula can you prove by induction? | $a_n=2n-1$ | *$a_n=2^n-1$ | $a_n=n^2$ | $a_n=2^{n-1}$ | $2(2^k-1)+1=2^{k+1}-1$, and $a_1=1$.
+N: [2] A polygon with $n$ corners has angles that add up to $180(n-2)$ degrees. How many degrees does each new corner add? = 180 ~ 0
+C: [3] Which false statement has a correct induction step? | $n<5$ | *$n=n+1$ | $n^2=n$ | $n\le10$ | If $k=k+1$, add 1 on both sides. Only the base case fails.
+N: [3] Points on a circle are all joined by straight lines, and no three lines meet in one point inside. 5 points give 16 regions. How many do 6 points give? = 31 ~ 0
+Q: [4] Prove by induction that $1^2+2^2+\dots+n^2=\tfrac{n(n+1)(2n+1)}6$.
++ base case $n=1$ :: n = 1|n=1|base
++ assumes the formula for $k$ :: assume|k(k+1)(2k+1)
++ adds $(k+1)^2$ and factorises :: (k+1)^2|(k + 1)^2
++ reaches $\tfrac{(k+1)(k+2)(2k+3)}6$ :: 2k+3|2k + 3|(k+2)
+A: For $n=1$ both sides are 1. Assume it for $k$. Then the sum up to $(k+1)^2$ is $\tfrac{k(k+1)(2k+1)}6+(k+1)^2=\tfrac{(k+1)(2k^2+k+6k+6)}6=\tfrac{(k+1)(k+2)(2k+3)}6$, which is the formula for $k+1$. So by induction it holds for all $n\ge1$.
+Q: [4] Prove that $9^n-8n-1$ is a multiple of 64 for all $n\ge1$.
++ base case: 0 is a multiple of 64 :: n = 1|n=1|base|9 - 8|9-8
++ assumes $9^k=64m+8k+1$ :: 64m|assume|64
++ computes $9^{k+1}-8(k+1)-1$ with the assumption :: 9 * 9^k|9·9^k|9(|9^(k+1)|9^{k+1}
++ gets $64(9m+k)$ :: 64(9m|64k|multiple of 64
+A: $n=1$: $9-8-1=0=64\cdot0$. Assume $9^k-8k-1=64m$. Then $9^{k+1}-8(k+1)-1=9(64m+8k+1)-8k-9=64\cdot9m+64k=64(9m+k)$. So it holds for $k+1$, and by induction for all $n\ge1$.
+Q: [4] Prove Bernoulli's inequality: $(1+x)^n\ge1+nx$ for all $x\ge-1$ and all $n\ge1$. Where do you use $x\ge-1$?
++ base case :: n = 1|n=1|1 + x
++ multiplies the assumption by $1+x$ :: (1+x)|(1 + x)|multiply
++ $(1+kx)(1+x)=1+(k+1)x+kx^2$ :: kx^2|k x^2
++ $x\ge-1$ makes $1+x\ge0$, so the inequality keeps its direction :: 1+x|1 + x|non-negative|direction|not negative
+A: For $n=1$ both sides are equal. Assume $(1+x)^k\ge1+kx$. Since $1+x\ge0$, multiplying keeps the direction: $(1+x)^{k+1}\ge(1+kx)(1+x)=1+(k+1)x+kx^2\ge1+(k+1)x$. If $1+x$ were negative, the inequality would turn round.
+Q: [4] Some straight lines are drawn in the plane. Prove that the regions can be coloured with two colours so that regions with a common edge are always different.
++ base case: one line, two colours :: one line|0 lines|no line
++ takes away a line and uses the assumption :: remove|take away|k lines|assume
++ puts it back and swaps all colours on one side :: swap|reverse|change|one side
++ checks both kinds of neighbours :: neighbour|edge|both|along the
+A: With one line, colour the two sides differently. Assume it works for $k$ lines. Take $k+1$ lines, leave one out, and colour the rest. Put the line back and swap all colours on one side of it. Two regions that share an edge on the new line were one region before, so now they differ. Two neighbours on the same side differed before, and they still do. Done by induction.
+
+== pf-2-2
+S: Sometimes the domino before is not enough: you need all the earlier ones, or you need to cut the problem into smaller copies of itself. Strong induction lets you do that. It tiles chessboards, factorises numbers and explains the Tower of Hanoi.
+<<<
+## Use everything you have already proved
+!def Strong induction | If $P(1)$ is true, and for every $k\ge1$ the truth of $P(1),P(2),\dots,P(k)$ **together** gives $P(k+1)$, then $P(n)$ is true for all $n\ge1$.
+It is not a new law. When the domino $k+1$ is reached, all the ones before it have fallen, so you may lean on any of them.
+!thm Prime factors exist | Every whole number $n\ge2$ is a product of primes (a single prime counts).
+### Proof: split it until it is prime
+$n=2$ is prime. Assume that all numbers from 2 to $k$ are products of primes, and look at $k+1$. If it is prime, we are done. If not, $k+1=ab$ with $a$ and $b$ both between 2 and $k$. Both are products of primes by assumption, and so is $ab$.
+Ordinary induction would not help here. Knowing the prime factors of 99 tells you nothing about 100. Knowing those of 10 does.
+### Worked example 1: which stamps?
+You have 4-cent and 5-cent stamps. Which amounts can you make?
+Step 1. Try: $12=4+4+4$, $13=4+4+5$, $14=4+5+5$, $15=5+5+5$.
+Step 2. From 16 on, take the amount that is 4 smaller and add a 4-cent stamp. So all amounts from 12 on are possible.
+Step 3. 11 is not possible: $11$, $11-5=6$ and $11-10=1$ are not multiples of 4. So 11 is the largest impossible amount.
+!key If the step goes back by 4, you need 4 base cases. Count how far back you reach.
+## Cut it into smaller copies
+Take a board with $2^k$ by $2^k$ squares and remove **any** one square. Can you always cover the rest with L-shapes of three squares?
+!lab tromino
+!thm The L-tiling | For every $k\ge1$, a $2^k\times2^k$ board with any one square missing can be covered by L-shapes of three squares.
+### Proof: one L in the middle
+For $k=1$ what is left is one L. Now take a board of size $2^{k+1}$ and cut it into four boards of size $2^k$. One of them has the missing square. Put one L in the middle so that it takes one corner square from each of the other three. Now all four small boards have exactly one square missing. By assumption each can be covered.
+!fig {"t":"tromino","h":440,"k":3,"hole":[2,5],"cut":1,"end":7} | Press Play. The first L goes in the middle, and each quarter becomes the same problem again.
+It is worth reading that proof twice. It is also a recipe: a computer can follow it, and that is how the picture is drawn. Proofs that split a problem into smaller copies are the same thing as recursive programs.
+### Worked example 2: how many L-shapes?
+Step 1. The board has $4^k$ squares, one is missing, and each L takes 3. So you need $\tfrac{4^k-1}3$ of them.
+Step 2. That proves something for free: $4^k-1$ is a multiple of 3.
+## Counting by the last step
+### Worked example 3: the Tower of Hanoi
+Move $n$ discs from one peg to another, one at a time, never a larger one on a smaller one. How many moves do you need?
+Step 1. Before the largest disc can move, the other $n-1$ must be on the third peg: $a_{n-1}$ moves. Then the largest moves once. Then the $n-1$ go on top: $a_{n-1}$ again. So $a_n=2a_{n-1}+1$.
+Step 2. From $a_1=1$ you get $1,3,7,15,31$. Guess: $a_n=2^n-1$.
+Step 3. Induction: $2(2^{k}-1)+1=2^{k+1}-1$. For 64 discs and one move a second that is about 585 billion years.
+### Worked example 4: tilings and Fibonacci
+In how many ways can a strip of length $n$ be covered with squares (length 1) and dominoes (length 2)?
+Step 1. Look at the last tile. If it is a square, the rest is a strip of length $n-1$. If it is a domino, the rest has length $n-2$.
+Step 2. So $f_n=f_{n-1}+f_{n-2}$ with $f_1=1$, $f_2=2$.
+Step 3. $1,2,3,5,8,13,21,34,55,89$: a strip of length 10 has 89 tilings.
+!fig {"items":[{"t":"board","n":1,"m":8,"s":52,"cy":60,"tiles":[{"cells":[[0,0]],"col":"gold"},{"cells":[[0,1],[0,2]],"col":"blue"},{"cells":[[0,3],[0,4]],"col":"blue"},{"cells":[[0,5]],"col":"gold"},{"cells":[[0,6]],"col":"gold"},{"cells":[[0,7]],"col":"rose"}]},{"t":"board","n":1,"m":8,"s":52,"cy":150,"tiles":[{"cells":[[0,0],[0,1]],"col":"blue"},{"cells":[[0,2]],"col":"gold"},{"cells":[[0,3]],"col":"gold"},{"cells":[[0,4],[0,5]],"col":"blue"},{"cells":[[0,6],[0,7]],"col":"rose"}]}],"h":210,"crop":1} | Two tilings of a strip of length 8. The last tile (rose) is a square or a domino, and that splits all tilings into two groups.
+### Worked example 5: a bound for Fibonacci
+Prove that $F_n<2^n$ for all $n\ge1$, where $F_1=F_2=1$ and $F_{n+1}=F_n+F_{n-1}$.
+Step 1. The step uses two earlier terms, so check two base cases: $1<2$ and $1<4$.
+Step 2. Assume $F_k<2^k$ and $F_{k-1}<2^{k-1}$. Then $F_{k+1}<2^k+2^{k-1}<2^k+2^k=2^{k+1}$. Done.
+## A game
+### Worked example 6: take one, two or three
+There are $n$ coins. Two players take 1, 2 or 3 in turn. Whoever takes the last one wins. Who wins?
+Step 1. With 1, 2 or 3 coins the player to move wins at once. With 4 they lose: whatever they take, 1, 2 or 3 are left.
+Step 2. Claim: the player to move loses exactly when $n$ is a multiple of 4.
+Step 3. Strong induction. If $n$ is a multiple of 4, every move leaves a number that is not, and the other player wins by assumption. If $n$ is not a multiple of 4, take the remainder. Then the other player faces a multiple of 4 and loses.
+### Going deeper: a tree of splittings
+Take a bar of chocolate with $n$ squares. You break it along the lines until only single squares are left. How many breaks? It does not matter how you do it: always $n-1$. By strong induction: the first break gives pieces with $a$ and $b$ squares, $a+b=n$, and they need $a-1$ and $b-1$ breaks. Together $1+(a-1)+(b-1)=n-1$. There is an even shorter proof. Each break adds exactly one piece, and you go from 1 piece to $n$. We will meet that kind of idea again when we look for invariants.
+!exam Say "assume $P(m)$ for all $m\le k$", and check that the smaller cases you use are really in the allowed range. If you use $k$ and $k-1$, show two base cases.
+>>>
+F: P(1),\dots,P(k)\Rightarrow P(k+1) :: strong induction
+F: a_n=2a_{n-1}+1,\;a_1=1\;\Rightarrow\;a_n=2^n-1 :: the Tower of Hanoi
+F: f_n=f_{n-1}+f_{n-2} :: strips of squares and dominoes
+F: \frac{4^k-1}3 :: L-shapes on a $2^k\times2^k$ board without one square
+W: One base case when the step goes back by two or more.
+W: Using a smaller case that is too small, such as $P(0)$, when it was never shown.
+N: [1] How many moves does the Tower of Hanoi need with 6 discs? = 63 ~ 0
+N: [1] How many L-shapes cover a $16\times16$ board without one square? = 85 ~ 0
+N: [2] In how many ways can you cover a strip of length 7 with squares and dominoes? = 21 ~ 0
+N: [2] In how many ways can you climb 9 stairs if each step takes 1 or 2 stairs? = 55 ~ 0
+C: [1] The step of a proof uses $P(k-2)$. How many base cases do you need at least? | 1 | 2 | *3 | none | The step to $P(4)$ uses $P(1)$, so $P(1),P(2),P(3)$ must be checked.
+N: [2] You have 3-cent and 7-cent stamps. What is the largest amount you cannot make? = 11 ~ 0
+N: [2] A chocolate bar has 6 by 8 squares. How many breaks do you need to get single squares, one piece at a time? = 47 ~ 0
+C: [2] In the coin game with 1, 2 or 3 coins per move there are 21 coins. What should the first player take? | nothing helps | *1 | 2 | 3 | Then 20 are left, a multiple of 4.
+N: [2] In the coin game you may take 1 to 6 coins, and there are 100. How many should the first player take? = 2 ~ 0
+C: [2] Why does ordinary induction not prove that every number has prime factors? | the base case fails | *the factors of $k$ say nothing about $k+1$ | $k+1$ is always prime | there are too many primes | You need the smaller factors of $k+1$, not the number just before.
+X: [2] $a_1=2$ and $a_{n+1}=3a_n$. Find $a_n$. (in n) = 2*3^(n-1)
+X: [3] $a_1=1$ and $a_{n+1}=3a_n+1$. Find $a_n$. (in n) = (3^n - 1)/2
+X: [2] How many squares does a $2^k\times2^k$ board have? (in k) = 4^k
+N: [2] $a_1=1$, $a_2=3$ and $a_{n}=a_{n-1}+a_{n-2}$. Find $a_{8}$. = 47 ~ 0
+C: [2] Which board, with any one square missing, can **not** be covered by L-shapes for a simple reason? | $4\times4$ | $5\times5$ | *$6\times6$ | $8\times8$ | $35$ is not a multiple of 3. But 15, 24 and 63 are.
+N: [3] In how many ways can you cover a $2\times6$ board with dominoes? = 13 ~ 0
+N: [3] How many strings of 6 letters, each A or B, have no two A's next to each other? = 21 ~ 0
+C: [2] $P(1)$ is true. For all $k\ge1$ you know $P(k)\Rightarrow P(2k)$, and for all $k\ge2$ you know $P(k)\Rightarrow P(k-1)$. Then | only powers of 2 are proved | *$P(n)$ is true for all $n\ge1$ | only even $n$ are proved | nothing is proved | Go up to a power of 2 above $n$, then come down one at a time.
+Q: [4] Prove that every whole amount of at least 8 cents can be made with 3-cent and 5-cent stamps.
++ base cases 8, 9, 10 :: 3+5|3 + 5|5+3|5 + 3|base|8, 9|8,9
++ takes $n\ge11$ and uses $n-3$ :: n - 3|n-3|k - 2|k-2
++ $n-3\ge8$, so the assumption applies :: at least 8|>= 8|≥ 8
++ adds a 3-cent stamp :: 3-cent|add 3|add a 3
+A: $8=3+5$, $9=3+3+3$, $10=5+5$. Let $n\ge11$ and assume that all amounts from 8 to $n-1$ work. Then $n-3\ge8$ works. Add a 3-cent stamp and you have $n$. So by strong induction all amounts from 8 on work.
+Q: [4] Prove that every positive whole number is a sum of different powers of 2.
++ base case $1=2^0$ :: 2^0|base|n = 1|n=1
++ takes the largest power $2^m\le n$ :: largest|biggest|2^m
++ the rest $n-2^m$ is smaller, so the assumption applies :: smaller|assumption|n - 2^m|n-2^m
++ shows $n-2^m<2^m$, so $2^m$ is not used twice :: < 2^m|different|twice|not used
+A: $1=2^0$. Let $n>1$, and assume it for all smaller numbers. Let $2^m$ be the largest power of 2 with $2^m\le n$. If $n=2^m$, done. If not, $r=n-2^m$ is positive and smaller than $n$, so it is a sum of different powers. Since $n<2^{m+1}$, we have $r<2^m$, so $2^m$ is not among them. So $n=2^m+r$ is a sum of different powers.
+Q: [4] $F_1=F_2=1$ and $F_{n+1}=F_n+F_{n-1}$. Prove that $F_1+F_2+\dots+F_n=F_{n+2}-1$.
++ base case: $1=F_3-1$ :: F_3|2 - 1|2-1
++ assumes it for $k$ and adds $F_{k+1}$ :: F_{k+1}|F_(k+1)|F_k+1
++ uses $F_{k+2}+F_{k+1}=F_{k+3}$ :: F_{k+3}|F_(k+3)|F_k+3
+A: For $n=1$: $F_3-1=2-1=1$. Assume it for $k$. Then the sum up to $F_{k+1}$ is $F_{k+2}-1+F_{k+1}=F_{k+3}-1$, which is the statement for $k+1$.
+Q: [5] $n\ge2$ teams play a tournament. Each pair plays once and there are no draws. Prove that the teams can be put in a row so that each team beat the next one.
++ base case with 2 teams :: two teams|2 teams|base|n = 2|n=2
++ leaves one team out and lines up the rest :: leave out|remove|k teams|rest
++ puts the new team before the first team that it beat :: first team|before
++ handles the case that it beat nobody :: last|end|nobody|none
+A: Two teams are clear. Assume it for $k$ teams, and take $k+1$. Leave out team $X$ and line up the others as $T_1,\dots,T_k$. If $X$ beat nobody, put $X$ at the end: $T_k$ beat $X$. Otherwise let $T_i$ be the first team in the row that $X$ beat. Put $X$ just before $T_i$. Then $X$ beat $T_i$, and $T_{i-1}$ beat $X$ because $X$ did not beat it. So the row works for $k+1$.
+
+== pf-2-3
+S: Put 13 people in a room, and two of them have their birthday in the same month. You do not know who, or which month, but you are completely sure. That is the pigeonhole principle. It looks too simple to be useful, and it solves olympiad problems.
+<<<
+## More pigeons than holes
+!thm Pigeonhole principle | If $n+1$ or more objects are put into $n$ boxes, some box holds at least two.
+### Proof: count what fits
+If every box held at most one object, there would be at most $n$ objects.
+!fig {"t":"holes","h":330,"boxes":6,"balls":[{"b":2},{"b":0},{"b":4},{"b":5},{"b":1},{"b":3},{"b":4}],"end":7} | Seven balls and six boxes. Wherever they fall, some box gets a second one.
+!thm General version | If $N$ objects are put into $n$ boxes, some box holds at least $\left\lceil\tfrac Nn\right\rceil$ objects, the average rounded up.
+In a school of 1500 students, at least $\lceil1500/366\rceil=5$ share a birthday. London has more people than there are hairs on any head, so two Londoners have exactly the same number of hairs.
+!key The whole difficulty is one question: what are the pigeons, and what are the holes?
+### Worked example 1: socks in the dark
+A drawer has black, white and grey socks. How many must you take in the dark to be sure of a pair?
+Step 1. Holes: the three colours. Pigeons: the socks you take.
+Step 2. With 3 socks you can be unlucky, one of each colour.
+Step 3. With 4 socks, two have the same colour. The answer is 4, however many socks there are.
+## Holes that you have to invent
+### Worked example 2: a difference that is a multiple of 10
+Prove that among any 11 whole numbers there are two whose difference is a multiple of 10.
+Step 1. Holes: the ten possible last digits, or better, the remainders modulo 10.
+Step 2. 11 numbers, 10 remainders: two are equal.
+Step 3. Two numbers with the same remainder differ by a multiple of 10.
+### Worked example 3: pairs that add up to 11
+Choose 6 different numbers from $1,2,\dots,10$. Prove that two of them add up to 11.
+Step 1. Holes: the pairs $\{1,10\},\{2,9\},\{3,8\},\{4,7\},\{5,6\}$. Every number is in exactly one.
+Step 2. 6 numbers, 5 pairs: some pair is chosen completely.
+Step 3. Its two numbers add up to 11. With only 5 numbers it can fail: $1,2,3,4,5$.
+!fig {"t":"holes","h":330,"boxes":5,"labs":["1, 10","2, 9","3, 8","4, 7","5, 6"],"balls":[{"b":0,"lab":"1"},{"b":3,"lab":"4"},{"b":4,"lab":"6"},{"b":1,"lab":"9"},{"b":2,"lab":"3"},{"b":3,"lab":"7"}],"lpx":17,"end":6} | Six chosen numbers, five pairs. One pair is complete, here 4 and 7.
+### Worked example 4: points in a square
+Five points are put into a square with side 2. Prove that two of them are at most $\sqrt2$ apart.
+Step 1. Cut the square into four squares with side 1. Those are the holes.
+Step 2. Five points, four squares: two points are in the same small square (put points on an edge into either one).
+Step 3. The longest distance inside a unit square is its diagonal, $\sqrt2$.
+!fig {"items":[{"t":"board","n":2,"s":160,"cols":[["green","blue"],["gold","rose"]]},{"t":"graph","size":7,"nodes":[{"x":-110,"y":-90},{"x":40,"y":-120},{"x":110,"y":-40},{"x":-60,"y":100},{"x":90,"y":70}],"edges":[{"a":1,"b":2,"col":"ink"}]}],"h":380,"crop":1} | Five points, four small squares. The two in the blue one are at most one diagonal apart.
+## Friends and strangers
+### Worked example 5: six people at a party
+Any two people either know each other or they do not. Prove that among any 6 people there are 3 who all know each other, or 3 who are all strangers.
+!lab party
+Step 1. Pick one person, $A$. The other five are holes and pigeons at once: each is a friend or a stranger of $A$. By the general version, at least 3 are of the same kind, say friends $B,C,D$.
+Step 2. If two of $B,C,D$ know each other, they and $A$ are three friends.
+Step 3. If no two of them know each other, $B,C,D$ are three strangers. (If the three were strangers of $A$, the same argument works with the words swapped.)
+!fig {"t":"graph","h":430,"ring":6,"r":160,"labs":["A","B","C","D","E","F"],"size":19,"full":1,"edges":[{"a":0,"b":1,"col":"rose","t":0.6},{"a":0,"b":2,"col":"rose","t":1.2},{"a":0,"b":3,"col":"rose","t":1.8},{"a":1,"b":2,"col":"blue","t":3},{"a":2,"b":3,"col":"blue","t":3.6},{"a":1,"b":3,"col":"blue","t":4.2}],"play":1,"end":6} | A knows B, C and D (rose). If those three are strangers to each other, the blue triangle is there.
+With 5 people it can fail. Put them in a circle, and let each know only the two neighbours. Six is exactly the right number, and mathematicians write $R(3,3)=6$.
+### Worked example 6: a sum that is divisible
+Prove that among any $n$ whole numbers $a_1,\dots,a_n$ there are some in a row whose sum is a multiple of $n$.
+Step 1. Look at the partial sums $s_1=a_1$, $s_2=a_1+a_2$, up to $s_n$. If one is a multiple of $n$, done.
+Step 2. If not, the $n$ sums have remainders among $1,2,\dots,n-1$. Those are only $n-1$ holes, so two are equal, say $s_i$ and $s_j$ with $i<j$.
+Step 3. Then $s_j-s_i=a_{i+1}+\dots+a_j$ is a multiple of $n$.
+### Going deeper: a number made of ones
+Is there a multiple of 2027 that is written only with ones? Look at $1,11,111,\dots$, up to a number with 2028 ones. That is more numbers than remainders modulo 2027, so two have the same remainder. Their difference looks like $11\dots100\dots0$, a block of ones followed by zeros: $R\cdot10^k$. 2027 divides it, and 2027 has no common factor with 10. So 2027 divides $R$, which is written only with ones. The proof does not find the number. It only leaves no way for it not to exist.
+!exam Write three sentences: "The pigeons are …", "the holes are …", "there are more pigeons than holes, so …". Then say what two pigeons in the same hole give you.
+>>>
+F: N\text{ objects},\;n\text{ boxes}\Rightarrow\text{some box has}\ge\left\lceil\tfrac Nn\right\rceil :: the pigeonhole principle
+F: a\equiv b\pmod m\Rightarrow m\mid a-b :: same remainder, divisible difference
+F: R(3,3)=6 :: six people always give three friends or three strangers
+W: Holes that do not cover every case, or that overlap.
+W: Saying **which** box has two. You only know that there is one.
+N: [1] How many people do you need to be sure that two have a birthday in the same month? = 13 ~ 0
+N: [1] 100 people are in a room. At least how many must share a birth month? = 9 ~ 0
+N: [2] A drawer has 10 red, 10 blue and 10 green socks. How many must you take to be sure of 3 of one colour? = 7 ~ 0
+N: [2] The same drawer: how many must you take to be sure of two red ones? = 22 ~ 0
+C: [2] 8 whole numbers are chosen. You can be sure that two of them have | the same last digit | *a difference that is a multiple of 7 | a sum that is a multiple of 7 | a common factor | There are only 7 remainders modulo 7.
+N: [2] How many different numbers must you choose from $1,\dots,20$ to be sure that two add up to 21? = 11 ~ 0
+N: [2] How many different numbers must you choose from $1,\dots,20$ to be sure that two are neighbours? = 11 ~ 0
+C: [2] In the problem with five points in a square of side 2, the holes are | the five points | the corners | *the four unit squares | the two diagonals | Two points in one unit square are at most a diagonal apart.
+N: [2] How many points must you put into a $3\times3$ square to be sure that two are at most $\sqrt2$ apart, using unit squares as holes? = 10 ~ 0
+N: [2] Find $\left\lceil\tfrac{1000}{7}\right\rceil$. = 143 ~ 0
+C: [2] 5 people at a party. Must there be 3 who know each other or 3 who are strangers? | yes | *no | only if somebody knows everybody | only if 5 is odd | In a circle where each knows the two neighbours, there are no such three.
+N: [3] In a group of 20 people everybody shakes some hands, possibly none. How many different numbers of handshakes can there be at the same time, at most? = 19 ~ 0
+C: [3] 51 different numbers are chosen from $1,\dots,100$. Which is **not** always true? | two are neighbours | two add up to 101 | one divides another | *two differ by exactly 60 | Taking $1,\dots,51$ gives no difference of 60.
+N: [2] Each of 40 students joins 2 of 5 clubs. At least how many students must have joined the same two? = 4 ~ 0
+N: [3] How many whole numbers do you need so that two of them have squares with the same last digit? = 7 ~ 0
+C: [2] In the proof with partial sums, what if one partial sum is 0 modulo $n$? | the proof fails | *you are done at once | start again with other numbers | two sums are equal | Then $a_1+\dots+a_i$ is a multiple of $n$ itself.
+N: [3] 17 people write to each other about 3 topics, each pair about one. A person writes to 16 others. At least how many of these letters are about the same topic? = 6 ~ 0
+X: [2] A drawer has socks in $c$ colours, many of each. How many must you take to be sure of $k$ socks of one colour? (in c,k) = c*(k-1) + 1
+Q: [3] Prove that in any group of people two have the same number of friends in the group. (Friendship goes both ways.)
++ the numbers go from 0 to $n-1$ :: n - 1|n-1|0 to
++ 0 and $n-1$ cannot both happen :: both|not at the same time|cannot
++ so $n$ people, at most $n-1$ values :: pigeonhole|n - 1|n-1|two people
+A: With $n$ people, each has between 0 and $n-1$ friends. If somebody has $n-1$, they are friends with all, so nobody has 0. So at most $n-1$ different values occur. There are $n$ people, so two have the same number.
+Q: [4] 51 different numbers are chosen from $1,2,\dots,100$. Prove that one of them divides another.
++ writes each number as $2^a\cdot m$ with $m$ odd :: odd|2^a|power of 2
++ there are 50 odd numbers up to 100 :: 50
++ two chosen numbers have the same odd part :: same odd|pigeonhole|two
++ the one with the smaller power divides the other :: divides
+A: Write each number as $2^am$ with $m$ odd. $m$ is one of the 50 odd numbers $1,3,\dots,99$. With 51 numbers, two have the same $m$: $2^am$ and $2^bm$ with $a<b$. Then the first divides the second.
+Q: [4] Nine points with whole-number coordinates are given in space. Prove that the midpoint of some two of them has whole-number coordinates as well.
++ looks at each coordinate as even or odd :: even|odd|parity
++ $2^3=8$ patterns :: 2^3|8 patterns|eight|8 types|8 kinds
++ two of the nine points have the same pattern :: same|pigeonhole|two
++ sums of equal parity are even, so the halves are whole :: even|half|whole|midpoint
+A: Each coordinate is even or odd, so there are $2^3=8$ patterns. Two of the nine points have the same pattern. Then in each coordinate the two numbers are both even or both odd, so their sum is even and half of it is whole. That is the midpoint.
+Q: [5] A student solves at least one problem a day for 30 days, and 45 problems in total. Prove that there are some days in a row on which exactly 14 problems were solved.
++ partial sums $s_1<s_2<\dots<s_{30}\le45$ :: partial|s_1|s_30|sums
++ also looks at $s_i+14$, at most 59 :: 14|59
++ 60 numbers, 59 values :: 60 numbers|60|sixty
++ $s_j=s_i+14$ gives the days $i+1$ to $j$ :: s_j = s_i|s_j - s_i|difference|i+1|i + 1
+A: Let $s_i$ be the number solved in the first $i$ days. Then $1\le s_1<\dots<s_{30}=45$, and $s_1+14<\dots<s_{30}+14=59$. These are 60 numbers between 1 and 59, so two are equal. The $s_i$ are all different, and so are the $s_i+14$. So $s_j=s_i+14$ for some $i<j$, and on days $i+1$ to $j$ exactly 14 were solved.
+
+== pf-2-4
+S: Count the same thing in two ways. Both answers are right, so they are equal, and that equation is your theorem. It turns handshakes into a law about odd numbers and explains Pascal's triangle without a line of algebra.
+<<<
+## Rows or columns
+A teacher adds up a table of marks row by row. A colleague adds it column by column. If nobody makes a mistake, they get the same total. That is the whole method.
+!key Count one set in two ways. The two answers must be equal.
+### Worked example 1: the sum of the first numbers, again
+Count the dots in a square of $n+1$ by $n+1$ dots that are not on the diagonal.
+Step 1. All dots minus the diagonal: $(n+1)^2-(n+1)=n(n+1)$.
+Step 2. Below the diagonal there are $1+2+\dots+n$, and above it the same number: $2(1+2+\dots+n)$.
+Step 3. So $1+2+\dots+n=\tfrac{n(n+1)}2$.
+## Handshakes
+!thm Handshake lemma | In any group, add up how many hands each person shook. The total is twice the number of handshakes. So the number of people who shook an odd number of hands is even.
+### Proof: two hands for each handshake
+Count the hands that took part. By person: the sum of all the numbers. By handshake: 2 for each. So the sum is even. The people with an even number add an even amount, so the people with odd numbers must also add up to something even. A sum of odd numbers is even only if there is an even number of them.
+!fig {"t":"graph","h":430,"ring":6,"r":150,"size":20,"deg":1,"edges":[{"a":0,"b":1,"t":0.6},{"a":1,"b":2,"t":1.2},{"a":2,"b":4,"t":1.8},{"a":4,"b":0,"t":2.4},{"a":0,"b":3,"t":3},{"a":3,"b":5,"t":3.6},{"a":5,"b":2,"t":4.2}],"play":1,"end":5.5} | Each point shows its number of lines. Every new line adds 1 at both ends, so the sum is always even.
+### Worked example 2: is this possible?
+Can 15 computers be connected so that each has exactly 3 cables to others?
+Step 1. The sum of the numbers would be $15\cdot3=45$.
+Step 2. It must be twice the number of cables. 45 is odd.
+Step 3. Impossible. With 16 computers it would need 24 cables.
+### Worked example 3: a football
+A football is made of 12 pentagons and some hexagons. At every corner one pentagon and two hexagons meet. How many hexagons are there?
+Step 1. Count corners by pentagons: $12\cdot5=60$, and each corner lies on exactly one pentagon. So there are 60 corners.
+Step 2. Count pairs (corner, hexagon at that corner): by corners it is $60\cdot2=120$, by hexagons it is $6h$.
+Step 3. $6h=120$, so $h=20$.
+## Choosing
+!def Binomial coefficient | $\binom nk$ is the number of ways to choose $k$ things out of $n$, when the order does not matter. $\binom nk=\dfrac{n!}{k!\,(n-k)!}$.
+### Proof: the formula by counting twice
+Count the ways to put $k$ of $n$ people into a row. Directly: $n(n-1)\cdots(n-k+1)=\tfrac{n!}{(n-k)!}$. Or choose the $k$ people first, $\binom nk$ ways, and then arrange them, $k!$ ways. So $\binom nk\cdot k!=\tfrac{n!}{(n-k)!}$.
+### Worked example 4: Pascal's rule with no algebra
+Prove that $\binom nk=\binom{n-1}{k-1}+\binom{n-1}k$.
+Step 1. Choose a team of $k$ from $n$ people. One of them is called Mei.
+Step 2. Teams with Mei: choose the other $k-1$ from the remaining $n-1$. Teams without her: choose all $k$ from $n-1$.
+Step 3. Every team is of exactly one kind. Add them up.
+### Worked example 5: a team with a captain
+Prove that $k\binom nk=n\binom{n-1}{k-1}$, and find $\sum_{k}k\binom nk$.
+Step 1. Count teams of $k$ people with a captain. Team first, then the captain from the team: $\binom nk\cdot k$. Captain first, then the rest: $n\cdot\binom{n-1}{k-1}$.
+Step 2. Now teams of any size with a captain. Captain first: $n$ ways, and each of the other $n-1$ people is in or out: $n\,2^{n-1}$.
+Step 3. So $\sum_kk\binom nk=n\,2^{n-1}$.
+!thm All subsets | $\binom n0+\binom n1+\dots+\binom nn=2^n$.
+### Proof: in or out
+Both sides count the subsets of a set with $n$ elements. The left side sorts them by size. The right side decides for each element: in or out.
+## Matching things up
+!def Bijection | A rule that pairs each element of one set with exactly one element of another, with nothing left over. Then the two sets have the same size.
+### Worked example 6: a knockout tournament
+100 players, knockout: whoever loses is out. How many matches until there is a winner?
+Step 1. You could add $50+25+\dots$ and get into trouble with odd numbers.
+Step 2. Or match things up. Every match has exactly one loser, and every player except the winner loses exactly once.
+Step 3. So matches and losers go together: 99 matches.
+### Going deeper: how many paths?
+How many ways lead from one corner of a grid to the opposite one, if you only go right or up, 6 steps right and 4 steps up? Each path is a word of ten letters with six R and four U, so there are $\binom{10}4=210$. Now take an $n$ by $n$ grid and stop every path half way, after $n$ steps. If you have gone $k$ steps right by then, there are $\binom nk$ ways to get there and $\binom nk$ ways to go on. So $\sum_k\binom nk^2=\binom{2n}n$. An identity that looks terrible in algebra, and it is only a walk.
+!exam Say clearly what you count. "We count the pairs (person, handshake)" is the sentence that gets the first mark. Then count it by the first part, count it by the second part, and set them equal.
+>>>
+F: \sum_v\deg(v)=2E :: the handshake lemma
+F: \binom nk=\frac{n!}{k!\,(n-k)!} :: choosing $k$ from $n$
+F: \binom nk=\binom{n-1}{k-1}+\binom{n-1}k :: Pascal's rule
+F: \sum_{k=0}^n\binom nk=2^n :: all subsets
+F: k\binom nk=n\binom{n-1}{k-1} :: a team with a captain
+W: Counting each handshake once from each side and forgetting to halve.
+W: Using $\tfrac{n!}{(n-k)!}$ when the order does not matter.
+N: [1] 12 people all shake hands with each other once. How many handshakes? = 66 ~ 0
+N: [1] Find $\binom82$. = 28 ~ 0
+N: [1] 37 players take part in a knockout tournament. How many matches are played? = 36 ~ 0
+C: [2] Which numbers of friends are possible in a group of 5 people? | 1, 1, 1, 1, 1 | 3, 3, 3, 3, 3 | *2, 2, 2, 2, 2 | 1, 2, 2, 2, 2 | The sum must be even. The last one sums to 9.
+N: [2] A solid has 8 triangles and 6 squares as faces. How many edges does it have? = 24 ~ 0
+N: [2] In a class every boy knows exactly 4 girls and every girl knows exactly 5 boys. There are 15 boys. How many girls are there? = 12 ~ 0
+C: [2] In a class every boy dances with exactly 3 girls and every girl with exactly 3 boys. Then | there are more boys | there are 3 of each | *there are as many boys as girls | there are 9 children | Count the pairs that danced: $3b=3g$.
+N: [2] How many subsets does a set with 10 elements have? = 1024 ~ 0
+N: [2] How many subsets with an **even** number of elements does a set with 10 elements have? = 512 ~ 0
+N: [2] Find $\binom50+\binom51+\binom52+\binom53+\binom54+\binom55$. = 32 ~ 0
+N: [3] Find $1\binom61+2\binom62+3\binom63+4\binom64+5\binom65+6\binom66$. = 192 ~ 0
+N: [2] A grid path goes 5 steps right and 3 steps up. How many are there? = 56 ~ 0
+C: [2] $\binom{20}{7}$ is equal to | $\binom{20}{14}$ | *$\binom{20}{13}$ | $\binom{19}{7}$ | $\binom{7}{20}$ | Choosing 7 to take is the same as choosing 13 to leave.
+N: [2] A polygon has 9 corners. How many diagonals does it have? = 27 ~ 0
+C: [2] Can 9 people each shake hands with exactly 5 of the others? | yes | *no, 45 is odd | no, 5 is odd | only if they stand in a circle | The sum $9\cdot5$ would be twice the number of handshakes.
+N: [3] In a school each student is in 4 clubs, and each club has 30 students. There are 40 clubs. How many students are there? = 300 ~ 0
+X: [2] $n$ people all shake hands with each other. How many handshakes? (in n) = n*(n-1)/2
+X: [2] How many diagonals does a polygon with $n$ corners have? (in n) = n*(n-3)/2
+N: [3] Find $\binom40^2+\binom41^2+\binom42^2+\binom43^2+\binom44^2$. = 70 ~ 0
+Q: [3] Prove that $\binom nk=\binom n{n-k}$ by counting, without the formula.
++ says what is counted: choosing $k$ people from $n$ :: choose|choosing|teams
++ choosing who goes is the same as choosing who stays :: leave|stay|left|not chosen
++ so the two numbers are equal, one for each choice :: same|equal|pair
+A: Each way to choose $k$ people to go also chooses $n-k$ people to stay, and the other way round. So the choices of $k$ people and the choices of $n-k$ people are paired up perfectly, and there are equally many.
+Q: [4] Prove by counting a committee in two ways that $\binom{m+n}2=\binom m2+\binom n2+mn$.
++ two people from $m$ women and $n$ men, all together :: m + n|m+n|two people
++ splits into two women, two men, or one of each :: one of each|both|two women|two men
++ counts one of each as $mn$ :: mn|m * n|m n
+A: Choose 2 people from $m$ women and $n$ men. Altogether there are $\binom{m+n}2$ ways. Sorted: two women $\binom m2$, two men $\binom n2$, or one of each $mn$. Every choice is of exactly one kind, so the sum is the same number.
+Q: [4] Prove that a set with $n\ge1$ elements has as many subsets of even size as of odd size.
++ picks one fixed element $x$ :: fixed|x|one element
++ pairs each subset with the one where $x$ is put in or taken out :: put in|take out|add|remove|with and without
++ the size changes by 1, so even goes with odd :: changes by 1|by one|even|odd
++ says every subset is in exactly one pair :: exactly one|pair|bijection
+A: Fix an element $x$. Pair each subset $S$ without $x$ with $S\cup\{x\}$. Every subset is in exactly one pair, and the two sizes differ by 1, so each pair has one even and one odd subset. So there are equally many.
+Q: [5] 7 judges each choose 3 of the same 7 singers. Every two judges have exactly one choice in common. Prove that some singer was chosen by at least 3 judges, and that every singer was chosen by exactly 3.
++ total number of choices is 21, so the average is 3 :: 21|average
++ counts pairs of judges with a common singer: 21 :: pairs|\binom72|21|7 choose 2
++ if singer $i$ has $d_i$ votes: $\sum d_i(d_i-1)/2=21$ :: d(d-1)|d_i|d_i(d_i - 1)
++ compares $\sum d_i=21$ and $\sum d_i^2=63$ to get $\sum(d_i-3)^2=0$ :: 63|(d_i-3)^2|(d_i - 3)^2|all 3|equal to 3
+A: Let singer $i$ be chosen by $d_i$ judges. Counting choices: $\sum d_i=7\cdot3=21$, an average of 3, so some $d_i\ge3$. Counting (pair of judges, common singer): $\sum\tfrac{d_i(d_i-1)}2=\binom72=21$. So $\sum d_i^2=42+21=63$. Then $\sum(d_i-3)^2=63-6\cdot21+7\cdot9=0$, so every $d_i=3$.

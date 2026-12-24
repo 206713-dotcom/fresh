@@ -36,6 +36,7 @@
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => canvas.addEventListener(n, () => { if (who != null) { who = null; if (end) end(); } }));
   }
   const spin = (canvas, S, draw) => { let d = null; canvas.addEventListener('pointerdown', e => { d = [e.clientX, e.clientY, S.yaw, S.pit]; try { canvas.setPointerCapture(e.pointerId); } catch (er) { } }); canvas.addEventListener('pointermove', e => { if (!d) return; S.yaw = d[2] + (e.clientX - d[0]) * .01; if (e.pointerType === 'mouse') S.pit = cl(d[3] + (e.clientY - d[1]) * .006, .05, 1.4); draw(); });['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => canvas.addEventListener(n, () => { d = null; })); };
+  L.lab = { board, drag };   // for ps-labs.js
   const knob = (g, x, y, c) => { g.globalAlpha = 1; g.fillStyle = L.alpha(c, .22); g.beginPath(); g.arc(x, y, 15, 0, 7); g.fill(); g.fillStyle = L.col(c); g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); };
   const grid = (id, M, cls) => `<div class="mt-in ${cls || ''}" style="--mc:${M[0].length}" role="group" aria-label="Matrix">${M.map((r, i) => r.map((v, j) => `<input type="text" inputmode="text" autocomplete="off" spellcheck="false" data-mi="${i}" data-mj="${j}" aria-label="row ${i + 1}, column ${j + 1}" value="${typeof v === 'number' ? num(v).replace('−', '-') : v}">`).join('')).join('')}</div>`;
   const chips = (list, on) => `<div class="lab-fns" role="group" aria-label="Examples">${list.map((p, i) => `<button type="button" class="chip${i === on ? ' is-on' : ''}" data-pre="${i}">${p[0]}</button>`).join('')}</div>`;
