@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The science hallway | Fresh Practical</title>
+<meta name="description" content="Walk down a 3D school hallway and go into the Chemistry, Physics or Biology lab.">
+<link rel="icon" href="../../fresh.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
+<link rel="stylesheet" href="../lab3d/room.css?v=3">
+<link rel="stylesheet" href="../../gis-points.css?v=9">
+<script src="../../gis-points.js?v=25"></script>
+<script src="../../fresh-class.js?v=3" data-subject="any" defer></script>
+</head>
+<body class="in hall">
+<nav class="fresh-subject-bar" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../" aria-label="Back to the Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <span class="fresh-subject-title">Fresh Practical</span>
+  <a class="fresh-subject-action" href="../">All practicals</a>
+</nav>
+<main class="stage" id="stage" aria-label="3D school hallway">
+  <canvas id="scene" tabindex="0" aria-label="3D school hallway. Walk with W A S D, look with the arrow keys, press E to go through a door."></canvas>
+  <div class="cross" aria-hidden="true"></div>
+  <div class="tag" id="tag" hidden></div>
+  <button type="button" class="mouse" id="mouse">Look with the mouse</button>
+  <div class="stick" id="stick" aria-hidden="true"><i></i></div>
+  <nav class="labs" aria-label="Labs">
+    <a href="../chemistry/" data-lab="chemistry">Chemistry</a>
+    <a href="../physics/" data-lab="physics">Physics</a>
+    <a href="../biology/" data-lab="biology">Biology</a>
+  </nav>
+  <div class="nogl">Your browser could not start 3D graphics. You can still open the labs with the buttons below.</div>
+</main>
+<script src="../vendor/three.min.js"></script>
+<script src="../lab3d/engine.js?v=2"></script>
+<script src="hall.js?v=1"></script>
+</body>
+</html>

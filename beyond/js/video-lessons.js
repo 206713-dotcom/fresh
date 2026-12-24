@@ -11,7 +11,7 @@
   const Core = window.BVLCore;
   // lessons that are ready, with their length in minutes (the hub shows it before anything is loaded)
   const READY = { 'ofm-13-1': 12, 'ofm-13-2': 13, 'ofm-14-1': 13, 'ofm-15-1': 13, 'ofm-16-1': 12, 'ofm-16-2': 13, 'ofm-17-1': 12, 'ofm-17-2': 12, 'ofm-18-1': 12, 'ofm-19-1': 13, 'ofm-19-2': 13 };
-  const V = 'v2';
+  const V = 'v3';
   // the recordings live in the fresh-media repo (same paths as here), served beside the site; a local copy is used while testing
   const MEDIA = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? '' : 'https://junyi-chai.github.io/fresh-media/beyond/';
   const W = 960, H = 540, TAU = Math.PI * 2, FRAME = 1000 / 30;
@@ -328,7 +328,7 @@
     const hush = () => { token++; speaking = false; spoken = -1; if (Vx) Vx.stop(); if (au) au.pause(); };
     function size() { const dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(280, Math.round(c.clientWidth * dpr)); if (c.width !== w) { c.width = w; c.height = Math.round(w * H / W); } const b = c.clientWidth / W * 16, m = c.clientWidth < 700 ? Math.max(b, 8.4) : b; TXT = cl(m / (b || 1), 1, 1.6); if (window.LA) LA.setText(TXT); ov.style.fontSize = (m * fitK).toFixed(3) + 'px'; }
     // a picture's label goes under the heading when there is no room beside it
-    function under() { const h = ov.querySelector('.fm-h'), l = ov.querySelector('.fm-label'), st = (S[at] || {}).st; if (!h || !l) return; l.classList.remove('is-under'); l.style.fontSize = ''; const r = document.createRange(); r.selectNodeContents(h); const q = l.getBoundingClientRect(); if (r.getBoundingClientRect().right > q.left - 8 || q.height > ov.clientHeight * .14) l.classList.add('is-under'); if (l.scrollWidth > l.clientWidth + 1) l.style.fontSize = (parseFloat(getComputedStyle(l).fontSize) * l.clientWidth / l.scrollWidth * .97).toFixed(1) + 'px'; if (st && ov.clientHeight) st.clear = (l.getBoundingClientRect().bottom - ov.getBoundingClientRect().top) / ov.getBoundingClientRect().height * H; }
+    function under() { const h = ov.querySelector('.fm-h'), l = ov.querySelector('.fm-label'), st = (S[at] || {}).st; if (!h || !l) return; l.classList.remove('is-under'); l.style.fontSize = l.style.top = ''; const r = document.createRange(); r.selectNodeContents(h); const q = l.getBoundingClientRect(); if (r.getBoundingClientRect().right > q.left - 8 || q.height > ov.clientHeight * .14) { l.classList.add('is-under'); l.style.top = h.offsetTop + h.offsetHeight + 2 + 'px'; } if (l.scrollWidth > l.clientWidth + 1) l.style.fontSize = (parseFloat(getComputedStyle(l).fontSize) * l.clientWidth / l.scrollWidth * .97).toFixed(1) + 'px'; if (st && ov.clientHeight) st.clear = (l.getBoundingClientRect().bottom - ov.getBoundingClientRect().top) / ov.getBoundingClientRect().height * H; }
     // shrink a crowded board until it fits the frame
     function fit() { if (!c.clientWidth) { needFit = true; return; } needFit = false; const box = ov.querySelector('.vl-fit'); fitK = 1; size(); under(); if (!box) return; for (let i = 0; i < 12 && (box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1) && fitK > .5; i++) { fitK *= .94; size(); } ov.style.setProperty('--k', fitK.toFixed(3)); }
     function enter(i) {
@@ -370,7 +370,7 @@
       else if (s.k !== 'draw' && s.k !== 'fx' && s.k !== 'film' && !s.fig && !v.bare) { g.save(); g.globalAlpha = .08; g.fillStyle = C.gold; g.fillRect(40, 44, 4, H - 100); g.restore(); }
       g.save(); paintItems(g, s, figOf(s), t); if (s.k === 'fx' && s.d2) { try { s.d2(g, u, t, T, KITAPI); } catch (e) { if (window.BVL_DEBUG) BVL_DEBUG.push(['fx', String(e)]); } } g.restore();
       if (s.pause && t > s.say + 0.2) { const left = s.d - t, tot = s.d - s.say - 0.2; ring(g, 1 - left / tot, left, s.k === 'q' ? C.rose : s.k === 'xq' ? C.gold : C.blue, W - 62, H - 62, 26); }
-      revs.forEach(r => { const dt = t - r[1], it = r[5]; let o = +cl(dt / 0.35).toFixed(2); if (it && it._t1 != null && t > it._t1) o = +Math.max(it.dim ? .25 : 0, cl(1 - (t - it._t1) / .4)).toFixed(2); if (o !== r[2]) { r[2] = o; r[0].style.opacity = o; r[0].style.transform = r[5] ? r[0].style.transform : (o < 1 ? `translateY(${((1 - o) * 0.5).toFixed(2)}em)` : ''); } if (r[3]) { const w = +cl(dt / r[3]).toFixed(3); if (w !== r[4]) { r[4] = w; r[0].style.clipPath = w < 1 ? `inset(-0.4em ${((1 - w) * 100).toFixed(1)}% -0.4em -0.4em)` : ''; } } });
+      revs.forEach(r => { const dt = t - r[1], it = r[5]; let o = +cl(dt / 0.35).toFixed(2); if (it && it._t1 != null && t > it._t1) o = +Math.max(it.dim ? .25 : 0, cl(1 - (t - it._t1) / .4)).toFixed(2); if (o !== r[2]) { r[2] = o; r[0].style.opacity = o; r[0].style.transform = r[5] ? r[0].style.transform : (o < 1 ? `translateY(${((1 - o) * 0.5).toFixed(2)}em)` : ''); } if (r[3]) { const w = +cl(dt / Math.min(r[3], Math.max(.3, (s.d - r[1]) * .5))).toFixed(3); if (w !== r[4]) { r[4] = w; r[0].style.clipPath = w < 1 ? `inset(-0.4em ${((1 - w) * 100).toFixed(1)}% -0.4em -0.4em)` : ''; } } });
       if (s.k === 'film') Films.live(ov, s.st, t);
       strikes.forEach(r => { const o = t >= r[1]; if (o !== r[2]) { r[2] = o; r[0].classList.toggle('is-struck', o); } });
       const fade = opt && opt.film && (i === 0 && t < 1 || i === S.length - 1) ? 1 : Math.min(1, t / 0.3, (s.d - t) / 0.25 + 0.001); if (fade < 1) { g.fillStyle = `rgba(10,25,20,${((1 - cl(fade)) * 0.75).toFixed(3)})`; g.fillRect(0, 0, W, H); }
@@ -418,10 +418,11 @@
     document.addEventListener('keydown', onKey);
     const onVis = () => { if (document.hidden && playing) set(false); }; document.addEventListener('visibilitychange', onVis);
     let ro = null; if (window.ResizeObserver) { ro = new ResizeObserver(() => { needFit = true; if (!playing) draw(); }); ro.observe(c); }
+    const refit = () => { needFit = true; if (!playing) draw(); }; if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);   // a maths font can arrive after the board was measured
     const onFs = () => setTimeout(() => { fit(); draw(); }, 60); document.addEventListener('fullscreenchange', onFs);
     if (T > 5) big.setAttribute('aria-label', 'Carry on from ' + mmss(T));
     draw();
-    return { seek, at: () => T, v, stop: () => { dead = true; if (playing) hush(); if (au) { au.pause(); au.removeAttribute('src'); try { au.load(); } catch (e) { } au = null; } store.set(KEY, T); cancelAnimationFrame(raf); document.removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis); document.removeEventListener('fullscreenchange', onFs); if (ro) ro.disconnect(); if (stopActive === stopMe) stopActive = null; } };
+    return { seek, at: () => T, v, stop: () => { dead = true; if (playing) hush(); if (au) { au.pause(); au.removeAttribute('src'); try { au.load(); } catch (e) { } au = null; } store.set(KEY, T); cancelAnimationFrame(raf); document.removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis); document.removeEventListener('fullscreenchange', onFs); if (document.fonts && document.fonts.removeEventListener) document.fonts.removeEventListener('loadingdone', refit); if (ro) ro.disconnect(); if (stopActive === stopMe) stopActive = null; } };
   }
   const KITAPI = { C, col, line, arrow, head, dot, label, poly, lens, ring, ease, cl, lerp, W, H, TAU, KIT, draw: (g, it, k, tt) => { const f = KIT[it.t]; if (f) f(g, it, k, tt || 0); } };
 

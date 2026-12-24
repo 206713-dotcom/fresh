@@ -213,8 +213,8 @@
   }
 
   /* ---------- dialog state (one dialog at a time) ---------- */
-  const ui = { id: '', reason: REASONS[0], confidence: CONFIDENCES[0], note: '', feedbackUrl: FEEDBACK_URL, scrollPrev: null, layer: null };
-  let docKeyHandler = null;
+  const ui = { id: '', reason: REASONS[0], confidence: CONFIDENCES[0], note: '', feedbackUrl: FEEDBACK_URL, scrollPrev: null, layer: null, onFlag: null, returnFocus: null };
+  let globalWired = false;
 
   function ensureStyle() {
     if (typeof document === 'undefined' || document.getElementById(STYLE_ID)) return;
@@ -246,27 +246,68 @@
     const key = ui.id;
     if (!key) { closeDialog(); return; }
     const rec = flag(key, { reason: ui.reason, confidence: ui.confidence, note: ui.note });
-    closeDialog();
-    if (rec) refreshAll();
+    const onFlag = ui.onFlag;
+    if (rec) {
+      closeDialog();
+      refreshAll();
+      if (typeof onFlag === 'function') { try { onFlag(key, rec); } catch (e) { } }
+    }
   }
   function closeDialog() {
+    const layer = ui.layer;
     ui.id = ''; ui.note = ''; ui.reason = REASONS[0]; ui.confidence = CONFIDENCES[0];
+    ui.layer = null; ui.onFlag = null;
     if (ui.scrollPrev !== null) {
       try { if (typeof document !== 'undefined' && document.body) document.body.style.overflow = ui.scrollPrev; } catch (e) { }
       ui.scrollPrev = null;
     }
-    if (ui.layer && ui.layer.parentNode) ui.layer.parentNode.removeChild(ui.layer);
-    ui.layer = null;
+    if (layer) {
+      try { layer.removeEventListener('click', onLayerClick); } catch (e) { }
+      if (layer.parentNode) layer.parentNode.removeChild(layer);
+    }
+    const back = ui.returnFocus;
+    ui.returnFocus = null;
+    if (back && typeof back.focus === 'function') {
+      try { if (back.isConnected !== false) back.focus({ preventScroll: true }); } catch (e) { }
+    }
   }
-  function openDialog(id) {
+  function onLayerClick(e) {
+    const layer = ui.layer;
+    const t = e && e.target;
+    const node = t && t.closest ? t.closest('[data-bfb-close],[data-bfb-reason],[data-bfb-confidence],[data-bfb-save]') : null;
+    if (!layer || !node || !layer.contains(node)) return;
+    if (node.hasAttribute('data-bfb-close')) { e.preventDefault(); closeDialog(); return; }
+    const reason = node.getAttribute('data-bfb-reason');
+    if (reason !== null) {
+      e.preventDefault(); ui.reason = reason;
+      Array.prototype.forEach.call(layer.querySelectorAll('[data-bfb-reason]'), b => {
+        const on = b.getAttribute('data-bfb-reason') === reason;
+        b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      return;
+    }
+    const conf = node.getAttribute('data-bfb-confidence');
+    if (conf !== null) {
+      e.preventDefault(); ui.confidence = conf;
+      Array.prototype.forEach.call(layer.querySelectorAll('[data-bfb-confidence]'), b => {
+        const on = b.getAttribute('data-bfb-confidence') === conf;
+        b.classList.toggle('is-on', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+      return;
+    }
+    if (node.hasAttribute('data-bfb-save')) { e.preventDefault(); saveDialog(); }
+  }
+  function openDialog(id, onFlag) {
     if (typeof document === 'undefined' || !document.body) return;
     const key = str(id).trim();
     if (!key) return;
     closeDialog();
     ensureStyle();
     ui.id = key;
+    ui.onFlag = typeof onFlag === 'function' ? onFlag : null;
+    try { if (document.activeElement && document.activeElement !== document.body) ui.returnFocus = document.activeElement; } catch (e) { }
     if (ui.scrollPrev === null) {
-      try { ui.scrollPrev = document.body.style.overflow; document.body.style.overflow = 'hidden'; } catch (e) { }
+      try { ui.scrollPrev = document.body.style.overflow || ''; document.body.style.overflow = 'hidden'; } catch (e) { }
     }
     const opts = html => `<button type="button" class="chip bfb-opt${html === ui.reason ? ' is-on' : ''}" data-bfb-reason="${esc(html)}" aria-pressed="${html === ui.reason}">${esc(html)}</button>`;
     const confs = html => `<button type="button" class="chip bfb-opt${html === ui.confidence ? ' is-on' : ''}" data-bfb-confidence="${esc(html)}" role="radio" aria-checked="${html === ui.confidence}">${esc(html)}</button>`;
@@ -279,7 +320,7 @@
         '<div class="bt-row-between"><p class="kicker" id="bfb-title">Flag question locally</p>' +
           '<button type="button" class="chip" data-bfb-close aria-label="Close">✕</button></div>' +
         '<p class="bt-muted" style="margin:4px 0 0;font-family:var(--mono,monospace);font-size:11px">' + esc(key) + '</p>' +
-        '<p class="hm-note" style="margin:8px 0 0">This note is saved in this browser for your reference. It is not sent anywhere.</p>' +
+        '<p class="hm-note" style="margin:8px 0 0">This note is saved in this browser for your reference — it is not sent automatically. To get it to the team, open the Report bug / suggestion link below and send your report there.</p>' +
         '<fieldset><legend>What\'s wrong?</legend><div class="bfb-opts">' + REASONS.map(opts).join('') + '</div></fieldset>' +
         '<fieldset><legend>How sure are you?</legend><div class="bfb-opts" role="radiogroup" aria-label="Confidence level">' + CONFIDENCES.map(confs).join('') + '</div></fieldset>' +
         '<fieldset><legend>Note (optional)</legend>' +
@@ -291,6 +332,7 @@
             '<button type="button" class="btn small" data-bfb-save>Save on this device</button></span></div>' +
       '</div>';
     (document.body || document.documentElement).appendChild(layer);
+    layer.addEventListener('click', onLayerClick);
     ui.layer = layer;
     const ta = layer.querySelector('[data-bfb-note]');
     if (ta) { ta.focus(); ta.addEventListener('input', () => {
@@ -300,7 +342,28 @@
   }
   function onDocKey(e) {
     if (!ui.layer) return;
-    if (e && (e.key === 'Escape' || e.keyCode === 27)) { e.preventDefault(); closeDialog(); }
+    if (e && (e.key === 'Escape' || e.key === 'Esc' || e.keyCode === 27)) { e.preventDefault(); closeDialog(); }
+  }
+  function onRouteChange() {
+    if (ui.layer) closeDialog();
+  }
+  function wireGlobal() {
+    if (globalWired) return;
+    globalWired = true;
+    if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('keydown', onDocKey);
+    if (typeof window !== 'undefined' && window.addEventListener) {
+      window.addEventListener('hashchange', onRouteChange);
+      window.addEventListener('popstate', onRouteChange);
+    }
+  }
+  function unwireGlobal() {
+    if (!globalWired) return;
+    globalWired = false;
+    if (typeof document !== 'undefined' && document.removeEventListener) document.removeEventListener('keydown', onDocKey);
+    if (typeof window !== 'undefined' && window.removeEventListener) {
+      window.removeEventListener('hashchange', onRouteChange);
+      window.removeEventListener('popstate', onRouteChange);
+    }
   }
 
   /* ---------- mounting + per-question decoration ---------- */
@@ -431,6 +494,7 @@
     const existing = mounts.filter(m => m.root === root)[0];
     if (existing) { existing.opts = opts; ui.feedbackUrl = opts.feedbackUrl || FEEDBACK_URL; scan(root, opts); return existing.unmountThis; }
     ui.feedbackUrl = opts.feedbackUrl || FEEDBACK_URL;
+    wireGlobal();
     ensureStyle();
 
     /* one filter bar per root (re-created by scan() after any innerHTML wipe) */
@@ -439,7 +503,7 @@
     const record = { root: root, opts: opts, cleanups: [], observer: null };
     function click(e) {
       const t = e.target;
-      const node = t && t.closest ? t.closest('[data-bfb-bookmark],[data-bfb-flag],[data-bfb-only],[data-bfb-list],[data-bfb-close],[data-bfb-reason],[data-bfb-confidence],[data-bfb-save]') : null;
+      const node = t && t.closest ? t.closest('[data-bfb-bookmark],[data-bfb-flag],[data-bfb-only],[data-bfb-list]') : null;
       if (!node || !root.contains(node)) return;
       const id = node.getAttribute('data-bfb-bookmark');
       if (id !== null) {
@@ -451,7 +515,7 @@
         return;
       }
       const fid = node.getAttribute('data-bfb-flag');
-      if (fid !== null) { e.preventDefault(); openDialog(fid); return; }
+      if (fid !== null) { e.preventDefault(); openDialog(fid, opts.onFlag); return; }
       if (node.hasAttribute('data-bfb-only')) {
         e.preventDefault();
         const on = node.getAttribute('aria-pressed') !== 'true';
@@ -461,26 +525,6 @@
         return;
       }
       if (node.hasAttribute('data-bfb-list')) { e.preventDefault(); toggleList(root); return; }
-      if (node.hasAttribute('data-bfb-close')) { e.preventDefault(); closeDialog(); return; }
-      const reason = node.getAttribute('data-bfb-reason');
-      if (reason !== null) {
-        e.preventDefault(); ui.reason = reason;
-        Array.prototype.forEach.call(ui.layer ? ui.layer.querySelectorAll('[data-bfb-reason]') : [], b => {
-          const on = b.getAttribute('data-bfb-reason') === reason;
-          b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        return;
-      }
-      const conf = node.getAttribute('data-bfb-confidence');
-      if (conf !== null) {
-        e.preventDefault(); ui.confidence = conf;
-        Array.prototype.forEach.call(ui.layer ? ui.layer.querySelectorAll('[data-bfb-confidence]') : [], b => {
-          const on = b.getAttribute('data-bfb-confidence') === conf;
-          b.classList.toggle('is-on', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
-        });
-        return;
-      }
-      if (node.hasAttribute('data-bfb-save')) { e.preventDefault(); saveDialog(); if (typeof opts.onFlag === 'function') { try { opts.onFlag(ui.id); } catch (err) { } } }
     }
     root.addEventListener('click', click);
     record.cleanups.push(() => root.removeEventListener('click', click));
@@ -493,11 +537,6 @@
         record.cleanups.push(() => mo.disconnect());
       } catch (e) { /* re-render decoration is best-effort */ }
     }
-    if (!docKeyHandler && typeof document.addEventListener === 'function') {
-      docKeyHandler = onDocKey;
-      document.addEventListener('keydown', docKeyHandler);
-      record.cleanups.push(() => { document.removeEventListener('keydown', docKeyHandler); docKeyHandler = null; });
-    }
     scan(root, opts);
     mounts.push(record);
     activeHosts.push(root);
@@ -506,6 +545,7 @@
     record.unmountThis = function unmountThis() {
       if (closed) return;
       closed = true;
+      closeDialog();
       teardownDom(root);
       record.cleanups.splice(0).forEach(f => { try { f(); } catch (e) { } });
       const i = mounts.indexOf(record); if (i >= 0) mounts.splice(i, 1);
@@ -533,10 +573,7 @@
       m.cleanups.splice(0).forEach(f => { try { f(); } catch (e) { } });
     });
     activeHosts = [];
-    if (docKeyHandler && typeof document !== 'undefined' && document.removeEventListener) {
-      try { document.removeEventListener('keydown', docKeyHandler); } catch (e) { }
-      docKeyHandler = null;
-    }
+    unwireGlobal();
   }
 
   /* Small deterministic check used by the integration request note; not a dep. */

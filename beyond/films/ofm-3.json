@@ -2179,7 +2179,7 @@
         },
         {
           "kind": "graph",
-          "fn": "exp(-x); 0.5*(exp(-x) - exp(-3*x))",
+          "fn": "0.5*(exp(-x) - exp(-3*x)); exp(-x)",
           "x": [
             0,
             6

@@ -28,7 +28,7 @@
             { t: 'text', x: 700, y: 330, s: '$4.0 + 4.0 = 8.0 \\neq 12$', col: 'gold2', al: 'c', at: 3 },
             { t: 'text', x: 700, y: 380, s: '$R_V = 200\\,\\text{k}\\Omega$', col: 'dim', al: 'c', at: 4 }] },
         { k: 'pts', h: 'By the end you can use', p: ['Potential dividers, loaded and unloaded', 'The potentiometer: emf with no current drawn', 'The Wheatstone and metre bridges', 'Real meters: shunts, multipliers and their errors'], at: [1, 1.3, 1.6, 1.9],
-          n: "By the end you will explain that. You will use potential dividers, measure E M Fs with a potentiometer, balance a bridge, and build meters that disturb a circuit as little as possible." }] },
+          n: "By the end, you'll explain that. You'll use potential dividers, measure E M Fs with a potentiometer, balance a bridge, and build meters that disturb a circuit as little as possible." }] },
 
       { t: 'The potential divider', sub: 'Sharing a voltage, and what a load does to it', s: [
         { k: 'draw', h: 'Sharing in proportion', n: "Two resistors in series carry the same current, so each takes a share of the voltage in proportion to its resistance. Twice the resistance, twice the share. Take the output across R two, and you have a potential divider. Make R two a thermistor or a light dependent resistor, and the output follows temperature or light.",
@@ -102,7 +102,7 @@
         { k: 'eq', h: 'Comparing emfs and finding $r$', lines: ['E = kl_0,\\qquad \\dfrac{E_1}{E_2} = \\dfrac{l_1}{l_2}', 'V = \\dfrac{ER}{R + r} = kl', '\\dfrac{l_0}{l} = \\dfrac{R + r}{R}', 'r = R\\,\\dfrac{l_0 - l}{l}'], box: 3, at: [0.3, 2, 3, 3.5],
           n: "Balance lengths compare E M Fs directly. For internal resistance, balance the cell alone at l nought. Then put R across it: its terminal voltage falls to E R over R plus r, and it balances at l. Divide, and r equals R times l nought minus l, over l." },
         { k: 'tip', h: 'The sentence that earns the mark', p: 'At balance, no current flows through the galvanometer, so no current is drawn from the cell: there are no lost volts, and the balance gives its emf.',
-          n: "Exam tip. When STPM asks why a potentiometer measures E M F, write this: at balance, no current flows through the galvanometer, so no current is drawn from the cell, so there are no lost volts." },
+          n: "Here's one for the exam. When STPM asks why a potentiometer measures E M F, write this: at balance, no current flows through the galvanometer, so no current is drawn from the cell, so there are no lost volts." },
         { k: 'calc', h: 'Internal resistance by potentiometer', q: 'A cell balances at $88.0\\,\\text{cm}$. With a $6.0\\,\\Omega$ resistor connected across it, the balance length is $66.0\\,\\text{cm}$. Find its internal resistance.',
           qn: 'A cell balances at eighty eight centimetres. With a six ohm resistor across it, it balances at sixty six centimetres. Find its internal resistance.',
           fig: [
@@ -216,6 +216,6 @@
             { q: 'This voltmeter is connected across one of two $10\\,\\text{k}\\Omega$ resistors in series across a $10\\,\\text{V}$ supply. Find its reading.', qn: 'This voltmeter is connected across one of two ten kilohm resistors in series across ten volts. Find its reading.', m: 3, a: ['M1 meter resistance $10\\,\\text{k}\\Omega$; $10 \\parallel 10 = 5.0\\,\\text{k}\\Omega$', 'M1 $V = 10 \\times \\dfrac{5.0}{5.0 + 10}$', 'A1 $3.3\\,\\text{V}$ (not $5.0\\,\\text{V}$)'], w: '$5.0\\,\\text{V}$ ignores the meter\'s resistance and scores zero.',
               an: "The meter is ten volts over one milliamp, ten kilohms, so the lower part becomes five kilohms. Then ten times five over fifteen is three point three volts. Five volts scores nothing." }] },
         { k: 'sum', p: ['Divider: $V_{\\text{out}} = V_{\\text{in}} R_2/(R_1 + R_2)$, unloaded', 'A load, or a voltmeter, pulls the output down', 'Potentiometer: no current at balance, so $E = kl_0$', 'Bridge: $P/Q = R/S$; metre bridge $X/S = l/(100 - l)$', 'Shunt in parallel, multiplier in series'], at: [1, 1.5, 2, 3, 4],
-          n: "To sum up. A divider shares voltage in the ratio of its resistances, but a load, or a voltmeter, pulls the output down. A potentiometer draws no current at balance, so it measures E M F. A bridge balances when P over Q equals R over S. And meters are a galvanometer with a shunt in parallel, or a multiplier in series." }] }]
+          n: "OK, let's put it all together. A divider shares voltage in the ratio of its resistances, but a load, or a voltmeter, pulls the output down. A potentiometer draws no current at balance, so it measures E M F. A bridge balances when P over Q equals R over S. And meters are a galvanometer with a shunt in parallel, or a multiplier in series." }] }]
   });
 })();

@@ -25,7 +25,7 @@ BVL.add('ofm-14-1', {
           { t: 'text', x: 650, y: 260, s: 'stores charge', col: 'gold2', at: 3.2 },
           { t: 'text', x: 650, y: 310, s: 'stores energy', col: 'lime', at: 3.5 } ] },
       { k: 'draw', h: 'The puzzle: where does half the energy go?',
-        n: 'Now a puzzle. The battery does work Q V nought, but the capacitor stores only half of it. The rest becomes heat in the resistor, however small it is. By the end you will prove why, and solve any capacitor circuit on the way.',
+        n: "Now a puzzle. The battery does work Q V nought, but the capacitor stores only half of it. The rest becomes heat in the resistor, however small it is. By the end, you'll prove why, and solve any capacitor circuit on the way.",
         items: [
           { t: 'rect', x: 200, y: 170, w: 130, h: 300, col: 'gold', fill: 'rgba(232,189,98,.22)', at: 1 },
           { t: 'text', x: 265, y: 145, s: 'battery: $QV_0$', col: 'gold', al: 'c', at: 1 },
@@ -38,7 +38,7 @@ BVL.add('ofm-14-1', {
 
     { t: 'Capacitance', sub: 'Charge per volt, and the parallel-plate formula', s: [
       { k: 'draw', h: 'Charge is proportional to voltage',
-        n: 'Connect two plates to a voltage V: they take charges plus and minus Q, with a field between them. Double the voltage. The field doubles, so the charge doubles too. The ratio Q over V depends only on the plates: it is the capacitance.',
+        n: "Connect two plates to a voltage V: they take charges plus and minus Q, with a field between them. Double the voltage. The field doubles, so the charge doubles too. The ratio Q over V depends only on the plates: it's the capacitance.",
         items: [
           { t: 'plates', x: 200, y: 150, w: 160, h: 290, n: 6, lines: 4, at: 0, dur: 1.6 },
           { t: 'text', x: 200, y: 470, s: '$+Q$', col: 'rose', al: 'c', at: 0.3 },
@@ -168,7 +168,7 @@ BVL.add('ofm-14-1', {
 
     { t: 'Energy in the field', sub: 'Why a half, and where the energy lives', s: [
       { k: 'draw', h: 'Work done = area under the $V$–$Q$ graph',
-        n: 'Charging moves charge against a voltage that rises in proportion to the charge. Moving a little more, d q, takes work V d q: this strip. Add up the strips: the work is the triangle under the line. That is a half Q V, because on average the charge crossed half the final voltage.',
+        n: "Charging moves charge against a voltage that rises in proportion to the charge. Moving a little more, d q, takes work V d q: this strip. Add up the strips: the work is the triangle under the line. That's a half Q V, because on average the charge crossed half the final voltage.",
         items: [
           { t: 'graph', x: 150, y: 140, w: 500, h: 320, xr: [0, 1.15], yr: [0, 1.15], xt: [[1, 'Q']], yt: [[1, 'V']], guides: [{ x: 1, y1: 1 }, { y: 1, x1: 1 }],
             fns: [{ f: 'x', col: 'violet', b: 1 }], trace: { x: '0.5-0.5*cos(0.9*t)' }, at: 0, dur: 2 },
@@ -186,7 +186,7 @@ BVL.add('ofm-14-1', {
         n: 'So W is Q squared over two C, or a half Q V, or a half C V squared. Put in C equals epsilon nought A over d and V equals E d: you get a half epsilon nought E squared, times the volume of the gap. The energy lives in the field.' },
       { k: 'tip', h: 'STPM: showing that $W = \\tfrac12QV$',
         p: 'Work to add $dq$ is $V\\,dq$. Total work = area under the $V$–$Q$ graph $= \\tfrac12QV$. Sketch the straight line through the origin and shade the triangle.',
-        n: 'Exam tip. To show W equals a half Q V, say the work to add d q is V d q, the total is the area under the V Q graph, and sketch it with the triangle shaded.' },
+        n: "Here's one for the exam. To show W equals a half Q V, say the work to add d q is V d q, the total is the area under the V Q graph, and sketch it with the triangle shaded." },
       { k: 'q', q: 'A defibrillator stores $200\\,\\text{J}$ in a $32\\,\\mu\\text{F}$ capacitor. Find the p.d. it is charged to.',
         qn: 'A defibrillator stores two hundred joules in a thirty two microfarad capacitor. Find the voltage it is charged to.',
         a: '$V = \\sqrt{2W/C} = 3.54\\times10^{3}\\,\\text{V}$, about $3.5\\,\\text{kV}$',
@@ -284,7 +284,7 @@ BVL.add('ofm-14-1', {
         steps: [
           { s: '$Q = C_1V_0 = 300\\,\\mu\\text{C};\\quad V = \\dfrac{300}{5.0 + 20} = 12\\,\\text{V}$', why: 'charge is conserved; at the end, same $V$', n: 'Charge is conserved, three hundred microcoulombs, and at the end the two capacitors share one voltage: three hundred over twenty five, twelve volts.' },
           { s: '$U_0 = \\tfrac12(5.0\\times10^{-6})(60)^2 = 9.0\\,\\text{mJ},\\quad U = \\tfrac12(25\\times10^{-6})(12)^2 = 1.8\\,\\text{mJ}$', why: 'energy before and after', n: 'The energy falls from nine millijoules to one point eight, so seven point two millijoules became heat.' },
-          { s: '$H = 9.0 - 1.8 = 7.2\\,\\text{mJ} = \\dfrac{C_2}{C_1 + C_2}\\,U_0$', why: 'the loss is heat in $R$', n: 'That is eighty percent: C two over C one plus C two, with no R in sight.' },
+          { s: '$H = 9.0 - 1.8 = 7.2\\,\\text{mJ} = \\dfrac{C_2}{C_1 + C_2}\\,U_0$', why: 'the loss is heat in $R$', n: "That's eighty percent: C two over C one plus C two, with no R in sight." },
           { s: '$\\tau = R\\,\\dfrac{C_1C_2}{C_1 + C_2} = (2.0\\times10^3)(4.0\\times10^{-6}) = 8.0\\,\\text{ms}$', why: 'round the loop, $C_1$ and $C_2$ are in series', n: 'R only sets the speed. Round the loop the capacitors are in series, four microfarads, so tau is eight milliseconds.' } ] },
     ] },
 
@@ -304,7 +304,7 @@ BVL.add('ofm-14-1', {
             an: 'M one for the energy left at three volts. A one for the difference: one point six nine times ten to the minus two joules, eight ninths of the original.' } ] },
       { k: 'sum',
         p: ['$C = Q/V$; parallel plates: $C = \\varepsilon_r\\varepsilon_0A/d$', 'Slab in: first ask, is $Q$ or $V$ fixed?', 'Parallel: $C_1 + C_2$. Series: $1/C = 1/C_1 + 1/C_2$', '$W = \\tfrac12QV$, the area under $V$–$Q$; $u = \\tfrac12\\varepsilon_0E^2$', 'Discharge $q = Q_0e^{-t/RC}$; charge $q = Q_0(1 - e^{-t/RC})$; $\\tau = RC$', 'Charging from a battery always turns half the work into heat'],
-        n: 'To sum up. C is Q over V, and for plates, epsilon r epsilon nought A over d. With a slab, ask what is fixed. Capacitors add in parallel. The energy, a half Q V, lives in the field. R C circuits change exponentially. And a battery always loses half its work as heat.' },
+        n: "OK, let's put it all together. C is Q over V, and for plates, epsilon r epsilon nought A over d. With a slab, ask what is fixed. Capacitors add in parallel. The energy, a half Q V, lives in the field. R C circuits change exponentially. And a battery always loses half its work as heat." },
     ] },
   ],
 });
