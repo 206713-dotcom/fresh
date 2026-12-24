@@ -21,7 +21,7 @@
   const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k;
   const ease = k => { k = cl(k); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const inl = s => window.GC ? GC.inline(s) : esc(s);
+  const inl = s => window.GC ? String(s == null ? '' : s).split(/(\$[^$]+\$[.,;:?!)]+)/).map((x, i) => i % 2 ? `<span class="fm-nb">${GC.inline(x)}</span>` : GC.inline(x)).join('') : esc(s);   // a formula keeps the full stop after it
   const tex = (s, d) => window.GC ? GC.tex(s, d) : esc(s);
   const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };

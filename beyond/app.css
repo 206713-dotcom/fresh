@@ -295,6 +295,7 @@ a.course:hover { border-color: rgba(228, 238, 178, .5); color: var(--text); tran
 .fm-title { position: absolute; inset: 0; right: 40%; display: grid; align-content: center; justify-items: start; gap: .8em; padding: 0 0 1.5em 3.4em; }
 .fm-kick { font: 500 .95em var(--ui); letter-spacing: .3em; text-transform: uppercase; color: var(--lime); } .fm-title h3 { font-weight: 300; font-size: 3.5em; line-height: 1.06; letter-spacing: -.02em; text-wrap: balance; text-shadow: 0 0 .5em rgba(10, 25, 20, .8); } .fm-sub { font: italic 400 1.5em/1.35 var(--display); color: var(--text-2); text-wrap: balance; text-shadow: 0 0 .6em rgba(10, 25, 20, .9); }
 .fm-title.is-long h3 { font-size: 2.9em; } .fm-title.is-long { gap: .6em; padding-bottom: 0; }
+.fm-nb { white-space: nowrap; }
 .fm-h { position: absolute; left: 1.7em; top: .62em; margin: 0; font: 400 calc(1.65em / var(--k, 1))/1.15 var(--display); color: var(--text); max-width: 21em; }
 /* boards: the line being spoken is bright, the ones before it step back */
 .fm-ov .fm-list, .fm-ov .fm-steps, .fm-ov .fm-eq { inset: 5% 6% 6%; justify-content: center; } .fm-ov .fm-list.has-h, .fm-ov .fm-steps.has-h, .fm-ov .fm-eq.has-h { top: 15%; }
