@@ -15,7 +15,7 @@
   const ease = k => { k = cl(k); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
   const seg = (u, a, b) => ease((u - a) / (b - a));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const inl = s => window.GC ? GC.inline(s) : esc(s);
+  const inl = s => window.GC ? String(s == null ? '' : s).split(/(\$[^$]+\$[.,;:?!)]+)/).map((x, i) => i % 2 ? `<span class="fm-nb">${GC.inline(x)}</span>` : GC.inline(x)).join('') : esc(s);   // a formula keeps the full stop after it
   const tx = (s, d) => window.GC ? GC.tex(s, d) : esc(s);
     // a number as it should be read: no 1e-3 where the answer is really 0, and a true minus sign
   const fmt = v => { if (!isFinite(v)) return '–'; const a = Math.abs(v); if (a < 5e-4) return '0'; return (a >= 1e5 || a < 0.01 ? v.toExponential(2) : String(+v.toFixed(a < 1 ? 3 : 2))).replace('-', '−'); };
