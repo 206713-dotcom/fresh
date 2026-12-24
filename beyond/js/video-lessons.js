@@ -285,9 +285,9 @@
       case 'draw': case 'fx': return `${s.h ? `<div class="vt-dh">${HEAD(s)}</div>` : ''}${labelsHtml(s, s.items, 0)}`;
       case 'q': {
         const opts = s.o ? `<ol class="vt-opts">${s.o.map((o, i) => `<li><button type="button" class="vl-opt${pick === i ? ' is-pick' : ''}${s.phase && i === s.c ? ' is-right' : ''}${s.phase && pick === i && i !== s.c ? ' is-wrong' : ''}" data-opt="${i}"${s.phase ? ' tabindex="-1"' : ''}><b>${LETTERS[i]}</b><span>${inl(o)}</span></button></li>`).join('')}</ol>` : '';
-        if (!s.phase) return `<div class="vt-q vl-fit${s.fig ? ' has-fig' : ''}"><p class="vk is-q"${A(0)}>Your turn · Question ${s.qi}${s.m ? ` · ${s.m} mark${s.m > 1 ? 's' : ''}` : ''}</p><div class="vt-qq"${A(0)}>${inl(s.q)}</div>${opts}</div>${labelsHtml(s, s.fig, 0)}`;
+        if (!s.phase) return `<div class="vt-q vl-fit${s.fig ? ' has-fig' : ''}"><p class="vk is-q"${A(0)}>Your turn${v.bare ? '' : ` · Question ${s.qi}`}${s.m && !v.bare ? ` · ${s.m} mark${s.m > 1 ? 's' : ''}` : ''}</p><div class="vt-qq"${A(0)}>${inl(s.q)}</div>${opts}</div>${labelsHtml(s, s.fig, 0)}`;
         const you = s.o && pick != null ? `<p class="vt-you ${pick === s.c ? 'ok' : 'no'}"${A(0)}>${pick === s.c ? '✓ You chose ' + LETTERS[pick] + ': right.' : 'You chose ' + LETTERS[pick] + '. The answer is ' + LETTERS[s.c] + '.'}</p>` : '';
-        return `<div class="vt-q is-ans vl-fit"><p class="vk is-a"${A(0)}>Question ${s.qi} · answer and why</p><div class="vt-qq is-dim"${A(0)}>${inl(s.q)}</div>${opts}${you}<p class="vt-a"${A(0, 1)}>${inl(s.a)}</p>${(s.w || []).length ? `<ul class="vt-why">${s.w.map((x, i) => `<li${A(atOf(s, s.w, i) + (s.w.length < (s.sen || []).length ? 1 : 0))}>${inl(x)}</li>`).join('')}</ul>` : ''}</div>`;
+        return `<div class="vt-q is-ans vl-fit"><p class="vk is-a"${A(0)}>${v.bare ? 'The answer, and why' : `Question ${s.qi} · answer and why`}</p><div class="vt-qq is-dim"${A(0)}>${inl(s.q)}</div>${opts}${you}<p class="vt-a"${A(0, 1)}>${inl(s.a)}</p>${(s.w || []).length ? `<ul class="vt-why">${s.w.map((x, i) => `<li${A(atOf(s, s.w, i) + (s.w.length < (s.sen || []).length ? 1 : 0))}>${inl(x)}</li>`).join('')}</ul>` : ''}</div>`;
       }
       case 'calc': {
         const fig = s.fig ? labelsHtml(s, s.fig, 0) : '';
@@ -327,8 +327,10 @@
     const sceneAt = t => { let lo = 0, hi = S.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (S[m].t0 <= t) lo = m; else hi = m - 1; } return lo; };
     const hush = () => { token++; speaking = false; spoken = -1; if (Vx) Vx.stop(); if (au) au.pause(); };
     function size() { const dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(280, Math.round(c.clientWidth * dpr)); if (c.width !== w) { c.width = w; c.height = Math.round(w * H / W); } const b = c.clientWidth / W * 16, m = c.clientWidth < 700 ? Math.max(b, 8.4) : b; TXT = cl(m / (b || 1), 1, 1.6); if (window.LA) LA.setText(TXT); ov.style.fontSize = (m * fitK).toFixed(3) + 'px'; }
+    // a picture's label goes under the heading when there is no room beside it
+    function under() { const h = ov.querySelector('.fm-h'), l = ov.querySelector('.fm-label'), st = (S[at] || {}).st; if (!h || !l) return; l.classList.remove('is-under'); l.style.fontSize = ''; const r = document.createRange(); r.selectNodeContents(h); const q = l.getBoundingClientRect(); if (r.getBoundingClientRect().right > q.left - 8 || q.height > ov.clientHeight * .14) l.classList.add('is-under'); if (l.scrollWidth > l.clientWidth + 1) l.style.fontSize = (parseFloat(getComputedStyle(l).fontSize) * l.clientWidth / l.scrollWidth * .97).toFixed(1) + 'px'; if (st && ov.clientHeight) st.clear = (l.getBoundingClientRect().bottom - ov.getBoundingClientRect().top) / ov.getBoundingClientRect().height * H; }
     // shrink a crowded board until it fits the frame
-    function fit() { if (!c.clientWidth) { needFit = true; return; } needFit = false; const box = ov.querySelector('.vl-fit'); fitK = 1; size(); if (!box) return; for (let i = 0; i < 10 && box.scrollHeight > box.clientHeight + 1 && fitK > .6; i++) { fitK *= .94; size(); } }
+    function fit() { if (!c.clientWidth) { needFit = true; return; } needFit = false; const box = ov.querySelector('.vl-fit'); fitK = 1; size(); under(); if (!box) return; for (let i = 0; i < 12 && (box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1) && fitK > .5; i++) { fitK *= .94; size(); } ov.style.setProperty('--k', fitK.toFixed(3)); }
     function enter(i) {
       at = i; const s = S[i], items = figOf(s) || []; if (s.k === 'film') { s.st = Films.build(s.f, s, s.film); } stoppedAt = stoppedAt === i ? i : -1;
       // a board's items appear with the sentence that names them; a figure beside a question or a worked example is drawn
@@ -341,7 +343,7 @@
         else it._t0 = later ? -100 : (it.at != null ? Core.uAt(s, it.at) * s.d : 0.2 + j * 0.25);
         if (window.LA && LA.ITEMS[it.t]) LA.timing(it, k => Core.uAt(s, k) * s.d);   // moves inside an item (js/la-kit.js)
       });
-      ov.className = 'fm-ov vl-ov vk-' + s.k; ov.innerHTML = overlay(s, v, s.qi != null ? picks[s.qi] : null);
+      ov.className = 'fm-ov vl-ov vk-' + s.k + (v.bare ? ' is-film' : ''); ov.innerHTML = overlay(s, v, s.qi != null ? picks[s.qi] : null);
       revs = [...ov.querySelectorAll('[data-at]')].map(el => [el, Core.uAt(s, +el.dataset.at) * s.d, -1, el.dataset.w ? cl(el.textContent.length * 0.035, 0.5, 2.6) : 0, -1]);
       ov.querySelectorAll('[data-it]').forEach(el => { const it = items[+el.dataset.it]; if (it) revs.push([el, it._t0 + (it.t === 'text' || it.t === 'tex' ? 0 : (it.dur || 1.1) * .6), -1, cl(el.textContent.length * 0.03, 0.4, 2), -1, it]); });
       strikes = [...ov.querySelectorAll('[data-strike]')].map(el => [el, Core.uAt(s, +el.dataset.strike) * s.d, -1]);
@@ -365,7 +367,7 @@
       const i = sceneAt(T); if (i !== at) enter(i);
       const s = S[i], t = !begun && opt && opt.poster && T === 0 ? s.d * .93 : cl(T - s.t0, 0, s.d), u = t / s.d; if (s.k === 'film') { try { Films.paint(g, s.st, u, T, TXT); } catch (e) { if (window.BVL_DEBUG) BVL_DEBUG.push(['film', String(e)]); } } else bgd(g);
       if (s.k === 'title') { const kk = ease(t / 1.6); g.save(); g.strokeStyle = 'rgba(232,189,98,.8)'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(W / 2 - 140 * kk, 318); g.lineTo(W / 2 + 140 * kk, 318); g.stroke(); g.restore(); }
-      else if (s.k !== 'draw' && s.k !== 'fx' && s.k !== 'film' && !s.fig) { g.save(); g.globalAlpha = .08; g.fillStyle = C.gold; g.fillRect(40, 44, 4, H - 100); g.restore(); }
+      else if (s.k !== 'draw' && s.k !== 'fx' && s.k !== 'film' && !s.fig && !v.bare) { g.save(); g.globalAlpha = .08; g.fillStyle = C.gold; g.fillRect(40, 44, 4, H - 100); g.restore(); }
       g.save(); paintItems(g, s, figOf(s), t); if (s.k === 'fx' && s.d2) { try { s.d2(g, u, t, T, KITAPI); } catch (e) { if (window.BVL_DEBUG) BVL_DEBUG.push(['fx', String(e)]); } } g.restore();
       if (s.pause && t > s.say + 0.2) { const left = s.d - t, tot = s.d - s.say - 0.2; ring(g, 1 - left / tot, left, s.k === 'q' ? C.rose : s.k === 'xq' ? C.gold : C.blue, W - 62, H - 62, 26); }
       revs.forEach(r => { const dt = t - r[1], it = r[5]; let o = +cl(dt / 0.35).toFixed(2); if (it && it._t1 != null && t > it._t1) o = +Math.max(it.dim ? .25 : 0, cl(1 - (t - it._t1) / .4)).toFixed(2); if (o !== r[2]) { r[2] = o; r[0].style.opacity = o; r[0].style.transform = r[5] ? r[0].style.transform : (o < 1 ? `translateY(${((1 - o) * 0.5).toFixed(2)}em)` : ''); } if (r[3]) { const w = +cl(dt / r[3]).toFixed(3); if (w !== r[4]) { r[4] = w; r[0].style.clipPath = w < 1 ? `inset(-0.4em ${((1 - w) * 100).toFixed(1)}% -0.4em -0.4em)` : ''; } } });
@@ -415,7 +417,7 @@
     const onKey = e => { const tg = e.target || {}; if (!root.isConnected || e.ctrlKey || e.metaKey || e.altKey) return; if (opt && opt.local && !root.contains(tg)) return; if (tg !== stage && (/^(input|textarea|select|button|a|summary)$/i.test(tg.tagName || '') || tg.isContentEditable)) return; if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle(); } else if (e.key === 'ArrowRight') seek(T + 10); else if (e.key === 'ArrowLeft') seek(T - 10); };
     document.addEventListener('keydown', onKey);
     const onVis = () => { if (document.hidden && playing) set(false); }; document.addEventListener('visibilitychange', onVis);
-    let ro = null; if (window.ResizeObserver) { ro = new ResizeObserver(() => { if (!playing) draw(); }); ro.observe(c); }
+    let ro = null; if (window.ResizeObserver) { ro = new ResizeObserver(() => { needFit = true; if (!playing) draw(); }); ro.observe(c); }
     const onFs = () => setTimeout(() => { fit(); draw(); }, 60); document.addEventListener('fullscreenchange', onFs);
     if (T > 5) big.setAttribute('aria-label', 'Carry on from ' + mmss(T));
     draw();

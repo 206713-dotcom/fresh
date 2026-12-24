@@ -56,22 +56,42 @@ Each content part writes its own tree fragment (the site merges them in order):
 Courses: `calc1` (Calculus 1) and `calc2` (Calculus 2). Lecture ids: `c1-<topic>-<n>` and `c2-<topic>-<n>`.
 
 ## 3. Films — `beyond/films/<part>.json`
-One narrated film per lecture (at least 80% of lectures), 8–14 scenes, drawn live by the site's maths film engine:
+One short narrated film per lecture (at least 80% of lectures), 8–15 scenes and about four minutes, drawn live by
+`js/films.js` in the video lessons' player (`js/video-lessons.js`). A lecture with a video lesson (section 7) shows that instead.
 ```json
 { "part": "calc1-a", "films": [ { "lecture": "c1-2-3", "title": "…", "scenes": [
   { "kind": "title", "title": "The derivative", "sub": "Slopes from limits", "say": "…" },
-  { "kind": "graph", "fn": "x^2", "x": [-1, 3], "y": [-1, 9], "show": ["secant 1 2", "tangent 1"], "label": "y = x²", "say": "…" },
-  { "kind": "equation", "lines": ["f'(1)=\\lim_{h\\to0}\\frac{(1+h)^2-1}{h}", "=\\lim_{h\\to0}(2+h)", "=2"], "say": "…" } ] } ] }
+  { "kind": "graph", "h": "Closer and closer", "fn": "x^2", "x": [-1, 3], "y": [-1, 9], "show": ["secant 1 2", "tangent 1"], "label": "y = x²", "say": "…" },
+  { "kind": "equation", "h": "Now do it properly", "lines": ["f'(1)=\\lim_{h\\to0}\\frac{(1+h)^2-1}{h}", "=2"], "say": "…" },
+  { "k": "q", "q": "Find the slope of $x^2$ at $x=3$.", "qn": "Find the slope of x squared at x equals three.", "a": "$6$",
+    "w": ["$2x$ at $x=3$"], "an": "Six. The slope is two x, and x is three.", "m": 1 } ] } ] }
 ```
 Scene kinds:
-- `title` {title, sub} · `list` {items} · `steps` {steps (≤6)} · `compare` {left:{title,items}, right:{title,items}}
+- `title` {title, sub} (the film's own first picture is drawn behind it) · `list` {items} · `steps` {steps (≤6)} ·
+  `compare` {left:{title,items}, right:{title,items}}
 - `equation` {lines: [LaTeX…]} — revealed line by line
 - `graph` {fn (JS-style expression in x; use ";" to plot several: "sin(x); x"), x:[min,max], y:[min,max], label?,
   show?: any of "tangent a", "secant a b", "area a b", "riemann a b n left|right|mid", "point a", "asymptote x=a",
   "hole a", "limit a" (zooms toward x=a), "taylor a n" (Taylor polynomial of fn about a, degree n), "slopefield"}
 - `series` {term: "1/n^2" (JS-style in n), n: 20, show: "partial" | "terms" | "both", limit?: number}
 - `param` {x: "cos(t)", y: "sin(t)", t:[0, 6.283]} · `polar` {r: "1+cos(t)", t:[0, 6.283]}
-`say` is 15–40 words of clear spoken narration that matches exactly what the scene shows. Accurate maths only.
+- `{k: "q", q, qn, a, w, an, m}` — one question a film: the player stops there, then the answer and why (as in section 7).
+- Another file can add a kind: `Films.kind(name, { build(st), overlay(st), paint(g, st, u, T) })`, with `Films.kit` to draw with.
+
+Every scene except the title has `h`, a short plain heading (44 characters at most). What a scene shows appears with the
+sentence that names it: the i-th item with the i-th sentence that is left after the opening one, or by hand with
+`at: [k0, k1, …]` (sentence numbers from 0, which may be fractions).
+
+**What it says.** `say` is 14–95 words, usually 30–60, and it is what one teacher would say to one student: short sentences,
+contractions, "you" and "let's". Open on something the student has seen or felt, never on "In this film". Ask the question they
+are about to ask, compare with everyday things, name the usual mistake, and end on what to remember. The picture shows the
+symbols; the voice says what they mean, and never reads the board out. Write numbers and symbols in words ("two pi", "x squared"):
+the checker refuses digits and symbols. Accurate maths and physics only, and it must fit exactly what the scene shows.
+
+**The recording** is one MP3 per film, `beyond/audio/films2/<lecture>.mp3` in the fresh-media repo, with its timing in
+`beyond/audio/films/<lecture>.json` here ({sig, voice, d, s}, as for video lessons). Record with
+`node .beyond-narration/vl-render.mjs film:<lecture>` (or `film:all` for those that need it). A film whose words changed no longer
+matches its `sig`, so the device's voice reads it until it is recorded again. Raise `V` in js/films.js when a film changes.
 
 ## 4. Check
 `node scripts/check-beyond.mjs` (written by the site agent) validates parse warnings, ids, tree, question counts,

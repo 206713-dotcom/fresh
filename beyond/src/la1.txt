@@ -1106,7 +1106,7 @@ A linear map takes a grid of equal squares to a grid of equal parallelograms. So
 !def Determinant, in a picture | $|\det A|$ is the factor by which the map $A$ multiplies area (in the plane) or volume (in space). The sign is negative if the map turns the plane over, so that anticlockwise becomes clockwise.
 !fig {"t":"plane","h":420,"u":62,"ox":400,"oy":290,"basis":true,"shape":{"p":"square"},"read":"det","seq":[{"m":[2,1,0.5,1.5],"t":1,"dur":2.4}],"end":5} | The unit square becomes a parallelogram. Its area is 2 × 1.5 − 1 × 0.5 = 2.5.
 !thm The $2\times2$ determinant | $\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$.
-### Proof: the area of the parallelogram
+### Why it is true: the area of the parallelogram
 Let the columns be $(a,c)$ and $(b,d)$, both in the first quadrant, with the second anticlockwise from the first. Put the parallelogram into the rectangle with sides $a+b$ and $c+d$. The left-over pieces are two rectangles $b\times c$ and four triangles: two with legs $a,c$ and two with legs $b,d$. So the area is
 $$(a+b)(c+d)-2bc-ac-bd=ac+ad+bc+bd-2bc-ac-bd=ad-bc.$$
 Other positions follow from the rules below.
@@ -1230,7 +1230,7 @@ Step 2. $\det=3\cdot\det\begin{pmatrix}2&-1\\4&6\end{pmatrix}=3(12+4)=48$.
 Use linearity in every column to break $\det A$ into pieces with one entry from each column. A piece with two entries in the same row has parallel columns, so it is 0. What remains is one entry from each row and each column:
 $$\det A=\sum_{\sigma}\operatorname{sign}(\sigma)\,a_{\sigma(1)1}a_{\sigma(2)2}\cdots a_{\sigma(n)n},$$
 with one term for each of the $n!$ ways to place $n$ rooks on the board so that none attacks another. The sign is $+$ for an even number of swaps and $-$ for an odd number. If you group the terms by their entry in one row, you get the cofactor expansion. And if you exchange rows and columns, the same terms appear with the same signs, so $\det A^{\mathsf T}=\det A$.
-### Proof: the product rule
+### Why it is true: the product rule
 If $\det A=0$, then $A$ is singular, so $AB$ is singular as well and both sides are 0. Otherwise look at $f(B)=\det(AB)/\det A$ as a function of the columns of $B$. The columns of $AB$ are $A\mathbf b_j$, so $f$ is linear in each column, it is 0 when two columns are equal, and $f(I)=1$. Only one function has these properties: the determinant. So $f(B)=\det B$.
 ## Cramer's rule
 !thm Cramer's rule | If $\det A\ne0$, the solution of $A\mathbf x=\mathbf b$ has $x_i=\dfrac{\det A_i(\mathbf b)}{\det A}$, where $A_i(\mathbf b)$ is $A$ with column $i$ replaced by $\mathbf b$.
