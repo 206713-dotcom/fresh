@@ -117,7 +117,7 @@ S: [1] ¿Por qué no podían comprar más?
 A: Los violines eran muy caros.
 S: [2] Menciona dos cosas que usó Nicolás para hacer el violín.
 + one of {latas (de aceite)}, {tenedores}, {madera} :: lata|tenedor|madera
-+ another of them :: lata & tenedor|lata & madera|tenedor & madera
++ another of them :: lata|tenedor & lata|madera & tenedor|madera
 A: latas de aceite y madera
 S: [1] ¿Cómo reaccionaron algunos vecinos al principio?
 + {se reían} :: reian|rieron|reir|risa

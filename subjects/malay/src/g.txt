@@ -570,7 +570,7 @@ C: [1] {Adakah dia guru kamu?} She is not. You say | Belum. | Jangan. | *Bukan. 
 C: [1] {Dari mana kamu beli kek ini?} asks | how much | *where from | when | what kind | {dari mana}.
 Q: [3] You are at a hotel. Write three questions in Malay: the price, the breakfast time, and one of your own.
 + the price :: berapa & harga|berapa
-+ breakfast time :: pukul berapa & sarapan|bila & sarapan
++ breakfast time :: pukul berapa|bila & sarapan
 + another question :: bolehkah|adakah|di mana|ada
 A: Berapakah harga bilik untuk satu malam? Pukul berapa sarapan dihidangkan? Adakah hotel ini mempunyai kolam renang?
 
@@ -684,7 +684,7 @@ C: [1] Which is right? | Jumpa saya di hari Rabu. | Jumpa saya ke hari Rabu. | *
 Q: [3] Describe the way or the place in Malay: where your school is, how you travel there, and from when until when you study.
 + where it is :: di sebelah|dekat|di hadapan|di belakang|di antara|terletak|di tepi
 + how you travel :: dengan|naik|menaiki|berjalan
-+ from … until :: dari & hingga|dari & sampai|hingga
++ from … until :: dari & hingga|sampai
 A: Sekolah saya di sebelah taman. Saya pergi ke sekolah dengan bas. Kami belajar dari pukul lapan pagi hingga pukul tiga petang.
 
 == g4-3

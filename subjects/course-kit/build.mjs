@@ -16,7 +16,7 @@ const first = s => { const t = String(s).replace(/\*\*|[{}]/g, ''), m = /^(.*?[.
 export async function build(name, write = true) {
   const dir = new URL(`../${name}/`, here), C = (await import(new URL('site.mjs', dir))).default, warn = [], read = f => existsSync(new URL(f, dir)) ? readFileSync(new URL(f, dir), 'utf8') : (warn.push(f + ' is missing'), '');
   const art = {}; { const w = { document: undefined }; try { new Function('window', read('../course-kit/draw.js') + '\n' + read('art.js'))(w); Object.assign(art, w.CKArt || {}); } catch (e) { warn.push('art.js: ' + e.message); } }
-  const toolIds = new Set([...read('tools.js').matchAll(/CKTool\.def\('([^']+)'/g)].map(m => m[1])), ids = new Set(), picOk = (id, where) => { if (art.pic && !art.has(id)) warn.push(`${where}: no picture for ${id}`); };
+  const toolIds = new Set([...read('tools.js').matchAll(/\bdef\('([^']+)'/g)].map(m => m[1])), ids = new Set(), picOk = (id, where) => { if (art.pic && !art.has(id)) warn.push(`${where}: no picture for ${id}`); };
   const lang = !!C.langName, dash = (x, w) => { if (JSON.stringify(x).includes('—')) warn.push(w + ': has a long dash'); };
   const G = {}; for (const S of C.stages) S.files.forEach(f => Guide.parseGuides(read(f), G, warn));
   const stages = C.stages.map(S => { picOk(S.pic, S.id); return { ...S, files: S.files.map(f => `${f}?v=${C.v}`), topics: S.topics.map(([title, ls], ti) => ({ n: ti + 1, title, lectures: ls.map(([id, t]) => {

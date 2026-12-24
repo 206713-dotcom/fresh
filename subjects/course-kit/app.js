@@ -31,7 +31,7 @@
     const head = rows[0], body = rows.slice(1), rh = head[0] === '';
     return `<div class="tb-wrap"><table class="${rh ? 'rowhead' : ''}"><thead><tr>${head.map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map((c, i) => `<${rh && i === 0 ? 'th' : 'td'}>${inline(c)}</${rh && i === 0 ? 'th' : 'td'}>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   }
-  const PRON = () => IDX.persons || [];
+  const PRON = () => IDX.persons || [], MEAN = () => /^en/.test(IDX.lang) ? 'the meanings' : 'the English';
   let uid = 0;
   function blocks(B) {
     let h = '', sec = 0;
@@ -46,9 +46,9 @@
       case 'ans': h += `<div class="ans"><p class="ans-q"><span class="lbl">Question</span>${inline(b[1])}</p>${b[2].map(p => `<div class="ans-p"><p>${inline(p[0])}</p><p class="ans-n">${inline(p[1])}</p></div>`).join('')}</div>`; break;
       case 'file': h += `<div class="file"><h3>${inline(b[1])}</h3><dl>${b[2].map(r => `<div><dt>${inline(r[0])}</dt><dd>${inline(r[1])}</dd></div>`).join('')}</dl></div>`; break;
       case 'tool': h += `<figure class="ctool" data-tool="${esc(b[1])}"><p class="def-wait">Opening the tool…</p></figure>`; break;
-      case 'v': h += `<div class="vb"><div class="vb-top"><span class="lbl">${plural(b[1].length, 'word')} to learn</span><button type="button" class="chip" data-hide aria-pressed="false">Hide the English</button></div><ul>${b[1].map(w => `<li>${ear(w[0])}<b lang="${LANG}">${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join('')}</ul></div>`; break;
+      case 'v': h += `<div class="vb"><div class="vb-top"><span class="lbl">${plural(b[1].length, 'word')} to learn</span><button type="button" class="chip" data-hide aria-pressed="false">Hide ${MEAN()}</button></div><ul>${b[1].map(w => `<li>${ear(w[0])}<b lang="${LANG}">${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join('')}</ul></div>`; break;
       case 'verb': h += verbs(b[1]); break;
-      case 'talk': h += `<div class="talk" data-talk="${esc(JSON.stringify(b[2].map(r => [r[0], plain(r[1])])))}"><div class="talk-top"><b>${inline(b[1])}</b><button type="button" class="btn small" data-play>${EAR}Listen</button><button type="button" class="chip" data-hide aria-pressed="false">Hide the English</button></div>${b[2].map((r, i) => `<div class="turn${[...new Set(b[2].map(x => x[0]))].indexOf(r[0]) % 2 ? ' is-b' : ''}" data-n="${i}"><small>${esc(r[0])}</small><p lang="${LANG}">${inline(r[1])}</p>${r[2] ? `<span>${inline(r[2])}</span>` : ''}</div>`).join('')}</div>`; break;
+      case 'talk': h += `<div class="talk" data-talk="${esc(JSON.stringify(b[2].map(r => [r[0], plain(r[1])])))}"><div class="talk-top"><b>${inline(b[1])}</b><button type="button" class="btn small" data-play>${EAR}Listen</button><button type="button" class="chip" data-hide aria-pressed="false">Hide ${MEAN()}</button></div>${b[2].map((r, i) => `<div class="turn${[...new Set(b[2].map(x => x[0]))].indexOf(r[0]) % 2 ? ' is-b' : ''}" data-n="${i}"><small>${esc(r[0])}</small><p lang="${LANG}">${inline(r[1])}</p>${r[2] ? `<span>${inline(r[2])}</span>` : ''}</div>`).join('')}</div>`; break;
       case 'build': h += `<div class="build" data-want="${esc(b[2])}" data-extra="${esc(b[3])}"><span class="lbl">Build the sentence</span><p>${inline(b[1])}</p><div class="build-line" aria-label="Your sentence"></div><div class="build-tiles"></div><p class="build-out" aria-live="polite"></p></div>`; break;
       default: h += `<div class="call ${b[0]}"><span class="lbl">${LBL[b[0]] || 'Note'}</span>${inline(b[1])}</div>`;
     }
@@ -236,7 +236,7 @@
   view.addEventListener('click', e => {
     const s = e.target.closest('[data-say]'); if (s) { e.preventDefault(); Say.say(s.dataset.say); novoice(); return; }
     const key = e.target.closest('[data-key]'); if (key) { const q = key.closest('.q, .ctool, .mk-q') || view, t = lastIn && q.contains(lastIn) ? lastIn : $('input[type="text"], textarea', q); if (t) { const a = t.selectionStart, b = t.selectionEnd; t.setRangeText(key.dataset.key, a, b, 'end'); t.focus(); t.dispatchEvent(new Event('input', { bubbles: true })); } return; }
-    const hd = e.target.closest('[data-hide]'); if (hd) { const on = hd.closest('.vb, .talk').classList.toggle('no-en'); hd.textContent = on ? 'Show the English' : 'Hide the English'; hd.setAttribute('aria-pressed', on); return; }
+    const hd = e.target.closest('[data-hide]'); if (hd) { const on = hd.closest('.vb, .talk').classList.toggle('no-en'); hd.textContent = `${on ? 'Show' : 'Hide'} ${MEAN()}`; hd.setAttribute('aria-pressed', on); return; }
     const li = e.target.closest('.no-en li, .no-en .turn'); if (li) li.classList.toggle('is-open');
     const vt = e.target.closest('[data-vtest]'); if (vt) { const v = vt.closest('.verbs'), on = v.classList.toggle('is-test'); vt.textContent = on ? 'Show the forms' : 'Type them from memory'; vt.setAttribute('aria-pressed', on); if (on) $('input', v).focus(); return; }
     const pl = e.target.closest('[data-play]'); if (pl) { const T = pl.closest('.talk'), R = JSON.parse(T.dataset.talk), who = [...new Set(R.map(r => r[0]))], off = () => { T.classList.remove('is-on'); pl.innerHTML = EAR + 'Listen'; $$('.turn', T).forEach(x => x.classList.remove('is-now')); }; if (T.classList.contains('is-on')) { Say.stop(); off(); return; } T.classList.add('is-on'); pl.innerHTML = 'Stop'; if (!Say.play(R.map(r => ({ t: r[1], v: who.indexOf(r[0]) })), { on: i => $$('.turn', T).forEach(x => x.classList.toggle('is-now', +x.dataset.n === i)), end: off })) { off(); novoice(); } return; }
