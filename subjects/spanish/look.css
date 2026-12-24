@@ -1,0 +1,9 @@
+/* Fresh Spanish: a tiled patio in the sun. Colours, the ground, and topics laid out as painted tiles. Loaded last. */
+:root { --tone: #d08a3c; --accent: #a5421f; --accent-2: #1f6f8b; --gram: #1f6f9c; --topi: #c4502a; --exam: #2f7d57; --motif: none; }
+body::before { background: linear-gradient(180deg, #fbe9cf 0, #fdf3e2 460px, #fbf6ec 1100px, #fbf6ec 100%); }
+#view .wow { --wow-sky: #bfe4f3; --wow-go: #a5391a; --wow-go-ink: #fff; --wow-ink: #33190c; }
+/* tiles: a painted border round every topic, its number in a star tile */
+.topic.panel { border: 0; padding: 9px; background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--hue) 82%, #fff) 0 9px, #fff 9px 18px); border-radius: 18px; } .topic.panel > .topic-main { background: #fffdf8; border-radius: 0 11px 11px 0; } .topic.panel > .topic-no { border-radius: 11px 0 0 11px; }
+.topic .topic-no:has(> .is-scene) b { border-radius: 4px; transform: rotate(45deg); left: 18px; top: 18px; width: 36px; min-width: 0; height: 36px; font-size: 0; background: var(--hue); outline: 3px solid #fff; } .topic .topic-no:has(> .is-scene) b { counter-reset: none; } 
+.stg { border-top: 9px solid var(--hue); } .lcard { border-radius: 16px; }
+@media (max-width: 620px) { .topic.panel > .topic-no { border-radius: 11px 11px 0 0; } .topic.panel > .topic-main { border-radius: 0 0 11px 11px; } }
