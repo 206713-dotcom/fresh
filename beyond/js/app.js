@@ -5,7 +5,7 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const FRESH_HOME = '../', VER = 'b4', SUBJECT = 'Beyond';
+  const FRESH_HOME = '../', VER = 'b5', SUBJECT = 'Beyond';
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const view = $('#view'), bar = $('#bar');
   let filmsP = Promise.resolve(), IDX = null, ALL = [], BY = {}, STAGE = {}, TOPIC = {}, SEARCH = [], CUR = null, cleanups = [];
@@ -78,6 +78,7 @@
         case 'def': h += `<div class="call def"><span class="lbl">Definition</span><b class="term">${inline(b[1])}</b>${inline(b[2])}</div>`; break;
         case 'thm': h += `<div class="call thm"><span class="lbl">Theorem</span>${b[1] ? `<b class="term">${inline(b[1])}</b>` : ''}${inline(b[2])}</div>`; break;
         case 'lab': { const [k, ...a] = b[1].split(/\s+/); h += `<div class="lab-host" data-lab="${esc(k)}" data-arg="${esc(a.join(' '))}"></div>`; break; }
+        case 'fig': { const k = b[1].lastIndexOf('} | '), js = k < 0 ? b[1] : b[1].slice(0, k + 1), cap = k < 0 ? '' : b[1].slice(k + 4); h += `<figure class="la-fig" data-fig="${esc(js)}"><canvas aria-hidden="true"></canvas>${cap ? `<figcaption>${inline(cap)}</figcaption>` : ''}</figure>`; break; }
         default: h += `<div class="call ${b[0]}"><span class="lbl">${LBL[b[0]] || 'Note'}</span>${inline(b[1])}</div>`;
       }
     }
@@ -239,6 +240,7 @@
     let body;
     if (k === 'c') body = `<div class="opts">${q.o.map((o, j) => `<button type="button" data-o="${j}"><i>${'ABCDE'[j]}</i><span>${inline(o)}</span></button>`).join('')}</div>`;
     else if (k === 'n') body = `<div class="q-in"><label class="sr" for="${id}">Your answer, as a number</label><input id="${id}" class="num-in" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 0.25, -3/4 or pi/4"><button type="button" class="btn small" data-act="check">Check</button><button type="button" class="chip" data-act="work">Show answer</button></div>`;
+    else if (k === 'm') body = `<div class="mt-in mt-ans" style="--mc:${q.a[0].length}" role="group" aria-label="Your answer, entry by entry">${q.a.map((r, a) => r.map((_, b) => `<input type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="row ${a + 1}, column ${b + 1}">`).join('')).join('')}</div><div class="q-in"><button type="button" class="btn small" data-act="check">Check</button><button type="button" class="chip" data-act="work">Show answer</button>${q.up ? '<span class="qtag">any multiple counts</span>' : ''}</div>`;
     else if (k === 'x') body = `${mathBox(q, id)}<div class="q-in"><button type="button" class="btn small" data-act="check">Check</button><button type="button" class="chip" data-act="work">Show answer</button></div>`;
     else body = `<label class="sr" for="${id}">Your answer</label><textarea id="${id}" placeholder="Write your answer or proof, then have it marked."></textarea><div class="q-in"><button type="button" class="btn small" data-act="mark">Mark my answer</button><button type="button" class="chip" data-act="model">Show mark scheme</button></div>`;
     return `<div class="q" data-k="${k}" data-i="${it.i}"${src ? ` data-src="${src}"` : ''}>${n}<div class="q-top"><p>${inline(q.q)}</p><span class="q-meta">${tags}<i>${plural(marks, 'mark')}</i></span></div>${body}<div class="fb" hidden></div></div>`;
@@ -257,7 +259,7 @@
   function answerTex(q) { try { return tex(BMath.toTex(q.a, { vars: varsOf(q) }) + (q.c ? ' + C' : ''), true); } catch (e) { return `<code>${esc(q.a)}</code>`; } }
   function workHtml(it) {
     const q = it.q, steps = q.st && q.st.length ? `<ol class="steps">${q.st.map(s => `<li>${inline(s)}</li>`).join('')}</ol>` : '';
-    const ans = it.k === 'x' ? `<div class="ans-eq">${answerTex(q)}</div>` : `<b>Answer: ${/[a-z(]/i.test(q.a) ? tex(BMath.toTex(q.a, { vars: [] }), false) + ' ≈ ' + fmtN(numVal(q.a)) : esc(q.a)}</b>`;
+    const ans = it.k === 'm' ? `<div class="ans-eq">${tex(`\\begin{pmatrix}${q.a.map(r => r.map(x => /^-?[\d.]+$/.test(x) ? x : BMath.toTex(x, { vars: [] })).join('&')).join('\\\\')}\\end{pmatrix}`, true)}</div>` : it.k === 'x' ? `<div class="ans-eq">${answerTex(q)}</div>` : `<b>Answer: ${/[a-z(]/i.test(q.a) ? tex(BMath.toTex(q.a, { vars: [] }), false) + ' ≈ ' + fmtN(numVal(q.a)) : esc(q.a)}</b>`;
     return `<div class="work"><span class="lbl">Model answer</span>${ans}${steps}${q.m ? `<p>${inline(q.m)}</p>` : ''}</div>`;
   }
   /* marks one question card. it = { k, i, q, src? }; returns true when handled. ok/seen are reported back through the card's dataset. */
@@ -274,6 +276,18 @@
       else { const raw = $('input', el).value, r = numOk(q, raw);
         if (r === null) show('', 'Type a number first: for example 0.25, -3/4, 2.4e3, or an exact value such as pi/4 or sqrt(2).');
         else { ok = r; show(ok ? 'ok' : 'no', ok ? `<b>Correct.</b>${workHtml(it)}` : `<b>Not yet.</b> You typed ${esc(fmtN(numVal(raw)))}. Check your working, then try again or press Show answer.`); if (ok) reward(5, 'Calculation solved', claim); } }
+    } else if (it.k === 'm' && a) {
+      if (a === 'work') { show('', workHtml(it)); seen = true; }
+      else {
+        const ins = $$('.mt-ans input', el), got = ins.map(i => numVal(i.value)), want = q.a.flat().map(numVal);
+        if (got.some(isNaN)) show('', 'Fill in every entry with a number: for example 2, -3/4 or sqrt(2).');
+        else {
+          let f = 1; if (q.up) { const i = want.reduce((b, x, j) => Math.abs(x) > Math.abs(want[b]) ? j : b, 0); f = got[i] / want[i]; }
+          const okE = got.map((x, j) => Math.abs(x - f * want[j]) <= 0.006 * Math.max(1, Math.abs(f * want[j]))); ok = Math.abs(f) > 1e-9 && okE.every(Boolean);
+          ins.forEach((i, j) => { i.classList.toggle('is-right', ok || (!q.up && okE[j])); i.classList.toggle('is-wrong', !ok && !q.up && !okE[j]); });
+          show(ok ? 'ok' : 'no', ok ? `<b>Correct.</b>${workHtml(it)}` : q.up ? '<b>Not yet.</b> The entries are not in the right ratio. Try again, or press Show answer.' : `<b>Not yet.</b> ${plural(okE.filter(x => !x).length, 'entry').replace('entrys', 'entries')} to look at again, marked in red.`); if (ok) reward(5, 'Matrix found', claim);
+        }
+      }
     } else if (it.k === 'x' && a) {
       if (a === 'work') { show('', workHtml(it)); seen = true; }
       else {
@@ -354,7 +368,7 @@
       <div class="lect-actions"><button type="button" class="chip" data-jump="questions">Jump to the questions ↓</button>${nProof ? '<button type="button" class="chip" data-act="folds" aria-pressed="false">Open all proofs</button>' : ''}<span id="resumeAt"></span></div>
       ${window.BVL && BVL.has(L.id) ? '<div class="vl-embed" data-vl></div>' : ''}${films.map((f, i) => `<div class="film-host" data-film="${i}"></div>`).join('')}
       <div class="notes" id="notes">${blocks(rec.b)}</div>
-      ${kinds.length ? `<section class="block" id="labs"><h2>Explore it</h2><p class="sub">Live, on your device. Drag, slide and type your own functions.</p>${kinds.map(kd => `<div class="lab-host" data-lab="${kd}"></div>`).join('')}</section>` : ''}
+      ${kinds.filter(kd => !rec.b.some(b => b[0] === 'lab' && b[1].split(/\s+/)[0] === kd)).length ? `<section class="block" id="labs"><h2>Explore it</h2><p class="sub">Live, on your device. Drag, slide and type your own functions.</p>${kinds.map(kd => `<div class="lab-host" data-lab="${kd}"></div>`).join('')}</section>` : ''}
       <section class="block" id="formulas">${rec.f.length ? `<h2>Formulas to know</h2><div class="formulas">${rec.f.map(f => `<div><span class="f-eq">${fTex(f[0], f[2])}</span><span>${inline(f[1])}</span></div>`).join('')}</div>` : ''}
       ${rec.w.length ? `<h2>Watch out</h2><ul class="watch">${rec.w.map(w => `<li>${inline(w)}</li>`).join('')}</ul>` : ''}</section>
       ${L.q ? `<section class="block" id="questions"><h2>Check yourself <small id="qScore"></small></h2><div class="q-progress"><span id="qProg">0 of ${L.q} answered</span><div class="meter"><i id="qBar"></i></div></div><p class="sub">${plural(L.q, 'question')}, easiest first, marked here as you go. Formulas are checked for equivalence, so any correct form counts.</p><div class="quiz" id="lectQuiz">${quizHtml(rec)}</div></section>` : ''}
@@ -363,6 +377,7 @@
     $$('[data-film]', view).forEach(el => cleanups.push(Films.mount(el, films[+el.dataset.film])));
     $$('[data-vl]', view).forEach(el => cleanups.push(BVL.embed(el, L.id)));
     $$('.lab-host', view).forEach(el => cleanups.push(Labs.mount(el, el.dataset.lab, { arg: el.dataset.arg, L })));
+    if (window.LA) $$('.la-fig', view).forEach(el => cleanups.push(LA.figure(el)));
     reading(L);
   }
   // long reading: the strip under the bar (section, progress, contents), the contents rail, and where you stopped

@@ -323,7 +323,7 @@
     if (v.audio) { au = new Audio(); au.preload = 'metadata'; au.setAttribute('playsinline', ''); au.src = v.audio; au.muted = !narr; au.addEventListener('error', () => { if (!au) return; const was = playing; au = null; if (was) { set(false); set(true); } }); }
     const sceneAt = t => { let lo = 0, hi = S.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (S[m].t0 <= t) lo = m; else hi = m - 1; } return lo; };
     const hush = () => { token++; speaking = false; spoken = -1; if (Vx) Vx.stop(); if (au) au.pause(); };
-    function size() { const dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(280, Math.round(c.clientWidth * dpr)); if (c.width !== w) { c.width = w; c.height = Math.round(w * H / W); } const b = c.clientWidth / W * 16, m = c.clientWidth < 700 ? Math.max(b, 8.4) : b; TXT = cl(m / (b || 1), 1, 1.6); ov.style.fontSize = (m * fitK).toFixed(3) + 'px'; }
+    function size() { const dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(280, Math.round(c.clientWidth * dpr)); if (c.width !== w) { c.width = w; c.height = Math.round(w * H / W); } const b = c.clientWidth / W * 16, m = c.clientWidth < 700 ? Math.max(b, 8.4) : b; TXT = cl(m / (b || 1), 1, 1.6); if (window.LA) LA.setText(TXT); ov.style.fontSize = (m * fitK).toFixed(3) + 'px'; }
     // shrink a crowded board until it fits the frame
     function fit() { if (!c.clientWidth) { needFit = true; return; } needFit = false; const box = ov.querySelector('.vl-fit'); fitK = 1; size(); if (!box) return; for (let i = 0; i < 10 && box.scrollHeight > box.clientHeight + 1 && fitK > .6; i++) { fitK *= .94; size(); } }
     function enter(i) {
@@ -336,6 +336,7 @@
         if (s.k === 'draw' || s.k === 'fx') it._t0 = Core.uAt(s, atOf(s, items, j)) * s.d;
         else if (it.step != null) it._t0 = s.si == null || it.step > s.si ? Infinity : it.step === s.si ? 0.3 : -100;
         else it._t0 = later ? -100 : (it.at != null ? Core.uAt(s, it.at) * s.d : 0.2 + j * 0.25);
+        if (window.LA && LA.ITEMS[it.t]) LA.timing(it, k => Core.uAt(s, k) * s.d);   // moves inside an item (js/la-kit.js)
       });
       ov.className = 'fm-ov vl-ov vk-' + s.k; ov.innerHTML = overlay(s, v, s.qi != null ? picks[s.qi] : null);
       revs = [...ov.querySelectorAll('[data-at]')].map(el => [el, Core.uAt(s, +el.dataset.at) * s.d, -1, el.dataset.w ? cl(el.textContent.length * 0.035, 0.5, 2.6) : 0, -1]);
@@ -466,5 +467,6 @@
     return () => { dead = true; if (me) { me.stop(); if (current === me) current = null; } };
   }
   const banner = id => READY[id] ? `<a class="panel vl-banner" href="#video/${id}"><span class="vl-play" aria-hidden="true">▶</span><span><b>Watch the video lesson</b><small>${READY[id]} minutes, narrated, with worked examples, questions and an exam-style question</small></span></a>` : '';
+  if (window.LA) Object.assign(KIT, LA.ITEMS);   // planes, space, matrices, networks (js/la-kit.js)
   window.BVL = { cur: () => current, add, load, page, stop, banner, embed, has: id => !!READY[id], READY, KIT, _prepare: Core.prepare, _overlay: overlay, _paint: paintItems, _player: player };
 })();

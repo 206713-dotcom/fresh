@@ -68,6 +68,7 @@ for (const [id, rec] of Object.entries(REC)) {
     if (b[0] === 'eq') { const e = texErr(b[1], true); if (e) note(`${at}: KaTeX cannot render $$${b[1].slice(0, 60)}$$ (${e})`); }
     else if (b[0] === 'ul' || b[0] === 'ol') b[1].forEach(x => texIn(at, x));
     else if (b[0] === 'tb') b[1].forEach(r => r.forEach(x => texIn(at + ' table', x)));
+    else if (b[0] === 'fig') { const k = b[1].lastIndexOf('} | '); try { JSON.parse(k < 0 ? b[1] : b[1].slice(0, k + 1)); } catch (e) { note(`${at}: figure is not valid JSON (${e.message}) ${b[1].slice(0, 60)}`); } if (k >= 0) texIn(at, b[1].slice(k + 4)); }
     else if (b[0] === 'def' || b[0] === 'thm') { texIn(at, b[1]); texIn(at, b[2]); }
     else texIn(at, b[1]);
   }
@@ -92,6 +93,7 @@ for (const [id, rec] of Object.entries(REC)) {
     try { const e = texErr(M.toTex(q.a, { vars: vs }), true); if (e) note(`${w}: the answer does not typeset (${e})`); } catch (e) { note(`${w}: ${e.message}`); }
     if (/\(\+\s*C\)/i.test(q.q) || /\(in [a-z]\)/i.test(q.q)) note(`${w}: "(+C)" or "(in …)" left in the question text`);
   });
+  rec.m.forEach((q, i) => { const w = `${at} M${i + 1}`; stats.m = (stats.m || 0) + 1; texIn(w, q.q); (q.st || []).forEach(s => texIn(w + ' step', s)); texIn(w + ' A:', q.m); q.a.flat().forEach(x => { if (!isFinite(M.number(x))) note(`${w}: the entry "${x}" is not a number`); }); if (q.up && q.a.flat().every(x => !M.number(x))) note(`${w}: a zero vector has no multiples`); });
   rec.q.forEach((q, i) => { const w = `${at} Q${i + 1}`; texIn(w, q.q); texIn(w + ' A:', q.a); q.p.forEach(p => texIn(w + ' point', p[0])); if (!q.p.length) note(`${w}: no + marking points`); if (!q.a) note(`${w}: no A: model answer`); });
 }
 
@@ -155,6 +157,7 @@ for (const [c, p] of partsOf) {
           else { fnOk(v, s.lower, ['x']); fnOk(v, s.upper, ['x']); if (!nums2(s.x)) note(`${v}: x must be [a, b]`); if (s.show && !['strips-x', 'strips-y'].includes(String(s.show))) note(`${v}: show must be strips-x or strips-y`); }
           break;
         }
+        case 'plane': case 'space3': case 'matmul': case 'pix': case 'net': case 'scatter': case 'flow2': case 'bars': if (s.label) { const e = texErr(s.label, false); if (e) note(`${v}: label ${e}`); } break;   // drawn by js/la-kit.js
         default: note(`${v}: unknown kind "${s.kind}"`);
       }
     });
@@ -164,6 +167,6 @@ for (const [c, p] of partsOf) {
 }
 
 if (problems.length) { console.log(problems.join('\n')); console.log(`\n${problems.length} problem${problems.length === 1 ? '' : 's'}.`); process.exit(1); }
-console.log(`Checked ${stats.lectures} lectures (${stats.q} questions: ${stats.c} C, ${stats.n} N, ${stats.x} X, ${stats.w} Q) and ${stats.films} films (${stats.scenes} scenes).`);
+console.log(`Checked ${stats.lectures} lectures (${stats.q} questions: ${stats.c} C, ${stats.n} N, ${stats.x} X, ${stats.m || 0} M, ${stats.w} Q) and ${stats.films} films (${stats.scenes} scenes).`);
 notices.forEach(n => console.log('Note: ' + n));
 console.log('No problems');

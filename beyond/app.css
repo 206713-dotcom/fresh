@@ -583,3 +583,27 @@ main#view:focus, main#view:focus-visible { outline: none; }
 .mock-data { padding: 12px 16px; margin-bottom: 14px; } .mock-data summary { cursor: pointer; font-weight: 600; } .mock-data dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px 18px; margin: 12px 0 2px; } .mock-data dl div { display: flex; gap: 10px; align-items: baseline; } .mock-data dt { min-width: 64px; color: var(--text-2); } .mock-data dd { margin: 0; }
 /* on a phone the question numbers stay one row that scrolls sideways, so the sticky bar stays short */
 @media (max-width: 640px) { .mock-nav { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .mock-nav::-webkit-scrollbar { display: none; } .mock-nav a { flex: none; } }
+
+/* ---------- Linear Algebra: matrices to type in, the row reduction desk, the web of pages (js/la-labs.js) ---------- */
+.mt-in { display: inline-grid; grid-template-columns: repeat(var(--mc), minmax(0, 76px)); gap: 6px; padding: 8px 14px; border: 2px solid var(--p-ink); border-block: 0; border-radius: 12px; position: relative; justify-self: start; max-width: 100%; }
+.mt-in input { width: 100%; min-width: 0; min-height: 44px; text-align: center; border: 1px solid var(--p-line); border-radius: 10px; font: 500 16px var(--mono); color: var(--p-ink); background: #fff; padding: 0 4px; }
+.mt-in.aug input[data-mj="3"] { background: #f7f1df; border-color: #dcc48c; }
+.lab-hd { font: 500 13.5px var(--ui); color: var(--p-ink-3); margin: 0 0 -6px; }
+.lab-hd:empty { display: none; }
+.el-mat { background: #fffef9; border: 1px solid var(--p-line-2); border-radius: 14px; padding: 18px 10px; overflow-x: auto; font-size: clamp(17px, 2vw, 22px); }
+.el-mat .katex-display { margin: 0; }
+.el-op { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 400 16px var(--ui); color: var(--p-ink-2); padding: 8px 12px; border: 1px solid var(--p-line-2); border-radius: 14px; background: #fff; }
+.el-op b { font-weight: 600; color: var(--p-ink); min-width: 6.6em; }
+.el-op span { flex: 1; white-space: nowrap; }
+.el-op select, .el-op input { min-height: 44px; border: 1px solid var(--p-line); border-radius: 10px; font: 500 16px var(--mono); color: var(--p-ink); background: #fff; padding: 0 6px; }
+.el-op input { width: 62px; text-align: center; }
+.el-hist { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; color: var(--p-ink-2); font-size: 15px; }
+.el-hist li { padding: 4px 10px; border-radius: 99px; background: var(--paper-2); }
+.rk-t { display: grid; gap: 6px; font: 400 15px var(--ui); color: var(--p-ink-2); }
+.rk-t div { display: flex; align-items: center; gap: 6px; } .rk-t b { font-weight: 500; min-width: 6em; }
+.rk-t .chip { min-width: 44px; min-height: 44px; justify-content: center; color: var(--p-ink); border-color: var(--p-line); background: #fff; } .rk-t .chip.is-on { background: var(--p-ink); color: var(--lime); border-color: var(--p-ink); }
+.mt-ans { display: inline-grid; margin: 4px 0 10px; } .mt-ans input.is-right { border-color: var(--leaf); background: #eef7e6; } .mt-ans input.is-wrong { border-color: #b9483c; background: #fbeeea; }
+@media (max-width: 700px) { .mt-in { grid-template-columns: repeat(var(--mc), minmax(0, 64px)); padding: 8px 9px; } .el-op b { min-width: 100%; } }
+.la-fig { position: relative; margin: 8px 0 14px; grid-column: full; } .la-fig canvas { display: block; width: 100%; border-radius: 16px; background: #0e221b; } .la-fig figcaption { font: 400 15px/1.5 var(--ui); color: var(--p-ink-2); padding: 8px 4px 0; }
+.la-play { position: absolute; right: 12px; top: 12px; min-height: 40px; padding: 0 16px; border-radius: 99px; border: 1px solid rgba(228, 238, 178, .45); background: rgba(10, 25, 20, .82); color: var(--lime); font: 500 14px var(--ui); cursor: pointer; } .la-play span { font-size: 11px; margin-right: 4px; } .la-fig.is-run .la-play { opacity: .25; }
+@media (pointer: coarse) { .la-play { min-height: 44px; } }

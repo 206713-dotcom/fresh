@@ -9,7 +9,7 @@
   const W = 960, H = 540, TAU = Math.PI * 2, FRAME = 1000 / 30;
   const C = { bg0: '#0a1914', bg1: '#11302a', grid: 'rgba(228,238,178,.07)', axis: 'rgba(228,238,178,.4)', tick: 'rgba(228,238,178,.62)', ink: '#f0f4e8', dim: '#9fb3a4', gold: '#e8bd62', gold2: '#f5dca2', lime: '#e4eeb2', blue: '#8cc8ff', rose: '#f6a58a', green: '#9fe0b6', fill: 'rgba(232,189,98,.22)' };
   const LINE = [C.lime, C.gold, C.blue, C.rose];
-  const KINDS = ['title', 'list', 'steps', 'compare', 'equation', 'graph', 'series', 'param', 'polar', 'surface', 'contour', 'field', 'space', 'region'];
+  const KINDS = ['title', 'list', 'steps', 'compare', 'equation', 'graph', 'series', 'param', 'polar', 'surface', 'contour', 'field', 'space', 'region'].concat(window.LA ? LA.KINDS : []);
   const STILL = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k;
   const ease = k => { k = cl(k); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
@@ -133,6 +133,7 @@
     else if (s.kind === 'field') buildField(st);
     else if (s.kind === 'space') buildSpace(st);
     else if (s.kind === 'region') buildRegion(st);
+    else if (window.LA && LA.ITEMS[s.kind]) st.item = Object.assign({}, s);
     return st;
   }
 
@@ -149,7 +150,7 @@
       case 'series': return `<div class="fm-label" data-at="0.03">${st.tex ? tx('a_n = ' + st.tex, false) : ''}${s.limit != null && s.show !== 'terms' ? ` <span class="fm-lim">${tx('\\sum a_n \\to ' + fmt(s.limit), false)}</span>` : ''}</div><div class="fm-read" data-at="0.1"><span data-live="sn"></span></div>`;
       case 'param': case 'polar': case 'surface': case 'contour': case 'field': case 'space': case 'region': return st.tex ? `<div class="fm-label" data-at="0.04">${tx(st.tex, false)}</div>` : '';
     }
-    return '';
+    return st.item && s.label ? `<div class="fm-label" data-at="0.04">${tx(s.label, false)}</div>` : '';
   }
 
   /* ---------- the canvas layer for each kind ---------- */
@@ -173,6 +174,7 @@
     if (s.kind === 'field') return paintField(g, st, u);
     if (s.kind === 'space') return paintSpace(g, st, u, T);
     if (s.kind === 'region') return paintRegion(g, st, u);
+    if (st.item) { LA.setText(1); return LA.ITEMS[s.kind](g, st.item, cl(u * s.dur / 1.2), u * s.dur); }   // the linear algebra kit (js/la-kit.js)
   }
   function graph(g, st, u, T) {
     let B = st.B; const draw = seg(u, 0.02, 0.3);

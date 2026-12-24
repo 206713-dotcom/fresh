@@ -1,0 +1,645 @@
+# Fresh Beyond, Linear Algebra, part A: vectors, linear systems, matrices as maps, vector spaces and determinants.
+
+== la-1-1
+S: Almost everything in linear algebra is built from two moves: add two arrows, and stretch an arrow. Put them together and you get a linear combination, and the one question behind the whole course: starting from a few given arrows, which points can you reach, and in how many ways?
+<<<
+## Three ways to see a vector
+A vector in the plane can be an arrow (go 3 across and 2 up), a point (the place where the arrow ends when it starts at the origin), or a column of numbers. A physicist likes the arrow, a programmer likes the list of numbers, and linear algebra lets you change your mind in the middle of a sentence.
+We write vectors as columns, because that makes matrices work smoothly later:
+$$\mathbf v=\begin{pmatrix}3\\2\end{pmatrix},\qquad \mathbf w=\begin{pmatrix}-1\\4\end{pmatrix}.$$
+To save space in a line of text we also write $\mathbf v=(3,2)$. It still means the column.
+!def The space $\mathbb R^n$ | The set of all columns of $n$ real numbers. Its elements are called vectors, and the numbers are the components or entries. Two vectors are equal exactly when all their entries agree.
+Nothing stops $n$ from being large. A photo with a million pixels is one vector in $\mathbb R^{1\,000\,000}$. A student's marks in nine subjects form a vector in $\mathbb R^9$. You cannot picture those, but the algebra does not change, and the pictures in two and three dimensions almost always tell you the truth about the others.
+## The two moves
+**Adding.** Add entry by entry: $\begin{pmatrix}3\\2\end{pmatrix}+\begin{pmatrix}-1\\4\end{pmatrix}=\begin{pmatrix}2\\6\end{pmatrix}$. As arrows: walk along $\mathbf v$, then along $\mathbf w$ from where you stopped. Walking in the other order ends at the same place, because the four arrows form a parallelogram.
+**Scaling.** Multiply every entry by the same number: $2\begin{pmatrix}3\\2\end{pmatrix}=\begin{pmatrix}6\\4\end{pmatrix}$. The arrow is stretched by the factor 2. A factor between 0 and 1 shrinks it, a negative factor turns it to face the other way, and the factor 0 gives the zero vector $\mathbf 0$. In this course the plain numbers we scale by are called scalars.
+!fig {"t":"plane","h":380,"u":52,"oy":300,"ox":400,"grid":false,"vecs":[{"v":[3,2],"lab":"v","col":"green"},{"v":[-1,4],"lab":"w","col":"rose","side":-1},{"v":[-1,4],"from":[3,2],"dash":true,"col":"rose"},{"v":[3,2],"from":[-1,4],"dash":true,"col":"green"},{"v":[2,6],"lab":"v + w","col":"gold"}]} | Walk along v and then w, or along w and then v: both roads end at v + w.
+!def Linear combination | A linear combination of $\mathbf v_1,\dots,\mathbf v_k$ is any vector $c_1\mathbf v_1+c_2\mathbf v_2+\dots+c_k\mathbf v_k$, where $c_1,\dots,c_k$ are scalars. The scalars are called the coefficients or weights.
+### Worked example 1: computing a combination
+Let $\mathbf u=(2,1,0)$ and $\mathbf v=(1,-3,4)$. Find $3\mathbf u-2\mathbf v$.
+Step 1. Scale each vector: $3\mathbf u=(6,3,0)$ and $2\mathbf v=(2,-6,8)$.
+Step 2. Subtract entry by entry: $(6-2,\;3-(-6),\;0-8)=(4,9,-8)$.
+Check one entry again, the one with the two minus signs: $3-(-6)=9$. That is where most slips happen.
+## The question behind the course
+Fix $\mathbf u=(2,1)$ and $\mathbf v=(-1,1)$. Can you reach the point $(1,5)$? That asks for weights $a$ and $b$ with
+$$a\begin{pmatrix}2\\1\end{pmatrix}+b\begin{pmatrix}-1\\1\end{pmatrix}=\begin{pmatrix}1\\5\end{pmatrix}.$$
+Compare the entries one at a time and this single vector equation is two ordinary equations at once: $2a-b=1$ and $a+b=5$. Adding them gives $3a=6$, so $a=2$ and $b=3$. The point can be reached, and in exactly one way.
+!key A question about reaching a point is a system of linear equations in disguise. The vectors are the columns of the system, and the unknowns are the weights.
+Now you try it with a target of its own.
+!lab combo
+## Span: everything you can reach
+!def Span | The span of $\mathbf v_1,\dots,\mathbf v_k$ is the set of all their linear combinations: $\operatorname{span}(\mathbf v_1,\dots,\mathbf v_k)=\{c_1\mathbf v_1+\dots+c_k\mathbf v_k : c_i\in\mathbb R\}$.
+In the plane there are only three things a span can be.
+| Vectors | Their span |
+| only the zero vector | the single point $\mathbf 0$ |
+| vectors all on one line through the origin | that line |
+| two vectors in different directions | the whole plane |
+The span always contains $\mathbf 0$, because all the weights are allowed to be zero. So a line that misses the origin is never a span.
+In three dimensions one more case appears. One non-zero vector spans a line, two vectors in different directions span a plane through the origin, and a third vector that sticks out of that plane gives the whole of space. If the third vector already lies in the plane it adds nothing at all, however long it is.
+!fig {"t":"space3","h":400,"x":480,"y":225,"u":68,"pit":0.36,"planes":[{"n":[-1,-1,2],"d":0,"col":"lime"}],"vecs":[{"v":[1,1,1],"lab":"u","col":"green"},{"v":[1,-1,0],"lab":"v","col":"rose"},{"v":[0,0,1.9],"lab":"w","col":"blue"}],"end":14} | u and v span a plane through the origin. The blue vector w sticks out of it, so the three together reach every point of space.
+### Worked example 2: is it in the span?
+Is $\mathbf b=(4,5,6)$ in the span of $\mathbf u=(1,2,3)$ and $\mathbf v=(1,1,1)$?
+Step 1. Write $a\mathbf u+b\mathbf v=\mathbf b$ as three equations: $a+b=4$, $2a+b=5$, $3a+b=6$.
+Step 2. Subtract the first from the second: $a=1$, so $b=3$.
+Step 3. Those values came from two of the equations, so test the third: $3(1)+3=6$. It holds.
+So yes: $\mathbf b=\mathbf u+3\mathbf v$. If the target had been $(4,5,7)$, step 3 would have failed and the answer would be no. Three equations with two unknowns usually clash. This target was lucky, which is the same as saying it lies in the plane.
+### Worked example 3: describing a span by an equation
+Find an equation for the plane spanned by $(1,0,2)$ and $(0,1,-1)$.
+Step 1. A general combination is $a(1,0,2)+b(0,1,-1)=(a,\,b,\,2a-b)$.
+Step 2. So $x=a$, $y=b$ and $z=2a-b$. Remove the weights: $z=2x-y$, or $2x-y-z=0$.
+Step 3. Check both vectors: $2(1)-0-2=0$ and $0-1-(-1)=0$. The plane passes through the origin, as every span does.
+## More than one way
+Suppose you are given three vectors in the plane: $(1,0)$, $(0,1)$ and $(1,1)$. The point $(3,2)$ is $3(1,0)+2(0,1)$, but it is also $2(1,0)+1(0,1)+1(1,1)$. There are endless ways, because the third vector is a combination of the first two and can always be traded for them. This is called linear dependence, and lecture 3.2 is about it. For now, keep the idea: extra vectors in the same span do not add reach, they add repetition.
+!warn "Different" is not enough. The vectors $(1,2)$ and $(2,4)$ are different, but they lie on one line and span only that line. What counts is different directions.
+### Worked example 4: when does a third vector help?
+For which value of $k$ do $(1,2,1)$, $(0,1,3)$ and $(2,3,k)$ fail to span $\mathbb R^3$?
+Step 1. They fail exactly when the third lies in the plane of the first two (which already point in different directions). So solve $a(1,2,1)+b(0,1,3)=(2,3,k)$.
+Step 2. First entry: $a=2$. Second: $2a+b=3$, so $b=-1$.
+Step 3. Third: $k=a+3b=2-3=-1$.
+For $k=-1$ the span is only a plane. For every other $k$ it is all of $\mathbb R^3$.
+### Proof: two vectors in different directions span the plane
+Let $\mathbf u=(u_1,u_2)$ and $\mathbf v=(v_1,v_2)$ with $D=u_1v_2-u_2v_1\ne0$, which says that neither is a multiple of the other. Take any target $(p,q)$. We need $au_1+bv_1=p$ and $au_2+bv_2=q$.
+Multiply the first equation by $v_2$, the second by $v_1$, and subtract: $a(u_1v_2-u_2v_1)=pv_2-qv_1$, so $a=\dfrac{pv_2-qv_1}{D}$. In the same way $b=\dfrac{u_1q-u_2p}{D}$.
+Because $D\ne0$ these numbers exist, and putting them back in satisfies both equations. So every target is reached, and in only one way.
+The number $D$ is the determinant. It will come back in topic 4 as an area.
+### Going deeper: vectors that are not arrows
+Nothing in this lecture used the fact that vectors are arrows, only that they can be added and scaled. Polynomials can be added and scaled too, so $3+2x-x^2$ is a linear combination of $1$, $x$ and $x^2$. Sound waves can be added and scaled: every note a synthesiser plays is a linear combination of pure sine waves. Colours on your screen are linear combinations of red, green and blue light. Lecture 3.1 makes this precise, and then every theorem you prove about arrows is also a theorem about polynomials, sounds and colours, at no extra cost.
+!exam When a question says "determine whether $\mathbf b$ is in the span", do three things: write the vector equation, turn it into a system, and say clearly whether the system has a solution. If there are more equations than unknowns, show the check in the unused equation.
+>>>
+F: c_1\mathbf v_1+c_2\mathbf v_2+\dots+c_k\mathbf v_k :: linear combination
+F: \operatorname{span}(\mathbf v_1,\dots,\mathbf v_k)=\{c_1\mathbf v_1+\dots+c_k\mathbf v_k\} :: span: every point you can reach
+F: a=\dfrac{pv_2-qv_1}{u_1v_2-u_2v_1},\; b=\dfrac{u_1q-u_2p}{u_1v_2-u_2v_1} :: weights that reach $(p,q)$ from $\mathbf u,\mathbf v$
+W: Thinking that two different vectors always span the plane. $(1,2)$ and $(2,4)$ span only a line, because one is a multiple of the other.
+W: Solving two of three equations and stopping. The third must be checked, or the answer "yes" is not proved.
+W: Forgetting that every span contains $\mathbf 0$. A line or plane that misses the origin is never a span.
+C: [1] What is $2(1,3)-(4,-1)$? | $(-2,5)$ | *$(-2,7)$ | $(6,5)$ | $(-2,2)$ | $(2-4,\;6-(-1))=(-2,7)$. Subtracting $-1$ adds 1.
+C: [1] Which of these is always in the span of $\mathbf u$ and $\mathbf v$? | $\mathbf u+(1,1)$ | *$\mathbf 0$ | the unit vector $(1,0)$ | any vector longer than $\mathbf u$ | Taking both weights zero gives $\mathbf 0$, whatever $\mathbf u$ and $\mathbf v$ are.
+C: [1] The span of $(3,-6)$ and $(-1,2)$ is | the whole plane | a single point | *the line $y=-2x$ | the line $y=2x$ | $(3,-6)=-3(-1,2)$, so both lie on $y=-2x$.
+N: [1] Find the first entry of $4(2,-1)+3(-5,2)$. = -7 ~ 0
+M: [2] Find $3(1,0,-2)-2(2,-1,1)$ as a column. = [[-1],[2],[-8]]
+M: [2] Find the weights $a$ and $b$, as a column, for which $a(1,2)+b(3,1)=(9,8)$. = [[3],[2]]
+A: $a+3b=9$ and $2a+b=8$. From the second, $b=8-2a$, so $a+24-6a=9$, $a=3$, $b=2$.
+N: [2] For what value of $k$ is $(6,k)$ in the span of $(2,-3)$? = -9 ~ 0
+A: $(6,k)=3(2,-3)$, so $k=-9$.
+C: [2] Three vectors in $\mathbb R^3$ all lie in the plane $x+y+z=0$. What can their span be? | all of $\mathbb R^3$ | *a plane, a line or the point $\mathbf 0$ | only a plane | a plane that misses the origin | Every combination of vectors in the plane stays in the plane, so the span is at most that plane, and it is smaller if the vectors are all in one direction or all zero.
+N: [2] $\mathbf b=(1,7,k)$ lies in the span of $(1,1,2)$ and $(-1,1,1)$. Find $k$. = 11 ~ 0
+A: $a-b=1$ and $a+b=7$ give $a=4$, $b=3$. Then $k=2(4)+3=11$.
+X: [2] Write the $z$-coordinate of the point $a(1,0,3)+b(0,1,-2)$ in terms of its $x$ and $y$. (in x,y) = 3*x - 2*y
+C: [2] How many ways are there to write $(5,5)$ as a combination of $(1,0)$, $(0,1)$ and $(1,1)$? | none | exactly one | exactly three | *infinitely many | Give $(1,1)$ any weight $t$ and then use $5-t$ of each of the others.
+M: [2] The midpoint of the segment from $\mathbf p=(2,-4)$ to $\mathbf q=(8,6)$ is a linear combination of $\mathbf p$ and $\mathbf q$. Find it. = [[5],[1]]
+A: The weights are $\tfrac12$ and $\tfrac12$: $\tfrac12(2+8,\,-4+6)=(5,1)$.
+N: [3] For which $k$ do $(1,1,0)$, $(1,0,1)$ and $(3,1,k)$ fail to span $\mathbb R^3$? = 2 ~ 0
+A: $a(1,1,0)+b(1,0,1)=(3,1,k)$ needs $a=1$ and $b=k$ with $a+b=3$, so $k=2$.
+X: [2] The vector $(x,y)$ is written as $a(1,1)+b(1,-1)$. Find $a$. (in x,y) = (x+y)/2
+X: [2] In the same setting, find $b$. (in x,y) = (x-y)/2
+C: [2] The set of points $\mathbf p+t\mathbf d$ for all real $t$, with $\mathbf p,\mathbf d\neq\mathbf 0$, is | always a span | *a line, and a span only if it passes through the origin | the plane spanned by $\mathbf p$ and $\mathbf d$ | a single point | It is the line through $\mathbf p$ in the direction $\mathbf d$. It contains $\mathbf 0$ only when $\mathbf p$ is a multiple of $\mathbf d$.
+N: [3] A lab has solution A (10% salt, 30% sugar) and solution B (40% salt, 10% sugar). It mixes $a$ litres of A with $b$ litres of B to get 9 litres of salt and 5 litres of sugar. How many litres of A are used? = 10 ~ 0.01
+A: $0.1a+0.4b=9$ and $0.3a+0.1b=5$. Multiply the second by 4 and subtract the first: $1.1a=11$, so $a=10$ and $b=20$.
+Q: [3] Show that $(3,3,3)$ is in the span of $(1,2,0)$, $(0,1,3)$ and $(2,0,0)$, and give the weights.
++ writes the three equations $a+2c=3$, $2a+b=3$, $3b=3$ :: 2a + b|3b = 3|a + 2c
++ finds $b=1$ and $a=1$ :: b = 1|b=1 & a = 1|a=1
++ finds $c=1$ and states that the vector is in the span :: c = 1|c=1
+A: The entries give $a+2c=3$, $2a+b=3$ and $3b=3$. So $b=1$, $a=1$, $c=1$, and $(3,3,3)=(1,2,0)+(0,1,3)+(2,0,0)$.
+Q: [3] Prove that if $\mathbf w$ is in the span of $\mathbf u$ and $\mathbf v$, then $\operatorname{span}(\mathbf u,\mathbf v,\mathbf w)=\operatorname{span}(\mathbf u,\mathbf v)$.
++ writes $\mathbf w=p\mathbf u+q\mathbf v$ :: w = p|combination of u and v|w=pu
++ replaces $\mathbf w$ in a general combination to get $(a+cp)\mathbf u+(b+cq)\mathbf v$ :: replace|substitut|a + cp|(a+cp)
++ notes the other inclusion, taking the weight of $\mathbf w$ to be zero :: zero|c = 0|c=0|other inclusion|conversely
+A: Let $\mathbf w=p\mathbf u+q\mathbf v$. Any $a\mathbf u+b\mathbf v+c\mathbf w$ equals $(a+cp)\mathbf u+(b+cq)\mathbf v$, so it lies in $\operatorname{span}(\mathbf u,\mathbf v)$. Conversely $a\mathbf u+b\mathbf v=a\mathbf u+b\mathbf v+0\mathbf w$ lies in the bigger span. The two sets contain each other, so they are equal.
+Q: [4] The points $a\mathbf u+b\mathbf v$ with $a+b=1$ form a line. Prove it, and say which part of the line has $a,b\ge0$.
++ writes $b=1-a$ or $a=1-b$ :: 1 - a|1-a|1 - b|1-b
++ rewrites as $\mathbf u+b(\mathbf v-\mathbf u)$ :: v - u|v-u|u - v|u-v
++ recognises the line through $\mathbf u$ in the direction $\mathbf v-\mathbf u$ (through both points) :: line through|direction|passes through
++ says $0\le b\le1$ gives the segment between $\mathbf u$ and $\mathbf v$ :: segment|between
+A: With $a=1-b$ the point is $\mathbf u+b(\mathbf v-\mathbf u)$, the line through $\mathbf u$ ($b=0$) and $\mathbf v$ ($b=1$), assuming $\mathbf u\ne\mathbf v$. When $a,b\ge0$ we have $0\le b\le1$, which is the segment joining $\mathbf u$ and $\mathbf v$.
+
+== la-1-2
+S: Two equations in two unknowns you can solve by hand. Forty equations in forty unknowns need a method that never gets lost. Gaussian elimination is that method: three simple row moves, used in a fixed order, that turn any linear system into a staircase you can read from the bottom up.
+<<<
+## Two pictures of one system
+Take the system $x+y=5$, $2x-y=1$. There are two ways to look at it.
+**The row picture.** Each equation is a line. The solution is the point where the lines cross, here $(2,3)$.
+**The column picture.** Read down instead of across: $x\begin{pmatrix}1\\2\end{pmatrix}+y\begin{pmatrix}1\\-1\end{pmatrix}=\begin{pmatrix}5\\1\end{pmatrix}$. The solution is the pair of weights that reaches the right-hand side.
+Same numbers, two pictures. The row picture helps you see why a system can have no solution (parallel lines). The column picture is the one that survives when there are a hundred unknowns.
+In three unknowns each equation is a plane in space. Three planes usually meet in one point, but they can also share a whole line, or miss each other altogether.
+!lab planes
+!def Linear system | A set of equations $a_{i1}x_1+a_{i2}x_2+\dots+a_{in}x_n=b_i$ for $i=1,\dots,m$. The unknowns appear only to the first power and are never multiplied together. A system with at least one solution is called consistent.
+## The augmented matrix
+The letters $x$, $y$, $z$ do no work: only the numbers and their positions matter. So we keep the numbers and drop the letters. The system
+$$\begin{aligned}x+y+z&=6\\2x+3y+z&=11\\x-y+2z&=5\end{aligned}\qquad\text{becomes}\qquad\left(\begin{array}{ccc|c}1&1&1&6\\2&3&1&11\\1&-1&2&5\end{array}\right).$$
+The part to the left of the bar is the coefficient matrix $A$. The whole thing is the augmented matrix $(A\mid\mathbf b)$. A missing unknown is a coefficient 0, and it must be written.
+## Three moves that change nothing
+!thm Elementary row operations | Each of these moves keeps exactly the same solutions: (1) swap two rows; (2) multiply a row by a number that is not zero; (3) add a multiple of one row to a different row.
+### Proof: the solutions do not change
+If $(x_1,\dots,x_n)$ satisfies the old equations, it satisfies the new ones: swapping only reorders them, multiplying both sides of a true equation keeps it true, and so does adding a multiple of one true equation to another. So no solution is lost.
+Each move can also be undone by a move of the same kind: swap back, multiply by $1/c$, or subtract the multiple you added. By the same argument, going back loses nothing. So no solution is gained either, and the two systems have the same solution set. This is the reason for the condition $c\ne0$: multiplying by 0 destroys an equation and cannot be undone.
+## Elimination, step by step
+The plan: use the first row to clear the first column below it, then use the second row to clear the second column below it, and so on. The entry you clear with is called the pivot.
+### Worked example 1: three equations
+Solve the system above.
+Step 1. The pivot is the 1 in the top left. Do $R_2\to R_2-2R_1$ and $R_3\to R_3-R_1$:
+$$\left(\begin{array}{ccc|c}1&1&1&6\\0&1&-1&-1\\0&-2&1&-1\end{array}\right).$$
+Step 2. The next pivot is the 1 in row 2. Do $R_3\to R_3+2R_2$:
+$$\left(\begin{array}{ccc|c}1&1&1&6\\0&1&-1&-1\\0&0&-1&-3\end{array}\right).$$
+Step 3. Now read upwards. This is called back substitution. Row 3: $-z=-3$, so $z=3$. Row 2: $y-3=-1$, so $y=2$. Row 1: $x+2+3=6$, so $x=1$.
+Step 4. Check in an original equation you have not just used: $x-y+2z=1-2+6=5$. Good.
+!key Elimination does not hunt for clever shortcuts. It always clears below the pivot, column by column. That is why a computer can do it, and why you will not get lost in it.
+Try the desk below. Do a row move yourself, or ask for the next step.
+!lab elim
+### Worked example 2: a pivot that is zero
+Solve $2y+z=7$, $x+y+z=6$, $2x+y-z=1$.
+Step 1. The top left entry is 0, so it cannot clear anything. Swap $R_1$ and $R_2$. The rows are now $(1,1,1\mid6)$, $(0,2,1\mid7)$, $(2,1,-1\mid1)$.
+Step 2. $R_3\to R_3-2R_1$ gives $(0,-1,-3\mid-11)$.
+Step 3. $R_3\to R_3+\tfrac12R_2$ gives $(0,0,-\tfrac52\mid-\tfrac{15}2)$, so $z=3$.
+Step 4. Back up: $2y+3=7$ gives $y=2$, and $x+2+3=6$ gives $x=1$.
+!warn A zero in the pivot position is not a disaster. Look below it for a row with a non-zero entry in that column and swap. Only if everything below is zero too does the column have no pivot.
+## When something goes wrong, and what it means
+### Worked example 3: no solution
+Solve $x+y=2$, $2x+2y=5$.
+$R_2\to R_2-2R_1$ gives the row $(0,0\mid1)$, which says $0x+0y=1$. No values of $x$ and $y$ can do that, so there is no solution. In the row picture the lines are parallel. In the column picture the columns $(1,2)$ and $(1,2)$ span only a line, and $(2,5)$ is not on it.
+### Worked example 4: endless solutions
+Solve $x+y=2$, $2x+2y=4$.
+Now $R_2\to R_2-2R_1$ gives $(0,0\mid0)$, which says $0=0$. True, but no help. One equation is left for two unknowns, so choose $y=t$ freely and get $x=2-t$. The solutions are all the points $(2-t,\,t)$: a whole line.
+!thm None, one or infinitely many | A linear system has no solution, exactly one solution, or infinitely many. Nothing else is possible.
+### Proof: never exactly two
+Suppose $\mathbf x$ and $\mathbf y$ are two different solutions. For any number $t$ look at $\mathbf z=\mathbf x+t(\mathbf y-\mathbf x)$. In each equation, the left-hand side at $\mathbf z$ is $b+t(b-b)=b$. So $\mathbf z$ is a solution for every $t$, and there are infinitely many. In a picture: if two points lie on a line or a plane, so does the whole line through them.
+### Worked example 5: finding a parameter
+For which $k$ does $x+2y=3$, $2x+ky=7$ have no solution?
+Step 1. $R_2\to R_2-2R_1$ gives $(0,\,k-4\mid 1)$.
+Step 2. If $k\neq4$ we can divide and get one solution. If $k=4$ the row says $0=1$.
+So there is no solution exactly when $k=4$. There is no $k$ that gives infinitely many, because the right-hand side is 1 and not 0.
+## What does it cost?
+To clear one column of an $n\times n$ matrix takes about $n^2$ multiplications, and there are $n$ columns that get shorter and shorter. The exact count is close to $\tfrac13n^3$. So doubling the number of unknowns makes elimination about eight times slower. A system with 1000 unknowns needs about 330 million multiplications: less than a second on a phone. By Cramer's rule with cofactors (lecture 4.2) it would take longer than the age of the universe. That is why this simple method is the one that computers really use.
+### Going deeper: why computers swap even when they do not have to
+Solve $0.0001x+y=1$, $x+y=2$ on a machine that keeps three significant figures. The true answer is very near $x=1$, $y=1$. With $0.0001$ as the pivot you subtract $10\,000$ times row 1: the second row becomes $-9999y=-9998$, rounded to $-10\,000y=-10\,000$, so $y=1$, and then $0.0001x=0$ gives $x=0$. That is completely wrong.
+Swap first and use the pivot 1. Now you subtract $0.0001$ times row 1 and get $y=1$, then $x=1$. Choosing the largest available pivot is called partial pivoting, and every serious program does it. The mathematics allows any non-zero pivot. The arithmetic does not forgive tiny ones.
+!exam Write each row operation beside the matrix it acts on, such as $R_2\to R_2-2R_1$. If you slip in the arithmetic, the operations still earn the method marks. Always finish by checking the answer in one of the original equations.
+>>>
+F: R_i\to R_i+cR_j\;(i\neq j),\quad R_i\to cR_i\;(c\neq0),\quad R_i\leftrightarrow R_j :: the three row operations
+F: $(0\;0\;\cdots\;0\mid c)$ with $c\neq0$ :: no solution
+F: \text{multiplications}\approx\tfrac13n^3 :: cost of elimination
+W: Changing two rows at the same time using each other, for example $R_1\to R_1-R_2$ and $R_2\to R_2-R_1$ in one step. Do one, write the new matrix, then do the next.
+W: Leaving out a zero coefficient. $x+z=4$ is the row $(1,0,1\mid4)$, not $(1,1\mid4)$.
+W: Reading a row of zeros as "no solution". $0=0$ is harmless. Only $0=c$ with $c\neq0$ kills the system.
+C: [1] Which row move can change the solutions? | swapping two rows | multiplying a row by $-3$ | *multiplying a row by $0$ | adding twice one row to another | Multiplying by 0 replaces an equation by $0=0$ and cannot be undone.
+C: [1] A row of the reduced augmented matrix is $(0,0,0\mid5)$. The system has | infinitely many solutions | exactly one solution | *no solution | the solution $5$ | The row says $0=5$.
+C: [1] In the column picture of $2x+y=4$, $x-3y=7$, the column that is multiplied by $y$ is | $(2,1)$ | *$(1,-3)$ | $(4,7)$ | $(y,-3y)$ | Read the coefficients of $y$ downwards.
+M: [2] Do $R_2\to R_2-3R_1$ on $\begin{pmatrix}1&2\\3&4\end{pmatrix}$. = [[1,2],[0,-2]]
+M: [2] Solve $x+y=7$, $3x-2y=1$. Give $(x,y)$ as a column. = [[3],[4]]
+M: [3] Solve $x+y+z=2$, $x+2y+3z=1$, $2x+y+z=5$. Give $(x,y,z)$ as a column. = [[3],[-1],[0]]
+A: $R_2-R_1$: $y+2z=-1$. $R_3-2R_1$: $-y-z=1$. Adding: $z=0$, so $y=-1$ and $x=3$.
+N: [2] For what $k$ does $x-2y=1$, $3x+ky=5$ have no solution? = -6 ~ 0
+A: $R_2-3R_1$ gives $(k+6)y=2$, which is impossible exactly when $k=-6$.
+N: [2] For what $c$ does $2x-y=3$, $-6x+3y=c$ have infinitely many solutions? = -9 ~ 0
+A: The second left-hand side is $-3$ times the first, so $c=-9$.
+C: [2] A system of 3 equations in 3 unknowns has the solutions $(1,2,3)$ and $(3,2,1)$. How many solutions does it have? | exactly 2 | at least 3 but finitely many | *infinitely many | it cannot be a linear system | The whole line through the two points consists of solutions, for example $(2,2,2)$.
+M: [2] The points $(1,2,3)$ and $(3,2,1)$ both solve the same linear system. Give the solution halfway between them. = [[2],[2],[2]]
+X: [2] Solve $x+y=s$, $x-y=d$ for $x$. (in s,d) = (s+d)/2
+X: [2] The solutions of $x+3y=5$ are written with $y=t$. Find $x$. (in t) = 5 - 3*t
+M: [3] The parabola $y=ax^2+bx+c$ passes through $(1,2)$, $(2,3)$ and $(3,8)$. Give $(a,b,c)$ as a column. = [[2],[-5],[5]]
+A: $a+b+c=2$, $4a+2b+c=3$, $9a+3b+c=8$. Subtract neighbours: $3a+b=1$ and $5a+b=5$, so $a=2$, $b=-5$, $c=5$.
+N: [2] About how many times longer does elimination take when the number of unknowns is multiplied by 10? = 1000 ~ 0
+C: [2] In three unknowns, three planes meet pairwise in three parallel lines, like a tent. The system has | one solution | a line of solutions | *no solution | three solutions | No point is on all three planes at once.
+M: [3] Balance $a\,\text{C}_3\text{H}_8+b\,\text{O}_2\to c\,\text{CO}_2+d\,\text{H}_2\text{O}$ with the smallest whole numbers. Give $(a,b,c,d)$ as a column. = [[1],[5],[3],[4]]
+A: Carbon: $3a=c$. Hydrogen: $8a=2d$. Oxygen: $2b=2c+d$. With $a=1$: $c=3$, $d=4$, $b=5$.
+N: [3] For which value of $k$ does the system $x+y+kz=1$, $x+ky+z=1$, $kx+y+z=1$ have no solution? = -2 ~ 0
+A: Adding all three: $(k+2)(x+y+z)=3$, which is impossible when $k=-2$. When $k=1$ all three equations are the same, so there are infinitely many. For all other $k$ there is one solution.
+Q: [3] Use elimination to show that $x+2y-z=3$, $2x+3y+z=1$, $3x+5y=5$ has no solution.
++ clears the first column correctly :: -y|R2 - 2R1|r2-2r1|y - 3z|3z
++ gets two rows with the same left-hand side, or a zero left-hand side :: same|0 0 0|zero
++ states the contradiction and concludes that there is no solution :: no solution|inconsistent|contradiction|impossible
+A: $R_2-2R_1$: $-y+3z=-5$. $R_3-3R_1$: $-y+3z=-4$. Subtracting gives $0=1$, so the system has no solution.
+Q: [3] The system $x+2y=a$, $3x+6y=b$ is given. Find the condition on $a$ and $b$ for it to be consistent, and describe the solutions when it is.
++ eliminates to $0=b-3a$ :: b - 3a|b-3a|3a
++ condition $b=3a$ :: b = 3a|b=3a
++ gives $x=a-2t$, $y=t$ or describes the line $x+2y=a$ :: a - 2t|a-2t|line|infinitely
+A: $R_2-3R_1$ gives $0=b-3a$, so the system is consistent only when $b=3a$. Then one equation is left, $x+2y=a$, with the solutions $(a-2t,t)$ for every real $t$: a line.
+Q: [4] Prove that a system $A\mathbf x=\mathbf 0$ with more unknowns than equations always has a solution other than $\mathbf 0$.
++ notes the system is always consistent, because $\mathbf x=\mathbf 0$ works :: consistent|x = 0 works|zero solution|trivial
++ notes there is at most one pivot in each row, so at most $m$ pivots :: one pivot|at most m|each row
++ concludes that some column has no pivot, since $n>m$ :: no pivot|free|without a pivot
++ gives the free unknown a non-zero value and solves for the others :: value 1|= 1|non-zero value|choose|nonzero
+A: The zero vector is a solution, so the system is consistent. After elimination each of the $m$ rows holds at most one pivot, so there are at most $m<n$ pivots and some column has none. Its unknown is free. Give it the value 1, the other free unknowns 0, and solve for the pivot unknowns by back substitution. The result is a solution with an entry 1, so it is not $\mathbf 0$.
+
+== la-1-3
+S: Elimination can go further than a staircase. Clear above the pivots as well, make every pivot 1, and the matrix reaches a final form that is the same whoever does the work: the reduced row echelon form. Everything about the system can then be read off, above all which unknowns are free and what the full set of solutions looks like.
+<<<
+## Staircases
+!def Row echelon form | A matrix is in row echelon form when every row of zeros is at the bottom and the first non-zero entry of each row (its pivot) is to the right of the pivot in the row above.
+!def Reduced row echelon form (RREF) | Row echelon form in which every pivot is 1 and is the only non-zero entry in its column.
+$$\text{echelon:}\;\begin{pmatrix}2&1&5&0\\0&0&3&1\\0&0&0&0\end{pmatrix}\qquad\text{reduced:}\;\begin{pmatrix}1&\tfrac12&0&-\tfrac56\\0&0&1&\tfrac13\\0&0&0&0\end{pmatrix}$$
+A matrix has many echelon forms, because you may scale a row or add a lower row to a higher one. It has only one reduced form.
+!thm The RREF is unique | However you choose the row operations, a matrix has exactly one reduced row echelon form. In particular the positions of the pivots depend only on the matrix.
+This is worth more than it seems. It means that "the number of pivots" is a fact about the matrix, not about your working. That number is called the rank.
+!def Rank | The rank of a matrix is the number of pivots in its echelon form.
+## Gauss–Jordan elimination
+Go down as in lecture 1.2. Then make each pivot 1 and clear upwards, starting from the last pivot so that you never spoil a column you have finished.
+### Worked example 1: all the way to RREF
+Reduce $\left(\begin{array}{ccc|c}1&2&1&4\\2&4&3&9\\3&6&4&13\end{array}\right)$.
+Step 1. $R_2\to R_2-2R_1$ and $R_3\to R_3-3R_1$ give rows $(0,0,1\mid1)$ and $(0,0,1\mid1)$.
+Step 2. $R_3\to R_3-R_2$ gives a row of zeros. The second column has no pivot: everything below the first row is zero there.
+Step 3. Clear above the pivot in column 3: $R_1\to R_1-R_2$ gives $(1,2,0\mid3)$.
+$$\left(\begin{array}{ccc|c}1&2&0&3\\0&0&1&1\\0&0&0&0\end{array}\right)$$
+Pivots in columns 1 and 3, so the rank is 2.
+## Free unknowns and the full solution
+Unknowns whose column has a pivot are called basic (or pivot) unknowns. The others are free: you may choose them as you like, and then the basic ones follow.
+In the example, $y$ is free. Put $y=t$. Row 1 says $x+2t=3$ and row 2 says $z=1$. So
+$$\begin{pmatrix}x\\y\\z\end{pmatrix}=\begin{pmatrix}3-2t\\t\\1\end{pmatrix}=\begin{pmatrix}3\\0\\1\end{pmatrix}+t\begin{pmatrix}-2\\1\\0\end{pmatrix}.$$
+This last way of writing it, a fixed vector plus free multiples of other vectors, is called parametric vector form. It shows the shape at once: a line through $(3,0,1)$ in the direction $(-2,1,0)$.
+!fig {"t":"space3","h":400,"x":480,"y":215,"u":62,"R":3,"pit":0.5,"planes":[{"n":[1,2,1],"d":4,"col":"green"},{"n":[0,0,1],"d":1,"col":"rose"}],"lines":[{"p":[1,1,1],"d":[-0.894,0.447,0],"len":3,"col":"gold"}],"dots":[{"p":[3,0,1],"lab":"(3, 0, 1)"}],"end":12} | The planes x + 2y + z = 4 and z = 1 share a whole line. Any point of it can serve as the fixed vector.
+!key Number of free unknowns = number of unknowns − rank. Each free unknown gives one direction in the solution set.
+### Worked example 2: two free unknowns
+Solve $x_1+3x_2-x_4=2$, $x_3+2x_4=5$ (already reduced).
+Step 1. Pivots in columns 1 and 3. Free: $x_2=s$ and $x_4=t$.
+Step 2. $x_1=2-3s+t$ and $x_3=5-2t$.
+Step 3. Collect the constants, the $s$ terms and the $t$ terms:
+$$\mathbf x=\begin{pmatrix}2\\0\\5\\0\end{pmatrix}+s\begin{pmatrix}-3\\1\\0\\0\end{pmatrix}+t\begin{pmatrix}1\\0\\-2\\1\end{pmatrix}.$$
+A plane inside $\mathbb R^4$. You cannot draw it, but you know exactly what it is.
+!warn Do not forget the rows $x_2=s$ and $x_4=t$. They put the 1 and the 0 in the free positions, and without them the direction vectors are too short.
+## Homogeneous systems, and the structure of every solution
+A system $A\mathbf x=\mathbf 0$ is called homogeneous. It always has the solution $\mathbf 0$, and its solutions are exactly the span of the direction vectors, one for each free unknown.
+!thm Particular plus homogeneous | If $\mathbf p$ is one solution of $A\mathbf x=\mathbf b$, then the full solution set is $\{\mathbf p+\mathbf h : A\mathbf h=\mathbf 0\}$.
+### Proof: particular plus homogeneous
+If $A\mathbf h=\mathbf 0$ then $A(\mathbf p+\mathbf h)=A\mathbf p+A\mathbf h=\mathbf b+\mathbf 0=\mathbf b$, so $\mathbf p+\mathbf h$ is a solution. Conversely, let $\mathbf x$ be any solution and put $\mathbf h=\mathbf x-\mathbf p$. Then $A\mathbf h=\mathbf b-\mathbf b=\mathbf 0$, and $\mathbf x=\mathbf p+\mathbf h$ has the required form.
+In a picture: the solutions of $A\mathbf x=\mathbf b$ are the solutions of $A\mathbf x=\mathbf 0$, slid away from the origin by $\mathbf p$. You met the same idea in calculus: the general solution of $y'+y=x$ is one solution plus all the solutions of $y'+y=0$. It is the same theorem.
+## Reading the answer from the pivots
+Let $A$ have $m$ rows, $n$ columns and rank $r$.
+| What you see | What it tells you |
+| a pivot in the last column of $(A\mid\mathbf b)$ | no solution |
+| $r=n$ (a pivot in every column of $A$) | at most one solution, for every $\mathbf b$ |
+| $r=m$ (a pivot in every row of $A$) | at least one solution, for every $\mathbf b$ |
+| $r=m=n$ | exactly one solution, for every $\mathbf b$ |
+| consistent and $r<n$ | infinitely many, with $n-r$ free unknowns |
+### Worked example 3: consistent for which right-hand sides?
+For which $(b_1,b_2,b_3)$ can $x+y=b_1$, $x+2y=b_2$, $x+3y=b_3$ be solved?
+Step 1. $R_2-R_1$: $(0,1\mid b_2-b_1)$. $R_3-R_1$: $(0,2\mid b_3-b_1)$.
+Step 2. $R_3-2R_2$: $(0,0\mid b_3-b_1-2b_2+2b_1)=(0,0\mid b_1-2b_2+b_3)$.
+So the condition is $b_1-2b_2+b_3=0$: a plane through the origin in $\mathbb R^3$. Of course it is: it is the span of the two columns $(1,1,1)$ and $(1,2,3)$.
+### Worked example 4: traffic
+A roundabout has three exits. Cars per hour on the three arcs are $x$, $y$, $z$. Counting in = out at each junction gives $x-y=100$, $y-z=50$, $z-x=-150$. What can you say?
+Step 1. Adding the three equations gives $0=0$, so one of them is redundant and the system is consistent.
+Step 2. Free unknown $z=t$: $y=50+t$, $x=150+t$.
+Step 3. Flows cannot be negative, so $t\ge0$. The counts at the exits fix the differences between the arcs, but not how many cars are driving round and round. The free unknown has a meaning: it is the circulation.
+### Proof: why the reduced form is unique
+Suppose $R$ and $S$ are two different reduced forms of the same matrix $A$. Look at the first column where they differ, and keep only that column and the pivot columns before it. Up to there $R$ and $S$ agree, and we get two reduced matrices that are still row equivalent. Read each as an augmented matrix, with that differing column on the right.
+The two systems have the same solutions, because row moves keep solutions. The left part is an identity block (perhaps with zero rows under it). If the systems are consistent, the unique solution can be read from the last column, so the last columns agree. If they are inconsistent, the last column holds a pivot in both, so it is the same unit column in both. Either way the columns agree, which contradicts the choice of the column. So $R=S$.
+### Going deeper: solutions in whole numbers modulo 2
+Elimination needs only that you can add, multiply and divide by anything that is not zero. So it also works in arithmetic modulo 2, where the only numbers are 0 and 1 and $1+1=0$. The puzzle Lights Out, where pressing a lamp flips it and its neighbours, is a linear system of this kind: unknown $x_i$ says whether you press lamp $i$ (pressing twice does nothing, just as $1+1=0$). On the $5\times5$ board the matrix has rank 23, not 25. So there are two free unknowns, only a quarter of all patterns can be solved, and each solvable one has exactly $2^2=4$ solutions. The same algebra corrects errors in the data from a spacecraft.
+!exam State clearly which unknowns are free and give them parameter names. A final answer in parametric vector form shows the marker both the particular solution and the directions, and it is the easiest form to check: put $s=t=0$ and test the fixed vector.
+>>>
+F: \text{free unknowns}=n-\operatorname{rank}A :: how many choices you have
+F: \mathbf x=\mathbf p+s\,\mathbf h_1+t\,\mathbf h_2+\cdots :: parametric vector form
+F: \{\mathbf x:A\mathbf x=\mathbf b\}=\mathbf p+\{\mathbf h:A\mathbf h=\mathbf 0\} :: particular plus homogeneous
+W: Calling the unknown of a pivot column free. The free ones are the columns without a pivot.
+W: Concluding "infinitely many" from a free column without checking for a row $0=c$. An inconsistent system has no solutions, whatever its free columns.
+C: [1] Which matrix is in reduced row echelon form? | $\begin{pmatrix}1&2\\0&1\end{pmatrix}$ | $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ | *$\begin{pmatrix}1&3&0\\0&0&1\end{pmatrix}$ | $\begin{pmatrix}2&0\\0&1\end{pmatrix}$ | Its pivots are 1, move to the right, and are alone in their columns. The first matrix has a 2 above a pivot.
+N: [1] A system has 7 unknowns and its coefficient matrix has rank 4. It is consistent. How many free unknowns are there? = 3 ~ 0
+C: [1] The homogeneous system $A\mathbf x=\mathbf 0$ | can be inconsistent | *always has at least one solution | always has infinitely many solutions | has a solution only if $A$ is square | $\mathbf x=\mathbf 0$ always works.
+M: [2] Find the reduced row echelon form of $\begin{pmatrix}1&2&3\\2&5&8\end{pmatrix}$. = [[1,0,-1],[0,1,2]]
+A: $R_2-2R_1$ gives $(0,1,2)$, then $R_1-2R_2$ gives $(1,0,-1)$.
+N: [2] Find the rank of $\begin{pmatrix}1&2&3\\2&4&6\\1&1&1\end{pmatrix}$. = 2 ~ 0
+M: [2] Solve $x+2z=5$, $y-3z=1$ with $z=0$. Give the solution as a column. = [[5],[1],[0]]
+M: [2] For the same system $x+2z=5$, $y-3z=1$, give the direction vector that goes with $z=t$. = [[-2],[3],[1]] ~ multiple
+A: $x=5-2t$, $y=1+3t$, $z=t$, so the direction is $(-2,3,1)$.
+C: [2] $A$ is $3\times5$ with rank 3. For every $\mathbf b$ in $\mathbb R^3$ the system $A\mathbf x=\mathbf b$ has | no solution | exactly one solution | *infinitely many solutions | either none or infinitely many | A pivot in every row means always consistent, and $5-3=2$ unknowns are free.
+C: [2] $A$ is $5\times3$ with rank 3. The system $A\mathbf x=\mathbf b$ has | always exactly one solution | *at most one solution | always infinitely many | at least one solution | Every column has a pivot, so nothing is free. Some $\mathbf b$ give an inconsistent row.
+M: [3] Give the non-zero solution of $x+y+z=0$, $x+2y+4z=0$ that has $z=1$. = [[2],[-3],[1]]
+A: Subtract: $y+3z=0$, so $y=-3$ and $x=3-1=2$.
+X: [2] In $x_1-2x_2+4x_3=7$ with $x_2=s$ and $x_3=t$, find $x_1$. (in s,t) = 7 + 2*s - 4*t
+N: [2] For which $c$ is $x+y=1$, $x+2y=3$, $x+4y=c$ consistent? = 7 ~ 0
+A: The first two give $y=2$, $x=-1$. Then $c=-1+8=7$.
+N: [2] For what value of $k$ does $\begin{pmatrix}1&2&1\\2&k&2\\1&3&5\end{pmatrix}$ have rank 2? = 4 ~ 0
+A: $R_2-2R_1=(0,k-4,0)$ and $R_3-R_1=(0,1,4)$. The rank drops to 2 only if $k=4$.
+C: [2] $\mathbf p$ and $\mathbf q$ both solve $A\mathbf x=\mathbf b$ with $\mathbf b\neq\mathbf 0$. Which vector solves $A\mathbf x=\mathbf 0$? | $\mathbf p+\mathbf q$ | *$\mathbf p-\mathbf q$ | $2\mathbf p$ | $\tfrac12(\mathbf p+\mathbf q)$ | $A(\mathbf p-\mathbf q)=\mathbf b-\mathbf b=\mathbf 0$. The last one solves $A\mathbf x=\mathbf b$ again.
+X: [3] The system $x+y=b_1$, $2x+y=b_2$, $4x+3y=b_3$ is consistent only for one value of $b_3$. Find it. (in b,c) (here $b=b_1$ and $c=b_2$) = 2*b + c
+A: The third left-hand side is twice the first plus the second: $2(x+y)+(2x+y)=4x+3y$. So $b_3=2b_1+b_2$.
+N: [3] How many different patterns can the reduced row echelon form of a $2\times2$ matrix have, if you look only at where the pivots are? = 4 ~ 0
+A: No pivots; one pivot in column 1; one pivot in column 2; two pivots. That makes 4.
+M: [3] Three friends spend money: Ana + Ben = 30, Ben + Cai = 50, Ana + Cai = 40. Give (Ana, Ben, Cai) as a column. = [[10],[20],[30]]
+A: Adding all three: twice the total is 120, so the total is 60. Then Cai $=60-30=30$, Ana $=60-50=10$, Ben $=60-40=20$.
+Q: [4] Solve $x+2y-z=1$, $2x+4y+z=5$, $x+2y+2z=4$ and give the answer in parametric vector form.
++ reduces to a pivot in columns 1 and 3 :: 3z|z = 1|z=1
++ finds $z=1$ :: z = 1|z=1
++ declares $y$ free, $y=t$ and $x=2-2t$ :: 2 - 2t|2-2t
++ writes $(2,0,1)+t(-2,1,0)$ :: (-2, 1, 0)|-2 1 0|(2, 0, 1)|2 0 1
+A: $R_2-2R_1$: $3z=3$. $R_3-R_1$: $3z=3$. So $z=1$ and one equation is redundant. Then $x+2y=2$, and with $y=t$ we get $(x,y,z)=(2,0,1)+t(-2,1,0)$.
+Q: [3] Explain why a system with 4 equations and 6 unknowns can never have exactly one solution.
++ at most 4 pivots, one for each row :: 4 pivots|at most four|at most 4|rank
++ so at least 2 free unknowns :: 2 free|two free|free
++ so the number of solutions is none or infinitely many :: none or infinitely|no solution|infinitely many
+A: There is at most one pivot in each row, so the rank is at most 4, and at least $6-4=2$ unknowns are free. If the system is consistent it has infinitely many solutions. Otherwise it has none.
+Q: [4] Let $\mathbf p$ and $\mathbf q$ be solutions of $A\mathbf x=\mathbf b$. For which numbers $\alpha,\beta$ is $\alpha\mathbf p+\beta\mathbf q$ a solution, when $\mathbf b\ne\mathbf 0$? Prove your answer.
++ computes $A(\alpha\mathbf p+\beta\mathbf q)=(\alpha+\beta)\mathbf b$ :: (alpha + beta)b|alpha + beta|a + b
++ requires $(\alpha+\beta)\mathbf b=\mathbf b$ :: = b|equal to b|equals b
++ uses $\mathbf b\neq\mathbf 0$ to conclude $\alpha+\beta=1$ :: = 1|=1|equals 1
++ states that the condition is also sufficient :: sufficient|conversely|if and only if|then it is a solution
+A: $A(\alpha\mathbf p+\beta\mathbf q)=\alpha\mathbf b+\beta\mathbf b=(\alpha+\beta)\mathbf b$. This equals $\mathbf b$ exactly when $(\alpha+\beta-1)\mathbf b=\mathbf 0$, and since $\mathbf b\ne\mathbf 0$ that means $\alpha+\beta=1$. So the combination is a solution if and only if $\alpha+\beta=1$.
+
+== la-2-1
+S: A matrix is not really a table of numbers. It is an instruction for moving space: every point goes somewhere, straight lines stay straight, and the origin stays put. The columns tell you where the basic arrows land, and that is enough to know where everything lands.
+<<<
+## A matrix does something
+Multiply a matrix by a vector like this: take the entries of the vector as weights for the columns.
+$$\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=x\begin{pmatrix}a\\c\end{pmatrix}+y\begin{pmatrix}b\\d\end{pmatrix}=\begin{pmatrix}ax+by\\cx+dy\end{pmatrix}.$$
+!def Matrix times vector | If $A$ has columns $\mathbf a_1,\dots,\mathbf a_n$, then $A\mathbf x=x_1\mathbf a_1+\dots+x_n\mathbf a_n$: the linear combination of the columns with the entries of $\mathbf x$ as weights. It is defined only when $\mathbf x$ has as many entries as $A$ has columns.
+So the whole system of lecture 1.2 fits in three letters: $A\mathbf x=\mathbf b$.
+Now change your point of view. Instead of reading $A\mathbf x$ as a calculation, read it as a machine: a vector $\mathbf x$ goes in, the vector $A\mathbf x$ comes out. Do that for every point of the plane at once, and the plane moves.
+!fig {"t":"plane","h":400,"u":56,"ox":420,"basis":true,"shape":{"p":"square"},"vecs":[{"v":[1.5,1],"lab":"v"}],"seq":[{"m":[1,1,0,1],"t":1.2,"dur":2.4}],"end":4.5} | The shear with columns (1, 0) and (1, 1). Press Play: î stays where it is, ĵ slides one step to the right, and the whole grid follows.
+Feed in the basic arrows $\mathbf e_1=(1,0)$ and $\mathbf e_2=(0,1)$, often written î and ĵ. The answer is
+$$A\mathbf e_1=\text{first column},\qquad A\mathbf e_2=\text{second column}.$$
+!key The columns of a matrix are where the basic arrows land. Read any matrix this way and you can see what it does.
+!lab lin
+## Which movements are allowed?
+!def Linear map | A function $T:\mathbb R^n\to\mathbb R^m$ is linear if for all vectors $\mathbf u,\mathbf v$ and all scalars $c$: $T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v)$ and $T(c\mathbf u)=cT(\mathbf u)$.
+In a picture: grid lines stay straight, parallel and evenly spaced, and the origin does not move. Bending, folding and shifting are not linear.
+!thm Every linear map is a matrix | If $T:\mathbb R^n\to\mathbb R^m$ is linear, there is exactly one $m\times n$ matrix $A$ with $T(\mathbf x)=A\mathbf x$ for all $\mathbf x$, and its columns are $T(\mathbf e_1),\dots,T(\mathbf e_n)$.
+### Proof: every linear map is a matrix
+Write $\mathbf x=x_1\mathbf e_1+\dots+x_n\mathbf e_n$. Because $T$ respects adding and scaling, $T(\mathbf x)=x_1T(\mathbf e_1)+\dots+x_nT(\mathbf e_n)$. This is exactly the matrix with columns $T(\mathbf e_i)$, multiplied by $\mathbf x$.
+Only one matrix can work, because $A\mathbf e_i$ is the $i$th column, so the columns are forced to be the vectors $T(\mathbf e_i)$.
+## A family album
+| Movement of the plane | Matrix |
+| turn by the angle $\theta$, anticlockwise | $\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$ |
+| reflect in the $x$-axis | $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ |
+| reflect in the line $y=x$ | $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ |
+| stretch by $p$ across and $q$ up | $\begin{pmatrix}p&0\\0&q\end{pmatrix}$ |
+| shear along the $x$-axis | $\begin{pmatrix}1&k\\0&1\end{pmatrix}$ |
+| drop every point onto the $x$-axis | $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ |
+You never need to memorise these. Ask where î and ĵ land, and write the answers down as columns.
+### Worked example 1: building a rotation
+Find the matrix that turns the plane by $\theta$ anticlockwise.
+Step 1. î is at angle 0 on the unit circle, so it lands at angle $\theta$: $(\cos\theta,\sin\theta)$.
+Step 2. ĵ is at angle $90^\circ$, so it lands at $90^\circ+\theta$: $(\cos(90^\circ+\theta),\sin(90^\circ+\theta))=(-\sin\theta,\cos\theta)$.
+Step 3. Write them as columns. The minus sign is in the top right because ĵ leans to the left.
+### Worked example 2: from the picture to the matrix
+A linear map sends $(1,0)$ to $(2,1)$ and $(1,1)$ to $(1,3)$. Find its matrix and the image of $(3,5)$.
+Step 1. The first column is $(2,1)$, straight away.
+Step 2. For the second we need the image of $(0,1)=(1,1)-(1,0)$. By linearity it is $(1,3)-(2,1)=(-1,2)$.
+Step 3. $A=\begin{pmatrix}2&-1\\1&2\end{pmatrix}$ and $A\begin{pmatrix}3\\5\end{pmatrix}=\begin{pmatrix}6-5\\3+10\end{pmatrix}=\begin{pmatrix}1\\13\end{pmatrix}$.
+### Worked example 3: is it linear?
+Decide whether $S(x,y)=(x+1,\,y)$ and $T(x,y)=(2x-y,\,0,\,x)$ are linear.
+Step 1. $S(0,0)=(1,0)$. A linear map must send $\mathbf 0$ to $\mathbf 0$ (put $c=0$ in the definition), so $S$ is not linear. It is a shift.
+Step 2. $T(x,y)=\begin{pmatrix}2&-1\\0&0\\1&0\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}$. It is given by a matrix, so it is linear. It takes the plane to a plane inside space.
+!warn The line $f(x)=3x+2$ from school is not linear in this sense, because $f(0)\neq0$. Functions of the form "matrix times $\mathbf x$, plus a shift" are called affine.
+### Worked example 4: a reflection in a slanted line
+Find the matrix of the reflection in the line $y=2x$.
+Step 1. Choose arrows that are easy for this movement. The direction $\mathbf d=(1,2)$ stays: $A\mathbf d=\mathbf d$. The perpendicular $\mathbf n=(-2,1)$ flips: $A\mathbf n=-\mathbf n$.
+Step 2. Write î with these: $a(1,2)+b(-2,1)=(1,0)$ gives $a=\tfrac15$, $b=-\tfrac25$. So $A\mathbf e_1=\tfrac15(1,2)+\tfrac25(-2,1)=(-\tfrac35,\tfrac45)$.
+Step 3. For ĵ: $a=\tfrac25$, $b=\tfrac15$, so $A\mathbf e_2=\tfrac25(1,2)-\tfrac15(-2,1)=(\tfrac45,\tfrac35)$.
+$$A=\frac15\begin{pmatrix}-3&4\\4&3\end{pmatrix}.$$
+Check: $A(1,2)=\tfrac15(-3+8,\,4+6)=(1,2)$. It stays, as it should.
+The trick of step 1, choosing arrows that suit the movement, is the seed of eigenvectors (topic 6).
+## Other sizes
+An $m\times n$ matrix takes $\mathbb R^n$ to $\mathbb R^m$. A $3\times2$ matrix puts a plane into space. A $2\times3$ matrix flattens space onto a plane: this is what a camera or a shadow does. A $1\times n$ matrix turns a vector into a single number, such as the total cost of a shopping basket when the row holds the prices.
+### Going deeper: shifts, with one extra dimension
+Computer graphics needs shifts as well as turns, and a shift is not linear. The trick is to add a third coordinate that is always 1. Then
+$$\begin{pmatrix}1&0&p\\0&1&q\\0&0&1\end{pmatrix}\begin{pmatrix}x\\y\\1\end{pmatrix}=\begin{pmatrix}x+p\\y+q\\1\end{pmatrix}.$$
+In three dimensions this matrix is a shear, which is linear. On the sheet at height 1, where the picture lives, the shear is a shift. Every game engine moves its objects with $4\times4$ matrices for exactly this reason.
+!exam To prove a map is not linear, one failure is enough: check $T(\mathbf 0)=\mathbf 0$ first, then try one pair of numbers. To prove it is linear, either write down its matrix or check both rules with letters, never with an example.
+>>>
+F: A\mathbf x=x_1\mathbf a_1+\dots+x_n\mathbf a_n :: matrix times vector: weights on the columns
+F: A=\bigl(T(\mathbf e_1)\;\cdots\;T(\mathbf e_n)\bigr) :: matrix of a linear map
+F: \begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix} :: turn by $\theta$ anticlockwise
+W: Writing the images of the basic arrows as rows. They are the columns.
+W: Calling $f(x)=mx+c$ linear. With $c\neq0$ it moves the origin, so it is affine, not linear.
+C: [1] Where does $\begin{pmatrix}3&-1\\2&5\end{pmatrix}$ send $(0,1)$? | $(3,2)$ | $(2,5)$ | *$(-1,5)$ | $(3,-1)$ | It is the second column.
+C: [1] Which map is not linear? | $(x,y)\mapsto(y,x)$ | $(x,y)\mapsto(0,0)$ | *$(x,y)\mapsto(x,y+2)$ | $(x,y)\mapsto(x-y,2x)$ | It sends $(0,0)$ to $(0,2)$.
+M: [1] Work out $\begin{pmatrix}2&1\\0&3\end{pmatrix}\begin{pmatrix}4\\-1\end{pmatrix}$. = [[7],[-3]]
+M: [2] Work out $\begin{pmatrix}1&0&2\\-1&3&1\end{pmatrix}\begin{pmatrix}2\\1\\3\end{pmatrix}$. = [[8],[4]]
+M: [2] Write the matrix of the turn by $90^\circ$ anticlockwise. = [[0,-1],[1,0]]
+M: [2] Write the matrix of the turn by $60^\circ$ anticlockwise. You may type sqrt(3)/2. = [[1/2,-sqrt(3)/2],[sqrt(3)/2,1/2]]
+M: [2] Write the matrix of the reflection in the line $y=-x$. = [[0,-1],[-1,0]]
+A: $(1,0)$ goes to $(0,-1)$ and $(0,1)$ goes to $(-1,0)$.
+C: [2] A $4\times2$ matrix is a map from | $\mathbb R^4$ to $\mathbb R^2$ | *$\mathbb R^2$ to $\mathbb R^4$ | $\mathbb R^4$ to $\mathbb R^4$ | $\mathbb R^8$ to $\mathbb R$ | It has 2 columns, so it takes 2 entries, and 4 rows, so it gives 4.
+M: [2] A linear map $T$ has $T(1,0)=(1,4)$ and $T(0,1)=(2,-1)$. Find $T(3,-2)$. = [[-1],[14]]
+M: [3] A linear map sends $(1,1)$ to $(5,1)$ and $(1,-1)$ to $(1,3)$. Find its matrix. = [[3,2],[2,-1]]
+A: Half the sum gives the image of $(1,0)$: $(3,2)$. Half the difference gives the image of $(0,1)$: $(2,-1)$.
+M: [3] Find the matrix of the projection onto the line $y=x$ (each point drops at a right angle onto the line). = [[1/2,1/2],[1/2,1/2]]
+A: Both $(1,0)$ and $(0,1)$ land on $(\tfrac12,\tfrac12)$.
+X: [2] A turn by $t$ sends $(1,1)$ to a point. Find its $x$-coordinate. (in t) = cos(t) - sin(t)
+X: [2] The shear $\begin{pmatrix}1&k\\0&1\end{pmatrix}$ sends $(x,y)$ to a point. Find its $x$-coordinate. (in x,y,k) = x + k*y
+C: [2] $T$ is linear with $T(\mathbf u)=(1,2)$ and $T(\mathbf v)=(0,-1)$. Then $T(2\mathbf u-3\mathbf v)$ is | $(2,1)$ | *$(2,7)$ | $(2,-1)$ | $(-1,7)$ | $2(1,2)-3(0,-1)=(2,4+3)$.
+N: [2] The matrix $\begin{pmatrix}1&2\\3&k\end{pmatrix}$ sends $(4,-1)$ to $(2,7)$. Find $k$. = 5 ~ 0
+M: [3] A camera looks along the $z$-axis and forgets the depth: $(x,y,z)\mapsto(x,y)$. Write its matrix. = [[1,0,0],[0,1,0]]
+M: [3] Find the matrix of the reflection in the line $y=3x$. = [[-4/5,3/5],[3/5,4/5]]
+A: $(1,3)$ stays and $(-3,1)$ flips. $(1,0)=\tfrac1{10}(1,3)-\tfrac3{10}(-3,1)$ lands on $\tfrac1{10}(1,3)+\tfrac3{10}(-3,1)=(-\tfrac45,\tfrac35)$. In the same way $(0,1)$ lands on $(\tfrac35,\tfrac45)$.
+Q: [3] Prove that every linear map sends $\mathbf 0$ to $\mathbf 0$, and give an example to show that the converse is false.
++ uses $T(0\mathbf u)=0T(\mathbf u)=\mathbf 0$, or $T(\mathbf 0)=T(\mathbf 0+\mathbf 0)$ :: 0T(u)|0 t(u)|t(0) + t(0)|t(0)+t(0)|c = 0|c=0
++ gives a map that keeps $\mathbf 0$ and is not linear, such as $(x,y)\mapsto(x^2,y)$ :: x^2|x squared|xy|x^3|sin
++ shows one rule failing for it :: not|fails|but|does not
+A: Put $c=0$ in the second rule: $T(\mathbf 0)=T(0\mathbf u)=0\,T(\mathbf u)=\mathbf 0$. The map $S(x,y)=(x^2,y)$ also sends $\mathbf 0$ to $\mathbf 0$, but $S(2,0)=(4,0)$ and $2S(1,0)=(2,0)$, so it is not linear.
+Q: [4] Show that a linear map of the plane sends every straight line to a straight line or to a single point.
++ writes the line as $\mathbf p+t\mathbf d$ :: p + td|p+td|p + t d|parametric
++ applies linearity: $T(\mathbf p)+tT(\mathbf d)$ :: T(p) + tT(d)|t(p) + t|t(p)+t|tT(d)|linearity
++ if $T(\mathbf d)\neq\mathbf 0$ this is a line :: not zero|non-zero|nonzero|is a line|a line
++ if $T(\mathbf d)=\mathbf 0$ it is the single point $T(\mathbf p)$ :: single point|one point|T(d) = 0|t(d) = 0
+A: A line is $\{\mathbf p+t\mathbf d\}$ with $\mathbf d\neq\mathbf 0$. By linearity its image is $\{T(\mathbf p)+t\,T(\mathbf d)\}$. If $T(\mathbf d)\neq\mathbf 0$ this is the line through $T(\mathbf p)$ in the direction $T(\mathbf d)$. If $T(\mathbf d)=\mathbf 0$ every point lands on $T(\mathbf p)$.
+Q: [3] Show that $T(x,y,z)=(x+2z,\;3y-x)$ is linear by finding its matrix, and find all vectors that it sends to $\mathbf 0$.
++ matrix $\begin{pmatrix}1&0&2\\-1&3&0\end{pmatrix}$ :: 1 0 2|(1, 0, 2)|1, 0, 2
++ solves $x=-2z$ and $3y=x$ :: -2z|x = 3y|x=3y|-2/3
++ gives all multiples of $(-6,-2,3)$ :: -6|(-2, -2/3, 1)|multiples|line
+A: $T(\mathbf x)=\begin{pmatrix}1&0&2\\-1&3&0\end{pmatrix}\mathbf x$, so $T$ is linear. $T(\mathbf x)=\mathbf 0$ needs $x=-2z$ and $y=\tfrac x3=-\tfrac23z$. With $z=3s$ the vectors are $s(-6,-2,3)$: a line through the origin.
+
+== la-2-2
+S: Do one movement and then another, and the result is again a movement with straight, evenly spaced grid lines. So it has a matrix of its own. Finding that matrix is what matrix multiplication is for, and that is why the strange rule "row times column" is the only one that makes sense.
+<<<
+## Why multiply like that?
+Suppose $B$ moves the plane and then $A$ moves it again. A vector $\mathbf x$ becomes $B\mathbf x$, and then $A(B\mathbf x)$. We want one matrix $AB$ with
+$$(AB)\mathbf x=A(B\mathbf x)\quad\text{for every }\mathbf x.$$
+Follow the first basic arrow. $B$ sends it to its first column $\mathbf b_1$, and then $A$ sends that to $A\mathbf b_1$. So the first column of $AB$ has to be $A\mathbf b_1$, and in the same way for the others.
+!def Matrix product | If $B$ has columns $\mathbf b_1,\dots,\mathbf b_p$, then $AB=\bigl(A\mathbf b_1\;\;A\mathbf b_2\;\cdots\;A\mathbf b_p\bigr)$. The entry in row $i$, column $j$ is $(AB)_{ij}=\sum_k a_{ik}b_{kj}$: row $i$ of $A$ against column $j$ of $B$.
+!fig {"t":"matmul","h":330,"A":[[2,1],[0,3]],"B":[[1,-1],[4,2]],"y":70,"per":1.8,"end":9} | Row by column. Each entry of the answer is one row of the first matrix against one column of the second.
+!warn Read products from right to left. $AB$ means "first $B$, then $A$", because $\mathbf x$ stands on the right and meets $B$ first.
+### Worked example 1: a product by columns
+Let $A=\begin{pmatrix}2&1\\0&3\end{pmatrix}$, $B=\begin{pmatrix}1&-1\\4&2\end{pmatrix}$. Find $AB$ and $BA$.
+Step 1. First column of $AB$: $A(1,4)=(2+4,\,12)=(6,12)$. Second: $A(-1,2)=(-2+2,\,6)=(0,6)$.
+$$AB=\begin{pmatrix}6&0\\12&6\end{pmatrix}.$$
+Step 2. $BA$: $B(2,0)=(2,8)$ and $B(1,3)=(1-3,\,4+6)=(-2,10)$, so $BA=\begin{pmatrix}2&-2\\8&10\end{pmatrix}$.
+The two answers are different.
+## Order matters
+Put on your socks and then your shoes. Now try the other order. Movements behave the same way, so in general $AB\neq BA$.
+!fig {"items":[{"t":"plane","x":0,"w":470,"u":44,"basis":true,"shape":{"p":"F"},"seq":[{"m":[0,-1,1,0],"t":0.8,"dur":1.8},{"m":[1,-1,1,0],"t":3.4,"dur":1.8}]},{"t":"plane","x":490,"w":470,"u":44,"basis":true,"shape":{"p":"F"},"seq":[{"m":[1,1,0,1],"t":0.8,"dur":1.8},{"m":[0,-1,1,1],"t":3.4,"dur":1.8}]}],"h":380,"end":6.5} | Left: turn by 90° and then shear. Right: shear and then turn by 90°. The same two movements, two different results.
+### Worked example 2: turn and shear
+Let $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ (a quarter turn) and $S=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ (a shear). Compare "turn then shear" with "shear then turn".
+Step 1. Turn then shear is $SR$, with $S$ on the left: $SR=\begin{pmatrix}1&-1\\1&0\end{pmatrix}$.
+Step 2. Shear then turn is $RS=\begin{pmatrix}0&-1\\1&1\end{pmatrix}$.
+Step 3. Look at where î ends: at $(1,1)$ in the first case and at $(0,1)$ in the second. The order matters.
+!def Commute | Two matrices commute if $AB=BA$. This is special. Two rotations of the plane commute, and so do two diagonal matrices, but most pairs do not.
+## What does work
+!thm Laws of matrix algebra | Whenever the sizes fit: $A(BC)=(AB)C$, $A(B+C)=AB+AC$, $(A+B)C=AC+BC$, $c(AB)=(cA)B=A(cB)$ and $IA=AI=A$, where $I$ is the identity matrix, with 1s on the diagonal and 0s elsewhere.
+### Proof: brackets do not matter
+Apply both sides to any vector $\mathbf x$. $\bigl(A(BC)\bigr)\mathbf x=A\bigl((BC)\mathbf x\bigr)=A\bigl(B(C\mathbf x)\bigr)$, and $\bigl((AB)C\bigr)\mathbf x=(AB)(C\mathbf x)=A\bigl(B(C\mathbf x)\bigr)$. Both say "first $C$, then $B$, then $A$". Two matrices that do the same to every vector (in particular to each $\mathbf e_i$) have the same columns, so they are equal.
+Try to prove this from the sum formula and you will see how much the idea of movement saves.
+Three things that are true for numbers fail for matrices:
+- $AB=BA$ usually fails.
+- $AB=O$ does not force $A=O$ or $B=O$. Take $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ and $B=\begin{pmatrix}0&0\\0&1\end{pmatrix}$: drop onto one axis, then onto the other, and nothing is left.
+- $AB=AC$ does not force $B=C$, even if $A\neq O$.
+### Worked example 3: sizes first
+$A$ is $2\times3$, $B$ is $3\times4$ and $C$ is $4\times1$. Which products exist?
+Step 1. A product needs the inside numbers to match: $(2\times\mathbf3)(\mathbf3\times4)$ exists and is $2\times4$.
+Step 2. $BC$ is $3\times1$, and $ABC$ is $2\times1$.
+Step 3. $BA$ does not exist: $(3\times4)(2\times3)$ has 4 against 2.
+### Worked example 4: double-angle formulas for free
+Turning by $\theta$ twice is turning by $2\theta$. So $R_\theta R_\theta=R_{2\theta}$:
+$$\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}^2=\begin{pmatrix}\cos^2\theta-\sin^2\theta&-2\sin\theta\cos\theta\\2\sin\theta\cos\theta&\cos^2\theta-\sin^2\theta\end{pmatrix}.$$
+Compare with $R_{2\theta}$ and read off $\cos2\theta=\cos^2\theta-\sin^2\theta$ and $\sin2\theta=2\sin\theta\cos\theta$. Using $R_\alpha R_\beta=R_{\alpha+\beta}$ gives the addition formulas in the same way. You will never have to memorise them again.
+## The transpose
+!def Transpose | $A^{\mathsf T}$ is $A$ with its rows and columns exchanged: $(A^{\mathsf T})_{ij}=a_{ji}$. A matrix with $A^{\mathsf T}=A$ is called symmetric.
+The rule for products reverses the order: $(AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}$. The sizes already demand it. If $A$ is $2\times3$ and $B$ is $3\times4$, then $A^{\mathsf T}B^{\mathsf T}$ does not even exist.
+The dot product of two columns can be written as a matrix product: $\mathbf u\cdot\mathbf v=\mathbf u^{\mathsf T}\mathbf v$. This small remark drives all of topic 5.
+### Proof: the transpose of a product
+$\bigl((AB)^{\mathsf T}\bigr)_{ij}=(AB)_{ji}=\sum_ka_{jk}b_{ki}=\sum_k(B^{\mathsf T})_{ik}(A^{\mathsf T})_{kj}=(B^{\mathsf T}A^{\mathsf T})_{ij}$.
+### Worked example 5: counting walks
+Three airports: flights go $1\to2$, $2\to3$, $3\to1$ and $1\to3$. Put $a_{ij}=1$ if there is a flight from $i$ to $j$. How many two-flight trips are there from 3 to 3, and from 3 to 2?
+Step 1. $A=\begin{pmatrix}0&1&1\\0&0&1\\1&0&0\end{pmatrix}$. The entry $(A^2)_{ij}=\sum_ka_{ik}a_{kj}$ counts the airports $k$ where you can change: exactly the two-flight trips.
+Step 2. $A^2=\begin{pmatrix}1&0&1\\1&0&0\\0&1&1\end{pmatrix}$. From 3 to 3 there is one trip (via 1), and from 3 to 2 one (via 1).
+In general $(A^n)_{ij}$ counts the trips with $n$ flights.
+### Going deeper: multiplying faster than seems possible
+The definition needs 8 multiplications for two $2\times2$ matrices. In 1969 Volker Strassen found a way with only 7, by multiplying clever sums. It works even when the entries are themselves matrices, so a large product can be cut into quarters again and again. The cost for $n\times n$ falls from $n^3$ to about $n^{2.81}$, because $\log_27\approx2.81$. Since then the exponent has been pushed below $2.38$. Nobody knows how low it can go, and many believe the answer is 2. It is one of the famous open questions of computer science, about a calculation you learned today.
+!exam Write the sizes under each matrix before you multiply. If a question says "transformation $P$ followed by transformation $Q$", the matrix is $QP$. This is the most common lost mark in the whole topic.
+>>>
+F: (AB)\mathbf x=A(B\mathbf x) :: first $B$, then $A$
+F: (AB)_{ij}=\sum_ka_{ik}b_{kj} :: row $i$ against column $j$
+F: (AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T} :: transpose reverses the order
+F: R_\alpha R_\beta=R_{\alpha+\beta} :: rotations add their angles
+W: Writing "first $P$, then $Q$" as $PQ$. The first movement stands nearest to the vector: $QP$.
+W: Expanding $(A+B)^2$ as $A^2+2AB+B^2$. It is $A^2+AB+BA+B^2$, and the middle terms join only if $A$ and $B$ commute.
+W: Cancelling a matrix: $AB=AC$ does not give $B=C$ unless $A$ has an inverse.
+C: [1] $A$ is $3\times2$ and $B$ is $2\times5$. The product $AB$ | is $2\times2$ | *is $3\times5$ | is $5\times3$ | does not exist | The inside 2s match, and the outside numbers give the size.
+M: [2] Find $\begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}$. = [[2,1],[4,3]]
+M: [2] Find $\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1&2\\3&4\end{pmatrix}$. = [[3,4],[1,2]]
+C: [1] "Reflect with $F$, then turn with $R$" has the matrix | $FR$ | *$RF$ | $F+R$ | $F^{\mathsf T}R$ | The first movement is written on the right.
+M: [2] Find $A^2$ for $A=\begin{pmatrix}1&3\\0&1\end{pmatrix}$. = [[1,6],[0,1]]
+X: [2] Find the top right entry of $\begin{pmatrix}1&k\\0&1\end{pmatrix}^{n}$. (in k,n) = n*k
+A: Each multiplication adds one more $k$: shearing $n$ times by $k$ is shearing once by $nk$.
+M: [2] Find $\begin{pmatrix}1&2&0\end{pmatrix}\begin{pmatrix}3&1\\-1&2\\5&4\end{pmatrix}$. = [[1,5]]
+M: [3] Find $\begin{pmatrix}2\\-1\end{pmatrix}\begin{pmatrix}3&4\end{pmatrix}$. = [[6,8],[-3,-4]]
+A: A column times a row is a full matrix: every row is a multiple of $(3,4)$.
+C: [2] If $AB=O$, then | $A=O$ or $B=O$ | $BA=O$ | *every column of $B$ is sent to $\mathbf 0$ by $A$ | $A=-B$ | The columns of $AB$ are $A\mathbf b_j$. $BA$ need not be $O$.
+C: [2] $(A+B)(A-B)$ equals | $A^2-B^2$ always | *$A^2-AB+BA-B^2$ | $A^2+2AB-B^2$ | $A^2-2AB+B^2$ | Multiply out and keep the order. It is $A^2-B^2$ only if $AB=BA$.
+N: [2] $A$ is $2\times7$, $B$ is $7\times3$. How many multiplications of numbers does the definition need for $AB$? = 42 ~ 0
+A: $2\times3$ entries, each with 7 multiplications.
+M: [3] Turn the plane by $90^\circ$ anticlockwise and then reflect in the $x$-axis. Write the single matrix. = [[0,-1],[-1,0]]
+A: $\begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}0&-1\\1&0\end{pmatrix}=\begin{pmatrix}0&-1\\-1&0\end{pmatrix}$, the reflection in $y=-x$.
+N: [2] For what $k$ do $\begin{pmatrix}1&2\\0&3\end{pmatrix}$ and $\begin{pmatrix}5&k\\0&7\end{pmatrix}$ commute? = 2 ~ 0
+A: The top right entries are $k+14$ and $10+3k$. They agree when $k=2$.
+X: [2] Use matrices for turns to write $\cos(a+b)$ in terms of the sines and cosines of $a$ and $b$. (in a,b) = cos(a)*cos(b) - sin(a)*sin(b)
+M: [3] Find $\begin{pmatrix}0&1\\1&1\end{pmatrix}^5$. = [[3,5],[5,8]]
+A: The powers hold Fibonacci numbers: $\begin{pmatrix}F_{n-1}&F_n\\F_n&F_{n+1}\end{pmatrix}$ with $F_4=3$, $F_5=5$, $F_6=8$.
+C: [2] For any matrix $A$, the product $A^{\mathsf T}A$ is always | the identity | diagonal | *symmetric | equal to $AA^{\mathsf T}$ | $(A^{\mathsf T}A)^{\mathsf T}=A^{\mathsf T}(A^{\mathsf T})^{\mathsf T}=A^{\mathsf T}A$.
+N: [3] Four people can send messages $1\to2$, $2\to3$, $3\to4$, $4\to1$, $1\to3$. In how many ways can a message travel from 1 to 1 in exactly three steps? = 1 ~ 0
+A: The only closed trip with three steps from 1 is $1\to3\to4\to1$. ($1\to2\to3\to4\to1$ takes four.)
+M: [3] Find a matrix $B$ whose first column is $(2,b)$ and second column is $\mathbf 0$ with $\begin{pmatrix}1&-1\\2&-2\end{pmatrix}B=O$. = [[2,0],[2,0]]
+A: $2-b=0$ gives $b=2$.
+Q: [3] Show that $(AB)^2=A^2B^2$ whenever $A$ and $B$ commute, and give an example where it fails.
++ writes $(AB)^2=ABAB$ :: ABAB|abab|a b a b
++ swaps the middle: $A(BA)B=A(AB)B=A^2B^2$ :: AABB|aabb|a(ab)b|swap|A(AB)B
++ gives a correct example that does not commute :: example|for instance|take|let
+A: $(AB)^2=ABAB=A(BA)B=A(AB)B=A^2B^2$. For $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$ we have $AB=\begin{pmatrix}1&0\\1&0\end{pmatrix}$, so $(AB)^2=AB\neq O$, while $B^2=O$ gives $A^2B^2=O$.
+Q: [4] Find all $2\times2$ matrices that commute with $\begin{pmatrix}1&0\\0&2\end{pmatrix}$, and explain the answer in terms of movement.
++ computes both products for a general matrix :: 2b|2c
++ gets $b=2b$ and $2c=c$, so $b=c=0$ :: b = 0|b=0|c = 0|c=0
++ concludes that they are the diagonal matrices :: diagonal
++ explains: the map must keep each axis, because the axes are the directions stretched by 1 and by 2 :: axis|axes|direction
+A: With $X=\begin{pmatrix}a&b\\c&d\end{pmatrix}$: $XD=\begin{pmatrix}a&2b\\c&2d\end{pmatrix}$ and $DX=\begin{pmatrix}a&b\\2c&2d\end{pmatrix}$. Equality forces $b=c=0$, so exactly the diagonal matrices commute with $D$. The $x$-axis is the set of vectors that $D$ leaves alone and the $y$-axis is the set that it doubles. A map that commutes with $D$ must send each of these sets into itself.
+Q: [3] The trace of a square matrix is the sum of its diagonal entries. Prove that $\operatorname{tr}(AB)=\operatorname{tr}(BA)$.
++ writes $\operatorname{tr}(AB)=\sum_i\sum_ka_{ik}b_{ki}$ :: sum|a_ik|aik|diagonal
++ exchanges the order of the sums :: exchange|swap|order of|reorder|interchange
++ recognises $\sum_k\sum_ib_{ki}a_{ik}=\operatorname{tr}(BA)$ :: tr(BA)|tr(ba)|trace of BA|trace of ba
+A: $\operatorname{tr}(AB)=\sum_i(AB)_{ii}=\sum_i\sum_ka_{ik}b_{ki}=\sum_k\sum_ib_{ki}a_{ik}=\sum_k(BA)_{kk}=\operatorname{tr}(BA)$.
+
+== la-2-3
+S: If a movement can be undone, the matrix that undoes it is the inverse. This lecture shows when it exists, how to find it with row reduction, and how a whole list of conditions that look different turn out to say the same thing.
+<<<
+## Undoing a movement
+Turn by $30^\circ$: undo it by turning back $30^\circ$. Stretch by 2: undo it by halving. But flatten the plane onto a line and it is over. Many points have landed on the same spot, and nobody can tell you which one came from where.
+!def Inverse matrix | A square matrix $A$ is invertible if there is a matrix $A^{-1}$ with $A^{-1}A=I$ and $AA^{-1}=I$. A square matrix with no inverse is called singular.
+There can be only one inverse. If $B$ and $C$ both do the job, then $B=BI=B(AC)=(BA)C=IC=C$.
+If $A$ is invertible, then $A\mathbf x=\mathbf b$ has exactly one solution for every $\mathbf b$: multiply by $A^{-1}$ on the left and get $\mathbf x=A^{-1}\mathbf b$.
+!thm The $2\times2$ inverse | $\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\dfrac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$ if $ad-bc\neq0$. If $ad-bc=0$ there is no inverse.
+### Proof: the 2 by 2 inverse
+Multiply: $\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\begin{pmatrix}a&b\\c&d\end{pmatrix}=\begin{pmatrix}ad-bc&0\\0&ad-bc\end{pmatrix}$, and the same in the other order. Divide by $ad-bc$ if it is not zero.
+If $ad-bc=0$, this product is $O$. So if $A$ had an inverse, multiplying by it on the right would give $\begin{pmatrix}d&-b\\-c&a\end{pmatrix}=O$, so $a=b=c=d=0$ and $A=O$. But the zero matrix has no inverse. Contradiction.
+### Worked example 1: solve with the inverse
+Solve $3x+5y=1$, $x+2y=4$.
+Step 1. $A=\begin{pmatrix}3&5\\1&2\end{pmatrix}$ and $ad-bc=6-5=1$.
+Step 2. $A^{-1}=\begin{pmatrix}2&-5\\-1&3\end{pmatrix}$.
+Step 3. $\mathbf x=A^{-1}\begin{pmatrix}1\\4\end{pmatrix}=\begin{pmatrix}2-20\\-1+12\end{pmatrix}=\begin{pmatrix}-18\\11\end{pmatrix}$. Check: $3(-18)+5(11)=1$.
+## Finding an inverse by row reduction
+We want $X$ with $AX=I$. Column by column these are $n$ systems with the same matrix $A$ and the right-hand sides $\mathbf e_1,\dots,\mathbf e_n$. Solve them all at once: write $(A\mid I)$ and reduce. When the left block has become $I$, the right block is $A^{-1}$.
+$$(A\mid I)\;\longrightarrow\;(I\mid A^{-1}).$$
+If the left block refuses to become $I$ (a row of zeros appears), $A$ is singular.
+### Worked example 2: a 3 by 3 inverse
+Invert $A=\begin{pmatrix}1&0&2\\2&1&3\\0&1&0\end{pmatrix}$.
+Step 1. $R_2\to R_2-2R_1$: $\left(\begin{array}{ccc|ccc}1&0&2&1&0&0\\0&1&-1&-2&1&0\\0&1&0&0&0&1\end{array}\right)$.
+Step 2. $R_3\to R_3-R_2$: the last row becomes $(0,0,1\mid2,-1,1)$.
+Step 3. Clear above: $R_2\to R_2+R_3$ gives $(0,1,0\mid0,0,1)$, and $R_1\to R_1-2R_3$ gives $(1,0,0\mid-3,2,-2)$.
+$$A^{-1}=\begin{pmatrix}-3&2&-2\\0&0&1\\2&-1&1\end{pmatrix}.$$
+Step 4. Check one row of $AA^{-1}$: $(1,0,2)$ against the columns gives $-3+4=1$, $2-2=0$, $-2+2=0$. Good.
+## Elementary matrices: row moves are multiplications
+Do a row move on the identity and you get an elementary matrix $E$. Then $EA$ is $A$ with that same row move done to it. For example
+$$\begin{pmatrix}1&0\\-2&1\end{pmatrix}\begin{pmatrix}1&3\\2&7\end{pmatrix}=\begin{pmatrix}1&3\\0&1\end{pmatrix}:\qquad R_2\to R_2-2R_1.$$
+Every row move can be undone, so every elementary matrix is invertible. Reducing $A$ to $I$ therefore means $E_k\cdots E_2E_1A=I$, and so $A^{-1}=E_k\cdots E_2E_1$. That is why the right block of $(A\mid I)$ ends as the inverse: it has collected the same moves.
+!key An invertible matrix is a product of elementary matrices. So every invertible movement of the plane is built from shears, stretches along the axes and the swap reflection.
+## The great list
+!thm Invertible matrix theorem | For an $n\times n$ matrix $A$ the following say the same thing: (a) $A$ is invertible; (b) the RREF of $A$ is $I$; (c) $A$ has $n$ pivots; (d) $A\mathbf x=\mathbf 0$ has only the solution $\mathbf 0$; (e) $A\mathbf x=\mathbf b$ has a solution for every $\mathbf b$; (f) the columns of $A$ span $\mathbb R^n$; (g) there is a $B$ with $BA=I$; (h) there is a $C$ with $AC=I$.
+### Proof: the list, in a circle
+(a)⇒(d): if $A\mathbf x=\mathbf 0$, multiply by $A^{-1}$ to get $\mathbf x=\mathbf 0$. (d)⇒(c): with fewer than $n$ pivots there would be a free unknown and a non-zero solution. (c)⇒(b): a square reduced matrix with $n$ pivots has its pivots down the diagonal, so it is $I$. (b)⇒(a): then $E_k\cdots E_1A=I$, so $A=E_1^{-1}\cdots E_k^{-1}$ is a product of invertible matrices.
+(c)⇔(e): a pivot in every row means no row $(0\cdots0\mid c)$ can appear; without one, some $\mathbf b$ makes it appear. (e)⇔(f) is the definition of span. (g)⇒(d) as in the first step, using $B$. (h)⇒(e): $\mathbf x=C\mathbf b$ solves $A\mathbf x=\mathbf b$. And (a) gives both (g) and (h).
+The gift in this list is that half the work is free. For square matrices, if $BA=I$ then $AB=I$ as well, and you do not need to check it.
+### Worked example 3: the inverse of a product
+Show that $(AB)^{-1}=B^{-1}A^{-1}$, and find $(AB)^{-1}$ for $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, $B=\begin{pmatrix}2&0\\0&1\end{pmatrix}$.
+Step 1. $(B^{-1}A^{-1})(AB)=B^{-1}(A^{-1}A)B=B^{-1}B=I$. The order reverses, because to undo "socks, then shoes" you take off the shoes first.
+Step 2. $A^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix}$ and $B^{-1}=\begin{pmatrix}\tfrac12&0\\0&1\end{pmatrix}$.
+Step 3. $B^{-1}A^{-1}=\begin{pmatrix}\tfrac12&-\tfrac12\\0&1\end{pmatrix}$.
+### Worked example 4: an inverse from an equation
+$A$ satisfies $A^2-3A+I=O$. Show that $A$ is invertible and find $A^{-1}$.
+Step 1. Move $I$ alone: $I=3A-A^2$.
+Step 2. Take out $A$: $I=A(3I-A)$.
+Step 3. So $A^{-1}=3I-A$. No entries needed.
+!warn There is no division by a matrix. From $AX=B$ you get $X=A^{-1}B$, with the inverse on the left, and from $XA=B$ you get $X=BA^{-1}$. They are usually different.
+### Going deeper: secret messages
+In 1929 Lester Hill suggested hiding a message by turning letters into numbers modulo 26, cutting them into pairs, and multiplying each pair by a secret matrix $A$. Whoever knows $A^{-1}$ modulo 26 can read it. The matrix has to be invertible modulo 26, which means that $ad-bc$ has no common factor with 26. For example $\begin{pmatrix}3&3\\2&5\end{pmatrix}$ has $ad-bc=9$, and $9\times3=27\equiv1$, so dividing by 9 means multiplying by 3. The inverse is $3\begin{pmatrix}5&-3\\-2&3\end{pmatrix}\equiv\begin{pmatrix}15&17\\20&9\end{pmatrix}$.
+The method is beautiful and not safe. Because it is linear, a spy who knows two letter pairs and their codes can solve for the matrix. Modern ciphers mix in something that is not linear, on purpose.
+!exam To show that a matrix is an inverse you only have to multiply and get $I$. Do not work the inverse out again from the beginning. And in numerical work solve $A\mathbf x=\mathbf b$ by elimination: finding $A^{-1}$ first takes about three times as long.
+>>>
+F: \begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\dfrac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix} :: $2\times2$ inverse
+F: (A\mid I)\to(I\mid A^{-1}) :: inverse by row reduction
+F: (AB)^{-1}=B^{-1}A^{-1},\quad(A^{\mathsf T})^{-1}=(A^{-1})^{\mathsf T} :: rules for inverses
+W: Writing $(AB)^{-1}=A^{-1}B^{-1}$. The order must reverse.
+W: Writing $\dfrac BA$. Decide on which side the inverse stands: $A^{-1}B$ or $BA^{-1}$.
+W: Assuming that $(A+B)^{-1}=A^{-1}+B^{-1}$. It is false even for numbers: $\tfrac1{1+1}\neq1+1$.
+C: [1] Which matrix is singular? | $\begin{pmatrix}1&2\\3&4\end{pmatrix}$ | *$\begin{pmatrix}2&6\\1&3\end{pmatrix}$ | $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ | $\begin{pmatrix}5&0\\0&-1\end{pmatrix}$ | $2\cdot3-6\cdot1=0$.
+M: [1] Find the inverse of $\begin{pmatrix}2&1\\5&3\end{pmatrix}$. = [[3,-1],[-5,2]]
+M: [2] Find the inverse of $\begin{pmatrix}4&2\\1&1\end{pmatrix}$. = [[1/2,-1],[-1/2,2]]
+M: [2] Find the inverse of the shear $\begin{pmatrix}1&7\\0&1\end{pmatrix}$. = [[1,-7],[0,1]]
+N: [1] For what $k$ is $\begin{pmatrix}k&6\\2&3\end{pmatrix}$ singular? = 4 ~ 0
+M: [2] Use an inverse to solve $2x+y=3$, $5x+3y=4$. Give $(x,y)$ as a column. = [[5],[-7]]
+C: [1] If $A$ and $B$ are invertible, $(AB)^{-1}$ is | $A^{-1}B^{-1}$ | *$B^{-1}A^{-1}$ | $(BA)$ | $A^{-1}+B^{-1}$ | Undo the last movement first.
+C: [2] $A$ is $3\times3$ and $A\mathbf x=\mathbf 0$ has the solution $(1,-2,1)$. Which is true? | $A$ is invertible | $A$ has 3 pivots | *$A\mathbf x=\mathbf b$ has no solution for some $\mathbf b$ | the columns of $A$ span $\mathbb R^3$ | A non-zero solution of $A\mathbf x=\mathbf 0$ breaks every statement in the list, so (e) fails as well.
+M: [2] Write the elementary matrix that does $R_2\to R_2+4R_1$ to a $2\times2$ matrix. = [[1,0],[4,1]]
+M: [3] Find the inverse of $\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}$. = [[1,-1,1],[0,1,-1],[0,0,1]]
+M: [3] Find the inverse of $\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}$. = [[0,1,0],[0,0,1],[1,0,0]]
+A: It moves the entries round in a circle, so the inverse moves them back: it is the transpose.
+C: [2] $AX=B$ with $A$ invertible gives | $X=BA^{-1}$ | *$X=A^{-1}B$ | $X=B^{-1}A$ | $X=AB^{-1}$ | Multiply both sides by $A^{-1}$ on the left.
+M: [3] Find $X$ with $X\begin{pmatrix}1&2\\1&3\end{pmatrix}=\begin{pmatrix}4&9\\0&1\end{pmatrix}$. = [[3,1],[-1,1]]
+A: $X=\begin{pmatrix}4&9\\0&1\end{pmatrix}\begin{pmatrix}3&-2\\-1&1\end{pmatrix}=\begin{pmatrix}3&1\\-1&1\end{pmatrix}$.
+X: [2] Find the top left entry of the inverse of $\begin{pmatrix}x&1\\1&y\end{pmatrix}$. (in x,y) = y/(x*y - 1)
+C: [2] $A^2=I$. Then $A^{-1}$ is | $I$ | $-A$ | *$A$ | impossible to say | $A\cdot A=I$ says that $A$ undoes itself, like every reflection.
+N: [2] $A^{-1}=\begin{pmatrix}2&3\\1&4\end{pmatrix}$. Find the first entry of the solution of $A\mathbf x=(1,-1)$. = -1 ~ 0
+N: [3] $\begin{pmatrix}1&2&3\\0&1&k\\1&3&5\end{pmatrix}$ is singular. Find $k$. = 2 ~ 0
+A: $R_3-R_1=(0,1,2)$, and then $R_3-R_2=(0,0,2-k)$. It is zero when $k=2$.
+Q: [3] Suppose $A^2+2A-5I=O$. Show that $A$ is invertible and find $A^{-1}$.
++ writes $A^2+2A=5I$ :: 5I|5 I
++ factorises: $A(A+2I)=5I$ :: A(A + 2I)|a(a+2i)|A + 2I|a+2i
++ $A^{-1}=\tfrac15(A+2I)$ :: 1/5|(A+2I)/5|/5
+A: $A(A+2I)=5I$, so $A\cdot\tfrac15(A+2I)=I$ and $A^{-1}=\tfrac15(A+2I)$.
+Q: [3] Prove that if $A$ is invertible, so is $A^{\mathsf T}$, and $(A^{\mathsf T})^{-1}=(A^{-1})^{\mathsf T}$.
++ transposes $AA^{-1}=I$ :: transpose|AA^-1 = I|a a^-1
++ uses $(XY)^{\mathsf T}=Y^{\mathsf T}X^{\mathsf T}$ :: reverse|order|(AB)^T|(xy)^t
++ gets $(A^{-1})^{\mathsf T}A^{\mathsf T}=I$ and concludes :: = I|=I|identity
+A: Transposing $AA^{-1}=I$ gives $(A^{-1})^{\mathsf T}A^{\mathsf T}=I^{\mathsf T}=I$. For a square matrix one side is enough, so $A^{\mathsf T}$ is invertible with inverse $(A^{-1})^{\mathsf T}$.
+Q: [4] $N$ is a square matrix with $N^3=O$. Prove that $I-N$ is invertible with inverse $I+N+N^2$, and explain the link with the geometric series.
++ multiplies $(I-N)(I+N+N^2)$ :: (I - N)(I + N|(i-n)(i+n|multiply|expand
++ gets $I-N^3$ after cancelling :: N^3|n^3|n cubed
++ uses $N^3=O$ to get $I$ :: = I|=I|identity
++ compares with $\frac1{1-x}=1+x+x^2+\cdots$, which stops here :: 1/(1-x)|1/(1 - x)|geometric|1 + x
+A: $(I-N)(I+N+N^2)=I+N+N^2-N-N^2-N^3=I-N^3=I$. One side is enough for square matrices. It is the series $\frac1{1-x}=1+x+x^2+\cdots$ with $x$ replaced by $N$. The series stops, because every power from $N^3$ on is zero.
