@@ -65,6 +65,15 @@ return function(b, place, R)
 	star:cone(0, 0, 0, 3, 0, 4.4, 4, "ffd98a", { m = "Neon", flat = true, shadow = false }) star:cone(0, -4.4, 0, 0.1, 3, 4.4, 4, "ffd98a", { m = "Neon", flat = true, shadow = false })
 	K.light(star.p.PrimaryPart, "ffdf9e", 50, 2)
 	b:mark("Top", 0, 52, -8, 10, 4, 10)
+	-- books that got away, circling the tower
+	local flock = T:sub(0, 38, 0):group("Flock", { "Turn" })
+	flock.p:SetAttribute("Speed", 9)
+	flock.p.PrimaryPart = flock:box(0, 0, 0, 0.2, 0.2, 0.2, "ffffff", { t = 1 })
+	for i = 0, 8 do
+		local q = flock:sub(0, 0, 0, i * 40):sub(0, math.sin(i * 1.7) * 13, 48 + (i % 3) * 6, 90):tilt(0, 0, K.rand(-14, 14))
+		local up = 12 + (i % 3) * 9
+		for s = -1, 1, 2 do q:box(s * 2.3, 0, 0, 4.7, 0.3, 6.4, COLS[i % 8 + 1], { rz = s * up }) q:box(s * 2.2, 0.35, 0, 4.3, 0.4, 5.8, "fffdf5", { rz = s * up, shadow = false }) end
+	end
 	-- book houses
 	for i, h in { { 45, 8, -70 }, { 47, -18, -100 }, { -45, 8, 70 }, { -47, -18, 100 }, { -26, -47, 150 }, { 26, -47, -150 } } do
 		local s = b:sub(h[1], 0, h[2], h[3])
@@ -82,7 +91,7 @@ return function(b, place, R)
 		p:cyl(0, 0, 0, 1.5, 2, "f08096", { solid = true }) p:cyl(0, 2, 0, 1.55, 1, "c9d2cc") p:cone(0, 3, 0, 1.5, 1.5, 12, 6, "f0c65a", { solid = true }) p:cone(0, 15, 0, 1.5, 0.4, 3, 6, "f3dcb4", { flat = true })
 		K.light(p:ball(0, 18.6, 0, 0.9, "ffdf9e", { m = "Neon" }), "ffdf9e", 26, 1.2)
 	end
-	for _, p in { { -36, 30 }, { 38, 28 }, { -14, 40 }, { 15, 41 } } do
+	for _, p in { { -36, 30 }, { 38, 28 }, { -14, 40 }, { 30, 38 } } do
 		for k = 0, 2 do book(b, p[1], k * 1.4, p[2], 6 - k * 0.6, 1.4, 4.6, COLS[(k * 3 + p[2]) % 8 + 1], K.rand(0, 180)) end
 	end
 	b:scatter(6, 50, 56, { { 36, 60, -30, 20 }, { -60, -36, -30, 20 }, { -36, 36, -60, -36 } }, function(x, z) b:tree(x, 0, z, K.rand(0.7, 1), "7fa05e") end)

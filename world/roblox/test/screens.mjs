@@ -1,4 +1,4 @@
-// Draws the game's screens from what test/play.luau saw, to check the layout on a phone, a tablet and a computer.
+// Draws the game's screens from what test/play.luau and test/extras.luau saw, to check the layout on a phone, a tablet and a computer.
 //   node test/screens.mjs <screens.json> <folder for the pictures>
 import fs from 'node:fs'; import { createRequire } from 'node:module';
 let pw; try { pw = createRequire('/opt/node22/lib/node_modules/')('playwright'); } catch { pw = (await import('/opt/node22/lib/node_modules/playwright/index.js')).default; }
@@ -20,8 +20,22 @@ for (const [size, [w, h]] of Object.entries(SIZES)) {
         const d = document.createElement('div'), x = slot ? slot[0] : o.p[0] * W + o.p[1] - o.a[0] * sw * k, y = slot ? slot[1] : o.p[2] * H + o.p[3] - o.a[1] * sh * k;
         d.style.cssText = `position:absolute;box-sizing:border-box;left:${x}px;top:${y}px;width:${sw}px;height:${sh}px;transform:scale(${k});transform-origin:0 0;background:${rgb(o.bg, o.bt)};z-index:${o.z};`;
         const r = o.k.find((q) => q.c === 'UICorner'); if (r) d.style.borderRadius = r.r + 'px';
+        const line = o.k.find((q) => q.c === 'UIStroke'); if (line && line.lt < 1) d.style.boxShadow = `0 0 0 ${line.lw}px ${rgb(line.line, line.lt)}`;
+        if (o.model) {
+          const c = document.createElement('canvas'); c.width = sw * 2; c.height = sh * 2; c.style.cssText = `width:${sw}px;height:${sh}px`; d.append(c);
+          const x = c.getContext('2d'), k = sh / o.view, at = (p) => [sw + p[0] * k, sh - p[1] * k];
+          for (const p of o.model) {
+            x.fillStyle = rgb(p.c, 0); x.strokeStyle = 'rgba(0,0,0,.14)'; x.beginPath();
+            if (p.ball) x.arc(...at(p.at), p.ball * k, 0, 7);
+            else {
+              const pts = p.pts.map(at).sort((a, b) => a[0] - b[0] || a[1] - b[1]), half = (l) => { const h = []; for (const q of l) { while (h.length > 1 && (h.at(-1)[0] - h.at(-2)[0]) * (q[1] - h.at(-2)[1]) <= (h.at(-1)[1] - h.at(-2)[1]) * (q[0] - h.at(-2)[0])) h.pop(); h.push(q); } return h.slice(0, -1); };
+              [...half(pts), ...half(pts.reverse())].forEach((q, i) => (i ? x.lineTo(...q) : x.moveTo(...q))); x.closePath();
+            }
+            x.fill(); x.stroke();
+          }
+        }
         if (o.t != null) {
-          const t = document.createElement('div'); t.innerHTML = o.t.replace(/\n/g, '<br>').replace(/<font color="(.+?)">/g, '<span style="color:$1">').replace(/<\/font>/g, '</span>');
+          const t = document.createElement('div'); t.innerHTML = o.t.replace(/\n/g, '<br>').replace(/<font color="(.+?)">/g, '<span style="color:$1">').replace(/<font size="(.+?)">/g, '<span style="font-size:$1px">').replace(/<\/font>/g, '</span>');
           t.style.cssText = `position:absolute;inset:0;display:flex;line-height:1.15;align-items:${o.y === 'Top' ? 'flex-start' : 'center'};justify-content:${{ Left: 'flex-start', Right: 'flex-end' }[o.x] || 'center'};text-align:${o.x.toLowerCase()};color:${rgb(o.tc, o.tt)};font:${/Fredoka/.test(o.f) ? 700 : /500|Medium/.test(o.f) ? 500 : 700} ${o.ts}px ${/Fredoka/.test(o.f) ? '"Arial Rounded MT Bold",Nunito,Quicksand,sans-serif' : 'Montserrat,Arial,sans-serif'}`;
           d.append(t);
         }

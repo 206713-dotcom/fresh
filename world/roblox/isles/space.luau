@@ -15,7 +15,7 @@ local FINDS = {
 
 return function(b, place, R)
 	K.seed(21)
-	b:island(R, { grass = "8f8a78", rock = { "7d6a5c", "5d5450", "423f45" } })
+	b:island(R, { top = "Slate", grass = "8f8a78", rock = { "7d6a5c", "5d5450", "423f45" } })
 	-- launch pad
 	b:cyl(0, 0, -14, 25, 0.6, "6d7274", { solid = true })
 	b:cyl(0, 0.1, -14, 23, 0.6, "82888a", { solid = true })
@@ -42,6 +42,17 @@ return function(b, place, R)
 	r:cyl(0, 27.5, 5.2, 2, 0.8, "2f3b44", { rx = 90 })
 	r:cyl(0, 27.5, 5.45, 1.5, 0.8, "9fe3ea", { rx = 90, m = "Neon" })
 	r:cyl(0, 12, 5.8, 1.4, 0.8, "2f3b44", { rx = 90 })
+	-- searchlights on the rocket
+	for _, q in { { -30, 8 }, { 28, 6 }, { -26, -40 }, { 26, -42 } } do
+		b:box(q[1], 0, q[2], 3, 2, 3, "2f3b44", { solid = true }) b:ball(q[1], 2.6, q[2], 1.4, "fff2cf", { m = "Neon" })
+		local from, to = V3.new(q[1], 2.6, q[2]), V3.new(q[1] * 0.12, 62, -14 + (q[2] + 14) * 0.12)
+		for i = 0, 6 do
+			local p, r = i * math.pi * 2 / 7, 5
+			local function rim(a) return to + V3.new(math.cos(a) * r, 0, math.sin(a) * r) end
+			b:tri(rim(p), rim(p + math.pi * 2 / 7), from, 0.1, "fff2cf", { m = "Neon", t = 0.93, shadow = false })
+		end
+	end
+	K.specks(b:box(0, 1, -14, 14, 1, 14, "ffffff", { t = 1 }), "ffffff", { tex = "smoke_main", rate = 7, life = 5, size = 7, speed = 4, slow = 1, see = 0.8, glow = 0.2, grow = 1.7, rise = 0.5 })
 	-- tower with an arm
 	for _, x in { -13, -9 } do for _, z in { -16, -12 } do b:box(x, 0.6, z, 0.7, 42, 0.7, "c9583e", { solid = true }) end end
 	for y = 4, 40, 6 do
@@ -70,7 +81,7 @@ return function(b, place, R)
 	-- the Moon
 	local M = b:sub(0, 165, -70)
 	local moon = M:group("Moon")
-	moon:island(64, { grass = "c9c7bd", rock = { "aaa79f", "8d8b88", "72727a" }, n = 16, depth = 58, loose = 8 })
+	moon:island(64, { top = "Sand", grass = "c9c7bd", rock = { "aaa79f", "8d8b88", "72727a" }, n = 16, depth = 58, loose = 8 })
 	for _, c in { { 18, 14, 9 }, { -24, 4, 7 }, { -12, -26, 11 }, { 44, -14, 6 }, { -36, -36, 7 }, { 26, 48, 7 }, { -50, 0, 5 }, { 2, 14, 5 } } do
 		moon:cone(c[1], -0.2, c[2], c[3] + 1.6, c[3], 1.7, 11, "d8d6cd", { th = 1.4, solid = true, vary = 0.05 })
 		moon:cyl(c[1], 0, c[2], c[3], 0.15, "a9a69d", { shadow = false })

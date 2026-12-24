@@ -7,16 +7,18 @@ local Fresh = ReplicatedStorage:WaitForChild("Fresh")
 local World = require(Fresh:WaitForChild("World"))
 local Rules = require(Fresh:WaitForChild("Rules"))
 local Questions = require(Fresh:WaitForChild("Questions"))
+local Looks = require(Fresh:WaitForChild("Looks"))
 local Do, Tell = Fresh:WaitForChild("Do"), Fresh:WaitForChild("Tell")
 local Save = require(script:WaitForChild("Save"))
 local TopBoard = require(script:WaitForChild("TopBoard"))
 local world = workspace:WaitForChild("World")
+workspace:SetAttribute("Dusk", workspace:GetServerTimeNow()) -- every server opens at sunset; see client/Sky
 
 local here = {} -- [player] = { save, run, place, asks }
-local games = {}
+local games, Extras = {}, nil
 
 ---------------------------------------------------------------- what every game can use
-local Host = { World = World, Rules = Rules, Questions = Questions, world = world }
+local Host = { World = World, Rules = Rules, Questions = Questions, Looks = Looks, world = world }
 
 function Host.tell(player, ...)
 	if player.Parent == Players then Tell:FireClient(player, ...) end
@@ -58,8 +60,16 @@ end
 
 local function state(player)
 	local me = here[player]
-	if me then Host.tell(player, "state", me.save.data) end
+	if me then Host.tell(player, "state", Extras.view(me)) end
 end
+local function pay(player, n)
+	local me = here[player]
+	if not me or n <= 0 then return end
+	me.save.data.points += n
+	me.save.dirty = true
+	TopBoard.set(player, me.save.data.points)
+end
+Extras = require(script:WaitForChild("Extras"))(Host, here, pay, state)
 
 -- ends a game: works out the pay, saves, and shows the result
 function Host.finish(player, id, stars, line)
@@ -70,15 +80,23 @@ function Host.finish(player, id, stars, line)
 	if run and games[id].clean then games[id].clean(run) end
 	local data = me.save.data
 	local before = data.stars[id] or 0
-	local paid = if stars > 0 then World.pay(stars, before) else 0
-	data.points += paid
-	data.stars[id] = math.max(before, stars)
+	local gold = run ~= nil and run.gold == true
+	local crown = gold and stars >= 2 and not data.gold[id]
+	local paid = if stars > 0 then World.pay(stars, if gold then 3 else before) + (if crown then World.CrownPay else 0) else 0
+	if crown then data.gold[id] = true end
+	if not gold then data.stars[id] = math.max(before, stars) end
 	data.plays += 1
 	me.save.dirty = true
-	TopBoard.set(player, data.points)
+	pay(player, paid)
+	if stars > 0 then
+		Extras.did(player, "win", 1)
+		Extras.did(player, "stars", stars)
+		Extras.did(player, "island", 1, id)
+		Extras.charge(stars)
+	end
 	Host.put(player, Host.spot(id, "Arrive").CFrame)
 	state(player)
-	Host.tell(player, "result", { id = id, stars = stars, line = line, paid = paid, best = data.stars[id], record = stars > before })
+	Host.tell(player, "result", { id = id, stars = stars, line = line, paid = paid, best = data.stars[id] or 0, record = not gold and stars > before, gold = gold, crown = crown, won = gold and stars >= 2 })
 end
 
 ---------------------------------------------------------------- playing
@@ -96,7 +114,7 @@ local function leave(player, quiet)
 	end
 end
 
-local function play(player, id)
+local function play(player, id, gold)
 	local me, place = here[player], World.ById[id]
 	if not me or not place or not games[id] or not Host.root(player) then return end
 	if me.run then
@@ -105,14 +123,16 @@ local function play(player, id)
 		Host.tell(player, "stop")
 	end
 	me.place = id
-	local run = { id = id, player = player, seed = math.random(1, 2 ^ 30), t0 = os.clock(), limit = place.limit }
+	-- the gold round opens with three stars
+	gold = gold == true and place.gold ~= nil and me.save.data.stars[id] == 3
+	local run = { id = id, player = player, gold = gold, seed = math.random(1, 2 ^ 30), t0 = os.clock(), limit = if gold then place.goldLimit else place.limit }
 	me.run = run
 	if place.shared then
 		games[id].join(player)
 		return
 	end
 	local info = games[id].begin(run) or {}
-	info.id, info.limit = id, place.limit
+	info.id, info.limit, info.gold = id, run.limit, gold
 	if run.start ~= false then Host.put(player, run.start or Host.spot(id, "Start").CFrame) end
 	Host.tell(player, "start", info)
 end
@@ -129,9 +149,8 @@ for _, module in script:WaitForChild("Games"):GetChildren() do
 end
 for id in World.ById do
 	local pad = Host.spot(id, "Play")
-	pad:FindFirstChildOfClass("ProximityPrompt").Triggered:Connect(function(player)
-		play(player, id)
-	end)
+	pad.PlayPrompt.Triggered:Connect(function(player) play(player, id) end)
+	if pad:FindFirstChild("GoldPrompt") then pad.GoldPrompt.Triggered:Connect(function(player) play(player, id, true) end) end
 end
 
 Do.OnServerEvent:Connect(function(player, what, a, b, c)
@@ -145,8 +164,19 @@ Do.OnServerEvent:Connect(function(player, what, a, b, c)
 
 	if what == "ready" then
 		state(player)
+		Extras.join(player)
 	elseif what == "play" and type(a) == "string" then
-		play(player, a)
+		play(player, a, b)
+	elseif what == "wear" and type(a) == "string" then
+		Extras.wear(player, a)
+	elseif what == "cube" then
+		Extras.cube(player, a)
+	elseif what == "catch" then
+		Extras.catch(player, a)
+	elseif what == "air" then
+		Extras.air(player, a)
+	elseif what == "launch" and type(a) == "string" then
+		Extras.launch(player, a)
 	elseif what == "leave" then
 		leave(player)
 	elseif what == "go" and type(a) == "string" then
@@ -165,6 +195,7 @@ local function arrive(player)
 	if here[player] then return end
 	here[player] = { save = Save.load(player), place = "plaza", asks = { t = 0, n = 0 } }
 	TopBoard.set(player, here[player].save.data.points)
+	Extras.dress(player)
 	state(player)
 	player.CharacterAdded:Connect(function(character)
 		leave(player, true) -- a new body starts fresh
@@ -202,7 +233,7 @@ end)
 ---------------------------------------------------------------- time limits, falling, and saving now and then
 task.spawn(function()
 	while true do
-		task.wait(0.25)
+		Extras.tick(task.wait(0.25))
 		for player, me in here do
 			local root, run = Host.root(player), me.run
 			if not root then continue end

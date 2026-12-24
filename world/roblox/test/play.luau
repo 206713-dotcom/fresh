@@ -72,7 +72,7 @@ local Do = Fresh.Do
 local function root(p) return p.Character.HumanoidRootPart end
 local function stand(p, cf) root(p).CFrame = cf + V3.new(0, 3, 0) end
 local function find(id, name) return W[id]:FindFirstChild(name, true) end
-local function press(p, id) find(id, "Play").ProximityPrompt.Triggered:Fire(p) end
+local function press(p, id) find(id, "Play").PlayPrompt.Triggered:Fire(p) end
 local function untilResult(p, seconds, each)
 	results[p.Name] = nil
 	local stop = Sim.now + seconds
@@ -97,33 +97,7 @@ local function tap(text)
 end
 
 -- what the player's screen looks like at a few moments, for test/screens.mjs to draw
-local serde, fs, shots = require("@lune/serde"), require("@lune/fs"), {}
-local function shot(name)
-	if not process.args[2] then return end
-	local function dump(i)
-		local o = { c = i.ClassName, n = i.Name, k = {} }
-		local function u(v) return { v.X.Scale, v.X.Offset, v.Y.Scale, v.Y.Offset } end
-		local function h(c) return { math.round(c.R * 255), math.round(c.G * 255), math.round(c.B * 255) } end
-		if i:IsA("GuiObject") then
-			if not i.Visible then return nil end
-			o.p, o.s, o.a, o.bg, o.bt, o.o, o.z = u(i.Position), u(i.Size), { i.AnchorPoint.X, i.AnchorPoint.Y }, h(i.BackgroundColor3), i.BackgroundTransparency, i.LayoutOrder, i.ZIndex
-			if i:IsA("TextLabel") or i:IsA("TextButton") then o.t, o.ts, o.tc, o.tt, o.f, o.x, o.y = i.Text, i.TextSize, h(i.TextColor3), i.TextTransparency, i.FontFace.Family:match("([%w]+)%.json") .. i.FontFace.Weight.Value, i.TextXAlignment.Name, i.TextYAlignment.Name end
-		elseif i.ClassName == "UIScale" then o.scale = i.Scale
-		elseif i.ClassName == "UICorner" then o.r = i.CornerRadius.Offset
-		elseif i.ClassName == "UIListLayout" then o.pad, o.al = i.Padding.Offset, i.HorizontalAlignment.Name
-		elseif i.ClassName == "UIGridLayout" then o.cell, o.gap = u(i.CellSize), u(i.CellPadding) end
-		for _, k in i:GetChildren() do table.insert(o.k, dump(k)) end
-		return o
-	end
-	local cam, hud, was = game:GetService("Workspace").CurrentCamera, Sim.require(scripts.FreshWorld.Hud), nil
-	was, shots[name] = cam.ViewportSize, {}
-	for size, at in { phone = { 844, 390 }, ipad = { 1180, 820 }, upright = { 390, 844 } } do
-		cam.ViewportSize = roblox.Vector2.new(at[1], at[2]) hud.fit()
-		shots[name][size] = dump(gui)
-	end
-	cam.ViewportSize = was hud.fit()
-	fs.writeFile(process.args[2], serde.encode("json", shots))
-end
+local shot = require("./shoot")(Sim, game, gui, Sim.require(scripts.FreshWorld.Hud), process.args[2])
 shot("hello")
 
 ---- Moon Walk

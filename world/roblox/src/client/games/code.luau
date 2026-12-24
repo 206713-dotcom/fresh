@@ -1,6 +1,7 @@
 -- Code the Robot: build a program from blocks, watch it run, fix it.
 return function(ctx)
 	local Hud, C, Rules = ctx.Hud, ctx.World.Colours, ctx.Rules
+	local Levels = Rules.levels(ctx.gold)
 	local screen = ctx.find("Screen").Words
 	local robot, battery, walls = ctx.find("Robot"), ctx.find("Battery"), {}
 	for i = 1, 6 do walls[i] = ctx.find("Wall" .. i) end
@@ -34,7 +35,7 @@ return function(ctx)
 	}
 	local boxes = {}
 	local function write(now)
-		local L = Rules.RobotLevels[level]
+		local L = Levels[level]
 		for _, b in boxes do b:Destroy() end
 		boxes = {}
 		local lines = {}
@@ -53,7 +54,7 @@ return function(ctx)
 		screen.Code.Text = if #lines > 0 then table.concat(lines, "\n") else "# your code goes here"
 	end
 	local function set()
-		local L = Rules.RobotLevels[level]
+		local L = Levels[level]
 		robot:PivotTo(spot(L.start[1], L.start[2], L.start[3]))
 		battery:PivotTo(spot(L.goal[1], L.goal[2], 0))
 		for i, w in walls do
@@ -64,7 +65,7 @@ return function(ctx)
 	local repeatButton
 	local function load()
 		program, running = "", false
-		local L = Rules.RobotLevels[level]
+		local L = Levels[level]
 		set()
 		write()
 		repeatButton.Visible = L.loop == true
@@ -72,7 +73,7 @@ return function(ctx)
 		Hud.goal(("Board %d of 4"):format(level), L.tip)
 	end
 	local function add(s)
-		local L = Rules.RobotLevels[level]
+		local L = Levels[level]
 		if running or string.sub(program, -1) == "O" then return end
 		if #program >= L.slots then
 			Hud.shout("Full!", ("This board has %d steps. Undo one."):format(L.slots), C.peach, 1.4)
@@ -99,7 +100,7 @@ return function(ctx)
 	key("Run", 122, C.lime, function()
 		if running or #program == 0 then return end
 		running = true
-		local mine, L = level, Rules.RobotLevels[level]
+		local mine, L = level, Levels[level]
 		set()
 		ctx.send(level, program) -- the server runs it too, and its answer is the one that counts
 		local path, how = Rules.robot(L, program)

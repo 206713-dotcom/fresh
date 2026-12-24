@@ -17,7 +17,7 @@ return function(Host)
 		Host.tell(run.player, "step", "landed", i)
 		if i == 8 then
 			local t = Host.elapsed(run)
-			Host.finish(run.player, "planets", math.max(1, Host.Rules.stars(t, 50, 80, 999)), ("Mercury to Neptune in %d seconds."):format(math.ceil(t)))
+			Host.finish(run.player, "planets", math.max(1, if run.gold then Host.Rules.stars(t, 45, 90, 999) else Host.Rules.stars(t, 50, 80, 999)), ("Mercury to Neptune in %d seconds."):format(math.ceil(t)))
 		end
 	end
 	function M.timeout(run) Host.finish(run.player, "planets", if run.at >= 5 then 1 else 0, ("You reached planet %d of 8."):format(run.at)) end

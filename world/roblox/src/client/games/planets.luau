@@ -5,6 +5,14 @@ return function(ctx)
 		local p = ctx.find("Planet" .. at + 1)
 		if p then ctx.point(p.Position, p:GetAttribute("Title")) end
 	end
+	local decks = {}
+	for i = 1, 8 do decks[i] = ctx.find("Deck" .. i).Color end
+	ctx.after(function()
+		for i, colour in decks do
+			local deck = ctx.find("Deck" .. i)
+			deck.Transparency, deck.CanCollide, deck.Color = 0, true, colour
+		end
+	end)
 	aim()
 	Hud.clock(nil)
 	ctx.every(function()
@@ -24,6 +32,19 @@ return function(ctx)
 			Hud.goal(("Planet %d of 8"):format(i))
 			Hud.shout(p:GetAttribute("Title"), p:GetAttribute("Fact"), C.lime, 2)
 			aim()
+			if not ctx.gold then return end
+			-- gold: what you stand on melts, and comes back after you have gone
+			local deck = ctx.find("Deck" .. i)
+			task.spawn(function()
+				for k = 1, 6 do
+					task.wait(0.4)
+					if not ctx.live() then return end
+					deck.Color = if k % 2 == 1 then C.no else C.cream
+				end
+				deck.Transparency, deck.CanCollide = 1, false
+				task.wait(1.4)
+				if ctx.live() then deck.Transparency, deck.CanCollide, deck.Color = 0, true, decks[i] end
+			end)
 		end,
 	}
 end

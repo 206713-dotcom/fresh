@@ -15,7 +15,7 @@ local PLANETS = {
 
 return function(b, place, R)
 	K.seed(31)
-	b:island(R, { grass = "5d6b8c", rock = { "565273", "433f60", "322f4c" } })
+	b:island(R, { top = "Slate", grass = "5d6b8c", rock = { "565273", "433f60", "322f4c" } })
 	-- a dark star floor
 	b:cyl(0, 0, -6, 33, 0.4, "3b3a63", { solid = true })
 	b:cyl(0, 0.1, -6, 31, 0.4, "2a2950", { solid = true })
@@ -76,8 +76,7 @@ return function(b, place, R)
 		local x, z = spot()
 		local cy = y - r * 0.78
 		b:gem(x, cy, z, r, 10, p[4][2], { rings = 7, vary = 0.05, bands = { p[4][1], p[4][2], p[4][3], p[4][4], p[4][3], p[4][2], p[4][1] } })
-		b:cyl(x, y - 0.8, z, flat, 0.8, p[4][2], { solid = true })
-		b:cyl(x, y - 0.7, z, flat * 0.8, 0.75, K.shade(p[4][2], 0.25), { solid = true })
+		b:cyl(x, y - 0.8, z, flat, 0.82, K.shade(p[4][2], 0.15), { solid = true, n = "Deck" .. i })
 		if i == 5 then b:gem(x + 6, cy - 1, z + 8.6, 2.6, 7, "c1583a", { rings = 3 }) end
 		if i == 6 then
 			for k = 0, 27 do

@@ -288,7 +288,7 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 - After changing any of these run `node --test tests/community.test.mjs`, and raise the `?v=` on the pages (isle.js is loaded from showcase.js and jam.js).
 
 ### Fresh World (world/)
-- The Roblox world of everything Fresh has made (asked for by Linze, 23 December 2026: "stunning visuals as well as easy to understand"): a plaza and nine islands, each a Fresh project with its own small game. The whole place is written in code in world/roblox (README there: build, test, publish); never edit it only in Studio. Linze or Junyi publish it.
+- The Roblox world of everything Fresh has made (asked for by Linze, 23 December 2026: "stunning visuals as well as easy to understand"): a plaza and nine islands, each a Fresh project with its own small game. The whole place is written in code in world/roblox (README there: build, test, publish); never edit it only in Studio. Linze or Junyi publish it. Sparks buy pets, trails and gliders; there are launch pads, gliding, daily quests, hidden cubes, star showers and gold rounds (Linze, 24 December 2026: "make the roblox much betterr"). After changing the game run `test/play` and `test/extras`.
 - world/index.html flies round the game's own parts (world.json) in the community look (community/look.css, bar.js). Names and rule sentences come from world/roblox/src/shared/World.luau through js/places.js: change them there and build again. `ROBLOX` at the top of js/tour.js is the game's link; empty means "Opening on Roblox soon". Run `node --test tests/world.test.mjs` after changing either.
 - Inside the game: no links, no website or school name. Its points are Sparks, not GIS Points.
 
