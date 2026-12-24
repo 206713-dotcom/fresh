@@ -2680,8 +2680,24 @@
     }
 
     /* ---------- load / reload the merged 86-video list ---------- */
+    /* Keep #video/<id> in the address bar as the current video changes so the
+       open video can be linked to and survives a reload. pushState avoids a
+       hashchange that would tear down and re-mount this very player. */
+    function syncVideoHash(id) {
+      if (!id || typeof window === "undefined") return;
+      var loc = window.location || (typeof location !== "undefined" ? location : null);
+      var hist = window.history || (typeof history !== "undefined" ? history : null);
+      if (!loc) return;
+      var next = "#video/" + encodeURIComponent(id);
+      if (loc.hash === next) return;
+      try {
+        if (hist && typeof hist.pushState === "function") hist.pushState(null, "", next);
+        else loc.hash = next;
+      } catch (e) { }
+    }
     function loadInto(id) {
       currentId = id;
+      syncVideoHash(currentId);
       var tok = ++loadToken;
       stopNarr();
       try { aud.removeAttribute("src"); aud.load(); } catch (e) {}
