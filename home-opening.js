@@ -4,10 +4,7 @@
 // It is one short timed move that the scroll only starts: scrolling itself does no work here, and the cube and the
 // mascot stay in their own band between the headline and the Browse button, so they never cover anything.
 // Frames are drawn only while something is still moving; with "reduce motion" the cube stays centered. Decorative only.
-// This is the opening without the film. Where the film runs (home-film.js, .is-film on <html>) it draws the cube
-// itself, and this file only starts if the film has to stop.
-(function start() {
-  if (document.documentElement.classList.contains('is-film')) return addEventListener('fresh-film-off', start, { once: true });
+(() => {
   const stage = document.querySelector('[data-roll-stage]');
   const cube = stage?.querySelector('.roll-cube');
   const body = stage?.querySelector('.roll-body');

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build with AI | Fresh</title>
+<meta name="description" content="Never coded? Nine short quests take you from one sentence to your own game or website, made with an AI. Run it right on the page.">
+<meta name="theme-color" content="#0b1d1a">
+<link rel="canonical" href="https://gisfresh.me/build-with-ai/">
+<link rel="icon" href="../fresh.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/home/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../community/look.css?v=4">
+<link rel="stylesheet" href="build.css?v=2">
+<link rel="stylesheet" href="../gis-points.css?v=9">
+<script src="../fresh-lite.js?v=1"></script>
+<script src="../gis-points.js?v=25"></script>
+<script src="../fresh-class.js?v=3" data-subject="any" defer></script>
+</head>
+<body class="fc">
+<main id="main">
+<div id="home">
+  <section class="fc-hero bw-hero" data-time="sunset" aria-labelledby="title">
+    <div class="bw-sky" aria-hidden="true"></div>
+    <img class="bw-still" src="img/castle.webp?v=1" alt="" width="560" height="520">
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div class="fc-wrap">
+      <div class="fc-say">
+        <h1 id="title">Say it. <em>Build it.</em></h1>
+        <p class="bw-sentence bw-toy" id="toy"></p>
+        <p class="bw-hint">Tap a word to change the world.<button class="bw-link" data-act="shuffle">Surprise me</button></p>
+        <p class="fc-lede">Making things with an AI feels like this. Nine short quests take you to your own game or website, even if you’ve never coded.</p>
+        <div class="fc-row"><a class="fc-btn" id="go" href="#q-page-1">Start the first quest</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fc-sec bw-quests" id="quests" aria-labelledby="qt">
+    <div class="fc-wrap">
+      <div class="fc-top"><div><h2 id="qt">Nine quests</h2><p class="fc-p">Go in order, or jump to the one you want. Each one ends with something that works. <span id="count"></span></p></div></div>
+      <ol class="bw-path" id="path"></ol>
+      <a class="bw-free" href="#free-1"><img src="img/anything.webp?v=1" alt="" width="560" height="520" loading="lazy"><span><b>Build anything</b>Already have an idea? Skip the steps and go straight to the bench.</span></a>
+    </div>
+  </section>
+
+  <section class="fc-sec bw-shelf" id="shelf" aria-labelledby="st" hidden>
+    <div class="fc-wrap"><div class="fc-top"><div><h2 id="st">Your builds</h2><p class="fc-p">Kept in this browser only. Download the ones you care about.</p></div></div><ul class="bw-mine" id="mine"></ul></div>
+  </section>
+
+  <section class="fc-sec fc-paper" id="before" aria-labelledby="bt">
+    <div class="fc-wrap bw-before">
+      <div><h2 id="bt">Before you start</h2><p class="fc-p">You need a browser and an AI you can chat to. The free versions are enough.</p><ul class="bw-ais" id="ais"></ul><p class="fc-p">Some countries set a higher age. If you can’t use one, every quest has a copy made by Fresh, so you can still finish it.</p></div>
+      <ul class="bw-rules">
+        <li><b>Keep yourself out of it</b>Never give an AI your full name, face, address, passwords or anything about a friend.</li>
+        <li><b>Check what it tells you</b>An AI can sound sure and be wrong. If your build shows facts, look them up.</li>
+        <li><b>Say that you used it</b>Building with AI here is the point. For schoolwork, follow your teacher’s rules.</li>
+        <li><b>What you run stays here</b>Your code runs in its own box on this page. Fresh can’t see it, and it can’t touch the rest of Fresh.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="fc-sec bw-last" aria-labelledby="lt">
+    <div class="fc-wrap"><h2 id="lt">Made something?</h2><p class="fc-p">Put it in the Showcase next to everything else the community has built, or bring your skills to the next Jam.</p><div class="fc-row"><a class="fc-btn" href="../showcase/#send">Send us your build</a><a class="fc-btn is-quiet" href="../jam/">See the Jam</a></div></div>
+  </section>
+</div>
+<div id="quest" hidden></div>
+</main>
+<dialog id="player" class="bw-player" aria-label="Your build"><button class="fc-x" data-act="close" aria-label="Close">×</button><div id="stage"></div></dialog>
+<script src="../community/bar.js?v=3" data-page="build-with-ai" defer></script>
+<script src="blocks.js?v=1" defer></script>
+<script src="world.js?v=2" defer></script>
+<script src="builds/builds.js?v=1" defer></script>
+<script src="quests.js?v=1" defer></script>
+<script src="bench.js?v=1" defer></script>
+<script src="app.js?v=2" defer></script>
+</body>
+</html>

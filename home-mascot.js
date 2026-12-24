@@ -7,7 +7,6 @@
 // made by scripts/render-mascot.py), so each frame only moves one picture. A student who has dressed their avatar in
 // the Shop sees their own avatar instead, drawn once and put in the same poses by home-mascot.css. At Christmas
 // (home-festive.js) the starting look wears a Santa hat: two more pictures. Decorative only.
-// In the opening film (home-film.js) it rides a few of the blocks instead: R.film says where, each frame.
 (() => {
   const R = window.FreshRoll = window.FreshRoll || {};
   const FRAMES = ['sit', 't0'];
@@ -15,7 +14,7 @@
   const FEET = .932;  // its feet, as a fraction of the picture's side (see scripts/render-mascot.py)
   const HOP = .5;     // how high it hops off the cube, in cube sides
   const ROOM = .2;    // how far above its seat it may rise: home-opening.js keeps .22 free above it
-  const POP = R.film ? 1350 : 1050;   // it pops up this long after the page starts, once the cube is there
+  const POP = 1050;   // it pops up this long after the page starts, once the cube has landed (home-opening.css)
   const phone = matchMedia('(max-width: 760px)');
   // What counts as the student's own look (a pet or a backdrop alone does not change the character)
   const OWN = ['colour', 'face', 'outfit', 'hat', 'extra'];
@@ -43,8 +42,7 @@
     const layer = document.createElement('div');
     layer.className = 'fresh-mascot-layer';
     layer.append(el);
-    (R.film ? R.stage : document.body).append(layer);
-    addEventListener('fresh-film-off', () => document.body.append(layer), { once: true });
+    document.body.append(layer);
     inner.addEventListener('animationend', () => el.classList.remove('is-jolt'));
     // off screen it is not drawn and its animations stop: home-mascot.css
     if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => el.classList.toggle('is-away', !entry.isIntersecting)).observe(el);
@@ -114,20 +112,11 @@
     el.hidden = off;
     if (off) return;
     const size = R.size;
-    const fa = Math.round(size * FA);
+    const fa = size * FA;
     if (fa !== lastFa) {
       lastFa = fa;
       el.style.width = el.style.height = fa.toFixed(1) + 'px';
       if (av) av.style.setProperty('--fa-size', fa.toFixed(1) + 'px');
-    }
-    if (R.film) {
-      const { x, y, scale, turn, air, still } = R.film;
-      show(air ? 't0' : 'sit');
-      if (inAir && !air) { el.classList.remove('is-jolt'); void el.offsetWidth; el.classList.add('is-jolt'); }
-      inAir = air;
-      el.style.transformOrigin = `50% ${FEET * 100}%`;
-      el.style.transform = `translate3d(${(x - fa / 2).toFixed(1)}px, ${(y - FEET * fa).toFixed(1)}px, 0) rotate(${turn.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-      return;
     }
     // the picture's top left when it sits on the cube, on the page: where the cube is now, and where it started
     const at = R.along(p);

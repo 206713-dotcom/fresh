@@ -379,6 +379,18 @@ const faqs = [
   { id: 'atlas', k: 'atlas', q: 'What is Celestial Atlas?', kw: 'celestial atlas astronomy planets stars galaxies black hole rocket moon phases seasons orbits redshift hubble space physics lessons',
     a: 'Celestial Atlas is a 3D astronomy site: explore the planets, stars and galaxies, fly a rocket to the Moon, and take short lessons with quizzes for the space topics in IGCSE and A Level Physics.',
     links: [['Celestial Atlas', 'celestial-atlas/index.html'], ['Space physics lessons', 'celestial-atlas/index.html#learn']] },
+  { id: 'showcase', k: 'showcase', q: 'What has Fresh made with AI?', kw: 'showcase made built with ai projects games send my build submit community makers how it was made',
+    a: 'The Showcase has everything the community has made with AI: games, space worlds, 3D labs and study sites, with how each one was made. You can send in your own build there too.',
+    links: [['Showcase', 'showcase/index.html'], ['Send us your build', 'showcase/index.html#send']] },
+  { id: 'build', k: 'build', q: 'How do I start building with AI?', kw: 'build with ai vibe coding learn to code make a game website never coded beginner first game roblox obby quests prompt',
+    a: 'Build with AI has nine short quests that take you from one sentence to your own game or website, even if you have never coded. You can run what you make right on the page.',
+    links: [['Build with AI', 'build-with-ai/index.html'], ['Build anything', 'build-with-ai/index.html#free-1']] },
+  { id: 'world', k: 'world', q: 'What is Fresh World?', kw: 'fresh world roblox game islands play with friends obby multiplayer',
+    a: 'Fresh World is everything Fresh has built as nine islands on Roblox, with a small game on each. It opens on Roblox soon; until then you can fly round it on its page.',
+    links: [['Fresh World', 'world/index.html']] },
+  { id: 'jam', k: 'jam', q: 'What is Fresh Jam?', kw: 'jam game jam hackathon weekend build theme vote competition idea machine',
+    a: 'Fresh Jam is a weekend where everyone gets the same theme and builds something with AI, then everyone plays the entries and votes. The page has the dates, the rules and an idea machine.',
+    links: [['Fresh Jam', 'jam/index.html'], ['Get an idea', 'jam/index.html#ideas']] },
 ];
 
 /* ---------- 5. searchable content: lessons and key terms ---------- */
@@ -490,6 +502,10 @@ const pages = [
   ['science', 'Fresh Science hub', 'subjects/science.html', 'Fresh Biology, Quilio Chemistry and Twistor Physics in one place.'],
   ['space', 'Since 1958: Beyond', 'since-1958/index.html', 'An interactive 3D tour of NASA’s machines on the Moon, Mars and in deep space.'],
   ['atlas', 'Celestial Atlas', 'celestial-atlas/index.html', 'Planets, stars and galaxies in 3D, with IGCSE and A Level space physics lessons.'],
+  ['showcase', 'Showcase', 'showcase/index.html', 'Everything the community has made with AI, how it was made, and where to send your own build.'],
+  ['build', 'Build with AI', 'build-with-ai/index.html', 'Nine short quests to your first game or website made with AI, for anyone who has never coded.'],
+  ['world', 'Fresh World', 'world/index.html', 'Nine islands to play with your friends, opening on Roblox soon. Fly round them now.'],
+  ['jam', 'Fresh Jam', 'jam/index.html', 'Build something with AI in a weekend. Dates, rules and an idea machine.'],
 ].map(([id, name, url, desc]) => { if (!has(url)) throw new Error('page missing: ' + url); return { id, name, url, desc }; });
 
 for (const s of subjects) if (s.example && !items.some(x => x[1] === s.id && plain(x[2]).toLowerCase().includes(s.example))) throw new Error(`example "${s.example}" is not among ${s.id}'s items`);
