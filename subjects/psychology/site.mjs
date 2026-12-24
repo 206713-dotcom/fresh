@@ -1,6 +1,6 @@
 // Fresh Psychology: Cambridge International AS & A Level Psychology 9990. What each field does is described at the top of ../course-kit/build.mjs.
 export default {
-  v: '1', name: 'Psychology', code: '9990', ns: 'psy', lang: 'en-GB', earn: 'Psychology', label: 'Cambridge AS & A Level 9990, exams 2024 to 2030', theme: '#1c1838', planner: false,
+  v: '2', name: 'Psychology', code: '9990', ns: 'psy', lang: 'en-GB', earn: 'Psychology', label: 'Cambridge AS & A Level 9990, exams 2024 to 2030', theme: '#1c1838', planner: false,
   desc: 'Fresh Psychology for Cambridge AS & A Level 9990: the twelve core studies as case files, research methods, the A Level options, experiments to try and practice papers.',
   keys: [], task: 'Try it', searchEg: 'obedience', keynotes: '',
   home: { h1: 'Psychology', line: 'Open the case files. See how people think, learn, dream and obey, then judge the evidence yourself.', h2: 'The whole course', sub: 'Twelve core studies, the methods behind them, and the four options of A Level.', hint: 'Tap a part of the brain' },

@@ -6,7 +6,7 @@
 // look.css change, and KIT here when a file in this folder changes, so browsers fetch them again. Never rename a lesson's id: saved work and the Planner go by it.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
-const KIT = '2', here = new URL('.', import.meta.url), require = createRequire(import.meta.url), Guide = require('./parse.js'), Mock = require('./mock.js');
+const KIT = '3', here = new URL('.', import.meta.url), require = createRequire(import.meta.url), Guide = require('./parse.js'), Mock = require('./mock.js');
 export const SITES = ['french', 'spanish', 'malay', 'psychology', 'photography', 'art', 'esl'];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const I = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
