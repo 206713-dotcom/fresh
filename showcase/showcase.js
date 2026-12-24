@@ -5,7 +5,7 @@
   const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfYV1USCUhzJ-70F1oUxAFJ9J42jsDEeH8C8OhPeyzFAtFntg/viewform';   // Fresh's general message form
   const V = 1;                                                                                                          // raise when posters or islands change
   const YOURS = { id: 'yours', isle: 'yours', sky: ['#f0b27c', '#306657', '#091a17', '#ffe6a8'], name: 'This one is yours', line: 'An empty island, waiting. Make a game, a site or something weird with AI, and it goes here.' };
-  const L = [...B, YOURS], N = L.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const L = [...B, YOURS], N = L.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
   const away = (b) => (/^https:/.test(b.href) ? ' target="_blank" rel="noopener"' : '');
   const night = (b) => `--h:${b.sky[0]};--m:${b.sky[1]};--t:${b.sky[2]}`, clear = () => history.replaceState(null, '', location.pathname + location.search);
 
@@ -20,7 +20,7 @@
     if (!sky) $('still').style.cssText = `${night(b)};--p:url("posters/${b.id}.webp?v=${V}")`; now = i; if (quiet) return;
     dots.forEach((x2, n) => (n === i ? x2.setAttribute('aria-current', 'true') : x2.removeAttribute('aria-current')));
     const put = () => {
-      $('hello').hidden = true; $('pick').hidden = false; $('p-name').textContent = b.name; $('p-name').classList.toggle('is-long', b.name.length > 15); $('p-line').textContent = b.line;
+      only('pick'); $('p-name').textContent = b.name; $('p-name').classList.toggle('is-long', b.name.length > 15); $('p-line').textContent = b.line;
       $('p-win').hidden = !b.award; $('p-win').innerHTML = b.award ? `${LAUREL}<span>${esc(b.award)}</span>` : '';
       const o = $('p-open'), h = $('p-how'), mine = b === YOURS; o.href = mine ? '#send' : b.href; o.textContent = mine ? 'Send us your build' : 'Open it'; if (/^https:/.test(b.href || '')) { o.target = '_blank'; o.rel = 'noopener'; } else o.removeAttribute('target');
       h.href = mine ? '../jam/' : '#' + b.id; h.textContent = mine ? 'Join the next Jam' : 'How we made it'; say.classList.remove('is-off');
@@ -29,10 +29,12 @@
   }
   const LAUREL = '<svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor"><path d="m24 13 3.1 6.6 7.2.9-5.3 5 1.4 7.1L24 29.1l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/><path id="lf" d="M12 38c-4-1-6-3-7-6 4 0 6 2 7 6ZM7 30c-3-2-4-5-4-8 3 1 5 4 4 8ZM5.500 21c-2-3-2-6 0-9 2 3 2 6 0 9ZM8 13c0-4 1-6 4-8 1 3 0 6-4 8Z"/><path transform="matrix(-1 0 0 1 48 0)" d="M12 38c-4-1-6-3-7-6 4 0 6 2 7 6ZM7 30c-3-2-4-5-4-8 3 1 5 4 4 8ZM5.500 21c-2-3-2-6 0-9 2 3 2 6 0 9ZM8 13c0-4 1-6 4-8 1 3 0 6-4 8Z"/></svg>'.replace(' id="lf"', '');
   const mod = (n) => ((n % N) + N) % N;
-  let mine = false;                   // true once the student has picked: the sky stops turning by itself
-  const pick = (i, step) => { mine = true; i = mod(i); if (sky) sky.go(i, step); front(i); };
+  const pick = (i, step) => { i = mod(i); if (sky) { if (!sky.wall) sky.go(i, step); } else front(i); };
+  const only = (id) => { for (const x of say.children) x.hidden = x.id !== id; };
+  const hello = (i = Math.max(0, now), first) => { clearTimeout(swap); if (first || !$('hello').hidden) only('hello'); else { say.classList.add('is-off'); swap = setTimeout(() => { only('hello'); say.classList.remove('is-off'); }, 190); } front(i, true); };       // back at the top
+  const whole = () => { clearTimeout(swap); say.classList.add('is-off'); swap = setTimeout(() => { only('whole'); say.classList.remove('is-off'); }, 190); };                    // every poster at once
   dock.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i); });
-  $('prev').onclick = () => pick(now - 1, -1); $('next').onclick = () => pick(now + 1, 1); $('start').onclick = () => { pick(now); $('p-open').focus({ preventScroll: true }); };
+  $('prev').onclick = () => pick(now - 1, -1); $('next').onclick = () => pick(now + 1, 1); $('start').onclick = () => { if (root.classList.contains('sc-film')) scrollTo({ top: hero.parentNode.offsetTop + innerHeight * .55, behavior: 'smooth' }), setTimeout(() => $('p-open').focus({ preventScroll: true }), 900); else { pick(now); $('p-open').focus({ preventScroll: true }); } };
   addEventListener('keydown', (e) => { if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || hero.getBoundingClientRect().bottom < innerHeight * .5) return; e.preventDefault(); const d = e.key === 'ArrowLeft' ? -1 : 1; pick(now + d, d); });
   front(0, true);
   // Freshly, the Game and GIS Points stand above the row while it is on the screen
@@ -81,67 +83,20 @@
   });
   $('send-back').onclick = () => step(false);
   document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#send"]'); if (a) { e.preventDefault(); openSend(); } });
+  // to the wall at once, not through the whole film on the way
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#all"]')) { root.style.scrollBehavior = 'auto'; setTimeout(() => { root.style.scrollBehavior = ''; }, 100); } });
   function byHash() { const h = location.hash.slice(1), b = B.find((x) => x.id === h); if (h === 'send') openSend(); else if (b) open(b); else if (about.open) about.close(); }
   addEventListener('hashchange', byHash); byHash();
 
-  /* the sky itself */
+  /* the sky itself: sky.js, once the page is up. Without it (no WebGL, or it breaks) the front build's poster stands there and everything else works */
   const load = (s) => new Promise((ok, no) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = no; document.head.append(e); });
+  const flat = () => { root.classList.remove('sc-film'); hero.classList.remove('is-live', 'is-wall'); say.classList.remove('is-fly'); sky = null; if ($('hello').hidden && $('pick').hidden) hello(); front(Math.max(0, now), !$('hello').hidden); };
   async function start() {
-    try { await load('../practical/vendor/three.min.js'); await load('../community/isle.js?v=2'); await load(`isles.js?v=${V}`); } catch { return; }
-    const cv = $('isles'), F = window.FreshIsle, st = F && F.stage(cv, { horizon: .13, sun: [.93, .4], shade: 5.5, light: [8, 13, 12], look: L[now].sky }); if (!st) return;
-    // where each island stands, by its place in the queue (0 is in front): across the free part of the screen and up it (-1 to 1), and how far away
-    const WIDE = [[-1, -.25, -2.3, 15], [0, .02, -.12, 18.5], [1, .74, .3, 31], [2, -.44, .42, 40], [3, .16, .56, 50], [4, .84, .62, 60], [5, -.3, .68, 72], [6, .46, .72, 86]];
-    // (on an upright screen the front one is fitted between the words and the row, whatever their height: see room)
-    const TALL = [[-1, -.4, -2.3, 15], [0, 0, -.2, 21], [1, .66, .0, 50], [2, -.68, .02, 56], [3, .2, .1, 76], [4, -.3, .12, 92], [5, .84, .13, 104]];
-    const v = new THREE.Vector3(), made = new Map(); let tall = false, side = .6, at = now, to = now, rise = still ? 1 : 0, sink = 0, jump = -1, held = null, idle = 0, tickN = 0, ptr = [0, 0], ease = [0, 0];
-    const BACK = TALL.map((k) => k[2]); let gap = null;
-    function room(tan, dt) {
-      if (tickN % 10 === 1 || !gap || !dt) { const r = hero.getBoundingClientRect(), say = [$('hello'), $('pick')].find((x) => !x.hidden).getBoundingClientRect(), g = [(say.bottom - r.top + 8) / r.height, ($('dock').getBoundingClientRect().top - r.top - 6) / r.height]; room.to = g; if (!gap || !dt) gap = g; }
-      const k = Math.min(1, dt * 5); gap = [gap[0] + (room.to[0] - gap[0]) * k, gap[1] + (room.to[1] - gap[1]) * k];
-      const D = Math.max(21, Math.min(38, 7.4 / (2 * tan * Math.max(.1, gap[1] - gap[0])))); TALL[1][3] = D; TALL[1][2] = 1 - gap[0] - gap[1] + .1 / (tan * D);
-      for (let q = 2; q < TALL.length; q++) TALL[q][2] = BACK[q] + Math.min(0, .7 - 2 * gap[0]);
-    }
-    const depth = () => (tall ? TALL : WIDE).length - 2;
-    // islands are built when they come near and thrown away when they are long gone, so only about a dozen exist at once
-    function isle(i) { let o = made.get(i); if (!o) { const m = F.make[L[i].isle](), g = new THREE.Group(); g.add(m.group); g.traverse((x) => { x.userData.i = i; x.castShadow = false; }); st.scene.add(g); o = { m, g, i, hop: 0, cast: false }; made.set(i, o); } o.used = tickN; return o; }
-    function tidy() { if (made.size < 15) return; const old = [...made.values()].sort((a, b) => a.used - b.used)[0]; if (old.used > tickN - 60) return; st.scene.remove(old.g); old.g.traverse((x) => { if (x.geometry) x.geometry.dispose(); if (x.material) x.material.dispose(); }); made.delete(old.i); }
-    function place(t, dt) {
-      tickN++; const D0 = depth();
-      if (dt) {
-        ease[0] += (ptr[0] - ease[0]) * dt * 2; ease[1] += (ptr[1] - ease[1]) * dt * 2; idle += dt;
-        if (jump >= 0) { sink = Math.min(1, sink + dt / .26); if (sink >= 1) { at = to = jump; jump = -1; sink = 0; rise = .2; } }
-        else { rise = Math.min(1, rise + dt / 1.5); if (!held) at += (to - at) * (1 - Math.exp(-dt * 5)); }
-      }
-      const c = st.camera; c.position.set(ease[0] * .7, 3.4 + ease[1] * .3, 18.5); c.lookAt(ease[0] * .15, .4, 0); c.updateMatrixWorld();
-      const K = tall ? TALL : WIDE, tan = Math.tan(c.fov * Math.PI / 360), base = Math.floor(at + .001), want = new Set(); let built = 0; if (tall) room(tan, dt);
-      for (let q = -1; q <= D0 + 1; q++) { const i = mod(base + q), d = base + q - at; if (d <= -1 || d >= D0 + .98 || want.has(i)) continue; if (!made.has(i) && dt && d > .6) { if (built) continue; built++; } want.add(i);
-        const o = isle(i); o.g.visible = true; let j = 1; while (j < K.length - 1 && K[j][0] < d) j++;
-        const A = K[j - 1], B2 = K[j], u = Math.max(0, Math.min(1, (d - A[0]) / (B2[0] - A[0]))), e = u * u * (3 - 2 * u), mix = (k) => A[k] + (B2[k] - A[k]) * (k === 3 ? u : e);
-        const D = mix(3), X = mix(1) * side * tan * D * c.aspect, Y = mix(2) * tan * D, up = 1 - Math.pow(1 - Math.max(0, Math.min(1, rise * 1.5 - Math.max(0, Math.min(d, 6)) * .08)), 3), open = up * (1 - sink * sink), end = Math.min(1, Math.max(.001, (D0 + 1 - d) * 1.6));
-        o.hop = Math.max(0, o.hop - dt * 1.6);
-        v.set(X, Y - (1 - open) * D * .42, -D).applyMatrix4(c.matrixWorld);
-        o.g.position.set(v.x, v.y - .6 + Math.sin(t * .7 + i * 1.9) * .1 + Math.sin(o.hop * Math.PI) * .7, v.z); o.g.scale.setScalar((.55 + .45 * open) * end); o.g.rotation.y = .32 - mix(1) * .5 + Math.sin(t * .22 + i) * .12;
-        if (d < 1.6 || !dt || (tickN + i) % 3 === 0) o.m.tick(t + i * 3);       // far islands move at a third of the rate: nobody can tell
-        const cast = d < .7; if (cast !== o.cast) { o.cast = cast; o.g.traverse((x) => { if (x.isMesh && x.material.isMeshLambertMaterial) x.castShadow = cast; }); }
-      }
-      made.forEach((o) => { if (!want.has(o.i)) o.g.visible = false; }); if (tickN % 30 === 0) tidy();
-    }
-    st.size = (w, h) => { tall = w < 761 || h > w; const c = st.camera; c.fov = tall ? Math.min(50, Math.max(28, 2 * Math.atan(3.15 / 21 / (w / h)) * 57.3)) : 31; side = tall ? 1 : .6;
-      if (tall) c.setViewOffset(w, h, 0, 0, w, h); else c.setViewOffset(w, h, -w * .2, h * .02, w, h); };
-    st.frame = place; st.fit(); hero.classList.add('is-live');
-    const turn = (n) => { to = Math.round(to) + n; idle = 0; st.look(L[mod(to)].sky); if (still) { at = to; st.draw(); } };
-    sky = { st, go(i, dir) { idle = 0; const cur = mod(Math.round(to)); let d = mod(i - cur + Math.floor(N / 2)) - Math.floor(N / 2); if (dir) d = dir; if (d === 0) { const o = made.get(i); if (o) o.hop = 1; return; } st.look(L[i].sky); if (still) { at = to = i; st.draw(); } else if (d >= -1 && d <= 2) to = Math.round(to) + d; else { jump = i; sink = 0; } }, info: () => ({ made: made.size, calls: st.R.info.render.calls, tris: st.R.info.render.triangles }) };
-    // drag the sky to turn it, tap an island to bring it to the front, tap the one in front to open its card
-    const ray = new THREE.Raycaster();
-    cv.addEventListener('pointerdown', (e) => { if (jump >= 0) return; held = { x: e.clientX, y: e.clientY, at, last: e.clientX, v: 0 }; cv.setPointerCapture(e.pointerId); });
-    cv.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); if (e.pointerType === 'mouse') ptr = [(e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2]; if (!held) return; held.v = held.v * .6 + (e.clientX - held.last) * .4; held.last = e.clientX; at = held.at - Math.max(-1.4, Math.min(1.4, (e.clientX - held.x) / Math.min(r.width * .3, 330))); if (still) st.draw(); });
-    const drop = (e) => { if (!held) return; const h = held; held = null; idle = 0;
-      if (e.type === 'pointerup' && Math.hypot(e.clientX - h.x, e.clientY - h.y) < 8) { at = h.at; const r = cv.getBoundingClientRect(); ray.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2 }, st.camera); const hit = ray.intersectObjects([...made.values()].filter((o) => o.g.visible).map((o) => o.g), true)[0]; if (!hit) return; const i = hit.object.userData.i; if (i !== now || !mine) pick(i); else if (L[i] === YOURS) openSend(); else location.hash = L[i].id; return; }
-      const n = e.type === 'pointercancel' ? Math.round(h.at) : Math.round(at - Math.max(-1, Math.min(1, h.v * .05))); if (n === Math.round(h.at)) { to = n; if (still) { at = to; st.draw(); } return; } mine = true; to = n; st.look(L[mod(n)].sky); front(mod(n)); if (still) { at = to; st.draw(); } };
-    cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop); cv.addEventListener('isle-lost', () => { hero.classList.remove('is-live'); sky = null; front(now, true); });
-    // until someone touches it, the sky turns by itself now and then
-    if (!still) { hero.addEventListener('pointerdown', () => { mine = true; }, { passive: true }); setInterval(() => { if (!mine && idle > 6 && !document.querySelector('dialog[open]') && !document.hidden) { turn(1); front(mod(to), true); } }, 500); }
-    window.__sky = sky; if (now !== mod(Math.round(to))) sky.go(now);
+    try {
+      await load('../practical/vendor/three.min.js'); await load('../community/isle.js?v=2'); await Promise.all([`isles.js?v=${V}`, 'blocks.js?v=1', 'sky.js?v=1'].map(load));
+      sky = await FreshSky({ list: L, now: () => [now, $('hello').hidden], front, hello, whole, poster: (b) => `posters/${b.id}.webp?v=${V}`, busy: () => document.hidden || !!document.querySelector('dialog[open]'), open: (i) => { if (L[i] === YOURS) openSend(); else location.hash = L[i].id; } });
+    } catch (e) { console.warn('Showcase sky:', e); sky = null; }
+    if (!sky) return flat(); window.__sky = sky; $('isles').addEventListener('isle-lost', flat);
   }
   if (document.readyState === 'complete') start(); else addEventListener('load', start);
 })();

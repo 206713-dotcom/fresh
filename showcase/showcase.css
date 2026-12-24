@@ -3,11 +3,21 @@
 .sc-lift { --fresh-lift: 104px; }
 .sc-hero { min-height: max(620px, min(100svh, 1300px)); background: #070a1c; }
 .sc-hero > canvas { opacity: 0; transition: opacity .7s; touch-action: pan-y; cursor: grab; z-index: -1; } .sc-hero > canvas:active { cursor: grabbing; } .sc-hero.is-live > canvas { opacity: 1; }
+/* the film (sky.js): the first screen stays while the page scrolls along its track. html.sc-film is set before the first paint, where it can play */
+.sc-film .sc-track { --hh: max(620px, 100svh); --film: 5.3; height: calc(var(--hh) + var(--film) * 100svh); }
+.sc-film .sc-hero { position: sticky; top: min(0px, 100svh - var(--hh)); height: var(--hh); min-height: 0; }
+.sc-film .sc-lift .fc-bar.is-on { background: none; box-shadow: none; }
+.sc-hint { display: none; } .sc-film .sc-hint { display: flex; align-items: center; gap: .7rem; margin-top: 1.3rem; color: var(--say); font-weight: 650; } .sc-hint::before { content: ""; width: 22px; height: 34px; border-radius: 12px; background: radial-gradient(circle at 50% 10px, var(--lime) 3px, #0000 3.6px), #ffffff1f; }
+.sc-say.is-fly { opacity: 0; pointer-events: none; } .sc-say.is-fly * { pointer-events: none !important; }
+.sc-dock { transition: opacity .3s, visibility .3s; } .is-wall .sc-dock { opacity: 0; visibility: hidden; }
+.sc-tag { position: absolute; z-index: 2; left: 18px; top: 14px; padding: .45rem .95rem; border-radius: 99px; background: var(--lime); color: var(--brand); font-weight: 750; white-space: nowrap; pointer-events: none; }
 .sc-still { position: absolute; inset: 0; z-index: -2; background: var(--p) right 6% bottom 90px / auto 88% no-repeat, linear-gradient(var(--t), var(--m) 58%, var(--h)); }
 .sc-hero > .fc-wrap { pointer-events: none; padding-block: calc(var(--bar) + 1rem) 118px; }
 .sc-say { max-width: min(35rem, 43vw); transition: opacity .19s, transform .19s; } .sc-say.is-off { opacity: 0; transform: translateY(10px); } .sc-say :is(a, button) { pointer-events: auto; }
 .fc .sc-say h2 { font-size: clamp(3.1rem, 7.2vw, 7rem); line-height: .92; letter-spacing: -.045em; } .fc .sc-say h2.is-long { font-size: clamp(2.7rem, 5.7vw, 5.6rem); }
 .sc-win { display: flex; gap: .7rem; align-items: center; color: #ffd98a; font-weight: 700; line-height: 1.35; } .sc-win svg { flex: none; width: 44px; height: 44px; } #pick .sc-win { margin-bottom: 1rem; max-width: 27rem; }
+
+.sc-film .sc-still { background: linear-gradient(var(--t), var(--m) 58%, var(--h)); }
 
 /* the row of islands */
 .sc-dock { position: absolute; z-index: 1; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: .4rem; width: min(100% - 24px, 1180px); padding: 8px; border-radius: 26px; background: #060d12c7; }
@@ -52,11 +62,14 @@
   .sc-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .sc-hero { min-height: max(600px, min(100svh, 960px)); }
+  .sc-hero { min-height: max(600px, min(100svh, 960px)); } .sc-film .sc-track { --hh: max(600px, 100svh); } .sc-film .sc-hint { display: none; }
   .fc .sc-hero h1, .fc .sc-say h2 { font-size: clamp(2.9rem, 14vw, 4.4rem); } .fc .sc-say h2.is-long { font-size: clamp(2.4rem, 11.2vw, 3.6rem); } .sc-hero .fc-row .fc-btn { min-height: 50px; } #pick .sc-win { margin-bottom: .6rem; font-size: .95rem; } #pick .sc-win svg { width: 36px; height: 36px; }
   .sc-dock { gap: 0; padding: 7px; } .sc-arrow { display: none; } .sc-dock li button { width: 60px; height: 60px; } .sc-lift { --fresh-lift: 96px; }
   .sc-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sc-t, .sc-t a { border-radius: 20px; } .sc-w { padding: .85rem .85rem 0; } .sc-w b { font-size: 1.4rem; } .fc .sc-t:not(.is-big, .is-yours) .sc-l, .is-few .is-big .sc-l { display: none; } .sc-find { flex-direction: column; align-items: stretch; } #find { width: 100%; order: -1; } .sc-kinds { max-width: 100vw; margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); } .sc-t:not(.is-big) a { aspect-ratio: 4 / 5; } .sc-t.is-yours a { aspect-ratio: auto; min-height: 15rem; } .is-big .sc-win { font-size: .95rem; } .is-big .sc-win svg { width: 34px; height: 34px; } .is-big .sc-w b { font-size: 2.3rem; }
   .sc-card { grid-template-columns: 1fr; } .sc-art { position: static; height: 38svh; object-position: 50% 88%; } .sc-info { margin-top: -1px; padding-top: 1.2rem; } .fc #about h2, .sc-info .sc-win { margin-right: 0; } .sc-turn span { max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
-@media (max-height: 560px) and (orientation: landscape) { .sc-hero { min-height: 480px; } .fc .sc-say :is(h1, h2) { font-size: 3rem !important; } .sc-hero .fc-lede { margin: .6rem 0 .9rem !important; } }
+@media (max-height: 700px) { .sc-film .sc-hint { display: none; } }
+@media (max-height: 560px) and (orientation: landscape) { .sc-hero { min-height: 480px; } .sc-film .sc-track { --hh: max(340px, 100svh); }
+  .sc-film .sc-hero > .fc-wrap { padding-block: calc(var(--bar) - .4rem) 84px; } .sc-film .sc-say { max-width: 48vw; } .sc-film .fc .sc-say :is(h1, h2) { font-size: 2.3rem !important; } .sc-film .sc-hero .fc-lede { margin: .5rem 0 .7rem !important; font-size: 1rem; } .sc-film .sc-hero .fc-row .fc-btn { min-height: 46px; padding-block: .5rem; } .sc-film #pick .sc-win { margin-bottom: .4rem; font-size: .9rem; } .sc-film #pick .sc-win svg { width: 32px; height: 32px; }
+  .sc-film .sc-dock { bottom: 10px; padding: 5px; } .sc-film .sc-dock li button { width: 50px; height: 50px; } .sc-film .sc-arrow { height: 50px; } .sc-film .sc-lift { --fresh-lift: 76px; } .fc .sc-say :is(h1, h2) { font-size: 3rem !important; } .sc-hero .fc-lede { margin: .6rem 0 .9rem !important; } }
 @media (max-width: 365px) { .is-big a { aspect-ratio: 4 / 6.7 !important; } }
