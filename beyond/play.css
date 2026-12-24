@@ -1,0 +1,30 @@
+/* Fresh Beyond: the machines (js/play.js) and the Play page. Loaded after app.css. */
+.play .lab-tag { background: var(--gold, #e8bd62); color: #1c2b22; }
+.play .lab-head h3 { color: var(--p-ink); }
+.play-line { padding: 14px 18px 0; font: 400 17px/1.45 var(--ui); color: var(--p-ink); max-width: none; }
+.play .lab-body { padding-top: 14px; }
+.play .lab-read { min-height: 4.5em; font-size: 16px; }
+.play-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.play-acts .btn, .play-acts .chip { min-height: 46px; } .play-acts .chip { color: var(--p-ink); border-color: var(--p-line); background: #fff; }
+.play-acts .btn.ghost { color: var(--p-ink); border-color: var(--p-ink); background: transparent; }
+.play-goals { border-top: 1px solid var(--p-line-2); padding-top: 12px; } .play-goals h4 { font: 500 14px var(--ui); color: var(--p-ink-3); margin: 0 0 8px; }
+.play-goals ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .play-goals li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font: 400 15.5px/1.4 var(--ui); color: var(--p-ink); }
+.play-goals i { width: 24px; height: 24px; color: #cfd6c4; } .play-goals i::before { content: "★"; font: normal 22px/24px var(--ui); display: block; text-align: center; }
+.play-goals .is-done i { color: #c8942a; } .play-goals .is-done i::before { animation: play-star .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes play-star { from { transform: scale(2.4) rotate(-40deg); } } @media (prefers-reduced-motion: reduce) { .play-goals .is-done i::before { animation: none; } }
+.play-wait { min-height: 460px; display: grid; place-items: center; }
+.play canvas { outline: none; }
+
+/* the Play page */
+.play-page .page-head b { color: var(--gold); }
+.play-kinds { margin: 26px 0 8px; } .play-kinds .chip { background: transparent; color: var(--text-2); border-color: var(--line); } .play-kinds .chip.is-on { background: var(--lime); color: var(--ink-0); border-color: var(--lime); }
+.play-sec { margin: 28px 0 40px; } .play-sec[hidden] { display: none; } .play-sec h2 { font-size: 30px; font-weight: 300; margin-bottom: 14px; }
+.play-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px 16px; }
+.play-card { position: relative; display: grid; gap: 4px; align-content: start; color: var(--text); } .play-card img { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); background: #0e221b; transition: border-color .2s, transform .2s; margin-bottom: 6px; }
+.play-card:hover { color: var(--text); } .play-card:hover img { border-color: var(--lime); transform: translateY(-3px); } .play-card b { font: 400 21px/1.15 var(--display); } .play-card small { font: 400 14.5px/1.4 var(--body); color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.play-stars { position: absolute; right: 10px; top: 10px; padding: 2px 8px; border-radius: 99px; background: rgba(10, 25, 20, .8); font-size: 14px; letter-spacing: 1px; } .play-stars:empty { display: none; } .play-stars i { font-style: normal; color: #5d7568; } .play-stars i.on { color: var(--gold); }
+.play-today { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 26px; align-items: center; margin-top: 24px; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: rgba(19, 45, 36, .6); color: var(--text); } .play-today:hover { border-color: var(--lime); color: var(--text); }
+.play-today img { width: 100%; height: 100%; aspect-ratio: 8 / 5; object-fit: cover; display: block; } .play-today > span { display: grid; gap: 10px; justify-items: start; padding: 22px 24px 22px 0; } .play-today small { font: 500 14px var(--ui); color: var(--gold); } .play-today b { font: 300 clamp(30px, 3.6vw, 46px)/1.04 var(--display); } .play-today em { font: 400 17px/1.45 var(--body); color: var(--text-2); }
+@media (max-width: 700px) { .play-today { grid-template-columns: minmax(0, 1fr); gap: 0; } .play-today > span { padding: 18px 20px 22px; } .play-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; } .play-card b { font-size: 18px; } .play-card small { font-size: 13.5px; } .play-stars { right: 6px; top: 6px; font-size: 12px; } }
+.play-one .lab { margin-top: 14px; } .play-from { margin: 14px 2px; font: 400 16px/1.5 var(--body); color: var(--text-2); } .play-from a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
+@media print { .play-one .lab { display: none; } }

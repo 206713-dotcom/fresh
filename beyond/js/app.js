@@ -374,6 +374,7 @@
     $('#lectBody').innerHTML = `
       <div class="lect-actions"><button type="button" class="chip" data-jump="questions">Jump to the questions ↓</button>${nProof ? '<button type="button" class="chip" data-act="folds" aria-pressed="false">Open all proofs</button>' : ''}<span id="resumeAt"></span></div>
       ${window.BVL && BVL.has(L.id) ? '<div class="vl-embed" data-vl></div>' : ''}${films.map((f, i) => `<div class="film-host" data-film="${i}"></div>`).join('')}
+      ${(window.PLAY_AT && PLAY_AT[L.id] || []).map(n => `<div class="lab-host" data-lab="${n}"></div>`).join('')}
       <div class="notes" id="notes">${blocks(rec.b)}</div>
       ${kinds.filter(kd => !rec.b.some(b => b[0] === 'lab' && b[1].split(/\s+/)[0] === kd)).length ? `<section class="block" id="labs"><h2>Explore it</h2><p class="sub">Live, on your device. Drag, slide and type your own functions.</p>${kinds.map(kd => `<div class="lab-host" data-lab="${kd}"></div>`).join('')}</section>` : ''}
       <section class="block" id="formulas">${rec.f.length ? `<h2>Formulas to know</h2><div class="formulas">${rec.f.map(f => `<div><span class="f-eq">${fTex(f[0], f[2])}</span><span>${inline(f[1])}</span></div>`).join('')}</div>` : ''}
@@ -464,6 +465,7 @@
     else if (h.startsWith('practice-sets') && window.PracticeSets) { PracticeSets.page(view, h); tool = 'practice-sets'; }
     else if ((h === 'mock' || h.startsWith('mock/')) && window.PracticeSets) { PracticeSets.mock(view, h); tool = 'practice-sets'; }
     else if (h.startsWith('flashcards') && window.Revise) { Revise.cards(view, h); tool = 'flashcards'; }
+    else if ((h === 'play' || h.startsWith('play/')) && window.Play) { cleanups.push(Play.page(view, h)); tool = 'play'; }
     else if (h === 'record' && window.Revise) { Revise.page(view); tool = 'record'; }
     else if (STAGE[h]) { vStage(STAGE[h]); st = h; }
     else if (TOPIC[h]) { vTopic(TOPIC[h]); st = TOPIC[h].stage.hash; }
