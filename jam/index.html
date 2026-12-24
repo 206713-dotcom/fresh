@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fresh Jam | Build something in a weekend</title>
+<meta name="description" content="One theme, 48 hours and any AI you like. Build a game, a site or anything that runs, then everyone plays it and votes.">
+<meta name="theme-color" content="#0b1d1a">
+<link rel="canonical" href="https://gisfresh.me/jam/">
+<link rel="icon" href="../fresh.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/home/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../gis-points.css?v=9">
+<link rel="stylesheet" href="../community/look.css?v=4">
+<link rel="stylesheet" href="jam.css?v=1">
+<script src="../gis-points.js?v=25"></script>
+<script src="../fresh-lite.js?v=1"></script>
+</head>
+<body class="fc">
+<main id="main">
+<section class="fc-hero jm-hero" aria-label="Fresh Jam">
+  <img class="fc-still" src="img/still.webp" alt="" width="1600" height="900">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="fc-wrap"><div class="fc-say">
+    <h1>Build it <em>in a weekend.</em></h1>
+    <p class="fc-lede" id="lede">One theme, 48 hours and any AI you like. Make a game, a site or anything that runs. Then everyone plays it.</p>
+    <div class="jm-clock" id="clock" hidden><p id="clock-say"></p><div id="clock-n" role="timer"></div></div>
+    <div class="fc-row" id="act"><a class="fc-btn" href="#ideas">Get an idea</a></div>
+  </div></div>
+</section>
+<section class="fc-sec fc-paper" id="entries" aria-labelledby="ent-title" hidden>
+  <div class="fc-wrap"><div class="fc-top"><h2 id="ent-title">Play the entries</h2><p class="fc-p" id="ent-say"></p></div><ul class="jm-entries" id="ent-list"></ul><div class="fc-row jm-vote" id="vote" hidden><button type="button" class="fc-btn" id="vote-go" disabled>Pick up to three</button><p id="vote-say" role="status"></p></div></div>
+</section>
+<section class="fc-sec fc-paper jm-how" aria-labelledby="how-title">
+  <div class="fc-wrap">
+    <h2 id="how-title">How it works</h2>
+    <ol class="jm-steps" id="steps"></ol>
+  </div>
+</section>
+<section class="fc-sec jm-ideas" id="ideas" aria-labelledby="idea-title">
+  <div class="fc-wrap">
+    <div class="fc-top"><div><h2 id="idea-title">Stuck? <em>Pull the lever.</em></h2><p class="fc-p">Tap a part you like to keep it, then pull again for the rest.</p></div></div>
+    <div class="jm-machine">
+      <div class="jm-reels" id="reels"></div>
+      <button type="button" class="jm-lever" id="pull" aria-label="Pull the lever for a new idea"><span class="jm-slot"><i></i></span><b>Pull</b></button>
+    </div>
+    <p class="jm-idea" id="idea" aria-live="polite"></p>
+    <div class="fc-row"><button type="button" class="fc-btn" id="copy">Copy a prompt for this</button><span id="copied" role="status"></span></div>
+    <p class="fc-p jm-tip">Paste it into the AI you use and you’ll have a first version to play with in a few minutes.</p>
+  </div>
+</section>
+<section class="fc-sec fc-paper" aria-labelledby="rules-title">
+  <div class="fc-wrap jm-two">
+    <div>
+      <h2 id="rules-title">The rules</h2>
+      <ul class="jm-rules">
+        <li><b>Start when the theme drops.</b> Practising with AI before that is fine.</li>
+        <li><b>It has to run.</b> Send a link that opens on someone else’s phone or laptop.</li>
+        <li><b>Use any AI you’re allowed to.</b> Check the tool’s age limit first, and tell us what it did.</li>
+        <li><b>Go solo or in a team of up to four.</b></li>
+        <li><b>Keep it safe for school.</b> No real people in it, and nothing copied.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What you can win</h2>
+      <ul class="jm-wins" id="wins"></ul>
+      <p class="fc-p">Everyone votes. Winners get a badge on the Showcase, and every entry that works gets a place there.</p>
+    </div>
+  </div>
+</section>
+<section class="fc-sec jm-end" aria-labelledby="end-title">
+  <div class="fc-wrap"><h2 id="end-title">See what <em>people have made.</em></h2><p class="fc-p">Games, space worlds and 3D labs, all made by students.</p><div class="fc-row"><a class="fc-btn" href="../showcase/">Open the Showcase</a></div></div>
+</section>
+</main>
+<script src="../community/bar.js?v=3" data-page="jam"></script>
+<script src="data.js?v=1"></script>
+<script src="jam.js?v=1"></script>
+</body>
+</html>
