@@ -1,5 +1,5 @@
 /* Fresh A Level, inside a subject's own site. One line in the site's head puts the course there:
-     <script src="../a-level/embed.js?v=12" data-subject="biology"></script>      (before the site's own scripts)
+     <script src="../a-level/embed.js?v=13" data-subject="biology"></script>      (before the site's own scripts)
    data-look: a page of the site whose type to copy, where the first <main> does not have it.
    and the site's menu links to #a-level. Addresses: #a-level (the topics), #a-level/4.1 (a lesson), #a-level/cards, #a-level/test.
    Nothing else is loaded until one of them opens. The page then stands where the site's own page was, under the site's own bar:
@@ -9,7 +9,7 @@
    data-after: where to stand, for a site that draws its own <main> anew on every page. data-hide: what else of the site to put away while A Level is open. data-show: a bar the site keeps hidden on its start screen. */
 (() => {
   'use strict';
-  const V = 12, me = document.currentScript, base = new URL('.', me.src).href, id = me.dataset.subject, root = document.documentElement;
+  const V = 13, me = document.currentScript, base = new URL('.', me.src).href, id = me.dataset.subject, root = document.documentElement;
   const HIDE = ['main:not(.al-host)', me.dataset.hide].filter(Boolean).join(','), SHOW = me.dataset.show || '';
   const mine = () => /^#a-level(\/|$)/.test(location.hash);
   let host = null, engine = null, title = '';
@@ -91,6 +91,40 @@
   land('#a-level/soon/cases', ['#cases', '#about', '#sources']);
   land('#a-level/soon/other-subject', ['../key-notes/', '../dt-graphics/', '../pyquest/']);
   land('#a-level/soon/planner', ['../../planner.html']);
+  // Business only: rewrite its own header, phone bar and Menu links in place while A Level is open (and put them
+  // back when it closes), so each button already points at an A Level page. The IGCSE tab in .tabs keeps #business.
+  const BIZ = id === 'business' ? {} : null, saved = new Map();
+  if (BIZ) {
+    const map = (to, hrefs) => { for (const h of hrefs) BIZ[h] = to; };
+    map('#a-level', ['#business', '#start']);
+    map('#a-level/practice', ['#practice', '#practice/p2', '#quiz', '#tool/marker']);
+    map('#a-level/test', ['#tool/drill', '#diagnostic']);
+    map('#a-level/cards', ['#flashcards', '#terms']);
+    map('#a-level/soon/videos', ['#films']);
+    map('#a-level/soon/models', ['#models']);
+    map('#a-level/soon/mocks', ['#tool/mocks']);
+    map('#a-level/soon/papers', ['#pastpapers']);
+    map('#a-level/soon/notes', ['#record']);
+    map('#a-level/soon/revision', ['#tools', '#tool/formulas', '#tool/sheets', '#tool/compare', '#tool/checklist', '#tool/review', '#tool/progress', '#tool/boss', '#tool/achievements', '#tool/focus', '#tool/themes', '#help']);
+    map('#a-level/soon/lab', ['lab/']);
+    map('#a-level/soon/other-subject', ['../../key-notes/#business-studies']);
+    map('#a-level/soon/planner', ['../../../planner.html']);
+  }
+  const chromeHrefs = () => {
+    if (!BIZ) return;
+    if (!mine()) {
+      for (const [a, was] of saved) a.setAttribute('href', was);
+      saved.clear();
+      return;
+    }
+    for (const a of document.querySelectorAll('header a[href], nav a[href], [data-explore-grid] a[href]')) {
+      const h = a.getAttribute('href') || '';
+      // not in BIZ (the site logo ../../../, the external feedback form) or already A Level: left alone
+      if (a.closest('.tabs') || /^#a-level(\/|$)/.test(h) || !BIZ[h]) continue;
+      if (!saved.has(a)) saved.set(a, h);
+      a.setAttribute('href', BIZ[h]);
+    }
+  };
   const PASS = new Set(['../../fresh.svg', '../../privacy.html']);   // not course content
   addEventListener('click', e => {
     if (!mine() || !e.target || !e.target.closest) return;
@@ -98,17 +132,23 @@
     const h = a.getAttribute('href') || '';
     if (/^#a-level(\/|$)/.test(h) || a.matches('[data-tool="igcse"]') || a.closest('.tabs')) return;   // the course tabs still work
     if (PASS.has(h)) return;
-    if (LAND[h]) { e.preventDefault(); e.stopPropagation(); location.hash = LAND[h].slice(1); return; }
+    const to = LAND[h] || (BIZ && BIZ[h]);
+    if (to) { e.preventDefault(); e.stopPropagation(); location.hash = to.slice(1); return; }
     e.preventDefault(); e.stopPropagation(); tip();
   }, true);
   // one place lit in the site's menus: A Level while it is open. The site lights its own again when the student goes back to it.
   const mark = () => {
-    const on = mine(); barOut();
+    const on = mine(); barOut(); chromeHrefs();
     for (const a of document.querySelectorAll('a[href="#a-level"]')) { on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); a.classList.toggle('is-on', on); a.classList.toggle('on', on); const n = on && a.parentElement; if (n && n.scrollWidth > n.clientWidth + 4 && n.clientWidth) n.scrollLeft = a.offsetLeft - n.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; }
     if (on) for (const a of document.querySelectorAll('header a:not([href="#a-level"]), nav a:not([href="#a-level"])')) { if (a.hasAttribute('aria-current')) a.removeAttribute('aria-current'); a.classList.remove('is-on', 'on'); }
   };
   // a bar the site hides on its start screen stays out while A Level is open; the site hides it again itself
   const barOut = () => { const el = SHOW && document.querySelector(SHOW); if (el && el.hidden && mine()) el.hidden = false; return el; };
   if (SHOW) ready(() => { const el = barOut(); if (el) new MutationObserver(barOut).observe(el, { attributes: true, attributeFilter: ['hidden'] }); });
+  if (BIZ) ready(() => {
+    let t = 0;   // again whenever the site redraws its header, phone bar or Menu (debounced; a settled pass makes no edits)
+    const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(chromeHrefs, 30); });
+    for (const el of document.querySelectorAll('header, nav.bnav, nav.fresh-subject-bar, [data-explore]')) mo.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+  });
   turn(); ready(mark); addEventListener('load', () => setTimeout(mark, 300));
 })();
