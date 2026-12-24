@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL('../', import.meta.url)), B = path.join(root,
 const require = createRequire(import.meta.url);
 const Guide = require(path.join(B, 'js/parse.js')), M = require(path.join(B, 'js/mathexpr.js')), katex = require(path.join(B, 'js/katex.min.js'));
 const warn0 = console.warn; console.warn = (...a) => { if (!/No character metrics/.test(String(a[0]))) warn0(...a); };   // KaTeX's note about characters such as ¼ (they still render)
-const MIN_Q = 20, MIN_WX = 4, MIN_W = 2, FILM_COVER = 0.8, SCENES = [8, 16], SAY = [14, 95], HEAD = 44, LAK = ['plane', 'space3', 'matmul', 'pix', 'net', 'scatter', 'flow2', 'bars', 'mat', 'board', 'tromino', 'gnomon', 'stairs', 'graph', 'holes', 'fall', 'flips', 'numline'];
+const MIN_Q = 20, MIN_WX = 4, MIN_W = 2, FILM_COVER = 0.8, SCENES = [8, 16], SAY = [14, 95], HEAD = 44, LAK = ['plane', 'space3', 'matmul', 'pix', 'net', 'scatter', 'flow2', 'bars', 'mat', 'board', 'tromino', 'gnomon', 'stairs', 'graph', 'holes', 'fall', 'flips', 'numline', 'geo'];
 const problems = [], note = s => problems.push(s);
 const readJSON = f => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch (e) { note(`${path.relative(root, f)}: ${existsSync(f) ? 'not valid JSON (' + e.message + ')' : 'missing'}`); return null; } };
 

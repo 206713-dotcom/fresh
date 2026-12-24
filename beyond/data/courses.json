@@ -87,9 +87,13 @@
       "id": "oly-ps",
       "track": "olympiad",
       "title": "Olympiad Problem Solving",
-      "soon": true,
-      "sub": "UKMT and BMO style problems in algebra, number theory, combinatorics and geometry, with full solutions.",
-      "level": "UKMT · BMO"
+      "sub": "Algebra, number theory, counting and geometry for UKMT and BMO style problems, with full solutions, games and figures you can drag.",
+      "level": "UKMT · BMO",
+      "short": "Olympiad",
+      "parts": [
+        "ps-a",
+        "ps-b"
+      ]
     },
     {
       "id": "oly-proof",

@@ -1,0 +1,547 @@
+# Fresh Beyond, Olympiad Problem Solving, topics 3 and 4: counting and geometry.
+
+== ps-3-1
+S: How many ways are there? You could write a list, and you would lose count after thirty. Good counters never list. They build the thing step by step, or count too much on purpose and then correct it.
+<<<
+## And means times, or means plus
+!def The two rules | If you choose one thing **and** another, multiply. If you choose from one kind **or** from another, and nothing is in both, add.
+### Worked example 1: even numbers with different digits
+How many three-digit numbers are even and have three different digits?
+Step 1. The last digit makes trouble, and so does the first (not 0). Split: last digit 0, or last digit 2, 4, 6, 8.
+Step 2. Last digit 0: $9\cdot8=72$ ways for the other two.
+Step 3. Last digit 2, 4, 6 or 8: 4 ways. The first digit is not 0 and not that one: 8 ways. The middle: 8 ways. $4\cdot8\cdot8=256$.
+Step 4. Together 328.
+!key Start with the place that has the most conditions. If the number of choices depends on what you did before, split into cases.
+### Worked example 2: count the opposite
+How many four-digit numbers contain at least one 7?
+Step 1. "At least one" is awkward. "None" is easy: $8\cdot9\cdot9\cdot9=5832$.
+Step 2. All four-digit numbers: 9000. So $9000-5832=3168$.
+## Too many, then divide
+### Worked example 3: words and round tables
+How many different words can you make from the letters of BANANA? In how many ways can 6 people sit at a round table?
+Step 1. If all six letters were different: $6!=720$. The three A's can be swapped in $3!$ ways and the two N's in $2!$, and you see no difference. So $\tfrac{720}{6\cdot2}=60$.
+Step 2. Round table: $6!$ in a row, but turning the table changes nothing, and there are 6 turns. $\tfrac{720}6=120$.
+!warn You may only divide if **every** result was counted the same number of times.
+## Stars and bars
+### Worked example 4: sharing sweets
+In how many ways can you give 7 equal sweets to 3 children, if a child may get none?
+Step 1. Draw the sweets as 7 stars, and put 2 bars between them. $\star\star|\star\star\star\star|\star$ means 2, 4, 1.
+Step 2. Every order of 7 stars and 2 bars is one way of sharing. So choose the places of the bars: $\binom92=36$.
+!fig {"t":"flips","h":230,"s":56,"seq":[{"v":["★","★","|","★","★","★","★","|","★"],"lab":"2, 4, 1"},{"v":["★","|","★","★","★","|","★","★","★"],"lab":"1, 3, 3","t":1.5},{"v":["|","★","★","★","★","★","|","★","★"],"lab":"0, 5, 2","t":3},{"v":["★","★","★","|","|","★","★","★","★"],"lab":"3, 0, 4","t":4.5}],"end":6} | Seven stars and two bars. Move the bars, and the sweets are shared in another way. Nine places, two of them bars.
+!thm Stars and bars | The number of solutions of $x_1+\dots+x_k=n$ in whole numbers $\ge0$ is $\binom{n+k-1}{k-1}$. If all must be $\ge1$, it is $\binom{n-1}{k-1}$.
+## Overlapping groups
+!thm Inclusion–exclusion | $|A\cup B|=|A|+|B|-|A\cap B|$, and $|A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|B\cap C|-|C\cap A|+|A\cap B\cap C|$.
+!fig {"t":"graph","h":380,"size":1,"nodes":[],"edges":[],"arcs":[{"x":-70,"y":-40,"r":115,"col":"gold","fill":1,"t":0.2},{"x":70,"y":-40,"r":115,"col":"blue","fill":1,"t":0.8},{"x":0,"y":70,"r":115,"col":"rose","fill":1,"t":1.4}]} | Add the three circles, and the overlaps are counted twice. Take the three overlaps away, and the middle has gone completely. So put it back once.
+### Worked example 5: multiples
+How many whole numbers from 1 to 1000 are multiples of 2, 3 or 5?
+Step 1. $500+333+200=1033$.
+Step 2. Take away multiples of 6, 15 and 10: $166+66+100=332$.
+Step 3. Put back multiples of 30: 33. So $1033-332+33=734$.
+### Worked example 6: nobody gets their own
+Four students write tests and swap them at random. In how many ways does nobody get their own back?
+Step 1. All ways: 24. Those where one certain student gets their own: $3!=6$, for two students $2!=2$, for three 1, for four 1.
+Step 2. $24-4\cdot6+6\cdot2-4\cdot1+1=9$.
+Step 3. These are called derangements: $1,2,9,44,265$ for $n=2,\dots,6$. The share comes close to $\tfrac1e\approx0.368$, and very quickly.
+### Going deeper: a proof that the formula is right
+Take one object that lies in exactly $m\ge1$ of the groups. How often does inclusion–exclusion count it? $\binom m1-\binom m2+\binom m3-\dots$ times. But $\binom m0-\binom m1+\binom m2-\dots=(1-1)^m=0$. So the sum is $\binom m0=1$. Every object is counted exactly once, whatever $m$ is. One line, for any number of groups.
+!exam Say what you are choosing, and in which order. Then test your method with small numbers, where you can write the whole list. That finds nine out of ten mistakes.
+>>>
+F: \binom nk=\frac{n!}{k!\,(n-k)!} :: choose $k$ from $n$, order does not matter
+F: \frac{n!}{a!\,b!\cdots} :: words with repeated letters
+F: \binom{n+k-1}{k-1} :: share $n$ equal things among $k$, some may get none
+F: |A\cup B|=|A|+|B|-|A\cap B| :: inclusion–exclusion for two
+W: Counting the same thing twice: "choose one girl, then two more" counts most groups several times.
+W: Letting a number start with 0.
+W: Dividing when the results were not all counted equally often.
+N: [1] In how many orders can 5 different books stand on a shelf? = 120 ~ 0
+N: [1] How many teams of 3 can you choose from 9 people? = 84 ~ 0
+N: [2] How many words can you make from the letters of LEVEL? = 30 ~ 0
+N: [2] How many words can you make from the letters of MISSISSIPPI? = 34650 ~ 0
+N: [2] How many four-digit numbers have four different digits? = 4536 ~ 0
+N: [2] How many four-digit numbers have at least two equal digits? = 4464 ~ 0
+N: [2] In how many ways can you give 10 equal sweets to 4 children, if a child may get none? = 286 ~ 0
+N: [2] In how many ways can you give 10 equal sweets to 4 children, if each gets at least one? = 84 ~ 0
+N: [2] How many numbers from 1 to 100 are multiples of neither 2 nor 5? = 40 ~ 0
+N: [2] In how many ways can 3 girls and 3 boys sit in a row if the girls sit together? = 144 ~ 0
+N: [2] A committee of 4 from 6 women and 5 men must have at least one man. How many are there? = 315 ~ 0
+N: [3] How many ways are there to arrange 1, 2, 3, 4, 5 so that no number is in its own place? = 44 ~ 0
+N: [3] In how many ways can 8 rooks stand on a chessboard so that none attacks another? = 40320 ~ 0
+C: [1] 5 people sit at a round table. Turning the table does not count as different. The number of ways is | 120 | *24 | 5 | 60 | $5!/5$.
+C: [2] "Choose one of the 5 men, then 3 more from the remaining 10 people." As a count for the committee with at least one man this is | right | too small | *too big | right if you divide by 4 | A committee with two men is counted twice, one with three men three times.
+C: [2] $x+y+z=10$ with whole numbers $\ge0$. There are as many solutions as | subsets of 10 things | *ways to choose 2 of 12 places | ways to choose 3 of 10 | $10^3$ | Ten stars and two bars.
+C: [2] A set has 8 elements. How many subsets have an odd number of elements? | 64 | *128 | 127 | 256 | Half of $2^8$: put in or take out one fixed element.
+X: [2] How many solutions does $x+y=n$ have in whole numbers $\ge0$? (in n) = n + 1
+X: [2] How many handshakes are there between $a$ girls and $b$ boys if every girl shakes hands with every boy, and the girls also with each other? (in a,b) = a*b + a*(a-1)/2
+Q: [3] How many diagonals of a convex polygon with $n$ corners start at a fixed corner, and how many are there altogether? Explain why you divide.
++ $n-3$ from each corner :: n-3|n - 3
++ $n(n-3)$ counts each diagonal from both ends :: twice|both ends|two ends|double
++ $\tfrac{n(n-3)}2$ :: /2|\frac{n(n-3)}2|\tfrac{n(n-3)}2|half
+A: From a corner you can go to every other corner except itself and its two neighbours: $n-3$. Adding over all corners gives $n(n-3)$, and each diagonal has been counted twice, once from each end. So there are $\tfrac{n(n-3)}2$.
+Q: [4] $n$ points lie on a circle, and all are joined by lines. No three lines meet in one point inside. How many crossing points are there inside?
++ a crossing point belongs to two lines, so to four points :: four points|4 points|four corners|4 corners|choose 4|4 of
++ four points give exactly one crossing :: exactly one|one crossing|once|bijection
++ $\binom n4$ :: \binom n4|binom{n}{4}|nC4|n choose 4|C(n,4)|/24
+A: Two crossing lines have four different ends on the circle. The other way round, any four points give exactly one crossing inside, that of the two diagonals of their quadrilateral. No three lines meet, so different foursomes give different points. So there are $\binom n4$.
+Q: [4] In how many ways can you choose three different numbers from 1 to 20 so that no two are neighbours? Explain.
++ takes away 2 places, or uses gaps :: 18|gap|shift|bijection|stars
++ $a,\;b-1,\;c-2$ are three different numbers from 1 to 18 :: b-1|b - 1|18
++ $\binom{18}3=816$ :: 816
+A: Let $a<b<c$ be the numbers. Then $a,\,b-1,\,c-2$ are three different numbers from 1 to 18, since the gaps were at least 2. And every such choice comes from exactly one good choice. So there are $\binom{18}3=816$.
+
+== ps-3-2
+S: You climb a staircase, one or two steps at a time. How many ways are there for 20 stairs? You do not need a clever formula. You need to look at the last step, and let the numbers build themselves. That is recursion, and it is how computers count.
+<<<
+## Look at the last move
+!def Recursion | A rule that gives $a_n$ from earlier terms, together with enough first terms to start.
+### Worked example 1: words with a rule
+How many words of 10 letters, each A or B, have no two A's next to each other?
+Step 1. Let $a_n$ be the number for length $n$. Look at the last letter.
+Step 2. Last letter B: anything good of length $n-1$ may stand before it. Last letter A: the one before must be B, and before that anything good of length $n-2$.
+Step 3. $a_n=a_{n-1}+a_{n-2}$ with $a_1=2$, $a_2=3$. So $2,3,5,8,13,21,34,55,89,144$. The answer is 144.
+!key Sort the things by their last step (or first step). Each kind should be a smaller copy of the same problem.
+### Worked example 2: more kinds of step
+In how many ways can you write 10 as an ordered sum of 1s, 2s and 3s?
+Step 1. The last number is 1, 2 or 3: $a_n=a_{n-1}+a_{n-2}+a_{n-3}$, with $a_1=1$, $a_2=2$, $a_3=4$.
+Step 2. $1,2,4,7,13,24,44,81,149,274$. So 274.
+## Two sequences that feed each other
+### Worked example 3: an even number of A's
+How many words of length $n$ from the letters A, B, C have an even number of A's?
+Step 1. Let $e_n$ be the number with an even number of A's. The others are $3^n-e_n$.
+Step 2. The last letter is B or C and the rest is even, or it is A and the rest is odd: $e_{n}=2e_{n-1}+(3^{n-1}-e_{n-1})=e_{n-1}+3^{n-1}$.
+Step 3. With $e_0=1$: $e_n=1+(1+3+\dots+3^{n-1})=\tfrac{3^n+1}2$. For $n=4$ that is 41.
+## From a recursion to a formula
+!thm Characteristic equation | For $a_{n+2}=pa_{n+1}+qa_n$ solve $x^2=px+q$. If there are two different roots $r,s$, then $a_n=C\,r^n+D\,s^n$, and the first two terms give $C$ and $D$.
+### Worked example 4: do it once
+$a_0=0$, $a_1=1$ and $a_{n+2}=5a_{n+1}-6a_n$. Find $a_n$.
+Step 1. $x^2-5x+6=0$, so $x=2$ or $3$. $a_n=C\,2^n+D\,3^n$.
+Step 2. $a_0=C+D=0$ and $a_1=2C+3D=1$, so $D=1$, $C=-1$.
+Step 3. $a_n=3^n-2^n$. Check: $a_2=5$, and the rule gives $5\cdot1-0=5$.
+For the Fibonacci numbers you solve $x^2=x+1$. One root is the golden ratio $\tfrac{1+\sqrt5}2\approx1.618$, and that is why neighbouring Fibonacci numbers have nearly that ratio.
+!fig {"items":[{"t":"board","n":1,"m":1,"s":130,"cx":430,"cy":180,"cols":[["gold"]]},{"t":"board","n":1,"m":1,"s":208,"cx":599,"cy":219,"cols":[["blue"]],"at":0},{"t":"board","n":1,"m":1,"s":78,"cx":456,"cy":284,"cols":[["rose"]]},{"t":"board","n":1,"m":1,"s":52,"cx":391,"cy":271,"cols":[["green"]]},{"t":"board","n":1,"m":1,"s":26,"cx":378,"cy":310,"cols":[["violet"]]},{"t":"board","n":1,"m":1,"s":26,"cx":404,"cy":310,"cols":[["lime"]]},{"t":"text","s":"8","x":599,"y":219,"px":34},{"t":"text","s":"5","x":430,"y":180,"px":28},{"t":"text","s":"3","x":456,"y":284,"px":24},{"t":"text","s":"2","x":391,"y":271,"px":20}],"h":430,"crop":1} | Squares with sides 1, 1, 2, 3, 5 and 8 fit together to a rectangle, 8 by 13. So 1² + 1² + 2² + 3² + 5² + 8² = 8 · 13.
+### Worked example 5: a famous sum
+Prove that $F_1^2+F_2^2+\dots+F_n^2=F_nF_{n+1}$.
+Step 1. $n=1$: $1=1\cdot1$.
+Step 2. If it holds for $n$, add $F_{n+1}^2$: $F_nF_{n+1}+F_{n+1}^2=F_{n+1}(F_n+F_{n+1})=F_{n+1}F_{n+2}$. Done. The picture above is the same proof: each new square fits the long side.
+## Probability by recursion
+### Worked example 6: the first to throw a six
+Ann and Ben throw a die in turn, and Ann starts. Whoever throws the first six wins. How likely is it that Ann wins?
+Step 1. Let $p$ be the probability that the player who is about to throw wins.
+Step 2. They win at once with $\tfrac16$. Otherwise ($\tfrac56$) the other one is in their place, and wins with $p$: $p=\tfrac16+\tfrac56(1-p)$.
+Step 3. $\tfrac{11}6p=1$, so $p=\tfrac6{11}$. A little more than half.
+!key If the game comes back to the same situation, give its probability a name and write down an equation for it.
+### Going deeper: Catalan numbers
+In how many ways can you put $n$ pairs of brackets so that they make sense? For 3 pairs: ((())), (()()), (())(), ()(()), ()()(), so 5. The first bracket closes somewhere. Inside it are $k$ pairs, behind it $n-1-k$: $C_n=C_0C_{n-1}+C_1C_{n-2}+\dots+C_{n-1}C_0$. You get $1,1,2,5,14,42,132$. The same numbers count the ways to cut a polygon into triangles, the paths in a grid that stay below the diagonal, and more than two hundred other things. There is even a formula: $C_n=\tfrac1{n+1}\binom{2n}n$.
+!exam Define your sequence in words before you write the rule: "Let $a_n$ be the number of …". Give the starting values, and check the rule with one term that you counted by hand.
+>>>
+F: a_n=a_{n-1}+a_{n-2} :: the last step is short or long
+F: a_{n+2}=pa_{n+1}+qa_n\Rightarrow a_n=Cr^n+Ds^n :: $r,s$ the roots of $x^2=px+q$
+F: F_1^2+\dots+F_n^2=F_nF_{n+1} :: squares in a spiral
+F: C_n=\frac1{n+1}\binom{2n}n :: the Catalan numbers
+W: Too few starting values. A rule with two earlier terms needs two.
+W: Kinds that overlap or that leave something out.
+W: Using $a_n$ for two different things in the same solution.
+N: [1] $a_1=1$, $a_2=1$ and $a_n=a_{n-1}+a_{n-2}$. Find $a_{12}$. = 144 ~ 0
+N: [2] In how many ways can you climb 10 stairs, one or two at a time? = 89 ~ 0
+N: [2] In how many ways can you climb 10 stairs, one or three at a time? = 28 ~ 0
+N: [2] How many words of length 8 from A and B have no three A's in a row? = 149 ~ 0
+N: [2] How many words of length 5 from A, B, C have no two equal letters next to each other? = 48 ~ 0
+N: [2] How many words of length 5 from A, B, C have an even number of A's? = 122 ~ 0
+N: [2] How many ways are there to cover a $2\times10$ board with dominoes? = 89 ~ 0
+N: [2] $a_0=2$, $a_1=5$ and $a_{n+2}=5a_{n+1}-6a_n$. Find $a_5$. = 275 ~ 0
+N: [2] Find the Catalan number $C_6$. = 132 ~ 0
+N: [2] In how many ways can a convex polygon with 6 corners be cut into triangles by diagonals? = 14 ~ 0
+N: [3] Ann and Ben toss a fair coin in turn, Ann first. The first head wins. How likely is it that Ann wins, to 3 d.p.? = 0.667 ~ 0.001
+N: [3] How many throws of a die do you need on average until the first six? = 6 ~ 0
+N: [3] How many ways are there to cover a $2\times5$ board with dominoes and $2\times2$ squares? = 21 ~ 0
+C: [1] $a_n=a_{n-1}+a_{n-3}$. How many starting values do you need? | 1 | 2 | *3 | 4 | The rule reaches back three places.
+C: [2] $a_{n+2}=4a_{n+1}-3a_n$. The formula has the form | $C\,4^n+D\,3^n$ | *$C+D\,3^n$ | $C\,2^n+D$ | $C\,n+D$ | $x^2-4x+3=0$ has the roots 1 and 3.
+C: [2] Let $a_n$ count the words of length $n$ from A, B, C without two A's in a row. Then $a_n$ is | $a_{n-1}+a_{n-2}$ | *$2a_{n-1}+2a_{n-2}$ | $3a_{n-1}-1$ | $2a_{n-1}+a_{n-2}$ | Last letter B or C: 2 ways. Last two XA with X from B, C: 2 ways.
+C: [2] $\tfrac{F_{n+1}}{F_n}$ comes closer and closer to | 1.5 | 2 | *1.618… | $\sqrt3$ | The golden ratio, the bigger root of $x^2=x+1$.
+X: [2] $a_0=1$ and $a_{n}=2a_{n-1}+1$. Find $a_n$. (in n) = 2^(n+1) - 1
+X: [3] $a_0=0$, $a_1=4$ and $a_{n+2}=2a_{n+1}+3a_n$. Find $a_n$ for even $n$. (in n) = 3^n - 1
+Q: [3] Let $a_n$ be the number of ways to cover a $2\times n$ board with dominoes. Explain why $a_n=a_{n-1}+a_{n-2}$.
++ looks at the last column :: last column|right|last
++ one upright domino leaves $2\times(n-1)$ :: n-1|n - 1|vertical|upright
++ two lying ones leave $2\times(n-2)$ :: n-2|n - 2|horizontal|lying
+A: Look at the last column. Either one upright domino covers it, and a $2\times(n-1)$ board is left. Or two dominoes lie across the last two columns, one above the other, and a $2\times(n-2)$ board is left. There is no other way, and the two do not overlap.
+Q: [4] Prove that $F_1+F_2+\dots+F_n=F_{n+2}-1$.
++ base case, or a telescoping sum with $F_k=F_{k+2}-F_{k+1}$ :: base|n = 1|n=1|telescop|F_{k+2}
++ uses $F_{n+1}+F_{n+2}=F_{n+3}$, or the ends of the telescope :: F_{n+3}|F_{n+2}|F_2
++ finishes correctly :: - 1|-1
+A: $F_k=F_{k+2}-F_{k+1}$. Add from $k=1$ to $n$: everything in the middle cancels, and $F_{n+2}-F_2=F_{n+2}-1$ is left.
+Q: [5] $n$ circles are drawn in the plane, any two cross in exactly two points, and no three pass through one point. Into how many regions do they cut the plane?
++ $a_1=2$ :: 2
++ circle number $n+1$ meets the others in $2n$ points :: 2n
++ so it is cut into $2n$ arcs, and each adds a region :: arc|adds|piece
++ $a_n=n^2-n+2$ :: n^2 - n + 2|n^2-n+2|n(n-1)+2|n(n-1) + 2
+A: $a_1=2$. A new circle meets the $n$ old ones in $2n$ different points. They cut it into $2n$ arcs, and each arc splits one region in two. So $a_{n+1}=a_n+2n$, and $a_n=2+2(1+2+\dots+(n-1))=n^2-n+2$.
+
+== ps-3-3
+S: Dots and lines: people and friendships, cities and roads, positions in a game and the moves between them. Mathematicians call it a graph, and once you have drawn it, strange questions become easy ones. And if it is a game, you can find out who wins before anybody has moved.
+<<<
+## A town with seven bridges
+In 1736 the people of Königsberg asked whether you can walk over each of their seven bridges exactly once. Leonhard Euler threw away everything that did not matter: the streets, the distances, the shape of the islands. Four pieces of land are left, and seven lines.
+!def Graph | Points (vertices) and lines (edges) between some of them. The degree of a vertex is the number of lines that end there.
+!fig {"t":"graph","h":380,"size":22,"deg":1,"nodes":[{"x":-150,"y":0},{"x":60,"y":-130},{"x":60,"y":130},{"x":190,"y":0},{"x":-60,"y":-100},{"x":-60,"y":100}],"edges":[{"a":0,"b":1,"t":0.5},{"a":0,"b":4,"t":0.9},{"a":4,"b":1,"t":1.1},{"a":0,"b":2,"t":1.5},{"a":0,"b":5,"t":1.9},{"a":5,"b":2,"t":2.1},{"a":0,"b":3,"t":2.5,"col":"gold"},{"a":1,"b":3,"t":2.9,"col":"gold"},{"a":2,"b":3,"t":3.3,"col":"gold"}],"play":1,"end":4.5} | Königsberg as a graph. (The two small stops of degree 2 are only there to show the double bridges.) The four pieces of land have the degrees 5, 3, 3 and 3.
+!thm Euler's walk | In a connected graph you can walk over every edge exactly once if and only if there are 0 or 2 vertices with an odd degree. With 0 you end where you started.
+### Why it is true: in and out
+Each time you pass through a vertex, you use one line to come in and one to go out. So every vertex has an even degree, except perhaps the first and the last one. In Königsberg all four are odd. So nobody will ever do that walk. (That it is always possible with 0 or 2 is the harder half. You walk until you are stuck, and then you add the loops that you missed.)
+### Worked example 1: one stroke
+Can you draw a square with both diagonals without lifting your pen and without drawing a line twice (the diagonals do not count as meeting)?
+Step 1. Four corners, each joined to the three others: all degrees are 3.
+Step 2. Four odd vertices. Impossible.
+Step 3. Put a roof on the square, a point joined to the two top corners. Now they have degree 4, the roof has 2, and only the two at the bottom are odd. Possible, from one bottom corner to the other. It is the little house that every child knows.
+## Trees and other counts
+!def Tree | A connected graph without any closed loop. A tree with $n$ vertices has exactly $n-1$ edges.
+!thm Euler's formula | For a connected graph that is drawn in the plane without crossings: $V-E+F=2$, where $F$ counts the regions, with the one outside.
+### Worked example 2: three houses, three wells
+Three houses are each to be joined to water, gas and electricity, with no two lines crossing. Is it possible?
+Step 1. $V=6$ and $E=9$. If it could be drawn, then $F=2-6+9=5$.
+Step 2. Every region has at least 4 edges, since houses are only joined to wells, so there are no triangles. Count edges by regions: $2E\ge4F$, so $18\ge20$.
+Step 3. That is false. Impossible.
+### Worked example 3: two with the same number
+Prove that in any group of $n\ge2$ people two have the same number of friends in the group.
+Step 1. The numbers are from 0 to $n-1$. That is $n$ possibilities for $n$ people, so pigeonhole fails by one.
+Step 2. But 0 and $n-1$ cannot both occur: somebody who knows everybody, and somebody who knows nobody?
+Step 3. So there are at most $n-1$ different numbers, and two people share one.
+## Games: who wins?
+Two players move in turn, nothing is hidden, there is no luck, and whoever cannot move loses. Then every position is one of two kinds.
+!def N and P positions | A position is **P** (the previous player wins) if every move leads to an N position. It is **N** (the next player wins) if at least one move leads to a P position. A position with no moves is P.
+### Worked example 4: take 1, 3 or 4
+There are $n$ coins. In a move you take 1, 3 or 4. Whoever takes the last coin wins. Who wins with 20?
+Step 1. $0$ is P. From 1, 3, 4 you reach 0: N. From 2 you reach only 1 (N): P.
+Step 2. $5\to4,2,1$: 2 is P, so N. $6\to5,3,2$: N. $7\to6,4,3$: all N, so P.
+Step 3. P positions are $0,2,7,9,14,16,\dots$, that is $n\equiv0$ or $2\pmod7$. $20\equiv6$. So the first player wins, by taking 4 and leaving 16.
+!fig {"t":"flips","h":220,"s":42,"up":"P","down":"N","seq":[{"v":[1,0,1,0,0,0,0,1,0,1,0,0,0,0,1]}],"cy":110} | The positions 0 to 14. P repeats with period 7. From every N you can jump to a P, and from a P you never can.
+### Worked example 5: Nim
+There are piles of coins. In a move you take as many as you like, but only from one pile. The last coin wins. Who wins with two piles, 5 and 8?
+Step 1. With equal piles the second player copies every move in the other pile, and always has an answer. So equal piles are P.
+Step 2. From 5 and 8 take 3 from the bigger one. Then the piles are equal. The first player wins.
+Step 3. With more piles, write the sizes in binary and add them without carrying. The position is P exactly if the result is 0. Piles 3, 5, 6: $011,101,110$ give $000$. So it is P.
+### Worked example 6: Chomp
+A chocolate bar of $m\times n$ squares, and the square at the lower left is poisoned. In a move you choose a square and eat it with everything above it and to the right of it. Whoever must eat the poison loses. Prove that the first player can win (if the bar has more than one square).
+Step 1. Suppose the second player had a winning strategy. The first player eats only the square at the top right.
+Step 2. The second player has a winning answer to that. But whatever it is, the first player could have played it as the first move: it eats the top right square anyway.
+Step 3. So the first player would have the winning strategy. Contradiction. So the first player wins. Nobody knows how, in general. The argument is called **strategy stealing**.
+### Going deeper: Hall's marriage theorem
+Some girls and some boys, and each girl likes certain boys. Can every girl get a partner she likes, all different? Clearly, any $k$ girls together must like at least $k$ boys, or it is hopeless. Philip Hall proved in 1935 that this is enough. If no group of girls likes too few boys, a perfect choice exists. It settles school timetables, tournaments and a lovely card trick: deal a pack of 52 into 13 piles of 4, and you can always choose one card from each pile so that you get one of each value, from ace to king.
+!exam For a game, work out small positions first and mark them N or P. Guess the pattern. Then prove two things: from every P you can only reach N, and from every N you can reach some P.
+>>>
+F: \sum\deg(v)=2E :: the handshake lemma
+F: V-E+F=2 :: connected, drawn in the plane without crossings
+F: \text{tree: }E=V-1 :: connected, no loops
+F: \text{Nim: P}\iff\text{the binary sum without carrying is }0 :: any number of piles
+W: Using Euler's formula and forgetting the region outside.
+W: Calling a position P after checking only one move. For P you must check all of them.
+W: Drawing a graph badly and concluding that it cannot be drawn without crossings.
+N: [1] A graph has 8 vertices, and each has degree 3. How many edges does it have? = 12 ~ 0
+N: [1] A tree has 30 vertices. How many edges does it have? = 29 ~ 0
+N: [2] A connected graph in the plane has 10 vertices and 15 edges, with no crossings. How many regions are there, with the outside? = 7 ~ 0
+N: [2] A solid has 12 faces, each with 5 edges. How many corners does it have? = 20 ~ 0
+N: [2] A connected graph has 12 vertices and 20 edges. How many edges can you remove at most so that it stays connected? = 9 ~ 0
+N: [2] In a game you take 1 to 5 coins, and the last coin wins. There are 32. How many should you take? = 2 ~ 0
+N: [2] Nim with the piles 7 and 12. How many coins should you take from the bigger pile? = 5 ~ 0
+N: [3] Nim with the piles 4, 5 and 7. From the pile of 7 you take some and win. How many? = 6 ~ 0
+N: [3] You take 1, 3 or 4 coins, and the last coin wins. What is the largest P position up to 30? = 30 ~ 0
+N: [2] In a league of 9 teams, each team plays exactly 4 matches. How many matches are there? = 18 ~ 0
+C: [1] A connected graph has the degrees 2, 2, 3, 3, 4. Can you walk over every edge exactly once? | no | yes, and you end where you started | *yes, from one vertex of degree 3 to the other | only if it is a tree | Exactly two odd vertices.
+C: [2] Which degrees are possible for a graph with 5 vertices (at most one line between two)? | 4, 4, 4, 4, 1 | 3, 3, 3, 3, 3 | *3, 3, 2, 2, 2 | 4, 3, 2, 1, 0 | The sum must be even, and 4 and 0 cannot occur together. In the first one the sum is odd.
+C: [2] A position from which you can move to three N positions and one P position is | P | *N | both | it depends on the player | One move to a P position is enough.
+C: [2] You take 1 or 2 coins, and whoever takes the last one **loses**. With 7 coins the first player | wins | *loses | wins only with luck | draws | Now 1, 4, 7, … are lost for the player to move.
+C: [2] A map has 6 cities and 14 roads, at most one between two cities. What is certain? | there is a loop, but maybe two parts | *it is connected and has a loop | it is a tree | it is not connected | At most 15 roads are possible. One is missing.
+X: [2] How many edges does a graph with $n$ vertices have if every two are joined? (in n) = n*(n-1)/2
+X: [2] A solid has $f$ faces, and all are triangles. How many edges does it have? (in f) = 3*f/2
+X: [3] A solid has $f$ triangular faces and no others. How many corners does it have? (in f) = f/2 + 2
+Q: [3] Two players put rooks on an $8\times8$ chessboard in turn, so that no rook attacks another. Whoever cannot move loses. Who wins?
++ each rook takes away one row and one column :: row|column
++ so exactly 8 rooks are placed, whatever they do :: 8|eight
++ the second player makes the last move and wins :: second
+A: Each new rook uses up one free row and one free column. As long as rows are free, as many columns are free, and a rook can be placed. So the game always lasts exactly 8 moves. The second player makes the eighth one and wins.
+Q: [4] Prove that every tree with at least two vertices has at least two vertices of degree 1.
++ takes a longest path, or adds up the degrees :: longest|sum|degree
++ the end of the path has no other neighbour :: end|2(n-1)|2n-2|2n - 2
++ otherwise a loop or a longer path :: loop|longer|at least 2
+A: Take a longest path in the tree. It has two ends. If an end had another neighbour, it would either lie on the path, which gives a loop, or not, which gives a longer path. Both are impossible. So both ends have degree 1.
+Q: [5] A connected graph is drawn in the plane without crossings, with $V\ge3$ and at most one line between two points. Prove that $E\le3V-6$, and that five points cannot all be joined without crossings.
++ every region has at least 3 edges: $2E\ge3F$ :: 2E|3F|three edges|at least 3
++ puts it into $V-E+F=2$ :: V - E + F|V-E+F|Euler
++ gets $E\le3V-6$ :: 3V
++ five points: $E=10>9$ :: 10|9
+A: Each region has at least 3 edges round it and each edge lies on at most two regions, so $3F\le2E$. With $F=2-V+E$: $6-3V+3E\le2E$, so $E\le3V-6$. For five points all joined, $E=10$, but $3\cdot5-6=9$. So it is impossible.
+
+== ps-4-1
+S: Four points on a circle know about each other: move one, and the angles stay the same. Once you see the hidden circle in a figure, angles jump from one corner to another, and a problem that looked hopeless is finished in three lines.
+<<<
+## Everything starts at the centre
+!thm Angle at the centre | An angle at the circle is half the angle at the centre over the same arc.
+!lab geo inscribed
+### Why it is true: two isosceles triangles
+Draw the radius from $P$ through the centre $O$. $OA=OP$, so triangle $OAP$ is isosceles with two equal angles $x$, and its outer angle at $O$ is $2x$. The same on the other side gives $2y$. Add them: the angle at the centre is $2x+2y$, and the one at $P$ is $x+y$.
+!fig {"t":"geo","h":420,"def":[["O","xy",0,0],["c","rad","O",165],["A","on","c",215],["B","on","c",330],["P","on","c",95],["Q","again","P","O","c"]],"draw":[{"s":"circ","c":"c","col":"lime"},{"s":"line","a":"P","b":"O","ext":0,"col":"dim","dash":1},{"s":"seg","a":"O","b":"Q","col":"dim","dash":1},{"s":"seg","a":"O","b":"A","col":"ink"},{"s":"seg","a":"O","b":"B","col":"ink"},{"s":"seg","a":"P","b":"A","col":"ink"},{"s":"seg","a":"P","b":"B","col":"ink"},{"s":"ang","a":"A","b":"P","c":"O","col":"gold","lab":"x","r":46},{"s":"ang","a":"P","b":"A","c":"O","col":"gold","lab":"x","r":40},{"s":"ang","a":"A","b":"O","c":"Q","col":"gold","lab":"2x","r":36},{"s":"ang","a":"O","b":"P","c":"B","col":"blue","lab":"y","r":56},{"s":"ang","a":"P","b":"B","c":"O","col":"blue","lab":"y","r":40},{"s":"ang","a":"Q","b":"O","c":"B","col":"blue","lab":"2y","r":46}],"labs":{"Q":""}} | The outer angle of a triangle is the sum of the two far ones. So the centre sees twice as much as P does.
+Three things follow at once:
+- Angles over the same arc are equal, wherever $P$ sits on it.
+- The angle over a diameter is $90^\circ$.
+- In a quadrilateral on a circle, opposite angles add up to $180^\circ$.
+!lab geo cyclic
+## The tangent joins in
+!thm Tangent and chord | The angle between a tangent and a chord equals the angle over that chord on the other side.
+!fig {"t":"geo","h":420,"def":[["O","xy",0,20],["c","rad","O",150],["T","on","c",270],["A","on","c",25],["P","on","c",140],["S","xy",230,-130],["R","xy",-230,-130]],"hide":["O"],"labs":{"S":"","R":""},"draw":[{"s":"circ","c":"c","col":"lime"},{"s":"seg","a":"R","b":"S","col":"blue"},{"s":"seg","a":"T","b":"A"},{"s":"seg","a":"A","b":"P"},{"s":"seg","a":"P","b":"T"},{"s":"ang","a":"S","b":"T","c":"A","col":"gold","lab":"deg","r":48},{"s":"ang","a":"T","b":"P","c":"A","col":"gold","lab":"deg","r":44}],"runs":[{"p":"P","to":60,"t":0.6,"dur":3},{"p":"P","to":190,"t":4,"dur":4}],"play":1,"end":8.5} | Press Play. P runs along the circle, and both gold angles stay as they are.
+## Find the hidden circle
+!thm When do four points lie on a circle? | $A,B,C,D$ (in this order round a convex quadrilateral) lie on one circle if (1) opposite angles add up to $180^\circ$, or (2) $\angle ACB=\angle ADB$, with $C$ and $D$ on the same side of $AB$.
+### Worked example 1: two heights
+In triangle $ABC$ with acute angles, $D$ and $E$ are the feet of the heights from $A$ and $B$. Prove that $\angle CDE=\angle A$.
+Step 1. $\angle ADB=\angle AEB=90^\circ$. So $D$ and $E$ lie on the circle with diameter $AB$.
+Step 2. So $ABDE$ is a quadrilateral on a circle, and $\angle EAB+\angle BDE=180^\circ$.
+Step 3. $\angle CDE=180^\circ-\angle BDE=\angle EAB=\angle A$.
+!fig {"t":"geo","h":430,"def":[["A","xy",-170,-130],["B","xy",170,-130],["C","xy",60,165],["D","foot","A","B","C"],["E","foot","B","C","A"],["M","mid","A","B"],["c","circ","M","A"]],"labs":{"M":""},"draw":[{"s":"circ","c":"c","col":"gold","dash":1,"t":1.4},{"s":"seg","a":"A","b":"B"},{"s":"seg","a":"B","b":"C"},{"s":"seg","a":"C","b":"A"},{"s":"seg","a":"A","b":"D","col":"blue","t":0.4},{"s":"seg","a":"B","b":"E","col":"blue","t":0.4},{"s":"right","a":"A","b":"D","c":"B","col":"blue","t":0.8},{"s":"right","a":"A","b":"E","c":"B","col":"blue","t":0.8},{"s":"seg","a":"D","b":"E","col":"rose","t":2.2},{"s":"ang","a":"B","b":"A","c":"C","col":"gold","lab":"deg","r":40,"t":2.8},{"s":"ang","a":"C","b":"D","c":"E","col":"gold","lab":"deg","r":36,"t":2.8}],"play":1,"end":4.5} | Two right angles over AB give a circle that nobody drew. Then the gold angles must be equal.
+!key Two right angles over the same line: there is your circle. Look for it first.
+### Worked example 2: chase it
+$ABCD$ lies on a circle, $AB$ is a diameter, and $\angle BAC=35^\circ$. Find $\angle ADC$.
+Step 1. $\angle ACB=90^\circ$, over the diameter.
+Step 2. So $\angle ABC=180^\circ-90^\circ-35^\circ=55^\circ$.
+Step 3. $\angle ADC$ is opposite $\angle ABC$: $180^\circ-55^\circ=125^\circ$.
+## The power of a point
+!lab geo power
+!thm Power of a point | Two lines through $P$ meet a circle in $A,B$ and in $C,D$. Then $PA\cdot PB=PC\cdot PD$. If $P$ is outside and $PT$ touches the circle in $T$, this product is $PT^2$. In general it is $|OP^2-r^2|$.
+### Why it is true: similar triangles
+Triangles $PAC$ and $PDB$ have the same angle at $P$ (or opposite angles there), and $\angle PAC=\angle PDB$, over the same arc or in a quadrilateral on a circle. So they are similar: $\tfrac{PA}{PD}=\tfrac{PC}{PB}$. Multiply out.
+### Worked example 3: a tangent
+From $P$ outside a circle of radius 5 the centre is 13 away. A line through $P$ cuts the circle in $A$ and $B$, with $PA=9$. How long is $AB$?
+Step 1. $PT^2=13^2-5^2=144$.
+Step 2. $9\cdot PB=144$, so $PB=16$ and $AB=7$.
+### Worked example 4: how far can you see?
+You stand on a mountain, $h=2$ km high. The Earth has diameter 12740 km. How far is the horizon?
+Step 1. Your line of sight is a tangent. The line through the centre of the Earth meets it at distances $h$ and $h+12740$.
+Step 2. $d^2=2\cdot12742=25484$, so $d\approx160$ km.
+### Going deeper: a line that nobody expects
+Take a triangle and a point $P$ on its circumcircle. Drop the three perpendiculars from $P$ to the sides. The three feet always lie on one line, the Simson line. The proof is pure angle chasing: the right angles give two hidden circles, and with them the angles on both sides of the middle foot add up to $180^\circ$. (William Wallace published it in 1799. Robert Simson, whose name it has, seems to have had nothing to do with it.)
+!lab geo simson
+!exam Mark equal angles in the same colour, and give a reason for each step: "same arc", "opposite angles", "tangent and chord", "isosceles". A chain of angles without reasons earns very little.
+>>>
+F: \angle AOB=2\,\angle APB :: centre and circle, same arc
+F: \alpha+\gamma=180^\circ :: opposite angles of a quadrilateral on a circle
+F: PA\cdot PB=PC\cdot PD=|OP^2-r^2| :: the power of $P$
+F: PT^2=PA\cdot PB :: tangent and line
+W: Saying that points lie on a circle because it looks like it.
+W: Mixing up the two sides of a chord: on the other side the angle is $180^\circ-x$.
+W: Using $PA\cdot AB$. Both lengths start at $P$.
+N: [1] The angle at the centre over an arc is $130^\circ$. Find the angle at the circle over the same arc, in degrees. = 65 ~ 0
+N: [1] $ABCD$ lies on a circle and $\angle A=78^\circ$. Find $\angle C$ in degrees. = 102 ~ 0
+N: [2] $AB$ is a diameter, $C$ lies on the circle and $\angle CAB=28^\circ$. Find $\angle CBA$ in degrees. = 62 ~ 0
+N: [2] The tangent at $T$ and the chord $TA$ make an angle of $40^\circ$. Find the angle $TOA$ at the centre in degrees. = 80 ~ 0
+N: [2] $P$ lies inside a circle. Two chords through $P$ are cut into 3 and 8, and into 4 and $x$. Find $x$. = 6 ~ 0
+N: [2] $PT$ is a tangent of length 6. A line through $P$ meets the circle first at distance 4. How long is the chord it cuts out? = 5 ~ 0
+N: [2] A circle has radius 7 and $OP=25$. How long is the tangent from $P$? = 24 ~ 0
+N: [2] $O$ is the centre of the circle through $A,B,C$, and $\angle OAB=25^\circ$. $C$ is on the longer arc. Find $\angle ACB$ in degrees. = 65 ~ 0
+N: [3] A regular polygon with 9 corners $A_1,\dots,A_9$. Find the angle $A_1A_4A_2$ in degrees. = 20 ~ 0
+N: [3] $PA$ and $PB$ are tangents to a circle in $A$ and $B$, and $\angle APB=50^\circ$. $C$ lies on the longer arc $AB$. Find $\angle ACB$ in degrees. = 65 ~ 0
+N: [3] In triangle $ABC$ the angles at $A$ and $B$ are $50^\circ$ and $60^\circ$. $D$ and $E$ are the feet of the heights from $A$ and $B$. Find $\angle CED$ in degrees. = 60 ~ 0
+C: [1] An angle over a diameter is | $60^\circ$ | *$90^\circ$ | $180^\circ$ | it depends on the point | Half of $180^\circ$.
+C: [2] Which quadrilateral always lies on a circle? | a rhombus | a parallelogram | *a trapezium with two equal legs | a kite | Its angles at the two ends of a leg add up to $180^\circ$, and it is symmetric.
+C: [2] $\angle ACB=\angle ADB$, and $C,D$ lie on the same side of $AB$. Then | $AC=AD$ | *$A,B,C,D$ lie on a circle | $CD$ is parallel to $AB$ | $ABCD$ is a square | All points that see $AB$ under the same angle, on one side, form an arc.
+C: [2] $P$ is outside a circle. Lines through $P$ cut out chords. $PA\cdot PB$ is | largest for the line through the centre | smallest for the tangent | *the same for all lines | equal to $OP^2$ | It is $OP^2-r^2$.
+C: [2] Two circles cross in $X$ and $Y$. From a point $P$ on the line $XY$ (outside) you draw tangents to both. They are | *equally long | longer to the bigger circle | longer to the smaller one | at right angles | Both squares are $PX\cdot PY$.
+X: [2] An isosceles triangle $OAB$ has $OA=OB=r$ and $\angle OAB=x$ in degrees. Find $\angle AOB$ in degrees. (in x) = 180 - 2*x
+X: [2] $OP=d$ and the circle has radius $r<d$. Find the square of the length of the tangent from $P$. (in d,r) = d^2 - r^2
+Q: [3] Prove that a parallelogram on a circle is a rectangle.
++ opposite angles of a parallelogram are equal :: equal
++ on a circle they add up to $180^\circ$ :: 180
++ so each is $90^\circ$ :: 90
+A: In a parallelogram opposite angles are equal. On a circle they add up to $180^\circ$. So each of them is $90^\circ$, and all four angles are right angles.
+Q: [4] Two circles cross in $A$ and $B$. $AC$ is a diameter of the first and $AD$ of the second. Prove that $C$, $B$ and $D$ lie on one line.
++ $\angle ABC=90^\circ$ :: 90|right angle
++ $\angle ABD=90^\circ$ :: 90|ABD
++ together $180^\circ$ :: 180|straight
+A: $\angle ABC=90^\circ$ over the diameter $AC$, and $\angle ABD=90^\circ$ over the diameter $AD$. So $BC$ and $BD$ are both perpendicular to $AB$ in $B$. There is only one such line, so $C,B,D$ lie on it.
+Q: [5] $H$ is the point where the heights of an acute triangle $ABC$ meet. The height from $A$ meets $BC$ in $D$ and the circumcircle again in $K$. Prove that $HD=DK$.
++ $\angle KBC=\angle KAC$, same arc $KC$ :: KAC|same arc
++ $\angle KAC=90^\circ-C$ and $\angle HBC=90^\circ-C$ :: 90
++ so $BD$ is a height and halves the angle in triangle $HBK$ :: isosceles|bisect|congruent|equal
++ so $HD=DK$ :: HD
+A: $\angle KBC=\angle KAC$ over the same arc. In the right-angled triangle $ADC$: $\angle KAC=\angle DAC=90^\circ-\angle C$. In the right-angled triangle made by the height from $B$: $\angle HBC=90^\circ-\angle C$. So $\angle KBD=\angle HBD$. The triangles $BDH$ and $BDK$ share $BD$, have a right angle at $D$ and equal angles at $B$, so they are congruent. So $HD=DK$.
+
+== ps-4-2
+S: Two triangles have the same shape and a different size, and all their ratios agree. Two triangles share a height, and their areas tell you the ratio of their bases. With these two thoughts you can find lengths that no ruler has measured.
+<<<
+## Same shape
+!thm Similar triangles | Two triangles are similar if two angles agree, or if two sides have the same ratio and the angle between them agrees. If lengths grow by the factor $k$, areas grow by $k^2$.
+### Worked example 1: the height in a right-angled triangle
+In triangle $ABC$ the angle at $C$ is $90^\circ$, and $D$ is the foot of the height from $C$. Prove that $CD^2=AD\cdot DB$ and $AC^2=AD\cdot AB$.
+Step 1. $\angle ACD=90^\circ-\angle A=\angle B$. So the triangles $ACD$, $CBD$ and $ABC$ all have the same angles.
+Step 2. From $ACD\sim CBD$: $\tfrac{AD}{CD}=\tfrac{CD}{BD}$, so $CD^2=AD\cdot DB$.
+Step 3. From $ACD\sim ABC$: $\tfrac{AC}{AB}=\tfrac{AD}{AC}$, so $AC^2=AD\cdot AB$. In the same way $BC^2=BD\cdot AB$. Add the two, and you have Pythagoras.
+!fig {"t":"geo","h":330,"cy":190,"def":[["A","xy",-240,-100],["B","xy",240,-100],["M","mid","A","B"],["c","circ","M","A"],["C","on","c",55],["D","foot","C","A","B"]],"labs":{"M":""},"hide":["M"],"draw":[{"s":"poly","p":["A","C","D"],"col":"gold"},{"s":"poly","p":["C","B","D"],"col":"blue"},{"s":"seg","a":"A","b":"B"},{"s":"seg","a":"B","b":"C"},{"s":"seg","a":"C","b":"A"},{"s":"seg","a":"C","b":"D","col":"rose"},{"s":"right","a":"A","b":"C","c":"B"},{"s":"right","a":"C","b":"D","c":"B"},{"s":"ang","a":"C","b":"A","c":"B","col":"lime","r":38},{"s":"ang","a":"D","b":"C","c":"B","col":"lime","r":38},{"s":"ang","a":"A","b":"B","c":"C","col":"rose","r":38,"n":2},{"s":"ang","a":"A","b":"C","c":"D","col":"rose","r":38,"n":2}]} | One height cuts a right-angled triangle into two that look just like it. Equal angles have the same colour.
+!key Parallel lines and shared angles make similar triangles. Write the corners in matching order, and the ratios write themselves.
+## Areas as ratios
+!thm Same height | If $D$ lies on $BC$, then $\dfrac{[ABD]}{[ADC]}=\dfrac{BD}{DC}$, where $[\,\cdot\,]$ means the area.
+### Worked example 2: the bisector
+$AD$ halves the angle at $A$, with $D$ on $BC$. Prove that $\dfrac{BD}{DC}=\dfrac{AB}{AC}$.
+Step 1. By the areas: $\tfrac{BD}{DC}=\tfrac{[ABD]}{[ADC]}$.
+Step 2. $D$ has the same distance $d$ from $AB$ and $AC$, since it lies on the bisector. So $[ABD]=\tfrac12AB\cdot d$ and $[ADC]=\tfrac12AC\cdot d$.
+Step 3. Divide: $\tfrac{AB}{AC}$.
+### Worked example 3: thirds
+In a triangle of area 21, $D$, $E$, $F$ divide the sides $BC$, $CA$, $AB$ so that $BD=\tfrac13BC$, $CE=\tfrac13CA$, $AF=\tfrac13AB$. Find the area of triangle $DEF$.
+Step 1. Triangle $AFE$ has the angle $A$ and sides $\tfrac13AB$ and $\tfrac23AC$. So its area is $\tfrac13\cdot\tfrac23=\tfrac29$ of the whole.
+Step 2. The same for the other two corners. Together $\tfrac69=\tfrac23$.
+Step 3. $DEF$ is $\tfrac13$ of 21, so 7.
+## Three lines through one point
+!lab geo ceva
+!thm Ceva | $D,E,F$ lie on the sides $BC,CA,AB$. The lines $AD,BE,CF$ meet in one point if and only if $\dfrac{BD}{DC}\cdot\dfrac{CE}{EA}\cdot\dfrac{AF}{FB}=1$.
+### Why it is true: with areas
+Let them meet in $P$. $\tfrac{BD}{DC}=\tfrac{[ABD]}{[ADC]}=\tfrac{[PBD]}{[PDC]}$, so it is also the ratio of the differences: $\tfrac{BD}{DC}=\tfrac{[ABP]}{[APC]}$. In the same way $\tfrac{CE}{EA}=\tfrac{[BCP]}{[ABP]}$ and $\tfrac{AF}{FB}=\tfrac{[APC]}{[BCP]}$. Multiply them: everything cancels. For the other direction, let $AD$ and $BE$ meet in $P$, and let $CP$ meet $AB$ in $F'$. Then $\tfrac{AF'}{F'B}=\tfrac{AF}{FB}$, so $F'=F$.
+### Worked example 4: medians, bisectors, heights
+Step 1. Medians: all three ratios are 1. So the medians meet in one point.
+Step 2. Bisectors: $\tfrac{AB}{AC}\cdot\tfrac{BC}{BA}\cdot\tfrac{CA}{CB}=1$. They meet as well.
+Step 3. Heights of an acute triangle: $\tfrac{BD}{DC}=\tfrac{c\cos B}{b\cos C}$ and so on, and everything cancels again.
+!thm Menelaus | A line cuts the sides $BC$, $CA$ and $AB$ (or their extensions) in $D,E,F$. Then $\dfrac{BD}{DC}\cdot\dfrac{CE}{EA}\cdot\dfrac{AF}{FB}=1$ for the lengths.
+### Worked example 5: where do they cross?
+In triangle $ABC$, $D$ lies on $BC$ with $BD:DC=1:2$, and $E$ is the middle of $CA$. $AD$ and $BE$ meet in $P$. Find $AP:PD$.
+Step 1. Look at triangle $ADC$ and the line through $B,P,E$. It meets $AD$ in $P$, $DC$ (extended) in $B$ and $CA$ in $E$.
+Step 2. Menelaus: $\tfrac{AP}{PD}\cdot\tfrac{DB}{BC}\cdot\tfrac{CE}{EA}=1$, so $\tfrac{AP}{PD}\cdot\tfrac13\cdot1=1$.
+Step 3. $AP:PD=3:1$.
+## Areas of triangles
+!thm Four ways to the same area | $S=\tfrac12ah_a=\tfrac12ab\sin C=rs=\sqrt{s(s-a)(s-b)(s-c)}$, where $s=\tfrac{a+b+c}2$ and $r$ is the radius of the circle inside. Also $S=\tfrac{abc}{4R}$ with the radius $R$ of the circle outside.
+### Worked example 6: 13, 14, 15
+Find the area, $r$ and $R$ of the triangle with sides 13, 14, 15.
+Step 1. $s=21$, so $S=\sqrt{21\cdot8\cdot7\cdot6}=\sqrt{7056}=84$.
+Step 2. $r=\tfrac{84}{21}=4$.
+Step 3. $R=\tfrac{13\cdot14\cdot15}{4\cdot84}=\tfrac{2730}{336}=8.125$.
+### Going deeper: masses on a stick
+Archimedes did geometry with weights. Put masses on the corners of a triangle: 2 at $B$ and 1 at $C$. They balance in the point $D$ of $BC$ with $BD:DC=1:2$, the heavier end is nearer. Add 1 at $A$, equal to $C$, so $A$ and $C$ balance in the middle $E$. The centre of everything lies on $AD$, and also on $BE$: it is $P$. And it divides $AD$ in the ratio of the masses, 3 at $D$ to 1 at $A$: $AP:PD=3:1$. That is worked example 5 in your head.
+!exam Draw a large, honest figure, and not a special one: if your triangle looks isosceles, you will believe things that are false. And always name similar triangles with their corners in matching order.
+>>>
+F: \frac{BD}{DC}=\frac{AB}{AC} :: $AD$ halves the angle at $A$
+F: \frac{BD}{DC}\cdot\frac{CE}{EA}\cdot\frac{AF}{FB}=1 :: Ceva
+F: S=\sqrt{s(s-a)(s-b)(s-c)} :: Heron, with $s=\tfrac{a+b+c}2$
+F: S=rs=\frac{abc}{4R} :: circle inside, circle outside
+W: Scaling areas by $k$ and not by $k^2$.
+W: Matching the wrong corners of similar triangles.
+W: Using Ceva with one ratio upside down. Go round the triangle in one direction.
+N: [1] Two similar triangles have sides in the ratio 3 to 5. The smaller one has area 18. Find the area of the bigger one. = 50 ~ 0
+N: [1] Find the area of the triangle with sides 5, 5 and 6. = 12 ~ 0
+N: [2] In a right-angled triangle the height cuts the hypotenuse into 4 and 9. How long is the height? = 6 ~ 0
+N: [2] $AB=6$, $AC=9$, $BC=10$, and $AD$ halves the angle at $A$ with $D$ on $BC$. Find $BD$. = 4 ~ 0
+N: [2] Find the radius of the circle inside the triangle with sides 5, 12, 13. = 2 ~ 0
+N: [2] Find the radius of the circle through the corners of the triangle with sides 9, 40, 41. = 20.5 ~ 0
+N: [2] Find the area of the triangle with sides 7, 15 and 20. = 42 ~ 0
+N: [2] $AD,BE,CF$ meet in one point. $\tfrac{BD}{DC}=\tfrac23$ and $\tfrac{CE}{EA}=\tfrac34$. Find $\tfrac{AF}{FB}$. = 2 ~ 0
+N: [2] A trapezium has parallel sides 4 and 12. Its diagonals cut each other in a ratio of 1 to what? = 3 ~ 0
+N: [3] $D$ on $BC$ with $BD:DC=1:1$ and $E$ on $CA$ with $CE:EA=1:2$. $AD$ and $BE$ meet in $P$. Find $\tfrac{AP}{PD}$. = 4 ~ 0
+N: [3] A square lies in a right-angled triangle with short sides 3 and 6, with one corner at the right angle and the opposite one on the hypotenuse. Find its side. = 2 ~ 0
+N: [3] $M$ is the middle of $AB$ and $N$ the middle of $AC$. $BN$ and $CM$ meet in $G$. The triangle $ABC$ has area 60. Find the area of the quadrilateral $AMGN$. = 20 ~ 0
+C: [1] The middles of the sides of a triangle form a new triangle. Its area is | a half | a third | *a quarter | an eighth | All sides are half as long.
+C: [2] Three medians cut a triangle into six small ones. They have | equal shapes | *equal areas | equal angles | nothing in common | Neighbours on one side share the height, and Ceva does the rest.
+C: [2] In triangle $ABC$ the line $DE$ is parallel to $BC$, $D$ on $AB$, $E$ on $AC$, and $AD:DB=2:1$. The area of $ADE$ is | $\tfrac23$ of $ABC$ | $\tfrac12$ of $ABC$ | *$\tfrac49$ of $ABC$ | $\tfrac14$ of $ABC$ | The factor is $\tfrac{AD}{AB}=\tfrac23$.
+C: [2] Which triangle does **not** exist? | sides 3, 4, 6 | sides 5, 5, 9 | *sides 2, 3, 6 | sides 7, 8, 14 | $2+3<6$.
+X: [2] A right-angled triangle has short sides $a,b$ and hypotenuse $c$. Find its height onto $c$. (in a,b,c) = a*b/c
+X: [2] An equilateral triangle has side $a$. Find its area. (in a) = sqrt(3)/4*a^2
+X: [2] A right-angled triangle has short sides $a,b$ and hypotenuse $c$. Use $r=s-c$ to write the radius of the circle inside. (in a,b,c) = (a+b-c)/2
+Q: [3] Prove that in a trapezium $ABCD$ with $AB\parallel CD$ the triangles $AMD$ and $BMC$ have equal areas ($M$ is where the diagonals cross).
++ $ABD$ and $ABC$ have the same base and the same height :: same base|same height|equal area|ABD
++ takes away $ABM$ from both :: ABM|subtract|take away
+A: The triangles $ABD$ and $ABC$ share the base $AB$, and as $CD$ is parallel to $AB$, they have the same height. So their areas are equal. Both contain triangle $ABM$. Take it away: $[AMD]=[BMC]$.
+Q: [4] Prove that the medians of a triangle cut each other in the ratio $2:1$.
++ the middles $M,N$ of two sides: $MN\parallel$ to the third side and half as long :: parallel|half|midpoint
++ similar triangles with factor 2 :: similar|factor 2|ratio 2
++ so $2:1$ :: 2:1|2 : 1|twice
+A: Let $M$ be the middle of $BC$ and $N$ the middle of $CA$. Then $MN$ is parallel to $AB$ and half as long. $AM$ and $BN$ meet in $G$. The triangles $GAB$ and $GMN$ are similar with the factor 2, so $AG=2\,GM$ and $BG=2\,GN$.
+Q: [5] $P$ is a point inside an equilateral triangle. Prove that the sum of its distances from the three sides does not depend on $P$.
++ joins $P$ to the corners and gets three triangles :: three triangles|joins|areas|area
++ their areas are $\tfrac12a\,d_1$ and so on :: 1/2|\tfrac12|\frac12|half
++ the sum is the whole area $\tfrac12ah$ :: whole|total|h
++ so $d_1+d_2+d_3=h$ :: = h|height
+A: Join $P$ to the corners. The three triangles have the bases $a,a,a$ and the heights $d_1,d_2,d_3$, and together they are the whole triangle: $\tfrac12a(d_1+d_2+d_3)=\tfrac12ah$. So $d_1+d_2+d_3=h$, the height of the triangle, wherever $P$ is.
+
+== ps-4-3
+S: Every triangle hides four special points, and three of them always stand in line. Reflect it, turn it, double it, and hidden equal lengths come out. This lecture is about moving the figure in your mind until it tells you the answer.
+<<<
+## The four centres
+| Centre | Where do the lines come from? | What it is good for |
+| circumcentre $O$ | perpendiculars through the middles of the sides | equally far from the corners |
+| incentre $I$ | the bisectors of the angles | equally far from the sides |
+| centroid $G$ | the medians | cuts them $2:1$, the balance point |
+| orthocentre $H$ | the heights | full of right angles and hidden circles |
+!lab geo centres
+!thm The Euler line | In every triangle that is not equilateral, $O$, $G$ and $H$ lie on one line, and $GH=2\,OG$.
+### Why it is true: blow it up from G
+Let $M_a,M_b,M_c$ be the middles of the sides. Turn the triangle by $180^\circ$ about $G$ and halve all its lengths. $A$ lands on $M_a$, because $G$ cuts the median $2:1$, and so on. So the big triangle becomes the triangle of the middles. Its heights are exactly the perpendiculars through the middles of the sides. So $H$ lands on $O$. That means: $H$, $G$, $O$ are on one line and $GH=2\,GO$.
+### Worked example 1: a formula with vectors
+Put the origin in $O$. Show that $\vec H=\vec A+\vec B+\vec C$.
+Step 1. $\vec G=\tfrac13(\vec A+\vec B+\vec C)$.
+Step 2. $\vec H=3\,\vec G$, because $OH=3\,OG$ in the same direction. Done.
+Step 3. Check it directly: $(\vec H-\vec A)\cdot(\vec B-\vec C)=(\vec B+\vec C)\cdot(\vec B-\vec C)=R^2-R^2=0$. So $AH$ is perpendicular to $BC$.
+## Tangents from a corner
+!thm Equal tangents | The two tangents from a point to a circle have equal length. For the circle inside a triangle, the piece from $A$ to the touching points is $s-a$, from $B$ it is $s-b$ and from $C$ it is $s-c$.
+!fig {"t":"geo","h":420,"def":[["A","xy",-60,160],["B","xy",-200,-130],["C","xy",210,-130],["I","incentre","A","B","C"],["D","foot","I","B","C"],["E","foot","I","C","A"],["F","foot","I","A","B"],["c","circ","I","D"]],"draw":[{"s":"circ","c":"c","col":"lime"},{"s":"seg","a":"A","b":"F","col":"gold","w":4.5,"n":1},{"s":"seg","a":"A","b":"E","col":"gold","w":4.5,"n":1},{"s":"seg","a":"B","b":"F","col":"blue","w":4.5,"n":2},{"s":"seg","a":"B","b":"D","col":"blue","w":4.5,"n":2},{"s":"seg","a":"C","b":"D","col":"rose","w":4.5,"n":3},{"s":"seg","a":"C","b":"E","col":"rose","w":4.5,"n":3},{"s":"seg","a":"I","b":"D","col":"dim","dash":1,"w":2},{"s":"seg","a":"I","b":"E","col":"dim","dash":1,"w":2},{"s":"seg","a":"I","b":"F","col":"dim","dash":1,"w":2}]} | Two gold, two blue and two rose pieces make the whole outline. So one of each is half of it, and gold is s − a.
+### Worked example 2: the pieces
+A triangle has sides $a=7$, $b=8$, $c=9$. How long are the pieces?
+Step 1. $s=12$.
+Step 2. From $A$: 5. From $B$: 4. From $C$: 3. Check: $a=4+3$, $b=5+3$, $c=5+4$.
+### Worked example 3: a quadrilateral round a circle
+All four sides of $ABCD$ touch a circle. $AB=7$, $BC=10$, $CD=12$. Find $DA$.
+Step 1. With the pieces $w,x,y,z$: $AB+CD=(w+x)+(y+z)$ and $BC+DA=(x+y)+(z+w)$. They are equal.
+Step 2. $7+12=10+DA$, so $DA=9$.
+## Move the figure
+### Worked example 4: the shortest way to the river
+Two houses $A$ and $B$ stand on the same side of a straight river. You walk from $A$ to the river and then to $B$. Where should you reach the river to make the way as short as possible?
+Step 1. Reflect $B$ in the river: $B'$. For any point $P$ on the river $PB=PB'$.
+Step 2. So $AP+PB=AP+PB'$, and that is shortest when $A,P,B'$ lie on a line.
+Step 3. $P$ is where $AB'$ meets the river. The two angles at the river are equal, just as for light in a mirror.
+!fig {"t":"geo","h":420,"def":[["L","xy",-260,-10],["R","xy",260,-10],["A","xy",-190,130],["B","xy",150,90],["F","foot","B","L","R"],["B'","mirror","B","F"],["P","at","L","R",0.22]],"labs":{"L":"","R":"","F":""},"hide":["L","R","F"],"draw":[{"s":"seg","a":"L","b":"R","col":"blue","w":5},{"s":"seg","a":"A","b":"P","col":"gold","w":3.6},{"s":"seg","a":"P","b":"B","col":"gold","w":3.6},{"s":"seg","a":"P","b":"B'","col":"rose","dash":1},{"s":"seg","a":"B","b":"B'","col":"dim","dash":1,"w":1.8},{"s":"val","x":0,"y":180,"v":"AP + PB = ","f":"AP+PB","d":2,"col":"gold"}],"runs":[{"p":"P","to":0.85,"t":0.8,"dur":3.5},{"p":"P","to":0.5333,"t":5,"dur":2.5}],"play":1,"end":8.5} | Press Play and watch the length. It is smallest when A, P and the mirror image B′ are in line.
+### Worked example 5: turn by 60°
+On the sides $AB$ and $AC$ of a triangle stand two equilateral triangles $ABX$ and $ACY$, on the outside. Prove that $BY=CX$.
+Step 1. Turn the figure by $60^\circ$ about $A$, so that $X$ goes to $B$.
+Step 2. Then $C$ goes to $Y$, since $AC=AY$ and the angle between them is $60^\circ$, turned the same way.
+Step 3. So the segment $XC$ goes to $BY$. A turn does not change lengths. Done.
+!fig {"t":"geo","h":440,"cy":250,"def":[["A","xy",-30,60],["B","xy",-120,-110],["C","xy",130,-110],["X","xy",-222.2,52.9],["Y","xy",197.2,113.6]],"draw":[{"s":"poly","p":["A","B","X"],"col":"blue"},{"s":"poly","p":["A","C","Y"],"col":"rose"},{"s":"seg","a":"A","b":"B"},{"s":"seg","a":"B","b":"C"},{"s":"seg","a":"C","b":"A"},{"s":"seg","a":"A","b":"X","col":"blue"},{"s":"seg","a":"X","b":"B","col":"blue"},{"s":"seg","a":"A","b":"Y","col":"rose"},{"s":"seg","a":"Y","b":"C","col":"rose"},{"s":"seg","a":"B","b":"Y","col":"gold","w":4},{"s":"seg","a":"C","b":"X","col":"gold","w":4}]} | The two gold segments are one and the same segment, before and after a turn of 60° about A.
+!key Equal lengths with $60^\circ$ or $90^\circ$ between them want to be turned. A shortest way wants to be reflected. A median wants to be doubled.
+### Worked example 6: double the median
+Prove that the median $AM$ of a triangle is shorter than $\tfrac{AB+AC}2$.
+Step 1. Go from $A$ through $M$ to $D$ with $MD=AM$. Then $ABDC$ is a parallelogram, since its diagonals halve each other.
+Step 2. So $BD=AC$. In triangle $ABD$: $AD<AB+BD=AB+AC$.
+Step 3. $AD=2\,AM$. Divide by 2.
+### Going deeper: nine points on one circle
+Take the three middles of the sides, the three feet of the heights, and the three points halfway between $H$ and the corners. All nine lie on one circle. Its centre is the middle of $OH$, its radius is $\tfrac R2$, and it is the circumcircle, shrunk by a half towards $H$. Karl Feuerbach proved in 1822 something that is stranger still: this circle touches the circle inside the triangle, and also the three circles that touch it from outside. Nobody would find that by accident, and yet every triangle you have ever drawn has known it.
+!exam In a proof with a reflection or a turn, say three things: which movement, where each point goes, and what does not change. Then the equal lengths are free.
+>>>
+F: \overrightarrow{OH}=3\,\overrightarrow{OG} :: the Euler line
+F: \angle BIC=90^\circ+\frac A2,\qquad\angle BHC=180^\circ-A,\qquad\angle BOC=2A :: in an acute triangle
+F: AF=AE=s-a :: tangents from $A$ to the circle inside
+F: AB+CD=BC+DA :: a quadrilateral round a circle
+W: Mixing up $O$ and $I$. $O$ belongs to the corners, $I$ to the sides.
+W: Assuming that $O$ and $H$ lie inside. In a triangle with an obtuse angle they lie outside.
+W: Reflecting a point and then forgetting to go back to the original problem.
+N: [1] $AG$ is part of the median $AM$, $G$ is the centroid and $AM=15$. Find $AG$. = 10 ~ 0
+N: [1] A triangle has the angle $A=64^\circ$, and $I$ is the centre of the circle inside. Find $\angle BIC$ in degrees. = 122 ~ 0
+N: [2] In an acute triangle $A=64^\circ$, and $H$ is the point where the heights meet. Find $\angle BHC$ in degrees. = 116 ~ 0
+N: [2] A triangle has sides $a=10$, $b=11$, $c=13$. How long is the tangent from $A$ to the circle inside? = 7 ~ 0
+N: [2] All four sides of $ABCD$ touch a circle. $AB=8$, $BC=5$, $CD=9$. Find $DA$. = 12 ~ 0
+N: [2] A triangle has the corners $(0,0)$, $(6,0)$ and $(0,9)$. Find the $x$-coordinate of its centroid. = 2 ~ 0
+N: [2] $O=(0,0)$ is the circumcentre, and $A=(5,0)$, $B=(-3,4)$, $C=(-4,-3)$. Find the $y$-coordinate of $H$. = 1 ~ 0
+N: [2] In a right-angled triangle with hypotenuse 26, how far is the circumcentre from the corner with the right angle? = 13 ~ 0
+N: [3] $A=(0,3)$ and $B=(8,3)$. You walk from $A$ to the $x$-axis and then to $B$. How long is the shortest way? = 10 ~ 0
+N: [3] $A=(0,2)$ and $B=(9,1)$. The shortest way from $A$ to the $x$-axis and on to $B$ meets the axis at which $x$? = 6 ~ 0
+N: [3] $P$ lies inside a square $ABCD$ with $PA=1$, $PB=2$, $PC=3$. Turn by $90^\circ$ about $B$ and find $\angle APB$ in degrees. = 135 ~ 0
+C: [1] Which centre is equally far from the three **sides**? | $O$ | *$I$ | $G$ | $H$ | It lies on the bisectors of the angles.
+C: [1] In a right-angled triangle the orthocentre $H$ is | the middle of the hypotenuse | inside | *the corner with the right angle | outside | Two of the heights are the short sides.
+C: [2] The circumcentre of a triangle lies outside it. Then the triangle | is equilateral | is right-angled | *has an obtuse angle | is isosceles | The angle at the centre over the long side is more than $180^\circ$.
+C: [2] $OG=4$. Then $OH$ is | 8 | *12 | 4 | 6 | $OH=OG+GH=OG+2\,OG$.
+C: [2] $O$ and $I$ are the same point. Then the triangle is | right-angled | isosceles, but maybe not equilateral | *equilateral | obtuse | Then all angles between radii and sides are equal, so all sides are.
+X: [2] A right-angled triangle has the short sides $a$, $b$. Find the length of the median to the hypotenuse. (in a,b) = sqrt(a^2+b^2)/2
+X: [2] $s=\tfrac{a+b+c}2$. Write $s-a$ with $a,b,c$. (in a,b,c) = (b+c-a)/2
+Q: [3] Prove that $\angle BIC=90^\circ+\tfrac A2$, where $I$ is the centre of the circle inside triangle $ABC$.
++ $BI$ and $CI$ halve the angles :: bisect|halve|B/2|\frac B2|\tfrac B2|half
++ $\angle BIC=180^\circ-\tfrac B2-\tfrac C2$ :: 180
++ $\tfrac{B+C}2=90^\circ-\tfrac A2$ :: 90
+A: $BI$ and $CI$ halve the angles $B$ and $C$. So $\angle BIC=180^\circ-\tfrac{B+C}2$. As $B+C=180^\circ-A$, that is $180^\circ-90^\circ+\tfrac A2=90^\circ+\tfrac A2$.
+Q: [4] $ABCD$ is a square, $E$ lies on $BC$ and $F$ on $CD$ with $\angle EAF=45^\circ$. Prove that $EF=BE+DF$.
++ turns by $90^\circ$ about $A$, so that $D$ goes to $B$ :: turn|rotat|90
++ $F$ goes to $F'$ on the line $CB$, with $BF'=DF$ :: F'|BF
++ $\angle EAF'=45^\circ$, so triangles $AEF$ and $AEF'$ are congruent :: congruent|45
++ so $EF=EF'=BE+BF'$ :: EF'|BE
+A: Turn by $90^\circ$ about $A$ so that $D$ goes to $B$. $F$ goes to $F'$ on the extension of $CB$, with $BF'=DF$ and $AF'=AF$. $\angle F'AE=\angle F'AB+\angle BAE=\angle DAF+\angle BAE=90^\circ-45^\circ=45^\circ$. So the triangles $AEF$ and $AEF'$ share $AE$, have $AF=AF'$ and the same angle between them: they are congruent. So $EF=EF'=EB+BF'=BE+DF$.
+Q: [4] $H$ is the orthocentre of an acute triangle $ABC$ and $M$ the middle of $BC$. $D$ is the reflection of $H$ in the point $M$. Prove that $D$ lies on the circumcircle.
++ $BHCD$ is a parallelogram :: parallelogram
++ $\angle BDC=\angle BHC=180^\circ-A$ :: 180
++ opposite angles add up to $180^\circ$, so $ABDC$ lies on a circle :: circle|cyclic|opposite
+A: $M$ is the middle of both $BC$ and $HD$, so $BHCD$ is a parallelogram and $\angle BDC=\angle BHC$. The heights give $\angle BHC=180^\circ-\angle A$. So $\angle BDC+\angle A=180^\circ$, with $D$ on the other side of $BC$ from $A$. So $A,B,D,C$ lie on one circle.
