@@ -49,8 +49,9 @@ vec3 sq=vec3(1.,1.,mix(flatA,flatB,two)),o=spin(position*sq*big,ax,turn),n=spin(
 mat3 A=mat3(mA),B=mat3(mB);vec3 oa=A*yaw(o,aY)*aP.w,ob=B*yaw(o,bY)*bP.w,na=A*yaw(n,aY),nb=B*yaw(n,bY);
 // knocked loose where it stands: out from the island and towards you, and round it while the whole island is held apart
 vec3 at=aP.xyz;if(k>0.){at+=normalize(aP.xyz-vec3(0.,.3,0.)+(rnd-.5)*.9)*k*(1.45+hold*2.);at=yaw(at,k*hold*sin(t*1.7+rnd.y*6.)*.9);}
-vec3 p=mix(mix((mA*vec4(at,1.)).xyz,mid+way(rnd.x,rnd.yz)*size,one),(mB*vec4(bP.xyz,1.)).xyz,two)+mix(oa,ob,two);
-if(ray.w>0.){vec3 d=p-eye,q=d-ray.xyz*dot(d,ray.xyz);float l=length(q)+.001;p+=q/l*1.9*exp(-l*l*.55)*bump*ray.w;}    // in the air they make way for the mouse
+vec3 p=mix(mix((mA*vec4(at,1.)).xyz,mid+way(rnd.x,rnd.yz)*size,one),(mB*vec4(bP.xyz,1.)).xyz,two);
+if(ray.w>0.){vec3 d=p-eye,q=d-ray.xyz*dot(d,ray.xyz);float l=length(q)+.001;p+=q/l*1.7*exp(-l*l*.4)*bump*ray.w;}    // in the air they make way for the mouse
+p+=mix(oa,ob,two);
 n=normalize(mix(na,nb,two));vec3 c=mix(aC.rgb,bC.rgb,smoothstep(.3,.75,w));float lit=mix(aC.a,bC.a,smoothstep(.72,1.,w));
 float dull=bump*.7*(1.-smoothstep(.3,.8,max(c.r,max(c.g,c.b))));c=mix(c,mix(warm,warm2,step(.5,fract(rnd.z*17.))),dull);                        // rock turns the colours of the next sky while it flies
 c=mix(c*(mix(under,over,n.y*.5+.5)+sunCol*max(0.,dot(n,sunDir))),c,lit);
