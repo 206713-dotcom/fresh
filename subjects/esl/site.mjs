@@ -1,6 +1,6 @@
 // Fresh English as a Second Language: Cambridge IGCSE 0510 and 0511. What each field does is described at the top of ../course-kit/build.mjs.
 export default {
-  v: '1', name: 'English as a Second Language', code: '0510', ns: 'esl', lang: 'en-GB', langName: 'English', earn: 'English as a Second Language', label: 'Cambridge IGCSE 0510 and 0511, exams 2027 to 2029', theme: '#e6eef2',
+  v: '2', name: 'English as a Second Language', code: '0510', ns: 'esl', lang: 'en-GB', langName: 'English', earn: 'English as a Second Language', label: 'Cambridge IGCSE 0510 and 0511, exams 2027 to 2029', theme: '#e6eef2',
   desc: 'Fresh English as a Second Language for Cambridge IGCSE 0510 and 0511: every exercise explained, grammar, words with sound, and practice papers.',
   keys: [], task: 'Do it now', searchEg: 'phrasal verbs', keynotes: 'esl',
   home: { h1: 'English as a Second Language', line: 'Every exercise in the exam, and the English you need to get there.', h2: 'All departures', sub: 'Four gates. Start with the one that costs you the most marks.', hint: 'Tap the board' },
