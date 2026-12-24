@@ -133,7 +133,7 @@
     ['achievements', 'Achievements', 'Fourteen milestones with GIS Points to claim.', 'Your progress'],
     ['mocks', 'Mock exams', 'Timed Paper 1 and Paper 2 mocks, marked here on your device.', 'Exams and marking'],
     ['marker', 'Local AI marking', 'Paste any question and answer and get it marked by the local AI or the instant examiner.', 'Exams and marking'],
-    ['papers', 'Past papers', 'Cambridge specimen papers, mark schemes, the syllabus and a revision guide.', 'Exams and marking'],
+    ['papers', 'Specimen papers', 'Cambridge specimen papers, mark schemes, the syllabus and a revision guide.', 'Exams and marking'],
     ['quiz', 'MCQ challenge', 'The daily and weekly 60-second challenge, plus practice rounds.', 'Exams and marking'],
     ['drill', 'MCQ drill', 'Drill multiple-choice questions by section and topic, with a Wrong Only bank.', 'Exams and marking'],
     ['compare', 'Advantages and disadvantages', 'Every method side by side, as notes or as flashcards.', 'Revision'],
@@ -151,7 +151,7 @@
      are pinned by tests/tools-nav.test.mjs. tour.js appends this card to the
      Tools page's "Also here" row instead, in the same .toolcard style. */
   const TOUR = { name: 'tour', title: 'Take the tour', description: 'A quick, skippable look at where everything lives.' };
-  const CHIP = { progress: 'Progress', checklist: 'Checklist', review: 'Review', achievements: 'Achievements', mocks: 'Mock exams', marker: 'Local AI', papers: 'Past papers', quiz: 'Challenge', drill: 'Drill', compare: 'Compare', sheets: 'Sheets', formulas: 'Formulas', boss: 'Boss battle', lab3d: '3D lab', focus: 'Study space', themes: 'Themes' };
+  const CHIP = { progress: 'Progress', checklist: 'Checklist', review: 'Review', achievements: 'Achievements', mocks: 'Mock exams', marker: 'Local AI', papers: 'Specimen papers', quiz: 'MCQ challenge', drill: 'Drill', compare: 'Compare', sheets: 'Sheets', formulas: 'Formulas', boss: 'Boss battle', lab3d: '3D lab', focus: 'Study space', themes: 'Themes' };
   const ALIAS = { 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review' };
   const info = name => list.find(t => t[0] === name);
   const crumbs = title => `<nav class="crumbs" aria-label="Breadcrumb"><a href="#business">Business</a><span><a href="#tools">Tools</a></span><span>${esc(title)}</span></nav>`;

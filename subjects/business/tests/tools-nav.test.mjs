@@ -75,7 +75,7 @@ test('navHtml("themes") generates correct breadcrumb with "Business > Tools > Th
   // Check tab row
   assert.match(html, /<nav class="bt-jump" aria-label="Tools">/, 'has bt-jump nav');
   // Every tool should be present as a chip
-  const toolNames = ['Progress', 'Checklist', 'Review', 'Achievements', 'Mock exams', 'Local AI', 'Past papers', 'Challenge', 'Drill', 'Compare', 'Sheets', 'Formulas', 'Boss battle', '3D lab', 'Study space', 'Themes', 'All tools'];
+  const toolNames = ['Progress', 'Checklist', 'Review', 'Achievements', 'Mock exams', 'Local AI', 'Specimen papers', 'MCQ challenge', 'Drill', 'Compare', 'Sheets', 'Formulas', 'Boss battle', '3D lab', 'Study space', 'Themes', 'All tools'];
   for (const name of toolNames) {
     assert.match(html, new RegExp(`>${name}</a>`), `tab row includes ${name}`);
   }
