@@ -80,7 +80,7 @@
   padding-top: 11px;
 }
 .fresh-home .opening .home-points-guide { text-shadow: none; }
-.fresh-home .opening-inner > .browse-link {
+.fresh-home .opening-inner .browse-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -95,8 +95,8 @@
   text-decoration: none;
   transition: background-color .18s ease, border-color .18s ease, color .18s ease;
 }
-.fresh-home .opening-inner > .browse-link:hover { border-color: #e4eeb280; background: #1d3b30; color: var(--cream); }
-.fresh-home .opening-inner > .browse-link span {
+.fresh-home .opening-inner .browse-link:hover { border-color: #e4eeb280; background: #1d3b30; color: var(--cream); }
+.fresh-home .opening-inner .browse-link span {
   display: grid;
   place-items: center;
   width: 30px;
@@ -182,7 +182,7 @@
   .fresh-home .opening h1 { font-size: clamp(45px, 15vw, 78px); }
   .fresh-home .roll-stage { --stage-height: calc(2.025 * var(--cube)); margin-top: 26px; }
   .fresh-home .roll-cube { top: calc(.5125 * var(--cube)); }
-  .fresh-home .opening-inner > .browse-link { margin-top: clamp(20px, 6vw, 30px); }
+  .fresh-home .opening-inner .browse-link { margin-top: clamp(20px, 6vw, 30px); }
   .fresh-home .opening-inner > .home-points-area { margin-top: 8px; padding-top: 9px; }
   .fresh-home .roll-shadow { bottom: 31px; }
 }

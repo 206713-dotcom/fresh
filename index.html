@@ -21,7 +21,8 @@
 </script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="home.css?v=24">
-<link rel="stylesheet" href="home-opening.css?v=16">
+<link rel="stylesheet" href="home-opening.css?v=17">
+<link rel="stylesheet" href="home-film.css?v=1">
 <link rel="stylesheet" href="home-mascot.css?v=9">
 <link rel="stylesheet" href="home-me.css?v=11">
 <link rel="stylesheet" href="practical/home-band.css?v=1">
@@ -32,13 +33,17 @@
 <link rel="stylesheet" href="fresh-avatar.css?v=9" data-fresh-avatar-css>
 <!-- low graphics mode: after the stylesheets, before the page's scripts -->
 <script src="fresh-lite.js?v=1"></script>
+<!-- the opening film (home-film.js) needs WebGL 2 and motion; said before the first paint, so the page never jumps -->
+<script>if (window.WebGL2RenderingContext && matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('is-film');</script>
 <link rel="icon" href="fresh.svg" type="image/svg+xml">
 <script defer src="search.js?v=4"></script>
 <script defer src="home.js?v=16"></script>
 <script defer src="fresh-shop.js?v=10"></script>
 <script defer src="home-festive.js?v=5"></script>
-<script defer src="home-mascot.js?v=12"></script>
-<script defer src="home-opening.js?v=16"></script>
+<script defer src="home-film-art.js?v=1" onerror="document.documentElement.classList.remove('is-film')"></script>
+<script defer src="home-film.js?v=1" onerror="document.documentElement.classList.remove('is-film')"></script>
+<script defer src="home-mascot.js?v=13"></script>
+<script defer src="home-opening.js?v=17"></script>
 <script defer src="fresh-progress.js?v=18"></script>
 <script defer src="home-plan.js?v=3"></script>
 <script defer src="home-me.js?v=5"></script>
@@ -66,6 +71,8 @@
 <section class="opening" aria-labelledby="hero-title">
   <div class="wrap">
   <div class="opening-inner">
+    <div class="film" data-film>
+    <div class="film-stage">
     <div class="opening-copy">
       <h1 id="hero-title"><span class="h-line"><span>A fresh take</span></span> <span class="h-line"><span>on <em>revision.</em></span></span></h1>
     </div>
@@ -80,7 +87,33 @@
         <span class="roll-face roll-face-bottom"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
       </div></div><img class="roll-fallback" src="fresh.svg" width="96" height="96" alt=""></div>
     </div>
+    <!-- the film's words (home-film.js draws the pictures); data-scene is the scene each belongs to -->
+    <p class="film-note film-hint" data-scene="0">Scroll, or give the blocks a push</p>
+    <div class="film-note" data-scene="1">
+      <h2>Biology</h2>
+      <p>Cells, genetics and ecology, from Year 9 to A Level.</p>
+      <a href="subjects/biology/index.html#enter">Open Biology <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="film-note" data-scene="2">
+      <h2>Maths</h2>
+      <p>From IGCSE to Further Maths and competitions. Tap the sea to make waves.</p>
+      <a href="subjects/mathematics.html">Open Maths <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="film-note" data-scene="3">
+      <h2>Geography</h2>
+      <p>Rivers, cities and 64 real case studies. Drag the Earth to spin it.</p>
+      <a href="subjects/geography.html">Open Geography <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="film-note" data-scene="4">
+      <h2>Space</h2>
+      <p>Fly round the planets and watch a star grow old in the Celestial Atlas.</p>
+      <a href="celestial-atlas/">Open the atlas <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="film-note film-pick" data-scene="5">Every subject. Pick one.</p>
+    <span class="film-tag" aria-hidden="true" hidden></span>
     <a class="browse-link" href="#subjects">Browse subjects <span aria-hidden="true">↓</span></a>
+    </div>
+    </div>
     <div class="home-points-area">
       <button class="gisp-button home-points" type="button" data-gis-points-trigger hidden>
         <span class="home-points-icon" aria-hidden="true">✦</span>
