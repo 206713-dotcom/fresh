@@ -1,1 +1,952 @@
 # Fresh Beyond, Linear Algebra, part B (topics 5 to 7): orthogonality, eigenvalues, symmetric matrices and the SVD.
+
+== la-5-1
+S: Drop a point straight down onto a line, a plane, or any subspace. The place where it lands is the nearest point, and the drop makes a right angle. That one right angle gives a formula, a matrix, and half of applied mathematics.
+<<<
+## Length and angle, from one product
+!def Dot product, length, angle | For $\mathbf u,\mathbf v\in\mathbb R^n$: $\mathbf u\cdot\mathbf v=\mathbf u^{\mathsf T}\mathbf v=u_1v_1+\dots+u_nv_n$. The length is $|\mathbf u|=\sqrt{\mathbf u\cdot\mathbf u}$, and $\mathbf u\cdot\mathbf v=|\mathbf u||\mathbf v|\cos\theta$. The vectors are orthogonal if $\mathbf u\cdot\mathbf v=0$.
+In 2 or 3 dimensions this is geometry you know. In 300 dimensions it is the definition of geometry. A streaming service writes your taste as a vector with hundreds of entries, and finds people like you by the angle between two such vectors.
+!thm Cauchy–Schwarz | $|\mathbf u\cdot\mathbf v|\le|\mathbf u||\mathbf v|$, with equality only if one vector is a multiple of the other.
+## Shadow on a line
+Let $\mathbf a$ be a direction and $\mathbf b$ any vector. The nearest point to $\mathbf b$ on the line of $\mathbf a$ is some multiple $\hat x\mathbf a$. The error $\mathbf e=\mathbf b-\hat x\mathbf a$ must be perpendicular to $\mathbf a$:
+$$\mathbf a\cdot(\mathbf b-\hat x\mathbf a)=0\quad\Longrightarrow\quad\hat x=\frac{\mathbf a\cdot\mathbf b}{\mathbf a\cdot\mathbf a},\qquad\operatorname{proj}_{\mathbf a}\mathbf b=\frac{\mathbf a\cdot\mathbf b}{\mathbf a\cdot\mathbf a}\,\mathbf a.$$
+!lab proj
+### Proof: the right angle gives the nearest point
+Take any other point $t\mathbf a$ on the line. Then $\mathbf b-t\mathbf a=\mathbf e+(\hat x-t)\mathbf a$, and the two parts are perpendicular. By Pythagoras $|\mathbf b-t\mathbf a|^2=|\mathbf e|^2+(\hat x-t)^2|\mathbf a|^2\ge|\mathbf e|^2$, with equality only at $t=\hat x$.
+Cauchy–Schwarz falls out for free: $0\le|\mathbf e|^2=|\mathbf b|^2-\dfrac{(\mathbf a\cdot\mathbf b)^2}{|\mathbf a|^2}$.
+### Worked example 1: a point and a line
+Find the point on the line through the origin and $(1,2,2)$ nearest to $(4,1,5)$, and the distance.
+Step 1. $\mathbf a\cdot\mathbf b=4+2+10=16$ and $\mathbf a\cdot\mathbf a=9$.
+Step 2. The point is $\tfrac{16}9(1,2,2)$.
+Step 3. The distance: $|\mathbf e|^2=|\mathbf b|^2-\tfrac{16^2}9=42-\tfrac{256}9=\tfrac{122}9$, so $|\mathbf e|=\tfrac{\sqrt{122}}3\approx3.68$.
+## Shadow on a subspace
+Now project $\mathbf b$ onto the column space of a matrix $A$ with independent columns. The nearest point has the form $\mathbf p=A\hat{\mathbf x}$, and the error must be perpendicular to every column: $A^{\mathsf T}(\mathbf b-A\hat{\mathbf x})=\mathbf 0$.
+!thm Projection onto a column space | $A^{\mathsf T}A\,\hat{\mathbf x}=A^{\mathsf T}\mathbf b$, $\quad\mathbf p=A\hat{\mathbf x}=P\mathbf b\;$ with $\;P=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}$.
+The matrix $A^{\mathsf T}A$ is invertible, because it has the same null space as $A$ (lecture 3.3), which is $\{\mathbf 0\}$ when the columns are independent.
+!fig {"t":"space3","h":430,"u":84,"R":2,"spin":0.16,"planes":[{"n":[0,0,1],"d":0,"col":"green"}],"vecs":[{"v":[1.3,1.1,1.6],"lab":"b"},{"v":[1.3,1.1,0],"lab":"p","col":"green"},{"v":[0,0,1.6],"from":[1.3,1.1,0],"lab":"e","col":"rose","dash":1}],"floor":false,"end":10} | b, its shadow p in the plane, and the error e, which stands at a right angle to the plane.
+### Worked example 2: onto a plane
+Project $\mathbf b=(6,0,0)$ onto the span of $(1,1,1)$ and $(0,1,2)$.
+Step 1. $A=\begin{pmatrix}1&0\\1&1\\1&2\end{pmatrix}$, $A^{\mathsf T}A=\begin{pmatrix}3&3\\3&5\end{pmatrix}$, $A^{\mathsf T}\mathbf b=\begin{pmatrix}6\\0\end{pmatrix}$.
+Step 2. Solve: $3\hat x_1+3\hat x_2=6$ and $3\hat x_1+5\hat x_2=0$ give $\hat x_2=-3$, $\hat x_1=5$.
+Step 3. $\mathbf p=5(1,1,1)-3(0,1,2)=(5,2,-1)$.
+Step 4. Check: $\mathbf e=\mathbf b-\mathbf p=(1,-2,1)$. Against $(1,1,1)$: $0$. Against $(0,1,2)$: $-2+2=0$.
+## The matrix of a shadow
+!thm Two properties of $P$ | A projection matrix onto a subspace satisfies $P^2=P$ and $P^{\mathsf T}=P$. In the other direction, every matrix with both properties is the projection onto its own column space.
+$P^2=P$ says that the shadow of a shadow is itself. $P^{\mathsf T}=P$ is what makes the angle right.
+### Proof: the two properties
+$P^2=A(A^{\mathsf T}A)^{-1}(A^{\mathsf T}A)(A^{\mathsf T}A)^{-1}A^{\mathsf T}=P$. For the transpose, $A^{\mathsf T}A$ is symmetric, so its inverse is as well, and $P^{\mathsf T}=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}=P$. In the other direction, if $P^2=P=P^{\mathsf T}$, then for all $\mathbf b$ and $\mathbf x$: $(P\mathbf x)\cdot(\mathbf b-P\mathbf b)=\mathbf x^{\mathsf T}P^{\mathsf T}(\mathbf b-P\mathbf b)=\mathbf x^{\mathsf T}(P\mathbf b-P^2\mathbf b)=0$. So the error is perpendicular to everything in $\operatorname{Col}P$.
+### Worked example 3: the matrix for a line
+Find the matrix that projects the plane onto the line $y=3x$.
+Step 1. $\mathbf a=(1,3)$. With one column the formula becomes $P=\dfrac{\mathbf a\mathbf a^{\mathsf T}}{\mathbf a^{\mathsf T}\mathbf a}$.
+Step 2. $P=\dfrac1{10}\begin{pmatrix}1&3\\3&9\end{pmatrix}$.
+Step 3. The trace is $\tfrac{1+9}{10}=1$. The trace of a projection is always the dimension of the subspace.
+### Worked example 4: use the easy side
+Find the distance from $(1,2,3)$ to the plane $x-y+2z=0$.
+Step 1. The plane is everything perpendicular to $\mathbf n=(1,-1,2)$. So project onto the normal instead: $\mathbf n\cdot\mathbf b=1-2+6=5$ and $\mathbf n\cdot\mathbf n=6$.
+Step 2. The error, the part of $\mathbf b$ outside the plane, is $\tfrac56\mathbf n$.
+Step 3. The distance is $\tfrac56\sqrt6=\tfrac5{\sqrt6}\approx2.04$, and the nearest point is $\mathbf b-\tfrac56\mathbf n=(\tfrac16,\tfrac{17}6,\tfrac43)$.
+!warn $P=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}$ cannot be "simplified" to $AA^{-1}(A^{\mathsf T})^{-1}A^{\mathsf T}=I$. $A$ is not square, so $A^{-1}$ does not exist. If it did, the column space would be everything, and the projection really would be $I$.
+### Going deeper: shadows of functions
+Functions are vectors, and there is a dot product for them as well: $\langle f,g\rangle=\int_0^{2\pi}f(x)g(x)\,dx$. With it, $\sin x,\sin2x,\sin3x,\dots$ are perpendicular to each other. The shadow of $f$ on the direction $\sin kx$ has the weight
+$$b_k=\frac{\langle\sin kx,f\rangle}{\langle\sin kx,\sin kx\rangle}=\frac1\pi\int_0^{2\pi}f(x)\sin kx\,dx.$$
+This is a Fourier coefficient. A Fourier series is nothing more than a list of shadows on perpendicular axes, and that is why the formula has exactly the same shape as $\dfrac{\mathbf a\cdot\mathbf b}{\mathbf a\cdot\mathbf a}$.
+!exam Check every projection by testing that $\mathbf b-\mathbf p$ is perpendicular to the columns. It takes ten seconds and finds almost every slip.
+>>>
+F: \operatorname{proj}_{\mathbf a}\mathbf b=\dfrac{\mathbf a\cdot\mathbf b}{\mathbf a\cdot\mathbf a}\,\mathbf a :: shadow on a line
+F: A^{\mathsf T}A\hat{\mathbf x}=A^{\mathsf T}\mathbf b,\quad\mathbf p=A\hat{\mathbf x} :: shadow on a column space
+F: P=A(A^{\mathsf T}A)^{-1}A^{\mathsf T},\quad P^2=P=P^{\mathsf T} :: projection matrix
+W: Dividing by $\mathbf b\cdot\mathbf b$. The bottom belongs to the vector you project onto.
+W: Forgetting that $P=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}$ needs independent columns.
+N: [1] Find $(1,-2,4)\cdot(3,1,2)$. = 9 ~ 0
+N: [1] For what $k$ are $(2,k,1)$ and $(3,-1,4)$ perpendicular? = 10 ~ 0
+M: [2] Project $(3,4)$ onto $(1,0)$. Give a column. = [[3],[0]]
+M: [2] Project $(5,1)$ onto $(1,1)$. = [[3],[3]]
+M: [2] Project $(1,2,3)$ onto $(1,1,1)$. = [[2],[2],[2]]
+A: All entries become the mean. Averaging is a projection.
+C: [1] The error $\mathbf b-\mathbf p$ of a projection onto $\operatorname{Col}A$ lies in | $\operatorname{Col}A$ | $\operatorname{Nul}A$ | *$\operatorname{Nul}A^{\mathsf T}$ | $\operatorname{Row}A$ | $A^{\mathsf T}\mathbf e=\mathbf 0$: it is perpendicular to every column.
+M: [2] Find the matrix that projects onto the line of $(1,2)$. = [[1/5,2/5],[2/5,4/5]]
+C: [2] $P$ is a projection matrix. $P^{100}$ is | $100P$ | $I$ | *$P$ | $O$ | $P^2=P$, so nothing changes after the first time.
+M: [3] Solve $A^{\mathsf T}A\hat{\mathbf x}=A^{\mathsf T}\mathbf b$ for $A=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}$ and $\mathbf b=(3,0,3)$. = [[3],[0]]
+A: $A^{\mathsf T}A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ and $A^{\mathsf T}\mathbf b=(6,3)$. In fact $\mathbf b=3\mathbf a_1$ was already in the column space.
+M: [3] Project $(1,1,1)$ onto the plane $z=0$. = [[1],[1],[0]]
+N: [2] Find the distance from $(3,1)$ to the line through the origin and $(3,4)$. = 1.8 ~ 0
+A: $\mathbf a\cdot\mathbf b=13$, so $|\mathbf e|^2=10-\tfrac{169}{25}=\tfrac{81}{25}$.
+N: [3] Find the distance from $(2,0,1)$ to the plane $2x+y-2z=0$, to 3 significant figures. = 0.6667 ~ 0.002
+A: $\dfrac{|4-2|}{\sqrt{9}}=\tfrac23$.
+N: [2] $P$ projects $\mathbb R^5$ onto a 3-dimensional subspace. What is the trace of $P$? = 3 ~ 0
+C: [2] If $P$ projects onto a subspace $W$, then $I-P$ projects onto | $W$ again | the origin | *the subspace of all vectors perpendicular to $W$ | nothing, it is not a projection | $(I-P)\mathbf b=\mathbf e$.
+C: [2] $|\mathbf u|=3$ and $|\mathbf v|=4$. Which value is not possible for $\mathbf u\cdot\mathbf v$? | $-12$ | $0$ | $11.9$ | *$13$ | By Cauchy–Schwarz it lies between $-12$ and $12$.
+X: [2] Project $(x,y)$ onto the line $y=x$. Give the first coordinate. (in x,y) = (x+y)/2
+N: [3] Find the angle in degrees between $(1,0,1,0)$ and $(1,1,1,1)$. = 45 ~ 0.1 °
+A: $\cos\theta=\dfrac2{\sqrt2\cdot2}=\dfrac1{\sqrt2}$.
+Q: [3] Prove that if $\mathbf u$ and $\mathbf v$ are orthogonal, then $|\mathbf u+\mathbf v|^2=|\mathbf u|^2+|\mathbf v|^2$, and that the converse is true as well.
++ expands $(\mathbf u+\mathbf v)\cdot(\mathbf u+\mathbf v)=|\mathbf u|^2+2\mathbf u\cdot\mathbf v+|\mathbf v|^2$ :: 2u.v|2 u|expand|2u
++ the middle term is 0 when they are orthogonal :: = 0|=0|zero
++ if the equation holds, $2\mathbf u\cdot\mathbf v=0$, so they are orthogonal :: converse|then u.v|so u|orthogonal
+A: $|\mathbf u+\mathbf v|^2=|\mathbf u|^2+2\,\mathbf u\cdot\mathbf v+|\mathbf v|^2$. So $|\mathbf u+\mathbf v|^2=|\mathbf u|^2+|\mathbf v|^2$ holds if and only if $\mathbf u\cdot\mathbf v=0$.
+Q: [3] $P$ is a projection matrix. Show that $R=2P-I$ satisfies $R^2=I$, and say what $R$ does.
++ expands $(2P-I)^2=4P^2-4P+I$ :: 4P^2|4P
++ uses $P^2=P$ to get $I$ :: P^2 = P|P^2=P|= I|=I
++ it is the reflection in the subspace :: reflect|mirror
+A: $R^2=4P^2-4P+I=4P-4P+I=I$. $R\mathbf b=2\mathbf p-\mathbf b=\mathbf p-\mathbf e$: the part in the subspace stays and the perpendicular part is reversed. So $R$ is the reflection in the subspace.
+Q: [4] $W$ is a subspace of $\mathbb R^n$. Prove that every $\mathbf b$ can be written in exactly one way as $\mathbf p+\mathbf e$ with $\mathbf p\in W$ and $\mathbf e$ perpendicular to $W$.
++ existence, from the projection :: project|nearest|exist
++ supposes two ways, $\mathbf p+\mathbf e=\mathbf p'+\mathbf e'$ :: p' |two ways|suppose|p + e
++ then $\mathbf p-\mathbf p'=\mathbf e'-\mathbf e$ is in $W$ and perpendicular to $W$ :: p - p'|p-p'|both in
++ a vector perpendicular to itself is $\mathbf 0$ :: itself|length|= 0|zero
+A: The projection $\mathbf p$ of $\mathbf b$ onto $W$ and $\mathbf e=\mathbf b-\mathbf p$ give one way. If also $\mathbf b=\mathbf p'+\mathbf e'$, then $\mathbf p-\mathbf p'=\mathbf e'-\mathbf e$. The left side is in $W$ and the right side is perpendicular to $W$, so this vector is perpendicular to itself. Its length squared is 0, so it is $\mathbf 0$, and the two ways are the same.
+
+== la-5-2
+S: Real measurements never fit a formula exactly. There are more equations than unknowns, and they disagree. Do not give up: find the answer that comes nearest. The nearest point is a projection, so you already know how.
+<<<
+## More equations than unknowns
+You measure a spring, a runner or a price five times and want the line $y=c+mx$ that fits. Each point gives an equation, $c+mx_i=y_i$. Five equations, two unknowns, and no line goes through all five points.
+$$\begin{pmatrix}1&x_1\\1&x_2\\\vdots&\vdots\\1&x_n\end{pmatrix}\begin{pmatrix}c\\m\end{pmatrix}=\begin{pmatrix}y_1\\y_2\\\vdots\\y_n\end{pmatrix},\qquad A\mathbf x=\mathbf b.$$
+$A\mathbf x$ can only reach the column space, and $\mathbf b$ is outside it. So go to the nearest point $\mathbf p$ of the column space and solve $A\hat{\mathbf x}=\mathbf p$.
+!def Least-squares solution | $\hat{\mathbf x}$ is a least-squares solution of $A\mathbf x=\mathbf b$ if $|\mathbf b-A\hat{\mathbf x}|\le|\mathbf b-A\mathbf x|$ for every $\mathbf x$. It makes the sum of the squares of the errors as small as possible.
+!thm Normal equations | The least-squares solutions of $A\mathbf x=\mathbf b$ are exactly the solutions of $A^{\mathsf T}A\hat{\mathbf x}=A^{\mathsf T}\mathbf b$. If the columns of $A$ are independent, there is exactly one.
+There are two pictures, and it is worth holding both. In the plane of the data, you turn and slide a line until the squares standing on the errors have the smallest total area. In $\mathbb R^n$, one single point $\mathbf b$ drops at a right angle onto a flat subspace.
+!lab lsq
+### Worked example 1: a line through four points
+Fit $y=c+mx$ to $(0,1)$, $(1,3)$, $(2,4)$, $(3,4)$.
+Step 1. $A^{\mathsf T}A=\begin{pmatrix}n&\sum x\\\sum x&\sum x^2\end{pmatrix}=\begin{pmatrix}4&6\\6&14\end{pmatrix}$ and $A^{\mathsf T}\mathbf b=\begin{pmatrix}\sum y\\\sum xy\end{pmatrix}=\begin{pmatrix}12\\23\end{pmatrix}$.
+Step 2. $4c+6m=12$ and $6c+14m=23$. From the first, $c=3-1.5m$. Then $18-9m+14m=23$, so $m=1$ and $c=1.5$.
+Step 3. The line is $y=1.5+x$. The errors are $-0.5,\,0.5,\,0.5,\,-0.5$. They add up to 0, and so do the errors multiplied by $x$: $0+0.5+1-1.5=0$. That is the right angle.
+!fig {"t":"scatter","h":420,"x":60,"y":20,"w":840,"h2":380,"u":80,"ox":290,"oy":350,"pts":[[0,1],[1,3],[2,4],[3,4]],"axes":true,"line":[1,1.5],"res":true,"sq":true,"end":6} | The line y = 1.5 + x. The total area of the squares is 1. No other line has less.
+### Proof: the calculus way gives the same equations
+Let $E(c,m)=\sum(y_i-c-mx_i)^2$. At the smallest value both partial derivatives are zero: $\sum(y_i-c-mx_i)=0$ and $\sum x_i(y_i-c-mx_i)=0$. These are the two rows of $A^{\mathsf T}(\mathbf b-A\mathbf x)=\mathbf 0$. The right angle and the derivative say the same thing.
+## Not only lines
+"Linear" is about the unknowns, not the curve. Any model of the form $y=c_1f_1(x)+c_2f_2(x)+\dots$ works: put $f_j(x_i)$ in row $i$, column $j$.
+### Worked example 2: a parabola
+Fit $y=a+bx^2$ to $(0,1)$, $(1,2)$, $(2,6)$.
+Step 1. The columns are $(1,1,1)$ and $(0,1,4)$. $A^{\mathsf T}A=\begin{pmatrix}3&5\\5&17\end{pmatrix}$ and $A^{\mathsf T}\mathbf b=\begin{pmatrix}9\\26\end{pmatrix}$.
+Step 2. $\det=51-25=26$. $a=\dfrac{9\cdot17-5\cdot26}{26}=\dfrac{23}{26}$ and $b=\dfrac{3\cdot26-5\cdot9}{26}=\dfrac{33}{26}$.
+Step 3. $y\approx0.885+1.269x^2$.
+### Worked example 3: make it linear first
+A cup of tea is $T$ degrees above room temperature after $t$ minutes: $(0,60)$, $(10,40)$, $(20,28)$. Fit $T=Ce^{-kt}$.
+Step 1. This is not linear in $k$. Take logarithms: $\ln T=\ln C-kt$. Now it is a line.
+Step 2. $\ln T$: $4.094,\;3.689,\;3.332$. With the middle time as origin the slope is $\dfrac{3.332-4.094}{20}=-0.0381$ and the mean is $3.705$.
+Step 3. $k=0.0381$ per minute, and $\ln C=3.705+0.381=4.086$, so $C\approx59.5$. The tea loses half of its extra heat every $\ln2/k\approx18$ minutes.
+Be careful: this makes the errors of $\ln T$ small and not those of $T$, so it is a slightly different "best".
+## How good is the fit?
+The smallest value of the error is $|\mathbf e|^2=|\mathbf b|^2-|\mathbf p|^2$, by Pythagoras. To compare models, look at $R^2=1-\dfrac{|\mathbf e|^2}{\sum(y_i-\bar y)^2}$: the share of the variation that the model explains.
+### Worked example 4: how much is explained?
+Find $R^2$ in worked example 1.
+Step 1. $|\mathbf e|^2=4\times0.25=1$.
+Step 2. $\bar y=3$ and $\sum(y_i-3)^2=4+0+1+1=6$.
+Step 3. $R^2=1-\tfrac16\approx0.83$.
+!warn A good fit is not a proof that the model is right, and it says nothing about points far outside the data. With as many unknowns as points you can always reach $R^2=1$, and the curve may be nonsense in between.
+### Going deeper: the lost planet
+On 1 January 1801 Giuseppe Piazzi found a new object, Ceres, and watched it for 41 days before it disappeared behind the Sun. Nobody could say where it would come back, because 41 days covered only a tiny part of its path and every measurement had errors. Carl Friedrich Gauss, 24 years old, used all the observations together, balancing their errors, and gave a position. In December Ceres was found very near to it. Gauss later explained why squares are the right thing to add: if errors follow the bell curve, the least-squares answer is the most likely one. The method is still used every day, and every time a computer draws a trend line it repeats this calculation.
+!exam Write down $A$ and $\mathbf b$ first, one row for each data point. Then $A^{\mathsf T}A$ and $A^{\mathsf T}\mathbf b$. For a line, check that the errors add up to 0. And if the $x$-values are symmetric about 0, choose that origin, because the equations then separate.
+>>>
+F: A^{\mathsf T}A\hat{\mathbf x}=A^{\mathsf T}\mathbf b :: normal equations
+F: \begin{pmatrix}n&\sum x\\\sum x&\sum x^2\end{pmatrix}\begin{pmatrix}c\\m\end{pmatrix}=\begin{pmatrix}\sum y\\\sum xy\end{pmatrix} :: best line $y=c+mx$
+F: R^2=1-\dfrac{|\mathbf e|^2}{\sum(y_i-\bar y)^2} :: share explained
+W: Forgetting the column of 1s. Without it the line is forced through the origin.
+W: Measuring the errors at right angles to the line. Least squares uses the vertical distances.
+C: [1] Least squares makes which total as small as possible? | the errors | the sizes of the errors | *the squares of the vertical errors | the largest error | $|\mathbf b-A\mathbf x|^2$ is the sum of the squares.
+C: [1] For the model $y=c+mx$ and 6 data points, $A$ is | $2\times6$ | *$6\times2$ | $6\times6$ | $2\times2$ | One row for each point and one column for each unknown.
+N: [2] Find the slope of the best line through $(-1,0)$, $(0,1)$, $(1,4)$. = 2 ~ 0
+A: The $x$-values are symmetric, so $m=\sum xy/\sum x^2=4/2$.
+N: [2] Find $c$ for the best line $y=c+mx$ through $(-1,0)$, $(0,1)$, $(1,4)$, to 3 significant figures. = 1.667 ~ 0.005
+A: With $\sum x=0$, $c$ is the mean of the $y$-values.
+M: [3] Find the best line $y=c+mx$ for $(0,0)$, $(1,1)$, $(2,1)$, $(3,4)$. Give $(c,m)$ as a column. = [[-3/10],[6/5]]
+A: $4c+6m=6$ and $6c+14m=15$ give $m=\tfrac{60-36}{20}=1.2$ and $c=-0.3$.
+N: [2] The best constant $c$ for the values $3,5,10$ (the model $y=c$) is = 6 ~ 0
+A: The normal equation is $3c=18$. The mean is a least-squares answer.
+N: [2] Fit $y=mx$ (through the origin) to $(1,2)$, $(2,3)$, $(3,5)$. Find $m$ to 3 significant figures. = 1.643 ~ 0.005
+A: $m=\dfrac{\sum xy}{\sum x^2}=\dfrac{23}{14}$.
+C: [2] Which model can not be fitted directly with linear least squares? | $y=a+b\sin x$ | $y=ax^2+bx$ | *$y=ae^{bx}$ | $y=a+\dfrac bx$ | $b$ stands inside the exponential. Take logarithms first.
+M: [3] Find the least-squares solution of $\begin{pmatrix}1&1\\1&-1\\1&0\end{pmatrix}\mathbf x=\begin{pmatrix}4\\2\\0\end{pmatrix}$. = [[2],[1]]
+A: The columns are perpendicular, so $\hat x_1=6/3$ and $\hat x_2=2/2$.
+N: [3] For the question above, find $|\mathbf b-A\hat{\mathbf x}|^2$. = 6 ~ 0
+A: $A\hat{\mathbf x}=(3,1,2)$ and the errors are $(1,1,-2)$.
+C: [2] The errors $e_i$ of the best line $y=c+mx$ always satisfy | $\sum e_i^2=0$ | *$\sum e_i=0$ and $\sum x_ie_i=0$ | $\sum y_ie_i=0$ | every $e_i$ is small | $\mathbf e$ is perpendicular to both columns of $A$.
+C: [2] The best line always goes through | the first data point | the origin | *the point $(\bar x,\bar y)$ | at least two data points | Dividing the first normal equation by $n$ gives $c+m\bar x=\bar y$.
+M: [3] Fit $y=a+bx^2$ to $(-1,3)$, $(0,1)$, $(1,5)$. Give $(a,b)$ as a column. = [[1],[3]]
+A: $3a+2b=9$ and $2a+2b=8$.
+N: [2] A fit has $|\mathbf e|^2=12$ and $\sum(y_i-\bar y)^2=80$. Find $R^2$. = 0.85 ~ 0
+C: [2] If $\mathbf b$ is already in the column space of $A$, then | there is no least-squares solution | *$\mathbf e=\mathbf 0$ and the least-squares solution is an exact solution | $\hat{\mathbf x}=\mathbf 0$ | $\mathbf p=\mathbf 0$ | The nearest point is $\mathbf b$ itself.
+N: [3] Bacteria: $(0,100)$, $(1,150)$, $(2,220)$ (hours, thousands). Fit $N=Ce^{rt}$ through logarithms and find $r$ to 3 significant figures. = 0.3942 ~ 0.001
+A: With equal steps $r=\tfrac12(\ln220-\ln100)=\tfrac12\ln2.2$.
+X: [3] Fit $y=mx$ to the points $(1,a)$ and $(2,b)$. Find $m$. (in a,b) = (a+2*b)/5
+Q: [3] Derive the normal equations from the picture of projection.
++ the nearest point of the column space is $\mathbf p=A\hat{\mathbf x}$ :: nearest|closest|column space
++ the error is perpendicular to every column of $A$ :: perpendicular|orthogonal|right angle
++ so $A^{\mathsf T}(\mathbf b-A\hat{\mathbf x})=\mathbf 0$ :: A^T|transpose
+A: $A\mathbf x$ runs through the column space of $A$. The point of it nearest to $\mathbf b$ is the projection $\mathbf p=A\hat{\mathbf x}$, and $\mathbf b-\mathbf p$ is perpendicular to the column space, so to each column of $A$. All these dot products together say $A^{\mathsf T}(\mathbf b-A\hat{\mathbf x})=\mathbf 0$, or $A^{\mathsf T}A\hat{\mathbf x}=A^{\mathsf T}\mathbf b$.
+Q: [3] Show that when $\sum x_i=0$ the best line has $c=\bar y$ and $m=\dfrac{\sum x_iy_i}{\sum x_i^2}$, and explain it with perpendicular columns.
++ the matrix $A^{\mathsf T}A$ becomes diagonal :: diagonal|n 0|separate
++ solves $nc=\sum y$ and $m\sum x^2=\sum xy$ :: nc|n c|sum y|mean
++ the column of 1s is perpendicular to the column of $x$-values :: perpendicular|orthogonal|dot product
+A: With $\sum x_i=0$ the normal equations are $nc=\sum y_i$ and $m\sum x_i^2=\sum x_iy_i$, which give both formulas. The dot product of the two columns of $A$ is $\sum1\cdot x_i=0$, so they are perpendicular, and the projection onto their span is just the sum of the projections onto each one.
+Q: [4] A student fits a polynomial of degree 9 to 10 points and gets $R^2=1$. Explain why this is no surprise and why it is not a good model.
++ 10 unknowns and 10 equations :: 10 unknown|ten unknown|10 coefficients|ten coefficients|10 equations|as many
++ the matrix is invertible (Vandermonde) if the $x$-values differ, so the curve goes through every point :: invertible|vandermonde|through every|exact
++ it follows the errors of the measurement as well :: noise|errors|overfit|random
++ it can be far off between the points or outside them :: between|outside|predict|swing|wild
+A: A polynomial of degree 9 has 10 coefficients, and 10 points give 10 equations. The matrix is a Vandermonde matrix, invertible when the $x$-values differ, so there is an exact solution and all errors are 0. That is true for any 10 values, even random ones. The curve has copied the measurement errors as well, so it usually swings wildly between the points and is useless for prediction.
+
+== la-5-3
+S: Axes at right angles make everything easy: coordinates become dot products and projections become sums. Gram–Schmidt turns any basis into such axes, one vector at a time. Written as matrices, it is $A=QR$.
+<<<
+## Why right angles are worth the trouble
+!def Orthonormal vectors | $\mathbf q_1,\dots,\mathbf q_k$ are orthonormal if they are perpendicular to each other and all have length 1: $\mathbf q_i\cdot\mathbf q_j=0$ for $i\ne j$, and $\mathbf q_i\cdot\mathbf q_i=1$.
+Put them as columns into a matrix $Q$. The condition becomes one line: $Q^{\mathsf T}Q=I$.
+With an ordinary basis you must solve a system to find coordinates. With an orthonormal one you take dot products:
+$$\mathbf v=(\mathbf q_1\cdot\mathbf v)\mathbf q_1+\dots+(\mathbf q_n\cdot\mathbf v)\mathbf q_n.$$
+To see this, write $\mathbf v=\sum c_j\mathbf q_j$ and take the dot product with $\mathbf q_i$: all terms but one disappear.
+### Worked example 1: coordinates without solving
+$\mathbf q_1=\tfrac15(3,4)$, $\mathbf q_2=\tfrac15(-4,3)$. Find the coordinates of $\mathbf v=(10,5)$.
+Step 1. $\mathbf q_1\cdot\mathbf v=\tfrac15(30+20)=10$.
+Step 2. $\mathbf q_2\cdot\mathbf v=\tfrac15(-40+15)=-5$.
+Step 3. Check: $10\cdot\tfrac15(3,4)-5\cdot\tfrac15(-4,3)=(6,8)+(4,-3)=(10,5)$.
+## Orthogonal matrices
+!def Orthogonal matrix | A square matrix with orthonormal columns: $Q^{\mathsf T}Q=I$, so $Q^{-1}=Q^{\mathsf T}$.
+!thm They keep every length and angle | If $Q$ is orthogonal, then $(Q\mathbf x)\cdot(Q\mathbf y)=\mathbf x\cdot\mathbf y$ for all $\mathbf x,\mathbf y$. So $|Q\mathbf x|=|\mathbf x|$, and $\det Q=\pm1$.
+### Proof: lengths and angles are kept
+$(Q\mathbf x)\cdot(Q\mathbf y)=\mathbf x^{\mathsf T}Q^{\mathsf T}Q\mathbf y=\mathbf x^{\mathsf T}\mathbf y$. And $1=\det I=\det(Q^{\mathsf T}Q)=(\det Q)^2$.
+In the plane these are exactly the rotations ($\det=1$) and the reflections ($\det=-1$). They are the rigid movements: nothing is stretched.
+## Gram–Schmidt
+You have a basis $\mathbf a_1,\mathbf a_2,\mathbf a_3,\dots$ and want perpendicular vectors with the same span. Keep the first one. From each new one take away its shadow on everything you already have. What is left stands at a right angle.
+$$\begin{aligned}\mathbf u_1&=\mathbf a_1,\\\mathbf u_2&=\mathbf a_2-\frac{\mathbf u_1\cdot\mathbf a_2}{\mathbf u_1\cdot\mathbf u_1}\mathbf u_1,\\\mathbf u_3&=\mathbf a_3-\frac{\mathbf u_1\cdot\mathbf a_3}{\mathbf u_1\cdot\mathbf u_1}\mathbf u_1-\frac{\mathbf u_2\cdot\mathbf a_3}{\mathbf u_2\cdot\mathbf u_2}\mathbf u_2.\end{aligned}$$
+At the end divide each one by its length: $\mathbf q_i=\mathbf u_i/|\mathbf u_i|$.
+!fig {"t":"plane","h":400,"u":78,"ox":360,"oy":300,"grid":false,"vecs":[{"v":[3,1],"lab":"a₁","col":"green","t":0.2},{"v":[1.2,2.4],"lab":"a₂","t":0.8},{"v":[1.8,0.6],"lab":"shadow","col":"blue","t":2,"side":-1},{"v":[-0.6,1.8],"from":[1.8,0.6],"col":"rose","dash":1,"t":3},{"v":[-0.6,1.8],"lab":"u₂","col":"rose","t":3.8}],"end":6} | Take the shadow of a₂ on a₁ away. What is left, u₂, is perpendicular to a₁.
+### Worked example 2: three vectors
+Apply Gram–Schmidt to $(1,1,0)$, $(1,0,1)$, $(0,1,1)$.
+Step 1. $\mathbf u_1=(1,1,0)$.
+Step 2. $\mathbf u_1\cdot\mathbf a_2=1$ and $\mathbf u_1\cdot\mathbf u_1=2$, so $\mathbf u_2=(1,0,1)-\tfrac12(1,1,0)=(\tfrac12,-\tfrac12,1)$. Use $(1,-1,2)$ instead: its length does not matter yet.
+Step 3. $\mathbf u_1\cdot\mathbf a_3=1$, $\mathbf u_2\cdot\mathbf a_3=1$, $\mathbf u_2\cdot\mathbf u_2=6$. So $\mathbf u_3=(0,1,1)-\tfrac12(1,1,0)-\tfrac16(1,-1,2)=(-\tfrac23,\tfrac23,\tfrac23)$, or simply $(-1,1,1)$.
+Step 4. $\mathbf q_1=\tfrac1{\sqrt2}(1,1,0)$, $\mathbf q_2=\tfrac1{\sqrt6}(1,-1,2)$, $\mathbf q_3=\tfrac1{\sqrt3}(-1,1,1)$.
+Step 5. Check: $(1,1,0)\cdot(1,-1,2)=0$, $(1,1,0)\cdot(-1,1,1)=0$, $(1,-1,2)\cdot(-1,1,1)=0$.
+## The QR factorisation
+Each $\mathbf a_j$ uses only $\mathbf q_1,\dots,\mathbf q_j$, because later directions had not been made yet. So the table of coefficients is triangular.
+!thm QR factorisation | If $A$ has independent columns, then $A=QR$, where the columns of $Q$ are orthonormal and $R=Q^{\mathsf T}A$ is upper triangular with positive diagonal entries.
+### Worked example 3: QR and least squares
+Factorise $A=\begin{pmatrix}3&5\\4&10\end{pmatrix}$ and use it to solve $A\mathbf x=(5,5)$.
+Step 1. $\mathbf q_1=\tfrac15(3,4)$. $\mathbf q_1\cdot\mathbf a_2=\tfrac15(15+40)=11$, and $\mathbf u_2=(5,10)-\tfrac{11}5(3,4)=(-\tfrac85,\tfrac65)$, with length 2. So $\mathbf q_2=\tfrac15(-4,3)$.
+Step 2. $R=\begin{pmatrix}5&11\\0&2\end{pmatrix}$.
+Step 3. $A\mathbf x=\mathbf b$ becomes $R\mathbf x=Q^{\mathsf T}\mathbf b=(7,-1)$. So $x_2=-\tfrac12$ and $5x_1=7+\tfrac{11}2$, $x_1=\tfrac52$.
+Step 4. Check: $3\cdot2.5-5\cdot0.5=5$ and $4\cdot2.5-10\cdot0.5=5$.
+For least squares the same trick works: $A^{\mathsf T}A\hat{\mathbf x}=A^{\mathsf T}\mathbf b$ becomes $R^{\mathsf T}R\hat{\mathbf x}=R^{\mathsf T}Q^{\mathsf T}\mathbf b$, so $R\hat{\mathbf x}=Q^{\mathsf T}\mathbf b$. This is what good software does, because forming $A^{\mathsf T}A$ loses about half of the correct digits.
+### Worked example 4: projection becomes a sum
+Project $\mathbf b=(1,2,6)$ onto the plane spanned by $\mathbf q_1=\tfrac13(1,2,2)$ and $\mathbf q_2=\tfrac13(2,1,-2)$.
+Step 1. They are orthonormal: $\mathbf q_1\cdot\mathbf q_2=\tfrac19(2+2-4)=0$.
+Step 2. $\mathbf q_1\cdot\mathbf b=\tfrac13(1+4+12)=\tfrac{17}3$ and $\mathbf q_2\cdot\mathbf b=\tfrac13(2+2-12)=-\tfrac83$.
+Step 3. $\mathbf p=\tfrac{17}3\mathbf q_1-\tfrac83\mathbf q_2=\tfrac19(17,34,34)-\tfrac19(16,8,-16)=\tfrac19(1,26,50)$.
+No system to solve, no inverse. In general $P=QQ^{\mathsf T}$.
+!warn $Q^{\mathsf T}Q=I$ always holds for orthonormal columns. $QQ^{\mathsf T}=I$ only if $Q$ is square. If $Q$ is tall, $QQ^{\mathsf T}$ is the projection onto its column space.
+### Going deeper: polynomials at right angles
+Use the dot product $\langle f,g\rangle=\int_{-1}^1f(x)g(x)\,dx$ on polynomials, and apply Gram–Schmidt to $1,x,x^2,x^3$. The first two are perpendicular already. For $x^2$ take away its shadow on 1: $\dfrac{\int_{-1}^1x^2dx}{\int_{-1}^11\,dx}=\dfrac{2/3}2=\dfrac13$, so we get $x^2-\tfrac13$. Next comes $x^3-\tfrac35x$. These are the Legendre polynomials. They appear when you solve for the electric field round a sphere, in the shape of the hydrogen atom, and in Gauss's method for numerical integration, which finds the integral of any cubic exactly from only two values, at the zeros $\pm\tfrac1{\sqrt3}$ of $x^2-\tfrac13$.
+!exam You may multiply any $\mathbf u_i$ by a number to clear fractions before you go on. Normalise only at the very end, so the square roots stay out of the work. And check all the dot products.
+>>>
+F: \mathbf v=\sum(\mathbf q_i\cdot\mathbf v)\mathbf q_i :: coordinates in an orthonormal basis
+F: Q^{\mathsf T}Q=I,\quad Q^{-1}=Q^{\mathsf T}\;(\text{square}) :: orthogonal matrix
+F: \mathbf u_k=\mathbf a_k-\sum_{i<k}\dfrac{\mathbf u_i\cdot\mathbf a_k}{\mathbf u_i\cdot\mathbf u_i}\mathbf u_i :: Gram–Schmidt
+F: A=QR,\quad R=Q^{\mathsf T}A :: QR factorisation
+W: Projecting onto the old $\mathbf a_i$ instead of the new $\mathbf u_i$. Only the new ones are perpendicular.
+W: Calling a matrix orthogonal because its columns are perpendicular. They must also have length 1.
+C: [1] Which matrix is orthogonal? | $\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ | $\begin{pmatrix}2&0\\0&\frac12\end{pmatrix}$ | *$\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ | $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ | Its columns are perpendicular and have length 1.
+M: [1] $Q=\dfrac15\begin{pmatrix}3&-4\\4&3\end{pmatrix}$. Find $Q^{-1}$. = [[3/5,4/5],[-4/5,3/5]]
+M: [2] Find the coordinates of $(1,7)$ in the orthonormal basis $\tfrac1{\sqrt2}(1,1)$, $\tfrac1{\sqrt2}(-1,1)$. You may type sqrt(2). = [[4*sqrt(2)],[3*sqrt(2)]]
+M: [2] Take away from $(4,3)$ its shadow on $(1,1)$. = [[1/2],[-1/2]]
+M: [2] Gram–Schmidt on $(1,2)$, $(3,1)$: find $\mathbf u_2$. = [[2],[-1]] ~ multiple
+A: $\mathbf u_2=(3,1)-\tfrac55(1,2)=(2,-1)$.
+M: [3] Gram–Schmidt on $(1,1,1)$, $(1,2,3)$: find $\mathbf u_2$. = [[-1],[0],[1]] ~ multiple
+A: $(1,2,3)-\tfrac63(1,1,1)$.
+M: [3] Gram–Schmidt on $(1,0,1)$, $(1,1,0)$, $(1,1,1)$: find $\mathbf u_3$. Any multiple counts. = [[-1],[1],[1]] ~ multiple
+A: $\mathbf u_2=(1,1,0)-\tfrac12(1,0,1)$, use $(1,2,-1)$. $\mathbf u_3=(1,1,1)-1(1,0,1)-\tfrac26(1,2,-1)=(-\tfrac13,\tfrac13,\tfrac13)$.
+N: [1] $Q$ is orthogonal and $|\mathbf x|=7$. What is $|Q\mathbf x|$? = 7 ~ 0
+C: [2] $Q$ is a $5\times3$ matrix with orthonormal columns. Which is true? | $QQ^{\mathsf T}=I$ | *$Q^{\mathsf T}Q=I$ | $\det Q=1$ | $Q^{-1}=Q^{\mathsf T}$ | $Q$ is not square, so it has no inverse and no determinant.
+M: [3] Find $R$ in the QR factorisation of $\begin{pmatrix}4&2\\3&9\end{pmatrix}$. = [[5,7],[0,6]]
+A: $\mathbf q_1=\tfrac15(4,3)$, $\mathbf q_1\cdot(2,9)=7$, and $(2,9)-\tfrac75(4,3)=(-\tfrac{18}5,\tfrac{24}5)$ has length 6.
+C: [2] In $A=QR$ the matrix $R$ equals | $QA$ | *$Q^{\mathsf T}A$ | $AQ^{\mathsf T}$ | $A^{\mathsf T}Q$ | Multiply $A=QR$ on the left by $Q^{\mathsf T}$.
+N: [2] $A=QR$ is square, and $R$ has the diagonal $2,5,3$. What is $|\det A|$? = 30 ~ 0
+C: [2] The product of two orthogonal matrices is | symmetric | *orthogonal | diagonal | the identity | $(Q_1Q_2)^{\mathsf T}Q_1Q_2=Q_2^{\mathsf T}Q_1^{\mathsf T}Q_1Q_2=I$.
+M: [3] Project $(3,3,3)$ onto the plane spanned by the orthonormal vectors $\tfrac1{\sqrt2}(1,1,0)$ and $(0,0,1)$. = [[3],[3],[3]]
+A: The vector is already in the plane.
+N: [2] $\mathbf q_1,\mathbf q_2$ are orthonormal. Find $|3\mathbf q_1-4\mathbf q_2|$. = 5 ~ 0
+X: [3] With $\langle f,g\rangle=\int_0^1f(x)g(x)\,dx$, take away from $x$ its shadow on the constant 1. (in x) = x - 1/2
+X: [3] With $\langle f,g\rangle=\int_{-1}^1f(x)g(x)\,dx$, take away from $x^3$ its shadow on $x$. (in x) = x^3 - 3*x/5
+A: $\dfrac{\int x^4}{\int x^2}=\dfrac{2/5}{2/3}=\tfrac35$.
+Q: [3] Prove that orthonormal vectors are linearly independent.
++ supposes $\sum c_i\mathbf q_i=\mathbf 0$ :: suppose|= 0|=0
++ takes the dot product with $\mathbf q_j$ :: dot|q_j|qj
++ gets $c_j=0$ :: c_j = 0|cj = 0|c_j=0|zero
+A: Suppose $c_1\mathbf q_1+\dots+c_k\mathbf q_k=\mathbf 0$. Take the dot product with $\mathbf q_j$. Every term with $i\ne j$ is 0, so $c_j\cdot1=0$. This works for every $j$, so all weights are 0.
+Q: [3] What happens in Gram–Schmidt if $\mathbf a_3$ is a combination of $\mathbf a_1$ and $\mathbf a_2$? Explain why.
++ $\mathbf u_3=\mathbf 0$ :: 0|zero
++ because $\mathbf a_3$ lies in the span of $\mathbf u_1,\mathbf u_2$ :: span|plane|lies in
++ so its projection onto that span is itself and nothing is left :: itself|nothing|left
+A: $\mathbf u_3=\mathbf 0$. The vectors $\mathbf u_1,\mathbf u_2$ have the same span as $\mathbf a_1,\mathbf a_2$, and $\mathbf a_3$ lies in it. So the shadow of $\mathbf a_3$ on this span is $\mathbf a_3$ itself, and taking it away leaves nothing. Gram–Schmidt finds dependent vectors for you.
+Q: [4] Prove that every $2\times2$ orthogonal matrix is a rotation or a reflection.
++ the first column has length 1, so it is $(\cos\theta,\sin\theta)$ :: cos|unit circle|length 1
++ the second is perpendicular with length 1, so it is $\pm(-\sin\theta,\cos\theta)$ :: -sin|perpendicular|two choices|±
++ with $+$ it is the rotation by $\theta$ :: rotation|turn
++ with $-$ it has determinant $-1$ and is a reflection, in the line at angle $\theta/2$ :: reflection|theta/2|det
+A: The first column is a unit vector, so it is $(\cos\theta,\sin\theta)$ for some $\theta$. The second is a unit vector perpendicular to it: $(-\sin\theta,\cos\theta)$ or $(\sin\theta,-\cos\theta)$. The first choice gives the rotation by $\theta$. The second gives $\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}$, which keeps the vector $(\cos\frac\theta2,\sin\frac\theta2)$ and reverses the one perpendicular to it, so it is the reflection in the line at angle $\frac\theta2$.
+
+== la-6-1
+S: Move the plane with a matrix and almost every arrow changes direction. A few do not. They are only stretched, and they stay on their own line. These special directions are the eigenvectors, the stretching factors are the eigenvalues, and they tell you nearly everything about what the map does in the long run.
+<<<
+## The directions that stay
+!def Eigenvector and eigenvalue | A non-zero vector $\mathbf v$ is an eigenvector of the square matrix $A$ if $A\mathbf v=\lambda\mathbf v$ for some number $\lambda$. The number $\lambda$ is its eigenvalue.
+"Eigen" is German for "own": these are the matrix's own directions.
+!fig {"t":"plane","h":420,"u":46,"basis":false,"m0":[1,0,0,1],"m":[2,1,1,2],"move":3,"wait":0.8,"eig":[2,1,1,2],"vecs":[{"v":[1,1],"lab":"v₁"},{"v":[-1,1],"lab":"v₂","col":"violet","side":-1},{"v":[0.4,1.6],"lab":"x","col":"dim"}],"end":5} | The matrix (2, 1; 1, 2). The gold arrow is stretched by 3 and stays on its line. The violet one is stretched by 1, so it does not move at all. The grey one turns.
+Some you can find by thinking. A reflection keeps the mirror line ($\lambda=1$) and reverses the perpendicular ($\lambda=-1$). A projection keeps its plane ($\lambda=1$) and crushes the perpendicular ($\lambda=0$). A quarter turn of the plane has no real eigenvector: every arrow changes direction.
+!lab lin
+## How to find them
+$A\mathbf v=\lambda\mathbf v$ is the same as $(A-\lambda I)\mathbf v=\mathbf 0$ with $\mathbf v\neq\mathbf 0$. So the matrix $A-\lambda I$ must crush something, and that means its determinant is zero.
+!thm Characteristic equation | $\lambda$ is an eigenvalue of $A$ if and only if $\det(A-\lambda I)=0$. The eigenvectors for $\lambda$ are the non-zero vectors in $\operatorname{Nul}(A-\lambda I)$, which is called the eigenspace.
+For a $2\times2$ matrix this is always
+$$\lambda^2-(\operatorname{tr}A)\lambda+\det A=0.$$
+### Worked example 1: a 2 by 2 matrix
+Find the eigenvalues and eigenvectors of $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$.
+Step 1. The trace is 7 and the determinant is 10: $\lambda^2-7\lambda+10=0$, so $\lambda=5$ or $\lambda=2$.
+Step 2. $\lambda=5$: $A-5I=\begin{pmatrix}-1&1\\2&-2\end{pmatrix}$, so $y=x$ and $\mathbf v=(1,1)$.
+Step 3. $\lambda=2$: $A-2I=\begin{pmatrix}2&1\\2&1\end{pmatrix}$, so $y=-2x$ and $\mathbf v=(1,-2)$.
+Step 4. Check: $A(1,-2)=(4-2,\,2-6)=(2,-4)=2(1,-2)$.
+The rows of $A-\lambda I$ must be multiples of each other. If they are not, the eigenvalue is wrong.
+### Worked example 2: a 3 by 3 matrix
+Find the eigenvalues of $A=\begin{pmatrix}2&0&0\\1&2&1\\-1&0&1\end{pmatrix}$ and the eigenvectors.
+Step 1. Expand along row 1: $\det(A-\lambda I)=(2-\lambda)\bigl((2-\lambda)(1-\lambda)-0\bigr)=(2-\lambda)^2(1-\lambda)$. So $\lambda=2$ (twice) and $\lambda=1$.
+Step 2. $\lambda=2$: $A-2I=\begin{pmatrix}0&0&0\\1&0&1\\-1&0&-1\end{pmatrix}$ says $x=-z$ with $y$ free. Two independent eigenvectors: $(0,1,0)$ and $(-1,0,1)$.
+Step 3. $\lambda=1$: $x=0$, and then $x+y+z=0$ gives $y=-z$: the vector $(0,-1,1)$.
+## Two checks for free
+!thm Sum and product | The eigenvalues of an $n\times n$ matrix (counted with repeats, complex ones included) add up to $\operatorname{tr}A$, and their product is $\det A$.
+### Proof: sum and product
+$\det(A-\lambda I)$ is a polynomial in $\lambda$ with zeros $\lambda_1,\dots,\lambda_n$ and leading term $(-1)^n\lambda^n$, so it equals $(\lambda_1-\lambda)\cdots(\lambda_n-\lambda)$. Put $\lambda=0$: $\det A=\lambda_1\cdots\lambda_n$. Now compare the coefficients of $\lambda^{n-1}$. On the right it is $(-1)^{n-1}(\lambda_1+\dots+\lambda_n)$. On the left only the product of the diagonal entries $(a_{11}-\lambda)\cdots(a_{nn}-\lambda)$ has this power, and it gives $(-1)^{n-1}\operatorname{tr}A$.
+!thm Different eigenvalues, independent vectors | Eigenvectors that belong to different eigenvalues are linearly independent.
+### Proof: independent eigenvectors
+For two: suppose $c_1\mathbf v_1+c_2\mathbf v_2=\mathbf 0$. Apply $A$: $c_1\lambda_1\mathbf v_1+c_2\lambda_2\mathbf v_2=\mathbf 0$. Subtract $\lambda_2$ times the first line: $c_1(\lambda_1-\lambda_2)\mathbf v_1=\mathbf 0$, so $c_1=0$, and then $c_2=0$. For more vectors repeat the step, which removes one vector at a time.
+### Worked example 3: eigenvalues without work
+$A$ is $3\times3$, singular, has trace 5, and $A\mathbf v=2\mathbf v$ for some $\mathbf v\neq\mathbf 0$. Find all eigenvalues, and those of $A^2+I$.
+Step 1. Singular means that 0 is an eigenvalue. We also know 2.
+Step 2. The sum is 5, so the last one is 3.
+Step 3. If $A\mathbf v=\lambda\mathbf v$, then $(A^2+I)\mathbf v=(\lambda^2+1)\mathbf v$. So the eigenvalues are $1,5,10$.
+### Worked example 4: when they are complex
+Find the eigenvalues of $\begin{pmatrix}1&-2\\2&1\end{pmatrix}$ and explain them.
+Step 1. $\lambda^2-2\lambda+5=0$, so $\lambda=1\pm2i$.
+Step 2. No real eigenvector: every direction turns.
+Step 3. The size is $|\lambda|=\sqrt5$ and the angle is $\arctan2\approx63.4^\circ$. The matrix is $\sqrt5$ times the turn by $63.4^\circ$. A pair of complex eigenvalues means "turn and stretch".
+!warn You cannot row reduce $A$ and read the eigenvalues from the staircase. Row moves change the eigenvalues. Only for a matrix that is triangular already are they on the diagonal.
+### Going deeper: the bridge that sang
+Every structure has shapes in which it likes to vibrate, each with its own frequency. They are the eigenvectors and eigenvalues of a large matrix made from its masses and stiffness. Engineers compute them before anything is built. When London's Millennium Bridge opened in June 2000, one sideways shape had a frequency near one cycle a second, close to the rhythm of people's steps from left foot to right foot. The bridge began to sway, people fell in step with it to keep their balance, and that pushed it further. It was closed after two days and reopened in 2002 with dampers. The note of a guitar string and the colours in the light of a glowing gas come from eigenvalues too.
+!exam Use $\lambda^2-(\operatorname{tr})\lambda+\det=0$ for $2\times2$ matrices. Check the sum and the product before you look for eigenvectors, and check one eigenvector by multiplying. Never give $\mathbf 0$ as an eigenvector.
+>>>
+F: A\mathbf v=\lambda\mathbf v,\;\mathbf v\neq\mathbf 0 :: eigenvector and eigenvalue
+F: \det(A-\lambda I)=0 :: characteristic equation
+F: \lambda^2-(\operatorname{tr}A)\lambda+\det A=0 :: for a $2\times2$ matrix
+F: \sum\lambda_i=\operatorname{tr}A,\quad\prod\lambda_i=\det A :: two checks
+W: Row reducing $A$ before finding the eigenvalues. This changes them.
+W: Finding $\operatorname{Nul}A$ when $\operatorname{Nul}(A-\lambda I)$ is needed. Subtract $\lambda$ from the diagonal first.
+N: [1] $(2,1)$ is an eigenvector of $\begin{pmatrix}1&4\\1&1\end{pmatrix}$. What is its eigenvalue? = 3 ~ 0
+A: $A(2,1)=(6,3)$.
+N: [2] Find the larger eigenvalue of $\begin{pmatrix}5&4\\1&2\end{pmatrix}$. = 6 ~ 0
+A: $\lambda^2-7\lambda+6=0$.
+M: [2] Find an eigenvector of $\begin{pmatrix}5&4\\1&2\end{pmatrix}$ for $\lambda=1$. = [[1],[-1]] ~ multiple
+M: [2] Find an eigenvector of $\begin{pmatrix}5&4\\1&2\end{pmatrix}$ for $\lambda=6$. = [[4],[1]] ~ multiple
+C: [1] Which can never be an eigenvector? | $(1,0)$ | $(1,1)$ | *$(0,0)$ | $(-3,2)$ | $\mathbf 0$ is excluded by definition, because $A\mathbf 0=\lambda\mathbf 0$ for every $\lambda$.
+C: [1] A matrix is singular exactly when | all its eigenvalues are 0 | *0 is one of its eigenvalues | 1 is one of its eigenvalues | it has no eigenvalues | $A\mathbf v=0\mathbf v$ with $\mathbf v\ne\mathbf 0$ is a non-zero vector in the null space.
+C: [2] The eigenvalues of $\begin{pmatrix}3&7&1\\0&-2&4\\0&0&5\end{pmatrix}$ are | $3,7,1$ | *$3,-2,5$ | $-30$ | $3,-2,4$ | The matrix is triangular, so they are on the diagonal.
+C: [2] The eigenvalues of the reflection in the line $y=4x$ are | $0$ and $1$ | $1$ and $1$ | *$1$ and $-1$ | $4$ and $-\tfrac14$ | The mirror line stays and the perpendicular is reversed.
+N: [2] A $2\times2$ matrix has trace 9 and one eigenvalue 4. Find its determinant. = 20 ~ 0
+N: [2] $A$ has the eigenvalues $1,2,4$. Find $\det(A^2)$. = 64 ~ 0
+N: [2] $A$ has the eigenvalues $1,2,4$. Find the trace of $A^{-1}$. = 1.75 ~ 0
+A: $1+\tfrac12+\tfrac14$.
+C: [2] $A\mathbf v=3\mathbf v$. Then $(A-5I)\mathbf v$ is | $3\mathbf v$ | $-5\mathbf v$ | *$-2\mathbf v$ | $\mathbf 0$ | $3\mathbf v-5\mathbf v$.
+N: [3] Find the largest eigenvalue of $\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}$. = 4 ~ 0
+A: Every row adds up to 4, so $(1,1,1)$ is an eigenvector with $\lambda=4$. The others are 1 and 1.
+X: [3] Find the larger eigenvalue of $\begin{pmatrix}a&b\\b&a\end{pmatrix}$ for $b>0$. (in a,b) = a + b
+A: $(a-\lambda)^2=b^2$.
+N: [3] Find the size $|\lambda|$ of the complex eigenvalues of $\begin{pmatrix}3&-4\\4&3\end{pmatrix}$. = 5 ~ 0
+A: $\lambda=3\pm4i$.
+N: [2] For what $k$ does $\begin{pmatrix}1&k\\3&-1\end{pmatrix}$ have the eigenvalue 4? = 5 ~ 0
+A: The trace is 0, so $\lambda^2=1+3k$, and $16=1+3k$.
+C: [3] $A$ satisfies $A^2=A$. Its eigenvalues can only be | $\pm1$ | *$0$ or $1$ | any numbers | $1$ | $\lambda^2\mathbf v=A^2\mathbf v=A\mathbf v=\lambda\mathbf v$, so $\lambda^2=\lambda$.
+M: [3] Find an eigenvector of $\begin{pmatrix}1&2&0\\0&3&0\\1&1&2\end{pmatrix}$ for $\lambda=3$. = [[1],[1],[2]] ~ multiple
+A: $-2x+2y=0$ and $x+y-z=0$.
+Q: [3] Prove that if $\lambda$ is an eigenvalue of an invertible matrix $A$, then $\lambda\neq0$ and $1/\lambda$ is an eigenvalue of $A^{-1}$ with the same eigenvector.
++ $\lambda=0$ would mean $A\mathbf v=\mathbf 0$ with $\mathbf v\ne\mathbf 0$, so $A$ would be singular :: singular|not invertible|Av = 0|av=0
++ multiplies $A\mathbf v=\lambda\mathbf v$ by $A^{-1}$ :: A^-1|A^{-1}|inverse
++ gets $A^{-1}\mathbf v=\tfrac1\lambda\mathbf v$ :: 1/λ|1/lambda|1/λ v|divide
+A: If $\lambda=0$, then $A\mathbf v=\mathbf 0$ with $\mathbf v\neq\mathbf 0$, and $A$ would be singular. Now multiply $A\mathbf v=\lambda\mathbf v$ by $A^{-1}$: $\mathbf v=\lambda A^{-1}\mathbf v$. Dividing by $\lambda$ gives $A^{-1}\mathbf v=\frac1\lambda\mathbf v$.
+Q: [3] Explain why $A$ and $A^{\mathsf T}$ have the same eigenvalues, and give an example to show that their eigenvectors can be different.
++ $\det(A^{\mathsf T}-\lambda I)=\det((A-\lambda I)^{\mathsf T})$ :: transpose|(A - λI)^T|(A-λI)^T|det
++ $=\det(A-\lambda I)$, so the characteristic equation is the same :: same|equal
++ gives an example such as $\begin{pmatrix}1&1\\0&2\end{pmatrix}$ :: example|for instance|take
+A: $\det(A^{\mathsf T}-\lambda I)=\det\bigl((A-\lambda I)^{\mathsf T}\bigr)=\det(A-\lambda I)$, so both have the same characteristic equation. For $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$ the vector $(1,0)$ is an eigenvector of $A$ for $\lambda=1$, but $A^{\mathsf T}(1,0)=(1,1)$, so it is not one of $A^{\mathsf T}$.
+Q: [4] Show that every $3\times3$ rotation matrix ($Q^{\mathsf T}Q=I$, $\det Q=1$) has the eigenvalue 1. What does the eigenvector mean?
++ looks at $\det(Q-I)$ :: det(Q - I)|det(Q-I)
++ writes $Q-I=Q-QQ^{\mathsf T}=Q(I-Q^{\mathsf T})$ :: Q(I|QQ^T|factor
++ gets $\det(Q-I)=\det Q\det(I-Q)=(-1)^3\det(Q-I)$, so it is 0 :: (-1)^3|-det|= 0|=0
++ the eigenvector is the axis of the rotation :: axis
+A: $Q-I=Q-QQ^{\mathsf T}=Q(I-Q^{\mathsf T})=Q(I-Q)^{\mathsf T}$. So $\det(Q-I)=\det Q\cdot\det(I-Q)=\det(I-Q)=(-1)^3\det(Q-I)$, which forces $\det(Q-I)=0$. So 1 is an eigenvalue. Its eigenvector does not move: it is the axis. However you turn a football, there are always two opposite points that end where they began.
+
+== la-6-2
+S: If a matrix has enough eigenvectors, use them as axes. In that language the matrix is just a list of stretches, and hard questions become easy: the hundredth power, the long run, a formula for the Fibonacci numbers.
+<<<
+## Use the eigenvectors as axes
+Suppose $A$ has $n$ independent eigenvectors. Put them into a matrix $P$ as columns, and the eigenvalues into a diagonal matrix $D$ in the same order. Column by column,
+$$AP=(A\mathbf v_1\;\cdots\;A\mathbf v_n)=(\lambda_1\mathbf v_1\;\cdots\;\lambda_n\mathbf v_n)=PD.$$
+!thm Diagonalisation | $A=PDP^{-1}$ with $D$ diagonal if and only if $A$ has $n$ linearly independent eigenvectors. They are the columns of $P$, and $D$ holds their eigenvalues.
+Read it as change of basis (lecture 3.4): translate into the language of eigenvectors, stretch each axis, translate back.
+!thm Enough for diagonalisation | If an $n\times n$ matrix has $n$ different eigenvalues, it can be diagonalised.
+### Worked example 1: diagonalise
+Diagonalise $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$.
+Step 1. From lecture 6.1: $\lambda=5$ with $(1,1)$ and $\lambda=2$ with $(1,-2)$.
+Step 2. $P=\begin{pmatrix}1&1\\1&-2\end{pmatrix}$ and $D=\begin{pmatrix}5&0\\0&2\end{pmatrix}$.
+Step 3. Check $AP=PD$: both are $\begin{pmatrix}5&2\\5&-4\end{pmatrix}$. This check needs no inverse.
+## Powers become easy
+$$A^2=PDP^{-1}PDP^{-1}=PD^2P^{-1},\qquad A^k=PD^kP^{-1},$$
+and $D^k$ only needs the powers of single numbers. Often it is faster without the matrices: write the start as a combination of eigenvectors, and each part grows on its own.
+$$\mathbf x_0=c_1\mathbf v_1+\dots+c_n\mathbf v_n\quad\Longrightarrow\quad A^k\mathbf x_0=c_1\lambda_1^k\mathbf v_1+\dots+c_n\lambda_n^k\mathbf v_n.$$
+!key In the long run the eigenvalue with the largest size wins. Whatever you start with, $A^k\mathbf x_0$ turns towards its eigenvector.
+### Worked example 2: a formula for a power
+Find $A^k$ for the $A$ of example 1.
+Step 1. $P^{-1}=\dfrac1{-3}\begin{pmatrix}-2&-1\\-1&1\end{pmatrix}=\dfrac13\begin{pmatrix}2&1\\1&-1\end{pmatrix}$.
+Step 2. $PD^k=\begin{pmatrix}5^k&2^k\\5^k&-2\cdot2^k\end{pmatrix}$.
+Step 3. $A^k=\dfrac13\begin{pmatrix}2\cdot5^k+2^k&5^k-2^k\\2\cdot5^k-2^{k+1}&5^k+2^{k+1}\end{pmatrix}$.
+Step 4. Check $k=1$: $\tfrac13(12)=4$, $\tfrac13(3)=1$, $\tfrac13(6)=2$, $\tfrac13(9)=3$.
+## The Fibonacci numbers
+$0,1,1,2,3,5,8,13,\dots$, each one the sum of the two before. Put two neighbours into a vector: $\begin{pmatrix}F_{k+1}\\F_k\end{pmatrix}=\begin{pmatrix}1&1\\1&0\end{pmatrix}\begin{pmatrix}F_k\\F_{k-1}\end{pmatrix}$. So the whole sequence is powers of one small matrix.
+### Worked example 3: a formula nobody expects
+Find a formula for $F_k$.
+Step 1. $\lambda^2-\lambda-1=0$, so $\varphi=\dfrac{1+\sqrt5}2\approx1.618$ and $\psi=\dfrac{1-\sqrt5}2\approx-0.618$.
+Step 2. The eigenvectors are $(\varphi,1)$ and $(\psi,1)$. The start is $\begin{pmatrix}F_1\\F_0\end{pmatrix}=\begin{pmatrix}1\\0\end{pmatrix}=\dfrac1{\sqrt5}\left[\begin{pmatrix}\varphi\\1\end{pmatrix}-\begin{pmatrix}\psi\\1\end{pmatrix}\right]$.
+Step 3. After $k$ steps, read the second entry: $F_k=\dfrac{\varphi^k-\psi^k}{\sqrt5}$.
+Step 4. Check: $F_{10}=(122.992-0.008)/2.236=55$.
+A formula full of $\sqrt5$ that always gives whole numbers. And since $|\psi|<1$, the second part dies away: $F_k$ is simply $\varphi^k/\sqrt5$ rounded to the nearest whole number, and $F_{k+1}/F_k\to\varphi$, the golden ratio.
+!fig {"t":"plane","h":430,"u":50,"ox":200,"oy":370,"grid":false,"lines":[{"d":[1.618,1],"col":"gold","dash":[9,7]}],"vecs":[{"v":[1,0],"lab":"(1,0)","col":"dim","t":0.4,"ly":18},{"v":[1,1],"lab":"(1,1)","col":"blue","t":1.2},{"v":[2,1],"lab":"(2,1)","col":"green","t":2,"side":-1},{"v":[3,2],"lab":"(3,2)","col":"rose","t":2.8},{"v":[5,3],"lab":"(5,3)","col":"gold2","t":3.6,"side":-1},{"v":[8,5],"lab":"(8,5)","col":"lime","t":4.4}],"end":6.5} | Pairs of Fibonacci numbers, and the line of the eigenvector (φ, 1). Each step lands on the other side of the line, and nearer to its direction.
+## When there are not enough eigenvectors
+### Worked example 4: a matrix that refuses
+Can $S=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ be diagonalised?
+Step 1. $(1-\lambda)^2=0$, so the only eigenvalue is 1.
+Step 2. $S-I=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ has the null space spanned by $(1,0)$. There is only one independent eigenvector.
+Step 3. No. A $2\times2$ matrix needs two. (If $S$ were $PIP^{-1}$, it would be $I$.)
+!def Multiplicities | The algebraic multiplicity of $\lambda$ is how many times it is a root of the characteristic equation. The geometric multiplicity is $\dim\operatorname{Nul}(A-\lambda I)$. The geometric one is at least 1 and at most the algebraic one, and $A$ can be diagonalised (with complex numbers allowed) exactly when they are equal for every eigenvalue.
+!warn A repeated eigenvalue does not mean that diagonalisation fails: $3I$ has the eigenvalue 3 twice and is diagonal already. You must count the eigenvectors.
+### Going deeper: a matrix satisfies its own equation
+The characteristic polynomial of $A$ is $p(\lambda)=\det(A-\lambda I)$. The Cayley–Hamilton theorem says $p(A)=O$. For a diagonalisable matrix you can see it at once: $p(A)=P\,p(D)\,P^{-1}$, and $p(D)$ has $p(\lambda_i)=0$ on its diagonal. For $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$ it says $A^2=7A-10I$. So every power of $A$ is a combination of $A$ and $I$, and the inverse as well: $A^{-1}=\tfrac1{10}(7I-A)$.
+The Fibonacci matrix has $A^2=A+I$, which is the rule of the sequence itself.
+!exam Keep the order of the columns of $P$ and the entries of $D$ the same. To find $A^k\mathbf x_0$ for one vector, split $\mathbf x_0$ into eigenvectors: it is much less work than the whole $A^k$.
+>>>
+F: A=PDP^{-1},\quad AP=PD :: diagonalisation
+F: A^k=PD^kP^{-1} :: powers
+F: A^k\mathbf x_0=\sum c_i\lambda_i^k\mathbf v_i :: each part grows on its own
+F: F_k=\dfrac{\varphi^k-\psi^k}{\sqrt5},\;\varphi,\psi=\dfrac{1\pm\sqrt5}2 :: Fibonacci numbers
+W: Writing $A^k=P^kD^kP^{-k}$. The $P$s in the middle cancel, so only $D$ gets the power.
+W: Putting the eigenvalues into $D$ in a different order from the eigenvectors in $P$.
+C: [1] $A=PDP^{-1}$. The columns of $P$ are | the rows of $A$ | *eigenvectors of $A$ | eigenvalues of $A$ | any basis | $AP=PD$ says $A\mathbf p_j=\lambda_j\mathbf p_j$.
+C: [1] Which condition is enough for a $3\times3$ matrix to be diagonalisable? | it is invertible | it has an eigenvalue | *it has three different eigenvalues | its determinant is 1 | Eigenvectors of different eigenvalues are independent, so there are three.
+M: [2] $A=\begin{pmatrix}2&0\\0&-1\end{pmatrix}$. Find $A^5$. = [[32,0],[0,-1]]
+M: [2] $\mathbf v_1=(1,1)$ has $\lambda=2$ and $\mathbf v_2=(1,-1)$ has $\lambda=0$. Find $A$. = [[1,1],[1,1]]
+M: [3] $\mathbf v_1=(1,0)$ has $\lambda=3$ and $\mathbf v_2=(1,1)$ has $\lambda=5$. Find $A$. = [[3,2],[0,5]]
+A: The first column is $(3,0)$. The second is $A(1,1)-A(1,0)=(5,5)-(3,0)$.
+M: [3] $A=\begin{pmatrix}1&2\\2&1\end{pmatrix}$ has the eigenvectors $(1,1)$ with $\lambda=3$ and $(1,-1)$ with $\lambda=-1$. Find $A^4(3,1)$, as a column. = [[163],[161]]
+A: $(3,1)=2(1,1)+1(1,-1)$, so $A^4$ gives $2\cdot81(1,1)+(1,-1)$.
+X: [3] Find the top left entry of $\begin{pmatrix}2&1\\1&2\end{pmatrix}^k$. (in k) = (3^k + 1)/2
+A: The eigenvectors are $(1,1)$ with $\lambda=3$ and $(1,-1)$ with $\lambda=1$, and $(1,0)=\tfrac12(1,1)+\tfrac12(1,-1)$.
+N: [2] $F_{11}=89$ and $F_{12}=144$. Find $F_{13}$. = 233 ~ 0
+N: [2] Use $F_k\approx\varphi^k/\sqrt5$ to find $F_{20}$ exactly. = 6765 ~ 0
+C: [2] $A$ has the eigenvalues $0.5$ and $-0.9$. As $k$ grows, $A^k\mathbf x_0$ | grows without limit | *goes to $\mathbf 0$ | goes to an eigenvector of length 1 | jumps between two values for ever | Both $0.5^k$ and $(-0.9)^k$ go to 0.
+C: [2] $A$ has the eigenvalues $3,1,-2$. For most $\mathbf x_0$ the direction of $A^k\mathbf x_0$ approaches | *the eigenvector of 3 | the eigenvector of 1 | the eigenvector of $-2$ | $\mathbf 0$ | $3^k$ is the largest.
+N: [2] $\det(A-\lambda I)=(2-\lambda)^2(5-\lambda)$. $A$ can be diagonalised. What is the rank of $A-2I$? = 1 ~ 0
+A: The eigenspace of 2 must have dimension 2, so the rank is $3-2$.
+C: [2] Which matrix can not be diagonalised? | $\begin{pmatrix}3&0\\0&3\end{pmatrix}$ | $\begin{pmatrix}1&5\\0&2\end{pmatrix}$ | *$\begin{pmatrix}3&1\\0&3\end{pmatrix}$ | $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ | The eigenvalue 3 is double, but $A-3I$ has rank 1, so there is only one eigenvector.
+N: [3] A sequence has $a_0=2$, $a_1=5$ and $a_{k+1}=5a_k-6a_{k-1}$. Find $a_{5}$. = 275 ~ 0
+A: The eigenvalues are 2 and 3 and $a_k=2^k+3^k$, so $32+243$.
+X: [3] A sequence has $a_0=0$, $a_1=1$ and $a_{k+1}=5a_k-4a_{k-1}$. Find $a_k$. (in k) = (4^k - 1)/3
+A: $\lambda^2-5\lambda+4=0$ gives $\lambda=4,1$. $c_1+c_2=0$ and $4c_1+c_2=1$.
+M: [3] $A^2=3A-2I$ and $A=\begin{pmatrix}3&-2\\1&0\end{pmatrix}$. Use this to find $A^{-1}$. = [[0,1],[-1/2,3/2]]
+A: $A(3I-A)=2I$, so $A^{-1}=\tfrac12(3I-A)$.
+N: [2] A town: each year 10% of the bikes on the north side end on the south side, and 20% of those on the south side go north. Of 600 bikes, how many are on the north side in the long run? = 400 ~ 0
+A: The eigenvector of $\begin{pmatrix}0.9&0.2\\0.1&0.8\end{pmatrix}$ for $\lambda=1$ is $(2,1)$.
+Q: [3] Prove that if $A=PDP^{-1}$ and all eigenvalues of $A$ are 1 or $-1$, then $A^2=I$.
++ $A^2=PD^2P^{-1}$ :: PD^2P|P D^2|D^2
++ $D^2=I$ because $(\pm1)^2=1$ :: D^2 = I|D^2=I|= 1|=1
++ so $A^2=PIP^{-1}=I$ :: PP^{-1}|PP^-1|= I|=I
+A: $A^2=PD^2P^{-1}$. $D^2$ is diagonal with entries $(\pm1)^2=1$, so $D^2=I$ and $A^2=PP^{-1}=I$.
+Q: [3] Show that $\begin{pmatrix}2&1\\0&2\end{pmatrix}$ cannot be diagonalised, and find its $k$th power another way.
++ only eigenvalue 2, with only one independent eigenvector $(1,0)$ :: one eigenvector|only one|(1,0)|(1, 0)
++ writes $A=2I+N$ with $N^2=O$, or finds the pattern :: N^2|2I|pattern
++ $A^k=\begin{pmatrix}2^k&k2^{k-1}\\0&2^k\end{pmatrix}$ :: k 2^(k-1)|k2^{k-1}|k*2^(k-1)|2^{k-1}
+A: The only eigenvalue is 2, and $A-2I=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ has a one-dimensional null space, so there is only one independent eigenvector. Write $A=2I+N$ with $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ and $N^2=O$. The binomial expansion stops after two terms: $A^k=2^kI+k2^{k-1}N=\begin{pmatrix}2^k&k2^{k-1}\\0&2^k\end{pmatrix}$.
+Q: [4] Use $F_k=(\varphi^k-\psi^k)/\sqrt5$ to prove that $F_{k-1}F_{k+1}-F_k^2=(-1)^k$, or prove it with a determinant.
++ writes $\begin{pmatrix}1&1\\1&0\end{pmatrix}^k=\begin{pmatrix}F_{k+1}&F_k\\F_k&F_{k-1}\end{pmatrix}$ :: F_{k+1}|power|matrix
++ takes determinants of both sides :: det
++ $\det A=-1$, so the left side is $(-1)^k$ :: (-1)^k|-1
++ the right side is $F_{k+1}F_{k-1}-F_k^2$ :: F_{k+1}F_{k-1}|F_{k-1}F_{k+1}|right
+A: By induction $\begin{pmatrix}1&1\\1&0\end{pmatrix}^k=\begin{pmatrix}F_{k+1}&F_k\\F_k&F_{k-1}\end{pmatrix}$. The determinant of the left side is $(-1)^k$, and that of the right side is $F_{k+1}F_{k-1}-F_k^2$.
+
+== la-6-3
+S: Something moves at random from place to place, and only the present matters for the next step. After a long time the chances settle down, and it no longer matters where you began. The balance is an eigenvector for $\lambda=1$. One such eigenvector turned a student project into Google.
+<<<
+## Chances as a vector
+Suppose the weather is sunny or rainy. After a sunny day the next is sunny with probability 0.8. After a rainy day the next is sunny with probability 0.4. Write today's chances as a vector $\mathbf p=(\text{sun},\text{rain})$. Then tomorrow's are
+$$\mathbf p_{\text{next}}=\begin{pmatrix}0.8&0.4\\0.2&0.6\end{pmatrix}\mathbf p.$$
+!def Markov matrix | A square matrix with entries that are not negative and columns that each add up to 1. Entry $(i,j)$ is the probability of going from $j$ to $i$.
+Because the columns add up to 1, the entries of $M\mathbf p$ again add up to 1: nobody gets lost.
+!fig {"t":"net","h":400,"nodes":[{"x":300,"y":200,"lab":"Sun","col":"gold"},{"x":660,"y":200,"lab":"Rain","col":"blue"}],"P":[[0.8,0.4],[0.2,0.6]],"p0":[0,1],"per":1.3,"run":7,"labels":true,"read":true,"r":58,"end":10} | Start on a rainy day. The chances move along the arrows and settle at two thirds sun, one third rain.
+### Worked example 1: the long run
+Find the long-run chance of sun.
+Step 1. In balance nothing changes: $M\mathbf q=\mathbf q$. So $\mathbf q$ is an eigenvector with $\lambda=1$.
+Step 2. $M-I=\begin{pmatrix}-0.2&0.4\\0.2&-0.4\end{pmatrix}$ gives $q_1=2q_2$.
+Step 3. The entries must add up to 1: $\mathbf q=(\tfrac23,\tfrac13)$. In the long run two days in three are sunny.
+!def Steady state | A probability vector $\mathbf q$ with $M\mathbf q=\mathbf q$.
+!thm Markov matrices settle down | Every Markov matrix has the eigenvalue 1, and no eigenvalue is larger than 1 in size. If all entries of some power $M^k$ are positive, the steady state is unique, and $M^k\mathbf p_0\to\mathbf q$ from every start $\mathbf p_0$.
+### Proof: 1 is an eigenvalue and nothing is larger
+The columns of $M$ add up to 1, so the rows of $M^{\mathsf T}$ do, and $M^{\mathsf T}(1,1,\dots,1)=(1,1,\dots,1)$. So 1 is an eigenvalue of $M^{\mathsf T}$, and therefore of $M$, since they have the same eigenvalues.
+For the size: let $|\mathbf v|_1=\sum|v_i|$. Then $|M\mathbf v|_1\le\sum_i\sum_jm_{ij}|v_j|=\sum_j|v_j|=|\mathbf v|_1$. If $M\mathbf v=\lambda\mathbf v$, this says $|\lambda||\mathbf v|_1\le|\mathbf v|_1$, so $|\lambda|\le1$.
+## How fast?
+Write the start as $\mathbf p_0=\mathbf q+c_2\mathbf v_2+\dots$. Then $M^k\mathbf p_0=\mathbf q+c_2\lambda_2^k\mathbf v_2+\dots$. The second largest eigenvalue decides the speed.
+### Worked example 2: when is it forgotten?
+It rains today. How many days until the chance of sun is within 0.01 of the long-run value?
+Step 1. The trace is 1.4, so the other eigenvalue is 0.4, with the eigenvector $(1,-1)$.
+Step 2. $(0,1)=(\tfrac23,\tfrac13)-\tfrac23(1,-1)$, so after $k$ days the chance of sun is $\tfrac23-\tfrac23(0.4)^k$.
+Step 3. $\tfrac23(0.4)^k<0.01$ needs $0.4^k<0.015$, so $k>\dfrac{\ln0.015}{\ln0.4}=4.58$: five days.
+After five days, today's weather tells you almost nothing. Real weather forecasts lose their power too, for a deeper reason.
+### Worked example 3: three states
+A bus is on time, late or cancelled. The columns (today's state) are $\begin{pmatrix}0.7&0.5&0.5\\0.2&0.4&0.3\\0.1&0.1&0.2\end{pmatrix}$. Find the steady state.
+Step 1. Row 3 of $M\mathbf q=\mathbf q$: $0.1q_1+0.1q_2=0.8q_3$, so $q_1+q_2=8q_3$. With $q_1+q_2+q_3=1$: $q_3=\tfrac19$.
+Step 2. Row 1: $0.5q_2+0.5q_3=0.3q_1$. With $q_2=\tfrac89-q_1$: $\tfrac49-0.5q_1+\tfrac1{18}=0.3q_1$, so $0.8q_1=\tfrac12$ and $q_1=\tfrac58$.
+Step 3. $q_2=\tfrac89-\tfrac58=\tfrac{19}{72}$. So about 62.5% on time, 26.4% late, 11.1% cancelled.
+## PageRank
+In 1998 two students, Larry Page and Sergey Brin, had a simple idea for ranking web pages. Think of a bored person who clicks on links at random for ever. An important page is one where this person spends a lot of time. That is a Markov chain with billions of states, and the ranking is its steady state.
+Two repairs are needed. A page with no links would trap the person, so from there they jump to any page. And with probability 0.15 they get bored and jump to a random page anyway. This makes every entry positive, so the theorem promises one answer:
+$$G=0.85\,M+0.15\,\frac1n\begin{pmatrix}1&\cdots&1\\\vdots&&\vdots\\1&\cdots&1\end{pmatrix},\qquad G\mathbf q=\mathbf q.$$
+Nobody solves this system for billions of pages. You start anywhere and multiply again and again. All the other eigenvalues have size at most 0.85, so after about 50 steps the error is $0.85^{50}\approx0.0003$ of what it was.
+!lab rank
+### Worked example 4: a tiny web
+Page A links to B and C, B links to C, and C links to A. Rank the pages without the random jumps.
+Step 1. $M=\begin{pmatrix}0&0&1\\\tfrac12&0&0\\\tfrac12&1&0\end{pmatrix}$ (columns A, B, C).
+Step 2. $a=c$, $b=\tfrac12a$, $c=\tfrac12a+b$.
+Step 3. $(a,b,c)=(2,1,2)/5$. A and C are equal at 40%, and B has 20%.
+B and A have one link in each, but the link into A comes from an important page. It matters who links to you.
+!warn Some books write probabilities as rows and multiply from the left. Then the rows add up to 1. Look at which sums are 1 before you use a formula.
+### Going deeper: when it never settles
+The condition about positive powers is needed. The matrix $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ has the steady state $(\tfrac12,\tfrac12)$. But start from $(1,0)$ and you jump for ever between $(1,0)$ and $(0,1)$. The other eigenvalue is $-1$, and $(-1)^k$ does not die away. The random jumps in PageRank rule this out.
+There is a beautiful fact about shuffling cards in the same family. The states are the $52!$ orders of the deck, and each shuffle is one step of a Markov chain whose steady state is "all orders equally likely". In 1992 Dave Bayer and Persi Diaconis showed that about seven ordinary riffle shuffles are enough to get close to it.
+!exam To find a steady state, solve $(M-I)\mathbf q=\mathbf 0$ and then divide by the sum of the entries. The equations are dependent, so leave one out and use "the sum is 1" instead.
+>>>
+F: M\mathbf q=\mathbf q,\quad\sum q_i=1 :: steady state
+F: \mathbf p_k=M^k\mathbf p_0=\mathbf q+c_2\lambda_2^k\mathbf v_2+\cdots :: the second eigenvalue sets the speed
+F: \begin{pmatrix}1-a&b\\a&1-b\end{pmatrix}:\;\mathbf q=\dfrac1{a+b}(b,a),\;\lambda_2=1-a-b :: two states
+W: Forgetting to scale the eigenvector so that its entries add up to 1.
+W: Multiplying by $M^{\mathsf T}$ when the columns add up to 1. "From" is the column and "to" is the row.
+C: [1] Which is a Markov matrix (columns add up to 1)? | $\begin{pmatrix}0.5&0.5\\0.4&0.6\end{pmatrix}$ | *$\begin{pmatrix}0.3&1\\0.7&0\end{pmatrix}$ | $\begin{pmatrix}1.2&0.5\\-0.2&0.5\end{pmatrix}$ | $\begin{pmatrix}0.2&0.8\\0.8&0.8\end{pmatrix}$ | Its columns add up to 1 and nothing is negative.
+M: [1] $M=\begin{pmatrix}0.9&0.3\\0.1&0.7\end{pmatrix}$ and $\mathbf p=(0.5,0.5)$. Find $M\mathbf p$. = [[0.6],[0.4]]
+M: [2] Find the steady state of $\begin{pmatrix}0.9&0.3\\0.1&0.7\end{pmatrix}$. = [[3/4],[1/4]]
+N: [2] Find the second eigenvalue of $\begin{pmatrix}0.9&0.3\\0.1&0.7\end{pmatrix}$. = 0.6 ~ 0
+A: The trace is 1.6 and one eigenvalue is 1.
+M: [2] Find the steady state of $\begin{pmatrix}0.5&0.2\\0.5&0.8\end{pmatrix}$. = [[2/7],[5/7]]
+C: [1] A steady state is an eigenvector for the eigenvalue | $0$ | *$1$ | $-1$ | the smallest one | $M\mathbf q=\mathbf q$.
+C: [2] Why does every Markov matrix have the eigenvalue 1? | its determinant is 1 | its trace is 1 | *the vector $(1,\dots,1)$ is an eigenvector of $M^{\mathsf T}$ | it is symmetric | The rows of $M^{\mathsf T}$ add up to 1, and $M$ and $M^{\mathsf T}$ have the same eigenvalues.
+N: [2] A frog on leaf A stays with probability 0.6 and jumps to B with 0.4. From B it always goes to A. What part of the time is it on A in the long run? Give 3 significant figures. = 0.714 ~ 0.002
+A: $a=0.6a+b$ and $a+b=1$ give $a=\tfrac57$.
+X: [3] Find the first entry of the steady state of $\begin{pmatrix}1-a&b\\a&1-b\end{pmatrix}$. (in a,b) = b/(a+b)
+N: [3] $\lambda_2=0.5$ and the error is 0.4 today. After how many steps is it first below 0.01? = 6 ~ 0
+A: $0.4\cdot0.5^k<0.01$ needs $2^k>40$.
+M: [3] A links to B. B links to A and C. C links to A. Find the steady state (no random jumps) as a column in the order A, B, C. = [[2/5],[2/5],[1/5]]
+A: $a=\tfrac12b+c$, $b=a$, $c=\tfrac12b$.
+C: [2] In PageRank the random jumps are there so that | the ranking is fairer | the matrix becomes symmetric | *all entries are positive and there is exactly one steady state | the eigenvalue 1 disappears | Without them a chain can be trapped or go round for ever.
+C: [2] $M=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and $\mathbf p_0=(1,0)$. Then $M^k\mathbf p_0$ | goes to $(\tfrac12,\tfrac12)$ | *jumps between $(1,0)$ and $(0,1)$ | stays at $(1,0)$ | goes to $\mathbf 0$ | The second eigenvalue is $-1$, so nothing dies away.
+M: [3] Find the steady state of $\begin{pmatrix}0.8&0.1&0.1\\0.1&0.8&0.1\\0.1&0.1&0.8\end{pmatrix}$. = [[1/3],[1/3],[1/3]]
+A: The rows add up to 1 as well, so equal chances stay equal.
+N: [3] With 0.85 as the largest size of the other eigenvalues, how many steps make $0.85^k$ smaller than $10^{-6}$? = 86 ~ 0
+A: $k>\dfrac{6\ln10}{-\ln0.85}=85.0$, and $0.85^{85}\approx1.0014\times10^{-6}$ is still a little too large.
+N: [2] Two shops share 1200 customers. Each month A keeps 90% and B keeps 70%, and the others change shop. How many does A have in the long run? = 900 ~ 0
+C: [2] If the rows of a Markov matrix also add up to 1, its steady state (when it is unique) | is $(1,0,\dots,0)$ | *has all entries equal | does not exist | depends on the start | $M(1,\dots,1)=(1,\dots,1)$. Divide by $n$.
+Q: [3] Prove that if $\mathbf p$ is a probability vector and $M$ is a Markov matrix, then $M\mathbf p$ is a probability vector.
++ no entry is negative, because all products and sums are not negative :: not negative|non-negative|nonnegative|positive|>= 0
++ the sum is $\sum_i\sum_jm_{ij}p_j=\sum_jp_j\sum_im_{ij}$ :: sum|swap|order
++ each column sum is 1, so this is $\sum p_j=1$ :: column|= 1|=1
+A: The entries of $M$ and $\mathbf p$ are not negative, so neither are those of $M\mathbf p$. Their sum is $\sum_i\sum_jm_{ij}p_j=\sum_jp_j\bigl(\sum_im_{ij}\bigr)=\sum_jp_j\cdot1=1$.
+Q: [3] In the tiny web of worked example 4, C adds a link to B, so C links to A and B. Without calculating, say which page gains, and then find the new steady state.
++ B gains :: B
++ sets up $a=\tfrac12c$, $b=\tfrac12a+\tfrac12c$, $c=\tfrac12a+b$ :: 1/2 c|c/2|c = |0.5c|1/2c
++ $(a,b,c)=(2,3,4)/9$ :: 2/9|3/9|1/3|4/9|0.22
+A: B gains, because it now gets half of C's visits. $a=\tfrac12c$, $b=\tfrac12a+\tfrac12c$, $c=\tfrac12a+b$. With $c=4$: $a=2$, $b=3$, and $\tfrac12\cdot2+3=4$ fits. So $(a,b,c)=(\tfrac29,\tfrac39,\tfrac49)$. B goes from 20% to 33%.
+Q: [4] Prove that all eigenvalues of a Markov matrix have size at most 1.
++ takes $M\mathbf v=\lambda\mathbf v$ and adds the sizes of the entries :: |λ|sum|size|absolute
++ uses $\bigl|\sum_jm_{ij}v_j\bigr|\le\sum_jm_{ij}|v_j|$ :: triangle|<=|at most|inequality
++ exchanges the sums and uses that the columns add up to 1 :: column|swap|exchange|order
++ concludes $|\lambda|\sum|v_j|\le\sum|v_j|$, so $|\lambda|\le1$ :: <= 1|at most 1|≤ 1|divide
+A: Let $M\mathbf v=\lambda\mathbf v$. Then $|\lambda|\sum_i|v_i|=\sum_i\bigl|\sum_jm_{ij}v_j\bigr|\le\sum_i\sum_jm_{ij}|v_j|=\sum_j|v_j|\sum_im_{ij}=\sum_j|v_j|$. Since $\mathbf v\neq\mathbf 0$, the sum is positive, and dividing by it gives $|\lambda|\le1$.
+
+== la-6-4
+S: Two quantities that change each other, like rabbits and foxes or two connected tanks, give a system $\mathbf x'=A\mathbf x$. Along an eigenvector the system is one simple equation. So the eigenvalues draw the whole picture: flowing in, flowing out, passing by, or going round.
+<<<
+## One equation, then many
+The equation $x'=ax$ has the solutions $x=Ce^{at}$. For a system $\mathbf x'=A\mathbf x$ try the same form in a fixed direction: $\mathbf x(t)=e^{\lambda t}\mathbf v$. Then $\mathbf x'=\lambda e^{\lambda t}\mathbf v$ and $A\mathbf x=e^{\lambda t}A\mathbf v$. They agree exactly when $A\mathbf v=\lambda\mathbf v$.
+!thm Solution by eigenvectors | If $A$ has independent eigenvectors $\mathbf v_1,\dots,\mathbf v_n$ with eigenvalues $\lambda_1,\dots,\lambda_n$, every solution of $\mathbf x'=A\mathbf x$ is $\mathbf x(t)=c_1e^{\lambda_1t}\mathbf v_1+\dots+c_ne^{\lambda_nt}\mathbf v_n$, and the start $\mathbf x(0)=c_1\mathbf v_1+\dots+c_n\mathbf v_n$ decides the $c_i$.
+### Worked example 1: a start and a formula
+Solve $x'=x+2y$, $y'=2x+y$ with $x(0)=3$, $y(0)=1$.
+Step 1. $A=\begin{pmatrix}1&2\\2&1\end{pmatrix}$ has $\lambda=3$ with $(1,1)$ and $\lambda=-1$ with $(1,-1)$.
+Step 2. $(3,1)=2(1,1)+1(1,-1)$.
+Step 3. $x=2e^{3t}+e^{-t}$ and $y=2e^{3t}-e^{-t}$.
+Step 4. Check at $t=0$: $x'=6-1=5$ and $x+2y=3+2=5$.
+## The phase plane
+Draw the arrow $A\mathbf x$ at every point $\mathbf x$, and let the points flow. The picture is decided by the eigenvalues.
+| Eigenvalues | Picture | Near the origin |
+| both negative | stable node | everything flows in |
+| both positive | unstable node | everything flows out |
+| opposite signs | saddle | in along one line, out along the other |
+| complex, real part negative | stable spiral | turning, and in |
+| complex, real part positive | unstable spiral | turning, and out |
+| purely imaginary | centre | closed loops for ever |
+!fig {"items":[{"t":"flow2","m":[1,2,2,1],"x":0,"y":0,"w":470,"h":380,"u":60,"eig":true},{"t":"flow2","m":[-0.4,-1.6,1.6,-0.4],"x":490,"y":0,"w":470,"h":380,"u":60}],"h":380,"end":9} | Left: a saddle, with its two eigenvector lines. Right: a stable spiral, with no real eigenvectors.
+!lab phase
+You can decide without the eigenvalues. For $2\times2$ matrices let $\tau$ be the trace and $\Delta$ the determinant. If $\Delta<0$ it is a saddle. If $\Delta>0$, the sign of $\tau$ says in or out, and $\tau^2-4\Delta<0$ says that it turns.
+### Worked example 2: name the picture
+Name the picture for (a) $\begin{pmatrix}-3&1\\1&-3\end{pmatrix}$, (b) $\begin{pmatrix}1&3\\2&0\end{pmatrix}$, (c) $\begin{pmatrix}1&-5\\1&-1\end{pmatrix}$.
+Step 1. (a) $\tau=-6$, $\Delta=8$, $\tau^2-4\Delta=4>0$: a stable node ($\lambda=-2,-4$).
+Step 2. (b) $\Delta=-6<0$: a saddle ($\lambda=3,-2$).
+Step 3. (c) $\tau=0$, $\Delta=-1+5=4$: $\lambda=\pm2i$, a centre. The points go round with period $2\pi/2=\pi$.
+## The exponential of a matrix
+!def Matrix exponential | $e^{A}=I+A+\dfrac{A^2}{2!}+\dfrac{A^3}{3!}+\cdots$. The series converges for every square matrix.
+Differentiate $e^{At}=I+At+\tfrac{A^2t^2}{2!}+\cdots$ term by term: $\dfrac{d}{dt}e^{At}=Ae^{At}$. So the solution of the system looks exactly like the solution of one equation:
+$$\mathbf x'=A\mathbf x\quad\Longrightarrow\quad\mathbf x(t)=e^{At}\mathbf x(0).$$
+If $A=PDP^{-1}$, then $e^{At}=Pe^{Dt}P^{-1}$, with $e^{\lambda_it}$ on the diagonal of $e^{Dt}$.
+### Worked example 3: a rotation from a series
+Find $e^{Jt}$ for $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$.
+Step 1. $J^2=-I$, $J^3=-J$, $J^4=I$, and so on, exactly like $i$.
+Step 2. Collect the terms: $e^{Jt}=I\left(1-\tfrac{t^2}{2!}+\tfrac{t^4}{4!}-\cdots\right)+J\left(t-\tfrac{t^3}{3!}+\cdots\right)=I\cos t+J\sin t$.
+Step 3. $e^{Jt}=\begin{pmatrix}\cos t&-\sin t\\\sin t&\cos t\end{pmatrix}$, the turn by the angle $t$. This is Euler's formula $e^{it}=\cos t+i\sin t$, written with matrices.
+### Worked example 4: two tanks
+Two tanks hold 100 litres each. 10 litres a minute flow from A to B and 10 back, well mixed. A starts with 40 g of salt and B with none. Find the amounts.
+Step 1. $a'=-0.1a+0.1b$ and $b'=0.1a-0.1b$, so $A=0.1\begin{pmatrix}-1&1\\1&-1\end{pmatrix}$.
+Step 2. $\lambda=0$ with $(1,1)$, and $\lambda=-0.2$ with $(1,-1)$. The start is $(40,0)=20(1,1)+20(1,-1)$.
+Step 3. $a=20+20e^{-0.2t}$ and $b=20-20e^{-0.2t}$. The total stays 40 g and the difference dies away.
+!warn In general $e^{A+B}\neq e^Ae^B$. The rule holds if $AB=BA$. For numbers this never mattered, because numbers commute.
+### Going deeper: vibration, damping and one matrix
+A mass on a spring with friction obeys $x''+cx'+kx=0$. Let $y=x'$. Then $\begin{pmatrix}x\\y\end{pmatrix}'=\begin{pmatrix}0&1\\-k&-c\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}$, and the characteristic equation $\lambda^2+c\lambda+k=0$ is the auxiliary equation from Calculus 2. So "underdamped" is a stable spiral, "overdamped" is a stable node, and "no damping" is a centre. The special case between a spiral and a node is critical damping: one eigenvalue, only one eigenvector, and the extra solution $te^{\lambda t}$ that seemed to come from nowhere. Car makers aim close to it, so that after a bump the car comes back to rest quickly without bouncing.
+!exam Check your solution at $t=0$, both the value and the slope. For complex eigenvalues $\alpha\pm\beta i$ write the answer with $e^{\alpha t}\cos\beta t$ and $e^{\alpha t}\sin\beta t$. For the direction of turning, compute $A(1,0)$: if it points up, the turning is anticlockwise.
+>>>
+F: \mathbf x(t)=\sum c_ie^{\lambda_it}\mathbf v_i :: solution of $\mathbf x'=A\mathbf x$
+F: e^{At}=I+At+\dfrac{(At)^2}{2!}+\cdots=Pe^{Dt}P^{-1} :: matrix exponential
+F: \Delta<0:\text{ saddle};\;\tau^2-4\Delta<0:\text{ it turns};\;\tau<0<\Delta:\text{ stable} :: reading the picture
+W: Exponentiating each entry of $A$. $e^A$ is a series of matrix powers, and entry by entry works only for diagonal matrices (on the diagonal).
+W: Calling a system stable because one eigenvalue is negative. All real parts must be negative.
+C: [1] The solution of $\mathbf x'=A\mathbf x$ that starts at an eigenvector $\mathbf v$ is | $\lambda t\mathbf v$ | *$e^{\lambda t}\mathbf v$ | $\mathbf v+\lambda t$ | $e^{t}\mathbf v$ | It stays on the line of $\mathbf v$ and grows at the rate $\lambda$.
+C: [1] $A$ has the eigenvalues $2$ and $-1$. The picture is a | stable node | *saddle | centre | unstable spiral | One direction flows out and one flows in.
+C: [2] $A=\begin{pmatrix}-1&-4\\1&-1\end{pmatrix}$ gives a | saddle | centre | *stable spiral | stable node | $\lambda=-1\pm2i$.
+C: [2] $A=\begin{pmatrix}0&-9\\1&0\end{pmatrix}$. The solutions are | *closed loops with period $\tfrac{2\pi}3$ | spirals to the origin | straight lines | closed loops with period $2\pi$ | $\lambda=\pm3i$.
+X: [2] $x'=2x$, $y'=-y$, $x(0)=3$, $y(0)=5$. Find $x(t)$. (in t) = 3*e^(2*t)
+X: [3] $x'=x+2y$, $y'=2x+y$, $x(0)=1$, $y(0)=-1$. Find $x(t)$. (in t) = e^(-t)
+A: The start is the eigenvector for $\lambda=-1$.
+X: [3] $x'=4x+y$, $y'=2x+3y$, $x(0)=2$, $y(0)=-1$. Find $x(t)$. (in t) = e^(5*t) + e^(2*t)
+A: $\lambda=5$ with $(1,1)$ and $\lambda=2$ with $(1,-2)$, and $(2,-1)=(1,1)+(1,-2)$.
+X: [3] For the last question, find $y(t)$. (in t) = e^(5*t) - 2*e^(2*t)
+X: [2] Find the top left entry of $e^{Jt}$ for $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. (in t) = cos(t)
+X: [2] $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$. Find the top right entry of $e^{Nt}$. (in t) = t
+A: $N^2=O$, so $e^{Nt}=I+Nt$.
+N: [2] $A=\begin{pmatrix}0&0\\0&\ln3\end{pmatrix}$. Find the bottom right entry of $e^{2A}$. = 9 ~ 0
+A: $e^{2\ln3}$.
+N: [2] In the two tanks, after how many minutes is the difference $a-b$ half of what it was? Give 3 significant figures. = 3.47 ~ 0.01 min
+A: $e^{-0.2t}=\tfrac12$.
+C: [2] $\tau=-4$ and $\Delta=3$. The origin is a | *stable node | stable spiral | saddle | unstable node | $\tau^2-4\Delta=4>0$, $\Delta>0$ and $\tau<0$. The eigenvalues are $-1$ and $-3$.
+N: [3] $x''+cx'+9x=0$. For what positive $c$ is the damping critical? = 6 ~ 0
+A: $c^2-36=0$.
+M: [2] Write $x''+5x'+6x=0$ as a system for $(x,x')$. Give the matrix. = [[0,1],[-6,-5]]
+C: [2] For which matrices is $e^{A+B}=e^Ae^B$ guaranteed? | all square ones | symmetric ones | *those with $AB=BA$ | invertible ones | Then the binomial theorem works as for numbers.
+N: [3] $\mathbf x'=\begin{pmatrix}1&3\\2&0\end{pmatrix}\mathbf x$. A solution starts at $(1,k)$ and goes to the origin. Find $k$. = -1 ~ 0
+A: It must start on the line of the eigenvector for $\lambda=-2$: $3x+3y=0$.
+N: [2] Find $\det(e^A)$ for $A=\begin{pmatrix}1&7\\2&-1\end{pmatrix}$. = 1 ~ 0
+A: The eigenvalues of $e^A$ are $e^{\lambda_i}$, so $\det e^A=e^{\lambda_1+\lambda_2}=e^{\operatorname{tr}A}=e^0$.
+Q: [3] Rabbits and foxes near balance follow $r'=-f$, $f'=r$ (differences from the balance). Solve with $r(0)=2$, $f(0)=0$, and describe what happens.
++ eigenvalues $\pm i$, or the matrix is $J$ :: i|J|imaginary
++ $r=2\cos t$ and $f=2\sin t$ :: 2cos|2 cos|2sin|2 sin
++ closed loops: both go up and down for ever with period $2\pi$ :: circle|loop|period|for ever|forever
++ the foxes are a quarter of a period behind the rabbits :: behind|later|after|lag
+A: The matrix is $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, with eigenvalues $\pm i$. The solution is $e^{Jt}(2,0)=(2\cos t,2\sin t)$. The point goes round a circle with period $2\pi$. The number of foxes is greatest a quarter of a period after the number of rabbits.
+Q: [3] Prove that $e^{A}$ is always invertible, with inverse $e^{-A}$.
++ $A$ and $-A$ commute :: commute
++ so $e^Ae^{-A}=e^{A-A}=e^{O}$ :: e^0|e^{A-A}|e^(A-A)|e^O
++ $e^O=I$ :: = I|=I|identity
+A: $A$ and $-A$ commute, so $e^Ae^{-A}=e^{A+(-A)}=e^{O}=I+O+O+\dots=I$.
+Q: [4] $A$ is a real $2\times2$ matrix with the eigenvalues $\alpha\pm\beta i$, $\beta>0$. Explain why the size of the solutions is multiplied by the same factor in every full turn, and find the factor.
++ solutions have the form $e^{\alpha t}$ times a combination of $\cos\beta t$ and $\sin\beta t$ :: e^(αt)|e^{αt}|e^(at)|cos
++ the trigonometric part repeats after $T=2\pi/\beta$ :: 2π/β|2pi/|period
++ $\mathbf x(t+T)=e^{\alpha T}\mathbf x(t)$ :: x(t+T)|x(t + T)|multipl
++ the factor is $e^{2\pi\alpha/\beta}$ :: e^(2πα/β)|2πα/β|2 pi
+A: Every solution is $\mathbf x(t)=e^{\alpha t}(\mathbf a\cos\beta t+\mathbf b\sin\beta t)$. The bracket repeats after $T=2\pi/\beta$, so $\mathbf x(t+T)=e^{\alpha T}\mathbf x(t)$. In each full turn the size is multiplied by $e^{2\pi\alpha/\beta}$: less than 1 for $\alpha<0$ (spiral in), 1 for $\alpha=0$ (centre), and more than 1 for $\alpha>0$.
+
+== la-7-1
+S: Symmetric matrices are the best-behaved matrices there are. Their eigenvalues are real and their eigenvectors stand at right angles, so in the right axes they only stretch. That sorts every quadratic shape: bowls, domes and saddles, ellipses and hyperbolas, and it finishes the second derivative test from Calculus 3.
+<<<
+## The best matrices
+!thm Spectral theorem | A real matrix $A$ is symmetric ($A^{\mathsf T}=A$) if and only if $A=QDQ^{\mathsf T}$ with $Q$ orthogonal and $D$ real and diagonal. So a symmetric matrix has only real eigenvalues, and there is an orthonormal basis of eigenvectors.
+In words: turn, stretch along the axes, turn back. No shear, ever.
+!fig {"t":"plane","h":430,"u":54,"grid":false,"shape":{"p":"circle"},"m":[2.5,1,1,1],"move":2.6,"wait":0.8,"eig":[2.5,1,1,1],"vecs":[{"v":[0.894,0.447],"lab":"q₁","col":"gold"},{"v":[-0.447,0.894],"lab":"q₂","col":"violet"}],"end":4.6} | A symmetric matrix takes the unit circle to an ellipse. The two eigenvector lines are the axes of the ellipse, at a right angle.
+### Proof: real eigenvalues and right angles
+Real: suppose $A\mathbf v=\lambda\mathbf v$, where complex numbers are allowed. Then $\bar{\mathbf v}^{\mathsf T}A\mathbf v=\lambda\,\bar{\mathbf v}^{\mathsf T}\mathbf v=\lambda\sum|v_i|^2$. The number $\bar{\mathbf v}^{\mathsf T}A\mathbf v$ is equal to its own conjugate, because $A$ is real and symmetric. So it is real, and $\lambda$ is real as well.
+Right angles: let $A\mathbf u=\lambda\mathbf u$ and $A\mathbf v=\mu\mathbf v$ with $\lambda\neq\mu$. Then $\lambda\,\mathbf u\cdot\mathbf v=(A\mathbf u)\cdot\mathbf v=\mathbf u\cdot(A\mathbf v)=\mu\,\mathbf u\cdot\mathbf v$. So $(\lambda-\mu)\,\mathbf u\cdot\mathbf v=0$, and $\mathbf u\cdot\mathbf v=0$.
+(For repeated eigenvalues one shows that there are still enough eigenvectors: $A$ maps the subspace perpendicular to an eigenvector into itself, and there it is symmetric again, so you can go on.)
+### Worked example 1: the spectral form
+Write $A=\begin{pmatrix}3&2\\2&6\end{pmatrix}$ as $QDQ^{\mathsf T}$.
+Step 1. $\lambda^2-9\lambda+14=0$, so $\lambda=7$ and $\lambda=2$.
+Step 2. $\lambda=7$: $-4x+2y=0$, the vector $(1,2)$. $\lambda=2$: $x+2y=0$, the vector $(2,-1)$. They are perpendicular, as promised.
+Step 3. $Q=\dfrac1{\sqrt5}\begin{pmatrix}1&2\\2&-1\end{pmatrix}$ and $D=\begin{pmatrix}7&0\\0&2\end{pmatrix}$.
+You can also write this as a sum of projections: $A=7\,\mathbf q_1\mathbf q_1^{\mathsf T}+2\,\mathbf q_2\mathbf q_2^{\mathsf T}$.
+## Quadratic forms
+!def Quadratic form | $q(\mathbf x)=\mathbf x^{\mathsf T}A\mathbf x$ with $A$ symmetric. For two variables: $ax^2+2bxy+cy^2$ has the matrix $\begin{pmatrix}a&b\\b&c\end{pmatrix}$. Half of the $xy$ coefficient goes into each corner.
+Put $\mathbf x=Q\mathbf y$. Then $\mathbf x^{\mathsf T}A\mathbf x=\mathbf y^{\mathsf T}D\mathbf y=\lambda_1y_1^2+\dots+\lambda_ny_n^2$. In the new axes the mixed terms are gone, and you can see the shape:
+!def Kinds of quadratic form | Positive definite: $q(\mathbf x)>0$ for all $\mathbf x\neq\mathbf 0$ (all $\lambda_i>0$, a bowl). Negative definite: $q(\mathbf x)<0$ for all $\mathbf x\ne\mathbf 0$ (all $\lambda_i<0$, a dome). Indefinite: both signs occur (a saddle).
+!thm A quick test | A symmetric matrix is positive definite if and only if all its upper left determinants are positive. For $\begin{pmatrix}a&b\\b&c\end{pmatrix}$: $a>0$ and $ac-b^2>0$.
+### Worked example 2: which curve is it?
+Describe the curve $3x^2+4xy+6y^2=14$.
+Step 1. The matrix is $\begin{pmatrix}3&2\\2&6\end{pmatrix}$, with $\lambda=7$ along $(1,2)$ and $\lambda=2$ along $(2,-1)$.
+Step 2. In the new axes $7u^2+2v^2=14$, or $\dfrac{u^2}2+\dfrac{v^2}7=1$.
+Step 3. An ellipse. The half axes are $\sqrt2$ along $(1,2)$ and $\sqrt7$ along $(2,-1)$. The larger eigenvalue belongs to the shorter axis, because there the form grows faster.
+### Worked example 3: the largest value on a circle
+Find the largest and smallest values of $3x^2+4xy+6y^2$ with $x^2+y^2=1$.
+Step 1. In the axes of the eigenvectors $q=7u^2+2v^2$ with $u^2+v^2=1$.
+Step 2. So $q=2+5u^2$, which lies between 2 and 7.
+Step 3. The largest value is 7 at $\pm\tfrac1{\sqrt5}(1,2)$ and the smallest is 2 at $\pm\tfrac1{\sqrt5}(2,-1)$.
+!thm Largest and smallest values | For a symmetric $A$, the largest value of $\mathbf x^{\mathsf T}A\mathbf x$ on $|\mathbf x|=1$ is the largest eigenvalue, taken at its eigenvector. The smallest value is the smallest eigenvalue.
+## Finishing Calculus 3
+Near a point where the gradient of $f$ is zero, $f(\mathbf a+\mathbf h)\approx f(\mathbf a)+\tfrac12\mathbf h^{\mathsf T}H\mathbf h$, where $H=\begin{pmatrix}f_{xx}&f_{xy}\\f_{xy}&f_{yy}\end{pmatrix}$ is the Hessian matrix. It is symmetric. So the point is a minimum if $H$ is positive definite, a maximum if it is negative definite, and a saddle if it is indefinite. The strange test number $D=f_{xx}f_{yy}-f_{xy}^2$ is just $\det H=\lambda_1\lambda_2$: if it is negative, the eigenvalues have opposite signs.
+### Worked example 4: three variables
+Is $f=x^2+2y^2+3z^2+2xy+2yz$ positive definite?
+Step 1. The matrix is $\begin{pmatrix}1&1&0\\1&2&1\\0&1&3\end{pmatrix}$.
+Step 2. The upper left determinants: $1$, then $2-1=1$, then $1(6-1)-1(3)=2$.
+Step 3. All are positive, so yes: $f$ is a bowl with its only minimum at the origin. You can also complete squares: $f=(x+y)^2+(y+z)^2+2z^2$.
+!warn The test with upper left determinants needs a symmetric matrix. And "all entries positive" is not the same as positive definite: $\begin{pmatrix}1&2\\2&1\end{pmatrix}$ has the eigenvalue $-1$.
+### Going deeper: spinning a book
+Every solid object has a symmetric $3\times3$ matrix that says how its mass is spread, the inertia tensor. By the spectral theorem it has three perpendicular eigenvectors: three natural axes, however odd the shape. Put a rubber band round a book and throw it, spinning about each of the three axes in turn. About the axis with the largest eigenvalue it spins steadily, and about the smallest as well. About the middle one it always begins to tumble. The equations near the middle axis are a saddle, and near the other two they are centres. In 1985 the astronaut Vladimir Dzhanibekov saw a wing nut do this in space, again and again, turning over every few seconds.
+!exam With an $xy$ term, always halve its coefficient for the matrix. Say "positive definite, because both eigenvalues are positive" or show $a>0$ and $ac-b^2>0$. An answer without a reason loses the mark.
+>>>
+F: A=QDQ^{\mathsf T}=\sum\lambda_i\mathbf q_i\mathbf q_i^{\mathsf T} :: spectral theorem, $A$ symmetric
+F: ax^2+2bxy+cy^2=\mathbf x^{\mathsf T}\begin{pmatrix}a&b\\b&c\end{pmatrix}\mathbf x :: matrix of a quadratic form
+F: a>0,\;ac-b^2>0 :: positive definite, $2\times2$
+F: \lambda_{\min}\le\mathbf x^{\mathsf T}A\mathbf x\le\lambda_{\max}\;\text{ on }|\mathbf x|=1 :: extreme values
+W: Putting the whole $xy$ coefficient into both corners of the matrix.
+W: Matching the larger eigenvalue with the longer axis of the ellipse. It is the other way round: the half axis is $1/\sqrt\lambda$.
+M: [1] Write the symmetric matrix of $5x^2-6xy+2y^2$. = [[5,-3],[-3,2]]
+M: [2] Write the symmetric matrix of $x^2+4xz-y^2+6yz$. = [[1,0,2],[0,-1,3],[2,3,0]]
+N: [2] Find the larger eigenvalue of $\begin{pmatrix}2&2\\2&5\end{pmatrix}$. = 6 ~ 0
+M: [2] Find an eigenvector of $\begin{pmatrix}2&2\\2&5\end{pmatrix}$ for its smaller eigenvalue. = [[2],[-1]] ~ multiple
+A: $\lambda=1$: $x+2y=0$.
+C: [1] For a symmetric matrix, eigenvectors of different eigenvalues are | parallel | *perpendicular | equal | complex | $(\lambda-\mu)\,\mathbf u\cdot\mathbf v=0$.
+C: [2] Which form is positive definite? | $x^2+4xy+y^2$ | $x^2-y^2$ | *$2x^2+2xy+y^2$ | $x^2+2xy+y^2$ | $a=2>0$ and $2\cdot1-1=1>0$. The last one is 0 at $(1,-1)$.
+C: [2] The origin on the surface $z=x^2+6xy+y^2$ is a | minimum | maximum | *saddle point | point of no interest | $\det=1-9<0$.
+N: [2] Find the largest value of $2x^2+4xy+5y^2$ on the circle $x^2+y^2=1$. = 6 ~ 0
+N: [3] Find the length of the longer half axis of the ellipse $2x^2+4xy+5y^2=9$. = 3 ~ 0
+A: The smallest eigenvalue is 1, so $v^2=9$.
+N: [2] For which $k$ does $x^2+2kxy+9y^2$ stop being positive definite, with $k>0$? Give the smallest such $k$. = 3 ~ 0
+A: $9-k^2>0$ is needed.
+C: [2] $5x^2+4xy+5y^2=1$ is | a circle | *an ellipse with axes along $y=x$ and $y=-x$ | a hyperbola | an ellipse with axes along the coordinate axes | The eigenvalues are 7 along $(1,1)$ and 3 along $(1,-1)$.
+C: [2] A symmetric $3\times3$ matrix has the eigenvalues $4,1,-2$. Its quadratic form is | positive definite | negative definite | *indefinite | zero | It is positive along two eigenvectors and negative along the third.
+M: [3] A symmetric matrix has $\lambda=4$ along $(1,1)$ and $\lambda=2$ along $(1,-1)$. Find it. = [[3,1],[1,3]]
+A: $4\cdot\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}+2\cdot\tfrac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$.
+M: [3] $f(x,y)=x^3-3xy+y^3$. Write the Hessian matrix at $(1,1)$. = [[6,-3],[-3,6]]
+C: [2] For the $f$ of the last question, the point $(1,1)$ is a | *minimum | maximum | saddle | point where the gradient is not zero | The gradient is $(3-3,3-3)=\mathbf 0$, and the eigenvalues of $H$ are 9 and 3.
+N: [3] Find the third upper left determinant (the determinant) of the matrix of $2x^2+2y^2+2z^2-2xy-2yz$. = 4 ~ 0
+A: $\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}$: $2\cdot3-1\cdot2=4$. The first two are 2 and 3, so the form is positive definite.
+X: [3] Find the smallest eigenvalue of $\begin{pmatrix}1&a\\a&1\end{pmatrix}$ for $a>0$. (in a) = 1 - a
+Q: [3] Prove that for any matrix $B$, the matrix $B^{\mathsf T}B$ is symmetric and its eigenvalues are never negative.
++ $(B^{\mathsf T}B)^{\mathsf T}=B^{\mathsf T}B$ :: transpose|symmetric|(B^T B)^T|B^TB
++ $\mathbf x^{\mathsf T}B^{\mathsf T}B\mathbf x=|B\mathbf x|^2\ge0$ :: |Bx|^2|length|>= 0|≥ 0|squared
++ for an eigenvector $\lambda|\mathbf v|^2=|B\mathbf v|^2$, so $\lambda\ge0$ :: λ|lambda|eigenvector
+A: $(B^{\mathsf T}B)^{\mathsf T}=B^{\mathsf T}(B^{\mathsf T})^{\mathsf T}=B^{\mathsf T}B$. If $B^{\mathsf T}B\mathbf v=\lambda\mathbf v$ with $\mathbf v\neq\mathbf 0$, multiply by $\mathbf v^{\mathsf T}$: $|B\mathbf v|^2=\lambda|\mathbf v|^2$. So $\lambda=|B\mathbf v|^2/|\mathbf v|^2\ge0$.
+Q: [3] Show by completing the square that $ax^2+2bxy+cy^2$ with $a>0$ is positive definite if and only if $ac-b^2>0$.
++ writes $a\left(x+\tfrac bay\right)^2+\tfrac{ac-b^2}ay^2$ :: (x + b/a|(x+b/a|b/a y|by/a|square
++ if $ac-b^2>0$ both terms are $\ge0$ and are 0 only at the origin :: both|only at|origin|x = y = 0
++ if $ac-b^2\le0$, taking $x=-\tfrac bay$, $y=1$ gives a value $\le0$ :: -b/a|y = 1|y=1|not positive
+A: $ax^2+2bxy+cy^2=a\left(x+\frac bay\right)^2+\frac{ac-b^2}ay^2$. If $ac-b^2>0$, it is a sum of two terms that are not negative, and it is 0 only if $y=0$ and then $x=0$. If $ac-b^2\le0$, the point $\left(-\frac ba,1\right)$ gives $\frac{ac-b^2}a\le0$, so the form is not positive definite.
+Q: [4] Prove that the largest value of $\mathbf x^{\mathsf T}A\mathbf x$ on $|\mathbf x|=1$ is the largest eigenvalue of the symmetric matrix $A$.
++ writes $\mathbf x=\sum y_i\mathbf q_i$ in an orthonormal basis of eigenvectors :: orthonormal|q_i|basis of eigenvectors
++ $\sum y_i^2=1$ :: sum|= 1|=1
++ $\mathbf x^{\mathsf T}A\mathbf x=\sum\lambda_iy_i^2\le\lambda_{\max}\sum y_i^2$ :: λ_max|<=|≤|at most|largest
++ equality at the eigenvector :: equality|reached|attained|q_1|taken at
+A: By the spectral theorem there is an orthonormal basis $\mathbf q_1,\dots,\mathbf q_n$ of eigenvectors. Write $\mathbf x=\sum y_i\mathbf q_i$. Then $|\mathbf x|^2=\sum y_i^2=1$ and $\mathbf x^{\mathsf T}A\mathbf x=\sum\lambda_iy_i^2\le\lambda_{\max}\sum y_i^2=\lambda_{\max}$. For $\mathbf x$ equal to the eigenvector of $\lambda_{\max}$ we have equality.
+
+== la-7-2
+S: Eigenvectors need a square matrix, and even then there may not be enough of them. The singular value decomposition works for every matrix of every shape. It says that any linear map is a turn, a stretch along perpendicular axes, and another turn. Many people call it the best theorem in linear algebra.
+<<<
+## What happens to a circle?
+Take any matrix and apply it to the unit circle. The picture is always an ellipse (possibly flat). An ellipse has two perpendicular axes. Their half lengths are the singular values, and their directions are the vectors $\mathbf u_1,\mathbf u_2$. Now ask which points of the circle landed there. The surprise is that these two arrows $\mathbf v_1,\mathbf v_2$ are perpendicular too.
+!fig {"items":[{"t":"plane","x":0,"w":470,"u":58,"grid":false,"shape":{"p":"circle","stay":1},"vecs":[{"v":[0.77,0.639],"lab":"v₁","stay":1},{"v":[-0.639,0.77],"lab":"v₂","col":"violet","stay":1}]},{"t":"plane","x":490,"w":470,"u":58,"grid":false,"m0":[1,0,0,1],"m":[2,1,0,1.5],"move":2.5,"wait":0.8,"shape":{"p":"circle"},"vecs":[{"v":[0.77,0.639],"lab":"σ₁u₁"},{"v":[-0.639,0.77],"lab":"σ₂u₂","col":"violet"}]}],"h":400,"end":4.6} | The circle and its image under (2, 1; 0, 1.5). One perpendicular pair of arrows becomes another perpendicular pair, stretched.
+!thm Singular value decomposition | Every $m\times n$ matrix can be written $A=U\Sigma V^{\mathsf T}$, where $U$ ($m\times m$) and $V$ ($n\times n$) are orthogonal and $\Sigma$ is $m\times n$ with $\sigma_1\ge\sigma_2\ge\dots\ge0$ on its diagonal and 0 elsewhere. So $A\mathbf v_i=\sigma_i\mathbf u_i$.
+Read from the right: $V^{\mathsf T}$ turns the special directions onto the axes, $\Sigma$ stretches the axes, and $U$ turns the result into its place.
+## Finding it
+Multiply: $A^{\mathsf T}A=V\Sigma^{\mathsf T}U^{\mathsf T}U\Sigma V^{\mathsf T}=V(\Sigma^{\mathsf T}\Sigma)V^{\mathsf T}$. This is the spectral theorem for the symmetric matrix $A^{\mathsf T}A$.
+!key The $\mathbf v_i$ are the eigenvectors of $A^{\mathsf T}A$. The $\sigma_i$ are the square roots of its eigenvalues. Then $\mathbf u_i=\dfrac{A\mathbf v_i}{\sigma_i}$.
+### Proof: the pieces fit together
+$A^{\mathsf T}A$ is symmetric with eigenvalues $\ge0$ (lecture 7.1), so it has an orthonormal basis of eigenvectors $\mathbf v_i$ with $A^{\mathsf T}A\mathbf v_i=\sigma_i^2\mathbf v_i$. Then $(A\mathbf v_i)\cdot(A\mathbf v_j)=\mathbf v_i^{\mathsf T}A^{\mathsf T}A\mathbf v_j=\sigma_j^2\,\mathbf v_i\cdot\mathbf v_j$. This is 0 for $i\neq j$, so the images are perpendicular, and it is $\sigma_i^2$ for $i=j$, so $A\mathbf v_i$ has length $\sigma_i$. For $\sigma_i>0$ put $\mathbf u_i=A\mathbf v_i/\sigma_i$. If there are too few, add more unit vectors by Gram–Schmidt until $U$ is full. Then $AV=U\Sigma$, and $A=U\Sigma V^{\mathsf T}$.
+### Worked example 1: a 2 by 2 SVD
+Find the SVD of $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
+Step 1. $A^{\mathsf T}A=\begin{pmatrix}25&20\\20&25\end{pmatrix}$. The eigenvalues are $45$ with $(1,1)$ and $5$ with $(1,-1)$.
+Step 2. $\sigma_1=\sqrt{45}=3\sqrt5$, $\sigma_2=\sqrt5$, $\mathbf v_1=\tfrac1{\sqrt2}(1,1)$, $\mathbf v_2=\tfrac1{\sqrt2}(1,-1)$.
+Step 3. $A(1,1)=(3,9)$, in the direction $(1,3)$, so $\mathbf u_1=\tfrac1{\sqrt{10}}(1,3)$. $A(1,-1)=(3,-1)$, so $\mathbf u_2=\tfrac1{\sqrt{10}}(3,-1)$.
+Step 4. Check: $\sigma_1\sigma_2=15=|\det A|$, and $\mathbf u_1\cdot\mathbf u_2=0$.
+Notice that the eigenvalues of $A$ are 3 and 5, and the singular values are 6.71 and 2.24. They are different things.
+## The four subspaces, all at once
+If $A$ has rank $r$, exactly $r$ singular values are positive, and the SVD gives an orthonormal basis for each of the four subspaces of lecture 3.3:
+| Vectors | Basis of |
+| $\mathbf v_1,\dots,\mathbf v_r$ | the row space |
+| $\mathbf v_{r+1},\dots,\mathbf v_n$ | the null space |
+| $\mathbf u_1,\dots,\mathbf u_r$ | the column space |
+| $\mathbf u_{r+1},\dots,\mathbf u_m$ | the left null space |
+### Worked example 2: a matrix that is not square
+Find the singular values of $A=\begin{pmatrix}1&1&0\\0&1&1\end{pmatrix}$ and a unit vector in its null space.
+Step 1. $AA^{\mathsf T}$ is smaller than $A^{\mathsf T}A$ and has the same positive eigenvalues: $AA^{\mathsf T}=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, with $3$ and $1$.
+Step 2. $\sigma_1=\sqrt3$ and $\sigma_2=1$.
+Step 3. The null space: $x+y=0$ and $y+z=0$ give $\mathbf v_3=\tfrac1{\sqrt3}(1,-1,1)$.
+## The best simple copy
+Multiply out $U\Sigma V^{\mathsf T}$ and the matrix falls apart into layers of rank 1, sorted by importance:
+$$A=\sigma_1\mathbf u_1\mathbf v_1^{\mathsf T}+\sigma_2\mathbf u_2\mathbf v_2^{\mathsf T}+\dots+\sigma_r\mathbf u_r\mathbf v_r^{\mathsf T}.$$
+!thm Eckart–Young | Among all matrices of rank at most $k$, the nearest one to $A$ is the sum of the first $k$ layers, $A_k$. The remaining error is $\lVert A-A_k\rVert=\sqrt{\sigma_{k+1}^2+\dots+\sigma_r^2}$ (the square root of the sum of the squares of all entries).
+!lab svd
+### Worked example 3: the best rank-one copy
+Find the best rank-one approximation of the matrix of example 1, and the error.
+Step 1. $\sigma_1\mathbf u_1\mathbf v_1^{\mathsf T}=3\sqrt5\cdot\dfrac1{\sqrt{10}}\begin{pmatrix}1\\3\end{pmatrix}\cdot\dfrac1{\sqrt2}\begin{pmatrix}1&1\end{pmatrix}$, and $\dfrac{3\sqrt5}{\sqrt{20}}=\dfrac32$.
+Step 2. $A_1=\begin{pmatrix}1.5&1.5\\4.5&4.5\end{pmatrix}$.
+Step 3. $A-A_1=\begin{pmatrix}1.5&-1.5\\-0.5&0.5\end{pmatrix}$. The sum of the squares is $2.25+2.25+0.25+0.25=5=\sigma_2^2$. The error is $\sqrt5$.
+### Worked example 4: how badly can errors grow?
+The largest stretch of $A$ is $\sigma_1$ and the smallest is $\sigma_n$. Their ratio is called the condition number. Find it for $\begin{pmatrix}1&1\\1&1.01\end{pmatrix}$ and say what it means.
+Step 1. $\sigma_1\sigma_2=|\det A|=0.01$, and $\sigma_1^2+\sigma_2^2$ is the sum of the squares of the entries: $1+1+1+1.0201=4.0201$.
+Step 2. So $\sigma_1\approx2.005$ and $\sigma_2\approx0.00499$.
+Step 3. The ratio is about 402. A relative error of 0.1% in $\mathbf b$ can become an error of 40% in the solution of $A\mathbf x=\mathbf b$. The two equations are almost the same equation, and the matrix knows it.
+!warn Singular values are never negative, and they are not the sizes of the eigenvalues, unless the matrix is symmetric (then $\sigma_i=|\lambda_i|$).
+### Going deeper: the inverse for matrices that have none
+Turn the picture round: undo the second turn, divide by the stretches where you can, undo the first turn. $A^+=V\Sigma^+U^{\mathsf T}$, where $\Sigma^+$ has $1/\sigma_i$ for each positive $\sigma_i$ and 0 for the others. This is the pseudoinverse. It exists for every matrix. If $A$ is invertible it is $A^{-1}$. If $A\mathbf x=\mathbf b$ has no solution, $A^+\mathbf b$ is the least-squares solution. If it has infinitely many, $A^+\mathbf b$ is the shortest one. One formula covers every case of lectures 1.3, 2.3 and 5.2.
+!exam By hand: compute $A^{\mathsf T}A$ or $AA^{\mathsf T}$, whichever is smaller. Take square roots, and get the other vectors from $\mathbf u_i=A\mathbf v_i/\sigma_i$ and not from a second eigenvalue problem, because then the signs could fail to match.
+>>>
+F: A=U\Sigma V^{\mathsf T},\quad A\mathbf v_i=\sigma_i\mathbf u_i :: singular value decomposition
+F: \sigma_i=\sqrt{\lambda_i(A^{\mathsf T}A)} :: singular values
+F: A=\sum\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T} :: layers of rank one
+F: \lVert A-A_k\rVert=\sqrt{\sigma_{k+1}^2+\dots+\sigma_r^2} :: error of the best copy of rank $k$
+W: Taking the eigenvalues of $A$ as singular values. Use the square roots of the eigenvalues of $A^{\mathsf T}A$.
+W: Finding the $\mathbf u_i$ from $AA^{\mathsf T}$ separately. The signs may not match those of the $\mathbf v_i$.
+C: [1] Which matrices have an SVD? | square ones | symmetric ones | invertible ones | *all of them | That is what makes it so useful.
+N: [1] Find the larger singular value of $\begin{pmatrix}0&3\\-4&0\end{pmatrix}$. = 4 ~ 0
+A: $A^{\mathsf T}A=\operatorname{diag}(16,9)$.
+N: [2] Find $\sigma_1$ for $\begin{pmatrix}2&2\\-1&1\end{pmatrix}$, to 3 significant figures. = 2.828 ~ 0.005
+A: $A^{\mathsf T}A=\begin{pmatrix}5&3\\3&5\end{pmatrix}$ has the eigenvalues 8 and 2.
+M: [2] For the matrix of the last question give a vector in the direction of $\mathbf v_1$. = [[1],[1]] ~ multiple
+M: [2] For the same matrix give a vector in the direction of $\mathbf u_1$. = [[1],[0]] ~ multiple
+A: $A(1,1)=(4,0)$.
+N: [2] A $2\times2$ matrix has $\sigma_1=6$ and $|\det A|=12$. Find $\sigma_2$. = 2 ~ 0
+N: [2] $\sigma$ of a matrix are $5,2,1,0$. What is its rank? = 3 ~ 0
+C: [2] $A\mathbf v_1$ equals | $\mathbf u_1$ | *$\sigma_1\mathbf u_1$ | $\sigma_1\mathbf v_1$ | $\sigma_1^2\mathbf u_1$ | $AV=U\Sigma$, column by column.
+C: [2] A symmetric matrix has the eigenvalues $3$ and $-5$. Its singular values are | $3,-5$ | $9,25$ | *$5,3$ | $\sqrt3,\sqrt5$ | $A^{\mathsf T}A=A^2$ has the eigenvalues 25 and 9.
+N: [2] $\sigma$ are $10,4,3$. What is the error of the best approximation of rank 1? = 5 ~ 0
+A: $\sqrt{16+9}$.
+C: [2] The singular values of an orthogonal matrix are | $0$ and $1$ | *all equal to 1 | $\pm1$ | its diagonal entries | $Q^{\mathsf T}Q=I$. A turn stretches nothing.
+N: [2] Find the sum of the squares of the singular values of $\begin{pmatrix}1&2\\3&4\end{pmatrix}$. = 30 ~ 0
+A: It is the trace of $A^{\mathsf T}A$: the sum of the squares of all entries.
+N: [3] Find the only positive singular value of $\begin{pmatrix}1&2\\2&4\end{pmatrix}$. = 5 ~ 0
+A: The matrix has rank 1 and is symmetric with trace 5.
+M: [3] Find the best rank-one approximation of $\begin{pmatrix}3&1\\1&3\end{pmatrix}$. = [[2,2],[2,2]]
+A: $\sigma_1=4$ with $\mathbf u_1=\mathbf v_1=\tfrac1{\sqrt2}(1,1)$.
+N: [3] Find the condition number of $\begin{pmatrix}3&1\\1&3\end{pmatrix}$. = 2 ~ 0
+C: [2] $\mathbf v_{r+1},\dots,\mathbf v_n$ form an orthonormal basis of | the column space | the row space | *the null space | the left null space | $A\mathbf v_i=\sigma_i\mathbf u_i=\mathbf 0$ for them.
+X: [3] Find the larger singular value of $\begin{pmatrix}a&a\\0&0\end{pmatrix}$ for $a>0$. (in a) = sqrt(2)*a
+Q: [3] Prove that $|A\mathbf x|\le\sigma_1|\mathbf x|$ for every $\mathbf x$, and say when there is equality.
++ $|A\mathbf x|^2=\mathbf x^{\mathsf T}A^{\mathsf T}A\mathbf x$ :: x^T A^T|A^TA|A^T A
++ its largest value on unit vectors is the largest eigenvalue $\sigma_1^2$ :: largest|σ1^2|σ_1^2|eigenvalue
++ equality for multiples of $\mathbf v_1$ :: v1|v_1
+A: $|A\mathbf x|^2=\mathbf x^{\mathsf T}(A^{\mathsf T}A)\mathbf x\le\sigma_1^2|\mathbf x|^2$, because the largest value of this quadratic form on unit vectors is the largest eigenvalue of $A^{\mathsf T}A$, which is $\sigma_1^2$. There is equality for the multiples of $\mathbf v_1$.
+Q: [3] Use the SVD to show that $A$ and $A^{\mathsf T}$ have the same singular values.
++ $A^{\mathsf T}=V\Sigma^{\mathsf T}U^{\mathsf T}$ :: V Σ^T|VΣ^T|transpose|V S^T
++ this is again an SVD, with $V$ and $U$ exchanged :: again|SVD|exchanged|swapped|orthogonal
++ $\Sigma^{\mathsf T}$ has the same diagonal numbers :: same diagonal|same numbers|same entries|same
+A: $A^{\mathsf T}=(U\Sigma V^{\mathsf T})^{\mathsf T}=V\Sigma^{\mathsf T}U^{\mathsf T}$. $V$ and $U$ are orthogonal and $\Sigma^{\mathsf T}$ has the same numbers on its diagonal, so this is an SVD of $A^{\mathsf T}$, with the same singular values.
+Q: [4] Show that every square matrix can be written as $A=QS$ with $Q$ orthogonal and $S$ symmetric with eigenvalues that are not negative.
++ starts from $A=U\Sigma V^{\mathsf T}$ :: SVD|UΣV|U Σ V
++ inserts $V^{\mathsf T}V=I$: $A=(UV^{\mathsf T})(V\Sigma V^{\mathsf T})$ :: UV^T|U V^T|V^TV|V^T V|insert
++ $Q=UV^{\mathsf T}$ is orthogonal :: orthogonal
++ $S=V\Sigma V^{\mathsf T}$ is symmetric with eigenvalues $\sigma_i\ge0$ :: symmetric|σ
+A: $A=U\Sigma V^{\mathsf T}=U(V^{\mathsf T}V)\Sigma V^{\mathsf T}=(UV^{\mathsf T})(V\Sigma V^{\mathsf T})$. $Q=UV^{\mathsf T}$ is a product of orthogonal matrices, so it is orthogonal. $S=V\Sigma V^{\mathsf T}$ is symmetric, and its eigenvalues are $\sigma_i\ge0$. So every linear map is a stretch along perpendicular axes followed by a turn (or a turn with a reflection). It is the matrix version of $z=e^{i\theta}r$.
+
+== la-7-3
+S: A thousand measurements of a hundred people, or a million pixels in a photograph: most of it is repetition. The SVD finds the few directions that carry the real information. This is how data is explored, how pictures are squeezed, and how faces are recognised.
+<<<
+## Data as a cloud of points
+Put each person in a row and each measurement in a column: height, arm length, shoe size. Every person is a point in space, and together they form a cloud. If tall people have long arms, the cloud is long and thin. The direction of its longest axis is something like "size in general", a quantity that nobody measured but that explains most of the differences.
+!fig {"t":"scatter","h":400,"x":60,"y":10,"w":840,"u":70,"ox":480,"oy":205,"axes":true,"pts":[[-3.1,-1.9],[-2.4,-0.9],[-2.0,-1.6],[-1.5,-0.4],[-1.1,-1.1],[-0.6,0.1],[-0.3,-0.6],[0.2,0.4],[0.5,-0.2],[0.9,0.9],[1.3,0.3],[1.7,1.4],[2.2,0.8],[2.7,1.9],[3.2,1.6]],"line":[0.56,0],"r":6,"end":5} | A cloud of points whose two measurements move together. One direction carries almost all of the spread.
+!def Principal components | Take the mean away from each column, so that the cloud is centred at the origin. Call the result $B$ ($n$ rows). The covariance matrix is $S=\dfrac1{n-1}B^{\mathsf T}B$. Its orthonormal eigenvectors are the principal components, and the eigenvalues are the variances along them.
+!thm The first component is the best direction | Among all unit vectors $\mathbf w$, the variance of the data along $\mathbf w$, which is $\mathbf w^{\mathsf T}S\mathbf w$, is largest for the eigenvector of the largest eigenvalue. The second component is the best among the directions perpendicular to the first, and so on.
+### Proof: the best direction
+The coordinate of row $\mathbf b_i$ along $\mathbf w$ is $\mathbf b_i\cdot\mathbf w$, and all of them together are $B\mathbf w$. Their mean is 0, so the variance is $\dfrac1{n-1}|B\mathbf w|^2=\mathbf w^{\mathsf T}S\mathbf w$. By lecture 7.1 a quadratic form is largest on unit vectors at the eigenvector of the largest eigenvalue.
+### Worked example 1: four people, two measurements
+The data are $(2,3)$, $(4,4)$, $(6,8)$, $(8,9)$. Find the first principal component and its share of the variance.
+Step 1. The means are 5 and 6. Centred: $(-3,-3)$, $(-1,-2)$, $(1,2)$, $(3,3)$.
+Step 2. $B^{\mathsf T}B=\begin{pmatrix}20&22\\22&26\end{pmatrix}$, so $S=\tfrac13\begin{pmatrix}20&22\\22&26\end{pmatrix}$.
+Step 3. The eigenvalues of $B^{\mathsf T}B$: $\lambda^2-46\lambda+36=0$, so $\lambda=23\pm\sqrt{493}=45.20$ and $0.80$.
+Step 4. The direction: $(20-45.20)x+22y=0$ gives $y=1.146x$, the unit vector $(0.657,0.754)$.
+Step 5. The share is $\dfrac{45.20}{46}=98\%$. One number for each person keeps almost everything.
+!warn Take the means away first. If you forget, the first "component" mostly points from the origin to the middle of the cloud and tells you nothing. And if the units are very different (metres and grams), divide each column by its standard deviation as well, or the column with the big numbers wins.
+## Pictures are matrices
+A grey photograph is a matrix: one number for each pixel. By the SVD it is a sum of layers $\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T}$, and each layer is a simple pattern, a column times a row. The first few carry the large shapes, and the later ones carry fine detail and noise. So keep $k$ layers.
+!fig {"items":[{"t":"pix","k":1,"x":40,"y":40,"s":6.6},{"t":"pix","k":4,"x":346,"y":40,"s":6.6},{"t":"pix","k":40,"x":652,"y":40,"s":6.6,"lab":"all 40"}],"h":350} | A 40 × 40 picture from 1 layer, from 4 layers, and complete.
+!lab svd
+### Worked example 2: how much do you save?
+A photograph has $1000\times800$ pixels. You keep 40 layers. How many numbers do you store?
+Step 1. Each layer needs a column of 1000, a row of 800 and one $\sigma$: 1801 numbers.
+Step 2. $40\times1801=72\,040$ instead of $800\,000$.
+Step 3. That is 9% of the original, 11 times smaller.
+### Worked example 3: when is it good enough?
+The singular values of a picture are $90,30,10,5,3,1,\dots$ (the rest are tiny). The "energy" kept by $k$ layers is $\dfrac{\sigma_1^2+\dots+\sigma_k^2}{\sum\sigma_i^2}$. How many layers keep 99%?
+Step 1. The squares: $8100,900,100,25,9,1$. The sum is $9135$.
+Step 2. One layer: $8100/9135=88.7\%$. Two layers: $9000/9135=98.5\%$. Three layers: $9100/9135=99.6\%$.
+Step 3. Three layers are enough.
+## Seeing through noise
+Suppose the true table has low rank and random errors have been added. The errors are spread evenly over all the layers, and the pattern sits in the first few. So dropping the late layers removes a lot of noise and little of the pattern. This is how it is possible to fill the gaps in a table of film ratings, to clean up measurements, and to find topics in thousands of texts.
+### Worked example 4: guess the missing entry
+Three friends rate four films. The table has rank 1 (they have the same taste, but some give more points than others). Fill in the gap: $\begin{pmatrix}4&2&3&5\\2&1&?&2.5\\8&4&6&10\end{pmatrix}$.
+Step 1. In a rank-one table each row is a multiple of the same row.
+Step 2. Row 2 is half of row 1: $2=\tfrac12\cdot4$, $1=\tfrac12\cdot2$, $2.5=\tfrac12\cdot5$.
+Step 3. The missing entry is $\tfrac12\cdot3=1.5$.
+Real tables are only close to low rank, and then the SVD finds the best compromise.
+### Going deeper: a map from genes
+In 2008 John Novembre, Matthew Stephens and their colleagues took the DNA of about 1400 Europeans, with nearly 200 000 positions for each person. So every person was a point in a space with 200 000 dimensions. They computed the first two principal components and plotted each person as a dot. With a small turn, the picture looked like a map of Europe. Spain and Portugal sat in the lower left, Italy hung down in the middle, and Britain and Ireland were at the upper left. Nobody had told the computer anything about geography. People had mostly married people who lived nearby, that left a tiny trace in the genes, and two directions out of 200 000 were enough to see it.
+!exam Show the centred data matrix. Say clearly which eigenvector belongs to the largest eigenvalue, and give the share of the variance as $\lambda_1/\operatorname{tr}S$: the trace is the total variance, so you do not need all the eigenvalues.
+>>>
+F: S=\dfrac1{n-1}B^{\mathsf T}B :: covariance matrix of centred data $B$
+F: \text{share}=\dfrac{\lambda_1+\dots+\lambda_k}{\operatorname{tr}S} :: variance explained by $k$ components
+F: k(m+n+1) :: numbers stored for $k$ layers of an $m\times n$ picture
+W: Forgetting to take the means away before computing $B^{\mathsf T}B$.
+W: Comparing the singular values themselves for the energy. Use their squares.
+C: [1] The first step of a principal component analysis is to | find eigenvalues | *take the mean away from each column | square the data | sort the rows | The cloud must be centred at the origin.
+C: [1] The first principal component is the direction with | the smallest variance | the largest mean | *the largest variance | no variance | It is the eigenvector of the largest eigenvalue of $S$.
+M: [2] Centre the data $1,4,7$ (one column). = [[-3],[0],[3]]
+M: [2] The centred data are the rows $(-1,-2)$, $(0,0)$, $(1,2)$. Find the covariance matrix $S$. = [[1,2],[2,4]]
+A: $B^{\mathsf T}B=\begin{pmatrix}2&4\\4&8\end{pmatrix}$, divided by $n-1=2$.
+M: [2] For the last question, give the direction of the first component. = [[1],[2]] ~ multiple
+N: [2] $S=\begin{pmatrix}5&2\\2&2\end{pmatrix}$. What percentage of the variance does the first component explain, to 3 significant figures? = 85.7 ~ 0.1 %
+A: The eigenvalues are 6 and 1, and $\tfrac67=85.7\%$.
+M: [3] For $S=\begin{pmatrix}5&2\\2&2\end{pmatrix}$ find the direction of the first component. = [[2],[1]] ~ multiple
+N: [2] A picture has $600\times400$ pixels. How many numbers do 20 layers need (count $\sigma$ as well)? = 20020 ~ 0
+N: [2] A picture has $500\times500$ pixels. From how many layers on do you store more numbers than the original has? = 250 ~ 0
+A: $1001k>250\,000$ gives $k\ge250$, since $249\cdot1001=249\,249$ and $250\cdot1001=250\,250$.
+N: [2] The singular values are $12,5$ and nothing else. What percentage of the energy does the first layer keep, to 3 significant figures? = 85.2 ~ 0.1 %
+A: $\tfrac{144}{169}$.
+C: [2] A picture of a plain chessboard (black and white squares) has as a matrix the rank | 64 | 8 | *2 | 0 | There are only two different rows of pixels, and they are not multiples of each other.
+C: [2] Dropping the layers with small singular values often removes noise because | noise has rank 1 | *noise is spread over all layers, while the pattern sits in the first ones | noise is always negative | the first layers hold the noise | So the late layers are mostly noise.
+N: [3] The table $\begin{pmatrix}2&6\\5&k\end{pmatrix}$ has rank 1. Find $k$. = 15 ~ 0
+N: [3] Four data points have $B^{\mathsf T}B=\begin{pmatrix}30&0\\0&6\end{pmatrix}$. What is the variance along the first component? = 10 ~ 0
+A: $30/(4-1)$.
+C: [2] One column is in millimetres and another in kilometres. Before the analysis you should | multiply both by 1000 | *divide each column by its standard deviation | drop the column in kilometres | do nothing | Otherwise the numbers in millimetres are so large that they decide everything.
+C: [2] $S$ has the eigenvalues $8,1,1$. How many components keep at least 80% of the variance? | *1 | 2 | 3 | 0 | $8/10=80\%$.
+X: [3] $S=\begin{pmatrix}1&r\\r&1\end{pmatrix}$ with $0<r<1$. What share (as a fraction) does the first component explain? (in r) = (1+r)/2
+A: The eigenvalues are $1+r$ and $1-r$, with the sum 2.
+Q: [3] Explain why the principal components are perpendicular to each other.
++ they are the eigenvectors of $S$ :: eigenvector
++ $S=\tfrac1{n-1}B^{\mathsf T}B$ is symmetric :: symmetric
++ the spectral theorem gives perpendicular eigenvectors for a symmetric matrix :: spectral|perpendicular|orthogonal
+A: The principal components are eigenvectors of $S=\frac1{n-1}B^{\mathsf T}B$. This matrix is symmetric, since $(B^{\mathsf T}B)^{\mathsf T}=B^{\mathsf T}B$. By the spectral theorem a symmetric matrix has an orthonormal basis of eigenvectors.
+Q: [3] The singular values of the centred data matrix $B$ are $\sigma_i$. Show that the variances along the principal components are $\sigma_i^2/(n-1)$, and say where the components appear in the SVD of $B$.
++ $B=U\Sigma V^{\mathsf T}$ gives $B^{\mathsf T}B=V\Sigma^{\mathsf T}\Sigma V^{\mathsf T}$ :: V Σ|VΣ|B^TB|B^T B
++ so $S$ has the eigenvalues $\sigma_i^2/(n-1)$ :: σ^2|σ_i^2|sigma^2|/(n-1)|/(n - 1)
++ the components are the columns of $V$ :: columns of V|V
+A: $B=U\Sigma V^{\mathsf T}$ gives $S=\frac1{n-1}B^{\mathsf T}B=V\,\frac{\Sigma^{\mathsf T}\Sigma}{n-1}V^{\mathsf T}$. So the eigenvalues of $S$ are $\sigma_i^2/(n-1)$, and the principal components are the columns of $V$. Software uses the SVD of $B$ directly, because it is more accurate than forming $B^{\mathsf T}B$.
+Q: [4] A friend says: "The best line of least squares and the first principal component are the same line." Explain why this is wrong.
++ least squares makes the vertical distances small :: vertical
++ the first component makes the distances at right angles to the line small (largest variance along it) :: perpendicular|right angle|orthogonal
++ least squares treats $y$ as depending on $x$; the component treats both the same :: both|depend|predict|symmetric|treats
++ gives an example or says that they agree only if the points lie on a line (or in special cases) :: example|only if|on a line|special
+A: The least-squares line $y=c+mx$ makes the sum of the squares of the vertical distances as small as possible: it predicts $y$ from $x$. The first component makes the sum of the squares of the perpendicular distances as small as possible, because by Pythagoras largest variance along the line means smallest distance from it. It treats $x$ and $y$ in the same way. In worked example 1 the least-squares slope is $22/20=1.10$ and the slope of the component is $1.146$. They agree if all points lie exactly on one line (not vertical).
