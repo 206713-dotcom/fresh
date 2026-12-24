@@ -32,3 +32,15 @@ test('the jam starts, ends and closes in order, with a theme that can be read', 
 test('the bar links only to pages that exist', () => {
   for (const [, id] of read('community/bar.js').matchAll(/^    \['([\w-]+)', '/gm)) assert.ok(existsSync(at(`${id}/index.html`)), id);
 });
+test('the Showcase film: the page is as long as its stops, and it only plays where it can', () => {
+  const sky = read('showcase/sky.js'), css = read('showcase/showcase.css'), page = read('showcase/index.html'), js = read('showcase/showcase.js');
+  const [, list, wall, long] = sky.match(/STOPS = \[([\d., ]+)\], WALL = ([\d.]+), LONG = ([\d.]+)/), stops = [...list.split(',').map(Number), +wall, +long];
+  stops.forEach((s, i) => assert.ok(!i || s > stops[i - 1], `stop ${i} comes before the one above it`));
+  assert.equal(+css.match(/--film: ([\d.]+)/)[1], +long, 'the track in showcase.css (--film) and LONG in sky.js must be the same');
+  assert.ok(stops.length - 2 < builds.length);
+  assert.match(page, /<script>if \(window\.WebGL2RenderingContext[^\n]*prefers-reduced-motion[^\n]*classList\.add\('sc-film'\)/, 'the page must be still for reduced motion and low graphics mode');
+  assert.ok(page.indexOf('fresh-lite.js') < page.indexOf("add('sc-film')"), 'low graphics mode is known only after fresh-lite.js');
+  for (const f of ['isles.js', 'blocks.js', 'sky.js']) { assert.ok(js.includes(`${f}?v=`), `showcase.js does not load ${f}`); assert.ok(existsSync(at('showcase/' + f)), f); }
+  assert.match(js, /classList\.remove\('sc-film'\)/, 'if the sky breaks, the long track must go');
+  for (const id of ['hello', 'pick', 'whole', 'tag', 'dock', 'isles']) assert.ok(page.includes(`id="${id}"`), id);
+});
