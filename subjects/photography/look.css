@@ -1,0 +1,17 @@
+/* Fresh Photography: near-black, paper white and safelight red-orange. Topics are laid out like strips of film, lessons like prints. Loaded last. */
+:root { --tone: #c2410c; --accent: #a8360a; --accent-2: #1f6f78; --cam: #b8400f; --see: #1f6f78; --lab: #a3224a; --port: #4a5160; --motif: none; }
+body::before { background: linear-gradient(180deg, #e3e0db 0, #efede9 460px, #f7f6f4 1100px, #f7f6f4 100%); }
+#view .wow { --wow-sky: #14161c; --wow-go: #ff9a4d; --wow-go-ink: #2a1204; --wow-sky-chip: #0e1015; }
+/* a topic is a strip of film: dark edges with their holes */
+.topic.panel { position: relative; padding-top: 44px; padding-bottom: 44px; border: 0; border-radius: 10px; background: #fff; overflow: hidden; }
+.topic.panel::before, .topic.panel::after { content: ""; position: absolute; left: 0; right: 0; height: 24px; background: linear-gradient(90deg, #1b1e25 13px, transparent 0) 0 0 / 26px 100%, linear-gradient(#1b1e25 7px, #efedea 0 17px, #1b1e25 0); border-radius: 0; }
+.topic.panel::before { top: 0; } .topic.panel::after { bottom: 0; }
+/* a lesson is a print with a white border */
+.lcard { border-radius: 5px; padding: 10px; background: #fff; box-shadow: 0 1px 2px rgba(20, 22, 28, .16), 0 8px 22px -14px rgba(20, 22, 28, .5); }
+.stg { border-radius: 6px; } .file { border-radius: 6px; }
+/* its tools */
+.pcv { display: block; width: 100%; border-radius: 6px; touch-action: none; background: #14161c; } .pcv.is-tap { cursor: grab; } .ctool .phist { height: 74px; background: #14161c; }
+.pdials { display: grid; gap: 10px; } @media (min-width: 900px) { .ctool .ptwo { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 22px; align-items: start; } }
+.pnote { display: grid; gap: 6px; } .pnote b { font-weight: 600; } .pnote span { color: var(--ink-2); font-size: 16px; } .ctool .pnote textarea { width: 100%; min-height: 84px; }
+.pspark { display: grid; gap: 12px; } .pspark > div { padding: 14px 18px; border-left: 6px solid var(--hue); background: color-mix(in srgb, var(--hue) 8%, #fff); border-radius: 0 10px 10px 0; } .pspark small { display: block; color: var(--ink-2); font-size: 15px; } .pspark b { font-size: 21px; font-weight: 600; }
+.ctool .pao { grid-template-columns: minmax(0, 1fr); } @media (min-width: 700px) { .ctool .pao { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); } }
