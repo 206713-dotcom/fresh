@@ -7,7 +7,7 @@
 <meta name="description" content="Do the IGCSE practicals yourself in a 3D lab, on a laptop or a phone: Chemistry, Physics and Biology, with exam-style questions.">
 <link rel="icon" href="../fresh.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fresh-subject-header.css?v=2">
-<link rel="stylesheet" href="hub.css?v=3">
+<link rel="stylesheet" href="hub.css?v=4">
 <link rel="stylesheet" href="../gis-points.css?v=9">
 <script src="../gis-points.js?v=25"></script>
 <script src="../fresh-class.js?v=3" data-subject="any" defer></script>
@@ -19,24 +19,24 @@
   <a class="fresh-subject-action" href="../#subjects">All subjects</a>
 </nav>
 <main class="hub" id="main">
-  <h1>Fresh Practical<span>.</span></h1>
-  <p class="lede">Walk round a 3D science classroom and do the practicals yourself. Fetch what you need from the shelves, bring it to your bench and see what really happens. A guide shows you the way, or explore on your own.</p>
+  <header class="hero">
+    <img src="img/lab.webp" width="1440" height="640" alt="A 3D chemistry bench: five coloured solutions in a test tube rack and a Bunsen burner with a blue-green copper flame">
+    <div>
+      <h1>Do the practical yourself<span>.</span></h1>
+      <p>Walk round a 3D science lab. Take what you need off the shelves, mix it, heat it and see what really happens.</p>
+      <a class="go" href="hall/">Walk in <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
 
-  <a class="hall" href="hall/">
-    <img src="img/hall.webp" width="1280" height="560" alt="The 3D science hallway, with doors to Chemistry, Biology and Physics">
-    <span class="hall-text"><b>Start in the hallway</b><span>Walk in and pick a door</span></span>
-    <span class="go">Walk in <span aria-hidden="true">→</span></span>
-  </a>
+  <ul class="labs">
+    <li><a href="chemistry/"><img src="img/chem.webp" width="720" height="450" alt=""><b>Chemistry</b><span>26 practicals, and mix anything you like</span></a></li>
+    <li><a href="physics/"><img src="img/phys.webp" width="720" height="450" alt=""><b>Physics</b><span>7 practicals, with your own readings and graphs</span></a></li>
+    <li><a href="biology/"><img src="img/bio.webp" width="720" height="450" alt=""><b>Biology</b><span>15 practicals, from food tests to cells</span></a></li>
+  </ul>
 
+  <h2 class="pick">Or go straight to a practical</h2>
   <section class="subject" aria-labelledby="chem">
-    <a class="subject-head" href="chemistry/">
-      <span class="flask" aria-hidden="true"><i></i></span>
-      <span>
-        <h2 id="chem">Chemistry</h2>
-        <span class="sub">IGCSE Chemistry 0620 · 26 practicals</span>
-      </span>
-      <span class="go">Open the lab <span aria-hidden="true">→</span></span>
-    </a>
+    <h3 id="chem">Chemistry <small>IGCSE 0620</small></h3>
     <ul class="list">
       <li><a href="chemistry/#flame"><b>Flame tests</b><span>Li⁺, Na⁺, K⁺, Ca²⁺, Ba²⁺, Cu²⁺</span></a></li>
       <li><a href="chemistry/#cations"><b>Tests for cations</b><span>Aqueous sodium hydroxide and aqueous ammonia</span></a></li>
@@ -55,14 +55,7 @@
   </section>
 
   <section class="subject" aria-labelledby="phys">
-    <a class="subject-head" href="physics/">
-      <span class="pend" aria-hidden="true"><i></i></span>
-      <span>
-        <h2 id="phys">Physics</h2>
-        <span class="sub">IGCSE Physics 0625 · 7 practicals</span>
-      </span>
-      <span class="go">Open the lab <span aria-hidden="true">→</span></span>
-    </a>
+    <h3 id="phys">Physics <small>IGCSE 0625</small></h3>
     <ul class="list">
       <li><a href="physics/#pendulum"><b>Period of a pendulum</b><span>T² against l, and g from the gradient</span></a></li>
       <li><a href="physics/#spring"><b>Stretching a spring</b><span>Load against extension, and the spring constant</span></a></li>
@@ -75,14 +68,7 @@
   </section>
 
   <section class="subject" aria-labelledby="bio">
-    <a class="subject-head" href="biology/">
-      <span class="leaf" aria-hidden="true"><i></i></span>
-      <span>
-        <h2 id="bio">Biology</h2>
-        <span class="sub">IGCSE Biology 0610 · 15 practicals</span>
-      </span>
-      <span class="go">Open the lab <span aria-hidden="true">→</span></span>
-    </a>
+    <h3 id="bio">Biology <small>IGCSE 0610</small></h3>
     <ul class="list">
       <li><a href="biology/#starch"><b>Food tests</b><span>Starch, sugar, protein, fat and vitamin C</span></a></li>
       <li><a href="biology/#amylase"><b>Amylase and temperature</b><span>Time how long starch takes to disappear</span></a></li>

@@ -105,6 +105,26 @@
     const ch = 0x2e4a3e; P.box(3.4, 0.5, 3.2, 0, 4.8, -41.6, ch, 'satin').box(3.4, 3.8, 0.4, 0, 7.8, -43.2, ch, 'satin').cyl(0.25, 0.25, 4, 0, 2.6, -41.6, C.steel, 'metal').cyl(1.7, 1.8, 0.3, 0, 0.4, -41.6, C.dark); ao(0, -41.6, 3, 3); solids.push([-1.4, 1.4, -43.2, -40.4]);
   })();
 
+  /* big models hanging from the ceiling at the front of the room */
+  (function hanging() {
+    const S = (r, x, y, z, c) => P.add(new T.SphereGeometry(r, 12, 9), W.mat4(x, y, z), c, 'satin'), up = V(0, 1, 0), rod = (a, b, r, c) => { const e = new T.Euler().setFromQuaternion(new T.Quaternion().setFromUnitVectors(up, b.clone().sub(a).normalize())), m = a.clone().lerp(b, 0.5); P.add(new T.CylinderGeometry(r, r, a.distanceTo(b), 7), W.mat4(m.x, m.y, m.z, e.x, e.y, e.z), c, 'satin'); };
+    const wire = (x, y, z) => P.cyl(0.025, 0.025, ROOM.H - y, x, (ROOM.H + y) / 2, z, 0x8a9094, 'metal', { n: 5 }), turn = (p, q) => p.applyEuler(q);
+    if (!BIO) {
+      // C60: every carbon joined to its three neighbours
+      const f = (1 + Math.sqrt(5)) / 2, pts = [], c0 = V(-19, 25.2, -27), tilt = new T.Euler(0.35, 0.5, 0.2);
+      [[0, 1, 3 * f], [1, 2 + f, 2 * f], [f, 2, 2 * f + 1]].forEach(b => { for (let i = 0; i < 8; i++) { if (!b[0] && i & 1) continue; const v = [b[0] * (i & 1 ? -1 : 1), b[1] * (i & 2 ? -1 : 1), b[2] * (i & 4 ? -1 : 1)]; for (let k = 0; k < 3; k++) pts.push(V(v[k], v[(k + 1) % 3], v[(k + 2) % 3])); } });
+      const at = pts.map(p => turn(p.clone(), tilt).multiplyScalar(0.64).add(c0)); at.forEach(p => S(0.3, p.x, p.y, p.z, 0x2c3133)); pts.forEach((p, i) => pts.forEach((q, j) => { if (j > i && p.distanceTo(q) < 2.1) rod(at[i], at[j], 0.1, 0xc9d86a); })); wire(c0.x, c0.y + 3.1, c0.z);
+      // sodium chloride: a giant ionic lattice
+      const c1 = V(18, 25.4, -27), q = new T.Euler(0.42, 0.62, 0), L = (i, j, k) => turn(V(i, j, k).multiplyScalar(1.75), q).add(c1);
+      for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = -1; k <= 1; k++) { const p = L(i, j, k), cl = (i + j + k) & 1; S(cl ? 0.72 : 0.44, p.x, p.y, p.z, cl ? 0x6cc04a : 0x8a5cc9); [[1, 0, 0], [0, 1, 0], [0, 0, 1]].forEach(d => { if (i + d[0] < 2 && j + d[1] < 2 && k + d[2] < 2) rod(p, L(i + d[0], j + d[1], k + d[2]), 0.09, 0xd5dadd); }); } const t = L(-1, 1, -1); wire(c1.x, Math.min(c1.y + 2.6, t.y + 2), c1.z);
+    } else {
+      // DNA along the front of the room, and blood cells
+      const x0 = -25, n = 44, B = [[0xe5533d, 0x3f9b4f], [0x3b7fd0, 0xf0b52a]]; let last = null;
+      for (let i = 0; i < n; i++) { const a = i * 0.36, x = x0 + i * 0.52, p = [0, 1].map(s => V(x, 25.4 + Math.sin(a + s * Math.PI) * 2, -27 + Math.cos(a + s * Math.PI) * 2)), k = B[(i * 7) % 5 > 2 ? 1 : 0], m = p[0].clone().lerp(p[1], 0.5); p.forEach((v, s) => { S(0.4, v.x, v.y, v.z, s ? 0x2f5a48 : 0xf2efe2); if (last) rod(last[s], v, 0.24, s ? 0x2f5a48 : 0xf2efe2); if (i % 2) rod(v, m, 0.15, k[s]); }); last = p; } [x0 + 2, x0 + 20.6].forEach(x => wire(x, 26, -27));
+      [[15, 26, -28, 0.5, 0.3], [18.6, 24.6, -26, 1.2, 0.9], [21.6, 26.6, -29, 0.2, 1.4], [16.6, 23.6, -30, 0.9, 2]].forEach(([x, y, z, a, b]) => { P.add(new T.LatheGeometry([[0, 0.16], [0.6, 0.2], [1.15, 0.46], [1.5, 0.34], [1.6, 0], [1.5, -0.34], [1.15, -0.46], [0.6, -0.2], [0, -0.16]].map(v => new T.Vector2(v[0], v[1])).reverse(), 26), W.mat4(x, y, z, a, 0, b), 0xc8322c, 'satin'); wire(x, y + 0.3, z); });
+    }
+  })();
+
   /* fume cupboards: front right */
   const FUME = W.FUME = [];
   (BIO ? [] : [32, 47]).forEach((x, i) => {

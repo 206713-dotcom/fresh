@@ -7,7 +7,7 @@
 <meta name="description" content="A 3D biology lab you walk round. Test foods, time enzymes, weigh potato cylinders, look down a microscope and measure photosynthesis, for IGCSE Biology 0610.">
 <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
-<link rel="stylesheet" href="../lab3d/room.css?v=2">
+<link rel="stylesheet" href="../lab3d/room.css?v=3">
 <link rel="stylesheet" href="../../gis-points.css?v=9">
 <script src="../../gis-points.js?v=25"></script>
 <script src="../../fresh-class.js?v=3" data-subject="biology" defer></script>
@@ -27,8 +27,9 @@
 
   <div class="top">
     <button type="button" class="pri" id="bGuides">Guides</button>
-    <button type="button" id="bExam">Exam</button>
+    <button type="button" id="bMap">Map</button>
     <button type="button" id="bFind">Find</button>
+    <button type="button" id="bExam">Exam</button>
     <button type="button" id="bNotes" aria-expanded="false" aria-controls="notes">Notebook <b id="noteN"></b></button>
     <button type="button" id="bMore">Help</button>
   </div>
@@ -38,6 +39,8 @@
   <p class="hint" id="hint" hidden></p>
   <div class="seen" id="seen" role="status" aria-live="polite" hidden></div>
   <figure class="lens" id="lens" aria-hidden="true" hidden><div class="lens-v"></div><figcaption></figcaption></figure>
+  <figure class="map" id="map" aria-label="Map of the lab"></figure>
+  <div class="tip" id="tip" role="status" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <div class="choice" id="choice" role="group" aria-label="What do you want to do?" hidden></div>
 
@@ -77,9 +80,10 @@
 </main>
 
 <dialog id="book" aria-labelledby="bookT"><div class="d-in"><div class="d-top"><h2 id="bookT">Guides</h2><button type="button" class="x" aria-label="Close">×</button></div><div id="bookL"></div></div></dialog>
-<dialog id="finder" aria-labelledby="findT"><div class="d-in"><div class="d-top"><h2 id="findT">Find something</h2><button type="button" class="x" aria-label="Close">×</button></div><input id="fq" type="search" placeholder="Name" aria-label="Name" autocomplete="off"><div id="fl"></div></div></dialog>
+<dialog id="mapD" aria-labelledby="mapT"><div class="d-in"><div class="d-top"><h2 id="mapT">Where do you want to go?</h2><button type="button" class="x" aria-label="Close">×</button></div><div class="map" id="mapB"></div></div></dialog>
+<dialog id="finder" aria-labelledby="findT"><div class="d-in"><div class="d-top"><h2 id="findT">Find something</h2><button type="button" class="x" aria-label="Close">×</button></div><input id="fq" type="search" placeholder="Name" aria-label="Name" autocomplete="off"><div id="fk" class="chips"></div><div id="fl"></div></div></dialog>
 <dialog id="more" aria-labelledby="moreT"><div class="d-in"><div class="d-top"><h2 id="moreT">Help</h2><button type="button" class="x" aria-label="Close">×</button></div>
-  <dl class="keys k-desk"><dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Walk (hold <kbd>Shift</kbd> to run)</dd><dt>Mouse or arrows</dt><dd>Look around</dd><dt>Click or <kbd>E</kbd></dt><dd>Take or use what you point at</dd><dt><kbd>1</kbd>–<kbd>8</kbd> or wheel</dt><dd>Choose from your tray</dd><dt><kbd>Q</kbd></dt><dd>Put it back on its shelf</dd><dt><kbd>Z</kbd></dt><dd>Look closer</dd><dt><kbd>Esc</kbd></dt><dd>Free the mouse</dd></dl>
+  <dl class="keys k-desk"><dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Walk (hold <kbd>Shift</kbd> to run)</dd><dt>Mouse or arrows</dt><dd>Look around</dd><dt>Click or <kbd>E</kbd></dt><dd>Take or use what you point at</dd><dt><kbd>1</kbd>–<kbd>8</kbd> or wheel</dt><dd>Choose from your tray</dd><dt><kbd>F</kbd></dt><dd>Follow the guide: walk there and fetch it</dd><dt><kbd>M</kbd></dt><dd>Map: pick a place and walk there</dd><dt><kbd>C</kbd></dt><dd>Find anything in the lab</dd><dt><kbd>G</kbd> <kbd>N</kbd></dt><dd>Guides, notebook</dd><dt><kbd>Q</kbd></dt><dd>Put it back on its shelf</dd><dt><kbd>Z</kbd></dt><dd>Look closer</dd><dt><kbd>Esc</kbd></dt><dd>Free the mouse</dd></dl>
   <dl class="keys k-touch"><dt>Round stick</dt><dd>Walk (push it fully to run)</dd><dt>Swipe</dt><dd>Look around</dd><dt>Tap</dt><dd>Take or use something, or walk there</dd><dt>Pinch</dt><dd>Look closer</dd></dl>
   <button type="button" class="opt" id="oLights" aria-pressed="true">Lights <kbd class="k-desk">L</kbd></button>
   <button type="button" class="opt" id="oSound" aria-pressed="true">Sound</button>
@@ -90,15 +94,16 @@
 <script src="stock.js?v=1"></script>
 <script src="../lab3d/chem.js?v=2"></script>
 <script src="bio.js?v=1"></script>
-<script src="../lab3d/engine.js?v=1"></script>
-<script src="../lab3d/classroom.js?v=1"></script>
+<script src="../lab3d/engine.js?v=2"></script>
+<script src="../lab3d/classroom.js?v=2"></script>
 <script src="extra.js?v=1"></script>
-<script src="../lab3d/kit.js?v=2"></script>
-<script src="../lab3d/play.js?v=2"></script>
+<script src="../lab3d/kit.js?v=3"></script>
+<script src="../lab3d/play.js?v=3"></script>
 <script src="../lab3d/lens.js?v=1"></script>
 <script src="../lab3d/exam.js?v=1"></script>
-<script src="../lab3d/guides.js?v=2"></script>
+<script src="../lab3d/guides.js?v=3"></script>
 <script src="guides.js?v=1"></script>
 <script src="exam.js?v=1"></script>
+<script src="../lab3d/map.js?v=1"></script>
 </body>
 </html>

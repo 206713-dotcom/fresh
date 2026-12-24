@@ -540,12 +540,15 @@
   /* ---------------- pointing at things ---------------- */
   let aim = null, mx = 0, my = 0, locked = false, mouseIn = false; const ro = new T.Vector3(), rd = new T.Vector3();
   function hitBox(b, pad) { let t0 = 0, t1 = 400; for (let i = 0; i < 3; i++) { const o = ro.getComponent(i), d = rd.getComponent(i), a = b[i] - (i === 1 ? 0 : pad), c = b[i + 3] + pad; if (Math.abs(d) < 1e-6) { if (o < a || o > c) return -1; continue; } let p = (a - o) / d, q = (c - o) / d; if (p > q) [p, q] = [q, p]; t0 = Math.max(t0, p); t1 = Math.min(t1, q); if (t0 > t1) return -1; } return t0; }
+  let near1 = null;
   function aimAt(x, y) {
     ro.copy(camera.position); rd.set(x, y, 0.5).unproject(camera).sub(ro).normalize(); let best = null, bt = 1e9; const pad = W.coarse ? 0.22 : 0.1;
     let surf = null, st = 1e9; if (rd.y < 0) for (const s of W.surfaces) { const t = (s.y - ro.y) / rd.y, px = ro.x + rd.x * t, pz = ro.z + rd.z * t; if (t > 0 && t < st && px >= s.x0 && px <= s.x1 && pz >= s.z0 && pz <= s.z1) { st = t; surf = { s, p: V(px, s.y, pz) }; } }
     const h = held(); for (const it of items) { if (!it.placed || it === h || it.kind === 'delivery') continue; let t = hitBox(box(it), pad); if (t < 0 || t > st + 0.6) continue; if (it.parent || it.r < 1) t -= 0.8; if (it.kind === 'tripod' && !it.on) t += 0.4; if (t < bt) { bt = t; best = { type: 'live', it }; } }
     // pointing at the funnel or the potato in a beaker, with something that belongs in the beaker
     if (h && best && !linking) { const q = best.it.parent; if (q && q.kind === 'ves' && !options(h, best.it).length && options(h, q).length) best.it = q; }
+    // pointing at the wood of the rack with a bottle in your hand means the tube you are nearest to
+    if (h && best && !linking && (best.it.kind === 'rack' || best.it.kind === 'bath') && !options(h, best.it).length) { let q = 9; const v = V(0, 0, 0); items.forEach(i => { if (i.placed && i.parent === best.it && options(h, i).length) { const d = rd.distanceTo(v.copy(wpos(i)).sub(ro).add(V(0, i.h * 0.9, 0)).normalize()); if (d < q) { q = d; near1 = i; } } }); if (q < 9) best.it = near1; }
     if (linking && best && best.it.parent && best.it.parent.kind === 'ves') best.it = best.it.parent;
     for (const d of K.CHEM) { if (takenChem(d.id)) continue; const p = K.HOME[d.id][0].p, t = hitBox([p.x - d.r, p.y, p.z - d.r, p.x + d.r, p.y + d.h, p.z + d.r], pad); if (t >= 0 && t < bt && t < st + 0.6) { bt = t; best = { type: 'shelf', d, p }; } }
     for (const d of K.APP) for (const q of K.HOME[d.id]) { const z = d.d || Math.min(d.r, 1.45), t = hitBox([q.p.x - d.r, q.p.y, q.p.z - z, q.p.x + d.r, q.p.y + d.h, q.p.z + z], pad); if (t >= 0 && t < bt && t < st + 0.6) { bt = t; best = { type: 'shelf', d, p: q.p }; } }
@@ -585,13 +588,13 @@
     return items.some(i => { if (!i.placed || i.parent || i.kind === 'delivery') return false; const q = wpos(i); if (Math.hypot(q.x - p.x, q.z - p.z) < 0.1) return false; const b = box(i); if (p.x > b[0] && p.x < b[3] && p.z > b[2] && p.z < b[5]) return false; const t = hitBox(b, 0); return t > 0 && t < d - 0.5; });
   }
   // stand square in front of a thing, on the side nearest to you with a clear view
-  function goto(p) {
+  function goto(p, h) {
     // things on a wall shelf are reached from the front, never from the end of the shelf
     const R = W.ROOM, sides = p.z > R.z1 - 7 ? [[0, -1]] : p.z < R.z0 + 7 ? [[0, 1]] : p.x < R.x0 + 7 ? [[1, 0]] : p.x > R.x1 - 7 ? [[-1, 0]] : [[1, 0], [-1, 0], [0, 1], [0, -1]];
     // tubes stand in a row: come to the front or the back of the row, never to its end, where one tube hides the others
     const row = items.find(i => i.placed && i.parent && (i.parent.kind === 'rack' || i.parent.kind === 'bath') && wpos(i).distanceTo(p) < 0.1), a0 = row && row.parent.g.rotation.y;
     let b = null, d = 1e9; (row ? [[Math.sin(a0), Math.cos(a0)], [-Math.sin(a0), -Math.cos(a0)]].concat(sides.map(q => q.concat(30))) : sides).forEach(([x, z, far]) => { for (let r = 9.2; r < 13; r += 0.6) { const a = p.x + x * r, c = p.z + z * r; if (!W.free(a, c)) continue; const q = Math.hypot(a - me.x, c - me.z) + r + (far || 0) + (hidden(a, c, p) ? 20 : 0); if (q < d) { d = q; b = [a, c]; } break; } });
-    if (b) W.walkTo(b[0], b[1], 0.6, p); else W.walkTo(p.x, p.z, 9, p);
+    const eye = h ? p.clone().add(V(0, row ? h * 0.88 : Math.min(h, 4) * 0.5, 0)) : p; if (b) W.walkTo(b[0], b[1], 0.6, eye); else W.walkTo(p.x, p.z, 9, eye);
   }
   const near = a => a.dist <= REACH - 1.5;
   function use(a) {
@@ -673,7 +676,7 @@
     if (typeof f === 'function') return f(); if (f && f.x != null) return { p: f }; const i = tray.findIndex(t => t && t.id === f); if (i >= 0) return { tray: i }; const pl = items.filter(t => t.placed && t.id === f).sort((a, b) => wpos(a).distanceTo(camera.position) - wpos(b).distanceTo(camera.position))[0]; if (pl) return { p: wpos(pl), h: pl.h + (lit(pl) ? 3.4 : 0), placed: true };
     const H = K.HOME[f]; if (!H) return null; const q = H.slice().sort((a, b) => a.p.distanceTo(camera.position) - b.p.distanceTo(camera.position))[0]; return { p: q.p, h: K.by[f].h };
   }
-  L.whereIs = whereIs; L.goTo = () => { const w = find && whereIs(find.f); if (w && w.p) goto(w.p); };
+  L.whereIs = whereIs; L.goTo = () => { const w = find && whereIs(find.f); if (w && w.p) goto(w.p, w.h); };
   W.ticks.push((dt, now) => {
     const w = find && whereIs(find.f), on = !!(w && w.p); cone.visible = on; if (!on) { trail.visible = false; return false; }
     const d = Math.hypot(w.p.x - me.x, w.p.z - me.z), b = Math.min(1.35, Math.max(0.7, d / 26)); cone.scale.setScalar(b); cone.position.set(w.p.x, w.p.y + (w.h || 1) + 0.4 + Math.abs(Math.sin(now / 330)) * 0.55, w.p.z); cone.rotation.y = now / 700;
@@ -707,8 +710,8 @@
   D.addEventListener('keydown', e => {
     if (D.querySelector('dialog[open]') || e.target.closest('input, textarea') || e.metaKey || e.ctrlKey || e.altKey) return; const n = /^Digit([1-9])$/.exec(e.code); if (menuOpen) { if (n) { e.preventDefault(); choose(+n[1] - 1); } if (e.code === 'Escape') closeMenu(); return; }
     if (n && +n[1] <= SLOTS) return L.select(+n[1] - 1); if (KEY[e.code]) { if (e.target.closest('button, a, summary') && /^Arrow/.test(e.code) === false && e.target !== canvas) { /* walking still works */ } W.keys[KEY[e.code]] = 1; pending = null; e.preventDefault(); W.kick(); return; }
-    if (e.repeat && /^(Key[EQLM]|Space)$/.test(e.code)) return e.preventDefault();
-    if (e.code === 'KeyE' || (e.code === 'Space' && e.target === canvas)) { e.preventDefault(); if (inFlame) stopHeat(); else use(locked || !mouseIn ? aimAt(0, 0) : aimAt(mx, my)); } if (e.code === 'KeyQ') putBack(); if (e.code === 'KeyZ' && !e.repeat) { W.zoomTo = W.zoomTo > 1.1 ? 1 : 2; W.kick(); } if (e.code === 'KeyL') L.lights(); if (e.code === 'KeyM') { if (locked) unlock(); else lock(); }
+    if (e.repeat && /^(Key[EQL]|Space)$/.test(e.code)) return e.preventDefault();
+    if (e.code === 'KeyE' || (e.code === 'Space' && e.target === canvas)) { e.preventDefault(); if (inFlame) stopHeat(); else use(locked || !mouseIn ? aimAt(0, 0) : aimAt(mx, my)); } if (e.code === 'KeyQ') putBack(); if (e.code === 'KeyZ' && !e.repeat) { W.zoomTo = W.zoomTo > 1.1 ? 1 : 2; W.kick(); } if (e.code === 'KeyL') L.lights(); if (!e.repeat && L.keys && L.keys[e.code]) { e.preventDefault(); L.keys[e.code](); }
   });
   D.addEventListener('keyup', e => { if (KEY[e.code]) { W.keys[KEY[e.code]] = 0; W.kick(); } }); window.addEventListener('blur', () => { for (const k in W.keys) W.keys[k] = 0; });
   // thumb stick
@@ -717,7 +720,7 @@
 
   /* ---------------- for the guides ---------------- */
   const subs = []; L.on = f => subs.push(f); let chT = 0; L.changed = () => { if (chT) return; chT = setTimeout(() => { chT = 0; if (!busy) drawTray(); subs.forEach(f => f()); }, 30); };
-  L.has = id => items.some(i => i.id === id); L.out = id => items.some(i => i.id === id && i.placed); L.all = id => items.filter(i => i.id === id); L.lit = lit; L.wpos = wpos; L.isBusy = () => busy; L.heating = () => inFlame; L.locked = () => locked; L.unlock = unlock; L.gases = gases; L.under = under;
+  L.has = id => items.some(i => i.id === id); L.out = id => items.some(i => i.id === id && i.placed); L.all = id => items.filter(i => i.id === id); L.lit = lit; L.wpos = wpos; L.isBusy = () => busy; L.heating = () => inFlame; L.finding = () => find && whereIs(find.f); L.locked = () => locked; L.unlock = unlock; L.gases = gases; L.under = under;
   L.act = { create, settle, put, place, inRack, options, bare, pick, fromShelf, setBunsen, openBurette, runBu, change, wash };
   if (window.LAB_EXTRA) X = window.LAB_EXTRA({ L, W, K, C, T, items, tray, op, act, note, toast, say, settle, lift, pour, toolTo, wait, tween, wpos, mouth, fizz, flash, room, clean, closeMenu, showMass, under, lit, heatOf, heatEp, report, bubble, held, snd, esc, unlock, change, showHand, bathOf, flowEnd, rgt, fwd });
   // the balance follows what you add to a beaker standing on it
