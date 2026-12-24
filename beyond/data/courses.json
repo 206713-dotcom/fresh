@@ -4,7 +4,7 @@
       "id": "university",
       "title": "University",
       "kicker": "First-year university mathematics",
-      "sub": "The calculus, linear algebra and probability every science and engineering degree begins with, taught with the rigour of a top university course: definitions, theorems, proofs and problems."
+      "sub": "The calculus, linear algebra, probability and differential equations every science and engineering degree begins with, taught with the rigour of a top university course: definitions, theorems, proofs and problems."
     },
     {
       "id": "olympiad",
@@ -73,6 +73,18 @@
       ],
       "sub": "Chance, conditions, expectation, the famous distributions, the bell curve and random walks, with experiments you can run ten thousand times.",
       "level": "Year 1"
+    },
+    {
+      "id": "de",
+      "track": "university",
+      "title": "Differential Equations and Chaos",
+      "short": "Chaos",
+      "parts": [
+        "de-a",
+        "de-b"
+      ],
+      "sub": "Everything that moves and changes: tipping points, pendulums, epidemics, the Lorenz butterfly, the Mandelbrot set, heat and the sound of a string.",
+      "level": "Year 1–2"
     },
     {
       "id": "ofm",

@@ -1,4 +1,4 @@
-// Fresh Beyond: the drawing kits behind Linear Algebra, Probability, The Proof Toolkit and Olympiad Problem Solving are exact.
+// Fresh Beyond: the drawing kits behind Linear Algebra, Probability, Differential Equations and Chaos, The Proof Toolkit and Olympiad Problem Solving are exact.
 // node --test tests/beyond-maths.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const B = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'beyond');
 const read = f => readFileSync(path.join(B, f), 'utf8');
 const box = vm.createContext({ console, Math }); box.globalThis = box;
-for (const f of ['js/la-kit.js', 'js/ps-kit.js', 'js/geo-kit.js', 'js/pr-kit.js']) vm.runInContext(read(f), box, { filename: f });
+for (const f of ['js/la-kit.js', 'js/ps-kit.js', 'js/geo-kit.js', 'js/pr-kit.js', 'js/de-kit.js']) vm.runInContext(read(f), box, { filename: f });
 const LA = box.LA, near = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
 const plain = x => JSON.parse(JSON.stringify(x));
 
@@ -60,6 +60,20 @@ test('pr-kit: distributions add up to one, sums of dice are right, and chance re
   assert.deepEqual(plain(P.sample({ n: 30, m: 2, seed: 7 })), plain(P.sample({ n: 30, m: 2, seed: 7 })));
 });
 
+test('de-kit: paths, waves, heat, drums and fractals are worked out exactly enough', () => {
+  const D = LA.de, end = (f, s, T, n) => plain(D.path(f, s, T, n)).at(-1);
+  const c = end(s => D.F2.lin(s, [[0, 1], [-1, 0]]), [1, 0], 2 * Math.PI, 700); near(c[0], 1, 1e-6); near(c[1], 0, 1e-6);
+  const y = plain(D.curve1('line', null, 0, 2, 1)).at(-1)[1]; near(y, 3 * Math.exp(-1), 1e-6);   // y' = x − y, y(0) = 2
+  const E = ([a, b, u, v]) => u * u + v * v / 2 + u * v * Math.cos(a - b) - 9.81 * (2 * Math.cos(a) + Math.cos(b)); near(E(end(D.two, [2.2, 2.6, 0, 0], 14, 3360)), E([2.2, 2.6, 0, 0]), 1e-3);   // no friction: the energy stays
+  assert.deepEqual(plain(D.roots(v => D.F1.harvest(0, v, .16), -.1, 1.2)).map(v => +v.toFixed(6)), [.2, .8]); assert.equal(D.roots(v => D.F1.harvest(0, v, .26), -.1, 1.2).length, 0);
+  const o = plain(D.logi(3.2, .3, 400)).slice(-2).sort(); near(o[0], .513045, 1e-5); near(o[1], .799455, 1e-5);
+  for (const w of ['square', 'saw', 'tri']) near(D.partial(w, 4001, 1), D.wave(w, 1), 1e-3);
+  near(D.J(0, D.ZERO[0][0]), 0, 1e-5); near(D.J(3, D.ZERO[3][2]), 0, 1e-5); near(D.J(1, 2), .576725, 1e-5);
+  near(D.heatAt(plain(D.sine(() => 1, 60)), .5, .1), .474486, 1e-4);
+  assert.equal(D.esc(0, 0, -1, 0, 500), 500); assert.ok(D.esc(0, 0, 1, 0, 500) < 10); assert.ok(D.inside(-.7, 0) && D.inside(-1, .2) && !D.inside(.3, 0));
+  const K = plain(D.koch(3)), len = K.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - K[i][0], p[1] - K[i][1]), 0); assert.equal(K.length, 65); near(len, (4 / 3) ** 3);
+});
+
 // What a caption or a voice says about a picture made by chance must be what the picture shows.
 test('Probability: the pictures made by chance show what is said about them', () => {
   const films = JSON.parse(read('films/prob-b.json')).films, items = f => f.scenes.flatMap(s => (s.items || [s]).filter(q => q.t === 'nets' || q.t === 'paths')), of = id => items(films.find(f => f.lecture === id));
@@ -68,7 +82,7 @@ test('Probability: the pictures made by chance show what is said about them', ()
 });
 
 test('a lecture with a lab says so in its tree, so its Lab tag shows and no other lab is guessed from its title', () => {
-  for (const part of ['linalg-a', 'linalg-b', 'proof-a', 'proof-b', 'ps-a', 'ps-b', 'prob-a', 'prob-b']) {
+  for (const part of ['linalg-a', 'linalg-b', 'proof-a', 'proof-b', 'ps-a', 'ps-b', 'prob-a', 'prob-b', 'de-a', 'de-b']) {
     const t = JSON.parse(read(`data/tree-${part}.json`)), text = t.files.map(read).join('\n');
     for (const l of t.topics.flatMap(q => q.lectures)) { const body = text.split(`== ${l.id}\n`)[1].split('\n== ')[0], m = body.match(/^!lab (\w+)/m); if (m) assert.ok([].concat(l.lab || []).includes(m[1]), `${l.id} has the lab ${m[1]}`); }
   }
