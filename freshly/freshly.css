@@ -32,10 +32,9 @@ button { cursor: pointer; }
   bottom: max(var(--fy-bottom, 16px), calc(env(safe-area-inset-bottom) + 8px));
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 50px;
-  min-width: 50px;
-  padding: 0 7px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 4px;
   border: 1px solid #0d211c;
   border-radius: 999px;
   background: var(--green);
@@ -45,11 +44,14 @@ button { cursor: pointer; }
 }
 .fy-launch:hover { background: #29503f; transform: translateY(-1px); box-shadow: 0 9px 22px #0a272438; }
 .fy-launch:focus-visible { outline-color: #f6bb83; outline-offset: 3px; }
-.fy-launch-label { display: none; padding-right: 9px; font-weight: 700; font-size: 14px; letter-spacing: .01em; white-space: nowrap; }
-@media (min-width: 900px) { .fy-launch:not(.is-compact) .fy-launch-label { display: inline; } }
+/* a small round button at rest; its name slides out under the mouse and on keyboard focus */
+.fy-launch-label { max-width: 0; overflow: hidden; opacity: 0; font-weight: 700; font-size: 14px; letter-spacing: .01em; line-height: 1.5; white-space: nowrap; transition: max-width .2s ease, padding .2s ease, opacity .16s ease; }
+.fy-launch:not(.is-compact):focus-visible .fy-launch-label { max-width: 8rem; padding: 0 9px 0 8px; opacity: 1; }
+@media (hover: hover) { .fy-launch:not(.is-compact):hover .fy-launch-label { max-width: 8rem; padding: 0 9px 0 8px; opacity: 1; } }
 .fy-launch.is-open { background: #29503f; }
-:host(.is-tucked) .fy-launch:not(.is-open) { transform: translateY(calc(100% + 40px)); opacity: 0; pointer-events: none; }
-.fy-mascot { display: inline-block; width: 36px; height: 36px; flex: none; }
+/* stepped aside, but never from the keyboard */
+:host(.is-tucked) .fy-launch:not(.is-open):not(:focus-visible) { transform: translateY(calc(100% + 40px)); opacity: 0; pointer-events: none; }
+.fy-mascot { display: inline-block; width: 34px; height: 34px; flex: none; }
 .fy-mascot svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .fy-launch .fy-mascot { animation: fy-bob 5.5s ease-in-out infinite; }
 .fy-launch .fy-eyes { transform-origin: 24px 26px; animation: fy-blink 6s infinite; }
@@ -62,7 +64,7 @@ button { cursor: pointer; }
 .fy-nudge {
   position: fixed;
   left: var(--fy-left, 16px);
-  bottom: calc(max(var(--fy-bottom, 16px), calc(env(safe-area-inset-bottom) + 8px)) + 60px);
+  bottom: calc(max(var(--fy-bottom, 16px), calc(env(safe-area-inset-bottom) + 8px)) + 54px);
   display: flex;
   align-items: flex-start;
   gap: 6px;
@@ -85,7 +87,7 @@ button { cursor: pointer; }
 .fy-panel {
   position: fixed;
   left: var(--fy-left, 16px);
-  bottom: calc(max(var(--fy-bottom, 16px), calc(env(safe-area-inset-bottom) + 8px)) + 60px);
+  bottom: calc(max(var(--fy-bottom, 16px), calc(env(safe-area-inset-bottom) + 8px)) + 54px);
   display: flex;
   flex-direction: column;
   width: min(392px, calc(100vw - var(--fy-left, 16px) - 16px));
@@ -175,7 +177,9 @@ button { cursor: pointer; }
 .fy-btn:disabled { opacity: .55; cursor: default; }
 .fy-btn.fy-sm { min-height: 34px; padding: 5px 13px; font-size: 13px; flex: none; }
 /* the three parts of the panel: Site AI, Subject packs, other subject AIs */
-.fy-panel.ai-open .fy-ai { max-height: 68%; }
+.fy-panel.ai-open .fy-ai { max-height: 80%; }
+/* while the AI panel is open the suggested questions step aside, so the subject packs below Site AI are not covered */
+.fy-panel.ai-open .fy-starters { display: none; }
 .fy-sec { margin: 0 0 10px; padding: 10px 11px 11px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
 .fy-sec:last-of-type { margin-bottom: 6px; }
 .fy-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
@@ -301,3 +305,36 @@ button { cursor: pointer; }
   .fy-launch, .fy-panel, .fy-chip, .fy-bub, .fy-btn, .fy-starter { border: 1px solid CanvasText; }
 }
 @media print { :host { display: none !important; } }
+
+/* ---------- device fit (phones, iPads, landscape) ---------- */
+/* landscape iPhones: keep the launcher, the hello and the panel clear of the notch side */
+.fy-launch, .fy-nudge, .fy-panel { left: max(var(--fy-left, 16px), calc(env(safe-area-inset-left) + 8px)); }
+/* the panel never runs past the top of the screen (or under the status bar), whatever the bottom offset is */
+.fy-panel {
+  max-height: calc(100vh - max(var(--fy-bottom, 16px), calc(env(safe-area-inset-bottom) + 8px)) - 60px - max(8px, env(safe-area-inset-top)));
+  max-height: calc(100dvh - max(var(--fy-bottom, 16px), calc(env(safe-area-inset-bottom) + 8px)) - 60px - max(8px, env(safe-area-inset-top)));
+}
+@media (max-width: 560px) {
+  .fy-panel { left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); }
+}
+/* short landscape screens: one swipeable row of starters, and the AI card gets the whole panel body when it is open */
+@media (max-height: 460px) {
+  .fy-panel { width: min(440px, calc(100vw - var(--fy-left, 16px) - 16px - env(safe-area-inset-left) - env(safe-area-inset-right))); }
+  .fy-head { padding-block: 6px; }
+  .fy-mascot-s { width: 30px; height: 30px; }
+  .fy-starters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 6px; }
+  .fy-starters::-webkit-scrollbar { display: none; }
+  .fy-starter { flex: none; white-space: nowrap; }
+  .fy-note { display: none; }
+  .fy-form { padding-bottom: 8px; }
+  .fy-panel.ai-open .fy-ai { flex: 1 1 auto; max-height: none; min-height: 0; border-bottom: 0; }
+  .fy-panel.ai-open .fy-log, .fy-panel.ai-open .fy-starters { display: none; }
+}
+/* touch: small print a little larger so it reads on a phone */
+@media (pointer: coarse) {
+  .fy-sub, .fy-hbtn, .fy-small, .fy-ai .fy-small, .fy-ai-status { font-size: 13px; }
+  .fy-starter, .fy-btn.fy-sm, .fy-chip, .fy-pack .fy-chip { font-size: 14px; }
+  .fy-sec > p, .fy-pack-name b { font-size: 14px; }
+  .fy-pack-name small { font-size: 12.5px; }
+  .fy-pill, .fy-tag, .fy-note { font-size: 12px; }
+}

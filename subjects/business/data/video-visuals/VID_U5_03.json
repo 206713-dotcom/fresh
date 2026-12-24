@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "video_id": "VID_U5_03",
+  "scenes": {
+    "1": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£120,000",
+              "l": "Revenue",
+              "s": "fencing jobs billed last year",
+              "c": "accent"
+            },
+            {
+              "v": "£45,000",
+              "l": "Cost of sales",
+              "s": "posts, rails, concrete, gates",
+              "c": "bad"
+            },
+            {
+              "v": "£75,000",
+              "l": "Gross profit",
+              "s": "revenue less cost of sales",
+              "c": "good"
+            }
+          ],
+          "note": "£120,000 − £45,000 = £75,000 gross profit"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "wf": {
+          "steps": [
+            {
+              "l": "Gross profit",
+              "v": 75000,
+              "t": "total",
+              "c": "good"
+            },
+            {
+              "l": "Expenses: wages, fuel, insurance, rent",
+              "v": 38000,
+              "t": "down",
+              "c": "bad"
+            },
+            {
+              "l": "Profit",
+              "t": "total",
+              "c": "accent"
+            }
+          ]
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Profit",
+              "s": "£37,000 for the year",
+              "tag": "start",
+              "c": "accent"
+            },
+            {
+              "l": "Less tax",
+              "s": "£7,000 leaves £30,000",
+              "tag": "−£7,000",
+              "c": "bad"
+            },
+            {
+              "l": "Less dividends",
+              "s": "£10,000 leaves £20,000",
+              "tag": "−£10,000",
+              "c": "warn"
+            },
+            {
+              "l": "Retained profit",
+              "s": "£20,000 kept for growth",
+              "tag": "kept",
+              "c": "good"
+            }
+          ],
+          "note": "Retained profit funds a second van or a wider stock of fencing materials"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Reward for risk-taking",
+              "s": "the owner is paid for the risk",
+              "c": "accent"
+            },
+            {
+              "l": "Source of finance",
+              "s": "a new van, so less borrowing and lower interest",
+              "c": "good"
+            },
+            {
+              "l": "Measures success",
+              "s": "attracts investors and lenders",
+              "c": "warn"
+            },
+            {
+              "l": "Early warning",
+              "s": "falling profit shows material costs or overheads rising",
+              "c": "accent2"
+            }
+          ],
+          "note": "Compare with last year's statement before the problem becomes a crisis"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Revenue",
+              "v": 120000,
+              "c": "accent",
+              "hl": true,
+              "sub": "total sales income"
+            },
+            {
+              "l": "Costs",
+              "v": 83000,
+              "c": "bad",
+              "sub": "cost of sales plus expenses"
+            },
+            {
+              "l": "Profit",
+              "v": 37000,
+              "c": "good",
+              "sub": "what remains after costs"
+            }
+          ],
+          "labelW": 250,
+          "prefix": "£",
+          "note": "Revenue can grow while profit shrinks if costs rise faster"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Revenue",
+              "s": "£120,000 from fencing jobs",
+              "c": "accent"
+            },
+            {
+              "l": "Less cost of sales",
+              "s": "£45,000 leaves gross profit of £75,000",
+              "c": "bad"
+            },
+            {
+              "l": "Less expenses",
+              "s": "£38,000 leaves profit of £37,000",
+              "c": "bad"
+            },
+            {
+              "l": "Less tax",
+              "s": "£7,000 leaves £30,000",
+              "c": "warn"
+            },
+            {
+              "l": "Less dividends",
+              "s": "£10,000 leaves retained profit of £20,000",
+              "c": "accent2"
+            }
+          ],
+          "note": "Clear for one period; a single year never tells the whole story"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

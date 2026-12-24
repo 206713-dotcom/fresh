@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "video_id": "VID_U4_0101",
+  "scenes": {
+    "2": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "1,050",
+              "l": "Bikes a week",
+              "s": "output for the period",
+              "c": "accent"
+            },
+            {
+              "v": "15",
+              "l": "Employees",
+              "s": "divide output by this",
+              "c": "accent2"
+            },
+            {
+              "v": "70",
+              "l": "Bikes per employee",
+              "s": "1,050 \u00f7 15",
+              "c": "good"
+            }
+          ],
+          "note": "Report the units: bikes per person per week \u2014 a number without units loses the mark"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Bramley",
+              "v": 70,
+              "c": "accent",
+              "sub": "1,050 \u00f7 15"
+            },
+            {
+              "l": "Sister plant",
+              "v": 84,
+              "c": "good",
+              "hl": true,
+              "sub": "1,260 \u00f7 15"
+            }
+          ],
+          "max": 100,
+          "note": "14 more bikes per employee: less labour cost in every bike"
+        }
+      }
+    },
+    "4": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Automation",
+              "s": "replaces repetitive tasks, fewer mistakes",
+              "c": "accent"
+            },
+            {
+              "l": "Training",
+              "s": "workers run new equipment and fix problems",
+              "c": "warn"
+            },
+            {
+              "l": "Output rises, waste falls",
+              "s": "lower cost for each bike",
+              "c": "good"
+            },
+            {
+              "l": "Competitive prices",
+              "s": "and higher profit",
+              "c": "accent2"
+            }
+          ],
+          "note": "Every link in that chain pulls the next one along"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Criterion",
+            "Warehouse stock",
+            "Just-in-time"
+          ],
+          "rows": [
+            {
+              "l": "Stock on site",
+              "cells": [
+                "A warehouse full of frames",
+                {
+                  "t": "Little or none",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Cost and cash",
+              "cells": [
+                "High storage cost, cash tied up",
+                {
+                  "t": "Storage falls, cash freed",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Supply risk",
+              "cells": [
+                "Buffer covers a late part",
+                {
+                  "t": "One late load stops the line",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Just-in-time saves storage and cash, but depends on the supplier"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Week 1",
+              "l": "Spot one problem",
+              "s": "the team suggests a fix",
+              "c": "accent"
+            },
+            {
+              "when": "Week 2",
+              "l": "Test a small change",
+              "s": "a simpler jig saves three minutes",
+              "c": "warn"
+            },
+            {
+              "when": "Week 3",
+              "l": "Adopt and standardise",
+              "s": "a better painting order cuts waste",
+              "c": "good"
+            },
+            {
+              "when": "Then",
+              "l": "Review and repeat",
+              "s": "small changes add up over months",
+              "c": "accent2"
+            }
+          ],
+          "note": "Many small changes, repeated, lift output per employee"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Tyres",
+              "v": 5,
+              "c": "accent",
+              "sub": "days of stock"
+            },
+            {
+              "l": "Frames",
+              "v": 30,
+              "c": "warn",
+              "hl": true,
+              "sub": "arrive slowly"
+            },
+            {
+              "l": "Spring peak",
+              "v": 25,
+              "c": "accent2",
+              "sub": "days of bikes held"
+            }
+          ],
+          "suffix": " days",
+          "note": "Frames: six times the tyres stock, because frames arrive slowly"
+        }
+      }
+    }
+  }
+}

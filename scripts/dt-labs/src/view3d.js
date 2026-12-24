@@ -188,7 +188,12 @@ makeKit = function () { const K = _makeKit(); if (!K.__marked) { K.__marked = 1;
 /* ---------- RM Revise's joint models, now as real 3D meshes ---------- */
 function facesGeo(faces, s) {
   const P = [], N = [], U = [];
-  faces.forEach(f => { const p = f.p.map(q => q.map(v => v * s)); for (let i = 1; i < p.length - 1; i++) [p[0], p[i], p[i + 1]].forEach(v => { P.push(v[0], v[1], v[2]); N.push(f.n[0], f.n[1], f.n[2]); U.push(0, 0); }); });
+  // the old drawings were painted back to front, so a face's corners run either way round and its stored normal is not always outward.
+  // Each face takes its normal from its own corners and the joint materials are two-sided (jointDef), so no face is ever culled into a hole.
+  faces.forEach(f => { const p = f.p.map(q => q.map(v => v * s)); let gx = 0, gy = 0, gz = 0;
+    for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length]; gx += (a[1] - b[1]) * (a[2] + b[2]); gy += (a[2] - b[2]) * (a[0] + b[0]); gz += (a[0] - b[0]) * (a[1] + b[1]); }
+    const gl = Math.hypot(gx, gy, gz) || 1, n = [gx / gl, gy / gl, gz / gl];
+    for (let i = 1; i < p.length - 1; i++) [p[0], p[i], p[i + 1]].forEach(v => { P.push(v[0], v[1], v[2]); N.push(n[0], n[1], n[2]); U.push(0, 0); }); });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2));
   return g;
 }
@@ -198,7 +203,8 @@ function jointDef(id) {
     build(K) {
       const T = THREE, M = jointModel(id), sc = 0.1;
       const line = new T.LineBasicMaterial({ color: '#0b2545', transparent: true, opacity: .5 });
-      const mk = (faces, mat, edge) => { const g = facesGeo(faces, sc); const m = K.P(g, mat); if (edge !== false) m.add(new T.LineSegments(new T.EdgesGeometry(g, 25), line)); return m; };
+      const two = new Map(), both = mat => { if (!two.has(mat)) { const c = mat.clone(); c.side = T.DoubleSide; c.shadowSide = T.DoubleSide; two.set(mat, c); } return two.get(mat); };
+      const mk = (faces, mat, edge) => { const g = facesGeo(faces, sc); const m = K.P(g, both(mat)); if (edge !== false) m.add(new T.LineSegments(new T.EdgesGeometry(g, 25), line)); return m; };
       const dowelMat = new T.MeshStandardMaterial({ color: '#efd9a8', roughness: .7 }), dark = new T.MeshStandardMaterial({ color: '#4a3423', roughness: .9, polygonOffset: true, polygonOffsetFactor: -2 });
       const A = mk(M.A, K.m.lwood), B = mk(M.B, K.m.wood), parts = [[A, M.dA], [B, M.dB]];
       if (M.C.length) { const C = mk(M.C, dowelMat); parts.push([C, M.dC, true]); }

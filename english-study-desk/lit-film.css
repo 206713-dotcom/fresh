@@ -1,0 +1,238 @@
+/* Lesson films: a dark green board with clean, readable type, quotation cards and marked words. */
+@font-face { font-family: "Mynerve"; src: url("fonts/mynerve-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+.lf2 { margin: 0 0 8px; }
+.lf2-screen { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; container-type: inline-size; background: #06120f; color: #f4f4ee; user-select: none; }
+.fb, .lf2-poster { position: absolute; inset: 0; background:
+  radial-gradient(70% 55% at 78% 88%, rgba(44, 84, 86, .55), rgba(44, 84, 86, 0) 70%),
+  radial-gradient(120% 90% at 30% 10%, rgba(18, 44, 38, .9), rgba(6, 18, 15, 0) 70%),
+  linear-gradient(180deg, #04100d 0%, #0a1d1a 55%, #0f2626 100%); font-family: "Jost", system-ui, sans-serif; }
+.fb { --sh: 0 .05em .03em rgba(0, 0, 0, .85), 0 0 .12em rgba(0, 0, 0, .6); }
+.fb-label, .lf2-poster .fb-label { position: absolute; left: 5.6%; top: 6.5%; margin: 0; font: 400 3.5cqw/1 "Jost", system-ui, sans-serif; color: #f2c14e; text-shadow: var(--sh, 0 .05em .03em #000); letter-spacing: .01em; }
+.fb-lbl-in .fb-label { animation: fbWrite .7s linear both; }
+.fb-c { position: absolute; left: 5.6%; top: 18%; width: 52%; bottom: 8%; display: flex; flex-direction: column; justify-content: safe center; gap: 2.2cqw; }
+.fb-r { position: absolute; left: 61%; top: 17%; width: 35%; display: flex; flex-direction: column; gap: 1.3cqw; }
+.fb-wide .fb-r { left: 5.6%; width: 74%; top: 20%; gap: calc(1.6cqw * var(--fit, 1)); }
+.fb-wide .fb-r .fb-t { font-size: calc(3.1cqw * var(--fit, 1)); } .fb-wide .fb-r .fb-chain { font-size: calc(3.3cqw * var(--fit, 1)); }
+.fb-e { position: absolute; right: 5%; bottom: 7%; }
+.fb-notes { position: absolute; inset: 0; pointer-events: none; }
+.fb-ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.fb-ink path { fill: none; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 .15cqw .1cqw rgba(0, 0, 0, .6)); }
+.fb-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: fbDraw .7s ease-out forwards; } .fb-draw.fb-late { animation-delay: .55s; }
+.fb p { margin: 0; text-shadow: var(--sh); }
+.fb-write { animation: fbWrite var(--wt, .9s) linear both; }
+.fb-item:not(.is-new) .fb-write, .fb-item:not(.is-new) .fb-icon > *, .fb-item:not(.is-new) .fb-wd, .fb-item:not(.is-new) .fb-xs { animation: none; }
+.fb-wd { display: inline-block; }
+.fb-item.is-new .fb-wd { animation: fbWord .32s ease-out both; animation-delay: calc(var(--i) * var(--wd, .12s)); }
+@keyframes fbWord { from { opacity: 0; clip-path: inset(-25% 100% -25% 0); } to { opacity: 1; clip-path: inset(-25% -5% -25% 0); } }
+.fb-big { font: 400 calc(7cqw * var(--fit, 1))/1.05 "Jost", system-ui, sans-serif; color: #f4f4ee; text-shadow: var(--sh); }
+.fb-art { position: relative; width: calc(19cqw * var(--fit, 1)); align-self: flex-start; margin-left: calc(4cqw * var(--fit, 1)); }
+.fb-icon { width: 100%; display: block; } .fb-icon > * { fill: none; stroke: #d6eadf; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; filter: drop-shadow(0 .3cqw .25cqw rgba(0, 0, 0, .7)); }
+.fb-item.is-new .fb-icon > * { stroke-dashoffset: 1; animation: fbDraw 1.6s ease-out forwards; }
+.fb-shadow { display: block; width: 70%; height: 1.6cqw; margin: .4cqw auto 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)); }
+.fb-quote { position: relative; }
+.fb-q { font: 400 calc(4.3cqw * var(--fit, 1))/1.42 "Jost", system-ui, sans-serif; color: #f7f7f0; }
+.fb-q span { display: inline-block; }
+.fb-ref { display: inline-block; font-size: calc(2.1cqw * var(--fit, 1)); color: #f4a07a; margin-top: calc(.6cqw * var(--fit, 1)) !important; }
+.fb-item.is-old { opacity: .38; transform: scale(.82); transform-origin: left top; transition: opacity .4s, transform .4s; }
+.fb-item.is-old .fb-q { font-size: calc(3.2cqw * var(--fit, 1)); }
+.fb-t { font: 400 calc(2.55cqw * var(--fit, 1))/1.3 "Jost", system-ui, sans-serif; }
+.c-white { color: #f4f4ee; } .c-yellow { color: #f2c14e; } .c-green { color: #c8f26a; } .c-peach { color: #f4a07a; } .c-blue { color: #8cc8ff; }
+.fb-chain { font: 400 calc(2.7cqw * var(--fit, 1))/1.3 "Jost", system-ui, sans-serif; color: #c8f26a; } .fb-arrow { color: #f4f4ee; margin: 0 .9cqw; }
+.fb-x { position: relative; font: 400 calc(2.5cqw * var(--fit, 1))/1.3 "Jost", system-ui, sans-serif; color: #f4f4ee; display: inline-block; align-self: flex-start; }
+.fb-xs { text-decoration: line-through; text-decoration-color: #ff5b4a; text-decoration-thickness: .3cqw; text-decoration-skip-ink: none; }
+.fb-item.is-new .fb-xs { animation: fbStrike .45s ease-out both; animation-delay: calc(var(--n, 6) * var(--wd, .12s) + .6s); }
+.fb-ok { font: 400 calc(2.5cqw * var(--fit, 1))/1.3 "Jost", system-ui, sans-serif; color: #c8f26a; } .fb-ok b { font-weight: 400; color: #c8f26a; }
+.fb-ask p { font: 400 calc(3.5cqw * var(--fit, 1))/1.35 "Jost", system-ui, sans-serif; color: #f4f4ee; }
+.fb-ring { position: absolute; left: 86%; top: 5%; width: 5.6cqw; height: 5.6cqw; opacity: 0; transition: opacity .3s; }
+.fb-ring.is-on { opacity: 1; } .fb-ring.is-done { opacity: 0; transition-delay: .6s; }
+.fb-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); } .fb-ring circle { fill: none; stroke: #f2c14e; stroke-width: 2.2; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.fb-ring.is-on circle { animation: fbRing var(--secs, 8s) linear forwards; }
+.fb-ring b { position: absolute; inset: 0; display: grid; place-items: center; font: 400 2.4cqw "Jost", system-ui, sans-serif; color: #f4f4ee; }
+.fb-note { position: absolute; font: 400 calc(2.3cqw * var(--fit, 1))/1.2 "Jost", system-ui, sans-serif; color: #f4a07a; max-width: 30%; }
+.fb-note.fb-late { animation-delay: .7s; }
+.fb-endcard { font: 400 calc(3cqw * var(--fit, 1)) "Jost", system-ui, sans-serif; color: #f2c14e; border-bottom: calc(.25cqw * var(--fit, 1)) solid #f2c14e; padding-bottom: calc(.2cqw * var(--fit, 1)); }
+@keyframes fbWrite { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -2% -20% 0); } }
+@keyframes fbDraw { to { stroke-dashoffset: 0; } }
+@keyframes fbStrike { from { text-decoration-color: transparent; } }
+@keyframes fbRing { to { stroke-dashoffset: 1; } }
+/* the poster: the film's first board, with a play button */
+.lf2-poster { border: 0; color: inherit; cursor: pointer; text-align: left; padding: 0; }
+.lf2-ptitle { position: absolute; left: 5.6%; top: 36%; width: 62%; font: 400 6.4cqw/1.05 "Jost", system-ui, sans-serif; color: #f4f4ee; text-shadow: 0 .05em .03em #000; }
+.lf2-pmeta { position: absolute; left: 5.6%; bottom: 9%; font: 400 2.2cqw "Jost", system-ui, sans-serif; color: #f4a07a; }
+.lf2-big { position: absolute; right: 9%; top: 50%; translate: 0 -50%; width: 11cqw; height: 11cqw; border-radius: 50%; border: .35cqw solid #f2c14e; display: grid; place-items: center; transition: scale .15s; }
+.lf2-big i { width: 0; height: 0; border-style: solid; border-width: 2.2cqw 0 2.2cqw 3.6cqw; border-color: transparent transparent transparent #f2c14e; margin-left: .8cqw; }
+.lf2-poster:hover .lf2-big { scale: 1.06; }
+.lf2-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.lf2-tap { position: absolute; inset: 0; background: none; border: 0; cursor: pointer; }
+/* controls and captions */
+.lf2-bar { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.lf2-bar > button { min-width: 38px; height: 34px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 600 13px Jost, system-ui, sans-serif; cursor: pointer; }
+.lf2-bar > button[aria-pressed="false"] { opacity: .55; }
+.lf2-pp i { display: block; width: 10px; height: 12px; margin: auto; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; box-sizing: border-box; }
+.lf2-pp.is-playing i { border-width: 0 3.5px; border-color: currentColor; width: 10px; }
+.lf2-segs { flex: 1 1 160px; display: flex; gap: 3px; min-width: 120px; }
+.lf2-segs button { flex: 1; padding: 9px 0; border: 0; background: none; cursor: pointer; }
+.lf2-segs i { display: block; height: 5px; border-radius: 9px; background: var(--field-2); overflow: hidden; } .lf2-segs b { display: block; height: 100%; width: 0; background: var(--hue-ink); }
+.lf2-segs .is-past b { width: 100% !important; }
+.lf2-time { font: 500 13px Jost, system-ui, sans-serif; color: var(--ink-2); min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+#page .lf2-cap { margin: 8px 0 0; padding: 10px 14px; border-radius: 12px; background: #0b1d1a; color: #f4f4ee; font: 400 16px/1.5 Jost, system-ui, sans-serif; min-height: 1.5em; }
+#page .lf2-src { margin: 4px 2px 0; font: 400 13px Jost, system-ui, sans-serif; color: var(--ink-2); }
+@media (max-width: 620px) { .lf2-screen { border-radius: 12px; } .lf2-time { display: none; } #page .lf2-cap { font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .fb-wd, .fb-write, .fb-draw, .fb-icon > *, .fb-xs, .fb-lbl-in .fb-label { animation: none !important; stroke-dashoffset: 0 !important; } }
+/* the board is set in clean type (Jost; quotations in Source Serif) so every line is easy to read (Linze, December 2026) */
+#page .lf2 .fb, #page .lf2 .fb :is(p, span, b, div), #page .lf2 .lf2-poster :is(span) { font-family: "Jost", "Avenir Next", system-ui, sans-serif !important; }
+#page .lf2 .fb p { line-height: inherit; }
+#page .lf2 .fb-icon { width: 100% !important; height: auto !important; max-width: none; }
+#page .lf2 .fb-ink, #page .lf2 .fb-ring svg { max-width: none; }
+/* phones: a taller board, bigger handwriting, the notes under the picture */
+@media (max-width: 620px) {
+  .lf2-screen { aspect-ratio: 1 / 1; }
+  .fb-label, .lf2-poster .fb-label { font-size: 6cqw; top: 5%; }
+  .fb-c { top: 15%; bottom: auto; height: 44%; width: 89%; gap: 3cqw; }
+  .fb-r { left: 5.6%; top: 61%; width: 89%; gap: 1.6cqw; }
+  .fb-wide .fb-r { top: 18%; width: 89%; }
+  .fb-q { font-size: calc(6.6cqw * var(--fit, 1)); } .fb-item.is-old .fb-q { font-size: calc(4.6cqw * var(--fit, 1)); } .fb-ref { font-size: calc(3.6cqw * var(--fit, 1)); }
+  .fb-t, .fb-x, .fb-ok, .fb-wide .fb-r .fb-t { font-size: calc(4.6cqw * var(--fit, 1)); } .fb-chain, .fb-wide .fb-r .fb-chain { font-size: calc(4.8cqw * var(--fit, 1)); }
+  .fb-big { font-size: calc(11cqw * var(--fit, 1)); } .fb-art { width: calc(30cqw * var(--fit, 1)); } .fb-ask p { font-size: calc(5.6cqw * var(--fit, 1)); }
+  .fb-note { font-size: calc(4cqw * var(--fit, 1)); max-width: 60%; } .fb-endcard { font-size: calc(5.4cqw * var(--fit, 1)); }
+  .fb-ring { width: 10cqw; height: 10cqw; left: 84%; top: 4%; } .fb-ring b { font-size: 4.4cqw; }
+  .lf2-ptitle { font-size: 10cqw; width: 80%; top: 30%; } .lf2-pmeta { font-size: 4.2cqw; } .lf2-big { width: 18cqw; height: 18cqw; right: 8%; top: auto; bottom: 8%; translate: none; }
+  .lf2-big i { border-width: 3.6cqw 0 3.6cqw 6cqw; }
+  .lf2-bar { gap: 4px; flex-wrap: nowrap; } .lf2-bar > button { min-width: 32px; padding: 0 7px; font-size: 13px; } .lf2-segs { min-width: 60px; }
+}
+/* ---------- the look: a lit floor, glossy objects, quotations on a page card ---------- */
+.fb::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: 0; height: 42%; pointer-events: none;
+  background: radial-gradient(60% 70% at 50% 100%, rgba(70, 130, 125, .28), rgba(70, 130, 125, 0) 70%), linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .025)); }
+.fb::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 12cqw rgba(0, 0, 0, .55); }
+.fb > * { z-index: 1; }
+/* glossy ball */
+.fb-art { width: calc(15cqw * var(--fit, 1)); margin-left: calc(5cqw * var(--fit, 1)); }
+.fb-orb { position: relative; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .95) 0, rgba(255, 255, 255, .35) 9%, rgba(255, 255, 255, 0) 24%),
+    radial-gradient(circle at 40% 35%, var(--o1) 0, var(--o2) 52%, var(--o3) 100%);
+  box-shadow: inset -1.2cqw -1.4cqw 2.4cqw rgba(0, 0, 0, .35), inset .4cqw .4cqw 1cqw rgba(255, 255, 255, .25), 0 0 0 .12cqw rgba(255, 255, 255, .08); }
+.fb-orb::after { content: ""; position: absolute; inset: 8% 10% auto auto; width: 22%; height: 12%; border-radius: 50%; background: rgba(255, 255, 255, .5); filter: blur(.25cqw); transform: rotate(35deg); display: none; }
+.fb-orb .fb-icon { width: 54% !important; height: auto; }
+.fb-orb .fb-icon > * { stroke: #fff; stroke-width: 1.7; filter: drop-shadow(0 .12cqw .12cqw rgba(0, 0, 0, .35)); }
+.fb-shadow { width: 80%; height: 2cqw; margin: 1.4cqw auto 0; background: radial-gradient(closest-side, rgba(0, 0, 0, .7), rgba(0, 0, 0, 0)); }
+.fb-item.is-new .fb-art { animation: fbPop .7s cubic-bezier(.2, 1.4, .4, 1) both; }
+.fb-item.is-new .fb-orb .fb-icon > * { animation-delay: .35s; }
+@keyframes fbPop { from { opacity: 0; transform: translateY(-4cqw) scale(.7); } }
+/* the title board */
+.fb-big { font-size: calc(8.5cqw * var(--fit, 1)); letter-spacing: -.01em; }
+.fb-swoosh { width: calc(34cqw * var(--fit, 1)); height: calc(2cqw * var(--fit, 1)); margin-top: -1cqw; overflow: visible; }
+.fb-swoosh path { fill: none; stroke: #f2c14e; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.fb-item.is-new .fb-swoosh path { stroke-dashoffset: 1; animation: fbDraw .8s ease-out .5s forwards; }
+.fb-sub { font: 400 calc(3cqw * var(--fit, 1)) "Jost", system-ui, sans-serif; color: #f4a07a; margin-top: .6cqw !important; }
+.fb-item:has(.fb-big) { display: flex; flex-direction: column; }
+/* a quotation is a page from the book, set down on the board */
+.fb-card { align-self: flex-start; display: inline-block; max-width: 100%; box-sizing: border-box; padding: calc(1.6cqw * var(--fit, 1)) calc(2.2cqw * var(--fit, 1)); border-radius: .6cqw;
+  background: linear-gradient(160deg, #fbf6ea 0%, #f1e8d4 100%); transform: rotate(-1.1deg); transform-origin: left center;
+  box-shadow: 0 1.6cqw 3cqw -0.8cqw rgba(0, 0, 0, .75), 0 0 0 .5cqw #fffdf7, 0 0 0 .58cqw rgba(0, 0, 0, .12); }
+.fb-quote { display: flex; flex-direction: column; align-items: flex-start; gap: calc(1.2cqw * var(--fit, 1)); }
+#page .lf2 .fb .fb-q, #page .lf2 .fb .fb-q span { font-family: var(--body) !important; }
+#page .lf2 .fb .fb-q { color: #1f1b14; text-shadow: none; font-style: italic; font-size: calc(3.7cqw * var(--fit, 1)); line-height: 1.45; }
+.fb-item.is-new .fb-card { animation: fbCard .55s cubic-bezier(.2, 1.2, .4, 1) both; }
+@keyframes fbCard { from { opacity: 0; transform: translateY(3cqw) rotate(-4deg) scale(.94); } }
+.fb-item.is-old .fb-card { transform: rotate(-2.5deg) scale(.9); }
+#page .lf2 .fb .fb-item.is-old .fb-q { font-size: calc(2.7cqw * var(--fit, 1)); }
+.fb-ref { margin-left: calc(1cqw * var(--fit, 1)); }
+/* the right-hand notes get a chalk rule, the chain arrows a little room */
+.fb-r .fb-item { padding-left: calc(1.4cqw * var(--fit, 1)); border-left: .18cqw solid rgba(255, 255, 255, .14); }
+.fb-wide .fb-r .fb-item { border-left: 0; padding-left: 0; }
+/* the poster: title, poet, an object, the play button */
+.lf2-poster .fb-label { background: rgba(242, 193, 78, .12); padding: .6cqw 1.4cqw; border-radius: 99px; font-size: 2.3cqw; top: 7%; }
+.lf2-ptitle { top: 30%; font-size: 7.4cqw; }
+.lf2-psub { position: absolute; left: 5.6%; top: 51%; font: 400 3.2cqw "Jost", system-ui, sans-serif; color: #f4a07a; }
+.lf2-pobj { position: absolute; right: 9%; top: 22%; width: 22cqw !important; margin: 0 !important; }
+.lf2-big { right: auto; left: 5.6%; top: auto; bottom: 10%; translate: none; width: 8cqw; height: 8cqw; background: #f2c14e; border: 0; box-shadow: 0 1cqw 2.5cqw rgba(0, 0, 0, .5); }
+.lf2-big i { border-color: transparent transparent transparent #10241a; border-width: 1.6cqw 0 1.6cqw 2.6cqw; }
+.lf2-pmeta { left: 16%; bottom: 13.4%; font-size: 2.6cqw; }
+@media (max-width: 620px) {
+  .lf2-ptitle { font-size: 11cqw; top: 22%; } .lf2-psub { top: 47%; font-size: 5.4cqw; } .lf2-pobj { width: 30cqw !important; top: 56%; right: 7%; }
+  .lf2-big { width: 15cqw; height: 15cqw; bottom: 8%; } .lf2-big i { border-width: 3cqw 0 3cqw 4.8cqw; } .lf2-pmeta { left: 25%; bottom: 13%; font-size: 4.4cqw; }
+  .fb-art { width: calc(24cqw * var(--fit, 1)); } #page .lf2 .fb .fb-q { font-size: calc(5.6cqw * var(--fit, 1)); } #page .lf2 .fb .fb-item.is-old .fb-q { font-size: calc(4cqw * var(--fit, 1)); }
+  .fb-big { font-size: calc(12cqw * var(--fit, 1)); } .fb-sub { font-size: calc(5cqw * var(--fit, 1)); } .fb-swoosh { width: calc(50cqw * var(--fit, 1)); }
+}
+@media (prefers-reduced-motion: reduce) { .fb-art, .fb-card { animation: none !important; } }
+.lf2-ptext { position: absolute; left: 5.6%; top: 22%; width: 58%; display: flex; flex-direction: column; gap: 1.4cqw; }
+.lf2-ptext .lf2-ptitle, .lf2-ptext .lf2-psub { position: static; width: auto; }
+.lf2-ptext .lf2-ptitle { font-size: clamp(0px, 6.6cqw, 6.6cqw); line-height: 1.05; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 620px) { .lf2-ptext { top: 18%; width: 84%; } .lf2-ptext .lf2-ptitle { font-size: 10cqw; } .lf2-pobj { top: 58%; } }
+
+/* a scene from the chapter's illustrated film, pinned to the board like a photo */
+.fb-pic { width: calc(44cqw * var(--fit, 1)); align-self: flex-start; margin-left: calc(3cqw * var(--fit, 1)); transform: rotate(-1.2deg); }
+.fb-pic canvas { display: block; width: 100%; height: auto; border-radius: 6px; border: 3px solid rgba(255, 255, 255, .85); box-shadow: 0 6px 16px rgba(0, 0, 0, .35); background: #2b3a30; }
+.fb-item.is-new .fb-pic { animation: fbPop .7s cubic-bezier(.2, 1.4, .4, 1) both; }
+@media (max-width: 640px) { .fb-pic { width: calc(56cqw * var(--fit, 1)); } }
+@media (prefers-reduced-motion: reduce) { .fb-pic { animation: none !important; } }
+.lf2-pobj.fb-pic { width: 29cqw !important; top: 30%; right: 6%; transform: rotate(2deg); }
+@media (max-width: 620px) { .lf2-pobj.fb-pic { width: 44cqw !important; top: 60%; } }
+/* a board with a chapter picture and a quotation keeps room under the quotation for its marked word's label */
+.fb-c:has(.fb-pic) .fb-quote { padding-bottom: calc(4.2cqw * var(--fit, 1)); }
+
+/* ---------- readable board (Linze, December 2026): clean type, clear blocks, nothing handwritten ---------- */
+.fb, .lf2-poster { background: linear-gradient(180deg, #0c201b 0%, #10292a 100%); }
+.fb::before { display: none; }
+.fb::after { box-shadow: inset 0 0 8cqw rgba(0, 0, 0, .35); }
+.fb { --sh: none; --wd: .05s; }
+.fb p { text-shadow: none; }
+@keyframes fbWord { from { opacity: 0; transform: translateY(.3em); } to { opacity: 1; transform: none; } }
+@keyframes fbWrite { from { opacity: 0; } to { opacity: 1; } }
+.fb-item.is-new .fb-wd { animation: fbWord .28s ease-out both; }
+/* the board's heading */
+.fb-label { font-weight: 600 !important; font-size: 2.6cqw !important; letter-spacing: .01em; color: #f2c14e; padding: .5cqw 1.4cqw; background: rgba(242, 193, 78, .12); border-radius: 99px; top: 5.5% !important; }
+.fb-label:empty { display: none; }
+/* lines on the right: one clear point each, with its colour as a bar */
+.fb-r { gap: calc(1.1cqw * var(--fit, 1)); }
+.fb-r .fb-item, .fb-wide .fb-r .fb-item { padding: calc(.9cqw * var(--fit, 1)) calc(1.4cqw * var(--fit, 1)); border-left: .45cqw solid var(--bar, rgba(255, 255, 255, .35)); background: rgba(255, 255, 255, .055); border-radius: 0 .8cqw .8cqw 0; }
+.fb-r .fb-item:has(.c-yellow) { --bar: #f2c14e; } .fb-r .fb-item:has(.c-green), .fb-r .fb-item:has(.fb-chain) { --bar: #9fd86b; } .fb-r .fb-item:has(.c-peach) { --bar: #f4a07a; } .fb-r .fb-item:has(.c-blue) { --bar: #8cc8ff; }
+.fb-t, .fb-wide .fb-r .fb-t { font-weight: 500; font-size: calc(2.45cqw * var(--fit, 1)); line-height: 1.35; }
+.fb-wide .fb-r .fb-t { font-size: calc(2.9cqw * var(--fit, 1)); }
+.c-white { color: #f6f6f0; } .c-yellow { color: #ffd166; } .c-green { color: #b8ec84; } .c-peach { color: #ffb38f; } .c-blue { color: #a6d4ff; }
+/* a chain: each step clear, arrows in yellow */
+.fb-chain, .fb-wide .fb-r .fb-chain { font-weight: 500; font-size: calc(2.45cqw * var(--fit, 1)); line-height: 1.5; color: #f6f6f0; }
+.fb-wide .fb-r .fb-chain { font-size: calc(2.9cqw * var(--fit, 1)); }
+.fb-arrow { color: #f2c14e; font-weight: 600; margin: 0 .7cqw; }
+/* the common mistake and the better version, labelled */
+.fb-r .fb-item:has(.fb-x) { --bar: #ff6b5b; background: rgba(255, 107, 91, .09); }
+.fb-r .fb-item:has(.fb-ok) { --bar: #9fd86b; background: rgba(159, 216, 107, .1); }
+.fb-x, .fb-ok { font-weight: 500; font-size: calc(2.45cqw * var(--fit, 1)); line-height: 1.35; display: block; }
+.fb-wide .fb-x, .fb-wide .fb-ok { font-size: calc(2.8cqw * var(--fit, 1)); }
+.fb-x::before, .fb-ok::before { display: block; font-size: .62em; font-weight: 600; margin-bottom: .2em; }
+.fb-x::before { content: "Not this"; color: #ff8f80; } .fb-ok::before { content: "Write this"; color: #b8ec84; }
+.fb-x { color: #d9d9d2; } .fb-xs { text-decoration-thickness: .22cqw; text-decoration-color: #ff6b5b; }
+.fb-ok { color: #f6f6f0; } .fb-ok b { color: #b8ec84; font-weight: 600; }
+/* quotations: a clean card, the words in serif */
+.fb-card { transform: none; border-radius: 1cqw; box-shadow: 0 1.2cqw 2.4cqw -0.8cqw rgba(0, 0, 0, .6); background: #fbf7ec; }
+.fb-item.is-old .fb-card { transform: scale(.9); }
+@keyframes fbCard { from { opacity: 0; transform: translateY(2cqw); } }
+#page .lf2 .fb .fb-q, #page .lf2 .fb .fb-q span { font-family: var(--body) !important; }
+#page .lf2 .fb .fb-q { font-size: calc(3.9cqw * var(--fit, 1)); color: #1d1a14; }
+.fb-ref { font-weight: 500; font-size: calc(2cqw * var(--fit, 1)); color: #ffb38f; }
+/* the label on a marked word: a small tag that stays readable over anything */
+.fb-note { font-weight: 600; font-size: calc(2.1cqw * var(--fit, 1)); color: #1d1a14; background: #ffb38f; padding: .3em .7em; border-radius: 99px; line-height: 1.2; max-width: 32%; }
+/* Your turn */
+.fb-ask { padding: calc(2cqw * var(--fit, 1)) calc(2.4cqw * var(--fit, 1)); border-radius: 1.2cqw; background: rgba(242, 193, 78, .1); border: .2cqw solid rgba(242, 193, 78, .5); }
+.fb-ask p { font-weight: 500; font-size: calc(3.1cqw * var(--fit, 1)); line-height: 1.35; }
+.fb-ring b { font-weight: 600; }
+/* titles */
+.fb-big { font-weight: 600; font-size: calc(7.4cqw * var(--fit, 1)); letter-spacing: -.02em; line-height: 1.05; }
+.fb-sub { font-weight: 500; font-size: calc(2.7cqw * var(--fit, 1)); color: #ffb38f; }
+.fb-endcard { font-weight: 600; font-size: calc(2.8cqw * var(--fit, 1)); }
+.lf2-ptext .lf2-ptitle { font-weight: 600; font-size: clamp(0px, 5.8cqw, 5.8cqw); letter-spacing: -.02em; }
+.lf2-psub { font-weight: 500; font-size: 2.8cqw; color: #ffb38f; }
+.lf2-pmeta { font-weight: 500; font-size: 2.3cqw; }
+.lf2-poster .fb-label { font-weight: 600; font-size: 2.1cqw; }
+/* captions: larger and clearer */
+#page .lf2-cap { font-size: 17px; line-height: 1.5; padding: 12px 16px; }
+@media (max-width: 620px) {
+  .fb-label { font-size: 4.4cqw !important; }
+  .fb-t, .fb-wide .fb-r .fb-t, .fb-chain, .fb-wide .fb-r .fb-chain, .fb-x, .fb-ok, .fb-wide .fb-x, .fb-wide .fb-ok { font-size: calc(4.3cqw * var(--fit, 1)); }
+  #page .lf2 .fb .fb-q { font-size: calc(5.8cqw * var(--fit, 1)); } .fb-ref { font-size: calc(3.5cqw * var(--fit, 1)); }
+  .fb-note { font-size: calc(3.6cqw * var(--fit, 1)); max-width: 55%; }
+  .fb-ask p { font-size: calc(5.2cqw * var(--fit, 1)); }
+  .fb-big { font-size: calc(10.5cqw * var(--fit, 1)); } .fb-sub { font-size: calc(4.6cqw * var(--fit, 1)); }
+  .lf2-ptext .lf2-ptitle { font-size: 9cqw; } .lf2-psub { font-size: 4.6cqw; } .lf2-pmeta { font-size: 4cqw; }
+  #page .lf2-cap { font-size: 16px; }
+}

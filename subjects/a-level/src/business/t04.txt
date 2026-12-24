@@ -1,0 +1,228 @@
+# 4 | AS | Operations management
+
+== 4.1 | The nature of operations | Turn inputs into outputs, well and without waste.
+S: Operations management turns resources into goods and services. It aims for the right quality, at the right time, at the lowest sensible cost.
+<<<
+## The transformation process
+!flow From input to output | inputs: land, labour, capital, enterprise | transformation: making, assembling, serving | outputs: goods, services, waste
+Each stage should **add value**. A hospital, a bank and a bakery all have operations.
+
+## Efficiency, effectiveness, productivity
+!def Productivity | Output compared with the inputs used to make it.
+!def Efficiency | Producing output at the lowest cost with the least waste.
+!def Effectiveness | Meeting the objectives and the needs of customers.
+!eq Labour productivity = [[total output in a period|number of workers]] | units per worker
+!eg 40 workers make 6 000 chairs a month: **150 chairs per worker**. After training they make 6 600: 165, a rise of 10%.
+A firm can be efficient and not effective: making thousands of cheap umbrellas nobody wants.
+**Raise productivity:** training, better machines, motivation, better layout. Watch that quality does not fall and that the extra can be sold.
+
+## Sustainability
+!def Sustainability | Meeting today's needs without harming the ability of future generations to meet theirs.
+In operations: less energy and packaging, recycled materials, less waste, local suppliers. It may cost more at first, but can lower bills and attract customers.
+
+## Labour or capital intensive?
+| | Labour-intensive | Capital-intensive |
+| **Meaning** | labour is a high share of cost | machines are a high share of cost |
+| **For** | flexible, personal, low set-up cost | large output, constant quality, low unit cost |
+| **Against** | wage costs, absence, output varies | high fixed cost, breakdowns, hard to change |
+| **Example** | hairdressing | oil refining |
+
+## Operations methods
+| Method | What it is | Advantages | Disadvantages |
+| **Job** | one unique item at a time | exactly what the customer wants, interesting work | slow, skilled labour, high unit cost |
+| **Batch** | a group passes through each stage together | some variety, some economies of scale | time lost resetting, work in progress |
+| **Flow** | continuous, identical items | very low unit cost, high output | high set-up cost, dull work, one stop halts all |
+| **Mass customisation** | flow production with choices for each customer | personal products at near mass cost | expensive, complex technology |
+**Changing method** (batch to flow, for example) needs finance, new skills, a new layout, steady demand and staff who accept it.
+
+## Worked example: productivity and unit cost
+| | Before | After new machine |
+| workers | 20 | 16 |
+| output a week | 4000 | 4800 |
+| output per worker | 200 | 300 |
+| wages a week ($600 each) | $12 000 | $9600 |
+| wage cost per unit | $3.00 | $2.00 |
+Productivity rose by **50%**. The machine must still be paid for, so the saving of $1 a unit has to be set against its cost.
+
+## Case: a cake business grows
+At first Sam makes wedding cakes to order (**job**). Cafés then want 60 brownies at a time (**batch**). A supermarket asks for 20 000 cupcakes a day (**flow**). Each step cuts unit cost and flexibility. Many firms keep more than one method.
+>>>
+W: Productivity is output per worker (or per input). Production is total output. One can rise while the other falls.
+W: Efficient means low waste and cost. Effective means it does what is needed.
+W: Batch production is not a small version of flow. Each batch can be different.
+M: Labour productivity formula :: **output ÷ number of workers**
+M: Drawback of flow production :: a **breakdown stops the whole line**, and **set-up costs** are high
+M: Mass customisation :: **flexible machines** make **differentiated** products at **high volume**
+C: 25 workers make 5 000 units a week. What is labour productivity? | 125 | *200 | 500 | 5 025 | 5 000 ÷ 25.
+C: Which method suits a baker who makes 200 rolls, then 100 cakes? | job | *batch | flow | mass customisation | Different groups, one after another.
+C: A firm produces at very low cost but customers dislike the product. What is it? | effective, not efficient | *efficient, not effective | neither | both | Low cost, but needs are not met.
+C: Which is most capital-intensive? | gardening | tutoring | *car assembly by robots | tailoring | Machines do most of the work.
+C: 8 workers make 960 chairs a month. What is labour productivity? | 7680 chairs | *120 chairs each | 960 chairs | 12 chairs each | 960 ÷ 8.
+C: Output per worker rises from 40 to 50. By how much has productivity risen? | 20% | 10% | *25% | 80% | 10 ÷ 40 × 100.
+C: Which method suits a one-off footbridge? | flow production | *job production | batch production | mass customisation | Each is unique.
+C: What is mass customisation? | making one item by hand | a large sale at low prices | *flow production with options chosen by the customer | making batches in turn | Computers let one line vary the product.
+C: Which is a likely problem of flow production? | unit costs are very high | products cannot be standard | much skilled handwork is needed | *one breakdown stops everything | Every stage depends on the one before.
+C: Which change makes a firm more sustainable? | *reusing heat from its ovens | using thicker packaging | flying in materials | replacing machines each year | It cuts energy use.
+E: [12] Evaluate whether a growing maker of wooden toys should change from job to flow production.
++ Gains: higher output, lower unit cost, consistent quality
++ Costs: machinery, new layout, training, less skilled and duller work
++ Loses variety and handmade appeal
++ Needs large, steady demand; toys may be seasonal
++ Judgement: batch production may be a better step; depends on demand and finance
+A: Flow production would lower unit costs and let the firm supply large shops. But it needs expensive machines and steady demand, while toy sales peak at certain times of year. Skilled makers may leave if their work becomes dull, and the handmade appeal that supports a high price would go. Batch production gives some economies of scale and still allows different toys, so it is a better next step unless a large long-term order is certain.
+Q: [5] Analyse one disadvantage to a furniture maker of becoming more capital-intensive.
++ high cost of machines :: cost|expensive|loan|finance
++ raises fixed costs or debt, so break-even is higher :: fixed cost|break-even|debt|repay|interest
++ less flexible, standard furniture :: flexib|standard|same
++ customers who want hand-made pieces may leave :: hand|unique|custom
++ or workers lose jobs or motivation :: redundan|motivat|jobs|breakdown
+A: Machines are expensive, so the firm may need a loan. Interest raises its fixed costs, and it must sell more to break even. Machines make standard pieces, so it is less flexible. Customers who want unique, hand-made tables may go elsewhere. Skilled workers may also fear for their jobs.
+
+== 4.2 | Inventory management | Too much ties up cash. Too little loses customers.
+S: Inventory is a cost that protects against other costs. Control charts show when to order, and Just in Time tries to hold almost none.
+<<<
+## Why hold inventory?
+!def Inventory | Materials and goods held by a business: raw materials, work in progress and finished goods.
+| Costs of holding | Benefits of holding |
+| storage, insurance, staff | no lost sales |
+| goods spoil, go out of date or are stolen | production does not stop |
+| **opportunity cost** of the cash tied up | bulk discounts, ready for sudden orders |
+
+## Control charts
+!def Buffer inventory | The minimum held in case of late deliveries or sudden demand.
+!def Lead time | The time between placing an order and receiving it.
+!def Re-order level | The level of inventory at which a new order is placed.
+!fig inventory | An inventory control chart: order early enough that the delivery arrives as the buffer is reached.
+!eq Re-order level = (usage per day × lead time in days) + buffer inventory
+!eg A café uses 30 kg of flour a day, delivery takes 4 days and it keeps 60 kg as a buffer. Re-order level = 30 × 4 + 60 = **180 kg**.
+Real charts are less neat: demand changes and deliveries come late.
+
+## Supply chain
+!def Supply chain | All the stages from raw materials to the final customer.
+Managing it well means the right goods, on time, at low cost. Good relationships with suppliers matter, and using only one supplier is a risk.
+
+## Just in Case and Just in Time
+| | Just in Case (JIC) | Just in Time (JIT) |
+| **Idea** | hold a buffer in case something goes wrong | goods arrive just as they are needed |
+| **For** | safe, meets sudden demand, bulk discounts | little cash tied up, less waste and space |
+| **Against** | storage costs, waste | one late delivery stops production; few bulk discounts; many deliveries |
+**JIT needs:** reliable suppliers nearby, flexible and multi-skilled staff, accurate demand forecasts, good IT and very few faults.
+!eg Events that block ports or close factories have led some firms to hold more inventory again.
+
+## Worked example: reading and using the chart
+Maximum 1000 units, buffer 200, use 40 a day, lead time 5 days.
+| Question | Working | Answer |
+| re-order level | 40 × 5 + 200 | 400 |
+| re-order quantity | 1000 − 200 | 800 |
+| days between deliveries | 800 ÷ 40 | 20 |
+| average held | 200 + 800 ÷ 2 | 600 |
+If the supplier is 3 days late, 120 units of buffer are used and 80 remain. If it is 6 days late, stock **runs out** after day 5.
+
+## Case: when JIT breaks
+A car plant holds two hours' supply of seats. Snow blocks the road, and by noon the whole line stops. JIT saves space and cash every day but makes the firm depend on a few suppliers. After recent world shortages, some firms moved partly back towards holding more stock.
+>>>
+W: The re-order level is when to order. The re-order quantity is how much to order.
+W: JIT does not remove the need for planning. It needs more of it.
+W: Holding inventory has an opportunity cost even if storage is free.
+M: Buffer inventory :: the **minimum level** held in case of **late delivery** or **unexpected demand**
+M: Benefit of JIT :: less **cash tied up** and lower **storage costs**
+M: Risk of JIT :: a **late delivery stops production**, as there is no buffer
+C: Daily use is 50 units, lead time 6 days, buffer 100. What is the re-order level? | 300 | 150 | *400 | 600 | 50 × 6 + 100.
+C: Maximum inventory is 900 and the buffer is 200. What is the re-order quantity? | 200 | 1 100 | 900 | *700 | Each delivery refills from 200 to 900.
+C: Which business is most suited to JIT? | a hospital blood bank | *a car maker with suppliers next door | a shop with sudden peaks | a farm | Deliveries can be frequent and reliable.
+C: Which is work in progress? | flour in a sack | *a half-built boat | a car in a showroom | a delivery van | It is part way through production.
+C: Daily use is 30, lead time 8 days and buffer 60. What is the re-order level? | 240 | *300 | 180 | 98 | 30 × 8 + 60.
+C: Inventory is worth $40 000 and storage costs 15% of its value a year. What is the yearly cost? | *$6000 | $600 | $55 000 | $2667 | 0.15 × 40 000.
+C: Daily use doubles but the re-order level is not changed. What is the danger? | too much stock is held | lead time falls | the buffer grows | *stock runs out before delivery | More is used while waiting.
+C: What is a benefit of a large buffer? | less money is tied up | *production continues if a delivery is late | less space is used | goods never go out of date | It protects against delay.
+C: Which cost is an opportunity cost of holding inventory? | the wage of the guard | the electricity for the store | the insurance | *the cash cannot be used elsewhere | Money tied up in stock has another use.
+C: Which helps JIT to work? | long lead times | poor communication | unskilled workers | *reliable suppliers close by | Deliveries must be frequent and on time.
+Q: [5] Analyse one disadvantage to a furniture manufacturer of adopting Just in Time.
++ no or very little buffer :: buffer|no spare|little wood|no stock
++ late delivery of wood or fittings :: late|delay
++ production stops :: stop|halt|idle
++ orders late, customers unhappy :: order|customer
++ lost sales, reputation or cost of idle workers; or loses bulk discounts :: reputation|lost|cost|bulk
+A: Under this system the manufacturer has no buffer of wood or fittings. If one delivery is late, production stops and workers are idle but must still be paid. Customers' orders are then late, which damages the reputation of the business and may lose future sales.
+E: [12] Evaluate whether a supermarket should use Just in Time for its fresh food.
++ explain JIT
++ for: food stays fresh, less waste, less storage
++ for: data from tills makes demand predictable
++ against: late lorries mean empty shelves, frequent deliveries cost more
++ depends on: suppliers, weather, how quickly the food spoils
++ judgement, perhaps different for tins
+A: Fresh fish and salad lose value by the hour, so holding little stock cuts waste as well as storage. Tills tell a supermarket almost exactly what it sells each day, which makes small, frequent orders possible. The danger is an empty shelf when a lorry is delayed, since shoppers can go next door. For fresh food JIT is right, with a second supplier in reserve. For tins and rice, a larger stock is safer.
+
+== 4.3 | Capacity and outsourcing | How full is the factory, and should someone else do the work?
+S: Spare capacity spreads fixed costs over too few units, and full capacity leaves no room to breathe. Outsourcing is one way to handle both.
+<<<
+## Capacity utilisation
+!eq Capacity utilisation (%) = [[current output|maximum possible output]] × 100
+!eg A hotel has 80 rooms and 52 are taken. Capacity utilisation is **65%**.
+Fixed cost per unit falls as utilisation rises.
+!eg Rent is $12 000 a month. At 2 000 units it is $6 a unit; at 4 000 units it is **$3** a unit.
+
+## Too low or too high?
+| Under capacity | At or over full capacity |
+| high fixed cost per unit | low fixed cost per unit |
+| staff bored, worried about jobs | staff tired, more mistakes |
+| can take a sudden order | must turn orders away |
+| time to maintain machines and train | no time for maintenance |
+Many firms aim for something like 85 to 90%, which leaves a little room.
+
+## Improving utilisation
+**If it is too low:** raise demand (promotion, new markets, lower price), make goods for other firms, or cut capacity (**rationalisation**) by selling a building or losing jobs.
+**If it is too high:** overtime, extra shifts, more machines, or outsourcing.
+Short-term falls in demand should not lead to permanent cuts.
+
+## Outsourcing
+!def Outsourcing | Using another business to carry out part of the work that was done, or could be done, inside the business.
+| Benefits | Drawbacks |
+| lower cost from a specialist | less control over quality and timing |
+| management can focus on its core activity | may reveal secrets or designs |
+| no need to buy machines | redundancies, lower morale |
+| flexible: use it only when needed | depends on the supplier's behaviour, including its ethics |
+Common examples: cleaning, payroll, deliveries, IT, making parts.
+!exam Whether to outsource depends on how **important** the activity is to the customer. A restaurant can outsource its cleaning more safely than its cooking.
+
+## Worked example: spreading fixed costs
+A hotel has 200 rooms and fixed costs of $6000 a night.
+| Rooms sold | Utilisation | Fixed cost per room |
+| 80 | 40% | $75 |
+| 120 | 60% | $50 |
+| 180 | 90% | $33.33 |
+At 40%, a price of $70 would not even cover the fixed cost of each room. That is why hotels cut prices midweek.
+
+## Case: outsource or keep?
+A phone maker keeps design and software in-house, since these make customers choose it. It outsources assembly to a specialist whose unit cost is $9 against its own $14. The saving on 1 million phones is **$5m**, but it now depends on one partner for quality and for delivery.
+!warn 100% is not the target. At full capacity there is no time for repairs, training or a rush order.
+>>>
+W: 100% capacity utilisation is not ideal. There is no time for repairs or new orders.
+W: Total fixed cost does not change with output. Fixed cost per unit does.
+W: Outsourcing is not the same as offshoring. The other firm may be next door.
+M: Capacity utilisation formula :: **current output ÷ maximum output × 100**
+M: Effect of low capacity utilisation :: **fixed costs per unit are high**, so profit falls
+M: Risk of outsourcing :: **loss of control** over **quality**
+C: Maximum output is 12 000 and actual output 9 000. What is capacity utilisation? | 133% | *75% | 25% | 90% | 9 000 ÷ 12 000 × 100.
+C: What happens to fixed cost per unit when capacity utilisation rises? | rises | *falls | stays the same | becomes variable | The same cost is spread over more units.
+C: Which is a way to reduce excess capacity? | outsource more work | hire more staff | *sell an unused factory | refuse new orders | It lowers maximum output.
+C: Which activity is a toy company least likely to outsource? | office cleaning | payroll | *design of its toys | delivery | It is what makes the company special.
+C: A factory can make 5000 units and makes 4250. What is capacity utilisation? | 117.6% | 75% | *85% | 15% | 4250 ÷ 5000 × 100.
+C: Fixed costs are $90 000 and output rises from 3000 to 4500 units. What happens to fixed cost per unit? | it rises from $20 to $30 | it stays at $30 | it falls from $30 to $15 | *it falls from $30 to $20 | 90 000 ÷ 3000, then ÷ 4500.
+C: Making a part costs $12 in-house and $9 outside. For 20 000 parts, what is saved by outsourcing? | $180 000 | *$60 000 | $240 000 | $6667 | $3 × 20 000.
+C: Which is a problem of working at full capacity for a long time? | fixed costs per unit are at their highest | workers have too little to do | the firm looks unsuccessful | *no time to maintain machines | Breakdowns and stress become more likely.
+C: Which is a way to raise maximum capacity? | cut the price | *build an extra production line | sell unused machines | close on Mondays | It lets the firm produce more in total.
+Q: [5] Analyse one benefit to an airline of outsourcing its catering.
++ specialist can make meals more cheaply :: cheaper|lower cost|specialist|economies
++ because it serves many airlines or cooks in bulk :: many|bulk|scale|large
++ airline does not need kitchens or staff :: kitchen|chefs|equipment|own staff
++ can focus on flying and passengers :: focus|flying|flights|core|safety
++ higher profit or lower fares :: profit|fares|price
+A: A specialist company cooks meals in bulk for many airlines, so it has economies of scale and can supply them more cheaply. The airline does not have to pay for its own kitchens or chefs. Managers can focus on flights and passengers, and lower costs allow higher profit or lower fares.
+Q: [5] Analyse one disadvantage to a clothing brand of outsourcing its production.
++ less control over quality :: quality|control
++ applied, such as poor stitching or bad factory conditions :: stitch|seam|conditions|fabric|wages
++ customers complain or return goods :: return|complain|refund
++ harm to reputation :: reputation|image|brand name|trust
++ so sales or profit fall :: sales|profit|revenue
+A: The brand has less control over quality when another firm makes its clothes. If seams come apart, customers return items and leave bad reviews. News of poor conditions in the factory would also harm its reputation, even though it does not own the factory. Sales and profit may then fall by more than the saving in cost.

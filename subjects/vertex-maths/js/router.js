@@ -33,7 +33,7 @@ export function parseHash(hash) {
       if (b === 'run' && !c) return {name: 'test-run', params: {}, path};
       if (b === 'result' && /^\d{1,2}$/.test(c || '') && !d) return {name: 'test-result', params: {n: Number(c)}, path};
       return home;
-    case 'path': case 'review': case 'formulas': case 'gear': case 'me': case 'competitions': case 'imo':
+    case 'path': case 'review': case 'formulas': case 'gear': case 'me': case 'competitions': case 'imo': case 'drill': case 'cards': case 'past-papers':
       return b ? home : {name: a, params: {}, path};
     case 'problems':
       if (c) return home;
@@ -44,6 +44,16 @@ export function parseHash(hash) {
     case 'contest':
       if (!b || c) return home;
       return {name: 'contest', params: {id: b}, path};
+    case 'mock':
+      if (!b) return {name: 'mock', params: {}, path};
+      if (b === 'run' && !c) return {name: 'mock-run', params: {}, path};
+      if (b === 'result' && /^\d{1,3}$/.test(c || '') && !d) return {name: 'mock-result', params: {n: Number(c)}, path};
+      if (b === 'history' && !c) return {name: 'mock-history', params: {}, path};
+      if (b === 'for' && c && !d) return {name: 'mock', params: {contest: c}, path};
+      if (b === 'real' && c && !d) return {name: 'mock-real', params: {id: c}, path};
+      if (b === 'print' && c && !d) return {name: 'mock-print', params: {paper: c}, path};
+      if (b === 'challenge' && c && /^\d{1,10}$/.test(d || '')) return {name: 'mock-challenge', params: {token: c, seed: Number(d)}, path};
+      return home;
     case 'lab':
       if (c) return home;
       return {name: 'lab', params: {skill: b || null}, path};

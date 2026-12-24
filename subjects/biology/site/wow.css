@@ -1,0 +1,14 @@
+/* Fresh Biology: the first screen, on top of ../../wow.css. The inside of a living cell (site/cell.js); the words sit in the calm green on the left. */
+.start.fst .wow { --wow-top: 57px; --wow-sky: linear-gradient(80deg, #032a24, #05382f 40%, #0e6350 74%, #1b8467); --wow-sky-chip: #05302a; --wow-go: #d8f26b; --wow-go-ink: #10291f; }
+.start.fst .wow h1 { font: 300 clamp(44px, 6vw, 128px)/1.02 Jost, system-ui, sans-serif; letter-spacing: -.028em; color: #fff; }
+.start.fst .wow .wow-line { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(17px, 1.5vw, 27px); color: #e2f5ea; text-wrap: balance; } .start.fst .wow .wow-label { color: #c5f3a6; }
+.start.fst .wow-go { color: #10291f; } .start.fst .wow-go:hover { background: #e4f98a; }
+.wow-copy { grid-template-columns: minmax(0, 1fr); } /* a long lesson name on the button never widens the words */
+@media (min-width: 861px) { .start.fst .wow-copy { width: min(50%, 1400px); } }
+.wow-pick a b { font-weight: 500; } .wow-pick a small { display: none; }
+.wow-menu { height: 46px; } .start.fst .fst-more { padding-top: 26px; }
+.wow-scene > canvas.cell-ground { inset: -4%; width: 108%; height: 108%; } #life { touch-action: pan-y; cursor: grab; } #life.is-drag { cursor: grabbing; }
+.wow-scene > canvas { opacity: 0; transition: opacity .6s; } .wow-scene.is-ready > canvas { opacity: 1; }
+.cell-name { position: absolute; left: 0; top: 0; padding: 7px 15px 8px; border-radius: 999px; background: #05231e; color: #fff; font: 500 17px/1.3 Jost, system-ui, sans-serif; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s; } .cell-name.is-on { opacity: 1; }
+@media (max-width: 860px) and (orientation: portrait), (max-width: 620px) { .start.fst .wow h1 { font-size: clamp(42px, 12vw, 88px); } .start.fst .wow-copy { padding-top: 24px; } .start.fst .wow .wow-label { } }
+@media (max-height: 560px) and (min-width: 621px) { .start.fst .wow h1 { font-size: 44px; } }

@@ -1,0 +1,255 @@
+# 18 | A2 | Classification, biodiversity and conservation
+
+== 18.1 | Classification | What a species is, three domains, four kingdoms and the viruses.
+S: Biologists sort living things by shared ancestry. The word species has more than one definition, the largest groups are three domains, and viruses are sorted separately by their nucleic acid.
+<<<
+## What is a species?
+| Concept | Definition | Problem |
+| **Biological** | organisms that can interbreed to give fertile offspring | cannot be used for fossils or for organisms that reproduce asexually |
+| **Morphological** | organisms that share the same physical features | males, females and young may look different; different species may look alike |
+| **Ecological** | a population of individuals of the same species occupying the same niche | niches overlap and are hard to define |
+
+## Three domains
+| Domain | Cells | Notes |
+| **Bacteria** | prokaryotic | peptidoglycan walls |
+| **Archaea** | prokaryotic | many live in extreme places, such as hot springs and salt lakes |
+| **Eukarya** | eukaryotic | all organisms with nuclei |
+Archaea and Bacteria look alike but differ in important ways.
+| | Bacteria | Archaea |
+| Membrane lipids | fatty acids joined to glycerol by ester bonds | branched chains joined by ether bonds |
+| Ribosomal RNA | its own type | base sequences closer to those of Eukarya |
+| Cell wall | contains peptidoglycan | no peptidoglycan |
+
+## The hierarchy
+Domain, **kingdom, phylum, class, order, family, genus, species**. Each level holds fewer kinds of organism that are more alike.
+!analogy It works like an address: country, state, city, street, house.
+| Level | Human |
+| Kingdom | Animalia |
+| Phylum | Chordata |
+| Class | Mammalia |
+| Order | Primates |
+| Family | Hominidae |
+| Genus and species | *Homo sapiens* |
+
+## Four kingdoms of Eukarya
+| Kingdom | Cells | Feeding | Cell wall |
+| **Protoctista** | mostly single-celled, or groups of similar cells | autotrophic or heterotrophic | in some |
+| **Fungi** | mostly multicellular, made of threads called hyphae; yeast is single-celled | heterotrophic: digest food outside and absorb it | chitin |
+| **Plantae** | multicellular, with tissues and organs | autotrophic: photosynthesis | cellulose |
+| **Animalia** | multicellular, with tissues and organs; have a nervous system | heterotrophic: usually eat and digest inside | none |
+
+## Viruses
+Viruses are not cells, so they are outside the three domains. They are classified by the kind of nucleic acid they have, **RNA or DNA**, and whether it is **single- or double-stranded**.
+
+## Which kingdom? Work through the clues
+| Clue | Kingdom |
+| multicellular, no cell walls, eats others, nerves | Animalia |
+| cellulose walls, chloroplasts, multicellular | Plantae |
+| chitin walls, threads called hyphae, digests food outside the body | Fungi |
+| mostly single cells, or simple tissues, eukaryotic | Protoctista |
+
+## Worked example: naming
+The lion is *Panthera leo* and the tiger *Panthera tigris*. They share a **genus**, so they share a family and every level above. The house cat, *Felis catus*, is in the same family (Felidae) but a different genus.
+!exam Genus has a capital, species does not. Underline each word when you write by hand.
+
+## Where do viruses go?
+They are put in groups by the **type of nucleic acid** (DNA or RNA) and whether it is **single or double stranded**. They are not in any of the three domains.
+>>>
+W: Archaea are not a kind of bacteria, although both are prokaryotes.
+W: Fungi are not plants. Their walls are chitin and they do not photosynthesise.
+W: Names of species are in italics, or underlined by hand: *Homo sapiens*, with a capital only for the genus.
+M: Biological species concept :: a group of organisms that can **interbreed** to produce **fertile offspring**
+M: Differences between Archaea and Bacteria :: **membrane lipids**; **ribosomal RNA**; **cell wall** composition (no **peptidoglycan** in Archaea)
+M: Classifying viruses :: **RNA or DNA**; **single- or double-stranded**
+C: Which kingdom has chitin in its cell walls? | Plantae | Animalia | *Fungi | Protoctista | Plants have cellulose.
+C: Which list is in the correct order, largest group first? | class, phylum, order | *phylum, class, order | order, class, phylum | family, order, class | Kingdom, phylum, class, order, family, genus, species.
+C: What do Archaea and Bacteria share? | peptidoglycan walls | *cells without a nucleus | the same membrane lipids | the same rRNA | Both are prokaryotic.
+C: Why can the biological species concept not be used for fossils? | they are too old to date | *their breeding cannot be observed | they have no features | they have no names | The morphological concept is used.
+C: An organism has hyphae and a wall of chitin. What is it? | a plant | *a fungus | a bacterium | an animal | Both are features of the kingdom Fungi.
+C: *Panthera leo* and *Panthera tigris* share which level at the lowest? | species | order | *genus | kingdom | The first word is the same.
+C: How are viruses classified? | by the shape of the cell and its cell wall | by size of nucleus | by how they feed | *by type of nucleic acid and number of strands | They have no cells.
+C: Which is written correctly? | homo sapiens | *Homo sapiens | Homo Sapiens | HOMO sapiens | Genus with a capital, species without.
+C: Which single-celled organism belongs to Protoctista? | E. coli | yeast | *Plasmodium | HIV | It has a nucleus and is not a fungus.
+Q: [4] Compare the features of organisms in the kingdoms Fungi and Plantae.
++ both eukaryotic or have cell walls :: both
++ fungal walls contain chitin, plant walls cellulose :: chitin
++ fungi are heterotrophic, plants autotrophic or photosynthetic :: heterotroph|photosynth|autotroph
++ fungi are made of hyphae; plants have tissues and organs :: hyphae
++ fungi have no chloroplasts :: chloroplast
+A: Both have eukaryotic cells with cell walls. The walls of fungi contain chitin, while those of plants contain cellulose. Fungi are heterotrophic, but plants are autotrophic and photosynthesise. Most fungi are made of hyphae, and plants have tissues and organs.
+Q: [4] A scientist finds a single-celled organism in a hot spring. It has no nucleus, and its cell wall has no peptidoglycan. Explain which domain it belongs to and how to be sure.
++ Archaea :: archaea
++ no nucleus, so not Eukarya :: eukar
++ no peptidoglycan, so not Bacteria :: not bacteria|not a bacter|bacteria have|bacteria has
++ compare rRNA or membrane lipids :: rrna|ribosom|lipid|base sequence|dna
+A: It belongs to Archaea. With no nucleus it is not in Eukarya, and bacteria have peptidoglycan in their walls. To be sure, compare the base sequence of its ribosomal RNA, and its membrane lipids, with those of known species.
+
+== 18.2 | Biodiversity | Sampling a habitat and turning counts into numbers you can compare.
+S: Biodiversity has three levels. You measure it by random or systematic sampling, then use Simpson's index for diversity and correlation tests to link species to their environment.
+<<<
+## Key words
+!def Ecosystem | A unit made up of living organisms and their non-living environment, all interacting, in a given area.
+!def Niche | The role of an organism in its ecosystem: how it uses resources and interacts with other organisms and its environment.
+!def Biodiversity | The variety of ecosystems and habitats, of species (their number and relative abundance), and of alleles within each species.
+**Abiotic** factors are non-living, such as light, pH and temperature. **Biotic** factors are living, such as predators and competitors.
+
+## Why sample at random?
+You cannot count everything, so you take samples. **Random** sampling avoids **bias**, so the results represent the whole area. Lay out two tape measures as axes and use random numbers as coordinates.
+
+## Choosing a method
+| Method | Use |
+| **Frame quadrat** | plants and slow animals; record number, or percentage cover |
+| **Line transect** | which species touch a line, where the habitat changes gradually |
+| **Belt transect** | quadrats along a line, to show how abundance changes, such as up a rocky shore |
+| **Mark–release–recapture** | animals that move |
+!eq species density = [[total number counted|area sampled]] | For example 24 plants in 10 quadrats of 0.25 m² is 24 ÷ 2.5 = 9.6 per m².
+
+## The Lincoln index
+Catch a sample, mark it harmlessly and release it. Later, catch a second sample and count how many are marked.
+!eq N = [[n_{1} × n_{2}|m_{2}]] | n₁ marked and released first; n₂ total in the second sample; m₂ marked ones in the second sample.
+!eg 40 beetles are marked. Later 50 are caught, of which 8 are marked. N = 40 × 50 ÷ 8 = **250**.
+It assumes that marked animals mix fully, that marks do not affect survival or rub off, and that there is little birth, death or migration between samples.
+
+## Simpson's index of diversity
+!eq D = 1 − Σ([[n|N]])^{2} | n number of individuals of one species; N total of all species.
+| Species | n | n/N | (n/N)² |
+| A | 50 | 0.5 | 0.25 |
+| B | 30 | 0.3 | 0.09 |
+| C | 20 | 0.2 | 0.04 |
+| Total | 100 | | 0.38 |
+D = 1 − 0.38 = **0.62**. Values run from 0 to 1. A **high** D means high diversity: many species, none dominating, and usually a more **stable** ecosystem. A low D means one or two species dominate.
+
+## Correlation
+Plot a scatter graph first, then test it.
+| Test | Use when |
+| **Pearson's linear correlation** | data for both variables are continuous and normally distributed, and the graph looks like a straight line |
+| **Spearman's rank correlation** | data can be ranked, or are not normally distributed, or the pattern is not a straight line |
+Both give a value from −1 (perfect negative) through 0 (none) to +1 (perfect positive). Compare it with a critical value for the number of pairs. Formulae are given in the exam.
+!warn Correlation does not prove that one thing causes the other.
+
+## Worked example: Spearman's rank
+Distance from a stream and number of ferns in six quadrats:
+| Rank of distance | 1 | 2 | 3 | 4 | 5 | 6 |
+| Rank of ferns | 6 | 5 | 3 | 4 | 2 | 1 |
+| D | −5 | −3 | 0 | 0 | 3 | 5 |
+| D² | 25 | 9 | 0 | 0 | 9 | 25 |
+ΣD² = 68. rₛ = 1 − (6 × 68) ÷ (6 × (36 − 1)) = 1 − 408 ÷ 210 = **−0.94**.
+The critical value for six pairs at p = 0.05 is 0.886, so there is a significant **negative** correlation: ferns are fewer further from the stream.
+!warn A correlation does not prove a **cause**. Shade or soil may change with distance as well.
+
+## Percentage cover or frequency?
+Count animals and large plants. Use **percentage cover** for grass or moss, where one plant cannot be told from another. **Frequency** is the share of quadrats that contain the species.
+>>>
+W: Species richness is only the number of species. Diversity also takes in how evenly individuals are shared among them.
+W: A transect is systematic, not random. Use it where conditions change along a line.
+W: In the Lincoln index you divide by the number of marked animals recaptured, not by the second sample.
+M: Three levels of biodiversity :: number and range of **ecosystems and habitats**; number of **species** and their **relative abundance**; **genetic variation** within each species
+M: Why random sampling :: avoids **bias**, so the sample is **representative** of the whole area
+M: High value of Simpson's index :: **high diversity**, no species **dominant**, **stable** ecosystem
+C: 60 snails are marked. Later 45 are caught and 9 are marked. What is the estimate? | 135 | 270 | *300 | 405 | 60 × 45 ÷ 9 = 300.
+C: Which method best shows how seaweeds change from low to high tide? | random quadrats | *a belt transect | mark–release–recapture | a pitfall trap | The conditions change along a line.
+C: Two woods have five species each, but one has a much higher D. Why? | its trees are older and taller than the others | *its individuals are more evenly spread among species | it has more trees | it was sampled twice | D depends on evenness as well as number of species.
+C: What does a Spearman value of −0.85 suggest? | no correlation | *a strong negative correlation | a weak positive correlation | a mistake | As one variable rises, the other tends to fall.
+C: Which assumption is needed for the Lincoln index? | half the animals are marked | *marked animals mix with the rest | the area is random | animals do not move | Otherwise the second sample would not be representative.
+C: A species is found in 14 of 40 quadrats. What is its frequency? | 14% | 28% | 286% | *35% | 14 ÷ 40.
+C: 50 fish are marked. A later catch of 80 has 10 marked. What is the estimate? | 160 | *400 | 625 | 130 | 50 × 80 ÷ 10.
+C: What does a correlation of −0.94 between distance and ferns mean? | *ferns fall as distance rises | distance causes ferns to die for certain | there is no link | ferns rise with distance | It is a strong negative correlation.
+C: Which is best for estimating moss on a wall? | counting plants | *percentage cover | mark and recapture | a sweep net | Single plants cannot be told apart.
+C: In a sample, D is 0.12. What does this suggest? | very high biodiversity | no species are present | *one species is much more common than the rest | all of the species are equally common in it | A low value means low diversity.
+C: How should quadrats be placed to avoid bias? | where plants look interesting | in the sunniest place | *with random coordinates | along the path | Each part has the same chance.
+Q: [4] Describe how you would estimate the size of a population of woodlice in a garden.
++ catch a sample, mark and release :: mark
++ with a harmless mark that does not affect survival :: harmless|not affect|non toxic|does not harm
++ leave time to mix with the population :: time|mix
++ catch a second sample and count the marked ones :: second
++ use N = n1 × n2 ÷ m2 :: divide|÷|multipl|lincoln
+A: Catch a sample of woodlice, count them, and mark each with a small, harmless spot of paint. Release them and leave them for a day, so that they mix with the others. Catch a second sample and count how many are marked. Multiply the numbers in the two samples and divide by the number recaptured with marks.
+Q: [3] A pond has 12 snails, 6 beetles and 2 newts. Calculate Simpson's index of diversity.
++ N = 20, proportions 0.6, 0.3, 0.1 :: 0.6
++ squares 0.36 + 0.09 + 0.01 = 0.46 :: 0.46
++ D = 0.54 :: 0.54
+A: N = 20, so the values of n/N are 0.6, 0.3 and 0.1. Their squares add to 0.36 + 0.09 + 0.01 = 0.46. D = 1 − 0.46 = 0.54.
+Q: [4] In a hedge there are 10 ladybirds, 6 spiders and 4 beetles. In a field margin D is 0.35. Calculate D for the hedge and compare the two.
++ N = 20 and fractions 0.5, 0.3, 0.2 :: 0.5|0.25
++ squares add to 0.38 :: 0.38
++ D = 0.62 :: 0.62
++ hedge is more diverse, numbers more even :: hedge & more|higher
+A: There are 20 animals, so the fractions are 0.5, 0.3 and 0.2. Their squares add to 0.25 + 0.09 + 0.04 = 0.38, so D = 1 − 0.38 = 0.62. The hedge is more diverse than the field margin, and no one species is as dominant.
+
+== 18.3 | Conservation | Why species disappear and what zoos, seed banks and treaties can do.
+S: Human activity is driving many species to extinction. Conservation protects them in their habitats and outside them, helps them breed and controls trade.
+<<<
+## Why species become extinct
+| Cause | Example |
+| **Climate change** | coral bleaching in warmer seas; polar bears losing sea ice |
+| **Competition** | grey squirrels and red squirrels in Britain |
+| **Hunting by humans** | rhinos killed for their horns |
+| **Degradation and loss of habitat** | rainforest cleared for crops |
+
+## Reasons for keeping biodiversity
+- **Ecological**: food webs and stable ecosystems; recycling of nutrients; trees take in carbon dioxide and protect soil.
+- **Economic**: new medicines, timber, tourism, wild relatives of crops as a source of alleles.
+- **Ethical and aesthetic**: other species have a right to exist, and people enjoy nature.
+
+## Ways to protect species
+| Method | How it helps | Limits |
+| **National parks** and **marine parks** | protect whole habitats; control hunting, fishing, building and tourism | cost of policing; conflict with local people |
+| **Zoos** | captive breeding, research, education, returning animals to the wild | small populations, inbreeding; animals may not learn to survive in the wild |
+| **Botanic gardens** | grow and study rare plants, and return them to the wild | few individuals |
+| **Seed banks** | store seeds dry and cold, a lot of genetic variation in a small space | seeds must be germinated from time to time; some seeds cannot be dried |
+| **Frozen zoos** | store sperm, eggs, embryos and tissue in liquid nitrogen at −196 °C | expensive; need surrogate mothers |
+
+## Assisted reproduction for endangered mammals
+!flow IVF with a surrogate | Hormones make a female release several eggs | Eggs are collected and mixed with sperm in a dish (IVF) | Embryos grow for a few days | Embryo transfer into the uterus of a surrogate, often of a common related species | The surrogate gives birth
+The rare female can have many offspring without the risk of pregnancy, and frozen sperm from distant zoos keeps up genetic variation.
+
+## Controlling invasive species
+!def Invasive species | A species introduced to an area where it is not native, which spreads and harms native species or the ecosystem.
+They may have no natural predators there. They **compete** with native species, **eat** them or bring **disease**. Cane toads in Australia poison the animals that eat them.
+
+## International bodies
+| | What it does |
+| **IUCN** (International Union for Conservation of Nature) | assesses how close each species is to extinction and publishes the **Red List** |
+| **CITES** (Convention on International Trade in Endangered Species of Wild Fauna and Flora) | an agreement between governments that **controls trade** in listed species and their products, such as ivory |
+
+## Case: wolves return to Yellowstone
+Wolves were removed from Yellowstone National Park in the USA by the 1920s. Elk increased and ate young trees. In 1995 and 1996 wolves were brought back from Canada. Elk fell in number, and in some places willow and aspen grew again. Scientists still argue about how much was due to wolves and how much to drought and hunting.
+Lesson: one species can affect a whole ecosystem, but cause is hard to prove.
+
+## Weighing the methods
+| | Zoo | Protected area | Seed bank |
+| species kept | few | many together | very many plants |
+| habitat kept | no | **yes** | no |
+| cost for each species | high | medium | low |
+| main risk | inbreeding | poaching, fire | seeds lose the power to germinate |
+A good answer often says that zoos and seed banks **support** protected areas but do not replace them.
+>>>
+W: IUCN assesses and advises; CITES controls international trade. Do not swap them.
+W: A seed bank keeps genetic diversity, so seeds should come from many plants, not one.
+W: "Alien" means not native. Only those that spread and do harm are invasive.
+M: Role of CITES :: **bans or controls international trade** in **endangered species** and products made from them
+M: Why use a surrogate :: the endangered female is **not at risk** from pregnancy and can **give more eggs**
+M: Reasons to control invasive species :: they **compete** with, **eat** or **infect** native species, **reducing biodiversity**
+C: Which organisation publishes the Red List? | CITES | *IUCN | WHO | a national park | It lists species by their risk of extinction.
+C: Why are seeds in a seed bank dried and frozen? | to kill any insects that are inside them | *to slow their respiration so they live longer | to make them germinate | to change their genes | Low temperature and water content slow metabolism.
+C: What is a risk of breeding from a few animals in a zoo? | too much variation | *inbreeding | hybrid vigour | migration | Harmful recessive alleles are more likely to be homozygous.
+C: Which is stored in a frozen zoo? | living adults | seeds only | *sperm, eggs and embryos | food | They are kept in liquid nitrogen.
+C: Why is a protected habitat often better than a zoo? | it needs no staff | animals never die there | it is always smaller | *it keeps whole communities of species | Food webs and habitats are kept together.
+C: What does CITES control? | the temperature of seed banks | fishing within one country | the naming of species | *international trade in endangered species | It lists species that may not be freely traded.
+C: Why are seeds from a bank grown from time to time? | to replace old seeds with improved varieties | to change their genes | *to check they still germinate and to make fresh seed | to feed zoo animals | Seeds slowly lose viability.
+C: Why are invasive species often successful? | they are always larger | they never reproduce | *they have few natural predators in the new place | they grow only in places that nobody uses | Their numbers rise without control.
+C: Which practice helps a zoo to avoid inbreeding? | keeping one pair for life | *moving animals between zoos using breeding records | feeding them more | keeping them apart | Records show which animals are related.
+Q: [4] Explain how zoos can help to conserve an endangered mammal.
++ captive breeding to increase numbers :: breed
++ exchange animals or sperm between zoos to keep genetic diversity :: genetic diversity|genetic variation|inbreeding|exchange
++ assisted reproduction such as IVF :: ivf|artificial insemination|embryo|surrogate
++ release into the wild :: wild|reintroduc|release
++ research or education :: educat|research
+A: Zoos can run captive breeding programmes to increase numbers. They exchange animals or sperm with other zoos to avoid inbreeding. They can use IVF and surrogate mothers to give more offspring. Some animals can then be released into the wild, and visitors are educated about the species.
+Q: [5] A small island has a rare bird that nests on the ground. Rats have arrived by ship. Discuss how the bird might be saved.
++ rats eat eggs or chicks :: egg|chick
++ trap or poison rats :: trap|poison|remove
++ risk to other animals or rats return :: return|other animals|other species|checks|ships
++ captive breeding or move birds to a rat-free island :: captive|another island|zoo|breed
++ monitor numbers, or keep genetic diversity :: monitor|count|genetic|inbreed
+A: Rats eat eggs and chicks, so they should be trapped or poisoned, with care that other animals do not take the bait. Ships must be checked so that rats do not return. Meanwhile, some birds could be moved to another island or bred in captivity. Numbers should be counted each year, and unrelated pairs chosen to keep genetic diversity.

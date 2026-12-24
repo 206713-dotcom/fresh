@@ -80,7 +80,7 @@
       ],
       "chart": {},
       "narration": {
-        "text": "At Northgate Medical Devices, a final inspection gate holds back faulty syringe assemblies. Workers check 2,000 units each week, and about 5 percent fail. Each failure costs 12 dollars to rework. The manager wonders whether checking at the end is enough. Watch red defective units drop out at the gate while good units move to packing, and a cost meter tick upward.",
+        "text": "At Northgate Medical Devices, a final inspection gate holds back faulty syringe assemblies. Workers check 2,000 units each week, and about 5 percent fail. Each failure costs 12 pounds to rework. The manager wonders whether checking at the end is enough. Watch red defective units drop out at the gate while good units move to packing, and a cost meter tick upward.",
         "words": 62,
         "wpm": 155.0,
         "captions": [
@@ -97,7 +97,7 @@
           {
             "in": 9.29,
             "out": 12.0,
-            "text": "Each failure costs 12 dollars to rework."
+            "text": "Each failure costs 12 pounds to rework."
           },
           {
             "in": 12.0,
@@ -383,7 +383,7 @@
       "labels": [
         "Output: 2,000 units a week",
         "Defect rate: 5 percent",
-        "Rework cost: $12 each"
+        "Rework cost: £12 each"
       ],
       "elements": [
         {
@@ -410,7 +410,7 @@
           "type": "cost_tile",
           "id": "cost",
           "value": 1200,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Weekly rework cost"
         }
       ],
@@ -429,12 +429,12 @@
         },
         {
           "at_sec": 135,
-          "directive": "A 1,200 dollar cost tile flips up beside the bin"
+          "directive": "A 1,200 pound cost tile flips up beside the bin"
         }
       ],
       "chart": {},
       "narration": {
-        "text": "Let's calculate the cost of failure before improvement. Northgate makes 2,000 assemblies a week and 5 percent are defective. Multiply 2,000 by 5 percent, which is 2,000 times 0.05, giving 100 defective units. Each one costs 12 dollars to rework. Multiply 100 by 12 and the weekly rework bill is 1,200 dollars. Watch the output counter split, 100 red units slide into a rework bin, and a 1,200 dollar cost tile appear.",
+        "text": "Let's calculate the cost of failure before improvement. Northgate makes 2,000 assemblies a week and 5 percent are defective. Multiply 2,000 by 5 percent, which is 2,000 times 0.05, giving 100 defective units. Each one costs 12 pounds to rework. Multiply 100 by 12 and the weekly rework bill is 1,200 pounds. Watch the output counter split, 100 red units slide into a rework bin, and a 1,200 pound cost tile appear.",
         "words": 72,
         "wpm": 135.0,
         "captions": [
@@ -456,17 +456,17 @@
           {
             "in": 118.667,
             "out": 121.778,
-            "text": "Each one costs 12 dollars to rework."
+            "text": "Each one costs 12 pounds to rework."
           },
           {
             "in": 121.778,
             "out": 127.111,
-            "text": "Multiply 100 by 12 and the weekly rework bill is 1,200 dollars."
+            "text": "Multiply 100 by 12 and the weekly rework bill is 1,200 pounds."
           },
           {
             "in": 127.111,
             "out": 136,
-            "text": "Watch the output counter split, 100 red units slide into a rework bin, and a 1,200 dollar cost tile appear."
+            "text": "Watch the output counter split, 100 red units slide into a rework bin, and a 1,200 pound cost tile appear."
           }
         ]
       }
@@ -482,7 +482,7 @@
       "labels": [
         "Defect rate falls to 2 percent",
         "40 defective units a week",
-        "Saving: $720 per week"
+        "Saving: £720 per week"
       ],
       "elements": [
         {
@@ -496,7 +496,7 @@
           "type": "cost_tile",
           "id": "new_cost",
           "value": 480,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Weekly rework cost"
         },
         {
@@ -504,14 +504,14 @@
           "id": "saving",
           "from": 0,
           "to": 720,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Weekly saving"
         },
         {
           "type": "annual_tile",
           "id": "annual",
           "value": 36000,
-          "prefix": "$",
+          "prefix": "£",
           "label": "Saving over 50 weeks"
         }
       ],
@@ -522,20 +522,20 @@
         },
         {
           "at_sec": 146,
-          "directive": "The rework cost tile flips from 1,200 to 480 dollars"
+          "directive": "The rework cost tile flips from 1,200 to 480 pounds"
         },
         {
           "at_sec": 157,
-          "directive": "A saving counter climbs to 720 dollars a week"
+          "directive": "A saving counter climbs to 720 pounds a week"
         },
         {
           "at_sec": 167,
-          "directive": "Fifty week icons march past and the total reaches 36,000 dollars"
+          "directive": "Fifty week icons march past and the total reaches 36,000 pounds"
         }
       ],
       "chart": {},
       "narration": {
-        "text": "After quality assurance and kaizen at Northgate, the defect rate falls to just 2 percent. Now 2,000 times 0.02 gives 40 defective units. At 12 dollars each, rework costs 480 dollars a week. That is 1,200 minus 480, a saving of 720 dollars every week. Across 50 working weeks, 720 times 50 equals 36,000 dollars saved. Watch the red bin shrink from 100 to 40 units while the saving counter climbs to 36,000.",
+        "text": "After quality assurance and kaizen at Northgate, the defect rate falls to just 2 percent. Now 2,000 times 0.02 gives 40 defective units. At 12 pounds each, rework costs 480 pounds a week. That is 1,200 minus 480, a saving of 720 pounds every week. Across 50 working weeks, 720 times 50 equals 36,000 pounds saved. Watch the red bin shrink from 100 to 40 units while the saving counter climbs to 36,000.",
         "words": 73,
         "wpm": 136.9,
         "captions": [
@@ -552,17 +552,17 @@
           {
             "in": 146.082,
             "out": 150.466,
-            "text": "At 12 dollars each, rework costs 480 dollars a week."
+            "text": "At 12 pounds each, rework costs 480 pounds a week."
           },
           {
             "in": 150.466,
             "out": 155.726,
-            "text": "That is 1,200 minus 480, a saving of 720 dollars every week."
+            "text": "That is 1,200 minus 480, a saving of 720 pounds every week."
           },
           {
             "in": 155.726,
             "out": 160.548,
-            "text": "Across 50 working weeks, 720 times 50 equals 36,000 dollars saved."
+            "text": "Across 50 working weeks, 720 times 50 equals 36,000 pounds saved."
           },
           {
             "in": 160.548,

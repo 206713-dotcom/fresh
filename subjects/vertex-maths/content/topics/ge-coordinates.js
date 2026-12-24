@@ -341,7 +341,7 @@ export default {
         const B = [A[0] + 2 * r.nonzero(-6, 6), A[1] + 2 * r.nonzero(-6, 6)];
         const M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
         if (kind === 'mid') return {calc: false, prompt: `Find the midpoint of the segment joining $${P2(A)}$ and $${P2(B)}$.`, answer: {type: 'point', value: M},
-          hint: 'Average the coordinates.', solution: [`$\\left(\\frac{${A[0]} + ${B[0]}}{2}, \\frac{${A[1]} + ${B[1]}}{2}\\right) = ${P2(M)}$`]};
+          hint: 'Average the coordinates.', solution: [`$\\left(\\frac{${A[0]} + ${B[0] < 0 ? `(${B[0]})` : B[0]}}{2}, \\frac{${A[1]} + ${B[1] < 0 ? `(${B[1]})` : B[1]}}{2}\\right) = ${P2(M)}$`]};
         return {calc: false, prompt: `$M${P2(M)}$ is the midpoint of $AB$, where $A = ${P2(A)}$. Find $B$.`, answer: {type: 'point', value: B},
           hint: 'Take the step from $A$ to $M$ once more.', solution: [`From $A$ to $M$ the step is $(${M[0] - A[0]}, ${M[1] - A[1]})$.`, `$B = 2M - A = ${P2(B)}$.`]};
       }
@@ -395,13 +395,13 @@ export default {
         [a1, b1] = norm(a1, b1); [a2, b2] = norm(a2, b2);
         const c1 = a1 * X + b1 * Y, c2 = a2 * X + b2 * Y;
         const slopeForm = r.chance(0.4);
-        const m = r.nonzero(-4, 4), k = Y - m * X;
+        const m0 = r.nonzero(-4, 4), m = m0 * b2 === -a2 ? -m0 : m0, k = Y - m * X;   // never the same line as the second
         const L1 = slopeForm ? `y = ${lineTex(m, 1, k)}` : stdTex(a1, b1, c1);
         return {calc: false,
           prompt: `Find the point where the lines $${L1}$ and $${stdTex(a2, b2, c2)}$ meet.`,
           answer: {type: 'point', value: [X, Y]},
           hint: slopeForm ? 'Substitute the first equation into the second.' : 'Eliminate one variable: scale the equations so that the $x$ (or $y$) coefficients match.',
-          solution: [slopeForm ? `Substitute $y = ${lineTex(m, 1, k)}$ into the second equation and solve for $x$: $x = ${X}$.` : `Multiply the first equation by $${b2}$ and the second by $${b1}$, then subtract to eliminate $y$: $${a1 * b2 - a2 * b1}x = ${c1 * b2 - c2 * b1}$, so $x = ${X}$.`,
+          solution: [slopeForm ? `Substitute $y = ${lineTex(m, 1, k)}$ into the second equation and solve for $x$: $x = ${X}$.` : `Multiply the first equation by $${b2}$ and the second by $${b1}$, then subtract to eliminate $y$: $${tex.term(a1 * b2 - a2 * b1, 'x', 1)} = ${c1 * b2 - c2 * b1}$, so $x = ${X}$.`,
             `Then $y = ${Y}$, so the lines meet at $${P2([X, Y])}$. Check in both equations.`]};
       }
     },

@@ -87,10 +87,19 @@ export function setupWorkshop(read, write) {
   const select = get('workshop-skill');
   const draft = get('workshop-draft');
   const status = get('workshop-status');
+  const photoPanel = get('workshop-photo-import');
+  const photoButton = get('workshop-photo');
+  photoPanel.innerHTML = AnswerPhotoImport.markup('workshop-ocr');
+  const resetPhoto = AnswerPhotoImport.wire(photoPanel, photoButton, draft, () => select.value);
+  photoButton.hidden = false;
+  window.addEventListener('hashchange', resetPhoto);
   groupedQuestions(select, cases, item => [item.group ?? 'Core exercises', item.id, item.title]);
+  const requested = new URLSearchParams(location.search).get('skill');
+  if (cases.some(item => item.id === requested)) select.value = requested;
 
   const steps = [...document.querySelectorAll('[data-map-step]')];
   function showStep(step, focus = false) {
+    if (step !== 'write') resetPhoto();
     for (const button of steps) {
       const current = button.dataset.mapStep === step;
       if (current) button.setAttribute('aria-current','step');
@@ -100,7 +109,7 @@ export function setupWorkshop(read, write) {
     if (step === 'compare') {
       get('map-your-draft').textContent = draft.value.trim() ? 'Your revision: ' + draft.value.trim() : 'Write a revision to compare it here.';
     }
-    if (focus) get('map-' + step).querySelector('h3').focus();
+    if (focus) get('map-' + step).querySelector('[tabindex]').focus();
   }
 
   for (const button of steps) {
@@ -120,7 +129,7 @@ export function setupWorkshop(read, write) {
     get('map-write-brief').textContent = item.brief;
     draft.value = read('workshop:' + item.id) ?? '';
     status.textContent = draft.value ? 'Revision restored' : '';
-    get('workshop-practice').href = '?task=' + (item.task ?? item.id) + '#practice';
+    get('workshop-practice').href = 'english/desk.html#t/' + encodeURIComponent(item.task ?? item.id);
     get('workshop-versions').replaceChildren(...item.versions.map(([name,text,explanation]) => {
       const article = document.createElement('article');
       for (const [tag,value] of [['h3',name],['p',text],['p',explanation]]) {

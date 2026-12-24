@@ -19,6 +19,20 @@ const fullAnswer = 'Uncertainty about future income, so precautionary saving pro
 const strongAnswer = 'One reason is to have money for emergencies. If someone loses their job, the savings let the family keep paying for food and bills.\n\n' +
   'Another reason is to earn interest. Putting money in the bank gives a return, so the household can afford more things in the future.';
 const offTopic = 'My favourite football team won the cup last weekend and we celebrated with pizza and a movie at my friend’s house.';
+// A model's mark counts only as far as its credits quote the student (subjects/economics/tests/marking-evidence.test.mjs):
+// these are credits that do, one per mark.
+const fullCredits = [
+  { criterion: 'Precautionary saving', evidence: 'Uncertainty about future income' },
+  { criterion: 'Linked: emergency fund', evidence: 'precautionary saving provides an emergency fund' },
+  { criterion: 'Future large purchase', evidence: 'A future large purchase' },
+  { criterion: 'Linked: avoids borrowing costs', evidence: 'households can avoid some borrowing costs' }
+];
+const strongCredits = [
+  { criterion: 'Precautionary saving', evidence: 'money for emergencies' },
+  { criterion: 'Linked: spending continues after a job loss', evidence: 'the savings let the family keep paying for food and bills' },
+  { criterion: 'Interest on deposits', evidence: 'to earn interest' },
+  { criterion: 'Linked: future purchasing power', evidence: 'the household can afford more things in the future' }
+];
 
 test('readGrade reads clean JSON, code fences and surrounding chatter', () => {
   assert.deepEqual(s.readGrade('{"score": 3, "feedback": "Both reasons are stated.", "credits": []}', 4),
@@ -50,17 +64,23 @@ test('readGrade rejects replies with no usable score, or a score above the cap',
 
 test('a usable score without feedback still gives a mark and a short, specific comment', () => {
   const grade = s.readGrade('{"score": 4, "one: linked explanation of each", None, None}', 4);
-  const result = s.finishGrade(saving, fullAnswer, grade);
+  // the scrambled reply lost its credits, so nothing it claims is quoted from the student: no marks, and a comment saying so
+  const lost = s.finishGrade(saving, fullAnswer, grade);
+  assert.equal(lost.score, 0);
+  assert.match(lost.feedback, /No creditable point/);
+  assert.deepEqual(lost.credits, []);
+  // with its credits the same reply earns its mark, and the missing feedback is written for it
+  const result = s.finishGrade(saving, fullAnswer, { ...grade, credits: fullCredits });
   assert.equal(result.score, 4);
   assert.match(result.feedback, /full marks/);
-  assert.deepEqual(result.credits, []);
+  assert.equal(result.credits.length, 4);
 });
 
 test('the score stays within the cap and the verified mark-scheme result wins when it is at least as high', () => {
-  assert.equal(s.finishGrade(saving, fullAnswer, { score: 9, feedback: '', credits: [] }).score, 4);
+  assert.equal(s.finishGrade(saving, fullAnswer, { score: 9, feedback: '', credits: [...fullCredits, { criterion: 'Extra', evidence: 'saving accumulates funds' }] }).score, 4);
   const verified = { score: 3, feedback: 'Credited: a; b; c.', credits: [], provisional: true };
-  assert.equal(s.finishGrade(saving, fullAnswer, { score: 2, feedback: 'x', credits: [] }, verified), verified);
-  assert.equal(s.finishGrade(saving, fullAnswer, { score: 4, feedback: '', credits: [] }, verified).score, 4);
+  assert.equal(s.finishGrade(saving, fullAnswer, { score: 2, feedback: 'x', credits: fullCredits }, verified), verified);
+  assert.equal(s.finishGrade(saving, fullAnswer, { score: 4, feedback: '', credits: fullCredits }, verified).score, 4);
 });
 
 test('credits must quote the student; an invented point earns no credit line', () => {
@@ -91,7 +111,8 @@ test('coaching sections differ, and "what worked" quotes only the student', () =
   const sections = c => [c.strengths, c.gaps, c.next];
   const distinct = c => new Set(sections(c).map(t => t.toLowerCase().replace(/[^a-z]/g, ''))).size === 3;
   const partial = s.finishGrade(saving, 'One reason is to have money for emergencies. If someone loses their job, the savings let the family keep paying for food and bills.',
-    { score: 2, feedback: 'Give a second reason.', credits: [] });
+    { score: 2, feedback: 'Give a second reason.', credits: strongCredits.slice(0, 2) });
+  assert.equal(partial.score, 2);
   const c1 = s.schemeCoaching(saving, partial, 'One reason is to have money for emergencies. If someone loses their job, the savings let the family keep paying for food and bills.');
   assert.ok(distinct(c1), JSON.stringify(c1));
   for (const line of c1.strengths.split('\n')) {
@@ -99,7 +120,7 @@ test('coaching sections differ, and "what worked" quotes only the student', () =
     assert.ok(/earned/.test(text) || 'One reason is to have money for emergencies. If someone loses their job, the savings let the family keep paying for food and bills.'.includes(text), line);
   }
   // a scrambled reply whose feedback was lost no longer repeats one mark-scheme sentence three times
-  const c2 = s.schemeCoaching(saving, s.finishGrade(saving, fullAnswer, { score: 3, feedback: '', credits: [] }), fullAnswer);
+  const c2 = s.schemeCoaching(saving, s.finishGrade(saving, fullAnswer, { score: 3, feedback: '', credits: fullCredits }), fullAnswer);
   assert.ok(distinct(c2), JSON.stringify(c2));
   const c3 = s.schemeCoaching(saving, { score: 0, feedback: 'No creditable point from the mark scheme was found in this answer.' }, 'Inflation.');
   assert.ok(distinct(c3), JSON.stringify(c3));
@@ -146,11 +167,11 @@ test('off-topic text is recognised without flagging real answers, figures or sho
 });
 
 test('full marks from the second reading do not keep feedback written for a lower mark', () => {
-  const raised = s.finishGrade(saving, strongAnswer, { score: 4, raised: true, credits: [],
+  const raised = s.finishGrade(saving, strongAnswer, { score: 4, raised: true, credits: strongCredits,
     feedback: 'Connect the economic point to a real limitation, such as spending on luxury items.' });
   assert.equal(raised.score, 4);
   assert.match(raised.feedback, /full marks/);
-  const partial = s.finishGrade(saving, strongAnswer, { score: 3, raised: true, credits: [],
+  const partial = s.finishGrade(saving, strongAnswer, { score: 3, raised: true, credits: strongCredits,
     feedback: 'Explain how interest raises future purchasing power.' });
   assert.equal(partial.feedback, 'Explain how interest raises future purchasing power.');
 });

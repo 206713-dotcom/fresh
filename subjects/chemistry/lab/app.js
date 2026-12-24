@@ -99,8 +99,6 @@ function updateGrid(){const W=vw()/view.s,H=vh()/view.s,sp=view.s<0.18?400:view.
   const c=document.getElementById('dotc');c.setAttribute('cx',sp/2);c.setAttribute('cy',sp/2);c.setAttribute('r',(1.3/view.s).toFixed(2));
   document.getElementById('dotRect').style.display=showGrid?'':'none';}
 
-function liquidSVG(it,w,h){const d=REG[it.type];if(!d.liquid||!(it.fill>0))return '';const L=d.liquid(w,h),top=L.bottom-(L.bottom-L.top)*Math.min(1,it.fill);
-  return `<clipPath id="lq-${it.id}"><rect x="-5" y="${top}" width="${w+10}" height="${h}"/></clipPath><path class="g-liquid" d="${L.d}" clip-path="url(#lq-${it.id})" style="fill:${it.liquidColor||'var(--glass-edge)'}"/>`;}
 function artOf(it){const d=REG[it.type],{w,h}=dims(it);
   const tr=it.state.flip?`translate(${w} ${h}) scale(-1 -1)`:it.state.mirror?`translate(${w} 0) scale(-1 1)`:'';
   if(tr)return `<rect class="hit" x="-5" y="-5" width="${w+10}" height="${h+10}"/><g transform="${tr}">`+d.draw(w,h,it,ctx)+'</g>';
@@ -391,7 +389,7 @@ function buildExample(){items=[];nextId=1;selId=null;
   add('balance',1000,null);add('basin',1000,FLOOR-54);add('spatula',1135,null);add('washbottle',1245,null);layout();}
 
 /* ===================== BOOT ===================== */
-window.Lab={register,REG,get items(){return items},add:addItem,select:id=>{selId=id;renderAll();},render:renderAll,on,commit,layout,
+window.Lab={register,REG,get items(){return items},get selected(){return sel()},add:addItem,select:id=>{selId=id;renderAll();},render:renderAll,on,commit,layout,
   setFill(id,frac,color){const it=byId(id);if(!it)return;it.fill=frac;if(color)it.liquidColor=color;commit();renderStage();}};
 function start(data){
   try{const l=localStorage.getItem(KEY+'.labels');if(l!==null)showLabels=l==='1';}catch(e){}

@@ -45,6 +45,8 @@ const API = {
   state() { const u = Auth.S.user; return u ? { name: u.name, coins: u.coins, xp: u.xp, weekXp: u.weekXp, streak: u.streak, equipped: Object.assign({}, u.equipped), theme: Game.theme(), isAdmin: !!Auth.S.isAdmin, syllabus: sylCount(), goals: (Auth.S.goals || []).map(g => Object.assign({}, g)), announcements: (Auth.S.announcements || []).length } : null; },
   avatarHTML: size => { const u = Auth.S.user; return u ? Game.avatar(u.equipped, u.name, size || 32) : ''; },
   ready: () => Auth.boot(),
+  /* the owner's search-box passphrase: true when it matches, and then the admin panel opens */
+  async owner(text) { if (!(await ownerCheck(text))) return false; ownerPanel(); return true; },
   loadThree
 };
 window.DTLabs = API;

@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "video_id": "VID_U2_0102",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Duties and responsibilities",
+              "s": "the job Aisha will do, and what the bakery must provide",
+              "c": "accent"
+            },
+            {
+              "l": "Working hours",
+              "s": "the start time and the length of a shift",
+              "c": "accent2"
+            },
+            {
+              "l": "Holiday entitlement",
+              "s": "her paid days off each year",
+              "c": "good"
+            },
+            {
+              "l": "Sick pay",
+              "s": "what she receives when illness keeps her away",
+              "c": "warn"
+            }
+          ],
+          "note": "Each clause names one promise"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "40 hours",
+              "l": "Working hours",
+              "s": "each week",
+              "c": "accent"
+            },
+            {
+              "v": "£12.50",
+              "l": "Hourly rate",
+              "s": "twelve pounds fifty an hour",
+              "c": "warn"
+            },
+            {
+              "v": "£500",
+              "l": "Weekly pay",
+              "s": "40 hours x £12.50",
+              "c": "accent2"
+            },
+            {
+              "v": "20 days",
+              "l": "Paid holiday",
+              "s": "4 weeks x 5 days a year",
+              "c": "good"
+            }
+          ],
+          "note": "Written figures mean nobody argues about pay or time off later"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Who gains",
+            "Employer",
+            "Employee"
+          ],
+          "rows": [
+            {
+              "l": "Clear duties",
+              "cells": [
+                "Fewer disagreements",
+                {
+                  "t": "Knows what is expected",
+                  "c": "good"
+                }
+              ]
+            },
+            {
+              "l": "Standards",
+              "cells": [
+                {
+                  "t": "Easier to enforce",
+                  "c": "accent",
+                  "hl": true
+                },
+                "Told the standard"
+              ]
+            },
+            {
+              "l": "Proof of rights",
+              "cells": [
+                "A record to answer to",
+                {
+                  "t": "Pay, hours and holiday",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "In a tribunal, the signed page is the evidence both sides answer to"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Unfair dismissal rules",
+              "s": "how a worker is sacked",
+              "tag": "control 1",
+              "c": "accent"
+            },
+            {
+              "l": "Discrimination law",
+              "s": "reasons behind decisions",
+              "tag": "control 2",
+              "c": "accent2"
+            },
+            {
+              "l": "Health and safety law",
+              "s": "the working environment",
+              "tag": "control 3",
+              "c": "good"
+            },
+            {
+              "l": "Legal minimum wage",
+              "s": "the lowest hourly rate",
+              "tag": "control 4",
+              "c": "warn"
+            }
+          ],
+          "note": "If a clause clashes with the law, the law wins"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "flow": {
+          "vertical": true,
+          "steps": [
+            {
+              "l": "Dismissed without a fair reason",
+              "s": "or without a fair procedure",
+              "tag": "cause",
+              "c": "bad"
+            },
+            {
+              "l": "Worker takes it to a tribunal",
+              "s": "the claim is heard",
+              "tag": "claim",
+              "c": "warn"
+            },
+            {
+              "l": "The business loses",
+              "s": "the dismissal is ruled unfair",
+              "tag": "outcome",
+              "c": "accent"
+            },
+            {
+              "l": "Compensation and lost weeks",
+              "s": "weeks spent on the case instead of baking",
+              "tag": "cost",
+              "c": "bad"
+            }
+          ],
+          "note": "Fair steps break the chain"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Weekly bill at £12.50",
+              "v": 4000,
+              "c": "accent",
+              "sub": "8 staff x 40 hours"
+            },
+            {
+              "l": "Weekly bill at £13.00",
+              "v": 4160,
+              "c": "bad",
+              "hl": true,
+              "sub": "floor up 50p an hour"
+            }
+          ],
+          "prefix": "£",
+          "decimals": 0,
+          "note": "The new floor adds £160 a week to the wage bill"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

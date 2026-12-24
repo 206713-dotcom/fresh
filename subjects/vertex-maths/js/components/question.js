@@ -5,8 +5,8 @@
 import {h, icon, raw, clear} from '../ui.js';
 import {rich, texHtml, texSafe, plainText} from '../tex.js';
 import {check, kindHint, answerTex, answerInput} from '../check.js';
-import {sourceToTex} from '../expr.js';
 import {R} from '../gen.js';
+import {answerField} from './answer-pad.js';
 import {drawFigureStatic} from '../video/figure.js';
 
 let active = null;          // the view that answers document-level keys (1–4 / A–D)
@@ -89,7 +89,7 @@ export function questionView(q, {mode = 'practice', seed = 0, onSubmit = () => {
 
   const fb = h('div', {class: 'q-feedback', 'aria-live': 'polite'});
   const answerArea = h('div', {class: 'q-answer'});
-  let input = null, preview = null, choiceBtns = [];
+  let input = null, pad = null, choiceBtns = [];
   const submitBtn = mode === 'test' ? null : h('button', {type: 'submit', class: 'btn btn-primary q-submit'}, submitLabel);
 
   if (isMcq) {
@@ -113,21 +113,13 @@ export function questionView(q, {mode = 'practice', seed = 0, onSubmit = () => {
     group.append(...choiceBtns);
     answerArea.append(group, h('p', {class: 'q-keyhint'}, 'Tip: press 1–' + Math.min(n, 4) + ' or A–' + LETTERS[Math.min(n, 4) - 1] + ' to choose, then Enter.'));
   } else {
-    input = h('input', {class: 'q-input', id: uid + '-in', type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false',
-      inputmode: inputModeFor(spec), placeholder: kindHint(spec), 'aria-describedby': uid + '-p', enterkeyhint: 'done'});
-    const unit = spec.unit && !['%', '°', 'deg', '$', 'RM', '£'].includes(spec.unit) ? h('span', {class: 'q-unit', 'aria-hidden': 'true'}, spec.unit) : null;
-    const field = h('div', {class: `q-field${unit ? ' has-unit' : ''}`}, input, unit);
-    preview = spec.type === 'expr' ? h('div', {class: 'q-preview', 'aria-hidden': 'true', hidden: true}) : null;
-    answerArea.append(h('label', {class: 'sr-only', for: uid + '-in'}, 'Your answer' + (spec.unit ? ` (${spec.unit})` : '')), field);
-    if (preview) answerArea.append(preview);
-    input.addEventListener('input', () => {
-      if (fb.dataset.tone === 'info') clearFeedback();
-      if (!preview) return;
-      const src = input.value.trim();
-      const html = src ? texSafe(sourceToTex(src)) : null;
-      if (html) { clear(preview).append(h('span', {class: 'q-preview-label'}, 'Reading your answer as'), h('span', {class: 'q-preview-tex', html})); preview.hidden = false; }
-      else { preview.hidden = true; clear(preview); }
-    });
+    // the right boxes for the kind of answer, with maths keys and a preview (answer-pad.js)
+    const unit = spec.unit && !['%', '°', 'deg', '$', 'RM', '£'].includes(spec.unit) ? spec.unit : null;
+    pad = answerField(spec, {id: uid + '-in', describedBy: uid + '-p', inputmode: inputModeFor(spec), placeholder: kindHint(spec), unit,
+      onInput: () => { if (fb.dataset.tone === 'info') clearFeedback(); }});
+    input = pad.input;
+    answerArea.append(h('label', {class: 'sr-only', for: uid + '-in'}, 'Your answer' + (spec.unit ? ` (${spec.unit})` : '')), pad.el);
+    if (pad.inputs.length > 1) answerArea.append(h('p', {class: 'ap-hint'}, kindHint(spec)));
   }
 
   const form = h('form', {class: 'q-form', novalidate: true, on: {submit: e => { e.preventDefault(); if (!locked) onSubmit(); }}}, answerArea,
@@ -180,12 +172,13 @@ export function questionView(q, {mode = 'practice', seed = 0, onSubmit = () => {
   const view = {
     el, input, isMcq, spec, q,
     /** Current raw answer: the original choice index (MCQ) or the typed text. */
-    raw: () => (isMcq ? choice : input.value),
+    raw: () => (isMcq ? choice : pad.value()),
     /** check() on the current answer; an empty answer is invalid. */
     evaluate() {
       if (isMcq) return choice == null ? {correct: false, invalid: true, feedback: 'Choose one of the options first.'} : check(spec, choice);
-      if (!input.value.trim()) return {correct: false, invalid: true, feedback: 'Type your answer first.'};
-      return check(spec, input.value);
+      if (!pad.value().trim()) return {correct: false, invalid: true, feedback: 'Type your answer first.'};
+      if (pad.inputs.some(i => !i.value.trim())) return {correct: false, invalid: true, feedback: 'Fill in every box first.'};
+      return check(spec, pad.value());
     },
     focus() {
       active = view;
@@ -196,14 +189,14 @@ export function questionView(q, {mode = 'practice', seed = 0, onSubmit = () => {
     lock() {
       locked = true;
       el.classList.add('is-locked');
-      if (input) input.readOnly = true;
+      if (pad) pad.setReadOnly(true);
       choiceBtns.forEach(b => { b.disabled = true; });
       if (submitBtn) submitBtn.hidden = true;
     },
     unlock() {
       locked = false;
       el.classList.remove('is-locked');
-      if (input) input.readOnly = false;
+      if (pad) pad.setReadOnly(false);
       choiceBtns.forEach(b => { b.disabled = b.classList.contains('ruled-out'); });
       if (submitBtn) submitBtn.hidden = false;
     },
@@ -244,12 +237,11 @@ export function questionView(q, {mode = 'practice', seed = 0, onSubmit = () => {
         const pos = choiceBtns.findIndex(b => Number(b.dataset.orig) === Number(value));
         if (pos >= 0) select(pos);
       } else {
-        input.value = String(value);
-        input.dispatchEvent(new Event('input'));
+        pad.set(String(value));
       }
     },
     markInput(correct) {
-      if (input) input.classList.toggle('is-right', !!correct), input.classList.toggle('is-wrong', !correct);
+      if (pad) pad.mark(!!correct);
     },
     destroy() {
       document.removeEventListener('keydown', onKey);

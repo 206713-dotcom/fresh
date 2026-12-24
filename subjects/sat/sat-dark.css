@@ -1,0 +1,27 @@
+/* SAT's dark screen (Menu, Dark screen): the same pages with the light surfaces turned dark. Loaded last. */
+[data-theme="dark"] {
+  --ink: #eef3ff; --ink-2: #c2cfeb; --ink-3: #a5b4d6; --line: #ffffff2e; --line-2: #ffffff17; --page: #132042; --card: #132042; --card-2: #1a2a52; --card-3: #243763; --glass: #132042;
+  --accent: #a9c4ff; --link: #a9c4ff; --royal: #a9c4ff; --gold-ink: #ffd35c; --gold-tint: #352c14; --good: #7fdca5; --good-bg: #12382a; --good-line: #3c8f66; --bad: #ff9f8b; --bad-bg: #43211f; --bad-line: #a85a4b;
+  --wash: #0b1530; --wash-2: #0b1530; color-scheme: dark;
+}
+[data-theme="dark"], [data-theme="dark"] [data-tone] { --hue-t: color-mix(in srgb, var(--hue) 46%, #fff); --hue-bg: color-mix(in srgb, var(--hue) 24%, var(--card)); }
+[data-theme="dark"] {
+  & body { background: #0a1330; } & body::before { background: linear-gradient(180deg, #101f4e, #0a1330); } & .bar, & .bnav { background: #101c3c; } & .fresh-subject-bar { background: #13221c; border-color: #24382f; color: #e4eeb2; }
+  & .tabs { background: #ffffff1a; } & .tabs a:hover { background: #ffffff1a; } & .tabs a.is-on, & .bar .tool.is-on, & .bar .tool[aria-current], & .bar .tool:hover, & .bar .menu-btn { color: #fff; background: #2b4075; } & .bnav .is-on svg { background: #2b4075; }
+  & .panel { border-color: #ffffff1c; } & .crumbs, & .crumbs a { color: var(--ink-2); } & .meter, & .mini-bar, & .weight-bar { background: #ffffff26; } & .meter i { background: var(--hue-t); } & .tick:not(.is-done) { border-color: #ffffff66; }
+  & .kicker { color: var(--hue-t); }
+  & :is(.rail a:not(.is-on) b, .tag, .first-look .lbl, .symbol) { color: var(--hue-t); } & .lect-list a:hover { background: var(--card-3); }
+  & :is(.tag, .first-look, .lect-head .first-look) { background: #1a2a52; } & .rail-box { background: #132042; } & .rail :is(a, button.to):is(:hover, .is-on) { color: #fff; background: #2b4075; }
+  & .call.exam { background: var(--good-bg); } & .call.exam .lbl { color: var(--good); } & .call.warn { background: var(--gold-tint); } & .call.warn .lbl { color: var(--gold-ink); }
+  & .btn:not(.ghost, .g-ok, .g-err) { color: #0b1530; background: #dce7ff; border-color: #dce7ff; } & .btn:not(.ghost, .g-ok, .g-err):hover { background: #fff; } & :is(.g-ok, .g-err) { color: #fff; }
+  & :is(.result-top, .symbol, .flash-face.front) { background: #22366a; } & .n-list.way li::before, & .n-graph li::before { color: #0b1530; }
+  & .tips .n { color: #0b1530; } & #skip { background: #2b4075; }
+  /* over sheet.css */
+  & :is(.lect-list.rows b, .half li b) { background: transparent; border-color: var(--hue-t); color: var(--hue-t); } & .bub { color: #0b1530; } & .topic-no b { color: #0b1530; } & .half .col-head p:first-child, & .letter { color: var(--hue-t); } & .letter { border-color: var(--hue-t); }
+  & .bubs i { border-color: var(--hue-t); background: linear-gradient(90deg, var(--gold) var(--f), transparent var(--f)); } & .stage-meta .bubs i { border-color: #fff; } & .lect-list.rows a:hover { background: #ffffff12; }
+  & .sheet .first-look { background: #1a2a52; box-shadow: none; } & :is(.n-col, .n-steps, .skill > .practice, .sheet .ask-row) { background: #1a2a52; } & .n-steps li + li { border-color: #ffffff22; } & .n-col.yes { background: var(--good-bg); } & .n-col.no { background: var(--bad-bg); }
+  & .choice { background: #132042; } & .choice.correct { background: var(--good-bg); } & .choice.wrong { background: var(--bad-bg); } & .choice[aria-pressed="true"]:not(.correct, .wrong) { background: var(--gold-tint); }
+  & .n-recap, & .keys .call.warn { background: #3a3012; } & .keys .call.exam { background: #12382a; } & .keys .call.exam .lbl { color: var(--good); } & .keys .call.warn .lbl { color: var(--gold-ink); } & .n-list.traps { background: #43211f; } & .n-list.traps li::before { color: var(--bad); }
+  & .flash-face.front { background: #8f2742; } & #vocab .flash-btns .btn:not(.ghost) { background: var(--gold); border-color: var(--gold); } & .lc-text em svg { stroke: var(--good); } & .fold:not(.film-strip), & .mock-type { background: #132042; }
+  & .fn-bar { color-scheme: light; }
+}

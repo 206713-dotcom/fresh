@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "video_id": "VID_U2_0201",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Operations",
+              "s": "makes the product: our cafés prepare food and serve customers",
+              "c": "accent"
+            },
+            {
+              "l": "Marketing",
+              "s": "finds customers and promotes the offer",
+              "c": "warn"
+            },
+            {
+              "l": "Finance",
+              "s": "tracks money coming in and going out",
+              "c": "good"
+            },
+            {
+              "l": "Human resources (HRM)",
+              "s": "recruits, trains and looks after staff",
+              "c": "accent2"
+            }
+          ],
+          "note": "Each area has a job; together they serve the customer"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            "Tall structure",
+            "Flat structure"
+          ],
+          "rows": [
+            {
+              "l": "Layers of management",
+              "cells": [
+                "Many layers",
+                "Few layers"
+              ]
+            },
+            {
+              "l": "Control and promotion",
+              "cells": [
+                {
+                  "t": "Close control, clear promotion steps",
+                  "c": "good"
+                },
+                {
+                  "t": "Promotion may be limited",
+                  "c": "warn"
+                }
+              ]
+            },
+            {
+              "l": "Messages and decisions",
+              "cells": [
+                {
+                  "t": "Messages travel slowly",
+                  "c": "bad"
+                },
+                {
+                  "t": "Quicker decisions, simpler communication",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Managers' workload",
+              "cells": [
+                "Each manager has few staff",
+                {
+                  "t": "More people to oversee",
+                  "c": "warn"
+                }
+              ]
+            }
+          ],
+          "note": "Tall: close control, slow messages. Flat: quick decisions, wide workloads."
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "flow": {
+          "vertical": true,
+          "steps": [
+            {
+              "l": "Barista's request",
+              "s": "goes up the chain",
+              "tag": "start",
+              "c": "accent"
+            },
+            {
+              "l": "Supervisor",
+              "s": "adds time, the message can change",
+              "tag": "step 1",
+              "c": "warn"
+            },
+            {
+              "l": "Manager",
+              "s": "adds more time, the message can change",
+              "tag": "step 2",
+              "c": "accent2"
+            },
+            {
+              "l": "Owner",
+              "s": "decides last",
+              "tag": "step 3",
+              "c": "good"
+            }
+          ],
+          "note": "Short chain reaches the owner directly: fewer links, faster decisions"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Narrow span",
+              "v": 2,
+              "c": "warn",
+              "sub": "manager supervises closely"
+            },
+            {
+              "l": "Wide span",
+              "v": 6,
+              "c": "accent",
+              "hl": true,
+              "sub": "more work, thinner support"
+            }
+          ],
+          "suffix": " staff",
+          "labelW": 240,
+          "note": "Count the direct report lines, not everyone below them"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            "Home working",
+            "Flexible hours"
+          ],
+          "rows": [
+            {
+              "l": "What it means",
+              "cells": [
+                "Work away from the café",
+                "Start earlier, finish later"
+              ]
+            },
+            {
+              "l": "Benefit",
+              "cells": [
+                {
+                  "t": "Cuts travel time, helps parents",
+                  "c": "good"
+                },
+                {
+                  "t": "Matches the busy periods",
+                  "c": "good"
+                }
+              ]
+            },
+            {
+              "l": "Risk",
+              "cells": [
+                {
+                  "t": "Harder to supervise, teamwork suffers",
+                  "c": "bad",
+                  "hl": true
+                },
+                {
+                  "t": "Covering the counter gets tricky",
+                  "c": "bad"
+                }
+              ]
+            }
+          ],
+          "note": "Flexible working changes when and where people work"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Remove a level",
+              "s": "too many layers: shorten the chain",
+              "tag": "option 1",
+              "c": "accent"
+            },
+            {
+              "l": "Add a second manager",
+              "s": "six baristas become three each",
+              "tag": "option 2",
+              "c": "warn"
+            },
+            {
+              "l": "Offer flexible hours",
+              "s": "plus a part-time shift for evenings",
+              "tag": "option 3",
+              "c": "good"
+            }
+          ],
+          "note": "Now every worker knows their manager; a complaint reaches the right person quickly"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "video_id": "VID_U6_0101",
+  "scenes": {
+    "1": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Growth",
+              "s": "output is rising",
+              "tag": "rising",
+              "c": "good"
+            },
+            {
+              "l": "Boom",
+              "s": "activity at its highest",
+              "tag": "peak",
+              "c": "warn"
+            },
+            {
+              "l": "Recession",
+              "s": "output starts to fall",
+              "tag": "falling",
+              "c": "bad"
+            },
+            {
+              "l": "Slump",
+              "s": "a severe, long downturn",
+              "tag": "lowest",
+              "c": "accent2"
+            }
+          ],
+          "note": "The slump is the lowest point of the wave"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Decision",
+            "Boom",
+            "Slump"
+          ],
+          "rows": [
+            {
+              "l": "Demand",
+              "cells": [
+                {
+                  "t": "Customers queue",
+                  "c": "good"
+                },
+                {
+                  "t": "Footfall dries up",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "Staff",
+              "cells": [
+                {
+                  "t": "Hire two more baristas",
+                  "c": "good"
+                },
+                {
+                  "t": "Cut opening hours",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "Offer and capacity",
+              "cells": [
+                "Raise prices, order a second van",
+                {
+                  "t": "Trim the menu",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "Profit and costs",
+              "cells": [
+                {
+                  "t": "Profit is high, wage costs climb",
+                  "c": "warn"
+                },
+                {
+                  "t": "Worry about paying rent",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Same business, same coffee, opposite decisions in every column"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Growth",
+              "v": 400,
+              "c": "accent",
+              "sub": "in the growth years"
+            },
+            {
+              "l": "Boom",
+              "v": 520,
+              "c": "warn",
+              "hl": true,
+              "sub": "the peak"
+            },
+            {
+              "l": "Recession",
+              "v": 340,
+              "c": "bad",
+              "sub": "down 180 cups"
+            },
+            {
+              "l": "Slump",
+              "v": 260,
+              "c": "bad",
+              "sub": "the low point"
+            }
+          ],
+          "suffix": " cups",
+          "note": "Cups a week: the bars trace the exact shape of the cycle"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Stage",
+            "Unemployment",
+            "What it means"
+          ],
+          "rows": [
+            {
+              "l": "Growth",
+              "cells": [
+                {
+                  "t": "Falls",
+                  "c": "good"
+                },
+                "More wages earned, customer base expands"
+              ]
+            },
+            {
+              "l": "Boom",
+              "cells": [
+                {
+                  "t": "Very low",
+                  "c": "warn"
+                },
+                "Staff hard to find, wages rise"
+              ]
+            },
+            {
+              "l": "Recession",
+              "cells": [
+                {
+                  "t": "Climbs",
+                  "c": "bad"
+                },
+                "Less spending, especially on luxuries"
+              ]
+            },
+            {
+              "l": "Slump",
+              "cells": [
+                {
+                  "t": "Very high",
+                  "c": "bad",
+                  "hl": true
+                },
+                {
+                  "t": "Demand collapses",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "The chain runs both ways: jobs and spending rise and fall together"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Boom: the price level rises",
+              "s": "strong demand pushes prices up",
+              "c": "warn"
+            },
+            {
+              "l": "Your costs rise too",
+              "s": "coffee beans, milk and fuel dearer",
+              "c": "bad"
+            },
+            {
+              "l": "Pass it on",
+              "s": "some customers trade down or cut back",
+              "c": "accent"
+            },
+            {
+              "l": "Absorb it",
+              "s": "your margin shrinks",
+              "c": "accent2"
+            }
+          ],
+          "note": "Rapid inflation in a boom, or falling prices in a slump, are the dangerous corners"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Output rises",
+              "s": "the country's output grows year after year",
+              "tag": "nation",
+              "c": "accent"
+            },
+            {
+              "l": "Incomes rise",
+              "s": "national income rises with output",
+              "tag": "income",
+              "c": "good"
+            },
+            {
+              "l": "Market gets bigger",
+              "s": "higher incomes mean consumers buy more",
+              "tag": "demand",
+              "c": "accent2"
+            },
+            {
+              "l": "Sales grow",
+              "s": "without stealing a single customer",
+              "tag": "firm",
+              "c": "good"
+            }
+          ],
+          "note": "Growth also attracts new rivals, and an overheated boom sends costs climbing"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

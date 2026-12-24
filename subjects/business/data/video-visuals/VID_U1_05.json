@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "video_id": "VID_U1_05",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Specific",
+              "s": "improve the patient meal rating on the wards",
+              "c": "accent"
+            },
+            {
+              "l": "Measurable",
+              "s": "raise satisfaction from 70% to 85%",
+              "c": "accent2"
+            },
+            {
+              "l": "Achievable",
+              "s": "train the kitchen team, add two menu choices",
+              "c": "warn"
+            },
+            {
+              "l": "Relevant",
+              "s": "better meals support patient recovery and the contract",
+              "c": "good"
+            },
+            {
+              "l": "Time-bound",
+              "s": "reach the target within twelve months",
+              "c": "accent2"
+            }
+          ],
+          "note": "Each part is clear, so progress can be tracked"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Internal group",
+            "What they want",
+            "Where they clash"
+          ],
+          "rows": [
+            {
+              "l": "Owners",
+              "cells": [
+                {
+                  "t": "Profit and a stable contract",
+                  "c": "accent"
+                },
+                {
+                  "t": "May cut costs",
+                  "c": "warn",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Managers",
+              "cells": [
+                {
+                  "t": "Responsibility and bonuses",
+                  "c": "accent2"
+                },
+                {
+                  "t": "Balance both groups",
+                  "c": "accent2",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Employees",
+              "cells": [
+                {
+                  "t": "Higher pay and job security",
+                  "c": "good"
+                },
+                {
+                  "t": "Want better terms",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "A stakeholder has a direct interest in the firm"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Patients (customers)",
+              "s": "good meals and value",
+              "c": "good"
+            },
+            {
+              "l": "Fenhay Foods, the supplier",
+              "s": "reliable payment and repeat orders",
+              "c": "warn"
+            },
+            {
+              "l": "The lender",
+              "s": "repayment of the loan",
+              "c": "bad"
+            },
+            {
+              "l": "Government",
+              "s": "tax revenue",
+              "c": "accent"
+            },
+            {
+              "l": "Local community",
+              "s": "jobs without noise or traffic",
+              "c": "accent2"
+            }
+          ],
+          "note": "A decision that helps one group may harm another"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£0.50",
+              "l": "Pay rise per hour",
+              "s": "for 40 kitchen staff, 40 hours",
+              "c": "accent"
+            },
+            {
+              "v": "£800",
+              "l": "Extra cost each week",
+              "s": "40 × 40 × £0.50",
+              "c": "bad"
+            },
+            {
+              "v": "Better meals",
+              "l": "Patients complain less",
+              "s": "staff feel valued by the rise",
+              "c": "good"
+            },
+            {
+              "v": "−£800",
+              "l": "Profit falls",
+              "s": "shareholders want a smaller rise",
+              "c": "warn"
+            }
+          ],
+          "note": "The hospital renews the contract; the pressures pull in opposite directions"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Start",
+              "l": "Survival",
+              "s": "win one contract, cover costs",
+              "c": "accent"
+            },
+            {
+              "when": "Next",
+              "l": "Growth",
+              "s": "steady cash flow, two more hospital sites",
+              "c": "good"
+            },
+            {
+              "when": "Later",
+              "l": "Market share",
+              "s": "target a larger share of the market",
+              "c": "warn"
+            },
+            {
+              "when": "Throughout",
+              "l": "Drivers of change",
+              "s": "business cycle, competition, owner values",
+              "c": "accent2"
+            }
+          ],
+          "note": "A SMART target set today may be replaced next year"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

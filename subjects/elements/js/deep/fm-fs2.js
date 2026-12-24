@@ -1,0 +1,212 @@
+/* Elements — Think first, Formulas taken apart and Solved in full: Further Mathematics · Further Statistics 2. Format in js/el-deep.js. */
+(function () {
+  const R = String.raw;
+  EL.deep.add({
+    'fs2-regress': {
+      tw: { q: R`Every least-squares regression line passes through one particular point, whatever the data. Which point?`,
+        h: R`Think about the "average" data point.`,
+        a: R`(\bar x, \bar y)`,
+        y: R`The line $y = a + bx$ has $a = \bar y - b\bar x$, so at $x = \bar x$ it gives $y = \bar y$. The line balances on the mean point.` },
+      tl: { q: R`A point has observed $y = 12$, and the regression line predicts $y = 10.5$ there. What is its residual, and what does the sign tell you?`,
+        h: R`Residual = observed − predicted.`,
+        a: R`1.5: \text{ the point is above the line}`,
+        y: R`The residual is $12 - 10.5 = 1.5$; positive means the point lies above the line. Least squares makes the sum of the squared residuals as small as possible.` },
+      f: [
+        { n: 'The least-squares line', f: R`\pa{b} = \dfrac{\pb{S_{xy}}}{\pc{S_{xx}}}, \qquad a = \bar y - \pa{b}\bar x`,
+          p: [[R`b`, R`the gradient`], [R`S_{xy}`, R`how $x$ and $y$ vary together`], [R`S_{xx}`, R`how much $x$ varies`]],
+          d: R`Choosing $a$ and $b$ to make $\sum(y - a - bx)^2$ as small as possible, and setting both partial derivatives to zero, gives these formulae.`,
+          u: R`The regression line of $y$ on $x$, for predicting $y$ from $x$ within the data.` },
+        { n: 'The summary quantity S_xy', f: R`S_{xy} = \pa{\sum xy} - \dfrac{\pb{\sum x}\,\pc{\sum y}}{n}`,
+          p: [[R`\sum xy`, R`the sum of the products`], [R`\sum x`, R`the sum of the $x$ values`], [R`\sum y`, R`the sum of the $y$ values`]],
+          d: R`It is $\sum(x - \bar x)(y - \bar y)$, expanded into a form that uses the sums directly. $S_{xx}$ and $S_{yy}$ are the same with $x$ or $y$ twice.`,
+          u: R`Regression and correlation from summary statistics.` },
+        { n: 'The residual sum of squares', f: R`\text{RSS} = \pa{S_{yy}} - \dfrac{\pb{S_{xy}}^2}{\pc{S_{xx}}}`,
+          p: [[R`S_{yy}`, R`the total variation in $y$`], [R`S_{xy}`, R`the shared variation`], [R`S_{xx}`, R`the variation in $x$`]],
+          d: R`The fraction subtracted is the part of the variation in $y$ that the line explains; what remains is the residual variation.`,
+          u: R`Judging how well the line fits: a smaller RSS means a closer fit.` }
+      ],
+      s: { q: R`For 6 pairs of data: $\sum x = 30$, $\sum y = 60$, $\sum x^2 = 170$, $\sum xy = 330$, $\sum y^2 = 680$. Find (a) the equation of the regression line of $y$ on $x$, (b) the residual sum of squares.`,
+        st: [[R`S_{xx} = 170 - \dfrac{30^2}{6} = 20, \qquad S_{xy} = 330 - \dfrac{30 \times 60}{6} = 30`, R`The summary quantities.`],
+          [R`b = \dfrac{30}{20} = 1.5`, R`The gradient.`],
+          [R`\bar x = 5, \ \bar y = 10 \;\Rightarrow\; a = 10 - 1.5 \times 5 = 2.5`, R`The line passes through the mean point.`],
+          [R`y = 2.5 + 1.5x`, R`The regression line of $y$ on $x$.`],
+          [R`S_{yy} = 680 - \dfrac{60^2}{6} = 80`, R`(b) The total variation in $y$.`],
+          [R`\text{RSS} = 80 - \dfrac{30^2}{20} = 80 - 45 = 35`, R`The part of the variation that the line does not explain.`]],
+        a: R`y = 2.5 + 1.5x; \quad \text{RSS} = 35` }
+    },
+
+    'fs2-corr': {
+      tw: { q: R`Two judges rank 5 cakes in exactly the same order. What value should a rank correlation coefficient give? And if one judge's order is exactly reversed?`,
+        h: R`Think of 1 and $-1$.`,
+        a: R`1 \text{ and } -1`,
+        y: R`Perfect agreement should give 1 and perfect disagreement $-1$. Spearman's coefficient does: when the ranks agree, every $d = 0$, so $r_s = 1 - 0 = 1$.` },
+      tl: { q: R`Data follow $y = x^3$ exactly, for $x = 1, 2, \ldots, 10$. Is Spearman's $r_s$ equal to 1? Is the product moment correlation coefficient?`,
+        h: R`Spearman uses only ranks; the PMCC measures a straight-line fit.`,
+        a: R`r_s = 1; \ r < 1`,
+        y: R`The ranks of $x$ and $y$ agree perfectly, so $r_s = 1$. The points are not on a straight line, so the PMCC is a little below 1. Spearman measures any relationship that always goes the same way.` },
+      f: [
+        { n: 'The product moment correlation coefficient', f: R`r = \dfrac{\pa{S_{xy}}}{\sqrt{\pb{S_{xx}}\,\pc{S_{yy}}}}`,
+          p: [[R`S_{xy}`, R`how $x$ and $y$ vary together`], [R`S_{xx}`, R`how much $x$ varies`], [R`S_{yy}`, R`how much $y$ varies`]],
+          d: R`Dividing $S_{xy}$ by the spreads makes the measure free of units and scales it between $-1$ and 1.`,
+          u: R`Linear correlation, especially for data from a bivariate normal population.` },
+        { n: "Spearman's rank correlation coefficient", f: R`r_s = 1 - \dfrac{6\sum \pa{d}^2}{\pb{n}(\pb{n}^2 - 1)}`,
+          p: [[R`d`, R`the difference between a pair's two ranks`], [R`n`, R`the number of pairs`]],
+          d: R`It is the PMCC worked out on the ranks; because the ranks are $1, 2, \ldots, n$, the sums are known and the formula simplifies to this.`,
+          u: R`Ranked data, or a relationship that is steady but not straight. Tied ranks share the mean of their positions.` }
+      ],
+      s: { q: R`Two judges rank 6 dancers. Judge A: 1, 2, 3, 4, 5, 6. Judge B: 2, 1, 3, 4, 6, 5. Calculate Spearman's rank correlation coefficient, and test at the 5% level whether there is positive agreement between the judges. (One-tailed 5% critical value for $n = 6$: 0.8286.)`,
+        st: [[R`d: \ -1, \ 1, \ 0, \ 0, \ -1, \ 1`, R`Subtract B's rank from A's for each dancer.`],
+          [R`\sum d^2 = 1 + 1 + 0 + 0 + 1 + 1 = 4`, R`Square and add.`],
+          [R`r_s = 1 - \dfrac{6 \times 4}{6(36 - 1)} = 1 - \dfrac{24}{210} = 0.8857`, R`Spearman's formula with $n = 6$.`],
+          [R`H_0: \rho = 0, \qquad H_1: \rho > 0`, R`One-tailed, because the question asks about positive agreement.`],
+          [R`0.8857 > 0.8286 \;\Rightarrow\; \text{reject } H_0`, R`There is evidence at the 5% level of positive agreement between the judges.`]],
+        a: R`r_s = 0.886; \quad \text{evidence of positive agreement}` }
+    },
+
+    'fs2-cont': {
+      tw: { q: R`A number is picked at random, uniformly, between 0 and 10. What is the probability that it is exactly 5?`,
+        h: R`How many possible values are there?`,
+        a: R`0`,
+        y: R`For a continuous variable any single value has probability 0; only intervals have positive probability, such as $P(4.5 < X < 5.5) = 0.1$. Probability is area under the density curve, and a single line has no area.` },
+      tl: { q: R`$f(x) = kx$ for $0 \le x \le 2$ is a probability density function. What is $k$?`,
+        h: R`The total area under $f$ must be 1.`,
+        a: R`k = \tfrac12`,
+        y: R`$\int_0^2 kx\,dx = 2k = 1$, so $k = \frac12$. A probability density function must enclose exactly one unit of area.` },
+      f: [
+        { n: 'Probability from a density', f: R`P(\pa{a} < X < \pb{b}) = \int_{\pa{a}}^{\pb{b}} \pc{f(x)}\,dx`,
+          p: [[R`a`, R`the lower end`], [R`b`, R`the upper end`], [R`f(x)`, R`the probability density function`]],
+          d: R`Probability is the area under the density curve between the two values; the total area is 1.`,
+          u: R`Any continuous random variable. Since single values have probability 0, $<$ and $\le$ give the same answer.` },
+        { n: 'Mean and variance', f: R`E(X) = \int \pa{x}\,\pb{f(x)}\,dx, \qquad \text{Var}(X) = \int \pa{x}^2\,\pb{f(x)}\,dx - \mu^2`,
+          p: [[R`x`, R`the value`], [R`f(x)`, R`the density at that value`]],
+          d: R`The same as the discrete formulae, with the sum over values replaced by an integral over the range.`,
+          u: R`Summarising a continuous distribution.` },
+        { n: 'The median', f: R`F(\pa{m}) = \int_{-\infty}^{\pa{m}} f(x)\,dx = 0.5`,
+          p: [[R`m`, R`the median: half the area lies below it`]],
+          d: R`The cumulative distribution function $F$ gives the area to the left of a value; the median is where that area reaches one half.`,
+          u: R`Medians, quartiles ($F = 0.25$, $0.75$) and other percentiles.` }
+      ],
+      s: { q: R`The continuous random variable $X$ has probability density function $f(x) = \frac38x^2$ for $0 \le x \le 2$, and $f(x) = 0$ otherwise. Find (a) $E(X)$, (b) $\text{Var}(X)$, (c) the median of $X$.`,
+        st: [[R`E(X) = \int_0^2 x \cdot \tfrac38x^2\,dx = \tfrac38\left[\tfrac{x^4}{4}\right]_0^2 = \tfrac38 \times 4 = 1.5`, R`Integrate $x f(x)$ over the range.`],
+          [R`E(X^2) = \int_0^2 \tfrac38x^4\,dx = \tfrac38 \times \tfrac{32}{5} = 2.4`, R`Integrate $x^2 f(x)$.`],
+          [R`\text{Var}(X) = 2.4 - 1.5^2 = 0.15`, R`$E(X^2) - [E(X)]^2$.`],
+          [R`F(m) = \int_0^m \tfrac38x^2\,dx = \tfrac{m^3}{8} = 0.5`, R`(c) The median splits the area in half.`],
+          [R`m^3 = 4 \;\Rightarrow\; m = \sqrt[3]4 = 1.587\ldots`, R`Take the cube root.`]],
+        a: R`\text{(a) } 1.5 \quad \text{(b) } 0.15 \quad \text{(c) } \sqrt[3]4 \approx 1.59` }
+    },
+
+    'fs2-combo': {
+      tw: { q: R`The mass of one bag of flour has standard deviation 10 g. If you weigh two bags together, is the standard deviation 20 g?`,
+        h: R`For independent bags, the variances add.`,
+        a: R`\text{No: } \sqrt{200} \approx 14.1\ \text{g}`,
+        y: R`$\text{Var}(X_1 + X_2) = 100 + 100 = 200$, so the standard deviation is about 14.1 g. Two separate bags partly cancel each other's errors; it is the variances, not the standard deviations, that add.` },
+      tl: { q: R`For independent $X$ and $Y$, is $\text{Var}(X - Y)$ equal to $\text{Var}(X) - \text{Var}(Y)$?`,
+        h: R`Could a variance ever be negative?`,
+        a: R`\text{No: } \text{Var}(X) + \text{Var}(Y)`,
+        y: R`Subtracting a random quantity adds uncertainty just as adding one does: $\text{Var}(X - Y) = \text{Var}(X) + (-1)^2\text{Var}(Y)$.` },
+      f: [
+        { n: 'The variance of a combination', f: R`\text{Var}(\pa{a}X \pm \pb{b}Y) = \pa{a}^2\,\text{Var}(X) + \pb{b}^2\,\text{Var}(Y)`,
+          p: [[R`a`, R`the coefficient of $X$`], [R`b`, R`the coefficient of $Y$`]],
+          d: R`For independent variables the cross term is zero, and each coefficient is squared, so the sign in front of $Y$ makes no difference.`,
+          u: R`Sums and differences of independent random variables. A combination of independent normal variables is itself normal.` },
+        { n: 'Separate observations or one multiplied', f: R`\text{Var}(X_1 + \cdots + X_{\pa{n}}) = \pa{n}\sigma^2, \qquad \text{Var}(\pa{n}X) = \pa{n}^2\sigma^2`,
+          p: [[R`n`, R`the number of observations, or the multiplier`]],
+          d: R`Separate observations vary independently and partly cancel; $nX$ multiplies the error of a single observation by $n$.`,
+          u: R`Totals of several items (add the variances) versus one item scaled up (multiply by $n^2$).` }
+      ],
+      s: { q: R`The masses of apples are distributed $N(150, 20^2)$ grams and the masses of empty boxes $N(400, 15^2)$ grams, independently. A box is filled with 10 apples. Find the probability that the full box weighs more than 2 kg.`,
+        st: [[R`E(T) = 10 \times 150 + 400 = 1900`, R`The means simply add.`],
+          [R`\text{Var}(T) = 10 \times 20^2 + 15^2 = 4000 + 225 = 4225`, R`Ten separate apples give $10\sigma^2$, not $10^2\sigma^2$; then add the box's variance.`],
+          [R`\sigma_T = \sqrt{4225} = 65`, R`The standard deviation of the total.`],
+          [R`P(T > 2000) = P\left(Z > \tfrac{2000 - 1900}{65}\right) = P(Z > 1.538)`, R`The total is normal, as a sum of independent normal variables.`],
+          [R`= 0.0620`, R`From the normal distribution.`]],
+        a: R`\approx 0.0620` }
+    },
+
+    'fs2-est': {
+      tw: { q: R`A sample of 100 people has mean height 165 cm. Is the population mean exactly 165 cm?`,
+        h: R`Would a different sample give exactly the same mean?`,
+        a: R`\text{Probably not: 165 is an estimate}`,
+        y: R`Another sample would give a slightly different mean. A confidence interval gives a range of plausible values instead, such as $165 \pm 1.96\frac{\sigma}{\sqrt{100}}$.` },
+      tl: { q: R`Why does the unbiased estimate of a variance divide by $n - 1$ instead of $n$?`,
+        h: R`The deviations are measured from the sample mean, which sits in the middle of the sample.`,
+        a: R`\text{Dividing by } n \text{ would underestimate } \sigma^2`,
+        y: R`The sample mean is pulled towards the data, so squared distances from it are, on average, smaller than squared distances from the true mean. Dividing by $n - 1$ corrects this exactly, on average.` },
+      f: [
+        { n: 'A confidence interval for a mean', f: R`\bar x \pm \pa{z}\,\dfrac{\pb{\sigma}}{\sqrt{\pc{n}}}`,
+          p: [[R`z`, R`1.96 for 95%, 2.576 for 99%`], [R`\sigma`, R`the population standard deviation`], [R`n`, R`the sample size`]],
+          d: R`$\bar X \sim N\left(\mu, \frac{\sigma^2}{n}\right)$, so 95% of samples give $\bar x$ within $1.96\frac{\sigma}{\sqrt n}$ of $\mu$. Turning that round gives an interval that catches $\mu$ 95% of the time.`,
+          u: R`Estimating a mean when $\sigma$ is known or $n$ is large. The width shrinks like $\frac{1}{\sqrt n}$.` },
+        { n: 'An unbiased estimate of variance', f: R`s^2 = \dfrac{1}{\pa{n - 1}}\,\pb{\sum(x - \bar x)^2}`,
+          p: [[R`n - 1`, R`one less than the sample size`], [R`\sum(x - \bar x)^2`, R`the squared deviations from the sample mean`]],
+          d: R`Its expected value is exactly $\sigma^2$, which is what "unbiased" means.`,
+          u: R`Estimating the population variance from a sample.` }
+      ],
+      s: { q: R`The lifetimes of a type of bulb are normally distributed with standard deviation 120 hours. A random sample of 36 bulbs has mean lifetime 1450 hours. (a) Find a 95% confidence interval for the mean lifetime. (b) Find the smallest sample size for which the 95% interval would be narrower than 50 hours.`,
+        st: [[R`\dfrac{120}{\sqrt{36}} = 20`, R`The standard error: the standard deviation of the sample mean.`],
+          [R`1450 \pm 1.96 \times 20 = 1450 \pm 39.2`, R`95% uses $z = 1.96$.`],
+          [R`(1410.8, \ 1489.2)`, R`The interval.`],
+          [R`2 \times 1.96 \times \dfrac{120}{\sqrt n} < 50`, R`(b) The width is twice the margin.`],
+          [R`\sqrt n > 9.408 \;\Rightarrow\; n > 88.5`, R`Rearrange and square.`],
+          [R`n = 89`, R`Round up to the next whole number.`]],
+        a: R`(1410.8, \ 1489.2); \quad n = 89` }
+    },
+
+    'fs2-hyp': {
+      tw: { q: R`A machine should fill bottles with very consistent volumes. To check its consistency, would you test the mean or the variance?`,
+        h: R`Consistency is about spread.`,
+        a: R`\text{the variance}`,
+        y: R`A machine can have the right average and still be erratic. Tests for a variance use the fact that $\frac{(n - 1)S^2}{\sigma^2}$ has a $\chi^2_{n - 1}$ distribution for normal data.` },
+      tl: { q: R`Two samples have variances 12 and 4. If the populations had equal variances, would a ratio of 3 be surprising? Which distribution judges it?`,
+        h: R`Ratios of sample variances follow an $F$-distribution.`,
+        a: R`\text{compare } 3 \text{ with an } F \text{ critical value}`,
+        y: R`Under $H_0: \sigma_1^2 = \sigma_2^2$, $\frac{S_1^2}{S_2^2}$ has an $F$-distribution with $(n_1 - 1, n_2 - 1)$ degrees of freedom. Put the larger variance on top and compare with the upper critical value.` },
+      f: [
+        { n: 'The distribution of a sample variance', f: R`\dfrac{(\pa{n} - 1)\,\pb{S^2}}{\pc{\sigma^2}} \sim \chi^2_{\pa{n} - 1}`,
+          p: [[R`n`, R`the sample size`], [R`S^2`, R`the unbiased sample variance`], [R`\sigma^2`, R`the population variance`]],
+          d: R`For normal data, $(n - 1)S^2$ is a sum of $n - 1$ independent squared standard normal pieces, scaled by $\sigma^2$.`,
+          u: R`Tests and confidence intervals for a variance. The interval is not symmetric about $s^2$.` },
+        { n: 'Comparing two variances', f: R`\dfrac{\pa{S_1^2}}{\pb{S_2^2}} \sim F_{n_1 - 1, \ n_2 - 1}`,
+          p: [[R`S_1^2`, R`the larger sample variance, on top`], [R`S_2^2`, R`the other sample variance`]],
+          d: R`Under $H_0$ the two population variances are equal, so the ratio of the sample variances is a ratio of two independent $\chi^2$ variables, each divided by its degrees of freedom.`,
+          u: R`Testing whether two normal populations have equal variances, for example before a pooled $t$-test.` }
+      ],
+      s: { q: R`Bag masses should have variance at most $4\ \text{g}^2$. A random sample of 10 bags has $s^2 = 7.2\ \text{g}^2$. Assuming the masses are normal, test at the 5% level whether the variance is greater than 4. (The upper 5% point of $\chi^2_9$ is 16.919.)`,
+        st: [[R`H_0: \sigma^2 = 4, \qquad H_1: \sigma^2 > 4`, R`One-tailed: the concern is too much variation.`],
+          [R`\dfrac{(n - 1)s^2}{\sigma_0^2} = \dfrac{9 \times 7.2}{4} = 16.2`, R`The test statistic, which has a $\chi^2_9$ distribution under $H_0$.`],
+          [R`\chi^2_9(5\%) = 16.919`, R`The upper critical value.`],
+          [R`16.2 < 16.919`, R`The statistic is not in the critical region.`],
+          [R`\text{do not reject } H_0`, R`There is not enough evidence at the 5% level that the variance is more than $4\ \text{g}^2$; a sample of 10 varies a lot.`]],
+        a: R`16.2 < 16.919: \ \text{not enough evidence}` }
+    },
+
+    'fs2-t': {
+      tw: { q: R`With only 5 measurements, you estimate $\sigma$ from the sample. Should the confidence interval be wider or narrower than if you knew $\sigma$?`,
+        h: R`The estimate of $\sigma$ is itself uncertain.`,
+        a: R`\text{wider}`,
+        y: R`Estimating $\sigma$ from a small sample adds uncertainty, so the interval must be wider. The $t$-distribution has heavier tails than the normal: with 4 degrees of freedom the 95% value is 2.776, not 1.96.` },
+      tl: { q: R`Ten students take a test before and after a revision course. Why test the ten differences, rather than comparing the two sets of scores as separate samples?`,
+        h: R`The same students are in both sets.`,
+        a: R`\text{The data are paired}`,
+        y: R`Each student is compared with themselves, which removes the large differences between students. The paired $t$-test treats the ten differences as one sample.` },
+      f: [
+        { n: 'The t statistic', f: R`T = \dfrac{\pa{\bar X} - \pb{\mu}}{\pc{S}/\sqrt{\pd{n}}} \sim t_{\pd{n} - 1}`,
+          p: [[R`\bar X`, R`the sample mean`], [R`\mu`, R`the population mean`], [R`S`, R`the sample standard deviation, used instead of $\sigma$`], [R`n`, R`the sample size`]],
+          d: R`Replacing $\sigma$ by the estimate $S$ adds variability, so the statistic follows $t$ rather than $N(0, 1)$. As $n$ grows, $t$ approaches the normal.`,
+          u: R`Means of small samples from a normal population with unknown variance, and paired differences.` },
+        { n: 'A t confidence interval', f: R`\bar x \pm \pa{t_{n - 1}}\,\dfrac{\pb{s}}{\sqrt{\pc{n}}}`,
+          p: [[R`t_{n - 1}`, R`the critical value from the $t$-distribution with $n - 1$ degrees of freedom`], [R`s`, R`the sample standard deviation`], [R`n`, R`the sample size`]],
+          d: R`The same idea as the normal interval, with the $t$ value in place of $z$.`,
+          u: R`Estimating a mean from a small sample with unknown variance.` }
+      ],
+      s: { q: R`The times, in minutes, of 8 runners on a course are 12.1, 11.8, 12.5, 12.0, 11.6, 12.3, 12.2, 11.9. Assuming the times are normal, find a 95% confidence interval for the mean time. (The upper 2.5% point of $t_7$ is 2.365.)`,
+        st: [[R`\bar x = \dfrac{96.4}{8} = 12.05`, R`The sample mean.`],
+          [R`\sum(x - \bar x)^2 = 0.58`, R`Square each deviation from 12.05 and add.`],
+          [R`s^2 = \dfrac{0.58}{7} = 0.0828\ldots, \qquad s = 0.2878\ldots`, R`Divide by $n - 1 = 7$ for the unbiased estimate.`],
+          [R`t_7 = 2.365`, R`$\sigma$ is unknown and the sample is small, so use $t$ with 7 degrees of freedom.`],
+          [R`12.05 \pm 2.365 \times \dfrac{0.2878}{\sqrt8} = 12.05 \pm 0.241`, R`$\bar x \pm t\frac{s}{\sqrt n}$.`],
+          [R`(11.81, \ 12.29)`, R`To 2 decimal places.`]],
+        a: R`(11.81, \ 12.29)` }
+    }
+  });
+})();

@@ -9,7 +9,7 @@
 try{
 const X=window.LabX,CHEM=X.CHEM,RX=X.RX,R=o=>RX.push(o);
 const now=()=>Date.now();
-const has=(it,id,min=1e-9)=>(it.contents||[]).some(e=>e.c===id&&e.a>min);
+const has=(it,id,min=1e-9)=>(it.contents||[]).some(e=>(e.c===id||CHEM[e.c]?.is===id)&&e.a>min);
 const amt=(it,q)=>X.amt(it,q,{solid:true});
 const escH=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 
@@ -59,11 +59,11 @@ pp('fe3o4','Iron(II,III) oxide','Fe₃O₄',231.5,'#2c2c2e','black solid');
 
 /* ---------------- vessels and their limits ---------------- */
 const GLASS=new Set(['beaker','conical','testtube','boilingtube','rbf','volflask','gasjar','sepfunnel','cylinder']);
-function limits(it){
-  if(it.type==='autoclave')return {T:[-40,1000],P:[0.05,2500],kind:'Steel autoclave'};
-  if(['crucible','basin'].includes(it.type))return {T:[-20,1200],P:[1,1],kind:'Porcelain (open)'};
-  if(GLASS.has(it.type))return {T:[-40,600],P:[0.1,2],kind:'Borosilicate glass'};
-  return {T:[-20,250],P:[1,1],kind:'Open vessel'};}
+function limits(it){/* the controls go from absolute zero to 2000 °C and 0.1 to 1000 atm; "rated" is what the real vessel survives */
+  if(it.type==='autoclave')return {T:[-273,2000],P:[0.1,2500],kind:'Steel autoclave',rT:1000,rP:2500};
+  if(['crucible','basin'].includes(it.type))return {T:[-273,2000],P:[0.1,1000],kind:'Porcelain',rT:1200,rP:1,open:1};
+  if(GLASS.has(it.type))return {T:[-273,2000],P:[0.1,1000],kind:'Borosilicate glass',rT:500,rP:2};
+  return {T:[-273,2000],P:[0.1,1000],kind:'Vessel',rT:250,rP:1};}
 const condOf=it=>it.state.cond||(it.state.cond={on:false,T:20,P:1,cat:null,uv:false});
 const effP=it=>it.state.cond?.on?it.state.cond.P:1;
 const TT=it=>it.state.temp??20;
@@ -343,6 +343,12 @@ const css=document.createElement('style');css.textContent=`
 .cp-btn.spark{background:linear-gradient(180deg,#ffd84d,#ffb000);border-color:#e0a000;color:#3a2a00}
 .cp-btn.spark:active{transform:scale(.97)}
 .cp-note{font-size:11.5px;color:var(--muted);margin:0}
+.cp-dial .row .val{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:13px}
+.cp-num{width:84px;font:700 16px var(--f-num);font-variant-numeric:tabular-nums;text-align:right;padding:3px 6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.cp-num:focus{outline:2px solid var(--accent);outline-offset:1px}
+.cp-pre{display:flex;flex-wrap:wrap;gap:4px}.cp-pre button{flex:1 0 auto;min-width:34px;padding:3px 5px;border:1px solid var(--line);border-radius:7px;background:transparent;color:inherit;font:600 10.5px var(--f-num);cursor:pointer}
+.cp-pre button:hover:not(:disabled){border-color:var(--accent)}.cp-pre button:disabled{opacity:.5;cursor:default}
+.cp-warn{color:#b4461a;font-weight:600}
 .cp-warn{font-size:11.5px;color:var(--danger);background:var(--danger-soft);border-radius:8px;padding:6px 8px;margin:0}
 .cp-rx{border:1px solid var(--line);border-radius:12px;padding:9px 10px;display:flex;flex-direction:column;gap:6px;background:var(--panel)}
 .cp-rx.run{border-color:#2f9e57;box-shadow:0 0 0 3px rgba(47,158,87,.12)}
@@ -357,10 +363,6 @@ const css=document.createElement('style');css.textContent=`
 .cp-bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#3a5bc7,#7a6cf0);border-radius:7px;transition:width .4s}
 .cp-bar b{position:absolute;top:-2px;bottom:-2px;width:2px;background:#d64545}
 .cp-why{font-size:11px;color:var(--muted);margin:0}
-.cp-rec{display:flex;flex-direction:column;gap:5px}
-.cp-rec button{all:unset;cursor:pointer;box-sizing:border-box;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:9px;font-size:12px;font-weight:600}
-.cp-rec button:hover{border-color:var(--accent);background:var(--accent-soft)}
-.cp-rec button small{font-weight:500;color:var(--muted);font-size:10.5px;text-align:right}
 .cp-empty{border:1px dashed var(--line);border-radius:12px;padding:16px 12px;text-align:center;color:var(--muted);font-size:12.5px}`;
 document.head.appendChild(css);
 
@@ -375,35 +377,6 @@ $('#tabCo').onclick=()=>showCond(true);
 const ICON={beaker:'🧪',autoclave:'🛢️',crucible:'🏺',basin:'🥣'};
 const pmap=(v,a,b)=>a*Math.pow(b/a,v/1000),pinv=(P,a,b)=>Math.round(1000*Math.log(P/a)/Math.log(b/a));
 const CATCOL={fe:'#4a4d52',v2o5:'#e0a020',ni:'#8b8f8a',pt:'#d5d8dc',pdc:'#26282b',h3po4:'#e8e4d6',cuzno:'#6a5a4a',al2o3:'#f2f2ee',mno2:'#2a2522',ziegler:'#7a5a9a'};
-const RECIPES=[
-  ['haber','Haber process','autoclave',[['n2',0.01],['h2',0.03]],'N₂ + 3H₂'],
-  ['contact','Contact process','autoclave',[['so2',0.02],['o2',0.01]],'2SO₂ + O₂'],
-  ['ostwald','Ostwald process','autoclave',[['nh3',0.008],['o2',0.012]],'NH₃ + O₂'],
-  ['hydration','Ethanol from ethene','autoclave',[['c2h4',0.01],['steam',0.01]],'C₂H₄ + H₂O'],
-  ['reform','Steam reforming','autoclave',[['ch4',0.01],['steam',0.01]],'CH₄ + H₂O'],
-  ['methanol','Methanol synthesis','autoclave',[['co',0.01],['h2',0.02]],'CO + 2H₂'],
-  ['hyd-ethene','Hydrogenation','autoclave',[['c2h4',0.01],['h2',0.01]],'C₂H₄ + H₂'],
-  ['ldpe','Poly(ethene)','autoclave',[['c2h4',0.02],['o2',0.0002]],'C₂H₄ (+ trace O₂)'],
-  ['h2cl2','H₂ + Cl₂ explosion','gasjar',[['h2',0.004],['cl2',0.004]],'needs UV or a spark'],
-  ['h2o2burn','H₂ + O₂ explosion','gasjar',[['h2',0.004],['o2',0.002]],'needs a spark'],
-  ['ch4cl2','Chlorinating methane','gasjar',[['ch4',0.004],['cl2',0.004]],'needs UV'],
-  ['n2o2','Lightning (N₂ + O₂)','gasjar',[['n2',0.008],['o2',0.002]],'spark it several times'],
-  ['thermite','Thermite','crucible',[['fe2o3',4],['al',1.4],['mg',0.05]],'Mg fuse included'],
-  ['fes','Iron + sulfur','crucible',[['fe',1.4],['sulfur',0.8]],'heat it'],
-  ['kclo3-cat','KClO₃ + MnO₂','boilingtube',[['kclo3',1.2],['mno2',0.2]],'compare without MnO₂'],
-  ['dichromate','Dichromate volcano','crucible',[['nh4cr',2]],'heat to start'],
-  ['ferment','Fermentation','conical',[['water',100],['glucose',5],['yeast',1]],'keep at ~35 °C'],
-  ['nitration','Nitrating benzene','rbf',[['h2so4conc',10],['hno3conc',8],['benzene',6]],'keep below 55 °C'],
-  ['glycerol','KMnO₄ + glycerol','crucible',[['kmno4s',3],['glycerol',1]],'wait…'],
-  ['cuhno3c','Cu + conc. HNO₃','boilingtube',[['cu',0.3],['hno3conc',4]],'brown gas'],
-  ['ali3','Al + I₂ (+ water)','crucible',[['al',0.3],['iodine',2]],'add a drop of water'],
-  ['margarine','Making margarine','autoclave',[['vegoil',10],['h2',0.04]],'oil + H₂']];
-
-function vesselFor(kind){const cur=sel();if(cur&&isContainer(cur)&&cur.type===kind&&!(cur.contents||[]).length)return cur;
-  return Lab.add(kind,null,it=>{if(kind==='conical'||kind==='beaker')it.variant='250';if('lid' in it.state)it.state.lid=false;});}
-function loadRecipe(r){const [id,name,kind,adds]=r;const c=vesselFor(kind);
-  adds.forEach(([chem,a])=>{if(CHEM[chem])X.pourChem(c,chem,a);});selId=c.id;commit();renderAll();showCond(true);
-  toast(`${name}: reactants loaded. Now set the conditions.`);}
 
 function cardFor(sp,it){const q=reqs(sp,it),ok=q.every(x=>x.ok);let st,cls,bar='';
   if(sp.eqm){const t=eqTarget(sp,it),pk=Object.keys(sp.p)[0],y=t.y0?.[pk]??0,ye=t.yEq?.[pk]??0;
@@ -419,21 +392,22 @@ function rxList(it){return CR.filter(sp=>present(it,sp.r)||(sp.eqm&&present(it,s
 
 function paint(force){if(!condTab)return;const it=sel(),c0=it&&isContainer(it)?it:null;
   const key=c0?c0.id:'none';
-  if(force||paneFor!==key){paneFor=key;pane.innerHTML=c0?controls(c0):`<div class="cp-empty"><b>Select a vessel on the bench</b><br>(flask, test tube, crucible, gas jar or the autoclave) to set its conditions.</div>`+recipes();bindRanges();}
+  if(force||paneFor!==key){paneFor=key;pane.innerHTML=c0?controls(c0):`<div class="cp-empty"><b>Select a vessel on the bench</b><br>(flask, test tube, crucible, gas jar or the autoclave) to set its conditions.</div>`;bindRanges();}
   live(c0);}
 function controls(it){const c=condOf(it),L=limits(it);if(c.T<L.T[0]||c.T>L.T[1])c.T=Math.max(L.T[0],Math.min(L.T[1],c.T));if(c.P<L.P[0]||c.P>L.P[1])c.P=Math.max(L.P[0],Math.min(L.P[1],c.P));
-  const pfix=L.P[0]===L.P[1];
-  return `<div class="cp-v"><span class="ic">${ICON[it.type]||'⚗️'}</span><div><b>${escH(nameOf(it))}</b><small>${escH(L.kind)} · up to ${L.T[1]} °C${pfix?'':', '+fmtP(L.P[1])}</small></div></div>
+  const pfix=false;
+  return `<div class="cp-v"><span class="ic">${ICON[it.type]||'⚗️'}</span><div><b>${escH(nameOf(it))}</b><small>${escH(L.kind)} · real one survives about ${L.rT} °C, ${fmtP(L.rP)}</small></div></div>
   <div class="cp-sec"><h4>Control <span id="cpTnow"></span></h4>
-    <button class="cp-sw" id="cpOn" aria-pressed="${!!c.on}" type="button"><span>Hold temperature${pfix?'':' & pressure'} (sealed)</span><i></i></button>
-    <div class="cp-dial cp-t ${c.on?'':'off'}"><div class="row"><span class="lab">Temperature</span><span class="val" id="cpTv">${fmtT(c.T)}</span></div>
-      <input type="range" id="cpT" min="${L.T[0]}" max="${L.T[1]}" step="5" value="${c.T}" aria-label="Temperature setpoint" ${c.on?'':'disabled'}>
-      <div class="lim"><span>${L.T[0]} °C</span><span class="now" id="cpTn"></span><span>${L.T[1]} °C</span></div></div>
-    ${pfix?`<p class="cp-note">Open porcelain can't be pressurised: it stays at 1 atm. Use the autoclave for high pressure.</p>`:
-    `<div class="cp-dial cp-p ${c.on?'':'off'}"><div class="row"><span class="lab">Pressure</span><span class="val" id="cpPv">${fmtP(c.P)}</span></div>
+    <button class="cp-sw" id="cpOn" aria-pressed="${!!c.on}" type="button"><span>Hold temperature & pressure (sealed)</span><i></i></button>
+    <div class="cp-dial cp-t ${c.on?'':'off'}"><div class="row"><span class="lab">Temperature</span><span class="val"><input class="cp-num" id="cpTi" type="number" inputmode="decimal" min="${L.T[0]}" max="${L.T[1]}" step="any" value="${c.T}" aria-label="Temperature in °C" ${c.on?'':'disabled'}> °C</span></div>
+      <input type="range" id="cpT" min="${L.T[0]}" max="${L.T[1]}" step="1" value="${c.T}" aria-label="Temperature setpoint" ${c.on?'':'disabled'}>
+      <div class="lim"><span>${L.T[0]} °C</span><span class="now" id="cpTn"></span><span>${L.T[1]} °C</span></div>
+      <div class="cp-pre">${[-196,-78,0,25,100,500,1000].map(v=>`<button type="button" data-tset="${v}" ${c.on?'':'disabled'}>${v}°</button>`).join('')}</div></div>
+    <div class="cp-dial cp-p ${c.on?'':'off'}"><div class="row"><span class="lab">Pressure</span><span class="val"><input class="cp-num" id="cpPi" type="number" inputmode="decimal" min="${L.P[0]}" max="${L.P[1]}" step="any" value="${c.P}" aria-label="Pressure in atm" ${c.on?'':'disabled'}> atm</span></div>
       <input type="range" id="cpP" min="0" max="1000" step="1" value="${pinv(c.P,L.P[0],L.P[1])}" aria-label="Pressure" ${c.on?'':'disabled'}>
-      <div class="lim"><span>${fmtP(L.P[0])}</span><span>${fmtP(L.P[1])}</span></div></div>
-      ${it.type!=='autoclave'?`<p class="cp-note">Glassware can only take about 2 atm. For industrial pressures, use the autoclave (Equipment → Heating).</p>`:''}`}
+      <div class="lim"><span>${fmtP(L.P[0])}</span><span>${fmtP(L.P[1])}</span></div>
+      <div class="cp-pre">${[0.1,0.5,1,2,10,100,218,1000].map(v=>`<button type="button" data-pset="${v}" ${c.on?'':'disabled'}>${v}</button>`).join('')}</div></div>
+    <p class="cp-note cp-warn" id="cpWarn"></p>
     ${c.on?'':`<p class="cp-note">Off: the vessel is open to the air at 1 atm, and its temperature comes from your Bunsen burner, water bath or hot plate.</p>`}</div>
   <div class="cp-sec"><h4>Catalyst bed</h4><div class="cp-cats">
     <button class="cp-cat" data-cat="" aria-pressed="${!c.cat}" type="button"><span class="dot" style="background:transparent"></span>None</button>
@@ -441,23 +415,36 @@ function controls(it){const c=condOf(it),L=limits(it);if(c.T<L.T[0]||c.T>L.T[1])
     <p class="cp-note" id="cpInCat"></p></div>
   <div class="cp-sec"><h4>Energy to start a reaction</h4><div class="cp-row">
     <button class="cp-btn" id="cpUV" aria-pressed="${!!c.uv}" type="button">☀︎ UV lamp</button><button class="cp-btn spark" id="cpSpark" type="button">⚡ Spark</button></div></div>
-  <div class="cp-sec"><h4>What can react in here</h4><div id="cpRx"></div></div>${recipes()}`;}
-function recipes(){return `<div class="cp-sec"><h4>Try a real reaction</h4><p class="cp-note">Loads the reactants only. Finding the right conditions is up to you.</p>
-  <div class="cp-rec">${RECIPES.map((r,i)=>`<button type="button" data-rec="${i}">${escH(r[1])}<small>${escH(r[4])}</small></button>`).join('')}</div></div>`;}
+  <div class="cp-sec"><h4>Mixing</h4><button class="cp-sw" id="cpStir" aria-pressed="${!!c.stir}" type="button"><span>Magnetic stirrer (solids dissolve and react faster)</span><i></i></button></div>
+  <div class="cp-sec"><h4>Reactions under these conditions</h4><div id="cpRx"></div></div>`;}
 function live(it){if(!it)return;const c=condOf(it),T=TT(it);
   const tn=$('#cpTn');if(tn)tn.textContent=`now ${fmtT(T)}`;const tn2=$('#cpTnow');if(tn2)tn2.textContent=`${fmtT(T)} · ${fmtP(effP(it))}`;
   const inC=$('#cpInCat');if(inC){const k=Object.keys(CAT).filter(k=>k!=='yeast'&&k!=='h2so4'&&CAT[k][1].some(id=>has(it,id)));inC.textContent=k.length?`Also in the vessel: ${k.map(z=>CAT[z][0]).join(', ')}`:'';}
-  const box=$('#cpRx');if(box){const L=rxList(it);const h=L.length?L.map(sp=>cardFor(sp,it)).join(''):`<div class="cp-empty">Nothing in here needs special conditions yet.<br>Add reactants, or load one of the reactions below.</div>`;if(box.dataset.h!==h){box.innerHTML=h;box.dataset.h=h;}}}
+  const box=$('#cpRx');if(box){const L=rxList(it);const h=L.length?L.map(sp=>cardFor(sp,it)).join(''):`<p class="cp-note">Nothing in this vessel needs special conditions. Add reactants from the Chemicals tab, then set the conditions here.</p>`;if(box.dataset.h!==h){box.innerHTML=h;box.dataset.h=h;}}}
 function bindRanges(){const it=sel();if(!it)return;const c=condOf(it),L=limits(it);
-  const t=$('#cpT');if(t)t.oninput=()=>{c.T=+t.value;$('#cpTv').textContent=fmtT(c.T);};
-  const p=$('#cpP');if(p)p.oninput=()=>{{const v=pmap(+p.value,L.P[0],L.P[1]);c.P=v>=100?Math.round(v/10)*10:v>=10?Math.round(v):v>=1?Math.round(v*10)/10:Math.round(v*100)/100;}$('#cpPv').textContent=fmtP(c.P);renderStage();};
-  [t,p].forEach(x=>x&&(x.onchange=()=>{commit();renderStage();}));}
+  const t=$('#cpT'),ti=$('#cpTi'),p=$('#cpP'),pi=$('#cpPi');
+  const rp=v=>v>=100?Math.round(v/10)*10:v>=10?Math.round(v):v>=1?Math.round(v*10)/10:Math.round(v*100)/100;
+  if(t)t.oninput=()=>{c.T=+t.value;if(ti)ti.value=c.T;warn(it);};
+  if(p)p.oninput=()=>{c.P=rp(pmap(+p.value,L.P[0],L.P[1]));if(pi)pi.value=c.P;warn(it);renderStage();};
+  [t,p].forEach(x=>x&&(x.onchange=()=>{commit();renderStage();}));
+  const numT=()=>{let v=parseFloat(ti.value);if(!isFinite(v))return;v=Math.max(L.T[0],Math.min(L.T[1],v));c.T=Math.round(v*10)/10;if(t)t.value=c.T;warn(it);commit();renderStage();};
+  const numP=()=>{let v=parseFloat(pi.value);if(!isFinite(v))return;v=Math.max(L.P[0],Math.min(L.P[1],v));c.P=Math.round(v*100)/100;if(p)p.value=pinv(c.P,L.P[0],L.P[1]);warn(it);commit();renderStage();};
+  if(ti){ti.onchange=()=>{numT();ti.value=c.T;};ti.onkeydown=e=>{if(e.key==='Enter'){numT();ti.value=c.T;ti.blur();}};}
+  if(pi){pi.onchange=()=>{numP();pi.value=c.P;};pi.onkeydown=e=>{if(e.key==='Enter'){numP();pi.value=c.P;pi.blur();}};}
+  warn(it);}
+function warn(it){const w=$('#cpWarn');if(!w)return;const c=condOf(it),L=limits(it),m=[];
+  if(c.on&&c.T<=-273)m.push('Absolute zero (−273.15 °C) can never actually be reached: the particles would have no kinetic energy at all.');
+  if(c.on&&c.T>L.rT)m.push(GLASS.has(it.type)?`A real borosilicate vessel softens at about 820 °C and is only safe to about ${L.rT} °C: here it behaves as an ideal chamber.`:`Above about ${L.rT} °C a real ${L.kind.toLowerCase()} vessel would fail: here it behaves as an ideal chamber.`);
+  if(c.on&&c.P>L.rP)m.push(L.open?'Porcelain is open and can\'t hold pressure in reality: here it is treated as a sealed chamber.':`A real one bursts above about ${fmtP(L.rP)}${it.type!=='autoclave'?' (use the autoclave for high pressure)':''}: here it behaves as an ideal chamber.`);
+  w.textContent=m.length?'⚠ '+m.join(' '):'';w.style.display=m.length?'':'none';}
 pane.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.rec!=null){loadRecipe(RECIPES[+b.dataset.rec]);return;}
   const it=sel();if(!it||!isContainer(it))return;const c=condOf(it);
   if(b.id==='cpOn'){c.on=!c.on;if(c.on&&Math.abs(c.T-20)<1)c.T=Math.round(TT(it)/5)*5;if(!c.on){c.P=1;}toast(c.on?'Sealed: temperature and pressure are now held at the setpoints.':'Control off: the vessel is open to the air.');}
+  else if(b.dataset.tset!=null){c.T=+b.dataset.tset;paint(true);}
+  else if(b.dataset.pset!=null){c.P=+b.dataset.pset;paint(true);}
   else if(b.dataset.cat!=null){c.cat=b.dataset.cat||null;if(c.cat)toast(`${CAT[c.cat][0]} catalyst bed fitted.`);}
   else if(b.id==='cpUV'){c.uv=!c.uv;}
+  else if(b.id==='cpStir'){c.stir=!c.stir;}
   else if(b.id==='cpSpark'){it.state.spark=now()+1600;fxSpark(it);X.react(it,0.05);}
   commit();renderStage();paint(true);});
 setInterval(()=>{if(condTab){const ae=document.activeElement;if(ae&&ae.type==='range'&&pane.contains(ae)){live(sel());return;}paint();}},350);

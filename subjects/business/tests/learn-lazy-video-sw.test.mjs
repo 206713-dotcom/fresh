@@ -15,13 +15,12 @@ const sw = read('sw.js');
 test('boot and the homepage never fetch the video catalogues', () => {
   const boot = app.slice(app.indexOf('const BOOT_NAMES'), app.indexOf('const bootData'));
   assert.doesNotMatch(boot, /videos_manifest|syllabus_videos/);
-  /* The home screen no longer paints video counts (which used to force a load). */
-  const home = app.slice(app.indexOf('function homeMore()'), app.indexOf('function homeProgress()'));
+  /* The first page is the course page: it never loads a catalogue. */
+  const home = app.slice(app.indexOf('function vBoard()'), app.indexOf('function vSection('));
+  assert.ok(home.length > 200, 'the course page is in app.js');
   assert.doesNotMatch(home, /paintVideoCounts|loadVideos/);
-  /* Tools shows the count from the tiny counts file, not a catalogue. */
   const tools = app.slice(app.indexOf('function vTools()'), app.indexOf('const toolName'));
-  assert.doesNotMatch(tools, /paintVideoCounts/);
-  assert.match(tools, /loadVideoCounts\(\)/);
+  assert.doesNotMatch(tools, /paintVideoCounts|loadVideos/);
 });
 
 test('a lesson loads only its own committed video slice', () => {
@@ -35,16 +34,25 @@ test('a lesson loads only its own committed video slice', () => {
     assert.ok(i > -1, label + ' is defined in app.js');
     return app.slice(app.indexOf('=', i) + 1, app.indexOf(';', i)).trim();
   };
-  const OLD = new Function('return ' + expr('OLD'))();
+  const ownerStart = app.indexOf('const codeOwner = ');
+  assert.ok(ownerStart > -1, 'codeOwner is defined in app.js');
+  const ownerEnd = app.indexOf('\n  };', ownerStart);
+  assert.ok(ownerEnd > ownerStart, 'codeOwner ends with a closing brace');
+  const ownerExpr = app.slice(app.indexOf('=', ownerStart) + 1, ownerEnd + '\n  };'.length).replace(/;\s*$/, '');
+  const lessonsJson = json('lessons.json');
+  const lessonList = Object.values(lessonsJson).flatMap(sec => sec.lessons.map(l => ({
+    id: 'l' + l.id.replace('.', '-'), num: l.id, codes: l.syllabusCodes
+  })));
+  const codeOwner = new Function('LESSONS', 'return (' + ownerExpr + ')')(lessonList);
   const toVideo = new Function('return ' + expr('toVideo'))();
-  const lessonVideos = new Function('return ' + expr('lessonVideos'))();
+  const lessonVideos = new Function('codeOwner', 'return ' + expr('lessonVideos'))(codeOwner);
   const manifest = json('videos_manifest.json'), syllabus = json('syllabus_videos.json');
   const V = [...manifest.videos.map(v => toVideo(v, false)), ...syllabus.videos.map(v => toVideo(v, true))];
   let lessons = 0;
-  for (const sec of Object.values(json('lessons.json'))) {
+  for (const sec of Object.values(lessonsJson)) {
     for (const l of sec.lessons) {
       const id = 'l' + l.id.replace('.', '-');
-      const L = { id, num: l.id, old: OLD[l.id] || [], sec: { n: sec.code } };
+      const L = { id, num: l.id, codes: l.syllabusCodes, sec: { n: sec.code } };
       const expected = lessonVideos(V, L);
       const slice = json('video-slices/' + id + '.json');
       assert.equal(slice.lesson, l.id);
@@ -70,10 +78,17 @@ test('service worker takes over immediately and never serves a stale HTML shell'
   assert.ok(sw.includes('/\\?v=/.test(url.search)') && sw.includes('/\\.(?:js|css)$/i.test(path)'));
   assert.match(sw, /fresh = fetch\(request\)/);
   assert.match(sw, /if \(hit\) return hit/);
-  /* registration is a best-effort, versioned tag */
-  assert.match(html, /<script defer src="site\/sw-register\.js\?v=biz-SW2"/);
-  assert.match(html, /<script defer src="site\/app\.js\?v=biz-T8"/);
-  assert.match(read('learn/site/sw-register.js'), /register\('\.\.\/sw\.js\?v=biz-SW2', \{ scope: '\.\.\/' \}\)\.catch/);
+  /* registration is a best-effort, versioned tag; read the CURRENT biz-SW tag
+     from the repo so cache bumps (biz-SW8 -> biz-SW9 -> ...) do not break it */
+  const registerJs = read('learn/site/sw-register.js');
+  const htmlTag = html.match(/<script defer src="site\/sw-register\.js\?v=(biz-SW[\w-]+)"/);
+  const jsTag = registerJs.match(/register\('\.\.\/sw\.js\?v=(biz-SW[\w-]+)', \{ scope: '\.\.\/' \}\)\.catch/);
+  assert.ok(htmlTag, 'learn/index.html must tag sw-register.js with a biz-SW version');
+  assert.ok(jsTag, 'sw-register.js must register ../sw.js with a biz-SW version');
+  assert.equal(jsTag[1], htmlTag[1], 'the biz-SW tag in sw-register.js must match learn/index.html');
+  assert.match(html, /<script defer src="site\/app\.js\?v=mint-6"/);
+  assert.ok(html.includes('site/sw-register.js?v=' + htmlTag[1]), 'html uses the current biz-SW tag');
+  assert.ok(registerJs.includes('../sw.js?v=' + jsTag[1]), 'sw-register.js uses the current biz-SW tag');
 });
 
 test('the lesson-practice URL fetched by the site exists at the runtime data path', () => {

@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "video_id": "VID_U3_0201",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Find what customers value",
+              "s": "what buyers really want",
+              "c": "accent"
+            },
+            {
+              "l": "See what rivals offer",
+              "s": "products and prices nearby",
+              "c": "warn"
+            },
+            {
+              "l": "Spot gaps in the local market",
+              "s": "needs no rival is meeting",
+              "c": "good"
+            }
+          ],
+          "note": "Evidence guides the recipe, the price and the launch date"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            {
+              "h": "Kind"
+            },
+            {
+              "h": "Primary",
+              "c": "accent"
+            },
+            {
+              "h": "Secondary",
+              "c": "accent2"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Collected by",
+              "cells": [
+                {
+                  "t": "You, first hand",
+                  "c": "accent",
+                  "hl": true
+                },
+                {
+                  "t": "Someone else, already gathered",
+                  "c": "accent2",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Examples",
+              "cells": [
+                "Questionnaires, interviews, focus groups, observation",
+                "Websites, government, market reports, trade magazines"
+              ]
+            },
+            {
+              "l": "For the bakery",
+              "cells": [
+                "Fresh evidence for your own question",
+                "Read before paying for a survey"
+              ]
+            }
+          ],
+          "note": "Both kinds support the same decision"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Whole market",
+              "s": "every possible buyer",
+              "tag": "all buyers",
+              "c": "muted"
+            },
+            {
+              "l": "A sample",
+              "s": "a smaller chosen group",
+              "tag": "chosen",
+              "c": "accent"
+            },
+            {
+              "l": "Random selection",
+              "s": "every customer has a chance",
+              "tag": "fair",
+              "c": "warn"
+            },
+            {
+              "l": "Useful result",
+              "s": "if it represents the market",
+              "tag": "reliable",
+              "c": "good"
+            }
+          ],
+          "note": "A bigger sample is more reliable, but it costs more time and money"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            {
+              "h": "Method"
+            },
+            {
+              "h": "What it gives you",
+              "c": "good"
+            },
+            {
+              "h": "Limit",
+              "c": "bad"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Questionnaire",
+              "cells": [
+                "Many replies, cheaply",
+                {
+                  "t": "Same questions for all",
+                  "c": "muted"
+                }
+              ]
+            },
+            {
+              "l": "Interview",
+              "cells": [
+                "One person's detailed views",
+                "Takes time"
+              ]
+            },
+            {
+              "l": "Focus group",
+              "cells": [
+                "A small group discusses ideas",
+                "One voice can dominate"
+              ]
+            },
+            {
+              "l": "Observation",
+              "cells": [
+                "Real behaviour in a shop",
+                "What people do, not what they say"
+              ]
+            }
+          ],
+          "note": "Each method answers a different question"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Source 1",
+              "l": "Competitor websites",
+              "s": "products and prices",
+              "c": "accent"
+            },
+            {
+              "when": "Source 2",
+              "l": "Government sources",
+              "s": "population and spending data",
+              "c": "good"
+            },
+            {
+              "when": "Source 3",
+              "l": "Market reports",
+              "s": "a whole sector summarised",
+              "c": "warn"
+            },
+            {
+              "when": "Source 4",
+              "l": "Trade magazines",
+              "s": "industry views",
+              "c": "accent2"
+            }
+          ],
+          "note": "Quick to reach, but collected for someone else's purpose"
+        }
+      },
+      "layout": "full"
+    },
+    "9": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Mid price",
+              "v": 60,
+              "c": "accent",
+              "hl": true,
+              "sub": "48 of 80 replies"
+            },
+            {
+              "l": "Cheaper",
+              "v": 30,
+              "c": "warn",
+              "sub": "24 of 80 replies"
+            },
+            {
+              "l": "Premium",
+              "v": 10,
+              "c": "muted",
+              "sub": "8 of 80 replies"
+            }
+          ],
+          "suffix": "%",
+          "max": 100,
+          "note": "80 replies tallied: the mid price recipe goes ahead"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

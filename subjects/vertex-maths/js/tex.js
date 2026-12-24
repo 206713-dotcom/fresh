@@ -171,12 +171,15 @@ export function rich(str) {
   const count = pieces.reduce((n, p) => n + (p.text ? p.text.split('**').length - 1 : 0), 0);
   const state = {bold: false, markers: count - (count % 2), em: emPlan(pieces)};
   let out = '';
-  for (const p of pieces) {
+  pieces.forEach((p, k) => {
     if (p.tex != null) {
       const tex = texHtml(p.tex, p.display);
-      out += p.display ? `<span class="tex-display">${tex}</span>` : tex;
+      // A short formula and the punctuation after it stay on one line ("$n$," never leaves the comma behind).
+      const next = pieces[k + 1], glue = !p.display && p.tex.length <= 40 && next?.text && /^[,.;:?!)’%]+/.exec(next.text)?.[0];
+      if (glue) { next.text = next.text.slice(glue.length); out += `<span class="tex-glue">${tex}${textHtml(glue, state)}</span>`; }
+      else out += p.display ? `<span class="tex-display">${tex}</span>` : tex;
     } else out += textHtml(p.text, state);
-  }
+  });
   return globalThis.katex ? remember(key, out) : out;
 }
 

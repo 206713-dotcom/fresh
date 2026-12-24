@@ -49,7 +49,7 @@ export async function loadNarration(topicId, video, {base = 'media/narration/', 
       return {timeline: estimate(), audioSrc: null, json, reason: 'stale'};
     }
     // The narration hash in the URL: regenerated narration is a new URL, so no cache can pair it with an old mp3.
-    return {timeline: compileVideo(video, json), audioSrc: `${base}${topicId}.mp3?h=${encodeURIComponent(String(json.hash).slice(0, 16))}`, json, reason: 'ok'};
+    return {timeline: compileVideo(video, json), audioSrc: `${base === 'media/narration/' ? 'https://junyi-chai.github.io/fresh-media/subjects/mathquest/media/narration/' : base}${topicId}.mp3?h=${encodeURIComponent(String(json.hash).slice(0, 16))}`, json, reason: 'ok'};
   } catch {
     return {timeline: estimate(), audioSrc: null, json: null, reason: 'error'};
   }

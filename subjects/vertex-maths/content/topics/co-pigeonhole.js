@@ -350,7 +350,7 @@ export default {
         const n = r.int(4, 15), k = r.pick([1, 1, 2, 3]);
         const thing = r.pick(['gloves', 'shoes', 'earrings']);
         const one = thing.slice(0, -1);
-        const ask = k === 1 ? 'a matching pair' : `${k} matching pairs`;
+        const ask = k === 1 ? 'a matching pair' : `$${k}$ matching pairs`;
         return {
           calc: false,
           prompt: `A box contains $${n}$ different pairs of ${thing}, all mixed up. Without looking, what is the least number of ${thing} you must take to be sure of getting ${ask}?`,
@@ -452,7 +452,8 @@ export default {
           solution: [`There are $${m}$ remainders, $0$ to $${m - 1}$.`, `With $${m + 1}$ integers two share a remainder, so their difference is a multiple of $${m}$.`, `The integers $0, 1, \\dots, ${m - 1}$ show that $${m}$ are not enough.`]
         };
         const half = Math.floor(m / 2);
-        const boxes = m % 2 === 0
+        const boxes = m === 4 ? '$\\{0\\}$, $\\{2\\}$ and the pair $\\{1, 3\\}$'
+          : m % 2 === 0
           ? `$\\{0\\}$, $\\{${m / 2}\\}$ and the $${m / 2 - 1}$ pairs $\\{1, ${m - 1}\\}, \\dots, \\{${m / 2 - 1}, ${m / 2 + 1}\\}$`
           : `$\\{0\\}$ and the $${half}$ pairs $\\{1, ${m - 1}\\}, \\dots, \\{${half}, ${half + 1}\\}$`;
         const nb = half + 1;
@@ -463,7 +464,7 @@ export default {
           hint: `Group the remainders mod $${m}$ as $r$ together with $${m} - r$.`,
           solution: [`The boxes are the remainder classes ${boxes}: $${nb}$ boxes.`,
             `Two numbers in one box have equal remainders (difference divisible by $${m}$) or remainders adding up to $${m}$ (sum divisible by $${m}$). So $${nb + 1}$ numbers suffice.`,
-            `The numbers $0, 1, \\dots, ${half}$ have every sum and difference strictly between $0$ and $${m}$, so $${nb}$ are not enough.`]
+            `The numbers $${half === 2 ? '0, 1, 2' : `0, 1, \\dots, ${half}`}$ have every sum and difference strictly between $0$ and $${m}$, so $${nb}$ are not enough.`]
         };
       }
     },

@@ -1,0 +1,1389 @@
+{
+ "topic": "t08",
+ "subtopics": [
+  {
+   "code": "8.1",
+   "title": "Xylem and phloem",
+   "from": [
+    "lesson-gis-y10-xylem-phloem",
+    "lesson-t08"
+   ],
+   "first": "A flowering plant has two transport tissues. Xylem carries water and mineral ions up from the roots and helps support the plant; phloem carries sucrose and amino acids to the parts that need them. You must know what each one carries and where each is found in a root, a stem and a leaf.",
+   "notes": [
+    "## Why plants need transport tissues",
+    "A plant's roots are in the soil and its leaves are in the air, often a long way apart. Each part needs something that only the other can supply.",
+    "- The leaves need **water** for photosynthesis and to keep their cells firm, but water and **mineral ions** are absorbed from the soil by the roots.",
+    "- The roots cannot photosynthesise, so they need **sugars** made in the leaves for respiration and growth.",
+    "- Diffusion alone would be far too slow over these distances, so plants have two transport tissues: **xylem** and **phloem**.",
+    "## Functions of xylem and phloem",
+    "!def Xylem | Plant tissue that transports water and mineral ions, and gives support.",
+    "!def Phloem | Plant tissue that transports sucrose and amino acids.",
+    "| Feature | Xylem | Phloem |",
+    "| What it carries | Water and mineral ions | Sucrose and amino acids |",
+    "| Other function | Support | None needed at IGCSE |",
+    "| Direction of flow | Upwards, from roots to leaves | Up or down, from where substances are made or stored to where they are used or stored |",
+    "| Living or dead | Dead, empty vessels | Living cells |",
+    "!key Xylem: water and mineral ions, plus support. Phloem: sucrose and amino acids.",
+    "!warn Phloem carries **sucrose**, not glucose. Glucose made in photosynthesis is converted to sucrose before it is transported.",
+    "## Where xylem and phloem are found",
+    "You must be able to identify the position of xylem and phloem in diagrams and images of sections through the roots, stems and leaves of **non-woody dicotyledonous plants**.",
+    "### In the root",
+    "- Xylem and phloem are in the **centre** of the root.",
+    "- The xylem forms a **star or cross shape** in the middle.",
+    "- The phloem lies in small groups **between the arms** of the xylem.",
+    "- A central position helps the root resist being pulled as the shoot moves in the wind.",
+    "### In the stem",
+    "- Xylem and phloem are grouped together in **vascular bundles**.",
+    "- The vascular bundles are arranged in a **ring** near the outside of the stem.",
+    "- In each bundle the **phloem is towards the outside** and the **xylem towards the inside**.",
+    "### In the leaf",
+    "- The vascular bundles form the **veins**, including the large **midrib**.",
+    "- In each vein the **xylem is nearer the upper surface** and the **phloem nearer the lower surface**.",
+    "- Veins branch throughout the leaf blade, so no mesophyll cell is far from a supply of water and from the phloem.",
+    "| Organ | Position of xylem | Position of phloem |",
+    "| Root | Centre, star or cross shaped | Between the arms of the xylem |",
+    "| Stem | Inner side of each vascular bundle, bundles in a ring | Outer side of each vascular bundle |",
+    "| Leaf | Upper side of each vein | Lower side of each vein |",
+    "!exam To identify the tissues in a stem or leaf section, remember that the xylem is always on the inner side (stem) or upper side (leaf) of the phloem in each bundle. Xylem vessels look like large, empty, thick-walled tubes.",
+    "## Xylem and support",
+    "- The walls of xylem vessels are strong, so in a non-woody stem the vascular bundles act like strengthening rods.",
+    "- Arranged in a ring, the bundles help the stem resist bending in the wind.",
+    "- Support in non-woody plants also depends on water: cells full of water press out against their cell walls and are **turgid**, so the tissues are firm.",
+    "## Structure of xylem vessels [Extended]",
+    "Xylem vessels are made from long cells joined end to end. When the vessels are mature, the cells are **dead**. Each feature of their structure is related to their function.",
+    "| Feature | How it helps xylem to work |",
+    "| Thick walls with lignin | Strong and waterproof; vessels do not collapse when water is pulled up through them; support the plant |",
+    "| No cell contents | Nothing blocks the flow of water, so water moves through easily |",
+    "| Cells joined end to end with no cross walls | Form a long, continuous tube from root to leaf, so a continuous column of water can move up |",
+    "!def Lignin | A strong, waterproof substance that thickens the walls of xylem vessels (details of lignification are not required).",
+    "!warn Xylem vessels are dead, empty tubes. Do not describe them as living cells with cytoplasm."
+   ],
+   "watch": [
+    "Swapping the tissues: xylem carries water and mineral ions; phloem carries sucrose and amino acids.",
+    "Saying phloem carries glucose. The sugar transported is sucrose.",
+    "Putting the xylem on the outside of a stem vascular bundle. In stems the xylem is on the inside and the phloem on the outside.",
+    "Forgetting that xylem has two functions: transport and support."
+   ],
+   "marks": [
+    [
+     "Two functions of xylem",
+     "transport of **water** and **mineral ions** ; **support**"
+    ],
+    [
+     "Function of phloem",
+     "transport of **sucrose** and **amino acids** (R glucose)"
+    ],
+    [
+     "Position of xylem and phloem in a root",
+     "xylem in the **centre**, **star / cross** shaped ; phloem **between the arms** of the xylem"
+    ],
+    [
+     "Position of xylem and phloem in a stem",
+     "vascular bundles in a **ring** (near the outside) ; **phloem outside**, **xylem inside** each bundle"
+    ],
+    [
+     "Position of xylem and phloem in a leaf",
+     "in the **veins** / midrib ; **xylem** towards the **upper** surface, **phloem** towards the **lower** surface"
+    ],
+    [
+     "Why the walls of xylem vessels are thick [Extended]",
+     "walls thickened with **lignin** ; **strong** / do **not collapse** ; provide **support**"
+    ],
+    [
+     "Why xylem vessels have no cell contents [Extended]",
+     "**no obstruction** to the flow of water / hollow / empty lumen"
+    ],
+    [
+     "Why xylem vessels have no cross walls [Extended]",
+     "cells joined **end to end** ; form a **continuous tube** / continuous column of water"
+    ]
+   ]
+  },
+  {
+   "code": "8.2",
+   "title": "Water uptake",
+   "from": [
+    "lesson-t08-detail-vascular",
+    "lesson-gis-y10-xylem-phloem"
+   ],
+   "first": "Water enters a plant through root hair cells, whose long extensions give a huge surface area for absorbing water and mineral ions. Water then passes through the root cortex into the xylem, up the stem, and into the mesophyll cells of the leaves. A stain added to the water shows this route.",
+   "notes": [
+    "## Root hair cells",
+    "**Root hair cells** are cells of the root surface (epidermis), found just behind the root tip. Each has a long, thin extension, the **root hair**, that grows out between the soil particles.",
+    "How to identify them in diagrams and images:",
+    "- a single cell with a long, hair-like projection",
+    "- no chloroplasts, because the root is underground and does not photosynthesise",
+    "- found in large numbers on the outer surface of young roots",
+    "### Functions of root hair cells",
+    "- absorb **water** from the soil, by **osmosis**",
+    "- absorb **mineral ions** from the soil, such as nitrate and magnesium ions",
+    "- they also help to anchor the plant in the soil",
+    "## Large surface area",
+    "Each root has thousands of root hair cells. Together, their extensions give the root a very **large surface area** in contact with the soil water.",
+    "!key The large surface area of root hairs increases the uptake of water and mineral ions.",
+    "- Root hairs are easily torn off. When a plant is moved, keeping soil around the roots protects the root hairs, so the rate of uptake does not fall and the plant is less likely to wilt.",
+    "## Mineral ion uptake needs energy [Extended]",
+    "- The concentration of mineral ions inside a root hair cell is usually **higher** than in the soil water, so ions are absorbed against a concentration gradient by **active transport**.",
+    "- Active transport uses **energy released by respiration** and carrier proteins in the cell membrane.",
+    "- Roots therefore need oxygen. In waterlogged soil there is less oxygen, less aerobic respiration, and less mineral ion uptake.",
+    "- Water enters by osmosis, which does not need energy from respiration.",
+    "## The pathway of water through the plant",
+    "The syllabus gives the pathway as: **root hair cells → root cortex cells → xylem → mesophyll cells**.",
+    "| Stage | Where | What happens |",
+    "| Root hair cells | Root surface | Water enters from the soil by osmosis |",
+    "| Root cortex cells | Inside the root | Water passes from cell to cell towards the centre of the root |",
+    "| Xylem | Root, stem, leaf veins | Water moves up in the xylem vessels |",
+    "| Mesophyll cells | Leaf | Water leaves the xylem in the veins and enters the mesophyll cells |",
+    "- In the leaf, a small amount of the water is used in **photosynthesis**, some keeps the cells **turgid**, and most evaporates and is lost by **transpiration** (8.3).",
+    "- The flow of water up the xylem also carries **mineral ions** from the roots to the leaves.",
+    "!warn Water uptake happens at the roots. Transpiration is the loss of water vapour from the leaves. Keep the two ideas separate.",
+    "## Investigating the pathway of water with a stain",
+    "This practical shows the route water takes through the above-ground parts of a plant.",
+    "- Cut a fresh leafy shoot, such as a celery stalk or a white-flowered plant.",
+    "- Stand the cut end in water containing a coloured **dye** or **stain**, for example a food dye or eosin.",
+    "- Leave it for several hours.",
+    "- Cut thin **transverse sections** of the stem (and a leaf) at different heights and look at them with a hand lens or microscope.",
+    "- A longitudinal cut shows the dye in continuous strands running up the stem.",
+    "### Results and conclusion",
+    "- Only the **xylem** is stained: in the stem, coloured spots appear in a ring (the vascular bundles); in the leaf, the veins are coloured.",
+    "- White petals become coloured, showing water reaches every part of the shoot.",
+    "- This shows that water travels up the stem and into the leaves in the xylem.",
+    "### Fair testing and safety",
+    "- To compare conditions, use shoots of similar size and leaf number, the same dye concentration and the same time.",
+    "- The dye travels further in warm, breezy conditions, because the rate of transpiration is higher.",
+    "- Take care with sharp blades and dyes."
+   ],
+   "watch": [
+    "Saying root hairs are separate roots. Each root hair is an extension of a single cell.",
+    "Saying root hair cells photosynthesise. They have no chloroplasts.",
+    "Missing out the cortex in the pathway: root hair cell → cortex cells → xylem → mesophyll cells.",
+    "Saying mineral ions enter by osmosis. Osmosis is the movement of water; mineral ions are usually absorbed by active transport."
+   ],
+   "marks": [
+    [
+     "Function of root hair cells",
+     "**absorb water** ; **absorb mineral ions** (from the soil) ; A anchorage"
+    ],
+    [
+     "How root hairs increase uptake",
+     "**large surface area** ; increases **uptake of water and mineral ions**"
+    ],
+    [
+     "How water enters a root hair cell",
+     "by **osmosis**"
+    ],
+    [
+     "How mineral ions enter a root hair cell [Extended]",
+     "**active transport** ; **against** the concentration gradient ; using **energy** from **respiration**"
+    ],
+    [
+     "Pathway of water through the plant",
+     "**root hair cells** → **root cortex cells** → **xylem** → **mesophyll cells** (in order)"
+    ],
+    [
+     "Method for the stain investigation",
+     "stand **cut stem** in water with **dye / stain** ; leave for a **set time** / several hours ; cut **sections** and observe"
+    ],
+    [
+     "Result of the stain investigation",
+     "only the **xylem** / vascular bundles / veins are **stained**"
+    ],
+    [
+     "Why keep soil round roots when transplanting",
+     "root hairs not **damaged** / torn off ; keeps **surface area** for uptake"
+    ]
+   ]
+  },
+  {
+   "code": "8.3",
+   "title": "Transpiration",
+   "from": [
+    "lesson-gis-y10-transpiration",
+    "lesson-gis-y10-measuring-transpiration",
+    "lesson-t08-detail-vascular"
+   ],
+   "first": "Transpiration is the loss of water vapour from leaves. Water evaporates from the surfaces of the mesophyll cells into the air spaces and then diffuses out through the stomata. It is faster when it is hotter and windier, and (Extended) slower when the air is humid; it also pulls water up the xylem.",
+   "notes": [
+    "## What transpiration is",
+    "!def Transpiration | The loss of water vapour from leaves.",
+    "Most of the water a plant absorbs is lost by transpiration. The flow of water from roots to leaves that replaces it is called the **transpiration stream**; it carries mineral ions up the plant.",
+    "## How water leaves the leaf",
+    "Transpiration happens in two steps:",
+    "| Step | Where | Process | State of water |",
+    "| 1 | Surfaces of the mesophyll cells | Evaporation | Liquid water becomes water vapour |",
+    "| 2 | Air spaces, then out through the stomata | Diffusion | Water vapour |",
+    "- Water **evaporates** from the wet surfaces of the **mesophyll cells** into the **air spaces** of the leaf.",
+    "- The air spaces fill with a high concentration of water vapour.",
+    "- When the **stomata** are open, the water vapour **diffuses** out of the leaf into the drier air outside, from a higher to a lower concentration.",
+    "- In many plants most stomata are on the lower surface of the leaf.",
+    "!warn Water does not evaporate from the stomata, and liquid water does not leave through them. Evaporation happens inside the leaf; water vapour then diffuses out through the stomata.",
+    "## Measuring transpiration: the potometer",
+    "A **potometer** measures the rate of **water uptake** by a leafy shoot. Almost all the water taken up is lost by transpiration, so the rate of uptake is used as an estimate of the rate of transpiration.",
+    "### Method",
+    "- Cut the shoot **under water** and fit it into the potometer under water, so that no air enters the xylem.",
+    "- Seal all joints (for example with petroleum jelly) so the apparatus is airtight and watertight.",
+    "- Introduce an air bubble into the capillary tube.",
+    "- Let the shoot settle for a few minutes, then measure the distance the bubble moves in a set time.",
+    "- Reset the bubble using the reservoir and repeat; calculate a mean.",
+    "### Calculating the rate",
+    "!eq rate of water uptake -> distance moved by bubble ÷ time",
+    "- Example: the bubble moves 36 mm in 6 minutes, so the rate is 36 ÷ 6 = **6 mm per minute**.",
+    "- If the cross-sectional area of the capillary is given, volume = distance × area (36 mm × 0.5 mm² = 18 mm³).",
+    "- Percentage change = (new − original) ÷ original × 100.",
+    "### Fair testing and errors",
+    "- Change one factor only, and use the same shoot so leaf area stays the same.",
+    "- Wind can be made with a fan at different distances; temperature changed by moving the apparatus to warmer or cooler places.",
+    "- Sources of error: leaks at joints, air entering the cut stem, resetting the bubble to different starting points.",
+    "- Uptake is not exactly equal to loss, because a little water is used in photosynthesis or kept in the cells.",
+    "- Another method: weigh a potted plant at intervals, with the soil covered to stop evaporation from it; the mass lost is mainly water lost by transpiration.",
+    "## Effects of temperature and wind speed",
+    "| Factor increased | Effect on rate of transpiration |",
+    "| Temperature | Increases |",
+    "| Wind speed | Increases |",
+    "| Humidity [Extended] | Decreases |",
+    "- In an investigation, an increase in temperature or wind speed makes the potometer bubble move faster.",
+    "## Explaining the effects of the factors [Extended]",
+    "- **Temperature:** water molecules have more **kinetic energy**, so water **evaporates** faster from the mesophyll cell surfaces and water vapour **diffuses** out faster.",
+    "- **Wind speed:** wind removes water vapour from around the leaf, so the air next to the stomata stays dry and a **steep concentration gradient** of water vapour is kept.",
+    "- **Humidity:** humid air already contains a lot of water vapour, so the **concentration gradient** between the air spaces and the outside air is **smaller** and diffusion is slower.",
+    "!exam Link every factor to evaporation or to the concentration gradient of water vapour. 'Wind blows water out of the leaf' gains no credit.",
+    "## Leaf structure and water vapour loss [Extended]",
+    "- The **interconnecting air spaces** between the mesophyll cells give a **large internal surface area** of wet cell walls, so a lot of water can evaporate at once.",
+    "- Because the air spaces connect, water vapour from deep in the leaf can reach the stomata.",
+    "- More **stomata**, or **larger** (wider open) stomata, give more area for water vapour to diffuse out, so more water vapour is lost.",
+    "- Closed stomata reduce water vapour loss, but also reduce carbon dioxide uptake for photosynthesis.",
+    "## How water moves up the xylem [Extended]",
+    "- Water evaporates from the mesophyll cells and diffuses out of the leaf.",
+    "- The mesophyll cells replace this water from the xylem in the leaf veins.",
+    "- Removing water from the top of the xylem creates a **transpiration pull** that draws water up the xylem.",
+    "- Water molecules are held together by **forces of attraction between water molecules** (cohesion), so a **continuous column of water** is pulled up from the roots.",
+    "- If air enters a xylem vessel, the column is broken; this is why a potometer shoot is cut under water.",
+    "!key Transpiration pull + attraction between water molecules = a continuous column of water drawn up the xylem.",
+    "## Wilting [Extended]",
+    "- Wilting happens when water is lost by transpiration **faster than it is absorbed** by the roots, for example on a hot, dry, windy day or when the soil is dry.",
+    "- Cells lose water by osmosis, become **flaccid** and lose **turgor**.",
+    "- Flaccid cells no longer press against each other and their cell walls, so they cannot support the leaves and the non-woody stem, which **droop**.",
+    "- Closing the stomata reduces water loss and can help prevent wilting."
+   ],
+   "watch": [
+    "Saying water evaporates from the stomata. It evaporates from mesophyll cell surfaces; water vapour diffuses out through the stomata.",
+    "Saying a potometer measures transpiration directly. It measures water uptake.",
+    "Saying wind 'blows water out'. Wind removes water vapour, keeping a steep concentration gradient.",
+    "Saying the roots push the water up. In the Extended account, water is pulled up by the transpiration pull.",
+    "Saying wilting is caused by cells bursting or dying. Cells become flaccid and lose turgor."
+   ],
+   "marks": [
+    [
+     "Describe transpiration",
+     "**loss of water vapour** from **leaves**"
+    ],
+    [
+     "Where water evaporates in a leaf",
+     "from the **surfaces of mesophyll cells** ; into the **air spaces**"
+    ],
+    [
+     "How water vapour leaves the leaf",
+     "**diffuses** out through the **stomata**"
+    ],
+    [
+     "What a potometer measures",
+     "rate of **water uptake** (used to estimate transpiration)"
+    ],
+    [
+     "Effect of temperature and wind speed (Core)",
+     "higher **temperature** / higher **wind speed** → **faster** transpiration"
+    ],
+    [
+     "Calculate rate from a potometer",
+     "**distance** moved by bubble **÷ time** ; unit e.g. **mm per minute**"
+    ],
+    [
+     "Explain the effect of temperature [Extended]",
+     "more **kinetic energy** ; faster **evaporation** ; faster **diffusion** (of water vapour)"
+    ],
+    [
+     "Explain the effect of wind speed [Extended]",
+     "water vapour **removed** from around leaf ; maintains **steep concentration gradient**"
+    ],
+    [
+     "Explain the effect of humidity [Extended]",
+     "**smaller / less steep concentration gradient** of water vapour ; **slower diffusion** ; slower transpiration"
+    ],
+    [
+     "Internal surface area and stomata [Extended]",
+     "interconnecting **air spaces** give **large surface area** for **evaporation** ; **more / larger stomata** → more water vapour diffuses out"
+    ],
+    [
+     "How water moves up the xylem [Extended]",
+     "**transpiration pull** ; **attraction between water molecules** / cohesion ; **continuous column** of water"
+    ],
+    [
+     "How and why wilting occurs [Extended]",
+     "water **lost faster than absorbed** ; cells lose water / **flaccid** / lose **turgor** ; leaves / stem **droop**"
+    ]
+   ]
+  },
+  {
+   "code": "8.4",
+   "title": "Translocation",
+   "from": [
+    "lesson-gis-y10-translocation",
+    "lesson-t08-detail-translocation"
+   ],
+   "first": "Translocation is the movement of sucrose and amino acids in the phloem from sources, the parts that release them, to sinks, the parts that use or store them. Because sources and sinks can be anywhere, phloem can carry substances up or down, and a part can be a source at one time and a sink at another.",
+   "notes": [
+    "## Translocation [Extended]",
+    "!def Translocation | The movement of sucrose and amino acids in phloem from sources to sinks.",
+    "- It happens in the **phloem**, not the xylem.",
+    "- The main substances moved are **sucrose** and **amino acids**.",
+    "## Sources and sinks [Extended]",
+    "!def Source | A part of a plant that releases sucrose or amino acids.",
+    "!def Sink | A part of a plant that uses or stores sucrose or amino acids.",
+    "| Plant part | When | Source or sink | Why |",
+    "| Mature leaf | In the light | Source | Photosynthesis makes sugars, converted to sucrose |",
+    "| Growing root tip or shoot tip | Growing season | Sink | Uses sucrose in respiration for growth; uses amino acids to make proteins |",
+    "| Developing fruit or seed | Summer | Sink | Stores sugars, starch or protein |",
+    "| Potato tuber | Summer | Sink | Stores sucrose as starch |",
+    "| Potato tuber | Spring | Source | Stored starch converted to sucrose for new shoots |",
+    "| Young expanding leaf | Spring | Sink | Uses sugars to grow |",
+    "!exam To decide, ask: at this moment, is this part releasing sucrose or amino acids into the phloem (source), or using or storing them (sink)?",
+    "## Sucrose: the transport sugar [Extended]",
+    "- Leaves make **glucose** in photosynthesis; it is converted to **sucrose** for transport in the phloem.",
+    "- At a sink, sucrose is used in **respiration** to release energy for growth, or converted to **starch** and stored (for example in a potato tuber), or stored as sugars (for example in fruits).",
+    "## Amino acids [Extended]",
+    "- Plants make amino acids from the sugars made in photosynthesis and the **nitrate ions** absorbed by the roots.",
+    "- Amino acids are carried to parts making a lot of protein, such as growing shoot tips, young leaves and developing seeds.",
+    "## Why a part can be a source and a sink at different times [Extended]",
+    "- Whether a part is a source or a sink depends on whether it is releasing or using substances **at that time**.",
+    "- A **potato tuber** is a sink in summer, when sucrose from the leaves is sent down and stored as starch.",
+    "- In spring, before the new shoots have leaves that can photosynthesise enough, the tuber becomes a **source**: its starch is converted to sucrose and translocated to the growing shoots.",
+    "- A **young leaf** that is still growing is a sink; once fully grown and photosynthesising, it becomes a source.",
+    "- In a **germinating seed**, the food store is the source and the growing root and shoot are sinks.",
+    "!key A storage organ is a sink while it is storing and a source when its stores are being used.",
+    "## Translocation compared with water transport [Extended]",
+    "| Feature | Water transport | Translocation |",
+    "| Tissue | Xylem | Phloem |",
+    "| What moves | Water and mineral ions | Sucrose and amino acids |",
+    "| Direction | Upwards only | Up or down, from source to sink |",
+    "| Starts at | Roots | Sources, e.g. mature leaves |",
+    "| Ends at | Leaves, lost as water vapour | Sinks, e.g. roots, fruits, growing tips |",
+    "!warn Translocation is not the same as transpiration. Transpiration is the loss of water vapour; translocation is the movement of sucrose and amino acids in phloem."
+   ],
+   "watch": [
+    "Saying translocation happens in xylem. It happens in phloem.",
+    "Saying translocation only moves substances downwards, or only upwards. It goes from source to sink in either direction.",
+    "Mixing up translocation and transpiration.",
+    "Saying a source stores sucrose. A source releases it; a sink uses or stores it."
+   ],
+   "marks": [
+    [
+     "Describe translocation [Extended]",
+     "movement of **sucrose and amino acids** ; in **phloem** ; from **sources to sinks**"
+    ],
+    [
+     "Describe a source [Extended]",
+     "part of a plant that **releases** sucrose or amino acids"
+    ],
+    [
+     "Describe a sink [Extended]",
+     "part of a plant that **uses or stores** sucrose or amino acids"
+    ],
+    [
+     "Example of a source [Extended]",
+     "**photosynthesising** / mature **leaf** ; storage organ when stores are being **used**"
+    ],
+    [
+     "Examples of sinks [Extended]",
+     "**roots** / **growing tips** / **fruits** / **seeds** / storage organs (being filled)"
+    ],
+    [
+     "Why a part can be a source and a sink at different times [Extended]",
+     "e.g. tuber **stores starch** in summer (**sink**) ; starch → **sucrose**, sent to **growing shoots** in spring (**source**) ; before leaves **photosynthesise** enough"
+    ],
+    [
+     "Direction of translocation [Extended]",
+     "**up or down** ; depends on where sources and sinks are"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "e-t08-01",
+   "tier": "core",
+   "subs": [
+    "8.1",
+    "8.2"
+   ],
+   "intro": "A student studies the transport tissues of a young bean plant, a non-woody dicotyledonous plant.",
+   "figs": [
+    {
+     "id": "Fig. 1.1",
+     "kind": "art",
+     "key": "cs-B8.1",
+     "letters": {
+      "A": "xylem",
+      "B": "phloem",
+      "C": "root hair"
+     },
+     "caption": "Fig. 1.1 shows sections through a stem and a root of the plant."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)(i)",
+     "fig": "Fig. 1.1",
+     "stem": "Identify the tissues labelled A and B on Fig. 1.1.",
+     "max": 2,
+     "rubric": [
+      "A xylem ;",
+      "B phloem ;"
+     ],
+     "explanation": "A is xylem and B is phloem."
+    },
+    {
+     "label": "(a)(ii)",
+     "stem": "State two functions of tissue A and one function of tissue B.",
+     "max": 3,
+     "rubric": [
+      "A: transport of water ;",
+      "A: transport of mineral ions / support ;",
+      "B: transport of sucrose / amino acids ; R glucose"
+     ],
+     "explanation": "Xylem (A) transports water and mineral ions and supports the plant. Phloem (B) transports sucrose and amino acids."
+    },
+    {
+     "label": "(b)",
+     "stem": "Structure C is an extension of a root hair cell. State how the shape of structure C helps the plant.",
+     "max": 2,
+     "rubric": [
+      "large surface area ;",
+      "(increases) uptake / absorption of water / mineral ions ;",
+      "A grows between soil particles"
+     ],
+     "explanation": "The long, thin root hair gives a large surface area, which increases the uptake of water and mineral ions from the soil."
+    },
+    {
+     "label": "(c)",
+     "type": "mcq",
+     "stem": "Which shows the pathway taken by water through the plant?",
+     "options": [
+      "root hair cells → xylem → root cortex cells → mesophyll cells",
+      "root hair cells → root cortex cells → xylem → mesophyll cells",
+      "root cortex cells → root hair cells → phloem → mesophyll cells",
+      "root hair cells → root cortex cells → phloem → mesophyll cells"
+     ],
+     "correct": 1,
+     "max": 1,
+     "explanation": "Water enters root hair cells, crosses the root cortex cells, moves up in the xylem and then enters the mesophyll cells of the leaf."
+    },
+    {
+     "label": "(d)",
+     "stem": "Describe how the student could use a stain to show the pathway of water through the stem and leaves of the plant, and state the expected result.",
+     "max": 4,
+     "rubric": [
+      "stand cut end of stem / shoot in water containing a dye / stain ;",
+      "leave for several hours / a stated time ;",
+      "cut (thin, transverse) sections of stem / leaf ;",
+      "observe with a hand lens / microscope ;",
+      "only the xylem / vascular bundles / veins are stained ;",
+      "max 4"
+     ],
+     "explanation": "Stand the cut end of the shoot in water containing a coloured dye and leave it for several hours. Then cut thin transverse sections of the stem and leaf and look at them with a hand lens or microscope. Only the xylem (the vascular bundles in the stem and the veins in the leaf) will be coloured, showing that water travels up in the xylem."
+    }
+   ]
+  },
+  {
+   "id": "e-t08-02",
+   "tier": "core",
+   "subs": [
+    "8.3"
+   ],
+   "intro": "A student used a potometer to investigate the effect of wind speed on the rate of water uptake by a leafy shoot. A fan was placed at different distances from the shoot. The temperature was kept at 22 °C.",
+   "figs": [
+    {
+     "id": "Table 2.1",
+     "kind": "table",
+     "caption": "Table 2.1 shows the results.",
+     "headers": [
+      "Distance of fan from shoot / cm",
+      "Distance moved by air bubble in 5 minutes / mm",
+      "Rate of water uptake / mm per minute"
+     ],
+     "rows": [
+      [
+       "no fan",
+       "15",
+       "3.0"
+      ],
+      [
+       "100",
+       "24",
+       "4.8"
+      ],
+      [
+       "50",
+       "33",
+       ""
+      ],
+      [
+       "25",
+       "41",
+       "8.2"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Describe transpiration.",
+     "max": 1,
+     "rubric": [
+      "loss of water vapour from leaves ;"
+     ],
+     "explanation": "Transpiration is the loss of water vapour from leaves."
+    },
+    {
+     "label": "(b)(i)",
+     "fig": "Table 2.1",
+     "stem": "Calculate the rate of water uptake when the fan was 50 cm from the shoot.",
+     "max": 1,
+     "rubric": [
+      "6.6 (mm per minute) ;"
+     ],
+     "explanation": "33 mm ÷ 5 minutes = 6.6 mm per minute."
+    },
+    {
+     "label": "(b)(ii)",
+     "stem": "Describe the effect of wind speed on the rate of water uptake. Use data from Table 2.1 in your answer.",
+     "max": 2,
+     "rubric": [
+      "as wind speed increases / fan moves closer, rate of water uptake increases ;",
+      "data quote with units, e.g. 3.0 mm per minute with no fan and 8.2 mm per minute with fan at 25 cm ;"
+     ],
+     "explanation": "As the fan was moved closer, so the wind speed increased, the rate of water uptake increased, from 3.0 mm per minute with no fan to 8.2 mm per minute with the fan at 25 cm."
+    },
+    {
+     "label": "(c)",
+     "stem": "State where in the leaf water evaporates, and how the water vapour leaves the leaf.",
+     "max": 2,
+     "rubric": [
+      "(from the surfaces of) mesophyll cells (into air spaces) ;",
+      "(water vapour) diffuses out through stomata ;"
+     ],
+     "explanation": "Water evaporates from the surfaces of the mesophyll cells into the air spaces, then the water vapour diffuses out of the leaf through the stomata."
+    },
+    {
+     "label": "(d)",
+     "stem": "The potometer measures water uptake, not water loss. Suggest why water uptake is not exactly equal to the water lost by transpiration.",
+     "max": 1,
+     "rubric": [
+      "some water is used in photosynthesis / kept in cells / makes cells turgid ;"
+     ],
+     "explanation": "A small amount of the water taken up is used in photosynthesis or stays in the cells to keep them turgid, so it is not lost."
+    },
+    {
+     "label": "(e)",
+     "stem": "State two variables, other than temperature, that the student should keep constant in this investigation.",
+     "max": 2,
+     "rubric": [
+      "same shoot / same leaf area / number of leaves ;",
+      "humidity ;",
+      "light intensity ;",
+      "time / 5 minutes ;",
+      "max 2"
+     ],
+     "explanation": "Use the same shoot so leaf area is the same, and keep humidity and light intensity the same."
+    }
+   ]
+  },
+  {
+   "id": "e-t08-03",
+   "tier": "supplement",
+   "subs": [
+    "8.3"
+   ],
+   "intro": "Scientists measured the rate of transpiration of a potted sunflower plant at different humidities, in still air and in moving air. The temperature was kept at 25 °C.",
+   "figs": [
+    {
+     "id": "Fig. 3.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 3.1 shows the results.",
+     "x": {
+      "label": "Relative humidity / %",
+      "min": 20,
+      "max": 100,
+      "step": 20
+     },
+     "y": {
+      "label": "Rate of transpiration / g per hour",
+      "min": 0,
+      "max": 14,
+      "step": 2
+     },
+     "series": [
+      {
+       "name": "Moving air",
+       "points": [
+        [
+         20,
+         12.4
+        ],
+        [
+         40,
+         9.8
+        ],
+        [
+         60,
+         7.0
+        ],
+        [
+         80,
+         4.2
+        ],
+        [
+         100,
+         1.0
+        ]
+       ]
+      },
+      {
+       "name": "Still air",
+       "points": [
+        [
+         20,
+         7.6
+        ],
+        [
+         40,
+         6.0
+        ],
+        [
+         60,
+         4.4
+        ],
+        [
+         80,
+         2.6
+        ],
+        [
+         100,
+         0.6
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 3.1",
+     "stem": "Describe the effect of humidity on the rate of transpiration in still air. Use data from Fig. 3.1 in your answer.",
+     "max": 2,
+     "rubric": [
+      "as humidity increases, rate of transpiration decreases ;",
+      "data quote with units, e.g. 7.6 g per hour at 20% and 0.6 g per hour at 100% ;"
+     ],
+     "explanation": "As relative humidity increases, the rate of transpiration in still air decreases, from 7.6 g per hour at 20% to 0.6 g per hour at 100%."
+    },
+    {
+     "label": "(b)",
+     "stem": "Explain the effect of increasing humidity on the rate of transpiration.",
+     "max": 3,
+     "rubric": [
+      "more water vapour in the air outside the leaf ;",
+      "concentration gradient (of water vapour) is smaller / less steep ;",
+      "between air spaces and outside air ;",
+      "slower diffusion (of water vapour) out of the stomata ;",
+      "max 3"
+     ],
+     "explanation": "Humid air already contains a lot of water vapour, so the concentration gradient of water vapour between the air spaces in the leaf and the outside air is smaller. Water vapour therefore diffuses out through the stomata more slowly."
+    },
+    {
+     "label": "(c)",
+     "stem": "Calculate the percentage increase in the rate of transpiration when the air was moving compared with still air, at a relative humidity of 60%.",
+     "max": 2,
+     "rubric": [
+      "(7.0 − 4.4) ÷ 4.4 × 100 ;",
+      "59 (%) ; A 59.1"
+     ],
+     "explanation": "(7.0 − 4.4) ÷ 4.4 × 100 = 59%."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain why moving air increases the rate of transpiration.",
+     "max": 2,
+     "rubric": [
+      "water vapour removed from around the leaf / stomata ;",
+      "keeps a steep concentration gradient ;",
+      "faster diffusion ;",
+      "max 2"
+     ],
+     "explanation": "Moving air carries away the water vapour that has diffused out of the stomata, so the air next to the leaf stays dry. A steep concentration gradient is kept, so diffusion is faster."
+    },
+    {
+     "label": "(e)",
+     "stem": "At 20% humidity in moving air, the leaves of the sunflower began to droop. Explain how and why this wilting occurs.",
+     "max": 3,
+     "rubric": [
+      "water lost (by transpiration) faster than it is absorbed / taken up ;",
+      "cells lose water (by osmosis) ;",
+      "cells become flaccid / lose turgor ;",
+      "cells no longer support leaf / stem ;",
+      "max 3"
+     ],
+     "explanation": "At low humidity in moving air, water is lost by transpiration faster than the roots can absorb it. Cells lose water by osmosis and become flaccid, losing turgor, so they can no longer support the leaves, which droop."
+    }
+   ]
+  },
+  {
+   "id": "e-t08-04",
+   "tier": "supplement",
+   "subs": [
+    "8.1",
+    "8.3"
+   ],
+   "intro": "Water moves from the soil, up through a tall plant, and out of its leaves.",
+   "figs": [
+    {
+     "id": "Fig. 4.1",
+     "kind": "art",
+     "key": "cs-B8.3",
+     "letters": {
+      "P": "mesophyll cell",
+      "Q": "air space"
+     },
+     "caption": "Fig. 4.1 shows the path of water through a plant and a close-up of part of a leaf."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 4.1",
+     "stem": "Name the structures labelled P and Q on Fig. 4.1.",
+     "max": 2,
+     "rubric": [
+      "P mesophyll cell ;",
+      "Q air space ;"
+     ],
+     "explanation": "P is a mesophyll cell and Q is an air space."
+    },
+    {
+     "label": "(b)",
+     "stem": "Explain how the large internal surface area of the leaf and the number of stomata affect the loss of water vapour.",
+     "max": 3,
+     "rubric": [
+      "interconnecting air spaces give a large (internal) surface area ;",
+      "more water evaporates (from mesophyll cell surfaces) ;",
+      "more / larger stomata give more area for water vapour to diffuse out ;",
+      "so more water vapour lost ; ORA",
+      "max 3"
+     ],
+     "explanation": "The interconnecting air spaces between the mesophyll cells give a large internal surface area of wet cell walls, so a lot of water can evaporate. More stomata, or larger stomata, give more openings for the water vapour to diffuse out, so more water vapour is lost."
+    },
+    {
+     "label": "(c)",
+     "stem": "Explain the mechanism by which water moves upwards in the xylem.",
+     "max": 4,
+     "rubric": [
+      "water lost from leaf / evaporates from mesophyll cells ;",
+      "water drawn out of xylem into leaf cells ;",
+      "transpiration pull ;",
+      "(forces of) attraction between water molecules / cohesion ;",
+      "continuous column of water pulled up ;",
+      "max 4"
+     ],
+     "explanation": "Water evaporates from the mesophyll cells and diffuses out of the leaf. It is replaced by water drawn from the xylem, which creates a transpiration pull. Water molecules are attracted to each other, so a continuous column of water is pulled up the xylem from the roots."
+    },
+    {
+     "label": "(d)",
+     "stem": "Relate two features of the structure of xylem vessels to their function.",
+     "max": 4,
+     "rubric": [
+      "thick walls / lignin ;",
+      "strong / do not collapse / support ;",
+      "no cell contents / hollow ;",
+      "no obstruction to water flow ;",
+      "no cross walls / cells end to end ;",
+      "continuous tube / column ;",
+      "max 4: feature and matching function"
+     ],
+     "explanation": "Xylem vessels have thick walls with lignin, so they are strong and do not collapse as water is pulled up. They have no cell contents, so nothing blocks the flow of water. (Also: their cells are joined end to end with no cross walls, forming a long continuous tube.)"
+    },
+    {
+     "label": "(e)",
+     "stem": "When a shoot is set up in a potometer, it is cut under water. Suggest why.",
+     "max": 1,
+     "rubric": [
+      "stops air entering xylem / breaking the water column ;"
+     ],
+     "explanation": "Cutting under water stops air entering the xylem, which would break the continuous column of water."
+    }
+   ]
+  },
+  {
+   "id": "e-t08-05",
+   "tier": "supplement",
+   "subs": [
+    "8.4"
+   ],
+   "intro": "A potato plant grows from a tuber planted in spring. New tubers form underground during the summer. A student measured the starch content of the tuber that was planted, over several weeks.",
+   "figs": [
+    {
+     "id": "Table 5.1",
+     "kind": "table",
+     "caption": "Table 5.1 shows the mass of starch in the planted tuber.",
+     "headers": [
+      "Weeks after planting",
+      "Mass of starch in tuber / g"
+     ],
+     "rows": [
+      [
+       "0",
+       "18.0"
+      ],
+      [
+       "2",
+       "14.5"
+      ],
+      [
+       "4",
+       "9.0"
+      ],
+      [
+       "6",
+       "4.2"
+      ],
+      [
+       "8",
+       "1.5"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Describe translocation.",
+     "max": 2,
+     "rubric": [
+      "movement of sucrose and amino acids ;",
+      "in phloem ;",
+      "from sources to sinks ;",
+      "max 2"
+     ],
+     "explanation": "Translocation is the movement of sucrose and amino acids in the phloem from sources to sinks."
+    },
+    {
+     "label": "(b)(i)",
+     "fig": "Table 5.1",
+     "stem": "Calculate the mean rate of loss of starch from the tuber between week 0 and week 8.",
+     "max": 2,
+     "rubric": [
+      "(18.0 − 1.5) ÷ 8 ;",
+      "2.1 g per week ; A 2.06"
+     ],
+     "explanation": "(18.0 − 1.5) ÷ 8 = 16.5 ÷ 8 = 2.1 g per week."
+    },
+    {
+     "label": "(b)(ii)",
+     "stem": "Explain why the planted tuber acts as a source during these weeks.",
+     "max": 3,
+     "rubric": [
+      "starch converted to sucrose ;",
+      "(sucrose) released into / translocated in phloem ;",
+      "to growing shoots / sinks ;",
+      "new shoots / leaves cannot yet photosynthesise enough ;",
+      "max 3"
+     ],
+     "explanation": "Starch stored in the tuber is converted to sucrose, which is released into the phloem and translocated to the growing shoots and roots. The young shoots cannot yet photosynthesise enough to supply their own needs, so the tuber is a source."
+    },
+    {
+     "label": "(c)",
+     "stem": "Later in the summer, new tubers grow. Explain why a new tuber is a sink at this time.",
+     "max": 2,
+     "rubric": [
+      "sucrose arrives / translocated from leaves (in phloem) ;",
+      "(sucrose) stored / converted to starch ;"
+     ],
+     "explanation": "Leaves photosynthesise and sucrose is translocated to the new tuber in the phloem, where it is converted to starch and stored. A part that stores sucrose is a sink."
+    },
+    {
+     "label": "(d)",
+     "type": "mcq",
+     "stem": "Which part of a potato plant is a source in mid-summer?",
+     "options": [
+      "a developing tuber",
+      "a growing root tip",
+      "a mature leaf in the light",
+      "a developing seed"
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "A mature leaf in the light photosynthesises and releases sucrose into the phloem, so it is a source. The others use or store sucrose, so they are sinks."
+    }
+   ]
+  },
+  {
+   "id": "e-t08-06",
+   "tier": "core",
+   "subs": [
+    "8.2",
+    "8.3"
+   ],
+   "intro": "Water enters a plant through its roots and is lost from its leaves.",
+   "figs": [
+    {
+     "id": "Fig. 6.1",
+     "kind": "art",
+     "key": "cs-B8.2",
+     "letters": {
+      "A": "root hair",
+      "B": "xylem"
+     },
+     "caption": "Fig. 6.1 shows a root hair cell and part of a root."
+    },
+    {
+     "id": "Fig. 6.2",
+     "kind": "graph",
+     "type": "bar",
+     "caption": "Fig. 6.2 shows the mass of water lost by a potted plant in 2 hours at different temperatures.",
+     "x": {
+      "label": "Temperature / °C",
+      "categories": [
+       "10",
+       "15",
+       "20",
+       "25",
+       "30"
+      ]
+     },
+     "y": {
+      "label": "Mass of water lost / g",
+      "min": 0,
+      "max": 30,
+      "step": 5
+     },
+     "series": [
+      {
+       "name": "Water lost",
+       "points": [
+        [
+         0,
+         6
+        ],
+        [
+         1,
+         9
+        ],
+        [
+         2,
+         13
+        ],
+        [
+         3,
+         19
+        ],
+        [
+         4,
+         26
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)(i)",
+     "fig": "Fig. 6.1",
+     "stem": "Name the part labelled A and the tissue labelled B on Fig. 6.1.",
+     "max": 2,
+     "rubric": [
+      "A root hair ;",
+      "B xylem ;"
+     ],
+     "explanation": "A is the root hair and B is xylem."
+    },
+    {
+     "label": "(a)(ii)",
+     "stem": "State the process by which water enters the root hair cell from the soil.",
+     "max": 1,
+     "rubric": [
+      "osmosis ;"
+     ],
+     "explanation": "Water enters by osmosis."
+    },
+    {
+     "label": "(a)(iii)",
+     "stem": "Gardeners are told to keep soil around the roots when they move a plant. Suggest why.",
+     "max": 2,
+     "rubric": [
+      "root hairs are easily damaged / torn off ;",
+      "less surface area ;",
+      "less water / mineral ion uptake / plant may wilt ;",
+      "max 2"
+     ],
+     "explanation": "Moving a plant without soil can tear off the root hairs. This reduces the surface area for absorption, so less water and fewer mineral ions are taken up and the plant may wilt."
+    },
+    {
+     "label": "(b)(i)",
+     "fig": "Fig. 6.2",
+     "stem": "Describe the effect of temperature on the mass of water lost. Use data from Fig. 6.2 in your answer.",
+     "max": 2,
+     "rubric": [
+      "as temperature increases, mass of water lost increases ;",
+      "data quote with units, e.g. 6 g at 10 °C and 26 g at 30 °C ;"
+     ],
+     "explanation": "As temperature increases, more water is lost: 6 g at 10 °C rising to 26 g at 30 °C."
+    },
+    {
+     "label": "(b)(ii)",
+     "stem": "Before weighing, the soil in the pot was covered with a plastic bag. Suggest why.",
+     "max": 1,
+     "rubric": [
+      "stop (water) evaporating from soil / so mass lost is only from the plant ;"
+     ],
+     "explanation": "Covering the soil stops water evaporating from it, so the mass lost is water lost by transpiration from the plant."
+    },
+    {
+     "label": "(c)",
+     "type": "mcq",
+     "stem": "Through which structures does most water vapour leave a leaf?",
+     "options": [
+      "xylem vessels",
+      "stomata",
+      "root hairs",
+      "phloem"
+     ],
+     "correct": 1,
+     "max": 1,
+     "explanation": "Water vapour diffuses out of the leaf through the stomata."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "sub": "8.1",
+   "tier": "core",
+   "front": "Functions of xylem",
+   "back": "Transports water and mineral ions; gives support"
+  },
+  {
+   "sub": "8.1",
+   "tier": "core",
+   "front": "Functions of phloem",
+   "back": "Transports sucrose and amino acids"
+  },
+  {
+   "sub": "8.1",
+   "tier": "core",
+   "front": "Which sugar is carried in phloem?",
+   "back": "Sucrose (not glucose)"
+  },
+  {
+   "sub": "8.1",
+   "tier": "core",
+   "front": "Position of xylem in a root",
+   "back": "In the centre, in a star or cross shape"
+  },
+  {
+   "sub": "8.1",
+   "tier": "core",
+   "front": "Position of phloem in a root",
+   "back": "In groups between the arms of the xylem"
+  },
+  {
+   "sub": "8.1",
+   "tier": "core",
+   "front": "Arrangement of vascular bundles in a stem",
+   "back": "In a ring near the outside of the stem"
+  },
+  {
+   "sub": "8.1",
+   "tier": "core",
+   "front": "In a stem bundle, which tissue is nearer the outside?",
+   "back": "Phloem (xylem is on the inside)"
+  },
+  {
+   "sub": "8.1",
+   "tier": "core",
+   "front": "In a leaf vein, which tissue is nearer the upper surface?",
+   "back": "Xylem (phloem is nearer the lower surface)"
+  },
+  {
+   "sub": "8.1",
+   "tier": "core",
+   "front": "Vascular bundle",
+   "back": "A group of xylem and phloem in a stem or leaf vein"
+  },
+  {
+   "sub": "8.1",
+   "tier": "supplement",
+   "front": "Xylem: thick walls with lignin",
+   "back": "Strong, so vessels do not collapse; support the plant"
+  },
+  {
+   "sub": "8.1",
+   "tier": "supplement",
+   "front": "Xylem: no cell contents",
+   "back": "Nothing obstructs the flow of water"
+  },
+  {
+   "sub": "8.1",
+   "tier": "supplement",
+   "front": "Xylem: no cross walls",
+   "back": "Cells end to end form a long continuous tube"
+  },
+  {
+   "sub": "8.1",
+   "tier": "supplement",
+   "front": "Lignin",
+   "back": "Strong, waterproof substance thickening xylem vessel walls"
+  },
+  {
+   "sub": "8.1",
+   "tier": "core",
+   "front": "Are mature xylem vessels living or dead?",
+   "back": "Dead, empty tubes"
+  },
+  {
+   "sub": "8.2",
+   "tier": "core",
+   "front": "Functions of root hair cells",
+   "back": "Absorb water (osmosis) and mineral ions from the soil"
+  },
+  {
+   "sub": "8.2",
+   "tier": "core",
+   "front": "Why root hairs speed up uptake",
+   "back": "Large surface area increases uptake of water and mineral ions"
+  },
+  {
+   "sub": "8.2",
+   "tier": "core",
+   "front": "How to recognise a root hair cell",
+   "back": "Long, thin hair-like extension; no chloroplasts"
+  },
+  {
+   "sub": "8.2",
+   "tier": "core",
+   "front": "Process by which water enters root hair cells",
+   "back": "Osmosis"
+  },
+  {
+   "sub": "8.2",
+   "tier": "supplement",
+   "front": "Process by which mineral ions usually enter root hair cells",
+   "back": "Active transport, against a concentration gradient, using energy from respiration"
+  },
+  {
+   "sub": "8.2",
+   "tier": "supplement",
+   "front": "Why waterlogged soil reduces mineral ion uptake",
+   "back": "Less oxygen, less respiration, less energy for active transport"
+  },
+  {
+   "sub": "8.2",
+   "tier": "core",
+   "front": "Pathway of water through a plant",
+   "back": "Root hair cells → root cortex cells → xylem → mesophyll cells"
+  },
+  {
+   "sub": "8.2",
+   "tier": "core",
+   "front": "Stain practical: what is stained?",
+   "back": "Only the xylem (vascular bundles and leaf veins)"
+  },
+  {
+   "sub": "8.2",
+   "tier": "core",
+   "front": "Stain practical: what it shows",
+   "back": "Water travels up the stem and into the leaves in the xylem"
+  },
+  {
+   "sub": "8.2",
+   "tier": "core",
+   "front": "Stained stem in cross-section looks like",
+   "back": "Coloured spots in a ring: the vascular bundles"
+  },
+  {
+   "sub": "8.3",
+   "tier": "core",
+   "front": "Transpiration",
+   "back": "The loss of water vapour from leaves"
+  },
+  {
+   "sub": "8.3",
+   "tier": "core",
+   "front": "Where water evaporates in a leaf",
+   "back": "From the surfaces of the mesophyll cells into the air spaces"
+  },
+  {
+   "sub": "8.3",
+   "tier": "core",
+   "front": "How water vapour leaves the leaf",
+   "back": "Diffuses out through the stomata"
+  },
+  {
+   "sub": "8.3",
+   "tier": "core",
+   "front": "What a potometer measures",
+   "back": "Rate of water uptake by a leafy shoot (estimate of transpiration)"
+  },
+  {
+   "sub": "8.3",
+   "tier": "core",
+   "front": "Why cut a potometer shoot under water?",
+   "back": "Stops air entering the xylem"
+  },
+  {
+   "sub": "8.3",
+   "tier": "core",
+   "front": "Rate from a potometer",
+   "back": "Distance moved by bubble ÷ time, e.g. mm per minute"
+  },
+  {
+   "sub": "8.3",
+   "tier": "core",
+   "front": "Effect of higher temperature on transpiration",
+   "back": "Increases the rate"
+  },
+  {
+   "sub": "8.3",
+   "tier": "core",
+   "front": "Effect of higher wind speed on transpiration",
+   "back": "Increases the rate"
+  },
+  {
+   "sub": "8.3",
+   "tier": "supplement",
+   "front": "Effect of higher humidity on transpiration",
+   "back": "Decreases the rate"
+  },
+  {
+   "sub": "8.3",
+   "tier": "supplement",
+   "front": "Why heat speeds transpiration",
+   "back": "More kinetic energy: faster evaporation and diffusion"
+  },
+  {
+   "sub": "8.3",
+   "tier": "supplement",
+   "front": "Why wind speeds transpiration",
+   "back": "Removes water vapour from around leaf; keeps steep concentration gradient"
+  },
+  {
+   "sub": "8.3",
+   "tier": "supplement",
+   "front": "Why humidity slows transpiration",
+   "back": "Smaller water vapour concentration gradient between air spaces and air"
+  },
+  {
+   "sub": "8.3",
+   "tier": "supplement",
+   "front": "Role of interconnecting air spaces",
+   "back": "Large internal surface area for evaporation"
+  },
+  {
+   "sub": "8.3",
+   "tier": "supplement",
+   "front": "Effect of more or larger stomata",
+   "back": "More water vapour diffuses out"
+  },
+  {
+   "sub": "8.3",
+   "tier": "supplement",
+   "front": "Transpiration pull",
+   "back": "Water loss from leaves draws a column of water up the xylem"
+  },
+  {
+   "sub": "8.3",
+   "tier": "supplement",
+   "front": "What holds the water column together?",
+   "back": "Forces of attraction between water molecules"
+  },
+  {
+   "sub": "8.3",
+   "tier": "supplement",
+   "front": "Wilting",
+   "back": "Water lost faster than absorbed; cells flaccid, lose turgor; plant droops"
+  },
+  {
+   "sub": "8.3",
+   "tier": "core",
+   "front": "Weighing method for transpiration",
+   "back": "Weigh potted plant at intervals, soil covered; mass lost ≈ water transpired"
+  },
+  {
+   "sub": "8.3",
+   "tier": "core",
+   "front": "Transpiration stream",
+   "back": "Flow of water from roots to leaves, carrying mineral ions"
+  },
+  {
+   "sub": "8.4",
+   "tier": "supplement",
+   "front": "Translocation",
+   "back": "Movement of sucrose and amino acids in phloem from sources to sinks"
+  },
+  {
+   "sub": "8.4",
+   "tier": "supplement",
+   "front": "Source",
+   "back": "Part of a plant that releases sucrose or amino acids"
+  },
+  {
+   "sub": "8.4",
+   "tier": "supplement",
+   "front": "Sink",
+   "back": "Part of a plant that uses or stores sucrose or amino acids"
+  },
+  {
+   "sub": "8.4",
+   "tier": "supplement",
+   "front": "Example of a source in summer",
+   "back": "A mature, photosynthesising leaf"
+  },
+  {
+   "sub": "8.4",
+   "tier": "supplement",
+   "front": "Examples of sinks",
+   "back": "Roots, growing tips, developing fruits and seeds, storage organs"
+  },
+  {
+   "sub": "8.4",
+   "tier": "supplement",
+   "front": "Potato tuber in spring",
+   "back": "Source: starch converted to sucrose for new shoots"
+  },
+  {
+   "sub": "8.4",
+   "tier": "supplement",
+   "front": "Potato tuber in summer",
+   "back": "Sink: sucrose stored as starch"
+  },
+  {
+   "sub": "8.4",
+   "tier": "supplement",
+   "front": "Direction of translocation",
+   "back": "Up or down, from source to sink"
+  },
+  {
+   "sub": "8.4",
+   "tier": "supplement",
+   "front": "Young growing leaf: source or sink?",
+   "back": "Sink, until it is fully grown and photosynthesising"
+  },
+  {
+   "sub": "8.4",
+   "tier": "supplement",
+   "front": "Germinating seed: source and sinks",
+   "back": "Food store is the source; growing root and shoot are sinks"
+  }
+ ]
+}

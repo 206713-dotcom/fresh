@@ -6,10 +6,10 @@
 
 /* layout toggle */
 .bp-layout-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.bp-layout-label { font: 600 10.5px var(--display, sans-serif); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3, #6b7a70); }
+.bp-layout-label { font: 600 10.5px var(--display, sans-serif);  color: var(--ink-3, #6b7a70); }
 .bp-seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line, #dce3d8); border-radius: 999px; background: #f6f9e8; }
 .bp-layout-btn { border: 0; background: none; min-height: 26px; padding: 0 11px; border-radius: 999px; cursor: pointer; font: 500 12.5px var(--display, sans-serif); color: var(--ink-2, #35503f); }
-.bp-layout-btn:hover { background: #fff; }
+.bp-layout-btn:hover { background: var(--card, #fff); }
 .bp-layout-btn[aria-pressed="true"] { background: var(--fresh, #203e32); color: #e4eeb2; box-shadow: 0 1px 3px rgba(10, 50, 40, .18); }
 
 /* cards grid — one column on phones */
@@ -17,9 +17,9 @@
 .bp-questions { min-width: 0; display: grid; gap: 0; }
 
 /* case panel: collapsible sticky bar on phones */
-.bp-case { position: sticky; top: 0; z-index: 30; align-self: start; min-width: 0; padding: 10px 12px; border: 1px solid var(--line, #dce3d8); border-radius: 14px; background: #fff; box-shadow: 0 8px 22px -16px rgba(19, 44, 39, .6); }
+.bp-case { position: sticky; top: 0; z-index: 30; align-self: start; min-width: 0; padding: 10px 12px; border: 1px solid var(--line, #dce3d8); border-radius: 14px; background: var(--card, #fff); box-shadow: 0 8px 22px -16px rgba(19, 44, 39, .6); }
 .bp-case-head { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
-.bp-case-head b { font: 600 12.5px var(--display, sans-serif); letter-spacing: .04em; color: var(--ink, #132c27); }
+.bp-case-head b { font: 600 12.5px var(--display, sans-serif);  color: var(--ink, #132c27); }
 .bp-case-head button { border: 1px solid var(--line, #dce3d8); border-radius: 999px; background: #f6f9e8; color: var(--ink-2, #35503f); cursor: pointer; min-height: 28px; padding: 0 12px; font: 500 12px var(--display, sans-serif); }
 .bp-case-head button:hover { border-color: var(--hue, #3f8f5f); }
 .bp-case-body { display: none; max-height: 62vh; overflow: auto; margin-top: 8px; }
@@ -27,7 +27,7 @@
 .bp-case .wq-case { max-height: none; overflow: visible; padding: 10px 12px; }
 
 /* per-question count-up timer — passive, never blocks Mark */
-.wq-timer { display: inline-flex; align-items: center; gap: 3px; padding: 2px 4px; border: 1px solid var(--line, #dce3d8); border-radius: 999px; background: #fff; margin-left: auto; }
+.wq-timer { display: inline-flex; align-items: center; gap: 3px; padding: 2px 4px; border: 1px solid var(--line, #dce3d8); border-radius: 999px; background: var(--card, #fff); margin-left: auto; }
 .bp-t-clock { min-width: 40px; text-align: center; font: 600 12.5px var(--display, sans-serif); color: var(--ink-2, #35503f); font-variant-numeric: tabular-nums; }
 .bp-t-btn { border: 0; border-radius: 999px; background: none; color: var(--ink-3, #6b7a70); cursor: pointer; padding: 2px 6px; font: 600 10.5px var(--display, sans-serif); }
 .bp-t-btn:hover { background: #f6f9e8; color: var(--ink, #132c27); }
@@ -49,3 +49,34 @@
 @media (min-width: 1181px) {
   .bp-case { top: calc(var(--bar, 60px) + 12px); max-height: calc(100vh - var(--bar, 60px) - 24px); }
 }
+
+/* ============ Midnight (html.dark) overrides ============ */
+/* Dark surfaces: bg var(--card), text var(--ink), muted var(--muted), borders var(--line),
+   pressed/on state var(--green) with light text. html.dark prefix raises specificity above
+   the matching light rules; appended last in this file so equal-specificity light rules lose. */
+
+/* layout bar: label text */
+html.dark .bp-layout-label { color: var(--muted); }
+
+/* practice page chips — Split/Stacked toggle (.bp-seg, .bp-layout-btn) */
+html.dark .bp-seg { border-color: var(--line); background: var(--card); }
+html.dark .bp-layout-btn { color: var(--ink); }
+html.dark .bp-layout-btn:hover { background: var(--line); color: var(--ink); }
+html.dark .bp-layout-btn[aria-pressed="true"] { background: var(--green); color: var(--ink); box-shadow: none; }
+
+/* Previous / Next / Random case / Bookmarked only / 0 saved / Show bookmarked list chips (.chip) */
+html.dark .chip { border-color: var(--line); background: var(--card); color: var(--ink); }
+html.dark .chip:hover { border-color: var(--green); color: var(--ink); }
+html.dark .chip.is-on { background: var(--green); color: var(--ink); border-color: var(--green); }
+
+/* case-text box: .bp-case collapsible panel and .bp-case-head button */
+html.dark .bp-case { border-color: var(--line); background: var(--card); box-shadow: 0 8px 22px -16px rgba(0,0,0,.75); }
+html.dark .bp-case-head b { color: var(--ink); }
+html.dark .bp-case-head button { border-color: var(--line); background: var(--card); color: var(--ink); }
+html.dark .bp-case-head button:hover { border-color: var(--green); }
+
+/* tool-page chips / is-on buttons and per-question timer in practice */
+html.dark .wq-timer { border-color: var(--line); background: var(--card); }
+html.dark .bp-t-clock { color: var(--ink); }
+html.dark .bp-t-btn { color: var(--muted); }
+html.dark .bp-t-btn:hover { background: var(--line); color: var(--ink); }

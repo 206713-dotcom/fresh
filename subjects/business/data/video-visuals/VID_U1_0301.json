@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "video_id": "VID_U1_0301",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Creative and innovative",
+              "s": "spot business ideas others miss",
+              "c": "accent"
+            },
+            {
+              "l": "Willing to take risks",
+              "s": "a new business might lose their money",
+              "c": "warn"
+            },
+            {
+              "l": "Determined and self-motivated",
+              "s": "committed to long hours",
+              "c": "good"
+            },
+            {
+              "l": "Organised decision-maker",
+              "s": "organises time and money well",
+              "c": "accent2"
+            },
+            {
+              "l": "Learns quickly from setbacks",
+              "s": "adjusts after each one",
+              "c": "accent"
+            }
+          ],
+          "note": "Priya shows every one of these in her first year"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Overview and summary",
+              "s": "what the business will sell",
+              "tag": "1",
+              "c": "accent"
+            },
+            {
+              "l": "Objectives and resources",
+              "s": "the aims, and the money and kit she needs",
+              "tag": "2-3",
+              "c": "warn"
+            },
+            {
+              "l": "Market research",
+              "s": "the evidence behind her sales ideas",
+              "tag": "4",
+              "c": "good"
+            },
+            {
+              "l": "Marketing, finance, people, operations",
+              "s": "the four working sections",
+              "tag": "5-8",
+              "c": "accent2"
+            }
+          ],
+          "note": "Eight key elements, written before trading begins"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Aspect",
+            "Priya: with a plan",
+            "Her rival: no plan"
+          ],
+          "rows": [
+            {
+              "l": "Targets",
+              "cells": [
+                "Clear targets",
+                "Vague targets"
+              ]
+            },
+            {
+              "l": "Costs",
+              "cells": [
+                "Costs set out in figures",
+                "Costs are guessed"
+              ]
+            },
+            {
+              "l": "Backers",
+              "cells": [
+                {
+                  "t": "A bank can judge the risk",
+                  "c": "good",
+                  "hl": true
+                },
+                "No figures to judge"
+              ]
+            },
+            {
+              "l": "Spending",
+              "cells": [
+                "Set out in the plan",
+                {
+                  "t": "Spends money it does not have",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "A plan turns intentions into numbers you can check"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "flow": {
+          "vertical": true,
+          "steps": [
+            {
+              "l": "A rough idea goes in",
+              "s": "nothing tested yet",
+              "tag": "top",
+              "c": "accent"
+            },
+            {
+              "l": "Research, costs and sales figures are added",
+              "s": "the plan fills with evidence",
+              "c": "warn"
+            },
+            {
+              "l": "Weak assumptions fall away",
+              "s": "the research removes them",
+              "c": "accent2"
+            },
+            {
+              "l": "Firm numbers leave the bottom",
+              "s": "a document a bank can read",
+              "tag": "bottom",
+              "c": "good"
+            }
+          ],
+          "note": "The plan tests the idea and persuades others to back it"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Low-cost loan",
+              "v": 10000,
+              "c": "accent",
+              "sub": "largest single source"
+            },
+            {
+              "l": "Savings",
+              "v": 4000,
+              "c": "accent2"
+            },
+            {
+              "l": "Government grant",
+              "v": 3000,
+              "c": "warn"
+            },
+            {
+              "l": "Gap to fill",
+              "v": 3000,
+              "c": "bad",
+              "hl": true,
+              "sub": "still to find"
+            }
+          ],
+          "prefix": "£",
+          "decimals": 0,
+          "max": 20000,
+          "ref": {
+            "v": 20000,
+            "l": "£20,000 needed"
+          },
+          "note": "Savings + grant + loan = £17,000, so £3,000 is still missing"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "More start-ups open",
+              "s": "new businesses begin trading",
+              "c": "accent"
+            },
+            {
+              "l": "New jobs are created",
+              "s": "more people earn an income",
+              "c": "good"
+            },
+            {
+              "l": "More goods and services",
+              "s": "areas gain new shops",
+              "c": "warn"
+            },
+            {
+              "l": "More tax is collected",
+              "c": "accent2"
+            },
+            {
+              "l": "Closed firms are replaced",
+              "s": "start-ups take their place",
+              "c": "accent"
+            }
+          ],
+          "note": "Encouraging enterprise is an aim governments pay to support"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

@@ -1,9 +1,11 @@
-// Topics: search, unit filter, tier and status chips; cards grouped by unit.
+// Topics, laid out like a Quilio stage page (the Chemistry site): a light title with the level's progress beside it,
+// the filters on one glass strip, then each unit as a card: its big number and picture on the left, its topics in two
+// columns (status circle, number, title, video length or tag).
 import {h, icon, clear, fmtDur, STATUS, uiPrefs, plural} from '../ui.js';
-import {COURSES, courseTopics, courseUnit, courseUnits, unitName, UNITS, UNIT_ORDER, tierLabel, TIERS} from '../catalog.js';
+import {COURSES, courseTopics, courseUnit, courseUnits, unitName, unitStrand, UNIT_ORDER, tierLabel, TIERS} from '../catalog.js';
 import {listedTopics} from '../topics.js';
 import {toneOf} from '../components/search.js';
-import {topicStatus, dueNow, checkable} from '../components/progress.js';
+import {topicStatus, dueNow, checkable, nextTopic} from '../components/progress.js';
 import {href} from '../router.js';
 import {rich} from '../tex.js';
 
@@ -21,29 +23,34 @@ const STATUS_FILTERS = [
 /** Video length text for a topic meta. */
 export const videoLength = meta => (meta?.video ? fmtDur(meta.video.dur || meta.video.est || 0) : null);
 
-/** A topic card (link). */
-export function topicCard(meta, state, {due = false, courseId = null} = {}) {
+/** Topics added in Vertex Maths 2.1 (marked New until you start them). */
+export const NEW_TOPICS = new Set(['nt-bases', 'nt-sequences', 'pr-logic', 'al-exponents', 'al-absolute', 'al-complex', 'co-recursion', 'co-graphs', 'co-games', 'ge-3d', 'ge-transform', 'ge-centres']);
+
+/** A small picture for each strand of maths, as Quilio's topic cards have one for each topic. */
+const STRAND_ART = {
+  number: '<path d="M9 4 7 20M17 4l-2 16M4 9h16M3.5 15h16"/>',
+  algebra: '<path d="M4 7l7 10M11 7l-7 10"/><path d="M14 9.5c0-1.6 3.6-2 3.6.4 0 1.6-3.6 3.6-3.6 3.6h4"/>',
+  combinatorics: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>',
+  geometry: '<path d="M4 19 12 5l8 14z"/><circle cx="12" cy="14.3" r="3.4"/>',
+  proof: '<circle cx="12" cy="6.5" r="1.4" fill="currentColor"/><circle cx="7" cy="16" r="1.4" fill="currentColor"/><circle cx="17" cy="16" r="1.4" fill="currentColor"/><path d="M5 21h14" opacity=".5"/>'
+};
+export const strandArt = u => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${STRAND_ART[unitStrand(u)] || STRAND_ART.number}</svg>`;
+
+/** A topic as a row of its unit's two-column list (Quilio's lecture rows): status circle, number, title, tag. */
+const DOT = {new: '', gap: ' begun', developing: ' begun', secure: ' begun', mastered: ' qed'};
+function lectRow(meta, state, n, {due = false, next = false} = {}) {
   const rec = state.topics[meta.id];
   const st = topicStatus(state, meta.id);
-  const p = rec?.p;
   const len = videoLength(meta);
-  const tone = toneOf(courseId ? courseUnit(courseId, meta) : meta.unit);
-  const stub = !!meta.stub;
-  const badges = h('span', {class: 'tc-badges'},
-    due ? h('span', {class: 'badge badge-due'}, icon('refresh', 12), 'Due') : null);
-  return h('a', {class: `tcard tone-${tone}${stub ? ' is-stub' : ''}`, href: href('topic', {id: meta.id}), dataset: {topic: meta.id}},
-    h('span', {class: 'tcard-top'},
-      h('span', {class: 'chip chip-sm chip-tier'}, tierLabel(meta.tier)),
-      badges),
-    h('strong', {class: 'tcard-title'}, meta.title),
-    h('span', {class: 'tcard-sum', html: rich(meta.summary)}),
-    h('span', {class: 'tcard-foot'},
-      stub ? h('span', {class: 'tcard-soon'}, icon('clock', 14), 'Coming soon')
-        : h('span', {class: 'tcard-len'}, icon('film', 14), len ? h('span', {class: 'tnum'}, len) : 'No video yet'),
-      stub ? null : h('span', {class: `tcard-mastery ${STATUS[st].tone}`},
-        h('span', {class: 'meter meter-xs', 'aria-hidden': 'true'}, h('span', {class: 'meter-fill', style: `width:${Math.round((p ?? 0) * 100)}%`})),
-        h('span', {class: 'tcard-st'}, rec ? STATUS[st].label : 'Not started'))));
+  const tag = meta.stub ? h('i', null, 'Soon') : next ? h('i', {class: 'qt-up'}, 'Up next') : due ? h('i', {class: 'qt-due'}, 'Due')
+    : NEW_TOPICS.has(meta.id) && !rec ? h('i', {class: 'qt-new'}, 'New') : len ? h('i', {class: 'qt-film'}, '▶ ', h('span', {class: 'tnum'}, len)) : null;
+  return h('li', null, h('a', {class: `qt-row${next ? ' is-next' : ''}${meta.stub ? ' is-stub' : ''}`, href: href('topic', {id: meta.id}), dataset: {topic: meta.id}, title: plainSummary(meta.summary)},
+    h('span', {class: `sd${DOT[st] ?? ''}`, role: 'img', 'aria-label': rec ? STATUS[st].label : 'Not started'}),
+    h('b', {class: 'tnum'}, n),
+    h('span', {class: 'qt-t'}, meta.title),
+    tag));
 }
+const plainSummary = x => String(x || '').replace(/<[^>]+>/g, '').replace(/\$/g, '').slice(0, 220);
 
 export async function render(view, ctx) {
   const {store} = ctx;
@@ -67,7 +74,7 @@ export async function render(view, ctx) {
   const tierRow = h('div', {class: 'chips', role: 'group', 'aria-label': 'Tier'});
   const statusRow = h('div', {class: 'chips', role: 'group', 'aria-label': 'Status'});
   // Only the short count line is a live region: re-announcing the whole grid on every keystroke is noise.
-  const results = h('div', {class: 'tgroups'});
+  const results = h('div', {class: 'tgroups qt-units'});
   const count = h('p', {class: 'muted small tnum', 'aria-live': 'polite'});
 
   // Chips are built once and updated in place, so the one being pressed keeps keyboard focus.
@@ -114,17 +121,22 @@ export async function render(view, ctx) {
         h('button', {type: 'button', class: 'btn btn-secondary', on: {click: () => { reset(); q.focus(); }}}, 'Clear filters')));
       return;
     }
-    for (const u of units) {
+    const nxt = course ? nextTopic(s, course.id)?.id : null;
+    const present = units.filter(u => shown.some(t => unitOf(t) === u));
+    for (const u of present) {
       const list = shown.filter(t => unitOf(t) === u);
-      if (!list.length) continue;
-      const tone = toneOf(u);
       const id = `u-${u}`;
+      const ts = all.filter(t => unitOf(t) === u);
+      const m = ts.filter(t => s.topics[t.id]?.mastered).length;
+      const n = units.indexOf(u) + 1;
       const canCheck = all.some(t => unitOf(t) === u && checkable(t));
-      results.append(h('section', {class: 'tgroup', 'aria-labelledby': id},
-        h('div', {class: 'tgroup-top'},
-          h('h2', {class: 'tgroup-head', id}, h('span', {class: `swatch tone-${tone}`, 'aria-hidden': 'true'}), unitName(course, u), h('span', {class: 'muted small tnum'}, String(list.length))),
-          canCheck ? h('a', {class: 'btn btn-ghost btn-sm tgroup-check', href: href('unit-check', {unit: u}), 'aria-label': `Check this unit: ${unitName(course, u)}`}, icon('clipboard', 16), h('span', null, 'Check this unit')) : null),
-        h('div', {class: 'tgrid'}, list.map(t => topicCard(t, s, {due: due.has(t.id), courseId: course?.id})))));
+      results.append(h('section', {class: `tgroup qt-unit panel tone-${toneOf(u)}`, id, 'aria-labelledby': `${id}-h`},
+        h('div', {class: 'qt-no', 'aria-hidden': 'true'}, h('b', {class: 'tnum'}, String(n)), h('span', {html: strandArt(u)})),
+        h('div', {class: 'qt-main'},
+          h('h2', {class: 'tgroup-head', id: `${id}-h`}, h('span', {class: 'sr-only'}, `Unit ${n}: `), unitName(course, u),
+            h('small', {class: 'tnum'}, `${plural(ts.length, 'topic')}${m ? ` · ${m} mastered` : ''}`)),
+          h('ol', {class: 'qt-list'}, list.map(t => lectRow(t, s, `${n}.${ts.indexOf(t) + 1}`, {due: due.has(t.id), next: t.id === nxt}))),
+          canCheck ? h('a', {class: 'tgroup-check qt-check', href: href('unit-check', {unit: u}), 'aria-label': `Check this unit: ${unitName(course, u)}`}, 'Check this unit ', icon('chevron', 14)) : null)));
     }
   }
 
@@ -141,16 +153,30 @@ export async function render(view, ctx) {
   q.addEventListener('input', () => { state.q = q.value; draw(); });
   unitSel.addEventListener('change', () => { state.unit = unitSel.value; syncHash(); draw(); });
 
+  const s1 = store.get();
+  const mastered = all.filter(t => s1.topics[t.id]?.mastered).length;
+  const nx = course ? nextTopic(s1, course.id) : null;
+  const begun = all.some(t => s1.topics[t.id]);
+  const videos = all.filter(t => t.video).length;
   view.append(
-    h('header', {class: 'page-head'},
-      h('div', null,
-        h('h1', null, 'Topics'),
-        h('p', {class: 'lead'}, course ? `Everything for ${course.label} level (${course.tier}): ${plural(all.length, 'topic')}, each with a narrated video, notes and practice.` : 'Every topic on Vertex Maths. Choose a level to see just yours.')),
-      course ? null : h('button', {type: 'button', class: 'btn btn-primary', on: {click: () => ctx.openCourse()}}, 'Choose a level')),
-    h('div', {class: 'filters card'},
+    h('header', {class: 'qt-head'},
+      h('div', {class: 'page-head'},
+        h('p', {class: 'crumbs'}, h('a', {href: '#/'}, 'Vertex Maths'), h('span', null, course ? course.label : 'Every level')),
+        h('p', {class: 'kicker'}, course ? course.tier : 'Junior to Olympiad'),
+        h('h1', null, course ? `${course.label} topics` : 'Every topic'),
+        h('p', null, course ? `${course.description || `${plural(all.length, 'topic')} for ${course.label} level.`} Topic numbers follow the order to learn them in.` : 'Every topic on Vertex Maths. Choose a level in the bar to see just yours, in order.')),
+      h('div', {class: 'qt-meta'},
+        course ? h('span', null, `${mastered} of ${plural(all.length, 'topic')} mastered`) : h('span', null, 'No level chosen yet'),
+        h('span', {class: 'meter', 'aria-hidden': 'true'}, h('i', {style: `--v:${all.length ? (mastered / all.length * 100).toFixed(1) : 0}%`})),
+        h('span', {class: 'qt-sub'}, `${plural(units.length, 'unit')} · ${plural(ready, 'topic')} ready · ${plural(videos, 'video')}`),
+        h('div', {class: 'qt-btns'},
+          course && nx ? h('a', {class: 'btn btn-primary btn-sm', href: href('topic', {id: nx.id})}, begun ? 'Continue: ' : 'Start: ', nx.meta?.title ?? nx.id) : null,
+          h('button', {type: 'button', class: `btn ${course ? 'btn-secondary' : 'btn-primary'} btn-sm`, on: {click: () => ctx.openCourse()}}, course ? 'Change level' : 'Choose a level')))),
+    h('div', {class: 'filters qt-filters panel'},
       h('div', {class: 'filters-row'}, h('div', {class: 'input-icon'}, icon('search', 18), q), unitSel),
-      tiers.length > 1 ? h('div', {class: 'filters-row'}, h('span', {class: 'filters-label'}, 'Tier'), tierRow) : null,
-      h('div', {class: 'filters-row'}, h('span', {class: 'filters-label'}, 'Status'), statusRow, count)),
+      h('div', {class: 'filters-row'},
+        tiers.length > 1 ? h('span', {class: 'filters-label'}, 'Tier') : null, tiers.length > 1 ? tierRow : null,
+        h('span', {class: 'filters-label'}, 'Status'), statusRow, count)),
     results);
   draw();
   const unsub = store.subscribe(() => draw());

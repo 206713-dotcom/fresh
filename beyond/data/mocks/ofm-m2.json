@@ -1,0 +1,306 @@
+{
+ "id": "m2",
+ "title": "Mock paper 2",
+ "q": [
+  {
+   "l": "ofm-1-2",
+   "q": "The viscosity of water is found from $\\eta=\\dfrac{\\pi p r^4t}{8VL}$, where a volume $V$ flows in time $t$ through a capillary of length $L$ and radius $r$ under pressure difference $p$. The radius is found from a thread of mercury in the bore: $r=\\sqrt{m/(\\pi\\rho l)}$, with $m$ known to $\\pm1.0\\%$ and $l$ to $\\pm2.0\\%$ ($\\rho$ exact). The other uncertainties are $p$: $\\pm1.0\\%$, $t$: $\\pm0.5\\%$, $V$: $\\pm1.0\\%$, $L$: $\\pm0.2\\%$. What is the percentage uncertainty in $\\eta$?",
+   "o": [
+    "4.2%",
+    "4.7%",
+    "5.7%",
+    "8.7%"
+   ],
+   "a": 3,
+   "y": "$r^4=\\dfrac{m^2}{\\pi^2\\rho^2l^2}$, so the uncertainty in $r^4$ is $2(1.0)+2(2.0)=6.0\\%$ (equivalently $r$ has $\\tfrac12(3.0)=1.5\\%$ and $r^4$ four times that). Adding the rest: $6.0+1.0+0.5+1.0+0.2=8.7\\%$. $5.7\\%$ stops at the $3.0\\%$ of $r^2$, $4.7\\%$ ignores the uncertainty in $l$, and $4.2\\%$ uses the $1.5\\%$ of $r$ without raising it to the fourth power."
+  },
+  {
+   "l": "ofm-2-1",
+   "q": "A car starts from rest. Its acceleration is $2.0\\ \\text{m s}^{-2}$ for the first $4.0\\ \\text{s}$, then decreases uniformly with time to $-1.0\\ \\text{m s}^{-2}$ at $t=10\\ \\text{s}$. How far does it travel in the first $10\\ \\text{s}$?",
+   "o": [
+    "$66\\ \\text{m}$",
+    "$73\\ \\text{m}$",
+    "$79\\ \\text{m}$",
+    "$82\\ \\text{m}$"
+   ],
+   "a": 3,
+   "y": "At $t=4\\ \\text{s}$: $v=8.0\\ \\text{m s}^{-1}$, $x=16\\ \\text{m}$. After that, with $s=t-4$: $a=2.0-0.50s$, $v=8.0+2.0s-0.25s^2$ (still positive at $s=6$: $v=11\\ \\text{m s}^{-1}$), so $\\Delta x=\\int_0^6v\\,ds=48+36-18=66\\ \\text{m}$. Total $82\\ \\text{m}$. $73\\ \\text{m}$ joins $v=8$ and $v=11$ by a straight line, $79\\ \\text{m}$ uses straight lines through the maximum speed $12\\ \\text{m s}^{-1}$ at $t=8\\ \\text{s}$ (the velocity graph is curved), and $66\\ \\text{m}$ is the second stage alone."
+  },
+  {
+   "l": "ofm-3-1",
+   "q": "A $4.0\\ \\text{kg}$ mass hangs on one side of a light fixed pulley. On the other side the string carries a light pulley, over which a second string carries masses of $1.0\\ \\text{kg}$ and $3.0\\ \\text{kg}$. The system is released from rest. What is the acceleration of the $4.0\\ \\text{kg}$ mass?",
+   "o": [
+    "$0.00\\ \\text{m s}^{-2}$",
+    "$1.23\\ \\text{m s}^{-2}$",
+    "$1.40\\ \\text{m s}^{-2}$",
+    "$6.71\\ \\text{m s}^{-2}$"
+   ],
+   "a": 2,
+   "y": "The unequal pair accelerates relative to its pulley, so it pulls on that pulley with less than its own weight. For the pair, $T'=\\dfrac{2m_2m_3}{m_2+m_3}(g+a_p)$, and the upper tension is $2T'$: the pair acts like a single mass $\\dfrac{4m_2m_3}{m_2+m_3}=3.0\\ \\text{kg}$. So $a=\\dfrac{4.0-3.0}{4.0+3.0}g=1.40\\ \\text{m s}^{-2}$, with the $4.0\\ \\text{kg}$ mass descending. $0.00$ assumes $4.0=1.0+3.0$ balances, $1.23$ uses the right effective mass but $8.0\\ \\text{kg}$ as the inertia, and $6.71$ replaces the pair by its reduced mass $0.75\\ \\text{kg}$."
+  },
+  {
+   "l": "ofm-4-1",
+   "q": "A $2.0\\ \\text{kg}$ block slides at $3.0\\ \\text{m s}^{-1}$ along a rough floor ($\\mu_s=\\mu_k=0.50$) into the free end of a light horizontal spring of stiffness $200\\ \\text{N m}^{-1}$, the other end of which is fixed. The block is not attached. With what speed does the block leave the spring?",
+   "o": [
+    "$1.76\\ \\text{m s}^{-1}$",
+    "$2.00\\ \\text{m s}^{-1}$",
+    "$2.55\\ \\text{m s}^{-1}$",
+    "$3.00\\ \\text{m s}^{-1}$"
+   ],
+   "a": 1,
+   "y": "Compression: $\\tfrac12mv^2=\\tfrac12kx^2+\\mu mgx$, $9.0=100x^2+9.81x$, so $x=0.255\\ \\text{m}$. There $kx=51\\ \\text{N}>\\mu_smg=9.81\\ \\text{N}$, so it moves back. Return: $\\tfrac12mv'^2=\\tfrac12kx^2-\\mu mgx=6.50-2.50=4.00\\ \\text{J}$, $v'=2.00\\ \\text{m s}^{-1}$. $2.55$ forgets friction on the way back, $1.76$ uses the frictionless compression $0.300\\ \\text{m}$ with friction both ways, and $3.00$ ignores friction."
+  },
+  {
+   "l": "ofm-5-1",
+   "q": "On a curve banked at $30^\\circ$, the greatest speed at which a car can go round without sliding is exactly twice the least speed at which it can go round without sliding. What is the coefficient of static friction?",
+   "o": [
+    "$0.147$",
+    "$0.192$",
+    "$0.280$",
+    "$0.346$"
+   ],
+   "a": 2,
+   "y": "With $t=\\tan30^\\circ=0.577$: $v_{\\max}^2=rg\\dfrac{t+\\mu}{1-\\mu t}$ and $v_{\\min}^2=rg\\dfrac{t-\\mu}{1+\\mu t}$. Setting the ratio of these to $4$ (speeds in ratio 2, so squares in ratio 4) and solving gives $\\mu=0.280$. $0.346$ drops the denominators (solving $(t+\\mu)/(t-\\mu)=4$), $0.192$ does that and also uses 2 instead of 4, and $0.147$ uses 2 instead of 4 in the full expression."
+  },
+  {
+   "l": "ofm-6-1",
+   "q": "A spherical planet of radius $R$ has a core of radius $R/2$ with uniform density $2\\rho$, surrounded by a mantle of uniform density $\\rho$. What is the gravitational field strength at the surface of the core as a fraction of that at the surface of the planet?",
+   "o": [
+    "$0.500$",
+    "$0.889$",
+    "$1.00$",
+    "$1.13$"
+   ],
+   "a": 1,
+   "y": "Only the mass inside radius $r$ counts. Core mass $=\\tfrac43\\pi(R/2)^3(2\\rho)=\\tfrac14M_0$ and total mass $=\\tfrac14M_0+\\tfrac78M_0=\\tfrac98M_0$, where $M_0=\\tfrac43\\pi R^3\\rho$. Ratio $=\\dfrac{\\frac14M_0/(R/2)^2}{\\frac98M_0/R^2}=\\dfrac{1}{9/8}=0.889$. $0.500$ is the uniform-planet result $g\\propto r$, $1.00$ uses $g\\propto\\rho r$ with the local density at each place, and $1.13$ is the ratio upside down."
+  },
+  {
+   "l": "ofm-7-1",
+   "q": "A circular hole of radius $R/2$ is cut from a uniform disc of radius $R$, the hole touching the rim and passing through the centre. The remaining piece has mass $m$. What is its moment of inertia about the axis through the original disc's centre, perpendicular to its plane?",
+   "o": [
+    "$\\tfrac{13}{24}mR^2$",
+    "$\\tfrac{7}{12}mR^2$",
+    "$\\tfrac{5}{8}mR^2$",
+    "$\\tfrac{2}{3}mR^2$"
+   ],
+   "a": 0,
+   "y": "Let the full disc have mass $M$; the hole has mass $M/4$, so $m=\\tfrac34M$. Hole about the centre: $\\tfrac12\\tfrac M4\\tfrac{R^2}{4}+\\tfrac M4\\tfrac{R^2}{4}=\\tfrac3{32}MR^2$. Remaining: $\\tfrac12MR^2-\\tfrac{3}{32}MR^2=\\tfrac{13}{32}MR^2=\\tfrac{13}{24}mR^2$. $\\tfrac58$ forgets the parallel-axis term, $\\tfrac7{12}$ treats the hole as a point mass, and $\\tfrac23$ ignores the hole but writes $\\tfrac12MR^2$ in terms of $m$."
+  },
+  {
+   "l": "ofm-8-1",
+   "q": "A uniform $20\\ \\text{kg}$ ladder of length $L$ leans against a vertical wall at $55^\\circ$ to the floor, and a $60\\ \\text{kg}$ person stands three-quarters of the way up it. The coefficient of friction at the wall is $0.50$. What is the least coefficient of friction at the floor that stops the ladder slipping?",
+   "o": [
+    "$0.434$",
+    "$0.481$",
+    "$0.634$",
+    "$1.18$"
+   ],
+   "a": 0,
+   "y": "At the limit the wall's friction $0.50S$ acts up the wall. Moments about the foot: $S(L\\sin55^\\circ+0.50L\\cos55^\\circ)=(20\\cdot\\tfrac12+60\\cdot\\tfrac34)gL\\cos55^\\circ$, so $S=\\dfrac{55g\\cos55^\\circ}{\\sin55^\\circ+0.50\\cos55^\\circ}=0.519(55g)=280\\ \\text{N}$. Vertically $R=80g-0.50S=645\\ \\text{N}$, and floor friction $=S$, so $\\mu=S/R=0.434$. $0.481$ ignores wall friction (it helps twice: its moment props the top, and it carries part of the weight), $0.634$ uses wall friction in $R$ but not in the moments, and $1.18$ gives its moment the wrong sense."
+  },
+  {
+   "l": "ofm-9-1",
+   "q": "A $20\\ \\text{kg}$ mass is fixed to the junction of two vertical wires: a steel wire ($1.50\\ \\text{m}$, $E=2.0\\times10^{11}\\ \\text{Pa}$) from the junction up to the ceiling and a copper wire ($1.00\\ \\text{m}$, $E=1.2\\times10^{11}\\ \\text{Pa}$) from the junction down to the floor. Both have cross-section $1.0\\times10^{-6}\\ \\text{m}^2$ and were taut before the mass was fixed; both stay taut. How far does the junction move down?",
+   "o": [
+    "$0.774\\ \\text{mm}$",
+    "$1.47\\ \\text{mm}$",
+    "$1.64\\ \\text{mm}$",
+    "$3.11\\ \\text{mm}$"
+   ],
+   "a": 0,
+   "y": "When the junction drops $\\delta$, the steel stretches by $\\delta$ (more tension) and the copper shortens by $\\delta$ (less tension): both changes push the mass up, so the wires act in parallel even though they are in a line. $k_s=EA/L=1.33\\times10^{5}$, $k_c=1.20\\times10^{5}\\ \\text{N m}^{-1}$; $\\delta=\\dfrac{mg}{k_s+k_c}=\\dfrac{196.2}{2.53\\times10^{5}}=0.774\\ \\text{mm}$. $3.11\\ \\text{mm}$ adds them in series, and $1.47$ and $1.64\\ \\text{mm}$ use one wire alone."
+  },
+  {
+   "l": "ofm-11-2",
+   "q": "One mole of a diatomic ideal gas runs a cycle of two isothermals and two constant-volume steps: expansion at $600\\ \\text{K}$ from $V$ to $2V$, cooling at $2V$ to $300\\ \\text{K}$, compression at $300\\ \\text{K}$ back to $V$, and heating at $V$ back to $600\\ \\text{K}$. No heat is recycled between steps. What is the efficiency?",
+   "o": [
+    "10.9%",
+    "14.2%",
+    "17.8%",
+    "50.0%"
+   ],
+   "a": 2,
+   "y": "Net work $=R(600-300)\\ln2=1728\\ \\text{J}$. Heat in: isothermal expansion $R(600)\\ln2=3456\\ \\text{J}$ plus constant-volume heating $\\tfrac52R(300)=6233\\ \\text{J}$; the other two steps reject heat. Efficiency $=\\dfrac{300\\ln2}{600\\ln2+750}=17.8\\%$. $50.0\\%$ is the Carnot value, reached only if the heating step's heat were recycled from the cooling step; $14.2\\%$ uses $C_p=\\tfrac72R$ for the heating at constant volume, and $10.9\\%$ also counts the heat given out on cooling as heat in."
+  },
+  {
+   "l": "ofm-12-1",
+   "q": "The walls of a cool box have total area $0.80\\ \\text{m}^2$ and are two layers: wood $4.0\\ \\text{cm}$ thick ($k=0.12\\ \\text{W m}^{-1}\\text{K}^{-1}$) outside and foam $3.0\\ \\text{cm}$ thick, of unknown conductivity, inside. The outer surface is at $30.0\\ ^\\circ\\text{C}$, the inner surface is at $0\\ ^\\circ\\text{C}$, and ice inside melts at $0.30\\ \\text{kg}$ per hour (specific latent heat of fusion $3.34\\times10^{5}\\ \\text{J kg}^{-1}$). Assuming all the heat conducted in melts ice, what is the temperature where the wood meets the foam?",
+   "o": [
+    "$11.6\\ ^\\circ\\text{C}$",
+    "$12.9\\ ^\\circ\\text{C}$",
+    "$18.4\\ ^\\circ\\text{C}$",
+    "$22.6\\ ^\\circ\\text{C}$"
+   ],
+   "a": 2,
+   "y": "The heat current is fixed by the melting: $P=\\dfrac{0.30(3.34\\times10^{5})}{3600}=27.8\\ \\text{W}$. The same current crosses the wood, so its temperature drop is $\\dfrac{Pd}{kA}=\\dfrac{27.8(0.040)}{0.12(0.80)}=11.6\\ \\text{K}$ and the interface is at $30.0-11.6=18.4\\ ^\\circ\\text{C}$ (the foam's $k$, $0.057\\ \\text{W m}^{-1}\\text{K}^{-1}$, is not needed). $11.6\\ ^\\circ\\text{C}$ is the drop across the wood, not the temperature, $12.9\\ ^\\circ\\text{C}$ shares the $30\\ \\text{K}$ by thickness as if the conductivities were equal, and $22.6\\ ^\\circ\\text{C}$ multiplies by the area instead of dividing."
+  },
+  {
+   "l": "ofm-13-1",
+   "q": "Charges $+q$ are fixed at $(-a,0)$ and $(a,0)$, and a charge $-Q$ is fixed at $(0,-a)$. For what value of $Q$ is the electric field zero at the point $(0,a)$?",
+   "o": [
+    "$0.707q$",
+    "$1.41q$",
+    "$2.00q$",
+    "$2.83q$"
+   ],
+   "a": 3,
+   "y": "Each $+q$ is $\\sqrt2a$ from $(0,a)$; its field there is $\\dfrac{kq}{2a^2}$ at $45^\\circ$, and the horizontal parts cancel, leaving $2\\cdot\\dfrac{kq}{2a^2}\\cdot\\dfrac1{\\sqrt2}=\\dfrac{kq}{\\sqrt2a^2}$ upward. The $-Q$ is $2a$ below and pulls downward with $\\dfrac{kQ}{4a^2}$. Equal: $Q=\\dfrac{4}{\\sqrt2}q=2.83q$. $1.41q$ counts only one of the $+q$ charges, $2.00q$ applies the $\\cos45^\\circ$ twice, and $0.707q$ takes $-Q$'s distance as $a$ instead of $2a$."
+  },
+  {
+   "l": "ofm-14-1",
+   "q": "Five capacitors connect points A and B: $2.0\\ \\mu\\text{F}$ from A to P, $4.0\\ \\mu\\text{F}$ from P to B, $4.0\\ \\mu\\text{F}$ from A to Q, $2.0\\ \\mu\\text{F}$ from Q to B, and $3.0\\ \\mu\\text{F}$ between P and Q. All start uncharged. What is the capacitance between A and B?",
+   "o": [
+    "$2.67\\ \\mu\\text{F}$",
+    "$2.83\\ \\mu\\text{F}$",
+    "$3.00\\ \\mu\\text{F}$",
+    "$5.67\\ \\mu\\text{F}$"
+   ],
+   "a": 1,
+   "y": "The bridge is unbalanced ($2/4\\ne4/2$), so use charge conservation at P and Q with $V_A=1$, $V_B=0$: $2(1-V_P)+3(V_Q-V_P)=4V_P$ and $4(1-V_Q)+3(V_P-V_Q)=2V_Q$, giving $V_P=0.417$, $V_Q=0.583$. Charge from A $=2(0.583)+4(0.417)=2.83\\ \\mu\\text{C}$ per volt, so $C=2.83\\ \\mu\\text{F}$. $2.67$ ignores the $3.0\\ \\mu\\text{F}$ (as if balanced), $3.00$ treats it as a short circuit, and $5.67$ puts it in parallel with the whole network."
+  },
+  {
+   "l": "ofm-15-1",
+   "q": "The same current passes from a solid copper wire of radius $1.0\\ \\text{mm}$ into an aluminium tube of outer radius $2.0\\ \\text{mm}$ and inner radius $1.5\\ \\text{mm}$. Copper: density $8960\\ \\text{kg m}^{-3}$, $63.5\\ \\text{g mol}^{-1}$, one free electron per atom. Aluminium: $2700\\ \\text{kg m}^{-3}$, $27.0\\ \\text{g mol}^{-1}$, three free electrons per atom. What is (drift speed in the tube)/(drift speed in the wire)?",
+   "o": [
+    "$0.269$",
+    "$0.470$",
+    "$0.806$",
+    "$3.72$"
+   ],
+   "a": 0,
+   "y": "$v=I/(nAe)$, so the ratio is $\\dfrac{n_{\\text{Cu}}A_{\\text{Cu}}}{n_{\\text{Al}}A_{\\text{Al}}}$. $n_{\\text{Cu}}=\\dfrac{8960}{0.0635}N_A=8.49\\times10^{28}$, $n_{\\text{Al}}=3\\cdot\\dfrac{2700}{0.0270}N_A=1.81\\times10^{29}\\ \\text{m}^{-3}$; areas $\\pi(1.0)^2$ and $\\pi(2.0^2-1.5^2)=1.75\\pi\\ \\text{mm}^2$. Ratio $=\\dfrac{8.49\\times10^{28}}{1.81\\times10^{29}\\times1.75}=0.269$. $0.806$ forgets aluminium's three electrons per atom, $0.470$ forgets the areas, and $3.72$ is the ratio upside down."
+  },
+  {
+   "l": "ofm-16-1",
+   "q": "Points X and Y are joined by three branches: (1) a $12.0\\ \\text{V}$ cell, positive terminal towards X, in series with $4.0\\ \\Omega$; (2) a $4.0\\ \\text{V}$ cell, positive terminal towards Y, in series with $2.0\\ \\Omega$; (3) a $6.0\\ \\Omega$ resistor. The cells have no internal resistance. What happens in the $4.0\\ \\text{V}$ cell?",
+   "o": [
+    "it absorbs $2.91\\ \\text{W}$",
+    "it absorbs $10.2\\ \\text{W}$",
+    "it delivers $2.91\\ \\text{W}$",
+    "it delivers $10.2\\ \\text{W}$"
+   ],
+   "a": 3,
+   "y": "Let $V=V_X-V_Y$. Currents into X: $\\dfrac{12-V}{4.0}+\\dfrac{-4.0-V}{2.0}=\\dfrac V{6.0}$, so $V=12/11=1.09\\ \\text{V}$ and branch (2) carries $\\dfrac{4.0+1.09}{2.0}=2.55\\ \\text{A}$ from X to Y. That current enters the cell's negative terminal and leaves its positive one, so the cell discharges, delivering $4.0\\times2.55=10.2\\ \\text{W}$: round the loop of branches (1) and (2) the two cells push the same way. The $2.91\\ \\text{W}$ options come from reversing the $4.0\\ \\text{V}$ cell, and 'absorbs $10.2\\ \\text{W}$' gets the direction of energy flow wrong."
+  },
+  {
+   "l": "ofm-17-1",
+   "q": "A proton enters a uniform $0.50\\ \\text{T}$ field at $2.0\\times10^{6}\\ \\text{m s}^{-1}$, moving at $60^\\circ$ to the field lines. A detector plate perpendicular to the field is $0.300\\ \\text{m}$ from the entry point, measured along the field. How far from the field line through the entry point does the proton hit the plate?",
+   "o": [
+    "$3.53\\ \\text{cm}$",
+    "$3.62\\ \\text{cm}$",
+    "$5.68\\ \\text{cm}$",
+    "$7.23\\ \\text{cm}$"
+   ],
+   "a": 2,
+   "y": "$v_\\parallel=v\\cos60^\\circ=1.0\\times10^{6}$, $v_\\perp=1.73\\times10^{6}\\ \\text{m s}^{-1}$; radius $r=mv_\\perp/(eB)=3.62\\ \\text{cm}$, period $T=2\\pi m/(eB)=1.31\\times10^{-7}\\ \\text{s}$. Time to the plate $=0.300/v_\\parallel=3.0\\times10^{-7}\\ \\text{s}=2.287T$, so the proton has gone $0.287$ of a turn ($103^\\circ$) past whole turns. Seen along the field the path is a circle through the entry line, so the distance is the chord $2r\\sin(103^\\circ/2)=5.68\\ \\text{cm}$. $3.62$ and $7.23\\ \\text{cm}$ are $r$ and $2r$ (guessing the phase), and $3.53\\ \\text{cm}$ swaps $\\sin$ and $\\cos$ for the components."
+  },
+  {
+   "l": "ofm-18-1",
+   "q": "A rod of mass $0.10\\ \\text{kg}$ lies across horizontal rails $0.50\\ \\text{m}$ apart, joined at one end by a $2.0\\ \\Omega$ resistor, in a vertical field of $0.80\\ \\text{T}$. A string tied to the middle of the rod stays horizontal, parallel to the rails, and runs over a light frictionless pulley at the end of the rails to a hanging mass of $0.050\\ \\text{kg}$. The coefficient of friction between rod and rails is $0.20$. What is the rod's terminal speed?",
+   "o": [
+    "$1.47\\ \\text{m s}^{-1}$",
+    "$2.45\\ \\text{m s}^{-1}$",
+    "$3.68\\ \\text{m s}^{-1}$",
+    "$6.13\\ \\text{m s}^{-1}$"
+   ],
+   "a": 2,
+   "y": "At terminal speed nothing accelerates, so the tension equals $Mg$ and the rod's forces balance: $Mg=\\mu mg+\\dfrac{B^2L^2v}{R}$ (the magnetic force is horizontal, so the normal force is just $mg$). $v=\\dfrac{(0.4905-0.1962)(2.0)}{0.16}=3.68\\ \\text{m s}^{-1}$. $6.13$ ignores friction, $2.45$ takes friction on both masses, and $1.47$ writes $BLv/R$ instead of $B^2L^2v/R$."
+  },
+  {
+   "l": "ofm-19-1",
+   "q": "A source gives a symmetric triangular voltage, peak $12.0\\ \\text{V}$ (linear between $+12.0$ and $-12.0\\ \\text{V}$). It drives a $10.0\\ \\Omega$ resistor in series with a second $10.0\\ \\Omega$ resistor that has an ideal diode connected across it; the diode conducts whenever the source voltage is positive. What is the rms current from the source?",
+   "o": [
+    "$0.346\\ \\text{A}$",
+    "$0.548\\ \\text{A}$",
+    "$0.671\\ \\text{A}$",
+    "$0.693\\ \\text{A}$"
+   ],
+   "a": 1,
+   "y": "In the positive half the diode shorts the second resistor ($10\\ \\Omega$ in all); in the negative half it blocks ($20\\ \\Omega$). A triangular wave has $\\langle v^2\\rangle=V_p^2/3=48\\ \\text{V}^2$ in each half. So $\\langle i^2\\rangle=\\tfrac12\\cdot\\dfrac{48}{10^2}+\\tfrac12\\cdot\\dfrac{48}{20^2}=0.24+0.06=0.30\\ \\text{A}^2$ and $I_{\\text{rms}}=0.548\\ \\text{A}$. $0.693\\ \\text{A}$ and $0.346\\ \\text{A}$ use $10\\ \\Omega$ or $20\\ \\Omega$ all the time, and $0.671\\ \\text{A}$ uses the sine value $V_p^2/2$; averaging the two rms currents ($0.520\\ \\text{A}$) would also be wrong, because it is the squares that add."
+  },
+  {
+   "l": "ofm-20-1",
+   "q": "A spring of stiffness $120\\ \\text{N m}^{-1}$ is cut into two pieces with lengths in the ratio $1:2$. A $0.30\\ \\text{kg}$ block on a smooth table is placed between two walls, the short piece joining it to the left wall and the long piece to the right wall, both at natural length. The block is given a speed of $1.2\\ \\text{m s}^{-1}$ along the line of the springs. What is the greatest force on the left wall?",
+   "o": [
+    "$5.09\\ \\text{N}$",
+    "$10.2\\ \\text{N}$",
+    "$15.3\\ \\text{N}$",
+    "$21.6\\ \\text{N}$"
+   ],
+   "a": 1,
+   "y": "Stiffness is inversely proportional to length: the pieces have $360$ and $180\\ \\text{N m}^{-1}$. On either side they act in parallel: $k=540\\ \\text{N m}^{-1}$, $\\omega=\\sqrt{540/0.30}=42.4\\ \\text{s}^{-1}$, amplitude $A=v/\\omega=2.83\\ \\text{cm}$. The left wall feels only the short spring: $F_{\\max}=360\\times0.0283=10.2\\ \\text{N}$. $15.3\\ \\text{N}$ uses the total stiffness, $5.09\\ \\text{N}$ uses the long piece, and $21.6\\ \\text{N}$ takes the amplitude from the uncut $120\\ \\text{N m}^{-1}$."
+  },
+  {
+   "l": "ofm-21-1",
+   "q": "A wave of amplitude $4.0\\ \\text{cm}$, frequency $50\\ \\text{Hz}$ and speed $20\\ \\text{m s}^{-1}$ travels in the $+x$ direction. At $t=0$ the particle at $x=0$ is at $y=+2.0\\ \\text{cm}$ and moving down. What is the particle at $x=0.10\\ \\text{m}$ doing at $t=0$?",
+   "o": [
+    "$+3.46\\ \\text{cm}$, moving up",
+    "$+3.46\\ \\text{cm}$, moving down",
+    "$-3.46\\ \\text{cm}$, moving up",
+    "$-3.46\\ \\text{cm}$, moving down"
+   ],
+   "a": 0,
+   "y": "$\\lambda=v/f=0.40\\ \\text{m}$, so $x=0.10\\ \\text{m}$ lags $x=0$ by $90^\\circ$: it does now what $x=0$ did a quarter period ago. Write $y(0,t)=A\\sin(\\omega t+\\phi)$; $y=A/2$ moving down gives $\\phi=150^\\circ$. At $x=0.10\\ \\text{m}$ the phase is $150^\\circ-90^\\circ=60^\\circ$: $y=4.0\\sin60^\\circ=+3.46\\ \\text{cm}$ and $\\cos60^\\circ>0$, so moving up. Adding the $90^\\circ$ instead (wave taken the wrong way) gives $-3.46\\ \\text{cm}$ moving down, and the other two mix up the sign of the velocity."
+  },
+  {
+   "l": "ofm-22-1",
+   "q": "A resonance tube gives its first resonance at $16.8\\ \\text{cm}$ with a $480\\ \\text{Hz}$ fork. With a second fork, the second resonance is at $55.8\\ \\text{cm}$. The speed of sound is $336\\ \\text{m s}^{-1}$. What is the frequency of the second fork?",
+   "o": [
+    "$149\\ \\text{Hz}$",
+    "$441\\ \\text{Hz}$",
+    "$446\\ \\text{Hz}$",
+    "$452\\ \\text{Hz}$"
+   ],
+   "a": 2,
+   "y": "First fork: $\\lambda=336/480=0.700\\ \\text{m}$, end correction $c=\\lambda/4-0.168=0.007\\ \\text{m}$. Second fork: $\\tfrac34\\lambda'=0.558+0.007=0.565\\ \\text{m}$, $\\lambda'=0.753\\ \\text{m}$, $f'=336/0.753=446\\ \\text{Hz}$. $452\\ \\text{Hz}$ ignores the end correction, $441\\ \\text{Hz}$ adds it twice as for an open tube, and $149\\ \\text{Hz}$ takes $55.8\\ \\text{cm}$ as the first resonance."
+  },
+  {
+   "l": "ofm-23-1",
+   "q": "A person looks straight down into a tank from $20.0\\ \\text{cm}$ above the water. The tank holds $30.0\\ \\text{cm}$ of water ($n=4/3$) above a glass slab $12.0\\ \\text{cm}$ thick ($n=1.50$) whose lower face is silvered. How far from the eye is the image of the eye formed by the silvered face?",
+   "o": [
+    "$101\\ \\text{cm}$",
+    "$109\\ \\text{cm}$",
+    "$124\\ \\text{cm}$",
+    "$156\\ \\text{cm}$"
+   ],
+   "a": 0,
+   "y": "Near the normal each layer looks shallower: thickness$/n$. The mirror appears $20.0+30.0\\cdot\\tfrac34+12.0/1.50=50.5\\ \\text{cm}$ below the eye, and the image of the eye is as far behind the apparent mirror as the eye is in front, so it is $2(50.5)=101\\ \\text{cm}$ away. $109\\ \\text{cm}$ forgets the glass's refraction, $124\\ \\text{cm}$ ignores refraction entirely, and $156\\ \\text{cm}$ multiplies by $n$ instead of dividing."
+  },
+  {
+   "l": "ofm-24-1",
+   "q": "In a Young's experiment the source slit is $0.20\\ \\text{m}$ before the double slits, which are $0.40\\ \\text{mm}$ apart. A film $5.0\\ \\mu\\text{m}$ thick with $n=1.50$ is placed over one slit. How should the source slit be moved sideways so that the central bright fringe returns to the centre of the screen?",
+   "o": [
+    "$1.25\\ \\text{mm}$ away from the covered slit",
+    "$3.75\\ \\text{mm}$ away from the covered slit",
+    "$3.75\\ \\text{mm}$ towards the covered slit",
+    "$1.25\\ \\text{mm}$ towards the covered slit"
+   ],
+   "a": 3,
+   "y": "The film adds $(n-1)t=2.5\\ \\mu\\text{m}$ to the path through the covered slit. Moving the source by $s$ towards that slit shortens its path to it by $ds/L$ relative to the other slit. Balance: $\\dfrac{ds}{L}=(n-1)t$, so $s=\\dfrac{2.5\\times10^{-6}(0.20)}{4.0\\times10^{-4}}=1.25\\ \\text{mm}$, towards the covered slit. Moving away doubles the shift instead of cancelling it, and $3.75\\ \\text{mm}$ uses $nt$ rather than $(n-1)t$."
+  },
+  {
+   "l": "ofm-25-1",
+   "q": "Graphs of stopping potential against frequency for metals A and B are parallel straight lines; B's line meets the frequency axis at $1.5$ times the frequency where A's does. Light of one frequency gives stopping potentials of $1.20\\ \\text{V}$ on A and $0.30\\ \\text{V}$ on B. What is its wavelength?",
+   "o": [
+    "$319\\ \\text{nm}$",
+    "$414\\ \\text{nm}$",
+    "$592\\ \\text{nm}$",
+    "$691\\ \\text{nm}$"
+   ],
+   "a": 1,
+   "y": "With $hf_0=\\phi_A$: $1.20\\ \\text{eV}=hf-\\phi_A$ and $0.30\\ \\text{eV}=hf-1.5\\phi_A$. Subtracting, $0.5\\phi_A=0.90\\ \\text{eV}$, so $\\phi_A=1.80\\ \\text{eV}$ and $hf=3.00\\ \\text{eV}$; $\\lambda=\\dfrac{hc}{3.00e}=414\\ \\text{nm}$. $592\\ \\text{nm}$ takes $0.90\\ \\text{eV}\\times2=1.80\\ \\text{eV}$ as $\\phi_B$, $691\\ \\text{nm}$ solves $1.5\\phi_A=0.90\\ \\text{eV}$, and $319\\ \\text{nm}$ adds A's stopping potential to B's work function."
+  },
+  {
+   "l": "ofm-26-1",
+   "q": "The binding energies per nucleon are $^{14}\\text{N}$: $7.4756\\ \\text{MeV}$, $^{4}\\text{He}$: $7.0739\\ \\text{MeV}$ and $^{17}\\text{O}$: $7.7507\\ \\text{MeV}$. Alpha particles are fired at stationary $^{14}\\text{N}$ nuclei to cause the reaction $^{14}\\text{N}+\\alpha\\to{}^{17}\\text{O}+p$. Taking masses in proportion to mass numbers, what is the least kinetic energy the alpha particle needs?",
+   "o": [
+    "$1.19\\ \\text{MeV}$",
+    "$1.53\\ \\text{MeV}$",
+    "$2.38\\ \\text{MeV}$",
+    "$5.36\\ \\text{MeV}$"
+   ],
+   "a": 1,
+   "y": "$Q$ is the gain in binding energy (a proton has none): $Q=17(7.7507)-14(7.4756)-4(7.0739)=131.76-104.66-28.30=-1.19\\ \\text{MeV}$, so the reaction needs energy. Momentum must be conserved, so the products cannot be left at rest: at threshold they move together with the centre of mass, and only the fraction $\\dfrac{m_N}{m_N+m_\\alpha}=\\dfrac{14}{18}$ of the alpha's kinetic energy is available. $K_{\\min}=1.19\\times\\dfrac{18}{14}=1.53\\ \\text{MeV}$. $1.19\\ \\text{MeV}$ forgets momentum, $5.36\\ \\text{MeV}$ uses $\\dfrac{18}{4}$ (the factor for nitrogen fired at helium), and $2.38\\ \\text{MeV}$ wrongly adds $|Q|$ again as the products' kinetic energy."
+  }
+ ]
+}

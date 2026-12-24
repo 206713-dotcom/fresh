@@ -195,7 +195,7 @@
       '.cmp-compare .cmp-dot--purpose{background:#0284c7}',
       '.cmp-compare .cmp-dot--advantages{background:#16a34a}',
       '.cmp-compare .cmp-dot--disadvantages{background:#e11d48}',
-      '.cmp-compare .cmp-strong{font-weight:600;color:var(--ink);background:linear-gradient(transparent 58%,rgba(214,228,140,.75) 0)}',
+      '.cmp-compare .cmp-strong{font-weight:600;color:var(--ink);background-color:rgba(214,228,140,.75);padding:0 .12em;border-radius:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}',
       '.cmp-compare .cmp-uses{border-top:1px solid var(--line);background:#faf9f4}',
       '.cmp-compare .cmp-uses summary{cursor:pointer;padding:12px 18px;font:500 14px var(--display);color:var(--accent)}',
       '.cmp-compare .cmp-uses ul{display:grid;gap:8px;margin:0;padding:0 18px 16px}',

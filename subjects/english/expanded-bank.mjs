@@ -12,8 +12,12 @@ const skills = [
   ['narrative', 'Narrative choices', 'W1'],
 ];
 
-function passage(s) {
-  return `During preparations, ${s.problem}. ${s.image}. ${s.name} paused to see what had changed.\n\nFirst, ${s.name} ${s.check}. Then ${s.name} ${s.action}.\n\nAfter the change, ${s.benefit}. However, ${s.limit}.`;
+export function passage(s) {
+  return `During preparations, ${s.problem}. ${s.image}. ${s.name} paused to see what had changed. The people who had arrived together could talk through the problem, but anyone coming from outside had to work out what the others already knew. The familiar instructions were still where they had been put at the start. Looking at them now, it was hard to tell which parts still applied and which described a plan no one was following.
+
+First, ${s.name} ${s.check}. Then ${s.name} ${s.action}. The order mattered: the second step made sense once the first had established what was still possible. One helper wanted to hurry people along and explain later. Another pointed out that people were more patient when they knew what they were waiting for. The discussion changed from how to recover the original programme to what could reasonably be offered to the people who were already there. By the time a revised plan was passed on, the helpers had a practical answer to give, as well as something to do.
+
+After the change, ${s.benefit}. However, ${s.limit}. The people who saw the improvement could name an immediate difference, and that was worth taking seriously. What they could not see was whether the people who had gone away would have benefited from the same decision. A useful record would include what people heard on arrival, who stayed long enough to use the new arrangements, and what information was missing. Otherwise, the next team might repeat only the most visible part of the response and lose the work that had made it possible.`;
 }
 
 function reading(s) {

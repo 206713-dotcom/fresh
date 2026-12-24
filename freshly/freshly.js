@@ -381,6 +381,51 @@
   // passages for questions about the subject itself. The passages become the model's notes.
   const WHERE_RE = /\b(where|wheres|take me|go to|link to|open the|how do i (get to|find|open|use|reach)|how can i (find|open|get)|is there|are there|do you have|show me)\b/;
   const STRONG_RE = /^(why|what is|what are|whats|explain|define|describe|outline|what happens|what does \w+( \w+)? mean)\b/;
+  // Quilio's Chemistry Tutor, on Quilio pages: Freshly answers with the Tutor's own engine (Quilio's mark-scheme
+  // wording, model answers and notes) and follows the Tutor's rules: off during the Level Test and homework links,
+  // or hints only when the teacher chose that. QT is window.QuilioTutor.
+  const TUTOR_PAGE = 'subjects/chemistry/index.html', TUTOR_OK = new Set();
+  function tutorLock(QT) {
+    try { return QT && typeof QT.lockState === 'function' ? QT.lockState() || { off: false } : { off: false }; } catch (e) { return { off: false }; }
+  }
+  const tStrip = s => String(s == null ? '' : s).replace(/\*\*(.+?)\*\*/g, '$1').replace(/\$([^$]*)\$/g, '$1').replace(/<\/?[a-z][^<>]*>/gi, '').replace(/\s+/g, ' ').trim();
+  function tutorHintExact(q, QC) {
+    try {
+      if (QC && QC.findEquation && QC.findEquation(q)) return 'Hint: count the atoms of each element on both sides. Start with the element that appears in the fewest formulas, and change only the big numbers in front of each formula, never the small ones inside it.';
+      if (QC && QC.findMr && (QC.findMr(q) || []).length) return 'Hint: add up the relative atomic masses (Ar) of every atom in the formula. Multiply by the small numbers, and by any number outside brackets.';
+    } catch (e) { }
+    return '';
+  }
+  function tutorAnswer(q, QT, hintsOnly) {
+    let a;
+    try { a = QT.answerFromQuilio(q, typeof QT.currentLecture === 'function' ? QT.currentLecture() : null); } catch (e) { return null; }
+    if (!a || !a.found) return null;
+    const lect = (a.lectures || []).filter(L => L && /^[\w-]+$/.test(String(L.id))).slice(0, 3);
+    const links = lect.map(L => { const u = `${TUTOR_PAGE}#${L.id}`; TUTOR_OK.add(u); return [`Chemistry · ${tStrip(L.label)}`, u]; });
+    if (hintsOnly) {
+      const kw = typeof QT.keywords === 'function' ? (QT.keywords(a.ms || []) || []).map(tStrip).filter(Boolean) : [];
+      const text = kw.length ? `Hint: examiners look for these key words: ${kw.join(', ')}. Try writing an answer that uses them, then check it in the lecture.`
+        : 'Hint: the lecture below covers this. Read it, then try writing the answer in your own words.';
+      return { kind: 'hint', text, links };
+    }
+    const parts = [];
+    (a.ms || []).forEach(x => parts.push(`What examiners want: ${tStrip(x.d.key)}: ${tStrip(x.d.body)}`));
+    if (a.sentences && a.sentences.length) parts.push(`From the lecture notes: ${a.sentences.map(tStrip).join(' ')}`);
+    if (a.qa && a.qa.length) parts.push(`Exam question: ${tStrip(a.qa[0].d.key)}\nModel answer: ${tStrip(a.qa[0].d.body)}`);
+    let text = parts.join('\n\n');
+    if (text.length > 1100) text = text.slice(0, 1100).replace(/\s+\S*$/, '') + '…';
+    text += '\n\nFrom Quilio’s Chemistry Tutor.';
+    const url = x => { const u = `${TUTOR_PAGE}#${x.d.id}`; if (/^[\w-]+$/.test(String(x.d.id))) { TUTOR_OK.add(u); return u; } return ''; };
+    const notes = [
+      ...(a.ms || []).map(x => [`Mark scheme · ${tStrip(x.d.key)}`, url(x), `Mark scheme: ${tStrip(x.d.key)}: ${tStrip(x.d.body)}`]),
+      ...(a.sentences && a.sentences.length ? [['Lecture notes', links[0] ? links[0][1] : '', `Notes: ${a.sentences.map(tStrip).join(' ')}`]] : []),
+      ...(a.qa || []).map(x => ['Exam question', url(x), `Model answer: ${tStrip(x.d.key)} ${tStrip(x.d.body)}`]),
+    ].slice(0, 5);
+    return { kind: 'pack', text, links, notes, tutor: true };
+  }
+  // "board mode" / "open the tutor": Quilio's own Tutor panel (big text for a class screen)
+  const TUTOR_OPEN_RE = /^(open (the )?(quilio )?tutor( panel)?|board mode|tutor board mode)\b/;
+
   function answerWith(brain, lib, q, ctx, QC) {
     const exact = QC && chemAnswer(q, QC);
     if (exact) return exact;
@@ -413,11 +458,11 @@
 
   const G = typeof window !== 'undefined' ? window : globalThis;
   // Tests run this file without a page: they get the answer engine only.
-  if (!G.document) { if (typeof G.__freshlyTest === 'function') G.__freshlyTest({ createBrain, tokens, norm, createLibrary, chemAnswer, answerWith }); return; }
+  if (!G.document) { if (typeof G.__freshlyTest === 'function') G.__freshlyTest({ createBrain, tokens, norm, createLibrary, chemAnswer, answerWith, tutorAnswer, tutorLock, tutorHintExact, TUTOR_OK }); return; }
   if (G.top !== G || G.__freshlyLoaded) return;   // never inside frames (Economics' tools open old pages in frames)
   G.__freshlyLoaded = true;
 
-  const VERSION = '8';
+  const VERSION = '17';
   const me = document.currentScript || document.getElementById('freshly-boot') || document.querySelector('script[src*="freshly/freshly.js"]');
   if (!me || !me.src) return;
   const BASE = new URL('./', me.src);           // …/freshly/
@@ -506,21 +551,19 @@
 
   function mount() {
     if (document.getElementById('freshly-root')) return;
-    const slot = document.querySelector('[data-freshly-slot]');
     host = document.createElement('div');
     host.id = 'freshly-root';
-    host.style.visibility = 'hidden';
-    // The default launcher follows the viewport. A page can provide a preferred place in its own header.
-    if (!slot) Object.assign(host.style, { position: 'fixed', left: '0', top: '0', width: '0', height: '0', zIndex: '95', margin: '0', padding: '0', border: '0' });
+    // inline (CSSOM) styles so page CSS cannot move or hide the host; the panel itself lives in a shadow root
+    Object.assign(host.style, { position: 'fixed', left: '0', top: '0', width: '0', height: '0', zIndex: '95', visibility: 'hidden', margin: '0', padding: '0', border: '0' });
     shadow = host.attachShadow({ mode: 'open' });
     const css = h('link', { rel: 'stylesheet', href: new URL('freshly.css?v=' + VERSION, BASE).href });
     css.addEventListener('load', () => { host.style.visibility = 'visible'; place(); });
     shadow.append(css);
+    // a page that keeps still unless the student asks (Elements: <html data-fresh-still>): no bobbing, blinking or popping in
+    if (document.documentElement.hasAttribute('data-fresh-still')) shadow.append(h('style', { text: '*, *::before, *::after { animation: none !important; }' }));
 
-    const mascot = svg(MASCOT, 'fy-mascot');
-    mascot.setAttribute('part', 'mascot');
-    launcher = h('button', { type: 'button', class: 'fy-launch', part: 'launcher', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 'fy-panel', title: 'Ask Freshly, the Fresh helper', onclick: () => toggle() },
-      mascot, h('span', { class: 'fy-launch-label', part: 'launcher-label', text: 'Ask Freshly' }));
+    launcher = h('button', { type: 'button', class: 'fy-launch', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 'fy-panel', title: 'Ask Freshly, the Fresh helper', onclick: () => toggle() },
+      svg(MASCOT, 'fy-mascot'), h('span', { class: 'fy-launch-label', text: 'Ask Freshly' }));
     launcher.setAttribute('aria-label', 'Ask Freshly, the Fresh helper');
 
     sub = h('span', { class: 'fy-sub', text: 'Your Fresh helper' });
@@ -538,7 +581,7 @@
     const form = h('form', { class: 'fy-form', onsubmit: e => { e.preventDefault(); ask(input.value); } },
       input, h('button', { type: 'submit', class: 'fy-send', 'aria-label': 'Send', title: 'Send' }, svg(ICON.send)));
     const foot = h('p', { class: 'fy-note', text: 'Freshly runs on this device. Your chat stays in this browser.' });
-    panel = h('section', { class: 'fy-panel', part: 'panel', id: 'fy-panel', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'fy-title', hidden: true }, head, aiCard, log, chips, form, foot);
+    panel = h('section', { class: 'fy-panel', id: 'fy-panel', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'fy-title', hidden: true }, head, aiCard, log, chips, form, foot);
     shadow.append(launcher, panel);
 
     // keys typed in Freshly belong to Freshly: page shortcuts ("/" for search, Ctrl+K) must not fire
@@ -548,56 +591,202 @@
       const a = e.target.closest && e.target.closest('a[data-fy-link]');
       if (a && innerWidth < 640) setTimeout(() => toggle(false), 0);
     });
-    if (slot) {
-      slot.append(host);
-      addEventListener('hashchange', () => { if (!panel.hidden) { updateSub(); renderStarters(); } });
-      return;
-    }
     document.body.append(host);
     place();
     addEventListener('resize', place, { passive: true });
-    addEventListener('hashchange', () => { place(); setTimeout(place, 400); if (panel && !panel.hidden) { updateSub(); renderStarters(); } });
-    addEventListener('scroll', () => { if (!placeQueued) { placeQueued = true; requestAnimationFrame(() => { placeQueued = false; place(); }); } tuck(); }, { passive: true });
+    addEventListener('hashchange', () => { freshView(); place(); setTimeout(place, 400); if (panel && !panel.hidden) { updateSub(); renderStarters(); } });
+    // Fixed bars and rails do not move while the page scrolls, so the (costly) hit tests run once scrolling stops,
+    // or at once near the top of the page where a start screen may have a control in the launcher's corner.
+    let placeIdle = 0, tuckQueued = false;
+    addEventListener('scroll', () => {
+      clearTimeout(placeIdle);
+      if (scrollY < 40) { if (!placeQueued) { placeQueued = true; requestAnimationFrame(() => { placeQueued = false; place(); }); } }
+      else placeIdle = setTimeout(place, 160);
+      if (!tuckQueued) { tuckQueued = true; requestAnimationFrame(() => { tuckQueued = false; tuck(); }); }
+    }, { passive: true });
+    // a box inside the page that scrolls on its own (a test's passage, a side panel): check once it stops
+    let innerIdle = 0;
+    document.addEventListener('scroll', e => { if (e.target !== document) { clearTimeout(innerIdle); innerIdle = setTimeout(place, 160); } }, { passive: true, capture: true });
+    // a tap usually changes the view (Enter, Start, a tab): check as soon as it has drawn, and once more after
+    addEventListener('click', e => { if (e.target !== host) { checkSoon(120); setTimeout(place, 700); } }, { passive: true, capture: true });
+    addEventListener('focusin', checkTyping, true);
+    addEventListener('focusout', () => setTimeout(checkTyping, 0), true);
     setInterval(() => { if (!document.hidden) place(); }, 1500);
     // a site that adds its bottom bar or side rail after loading: move at once, not on the next check
     if (G.ResizeObserver) { const ro = new ResizeObserver(() => { if (!placeQueued) { placeQueued = true; requestAnimationFrame(() => { placeQueued = false; place(); }); } }); ro.observe(document.body); }
     if (G.MutationObserver) { let mq = 0; new MutationObserver(() => { clearTimeout(mq); mq = setTimeout(place, 60); }).observe(document.body, { childList: true }); }
     setTimeout(place, 120); setTimeout(place, 600);
     if (G.visualViewport) visualViewport.addEventListener('resize', place, { passive: true });
-    // On the homepage the greeting is inside the opened panel, away from the subject cards.
-    if (!document.body.classList.contains('fresh-home')) maybeNudge();
+    maybeNudge();
   }
 
-  /* ---------- on touch phones the floating buttons step aside while you read down the page ---------- */
-  let lastY = 0, tucked = false;
-  function tuck() {
-    const y = scrollY, small = matchMedia('(max-width: 760px) and (pointer: coarse)').matches;
-    const nearEnd = y + innerHeight > document.documentElement.scrollHeight - 140;
-    const want = small && !(panel && !panel.hidden) && !nearEnd && y > 160 && y > lastY + 4 ? true : (y < lastY - 4 || nearEnd || !small || (panel && !panel.hidden) ? false : tucked);
-    lastY = y;
-    if (want !== tucked) { tucked = want; document.documentElement.classList.toggle('fresh-tuck', tucked); if (host) host.classList.toggle('is-tucked', tucked); }
+  /* ---------- the floating buttons (Ask Freshly, GIS Points, Game) step aside:
+     - on touch screens of every size, all three while you scroll down the page or type in a box (the keyboard lifts
+       them over it); they come back when you scroll up, at the top and at the end of the page;
+     - each one alone whenever it would cover one of the page's own controls (a tab, a play button, a link, a writing
+       box, a video), wherever that control sits: in the page, in a full-screen start screen or in a bar;
+     - on tablets and computers, each one alone also where it would cover the page's words. Once aside it stays aside
+       until you scroll up, so nothing pops in and out while you read. Scrolling up always brings it back over words,
+       and GIS Points stays at the top of a page, over words too.
+     The keyboard reaches all three at any time: focus shows them. Checked when scrolling stops, after a tap, on resize,
+     on a change of view and every 1.5 s; never frame by frame. ---------- */
+  let turnY = 0, down = false, asked = false, tucked = false, scrollTuck = false, typing = false;
+  const covered = { fy: false, gp: false, game: false };
+  const touchMQ = matchMedia('(pointer: coarse)');
+  const smallMQ = matchMedia('(max-width: 760px) and (pointer: coarse)');
+  const CTRL = 'a[href], button, summary, input, select, textarea, label, video, audio[controls], iframe, [contenteditable=""], [contenteditable="true"], [role="button"], [role="tab"], [role="link"], [role="slider"], [role="switch"], [role="checkbox"], [role="radio"], [role="option"], [role="menuitem"], [onclick], [tabindex]:not([tabindex="-1"])';
+  const STRONG = 'a[href], button, summary, input, select, textarea, label, video, audio, iframe, [role="button"], [role="tab"], [role="link"], [role="slider"], [role="switch"], [role="checkbox"], [role="radio"], [role="option"], [role="menuitem"]';
+  const hoverMQ = matchMedia('(hover: hover)');
+  const TEXTY = 'textarea, select, [contenteditable=""], [contenteditable="true"], input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="number"], input[type="tel"], input[type="url"], input[type="password"]';
+  const gispEl = () => document.querySelector('.gisp-floating');
+  const gameEl = () => document.querySelector('[data-fresh-float="game"]');
+  // where a fixed button sits when it is showing (its position whether or not it has stepped aside)
+  // (a page may zoom one: Business makes Freshly smaller on phones)
+  function home(el) {
+    if (!el) return null;
+    const z = el.currentCSSZoom || 1, w = el.offsetWidth * z, ht = el.offsetHeight * z; if (!w || !ht) return null;
+    const cs = getComputedStyle(el), vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight;
+    const l = cs.left !== 'auto' ? parseFloat(cs.left) * z : vw - parseFloat(cs.right) * z - w, t = cs.top !== 'auto' ? parseFloat(cs.top) * z : vh - parseFloat(cs.bottom) * z - ht;
+    return isFinite(l) && isFinite(t) ? { l, t, r: l + w, b: t + ht } : null;
   }
+  // what is at a point, looking inside the A Level pages' shadow root as well
+  const deepAt = (x, y) => document.elementsFromPoint(x, y).flatMap(el => el.shadowRoot && el.classList.contains('al-host') ? el.shadowRoot.elementsFromPoint(x, y).filter(k => k.getRootNode() === el.shadowRoot) : [el]);
+  // one of the floating buttons, or what they open
+  function ours(el) {
+    if (el === host) return true;
+    const g = gispEl(), game = gameEl();
+    return !!((g && g.contains(el)) || (game && game.contains(el)) || (el.closest && el.closest('.gisp-dialog')));
+  }
+  // a control of the page whose top layer is under this box (points every 24 px or less, 4 px in from the edges);
+  // small: only a control the box could hide (a tab, a button), not the corner of a large card
+  function controlUnder(r, small) {
+    if (!r) return false;
+    const vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight;
+    const cols = Math.max(3, Math.ceil((r.r - r.l) / 24) + 1), xs = [], ys = [r.t + 4, (r.t + r.b) / 2, r.b - 4];
+    for (let i = 0; i < cols; i++) xs.push(r.l + 4 + (r.r - r.l - 8) * i / (cols - 1));
+    for (const x of xs) for (const y of ys) {
+      if (x < 0 || y < 0 || x >= vw || y >= vh) continue;
+      let list = [];
+      try { list = deepAt(x, y); } catch (e) { }
+      for (const el of list) {
+        if (ours(el)) continue;
+        if (el === document.body || el === document.documentElement) break;
+        // a canvas counts when a tap starts it (a film, a simulation): it shows a pointer
+        const c = (el.closest && el.closest(CTRL)) || (el.tagName === 'CANVAS' && getComputedStyle(el).cursor === 'pointer' ? el : null);
+        if (c) {
+          // a whole region made focusable (a lesson player, a scroll box), a label round a section, a frame or a canvas
+          // that fills the screen is not a tap target in itself; a button, a link, a video or a box to write in always is
+          const cr = c.getBoundingClientRect(), huge = cr.width >= vw * 0.85 && cr.height >= vh * 0.5;
+          if ((!huge || (c.matches(STRONG) && !c.matches('label, iframe, canvas'))) && !(small && (cr.width > 360 || cr.height > 160))) return true;
+        }
+        break;
+      }
+    }
+    return false;
+  }
+  // the page's words under this box: the lines of text themselves, not the empty part of the block they stand in
+  function wordsUnder(r) {
+    if (!r) return false;
+    const seen = new Set(), range = document.createRange();
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+      let list = [];
+      try { list = deepAt(r.l + (r.r - r.l) * i / 3, r.t + (r.b - r.t) * j / 3); } catch (e) { }
+      // the top few layers: a card's whole-card link lies over its words
+      for (const el of list.filter(k => !ours(k) && k !== document.body && k !== document.documentElement).slice(0, 4)) {
+        if (seen.has(el)) continue; seen.add(el);
+        for (const n of el.childNodes) {
+          if (n.nodeType !== 3 || !n.data.trim()) continue;
+          range.selectNodeContents(n);
+          for (const q of range.getClientRects()) if (q.width > 1 && q.left < r.r + 6 && q.right > r.l - 6 && q.top < r.b - 2 && q.bottom > r.t + 2) return true;
+        }
+      }
+    }
+    return false;
+  }
+  // (on a tablet or a computer a large card under the button does not count, only its words and the controls it could hide)
+  function checkCover() {
+    const wide = !smallMQ.matches, on = !!launcher && !(panel && !panel.hidden), top = scrollY < 10;
+    const words = wide && !asked && document.documentElement.scrollHeight > innerHeight + 60;   // a page that cannot scroll could never bring it back
+    const at = (k, el) => {
+      if (!on || !el) return false;
+      if (wide && down && !top && covered[k]) return true;                     // aside until the student scrolls up
+      if (hoverMQ.matches && el.matches(':hover')) return covered[k];          // being pointed at, with its name out
+      const r = home(el);
+      return controlUnder(r, wide) || (words && !(top && k === 'gp') && wordsUnder(r));
+    };
+    const now = { fy: at('fy', launcher), gp: at('gp', gispEl()), game: at('game', gameEl()) };
+    let changed = false;
+    for (const k in now) if (now[k] !== covered[k]) { covered[k] = now[k]; changed = true; }
+    if (changed) applyTuck();
+    // the page drew a control under the hello after it appeared (a start screen sliding in): it goes, and comes back later
+    if (nudge && on) { const r = nudge.getBoundingClientRect(); if (controlUnder({ l: r.left, t: r.top, r: r.right, b: r.bottom })) { dropNudge(); if (nudgeAgain++ < 2) { store.write({ nudged: false }); maybeNudge(1); } } }
+  }
+  let nudgeAgain = 0;
+  function applyTuck() {
+    const all = scrollTuck || typing, root = document.documentElement;
+    root.classList.toggle('fresh-tuck', all);
+    root.classList.toggle('fresh-cover-gp', covered.gp);
+    root.classList.toggle('fresh-cover-game', covered.game);
+    const want = all || covered.fy;
+    if (want !== tucked) { tucked = want; if (host) host.classList.toggle('is-tucked', tucked); }
+    if (tucked) dropNudge();
+  }
+  function tuck() {
+    const y = scrollY, was = down, small = smallMQ.matches;
+    // which way the page is going: a real turn, not a finger's tremble
+    if (down ? y > turnY : y < turnY) turnY = y;
+    else if (Math.abs(y - turnY) > (small ? 4 : down ? 24 : 10)) { down = !down; turnY = y; }
+    const nearEnd = y + innerHeight > document.documentElement.scrollHeight - 140, open = panel && !panel.hidden;
+    if (nearEnd) down = false;
+    if (down) asked = false; else if (was) asked = true;
+    scrollTuck = touchMQ.matches && !open && down && (scrollTuck || y > 160);
+    if (was && !down) checkCover();   // coming back: not over a control
+    applyTuck();
+  }
+  // a new view starts afresh, as a page just opened
+  function freshView() { down = asked = false; turnY = scrollY; }
+  // typing in one of the page's boxes: on phones and tablets the keyboard lifts the floating buttons over it
+  function checkTyping() {
+    let a = document.activeElement; if (a && a.classList.contains('al-host') && a.shadowRoot) a = a.shadowRoot.activeElement || a;   // the A Level pages
+    const now = touchMQ.matches && !!a && a !== host && !!(a.matches && a.matches(TEXTY)) && !(a.matches('input, select') && a.readOnly) && !ours(a);
+    if (now !== typing) { typing = now; applyTuck(); }
+  }
+  let coverSoon = 0;
+  function checkSoon(ms) { clearTimeout(coverSoon); coverSoon = setTimeout(place, ms); }
 
   /* ---------- placement: bottom-left, above any bottom tab bar, beside any left rail ---------- */
-  let placeQueued = false, lastPlace = '', compact = false;
+  let placeQueued = false, lastPlace = '';
   function fixedAncestor(el) {
     for (let n = el, i = 0; n && n !== document.body && n !== document.documentElement && i < 12; n = n.parentElement, i++) {
       const p = getComputedStyle(n).position; if (p === 'fixed' || p === 'sticky') return n;
     }
     return null;
   }
+  // the Game button stands just above GIS Points, wherever the page has put that (some lift it over a bottom bar)
+  let lastGame = '';
+  function placeGame() {
+    const game = gameEl(), g = home(gispEl());
+    if (!game) return;
+    const b = g ? Math.round(innerHeight - g.t + 8) + 'px' : '';
+    if (b !== lastGame) { lastGame = b; game.style.bottom = b || 'calc(max(.85rem, env(safe-area-inset-bottom)) + 3.3rem)'; }
+  }
   function place() {
     if (!host || !launcher) return;
-    if (host.parentElement?.hasAttribute('data-freshly-slot')) return;
+    placed();
+    placeGame();
+    checkCover();
+  }
+  function placed() {
     const vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight;
     const gap = vw < 640 ? 12 : 16;
-    let lift = 0, shift = 0;
+    // a page can keep a strip along the bottom for its own controls: --fresh-lift on body, in px (Since 1958)
+    let lift = parseFloat(getComputedStyle(document.body).getPropertyValue('--fresh-lift')) || 0, shift = 0;
     const seen = new Set();
     for (const x of [8, 30, 56]) for (const y of [vh - 4, vh - 26, vh - 52]) {
       let list = [];
-      try { list = document.elementsFromPoint(x, y); } catch (e) { }
+      try { list = deepAt(x, y); } catch (e) { }
       for (const el of list) {
-        if (el === host || el === document.body || el === document.documentElement) continue;
+        if (ours(el) || el === document.body || el === document.documentElement) continue;
         const f = fixedAncestor(el); if (!f || seen.has(f)) continue; seen.add(f);
         const r = f.getBoundingClientRect(), cs = getComputedStyle(f);
         if (cs.visibility === 'hidden' || +cs.opacity === 0 || r.width < 1 || r.height < 1) continue;
@@ -610,13 +799,13 @@
     // At the top of a page, a start screen may have its own control in this corner (Sociology's "Live model" note):
     // step above it. Further down the page, content scrolls past underneath as it does under any floating button.
     if (scrollY < 10) {
-      const w = launcher.getBoundingClientRect().width || 50;
+      const w = 44;
       // the page's own controls under the launcher's footprint if its bottom edge were at b
       const under = b => {
         const hits = [];
         for (const x of [left + 6, left + w / 2, left + w - 6]) for (const y of [vh - b - 8, vh - b - 25, vh - b - 42]) {
           let list = [];
-          try { list = document.elementsFromPoint(x, y); } catch (e) { }
+          try { list = deepAt(x, y); } catch (e) { }
           for (const el of list) {
             if (el === host || el === document.body || el === document.documentElement) continue;
             const c = el.closest && el.closest('a[href], button, summary, input, select, textarea, label, [role="button"], [tabindex]:not([tabindex="-1"])');
@@ -631,11 +820,11 @@
       if (hits.length) {
         const small = hits.filter(h => h.r.top > vh * 0.6 && h.r.height < 120);
         const need = Math.round(Math.max(0, ...small.map(h => vh - h.r.top + 8)));
-        // step up only if that spot is clear; otherwise show just the round button where it is
+        // step up only if that spot is clear; otherwise it stays, and steps aside (checkCover)
         if (small.length === hits.length && need > bottom && need - bottom < 170 && !under(need).length) bottom = need;
-        else if (hits.some(h => h.x > left + 40)) compact = true;
       }
-      launcher.classList.toggle('is-compact', compact);
+      // a full-screen page can ask for the round button only: <html data-fresh-compact> (Celestial Atlas)
+      launcher.classList.toggle('is-compact', document.documentElement.hasAttribute('data-fresh-compact'));
     }
     const key = bottom + ',' + left + ',' + vw + ',' + vh;
     if (key === lastPlace) return; lastPlace = key;
@@ -646,17 +835,26 @@
     if (nudge) { nudge.style.setProperty('--fy-bottom', bottom + 'px'); nudge.style.setProperty('--fy-left', left + 'px'); }
   }
 
-  function maybeNudge() {
+  // The hello waits while the page shows its own guide or a dialog, while the buttons have stepped aside, and while
+  // it would cover one of the page's controls (a lecture's play button), and tries again a little later.
+  function maybeNudge(tries = 0) {
     const s = store.read(); if (s.nudged || msgs.length) return;
     setTimeout(() => {
       if (!panel.hidden || store.read().nudged) return;
-      store.write({ nudged: true });
+      const later = () => { if (tries < 15) maybeNudge(tries + 1); };
+      // (a page may hide the buttons for a while: Elements does while its entrance screen is up)
+      if (tucked || getComputedStyle(host).visibility === 'hidden' || document.querySelector('[aria-modal="true"], dialog[open]')) return later();
       nudge = h('div', { class: 'fy-nudge', role: 'status' }, h('span', { text: 'Hi, I’m Freshly! Ask me where anything is on Fresh.' }),
         h('button', { type: 'button', class: 'fy-nudge-x', 'aria-label': 'Dismiss', onclick: () => dropNudge() }, svg(ICON.close)));
       nudge.addEventListener('click', e => { if (!e.target.closest('.fy-nudge-x')) { dropNudge(); toggle(true); } });
       shadow.append(nudge); lastPlace = ''; place();
+      if (!nudge) return;   // place() found it over a control and tries again later
+      const r = nudge.getBoundingClientRect();
+      const box = { l: r.left, t: r.top, r: r.right, b: r.bottom };
+      if (controlUnder(box) || (!smallMQ.matches && tries < 8 && wordsUnder(box))) { dropNudge(); return later(); }
+      store.write({ nudged: true });
       setTimeout(dropNudge, 9000);
-    }, 3500);
+    }, tries ? 4000 : 3500);
   }
   function dropNudge() { if (nudge) { nudge.remove(); nudge = null; } }
 
@@ -696,7 +894,7 @@
   // A link is shown only if it is one of the index's own links and stays on this site.
   function safeHref(url) {
     if (typeof url !== 'string' || !url || /^[a-z][a-z0-9+.-]*:|^\/\/|^\\/i.test(url)) return null;
-    if (BRAIN && !BRAIN.allowed(url) && !LIB.allowed(url)) return null;
+    if (BRAIN && !BRAIN.allowed(url) && !LIB.allowed(url) && !TUTOR_OK.has(url)) return null;
     try { const u = new URL(url, ROOT); return u.origin === location.origin ? u.href : null; } catch (e) { return null; }
   }
   function textBlock(text) {
@@ -717,7 +915,7 @@
   }
   function renderLog() {
     log.replaceChildren();
-    if (!msgs.length) log.append(bubble({ r: 'b', t: 'Hi, I’m Freshly! I can show you where things are on Fresh, explain how to use them, and find lessons or key terms in any subject. What are you looking for?', l: [] }));
+    if (!msgs.length) log.append(bubble({ r: 'b', t: (G.QuilioTutor ? 'Hi, I’m Freshly! Here on Quilio I’m also the Chemistry Tutor: ask me any chemistry question, an Mr or an equation to balance. ' : 'Hi, I’m Freshly! ') + 'I can show you where things are on Fresh, explain how to use them, and find lessons or key terms in any subject. What are you looking for?', l: [] }));
     else for (const m of msgs) log.append(bubble(m));
     scrollDown();
   }
@@ -747,15 +945,26 @@
     busy = true;
     const typing = h('div', { class: 'fy-msg fy-bot fy-typing', 'aria-hidden': 'true' }, svg(MASCOT, 'fy-mascot fy-avatar'), h('div', { class: 'fy-bub' }, h('span', { class: 'fy-dots' }, h('i'), h('i'), h('i'))));
     log.append(typing); scrollDown();
-    Promise.all([loadIndex(), PK.ready().catch(() => { })]).then(() => {
+    const QT = G.QuilioTutor && typeof G.QuilioTutor.answerFromQuilio === 'function' ? G.QuilioTutor : null;
+    Promise.all([loadIndex(), PK.ready().catch(() => { }), QT && typeof QT.loadKB === 'function' ? Promise.resolve().then(() => QT.loadKB()).catch(() => { }) : null]).then(() => {
       const ctx = { ...pageContext(), prev };
-      const ans = answerWith(BRAIN, LIB, q, ctx, PK.chem());
+      const nq = norm(q), siteQ = WHERE_RE.test(nq) && !/^(what is|what are|explain|define)\b/.test(nq);
+      const lock = QT ? tutorLock(QT) : { off: false }, QC = PK.chem() || (QT ? G.QuilioChem : null);
+      let ans = null;
+      if (QT && TUTOR_OPEN_RE.test(nq) && !lock.off && typeof QT.open === 'function') { try { QT.open(); } catch (e) { } ans = { kind: 'here', text: 'I’ve opened Quilio’s Tutor panel, with Board mode and Hints for the class screen.', links: [] }; }
+      else if (QT && !siteQ && lock.off) ans = { kind: 'locked', text: `${tStrip(lock.why) || 'The Tutor is off here.'} My chemistry help is off too, so this one is all your own work. You can still ask me where things are on Fresh.`, links: [] };
+      else if (QT && !siteQ && lock.hintsOnly) {
+        const hx = tutorHintExact(q, QC);
+        ans = hx ? { kind: 'hint', text: hx, links: [] } : (tutorAnswer(q, QT, true) || { kind: 'hint', text: 'Hints only during this homework: open the lecture on this topic, look for the key words, then write the answer in your own words.', links: [] });
+      }
+      else if (QT && !siteQ) ans = (QC && chemAnswer(q, QC)) || tutorAnswer(q, QT, false);
+      if (!ans) ans = answerWith(BRAIN, LIB, q, ctx, PK.chem());
       prev = ans.follow || prev;
       const m = { r: 'b', t: ans.text, l: ans.links || [] };
       setTimeout(() => {
         typing.remove(); busy = false;
         const el = push(m);
-        if (aiOn() && AI.usable() && !/^(greet|thanks|exact)$/.test(ans.kind)) AI.improve(q, ans, ctx, m, el);
+        if (aiOn() && AI.usable() && !/^(greet|thanks|exact|locked|hint|here)$/.test(ans.kind)) AI.improve(q, ans, ctx, m, el);
       }, reduced() ? 0 : 260);
     }).catch(() => {
       typing.remove(); busy = false;
@@ -859,7 +1068,7 @@
   // in their caches) and links to their pages. It never downloads them.
   const OTHER = [
     { name: 'Economics marker', cache: 'ecbiz-economics-qwen-v1', parts: 11, re: /model\.part-\d{2}$/, url: 'subjects/economics/index.html#practice', open: 'Open Economics exam practice' },
-    { name: 'Business marker', cache: 'ecbiz-business-qwen3-gguf-v1', parts: 13, re: /model\.part-\d{2}$/, url: 'subjects/business/learn/index.html#tool/marker', open: 'Open the Business AI marker' },
+    { name: 'Business marker', cache: 'ecbiz-business-qwen3-gguf-v2', parts: 13, re: /model\.part-\d{2}$/, url: 'subjects/business/learn/index.html#tool/marker', open: 'Open the Business AI marker' },
   ];
   async function otherState(o) {
     try {
@@ -1011,7 +1220,7 @@
     function packsSection() {
       const m = PK.manifest, mine = PK.installed();
       const kids = [h('div', { class: 'fy-sec-head' }, h('h4', { text: 'Subject packs' }), m ? pill(`${m.packs.filter(p => LIB.has(p.id)).length} of ${m.packs.length} added`, LIB.size > 0) : null),
-        h('p', { text: 'Each subject’s own notes, key terms and mark schemes, so Freshly can answer from them, with links. Small downloads that work with or without the Site AI.' })];
+        h('p', { text: 'Each subject’s own notes, key terms and mark schemes, so Freshly can answer from them, with links. Small downloads that work with or without the Site AI.' + (G.QuilioTutor ? ' Here on Quilio, chemistry help is already built in: add the Chemistry pack only to ask chemistry questions on other pages.' : '') })];
       if (!m) { kids.push(h('p', { class: PK.error ? 'fy-err' : 'fy-small', text: PK.error || 'Loading the list…' })); if (PK.error) kids.push(h('div', { class: 'fy-row' }, h('button', { type: 'button', class: 'fy-btn fy-ghost', text: 'Try again', onclick: () => PK.loadManifest().then(render, render) }))); return h('div', { class: 'fy-sec' }, kids); }
       const list = h('ul', { class: 'fy-packs' });
       for (const p of m.packs) {
@@ -1107,7 +1316,7 @@
         textEl.replaceChildren(...textBlock(out.text + keep).childNodes);
         // links: the ones the model referred to first, then the instant answer's; all from the index or the packs
         const refs = out.refs.map(i => [notes[i][0], notes[i][1]]);
-        const seen = new Set(), links = [...refs, ...(m.l || [])].filter(([l, u]) => u && !seen.has(u) && seen.add(u) && (BRAIN.allowed(u) || LIB.allowed(u))).slice(0, 6);
+        const seen = new Set(), links = [...refs, ...(m.l || [])].filter(([l, u]) => u && !seen.has(u) && seen.add(u) && (BRAIN.allowed(u) || LIB.allowed(u) || TUTOR_OK.has(u))).slice(0, 6);
         const box = el.querySelector('.fy-links');
         const chipsEl = links.map(([l, u]) => linkEl(l, u)).filter(Boolean);
         if (box) box.replaceChildren(...chipsEl); else if (chipsEl.length) el.querySelector('.fy-bub').append(h('div', { class: 'fy-links' }, chipsEl));

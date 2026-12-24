@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "video_id": "VID_U2_0205",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Organisation of workers",
+              "s": "formed to protect and promote members' interests",
+              "c": "accent"
+            },
+            {
+              "l": "A regular subscription",
+              "s": "every member pays it",
+              "c": "warn"
+            },
+            {
+              "l": "Paid officials",
+              "s": "funded by those subscriptions",
+              "c": "accent2"
+            },
+            {
+              "l": "Bargains for the whole workforce",
+              "s": "instead of every worker bargaining alone",
+              "c": "good"
+            }
+          ],
+          "note": "Ribble Valley members elect a workplace representative: their shop steward"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Members",
+              "s": "elect a steward at their workplace",
+              "tag": "step 1",
+              "c": "accent"
+            },
+            {
+              "l": "Shop steward",
+              "s": "takes grievances to management",
+              "tag": "step 2",
+              "c": "accent2"
+            },
+            {
+              "l": "Union officials",
+              "s": "negotiation and legal advice",
+              "tag": "step 3",
+              "c": "warn"
+            },
+            {
+              "l": "Members' vote",
+              "s": "on any deal the employer offers",
+              "tag": "step 4",
+              "c": "good"
+            }
+          ],
+          "note": "The steward calls head office when a matter is bigger than one shift"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Side by side",
+            "One worker alone",
+            "The union"
+          ],
+          "rows": [
+            {
+              "l": "The ask",
+              "cells": [
+                "One worker asks for higher pay",
+                {
+                  "t": "One claim for 180 employees",
+                  "c": "accent",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "The answer",
+              "cells": [
+                "The firm can say no",
+                {
+                  "t": "Far harder to refuse a whole packing hall",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "The pressure",
+              "cells": [
+                "Fear of being singled out",
+                {
+                  "t": "Backing no manager can dismiss",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "That difference is bargaining power"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Members' complaints",
+              "s": "passed to the union",
+              "tag": "step 1",
+              "c": "accent"
+            },
+            {
+              "l": "One claim",
+              "s": "pay, hours and safety",
+              "tag": "step 2",
+              "c": "accent2"
+            },
+            {
+              "l": "Officials negotiate",
+              "s": "with the employer",
+              "tag": "step 3",
+              "c": "warn"
+            },
+            {
+              "l": "Deal signed",
+              "s": "every member receives it",
+              "tag": "step 4",
+              "c": "good"
+            }
+          ],
+          "note": "If talks break down: industrial action, and no pay while striking"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£1.20",
+              "l": "Gain per hour",
+              "s": "£12.00 rises to £13.20",
+              "c": "accent"
+            },
+            {
+              "v": "£36.00",
+              "l": "Gain per week",
+              "s": "£1.20 x 30 hours",
+              "c": "accent2"
+            },
+            {
+              "v": "£2.50",
+              "l": "Subscription",
+              "s": "paid every week",
+              "c": "bad"
+            },
+            {
+              "v": "£33.50",
+              "l": "Net gain per week",
+              "s": "£36.00 minus £2.50",
+              "c": "good"
+            }
+          ],
+          "note": "Priya keeps £33.50 a week after the £2.50 fee"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Week 1",
+              "l": "Pays her subscription",
+              "s": "and meets her shop steward",
+              "c": "accent"
+            },
+            {
+              "when": "Month 3",
+              "l": "Safety complaint raised",
+              "s": "guards go on the night line",
+              "c": "warn"
+            },
+            {
+              "when": "Month 6",
+              "l": "Pay claim settled",
+              "c": "accent2"
+            },
+            {
+              "when": "Month 9",
+              "l": "Weekend dispute resolved",
+              "c": "accent"
+            },
+            {
+              "when": "Month 12",
+              "l": "Two extra days of holiday",
+              "s": "won by the union",
+              "c": "good"
+            }
+          ]
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

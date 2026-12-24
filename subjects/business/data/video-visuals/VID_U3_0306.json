@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "video_id": "VID_U3_0306",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Product",
+              "s": "what the business sells",
+              "c": "accent"
+            },
+            {
+              "l": "Price",
+              "s": "what those customers pay",
+              "c": "accent2"
+            },
+            {
+              "l": "Place",
+              "s": "how and where buyers obtain the good",
+              "c": "warn"
+            },
+            {
+              "l": "Promotion",
+              "s": "how the business communicates with them",
+              "c": "good"
+            }
+          ],
+          "note": "Every element carries weight, and every one shifts the others"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Discount aisle",
+              "s": "shoppers hunting the cheapest option",
+              "c": "warn"
+            },
+            {
+              "l": "£2.50 looks wrong",
+              "s": "so they walked past",
+              "c": "bad"
+            },
+            {
+              "l": "Promotion misses",
+              "s": "bought almost no trials",
+              "c": "warn"
+            },
+            {
+              "l": "Sales slide",
+              "s": "400 to 300 bottles a week",
+              "c": "bad"
+            }
+          ],
+          "note": "One mismatched element dragged the other three down with it"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Element",
+            "Clashing mix",
+            "Consistent mix"
+          ],
+          "rows": [
+            {
+              "l": "Bottle and price",
+              "cells": [
+                "Premium glass, £2.50",
+                "Same bottle, £2.50"
+              ]
+            },
+            {
+              "l": "Place",
+              "cells": [
+                {
+                  "t": "Supermarket aisle",
+                  "c": "bad"
+                },
+                {
+                  "t": "Independent cafes and delis",
+                  "c": "good"
+                }
+              ]
+            },
+            {
+              "l": "Promotion",
+              "cells": [
+                {
+                  "t": "Posted at bargain hunters",
+                  "c": "bad"
+                },
+                {
+                  "t": "Tastings at local food fairs",
+                  "c": "good"
+                }
+              ]
+            }
+          ],
+          "note": "Nothing about the drink changed, only the blend around it"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Before",
+              "v": 750,
+              "c": "warn",
+              "sub": "300 bottles x £2.50"
+            },
+            {
+              "l": "After",
+              "v": 2250,
+              "c": "good",
+              "hl": true,
+              "sub": "900 bottles x £2.50"
+            }
+          ],
+          "prefix": "£",
+          "max": 2400,
+          "note": "Revenue up by £1,500 a week on the same £2.50 and recipe"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Promotion",
+              "s": "she spots the tasting stand at the market",
+              "c": "accent"
+            },
+            {
+              "l": "Product",
+              "s": "the flavour does the selling",
+              "c": "accent2"
+            },
+            {
+              "l": "Price",
+              "s": "£2.50 feels fair poured at a cafe",
+              "c": "warn"
+            },
+            {
+              "l": "Place",
+              "s": "the cafe where she already buys coffee",
+              "c": "good"
+            }
+          ],
+          "note": "Four agreed elements, one customer, so the repeat purchase is simple"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£3,000",
+              "l": "£2.50 x 1,200 bottles",
+              "s": "premium price, current mix",
+              "c": "good"
+            },
+            {
+              "v": "£2,700",
+              "l": "£1.50 x 1,800 bottles",
+              "s": "price cut to chase volume",
+              "c": "warn"
+            },
+            {
+              "v": "£300 less",
+              "l": "Revenue lost",
+              "s": "glass, fruit and delivery unchanged",
+              "c": "bad"
+            }
+          ],
+          "note": "Three hundred pounds less revenue, with costs unchanged"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

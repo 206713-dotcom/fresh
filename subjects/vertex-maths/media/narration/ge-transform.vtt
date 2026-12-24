@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.473
+Reflections, rotations and translations move a shape without stretching it. Every length, angle and area stays the same.
+
+2
+00:00:07.873 --> 00:00:14.610
+Reflect the triangle in the y axis. Each point keeps its height and jumps to the same distance on the other side.
+
+3
+00:00:15.010 --> 00:00:18.609
+In the x axis, it is the y coordinate that changes sign.
+
+4
+00:00:19.009 --> 00:00:24.307
+A translation slides every point by the same vector. Here, three left and one down.
+
+5
+00:00:24.707 --> 00:00:29.487
+Now a diagonal mirror, the line y equals x. Reflect the point five, two.
+
+6
+00:00:29.887 --> 00:00:35.075
+It lands on two, five. Reflection in y equals x simply swaps the coordinates.
+
+7
+00:00:35.475 --> 00:00:42.414
+The mirror is the perpendicular bisector of the point and its image. That fact will power every shortest path problem.
+
+8
+00:00:42.814 --> 00:00:48.404
+For the other diagonal, y equals minus x, swap the coordinates and change both signs.
+
+9
+00:00:48.804 --> 00:00:54.947
+For a shifted mirror like y equals x plus one, slide down by one, swap, then slide back up.
+
+10
+00:00:55.347 --> 00:00:59.516
+Rotate the point four, one a quarter turn anticlockwise about the origin.
+
+11
+00:00:59.916 --> 00:01:04.077
+The arm swings round through ninety degrees and lands on minus one, four.
+
+12
+00:01:04.477 --> 00:01:13.727
+So an anticlockwise quarter turn sends x, y to minus y, x. Clockwise sends it to y, minus x. A half turn changes both signs.
+
+13
+00:01:14.127 --> 00:01:21.613
+To turn about another centre, work relative to it. Rotate five, four about two, one: subtract the centre to get three, three.
+
+14
+00:01:22.013 --> 00:01:27.621
+Turn three, three to minus three, three, then add the centre back. The image is minus one, four.
+
+15
+00:01:28.021 --> 00:01:35.741
+Reflect in the line x equals one, then in x equals four. The point minus one, two goes to three, two, then to five, two.
+
+16
+00:01:36.141 --> 00:01:43.624
+Whatever the starting point, the pair adds six to x. Two parallel mirrors make a translation by twice the gap between them.
+
+17
+00:01:44.024 --> 00:01:49.586
+Two mirrors that cross at an angle theta make a rotation about the crossing point, through two theta.
+
+18
+00:01:49.986 --> 00:01:58.302
+For example, the x axis and the line y equals x cross at forty five degrees. Reflecting in one then the other is a quarter turn.
+
+19
+00:01:58.702 --> 00:02:03.727
+A walker at A must touch the river, the x axis, and then reach B. Where should she touch it?
+
+20
+00:02:04.127 --> 00:02:09.875
+Reflect B in the river to B dash. For any point P on the river, P B equals P B dash.
+
+21
+00:02:10.275 --> 00:02:17.383
+So the walk has the same length as the broken line from A to B dash. Slide P along, and the broken line straightens.
+
+22
+00:02:17.783 --> 00:02:23.041
+The shortest walk is the straight line from A to B dash: across eight and down six, so ten.
+
+23
+00:02:23.441 --> 00:02:30.205
+Your turn. A is one, two, and B is five, one. Find the shortest path from A to the x axis and on to B.
+
+24
+00:02:38.605 --> 00:02:44.594
+Reflect B to five, minus one. The distance from A is across four and down three, which is five.
+
+25
+00:02:44.994 --> 00:02:52.235
+A ball leaves the corner of a six by four table at forty five degrees. How many times does it bounce before it reaches a corner?
+
+26
+00:02:52.635 --> 00:02:59.550
+Follow it: up to the top cushion, off the right side, down to the bottom, and into the top left corner. Three bounces.
+
+27
+00:02:59.950 --> 00:03:08.455
+The smart way: reflect the table instead of the ball. In a grid of reflected tables, the ball goes in a straight line along y equals x.
+
+28
+00:03:08.855 --> 00:03:18.777
+It first meets a corner at twelve, twelve, because twelve is the lowest common multiple of six and four. It crosses one vertical line and two horizontal ones.
+
+29
+00:03:19.177 --> 00:03:27.264
+Point P is inside an equilateral triangle, with distances three, four and five to the corners. Find angle A P B.
+
+30
+00:03:27.664 --> 00:03:35.822
+Rotate triangle B P C through sixty degrees about B. Since B C equals B A, the corner C lands exactly on A.
+
+31
+00:03:36.222 --> 00:03:48.201
+Call the new position of P, P dash. Then B P dash is four and A P dash is five. Angle P B P dash is sixty degrees, so triangle B P P dash is equilateral.
+
+32
+00:03:48.601 --> 00:03:54.071
+Now triangle A P P dash has sides three, four and five. It is right angled at P.
+
+33
+00:03:54.471 --> 00:04:00.994
+Add the two angles at P. Angle A P B is ninety plus sixty, which is one hundred and fifty degrees.
+
+34
+00:04:01.394 --> 00:04:12.525
+Three traps. Anticlockwise is minus y, x, not y, minus x. Turning about a point other than the origin needs the shift first. And the order of two moves matters.
+
+35
+00:04:12.925 --> 00:04:18.693
+To recap. Reflect to straighten a broken path, and unfold a table to straighten a bouncing ball.
+
+36
+00:04:19.093 --> 00:04:28.070
+Two mirrors make a translation or a rotation, and rotating part of a figure can reveal a hidden right angle. Now try the practice questions.

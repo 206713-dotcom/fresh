@@ -1,0 +1,101 @@
+name: Render Beyond film narration
+# Records the Beyond films' narration as mp3 (same voice as the Chemistry video lessons), so the films have sound on
+# iPad and iPhone, where the browser's own speech voice often stays silent. Only films whose script changed are re-recorded.
+on:
+  push:
+    branches: [main]
+    paths: ['.beyond-narration/**', '.github/workflows/beyond-narration.yml', 'beyond/films/**', 'beyond/js/films.js']
+  workflow_dispatch:
+concurrency:
+  group: beyond-narration
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      todo: ${{ steps.p.outputs.todo }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            /.beyond-narration/
+            /beyond/films/
+            /beyond/js/films.js
+            /beyond/audio/films/*.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read the film scripts
+        run: python3 .beyond-narration/cues.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: beyond-cues
+          path: .beyond-narration/cues.json
+          retention-days: 2
+      - id: p
+        run: echo "todo=$(SPARSE=1 python3 .beyond-narration/plan.py)" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    if: needs.plan.outputs.todo != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        films: ${{ fromJSON(needs.plan.outputs.todo) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: /.beyond-narration/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: beyond-cues
+          path: .beyond-narration
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Set up and render
+        run: |
+          set -o pipefail
+          { bash -x .beyond-narration/setup.sh && cd .beyond-narration && node render.mjs "${{ matrix.films }}"; } 2>&1 | tee /tmp/render.log
+      - name: Report the log
+        if: failure()
+        run: echo "::error title=render log::$(tail -n 60 /tmp/render.log | cut -c1-300 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+      - name: Name the upload
+        id: n
+        run: echo "name=$(echo '${{ matrix.films }}' | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: beyond-audio-${{ steps.n.outputs.name }}
+          path: .beyond-narration/out/*
+          if-no-files-found: error
+          retention-days: 2
+  publish:
+    needs: [plan, render]
+    if: always() && needs.plan.outputs.todo != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /.beyond-narration/
+            /beyond/audio/films/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: beyond-cues
+          path: .beyond-narration
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: beyond-audio-*
+          path: beyond/audio/films
+          merge-multiple: true
+      - run: bash .beyond-narration/publish.sh

@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "video_id": "VID_U2_03",
+  "scenes": {
+    "1": {
+      "spec": {
+        "flow": {
+          "vertical": true,
+          "steps": [
+            {
+              "l": "Job analysis",
+              "s": "identifies and records the tasks and responsibilities",
+              "tag": "stage 1",
+              "c": "accent"
+            },
+            {
+              "l": "Job description and person specification",
+              "s": "duties, qualifications, experience and qualities",
+              "tag": "stage 2",
+              "c": "accent2"
+            },
+            {
+              "l": "Advertise online",
+              "s": "application forms come in",
+              "tag": "stage 3",
+              "c": "warn"
+            },
+            {
+              "l": "Shortlist and interview",
+              "s": "references checked; unsuitable candidates removed",
+              "tag": "stage 4",
+              "c": "accent"
+            },
+            {
+              "l": "Offer",
+              "s": "one candidate is hired",
+              "tag": "stage 5",
+              "c": "good"
+            }
+          ],
+          "note": "Skip job analysis and a vague advert pulls the wrong people"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Criterion",
+            "Internal: Priya",
+            "External: Mark"
+          ],
+          "rows": [
+            {
+              "l": "Days to start",
+              "cells": [
+                {
+                  "t": "12 days",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "35 days",
+                  "c": "warn"
+                }
+              ]
+            },
+            {
+              "l": "Training cost",
+              "cells": [
+                {
+                  "t": "£600",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "£2,400",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "What they bring",
+              "cells": [
+                "Knows the schedule",
+                "Fresh ideas"
+              ]
+            }
+          ],
+          "note": "Internal is quicker and cheaper; external widens the talent pool"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "CVs received",
+              "v": 48,
+              "c": "accent",
+              "sub": "applications in"
+            },
+            {
+              "l": "Shortlisted",
+              "v": 12,
+              "c": "accent2",
+              "sub": "cut from 48"
+            },
+            {
+              "l": "Interviews",
+              "v": 4,
+              "c": "warn",
+              "sub": "after references and tests"
+            },
+            {
+              "l": "Offer",
+              "v": 1,
+              "c": "good",
+              "hl": true,
+              "sub": "best match to the person spec"
+            }
+          ],
+          "note": "Match your recommendation to evidence in the case, then justify it"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Employment contract",
+              "s": "a legal agreement: duties, hours, holiday, sick pay",
+              "c": "accent"
+            },
+            {
+              "l": "Minimum wage",
+              "s": "£11.50 per hour",
+              "c": "warn"
+            },
+            {
+              "l": "Equal opportunities",
+              "s": "fair treatment for every employee",
+              "c": "good"
+            },
+            {
+              "l": "Legal controls",
+              "s": "unfair dismissal, discrimination and safety",
+              "c": "accent2"
+            }
+          ],
+          "note": "These rules raise employer costs but improve fairness and retention"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Induction",
+              "v": 200,
+              "c": "accent",
+              "sub": "the business, customs and colleagues"
+            },
+            {
+              "l": "On-the-job",
+              "v": 600,
+              "c": "warn",
+              "sub": "watching and practising"
+            },
+            {
+              "l": "Off-the-job",
+              "v": 2400,
+              "c": "bad",
+              "hl": true,
+              "sub": "specialist trainers, away from work"
+            }
+          ],
+          "prefix": "£",
+          "note": "On-the-job is cheap and immediate; off-the-job is broader but expensive"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£14.00",
+              "l": "Pay per hour",
+              "s": "offered to Priya",
+              "c": "accent"
+            },
+            {
+              "v": "£600",
+              "l": "Training cost",
+              "s": "instead of £2,400",
+              "c": "warn"
+            },
+            {
+              "v": "12 days",
+              "l": "Vacancy filled",
+              "s": "instead of 35 days",
+              "c": "good"
+            },
+            {
+              "v": "£1,800",
+              "l": "Saved",
+              "s": "and 23 days sooner",
+              "c": "good"
+            }
+          ],
+          "note": "Priya knew the cafés, so induction was short and cheaper"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

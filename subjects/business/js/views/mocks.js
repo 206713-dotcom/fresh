@@ -1043,7 +1043,7 @@
         '<div class="mt-1 text-xs font-mono font-bold text-[#57534E] dark:text-neutral-400">' + c.totalMarks + " marks</div>" +
         '<p class="mt-3 text-[11px] font-semibold text-[#0F2042] dark:text-neutral-200">' + esc(c.questionMix) + "</p>" +
         '<p class="mt-1.5 text-[11px] leading-relaxed text-[#57534E] dark:text-neutral-400">' + esc(c.description) + "</p>" +
-        '<div class="mt-4 pt-3 border-t border-[#E7E5E4] dark:border-neutral-800 text-xs font-bold flex items-center gap-1.5 ' + accent.text + '">Start this mock' +
+        '<div class="mt-auto pt-3 border-t border-[#E7E5E4] dark:border-neutral-800 text-xs font-bold flex items-center gap-1.5 ' + accent.text + '">Start this mock' +
           ico(ICON.arrowRight, "w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform") + "</div>" +
         "</button>";
     }).join("");
@@ -1116,7 +1116,7 @@
         "</header>" +
         resumeBanner +
         layoutPicker +
-        '<div class="grid md:grid-cols-3 gap-4">' + cards + "</div>" +
+        '<div class="grid md:grid-cols-3 gap-4 items-stretch">' + cards + "</div>" +
         '<div class="mt-6 rounded-2xl border border-amber-300 dark:border-amber-800/80 bg-amber-50/70 dark:bg-amber-950/20 p-4 flex gap-3">' +
           ico(ICON.shieldAlert, "w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5") +
           "<div><p class=\"text-xs font-bold text-amber-900 dark:text-amber-200\">Strict exam conditions</p>" +

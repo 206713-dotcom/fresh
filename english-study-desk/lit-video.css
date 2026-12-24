@@ -1,0 +1,138 @@
+/* Literature video lessons: Chemistry's video-lesson layout (player, chapter list, topic cards), in Literature green. */
+#page {
+  --vl-bg: #08190f; --vl-ink: #eefaf1; --vl-dim: #a9cdb5; --vl-gold: #ffd84a; --vl-line: rgba(190, 240, 205, .28);
+}
+.vl-meta { color: var(--ink-2); font-size: .92rem; }
+
+/* the player */
+.vl-player { overflow: hidden; border-radius: 18px; background: var(--vl-bg); color: var(--vl-ink); box-shadow: 0 22px 50px -24px rgb(8 25 15 / .7); }
+.film-stage { position: relative; background: var(--vl-bg); }
+.film-stage canvas { display: block; width: 100%; aspect-ratio: 16 / 9; cursor: pointer; }
+.film-big { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; padding: 0; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .94); color: #0b2416; display: grid; place-items: center; box-shadow: 0 10px 34px rgba(0, 0, 0, .4); cursor: pointer; transition: transform .15s; }
+.film-big:hover { transform: translate(-50%, -50%) scale(1.06); }
+.film-big[hidden] { display: none; }
+.film-big svg { width: 38px; height: 38px; margin-left: 4px; }
+.vl-flash { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: rgba(0, 0, 0, .55); color: #fff; display: grid; place-items: center; opacity: 0; pointer-events: none; }
+.vl-flash svg { width: 34px; height: 34px; }
+.vl-flash.on { animation: litVlFlash .65s ease-out; }
+@keyframes litVlFlash { 0% { opacity: .9; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.25); } }
+.vl-cap { min-height: 3.4em; display: flex; align-items: center; justify-content: center; padding: .55em 1.2em; background: #06140c; color: #f2fbf4; text-align: center; font: 400 17px/1.45 var(--body); border-top: 1px solid var(--vl-line); }
+.vl-cap span { max-width: 46em; opacity: 0; transition: opacity .18s; }
+.vl-cap.on span { opacity: 1; }
+.vl-cap[hidden] { display: none; }
+.vl-bar { position: relative; padding: 10px 14px 0; }
+.vl-track { position: relative; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .15); overflow: hidden; }
+.vl-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--vl-gold); }
+.vl-track b { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(8, 25, 15, .9); }
+.vl-bar input[type=range] { position: absolute; left: 14px; right: 14px; top: 2px; width: calc(100% - 28px); height: 22px; opacity: 0; cursor: pointer; margin: 0; }
+.film-ctl { display: flex; align-items: center; gap: 8px; padding: 8px 14px 12px; }
+.film-pp { flex: none; width: 38px; height: 38px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .08); color: #fff; font-size: 13px; cursor: pointer; }
+.film-pp:hover { background: rgba(255, 255, 255, .18); }
+.vl-player .chip { height: 30px; min-height: 30px; padding: 0 10px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; background: transparent; color: var(--vl-ink); font: 500 13px var(--display); cursor: pointer; }
+.vl-player .chip:hover { background: rgba(255, 255, 255, .1); }
+.vl-player .vl-voice[aria-pressed="true"] { background: var(--vl-gold); border-color: var(--vl-gold); color: #0b2416; }
+.vl-player .vl-voice[hidden] { display: none; }
+.vl-cc.off { opacity: .55; text-decoration: line-through; }
+.film-time { font-size: 13px; color: var(--vl-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vl-sp { flex: 1; }
+.vl-player:fullscreen { display: flex; flex-direction: column; justify-content: center; border-radius: 0; }
+.vl-player:fullscreen canvas { max-height: 80vh; width: auto; margin: 0 auto; }
+.vl-player:fullscreen .vl-cap { font-size: 22px; }
+
+/* the lesson page: video beside its chapter list */
+.vl-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 18px; align-items: start; margin-bottom: 22px; }
+.vl-side { padding: 14px; position: sticky; top: 90px; margin: 0; }
+.vl-side h4 { margin: 0 0 8px; font: 600 .95rem var(--display); }
+.vl-side ol { list-style: none; margin: 0 0 12px; padding: 0; counter-reset: c; }
+.vl-side li { counter-increment: c; margin: 0; }
+.vl-side li button { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: baseline; width: 100%; min-height: 0; text-align: left; padding: 9px 8px; border: 0; border-radius: 10px; background: transparent; font: 400 15px/1.3 var(--display); color: var(--ink); cursor: pointer; box-shadow: none; }
+.vl-side li button::before { content: counter(c); font: 600 13px var(--display); color: var(--hue-ink); }
+.vl-side li button small { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.vl-side li button:hover { background: color-mix(in srgb, var(--hue-ink) 10%, transparent); }
+.vl-side li button.is-on { background: color-mix(in srgb, var(--hue-ink) 16%, transparent); font-weight: 600; }
+.vl-done { width: 100%; }
+@media (max-width: 900px) { .vl-wrap { grid-template-columns: minmax(0, 1fr); } .vl-side { position: static; } }
+@media (max-width: 620px) {
+  .film-ctl { flex-wrap: wrap; } .film-time { display: none; }
+  .film-big { width: 64px; height: 64px; }
+  .vl-cap { font-size: 14.5px; min-height: 3.6em; padding: .45em .8em; }
+}
+
+/* check yourself, under the video */
+.vl-check ol { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: q; }
+.vl-q { counter-increment: q; padding: 14px 16px; border-radius: 14px; background: var(--field-2); }
+.vl-q > p:first-child { margin: 0 0 10px; font-weight: 600; }
+.vl-q > p:first-child::before { content: counter(q) ". "; color: var(--hue-ink); }
+.vl-q-options { display: grid; gap: 8px; }
+.vl-q-options button { display: flex; gap: 10px; align-items: baseline; width: 100%; min-height: 44px; padding: 10px 14px; text-align: left; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: 400 1rem/1.4 var(--body); cursor: pointer; box-shadow: none; }
+.vl-q-options button span { flex: none; font: 700 .85rem var(--display); color: var(--hue-ink); }
+.vl-q-options button:not(:disabled):hover { border-color: var(--hue-ink); }
+.vl-q-options button:disabled { cursor: default; opacity: .75; }
+.vl-q-options button[data-result="right"] { opacity: 1; border-color: #16935a; background: color-mix(in srgb, #16935a 14%, var(--card)); }
+.vl-q-options button[data-result="wrong"] { opacity: 1; border-color: #cf4338; background: color-mix(in srgb, #cf4338 12%, var(--card)); }
+.vl-q-why { margin: 10px 0 0; line-height: 1.5; }
+.vl-q[data-answered="right"] .vl-q-why b { color: #16935a; }
+.vl-q[data-answered="wrong"] .vl-q-why b { color: #cf4338; }
+.vl-q-score:empty { display: none; }
+.vl-q-score { margin: 14px 0 0; font-weight: 600; }
+.vl-script summary { cursor: pointer; font-weight: 600; color: var(--hue-ink); }
+.vl-script h3 { margin: 16px 0 4px; font-size: 1.05rem; }
+.lect-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.lect-nav a { display: grid; gap: 2px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); text-decoration: none; }
+.lect-nav a:last-child { text-align: right; }
+.lect-nav a:hover { border-color: var(--hue-ink); }
+.lect-nav small { font-size: .82rem; color: var(--ink-2); }
+@media (max-width: 560px) { .lect-nav { grid-template-columns: 1fr; } .lect-nav a:last-child { text-align: left; } }
+
+/* the path: Chemistry's topic cards, grouped into parts or acts */
+.vl-text { margin: 0 0 34px; }
+.vl-text > h2 { display: grid; margin: 0 0 4px; font: 400 clamp(1.6rem, 3vw, 2.1rem)/1.15 var(--display); }
+.vl-text > h2 small { font: 600 .82rem/1.6 var(--display); color: var(--hue-ink); }
+.vl-text-more { margin: 0 0 14px; }
+.vl-banner { display: flex; align-items: center; gap: 16px; padding: 16px 20px; margin: 0 0 22px; border: 0; border-radius: 16px; text-decoration: none; color: #eefaf1; background: linear-gradient(120deg, #0d3220, #1e5a37); box-shadow: 0 16px 34px -22px rgb(8 25 15 / .8); }
+.vl-banner b { display: block; font: 500 1.15rem/1.3 var(--display); }
+.vl-banner small { color: #bfe3cb; font-size: .9rem; }
+.vl-banner > span:nth-child(2) { flex: 1; min-width: 0; }
+.vl-play { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #ffd84a; color: #0d3220; font-size: 18px; box-shadow: 0 0 0 6px rgba(255, 216, 74, .18); transition: transform .2s; }
+.vl-banner:hover .vl-play { transform: scale(1.08); }
+.vl-ring { flex: none; width: 44px; height: 44px; border-radius: 50%; background: conic-gradient(#ffd84a calc(var(--done) * 1%), rgba(255, 255, 255, .16) 0); -webkit-mask: radial-gradient(circle, transparent 15px, #000 16px); mask: radial-gradient(circle, transparent 15px, #000 16px); }
+.vl-part { margin: 0 0 22px; }
+.vl-part header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.vl-part header .lk-cover { width: 46px; } .vl-part header:has(> .lk-cover) { align-items: center; justify-content: flex-start; gap: 14px; margin-bottom: 10px; } .vl-part header:has(> .lk-cover) span:last-child { margin-left: auto; }
+.vl-part h3 { margin: 0; font: 500 1.2rem/1.3 var(--display); color: var(--hue-ink); }
+.vl-part header span { flex: none; font-size: .85rem; color: var(--ink-2); }
+.vl-part > p { margin: 2px 0 10px; color: var(--ink-2); font-size: .95rem; }
+a.vl-topic { padding: 14px 16px; margin: 0; border-radius: 14px; } a.vl-topic .ps-n { position: static; font: 500 14.5px/1.3 var(--display); color: var(--ink-2); } a.vl-topic b { font-size: 17px; }
+.ps-topic.is-done { border-color: color-mix(in srgb, #16935a 55%, var(--line)); }
+.ps-topic.is-done small { color: #16935a; font-weight: 600; }
+.ps-topic.is-next { outline: 2px solid var(--hue-ink); box-shadow: 0 10px 24px -16px var(--hue-ink); }
+.ps-topic.is-next small { color: var(--hue-ink); font-weight: 600; }
+.vl-topic-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: color-mix(in srgb, var(--hue-ink) 12%, transparent); }
+.vl-topic-bar::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--seen) * 100%); background: var(--hue-ink); }
+.vl-path-intro { margin-top: 0; }
+[data-theme="dark"] :is(.ps-topic.is-done small, .vl-q[data-answered="right"] .vl-q-why b) { color: #7fe0a6; }
+/* Hullabaloo chapters play the teacher's lesson film; the story's own chapter list waits for the Story version */
+.vl-filmnote { margin: 0 0 12px; font: 400 15px/1.45 var(--display); color: var(--ink); }
+.vl-story { display: inline; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; font: inherit; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+
+/* Chapter descriptions make the literature video sidebar useful before and during playback. */
+.vl-side-text {
+  margin: 12px 0 14px;
+  padding: 12px 12px 10px;
+  border: 1px solid var(--vl-line);
+  border-radius: 12px;
+  background: rgba(255,255,255,.045);
+}
+.vl-side-text b {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--hue-ink);
+  font: 600 .82rem/1.35 var(--display);
+}
+.vl-side-text p {
+  margin: 0;
+  color: var(--ink);
+  font-size: .88rem;
+  line-height: 1.45;
+}

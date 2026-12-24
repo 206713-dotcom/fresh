@@ -44,7 +44,9 @@ for (const id of process.argv.slice(2)) {
     }
     const lead = Math.round(LEAD * rate), gap = Math.round(BREATH * rate);
     const speech = clips.reduce((a, c) => a + c.length, 0) + gap * Math.max(0, clips.length - 1);
-    const total = Math.max(Math.round(minS * rate), lead + speech + Math.round(TAIL * rate));
+    // no dead air: a scene ends 0.45 s after the voice (at least 1.5 s), except questions, which keep their thinking time
+    const think = /\?\s*$/.test(text), spoke = lead + speech;
+    const total = think ? Math.max(Math.round(minS * rate), spoke + Math.round(TAIL * rate)) : Math.max(spoke + Math.round(TAIL * rate), Math.min(Math.round(minS * rate), Math.max(spoke + Math.round(0.45 * rate), Math.round(1.5 * rate))));
     const scene = new Float32Array(total);
     let at = lead; for (const c of clips) { scene.set(c, at); at += c.length + gap; }
     pieces.push(scene); d.push(Math.round(total / rate * 10000) / 10);
@@ -53,7 +55,7 @@ for (const id of process.argv.slice(2)) {
   let o = 0; for (const p of pieces) { track.set(p, o); o += p.length; }
   const wav = `out/${id}.wav`;
   writeFileSync(wav, Buffer.from(new RawAudio(track, rate).toWav()));
-  execFileSync('./ffmpeg/ffmpeg', ['-nostdin', '-loglevel', 'error', '-y', '-i', wav, '-map_metadata', '-1', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '32k', `out/${id}.mp3`]);
+  execFileSync('./ffmpeg/ffmpeg', ['-nostdin', '-loglevel', 'error', '-y', '-i', wav, '-map_metadata', '-1', '-ac', '1', '-ar', '16000', '-c:a', 'libmp3lame', '-b:a', '24k', `out/${id}.mp3`]);
   rmSync(wav, { force: true });
   writeFileSync(`out/${id}.json`, JSON.stringify({ sig, voice: VOICE, speed: SPEED, d }) + '\n');
   console.log(`Rendered ${id}: ${cues.length} scenes, ${Math.round(frames / rate / 60)} min of track in ${Math.round((Date.now() - t0) / 60000)} min`);

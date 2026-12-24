@@ -92,7 +92,9 @@ export function createTools(ctx) {
   const toolNav = cur => `<nav class="bt-nav" aria-label="Study tools">${TOOLS.map(([k, n]) => `<a class="chip${k === cur ? ' is-on' : ''}" href="#${k}"${k === cur ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
   const head = (kicker, h1, p) => `<header class="page-head">${kicker ? `<p class="kicker">${kicker}</p>` : ''}<h1>${h1}</h1>${p ? `<p>${p}</p>` : ''}</header>`;
   // every tool page: breadcrumbs, the tool switcher, then the page
+  const ART = { exams: 'paper', diagrams: 'label', mistakes: 'book', progress: 'graph', planner: 'book', coverage: 'book', settings: 'lab', practicals: 'lab' };
   function paint(cur, trail, body, style) {
+    if (ART[cur]) body = body.replace('<header class="page-head">', `<header class="page-head has-qa"><img class="qa" src="site/plates/${ART[cur]}.svg?v=1" alt="" width="400" height="400">`);
     view.innerHTML = `<div class="page bt-page"${style ? ` style="${style}"` : ''}>${crumbs([['#biology', 'Biology'], ...trail])}${toolNav(cur)}${body}</div>`;
     return $('.bt-page');
   }
@@ -133,9 +135,17 @@ export function createTools(ctx) {
   const attemptName = a => a.title || (a.paper ? `Paper ${a.paper} mini mock` : a.mode === 'paper6' ? 'Paper 6 practice paper' : a.mode === 'exam' ? 'Mini mock' : 'Practice session');
   const finished = S => (S.attempts || []).filter(a => a && a.submitted && Array.isArray(a.items)).sort((a, b) => b.submitted - a.submitted);
   const cloneQ = q => { const c = JSON.parse(JSON.stringify(q)); if (c.type === 'mcq' && Array.isArray(c.options)) c.options = shuffle(c.options); return c; };
+  // Papers 3 and 4 are built from whole structured questions (each counted at its total), split into parts when the mock starts
+  function sqPoolFor(n, topicId) {
+    const core = n === 3; let pool = (ctx.sqPool ? ctx.sqPool() : []).filter(q => !core || q.tier !== 'supplement');
+    if (topicId) pool = pool.filter(q => q.id.split('-')[1] === topicId);
+    return pool.map(q => ({ id: q.id, topicId: q.id.split('-')[1], max: ctx.sqMarks(q), whole: q }));
+  }
+  const expand = items => items.flatMap(x => x.whole ? ctx.sqPartsOf(x.whole) : [x]);
   function poolFor(n, topicId) {
+    if (PK(n) === 'theory') { const sq = sqPoolFor(n, topicId); if (sq.length) return sq; }
     const k = PK(n), core = n === 1 || n === 3;
-    let pool = k === 'practical' ? PQ.slice() : ctx.questions.filter(q => (k === 'mcq' ? q.type === 'mcq' : q.type !== 'mcq') && (!core || q.tier !== 'supplement'));
+    let pool = k === 'practical' ? PQ.slice() : ctx.questions.filter(q => !q.sq && (k === 'mcq' ? q.type === 'mcq' : q.type !== 'mcq') && (!core || q.tier !== 'supplement'));
     if (topicId) pool = pool.filter(q => q.topicId === topicId);
     return pool;
   }
@@ -146,6 +156,8 @@ export function createTools(ctx) {
     while (total < target && moved) { moved = false; for (const k of order) { const list = by.get(k); while (list.length) { const q = list.shift(); if (total + q.max <= target) { out.push(q); total += q.max; moved = true; break; } } if (total >= target) break; } }
     return out.sort((a, b) => ((TOPIC[a.topicId] || {}).n || 0) - ((TOPIC[b.topicId] || {}).n || 0));
   }
+  // a mock with written answers: the AI is recommended before the paper opens, so the clock never runs behind the pop-up
+  const offerFirst = (items, go) => (ctx.offerAI && items.some(q => q.type !== 'mcq' && q.type !== 'numeric') ? ctx.offerAI().then(go) : go());
   function startAttempt(items, meta) {
     const S = L(), a = { id: uid(), mode: meta.mode || 'exam', paper: meta.paper || 0, title: meta.title, items: items.map(cloneQ), responses: {}, marks: {}, ticks: {}, flags: [], checked: {}, index: 0, started: Date.now(), minutes: meta.minutes || 0, ends: meta.minutes ? Date.now() + meta.minutes * 60000 : 0, submitted: 0 };
     S.attempts.push(a);
@@ -232,13 +244,13 @@ export function createTools(ctx) {
     root.addEventListener('click', e => {
       const b = e.target.closest('#btLen button'); if (b) { st.size = +b.dataset.v; $$('#btLen button', root).forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); }); preview(); return; }
       if (e.target.closest('#btStart')) {
-        const items = buildMock(poolFor(n, st.topic), st.size), marks = items.reduce((a, q) => a + q.max, 0);
+        const items = expand(buildMock(poolFor(n, st.topic), st.size)), marks = items.reduce((a, q) => a + q.max, 0);
         if (!items.length) { $('#btErr', root).textContent = 'There are no questions for that choice.'; return; }
         const t = TOPIC[st.topic];
-        if (!startAttempt(items, { paper: n, title: `Paper ${n} mini mock${t ? ` · Topic ${t.n}` : ''}`, minutes: st.timed ? Math.max(1, Math.round(p.min * marks / p.marks)) : 0 })) $('#btErr', root).textContent = 'Your browser would not save the mock. Free some space, or export your progress in Settings.';
+        offerFirst(items, () => { if (root.isConnected && !startAttempt(items, { paper: n, title: `Paper ${n} mini mock${t ? ` · Topic ${t.n}` : ''}`, minutes: st.timed ? Math.max(1, Math.round(p.min * marks / p.marks)) : 0 })) $('#btErr', root).textContent = 'Your browser would not save the mock. Free some space, or export your progress in Settings.'; });
         return;
       }
-      const p6 = e.target.closest('[data-p6]'); if (p6) { const pp = P6[+p6.dataset.p6]; if (pp && !startAttempt(pp.items, { paper: 6, mode: 'paper6', title: pp.title, minutes: st.timed ? 60 : 0 })) $('#btErr', root).textContent = 'Your browser would not save the mock.'; }
+      const p6 = e.target.closest('[data-p6]'); if (p6) { const pp = P6[+p6.dataset.p6]; if (pp) offerFirst(pp.items, () => { if (root.isConnected && !startAttempt(pp.items, { paper: 6, mode: 'paper6', title: pp.title, minutes: st.timed ? 60 : 0 })) $('#btErr', root).textContent = 'Your browser would not save the mock.'; }); }
     });
     $('#btTop', root).addEventListener('change', e => { st.topic = e.target.value; preview(); });
     $('#btTimed', root).addEventListener('change', e => { st.timed = e.target.checked; preview(); });
@@ -264,8 +276,9 @@ export function createTools(ctx) {
       <p class="sr" id="btAlert" role="status" aria-live="assertive"></p>
       <nav class="bt-qnav" aria-label="Questions">${a.items.map((q, i) => `<button type="button" data-goq="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`).join('')}</nav>
       <div id="btConfirm" class="call warn bt-confirm" hidden></div>
-      <ol class="bt-mock bt-plain">${a.items.map((q, i) => `<li class="q bt-mq" id="mq-${i}" data-mq="${esc(q.id)}"><div class="q-top"><p><b>${i + 1}.</b> ${esc(q.stem)}</p><i>${plural(q.max, 'mark')}</i></div><p class="hm-note bt-qmeta">${tLabel(TOPIC[q.topicId])}${q.tier === 'supplement' ? ' · Extended' : ''}${q.skill && SKILL_NAMES[q.skill] ? ' · ' + SKILL_NAMES[q.skill] : ''}</p>${input(q, i)}<div class="wq-row"><button type="button" class="chip" data-flag aria-pressed="${a.flags.includes(q.id)}">${a.flags.includes(q.id) ? 'Flagged ⚑' : 'Flag to check later'}</button></div></li>`).join('')}</ol>
+      <ol class="bt-mock bt-plain">${a.items.map((q, i) => `${q.sq && (i === 0 || a.items[i - 1].sq !== q.sq) ? `<li class="bt-sqctx sq-body">${ctx.sqContext ? ctx.sqContext(q.sq) : ''}</li>` : ''}<li class="q bt-mq" id="mq-${i}" data-mq="${esc(q.id)}"><div class="q-top"><p><b>${i + 1}.</b> ${q.label ? `<b>${esc(q.label)}</b> ` : ''}${esc(q.stem)}</p><i>${plural(q.max, 'mark')}</i></div><p class="hm-note bt-qmeta">${tLabel(TOPIC[q.topicId])}${q.tier === 'supplement' ? ' · Extended' : ''}${q.skill && SKILL_NAMES[q.skill] ? ' · ' + SKILL_NAMES[q.skill] : ''}</p>${input(q, i)}<div class="wq-row"><button type="button" class="chip" data-flag aria-pressed="${a.flags.includes(q.id)}">${a.flags.includes(q.id) ? 'Flagged ⚑' : 'Flag to check later'}</button></div></li>`).join('')}</ol>
       <div class="hm-row bt-end"><button type="button" class="btn" data-finish>Hand in and mark ${ARROW}</button></div>`);
+    if (ctx.fillArt) ctx.fillArt(root);
     let tSave = 0, timer = 0, gone = false, warned = 0;
     const answered = () => a.items.filter(q => a.responses[q.id] != null && String(a.responses[q.id]).trim() !== '').length;
     const flush = () => { clearTimeout(tSave); if (gone) return; const S = L(), x = S.attempts.find(y => y.id === a.id); if (!x || x.submitted) return; x.responses = a.responses; x.flags = a.flags; save(S); };
@@ -304,12 +317,12 @@ export function createTools(ctx) {
       if (q.type === 'mcq' || q.type === 'numeric') {
         const good = m === q.max;
         const body = q.type === 'mcq' ? `<ul class="bt-ropts">${q.options.map((o, j) => `<li class="${o.id === q.correct ? 'is-right' : o.id === r ? 'is-wrong' : ''}"><span class="bt-letter" aria-hidden="true">${'ABCDEFGH'[j] || j + 1}</span><span>${esc(o.text)}</span>${o.id === q.correct ? '<em>Correct answer</em>' : o.id === r ? '<em>Your answer</em>' : ''}</li>`).join('')}</ul>` : `<p class="bt-ans">Your answer: <b>${blank ? 'none' : esc(r)}</b> · Correct answer: <b>${esc(q.correct)}</b></p>`;
-        return `<article class="q bt-rq ${good ? 'is-ok' : 'is-no'}" id="rq-${i}"><div class="q-top"><p><b>${i + 1}.</b> ${esc(q.stem)}</p><i>${Number(m) || 0} / ${Number(q.max) || 0}</i></div><p class="hm-note bt-qmeta">${tLabel(TOPIC[q.topicId])}</p>${body}<div class="fb ${good ? 'ok' : 'no'}"><b>${good ? 'Correct.' : blank ? 'Not answered.' : 'Not quite.'}</b> ${esc(q.explanation || '')}</div><p class="hm-note">${revise(q)}</p></article>`;
+        return `<article class="q bt-rq ${good ? 'is-ok' : 'is-no'}" id="rq-${i}"><div class="q-top"><p><b>${i + 1}.</b> ${q.label ? `<b>${esc(q.label)}</b> ` : ''}${esc(q.stem)}</p><i>${Number(m) || 0} / ${Number(q.max) || 0}</i></div><p class="hm-note bt-qmeta">${tLabel(TOPIC[q.topicId])}</p>${body}<div class="fb ${good ? 'ok' : 'no'}"><b>${good ? 'Correct.' : blank ? 'Not answered.' : 'Not quite.'}</b> ${esc(q.explanation || '')}</div><p class="hm-note">${revise(q)}</p></article>`;
       }
-      if (blank) return `<article class="q bt-rq is-no" id="rq-${i}"><div class="q-top"><p><b>${i + 1}.</b> ${esc(q.stem)}</p><i>0 / ${Number(q.max) || 0}</i></div><p class="hm-note bt-qmeta">${tLabel(TOPIC[q.topicId])}</p><div class="fb no"><b>Not answered.</b> The mark scheme looks for:</div><ul class="bt-points">${(q.rubric || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="hm-note">${revise(q)}</p></article>`;
+      if (blank) return `<article class="q bt-rq is-no" id="rq-${i}"><div class="q-top"><p><b>${i + 1}.</b> ${q.label ? `<b>${esc(q.label)}</b> ` : ''}${esc(q.stem)}</p><i>0 / ${Number(q.max) || 0}</i></div><p class="hm-note bt-qmeta">${tLabel(TOPIC[q.topicId])}</p><div class="fb no"><b>Not answered.</b> The mark scheme looks for:</div><ul class="bt-points">${(q.rubric || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="hm-note">${revise(q)}</p></article>`;
       return `<div class="bt-wr" id="rq-${i}" data-wr="${esc(q.id)}">${ctx.qHtml(q, i + 1)}<p class="bt-wstate" data-wstate aria-live="polite"></p><p class="hm-note">${revise(q)}</p></div>`;
     };
-    const root = paint('exams', [['#exams', 'Exam centre'], ['', 'Results']], `${head(`Results · ${fmtDate(a.submitted)}${a.paper ? ` · Paper ${a.paper}` : ''}`, esc(attemptName(a)), 'Multiple choice and calculations are marked. Mark each written answer against the mark scheme: tick what you wrote, then save. Your score updates as you go, and anything short of full marks goes into your mistakes notebook.')}
+    const root = paint('exams', [['#exams', 'Exam centre'], ['', 'Results']], `${head(`Results · ${fmtDate(a.submitted)}${a.paper ? ` · Paper ${a.paper}` : ''}`, esc(attemptName(a)), 'Multiple choice and calculations are marked. Short written answers (up to 3 marks) are checked for you against the mark scheme; change a tick if a point was missed and save. Compare each longer answer with the mark scheme, tick your points and save. If the AI marker is on this device, it does this for you. Your score updates as you go, and anything short of full marks goes into your mistakes notebook.')}
       <div class="rec-grid" id="btSum"></div>
       <section class="block"><h2>Score by topic</h2><div id="btTopics"></div></section>
       <section class="block"><h2>Your answers</h2><nav class="bt-qnav" aria-label="Jump to a question">${a.items.map((q, i) => `<button type="button" data-goq="${i}" aria-label="Question ${i + 1}">${i + 1}</button>`).join('')}</nav><div class="bt-review bt-plain" id="btReview">${a.items.map(item).join('')}</div></section>
@@ -328,20 +341,22 @@ export function createTools(ctx) {
     rv.addEventListener('click', e => {
       if (!e.target.closest('[data-bsave]')) return; const card = e.target.closest('[data-bq]'), wrap = e.target.closest('[data-wr]'); if (!card || !wrap) return;
       const q = find(card.dataset.bq); if (!q) return;
-      const ticks = $$('[data-rp]', card).filter(x => x.checked).map(x => +x.dataset.rp), n = Math.min(q.max, ticks.length);
+      const lvm = $('[data-lvmark]', card); if (lvm && lvm.value === '') return;   // a mark by levels: the one the student chose
+      const ticks = $$('[data-rp]', card).filter(x => x.checked).map(x => +x.dataset.rp), n = lvm ? Math.min(q.max, +lvm.value) : Math.min(q.max, ticks.length);
       const S = L(), x = S.attempts.find(y => y.id === a.id); if (!x) return;
       x.marks = x.marks || {}; x.ticks = x.ticks || {}; x.marks[q.id] = n; x.ticks[q.id] = ticks; const ta = $('textarea', card); if (ta) x.responses[q.id] = ta.value.trim();
       logMistakes(S, x, q.id); save(S); a.marks[q.id] = n; a.ticks[q.id] = ticks;
-      $('[data-wstate]', wrap).textContent = `Saved: ${n} / ${q.max}.`; paintSum();
+      $('[data-wstate]', wrap).textContent = `Saved: ${n} / ${q.max}.`; if (rv.isConnected) paintSum();   // the AI may finish after the student has left
     });
     // open each written answer's mark scheme, ticking what was saved before
     $$('[data-wr]', rv).forEach(w => {
-      const q = find(w.dataset.wr), ta = $('textarea', w), btn = $('[data-bmark]', w); if (!q || !ta || !btn) return;
-      ta.value = a.responses[q.id] || ''; btn.click();
+      const q = find(w.dataset.wr), card = $('[data-bq]', w), ta = $('textarea', w); if (!q || !card || !ta) return;
+      ta.value = a.responses[q.id] || ''; ctx.selfMark(card, q);
       const saved = a.marks[q.id], tk = a.ticks[q.id];
+      const lvm = $('[data-lvmark]', w); if (lvm && saved != null) lvm.value = String(saved);
       if (Array.isArray(tk)) { $$('[data-rp]', w).forEach(c => { c.checked = tk.includes(+c.dataset.rp); }); const c0 = $('[data-rp]', w); if (c0) c0.dispatchEvent(new Event('change', { bubbles: true })); }
       if (saved != null) { const b = $('[data-bsave]', w); if (b) { b.textContent = 'Saved ✓'; b.disabled = true; } $('[data-wstate]', w).textContent = `Saved: ${saved} / ${q.max}. Change the ticks to re-mark it.`; }
-      else $('[data-wstate]', w).textContent = 'Not marked yet.';
+      else { $('[data-wstate]', w).textContent = 'Not marked yet.'; if (ctx.markerOn()) ctx.autoMark(card, q, true); else if (ctx.canCheck && ctx.canCheck(q)) ctx.keyCheck(card, q, true); }   // the AI marks them in turn, if it is on this device; short answers are checked by their points' key words
     });
     root.addEventListener('click', e => {
       const g = e.target.closest('[data-goq]'); if (g) { const el = $('#rq-' + g.dataset.goq, root); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
@@ -372,6 +387,11 @@ export function createTools(ctx) {
       <div class="filterbar"><input type="search" id="dgQ" placeholder="Find a diagram" aria-label="Find a diagram" autocomplete="off"><select id="dgT" class="pr-select" aria-label="Topic"><option value="">All topics</option>${tops.map(t => `<option value="${t.id}">${t.n} · ${esc(t.name)}</option>`).join('')}</select><span class="seg" role="group" aria-label="Show" id="dgF">${[['', 'All'], ['new', 'Not tried'], ['part', 'Not yet 100%'], ['full', '100%']].map(([v, n], i) => `<button type="button" data-v="${v}" class="${i ? '' : 'is-on'}" aria-pressed="${!i}">${n}</button>`).join('')}</span><span class="hm-note" id="dgN" aria-live="polite"></span></div>
       <p class="hm-note">${full} of ${list.length} labelled perfectly.</p>
       <div class="cards bt-dgrid">${list.map(d => { const t = TOPIC[d.topicId], r = rec[d.key], n = visibleLabels(d, ext()).length; return `<a class="lcard panel bt-dcard" href="${R('diagrams', d.key)}" style="${hue(t)}" data-key="${d.key}" data-t="${d.topicId}" data-s="${!r ? 'new' : r.best === 100 ? 'full' : 'part'}" data-q="${esc((d.name + ' ' + d.description + ' ' + (t ? t.name : '')).toLowerCase())}"><div class="bt-thumb" aria-hidden="true">${renderGisDiagram(d, { hidden: true, extended: ext() })}</div><div class="lcard-top"><span class="kicker">Topic ${t ? t.n : ''}</span>${d.tier === 'supplement' ? '<span class="code-chip ext">Extended</span>' : ''}${r ? `<span class="code-chip${r.best === 100 ? ' bt-full' : ''}">Best ${Number(r.best) || 0}%</span>` : ''}</div><h3>${esc(d.name)}</h3><div class="lcard-foot"><span>${plural(n, 'label')}</span><span>${esc(t ? t.name : '')}</span></div></a>`; }).join('')}</div>`);
+    // every drawn diagram (site/art/), by topic; a topic's drawings load when it is opened
+    if (ctx.artAll) { const sec = document.createElement('section'); sec.className = 'block bt-artgal'; sec.innerHTML = '<h2>All drawn diagrams</h2><p class="sub">Every diagram drawn for the course, the same ones the lessons use.</p><div class="qr-list"><p class="hm-note">Loading…</p></div>'; root.append(sec);
+      ctx.artAll().then(list => { const by = {}; list.forEach(a => { const l = BY[(a.lessons || [])[0]], tid = l ? l.topicId : ''; if (tid) (by[tid] = by[tid] || []).push(a); });
+        const box = sec.querySelector('.qr-list'); box.innerHTML = topics.filter(t => by[t.id]).map(t => `<details class="qr-topic" data-art-t="${t.id}" style="${hue(t)}"><summary><b>${t.n}</b><span>${esc(t.name)}</span><i>${plural(by[t.id].length, 'diagram')}</i></summary><div class="bio-art-host"></div></details>`).join('');
+        box.addEventListener('toggle', e => { const d = e.target; if (!d.open || d.dataset.done) return; d.dataset.done = '1'; d.querySelector('.bio-art-host').innerHTML = by[d.dataset.artT].map(ctx.artFigure).join(''); }, true); }).catch(() => { sec.hidden = true; }); }
     const f = { q: '', t: '', s: '' };
     const apply = () => { let n = 0; $$('.bt-dcard', root).forEach(c => { const show = (!f.q || c.dataset.q.includes(f.q)) && (!f.t || c.dataset.t === f.t) && (!f.s || c.dataset.s === f.s || (f.s === 'part' && c.dataset.s !== 'full')); c.hidden = !show; if (show) n++; }); $('#dgN', root).textContent = plural(n, 'diagram'); };
     $('#dgQ', root).addEventListener('input', e => { f.q = e.target.value.trim().toLowerCase(); apply(); });
@@ -474,7 +494,7 @@ export function createTools(ctx) {
     const draw = () => {
       lsSet('bio.mis.filter', f); const all = entries(), rows = shown(all); sums(all);
       $('#misN', root).textContent = plural(rows.length, 'question');
-      $('#misTest', root).disabled = !rows.length;
+      $('#misTest', root).disabled = !rows.length; $('.bt-misact', root).hidden = !all.length;
       list.innerHTML = rows.length ? rows.map(itemHtml).join('') : `<div class="panel bt-empty"><h2>${all.length ? 'Nothing matches.' : 'No mistakes yet.'}</h2><p>${all.length ? 'Change the filters to see more.' : 'Questions you get wrong in lessons, <a href="#practice">practice</a> and <a href="#exams">mocks</a> collect here, ready to retry.'}</p></div>`;
     };
     const setM = (id, fn) => { const S = L(), m = S.mistakes[id]; if (!m) return null; fn(m); save(S); return m; };
@@ -746,7 +766,10 @@ export function createTools(ctx) {
       if (e.target.closest('#stImpYes') && pending) {
         const { d, extra } = pending; pending = null;
         if (!save(d)) { msg('#stDMsg', 'Could not save. Your browser storage may be full.'); return; }
-        if (extra && extra.practice && typeof extra.practice === 'object') lsSet('bio.practice', extra.practice);
+        if (extra && extra.practice && typeof extra.practice === 'object') {   // only plain numbers and text, so a shared file can never put markup on the page
+          const clean = {}; for (const [k, v] of Object.entries(extra.practice)) { if (!/^[\w.-]{1,80}$/.test(k) || !v || typeof v !== 'object') continue; const n = x => (Number.isFinite(+x) ? +x : 0); clean[k] = { score: n(v.score), max: n(v.max), answer: String(v.answer == null ? '' : v.answer).slice(0, 4000), at: n(v.at) }; }
+          lsSet('bio.practice', clean);
+        }
         if (extra && extra.lab && typeof extra.lab === 'object') Object.entries(extra.lab).forEach(([k, v]) => { if (/^bio\.lab\.[\w-]+$/.test(k)) lsSet(k, v); });
         $('#stImport', root).hidden = true; msg('#stDMsg', 'Progress loaded.'); dispatchEvent(new HashChangeEvent('hashchange')); return;
       }
@@ -756,7 +779,7 @@ export function createTools(ctx) {
       if (e.target.closest('#stYes')) {
         const keep = L().prefs, fresh = defaults(); fresh.prefs = { ...fresh.prefs, ...keep };
         if (!save(fresh)) { msg('#stRMsg', 'Could not reset. Try again.'); return; }
-        try { ['bio.practice', 'bio.pr', 'bio.fcstart', 'bio.mis.filter', ...lsKeys('bio.lab.')].forEach(k => localStorage.removeItem(k)); } catch (er) { }
+        try { ['bio.practice', 'bio.pr', 'bio.fcstart', 'bio.mis.filter', 'bio.place', ...lsKeys('bio.lab.')].forEach(k => localStorage.removeItem(k)); } catch (er) { }
         $('#stConfirm', root).hidden = true; $('#stSizes', root).innerHTML = sizes().map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join(''); msg('#stRMsg', 'Your progress has been deleted.');
       }
     });
@@ -849,7 +872,7 @@ export function createTools(ctx) {
   function prBank(skill) {
     setTitle('Paper 6 question bank'); const f = { sk: SKILL_NAMES[skill] ? skill : '', t: '', d: '', q: '', n: 15 };
     const tops = topics.filter(t => PQ.some(q => q.topicId === t.id)), skills = Object.keys(SKILL_NAMES).filter(k => PQ.some(q => q.skill === k));
-    const root = paint('practicals', [['#practicals', 'Practicals'], ['', 'Paper 6 question bank']], `${head('Papers 5 and 6', 'Paper 6 question bank', `${PQ.length} structured practical questions on planning, data, graphs, calculations, drawing and evaluation. Write your answer, then mark it against the mark scheme.`)}
+    const root = paint('practicals', [['#practicals', 'Practicals'], ['', 'Paper 6 question bank']], `${head('Papers 5 and 6', 'Paper 6 question bank', `${PQ.length} structured practical questions on planning, data, graphs, calculations, drawing and evaluation. Write your answer, then compare it with the mark scheme, or let the AI mark it.`)}
       <div class="filterbar"><input type="search" id="pbQ" placeholder="Search the questions" aria-label="Search the questions" autocomplete="off"><select id="pbS" class="pr-select" aria-label="Skill"><option value="">Every skill</option>${skills.map(k => `<option value="${k}"${f.sk === k ? ' selected' : ''}>${SKILL_NAMES[k]}</option>`).join('')}</select><select id="pbT" class="pr-select" aria-label="Topic"><option value="">All topics</option>${tops.map(t => `<option value="${t.id}">${t.n} · ${esc(t.name)}</option>`).join('')}</select><select id="pbD" class="pr-select" aria-label="Difficulty"><option value="">Any difficulty</option><option value="foundation">Foundation</option><option value="standard">Standard</option><option value="challenge">Challenge</option></select><span class="hm-note" id="pbN" aria-live="polite"></span></div>
       <div class="quiz" id="pbList"></div><div class="hm-row"><button type="button" class="btn small ghost" id="pbMore" hidden>Show more</button><a class="chip" href="${R('exams', 6)}">Timed Paper 6 mocks ${ARROW}</a></div>`);
     const list = $('#pbList', root), match = () => PQ.filter(q => (!f.sk || q.skill === f.sk) && (!f.t || q.topicId === f.t) && (!f.d || q.difficulty === f.d) && (!f.q || q.stem.toLowerCase().includes(f.q)));

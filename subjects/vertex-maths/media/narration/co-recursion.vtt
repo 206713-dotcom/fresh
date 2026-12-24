@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.413
+Zara climbs a staircase of five steps, taking one or two steps with each stride. In how many ways can she reach the top?
+
+2
+00:00:07.813 --> 00:00:11.642
+Listing gets messy. Instead, ask where she was just before the end.
+
+3
+00:00:12.042 --> 00:00:19.738
+Her last stride was a single from step four, or a double from step three. These two cases cover every climb, and never overlap.
+
+4
+00:00:20.138 --> 00:00:29.037
+The same holds for any step n: add the counts for the two steps below. A rule like this, building answers from smaller answers, is a recurrence.
+
+5
+00:00:29.437 --> 00:00:36.708
+Start with the small cases. There is one way to reach step one, and two ways to reach step two: one plus one, or a double.
+
+6
+00:00:37.108 --> 00:00:41.515
+Now each entry is the sum of the two before it. Three, five, eight, thirteen.
+
+7
+00:00:41.915 --> 00:00:46.236
+Your turn. Carry the table on. How many ways are there to climb eight steps?
+
+8
+00:00:53.636 --> 00:00:58.905
+Twenty one for seven steps, then thirty four for eight. These are the Fibonacci numbers.
+
+9
+00:00:59.305 --> 00:01:08.054
+If she may also take three steps at once, the last stride has three cases, so we add the three entries before. These are the tribonacci numbers.
+
+10
+00:01:08.454 --> 00:01:13.340
+How many ways are there to tile a two by n board with dominoes? Look at the left hand edge.
+
+11
+00:01:13.740 --> 00:01:21.036
+Either a vertical domino fills the first column. Then any tiling of the remaining two by n minus one board will do.
+
+12
+00:01:21.436 --> 00:01:28.637
+Or a domino lies flat in the top row. Then the square under it needs another flat domino, so two columns are used.
+
+13
+00:01:29.037 --> 00:01:37.107
+So t n equals t n minus one plus t n minus two. Fibonacci again! The two by six board has thirteen tilings.
+
+14
+00:01:37.507 --> 00:01:45.212
+Count strings of noughts and ones with no two ones together. Split them by the last digit: a n end in nought, b n end in one.
+
+15
+00:01:45.612 --> 00:01:50.142
+A nought can follow any good string. A one can only follow a string ending in nought.
+
+16
+00:01:50.542 --> 00:01:53.558
+Run the table from length one, where each count is one.
+
+17
+00:01:53.958 --> 00:01:56.901
+Your turn. How many good strings of length seven are there?
+
+18
+00:02:04.301 --> 00:02:11.104
+Twenty one plus thirteen: thirty four. The last digit is the state, the only part of the past that matters.
+
+19
+00:02:11.504 --> 00:02:19.156
+Amy waits for two heads in a row. Ben waits for a tail then a head. A fair coin is tossed until one of them wins. Who is favoured?
+
+20
+00:02:19.556 --> 00:02:25.395
+Track the state: the last toss. From the start we move to H or to T, each with chance one half.
+
+21
+00:02:25.795 --> 00:02:29.709
+From H, another head wins for Amy, but a tail moves us to T.
+
+22
+00:02:30.109 --> 00:02:36.608
+From T, a head wins for Ben, and a tail leaves us at T. So once a tail appears, Ben is certain to win.
+
+23
+00:02:37.008 --> 00:02:43.710
+Amy wins only if the first two tosses are both heads, which is one quarter. Ben wins three quarters of the time.
+
+24
+00:02:44.110 --> 00:02:51.779
+How many tosses, on average, until two heads in a row? Let e nought be the expected number from the start, and e one after a head.
+
+25
+00:02:52.179 --> 00:02:59.908
+Look one toss ahead. Every toss costs one. From the start, a head moves us to state one, and a tail leaves us where we were.
+
+26
+00:03:00.308 --> 00:03:05.471
+From state one, a head finishes the game, and a tail sends us all the way back to the start.
+
+27
+00:03:05.871 --> 00:03:12.326
+The first equation gives e nought equals two plus e one. Substitute, and e nought is six. Not four!
+
+28
+00:03:12.726 --> 00:03:16.225
+Your turn. How long, on average, until a head followed by a tail?
+
+29
+00:03:23.625 --> 00:03:28.323
+Four. Once you have a head you never lose it. Two tosses for the head, then two for the tail.
+
+30
+00:03:28.723 --> 00:03:37.991
+A frog sits on pad two of pads nought to five. It hops left or right at random, and stops at either end. What is the chance it stops on pad five?
+
+31
+00:03:38.391 --> 00:03:47.114
+Let p k be the chance of reaching pad five from pad k. One hop later the frog is on a neighbour, so p k is the average of its two neighbours.
+
+32
+00:03:47.514 --> 00:03:53.808
+So the values climb in equal steps, from nought at pad nought to one at pad five. Each step is one fifth.
+
+33
+00:03:54.208 --> 00:04:02.422
+From pad two it is two fifths. In general the chance is k over N, and the expected number of hops is k times N minus k.
+
+34
+00:04:02.822 --> 00:04:11.933
+Three traps. First, check your starting values. Two steps can be climbed in two ways, not one. A shifted start gives a wrong answer from a right rule.
+
+35
+00:04:12.333 --> 00:04:19.824
+Second, patterns that are equally likely in two tosses are not equally likely to come first. Overlaps decide the race.
+
+36
+00:04:20.224 --> 00:04:28.416
+Third, one over the probability only works for fresh independent attempts. Two heads in a row takes six tosses on average, not four.
+
+37
+00:04:28.816 --> 00:04:36.014
+Recap. To count, split by the last move or the first tile, write a recurrence, check the small cases, and fill in a table.
+
+38
+00:04:36.414 --> 00:04:44.213
+For games of chance, name each state, look one step ahead, and solve the equations. That tames processes that could go on for ever.

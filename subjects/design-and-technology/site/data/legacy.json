@@ -739,12 +739,12 @@
    "Why should PVC NEVER be laser cut?",
    [
     "It is too hard",
-    "It gives off toxic chlorine gas",
+    "It gives off toxic chlorine fumes",
     "It is transparent",
     "It is a thermoset"
    ],
    1,
-   "Chlorine gas is toxic and corrodes the machine."
+   "The fumes contain chlorine, mainly as hydrogen chloride gas, which is toxic and corrodes the machine."
   ],
   [
    "Safety",
@@ -2871,7 +2871,7 @@
    "id": "laser",
    "name": "Laser cutter",
    "cat": "machine",
-   "use": "CNC machine that cuts (vector) and engraves (raster) acrylic, MDF, plywood and card from a CAD drawing. Needs fume extraction; never cut PVC (toxic chlorine gas).",
+   "use": "CNC machine that cuts (vector) and engraves (raster) acrylic, MDF, plywood and card from a CAD drawing. Needs fume extraction; never cut PVC (toxic chlorine fumes).",
    "mat": "Acrylic, MDF, ply, card",
    "ic": "laser"
   },

@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "video_id": "VID_U5_05",
+  "scenes": {
+    "0": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£200,000",
+              "l": "Revenue",
+              "s": "income statement",
+              "c": "accent"
+            },
+            {
+              "v": "£30,000",
+              "l": "Profit",
+              "s": "after expenses",
+              "c": "good"
+            },
+            {
+              "v": "£90,000",
+              "l": "Current assets",
+              "s": "position statement",
+              "c": "accent2"
+            },
+            {
+              "v": "£240,000",
+              "l": "Capital employed",
+              "s": "position statement",
+              "c": "warn"
+            }
+          ],
+          "note": "One dataset drives five ratios: liquidity for survival, profitability for earning power"
+        }
+      },
+      "layout": "full"
+    },
+    "1": {
+      "spec": {
+        "frac": {
+          "top": {
+            "l": "Current assets",
+            "v": "£90,000"
+          },
+          "bottom": {
+            "l": "Current liabilities",
+            "v": "£60,000"
+          },
+          "op": "divided by",
+          "res": "1.50 : 1",
+          "rl": "current ratio",
+          "barTitle": "£1.50 of current assets for every £1 of debt",
+          "bar": [
+            60000,
+            90000,
+            "Current liabilities £60,000",
+            "Current assets £90,000"
+          ]
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "frac": {
+          "top": {
+            "l": "Current assets less inventory",
+            "v": "£90,000 − £18,000"
+          },
+          "bottom": {
+            "l": "Current liabilities",
+            "v": "£60,000"
+          },
+          "op": "divided by",
+          "res": "1.20 : 1",
+          "rl": "acid-test ratio",
+          "barTitle": "£72,000 of liquid assets covers £60,000 of debt",
+          "bar": [
+            60000,
+            72000,
+            "Current liabilities £60,000",
+            "Liquid assets £72,000"
+          ]
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "frac": {
+          "top": {
+            "l": "Gross profit",
+            "v": "£80,000"
+          },
+          "bottom": {
+            "l": "Revenue",
+            "v": "£200,000"
+          },
+          "op": "divided by, × 100",
+          "res": "40.00%",
+          "rl": "gross profit margin",
+          "barTitle": "40p of every £1 of sales remains after direct costs",
+          "bar": [
+            80000,
+            200000,
+            "Gross profit £80,000",
+            "Revenue £200,000"
+          ]
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Gross profit margin",
+              "v": 40,
+              "c": "good",
+              "sub": "of every £1 of sales"
+            },
+            {
+              "l": "Overheads",
+              "v": 25,
+              "c": "bad",
+              "sub": "percentage points taken"
+            },
+            {
+              "l": "Profit margin",
+              "v": 15,
+              "c": "accent",
+              "hl": true,
+              "sub": "what is left for the owner"
+            }
+          ],
+          "suffix": "%",
+          "note": "Overheads take 25 percentage points, leaving 15% profit"
+        }
+      }
+    },
+    "5": {
+      "spec": {
+        "frac": {
+          "top": {
+            "l": "Profit",
+            "v": "£30,000"
+          },
+          "bottom": {
+            "l": "Capital employed",
+            "v": "£240,000"
+          },
+          "op": "divided by, × 100",
+          "res": "12.50%",
+          "rl": "ROCE",
+          "barTitle": "Every £100 invested earns £12.50 a year",
+          "bar": [
+            30000,
+            240000,
+            "Profit £30,000",
+            "Capital employed £240,000"
+          ]
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Measure",
+            "Inkwell's result",
+            "What it tells us"
+          ],
+          "rows": [
+            {
+              "l": "Liquidity",
+              "cells": [
+                {
+                  "t": "1.50 : 1 and 1.20 : 1",
+                  "c": "good",
+                  "hl": true
+                },
+                "Short-term cover looks sound"
+              ]
+            },
+            {
+              "l": "Profit margins",
+              "cells": [
+                "40% gross, 15% net",
+                "Earns steadily, not spectacularly"
+              ]
+            },
+            {
+              "l": "ROCE",
+              "cells": [
+                {
+                  "t": "12.50%",
+                  "c": "accent",
+                  "hl": true
+                },
+                "A steady return; the owner wants more"
+              ]
+            }
+          ],
+          "note": "A lender may feel safe while an owner seeks higher returns"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

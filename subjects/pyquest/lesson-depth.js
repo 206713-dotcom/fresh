@@ -73,10 +73,10 @@ export const LESSON_DEPTH = {
     "answer": "Three characters, because the space counts."
   },
   "project": {
-    "deep": "A mini program needs a clear input, a calculation or decision, and an output. Split a problem into smaller steps, choose good variable names, then test normal and edge cases. Debug one stage at a time.",
+    "deep": "Every program is input, processing and output. input(\"prompt\") prints the prompt, waits, and returns exactly what was typed as a string, so \"3\" + \"4\" gives \"34\", not 7: convert with int() or float() before doing maths. Plan the steps and test each one: the worked example below is the processing step with fixed values, ready to swap each fixed value for an input(). When PyQuest checks a program that uses input(), it types its own test answers, so the program has to work for any values.",
     "worked": "wins = 4\ndraws = 2\npoints = wins * 3 + draws\nprint(\"League points:\", points)",
-    "mistake": "Trying to combine input, conditions and output in one complicated statement before testing each piece.",
-    "stretch": "Create a tiny quiz score calculator with correct and incorrect answers, then report a percentage.",
+    "mistake": "Doing maths with input() straight away. input() gives text, so \"3\" + \"4\" is \"34\" and input() + 1 stops with a TypeError: wrap it in int() or float() first.",
+    "stretch": "Ask how many quiz questions were answered correctly and how many were wrong, then report the percentage correct.",
     "check": "What would you test after the normal case?",
     "answer": "Boundary cases such as zero answers or the maximum score."
   },
@@ -84,9 +84,15 @@ export const LESSON_DEPTH = {
     "deep": "A while loop repeats while its condition remains true. It is useful when you do not know the number of iterations in advance. Track changing state and decide what ends the loop.",
     "worked": "n = 1\nwhile n < 10:\n    print(n)\n    n *= 2",
     "mistake": "Forgetting to change the variable used in the condition, causing an endless loop.",
-    "stretch": "Double a number starting at 1 until it reaches at least 100 and print the result.",
+    "stretch": "Ask for a number of tickets from 1 to 6, asking again until the answer is allowed, then print the cost.",
     "check": "When is a while loop better than a for-range loop?",
-    "answer": "When repetition depends on a condition rather than a known count."
+    "answer": "When repetition depends on a condition rather than a known count.",
+    "more": {
+      "title": "Checking what the user types",
+      "text": "A while loop is the usual way to check input (validation): ask once, then keep asking while the answer is not allowed. The loop's condition describes a bad answer, so the loop ends only when the answer is acceptable. or is True when either side is True (more on it in the next lesson). For an answer that must be a whole number, text.isdigit() is True only when every character is a digit, so check it before int(text).",
+      "code": "mark = int(input(\"Mark (0-100): \"))\nwhile mark < 0 or mark > 100:\n    print(\"Out of range, try again\")\n    mark = int(input(\"Mark (0-100): \"))\nprint(\"Saved:\", mark)",
+      "run": "If the user types 150, then -4, then 72, it prints Out of range, try again twice and then Saved: 72."
+    }
   },
   "booleans": {
     "deep": "Boolean expressions evaluate to True or False. and requires both parts; or needs at least one; not reverses a result. Use parentheses to make more complex conditions easy to read.",
@@ -156,9 +162,15 @@ export const LESSON_DEPTH = {
     "deep": "Try blocks run code that may fail; an except clause catches a specific error so you can recover. Catch the narrowest relevant exception. A finally block is useful for cleanup even when an error occurs.",
     "worked": "try:\n    number = int(\"12x\")\nexcept ValueError:\n    number = 0\nprint(number)",
     "mistake": "Using bare except for every error, which can hide programming mistakes.",
-    "stretch": "Ask a user to supply a number and show a clear message if conversion fails (test with preset strings first).",
+    "stretch": "Ask for a decimal number, asking again until float() can convert it, then print it doubled.",
     "check": "What exception does int(\"cat\") raise?",
-    "answer": "ValueError."
+    "answer": "ValueError.",
+    "more": {
+      "title": "Ask again until it works",
+      "text": "int() and float() raise ValueError when the text is not a number, such as \"ten\" or an empty answer. Put the conversion inside try, catch ValueError, and put it all inside while True: break leaves the loop as soon as the conversion works. Unlike isdigit(), it accepts negative numbers such as \"-3\" (and decimals such as \"2.5\" when you use float()).",
+      "code": "while True:\n    try:\n        age = int(input(\"Age: \"))\n        break\n    except ValueError:\n        print(\"Please type a whole number\")\nprint(\"In five years you will be\", age + 5)",
+      "run": "If the user types ten and then 14, it prints Please type a whole number and then In five years you will be 19."
+    }
   },
   "modules": {
     "deep": "A module contains reusable Python functions and values. import math lets you use math.sqrt; from math import sqrt imports that name directly. Using standard libraries saves writing common algorithms yourself.",
@@ -369,10 +381,10 @@ export const LESSON_DEPTH = {
     "answer": "As part of constructing a new instance."
   },
   "file-like": {
-    "deep": "StringIO offers a file-style interface over a string. readline() reads one line, read() consumes the remaining content and seek(0) rewinds. Use it to practise safe file processing.",
-    "worked": "from io import StringIO\nf = StringIO(\"one\\ntwo\")\nprint(f.readline().strip())\nf.seek(0)\nprint(f.read())",
-    "mistake": "Assuming read() starts from the beginning after you already read a line.",
-    "stretch": "Read all lines from StringIO and count how many there are.",
+    "deep": "A file keeps its data after the program ends, unlike a variable. write() does not start a new line by itself, so end each line with \"\\n\". read() gives the whole file as one string, readline() the next line, and a for loop over the file each line in turn. Every line read keeps its \"\\n\", so strip() it before printing or comparing. The file remembers how far you have read: seek(0) goes back to the start.",
+    "worked": "with open(\"notes.txt\", \"w\") as f:\n    f.write(\"one\\ntwo\\n\")\nwith open(\"notes.txt\") as f:\n    print(f.readline().strip())\n    f.seek(0)\n    print(f.read().strip())",
+    "mistake": "Opening a file with \"w\" when you meant \"a\": \"w\" empties the file first, so the lines already in it are lost.",
+    "stretch": "Add three names typed by the user to the end of names.txt, then print every line of the file numbered from 1.",
     "check": "Why might seek(0) be needed?",
     "answer": "It moves the current position back to the beginning."
   },

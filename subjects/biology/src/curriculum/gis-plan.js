@@ -1,4 +1,4 @@
-// The GIS Biology year plan (sites.google.com/gardenschool.edu.my/gisbiology, read November 2026),
+// The GIS Biology year plan (the school biology site, read November 2026),
 // joined to Fresh lesson notes. Year 11 has no published term split; the split at the January
 // mocks is used, and Term 3 is revision for the IGCSE exams.
 import {y9} from './gis-y9.js';

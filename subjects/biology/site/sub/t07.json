@@ -1,0 +1,1436 @@
+{
+ "topic": "t07",
+ "subtopics": [
+  {
+   "code": "7.1",
+   "title": "Diet",
+   "from": [
+    "lesson-t07-detail-diet",
+    "lesson-gis-y9-food-groups-1",
+    "lesson-gis-y9-food-groups-2",
+    "lesson-gis-y9-balanced-diet"
+   ],
+   "first": "A balanced diet gives the body every nutrient it needs in the right proportions, and enough energy. Each nutrient has its own job and food sources, and a lack of vitamin C causes scurvy, while a lack of vitamin D or calcium causes rickets.",
+   "notes": [
+    "## A balanced diet",
+    "!def Balanced diet | A diet that provides all the nutrients in the correct amounts and proportions, and enough energy, to meet a person's needs.",
+    "- A balanced diet contains **carbohydrates, fats and oils, proteins, vitamins, mineral ions, fibre and water**.",
+    "- 'Balanced' means the **right proportions**, not equal amounts of every food group, and not simply eating a lot.",
+    "- What a person needs depends on **age**, **sex**, **activity level**, and whether they are **pregnant** or **breast-feeding**.",
+    "| Person | Needs more | Reason |",
+    "| Growing teenager | energy and protein | growth of new tissues |",
+    "| Very active person | energy (mainly carbohydrate) | more respiration in muscles |",
+    "| Pregnant woman | protein, iron, calcium | growth of the fetus, its blood and bones |",
+    "| Breast-feeding mother | energy, protein, calcium | making milk |",
+    "| Older, less active adult | less energy | less activity and growth |",
+    "- Too much energy in the diet (especially fat and sugar) can lead to **obesity**. Too little of a nutrient leads to **deficiency diseases**.",
+    "## Carbohydrates, fats and proteins",
+    "These are needed in large amounts.",
+    "| Nutrient | Principal dietary sources | Importance |",
+    "| Carbohydrates | bread, rice, pasta, potatoes (starch); fruit, sweets (sugars) | main source of **energy** released in respiration |",
+    "| Fats and oils | butter, cooking oil, nuts, cheese, oily fish | concentrated **energy store**, **insulation**, making **cell membranes** |",
+    "| Proteins | meat, fish, eggs, beans, lentils | **growth and repair** of tissues; making enzymes and antibodies |",
+    "- Fats release about twice as much energy per gram as carbohydrates or proteins.",
+    "- Proteins are built from amino acids; the body uses them mainly for growth and repair, not as its main energy source.",
+    "## Vitamins C and D",
+    "Vitamins are needed in small amounts for health; they provide no energy.",
+    "- **Vitamin C**: from **citrus fruit** (oranges, lemons), peppers, broccoli. Needed to make **collagen**, a protein that holds skin, gums and blood vessels together.",
+    "- **Vitamin D**: from **oily fish**, eggs, and made in the **skin in sunlight**. Needed to **absorb calcium** from the gut, so needed for strong **bones and teeth**.",
+    "## Mineral ions: calcium and iron",
+    "- **Calcium**: from **milk**, **cheese** and green vegetables. Needed for strong **bones and teeth** (and for blood clotting and muscle contraction).",
+    "- **Iron**: from **red meat**, liver, **spinach**, beans. Needed to make **haemoglobin** in red blood cells, which carries oxygen. Lack of iron causes anaemia (tiredness).",
+    "## Fibre and water",
+    "- **Fibre (roughage)**: from **vegetables**, fruit and **wholegrain** cereals. Mainly cellulose from plant cell walls, which humans cannot digest. It adds **bulk** to food, so the muscles of the gut wall can push it along by **peristalsis**, and it **prevents constipation**.",
+    "- **Water**: from drinks and food. A **solvent** in which chemical reactions happen, and a **transport medium** (blood plasma, urine); needed for digestion, removing waste and cooling by sweating.",
+    "!warn Fibre is not a source of energy for humans: we have no enzyme to digest cellulose.",
+    "## Deficiency diseases: scurvy and rickets",
+    "| Disease | Cause | Signs |",
+    "| Scurvy | lack of **vitamin C** | bleeding gums, poor wound healing |",
+    "| Rickets | lack of **vitamin D** or **calcium** | soft, weak bones that bend (bowed legs) in children |",
+    "!key Scurvy: vitamin C. Rickets: vitamin D or calcium."
+   ],
+   "watch": [
+    "A balanced diet means correct proportions, not equal amounts of each food group.",
+    "Rickets is caused by lack of vitamin D or calcium; scurvy by lack of vitamin C.",
+    "Vitamin D does not 'make bones': it helps the gut absorb calcium.",
+    "Fibre gives no energy: humans cannot digest cellulose.",
+    "Protein's main role is growth and repair, not energy."
+   ],
+   "marks": [
+    [
+     "What is meant by a balanced diet",
+     "all the **nutrients** ; in the **correct amounts / proportions** ; and enough **energy** for a person's needs"
+    ],
+    [
+     "Importance of carbohydrates",
+     "main source of **energy** (for respiration) ; sources: **bread / rice / pasta / potatoes**"
+    ],
+    [
+     "Importance of fats and oils",
+     "**energy store** ; **insulation** ; making **cell membranes**"
+    ],
+    [
+     "Importance of protein",
+     "**growth and repair** of tissues ; making **enzymes** / antibodies ; sources: **meat / fish / eggs / beans**"
+    ],
+    [
+     "Importance of vitamin C",
+     "making **collagen** for skin / gums / blood vessels ; source: **citrus fruit**"
+    ],
+    [
+     "Importance of vitamin D",
+     "**absorption of calcium** from the gut ; for strong **bones / teeth** ; source: **oily fish / sunlight on skin**"
+    ],
+    [
+     "Importance of calcium and iron",
+     "calcium for **bones and teeth** ; iron to make **haemoglobin** (carries oxygen)"
+    ],
+    [
+     "Importance of fibre",
+     "adds **bulk** ; helps **peristalsis** / food move through gut ; **prevents constipation**"
+    ],
+    [
+     "Importance of water",
+     "**solvent** ; **transport** medium ; for digestion / removing waste"
+    ],
+    [
+     "Causes of scurvy and rickets",
+     "scurvy: lack of **vitamin C** ; rickets: lack of **vitamin D** / **calcium**"
+    ]
+   ]
+  },
+  {
+   "code": "7.2",
+   "title": "Digestive system",
+   "from": [
+    "lesson-t07",
+    "lesson-gis-y9-digestive-system",
+    "lesson-t07-detail-digestion"
+   ],
+   "first": "The digestive system is the alimentary canal, a tube from mouth to anus, with the salivary glands, pancreas, liver and gall bladder attached. Food is ingested, digested, absorbed into the blood, assimilated by cells, and what is left is egested as faeces.",
+   "notes": [
+    "## The alimentary canal",
+    "The **alimentary canal** is the tube that food passes through, from mouth to anus. In order:",
+    "- **Mouth** → **oesophagus** → **stomach** → **small intestine** (**duodenum**, then **ileum**) → **large intestine** (**colon**, then **rectum**) → **anus**.",
+    "## Associated organs",
+    "- The **salivary glands**, **pancreas**, **liver** and **gall bladder** are associated organs. They release secretions into the canal, but food does **not** pass through them.",
+    "- Salivary glands release saliva into the mouth; the liver makes bile, which is stored in the gall bladder and released into the duodenum; the pancreas releases pancreatic juice into the duodenum.",
+    "!exam Be able to identify all these organs on a diagram or photograph of the digestive system.",
+    "## The five processes",
+    "!def Ingestion | The taking of substances, e.g. food and drink, into the body.",
+    "!def Digestion | The breakdown of food.",
+    "!def Absorption | The movement of nutrients from the intestines into the blood.",
+    "!def Assimilation | Uptake and use of nutrients by cells.",
+    "!def Egestion | The removal of undigested food from the body as faeces.",
+    "## Functions of each organ",
+    "| Organ | Process | Function |",
+    "| Mouth | ingestion, digestion | takes in food; teeth chew it (physical digestion); amylase in saliva starts starch digestion |",
+    "| Salivary glands | digestion | secrete saliva containing amylase |",
+    "| Oesophagus | — | carries food from mouth to stomach by **peristalsis** |",
+    "| Stomach | digestion | churns food (physical digestion); secretes protease and hydrochloric acid |",
+    "| Pancreas | digestion | secretes amylase, protease and lipase into the duodenum |",
+    "| Liver | digestion | makes bile; also involved in assimilation (e.g. stores glycogen, uses amino acids) |",
+    "| Gall bladder | digestion | stores bile and releases it into the duodenum |",
+    "| Duodenum | digestion | receives pancreatic juice and bile; chemical digestion continues |",
+    "| Ileum | digestion, absorption | digestion completed; nutrients and most water absorbed |",
+    "| Colon | absorption | absorbs some water |",
+    "| Rectum | egestion | stores faeces |",
+    "| Anus | egestion | faeces leave the body |",
+    "- **Peristalsis**: waves of muscle contraction in the gut wall that push food along.",
+    "- After absorption, cells **assimilate** nutrients: for example, cells use amino acids to make proteins, and the liver converts glucose to glycogen.",
+    "!warn Egestion is not excretion. Faeces are mainly undigested food, which was never made by the body's metabolism."
+   ],
+   "watch": [
+    "Food never passes through the liver, pancreas or gall bladder.",
+    "The liver makes bile; the gall bladder only stores it.",
+    "Egestion (undigested food as faeces) is not excretion.",
+    "The small intestine is the duodenum and ileum; the large intestine is the colon and rectum."
+   ],
+   "marks": [
+    [
+     "Order of the alimentary canal",
+     "**mouth → oesophagus → stomach → duodenum → ileum → colon → rectum → anus**"
+    ],
+    [
+     "Associated organs of the digestive system",
+     "**salivary glands** ; **pancreas** ; **liver** ; **gall bladder**"
+    ],
+    [
+     "Define ingestion",
+     "**taking** substances, e.g. food and drink, **into the body**"
+    ],
+    [
+     "Define digestion",
+     "the **breakdown of food**"
+    ],
+    [
+     "Define absorption",
+     "movement of **nutrients** from the **intestines** into the **blood**"
+    ],
+    [
+     "Define assimilation",
+     "**uptake and use** of nutrients **by cells**"
+    ],
+    [
+     "Define egestion",
+     "removal of **undigested food** from the body as **faeces**"
+    ],
+    [
+     "Roles of the liver, gall bladder and pancreas in digestion",
+     "liver **makes bile** ; gall bladder **stores bile** ; pancreas secretes **amylase, protease and lipase** ; into the **duodenum**"
+    ],
+    [
+     "Role of the oesophagus",
+     "carries food to the stomach by **peristalsis**"
+    ]
+   ]
+  },
+  {
+   "code": "7.3",
+   "title": "Physical digestion",
+   "from": [
+    "lesson-gis-y9-teeth",
+    "lesson-t07-detail-digestion"
+   ],
+   "first": "Physical digestion breaks food into smaller pieces without changing its molecules, giving enzymes a larger surface area to work on. Teeth cut and grind, the stomach churns, and bile emulsifies fat.",
+   "notes": [
+    "## Physical digestion",
+    "!def Physical digestion | The breakdown of food into smaller pieces without chemical change to the food molecules.",
+    "- Physical digestion **increases the surface area** of food for the action of **enzymes** in chemical digestion, so chemical digestion is faster.",
+    "- It happens by chewing (teeth), churning (stomach) and emulsification of fats (bile).",
+    "## Types of human teeth",
+    "| Tooth | Position | Shape | Function |",
+    "| Incisors | front | chisel-shaped, sharp edge | biting and cutting |",
+    "| Canines | either side of the incisors | pointed | gripping and tearing |",
+    "| Premolars | behind canines | broad, ridged surface | crushing and grinding |",
+    "| Molars | back | broadest, ridged surface | crushing and grinding |",
+    "- Chewing breaks food into small pieces and mixes it with saliva, making it easier to swallow.",
+    "## Structure of a tooth",
+    "- The **crown** is above the gum; the **root** is embedded in the **jaw bone** and surrounded by the **gum**.",
+    "- **Enamel**: the hard outer layer of the crown, the hardest substance in the body; resists wear from biting and grinding.",
+    "- **Dentine**: beneath the enamel; forms most of the tooth.",
+    "- **Pulp** (pulp cavity): in the centre; contains **nerves** and **blood vessels**.",
+    "- **Nerves** make the tooth sensitive; **blood vessels** supply the living cells of the tooth with oxygen and nutrients.",
+    "- **Cement**: covers the root and, with fibres, helps fix the tooth in the jaw bone.",
+    "!key Teeth are embedded in bone (the jaw) and the gums.",
+    "## The stomach in physical digestion",
+    "- The stomach wall has layers of **muscle**. They contract to **churn** the food.",
+    "- Churning breaks food into smaller pieces and **mixes** it with gastric juice, increasing the surface area for protease.",
+    "## Bile and emulsification [Extended]",
+    "- **Bile** is made in the **liver**, stored in the **gall bladder** and released into the **duodenum**.",
+    "- Bile **emulsifies** fats and oils: it breaks large fat droplets into many **small droplets**.",
+    "- This **increases the surface area** of the fat for **lipase** to act on, so chemical digestion of fat is faster.",
+    "!warn Bile contains no enzymes. Emulsification is physical digestion: the fat molecules are not changed."
+   ],
+   "watch": [
+    "Physical digestion does not change food molecules; chemical digestion does.",
+    "Bile is not an enzyme and does not digest fat; it emulsifies it.",
+    "Canines grip and tear; incisors bite and cut. Do not swap them.",
+    "The pulp contains nerves and blood vessels; enamel is the outer layer, dentine is beneath it."
+   ],
+   "marks": [
+    [
+     "Define physical digestion",
+     "breakdown of food into **smaller pieces** ; **without chemical change** to the food molecules"
+    ],
+    [
+     "Why physical digestion helps chemical digestion",
+     "**increases the surface area** of food ; for **enzymes** to act on"
+    ],
+    [
+     "Functions of the four types of teeth",
+     "incisors **bite and cut** ; canines **grip and tear** ; premolars and molars **crush and grind**"
+    ],
+    [
+     "Structure of a tooth",
+     "**enamel** outside ; **dentine** beneath ; **pulp** with **nerves and blood vessels** ; **cement** on root ; embedded in **jaw bone** and **gums**"
+    ],
+    [
+     "Role of the stomach in physical digestion",
+     "**muscles** in the wall **churn** food ; breaks it into smaller pieces / mixes with gastric juice"
+    ],
+    [
+     "Role of bile in fat digestion [Extended]",
+     "**emulsifies** fats ; large droplets into **small droplets** ; **larger surface area** for **lipase**"
+    ]
+   ]
+  },
+  {
+   "code": "7.4",
+   "title": "Chemical digestion",
+   "from": [
+    "lesson-gis-y9-stomach-liver",
+    "lesson-t07-detail-digestion",
+    "lesson-t07-detail-absorption",
+    "lesson-gis-y9-absorption"
+   ],
+   "first": "Chemical digestion uses enzymes to break large insoluble molecules into small soluble ones that can be absorbed. Amylase, proteases and lipase are made in different organs and work where the pH suits them, with stomach acid and alkaline bile setting that pH.",
+   "notes": [
+    "## Chemical digestion",
+    "!def Chemical digestion | The breakdown of large insoluble molecules into small soluble molecules.",
+    "- Chemical digestion is carried out by **enzymes**.",
+    "- It produces **small soluble molecules** that can be **absorbed** through the wall of the small intestine into the blood. Large molecules such as starch and protein are too big to be absorbed.",
+    "## The digestive enzymes",
+    "| Enzyme | Substrate | Products |",
+    "| Amylase | starch | simple reducing sugars (maltose) |",
+    "| Proteases | protein | amino acids |",
+    "| Lipase | fats and oils | fatty acids and glycerol |",
+    "## Where the enzymes are secreted and where they act",
+    "| Enzyme | Secreted by | Acts in |",
+    "| Amylase | salivary glands, pancreas | mouth, small intestine |",
+    "| Protease | stomach, pancreas | stomach, small intestine |",
+    "| Lipase | pancreas | small intestine |",
+    "- The pancreas secretes all three, into the duodenum. Chemical digestion is completed in the small intestine.",
+    "## Hydrochloric acid in gastric juice",
+    "Gastric juice, made by the stomach wall, contains protease and **hydrochloric acid**. The acid:",
+    "- **kills harmful microorganisms** in food;",
+    "- provides an **acidic pH** for **optimum enzyme activity** of the stomach protease.",
+    "!warn Hydrochloric acid does not digest protein. The protease does.",
+    "## Digestion of starch [Extended]",
+    "- **Amylase** (from salivary glands and pancreas) breaks down **starch** to **maltose**.",
+    "- **Maltase** breaks down **maltose** to **glucose**. Maltase is on the **membranes of the epithelium** lining the small intestine.",
+    "!eq starch -> maltose (amylase) -> glucose (maltase)",
+    "## Digestion of protein [Extended]",
+    "- **Pepsin** is a protease made in the stomach. It breaks down protein in the **acidic** conditions of the **stomach**.",
+    "- **Trypsin** is a protease made in the pancreas. It breaks down protein in the **alkaline** conditions of the **small intestine**.",
+    "- Each works best at the pH where it acts: pepsin about pH 2, trypsin slightly alkaline.",
+    "## Bile neutralises stomach acid [Extended]",
+    "- **Bile** is an **alkaline** mixture.",
+    "- It **neutralises** the **acidic** mixture of food and gastric juices entering the **duodenum** from the stomach.",
+    "- This provides a **suitable pH** for the enzymes in the small intestine (amylase, trypsin, lipase), which would work slowly or be denatured in acid.",
+    "| Region | Conditions | Why | Enzymes |",
+    "| Mouth | about neutral | saliva | amylase |",
+    "| Stomach | strongly acidic | hydrochloric acid | pepsin |",
+    "| Small intestine | alkaline | bile (and pancreatic juice) | amylase, trypsin, lipase, maltase |"
+   ],
+   "watch": [
+    "Amylase makes maltose, not glucose; maltase finishes the job (Extended).",
+    "Hydrochloric acid does not digest protein; it kills microorganisms and gives pepsin its acidic pH.",
+    "Bile is not an enzyme: it neutralises acid and emulsifies fat.",
+    "Lipase is secreted only by the pancreas and acts in the small intestine."
+   ],
+   "marks": [
+    [
+     "Define chemical digestion",
+     "breakdown of **large insoluble** molecules ; into **small soluble** molecules"
+    ],
+    [
+     "Why chemical digestion is needed",
+     "produces **small soluble molecules** ; that can be **absorbed** (into the blood)"
+    ],
+    [
+     "Function of amylase, protease and lipase",
+     "amylase: **starch → simple reducing sugars** ; protease: **protein → amino acids** ; lipase: **fats → fatty acids and glycerol**"
+    ],
+    [
+     "Where amylase is secreted and acts",
+     "secreted by **salivary glands** and **pancreas** ; acts in **mouth** and **small intestine**"
+    ],
+    [
+     "Where protease and lipase are secreted and act",
+     "protease: **stomach** and **pancreas**, acts in stomach and small intestine ; lipase: **pancreas**, acts in **small intestine**"
+    ],
+    [
+     "Functions of hydrochloric acid in gastric juice",
+     "**kills harmful microorganisms** in food ; provides **acidic pH** for **optimum enzyme activity**"
+    ],
+    [
+     "Digestion of starch to glucose [Extended]",
+     "amylase: starch → **maltose** ; **maltase**: maltose → **glucose** ; on **membranes of the epithelium** of small intestine"
+    ],
+    [
+     "Digestion of protein [Extended]",
+     "**pepsin** in **acidic** stomach ; **trypsin** in **alkaline** small intestine"
+    ],
+    [
+     "Role of bile in neutralisation [Extended]",
+     "bile is **alkaline** ; **neutralises acid** from stomach entering **duodenum** ; **suitable pH** for enzymes"
+    ]
+   ]
+  },
+  {
+   "code": "7.5",
+   "title": "Absorption",
+   "from": [
+    "lesson-gis-y9-absorption",
+    "lesson-t07-detail-absorption"
+   ],
+   "first": "Digested nutrients are absorbed through the wall of the small intestine into the blood, along with most of the water; the colon absorbs some more water. Villi and microvilli give a huge surface area, and capillaries and lacteals carry the nutrients away.",
+   "notes": [
+    "## Where absorption happens",
+    "!def Absorption | The movement of nutrients from the intestines into the blood.",
+    "- The **small intestine** is the region where **nutrients are absorbed**, mainly in the ileum.",
+    "- Small soluble molecules (glucose, amino acids, fatty acids and glycerol), vitamins and mineral ions are absorbed. Starch and protein must be digested first.",
+    "## Absorption of water",
+    "- **Most water** is absorbed from the **small intestine**.",
+    "- **Some** water is also absorbed from the **colon**.",
+    "- The remaining undigested food forms faeces, stored in the rectum.",
+    "## Villi and microvilli [Extended]",
+    "- The inner wall of the small intestine is covered in millions of finger-like projections called **villi** (singular villus).",
+    "- The epithelial cells on each villus have tiny folds of their cell membrane called **microvilli**.",
+    "- Villi and microvilli greatly **increase the internal surface area** of the small intestine, so nutrients are absorbed **faster**.",
+    "- The small intestine is also very long, adding to the surface area.",
+    "## Structure of a villus [Extended]",
+    "- Covered by an **epithelium** only **one cell thick**, giving a **short diffusion distance**.",
+    "- Epithelial cells have **microvilli**.",
+    "- Inside is a dense network of **blood capillaries**.",
+    "- In the centre is a **lacteal**, a vessel of the lymphatic system.",
+    "## Roles of capillaries and lacteals [Extended]",
+    "- **Capillaries** absorb **glucose** and **amino acids** (and water and ions). Blood carries them to the liver in the hepatic portal vein.",
+    "- Flowing blood carries nutrients away, keeping a **steep concentration gradient** between the gut and the blood, so absorption continues.",
+    "- The **lacteal** absorbs **fatty acids and glycerol** (the products of fat digestion), which are carried away in the **lymph**.",
+    "| Feature of villus | How it helps absorption |",
+    "| Villi and microvilli | large surface area |",
+    "| Epithelium one cell thick | short diffusion distance |",
+    "| Capillary network | carries away glucose and amino acids; maintains concentration gradient |",
+    "| Lacteal | absorbs fatty acids and glycerol into lymph |",
+    "!warn Write 'epithelium one cell thick, so a short diffusion distance', not just 'thin walls'."
+   ],
+   "watch": [
+    "Nutrients are absorbed in the small intestine, not the stomach or colon.",
+    "Most water is absorbed in the small intestine; the colon absorbs only some.",
+    "Capillaries take glucose and amino acids; the lacteal takes fatty acids and glycerol.",
+    "'One cell thick' or 'short diffusion distance' earns the mark; 'thin wall' alone may not."
+   ],
+   "marks": [
+    [
+     "Where nutrients are absorbed",
+     "the **small intestine**"
+    ],
+    [
+     "Where water is absorbed",
+     "**most** in the **small intestine** ; **some** in the **colon**"
+    ],
+    [
+     "Significance of villi and microvilli [Extended]",
+     "**increase** the **internal surface area** ; for **faster absorption**"
+    ],
+    [
+     "Structure of a villus [Extended]",
+     "**epithelium one cell thick** ; **microvilli** ; **capillary network** ; central **lacteal**"
+    ],
+    [
+     "Why the epithelium is one cell thick [Extended]",
+     "**short diffusion distance** to the blood"
+    ],
+    [
+     "Role of capillaries in villi [Extended]",
+     "absorb **glucose and amino acids** ; blood flow carries them away, keeping a **steep concentration gradient**"
+    ],
+    [
+     "Role of lacteals in villi [Extended]",
+     "absorb **fatty acids and glycerol** ; carried away in **lymph**"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "e-t07-01",
+   "tier": "core",
+   "subs": [
+    "7.2",
+    "7.4"
+   ],
+   "intro": "Fig. 1.1 shows the human digestive system.",
+   "figs": [
+    {
+     "id": "Fig. 1.1",
+     "kind": "art",
+     "key": "cs-B7.2",
+     "letters": {
+      "A": "oesophagus",
+      "B": "liver",
+      "C": "gall bladder",
+      "D": "pancreas",
+      "E": "stomach",
+      "F": "rectum"
+     },
+     "caption": "Fig. 1.1 shows the human digestive system."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 1.1",
+     "stem": "Identify the organs labelled A, C and D.",
+     "max": 3,
+     "rubric": [
+      "A oesophagus ;",
+      "C gall bladder ;",
+      "D pancreas ;"
+     ],
+     "explanation": "A is the oesophagus, C the gall bladder and D the pancreas."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 1.1",
+     "stem": "State the letter of the organ that: makes bile; stores faeces; secretes hydrochloric acid.",
+     "max": 3,
+     "rubric": [
+      "makes bile: B ;",
+      "stores faeces: F ;",
+      "secretes hydrochloric acid: E ;"
+     ],
+     "explanation": "B (liver) makes bile, F (rectum) stores faeces and E (stomach) secretes hydrochloric acid."
+    },
+    {
+     "label": "(c)",
+     "stem": "Define the term egestion.",
+     "max": 1,
+     "rubric": [
+      "removal of undigested food from the body as faeces ;"
+     ],
+     "explanation": "Egestion is the removal of undigested food from the body as faeces."
+    },
+    {
+     "label": "(d)",
+     "stem": "Describe the functions of hydrochloric acid in gastric juice.",
+     "max": 2,
+     "rubric": [
+      "kills (harmful) microorganisms / bacteria in food ;",
+      "provides acidic pH for (optimum) enzyme / protease activity ;"
+     ],
+     "explanation": "Hydrochloric acid kills harmful microorganisms in food and provides the acidic pH at which the stomach protease works best."
+    },
+    {
+     "label": "(e)",
+     "type": "mcq",
+     "stem": "Which organ secretes amylase, protease and lipase?",
+     "options": [
+      "salivary glands",
+      "stomach",
+      "pancreas",
+      "liver"
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "The pancreas secretes all three into the duodenum."
+    }
+   ]
+  },
+  {
+   "id": "e-t07-02",
+   "tier": "core",
+   "subs": [
+    "7.1"
+   ],
+   "intro": "A nutrition label gives the content of 100 g of two breakfast foods.",
+   "figs": [
+    {
+     "id": "Table 2.1",
+     "kind": "table",
+     "caption": "Table 2.1 shows the nutrients in 100 g of each food.",
+     "headers": [
+      "Nutrient",
+      "Cereal / g per 100 g",
+      "Cooked breakfast / g per 100 g"
+     ],
+     "rows": [
+      [
+       "Carbohydrate",
+       "72.0",
+       "8.5"
+      ],
+      [
+       "Fat",
+       "2.5",
+       "14.0"
+      ],
+      [
+       "Protein",
+       "10.0",
+       "12.5"
+      ],
+      [
+       "Fibre",
+       "9.0",
+       "0.8"
+      ],
+      [
+       "Calcium",
+       "0.4",
+       "0.05"
+      ],
+      [
+       "Iron",
+       "0.012",
+       "0.002"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Describe what is meant by a balanced diet.",
+     "max": 2,
+     "rubric": [
+      "all nutrients / named nutrients ;",
+      "in correct amounts / proportions ;",
+      "and enough energy for the person's needs ;",
+      "max 2"
+     ],
+     "explanation": "A balanced diet provides all the nutrients in the correct proportions and enough energy for a person's needs."
+    },
+    {
+     "label": "(b)(i)",
+     "fig": "Table 2.1",
+     "stem": "Calculate how many times more fibre there is in 100 g of cereal than in 100 g of cooked breakfast. Give your answer to one decimal place.",
+     "max": 2,
+     "rubric": [
+      "9.0 ÷ 0.8 ;",
+      "11.3 ;"
+     ],
+     "explanation": "9.0 ÷ 0.8 = 11.25, which is 11.3 to one decimal place."
+    },
+    {
+     "label": "(b)(ii)",
+     "stem": "Explain why fibre is an important part of the diet.",
+     "max": 2,
+     "rubric": [
+      "adds bulk (to food / faeces) ;",
+      "helps peristalsis / food move through the gut ;",
+      "prevents constipation ;",
+      "max 2"
+     ],
+     "explanation": "Fibre adds bulk, so the gut muscles can push food along by peristalsis, which prevents constipation."
+    },
+    {
+     "label": "(c)",
+     "fig": "Table 2.1",
+     "stem": "A student says the cooked breakfast is better for a growing teenager because it has more protein. Explain why teenagers need protein.",
+     "max": 2,
+     "rubric": [
+      "growth ;",
+      "repair (of tissues) / making new cells ;",
+      "making enzymes / antibodies ;",
+      "max 2"
+     ],
+     "explanation": "Protein provides amino acids for growth and repair of tissues, and for making enzymes and antibodies."
+    },
+    {
+     "label": "(d)",
+     "stem": "Name the deficiency disease caused by a lack of vitamin C, and one food that is a good source of vitamin C.",
+     "max": 2,
+     "rubric": [
+      "scurvy ;",
+      "citrus fruit / oranges / lemons / peppers / broccoli ;"
+     ],
+     "explanation": "Lack of vitamin C causes scurvy; oranges and other citrus fruit are good sources."
+    },
+    {
+     "label": "(e)",
+     "stem": "Rickets can occur in children who have plenty of calcium in their diet. Explain how.",
+     "max": 2,
+     "rubric": [
+      "lack of vitamin D (in diet / little sunlight) ;",
+      "vitamin D needed to absorb calcium (so bones soft / weak) ;"
+     ],
+     "explanation": "The child may lack vitamin D, from little sunlight or a poor diet. Vitamin D is needed to absorb calcium from the gut, so without it the bones are soft and weak."
+    },
+    {
+     "label": "(f)",
+     "stem": "State why iron is needed in the diet.",
+     "max": 1,
+     "rubric": [
+      "to make haemoglobin (in red blood cells) ;"
+     ],
+     "explanation": "Iron is needed to make haemoglobin, which carries oxygen in red blood cells."
+    }
+   ]
+  },
+  {
+   "id": "e-t07-03",
+   "tier": "core",
+   "subs": [
+    "7.3"
+   ],
+   "intro": "Fig. 3.1 shows a section through a human molar tooth.",
+   "figs": [
+    {
+     "id": "Fig. 3.1",
+     "kind": "art",
+     "key": "t07-tooth",
+     "letters": {
+      "A": "enamel",
+      "B": "dentine",
+      "C": "pulp cavity",
+      "D": "cement",
+      "E": "jaw bone"
+     },
+     "caption": "Fig. 3.1 shows a section through a tooth."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 3.1",
+     "stem": "Identify the parts labelled A, B, C and D.",
+     "max": 4,
+     "rubric": [
+      "A enamel ;",
+      "B dentine ;",
+      "C pulp (cavity) ;",
+      "D cement ;"
+     ],
+     "explanation": "A enamel, B dentine, C pulp cavity, D cement."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 3.1",
+     "stem": "Name two structures found in part C.",
+     "max": 2,
+     "rubric": [
+      "nerves ;",
+      "blood vessels ;"
+     ],
+     "explanation": "The pulp contains nerves and blood vessels."
+    },
+    {
+     "label": "(c)",
+     "stem": "Describe the function of molars in physical digestion.",
+     "max": 2,
+     "rubric": [
+      "crush / grind food ;",
+      "into smaller pieces / increases surface area ;"
+     ],
+     "explanation": "Molars crush and grind food into smaller pieces, increasing its surface area."
+    },
+    {
+     "label": "(d)",
+     "stem": "Define physical digestion and explain how it helps chemical digestion.",
+     "max": 3,
+     "rubric": [
+      "breakdown of food into smaller pieces ;",
+      "without chemical change to food molecules ;",
+      "increases surface area for enzymes (to act on) ;"
+     ],
+     "explanation": "Physical digestion is the breakdown of food into smaller pieces without chemical change to the food molecules. It increases the surface area of the food for enzymes to act on, so chemical digestion is faster."
+    },
+    {
+     "label": "(e)",
+     "type": "mcq",
+     "stem": "Which type of tooth is pointed and used for gripping and tearing food?",
+     "options": [
+      "incisor",
+      "canine",
+      "premolar",
+      "molar"
+     ],
+     "correct": 1,
+     "max": 1,
+     "explanation": "Canines are pointed and grip and tear food."
+    }
+   ]
+  },
+  {
+   "id": "e-t07-04",
+   "tier": "supplement",
+   "subs": [
+    "7.3",
+    "7.4"
+   ],
+   "intro": "A student investigated the effect of bile on the digestion of fat in milk. Three tubes were set up at 37 °C. Each contained 5 cm³ of milk and some sodium carbonate, which makes the mixture alkaline. As fat is digested, the fatty acids produced lower the pH. The time taken for the pH to fall to pH 7 was recorded.",
+   "figs": [
+    {
+     "id": "Table 4.1",
+     "kind": "table",
+     "caption": "Table 4.1 shows the results.",
+     "headers": [
+      "Tube",
+      "Contents added",
+      "Time for pH to fall to 7 / min"
+     ],
+     "rows": [
+      [
+       "1",
+       "1 cm³ lipase + 1 cm³ bile",
+       "4"
+      ],
+      [
+       "2",
+       "1 cm³ lipase + 1 cm³ water",
+       "11"
+      ],
+      [
+       "3",
+       "1 cm³ boiled lipase + 1 cm³ bile",
+       "did not fall in 30 min"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Name the products of the digestion of fat by lipase.",
+     "max": 2,
+     "rubric": [
+      "fatty acids ;",
+      "glycerol ;"
+     ],
+     "explanation": "Fatty acids and glycerol."
+    },
+    {
+     "label": "(b)",
+     "fig": "Table 4.1",
+     "stem": "Explain why the pH fell faster in tube 1 than in tube 2.",
+     "max": 3,
+     "rubric": [
+      "bile emulsifies fat ;",
+      "into smaller droplets ;",
+      "larger surface area for lipase ;",
+      "fatty acids produced faster ;",
+      "max 3"
+     ],
+     "explanation": "Bile emulsifies the fat, breaking large droplets into many small droplets. This gives a larger surface area for lipase to act on, so fatty acids are produced faster and the pH falls sooner."
+    },
+    {
+     "label": "(c)",
+     "fig": "Table 4.1",
+     "stem": "Explain the result for tube 3.",
+     "max": 2,
+     "rubric": [
+      "lipase denatured (by boiling) ;",
+      "active site changed shape so fat cannot fit / no fatty acids made ;",
+      "bile does not digest fat / is not an enzyme ;",
+      "max 2"
+     ],
+     "explanation": "Boiling denatured the lipase, so its active site changed shape and fat could not be digested. Bile alone does not digest fat, because it is not an enzyme."
+    },
+    {
+     "label": "(d)",
+     "stem": "Bile is also important in the duodenum for a reason other than emulsification. Explain this role.",
+     "max": 3,
+     "rubric": [
+      "bile is alkaline ;",
+      "neutralises acid / acidic mixture from stomach ;",
+      "provides suitable / optimum pH for enzymes (in small intestine) ;"
+     ],
+     "explanation": "Bile is alkaline. It neutralises the acidic mixture of food and gastric juice entering the duodenum from the stomach, providing a suitable pH for the enzymes of the small intestine."
+    },
+    {
+     "label": "(e)",
+     "stem": "State where bile is made and where it is stored.",
+     "max": 2,
+     "rubric": [
+      "made in liver ;",
+      "stored in gall bladder ;"
+     ],
+     "explanation": "Bile is made in the liver and stored in the gall bladder."
+    }
+   ]
+  },
+  {
+   "id": "e-t07-05",
+   "tier": "supplement",
+   "subs": [
+    "7.4"
+   ],
+   "intro": "Protein and starch in a meal are digested in several stages in different parts of the alimentary canal.",
+   "figs": [
+    {
+     "id": "Fig. 5.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 5.1 shows the activity of two proteases, pepsin and trypsin, at different pH values.",
+     "x": {
+      "label": "pH",
+      "min": 0,
+      "max": 12,
+      "step": 1
+     },
+     "y": {
+      "label": "Relative activity / %",
+      "min": 0,
+      "max": 100,
+      "step": 10
+     },
+     "series": [
+      {
+       "name": "Pepsin",
+       "points": [
+        [
+         1,
+         75
+        ],
+        [
+         2,
+         100
+        ],
+        [
+         3,
+         85
+        ],
+        [
+         4,
+         45
+        ],
+        [
+         5,
+         15
+        ],
+        [
+         6,
+         0
+        ]
+       ]
+      },
+      {
+       "name": "Trypsin",
+       "points": [
+        [
+         5,
+         5
+        ],
+        [
+         6,
+         30
+        ],
+        [
+         7,
+         70
+        ],
+        [
+         8,
+         100
+        ],
+        [
+         9,
+         80
+        ],
+        [
+         10,
+         35
+        ],
+        [
+         11,
+         5
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 5.1",
+     "stem": "Using Fig. 5.1, explain why pepsin works in the stomach and trypsin works in the small intestine.",
+     "max": 3,
+     "rubric": [
+      "pepsin optimum pH 2 / acidic ; stomach acidic due to hydrochloric acid ;",
+      "trypsin optimum pH 8 / alkaline ; small intestine alkaline (due to bile) ;",
+      "max 3"
+     ],
+     "explanation": "Pepsin has its optimum at pH 2, matching the acidic stomach, which contains hydrochloric acid. Trypsin has its optimum at pH 8, matching the alkaline small intestine, where bile has neutralised the acid."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 5.1",
+     "stem": "State the relative activity of trypsin at pH 6 and suggest what would happen to trypsin activity if bile did not reach the duodenum.",
+     "max": 2,
+     "rubric": [
+      "30 % ;",
+      "activity lower / pH too acidic so trypsin less active / denatured ;"
+     ],
+     "explanation": "Trypsin activity at pH 6 is 30%. Without bile the duodenum contents would stay acidic, so trypsin would be much less active or denatured."
+    },
+    {
+     "label": "(c)",
+     "stem": "Describe the digestion of starch to glucose in the alimentary canal.",
+     "max": 4,
+     "rubric": [
+      "amylase breaks down starch to maltose ;",
+      "amylase from salivary glands / pancreas ;",
+      "in mouth / small intestine ;",
+      "maltase breaks down maltose to glucose ;",
+      "maltase on membranes of epithelium (lining small intestine) ;",
+      "max 4"
+     ],
+     "explanation": "Amylase, from the salivary glands and pancreas, breaks down starch to maltose in the mouth and small intestine. Maltase, on the membranes of the epithelium lining the small intestine, breaks down maltose to glucose."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain why protein must be digested before it can be absorbed.",
+     "max": 2,
+     "rubric": [
+      "protein is a large / insoluble molecule ;",
+      "amino acids small / soluble so can pass through gut wall into blood ;"
+     ],
+     "explanation": "Proteins are large, insoluble molecules that cannot pass through the wall of the small intestine. Digestion breaks them into small soluble amino acids that can be absorbed into the blood."
+    }
+   ]
+  },
+  {
+   "id": "e-t07-06",
+   "tier": "supplement",
+   "subs": [
+    "7.5"
+   ],
+   "intro": "Fig. 6.1 shows a villus from the small intestine.",
+   "figs": [
+    {
+     "id": "Fig. 6.1",
+     "kind": "art",
+     "key": "t07-villus",
+     "letters": {
+      "A": "microvilli",
+      "B": "capillaries",
+      "C": "lacteal",
+      "D": "epithelium"
+     },
+     "caption": "Fig. 6.1 shows a section through a villus."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 6.1",
+     "stem": "Identify the structures labelled A, B and C.",
+     "max": 3,
+     "rubric": [
+      "A microvilli ;",
+      "B capillaries / capillary ;",
+      "C lacteal ;"
+     ],
+     "explanation": "A microvilli, B capillaries, C lacteal."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 6.1",
+     "stem": "Explain how the structure of the villus adapts it for absorption.",
+     "max": 4,
+     "rubric": [
+      "villi / microvilli increase surface area ;",
+      "epithelium / D one cell thick ;",
+      "short diffusion distance ;",
+      "capillaries / good blood supply carry nutrients away ;",
+      "maintains (steep) concentration gradient ;",
+      "max 4"
+     ],
+     "explanation": "Villi and microvilli give a very large surface area. The epithelium is one cell thick, so the diffusion distance is short. A dense capillary network carries absorbed nutrients away, keeping a steep concentration gradient."
+    },
+    {
+     "label": "(c)",
+     "fig": "Fig. 6.1",
+     "stem": "State which products of digestion are absorbed into structure B and which into structure C.",
+     "max": 2,
+     "rubric": [
+      "B: glucose and amino acids ;",
+      "C: fatty acids and glycerol ;"
+     ],
+     "explanation": "Glucose and amino acids enter the capillaries (B); fatty acids and glycerol enter the lacteal (C)."
+    },
+    {
+     "label": "(d)",
+     "stem": "A disease flattens the villi. The total surface area of the small intestine falls from 30 m² to 2 m². Calculate the percentage decrease and suggest one effect on the person.",
+     "max": 3,
+     "rubric": [
+      "(30 − 2) ÷ 30 × 100 ;",
+      "93 (%) / 93.3 ;",
+      "less absorption of nutrients, so weight loss / tiredness / deficiency ;"
+     ],
+     "explanation": "(30 − 2) ÷ 30 × 100 = 93.3%. Less surface area means fewer nutrients are absorbed, so the person may lose weight or show deficiency diseases."
+    },
+    {
+     "label": "(e)",
+     "stem": "State where most water is absorbed in the alimentary canal, and one other region that absorbs water.",
+     "max": 2,
+     "rubric": [
+      "small intestine ;",
+      "colon ;"
+     ],
+     "explanation": "Most water is absorbed in the small intestine; some is absorbed in the colon."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Balanced diet",
+   "back": "All the nutrients in the correct amounts and proportions, with enough energy, for a person's needs"
+  },
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Main use of carbohydrates",
+   "back": "Energy, released in respiration"
+  },
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Sources of carbohydrate",
+   "back": "Bread, rice, pasta, potatoes"
+  },
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Uses of fats and oils",
+   "back": "Energy store, insulation, making cell membranes"
+  },
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Sources of fats and oils",
+   "back": "Butter, cooking oil, nuts, cheese"
+  },
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Main use of protein",
+   "back": "Growth and repair of tissues"
+  },
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Sources of protein",
+   "back": "Meat, fish, eggs, beans"
+  },
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Why vitamin C is needed",
+   "back": "To make collagen for skin, gums and blood vessels"
+  },
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Source of vitamin C",
+   "back": "Citrus fruit"
+  },
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Why vitamin D is needed",
+   "back": "To absorb calcium for bones and teeth"
+  },
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Sources of vitamin D",
+   "back": "Oily fish, eggs; made in skin in sunlight"
+  },
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Why calcium is needed",
+   "back": "Strong bones and teeth"
+  },
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Why iron is needed",
+   "back": "To make haemoglobin, which carries oxygen"
+  },
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Sources of iron",
+   "back": "Red meat, liver, spinach"
+  },
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Why fibre is needed",
+   "back": "Adds bulk for peristalsis; prevents constipation"
+  },
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Why water is needed",
+   "back": "Solvent and transport medium"
+  },
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Cause of scurvy",
+   "back": "Lack of vitamin C"
+  },
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Cause of rickets",
+   "back": "Lack of vitamin D or calcium"
+  },
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Symptoms of scurvy",
+   "back": "Bleeding gums, poor wound healing"
+  },
+  {
+   "sub": "7.1",
+   "tier": "core",
+   "front": "Why pregnant women need more iron",
+   "back": "Extra red blood cells for mother and fetus"
+  },
+  {
+   "sub": "7.2",
+   "tier": "core",
+   "front": "Order of the alimentary canal",
+   "back": "Mouth, oesophagus, stomach, small intestine, large intestine, anus"
+  },
+  {
+   "sub": "7.2",
+   "tier": "core",
+   "front": "Parts of the small intestine",
+   "back": "Duodenum then ileum"
+  },
+  {
+   "sub": "7.2",
+   "tier": "core",
+   "front": "Parts of the large intestine",
+   "back": "Colon, rectum (then anus)"
+  },
+  {
+   "sub": "7.2",
+   "tier": "core",
+   "front": "Associated digestive organs",
+   "back": "Salivary glands, pancreas, liver, gall bladder"
+  },
+  {
+   "sub": "7.2",
+   "tier": "core",
+   "front": "Ingestion",
+   "back": "The taking of substances, e.g. food and drink, into the body"
+  },
+  {
+   "sub": "7.2",
+   "tier": "core",
+   "front": "Digestion",
+   "back": "The breakdown of food"
+  },
+  {
+   "sub": "7.2",
+   "tier": "core",
+   "front": "Absorption",
+   "back": "The movement of nutrients from the intestines into the blood"
+  },
+  {
+   "sub": "7.2",
+   "tier": "core",
+   "front": "Assimilation",
+   "back": "Uptake and use of nutrients by cells"
+  },
+  {
+   "sub": "7.2",
+   "tier": "core",
+   "front": "Egestion",
+   "back": "Removal of undigested food from the body as faeces"
+  },
+  {
+   "sub": "7.2",
+   "tier": "core",
+   "front": "Peristalsis",
+   "back": "Waves of muscle contraction in the gut wall that push food along"
+  },
+  {
+   "sub": "7.2",
+   "tier": "core",
+   "front": "Organ that makes bile",
+   "back": "Liver"
+  },
+  {
+   "sub": "7.2",
+   "tier": "core",
+   "front": "Organ that stores bile",
+   "back": "Gall bladder"
+  },
+  {
+   "sub": "7.2",
+   "tier": "core",
+   "front": "Function of the rectum",
+   "back": "Stores faeces"
+  },
+  {
+   "sub": "7.3",
+   "tier": "core",
+   "front": "Physical digestion",
+   "back": "Breakdown of food into smaller pieces without chemical change to the food molecules"
+  },
+  {
+   "sub": "7.3",
+   "tier": "core",
+   "front": "Benefit of physical digestion",
+   "back": "Larger surface area for enzymes"
+  },
+  {
+   "sub": "7.3",
+   "tier": "core",
+   "front": "Incisors",
+   "back": "Chisel-shaped front teeth: biting and cutting"
+  },
+  {
+   "sub": "7.3",
+   "tier": "core",
+   "front": "Canines",
+   "back": "Pointed teeth: gripping and tearing"
+  },
+  {
+   "sub": "7.3",
+   "tier": "core",
+   "front": "Premolars and molars",
+   "back": "Broad, ridged teeth: crushing and grinding"
+  },
+  {
+   "sub": "7.3",
+   "tier": "core",
+   "front": "Enamel",
+   "back": "Hard outer layer of the crown"
+  },
+  {
+   "sub": "7.3",
+   "tier": "core",
+   "front": "Dentine",
+   "back": "Layer beneath the enamel; most of the tooth"
+  },
+  {
+   "sub": "7.3",
+   "tier": "core",
+   "front": "Pulp",
+   "back": "Centre of tooth containing nerves and blood vessels"
+  },
+  {
+   "sub": "7.3",
+   "tier": "core",
+   "front": "Cement",
+   "back": "Covers the root; helps hold the tooth in the jaw bone"
+  },
+  {
+   "sub": "7.3",
+   "tier": "core",
+   "front": "Teeth are embedded in",
+   "back": "The jaw bone and the gums"
+  },
+  {
+   "sub": "7.3",
+   "tier": "core",
+   "front": "Stomach in physical digestion",
+   "back": "Muscular wall churns food"
+  },
+  {
+   "sub": "7.3",
+   "tier": "supplement",
+   "front": "Emulsification",
+   "back": "Bile breaks fat into small droplets, increasing surface area for lipase"
+  },
+  {
+   "sub": "7.4",
+   "tier": "core",
+   "front": "Chemical digestion",
+   "back": "Breakdown of large insoluble molecules into small soluble molecules"
+  },
+  {
+   "sub": "7.4",
+   "tier": "core",
+   "front": "Amylase",
+   "back": "Starch → simple reducing sugars"
+  },
+  {
+   "sub": "7.4",
+   "tier": "core",
+   "front": "Protease",
+   "back": "Protein → amino acids"
+  },
+  {
+   "sub": "7.4",
+   "tier": "core",
+   "front": "Lipase",
+   "back": "Fats and oils → fatty acids and glycerol"
+  },
+  {
+   "sub": "7.4",
+   "tier": "core",
+   "front": "Where amylase is secreted",
+   "back": "Salivary glands and pancreas"
+  },
+  {
+   "sub": "7.4",
+   "tier": "core",
+   "front": "Where protease is secreted",
+   "back": "Stomach and pancreas"
+  },
+  {
+   "sub": "7.4",
+   "tier": "core",
+   "front": "Where lipase is secreted and acts",
+   "back": "Secreted by the pancreas; acts in the small intestine"
+  },
+  {
+   "sub": "7.4",
+   "tier": "core",
+   "front": "Functions of hydrochloric acid",
+   "back": "Kills harmful microorganisms; acidic pH for optimum enzyme activity"
+  },
+  {
+   "sub": "7.4",
+   "tier": "supplement",
+   "front": "Maltase",
+   "back": "Breaks maltose to glucose on the membranes of the small intestine epithelium"
+  },
+  {
+   "sub": "7.4",
+   "tier": "supplement",
+   "front": "Pepsin",
+   "back": "Protease acting in the acidic stomach"
+  },
+  {
+   "sub": "7.4",
+   "tier": "supplement",
+   "front": "Trypsin",
+   "back": "Protease acting in the alkaline small intestine"
+  },
+  {
+   "sub": "7.4",
+   "tier": "supplement",
+   "front": "Bile and pH",
+   "back": "Alkaline; neutralises stomach acid entering the duodenum"
+  },
+  {
+   "sub": "7.5",
+   "tier": "core",
+   "front": "Where nutrients are absorbed",
+   "back": "Small intestine"
+  },
+  {
+   "sub": "7.5",
+   "tier": "core",
+   "front": "Where water is absorbed",
+   "back": "Mostly small intestine; some in the colon"
+  },
+  {
+   "sub": "7.5",
+   "tier": "supplement",
+   "front": "Villi",
+   "back": "Finger-like projections increasing the internal surface area of the small intestine"
+  },
+  {
+   "sub": "7.5",
+   "tier": "supplement",
+   "front": "Microvilli",
+   "back": "Tiny folds on villus epithelial cells, increasing surface area further"
+  },
+  {
+   "sub": "7.5",
+   "tier": "supplement",
+   "front": "Villus epithelium",
+   "back": "One cell thick: short diffusion distance"
+  },
+  {
+   "sub": "7.5",
+   "tier": "supplement",
+   "front": "Role of capillaries in a villus",
+   "back": "Absorb glucose and amino acids; keep concentration gradient steep"
+  },
+  {
+   "sub": "7.5",
+   "tier": "supplement",
+   "front": "Role of the lacteal",
+   "back": "Absorbs fatty acids and glycerol into lymph"
+  }
+ ]
+}

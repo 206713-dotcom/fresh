@@ -15,7 +15,6 @@
   var HIDE_KEY = 'glossaryHideMastered';     /* store -> ecbiz_glossaryHideMastered */
   var BASE_HASH = '#tool/open=glossary';
   var STATE_KEYS = ['q', 'unit', 'hide', 'flash', 'card', 'flip'];
-  var QUIZLET_URL = 'https://quizlet.com/user/Jayden_TAN53/folders/business-studies-0264';
 
   /* Full unit values match glossary.json exactly; labels match the original filter UI. */
   var UNITS = [
@@ -232,12 +231,6 @@
               '<button type="button" class="chip" data-act="flashtoggle">Launch Flashcard Mode 🎴</button>' +
             '</div>' +
           '</header>' +
-          '<div class="panel lgf-quizlet">' +
-            '<div><p class="kicker">Official Quizlet folder available</p>' +
-              '<p>Study curated Cambridge Business Studies 0264 flashcard sets and spaced ' +
-              'repetition decks on Quizlet.</p></div>' +
-            '<a class="btn small" href="' + QUIZLET_URL + '" target="_blank" rel="noopener noreferrer">Open Quizlet 0264 Folder ↗</a>' +
-          '</div>' +
           '<div class="panel lgf-bar">' +
             '<input type="search" data-role="search" autocomplete="off" aria-label="Search glossary terms" ' +
               'placeholder="Search key terms, definitions, formulas (e.g. Added Value, ROCE, JIT)..." />' +
@@ -283,8 +276,7 @@
         if (t.formula) html += '<div class="lgf-formula"><b>Formula:</b> ' + esc(t.formula) + '</div>';
         html += '<div class="lgf-note"><span class="lgf-tip">Exam Guidance: </span>' + esc(t.examAdvice) + '</div>';
         if (t.exampleContext) html += '<div class="lgf-note"><b>Context Example: </b>' + esc(t.exampleContext) + '</div>';
-        html += '</div><div class="lgf-card-foot"><span>' + esc(t.unit) + '</span>' +
-          '<a href="' + QUIZLET_URL + '" target="_blank" rel="noopener noreferrer">Quizlet Card ↗</a></div></article>';
+        html += '</div><div class="lgf-card-foot"><span>' + esc(t.unit) + '</span></div></article>';
         return html;
       }
       function renderIndex(list) {

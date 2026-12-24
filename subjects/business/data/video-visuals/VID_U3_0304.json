@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "video_id": "VID_U3_0304",
+  "scenes": {
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            {
+              "h": "Feature"
+            },
+            {
+              "h": "Sales promotion",
+              "c": "accent"
+            },
+            {
+              "h": "Advertising",
+              "c": "accent2"
+            }
+          ],
+          "rows": [
+            {
+              "l": "What it is",
+              "cells": [
+                "An incentive aimed at consumers",
+                {
+                  "t": "Paid-for communication",
+                  "c": "accent2",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Examples",
+              "cells": [
+                "Vouchers, rewards, competitions, offers",
+                "Social media, emails, leaflets, billboards"
+              ]
+            },
+            {
+              "l": "Aim",
+              "cells": [
+                {
+                  "t": "Short-term rise in sales",
+                  "c": "warn",
+                  "hl": true
+                },
+                {
+                  "t": "Builds awareness over months",
+                  "c": "good"
+                }
+              ]
+            }
+          ],
+          "note": "Launches usually need both"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "4,000 sent",
+              "s": "targeted emails to earlier earpad buyers",
+              "c": "accent"
+            },
+            {
+              "l": "800 opened",
+              "s": "the message",
+              "c": "warn"
+            },
+            {
+              "l": "120 clicked through",
+              "s": "from the email",
+              "c": "accent2"
+            },
+            {
+              "l": "30 ordered",
+              "s": "using a voucher code",
+              "c": "good"
+            }
+          ],
+          "note": "The catch: ignored mail reaches nobody"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            {
+              "h": "Nimbus One"
+            },
+            {
+              "h": "Before the offer",
+              "c": "muted"
+            },
+            {
+              "h": "With 15% off",
+              "c": "accent"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Price per unit",
+              "cells": [
+                "£120",
+                {
+                  "t": "£102",
+                  "c": "warn",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Discount per unit",
+              "cells": [
+                "None",
+                {
+                  "t": "£18 off",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "Units sold",
+              "cells": [
+                "300",
+                {
+                  "t": "400",
+                  "c": "accent"
+                }
+              ]
+            },
+            {
+              "l": "Revenue",
+              "cells": [
+                "£36,000",
+                {
+                  "t": "£40,800",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "An extra £4,800, yet £18 less on every unit"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "series": {
+          "series": [
+            {
+              "l": "Units sold",
+              "c": "accent",
+              "values": [
+                300,
+                480,
+                620,
+                360,
+                300
+              ]
+            }
+          ],
+          "xlabels": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4",
+            "Week 5"
+          ],
+          "ymax": 800,
+          "ymin": 0,
+          "yl": "Units a week",
+          "xl": "Five weeks of one discount",
+          "marks": [
+            {
+              "s": 0,
+              "i": 2,
+              "l": "Peak 620",
+              "c": "warn"
+            }
+          ],
+          "note": "Buyers learn to wait: an offer buys a spike, not a habit"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Social media",
+              "v": 10,
+              "c": "accent",
+              "hl": true,
+              "sub": "£600, 60,000 accounts"
+            },
+            {
+              "l": "Emails",
+              "v": 40,
+              "c": "warn",
+              "sub": "£200, 5,000 inboxes"
+            },
+            {
+              "l": "Leaflets",
+              "v": 160,
+              "c": "bad",
+              "sub": "£800, 5,000 homes"
+            },
+            {
+              "l": "Billboards",
+              "v": 60,
+              "c": "accent2",
+              "sub": "£2,700, 45,000 cars"
+            }
+          ],
+          "prefix": "£",
+          "note": "Cost per thousand: social media is cheapest at £10"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Target: buyers aged 18–30",
+              "s": "they search and scroll online",
+              "c": "accent"
+            },
+            {
+              "l": "Leaflets rarely reach them",
+              "s": "so print misses this group",
+              "c": "warn"
+            },
+            {
+              "l": "Social media ads plus one launch voucher",
+              "s": "£10 per thousand, every click measured",
+              "c": "good"
+            },
+            {
+              "l": "A hardware chain: billboard and leaflets",
+              "s": "older local shoppers on a busy road",
+              "c": "accent2"
+            }
+          ],
+          "note": "Match the method to the customers"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

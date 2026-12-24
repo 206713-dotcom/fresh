@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "video_id": "VID_U5_0102",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Owner's investment",
+              "s": "personal savings put in",
+              "c": "accent"
+            },
+            {
+              "l": "Retained profit",
+              "s": "earnings kept back, not paid out",
+              "c": "good"
+            },
+            {
+              "l": "Sale of unwanted assets",
+              "s": "an idle delivery van",
+              "c": "warn"
+            },
+            {
+              "l": "Releasing working capital",
+              "s": "cut inventory, chase receivables",
+              "c": "accent2"
+            }
+          ],
+          "note": "No interest to pay, but the amount is limited by what the business holds"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Outside money",
+            "Examples"
+          ],
+          "rows": [
+            {
+              "l": "Long-term",
+              "cells": [
+                "Shares, venture capital, bank loan, hire purchase, leasing, grants"
+              ]
+            },
+            {
+              "l": "Short-term",
+              "cells": [
+                "Bank overdraft, trade credit"
+              ]
+            },
+            {
+              "l": "Crowdfunding",
+              "cells": [
+                {
+                  "t": "Many small amounts raised online",
+                  "c": "accent"
+                }
+              ]
+            }
+          ],
+          "note": "Borrowed money is repaid with interest; shares can mean sharing ownership and control"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            "Bank overdraft",
+            "Trade credit"
+          ],
+          "rows": [
+            {
+              "l": "What it is",
+              "cells": [
+                "Spend past your balance, up to a limit",
+                "Pay suppliers after the invoice date"
+              ]
+            },
+            {
+              "l": "What it costs",
+              "cells": [
+                {
+                  "t": "Interest on what you use",
+                  "c": "bad"
+                },
+                {
+                  "t": "Often free",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Main risk",
+              "cells": [
+                {
+                  "t": "Expensive if it lasts",
+                  "c": "bad"
+                },
+                {
+                  "t": "Lose discounts, upset supplier",
+                  "c": "warn"
+                }
+              ]
+            }
+          ],
+          "note": "The overdraft is flexible but expensive; trade credit is often free but easily stretched too far"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Cash price",
+              "v": 9600,
+              "c": "muted",
+              "sub": "pay it all now"
+            },
+            {
+              "l": "Hire purchase",
+              "v": 10800,
+              "c": "accent",
+              "hl": true,
+              "sub": "24 × £450, you own it"
+            },
+            {
+              "l": "Leasing",
+              "v": 7680,
+              "c": "good",
+              "sub": "24 × £320, return it"
+            }
+          ],
+          "prefix": "£",
+          "max": 12000,
+          "note": "Hire purchase costs more in total, but you own the oven"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            "Bank loan",
+            "Shares"
+          ],
+          "rows": [
+            {
+              "l": "Repayments",
+              "cells": [
+                "Repay on schedule",
+                "No loan to service"
+              ]
+            },
+            {
+              "l": "Extra cost",
+              "cells": [
+                {
+                  "t": "Interest",
+                  "c": "bad"
+                },
+                {
+                  "t": "Dividends",
+                  "c": "warn"
+                }
+              ]
+            },
+            {
+              "l": "Control",
+              "cells": [
+                {
+                  "t": "Owner keeps full control",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "New shareholders have a say",
+                  "c": "warn"
+                }
+              ]
+            }
+          ],
+          "note": "Debt costs interest; equity can cost a slice of ownership"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Retained profit",
+              "v": 3500,
+              "c": "good",
+              "sub": "free internal money"
+            },
+            {
+              "l": "Owner's investment",
+              "v": 2000,
+              "c": "accent",
+              "sub": "personal money in"
+            },
+            {
+              "l": "Sale of old fridge",
+              "v": 1100,
+              "c": "warn",
+              "sub": "unwanted asset sold"
+            },
+            {
+              "l": "Bank loan",
+              "v": 3000,
+              "c": "accent2",
+              "hl": true,
+              "sub": "fills the gap"
+            }
+          ],
+          "prefix": "£",
+          "max": 10000,
+          "ref": {
+            "v": 9600,
+            "l": "Oven costs £9,600"
+          },
+          "note": "Internal money gives £6,600, so a small bank loan fills the £3,000 gap"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "topic": "unseen",
+  "films": {
+    "unseen-poetry": {
+      "scenes": [
+        {
+          "label": "",
+          "beats": [
+            { "say": "Okay, so you've definitely had this. You're in the back of a car, or on a train, pulling away from somewhere you love. And you keep looking back until the very last bit of it disappears. Nobody says anything. You just watch.", "add": [{ "icon": "boat" }] },
+            { "say": "Now a poem you've never seen before feels a bit strange too. You turn the page in the exam, and there it is, a total stranger, and you can't have revised it.", "add": [{ "big": "Reading an unseen poem" }] },
+            { "say": "So today we're going to learn a routine that works on any poem at all. We'll try it on a short poem written for this site called The Last Ferry, and by the end you'll be able to find the turn in a poem and write about both sides of it." }
+          ]
+        },
+        {
+          "label": "The question",
+          "beats": [
+            { "say": "Right, first things first. Have a look at the kind of question you get.", "add": [{ "t": "Question: Explore how the writer vividly conveys the speaker’s feelings as the ferry leaves the harbour.", "c": "white" }] },
+            { "say": "Three little words do all the work. How means methods. The words, the images, the line breaks, the order of ideas.", "add": [{ "t": "‘How’: the methods", "c": "yellow" }] },
+            { "say": "Vividly means effects. What does the reader see, or hear, or feel? And explore means don't stop at one reading. If a detail could mean two things, say so.", "add": [{ "t": "‘Vividly’: the effects on the reader", "c": "yellow" }, { "t": "‘Explore’: more than one reading", "c": "yellow" }] },
+            { "say": "And the focus, here the speaker's feelings, is your compass. It's a bit like a satnav. You can take any road you like, but you keep checking it still points at the destination. Every paragraph should say something about the focus.", "add": [{ "t": "Keep the focus in every paragraph.", "c": "green" }] }
+          ]
+        },
+        {
+          "label": "Three readings",
+          "beats": [
+            { "say": "So here's the routine. You read the poem three times, and each time you're looking for something different." },
+            { "say": "First reading, just the situation. Who's speaking, where are they, what's happening? Here it's simple. A speaker and their mother are leaving a harbour town at night, on a ferry.", "add": [{ "t": "Reading 1, the situation: who, where, what?", "c": "white" }, { "t": "A speaker and their mother leave by ferry at night.", "c": "peach" }] },
+            { "say": "Second reading, movement. Where does the mood change? Third reading, methods. Underline five or six short phrases that carry that change, and jot one precise effect next to each.", "add": [{ "t": "Reading 2, the movement: where does the mood change?", "c": "white" }, { "t": "Reading 3, the methods: five or six short phrases", "c": "white" }] },
+            { "say": "Here's something I really like. Write the situation in one plain sentence at the top of your plan. If you can't, read it again before you start. Loads of weak answers go wrong right at the start, because they've misread who's speaking." }
+          ]
+        },
+        {
+          "label": "The Last Ferry",
+          "beats": [
+            { "say": "OK, have a look at the opening.", "add": [{ "q": "a hundred faces lit by the café’s yellow glass,", "ref": "line 2" }] },
+            { "say": "It's crowded. It's warm. There's light everywhere, and it's yellow, the colour of a kitchen at night.", "add": [{ "mark": "yellow", "how": "underline", "note": "warm, homely light" }] },
+            { "say": "And then line four.", "add": [{ "q": "the harbour lights strung out like a laughing mouth.", "ref": "line 4" }] },
+            { "say": "That simile is lovely. The whole harbour turns into a face, and it's smiling at them. So why would a poet make home look this cheerful, right at the start?", "add": [{ "mark": "laughing mouth", "how": "circle", "note": "the town smiles" }] },
+            { "say": "Well, it's a bit like the last day of a holiday. The sun always seems brightest on the morning you have to leave. The poet makes the town as warm and alive as possible, so that when it's lost, we feel it properly." }
+          ]
+        },
+        {
+          "label": "The turn",
+          "beats": [
+            { "say": "Right, now for the big idea in this lesson. Most poems move from one state to another, and the place where it changes is the turn. In this poem, it's line five.", "add": [{ "q": "Then the town lets go of us. The ropes fall slack.", "ref": "line 5" }] },
+            { "say": "Have a look at that first word. Then. Little words like then, but and yet are often a sign that something's about to change.", "add": [{ "mark": "Then", "how": "box" }] },
+            { "say": "But here's the surprising part. Look at the verb. It doesn't say we sailed away. It says the town lets go of us.", "add": [{ "mark": "lets go", "how": "underline", "note": "released, almost dropped" }] },
+            { "say": "So the speaker didn't choose this. They've been released, almost dropped, like those slack ropes. A bit like when someone lets go of your hand in a crowd.", "add": [{ "chain": ["The town ‘lets go of us’", "suggests", "they did not choose to leave"] }] },
+            { "say": "And after the turn, everything shrinks. The lights become a handful of loose change, then to one, then to nothing. That line, then to one, is the shortest in the poem, so your eye sits on it, exactly the way the speaker's eye sits on that last light.", "add": [{ "q": "then to one,", "ref": "line 7" }] }
+          ]
+        },
+        {
+          "label": "Common mistake",
+          "beats": [
+            { "say": "Now, the most common mistake with an unseen poem? People spot a technique and stop. They write something like this.", "add": [{ "x": "There is personification in line 9." }] },
+            { "say": "And that's true! The sea is a long breath, drawn in and never quite let out. But naming it earns you almost nothing on its own. So when you write it, always carry on with which makes, and say what the reader sees or feels.", "add": [{ "ok": "The sea seems to hold its breath, like the speaker holding back their feelings." }] },
+            { "say": "See the difference? The second one ties the method to the focus, the speaker's feelings. That's where the marks are." },
+            { "say": "The other trap is retelling. In line eleven, the mother holds the speaker's hand. Well, yes. But why does it matter? The hand gives comfort without a single word, and that's the point you want.", "add": [{ "x": "In line 11 the mother holds the speaker’s hand." }, { "ok": "The mother’s hand gives comfort without a word." }] }
+          ]
+        },
+        {
+          "label": "Your turn",
+          "beats": [
+            { "say": "Okay, your turn. Here's the very last line of the poem.", "add": [{ "q": "Ahead, the black water opens like a page.", "ref": "line 14" }] },
+            { "say": "Is this ending hopeful, frightening, or both? And which words tell you? Pause the video if you want some more time.", "add": [{ "ask": "Is the ending hopeful, frightening, or both? Which words tell you?", "secs": 10 }] },
+            { "say": "Alright. The strongest answers say both, and they point at the words. Black water is dark and a bit scary. You can't see what's under it.", "add": [{ "mark": "black water", "how": "underline", "note": "dark and unknown" }] },
+            { "say": "But a page is blank. It hasn't been written yet. So the future is frightening, but it's also full of possibility.", "add": [{ "mark": "page", "how": "circle", "note": "an unwritten future" }] },
+            { "say": "And if you just said sad, don't worry, that's a really natural first reaction. Just push one step further and ask what the page adds." }
+          ]
+        },
+        {
+          "label": "Exam tip",
+          "beats": [
+            { "say": "And here's a tip. In the exam, always write about the last two lines. Examiners notice answers that run out of time before the ending, and the ending usually carries the poem's final attitude.", "add": [{ "icon": "clock" }] },
+            { "say": "So plan the ending into your last paragraph before you start writing. And open with an overview, something like this.", "add": [{ "ok": "The poet conveys a painful departure in which the warmth of home is replaced by darkness, silence and an uncertain future." }] },
+            { "say": "One sentence like that, straight away, tells the examiner you've understood the whole poem, not just the first line. Then each paragraph follows the poem, from the crowd, to the turn, to the silence, to the ending." }
+          ]
+        },
+        {
+          "label": "What you know now",
+          "beats": [
+            { "say": "OK, let's put it all together. Read three times. Situation, then movement, then methods.", "add": [{ "t": "Read three times: situation, movement, methods.", "c": "white" }] },
+            { "say": "Find the turn, here line five, and analyse both sides of it, because the contrast is where the meaning is.", "add": [{ "t": "Find the turn and compare both sides.", "c": "white" }] },
+            { "say": "Every method you name needs an effect, linked to the focus. And always, always reach the ending.", "add": [{ "t": "Give every method an effect, tied to the focus.", "c": "white" }, { "t": "Always reach the ending.", "c": "green" }] }
+          ]
+        },
+        {
+          "label": "",
+          "beats": [
+            { "say": "So here's one for the comments. Line twelve says neither of us says the word for what we've left. What do you think that word is? And why does the poet never tell us?", "add": [{ "q": "Neither of us says the word for what we’ve left.", "ref": "line 12" }] },
+            { "say": "There are free notes and loads more questions on Fresh at gisfresh.me. Thanks for watching, and I'll see you in the next one.", "add": [{ "end": true }] }
+          ]
+        }
+      ]
+    },
+    "unseen-prose": {
+      "scenes": [
+        {
+          "label": "",
+          "beats": [
+            { "say": "Okay, so you've definitely had this. You walk into a room that belongs to someone, maybe your gran's kitchen, and they're not there. And somehow the room tells you more about them than anything they ever said.", "add": [{ "icon": "house" }] },
+            { "say": "The mug they always use. The coat on the hook. You don't need anyone to explain how you feel. The things do it for you.", "add": [{ "big": "Reading an unseen prose passage" }] },
+            { "say": "So today we're going to read a short passage written for this site, called The Button Shop. And by the end you'll be able to show how a writer makes us feel a character's grief without ever naming it." }
+          ]
+        },
+        {
+          "label": "Prose is different",
+          "beats": [
+            { "say": "Right, so prose has no line breaks and no stanzas. So how does a writer steer your reading? Well, mostly in four ways." },
+            { "say": "First, viewpoint. Who tells the story, and how close are we to one character's thoughts? Second, detail. In a short passage, every single object is there for a reason.", "add": [{ "t": "Viewpoint: whose eyes do we see through?", "c": "white" }, { "t": "Detail: why this object?", "c": "white" }] },
+            { "say": "Third, sentences and paragraphs. Long ones can linger, and a short one can stop you dead. And fourth, what people say, and what they avoid saying.", "add": [{ "t": "Sentences: long ones linger, short ones stop you", "c": "white" }, { "t": "Speech: what is said, and what is avoided", "c": "white" }] },
+            { "say": "It's a bit like a film director. They can't tell you what to feel, so they choose exactly where to point the camera. Your job is to ask, why have you shown me this, in this order, from here?", "add": [{ "t": "Ask: why this detail, in this order, from here?", "c": "green" }] }
+          ]
+        },
+        {
+          "label": "The bell",
+          "beats": [
+            { "say": "OK, have a look at this. Amira has gone back to her grandmother's shop with the key, three weeks after it closed.", "add": [{ "q": "The bell above the door still rang, bright and stupid, as if a customer had come in for thread.", "ref": "paragraph 1" }] },
+            { "say": "Bright, on its own, is cheerful. That's a nice, welcoming bell.", "add": [{ "mark": "bright", "how": "underline", "note": "cheerful" }] },
+            { "say": "But here's the surprising part. Stupid. A bell can't be stupid. That word is Amira's judgement, not the bell's.", "add": [{ "mark": "stupid", "how": "circle", "note": "Amira’s bitterness" }] },
+            { "say": "The bell carries on as if nothing has happened, and its cheerfulness feels like an insult to her grief. You know when you're really upset and someone's ringtone goes off, all jolly? It's that.", "add": [{ "chain": ["The bell rings ‘bright and stupid’", "shows", "Amira’s anger that the world carries on"] }] },
+            { "say": "And notice, the writer never says Amira is angry. The story is in the third person, but it stays close to her, so we feel it through what she notices." }
+          ]
+        },
+        {
+          "label": "The dead shop",
+          "beats": [
+            { "say": "Now look at what happens to the shop itself.", "add": [{ "q": "Dust had settled on the counter in a thin grey skin,", "ref": "paragraph 1" }] },
+            { "say": "Skin. The shop has turned into a body, and a grey one, with no life in it.", "add": [{ "mark": "skin", "how": "circle", "note": "a lifeless body" }] },
+            { "say": "And then the shelves.", "add": [{ "q": "leaving the shelves bare as ribs.", "ref": "paragraph 1" }] },
+            { "say": "Bare as ribs. That's a simile of starvation, of something stripped. And it's hard not to think of the grandmother herself.", "add": [{ "mark": "ribs", "how": "underline", "note": "starved, stripped" }] },
+            { "say": "Then paragraph two. She expects cardamom, machine oil, the peppermints in a jar for children. And instead it smelled of nothing at all. The missing smells are the missing grandmother. And the calendar has stopped at March, as if time stopped when her life did.", "add": [{ "q": "Instead it smelled of nothing at all.", "ref": "paragraph 2" }, { "mark": "nothing at all", "how": "box" }] }
+          ]
+        },
+        {
+          "label": "Common mistake",
+          "beats": [
+            { "say": "Now, the most common mistake here? People invent a back story. They decide exactly what happened before the passage, and then write about that instead.", "add": [{ "x": "Amira’s grandmother died suddenly in March, and Amira had not visited for years." }] },
+            { "say": "We don't know any of that. You can infer that the grandmother has died, because it's all over the passage, but it's never stated. So when you write it, tie the inference to the words.", "add": [{ "ok": "The calendar ‘stopped at March’ suggests time stopped when the grandmother’s life did." }] },
+            { "say": "And a quick one. This is prose, so no poet and no stanzas. Say writer, narrator, sentence, paragraph. It sounds small, but it shows the examiner you know what you're reading.", "add": [{ "x": "In this stanza the poet shows..." }, { "ok": "In this paragraph the writer shows..." }] }
+          ]
+        },
+        {
+          "label": "Your turn",
+          "beats": [
+            { "say": "Okay, your turn. In the drawer that always stuck, Amira finds a bag of buttons, sorted into twists of newspaper and labelled in capitals. One label says this.", "add": [{ "q": "BLUE. SMALL. FOR AMIRA’S COAT.", "ref": "paragraph 3" }] },
+            { "say": "And straight after it, the last paragraph begins like this.", "add": [{ "q": "Amira sat down on the floor.", "ref": "paragraph 4" }] },
+            { "say": "Why put such a short, plain sentence right here? Pause the video if you want some more time.", "add": [{ "ask": "Why put a short, plain sentence right here?", "secs": 10 }] },
+            { "say": "Alright. The paragraphs before it are long, slow lists of things that are missing. Then the capitals suddenly bring back the grandmother's voice, her care, her love for Amira. And then this.", "add": [{ "mark": "sat down", "how": "underline", "note": "her composure gives way" }] },
+            { "say": "A short sentence after long ones often marks the moment feeling breaks through. She doesn't cry, she doesn't speak. She just sits down. And if you were tempted to say it shows she's tired, don't worry, that's what it says on the surface. The trick is asking why now." }
+          ]
+        },
+        {
+          "label": "The ending",
+          "beats": [
+            { "say": "And here's the very last sentence.", "add": [{ "q": "She held the last twist of paper in her palm for a long time before she let herself open it.", "ref": "paragraph 4" }] },
+            { "say": "Have a look at that phrase, let herself. It's as if she's been holding herself back.", "add": [{ "mark": "let herself", "how": "underline", "note": "afraid, or savouring it" }] },
+            { "say": "Maybe she's afraid of how much it will hurt. Or maybe she wants to make this last little bit of her grandmother last. And we never find out what's inside." },
+            { "say": "And here's a tip. In the exam, an open ending is not a weakness to complain about. Don't write the writer should have told us. Explore what the writer gains by leaving it open. Here, we share Amira's hesitation, so we feel it with her.", "add": [{ "t": "Open ending? Ask what the writer gains.", "c": "green" }] }
+          ]
+        },
+        {
+          "label": "What you know now",
+          "beats": [
+            { "say": "OK, let's put it all together. Read for the situation first, then the movement. This passage goes from emptiness and loss to a discovery that brings the grandmother's love back.", "add": [{ "t": "The passage moves from loss to a discovery.", "c": "white" }] },
+            { "say": "Look at viewpoint and detail. The writer shows feelings through what Amira notices, the stupid bell, the skin of dust, the ribs.", "add": [{ "t": "Feelings are shown through what Amira notices.", "c": "white" }] },
+            { "say": "Watch the pace, especially a short sentence after long ones. Infer, but only from the words. And make the ending your last point.", "add": [{ "t": "A short sentence after long ones: feeling breaks through.", "c": "white" }, { "t": "Infer only from the words.", "c": "green" }] }
+          ]
+        },
+        {
+          "label": "",
+          "beats": [
+            { "say": "So here's one for the comments. What do you think is in that last twist of paper? And does it matter that we never find out? Tell me why." },
+            { "say": "There are free notes and loads more questions on Fresh at gisfresh.me. Thanks for watching, and I'll see you in the next one.", "add": [{ "end": true }] }
+          ]
+        }
+      ]
+    },
+    "inference": {
+      "scenes": [
+        {
+          "label": "",
+          "beats": [
+            { "say": "Okay, so you've definitely done this. Your friend says, I'm fine, honestly. But they're stabbing their lunch with a fork and they won't look at you. And you just know they're not fine.", "add": [{ "icon": "eye" }] },
+            { "say": "Nobody told you. You worked it out from the clues. And that's exactly what writers want you to do.", "add": [{ "big": "Finding clues" }] },
+            { "say": "So today we're going to learn how to turn a clue into an inference, how to test it, and how to write it up. And by the end you'll be able to read a character's feelings from what they do, not what they say." }
+          ]
+        },
+        {
+          "label": "Stating and implying",
+          "beats": [
+            { "say": "Right, have a look at these two sentences, made up for this lesson.", "add": [{ "t": "Noah was impatient.", "c": "white" }] },
+            { "say": "That one states it. It just tells you.", "add": [{ "t": "This one states the feeling.", "c": "yellow" }] },
+            { "say": "Now this one.", "add": [{ "t": "Noah checked the clock three times, still wearing his coat.", "c": "white" }, { "t": "This one implies it.", "c": "yellow" }] },
+            { "say": "The second one is more vivid, because you do the work. And it leaves room. Is Noah impatient? Nervous? Desperate to leave? It could be any of those." },
+            { "say": "So an inference is a reasoned conclusion from a clue. It's not a wild guess, and it's not a summary. It's a bit like being a detective. You don't just say the butler did it. You say, the muddy boots suggest the butler did it.", "add": [{ "chain": ["A clue", "suggests", "an inference"] }] }
+          ]
+        },
+        {
+          "label": "The Visit",
+          "beats": [
+            { "say": "OK, here's a short passage written for this site, called The Visit. Mr Okafor is coming to dinner at Mrs Lin's. He arrives ten minutes early and stands on the step rather than ring the bell. Then this.", "add": [{ "q": "he held out the flowers at arm’s length, as if they belonged to someone else.", "ref": "The Visit" }] },
+            { "say": "At arm's length. He's giving the flowers, but he's also holding them as far away from himself as he can.", "add": [{ "mark": "arm’s length", "how": "underline", "note": "keeping his distance" }] },
+            { "say": "And then the simile. As if they belonged to someone else. He seems embarrassed by his own gift. He wants to give it, but he doesn't want to own what it might mean.", "add": [{ "mark": "someone else", "how": "circle", "note": "embarrassed by his gift" }] },
+            { "say": "Now here's something a bit strange. Nothing in this whole passage names a feeling. Every sentence is an action. And yet you come away certain he's nervous." }
+          ]
+        },
+        {
+          "label": "Testing it",
+          "beats": [
+            { "say": "So how do you check an inference is right? You test it against a second detail. Have a look at this short sentence.", "add": [{ "q": "He did not take off his coat.", "ref": "The Visit" }] },
+            { "say": "On its own, maybe it's just cold in the house. That's possible.", "add": [{ "mark": "coat", "how": "box" }] },
+            { "say": "But now put it next to another detail.", "add": [{ "q": "he praised the soup twice before he had tasted it", "ref": "The Visit" }] },
+            { "say": "Before he had tasted it! He's so anxious to please that he isn't even thinking about the soup. And he wiped his shoes three times on the mat. So the coat isn't about the cold. He doesn't feel at ease, or he's ready to escape.", "add": [{ "mark": "before he had tasted it", "how": "underline", "note": "anxious to please" }] },
+            { "say": "One clue can point several ways. Two clues together start to point one way. That's when your inference gets strong.", "add": [{ "chain": ["Two clues together", "point to", "one stronger reading"] }] }
+          ]
+        },
+        {
+          "label": "Common mistake",
+          "beats": [
+            { "say": "Now, the most common mistake? People turn an inference into a fact, and then build a whole paragraph on it.", "add": [{ "x": "He is in love with Mrs Lin." }] },
+            { "say": "Might be true! But the passage never says it. The opposite mistake is hedging so much that you say nothing at all.", "add": [{ "x": "Maybe he feels something, or maybe not." }] },
+            { "say": "So it's a bit like Goldilocks. Not too vague, not too certain. Commit to the reading you think is strongest, and show it comes from the evidence.", "add": [{ "ok": "His awkwardness suggests the evening matters to him more than he can show." }] },
+            { "say": "So when you write it, use words like suggests, implies, seems, perhaps. And keep linking back to the clue.", "add": [{ "t": "Use: suggests, implies, seems, perhaps", "c": "green" }] }
+          ]
+        },
+        {
+          "label": "Your turn",
+          "beats": [
+            { "say": "Okay, your turn. Here's the very end of the passage.", "add": [{ "q": "when the clock in the hall struck seven he looked at it, then quickly back at his bowl.", "ref": "The Visit" }] },
+            { "say": "Is he bored, or is he dreading something? And which word decides it for you? Pause the video if you want some more time.", "add": [{ "ask": "Is he bored, or dreading something? Which word decides it?", "secs": 10 }] },
+            { "say": "Alright. Lots of people say bored, because looking at a clock usually means I want to go home. If you were tempted by that, don't worry, that's exactly the reading the question wants you to test." },
+            { "say": "But look at quickly back. A bored person stares at the clock. He looks away fast, as if he doesn't want to be caught looking, or doesn't want to think about what seven o'clock means.", "add": [{ "mark": "quickly back", "how": "underline", "note": "dread, not boredom" }] },
+            { "say": "So I'd read it as dread, or maybe longing for whatever comes next. And see how the quickly is the evidence. That's what makes it an inference and not a guess." }
+          ]
+        },
+        {
+          "label": "The big idea",
+          "beats": [
+            { "say": "Right, now for the big idea in this lesson. To reach the top levels, you don't just explain the clue. You explain why the writer chose to imply it instead of saying it.", "add": [{ "t": "Why imply a feeling instead of stating it?", "c": "yellow" }] },
+            { "say": "Well, it makes the reader a detective, so the discovery feels earned. It's realistic, because people hide their feelings, even from themselves. And it can make us feel for a character who can't say what he means.", "add": [{ "t": "The reader becomes a detective.", "c": "white" }, { "t": "It feels real: people hide feelings.", "c": "white" }, { "t": "It makes us feel for him.", "c": "white" }] },
+            { "say": "And here's a tip. In the exam, end your paragraph with a sentence about the writer's choice. Because we are shown only what he does, we read him as Mrs Lin might. A line like that can win you the mark for how the writer creates effects.", "add": [{ "ok": "Because we only see his actions, we read him as Mrs Lin might, and feel for him." }] }
+          ]
+        },
+        {
+          "label": "What you know now",
+          "beats": [
+            { "say": "OK, let's put it all together. A text states, or it implies. An inference is a reasoned conclusion from a clue.", "add": [{ "t": "An inference: a reasoned conclusion from a clue", "c": "white" }] },
+            { "say": "Test every inference against a second detail. Two clues together make a strong reading.", "add": [{ "t": "Test it against a second detail.", "c": "white" }] },
+            { "say": "Write it confidently but carefully, with suggests and seems. And say why the writer chose to show it this way.", "add": [{ "t": "Write carefully: ‘suggests’, ‘seems’.", "c": "white" }, { "t": "Say why the writer implied it.", "c": "green" }] }
+          ]
+        },
+        {
+          "label": "",
+          "beats": [
+            { "say": "So here's one for the comments. Mr Okafor arrives ten minutes early, but then he won't ring the bell. What do those two clues suggest together? Tell me your inference, and your evidence." },
+            { "say": "There are free notes and loads more questions on Fresh at gisfresh.me. Thanks for watching, and I'll see you in the next one.", "add": [{ "end": true }] }
+          ]
+        }
+      ]
+    },
+    "unseen-shifts": {
+      "scenes": [
+        {
+          "label": "",
+          "beats": [
+            { "say": "Okay, so you've definitely had this. A snow day. You're out all morning, it's the best day ever. And then the streetlights come on, and suddenly it's cold, and your hands hurt, and the whole thing feels a bit sad.", "add": [{ "icon": "moon" }] },
+            { "say": "Same street. Same snow. But everything has changed. That's a shift, and almost every unseen text has one.", "add": [{ "big": "Tracing a shift" }] },
+            { "say": "So today we're going to find the shift in a poem written for this site called Snow Day. And by the end you'll be able to build a whole essay around one change." }
+          ]
+        },
+        {
+          "label": "Why it matters",
+          "beats": [
+            { "say": "Right, so why bother? Well, an answer that just goes through a text from top to bottom tends to turn into a list. This line does this. This line does that.", "add": [{ "t": "Top to bottom turns into a list.", "c": "white" }] },
+            { "say": "But an answer that says, the text moves from this to that, and here's how, has an argument from its very first sentence.", "add": [{ "chain": ["The text moves from one state", "to another", "and here is how"] }] },
+            { "say": "It's a bit like the difference between a shopping list and a story. Same items, maybe. But one of them goes somewhere." }
+          ]
+        },
+        {
+          "label": "Kinds of shift",
+          "beats": [
+            { "say": "So what kinds of shift should you look for? The big one is mood or tone. Watch for but, then, yet, and a change in the kind of adjectives.", "add": [{ "t": "Mood or tone: watch for but, then, yet", "c": "white" }] },
+            { "say": "Then time, so a change of tense. Place or focus, where the view widens or narrows to one object. And voice, like I turning into we.", "add": [{ "t": "Time: a change of tense", "c": "white" }, { "t": "Place or focus: the view widens or narrows", "c": "white" }, { "t": "Voice: ‘I’ becomes ‘we’", "c": "white" }] },
+            { "say": "And pace. Long sentences giving way to short ones. Oh, and if it's a sonnet, look for the volta, the turn, often at line nine or the final couplet.", "add": [{ "t": "Pace: long sentences, then short", "c": "white" }, { "t": "In a sonnet: the volta, the turn", "c": "yellow" }] }
+          ]
+        },
+        {
+          "label": "Before",
+          "beats": [
+            { "say": "OK, have a look at how Snow Day begins.", "add": [{ "q": "All morning the street was ours:", "ref": "line 1" }] },
+            { "say": "Ours. The children own the street. That's freedom, and control.", "add": [{ "mark": "ours", "how": "circle", "note": "the street is theirs" }] },
+            { "say": "Then there's this lovely image.", "add": [{ "q": "our breath hung up like washing in the air.", "ref": "line 3" }] },
+            { "say": "Washing. It's warm and homely, like a back garden on a Monday. Even the cold air feels cosy.", "add": [{ "mark": "washing", "how": "underline", "note": "warm, homely" }] },
+            { "say": "And Mum called us in at four. We didn't hear. Short, confident sentences. Then, we built a wall and named it, built a door. They're totally absorbed. The game matters more than anything." }
+          ]
+        },
+        {
+          "label": "The turn",
+          "beats": [
+            { "say": "Right, now for the big idea in this lesson. Here's line six.", "add": [{ "q": "Then the lamps came on, one by one,", "ref": "line 6" }] },
+            { "say": "Then. There it is, the signal word. And the lamps come on gently, one by one. But it means the day, and the game, is over.", "add": [{ "mark": "Then", "how": "box" }] },
+            { "say": "And straight after it.", "add": [{ "q": "and the snow went blue, and the wall was only snow,", "ref": "line 7" }] },
+            { "say": "Blue is a cold colour. The warmth has gone.", "add": [{ "mark": "blue", "how": "underline", "note": "a cold colour" }] },
+            { "say": "But here's the surprising part. Only. Remember, they named that wall. It was a real place in their game. And now one tiny word shrinks it back to what it always was. Just snow.", "add": [{ "mark": "only", "how": "circle", "note": "the magic shrinks" }] },
+            { "say": "And notice all the ands. The sentence just keeps going, and, and, and, so the changes pile up, as if the speaker notices them all at once. It's like when you look up from your phone and realise it's dark." }
+          ]
+        },
+        {
+          "label": "Common mistake",
+          "beats": [
+            { "say": "Now, the most common mistake? People spot the shift, and then write this.", "add": [{ "x": "The mood changes in the poem." }] },
+            { "say": "Well, yes. But where, and how? So when you write it, point to the exact word or sentence where it happens, and say what it does.", "add": [{ "ok": "At ‘Then the lamps came on’, short, confident sentences give way to one long, drifting sentence." }] },
+            { "say": "The other mistake is only writing about one side. Collect evidence from before and after, and compare them. And if a text changes gradually, don't force one neat turn. Just say, the mood darkens gradually, first this, then that." }
+          ]
+        },
+        {
+          "label": "Your turn",
+          "beats": [
+            { "say": "Okay, your turn. The snowman faces the wrong way, out towards the road, and then the poem ends like this.", "add": [{ "q": "as if he were waiting for someone", "ref": "line 9" }, { "q": "who had already gone.", "ref": "line 10" }] },
+            { "say": "Who, or what, might have already gone? What bigger loss could this be about? Pause the video if you want some more time.", "add": [{ "ask": "Who, or what, has already gone?", "secs": 10 }] },
+            { "say": "Alright. You can read it as the children, who've gone in. But the line break leaves that last phrase all on its own, and that makes it feel bigger than one afternoon.", "add": [{ "mark": "already gone", "how": "underline", "note": "time passing, lost childhood" }] },
+            { "say": "So a strong answer says it might be about time passing, or childhood itself slipping away. The kids have already gone from the game, and they can't get back to it. And if you said the snowman is lonely, that's a great start. Just ask what he stands for." }
+          ]
+        },
+        {
+          "label": "Exam tip",
+          "beats": [
+            { "say": "And here's a tip. In the exam, name the shift in your very first sentence. Both sides of it.", "add": [{ "ok": "The poem moves from the joy of a children’s game to a sudden sense of loss as night falls." }] },
+            { "say": "Then your paragraphs almost write themselves. The first state. The moment of change. The second state. And the ending.", "add": [{ "t": "Paragraph 1: the first state", "c": "white" }, { "t": "Paragraph 2: the moment of change", "c": "white" }, { "t": "Paragraph 3: the second state", "c": "white" }, { "t": "Paragraph 4: the ending", "c": "white" }] },
+            { "say": "And by the way, check the start of each stanza and the last two lines. That's where shifts love to hide." }
+          ]
+        },
+        {
+          "label": "What you know now",
+          "beats": [
+            { "say": "OK, let's put it all together. Find the shift, and use it as your argument, so the essay goes somewhere.", "add": [{ "t": "Make the shift your argument.", "c": "white" }] },
+            { "say": "Look for the signals, like then, but and yet, a change of tense, or long sentences turning short, or short turning long.", "add": [{ "t": "Signals: then, but, yet, a new tense, a change of pace", "c": "white" }] },
+            { "say": "Read both sides and compare them, with exact words. And let the ending tell you what the change finally means.", "add": [{ "t": "Compare both sides, with exact words.", "c": "white" }, { "t": "The ending shows what the change means.", "c": "green" }] }
+          ]
+        },
+        {
+          "label": "",
+          "beats": [
+            { "say": "So here's one for the comments. The snowman faced the wrong way, out towards the road. Why do you think the poet turned him round? Tell me what you think." },
+            { "say": "There are free notes and loads more questions on Fresh at gisfresh.me. Thanks for watching, and I'll see you in the next one.", "add": [{ "end": true }] }
+          ]
+        }
+      ]
+    }
+  }
+}

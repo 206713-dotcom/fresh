@@ -77,6 +77,7 @@
 
   /* the marker (js/views/ai-marker.js) through the practice module, which loads it unchanged */
   const BP = () => window.BizPractice || null;
+  const modelHtml = (t, marks) => BP() && BP().modelHtml ? BP().modelHtml(t, marks) : para(t);
   const loadMarker = () => BP() ? BP().load() : Promise.reject(new Error('The marker is not available on this page.'));
   const aiPanel = (host, cleanups) => { const P = BP(); if (!P || !host) return; host.innerHTML = P.panelHtml(); const off = P.mountPanel(host); if (typeof off === 'function') cleanups.push(off); };
   const aiBusyText = () => { const A = window.EC && window.EC.ai; return A && A.isReady && A.isReady() && A.getMode && A.getMode() !== 'instant' ? 'The local AI is marking… this can take a minute an answer.' : 'Marking…'; };
@@ -95,7 +96,9 @@
     return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${r.isAiEvaluated ? 'Marked by the local AI' : 'Marked by the instant examiner'}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p></div></div>${localFailNote(r)}
       ${Object.keys(AO).some(k => ao[k] && ao[k].max) ? `<div class="wr-sec wr-ao"><h5>Assessment objectives</h5>${Object.keys(AO).filter(k => ao[k] && ao[k].max).map(k => `<div><span>${AO[k]}</span><span class="meter"><i style="--v:${Math.round(num(ao[k].score) / num(ao[k].max) * 100)}%"></i></span><b>${num(ao[k].score)}/${num(ao[k].max)}</b>${ao[k].feedback ? `<small>${esc(ao[k].feedback)}</small>` : ''}</div>`).join('')}</div>` : ''}
       ${list('What worked', r.strengths)}${list('How to reach full marks', r.improvements)}
-      ${(r.modelAnswerSnippet || model) ? `<details class="wr-model"><summary>Model answer</summary>${para(r.modelAnswerSnippet || model)}</details>` : ''}</div>`;
+      ${Array.isArray(r.marksAwarded) && r.marksAwarded.length ? `<div class="wr-sec wr-marks"><h5>Mark by mark</h5><p style="margin:0 0 6px"><small>Each quote is copied exactly from your answer. A mark with no quote is not awarded.</small></p><ol>${r.marksAwarded.map(m => `<li><b>${esc(m.ao)} +${esc(m.mark)}</b><blockquote>${esc(m.quote)}</blockquote><small>${esc(m.why)}</small></li>`).join('')}</ol></div>` : ''}
+      ${Array.isArray(r.marksWithheld) && r.marksWithheld.length ? `<div class="wr-sec wr-held"><h5>Marks withheld</h5><ul>${r.marksWithheld.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+      ${(r.modelAnswerSnippet || model) ? `<details class="wr-model"><summary>Model answer</summary>${modelHtml(r.modelAnswerSnippet || model, max)}</details>` : ''}</div>`;
   }
   const mark = payload => loadMarker().then(EC => Promise.resolve(EC.autoMark(payload))).then(r => { if (!r) throw new Error('The answer could not be marked.'); return r; });
   /* one submission record in the shape the old progress dashboard reads (ecbiz_submissions) */
@@ -137,15 +140,23 @@
     ['sheets', 'Chapter sheets', 'Printable one-page sheets for each section.', 'Revision'],
     ['formulas', 'Formulas', 'All 17 syllabus formulas with live search.', 'Revision'],
     ['boss', 'Boss battle', 'Beat six Business bosses with the question bank and earn GIS Points.', 'Play and focus'],
+    /* The 3D lab is its own page (learn/lab/), not a tool page inside the app: t[4] carries its real
+       address so the Tools card and the chip row link straight to it. */
+    ['lab3d', '3D lab', 'Walk the Hearth & Grain bakery: ingredients, packaging and energy, what the £2.50 loaf is made of.', 'Play and focus', 'lab/'],
     ['focus', 'Study space', 'A focus timer and a calm study room with ambient sound.', 'Play and focus'],
     ['themes', 'Theme shop', 'Five site themes; unlock with GIS Points.', 'Play and focus'],
-    ['avatar', 'Avatar studio', 'Dress your scholar with unlocked cosmetics.', 'Play and focus'],
   ];
-  const CHIP = { progress: 'Progress', checklist: 'Checklist', review: 'Review', achievements: 'Achievements', mocks: 'Mock exams', marker: 'Local AI', papers: 'Past papers', quiz: 'Challenge', drill: 'Drill', compare: 'Compare', sheets: 'Sheets', formulas: 'Formulas', boss: 'Boss battle', focus: 'Study space', themes: 'Themes', avatar: 'Avatar' };
-  const ALIAS = { 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review', 'avatar-studio': 'avatar' };
+  /* The "Take the tour" card for the Tools page. It is deliberately not in
+     `list`: that array drives the tool-page chip row, whose order and count
+     are pinned by tests/tools-nav.test.mjs. tour.js appends this card to the
+     Tools page's "Also here" row instead, in the same .toolcard style. */
+  const TOUR = { name: 'tour', title: 'Take the tour', description: 'A quick, skippable look at where everything lives.' };
+  const CHIP = { progress: 'Progress', checklist: 'Checklist', review: 'Review', achievements: 'Achievements', mocks: 'Mock exams', marker: 'Local AI', papers: 'Past papers', quiz: 'Challenge', drill: 'Drill', compare: 'Compare', sheets: 'Sheets', formulas: 'Formulas', boss: 'Boss battle', lab3d: '3D lab', focus: 'Study space', themes: 'Themes' };
+  const ALIAS = { 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review' };
   const info = name => list.find(t => t[0] === name);
   const crumbs = title => `<nav class="crumbs" aria-label="Breadcrumb"><a href="#business">Business</a><span><a href="#tools">Tools</a></span><span>${esc(title)}</span></nav>`;
-  const jump = name => `<nav class="bt-jump" aria-label="Tools">${list.map(t => `<a class="chip${t[0] === name ? ' is-on' : ''}" href="#tool/${t[0]}"${t[0] === name ? ' aria-current="page"' : ''}>${esc(CHIP[t[0]] || t[1])}</a>`).join('')}<a class="chip bt-jump-all" href="#tools">All tools</a></nav>`;
+  /* the tools of the same group; the rest are in the Menu and on the Tools page */
+  const jump = name => `<nav class="bt-jump" aria-label="Tools">${list.map(t => `<a class="chip${t[0] === name ? ' is-on' : ''}${t[3] === (info(name) || [])[3] ? '' : ' is-far'}" href="${t[4] || '#tool/' + t[0]}"${t[0] === name ? ' aria-current="page"' : ''}>${esc(CHIP[t[0]] || t[1])}</a>`).join('')}<a class="chip bt-jump-all" href="#tools">All tools</a></nav>`;
   const navHtml = name => {
     const t = info(name);
     if (!t) return '';
@@ -162,6 +173,8 @@
     document.title = `${t[1]} · EcBiz Business`;
     host.innerHTML = shell(name, t);
     const root = host.querySelector('.bt-page'), body = root.querySelector('.bt-body'), cleans = [];
+    /* Scroll the active tool chip into view on the horizontal nav row (phone). */
+    try { const on = root.querySelector('.bt-jump .chip.is-on'); if (on) on.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' }); } catch (e) { }
     root.addEventListener('click', e => { const u = e.target.closest('[data-bt-unit]'); if (u) practiceUnit(u.dataset.btUnit); });
     const ctx = { root, body, arg: arg == null ? '' : String(arg), cleanup: f => cleans.push(f), alive: () => root.isConnected };
     try { const r = PAGES[name](ctx); if (typeof r === 'function') cleans.push(r); else if (r && typeof r.then === 'function') r.catch(err => fail(body, err)); }
@@ -193,7 +206,7 @@
   const AO_META = [{ key: 'ao1', name: 'Knowledge', desc: 'Vocabulary and definitions' }, { key: 'ao2', name: 'Application', desc: 'Case study integration' }, { key: 'ao3', name: 'Analysis', desc: 'Causal chains of reasoning' }, { key: 'ao4', name: 'Evaluation', desc: 'Justified recommendations' }];
   const RECORD_FIELDS = ['studentAnswer', 'answer', 'questionTitle', 'question', 'prompt', 'result', 'totalScore', 'aoBreakdown', 'maxMarks', 'marks', 'wordCount', 'timeSpentSeconds'];
   /* keys that hold question banks or settings, not answers (the old dashboard counted some of them by mistake) */
-  const NOT_ANSWERS = /^ecbiz_(mcq_review|mcq_wrong|boss_wrong_questions|question_flags|flagged_question_ids|quickquiz_state|challenge_history|finance_exam_draft|recall_ratings|claimed_achievements|avatar_customization|bookmarked_questions|boss_filters|mocks_results)$/;
+  const NOT_ANSWERS = /^ecbiz_(mcq_review|mcq_wrong|mcq_completed|mcq_correct|mcq_acc_answered|mcq_acc_correct|mcq_by_source|mcq_migrated_v1|mcq_migrated_v2|boss_wrong_questions|question_flags|flagged_question_ids|quickquiz_state|challenge_history|finance_exam_draft|recall_ratings|claimed_achievements|avatar_customization|bookmarked_questions|boss_filters|mocks_results)$/;
   const looksLikeRecord = v => isObj(v) && RECORD_FIELDS.some(f => has(v, f));
   const parseV = raw => { try { return JSON.parse(raw); } catch (e) { return raw; } };
   function normalise(raw, sourceKey) {
@@ -223,7 +236,7 @@
         const tryRecord = (item, src) => { if (!looksLikeRecord(item)) return; const rec = normalise(item, src), d = 'r:' + (rec.id || (rec.questionId + '|' + rec.timestamp) || src); if (has(seen, d)) return; seen[d] = 1; records.push(rec); added++; };
         if (Array.isArray(value)) value.forEach(it => tryRecord(it, key)); else if (looksLikeRecord(value)) tryRecord(value, key); else if (isObj(value)) Object.keys(value).forEach(k => { if (looksLikeRecord(value[k])) tryRecord(value[k], k); });
         if (added > 0 && /submission|result|response/i.test(key) && submissionKeys.indexOf(key) < 0) submissionKeys.push(key);
-        if (added === 0 && /answer|draft/i.test(key)) { if (Array.isArray(value)) value.forEach(it => addDraft(it, key)); else if (isObj(value)) Object.keys(value).forEach(k => addDraft(value[k], k)); else addDraft(value, key); }
+        if (added === 0 && /answer|draft/i.test(key)) { if (Array.isArray(value)) value.forEach(it => addDraft(it, key)); else if (isObj(value)) Object.keys(value).forEach(k => addDraft(value[k], k)); else if (typeof value === 'string') addDraft(value, key); }
       }
     } catch (e) { }
     const W = N.get('biz.written', {}) || {};
@@ -237,12 +250,12 @@
     return { records, drafts, ratings, submissionKeys };
   }
   function siteNumbers() {
-    const done = N.get('biz.done', []) || [], stats = N.get('biz.stats', { c: 0, cr: 0 }) || {}, syl = N.get('biz.syl', []) || [];
+    const done = N.get('biz.done', []) || [], syl = N.get('biz.syl', []) || [];
     const lessons = window.BIZ && window.BIZ.LESSONS ? window.BIZ.LESSONS.length : 24;
     let cards = { mastered: 0, learning: 0, due: 0, total: 0 };
     try { const R = N.get('biz.cards', {}) || {}, ids = Object.keys(R); if (window.FreshCards && ids.length) { const s = window.FreshCards.summary('biz.cards', ids); cards = Object.assign({ total: ids.length }, s); } } catch (e) { }
     const mocks = S.arr('mocks_results');
-    return { done: Array.isArray(done) ? done.length : 0, lessons, mcq: num(stats.c), mcqRight: num(stats.cr), syl: Array.isArray(syl) ? syl.length : 0, cards, mocks, rated: Object.keys(S.obj('subpoint_ratings_v2')).length, focus: num(S.get('completed_focus_sessions', S.get('studySessions', 0))), mcqDone: num(S.get('mcq_completed', 0)), mcqCorrect: num(S.get('mcq_correct', 0)) };
+    return { done: Array.isArray(done) ? done.length : 0, lessons, mcq: num(S.get('mcq_completed', 0)), mcqRight: num(S.get('mcq_correct', 0)), syl: Array.isArray(syl) ? syl.length : 0, cards, mocks, rated: Object.keys(S.obj('subpoint_ratings_v2')).length, focus: num(S.get('completed_focus_sessions', S.get('studySessions', 0))) };
   }
   /* Unit strength (progress.js, performance build): per unit, checklist ratings (hard 0, moderate 50, easy 100), marked
      answers and Wrong Only quiz entries are averaged, weighted by how much evidence each unit has */
@@ -259,6 +272,66 @@
     U.forEach(u => { u.pct = u.ev ? Math.round(u.sum / u.ev) : null; u.label = u.pct == null ? '' : u.pct >= 80 ? 'Strong' : u.pct >= 50 ? 'Getting there' : 'Needs work'; });
     const ev = U.filter(u => u.pct != null); let hi = null, lo = null; ev.forEach(u => { if (!hi || u.pct > hi.pct) hi = u; if (!lo || u.pct < lo.pct) lo = u; });
     return `<h3 class="bt-h3">Unit strength</h3><p class="hm-note">Based on your marked answers, checklist ratings and quiz results, in syllabus order.${ev.length >= 2 ? ` Needs work: Unit ${lo.unit} ${esc(lo.title)}. Strongest: Unit ${hi.unit} ${esc(hi.title)}.` : ''}</p><div class="bt-units">${U.map(u => `<a class="bt-unit" href="#s${u.unit}" style="${secHue(u.unit)}"><span class="bt-unit-n">${u.unit}</span><span class="bt-unit-m"><b>${esc(u.title)}${ev.length >= 2 && u === hi ? ' <i class="bt-pill">Strongest unit</i>' : ''}</b><span class="meter"><i style="--v:${u.pct || 0}%"></i></span><small>${u.pct == null ? 'No data yet · 0 attempts' : plural(u.attempts, 'attempt') + ' · ' + u.label}</small></span><b class="bt-unit-p">${u.pct == null ? '—' : u.pct + '%'}</b></a>`).join('')}</div>`;
+  }
+  /* Ranked weakest topics (item 11). Two merged sources:
+     - syllabus points rated Hard or Moderate in the checklist (the page's own
+       per-topic evidence; unrated points are never listed);
+     - practice accuracy per unit, from the records the unit buckets use.
+     Order: rated-hard points, then rated-moderate points, then units by
+     ascending accuracy; ties by fewer attempts, then name. Read-only. */
+  const WEAK_CAP = 8;
+  const WEAK_RANK = { hard: 0, moderate: 1 };
+  function weakTopics(recs, syl, rv) {
+    const by = {}, seen = {};
+    (Array.isArray(syl) ? syl : []).forEach(p => {
+      if (!isObj(p) || p.id == null) return;
+      const rating = String((rv || {})[p.id] || '').toLowerCase();
+      if (!has(WEAK_RANK, rating)) return;
+      const section = unitOf(p.sectionCode) || unitFromId(p.id);
+      by['p:' + p.id] = {
+        kind: 'point', rank: WEAK_RANK[rating], rating: rating,
+        name: String(p.text || p.subtopicTitle || p.id),
+        section: section, subtopic: String(p.subtopicCode || ''),
+        unit: section, attempts: 0, pct: null
+      };
+    });
+    (Array.isArray(recs) ? recs : []).forEach(r => {
+      if (!isObj(r) || !(num(r.maxMarks) > 0)) return;
+      const k0 = (r.id || r.questionId || '') + '|' + (r.timestamp || '') + '|' + r.totalScore + '|' + r.maxMarks;
+      if (seen[k0]) return; seen[k0] = 1;
+      const unit = unitOf(r.unit) || unitFromId(r.questionId || r.id);
+      if (!unit || !SECTION_NAMES[unit]) return;
+      const k = 'u' + unit;
+      const b = by[k] || (by[k] = { kind: 'unit', rank: 2, unit: unit, name: SECTION_NAMES[unit], score: 0, max: 0, attempts: 0 });
+      b.score += num(r.totalScore); b.max += num(r.maxMarks); b.attempts++;
+    });
+    return Object.keys(by).map(k => {
+      const b = by[k];
+      if (b.kind === 'unit') { b.pct = Math.max(0, Math.min(100, Math.round(b.score / b.max * 100))); delete b.score; delete b.max; }
+      return b;
+    }).sort((a, b) => {
+      if (a.rank !== b.rank) return a.rank - b.rank;
+      if (a.kind === 'unit' && a.pct !== b.pct) return a.pct - b.pct;
+      if (a.attempts !== b.attempts) return a.attempts - b.attempts;
+      return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
+    });
+  }
+  function weakSection(recs, showAll, syl, rv) {
+    const topics = weakTopics(recs, syl, rv);
+    const head = '<h2>Weakest topics first</h2><p class="hm-note">Rated-hard syllabus points first, then rated-moderate points, then units by lowest accuracy. Unrated points are not listed.</p>';
+    if (!topics.length) {
+      return `<section class="bt-sec panel bt-pad biz-weak" id="pg-weak">${head}<div class="bt-empty"><p>This list appears after you rate a few syllabus points or answer some practice questions — it ranks the topics you find hardest.</p><a class="btn small" href="#tool/checklist">Rate syllabus points</a> <a class="btn small" href="#practice">Start practising</a></div></section>`;
+    }
+    const rows = showAll ? topics : topics.slice(0, WEAK_CAP);
+    const list = rows.map((t, i) => {
+      if (t.kind === 'point') {
+        const dest = t.section ? '#tool/checklist/' + t.section : '#tool/checklist';
+        return `<div class="bt-hist-row"><div><b title="${esc(t.name)}">${i + 1}. ${esc(t.name)}</b><small>Rated ${esc(t.rating)} · Section ${esc(t.section || '—')}${t.subtopic ? ' · ' + esc(t.subtopic) : ''}</small></div><span>${t.rating === 'hard' ? 'Hard' : 'Moderate'}</span><a class="chip" href="${dest}" title="Open the checklist at this point's section, where it has its own recall quiz">Practise this topic</a></div>`;
+      }
+      return `<div class="bt-hist-row"><div><b>${i + 1}. ${esc(t.name)}</b><small>Unit ${t.unit} · ${plural(t.attempts, 'attempt')}</small></div><span>${t.pct}%</span><a class="chip" href="#practice" data-bt-unit="${t.unit}">Practise this topic</a></div>`;
+    }).join('');
+    const more = topics.length > WEAK_CAP ? `<button type="button" class="chip" data-bt="weak">${showAll ? 'Show fewer' : 'Show all ' + topics.length + ' topics'}</button>` : '';
+    return `<section class="bt-sec panel bt-pad biz-weak" id="pg-weak">${head}<div class="bt-hist biz-weak-list">${list}</div>${more}</section>`;
   }
   function buildCsv(data, syl, lessons) {
     const rows = [['Subject', 'Activity', 'Item', 'Status', 'Answer', 'Details', 'Updated at'], ['Fresh', 'GIS Points', 'Balance', String(balance()), '', '', ''], ['Business Studies', 'Quick Quiz', 'MCQs completed', S.raw('ecbiz_mcq_completed') || '0', '', '', ''], ['Business Studies', 'Quick Quiz', 'MCQs correct', mcqAnsweredLine(), '', '', '']];
@@ -279,7 +352,7 @@
   }
   PAGES.progress = ({ body }) => {
     const csvData = Promise.all([getJSON('syllabus-static.json').catch(() => []), getJSON('lessons.json').catch(() => [])]);
-    let open = -1;
+    let open = -1, weakAll = false, sylPoints = null;
     function draw() {
       const data = collectData(), recs = data.records, graded = recs.filter(r => r.maxMarks > 0);
       let earned = 0, max = 0; graded.forEach(r => { earned += r.totalScore; max += r.maxMarks; });
@@ -293,20 +366,21 @@
         <div class="bt-actions"><button type="button" class="btn small" data-bt="csv">Download progress CSV</button>${data.submissionKeys.length ? '<button type="button" class="chip bt-danger" data-bt="clear">Clear history</button>' : ''}<a class="chip" href="#tool/checklist">Syllabus checklist ${ARROW}</a><p class="bt-err" role="alert" hidden></p></div>
         <nav class="bt-anchors" aria-label="On this page"><a href="#" data-bt-to="pg-sum">Summary</a><a href="#" data-bt-to="pg-site">Study site</a><a href="#" data-bt-to="pg-skills">Skills breakdown</a><a href="#" data-bt-to="pg-hist">Saved answers</a></nav>
         <section class="bt-stats" id="pg-sum" aria-label="Progress summary">
-          ${stat('Questions practised', recs.length, 'Across the 2, 4, 6, 8 and 12-mark tiers', '<a href="#" data-bt-to="pg-hist">Review saved answers →</a>')}
+          ${stat('Written questions practised', recs.length, 'Written 2, 4, 6, 8 and 12-mark answers only — multiple choice counts on the MCQ card', '<a href="#" data-bt-to="pg-hist">Review saved answers →</a>')}
           ${stat('Average mark', avg + '%', `${earned} / ${max} marks earned`, '<a href="#" data-bt-to="pg-skills">See marks by skill →</a>')}
           ${stat('Projected grade', grade ? grade.grade : '—', grade ? grade.label : 'Complete one question to see it', '<a href="#practice">Continue exam practice →</a>')}
           ${stat('0264 glossary mastery', `${mastered} / ${totalTerms}`, `${Math.round(mastered / totalTerms * 100)}% of the syllabus vocabulary mastered`, '<a href="#terms">Open key terms →</a>')}
         </section>
         <section class="bt-sec" id="pg-site"><h2>In the study site</h2><div class="bt-stats bt-stats-6">
           ${stat('Lessons done', `${site.done} / ${site.lessons}`, 'Marked as done in the lessons', '<a href="#business">All lessons →</a>')}
-          ${stat('Multiple choice', `${site.mcqRight} / ${site.mcq}`, `answered correctly in lessons · ${mcqAnsweredLine()}`, '<a href="#tool/drill">MCQ drill →</a>')}
+          ${stat('Multiple choice', String(site.mcq), `MCQs answered · ${mcqAnsweredLine()}`, '<a href="#tool/drill">MCQ drill →</a>')}
           ${stat('Checklist', `${site.rated} / 254`, `syllabus points rated · ${site.syl} ticked as known in lessons`, '<a href="#tool/checklist">Rate points →</a>')}
           ${stat('Flashcards', `${site.cards.mastered}`, `mastered · ${site.cards.learning || 0} learning · ${site.cards.due || 0} due`, '<a href="#flashcards">Flashcards →</a>')}
           ${stat('Mock exams', site.mocks.length, site.mocks.length ? `best ${best}% · last ${dateLabel(site.mocks[0].date)}` : 'None taken yet', '<a href="#tool/mocks">Take a mock →</a>')}
           ${stat('Focus sessions', site.focus, 'completed in the study space', '<a href="#tool/focus">Study space →</a>')}
         </div></section>
         <section class="bt-sec panel bt-pad" id="pg-skills"><h2>Skills breakdown</h2><div class="bt-ao">${AO_META.map(m => { const t = aoT[m.key], p = t.max ? Math.round(t.score / t.max * 100) : 0; return `<div class="bt-ao-card"><div><b>AO${m.key.slice(2)} ${m.name}</b><span>${p}%</span></div><span class="meter"><i style="--v:${p}%"></i></span><small>${t.score} / ${t.max} marks (${m.desc})</small></div>`; }).join('')}</div>${recs.some(r => r.source === 'site') ? '<p class="hm-note">Answers marked in the study site’s Practice count towards your marks and grade; their skills breakdown is shown with each result there.</p>' : ''}${unitStrength(recs.filter(r => r.source === 'site'))}</section>
+        ${weakSection(recs, weakAll, sylPoints, S.obj(RATINGS_KEY))}
         <section class="bt-sec panel bt-pad" id="pg-hist"><h2>Saved answers and feedback</h2>
           ${!recs.length && !data.drafts.length ? `<div class="bt-empty"><p>No questions answered yet.</p><a class="btn small" href="#practice">Start your first question ${ARROW}</a></div>` : `<div class="bt-recs">${recs.map((r, i) => recHtml(r, i, open === i)).join('')}</div>`}
           ${data.drafts.length ? `<h3 class="bt-h3">Unmarked answer drafts</h3><div class="bt-recs">${data.drafts.map(d => `<details class="bt-rec"><summary><b>${esc(d.title)}</b><span>in progress</span></summary><p class="bt-answer">${esc(d.text)}</p><small class="bt-muted">Stored under ${esc(d.key)}</small></details>`).join('')}</div>` : ''}
@@ -324,9 +398,16 @@
       const to = e.target.closest('[data-bt-to]'); if (to) { e.preventDefault(); const t = document.getElementById(to.dataset.btTo); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       const b = e.target.closest('[data-bt]'); if (!b) return; const a = b.dataset.bt;
       if (a === 'rec') { const i = +b.dataset.i; open = open === i ? -1 : i; const y = scrollY; draw(); scrollTo(0, y); }
+      else if (a === 'weak') { weakAll = !weakAll; const y = scrollY; draw(); scrollTo(0, y); }
       else if (a === 'csv') { const err = body.querySelector('.bt-err'); csvData.then(([syl, lessons]) => { const ls = []; (Array.isArray(lessons) ? lessons : Object.values(lessons || {})).forEach(s => (s && s.lessons || []).forEach(l => ls.push({ id: String(l.id), title: String(l.title || '') }))); try { download('fresh-business-studies-progress-' + todayUTC() + '.csv', buildCsv(body._data, syl, ls)); err.hidden = true; } catch (x) { err.textContent = 'This browser could not export your progress. Check whether site storage and downloads are available.'; err.hidden = false; } }); }
       else if (a === 'clear') { if (!confirm('Clear your saved exam answers and feedback from this browser? Checklist ratings, the study site’s Practice answers and everything else stay.')) return; body._data.submissionKeys.forEach(k => { try { if (k === 'ecbiz_submissions') localStorage.setItem(k, '[]'); else localStorage.removeItem(k); } catch (x) { } }); open = -1; draw(); }
     });
+    /* The weakest-topics block needs the syllabus point titles; reuse the
+       syllabus request the CSV export already makes, then redraw once. */
+    csvData.then(([syl]) => {
+      sylPoints = Array.isArray(syl) ? syl : [];
+      if (body.isConnected) draw();
+    }).catch(() => { });
     draw();
   };
 
@@ -421,39 +502,80 @@
   function readWrong() {
     const raw = S.get('mcq_wrong', {}), map = {};
     if (Array.isArray(raw)) { raw.forEach(id => { if (typeof id === 'string') map[id] = { id, correctDates: [], missedAt: Date.now() }; }); S.set('mcq_wrong', map); return map; }
-    if (isObj(raw)) Object.keys(raw).forEach(id => { const v = raw[id] || {}; map[id] = { id, correctDates: Array.isArray(v.correctDates) ? v.correctDates : [], missedAt: typeof v.missedAt === 'number' ? v.missedAt : Date.now() }; });
+    if (isObj(raw)) Object.keys(raw).forEach(id => { const v = raw[id] || {}; const e = { id, correctDates: Array.isArray(v.correctDates) ? v.correctDates : [], missedAt: typeof v.missedAt === 'number' ? v.missedAt : Date.now() }; if (v.source) e.source = v.source; if (isObj(v.sources)) e.sources = v.sources; map[id] = e; });
     return map;
   }
   const wrongIds = () => Object.keys(readWrong());
-  function recordIncorrect(id) { if (!id) return; const m = readWrong(); m[id] = { id, correctDates: [], missedAt: Date.now() }; S.set('mcq_wrong', m); }
+  function recordIncorrect(id, source) { if (!id) return; const m = readWrong(); const e = isObj(m[id]) ? m[id] : { id, correctDates: [] }; e.id = id; e.correctDates = []; e.missedAt = Date.now(); if (source) e.source = source; m[id] = e; S.set('mcq_wrong', m); }
   function recordCorrect(id) { const m = readWrong(), e = m[id]; if (!e) return { mastered: false, days: 0 }; const d = e.correctDates.slice(), t = localDay(); if (!d.includes(t)) d.push(t); if (d.length >= MASTERY_DAYS) { delete m[id]; S.set('mcq_wrong', m); return { mastered: true, days: d.length }; } e.correctDates = d; S.set('mcq_wrong', m); return { mastered: false, days: d.length }; }
   const bumpCompleted = () => S.set('mcq_completed', num(S.get('mcq_completed', 0)) + 1);
-  /* Correct-answer counterpart, stored the same way as ecbiz_mcq_completed.
-     Only real drill/challenge/boss answers bump it, never practice rounds, and
-     old visitors with no key simply read as zero. This is the LIFETIME count
-     shown in the answered line; it is never used for a percentage (it predates
-     the correct counter, so dividing by it lies for returning visitors). */
+  /* Correct-answer counterpart and accuracy pair. Since the one-ledger change
+     every surface writes these counters through BizMcq.record below — one call
+     per countable answer, one flag driving the lifetime correct count and the
+     accuracy pair, so they can never drift apart. These helpers stay only as
+     the fallback for a page still running an older cached tools.js. */
   const bumpCorrect = () => S.set('mcq_correct', num(S.get('mcq_correct', 0)) + 1);
-  /* Accuracy pair: the only source of the displayed percentage. Both keys are
-     written here, from one call per countable answer, so they can never drift
-     apart. Practice rounds count on both sides — a correct practice answer is a
-     real correct answer — and drill, challenge and boss battles follow the same
-     two-sided rule. Old visitors start at 0 / 0 and keep their lifetime counts. */
   const bumpAccuracy = ok => {
     S.set('mcq_acc_answered', num(S.get('mcq_acc_answered', 0)) + 1);
     if (ok) S.set('mcq_acc_correct', num(S.get('mcq_acc_correct', 0)) + 1);
   };
-  const mcqAccuracy = () => {
-    const answered = num(S.get('mcq_acc_answered', 0)), correct = num(S.get('mcq_acc_correct', 0));
-    /* No attempts in the pair means nothing to divide: show no percentage at
-       all, not 0%. The plain counts still show. */
-    if (!(answered > 0)) return '';
-    return `${Math.round(correct / answered * 100)}% accuracy (${correct}/${answered} since this update)`;
-  };
   const mcqAnsweredLine = () => {
-    const done = num(S.get('mcq_completed', 0)), correct = num(S.get('mcq_correct', 0)), acc = mcqAccuracy();
-    return `${done} answered in drills, challenges and boss battles, ${correct} correct${acc ? ' · ' + acc : ''}`;
+    const done = num(S.get('mcq_completed', 0)), correct = num(S.get('mcq_correct', 0));
+    /* One count, one percentage, both from the same two fields: correct over
+       completed, rounded. Nothing answered yet means nothing to divide — show
+       the plain count, not a fake 0%. The accuracy pair feeds nothing here. */
+    if (!(done > 0)) return `${correct} correct`;
+    return `${correct} correct, ${Math.round(correct / done * 100)}% accuracy`;
   };
+
+  /* ONE recorder for every multiple-choice answer on the site (drill, challenge,
+     boss, review, video recap, lesson quiz, quick quiz, home question, diagnostic).
+     The only place that writes the MCQ counters, so the progress card's big number
+     and grey line always move together. */
+  const BizMcq = {
+    record(rec) {
+      rec = rec || {};
+      const ok = !!rec.correct, src = String(rec.source || 'other').slice(0, 24), qid = rec.qid == null ? '' : String(rec.qid);
+      S.set('mcq_completed', num(S.get('mcq_completed', 0)) + 1);
+      if (ok) S.set('mcq_correct', num(S.get('mcq_correct', 0)) + 1);
+      S.set('mcq_acc_answered', num(S.get('mcq_acc_answered', 0)) + 1);
+      if (ok) S.set('mcq_acc_correct', num(S.get('mcq_acc_correct', 0)) + 1);
+      if (!ok && qid) {
+        const m = readWrong(), e = isObj(m[qid]) ? m[qid] : { id: qid, correctDates: [] };
+        e.id = qid; e.correctDates = []; e.missedAt = Date.now(); e.source = src;
+        const s = isObj(e.sources) ? e.sources : {}; s[src] = num(s[src]) + 1; e.sources = s;
+        m[qid] = e; S.set('mcq_wrong', m);
+      }
+      const by = S.obj('mcq_by_source'), b = isObj(by[src]) ? by[src] : { answered: 0, correct: 0 };
+      b.answered = num(b.answered) + 1; if (ok) b.correct = num(b.correct) + 1;
+      by[src] = b; S.set('mcq_by_source', by);
+    }
+  };
+
+  /* One-time catch-ups, each guarded by its own flag and run once. v1 raised
+     the ledger to the study site's old biz.stats counts for visitors whose
+     early answers were only counted there. v2 reconciles the two correct
+     counters, which the old split ledgers had let drift a few apart; the card
+     must show one number, so both take the higher value and stay equal (the
+     recorder moves them together from then on). Neither pass ever double
+     counts: each only raises a counter to a value, and each runs once. */
+  (function migrateMcqLedger() {
+    try {
+      if (S.get('mcq_migrated_v2', false)) return;
+      const st = N.get('biz.stats', { c: 0, cr: 0 }) || {};
+      const c = Math.max(0, Math.floor(num(st.c))), cr = Math.max(0, Math.floor(num(st.cr)));
+      if (c > 0) {
+        if (num(S.get('mcq_completed', 0)) < c) S.set('mcq_completed', c);
+        if (num(S.get('mcq_acc_answered', 0)) < c) S.set('mcq_acc_answered', c);
+        if (num(S.get('mcq_correct', 0)) < cr) S.set('mcq_correct', cr);
+        if (num(S.get('mcq_acc_correct', 0)) < cr) S.set('mcq_acc_correct', cr);
+      }
+      const cMax = Math.max(num(S.get('mcq_correct', 0)), num(S.get('mcq_acc_correct', 0)));
+      if (num(S.get('mcq_correct', 0)) < cMax) S.set('mcq_correct', cMax);
+      if (num(S.get('mcq_acc_correct', 0)) < cMax) S.set('mcq_acc_correct', cMax);
+      S.set('mcq_migrated_v2', true);
+    } catch (e) { }
+  })();
   const reviewMap = () => S.obj('mcq_review');
   function reviewMiss(q, difficulty) { const m = reviewMap(), old = m[q.id] || {}; m[q.id] = { id: q.id, question: q.question, options: LETTERS.map(k => q.options[k]).filter(x => x != null), correctIndex: LETTERS.indexOf(q.correctOption), chapter: q.chapter, unit: q.section, explanation: (q.explanation && q.explanation.correct_reason) || '', reason: '', difficulty, missedAt: Date.now(), missCount: num(old.missCount) + 1 }; S.set('mcq_review', m); }
   function bossMiss(q, difficulty) { const m = S.obj('boss_wrong_questions'), old = m[q.id] || {}; m[q.id] = { id: q.id, unit: q.section, chapter: q.chapter, difficulty, question: q.question, correctAnswer: q.correctAnswer || q.options[q.correctOption], missCount: num(old.missCount) + 1, lastMissedAt: Date.now() }; S.set('boss_wrong_questions', m); }
@@ -516,7 +638,7 @@
       else if (a === 'list') { st.view = 'list'; st.fb = null; draw(); }
       else if (a === 'all') start(entries().map(x => x.id));
       else if (a === 'one') start([id]);
-      else if (a === 'ans') { const m = reviewMap(), cur = m[st.ids[st.idx]] || st.active; if (!cur || st.fb) return; st.active = cur; st.sel = +b.dataset.i; mRecord(cur.id, st.sel === num(cur.correctIndex)); if (st.sel === num(cur.correctIndex)) { delete m[cur.id]; save(m); st.fb = { ok: true, msg: 'Correct. This question has been cleared from your review list.' }; } else { if (m[cur.id]) { m[cur.id].missCount = num(m[cur.id].missCount) + 1; m[cur.id].missedAt = Date.now(); save(m); } st.fb = { ok: false, msg: 'Not quite. It stays in your review list so you can try again another time.' }; } draw(); }
+      else if (a === 'ans') { const m = reviewMap(), cur = m[st.ids[st.idx]] || st.active; if (!cur || st.fb) return; st.active = cur; st.sel = +b.dataset.i; const okR = st.sel === num(cur.correctIndex); mRecord(cur.id, okR); if (window.BizMcq) window.BizMcq.record({ correct: okR, source: 'review', qid: cur.id }); if (okR) { delete m[cur.id]; save(m); st.fb = { ok: true, msg: 'Correct. This question has been cleared from your review list.' }; } else { if (m[cur.id]) { m[cur.id].missCount = num(m[cur.id].missCount) + 1; m[cur.id].missedAt = Date.now(); save(m); } st.fb = { ok: false, msg: 'Not quite. It stays in your review list so you can try again another time.' }; } draw(); }
       else if (a === 'next') next();
       else if (a === 'move') { moveToWrong(id); draw(); }
       else if (a === 'movep') { if (st.active) moveToWrong(st.active.id); next(); }
@@ -587,13 +709,12 @@
     const docs = [
       { title: 'Cambridge IGCSE Business 0264 Specimen Paper 1 (2027)', desc: 'Official Cambridge examination Paper 1 (short answer and data response). 80 marks, 1 hour 30 minutes.', cat: 'Official 0264 specimen', specimen: true, url: 'https://www.cambridgeinternational.org/Images/718443-2027-specimen-paper-1.pdf', mark: 'https://www.cambridgeinternational.org/Images/718522-2027-specimen-paper-1-mark-scheme.pdf' },
       { title: 'Cambridge IGCSE Business 0264 Specimen Paper 2 (2027)', desc: 'Official Cambridge examination Paper 2 (case study). 80 marks, 1 hour 30 minutes, with a case insert.', cat: 'Official 0264 specimen', specimen: true, url: 'https://www.cambridgeinternational.org/Images/718446-2027-specimen-paper-2.pdf', mark: 'https://www.cambridgeinternational.org/Images/718525-2027-specimen-paper-2-mark-scheme.pdf', insert: 'https://www.cambridgeinternational.org/Images/718535-2027-specimen-paper-2-insert.pdf' },
-      { title: 'Cambridge IGCSE Business Studies 0264 Syllabus (2027–2029)', desc: 'The full syllabus: assessment objectives AO1–AO4, subject content and grading.', cat: 'Official syllabus', local: true, url: '../assets/aistudio/718123-2027-2029-syllabus_74cc6921.pdf' },
-      { title: 'CAIE IGCSE Business Studies Revision Guide', desc: 'A structured revision summary of every chapter, with Cambridge exam technique.', cat: 'Revision guide', local: true, url: '../assets/aistudio/CAIE_-_IGCSE_-_Business_Studies__1__c3cb68cc.pdf' },
+      { title: 'Cambridge IGCSE Business Studies 0264 Syllabus (2027–2029)', desc: 'The full syllabus: assessment objectives AO1–AO4, subject content and grading.', cat: 'Official syllabus', url: 'https://www.cambridgeinternational.org/Images/718123-2027-2029-syllabus.pdf' },
     ];
     const link = (u, l, p) => `<a class="${p ? 'btn small' : 'chip'}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)} ↗</a>`;
     body.innerHTML = `<p class="bt-lede">Free access to the official Cambridge International 0264 specimen papers, mark schemes, case insert and syllabus, plus a revision guide. Cambridge papers open from Cambridge’s own site in a new tab.</p>
       <div class="bt-docs">${docs.map(d => `<article class="panel bt-doc"><div class="bt-row-between"><span class="tag">${esc(d.cat)}</span>${d.specimen ? '<span class="bt-pill">First exam 2027</span>' : ''}</div><h2>${esc(d.title)}</h2><p>${esc(d.desc)}</p><div class="hm-row">${link(d.url, d.local ? 'Open the PDF' : 'Question paper PDF', true)}${d.mark ? link(d.mark, 'Mark scheme PDF') : ''}${d.insert ? link(d.insert, 'Case study insert') : ''}</div></article>`).join('')}</div>
-      <section class="panel bt-pad bt-gap"><h2 class="bt-h3">Cambridge portals</h2><p class="hm-note">Paper archives and PDFs come straight from the official Cambridge pages, and from the PapaCambridge archive of the earlier 0450 papers.</p><div class="hm-row">${link('https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-business-0264/', 'Cambridge 0264 qualification page')}${link('https://pastpapers.papacambridge.com/papers/caie/igcse-business-studies-0450', 'PapaCambridge 0450 archive')}</div></section>
+      <section class="panel bt-pad bt-gap"><h2 class="bt-h3">Cambridge portals</h2><p class="hm-note">Paper archives and PDFs come straight from the official Cambridge pages, and from the PapaCambridge archive of the earlier 0450 papers.</p><div class="hm-row">${link('https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-business-0264/', 'Cambridge 0264 qualification page')}${link('https://pastpapers.papacambridge.com/papers/caie/igcse-business-studies-0450', 'Old past papers archive (PapaCambridge, 0450)')}</div></section>
       <section class="panel bt-pad bt-gap"><h2 class="bt-h3">Practise in the same format here</h2><div class="hm-row"><a class="chip" href="#tool/mocks">Timed mock exams ${ARROW}</a><a class="chip" href="#practice">Paper 1 practice</a><a class="chip" href="#practice/p2">Paper 2 case studies</a><a class="chip" href="#tool/marker">AI marker</a></div></section>`;
   };
 
@@ -666,13 +787,25 @@
     const st = { code: SECS.includes(arg) ? arg : String(S.get('chapterSheet', '1') || '1'), q: '' };
     let sheets = [];
     const blockText = b => JSON.stringify(b).toLowerCase();
+    /* A sheet block keeps its 0264 sub-topic code in the data, but the card a
+       student reads must show the number of the lesson that owns it — the same
+       number as that lesson's own header. app.js publishes the map. */
+    const sheetNum = c => (window.BIZ && window.BIZ.sheetLesson && window.BIZ.sheetLesson[c]) || c;
+    const cmpNum = s => String(s || '').split('.').map(Number);
+    const cmpCode = (a, b) => {
+      const x = cmpNum(sheetNum(a.code)), y = cmpNum(sheetNum(b.code));
+      for (let k = 0; k < Math.max(x.length, y.length); k++) { const d = (x[k] || 0) - (y[k] || 0); if (d) return d; }
+      const xa = cmpNum(a.code), ya = cmpNum(b.code);
+      for (let k = 0; k < Math.max(xa.length, ya.length); k++) { const d = (xa[k] || 0) - (ya[k] || 0); if (d) return d; }
+      return 0;
+    };
     function draw() {
       const i = Math.max(0, sheets.findIndex(s => s.code === st.code)), sh = sheets[i], prev = sheets[i - 1], next = sheets[i + 1];
-      const q = st.q.trim().toLowerCase(), blocks = sh.blocks || [], vis = q ? blocks.filter(b => blockText(b).includes(q)) : blocks, panels = blocks.reduce((a, b) => a + (b.visuals || []).length, 0);
+      const q = st.q.trim().toLowerCase(), blocks = (sh.blocks || []).slice().sort(cmpCode), vis = q ? blocks.filter(b => blockText(b).includes(q)) : blocks, panels = blocks.reduce((a, b) => a + (b.visuals || []).length, 0);
       body.querySelectorAll('[data-bt="sel"]').forEach(b => b.classList.toggle('is-on', b.dataset.v === sh.code));
       body.querySelector('.bt-sheet').innerHTML = `<header class="bt-sheet-head" style="${secHue(sh.code)}"><div><p class="kicker">Section ${esc(sh.code)} · Chapter summary · Cambridge IGCSE Business 0264</p><h2>${esc(sh.title)}</h2>${sh.strap ? `<p>${esc(sh.strap)}</p>` : ''}</div><dl><div><dt>Topics</dt><dd>${blocks.length}</dd></div><div><dt>Panels</dt><dd>${panels}</dd></div></dl></header>
         ${q ? `<p class="bt-filter-note bt-noprint">${vis.length} of ${blocks.length} topics match “${esc(st.q)}” <button type="button" class="bt-link" data-bt="clr">Clear</button></p>` : ''}
-        <div class="sheets">${vis.map(b => window.Sheets ? window.Sheets.block(b, b.code) : `<section class="sheet-block"><h3>${esc(b.title)}</h3></section>`).join('')}</div>
+        <div class="sheets">${vis.map(b => window.Sheets ? window.Sheets.block(b, sheetNum(b.code)) : `<section class="sheet-block"><h3>${esc(b.title)}</h3></section>`).join('')}</div>
         <footer class="bt-sheet-foot"><span>EcBiz · Section ${esc(sh.code)} chapter summary · Cambridge IGCSE Business 0264</span><a class="bt-noprint" href="#s${esc(sh.code)}">Section ${esc(sh.code)} lessons ${ARROW}</a></footer>`;
       body.querySelector('.bt-sheet-pager').innerHTML = `${prev ? `<button type="button" class="bt-pg" data-bt="sel" data-v="${esc(prev.code)}"><small>Previous</small>← Section ${esc(prev.code)}: ${esc(prev.title)}</button>` : '<span></span>'}${next ? `<button type="button" class="bt-pg bt-pg-next" data-bt="sel" data-v="${esc(next.code)}"><small>Next</small>Section ${esc(next.code)}: ${esc(next.title)} →</button>` : '<span></span>'}`;
     }
@@ -717,7 +850,7 @@
   const MS_LABELS = { knowledge_max_1: 'Knowledge (AO1)', knowledge_max_2: 'Knowledge (AO1)', application_max_1: 'Application (AO2)', application_max_2: 'Application (AO2)', analysis_max_2: 'Analysis (AO3)', evaluation_max_2: 'Evaluation (AO4)', application_analysis_max_6: 'Application and analysis (AO2/AO3)', level_1_1_to_4: 'Level 1 (1–4 marks)', level_2_5_to_8: 'Level 2 (5–8 marks)', level_3_9_to_12: 'Level 3 (9–12 marks)', working_marks: 'Working and method' };
   const flatScheme = sc => Object.keys(sc || {}).map(k => { const v = sc[k], pts = (Array.isArray(v) ? v : [v]).filter(x => x != null && String(x).trim()).map(String); return pts.length ? { label: MS_LABELS[k] || k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()), points: pts } : null; }).filter(Boolean);
   const caseText = v => v == null ? '' : typeof v === 'string' ? v : JSON.stringify(v, null, 2);
-  function p2Context(sc) { const c = sc.case_study_insert || {}, fin = c.appendix_2_financial_data; let sum = ''; if (fin && fin.rows && fin.rows.length) sum = (fin.title || 'Financials') + ': ' + fin.rows.filter(r => r && r.length).map(r => r[0] + ' ($' + r[r.length - 1] + 'm)').join(', '); return [c.main_stem, caseText(c.appendix_1_marketing_ops), sum, caseText(c.appendix_3_external_environment)].filter(x => String(x || '').trim()).join('\n'); }
+  function p2Context(sc) { const c = sc.case_study_insert || {}, fin = c.appendix_2_financial_data; let sum = ''; if (fin && fin.rows && fin.rows.length) sum = (fin.title || 'Financials') + ': ' + fin.rows.filter(r => r && r.length).map(r => r[0] + ' (£' + r[r.length - 1] + 'm)').join(', '); return [c.main_stem, caseText(c.appendix_1_marketing_ops), sum, caseText(c.appendix_3_external_environment)].filter(x => String(x || '').trim()).join('\n'); }
   const tableHtml = t => t && t.rows ? `${t.title ? `<h6>${esc(t.title)}</h6>` : ''}<div class="bt-tablewrap"><table>${t.headers ? `<thead><tr>${t.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${t.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : para(caseText(t));
   /* Case banks are lazy, ~100-case chunks. A mock needs a whole syllabus
      section, so map a unit to its chunk range once from the small indexes and
@@ -746,6 +879,7 @@
     CHUNK_J[path] = attempt(CHUNK_TRIES).catch(err => { delete CHUNK_J[path]; throw err; });
     return CHUNK_J[path];
   }
+  const P1_LEFT_OUT = new Set();
   const P1_CHUNKS = chunkJSON('paper1-index.json').then(idx => {
     const size = idx.chunkSize || 100, byUnit = {};
     Object.keys(idx.unit_positions || {}).forEach(unit => {
@@ -754,8 +888,12 @@
          without downloading the whole interleaved bank for a mock. */
       byUnit[unit] = seen.slice(0, 10);
     });
+    /* cases the bank check left out (tools/check-paper1.mjs): a new paper does not use them */
+    (idx.left_out || []).forEach(pos => P1_LEFT_OUT.add(Number(pos)));
     return byUnit;
   }).catch(() => ({}));
+  const p1Pos = id => { const m = /^P1_(?:U(\d)_)?SET_(\d+)$/.exec(String(id)); return m ? (m[1] ? (+m[2] - 1) * 6 + +m[1] : +m[2]) : 0; };
+  const p1UnitOf = s => (/Unit\s+(\d)/.exec(s.unit || '') || [])[1] || '';
   const P2_CHUNKS = chunkJSON('paper2-index.json').then(idx => {
     const size = idx.sectionSize || 55;
     return Array.from({ length: Math.ceil((idx.total || 3000) / size) }, (_, i) => i + 1);
@@ -772,6 +910,11 @@
   PAGES.mocks = ({ body, alive, cleanup }) => {
     const cl = []; cleanup(() => cl.forEach(f => f()));
     let stage = 'select', exam = null, answers = {}, results = {}, deadline = 0, left = 0, timer = 0, cur = 0, out = false, saveT = 0, p1Unit = 'mixed';
+    /* The chooser has two tabs. "papers" is the picker as it always was; "formulas"
+       is the revision tab, built only when it is opened, so nothing from it runs
+       while a paper is on screen. The tab is remembered for this session. */
+    let mockTab = (() => { try { const v = sessionStorage.getItem('fresh:mock-tab'); return v === 'formulas' ? 'formulas' : 'papers'; } catch (e) { return 'papers'; } })();
+    let mfMounted = false;
     let layout = (() => { const v = S.get('exam_layout'); if (v === 'stacked' || v === 'columns') return v; const o = S.get('mock_layout'); if (o === 'stacked' || o === 'columns') { S.set('exam_layout', o); S.del('mock_layout'); return o; } return 'stacked'; })();
     const examMode = on => document.documentElement.classList.toggle('bt-exam-on', !!on);
     cl.push(() => { clearInterval(timer); examMode(false); clearTimeout(saveT); });
@@ -781,25 +924,30 @@
     function readDraft() { const d = S.get('finance_exam_draft', null); if (!isObj(d) || !cfg(d.examId)) return null; const age = Date.now() - num(d.savedAt); if (!num(d.savedAt) || Math.abs(age) > 7 * 864e5) return null; const l = num(d.deadline) ? Math.ceil((num(d.deadline) - Date.now()) / 1000) : num(d.timeLeft); return l > 0 ? d : null; }
     function saveDraft() { if (!exam || stage !== 'active') return; S.set('finance_exam_draft', { answers, deadline, timeLeft: left, currentIndex: cur, caseTab: 'narrative', examId: exam.id, showCaseStudy: true, savedAt: Date.now(), bt: exam.src }); }
     /* ---- building a paper, with the same rules as the workspace ---- */
+    const hasText = q => !!String(q.question_text || '').trim() || (q.sub_parts || []).some(sp => sp && String(sp.question_text || '').trim());
     function buildQ(paper, sc, q, label, extra) {
-      const sid = sc.scenario_id, parts = paper === 2 && Array.isArray(q.sub_parts) && q.sub_parts.length ? q.sub_parts.map((sp, i) => ({ id: sid + '-' + q.number + '-' + i, label: sp.part || '', marks: num(sp.marks), text: sp.question_text || '', model: sp.model_answer || '' })) : [{ id: sid + '-' + (q.part || q.number), label: '', marks: q.mark_value, text: q.question_text || '', model: q.model_answer || '' }];
+      const sid = sc.scenario_id, parts = paper === 2 && Array.isArray(q.sub_parts) && q.sub_parts.length ? q.sub_parts.map((sp, i) => ({ id: sid + '-' + q.number + '-' + i, label: sp.part || '', marks: num(sp.marks), text: sp.question_text || '', model: sp.model_answer || '' })) : [{ id: sid + '-' + (q.part || q.number), label: '', marks: q.mark_value, text: q.question_text || '', model: q.model_answer || '' }].filter(x => String(x.text).trim()); /* a part with no question is never shown */
       const id = sid + '-' + (q.part || q.number), cut = id.lastIndexOf('-');
       return Object.assign({ id, canonical: cut >= 0 ? id.slice(0, cut) + '_' + id.slice(cut + 1) : id, number: label, marks: q.mark_value, parts, scheme: flatScheme(q.mark_scheme), raw: q, sc, paper, doneId: paper === 1 ? sid + '_' + q.part : sid + '-' + q.number }, extra || {});
     }
     function fromPicks(c, picks, pool) {
       const by = {}; pool.forEach(s => by[s.scenario_id] = s); const qs = [];
-      picks.forEach((p, i) => { const sc = by[p[0]]; if (!sc) return; const q = (sc.questions || []).find(x => (x.part || x.number) === p[1]); if (!q) return;
+      picks.forEach((p, i) => { const sc = by[p[0]]; if (!sc) return; const q = (sc.questions || []).find(x => (x.part || x.number) === p[1]); if (!q || !hasText(q)) return;
         if (c.id === 'paper1_full_exam') { const k = [...new Set(picks.map(x => x[0]))].indexOf(p[0]); qs.push(buildQ(1, sc, q, `Question ${k + 1}(${q.part})`, { caseStem: sc.scenario_stem, caseLabel: `Case ${k + 1} · ${sc.scenario_id}` })); }
         else qs.push(buildQ(c.paper, sc, q, c.paper === 1 ? `Question ${i + 1} (${q.part})` : q.number)); });
       const sc0 = by[picks[0] && picks[0][0]] || {};
       return { id: c.id, paper: c.paper, title: c.title, durationSeconds: c.secs, totalMarks: qs.reduce((s, q) => s + q.marks, 0), questions: qs, scenarioId: c.id === 'paper1_full_exam' ? '4 cases · Full Paper 1' : sc0.scenario_id, unit: c.id === 'paper1_full_exam' ? 'Cambridge IGCSE Business 0264' : sc0.unit, sc: c.id === 'paper1_full_exam' ? null : sc0 };
     }
     function choose(c, pool) {
+      /* the chunks hold every section, so keep the cases of the section the student chose */
+      if (c.paper === 1) { const keep = pool.filter(s => !P1_LEFT_OUT.has(p1Pos(s.scenario_id)) && (p1Unit === 'mixed' || p1UnitOf(s) === p1Unit)); if (keep.length >= 4) pool = keep; }
       const done = doneIds(), isDone = (sid, q) => done.includes(c.paper === 1 ? sid + '_' + q.part : sid + '-' + q.number);
       if (c.id === 'paper1_full_exam') {
         const M = { a: 2, b: 4, c: 6, d: 8 }, full = s => ['a', 'b', 'c', 'd'].every(p => (s.questions || []).some(q => q.part === p && q.mark_value === M[p]));
         let P = pool.filter(s => full(s) && s.questions.every(q => !isDone(s.scenario_id, q))); if (P.length < 4) P = pool.filter(s => s.questions.some(q => !isDone(s.scenario_id, q))); if (P.length < 4) P = pool;
-        const picks = []; pick(P, 4).forEach(s => ['a', 'b', 'c', 'd'].forEach(p => { const f = s.questions.find(q => q.part === p && q.mark_value === M[p] && !isDone(s.scenario_id, q)) || s.questions.find(q => q.part === p && q.mark_value === M[p]); if (f) picks.push([s.scenario_id, f.part]); })); return picks;
+        /* a mixed paper takes its four cases from four different sections */
+        const spread = () => { const by = {}; P.forEach(s => (by[p1UnitOf(s)] = by[p1UnitOf(s)] || []).push(s)); const us = Object.keys(by); return p1Unit === 'mixed' && us.length >= 4 ? pick(us, 4).sort().map(u => pick(by[u], 1)[0]) : pick(P, 4); };
+        const picks = []; spread().forEach(s => ['a', 'b', 'c', 'd'].forEach(p => { const f = s.questions.find(q => q.part === p && q.mark_value === M[p] && !isDone(s.scenario_id, q)) || s.questions.find(q => q.part === p && q.mark_value === M[p]); if (f) picks.push([s.scenario_id, f.part]); })); return picks;
       }
       if (c.paper === 1) {
         const el = pool.filter(s => s.questions.some(q => !isDone(s.scenario_id, q))), s = (el.length ? el : pool)[Math.floor(Math.random() * (el.length || pool.length))];
@@ -855,7 +1003,7 @@
         <nav class="bt-qnav" aria-label="Questions">${exam.questions.map((x, i) => `<button type="button" data-bt="go" data-i="${i}" class="${i === cur ? 'is-on' : ''}${answered(x) ? ' is-done' : ''}" aria-current="${i === cur}">${esc(String(x.number).replace(/^Question\s*/, 'Q'))}<small>${x.marks}m</small></button>`).join('')}</nav>
         <div class="bt-exam-grid${layout === 'columns' ? ' is-cols' : ''}"><div class="bt-exam-case">${caseHtml(q)}</div>
           <section class="bt-exam-q panel" style="${secHue(secOfId(q.sc.scenario_id) || 1)}"><div class="bt-row-between"><span class="tag">${esc(q.number)}</span><span class="bt-muted">${q.marks} marks</span></div>
-            ${q.parts.map(p => `<div class="bt-part"><p class="wq-q">${p.label ? `<b>${esc(p.label)}</b> ` : ''}${esc(p.text)} <span class="mk">[${p.marks}]</span></p><textarea class="bt-ta" data-bt-part="${esc(p.id)}" rows="${p.marks >= 8 ? 10 : p.marks >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer to ${esc(q.number)} ${esc(p.label)}">${esc(answers[p.id] || '')}</textarea><small class="bt-muted" data-bt-wc="${esc(p.id)}">${words(answers[p.id])} words</small></div>`).join('')}
+            ${q.parts.map(p => `<div class="bt-part" data-bt-part="${esc(p.id)}"><p class="wq-q">${p.label ? `<b>${esc(p.label)}</b> ` : ''}${esc(p.text)} <span class="mk">[${p.marks}]</span></p><textarea class="bt-ta" data-bt-part="${esc(p.id)}" rows="${p.marks >= 8 ? 10 : p.marks >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer to ${esc(q.number)} ${esc(p.label)}">${esc(answers[p.id] || '')}</textarea>${window.BizPhotoAnswer ? window.BizPhotoAnswer.markup() : ''}<small class="bt-muted" data-bt-wc="${esc(p.id)}">${words(answers[p.id])} words</small></div>`).join('')}
             <div class="bt-row-between"><button type="button" class="chip" data-bt="go" data-i="${cur - 1}"${cur === 0 ? ' disabled' : ''}>← Previous</button>${cur < exam.questions.length - 1 ? `<button type="button" class="btn small" data-bt="go" data-i="${cur + 1}">Next question ${ARROW}</button>` : '<button type="button" class="btn small" data-bt="submit">Finish and mark</button>'}</div></section></div>
         <p class="hm-note bt-center">The paper submits itself when the clock reaches zero. Your answers are saved as you type, so a reload carries on where you stopped.</p></div>`;
     }
@@ -890,23 +1038,104 @@
         <div class="bt-stats bt-gap">${[['Time used', clock(exam.durationSeconds - left)], ['Questions answered', exam.questions.filter(answered).length + ' / ' + exam.questions.length], ['Marks available', exam.totalMarks], ['Words written', totalWords()]].map(s => `<div class="bt-stat panel"><span class="kicker">${s[0]}</span><b>${esc(s[1])}</b></div>`).join('')}</div>
         ${exam.sc ? caseHtml(null).replace(' open>', '>') : ''}
         <div class="bt-review">${exam.questions.map(q => `<article class="panel bt-pad bt-rq" style="${secHue(secOfId(q.sc.scenario_id) || 1)}"><div class="bt-row-between"><h3>${esc(q.number)}</h3><span class="tag">${qScore(q)} / ${q.marks} marks</span></div>${q.caseStem ? `<details class="bt-rec"><summary><b>${esc(q.caseLabel)}</b></summary><div class="wq-case">${para(q.caseStem)}</div></details>` : ''}
-          ${q.parts.map(p => { const r = results[p.id], a = String(answers[p.id] || '').trim(); return `<div class="bt-part"><p class="wq-q">${p.label ? `<b>${esc(p.label)}</b> ` : ''}${esc(p.text)} <span class="mk">[${p.marks}]</span></p><div class="bt-box"><h5>Your answer</h5><p class="bt-answer">${a ? esc(a) : '<em>Not answered · 0 marks</em>'}</p></div>${r ? resultHtml(r, p.marks, p.model) : `<details class="wr-model"><summary>Model answer</summary>${para(p.model)}</details>`}</div>`; }).join('')}
+          ${q.parts.map(p => { const r = results[p.id], a = String(answers[p.id] || '').trim(); return `<div class="bt-part"><p class="wq-q">${p.label ? `<b>${esc(p.label)}</b> ` : ''}${esc(p.text)} <span class="mk">[${p.marks}]</span></p><div class="bt-box"><h5>Your answer</h5><p class="bt-answer">${a ? esc(a) : '<em>Not answered · 0 marks</em>'}</p></div>${r ? resultHtml(r, p.marks, p.model) : `<details class="wr-model"><summary>Model answer</summary>${modelHtml(p.model, p.marks)}</details>`}</div>`; }).join('')}
           ${q.scheme.length ? `<details class="bt-rec"><summary><b>Mark scheme</b></summary>${q.scheme.map(s => `<p class="hm-note"><b>${esc(s.label)}</b></p><ul class="bt-ul">${s.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>` : ''}</article>`).join('')}</div>
         <div class="hm-row bt-center bt-gap"><button type="button" class="btn small" data-bt="retake">Retake with new questions</button><button type="button" class="chip" data-bt="choose">Choose another paper</button><a class="chip" href="#tool/progress">My progress ${ARROW}</a></div>`;
     }
+    /* Days to mock. The date lives in /mock-date.js — the same module the Fresh
+       planner band reads — so the two can never show different numbers. Nothing
+       here guesses a date: if the module is missing the chip says so. */
+    function countdownHtml() {
+      const M = window.FreshMockDate;
+      let text = 'Mock dates not set', live = false;
+      if (M && typeof M.label === 'function') {
+        try { text = M.label(); } catch (e) { /* keep the fallback wording */ }
+        live = text === 'Today' || text === 'Mocks have started';
+      }
+      return `<p class="mf-countdown${live ? ' is-live' : ''}" data-mf-countdown>${esc(text)}</p>`;
+    }
+    function tabsHtml() {
+      const tab = (id, label) => `<button type="button" class="chip mf-tab" role="tab" id="mf-tab-${id}" data-mf-tab="${id}" aria-controls="mf-panel-${id}" aria-selected="${mockTab === id}" tabindex="${mockTab === id ? 0 : -1}">${label}</button>`;
+      return `<div class="mf-tabs" role="tablist" aria-label="Mock exam sections" data-mf-tablist>${tab('papers', 'Choose a paper')}${tab('formulas', 'Study formulas<span class="mf-tab-n" data-mf-tab-n hidden></span>')}</div>`;
+    }
+    function applyTab(name, focus) {
+      if (name !== 'formulas') name = 'papers';
+      mockTab = name;
+      try { sessionStorage.setItem('fresh:mock-tab', name); } catch (e) { }
+      body.querySelectorAll('[data-mf-tab]').forEach(t => {
+        const on = t.dataset.mfTab === name;
+        t.setAttribute('aria-selected', String(on));
+        t.setAttribute('tabindex', on ? '0' : '-1');
+        t.classList.toggle('is-on', on);
+      });
+      body.querySelectorAll('[data-mf-panel]').forEach(p => { p.hidden = p.dataset.mfPanel !== name; });
+      if (focus) { const t = body.querySelector(`[data-mf-tab="${name}"]`); if (t) t.focus(); }
+      if (name === 'formulas') openFormulas();
+    }
+    /* Built on first open and then kept, so switching back is instant and a paper
+       that is running never carries any of it. */
+    function openFormulas() {
+      const host = body.querySelector('[data-mf-panel="formulas"]');
+      if (!host) return;
+      /* drawSelect() rebuilds the page (after a paper is discarded or exited), so
+         an empty host means the tab has to be built again, not skipped. */
+      if (mfMounted && host.firstElementChild) return;
+      if (!window.BizMockFormulas || typeof window.BizMockFormulas.mount !== 'function') {
+        host.innerHTML = '<div class="bt-empty panel"><p>The formulas did not load. Reload the page to try again.</p></div>';
+        return;
+      }
+      mfMounted = true;
+      const stop = window.BizMockFormulas.mount(host, {
+        onCount: n => {
+          const badge = body.querySelector('[data-mf-tab-n]');
+          if (!badge || !alive()) return;
+          badge.textContent = String(n);
+          badge.hidden = false;
+        }
+      });
+      if (typeof stop === 'function') cl.push(stop);
+    }
     function drawSelect() {
       stage = 'select'; const d = readDraft(), R = S.arr('mocks_results');
-      body.innerHTML = `<p class="bt-lede">Sit a timed Cambridge 0264 paper with real case material. The clock runs, the site steps out of the way, and when you finish every answer is marked on your device with the Cambridge rules for knowledge, application, analysis and evaluation.</p><div data-bt-ai></div>
+      body.innerHTML = countdownHtml() + tabsHtml() +
+        `<div id="mf-panel-papers" role="tabpanel" aria-labelledby="mf-tab-papers" data-mf-panel="papers"><p class="bt-lede">Sit a timed Cambridge 0264 paper with real case material. The clock runs, the site steps out of the way, and when you finish every answer is marked on your device with the Cambridge rules for knowledge, application, analysis and evaluation.</p><div data-bt-ai></div>
         ${d ? `<div class="bt-draft panel"><div><span class="kicker">Paper in progress</span><b>${esc(cfg(d.examId).title)}</b><small>${clock(num(d.deadline) ? Math.ceil((num(d.deadline) - Date.now()) / 1000) : num(d.timeLeft))} left · saved ${esc(dateLabel(d.savedAt))}</small></div><div class="hm-row"><button type="button" class="btn small" data-bt="resume">Resume the paper ${ARROW}</button><button type="button" class="chip bt-danger" data-bt="discard">Discard</button></div></div>` : ''}
         <div class="bt-row-between bt-gap"><h2 class="bt-h3">Choose a paper</h2><label class="bt-inline">Paper 1 topics <select class="bt-input" data-bt-unit-sel><option value="mixed">Mixed sections</option>${SECS.map(n => `<option value="${n}"${p1Unit === n ? ' selected' : ''}>Section ${n} · ${SHORT[n]}</option>`).join('')}</select></label></div>
         <div class="bt-exams">${EXAMS.map(c => `<button type="button" class="bt-exam-card panel" data-bt="start" data-id="${c.id}" data-p="${c.paper}"><span class="tag">${esc(c.label)}</span><b>${esc(c.title)}</b><span>${esc(c.desc)}</span><small>${esc(c.mix)}</small><span class="bt-exam-foot"><i>⏱ ${esc(c.dur)}</i><i>${c.total} marks</i><em>Start ${ARROW}</em></span></button>`).join('')}</div>
         <section class="panel bt-pad bt-gap"><h2 class="bt-h3">Your mock history</h2>${R.length ? `<div class="bt-hist">${R.slice(0, 12).map(r => { const p = num(r.percentage), g = gradeFor(p); return `<div class="bt-hist-row"><div><b>${esc(r.title || r.examId)}</b><small>${esc(dateLabel(r.date))} · ${clock(num(r.timeUsedSeconds))} used · ${num(r.questionsAnswered)}/${num(r.questionCount)} answered${r.marking ? ' · auto-marked' : ' · self-marked'}${r.ranOutOfTime ? ' · ran out of time' : ''}</small></div><span>${num(r.selfScore)} / ${num(r.totalMarks)}</span><i class="bt-grade" data-g="${g.grade}">${g.grade}</i></div>`; }).join('')}</div>` : '<p class="hm-note">No mocks yet. Your results will be kept here, and in My progress.</p>'}</section>
-        <p class="hm-note">Before you start: the paper fills the screen while the clock runs, and submits itself at zero. You can finish early at any time.</p>`;
+        <p class="hm-note">Before you start: the paper fills the screen while the clock runs, and submits itself at zero. You can finish early at any time.</p></div>
+        <div id="mf-panel-formulas" role="tabpanel" aria-labelledby="mf-tab-formulas" data-mf-panel="formulas" hidden></div>`;
+      applyTab(mockTab, false);
       aiPanel(body.querySelector('[data-bt-ai]'), cl); loadMarker().catch(() => { });
     }
     body.addEventListener('click', e => {
+      const tabBtn = e.target.closest('[data-mf-tab]');
+      if (tabBtn) { applyTab(tabBtn.dataset.mfTab, false); return; }
+      const photoBtn = e.target.closest('[data-photo-answer]');
+      if (photoBtn && typeof photoBtn.closest === 'function') {
+        const part = photoBtn.closest('.bt-part');
+        const ta = part ? part.querySelector('textarea[data-bt-part]') : null;
+        if (ta) {
+          const partId = ta.getAttribute('data-bt-part');
+          const openPhoto = () => window.BizPhotoAnswer.open(ta, { replace: () => {
+            answers[partId] = ta.value;
+            saveDraft();
+            const wc = body.querySelector('[data-bt-wc="' + CSS.escape(partId) + '"]');
+            if (wc) wc.textContent = words(ta.value) + ' words';
+            ta.dispatchEvent(new Event('input', { bubbles: true }));
+          } });
+          if (window.BizPhotoAnswer) openPhoto();
+          else {
+            const s = document.createElement('script');
+            s.src = 'site/biz-photo-answer.js?v=biz-2';
+            s.onload = openPhoto;
+            document.head.appendChild(s);
+          }
+        }
+        return;
+      }
       const b = e.target.closest('[data-bt]'); if (!b || b.disabled) return; const a = b.dataset.bt;
-      if (a === 'start') { const d = readDraft(); if (d && d.examId !== b.dataset.id && !confirm('Start a new paper? The paper you have in progress will be discarded.')) return; start(b.dataset.id, d && d.examId === b.dataset.id ? d : null); }
+      if (a === 'start') { const d = readDraft(); if (d && d.examId !== b.dataset.id && !confirm('Start a new paper? The paper you have in progress will be discarded.')) return; const go = () => start(b.dataset.id, d && d.examId === b.dataset.id ? d : null), P = BP(); if (P && P.offerAI) P.offerAI().then(() => { if (alive()) go(); }); else go(); }   // the AI is recommended before the clock starts
       else if (a === 'resume') { const d = readDraft(); if (d) start(d.examId, d); }
       else if (a === 'discard') { if (confirm('Discard the paper in progress?')) { S.del('finance_exam_draft'); drawSelect(); } }
       else if (a === 'go') { const i = +b.dataset.i; if (i >= 0 && i < exam.questions.length) { cur = i; saveDraft(); drawActive(); scrollTo(0, 0); } }
@@ -918,6 +1147,16 @@
     });
     body.addEventListener('input', e => { const t = e.target.closest('[data-bt-part]'); if (!t) return; answers[t.dataset.btPart] = t.value; const wc = body.querySelector(`[data-bt-wc="${CSS.escape(t.dataset.btPart)}"]`); if (wc) wc.textContent = words(t.value) + ' words'; const s = stats(), c = body.querySelector('[data-bt-count]'); if (c) { c.textContent = `${s.a} of ${s.t} parts answered · ${totalWords()} words`; c.previousElementSibling.firstChild.style.setProperty('--v', Math.round(s.a / Math.max(1, s.t) * 100) + '%'); } body.querySelectorAll('.bt-qnav button').forEach((n, i) => n.classList.toggle('is-done', answered(exam.questions[i]))); clearTimeout(saveT); saveT = setTimeout(saveDraft, 400); });
     body.addEventListener('change', e => { if (e.target.matches('[data-bt-unit-sel]')) p1Unit = e.target.value; });
+    /* The chooser tabs are a real tablist: Left/Right wrap, Home/End jump. */
+    body.addEventListener('keydown', e => {
+      const list = e.target.closest && e.target.closest('[data-mf-tablist]');
+      if (!list || ['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(e.key) < 0) return;
+      e.preventDefault();
+      const names = Array.prototype.map.call(list.querySelectorAll('[data-mf-tab]'), t => t.dataset.mfTab);
+      const at = names.indexOf(mockTab);
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? names.length - 1 : e.key === 'ArrowRight' ? (at + 1) % names.length : (at - 1 + names.length) % names.length;
+      applyTab(names[next], true);
+    });
     drawSelect();
   };
 
@@ -930,10 +1169,10 @@
     const recent = () => S.arr('submissions').filter(s => isObj(s) && String(s.id || '').indexOf('marker-') === 0).slice(0, 8);
     function drawRecent() { const R = recent(), box = body.querySelector('[data-bt-recent]'); if (!box) return; box.innerHTML = R.length ? `<h2 class="bt-h3">Recently marked here</h2><div class="bt-hist">${R.map(r => { const p = num(r.result && r.result.percentage), g = gradeFor(p); return `<div class="bt-hist-row"><div><b>${esc(r.questionTitle)}</b><small>${esc(dateLabel(r.timestamp))} · ${num(r.wordCount)} words${r.result && r.result.level ? ' · ' + esc(r.result.level) : ''}</small></div><span>${num(r.result && r.result.totalScore)} / ${num(r.result && r.result.maxMarks)}</span><i class="bt-grade" data-g="${g.grade}">${g.grade}</i></div>`; }).join('')}</div><p class="hm-note">These are saved to <a href="#tool/progress">My progress</a> with the full feedback.</p>` : ''; }
     body.innerHTML = `<div class="bt-warn panel"><b>Practice feedback only, not an official grade.</b> The marker uses the instant examiner (the Cambridge 0264 rules) and, if you download it, a local AI model that runs on your device. Marks are indicative: always check the mark scheme and your teacher’s judgement.</div><div data-bt-ai></div>
-      <section class="panel bt-pad bt-marker"><div class="bt-row-between"><label class="bt-inline">Question type <select class="bt-input" data-bt-type>${QTYPES.map(t => `<option value="${t[0]}"${t[0] === 'paper1_8m' ? ' selected' : ''}>${t[1]}</option>`).join('')}</select></label><button type="button" class="chip" data-bt="example">Use a real question</button></div>
+      <section class="panel bt-pad bt-marker"><div class="bt-row-between"><label class="bt-inline">Question type <select class="bt-input" data-bt-type>${QTYPES.map(t => `<option value="${t[0]}"${t[0] === 'paper1_8m' ? ' selected' : ''}>${t[1]}</option>`).join('')}</select></label><button type="button" class="chip" data-bt="example">Use a practice question</button></div>
         <label class="bt-label">Question <span class="bt-muted">(optional, but it makes the marking more accurate)</span><input type="text" class="bt-input" data-bt-qtext placeholder="For example: Explain two benefits of division of labour for this business."></label>
         <details class="bt-box" data-bt-more><summary>Case facts, case study and model answer (optional)</summary>
-          <label class="bt-label">Case facts for application, separated by commas<input type="text" class="bt-input" data-bt-app placeholder="For example: mill, loggers, $250,000, 4%"></label>
+          <label class="bt-label">Case facts for application, separated by commas<input type="text" class="bt-input" data-bt-app placeholder="For example: mill, loggers, £250,000, 4%"></label>
           <label class="bt-label">Case study<textarea class="bt-ta" data-bt-case rows="4" placeholder="Paste the case facts…"></textarea></label>
           <label class="bt-label">Model answer or mark scheme extract<textarea class="bt-ta" data-bt-model rows="3" placeholder="Paste the official model answer or key mark scheme points…"></textarea></label></details>
         <label class="bt-label">Your answer<textarea class="bt-ta" data-bt-answer rows="10" placeholder="Paste your full exam answer here (2 to 12 marks)…"></textarea></label>
@@ -947,7 +1186,7 @@
       if (b.dataset.bt === 'example') {
         try { const LP = await fetch('data/lesson-practice.json').then(r => { if (!r.ok) throw new Error('not found'); return r.json(); }), ks = Object.keys(LP), sets = LP[ks[Math.floor(Math.random() * ks.length)]], sc = sets[Math.floor(Math.random() * sets.length)], q = sc.questions[Math.floor(Math.random() * sc.questions.length)];
           $b('[data-bt-type]').value = 'paper1_' + q.mark_value + 'm'; $b('[data-bt-qtext]').value = q.question_text || ''; $b('[data-bt-case]').value = sc.scenario_stem || ''; $b('[data-bt-model]').value = q.model_answer || ''; $b('[data-bt-app]').value = ((q.qwen_marking_keys || {}).valid_app_words || []).join(', '); scheme = q.mark_scheme || {}; $b('[data-bt-more]').open = true; $b('[data-bt-status]').textContent = `Loaded ${sc.scenario_id} (${q.part}). Write your answer, then mark it.`; $b('[data-bt-answer]').focus();
-        } catch (er) { $b('[data-bt-status]').textContent = 'A real question did not load. Check your connection.'; }
+        } catch (er) { $b('[data-bt-status]').textContent = 'A practice question did not load. Check your connection.'; }
         return;
       }
       if (b.dataset.bt !== 'mark') return;
@@ -986,11 +1225,21 @@
       if (practice) st.id = 'practice';
       let pool = mFilter(items); if (st.type === 'weekly') { const adv = pool.filter(q => q.questionType !== '2-Mark'); if (adv.length) pool = adv; }
       if (!pool.length) { st.q = null; draw(); return; }
-      const target = pool[Math.floor(rng() * pool.length)], others = pool.filter(q => q.id !== target.id && q.correctAnswer !== target.correctAnswer);
-      others.sort(() => rng() - .5); const dis = [], same = others.filter(o => o.chapter === target.chapter);
-      for (let i = 0; i < Math.min(2, same.length); i++) dis.push(same[i].correctAnswer);
-      for (let i = 0; i < others.length && dis.length < 3; i++) if (!dis.includes(others[i].correctAnswer)) dis.push(others[i].correctAnswer);
-      const all = [target.correctAnswer].concat(dis); all.sort(() => rng() - .5); st.q = { target, options: all, correct: target.correctAnswer }; draw();
+      /* The question's own four option texts, or null when the entry cannot
+       * supply four non-empty options and a matching correct option. */
+      const own = q => {
+        const src = (q && q.options) || {}, keys = Object.keys(src).filter(k => String(src[k] || '').trim());
+        if (keys.length !== 4 || !q || !keys.includes(q.correctOption)) return null;
+        return { texts: keys.map(k => src[k]), correct: src[q.correctOption] };
+      };
+      let target = null, ownOpts = null;
+      for (let n = 0; n < pool.length && n < 40; n++) {
+        const cand = pool[Math.floor(rng() * pool.length)], o = own(cand);
+        if (o) { target = cand; ownOpts = o; break; }
+      }
+      if (!target) { st.q = null; draw(); return; }
+      const all = ownOpts.texts.slice(); all.sort(() => rng() - .5);
+      st.q = { target, options: all, correct: ownOpts.correct }; draw();
     }
     function save(sel, ok, bonus) { if (st.type === 'practice') return; const h = hist(); h[st.id] = { challengeId: st.id, dateCompleted: new Date().toISOString(), isCorrect: !!ok, timeRemainingSeconds: st.secs, bonusCoinsEarned: bonus || 0, selectedOption: sel }; S.set('challenge_history', h); }
     function reveal() { st.revealed = true; st.running = true; st.secs = CH_SECS; st.submitted = false; st.sel = null; tone([600, .1]); draw(); clearInterval(timer); timer = setInterval(() => { if (!alive() || !st.running) { clearInterval(timer); return; } st.secs--; if (st.secs <= 0) { clearInterval(timer); st.running = false; st.submitted = true; st.sel = 'TIME_EXPIRED'; save('TIME_EXPIRED', false, 0); if (st.type === 'practice') { st.rounds++; st.streak = 0; } tone([300, .2]); draw(); return; } if (st.secs <= 10) tone([950, .05]); paintTimer(); }, 1000); }
@@ -1000,7 +1249,7 @@
       mRecord(st.q.target.id, ok);
       if (ok) { tone([1200, .15]); confetti(60); if (bonus) earn(bonus, st.type === 'daily' ? 'Daily challenge solved' : 'Weekly challenge solved', 'challenge:' + st.id); } else tone([250, .15]);
       if (st.type === 'practice') { st.rounds++; if (ok) { st.right++; st.streak++; } else st.streak = 0; }
-      bumpCompleted(); if (ok && st.type !== 'practice') bumpCorrect(); bumpAccuracy(ok); save(st.sel, ok, bonus); draw();
+      if (window.BizMcq) window.BizMcq.record({ correct: ok, source: 'challenge', qid: st.q.target.id }); else { bumpCompleted(); if (ok && st.type !== 'practice') bumpCorrect(); bumpAccuracy(ok); } save(st.sel, ok, bonus); draw();
     }
     const barTone = s => s > 30 ? '' : s > 10 ? ' is-amber' : ' is-red';
     function paintTimer() { const b = body.querySelector('[data-bt-tbar]'), t = body.querySelector('[data-bt-ttext]'); if (b) { b.style.width = Math.round(st.secs / CH_SECS * 100) + '%'; b.className = 'bt-tbar-i' + barTone(st.secs); } if (t) { t.textContent = clock(st.secs); t.className = 'bt-ttext' + barTone(st.secs); } }
@@ -1040,7 +1289,7 @@
     const d0 = (() => { const d = S.get('quickquiz_state', null); return isObj(d) && Array.isArray(d.questions) && d.questions.length ? d : null; })();
     cleanup(() => { if (window.BizFlagBookmark) window.BizFlagBookmark.unmount(); });
     let bmMounted = false;
-    const st = { section: SECS.includes(arg) ? arg : (d0 && typeof d0.selectedSection === 'string' && !arg ? d0.selectedSection : '1'), chapter: 'all', size: 3, wrong: arg === 'wrong', qs: [], i: 0, answered: false, sel: null, score: 0, streak: 0, best: 0, hist: [], done: false, notice: '' };
+    const st = { section: SECS.includes(arg) ? arg : arg === 'wrong' ? 'all' : (d0 && typeof d0.selectedSection === 'string' && !arg ? d0.selectedSection : '1'), chapter: 'all', size: 3, wrong: arg === 'wrong', qs: [], i: 0, answered: false, sel: null, score: 0, streak: 0, best: 0, hist: [], done: false, notice: '' };
     let items = [], token = 0;
     const saveDraft = () => { if (st.done || !st.qs.length || !st.hist.length) return; S.set('quickquiz_state', { questions: st.qs, currentIndex: st.i, score: st.score, streak: st.streak, maxStreak: st.best, answersHistory: st.hist, quizSize: st.size, selectedSection: st.section, selectedSubTopic: st.chapter }); };
     const clearDraft = () => S.del('quickquiz_state');
@@ -1077,9 +1326,9 @@
       if (!bmMounted) { bmMounted = true; if (window.BizFlagBookmark) window.BizFlagBookmark.mount(main, { selector: '[data-qid]' }); }
     }
     function answer(k) {
-      if (st.answered || st.done || !st.qs[st.i] || !LETTERS.includes(k)) return; const q = st.qs[st.i], ok = k === q.correctOption; st.answered = true; st.sel = k; bumpCompleted(); if (ok) bumpCorrect(); bumpAccuracy(ok); mRecord(q.id, ok);
+      if (st.answered || st.done || !st.qs[st.i] || !LETTERS.includes(k)) return; const q = st.qs[st.i], ok = k === q.correctOption; st.answered = true; st.sel = k; if (window.BizMcq) window.BizMcq.record({ correct: ok, source: 'drill', qid: q.id }); else { bumpCompleted(); if (ok) bumpCorrect(); bumpAccuracy(ok); } mRecord(q.id, ok);
       if (ok) { st.score++; st.streak++; st.best = Math.max(st.best, st.streak); const p = recordCorrect(q.id); st.notice = p.mastered ? `Mastered! You answered it correctly on ${MASTERY_DAYS} different days, so it has left Wrong Only.` : p.days ? `Mastery progress ${p.days}/${MASTERY_DAYS} days. Get it right again on another day to clear it from Wrong Only.` : ''; earn(3, 'Correct MCQ answer', 'mcq:' + q.id); }
-      else { st.streak = 0; recordIncorrect(q.id); st.notice = `Get it right on ${MASTERY_DAYS} different days to remove it.`; }
+      else { st.streak = 0; recordIncorrect(q.id, 'drill'); st.notice = `Get it right on ${MASTERY_DAYS} different days to remove it.`; }
       st.hist.push({ item: q, selected: q.options[k] || '', isCorrect: ok }); saveDraft(); draw();
     }
     function next() { if (st.i < st.qs.length - 1) { st.i++; st.answered = false; st.sel = null; st.notice = ''; saveDraft(); } else { st.done = true; clearDraft(); if (st.qs.length && st.score / st.qs.length >= .7) { earn(10, 'MCQ drill passed', 'drill:' + todayUTC()); confetti(50); } } draw(); }
@@ -1098,7 +1347,7 @@
     const onKey = e => { if (!body.isConnected || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '') || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toUpperCase(), m = { 1: 'A', 2: 'B', 3: 'C', 4: 'D' }[k] || (LETTERS.includes(k) ? k : null); if (m && !st.answered && st.qs.length && !st.done) { e.preventDefault(); answer(m); } else if (e.key === 'Enter' && st.answered && document.activeElement === document.body) next(); };
     document.addEventListener('keydown', onKey);
     body.innerHTML = `<p class="bt-lede">Active recall drills from the 0264 question bank, by section and topic. Every answer explains why each option is right or wrong. Questions you miss go to <b>Wrong Only</b> until you get them right on ${MASTERY_DAYS} different days.</p><div class="bt-dr"><aside class="bt-dr-side panel" aria-label="Sections"></aside><div class="bt-dr-main panel"></div></div>`;
-    if (d0 && !arg && d0.selectedSection === st.section) {
+    if (d0 && arg !== 'wrong' && d0.selectedSection === st.section) {
       Object.assign(st, { qs: mFilter(d0.questions || []), i: Math.max(0, num(d0.currentIndex)), score: num(d0.score), streak: num(d0.streak), best: num(d0.maxStreak), hist: Array.isArray(d0.answersHistory) ? d0.answersHistory : [], size: num(d0.quizSize) || 3, chapter: typeof d0.selectedSubTopic === 'string' ? d0.selectedSubTopic : 'all' });
       if (st.i >= st.qs.length) st.i = st.qs.length - 1; if (st.hist.length > st.i) { st.answered = true; const h = st.hist[st.i]; st.sel = LETTERS.find(k => st.qs[st.i].options[k] === h.selected) || null; }
       load(() => draw());
@@ -1160,11 +1409,11 @@
       if (ok) {
         g.streak++; g.best = Math.max(g.best, g.streak); g.right++; const mult = 1 + Math.min(g.streak, 10) * .2, dmg = Math.round(55 * mult); g.bossHp = Math.max(0, g.bossHp - dmg); g.tokens++; let life = false; if (g.tokens >= 3) { g.tokens = 0; g.lives++; life = true; }
         g.score += Math.round(300 * mult); const claim = 'boss-question:' + q.id, pts = claimed(claim) ? 0 : 3; if (pts) earn(pts, 'Boss Battle answer', claim);
-        bossHit(q.id); recordCorrect(q.id); mRecord(q.id, true); bumpCompleted(); bumpCorrect(); bumpAccuracy(true);
+        bossHit(q.id); recordCorrect(q.id); mRecord(q.id, true); if (window.BizMcq) window.BizMcq.record({ correct: true, source: 'boss', qid: q.id }); else { bumpCompleted(); bumpCorrect(); bumpAccuracy(true); }
         g.fb = { ok: true, text: `You dealt ${dmg} damage${g.streak >= 3 ? ' (critical streak!)' : ''}. ${pts ? '+' + pts + ' GIS Points. ' : ''}${life ? 'You earned an extra life. ' : ''}` };
         drawQ(); anim('.bt-b-boss .bt-boss-ico', 'is-hit'); anim('.bt-shot-you', 'is-fly'); float('-' + dmg, 'boss', g.streak >= 3 ? 'is-crit' : ''); if (g.streak >= 3) float('CRITICAL ×' + mult.toFixed(1), 'boss', 'is-label'); sfx(g.streak >= 3 ? 1320 : 880, .12);
       } else {
-        g.streak = 0; const dmg = 40; g.hp = Math.max(0, g.hp - dmg); reviewMiss(q, st.diff); bossMiss(q, st.diff); bumpCompleted(); bumpAccuracy(false); g.misses.push(q);
+        g.streak = 0; const dmg = 40; g.hp = Math.max(0, g.hp - dmg); reviewMiss(q, st.diff); bossMiss(q, st.diff); if (window.BizMcq) window.BizMcq.record({ correct: false, source: 'boss', qid: q.id }); else { bumpCompleted(); bumpAccuracy(false); } g.misses.push(q);
         g.fb = { ok: false, text: `${k ? 'Incorrect.' : 'Time ran out.'} Streak reset. The boss struck back: -${dmg} HP. The answer was ${q.correctOption}: ${q.options[q.correctOption]}.` };
         drawQ(); anim('.bt-shot-boss', 'is-fly'); setTimeout(() => { anim('.bt-b-you .bt-you-ico', 'is-hit'); anim('.bt-arena', 'is-shake'); float('-' + dmg, 'you'); }, 380); sfx(180, .25);
       }
@@ -1290,5 +1539,6 @@
     draw();
   };
 
-  window.BizTools = { list, render, nav: { crumbs, jump, navHtml } };
+  window.BizMcq = BizMcq;
+  window.BizTools = { list, render, nav: { crumbs, jump, navHtml }, tour: TOUR };
 })();

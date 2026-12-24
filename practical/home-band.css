@@ -1,0 +1,29 @@
+/* Fresh homepage: the Practical band under "All subjects". Uses the homepage's own colour tokens. */
+.prac-band {
+  position: relative; display: flex; align-items: center; gap: 1.2rem; margin-top: 1.4rem; padding: 1.2rem 1.4rem;
+  overflow: hidden; border-radius: var(--radius, 1.1rem); background: var(--brand, #203e32); color: var(--on-dark, #f3f6ea);
+  text-decoration: none; box-shadow: 0 10px 28px -18px #203e32a0;
+  transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s ease;
+}
+.prac-band:hover, .prac-band:focus-visible { transform: translateY(-2px); box-shadow: 0 16px 34px -18px #203e32c0; }
+.prac-text { display: block; min-width: 0; }
+.prac-kick { display: block; color: var(--lime, #e4eeb2); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.prac-title { display: block; margin: .15rem 0 .25rem; font-size: clamp(1.2rem, 2.6vw, 1.5rem); font-weight: 750; line-height: 1.15; color: #fff; }
+.prac-sub { display: block; color: var(--on-dark-2, #c3d3c6); font-size: .95rem; line-height: 1.45; }
+.prac-go {
+  flex: none; margin-left: auto; padding: .6rem 1rem; border-radius: 999px; background: var(--lime, #e4eeb2);
+  color: var(--brand, #203e32); font-weight: 700; white-space: nowrap;
+}
+/* three test tubes in a rack */
+.prac-art { position: relative; flex: none; display: flex; align-items: flex-end; gap: 7px; width: 64px; height: 64px; padding: 0 8px 10px; border-radius: 14px; background: #ffffff14; }
+.prac-art::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 9px; height: 5px; border-radius: 2px; background: #c9a46a; }
+.prac-art i { position: relative; flex: 1; height: 40px; border: 2px solid #ffffffcc; border-top: 0; border-radius: 0 0 8px 8px; overflow: hidden; }
+.prac-art i::before { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: #3d8fe0; }
+.prac-art i:nth-child(2)::before { height: 60%; background: var(--lime, #e4eeb2); }
+.prac-art i:nth-child(3)::before { height: 35%; background: #e8891f; }
+@media (max-width: 640px) {
+  .prac-band { flex-wrap: wrap; }
+  .prac-text { flex: 1 1 calc(100% - 90px); }
+  .prac-go { margin-left: 0; width: 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .prac-band { transition: none; } .prac-band:hover { transform: none; } }

@@ -1,0 +1,86 @@
+{
+  "generated": "2026-12-05",
+  "owner": "agent-1",
+  "note": "All paths are relative to subjects/business/ocr-test/. No CDN references at runtime.",
+  "ort": {
+    "dir": "assets/vendor/ort/",
+    "version": "1.31.1",
+    "entryCandidates": ["ort.min.js", "ort.min.mjs"],
+    "recommended": "assets/vendor/ort/ort.min.js",
+    "moduleType": "ort.min.js is UMD (classic <script>, sets window.ort); ort.min.mjs is an ES module",
+    "wasmFiles": [
+      "ort-wasm-simd-threaded.wasm",
+      "ort-wasm-simd-threaded.jsep.wasm"
+    ],
+    "wasmGlue": [
+      "ort-wasm-simd-threaded.mjs",
+      "ort-wasm-simd-threaded.jsep.mjs"
+    ],
+    "wasmPaths": "assets/vendor/ort/",
+    "note": "Two variants only. ort-wasm-simd-threaded.* is what ort.min.js fetches with numThreads=1/proxy=false; the .jsep pair is insurance for transformers' own bundled runtime. asyncify and jspi variants were removed (never requested by this page)."
+  },
+  "transformers": {
+    "dir": "assets/vendor/transformers/",
+    "version": "4.3.2",
+    "entryCandidates": ["transformers.web.min.js", "transformers.min.js", "transformers.js", "transformers.web.js"],
+    "recommended": "assets/vendor/transformers/transformers.web.min.js",
+    "moduleType": "ES module only (export {...}) - must be imported with <script type=\"module\"> or import(), not a classic script",
+    "wasmFiles": [],
+    "wasmGlue": ["ort-wasm-simd-threaded.jsep.mjs"],
+    "note": "transformers.min.js bundles onnxruntime-web 1.30.0 and defaults wasmPaths to a CDN; the page injects the vendored 1.31.1 namespace via env.backends.onnx so a single ORT version is used. wasm binaries come from assets/vendor/ort/."
+  },
+  "models": {
+    "det": "assets/models/ch_PP-OCRv5_mobile_det.onnx",
+    "rec": "assets/models/en_PP-OCRv5_rec_mobile_infer.onnx",
+    "dict": "assets/models/ppocrv5_en_dict.txt",
+    "dictLines": 436,
+    "trocrDir": "assets/models/trocr/",
+    "trocrLocalModelPath": "assets/models/",
+    "trocrModelId": "trocr",
+    "trocrFiles": [
+      "assets/models/trocr/config.json",
+      "assets/models/trocr/preprocessor_config.json",
+      "assets/models/trocr/tokenizer.json",
+      "assets/models/trocr/tokenizer_config.json",
+      "assets/models/trocr/generation_config.json",
+      "assets/models/trocr/special_tokens_map.json",
+      "assets/models/trocr/quantize_config.json",
+      "assets/models/trocr/sentencepiece.bpe.model",
+      "assets/models/trocr/onnx/encoder_model_quantized.onnx",
+      "assets/models/trocr/onnx/decoder_model_merged_quantized.onnx"
+    ]
+  },
+  "sizes": {
+    "assets/models/ch_PP-OCRv5_mobile_det.onnx": 4819576,
+    "assets/models/en_PP-OCRv5_rec_mobile_infer.onnx": 7872351,
+    "assets/models/ppocrv5_en_dict.txt": 1416,
+    "assets/models/trocr/config.json": 4515,
+    "assets/models/trocr/generation_config.json": 185,
+    "assets/models/trocr/preprocessor_config.json": 465,
+    "assets/models/trocr/quantize_config.json": 3198,
+    "assets/models/trocr/sentencepiece.bpe.model": 1356293,
+    "assets/models/trocr/special_tokens_map.json": 279,
+    "assets/models/trocr/tokenizer.json": 4494727,
+    "assets/models/trocr/tokenizer_config.json": 471,
+    "assets/models/trocr/onnx/decoder_model_merged_quantized.onnx": 40527613,
+    "assets/models/trocr/onnx/encoder_model_quantized.onnx": 23082942,
+    "assets/vendor/ort/ort-wasm-simd-threaded.jsep.mjs": 47250,
+    "assets/vendor/ort/ort-wasm-simd-threaded.jsep.wasm": 29520971,
+    "assets/vendor/ort/ort-wasm-simd-threaded.mjs": 24738,
+    "assets/vendor/ort/ort-wasm-simd-threaded.wasm": 14848852,
+    "assets/vendor/ort/ort.min.js": 371810,
+    "assets/vendor/ort/ort.min.mjs": 371734,
+    "assets/vendor/transformers/ort-wasm-simd-threaded.jsep.mjs": 46851,
+    "assets/vendor/transformers/transformers.js": 1352822,
+    "assets/vendor/transformers/transformers.min.js": 587917,
+    "assets/vendor/transformers/transformers.web.js": 1160080,
+    "assets/vendor/transformers/transformers.web.min.js": 456110
+  },
+  "totals": {
+    "models": 82164031,
+    "vendor": 48789135,
+    "totalVendorBytes": 48789135,
+    "all": 130953166,
+    "fileCount": 24
+  }
+}

@@ -4,7 +4,7 @@
 
 **EcBiz is an independent, student-built revision platform for Cambridge IGCSE Business Studies (0264).** It turns the syllabus into a loop: learn the idea — in an interactive lesson or a short animated concept video — answer the command word, get marked against the assessment objectives, find the gap, and come back to it later.
 
-**Built by Jayden Tan, Year 11.**
+**Built by a Year 11 student.**
 
 **Where it stands:** EcBiz has been tested with a small group of classmates and shared with my school for review. It is in early use, not widely used, and I am not claiming otherwise.
 
@@ -228,7 +228,7 @@ The question banks generate practice; the study tools around them organise revis
 
 **Flashcards.** The same 275 terms as a spaced-review deck: recall first, then reveal and rate your confidence, and cards you find hard return sooner. Filters cover All, Due today, New cards and Still learning; cards can be flipped with Space.
 
-**Live models.** Nine interactive simulations — added value, break-even chart, economies and diseconomies of scale, cash-flow forecast, income statement, ratio analysis, product life cycle, business cycle, and exchange rates and trade — with sliders and worked calculations that link back to the notes. The study-site home also carries a live animated business scene with six selectable ideas (chain of production, cash flow, break-even, product life cycle, stakeholders and global trade) that advances every ten seconds; its figures are explicitly labelled illustrative.
+**Live models.** Nine interactive simulations — added value, break-even chart, economies and diseconomies of scale, cash-flow forecast, income statement, ratio analysis, product life cycle, business cycle, and exchange rates and trade — with sliders and worked calculations that link back to the notes. The cash-flow forecast carries the whole topic on one screen: opening balance, cash and credit sales, the collection period, materials and running costs, the supplier period, and a machine you can buy or leave alone, with the closing balance drawn month by month. The study-site home also carries a live animated business scene with six selectable ideas (chain of production, cash flow, break-even, product life cycle, stakeholders and global trade) that advances every ten seconds; its figures are explicitly labelled illustrative.
 
 **Advantages and disadvantages.** 165 comparison notes organised by section and topic, written in the "on the one hand / on the other hand" shape that evaluation questions reward. Each entry has a Notes view and a flashcard deck with hints and confidence ratings.
 
@@ -903,4 +903,4 @@ Official Cambridge syllabi, specimen papers and mark schemes remain the property
 
 ---
 
-Built by **Jayden Tan**, a Year 11 IGCSE student, for classmates who wanted more exam-style practice. If you find a mistake, flag it in the app or open an issue on GitHub so I can correct it.
+Built by a Year 11 IGCSE student for classmates who wanted more exam-style practice. If you find a mistake, flag it in the app or open an issue on GitHub so I can correct it.

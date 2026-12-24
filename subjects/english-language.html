@@ -3,199 +3,350 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Practise Cambridge IGCSE First Language English with original questions, a timed writing workspace and guided feedback.">
-<title>First Language English (0500) | Fresh</title>
+<meta name="description" content="Practise Cambridge IGCSE First Language English 0500 with original texts and tasks for every question part, exam technique lessons, mark schemes and model answers.">
+<title>Language Studio · IGCSE First Language English (0500) | Fresh</title>
+<script>
+// The Practice Desk has its own page now (english/desk.html). Older links (#practice, ?task=…#practice, the Planner's) lead there.
+(() => {
+  const go = () => {
+    if (location.hash !== '#practice') return false;
+    const q = new URLSearchParams(location.search), t = q.get('task');
+    location.replace('english/desk.html' + (q.get('from') === 'planner' ? '?from=planner' : '') + (t ? '#t/' + encodeURIComponent(t) : ''));
+    return true;
+  };
+  if (!go()) addEventListener('hashchange', go);
+})();
+</script>
+<style>
+html[data-edition-opening-pending] { background: #dcefec; }
+html[data-theme="dark"][data-edition-opening-pending] { background: #0f1f1d; }
+html[data-edition-opening-pending] body { visibility: hidden; }
+html[data-edition-opening-pending] .edition-film { visibility: visible; }
+</style>
+<script>
+(() => {
+  let theme = 'light';
+  try {
+    if (localStorage.getItem('fresh-english-0500:theme') === 'dark') theme = 'dark';
+  } catch {
+    // Keep the default theme if storage is unavailable.
+  }
+  document.documentElement.dataset.theme = theme;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.HTMLDialogElement?.prototype.showModal) return;
+  if (/[?&]from=planner\b/.test(location.search)) return;   // a topic link from the Fresh Planner opens the topic itself
+  if (location.hash && location.hash !== '#reading-room') return;   // a link to a page inside the course opens that page
+  try {
+    if (localStorage.getItem('fresh.language.opening-disabled') === '1') return;
+    // once a visit, so coming back to the first page from a lesson does not play it again
+    if (sessionStorage.getItem('fresh.language.opened')) return;
+    sessionStorage.setItem('fresh.language.opened', '1');
+  } catch {
+    // Play by default when storage is unavailable.
+  }
+  const root = document.documentElement;
+  root.setAttribute('data-edition-opening-pending', '');
+  // Keep the course accessible if its opening script stalls or fails.
+  setTimeout(() => root.removeAttribute('data-edition-opening-pending'), 5000);
+})();
+</script>
+<link rel="stylesheet" href="course-editions/film.css?v=course-palette">
+<script src="course-editions/opening.js?v=course-palette" defer onerror="document.documentElement.removeAttribute('data-edition-opening-pending')"></script>
 <link rel="icon" href="../fresh.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../gis-points.css?v=5">
-<script src="../gis-points.js?v=8" defer></script>
-<link rel="stylesheet" href="english/study.css?v=rotation-controls">
-<script type="module" src="english/study.mjs?v=section-bank"></script>
-<script type="module" src="english/room-hero.mjs?v=rotation-controls"></script>
+<link rel="stylesheet" href="../gis-points.css?v=9">
+<script src="../gis-points.js?v=25" defer></script>
+<script src="../fresh-class.js?v=3" data-subject="english-language" defer></script>
+<link rel="stylesheet" href="../photo-ocr/photo-ocr.css?v=1">
+<script src="../photo-ocr/answer-import.js?v=1" defer></script>
+<script type="module" src="english/study.mjs?v=format-1"></script>
 <link rel="stylesheet" href="../fresh-subject-header.css?v=text-return">
+<link rel="stylesheet" href="../study-workspaces/reading-ink.css?v=answer-focus">
+<script type="module" src="../study-workspaces/reading-ink.mjs?v=keyboard-answer"></script>
+<link rel="stylesheet" href="chemistry/fonts.css">
+<link rel="stylesheet" href="format.css?v=3">
+<link rel="stylesheet" href="english/studio.css?v=3">
+<link rel="stylesheet" href="wow.css?v=1">
+<link rel="stylesheet" href="english/desk-scene.css?v=1">
+<script src="wow.js?v=1" defer></script>
+<script src="english/desk-scene.js?v=3" defer></script>
+<link rel="stylesheet" href="nav.css?v=1">
+<link rel="stylesheet" href="english/studio-look.css?v=1">
+<script src="nav.js?v=1"></script>
+<script src="english/look-art.js?v=3"></script>
+<script src="english/site.js?v=3"></script>
 </head>
-<body class="language-studio">
-<a class="skip" href="#main">Skip to content</a>
-
+<body data-edition="language" data-edition-entrance class="ls">
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
-  <a class="fresh-subject-return" href="../">Return to Fresh</a>
-  <a class="fresh-subject-title" href="#reading-room">English Studio</a>
+  <a class="fresh-subject-logo" href="../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#reading-room">Language Studio</a>
 </nav>
-<header class="studio-header">
-  <div class="wrap studio-header-inner">
-    <a class="brand" href="#reading-room">English Studio</a>
-    <nav class="studio-header-nav studio-tabs" aria-label="Main navigation" data-exam-help>
-      <a href="#reading-room">Home</a>
-      <a href="#workshop">Skills</a>
-      <a href="#practice">Practice</a>
-      <a href="#technique-quiz">Quizzes</a>
-      <a href="english/section-quiz.html?course=language" data-exam-help>MCQ bank</a>
-      <a href="english-reading-lab.html">Reading Lab</a>
-      <a href="#course-guide">Exam guide</a>
-      <a id="notebook-link" data-studio-notebook href="english-mistake-notebook.html">Notebook</a>
-    </nav>
-    <div class="studio-header-tools">
-      <button id="theme" type="button" aria-pressed="false">Dark mode</button>
+<a class="skip" href="#main">Skip to content</a>
+<script>Studio.bar('', 'home')</script>
+<main id="main" tabindex="-1">
+<section class="page" id="reading-room" aria-labelledby="history-title">
+  <div class="wow desk-wow" id="history-home">
+    <div class="wow-scene" id="desk-scene" aria-hidden="true"></div>
+    <div class="wow-copy">
+      <p class="wow-label">Cambridge IGCSE 0500</p>
+      <h1 id="history-title">First Language English</h1>
+      <p class="wow-line">Choose a question from the paper, learn how to answer it, then practise it.</p>
+      <a class="wow-go" id="home-go" href="english/technique.html#l/p1-overview"><span>Start learning</span></a>
+      <nav class="wow-pick" aria-label="Papers"><a href="english/technique.html#p/1">Paper 1</a><a href="english/technique.html#p/2">Paper 2</a><a href="english/technique.html#p/0">Accuracy</a></nav>
     </div>
   </div>
-</header>
-<main id="main" class="wrap">
-  <section id="reading-room" class="studio-home" aria-labelledby="room-title">
-    <div class="room-hero">
-      <div class="room-copy">
-        <p class="eyebrow">Cambridge IGCSE · 0500 · 2027–2029</p>
-        <h1 id="room-title">Read closely.<br><span>Write precisely.</span></h1>
-        <p>First Language English revision, timed practice and worked examples.</p>
-        <a class="button" id="continue-practice" href="#practice">Open Practice Desk</a>
-        <p id="continue-detail"></p>
-      </div>
-      <div class="room-photos" aria-hidden="true">
-        <img class="room-photo is-current" src="english/reading-room.webp" width="1600" height="900" alt="">
-        <img class="room-photo" data-src="english/woodland-path.webp" width="1600" height="900" alt="">
-        <img class="room-photo" data-src="english/quiet-lake.webp" width="1600" height="900" alt="">
-        <img class="room-photo" data-src="english/coastal-lookout.webp" width="1600" height="900" alt="">
-        <img class="room-photo" data-src="english/night-market.webp" width="1600" height="900" alt="">
-      </div>
-      <button class="room-rotation" type="button" aria-label="Pause images" hidden></button>
+  <div class="home-meta"><p class="stage-meta" id="home-progress"></p><a class="chip" href="key-notes/#english-language">Key notes</a></div>
+  <div class="board" id="home-papers"></div>
+  <div class="ps-cta">
+    <a class="ps-cta-card panel" data-part="p1q1" href="#reading-lab"><i data-art="mag"></i><b>Reading Lab</b><span>Mark a passage and say what each phrase suggests.</span></a>
+    <a class="ps-cta-card panel" data-part="p1q3d" href="#quizzes"><i data-art="quiz"></i><b>Quizzes</b><span>Short sets on six skills, marked at once.</span></a>
+    <a class="ps-cta-card panel" data-part="p1start" href="#paper-mocks"><i data-art="clock"></i><b>Mock exams</b><span>Full papers against the two-hour clock.</span></a>
+    <a class="ps-cta-card panel" data-part="p1q3abc" href="#notebook"><i data-art="own"></i><b>Mistake Notebook</b><span>Keep what you want to change next time.</span></a>
+  </div>
+</section>
+<section class="page" data-part="p1start" id="course-guide" aria-labelledby="course" hidden>
+  <nav class="crumbs" aria-label="Where you are"><a href="#reading-room">English</a><span></span>Exam guide</nav>
+  <header class="page-head has-qa"><i data-art="clock"></i>
+    <h1 id="course">Exam guide</h1>
+    <p>Two papers of two hours, 80 marks each. This is where the marks are.</p>
+  </header>
+  <div class="two">
+    <article class="panel pad"><p class="kicker">Paper 1 · 2 hours · 80 marks</p><h2>Reading</h2>
+      <ol class="share">
+        <li data-part="p1q1"><i data-art="mag"></i><b>Q1 Comprehension</b><span>20 marks</span></li>
+        <li data-part="p1q2a"><i data-art="scis"></i><b>Q2 Summary and attitude</b><span>20 marks</span></li>
+        <li data-part="p1q3d"><i data-art="high"></i><b>Q3 Short answers and language analysis</b><span>20 marks</span></li>
+        <li data-part="p1q4"><i data-art="typewriter"></i><b>Q4 Extended response to reading</b><span>20 marks</span></li>
+      </ol></article>
+    <article class="panel pad" data-part="p2start"><p class="kicker">Paper 2 · 2 hours · 80 marks</p><h2>Directed Writing &amp; Composition</h2>
+      <ol class="share">
+        <li data-part="p2q1b"><i data-art="mic"></i><b>Q1 Directed Writing</b><span>40 marks</span></li>
+        <li data-part="p2narr"><i data-art="book"></i><b>Q2–5 Composition</b><span>40 marks</span></li>
+      </ol><p>Choose one of two descriptive or two narrative titles for composition.</p></article>
+  </div>
+  <section class="panel pad" aria-labelledby="history-timeline-title"><h2 id="history-timeline-title">Steps to an answer</h2>
+    <div class="seg" id="history-timeline-tabs" role="group" aria-label="Choose a kind of question"></div>
+    <div id="history-timeline"></div>
+    <p><a id="history-timeline-lesson" href="#reading-lab">Open the Reading Lab</a></p></section>
+  <details class="panel fold"><summary>Coursework and speaking routes</summary><p>Component 3 can replace Paper 2. The coursework portfolio includes a source-based argumentative, discursive or persuasive assignment (30 marks), description (25) and narrative (25). Optional Component 4 is a separately endorsed individual talk and conversation worth 40 marks.</p></details>
+  <p class="resources"><a href="#paper-mocks">Try a full-paper mock</a><a href="https://www.cambridgeinternational.org/Images/718783-2027-2029-syllabus.pdf">Official syllabus</a><a href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/">Specimen papers and mark schemes</a></p>
+</section>
+<section class="page" data-part="p1start" id="paper-mocks" aria-labelledby="paper-mocks-title" hidden>
+  <nav class="crumbs" aria-label="Where you are"><a href="#reading-room">English</a><span></span>Mock exams</nav>
+  <header class="page-head has-qa"><i data-art="clock|1"></i>
+    <h1 id="paper-mocks-title">Mock exams</h1>
+    <p>Original practice papers for the 2027–2029 format, each with 80 marks and one two-hour timer.</p>
+  </header>
+  <p class="note mock-lock">The clock is running. Submit the paper to go back to the other pages.</p>
+  <div id="paper-mock-app"></div>
+</section>
+<section class="page" data-part="p1q1" id="past-papers" aria-labelledby="past-papers-title" hidden>
+  <nav class="crumbs" aria-label="Where you are"><a href="#reading-room">English</a><span></span>Past papers</nav>
+  <header class="page-head has-qa"><i data-art="stack"></i>
+    <h1 id="past-papers-title">Past papers</h1>
+    <p>Cambridge question papers, inserts and mark schemes to download and sit offline.</p>
+  </header>
+  <p class="note">Download these Cambridge University Press &amp; Assessment PDFs for offline practice. Each set has the question paper, reading insert and published mark scheme. Use the mark scheme after completing the paper; Cambridge does not publish a full model script for these papers in this public set.</p>
+    <div class="panel pad downloads" data-part="p1q1">
+      <h2>May/June 2024 · Variant 11 · Paper 1 Reading</h2>
+      <ul>
+        <li><a href="https://www.cambridgeinternational.org/Images/521350-june-2024-question-paper-11.pdf" target="_blank" rel="noreferrer">Download question paper (PDF)</a></li>
+        <li><a href="https://www.cambridgeinternational.org/Images/521344-june-2024-insert-paper-11.pdf" target="_blank" rel="noreferrer">Download reading insert (PDF)</a></li>
+        <li><a href="https://www.cambridgeinternational.org/Images/521328-june-2024-mark-scheme-paper-11.pdf" target="_blank" rel="noreferrer">Download published mark scheme (PDF)</a></li>
+      </ul>
     </div>
-    <section class="studio-continue" aria-labelledby="continue-title">
-      <div>
-        <h2 id="continue-title">Continue studying</h2>
-        <p id="home-practice-detail">Choose a task from the Practice Desk.</p>
-        <p id="home-completion"></p>
-      </div>
-      <a class="button" id="home-resume-practice" href="#practice">Start practising</a>
-    </section>
-
-    <nav class="studio-quick" aria-label="Quick links">
-      <a class="studio-card" href="#course-guide"><span class="studio-tile blue" aria-hidden="true">▤</span><span><strong>Exam guide</strong><small>Paper structure and mark schemes</small></span></a>
-      <a class="studio-card" href="#syllabus-checklist"><span class="studio-tile green" aria-hidden="true">✓</span><span><strong>Syllabus checklist</strong><small>Track your confidence by objective</small></span></a>
-      <a class="studio-card" data-studio-notebook href="english-mistake-notebook.html"><span class="studio-tile purple" aria-hidden="true">▣</span><span><strong>Mistake Notebook</strong><small>Review feedback and recurring errors</small></span></a>
-    </nav>
-
-    <section class="studio-library" aria-labelledby="library-home-title">
-      <div class="studio-section-heading">
-        <h2 id="library-home-title">Explore the study library</h2>
-        <div class="studio-library-links"><a href="#technique-quiz">Technique quizzes</a><a href="#revision-library">Revision library</a></div>
-      </div>
-      <div class="studio-paths">
-        <a class="studio-card" href="english-reading-lab.html"><span class="studio-tile blue" aria-hidden="true">¶</span><h3>Reading Lab</h3><p>Practise inference, close reading and picking out evidence.</p></a>
-        <a class="studio-card" href="#practice"><span class="studio-tile purple" aria-hidden="true">✎</span><h3>Practice Desk</h3><p>Write timed responses and review them against the criteria.</p></a>
-        <a class="studio-card" href="#workshop"><span class="studio-tile green" aria-hidden="true">◇</span><h3>Skills Map</h3><p>Try a skill and compare your response with worked examples.</p></a>
-        <a class="studio-card" href="#revision-library"><span class="studio-tile amber" aria-hidden="true">▤</span><h3>Revision guides</h3><p>Review summary, writer’s effects, source evaluation and composition.</p></a>
-      </div>
-    </section>
-    <section class="studio-continue" aria-labelledby="competitions-title">
-      <h2 id="competitions-title">Competitions</h2>
-      <a class="button" href="english-competitions.html">View English competitions</a>
-    </section>
-  </section>
-  <section class="section" id="course-guide" aria-labelledby="course"><p class="eyebrow">Course guide</p><h2 id="course">Know your papers</h2>
-    <div class="papers">
-      <article><p class="eyebrow">Paper 1 · 2 hours · 80 marks</p><h3>Reading</h3><ol><li>Comprehension · 20</li><li>Summary and attitude · 20</li><li>Short answers and language analysis · 20</li><li>Extended response to reading · 20</li></ol></article>
-      <article><p class="eyebrow">Paper 2 · 2 hours · 80 marks</p><h3>Directed Writing &amp; Composition</h3><ol><li>Directed Writing · 40</li><li>Composition · 40</li></ol><p>Choose one of two descriptive or two narrative titles for composition.</p></article>
+    <div class="panel pad downloads" data-part="p2q1b">
+      <h2>May/June 2024 · Variant 21 · Paper 2 Directed Writing and Composition</h2>
+      <ul>
+        <li><a href="https://www.cambridgeinternational.org/Images/521351-june-2024-question-paper-21.pdf" target="_blank" rel="noreferrer">Download question paper (PDF)</a></li>
+        <li><a href="https://www.cambridgeinternational.org/Images/521345-june-2024-insert-paper-21.pdf" target="_blank" rel="noreferrer">Download reading insert (PDF)</a></li>
+        <li><a href="https://www.cambridgeinternational.org/Images/521329-june-2024-mark-scheme-paper-21.pdf" target="_blank" rel="noreferrer">Download published mark scheme (PDF)</a></li>
+      </ul>
     </div>
-    <details><summary>Coursework and speaking routes</summary><p>Component 3 can replace Paper 2. The coursework portfolio includes a source-based argumentative, discursive or persuasive assignment (30 marks), description (25) and narrative (25). Optional Component 4 is a separately endorsed individual talk and conversation worth 40 marks.</p></details>
-    <p class="resources"><a href="https://www.cambridgeinternational.org/Images/718783-2027-2029-syllabus.pdf">Official syllabus</a><a href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/">Specimen papers and mark schemes</a></p>
-  </section>
-  <section id="practice" class="section split-desk" aria-labelledby="work-title">
-    <div class="tool-heading desk-heading">
-      <h2 id="work-title">Practice Desk</h2>
-      <p>Read the source and draft your response. Your work is saved in this browser.</p>
-    </div>
-    <div class="desk-task actions"><label for="task">Practice task</label><select id="task"></select><button id="desk-new-question" type="button">New question</button></div>
-    <div class="desk-bar"><div class="desk-time"><span>Time remaining</span><span id="timer" role="timer"></span></div><span id="words"></span></div>
-    <p id="completion" role="status"></p>
-    <details class="reading-settings" data-exam-help><summary>Reading and writing display</summary>
-    <div class="settings">
-      <div><label for="study-size">Study text size</label><select id="study-size"><option value="standard">Standard</option><option value="large">Large</option><option value="extra">Extra large</option></select></div>
-      <div><label for="study-font">Study typeface</label><select id="study-font"><option value="default">Default</option><option value="serif">Serif</option><option value="sans">Sans serif</option></select></div>
-      <div><label for="study-spacing">Line spacing</label><select id="study-spacing"><option value="standard">Standard</option><option value="wide">Wide</option></select></div>
-    </div>
-  </details>
-    <div class="actions"><button id="exam-start" type="button">Start exam-style attempt</button><button id="exam-submit" type="button" class="button" hidden>Submit attempt</button><button id="exam-return" type="button" hidden>Return to practice draft</button></div>
-    <p id="exam-status" role="status"></p>
-    <details id="saved-attempts" data-exam-help><summary>Recent submitted attempts</summary><ul id="attempt-list" class="records"></ul></details>
-    <noscript><p>Enable JavaScript to use the practice workspace.</p></noscript>
-    <div class="desk-switch" role="group" aria-label="Practice Desk view" hidden>
-      <button type="button" data-desk-pane="source" aria-pressed="true" aria-controls="desk-source">Source</button>
-      <button type="button" data-desk-pane="write" aria-pressed="false" aria-controls="desk-write">Write</button>
-    </div>
-    <div class="workspace desk-workspace">
-      <article class="panel desk-source" id="desk-source">
-        <p class="eyebrow" id="task-meta"></p><h3 id="task-title"></h3><p id="prompt"></p><p class="note" id="task-objectives" data-exam-help></p>
-        <div id="source-panel"><h4>Source text</h4><div id="source" class="source"></div></div>
-      </article>
-      <article class="panel desk-write" id="desk-write">
-        <label for="response">Your response</label>
-        <textarea id="response" rows="11" maxlength="9000" aria-describedby="words storage"></textarea>
-        <div id="storage" role="status"></div>
-        <div class="actions"><button id="desk-clear" type="button">Clear writing</button><button id="timer-toggle" type="button">Start timer</button><button id="timer-reset" type="button">Reset timer</button><button id="download" type="button">Download draft</button></div>
-        <div class="actions" data-exam-help><button id="show-example" type="button" aria-controls="model-answer" aria-expanded="false">Show model answer</button><button id="reviewed" type="button" aria-pressed="false">Mark as reviewed</button><button id="mark" type="button" class="button">Get AI feedback</button><button id="mark-cancel" type="button" hidden>Cancel AI feedback</button></div>
-        <p class="note" data-exam-help>AI feedback is an experimental practice estimate. It requires WebGPU and an initial model download. Your response is processed on your device.</p>
-        <p id="mark-status" role="status"></p><div id="feedback" aria-live="polite"></div>
-      </article>
-    </div>
-    <details id="analysis" data-exam-help><summary>Draft analysis</summary><p>Average sentence length and distinct words describe your draft. Use them to guide revision alongside the rubric.</p><div id="metrics"></div></details>
-    <details id="model-answer" data-exam-help>
-      <summary>Model answer</summary>
-      <p id="example-note" class="note"></p><p id="example"></p>
-      <div class="actions"><button id="generate-example" type="button">Generate another model answer</button><button id="example-cancel" type="button" hidden>Cancel generation</button></div>
-      <p class="note">Generated examples use the on-device AI and require WebGPU and a model download.</p>
-      <p id="example-status" role="status"></p><div id="example-ai"></div>
-    </details>
-    <details id="review" data-exam-help><summary>Self-marking guide</summary><div id="criteria"></div><p class="note" id="rubric-version"></p><a id="specimen-scheme">Cambridge specimen mark scheme</a></details>
-  </section>
-  <section class="section" id="workshop" aria-labelledby="skills-map">
-    <div class="map-banner"><h2 id="skills-map">Skills Map</h2><p>Practise a skill, write your own response and compare three worked examples.</p></div>
+    <p class="resources"><a href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-english-first-language-0500/past-papers/">Open Cambridge’s official 0500 past-paper archive</a><a href="https://www.cambridgeinternational.org/Images/718783-2027-2029-syllabus.pdf">2027–2029 syllabus and assessment format</a></p>
+    <p class="note">These June 2024 papers use an earlier paper format. Use them to practise skills and the current 2027–2029 specimen materials for the format you will sit.</p>
+</section>
+<section class="page" data-part="p1q2b" id="workshop" aria-labelledby="skills-map" hidden>
+  <nav class="crumbs" aria-label="Where you are"><a href="#reading-room">English</a><span></span>Skills Map</nav>
+  <header class="page-head has-qa"><i data-art="ab"></i>
+    <h1 id="skills-map">Skills Map</h1>
+    <p>Practise a skill, write your own response and compare three worked examples.</p>
+  </header>
     <div class="map-body">
-      <label for="workshop-skill">Choose a skill</label><div class="actions"><select id="workshop-skill"></select><button id="workshop-new-question" type="button">New question</button></div>
+      <div class="pick panel">
+      <label for="workshop-skill">Choose a skill</label><div class="actions"><select id="workshop-skill"></select><button id="workshop-new-question" type="button">New question</button></div></div>
       <ol class="map-steps" aria-label="Workshop steps">
         <li><button type="button" data-map-step="read">Read</button></li>
         <li><button type="button" data-map-step="write">Write</button></li>
         <li><button type="button" data-map-step="compare">Compare</button></li>
       </ol>
-      <article class="panel" id="map-read"><h3 tabindex="-1">Read the task</h3><p id="workshop-brief"></p><p class="source" data-workshop-source hidden></p><h4>Starting response</h4><p id="workshop-start" class="source"></p><p id="workshop-pitfall"></p></article>
-      <article class="panel" id="map-write" hidden><h3 tabindex="-1">Write your revision</h3><p id="map-write-brief"></p><details data-workshop-context><summary>Read the passage</summary><p class="source" data-workshop-source hidden></p></details><label for="workshop-draft">Your response</label><textarea id="workshop-draft" rows="6" maxlength="4000"></textarea><div class="actions"><button id="workshop-clear" type="button">Clear writing</button></div><p id="workshop-status" role="status"></p></article>
-      <section class="panel" id="map-compare" hidden><h3 tabindex="-1">Compare worked examples</h3><p id="map-your-draft"></p><div class="skills" id="workshop-versions"></div><a id="workshop-practice" href="#practice">Try the related timed task</a></section>
+      <article class="panel pad" id="map-read"><h2 tabindex="-1">Read the task</h2><p id="workshop-brief"></p><p class="source" data-workshop-source hidden></p><h3>Starting response</h3><p id="workshop-start" class="source"></p><p id="workshop-pitfall"></p></article>
+      <article class="panel pad" id="map-write" hidden><h2 tabindex="-1">Write your revision</h2><p id="map-write-brief"></p><details data-workshop-context><summary>Read the passage</summary><p class="source" data-workshop-source hidden></p></details><label for="workshop-draft">Your response</label><textarea id="workshop-draft" rows="6" maxlength="4000"></textarea><div class="actions"><button id="workshop-photo" type="button" aria-controls="workshop-photo-import" hidden>Import answer photo</button><button id="workshop-clear" type="button">Clear writing</button></div><div id="workshop-photo-import"></div><p id="workshop-status" role="status"></p></article>
+      <section class="panel pad" id="map-compare" hidden><h2 tabindex="-1">Compare worked examples</h2><p id="map-your-draft"></p><div class="versions" id="workshop-versions"></div><a id="workshop-practice" href="english/desk.html">Try the related timed task</a></section>
     </div>
-  </section>
-  <section class="section" id="technique-quiz" aria-labelledby="quiz-title">
-    <h2 id="quiz-title">0500 technique quizzes</h2>
-    <p>Choose a skill, answer the questions and check the reasons behind each answer.</p>
-    <div class="actions"><label for="quiz-topic">Quiz topic</label><select id="quiz-topic"></select></div>
-    <form id="technique-form" class="panel">
-      <div id="technique-questions"></div>
-      <div class="actions"><button class="button" type="submit">Check answers</button><button type="reset">Try again</button><a id="quiz-to-practice" href="#practice">Try a related written task</a></div>
-      <p id="quiz-score" role="status"></p>
-    </form>
-  </section>
-  <section class="section" id="revision-library" aria-labelledby="skills-title"><p class="eyebrow">Revision library</p><h2 id="skills-title">Common marking priorities</h2>
-    <div class="skills">
-      <article id="topic-1"><h3>Inference</h3><p>Use a detail as evidence and explain the conclusion it supports. Repeatedly checking a message before sending it can suggest concern about how it will be received.</p><p>“Lina reread the message three times before pressing send.” What might this suggest about Lina?</p><details><summary>Reveal example answer</summary><p>Lina may be nervous about how the message will be received. Reading it three times implies she wants to avoid a mistake.</p></details></article>
-      <article id="topic-2"><h3>Writer’s effects</h3><p>Explain what a precise choice means in context, then what it suggests. In “the wind clawed at the shutters”, “clawed” evokes an animal trying to break in.</p><p>What effect does “the wind clawed at the shutters” create?</p><details><summary>Reveal example answer</summary><p>“Clawed” makes the wind seem like an animal attacking the shutters, making the scene threatening.</p></details></article>
-      <article id="topic-3"><h3>Selective summary</h3><p>Group related points and use continuous prose. Combine a leaky roof and broken windows into a single point about poor maintenance if the task asks why attendance fell.</p><p>Summarise why attendance fell. “The hall leaked. Several windows were broken. Members had stopped attending because the room was often cold.”</p><details><summary>Reveal example answer</summary><p>Attendance fell because the poorly maintained hall was often cold.</p></details></article>
-      <article><h3>Source evaluation</h3><p>Consider the strengths and limitations of each view. Explain why visitor totals alone may give the council a poor measure of the impact on neighbours.</p></article>
-      <article><h3>Description</h3><p>Move attention between telling details. A clock, a wet footprint and a light going out can establish a place and a change in atmosphere.</p></article>
-      <article><h3>Narrative</h3><p>Build the story around a consequential decision. Develop what the character wants, what stands in their way and what their choice changes.</p></article>
+</section>
+<section class="page" data-part="p1q3d" id="quizzes" aria-labelledby="quiz-hub-title" hidden>
+  <nav class="crumbs" aria-label="Where you are"><a href="#reading-room">English</a><span></span>Quizzes</nav>
+  <header class="page-head has-qa"><i data-art="quiz"></i>
+    <h1 id="quiz-hub-title">Quizzes</h1>
+    <p>Six skills in short sets of questions. You see the reason for every answer.</p>
+  </header>
+        <div class="quiz-wrap">
+    <div class="quiz-side"><p class="quiz-back"><a href="#quizzes">All quizzes</a></p><nav class="ps-topics" id="quiz-topics" aria-label="Quiz topics"></nav></div>
+    <section class="quiz-path panel pad" id="technique-quiz" hidden aria-labelledby="quiz-title">
+      <h2 id="quiz-title" tabindex="-1">Technique quizzes</h2>
+      <div class="actions" hidden><label for="quiz-topic">Quiz topic</label><select id="quiz-topic"></select></div>
+      <div class="quiz-controls actions">
+        <button id="technique-prev" type="button">Previous set</button>
+        <label for="technique-set">Set</label><select id="technique-set"></select>
+        <button id="technique-next" type="button">Next set</button>
+        <p id="technique-position" role="status"></p>
+      </div>
+      <div id="technique-passage" class="source" hidden></div>
+      <form id="technique-form" >
+        <div id="technique-questions"></div>
+        <div class="actions"><button class="button" type="submit">Check answers</button><button type="reset">Try again</button><a id="quiz-to-practice" href="english/desk.html">Try a related written task</a></div>
+        <p id="quiz-score" role="status"></p>
+      </form>
+    </section>
     </div>
-  </section>
-  <section class="section" id="syllabus-checklist" aria-labelledby="checklist-title">
-    <p class="eyebrow">2027–2029 syllabus</p><h2 id="checklist-title">Confidence checklist</h2>
-    <p>Record the objectives you feel ready to apply. Use a practice task to check your confidence.</p>
-    <div id="objectives" class="panel"></div>
-  </section>
+  <div class="quiz-more">
+    <div class="resume panel"><div><p class="kicker">One question at a time</p><b>Question bank: original passages, with the reason after every answer</b></div><a class="btn" href="#mcq-bank">Open the bank</a></div>
+    <section class="panel pad quick" aria-label="One quick question"><div id="history-home-question"></div><button type="button" class="btn ghost" id="history-next-question">Another question</button></section>
+  </div>
+</section>
+<section class="page" data-part="p1q3d" id="mcq-bank" aria-labelledby="mcq-title" hidden>
+  <nav class="crumbs" aria-label="Where you are"><a href="#reading-room">English</a><span></span><a href="#quizzes">Quizzes</a><span></span>Question bank</nav>
+  <header class="page-head has-qa"><i data-art="quiz"></i>
+    <h1 id="mcq-title">Question bank</h1>
+    <p>Work through original passages one question at a time and check the explanation after each answer.</p>
+  </header>
+    <div class="actions pick panel">
+      <label>Section <select id="mcq-section"></select></label>
+      <form id="mcq-jump" class="actions">
+        <label>Question number <input id="mcq-question-number" type="number" min="1" value="1" required></label>
+        <button type="submit">Go</button>
+      </form>
+    </div>
+    <p id="mcq-position" role="status"></p>
+    <div class="panel pad mcq">
+      <h2 id="mcq-passage-title"></h2>
+      <p id="mcq-passage"></p>
+      <form id="mcq-quiz">
+        <fieldset>
+          <legend id="mcq-prompt"></legend>
+          <div id="mcq-choices"></div>
+        </fieldset>
+        <div class="actions">
+          <button id="mcq-check" type="submit">Check answer</button>
+          <button id="mcq-previous" type="button">Previous question</button>
+          <button id="mcq-next" type="button">Next question</button>
+        </div>
+        <p id="mcq-feedback" role="status"></p>
+      </form>
+    </div>
+</section>
+<section class="page" data-part="p1q2a" id="revision-library" aria-labelledby="skills-title" hidden>
+  <nav class="crumbs" aria-label="Where you are"><a href="#reading-room">English</a><span></span>Marking priorities</nav>
+  <header class="page-head has-qa"><i data-art="type"></i>
+    <h1 id="skills-title">Marking priorities</h1>
+    <p>Six things examiners reward most, each with an example.</p>
+  </header>
+    <div class="prio">
+      <article id="topic-1" class="ps-topic panel" data-part="p1q1"><i data-art="mag"></i><h2>Inference</h2><p>Use a detail as evidence and explain the conclusion it supports. Repeatedly checking a message before sending it can suggest concern about how it will be received.</p><p>“Lina reread the message three times before pressing send.” What might this suggest about Lina?</p><details><summary>Reveal example answer</summary><p>Lina may be nervous about how the message will be received. Reading it three times implies she wants to avoid a mistake.</p></details><p><a href="english/technique.html#l/p1-q1-explain">Open the lesson</a></p></article>
+      <article id="topic-2" class="ps-topic panel" data-part="p1q3d"><i data-art="high"></i><h2>Writer’s effects</h2><p>Explain what a precise choice means in context, then what it suggests. In “the wind clawed at the shutters”, “clawed” evokes an animal trying to break in.</p><p>What effect does “the wind clawed at the shutters” create?</p><details><summary>Reveal example answer</summary><p>“Clawed” makes the wind seem like an animal attacking the shutters, making the scene threatening.</p></details><p><a href="english/technique.html#l/p1-q3d-effects">Open the lesson</a></p></article>
+      <article id="topic-3" class="ps-topic panel" data-part="p1q2a"><i data-art="scis"></i><h2>Selective summary</h2><p>Group related points and use continuous prose. Combine a leaky roof and broken windows into a single point about poor maintenance if the task asks why attendance fell.</p><p>Summarise why attendance fell. “The hall leaked. Several windows were broken. Members had stopped attending because the room was often cold.”</p><details><summary>Reveal example answer</summary><p>Attendance fell because the poorly maintained hall was often cold.</p></details><p><a href="english/technique.html#l/p1-q2a-summary">Open the lesson</a></p></article>
+      <article id="reading-topic-4" class="ps-topic panel" data-part="p2q1b"><i data-art="ab"></i><h2>Source evaluation</h2><p>Consider the strengths and limitations of each view. Explain why visitor totals alone may give the council a poor measure of the impact on neighbours.</p><p><a href="english/technique.html#l/p2-q1b-evaluate">Open the lesson</a></p></article>
+      <article id="reading-topic-5" class="ps-topic panel" data-part="p2desc"><i data-art="window"></i><h2>Description</h2><p>Move attention between telling details. A clock, a wet footprint and a light going out can establish a place and a change in atmosphere.</p><p><a href="english/technique.html#l/p2-descriptive">Open the lesson</a></p></article>
+      <article id="reading-topic-6" class="ps-topic panel" data-part="p2narr"><i data-art="book"></i><h2>Narrative</h2><p>Build the story around a consequential decision. Develop what the character wants, what stands in their way and what their choice changes.</p><p><a href="english/technique.html#l/p2-narrative">Open the lesson</a></p></article>
+    </div>
+</section>
+<section class="page" data-part="p2desc" id="syllabus-checklist" aria-labelledby="checklist-title" hidden>
+  <nav class="crumbs" aria-label="Where you are"><a href="#reading-room">English</a><span></span>Checklist</nav>
+  <header class="page-head has-qa"><i data-art="clip"></i>
+    <h1 id="checklist-title">Checklist</h1>
+    <p>The ten objectives of the 2027–2029 syllabus. Tick the ones you feel ready to use, then try a task to check.</p>
+  </header>
+  <div id="objectives"></div>
+</section>
+<section class="page" data-part="p1q1" id="reading-lab" aria-labelledby="lab-title" hidden>
+  <nav class="crumbs" aria-label="Where you are"><a href="#reading-room">English</a><span></span>Reading Lab</nav>
+  <header class="page-head has-qa"><i data-art="mag"></i>
+    <h1 id="lab-title">Reading Lab</h1>
+    <p>Highlight a phrase to copy it into your note, or choose a paragraph and type the phrase yourself.</p>
+  </header>
+    <details class="panel fold reading-settings"><summary>Reading display</summary>
+    <div class="settings">
+      <div><label for="study-size">Text size</label><select id="study-size"><option value="standard">Standard</option><option value="large">Large</option><option value="extra">Extra large</option></select></div>
+      <div><label for="study-font">Typeface</label><select id="study-font"><option value="default">Default</option><option value="serif">Serif</option><option value="sans">Sans serif</option></select></div>
+      <div><label for="study-spacing">Line spacing</label><select id="study-spacing"><option value="standard">Standard</option><option value="wide">Wide</option></select></div>
+    </div>
+  </details>
+    <div class="workspace reading-workspace">
+      <article class="panel pad reading-pane"><label for="lab-passage">Original reading passage</label><div class="actions"><select id="lab-passage"></select><button id="lab-new-question" type="button">New question</button></div><ol class="source" id="lab-text"></ol><div id="lab-questions" hidden></div></article>
+      <article class="panel pad annotation-pane">
+        <h2>Add an annotation</h2>
+        <form id="annotation-form">
+          <label for="annotation-paragraph">Paragraph</label><select id="annotation-paragraph"></select>
+          <label for="annotation-quote">Exact phrase</label><input id="annotation-quote" required maxlength="200">
+          <label for="annotation-note">What does it suggest?</label><textarea id="annotation-note" required rows="3" maxlength="600"></textarea>
+          <div class="actions"><button class="button">Save annotation</button><button id="lab-clear" type="button">Clear writing</button><button type="button" id="annotation-cancel" hidden>Cancel edit</button></div>
+        </form>
+        <p id="annotation-status" role="status"></p><ul id="annotations" class="records annotation-cards" aria-label="Saved annotations"></ul>
+      </article>
+    </div>
+</section>
+<section class="page" data-part="p1q3abc" id="notebook" aria-labelledby="notebook-title" hidden>
+  <nav class="crumbs" aria-label="Where you are"><a href="#reading-room">English</a><span></span>Mistake Notebook</nav>
+  <header class="page-head has-qa"><i data-art="own"></i>
+    <h1 id="notebook-title">Mistake Notebook</h1>
+    <p>Save an excerpt and the change you want to make. Mark a note resolved after practising the revision.</p>
+  </header>
+<details class="panel fold" id="notebook-exercises" hidden>
+      <summary>Practice questions</summary>
+      <p>Choose an excerpt to revise, then compare your response with an example.</p>
+      <label for="notebook-question">Question</label><select id="notebook-question"></select> <button id="notebook-new-question" type="button">New question</button>
+      <p class="source" id="notebook-question-source" hidden></p>
+      <blockquote id="notebook-example-excerpt" class="source"></blockquote>
+      <p id="notebook-question-text"></p>
+      <button id="notebook-use-excerpt" type="button">Use excerpt in notebook</button>
+      <details id="notebook-example"><summary>Show example revision</summary><p id="notebook-example-text"></p></details>
+    </details>
+    <div class="workspace journal-workspace">
+      <form class="panel pad" id="notebook-form">
+        <h2>Add a note</h2>
+        <label for="mistake-skill">Skill</label><select id="mistake-skill"></select>
+        <label for="mistake-excerpt">Original excerpt</label><textarea id="mistake-excerpt" required maxlength="600" rows="2"></textarea>
+        <label for="mistake-next">What will you change?</label><textarea id="mistake-next" required maxlength="600" rows="2"></textarea>
+        <div class="actions"><button class="button">Save mistake</button><button id="notebook-clear" type="button">Clear writing</button></div><p id="notebook-status" role="status"></p>
+      </form>
+      <section class="journal-entries" aria-labelledby="journal-entries-title">
+        <h2 id="journal-entries-title">Saved notes</h2>
+        <div class="journal-filter">
+          <label for="notebook-filter">Show</label>
+          <select id="notebook-filter"><option value="all">All notes</option><option value="open">To revise</option><option value="resolved">Resolved</option></select>
+        </div>
+        <p id="notebook-count" role="status"></p>
+        <ul id="mistakes" class="records journal-cards"></ul>
+      </section>
+    </div>
+    <p class="resources"><a href="../study-workspaces/?subject=language#rewrite">Practise a related rewrite</a></p>
+</section>
+<section class="page" data-part="spag" id="history-settings" aria-labelledby="settings-title" hidden>
+  <nav class="crumbs" aria-label="Where you are"><a href="#reading-room">English</a><span></span>Settings</nav>
+  <header class="page-head has-qa"><i data-art="ink"></i>
+    <h1 id="settings-title">Settings</h1>
+    <p>How the Language Studio looks and opens on this device.</p>
+  </header>
+  <div class="panel pad settings-page">
+    <p><button id="theme" type="button" class="btn ghost" aria-pressed="false">Dark mode</button></p>
+    <label class="history-opening-preference"><input type="checkbox" data-edition-opening checked><span>Play the opening animation when First Language English loads</span></label>
+    <p class="note">Your answers, notes and marks are kept in this browser only.</p>
+  </div>
+</section>
 </main>
-<footer class="wrap studio-footer" data-exam-help>
-  <div><strong>English Studio</strong><p>Cambridge IGCSE First Language English · 0500</p></div>
-  <nav aria-label="English Studio footer navigation">
-    <a href="#reading-room">Studio home</a><a href="#practice">Practice Desk</a>
-    <a href="#technique-quiz">Technique quizzes</a><a href="#workshop">Skills Map</a>
-    <a href="english-reading-lab.html">Reading Lab</a><a href="english-mistake-notebook.html">Mistake Notebook</a>
-    <a href="#course-guide">Exam guide</a><a href="#revision-library">Revision library</a>
-    <a href="#syllabus-checklist">Syllabus checklist</a>
-    <a href="../index.html">Return to Fresh</a><a href="english-literature.html">Literature in English</a>
-    <a href="../privacy.html">Privacy notice</a>
-  </nav>
+<footer class="foot" data-exam-help>
+  <span>First Language English · Cambridge IGCSE 0500</span>
+  <a href="../index.html#subjects">All subjects</a><a href="../privacy.html">Privacy notice</a>
 </footer>
+<script src="english/first-page.js?v=3"></script>
 </body>
 </html>

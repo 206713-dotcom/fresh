@@ -24,7 +24,7 @@
      fetch path directly here to avoid depending on app.js load order; the cache key is shared. */
   var QB = {};
   function loadSection(n) {
-    return QB[n] || (QB[n] = fetch('../data/mcq-section' + n + '.json?v=biz-T3')
+    return QB[n] || (QB[n] = fetch('../data/mcq-section' + n + '.json?v=biz-T6')
       .then(function (r) { if (!r.ok) throw new Error('section' + n + ' ' + r.status); return r.json(); })
       .then(function (a) {
         var MASTERY = window.BizMcqMastery;
@@ -87,7 +87,7 @@
     if (!BIZ || !BIZ.LESSONS) return null;
     for (var i = 0; i < BIZ.LESSONS.length; i++) {
       var L = BIZ.LESSONS[i];
-      if (L.sec && L.sec.n === q.sec && L.mcqCodes && L.mcqCodes.indexOf(q.code) >= 0) return L;
+      if (L.sec && +L.sec.n === q.sec && L.mcqCodes && L.mcqCodes.indexOf(q.code) >= 0) return L;
     }
     return null;
   }
@@ -348,6 +348,7 @@
       var ok = optIdx === q.answer;
       st.answers[st.index] = optIdx;
       mRecord(q.id, ok);
+      if (window.BizMcq) window.BizMcq.record({ correct: ok, source: 'diagnostic', qid: q.id });
       N.get('biz.stats', { c: 0, cr: 0 }); // refresh
       var stats = N.get('biz.stats', { c: 0, cr: 0 });
       stats.c++; if (ok) stats.cr++; N.set('biz.stats', stats);

@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "video_id": "VID_U2_01",
+  "scenes": {
+    "2": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Time the seam",
+              "s": "a stopwatch sets the standard",
+              "tag": "job study",
+              "c": "accent"
+            },
+            {
+              "l": "Set the standard",
+              "s": "20 tops an hour",
+              "tag": "standard",
+              "c": "warn"
+            },
+            {
+              "l": "Pay for each top",
+              "s": "piece rate £0.40",
+              "tag": "piece rate",
+              "c": "good"
+            },
+            {
+              "l": "Earn £64 a day",
+              "s": "160 tops at £0.40",
+              "tag": "pay",
+              "c": "accent2"
+            }
+          ],
+          "note": "Work faster, earn more — but critics say quality can suffer"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "see": {
+          "a0": 0,
+          "a1": -0.2,
+          "l": {
+            "t": "Hygiene factors",
+            "s": "pay, conditions, security",
+            "s2": "stop dissatisfaction",
+            "c": "warn"
+          },
+          "r": {
+            "t": "Motivators",
+            "s": "achievement, recognition",
+            "s2": "responsibility, growth",
+            "c": "good"
+          }
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Reward route",
+            "Financial",
+            "Non-financial"
+          ],
+          "rows": [
+            {
+              "l": "Examples",
+              "cells": [
+                "Time rates, bonuses, commission",
+                "Rotation, enrichment, praise"
+              ]
+            },
+            {
+              "l": "What it builds",
+              "cells": [
+                "Pay and benefits",
+                "Responsibility and recognition"
+              ]
+            },
+            {
+              "l": "Lasting commitment",
+              "cells": [
+                {
+                  "t": "May not last",
+                  "c": "bad",
+                  "hl": true
+                },
+                {
+                  "t": "Builds commitment",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Financial rewards lift effort fast; non-financial methods build responsibility at low cost"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Because: repetitive seams",
+              "s": "the same seam for eight hours; boredom grows and effort falls",
+              "c": "bad"
+            },
+            {
+              "l": "Therefore: rotate and praise",
+              "s": "job rotation across three stations plus a daily praise board",
+              "c": "warn"
+            },
+            {
+              "l": "So: effort and output rise",
+              "s": "variety and recognition raise motivation; output improves, absence falls",
+              "c": "good"
+            },
+            {
+              "l": "The mechanism",
+              "s": "the job changes, the reward changes, then the output changes",
+              "c": "accent"
+            }
+          ],
+          "note": "Because, therefore, so is the chain examiners reward"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "215 tops",
+              "l": "Output a day",
+              "s": "up from 160 tops",
+              "c": "good",
+              "delta": "+55"
+            },
+            {
+              "v": "7%",
+              "l": "Absence",
+              "s": "down from 12%",
+              "c": "good",
+              "delta": "-5 points"
+            },
+            {
+              "v": "4%",
+              "l": "Waste",
+              "s": "down from 8%",
+              "c": "good",
+              "delta": "-4 points"
+            },
+            {
+              "v": "£86",
+              "l": "Piece-rate pay a day",
+              "s": "215 tops at £0.40, plus the £30 bonus",
+              "c": "accent"
+            }
+          ],
+          "note": "Counters move together over the eight weeks"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

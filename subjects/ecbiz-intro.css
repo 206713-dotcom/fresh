@@ -1,0 +1,23 @@
+/* Fresh Economics and Business: the entrance film (ecbiz-intro.js), laid out like Biology's.
+   Each film takes its page's own colours and headline type: Economics its navy "night edition" and Source Serif,
+   Business its ledger green, brass and Bodoni. */
+#ebIntro { display: none; }
+html.eb-intro #ebIntro { display: block; position: fixed; inset: 0; z-index: 400; overflow: hidden; cursor: pointer; background: radial-gradient(80vmax 70vmax at 55% 45%, #0c2038 0%, #08162a 55%, #040b16 100%); }
+html.eb-intro #ebIntro[data-subject="business"] { background: radial-gradient(80vmax 70vmax at 55% 45%, #0d211b 0%, #07130f 55%, #020605 100%); }
+html.eb-intro body { overflow: hidden; }
+#ebIntroSky { position: absolute; inset: 0; opacity: 0; }
+#ebIntroGL { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; opacity: 0; }
+#ebIntro.on #ebIntroGL { opacity: 1; }
+#ebIntro::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: var(--shade, 1); background: linear-gradient(20deg, rgba(3, 9, 20, .72) 0%, rgba(3, 9, 20, .4) 28%, rgba(3, 9, 20, 0) 52%); }
+#ebIntro[data-subject="business"]::after { background: linear-gradient(20deg, rgba(2, 8, 6, .72) 0%, rgba(2, 8, 6, .4) 28%, rgba(2, 8, 6, 0) 52%); }
+#ebIntroCap { position: absolute; z-index: 3; left: clamp(20px, 6vw, 88px); bottom: clamp(56px, 12vh, 120px); max-width: min(640px, 86vw); margin: 0; color: #fff8f1; text-shadow: 0 2px 18px rgba(0, 0, 0, .5); opacity: 0; transform: translateY(10px); transition: opacity .18s ease, transform .18s ease, color .4s ease, text-shadow .4s ease; pointer-events: none; }
+#ebIntroCap.on { opacity: 1; transform: none; }
+#ebIntroCap b { display: block; font: 600 clamp(40px, 6vw, 86px)/1.02 "Source Serif 4", "Iowan Old Style", Georgia, serif; letter-spacing: -.022em; }
+#ebIntroCap span { display: block; margin-top: 12px; font: 400 clamp(15px, 1.5vw, 19px)/1.4 "Source Serif 4", "Iowan Old Style", Georgia, serif; color: #c9d3e3; transition: color .4s ease; }
+#ebIntroCap.title b { font-size: clamp(52px, 8vw, 116px); }
+#ebIntro[data-subject="business"] #ebIntroCap { color: #f7f5ee; }
+#ebIntro[data-subject="business"] #ebIntroCap b { font-family: "Bodoni Moda", Didot, "Bodoni 72", Georgia, serif; font-weight: 500; letter-spacing: -.012em; }
+#ebIntro[data-subject="business"] #ebIntroCap span { font-family: var(--display, "Jost", system-ui, sans-serif); color: #cfe0d6; }
+#ebIntro[data-subject] #ebIntroCap.day { color: #0f1f19; text-shadow: none; }
+#ebIntro[data-subject] #ebIntroCap.day span { color: #3c5249; }
+#ebIntroSkip { position: absolute; z-index: 4; right: 20px; bottom: 18px; height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .25); background: rgba(4, 12, 20, .55); font: 500 13px var(--display, system-ui, sans-serif); color: #eef2f7; cursor: pointer; }

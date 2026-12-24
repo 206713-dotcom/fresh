@@ -12,6 +12,7 @@ const P = (n, k) => (k <= 0 ? 1 : n * P(n - 1, k - 1));
 const C = (n, k) => (k < 0 || k > n ? 0 : Math.round(P(n, k) / fact(k)));
 const down = (n, k) => Array.from({length: k}, (_, i) => n - i).join(' \\times ');
 const binom = (n, k) => `\\binom{${n}}{${k}}`;
+const par = v => (v < 0 ? `(${v})` : `${v}`);
 
 /** Letters of a word with their multiplicities, most frequent first. */
 function letterCounts(w) {
@@ -490,7 +491,7 @@ export default {
           prompt: `Find the coefficient of $${xk}$ in the expansion of $(${br})^{${n}}$.`,
           answer: {type: 'number', value: v},
           hint: `The $${xk}$ term comes from choosing the $x$-term in $${k}$ of the $${n}$ brackets. Keep the signs.`,
-          solution: [`The term in $${xk}$ is $\\binom{${n}}{${k}} (${a})^{${n - k}} (${tex.coef(b, 'x', true)})^{${k}}$: choose which $${k}$ brackets give the $x$-term.`, `Its coefficient is $${term} = ${C(n, k)} \\times ${a ** (n - k)} \\times ${b ** k} = ${tex.num(v)}$.`]
+          solution: [`The term in $${xk}$ is $\\binom{${n}}{${k}} (${a})^{${n - k}} (${tex.coef(b, 'x', true)})^{${k}}$: choose which $${k}$ bracket${k > 1 ? 's give' : ' gives'} the $x$-term.`, `Its coefficient is $${term} = ${C(n, k)} \\times ${par(a ** (n - k))} \\times ${par(b ** k)} = ${tex.num(v)}$.`]
         };
       }
     },
@@ -515,7 +516,7 @@ export default {
           solution: [
             `Picking the second term $k$ times gives $${p === 1 ? `x^{${n} - k}` : `x^{2(${n} - k)}`} \\cdot ${q === 1 ? 'x^{-k}' : 'x^{-2k}'} = x^{${p * n} - ${p + q}k}$.`,
             `The power is $0$ when $k = ${j}$.`,
-            `That term is $\\binom{${n}}{${j}} (${c})^{${j}} = ${C(n, j)} \\times ${c ** j} = ${tex.num(v)}$.`
+            `That term is $\\binom{${n}}{${j}} (${c})^{${j}} = ${C(n, j)} \\times ${par(c ** j)} = ${tex.num(v)}$.`
           ]
         };
       }

@@ -70,7 +70,7 @@
   var KNOWLEDGE_TERMS = [
     "fixed costs", "variable costs", "fixed cost", "variable cost", "revenue", "profit",
     "break-even", "margin of safety", "market segmentation", "niche market", "mass market",
-    "economies of scale", "diseconomies of scale", "product life cycle", "price elasticity",
+    "economies of scale", "diseconomies of scale", "product life cycle",
     "demand", "supply", "equilibrium", "sole trader", "unlimited liability",
     "limited liability", "partnership", "private limited company", "public limited company",
     "plc", "ltd", "joint venture", "franchise", "franchisee", "franchisor",

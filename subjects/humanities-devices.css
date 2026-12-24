@@ -1,0 +1,46 @@
+/* Geography, Literature in English and English competitions on phones and iPads.
+   These pages use the main Fresh style.css; this file is loaded last and only
+   adjusts sizes and spacing on them. */
+
+/* Room under the content for the floating Freshly and GIS Points buttons. */
+body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+
+/* Without a back link above it, the hero no longer butts against the Fresh bar. */
+main > .subject-hero:first-child { margin-top: clamp(1rem, 3vw, 1.75rem); }
+
+/* Practice boxes in a topic no longer touch each other. */
+.topic .practice + .practice { margin-top: .75rem; }
+.topic textarea { min-height: 7rem; }
+
+/* Touch screens: every link and control is at least 44px tall. */
+@media (pointer: coarse), (max-width: 760px) {
+  summary { display: list-item; width: auto; padding-block: .7rem; margin-block: -.3rem; }
+  .contents ol { line-height: 1.3; }
+  .contents li a, .contents > a, .footer a, .back, .fresh-subject-bar .fresh-subject-action { display: inline-flex; align-items: center; min-height: 44px; }
+  .back { margin-block: .75rem .5rem; }
+  .button { min-height: 44px; }
+}
+
+/* Phones */
+@media (max-width: 630px), (max-height: 500px) and (orientation: landscape) {
+  .eyebrow { font-size: .875rem; letter-spacing: .08em; }
+  .footer, .contents > a { font-size: .9rem; }
+  .fresh-subject-bar .fresh-subject-action { font-size: .875rem; }
+}
+@media (max-width: 630px) {
+  .wrap { width: calc(100% - 28px - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+  .footer { gap: 0; padding-bottom: .5rem; }
+  .subject-hero { padding: 1.4rem 1.25rem; }
+  .study-layout { gap: 1.25rem; margin-block: 1.5rem 2rem; }
+  /* The contents box becomes a row of jump links instead of a tall list. */
+  .contents ol { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: .25rem 0; padding-left: 0; list-style: none; }
+  .contents .eyebrow { margin-bottom: .25rem; }
+  .topic { padding: 1.1rem 1rem; }
+  .practice { padding: .9rem; }
+  .topic textarea { min-height: 8.5rem; font-size: 16px; }
+}
+
+/* iPad portrait: a slimmer contents rail gives the notes more room. */
+@media (min-width: 631px) and (max-width: 1100px) {
+  .study-layout { grid-template-columns: 190px minmax(0, 1fr); gap: 1.75rem; }
+}

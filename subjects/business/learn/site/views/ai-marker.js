@@ -9,7 +9,7 @@
   'use strict';
   window.LearnTools = window.LearnTools || {};
 
-  var MARKER_SRC = '../js/views/ai-marker.js?v=fresh-8';
+  var MARKER_SRC = '../js/views/ai-marker.js?v=fresh-15';
   var STYLE_ID = 'learn-ai-marker-style';
 
   /* ---------- tiny helpers (the engine expects a small EC shim) ---------- */
@@ -134,6 +134,11 @@
       '.am-tool .am-status{font:400 14px/1.4 var(--body);color:var(--ink-2);min-height:1.4em}',
       '.am-tool #ec-ai-stream{white-space:pre-wrap;font:400 13px/1.45 var(--mono);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;max-height:260px;overflow:auto;color:var(--ink-2)}',
       '.am-tool .am-result{display:grid;gap:12px}',
+      /* Mark by mark: the quote gets its own line and may break anywhere, so a
+         long sentence still fits a phone without scrolling sideways. */
+      '.am-tool .am-marks{margin:0;padding-left:20px;display:grid;gap:12px}',
+      '.am-tool .am-marks blockquote{margin:4px 0;padding:2px 0 2px 10px;border-left:3px solid var(--line);color:var(--ink);overflow-wrap:anywhere}',
+      '.am-tool .am-marks small,.am-tool .am-held li{color:var(--ink-2);overflow-wrap:anywhere}',
       '.am-tool .am-score{display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line)}',
       '.am-tool .am-score b{font:500 30px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}',
       '.am-tool .am-ao{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}',
@@ -194,7 +199,7 @@
       '<span class="am-status" data-am-wc></span></div>' +
       '<details class="am-context"' + (p.questionText || p.caseMainStem || p.modelAnswer ? ' open' : '') + '><summary>Optional: question text, case facts and model answer (improve accuracy)</summary><div>' +
       '<label class="am-label">Question text<input id="ec-ai-q" type="text" data-am-q value="' + esc(p.questionText || '') + '" placeholder="e.g. Explain two benefits of division of labour…"></label>' +
-      '<label class="am-label">Case facts for application (comma separated)<input id="ec-ai-app" type="text" data-am-app value="' + esc(Array.isArray(p.validAppWords) ? p.validAppWords.join(', ') : (p.validAppWords || '')) + '" placeholder="e.g. mill, loggers, $250,000, 4%"></label>' +
+      '<label class="am-label">Case facts for application (comma separated)<input id="ec-ai-app" type="text" data-am-app value="' + esc(Array.isArray(p.validAppWords) ? p.validAppWords.join(', ') : (p.validAppWords || '')) + '" placeholder="e.g. mill, loggers, £250,000, 4%"></label>' +
       '<label class="am-label">Case main stem<textarea id="ec-ai-case" data-am-case rows="3" placeholder="Paste the case scenario facts…">' + esc(p.caseMainStem || '') + '</textarea></label>' +
       '<label class="am-label">Model answer / mark scheme extract<textarea id="ec-ai-model" data-am-model rows="3" placeholder="Paste the official model answer or key mark-scheme points…">' + esc(p.modelAnswer || '') + '</textarea></label>' +
       '</div></details>' +
@@ -253,6 +258,27 @@
         (a.feedback ? '<small>' + esc(a.feedback) + '</small>' : '') + '</div>';
     }
     h += '</div>';
+    /* Mark by mark: the words that earned each mark, copied from the answer,
+       and one line for every mark that was not awarded. */
+    var awarded = r.marksAwarded || [];
+    if (awarded.length) {
+      h += '<div><strong>Mark by mark — the words that earned each mark</strong>' +
+        '<p class="am-card-note" style="margin:4px 0 8px">Each quote is copied exactly from your answer. A mark with no quote is not awarded.</p>' +
+        '<ol class="am-marks">';
+      for (var ma = 0; ma < awarded.length; ma++) {
+        var row = awarded[ma];
+        h += '<li><b>' + esc(row.ao) + ' +' + esc(row.mark) + '</b>' +
+          '<blockquote>' + esc(row.quote) + '</blockquote>' +
+          '<small>' + esc(row.why) + '</small></li>';
+      }
+      h += '</ol></div>';
+    }
+    var withheld = r.marksWithheld || [];
+    if (withheld.length) {
+      h += '<div><strong>Marks withheld — what was missing</strong><ul class="am-held" style="margin:6px 0 0;padding-left:20px">';
+      for (var mw = 0; mw < withheld.length; mw++) h += '<li>' + esc(withheld[mw]) + '</li>';
+      h += '</ul></div>';
+    }
     h += list('Strengths', r.strengths) + list('How to reach full marks', r.improvements);
     h += '<div class="call exam"><span class="lbl">Examiner feedback</span><p style="margin:6px 0 0">' + esc(r.examinerNotes || r.feedback || '') + '</p></div>';
     if (r.paragraphAudits && r.paragraphAudits.length) {

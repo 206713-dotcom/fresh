@@ -29,7 +29,7 @@
   function load(parts) {
     return Promise.all([...new Set(parts)].map(p => fetch(`films/${p}.json?v=b3`).then(r => r.ok ? r.json() : null).catch(() => null))).then(list => {
       FILMS = []; BYL = {};
-      list.forEach(d => { if (!d || !Array.isArray(d.films)) return; d.films.forEach(f => { if (!f || !f.lecture || !Array.isArray(f.scenes)) return; const g = prep(f); if (!g.scenes.length) return; FILMS.push(g); (BYL[g.lecture] = BYL[g.lecture] || []).push(g); }); });
+      list.forEach(d => { if (!d || !Array.isArray(d.films)) return; d.films.forEach(f => { if (!f || !f.lecture || !Array.isArray(f.scenes) || (window.BVL && BVL.has(f.lecture))) return; /* a lecture with a video lesson shows that instead */ const g = prep(f); if (!g.scenes.length) return; FILMS.push(g); (BYL[g.lecture] = BYL[g.lecture] || []).push(g); }); });
       return FILMS;
     });
   }
@@ -438,6 +438,15 @@
     }
   }
 
+  /* ---------- recorded narration (mp3 rendered by .beyond-narration, the same voice as the Chemistry videos) ---------- */
+  // iPad and iPhone often keep the browser's speech voice silent, so a film plays its recorded track when one matches the script.
+  let REC = null;
+  fetch('audio/films/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(x => { REC = x || {}; }, () => { REC = {}; });
+  // FNV-1a over code points: .beyond-narration/cues.py computes the same value, so an edited script never plays an old recording
+  const fnv = t => { let h = 0x811c9dc5; for (const ch of String(t)) h = Math.imul(h ^ ch.codePointAt(0), 0x01000193) >>> 0; return h.toString(16).padStart(8, '0'); };
+  let recEl = null;   // one shared element: iOS lets it keep playing new scenes once a tap has started it
+  const recAudio = () => { if (!recEl) { recEl = new Audio(); recEl.preload = 'auto'; recEl.setAttribute('playsinline', ''); } return recEl; };
+
   /* ---------- the player ---------- */
   let narr = true; try { narr = localStorage.getItem('bx.film.voice') !== 'off'; } catch (e) { }
   let activeStop = null;
@@ -452,7 +461,37 @@
     const c = root.querySelector('canvas'), g = c.getContext('2d'), ov = root.querySelector('.fm-ov'), stage = root.querySelector('.film-stage'), big = root.querySelector('.film-big'), pp = root.querySelector('.film-pp'), seek = root.querySelector('input'), cap = root.querySelector('.film-cap'), time = root.querySelector('.film-time'), rateB = root.querySelector('.film-rate'), voiceB = root.querySelector('.film-voice');
     let T = 0, started = false, poster = f.scenes[0].dur * 0.92, playing = false, last = 0, lastDraw = 0, raf = 0, dead = false, rate = 1, at = -1, st = null, speaking = false, spoken = -1, token = 0, spokeAt = 0, seen = true, revs = [];
     const V = window.BeyondVoice;
-    const hush = () => { token++; speaking = false; spoken = -1; if (V) V.stop(); };
+    let rec, recOn = false, recEnd = 0;
+    const recOf = () => {
+      if (rec !== undefined) return rec;
+      if (!REC) return null;   // index still loading: the browser voice speaks for now
+      const r = REC[f.lecture + '|' + f.title], says = f.scenes.map(s => s.say || '');
+      rec = r && r.s === fnv(says.join('\n')) && r.d.length === says.length
+        ? { url: 'https://junyi-chai.github.io/fresh-media/beyond/audio/films/' + r.f + '.mp3', d: r.d, at: r.d.map((x, k) => r.d.slice(0, k).reduce((a, b) => a + b, 0)) } : null;
+      return rec;
+    };
+    const recStop = () => { if (recOn && recEl) recEl.pause(); recOn = false; };
+    // Plays scene i's part of the recorded track; false when there is no recording (then the browser voice speaks).
+    function recPlay(i) {
+      const r = recOf(); if (!r) return false;
+      const el = recAudio(), from = r.at[i];
+      if (el.dataset.src !== r.url) { el.src = r.url; el.dataset.src = r.url; }
+      el.playbackRate = rate;
+      const seek = () => { try { el.currentTime = from; } catch (e) { } };
+      if (el.readyState >= 1) seek(); else el.addEventListener('loadedmetadata', seek, { once: true });
+      recOn = true; recEnd = from + r.d[i];
+      const p = el.play();
+      if (p && p.catch) p.catch(e => { if (e && e.name === 'AbortError') return; if (recOn) { recOn = false; rec = null; speaking = false; spoken = -1; } });
+      return true;
+    }
+    const speakScene = i => {
+      spoken = i; speaking = true; spokeAt = performance.now();
+      if (recPlay(i)) return;
+      const my = ++token, fin = () => { if (my === token) speaking = false; };
+      V.speak(f.scenes[i].say || '', rate).then(fin, fin);
+    };
+    const canSpeak = () => narr && (recOf() || (V && V.supported));
+    const hush = () => { token++; speaking = false; spoken = -1; recStop(); if (V) V.stop(); };
     const sceneAt = t => { for (let j = 0; j < f.scenes.length; j++) if (t < f.scenes[j].t0 + f.scenes[j].dur) return j; return f.scenes.length - 1; };
     function size() { const dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(280, Math.round(c.clientWidth * dpr)); if (c.width !== w) { c.width = w; c.height = Math.round(w * H / W); } ov.style.fontSize = (c.clientWidth / W * 16).toFixed(2) + 'px'; }
     function enter(i) { at = i; st = build(f.scenes[i]); ov.className = 'fm-ov fm-' + f.scenes[i].kind; ov.innerHTML = overlay(st); revs = [...ov.querySelectorAll('[data-at]')].map(el => [el, +el.dataset.at, -1]); cap.textContent = f.scenes[i].say || ''; }
@@ -473,11 +512,9 @@
       if (!seen || now - lastDraw < FRAME - 2) return;
       const dt = Math.min(0.1, (now - last) / 1000); last = now; lastDraw = now;
       const i = sceneAt(T), end = f.scenes[i].t0 + f.scenes[i].dur;
-      if (narr && V && V.supported && spoken !== i) {
-        spoken = i; speaking = true; spokeAt = now; const my = ++token, fin = () => { if (my === token) speaking = false; };
-        V.speak(f.scenes[i].say || '', rate).then(fin, fin);
-      }
-      if (speaking && now - spokeAt > 30000) speaking = false;
+      if (spoken !== i && canSpeak()) speakScene(i);
+      if (recOn && recEl && (recEl.ended || recEl.currentTime >= recEnd - 0.04)) { recEl.pause(); recOn = false; speaking = false; }
+      if (speaking && now - spokeAt > (recOn ? 90000 : 30000)) { recStop(); speaking = false; }
       if (speaking && T + dt * rate >= end - 0.05) { T = Math.max(T, end - 0.05); draw(); return; }   // the scene waits for the voice
       T += dt * rate;
       if (T >= f.dur) { T = f.dur; draw(); set(false); big.hidden = false; big.setAttribute('aria-label', 'Play the film again'); return; }
@@ -486,7 +523,9 @@
     function set(on) {
       playing = on; if (on) { if (activeStop && activeStop !== stopMe) activeStop(); activeStop = stopMe; } else hush();
       pp.textContent = on ? '❚❚' : '▶'; pp.setAttribute('aria-label', on ? 'Pause' : 'Play'); root.classList.toggle('is-playing', on);
-      if (on) { started = true; if (T >= f.dur - 0.05) T = 0; big.hidden = true; last = lastDraw = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); } else cancelAnimationFrame(raf);
+      if (on) { started = true; if (T >= f.dur - 0.05) T = 0; big.hidden = true;
+        // start the narration inside the tap itself: iPhone and iPad only allow speech that begins in a tap
+        if (canSpeak()) speakScene(sceneAt(T)); last = lastDraw = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); } else cancelAnimationFrame(raf);
     }
     function stopMe() { if (playing) set(false); }
     const jump = d => { started = true; T = cl(T + d, 0, f.dur); hush(); big.hidden = true; draw(); };
@@ -494,7 +533,7 @@
     big.addEventListener('click', () => set(true)); pp.addEventListener('click', () => set(!playing)); c.addEventListener('click', () => set(!playing)); ov.addEventListener('click', () => set(!playing));
     seek.addEventListener('input', () => { started = true; T = +seek.value; big.hidden = true; hush(); draw(); });
     stage.addEventListener('keydown', e => { if (e.target !== stage) return; if (e.key === ' ' || e.key === 'k') { e.preventDefault(); set(!playing); } else if (e.key === 'ArrowRight') { e.preventDefault(); jump(5); } else if (e.key === 'ArrowLeft') { e.preventDefault(); jump(-5); } });
-    rateB.addEventListener('click', () => { rate = rate === 1 ? 1.25 : rate === 1.25 ? 0.8 : 1; rateB.textContent = rate + '×'; });
+    rateB.addEventListener('click', () => { rate = rate === 1 ? 1.25 : rate === 1.25 ? 0.8 : 1; rateB.textContent = rate + '×'; if (recEl && recOn) recEl.playbackRate = rate; });
     const onVis = () => { if (document.hidden && playing) set(false); }; document.addEventListener('visibilitychange', onVis);
     let io = null; if (window.IntersectionObserver) { io = new IntersectionObserver(es => { es.forEach(e => { seen = e.isIntersecting; if (!seen && playing) set(false); }); }); io.observe(stage); }
     let ro = null; if (window.ResizeObserver) { ro = new ResizeObserver(() => { if (!playing) draw(); }); ro.observe(stage); }

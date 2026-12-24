@@ -89,7 +89,7 @@ const cards = [...home.matchAll(/<li class="card (\w+)"[^>]*?(?:data-aliases="([
   .map(m => ({ group: m[1], aliases: (m[2] || '').split('|').filter(Boolean), url: m[3], code: m[4], name: decode(m[5]).trim(), desc: decode(m[6]).trim(), label: decode(m[7]).trim() }));
 if (cards.length < 13) throw new Error('index.html: expected 13 subject cards, found ' + cards.length);
 const GROUP = { technology: 'Maths & technology', science: 'Sciences', humanities: 'English & humanities', business: 'Business & economics' };
-const SUBJECT_ID = { 'SAT': 'sat', 'Mathematics': 'mathematics', 'First Language English': 'english-language', 'Literature in English': 'english-literature', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Computer Science': 'computer-science', 'Python': 'python', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Economics': 'economics', 'Business': 'business' };
+const SUBJECT_ID = { 'SAT': 'sat', 'Mathematics': 'mathematics', 'First Language English': 'english-language', 'Literature in English': 'english-literature', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Coordinated Science': 'coordinated-science', 'GCSE PE': 'physical-education', 'Computer Science': 'computer-science', 'Python': 'python', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Music': 'music', 'Drama': 'drama', 'Economics': 'economics', 'Business': 'business', 'Chinese': 'mandarin', 'IELTS': 'ielts', 'Design and Technology Graphics Product': 'dt-graphics' };
 // Extra facts per subject the homepage card does not carry: the site's own name, where its pages live (to know "this page"),
 // more names students use, and the levels or tiers it covers.
 const SITE = {
@@ -99,14 +99,21 @@ const SITE = {
   biology: { site: 'Fresh Biology', prefix: ['subjects/biology/', 'subjects/biology.html'], aka: ['bio', 'biology', 'fresh biology', '0610'], levels: 'Cambridge IGCSE Biology 0610, Core or Extended (choose with the Core / Extended switch).' },
   chemistry: { site: 'Quilio Chemistry', prefix: ['subjects/chemistry/', 'subjects/chemistry.html'], aka: ['chem', 'chemistry', 'quilio', '0620'], levels: 'KS3, IGCSE 0620, AS Level and A Level, chosen with the stage tabs.' },
   physics: { site: 'Twistor Physics', prefix: ['subjects/physics/', 'subjects/physics.html'], aka: ['physics', 'phys', 'twistor', '0625'], levels: 'KS3, GCSE/IGCSE and A Level physics.' },
+  'physical-education': { site: 'Fresh PE', prefix: ['subjects/physical-education/', 'subjects/physical-education.html'], aka: ['pe', 'gcse pe', 'aqa pe', 'physical education', 'sport', 'sports science', '8582'], levels: 'AQA GCSE Physical Education 8582: notes, key terms, quizzes, exam questions and mock papers.' },
+  'coordinated-science': { site: 'IGCSE Coordinated Science', prefix: ['subjects/coordinated-science/'], aka: ['coordinated science', 'co-ordinated sciences', 'co-ordinated science', 'double award', 'combined science', 'coordsci', '0654'], levels: 'Cambridge IGCSE Co-ordinated Sciences (Double Award) 0654, Core or Extended (choose with the Core / Extended switch).' },
   'computer-science': { site: 'IGCSE Computer Science', prefix: ['subjects/igcse-cs/', 'subjects/computer-science.html'], aka: ['computer science', 'cs', 'computing', 'igcse computer science', '0478', 'algorithms', 'pseudocode', 'binary', 'logic gates'], levels: 'Cambridge IGCSE Computer Science 0478: notes, worked examples, exam questions and interactive tools.' },
   python: { site: 'PyQuest', prefix: ['subjects/pyquest/', 'subjects/python.html'], aka: ['python', 'pyquest', 'coding', 'programming', 'code', 'code lab'], levels: 'Python lessons, challenges and a browser-based Code Lab.' },
   'design-and-technology': { site: 'Blueprint', prefix: ['subjects/design-and-technology/'], aka: ['dt', 'd&t', 'd and t', 'design and technology', 'design technology', 'design tech', 'blueprint', 'rm revise', 'resistant materials', 'product design', '0445'], levels: 'Cambridge IGCSE 0445: the 2027 exam (Resistant Materials) or 2028–30 (Materials), chosen with the exam-year switch in the top bar.' },
   geography: { site: 'Fresh Geography', prefix: ['subjects/geography.html'], aka: ['geography', 'geog', 'geo', '0460'] },
-  history: { site: 'The Gallery', prefix: ['subjects/history.html'], aka: ['history', 'hist', 'the gallery', '0470'] },
+  history: { site: 'History', prefix: ['subjects/history.html'], aka: ['history', 'hist', 'the gallery', '0470'] },
   sociology: { site: 'Fresh Sociology', prefix: ['subjects/sociology/', 'subjects/sociology.html'], aka: ['sociology', 'soc', 'socio', 'fresh sociology', '0495', '9699'], levels: 'KS3, IGCSE 0495, AS and A Level (9699), chosen with the stage tabs.' },
+  music: { site: 'Score Room', prefix: ['subjects/music/'], aka: ['music', 'igcse music', 'score room', 'listening', 'notation', 'composing', '0410'], levels: 'Cambridge IGCSE Music 0410: notation and theory chapters, a listening lab, exam-style practice and a score writer.' },
+  drama: { site: 'Drama', prefix: ['subjects/drama/'], aka: ['drama', 'igcse drama', 'theatre', 'acting', 'devising', '0411'], levels: 'Cambridge IGCSE Drama 0411: the elements of drama, performance, staging and design, devising, the written exam and the coursework.' },
   economics: { site: 'EcBiz Economics', prefix: ['subjects/economics/', 'subjects/economics.html', 'subjects/economics-games.html'], aka: ['economics', 'econ', 'econs', 'eco', 'ecbiz economics', '0455'] },
   sat: { site: 'Fresh SAT', prefix: ['subjects/sat/'], aka: ['sat', 'digital sat', 'college board', 'bluebook', 'sat prep', 'test prep'], levels: 'The Digital SAT: Reading and Writing, and Math.' },
+  mandarin: { site: 'Xinyu', prefix: ['subjects/mandarin/', 'subjects/mandarin.html'], aka: ['chinese', 'mandarin', 'mandarin chinese', 'xinyu', 'first language chinese', 'chinese as a second language', 'second language chinese', '0509', '0523', '0547'], levels: 'Cambridge IGCSE First Language Chinese 0509, Chinese as a Second Language 0523 and Mandarin Chinese 0547, Year 9 to Year 11, chosen on the start screen.' },
+  ielts: { site: 'IELTS', prefix: ['subjects/ielts/', 'subjects/ielts-test/'], aka: ['ielts', 'ielts academic', 'band score', 'test room', 'ielts test room'], levels: 'IELTS Academic: lessons for every question type, and full practice tests in the IELTS Test Room.' },
+  'dt-graphics': { site: 'Graphics Product', prefix: ['subjects/dt-graphics/'], aka: ['dt graphics', 'graphics', 'graphic products', 'graphics product', 'design and technology graphics'], levels: 'Cambridge IGCSE Design & Technology 0445, Graphic Products: Paper 1, Paper 4 and the project.' },
   business: { site: 'EcBiz Business', prefix: ['subjects/business/', 'subjects/business.html'], aka: ['business', 'business studies', 'biz', 'bs', 'ecbiz business', 'ecbiz', '0450', '0264'] },
 };
 // A term to suggest ("Find osmosis") on each subject's pages; each must be in that subject's searchable items (checked below).
@@ -131,6 +138,8 @@ const ROUTER = {
   sociology: ['subjects/sociology/js/app.js', 'subjects/sociology/index.html', 'subjects/sociology/data/tree.json'],
   'design-and-technology': ['subjects/design-and-technology/site/app.js', 'subjects/design-and-technology/site/practise.js', 'subjects/design-and-technology/site/revise.js', 'subjects/design-and-technology/site/mock.js', 'subjects/design-and-technology/index.html'],
   physics: ['subjects/physics/js/app.js', 'subjects/physics/index.html'],
+  music: ['subjects/music/app.js', 'subjects/music/index.html'],
+  drama: ['subjects/drama/js/app.js', 'subjects/drama/index.html'],
 };
 const routerText = {};
 for (const [k, files] of Object.entries(ROUTER)) routerText[k] = files.map(read).join('\n');
@@ -170,6 +179,7 @@ const ctree = json('subjects/chemistry/data/tree.json');
 feature('chemistry', 'lessons', 'Lectures', C + '#chemistry', `Lectures for ${ctree.stages.map(s => s.label).join(', ')}, each with notes, a live model, key terms and questions.`, 'Tap Lectures, choose your stage with the tabs at the top, then a topic and a lecture. Answer the questions at the end and press Mark as done for +10 GIS Points.');
 for (const st of ctree.stages) feature('chemistry', 'lessons', `${st.label} Chemistry`, C + '#' + st.hash, `${st.sub}: ${st.topics.length} topics.`, `Open the ${st.label} tab in Lectures.`, { stage: st.label });
 feature('chemistry', 'practice', 'Lecture questions', C + '#chemistry', 'Every lecture ends with multiple-choice questions, calculations and written questions, checked on your device.', 'Open a lecture and scroll to its questions. A correct multiple-choice answer earns +3 GIS Points, a calculation +5 and a written answer with at least one mark +10.');
+feature('chemistry', 'practice', 'Guided practice', C + '#guided', 'Endless exam questions from the level and topics you choose, aimed at your weakest lectures. Written answers are marked point by point by the local AI on your device.', 'Open Lectures, then Guided practice. Download the local AI once to unlock it. Choose your level and topics on the right.');
 feature('chemistry', 'search', 'Search', C + '#chemistry', 'Search every lecture, concept and definition.', 'Use the search box in the top bar, or press / on a keyboard.');
 feature('chemistry', 'periodic', 'Periodic Table', C + '#periodic-table', 'An interactive periodic table with the facts for each element.', 'Tap the Periodic Table button in the top bar, then any element.');
 feature('chemistry', 'models', 'Simulations', C + '#simulations', 'Every live chemistry model on one page.', 'Open Simulations from the top bar and change the sliders.');
@@ -245,6 +255,25 @@ feature('design-and-technology', 'films', 'Films', D + '#films', 'Short narrated
 feature('design-and-technology', 'lab', 'Workshop', D + '#lab', 'Hands-on tools: sketching, projection, materials, joints, mechanisms, electronics and more.', 'Tap Workshop and pick a tool.');
 feature('design-and-technology', 'progress', 'Me', D + '#me', 'Your progress, syllabus checklist, challenge, leaderboard, shop and profile.', 'Tap Me.');
 feature('design-and-technology', 'search', 'Search', D + '#search', 'Search lessons, terms, questions and notes.', 'Press the Search button in the menu, or Ctrl+K or / on a keyboard.');
+// Drama
+const DM = 'subjects/drama/index.html';
+feature('drama', 'lessons', 'Lessons', DM + '#drama', 'Forty lessons in syllabus order, from structure and voice to lighting, devising and the written exam.', 'Open Drama and pick a part, then a topic, then a lesson. Each ends in Check yourself.');
+feature('drama', 'practice', 'Practice extracts', DM + '#extracts', 'Two original scenes with numbered lines and notes for actors, directors and designers.', 'Open Extracts, choose a scene, and tap a line to add your own note.');
+feature('drama', 'progress', 'Notebook', DM + '#notebook', 'Your notes on your two extracts and your devised piece, kept on this device.', 'Open Notebook, fill in a box, and try the Section C questions beside it.');
+feature('drama', 'mock', 'Mock papers', DM + '#mocks', 'Two full 80-mark written papers with a timer, model answers and bands.', 'Open Mock papers and choose a paper. You can pause it and come back.');
+feature('drama', 'models', 'Diagrams and tools', DM + '#diagrams', 'Light a stage, mix a storm, change the staging and move the actors.', 'Open Diagrams and choose a tool.');
+feature('drama', 'practice', 'Rehearse a part', DM + '#rehearse', 'Play a character in one of the two scenes while your device reads everybody else and waits for your lines.', 'Open Rehearse a part, choose a character and press Start. Say your line, then tap Said it.');
+feature('drama', 'flashcards', 'Flashcards', DM + '#flashcards', 'Every drama term as a card. The ones you miss come back sooner.', 'Open Flashcards and tap a card to see its meaning.');
+
+// Music (Score Room): the pages along its top bar
+const MU = 'subjects/music/index.html';
+feature('music', 'lessons', 'Chapters', MU + '#home', 'Revision chapters for theory, listening and set knowledge, starting with staff notation and clefs.', 'Open Chapters and pick a chapter. Each has notes you can hear and questions with explanations.');
+feature('music', 'models', 'Explore', MU + '#explore', 'Interactive rooms: an instrument gallery, period rooms, an ensemble studio and a sheet music library.', 'Open Explore from the top bar and choose a room.');
+feature('music', 'lab', 'Listening lab', MU + '#lab', 'Train your ear on pitch, rhythm and harmony with recorded sounds.', 'Open Listening lab and choose an exercise.');
+feature('music', 'practice', 'Practice', MU + '#practice', 'Exam-style questions with explained answers.', 'Open Practice from the top bar.');
+feature('music', 'progress', 'Question Bank', MU + '#review', 'Your marks and past answers, kept on this device.', 'Open Question Bank to review what you have answered.');
+feature('music', 'models', 'Compose', MU + '#compose', 'Write and play back your own score.', 'Open Compose and add notes to the staff.');
+feature('music', 'mock', 'Exam prep', MU + '#exam', 'Exam preparation for Cambridge IGCSE Music 0410: listening practice with mark schemes.', 'Open Exam prep from the top bar.');
 const dtLabs = [...read('subjects/design-and-technology/site/labs.js').matchAll(/^page\('([a-z0-9-]+)', '((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)', '([^']*)'/gm)].map(m => ({ name: m[1], title: m[2].replace(/\\'/g, "'"), desc: m[3].replace(/\\'/g, "'"), group: m[4] }));
 if (dtLabs.length < 10) throw new Error('DT labs: expected the page() list in labs.js');
 const DT_KIND = { sketch: 'diagrams', projection: 'diagrams', design: 'lab', success: 'mock', exam: 'mock', cheats: 'sheets', quiz: 'practice', written: 'written', progress: 'progress', syllabus: 'checklist', challenge: 'olympiad', leaderboard: 'games', shop: 'shop', profile: 'settings', admin: 'teach', privacy: 'settings' };
@@ -268,13 +297,14 @@ feature('mathematics', 'lessons', 'MathQuest', 'subjects/mathquest/index.html', 
 feature('mathematics', 'olympiad', 'Vertex Maths', 'subjects/vertex-maths/index.html', 'Competition maths (AMC, AIME, UKMT, IMO) with narrated video lessons, typed-answer practice, an adaptive level test, contest problems and a Maths Lab.', 'Open Vertex Maths, take the level test or pick a topic.');
 feature('computer-science', 'lessons', 'PyQuest · IGCSE Computer Science', 'subjects/pyquest/index.html#igcse', 'The 0478 syllabus with topic notes, worked examples and exam practice, plus Python lessons and a Code Lab.', 'Open PyQuest. IGCSE topics are under IGCSE; Python lessons have three coding exercises each.');
 feature('computer-science', 'practice', 'Python lessons', 'subjects/python.html', 'Learn Python with PyQuest lessons and a browser-based coding lab.', 'Open Python and start the first lesson.');
+feature('computer-science', 'practice', 'Guided practice · IGCSE Computer Science', 'subjects/igcse-cs/index.html#/guided', 'Endless questions from the topics you choose, aimed at your weakest lessons. Written answers are marked by the local AI on your device.', 'Open IGCSE Computer Science, then Guided practice in the top bar. Download the local AI once to unlock it.');
 feature('english-language', 'lessons', 'English Studio', 'subjects/english-language.html', 'Original questions, a timed writing workspace and guided feedback for First Language English.', 'Open English Studio and pick a skill.');
 feature('english-language', 'practice', 'English practice', 'subjects/english-language.html#practice', 'Practice questions and a writing workspace.', 'Open the practice area, write a response and mark it reviewed for +10 GIS Points.');
 feature('english-language', 'lab', 'Reading Lab', 'subjects/english-reading-lab.html', 'Annotate an original passage and answer questions on it.', 'Open the Reading Lab.');
 feature('english-language', 'mistakes', 'Mistake Notebook', 'subjects/english-mistake-notebook.html', 'Save mistakes and track how you fixed them.', 'Open the Mistake Notebook.');
 feature('english-literature', 'lessons', 'English Study Desk', 'english-study-desk/index.html', 'Worked examples, quizzes, exam guides and revision downloads for Literature in English 0475.', 'Open the Study Desk.');
 feature('geography', 'lessons', 'Geography', 'subjects/geography.html', 'Revision notes and quick practice for landscapes, populations and human activity.', 'Open Geography, read a topic, try the quick practice and mark it complete.');
-feature('history', 'lessons', 'The Gallery (History)', 'subjects/history.html', 'History exhibitions, topics, skills, practice, quizzes and mock papers.', 'Open The Gallery and pick an exhibition or topic.');
+feature('history', 'lessons', 'History', 'subjects/history.html', 'History topics and lessons, practice papers, quiz, flashcards, timelines and mock exams.', 'Open History and pick a topic, then a lesson.');
 
 // Biology's investigations and DT's mock papers become searchable items too (below).
 
@@ -312,7 +342,7 @@ const faqs = [
     a: 'Yes. Fresh needs no account: your progress, answers and GIS Points are saved in this browser on this device. Clearing site data, private browsing or another browser starts fresh. To move or keep work, export it: Biology has Export in Settings, Economics and Business have Export progress CSV in My progress, PyQuest has a local profile backup, and Blueprint (DT) can make a sync link.',
     links: [['Privacy notice', 'privacy.html'], ['Biology settings', B + '#settings'], ['Business progress', Z + '#tool/progress'], ['DT profile and sync', D + '#me/profile']] },
   { id: 'ai', k: 'ai', q: 'How does the local AI marking work?', kw: 'ai local ai marking marker mark model download downloads machine learning written answers feedback gpt slow',
-    a: 'Economics and Business mark your written answers with a small AI model that runs inside your browser, so your answers never leave the device. The first time, the model files download (a few hundred MB) and are kept in the browser, so later marks start faster. Treat AI marks as practice and check the mark scheme. Blueprint (DT) and Biology mark written answers on the device with mark-scheme rules, no download needed. Quilio Chemistry’s Tutor and answer marker, and Freshly, share one Site AI: a single download (about 400 MB) for the whole site. Tap AI at the top of this chat to download it, and to add subject packs that let me answer from each subject’s own notes.',
+    a: 'Economics and Business mark your written answers with a small AI model that runs inside your browser, so your answers never leave the device. The first time, the model files download (a few hundred MB) and are kept in the browser, so later marks start faster. Treat AI marks as practice and check the mark scheme. Blueprint (DT) and Biology mark written answers on the device with mark-scheme rules, no download needed. In every subject you can also press Mark it myself to mark your answer with the mark scheme. Quilio Chemistry’s Tutor and Freshly share one Site AI: a single download (about 400 MB) for the whole site. Tap AI at the top of this chat to download it, and to add subject packs that let me answer from each subject’s own notes.',
     links: [['Economics exam practice', E + '#practice'], ['Business AI marker', Z + '#tool/marker'], ['DT written questions', D + '#practise/written'], ['Privacy: AI marking', 'privacy.html']] },
   { id: 'tier', k: 'tier', q: 'How do I change my exam year, tier or level?', kw: 'year tier tiers core extended supplement 2027 2028 2029 2030 edition stage stages ks3 alevel level foundation higher',
     per: {
@@ -345,6 +375,9 @@ const faqs = [
   { id: 'space', k: 'space', q: 'What is Since 1958: Beyond?', kw: 'space since 1958 beyond nasa moon mars voyager 3d planets solar system galaxies',
     a: 'Since 1958: Beyond is an interactive 3D tour of NASA’s history: every machine left on the Moon, on Mars and in deep space, placed where it really is today.',
     links: [['Since 1958: Beyond', 'since-1958/index.html']] },
+  { id: 'atlas', k: 'atlas', q: 'What is Celestial Atlas?', kw: 'celestial atlas astronomy planets stars galaxies black hole rocket moon phases seasons orbits redshift hubble space physics lessons',
+    a: 'Celestial Atlas is a 3D astronomy site: explore the planets, stars and galaxies, fly a rocket to the Moon, and take short lessons with quizzes for the space topics in IGCSE and A Level Physics.',
+    links: [['Celestial Atlas', 'celestial-atlas/index.html'], ['Space physics lessons', 'celestial-atlas/index.html#learn']] },
 ];
 
 /* ---------- 5. searchable content: lessons and key terms ---------- */
@@ -385,17 +418,19 @@ econ.catalog.forEach((c, ci) => {
 
 // Business: lessons.json and glossary.json, linked the way the site links them
 const blessons = json('subjects/business/data/lessons.json'), bgloss = json('subjects/business/data/glossary.json');
-const OLD = literalAfter('subjects/business/learn/site/app.js', 'const OLD');
-const bizByOld = {};
+// a key term opens the lesson that owns its 0264 code, as codeOwner in learn/site/app.js: an exact code, else the longest parent code
+const bizLessons = Object.values(blessons).flatMap(sec => sec.lessons);
+const bizOwner = code => {
+  const s = String(code || '').split(' ')[0], exact = bizLessons.find(l => (l.syllabusCodes || []).includes(s));
+  let best = exact ? { l: exact } : null;
+  if (!best) for (const l of bizLessons) for (const c of l.syllabusCodes || []) if (s.startsWith(c + '.') && (!best || c.length > best.c.length)) best = { l, c };
+  return best && Z + '#l' + best.l.id.replace('.', '-');
+};
 Object.values(blessons).forEach(sec => {
   add('P', 'business', `Section ${sec.code}: ${sec.title}`, sec.description, Z + '#s' + sec.code);
-  sec.lessons.forEach(l => {
-    const url = Z + '#l' + l.id.replace('.', '-');
-    add('L', 'business', l.title, l.objective, url);
-    for (const o of OLD[l.id] || []) bizByOld[o] = bizByOld[o] || url;
-  });
+  sec.lessons.forEach(l => add('L', 'business', l.title, l.objective, Z + '#l' + l.id.replace('.', '-')));
 });
-bgloss.forEach(g => add('T', 'business', g.term, g.definition, bizByOld[String(g.syllabusRef || '').split(' ')[0]] || Z + '#terms', 130));
+bgloss.forEach(g => add('T', 'business', g.term, g.definition, bizOwner(g.syllabusRef) || Z + '#terms', 130));
 
 // Sociology: tree.json lectures, plus the !def and !study cards in src/*.txt
 for (const st of stree.stages) for (const t of st.topics) {
@@ -410,6 +445,20 @@ for (const f of readdirSync(join(ROOT, 'subjects/sociology/src')).filter(f => f.
     if (!lec) continue;
     const d = /^!def ([^|]+)\|(.+)$/.exec(line); if (d) add('T', 'sociology', d[1].trim(), d[2].trim(), S + '#' + lec, 130);
     const k = /^!study ([^|]+)\|([^|]+)\|([^|]+)/.exec(line); if (k) add('K', 'sociology', `${k[1].trim()}: ${k[2].trim()}`, k[3].trim(), S + '#' + lec, 130);
+  }
+}
+
+// Drama: tree.json lessons, plus the !def terms in src/*.txt
+const drIds = new Set();
+for (const st of json('subjects/drama/data/tree.json').stages) for (const t of st.topics) {
+  add('P', 'drama', `${st.label} topic ${t.n}: ${t.title}`, `${t.lectures.length} lessons.`, `${DM}#${st.hash}-t${t.n}`);
+  for (const l of t.lectures) { drIds.add(l.id); add('L', 'drama', l.title, l.blurb, `${DM}#${l.id}`); }
+}
+for (const f of readdirSync(join(ROOT, 'subjects/drama/src')).filter(f => f.endsWith('.txt')).sort()) {
+  let les = null;
+  for (const line of read('subjects/drama/src/' + f).split(/\r?\n/)) {
+    const h = /^== (\S+)/.exec(line); if (h) { les = drIds.has(h[1]) ? h[1] : null; continue; }
+    const d = les && /^!def ([^|]+)\|(.+)$/.exec(line); if (d) add('T', 'drama', d[1].trim(), d[2].trim(), `${DM}#${les}`, 130);
   }
 }
 
@@ -439,6 +488,7 @@ const pages = [
   ['contacts', 'About Us & Contacts', 'contacts.html', 'The team and subject contacts.'],
   ['science', 'Fresh Science hub', 'subjects/science.html', 'Fresh Biology, Quilio Chemistry and Twistor Physics in one place.'],
   ['space', 'Since 1958: Beyond', 'since-1958/index.html', 'An interactive 3D tour of NASA’s machines on the Moon, Mars and in deep space.'],
+  ['atlas', 'Celestial Atlas', 'celestial-atlas/index.html', 'Planets, stars and galaxies in 3D, with IGCSE and A Level space physics lessons.'],
 ].map(([id, name, url, desc]) => { if (!has(url)) throw new Error('page missing: ' + url); return { id, name, url, desc }; });
 
 for (const s of subjects) if (s.example && !items.some(x => x[1] === s.id && plain(x[2]).toLowerCase().includes(s.example))) throw new Error(`example "${s.example}" is not among ${s.id}'s items`);

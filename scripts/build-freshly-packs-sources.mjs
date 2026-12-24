@@ -254,17 +254,21 @@ function economics(ROOT, R) {
 function business(ROOT, R) {
   const Z = 'subjects/business/learn/index.html', P = collector(ROOT, 'Business', { site: 'EcBiz Business' });
   const L = R.json('subjects/business/data/lessons.json'), G = R.json('subjects/business/data/glossary.json');
-  const OLD = R.literalAfter('subjects/business/learn/site/app.js', 'const OLD');
-  const bizByOld = {}, byTopic = {};
-  const secs = Object.values(L);
-  for (const sec of secs) for (const l of sec.lessons) {
-    const u = Z + '#l' + l.id.replace('.', '-');
-    for (const o of OLD[l.id] || []) bizByOld[o] = bizByOld[o] || u;
-    for (const c of l.syllabusCodes || []) byTopic[c] = byTopic[c] || u;
-  }
+  const byTopic = {};
+  const secs = Object.values(L), lessons = secs.flatMap(sec => sec.lessons);
+  for (const l of lessons) for (const c of l.syllabusCodes || []) byTopic[c] = byTopic[c] || Z + '#l' + l.id.replace('.', '-');
+  // the lesson that owns a 0264 code, as codeOwner in learn/site/app.js: an exact code, else the longest parent code
+  const owner = code => {
+    const s = String(code || '').split(' ')[0];
+    if (byTopic[s]) return byTopic[s];
+    let best = null;
+    for (const l of lessons) for (const c of l.syllabusCodes || []) if (s.startsWith(c + '.') && (!best || c.length > best.c.length)) best = { u: Z + '#l' + l.id.replace('.', '-'), c };
+    return best && best.u;
+  };
+  const termUrl = g => owner(g.syllabusRef) || Z + '#terms';
   const uT = (topic, section) => byTopic[topic] || byTopic[String(topic).split('.').slice(0, 2).join('.')] || (section && secs.some(s => String(s.code) === String(section)) ? Z + '#s' + section : Z + '#business');
   // 1. key terms
-  for (const g of G) P.add('def', g.term, g.definition, bizByOld[String(g.syllabusRef || '').split(' ')[0]] || Z + '#terms');
+  for (const g of G) P.add('def', g.term, g.definition, termUrl(g));
   // 2. lessons: key ideas with their notes, exam tips, worked practice
   for (const sec of secs) {
     P.add('note', `Section ${sec.code}: ${sec.title}`, sec.description, Z + '#s' + sec.code);
@@ -291,7 +295,7 @@ function business(ROOT, R) {
   }
   // 4. comparisons (purpose, advantages, disadvantages) and syllabus points with their mark schemes
   for (const c of R.json('subjects/business/data/compare-notes-static.json')) P.add('note', `${c.name}: advantages and disadvantages`, `${c.name}. Purpose: ${joinS(c.purpose)} Advantages: ${joinS(c.advantages)} Disadvantages: ${joinS(c.disadvantages)}`, uT(c.topic, c.section));
-  for (const g of G) if (g.examAdvice) P.add('ms', `${g.term}: exam advice`, `${g.term}. Exam advice: ${sentence(g.examAdvice)}${g.exampleContext ? ' Example: ' + sentence(g.exampleContext) : ''}`, bizByOld[String(g.syllabusRef || '').split(' ')[0]] || Z + '#terms');
+  for (const g of G) if (g.examAdvice) P.add('ms', `${g.term}: exam advice`, `${g.term}. Exam advice: ${sentence(g.examAdvice)}${g.exampleContext ? ' Example: ' + sentence(g.exampleContext) : ''}`, termUrl(g));
   for (const s of R.json('subjects/business/data/syllabus-static.json')) if (s.markScheme) P.add('ms', `${s.subtopicCode} ${s.subtopicTitle}: ${s.text}`, `${s.subtopicTitle}: ${sentence(s.text)} ${String(s.markScheme).replace(/\n+/g, '. ')}`, uT(s.topicCode, s.sectionCode));
   // 5. Paper 1 model answers for the definition questions (one per term)
   if (R.has('subjects/business/data/paper1.json')) {
@@ -427,7 +431,7 @@ function sat(ROOT, R) {
   const SKILLS = R.literalIn(html, 'const SKILLS', S), DOMAINS = R.literalIn(html, 'const DOMAINS', S);
   let LESSONS = {}; try { LESSONS = R.literalIn(html, 'Object.assign(LESSONS,', S); } catch { /* no lesson scripts */ }
   const skill = Object.fromEntries(SKILLS.map(s => [s.id, s])), dom = Object.fromEntries(DOMAINS.map(d => [d.id, d]));
-  const uS = id => S + (skill[id] && html.includes("art.id = 's-' + s.id") ? '#s-' + id : '#revise');
+  const uS = id => S + (skill[id] && html.includes('/^s-(.+)$/.exec(id)') ? '#s-' + id : '#revise');
   // 1. what each domain and skill tests, the method and the trap
   for (const d of DOMAINS) P.add('point', `${d.name} (${d.section === 'math' ? 'Math' : 'Reading and Writing'})`, `${d.name}: about ${d.weight}% of the section, ${d.qs} questions. ${sentence(d.blurb)}`, S + '#syllabus');
   for (const s of SKILLS) P.add('note', `${s.name}: how to answer`, `${s.name} (${(dom[s.domain] || {}).name || ''}). What it tests: ${sentence(s.tests)} Method: ${sentence(s.method)} Trap: ${sentence(s.trap)}`, uS(s.id));
@@ -494,6 +498,39 @@ async function computerScience(ROOT, R) {
   return P.done();
 }
 
+/* ---------- Coordinated Science (IGCSE 0654) ---------- */
+async function coordinatedScience(ROOT, R) {
+  const C = 'subjects/coordinated-science/index.html', P = collector(ROOT, 'Coordinated Science', { site: 'IGCSE Coordinated Science' });
+  const { BIO } = await R.imp('subjects/coordinated-science/content-bio.js'), { CHEM } = await R.imp('subjects/coordinated-science/content-chem.js'), { PHYS } = await R.imp('subjects/coordinated-science/content-phys.js');
+  const T = [...BIO, ...CHEM, ...PHYS];
+  // app.js parse(): #/topic/<id>/<learn|practice|written|cards>/<subtopic id>
+  const u = (t, tab, sub) => C + '#/topic/' + [t.id, tab, sub].filter(Boolean).map(encodeURIComponent).join('/');
+  for (const t of T) for (const s of t.subtopics) for (const [k, d] of s.keyTerms || []) P.add('def', k, d, u(t, 'learn', s.id));
+  for (const t of T) {
+    P.add('point', `${t.id} ${t.title}`, `${t.title}: ${sentence(t.subtitle)} ${t.summary}`, u(t));
+    for (const s of t.subtopics) {
+      const us = u(t, 'learn', s.id);
+      if ((s.objectives || []).length) P.add('point', `${s.id} ${s.title}: what you need to know (Core)`, joinS(s.objectives), us);
+      if ((s.supplement || []).length) P.add('point', `${s.id} ${s.title}: Supplement (Extended only)`, joinS(s.supplement), us);
+      for (const n of s.notes || []) P.add('note', `${s.id} ${s.title}: ${n.h}`, texts(n.body).join(' '), us);
+      if ((s.examTips || []).length) P.add('point', `${s.id} ${s.title}: exam tips`, joinS(s.examTips), us);
+      if ((s.mistakes || []).length) P.add('point', `${s.id} ${s.title}: common mistakes`, joinS(s.mistakes), us);
+      for (const w of s.worked || []) P.add('qa', w.q, `${s.title}. Working: ${joinS(w.steps)}${w.answer ? ' Answer: ' + sentence(texts(w.answer).join(' ')) : ''}`, us);
+    }
+  }
+  for (const t of T) for (const w of t.written || []) P.add('ms', `${w.q} [${w.marks}]`, `${t.title}. Mark scheme (any ${w.marks}): ${list(w.markScheme).join('; ')}.`, u(t, 'written'));
+  for (const t of T) for (const q of t.questions || []) P.add('q', q.q, `${t.title}. Answer: ${sentence(q.options[q.correct])} ${q.why || ''}`, u(t, 'practice', q.sub));
+  // practicals.js: exam papers and practicals, at #/practicals/<id>
+  const { PAPERS, PRACTICALS } = await R.imp('subjects/coordinated-science/practicals.js');
+  const up = id => C + '#/practicals' + (id ? '/' + encodeURIComponent(id) : '');
+  for (const p of PAPERS) P.add('point', `Coordinated Science ${p.code}: ${p.name}`, [p.tier, p.time, p.marks != null && p.marks + ' marks', p.weight, p.what].filter(Boolean).join('. ') + '.', up());
+  for (const p of PRACTICALS) {
+    P.add('point', `Practical: ${p.title}`, `${p.aim} Method: ${joinS(p.method)}`, up(p.id));
+    for (const x of p.exam || []) P.add('qa', x.q, `${p.title}. ${x.a}`, up(p.id));
+  }
+  return P.done();
+}
+
 /* ---------- Python (PyQuest) ---------- */
 async function python(ROOT, R) {
   const Y = 'subjects/pyquest/index.html', P = collector(ROOT, 'Python', { site: 'PyQuest', opts: { dollar: true } });
@@ -534,9 +571,9 @@ async function mathematics(ROOT, R) {
   return P.done();
 }
 
-/* ---------- History (The Gallery) ---------- */
+/* ---------- History ---------- */
 async function history(ROOT, R) {
-  const H = 'subjects/history.html', P = collector(ROOT, 'History', { site: 'The Gallery' });
+  const H = 'subjects/history.html', P = collector(ROOT, 'History', { site: 'History' });
   const { core, depths } = await R.imp('subjects/history-content.js');
   const { modelAnswers = {}, questions = [] } = await R.imp('subjects/history-practice.js');
   const { studyTopics = {} } = await R.imp('subjects/history-study.js');
@@ -619,6 +656,7 @@ export async function buildSources(ROOT, opts = {}) {
     ['sat', 'SAT', () => sat(ROOT, R)],
     ['since-1958', 'Since 1958: Beyond', () => beyond(ROOT, R)],
     ['computer-science', 'Computer Science', () => computerScience(ROOT, R)],
+    ['coordinated-science', 'Coordinated Science', () => coordinatedScience(ROOT, R)],
     ['python', 'Python', () => python(ROOT, R)],
     ['mathematics', 'Mathematics', () => mathematics(ROOT, R)],
     ['history', 'History', () => history(ROOT, R)],

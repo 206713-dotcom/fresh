@@ -218,8 +218,8 @@
       "labels": [
         "Vantara Devices parent",
         "Vantara Assembly Works",
-        "$2m capital flows down",
-        "$600,000 profit returns"
+        "£2m capital flows down",
+        "£600,000 profit returns"
       ],
       "elements": [
         {
@@ -273,7 +273,7 @@
       ],
       "chart": {},
       "narration": {
-        "text": "Now watch Vantara Devices, a multinational with operations in more than one country. Its parent sends two million dollars of capital to Vantara Assembly Works. The subsidiary creates one hundred fifty jobs and earns five million dollars of exports. Six hundred thousand dollars of profit flows back to the parent. Host countries gain investment, jobs and choice, but face competition and profit repatriation and pressure on local firms.",
+        "text": "Now watch Vantara Devices, a multinational with operations in more than one country. Its parent sends two million pounds of capital to Vantara Assembly Works. The subsidiary creates one hundred fifty jobs and earns five million pounds of exports. Six hundred thousand pounds of profit flows back to the parent. Host countries gain investment, jobs and choice, but face competition and profit repatriation and pressure on local firms.",
         "words": 68,
         "wpm": 145.7,
         "captions": [
@@ -285,17 +285,17 @@
           {
             "in": 53.353,
             "out": 58.294,
-            "text": "Its parent sends two million dollars of capital to Vantara Assembly Works."
+            "text": "Its parent sends two million pounds of capital to Vantara Assembly Works."
           },
           {
             "in": 58.294,
             "out": 64.059,
-            "text": "The subsidiary creates one hundred fifty jobs and earns five million dollars of exports."
+            "text": "The subsidiary creates one hundred fifty jobs and earns five million pounds of exports."
           },
           {
             "in": 64.059,
             "out": 68.588,
-            "text": "Six hundred thousand dollars of profit flows back to the parent."
+            "text": "Six hundred thousand pounds of profit flows back to the parent."
           },
           {
             "in": 68.588,
@@ -312,11 +312,11 @@
       "visual_type": "formula_substitution",
       "layout": "currency_conversion_cards_with_substitution_slots",
       "camera_motion": "slide_numbers_into_substitution_slots",
-      "title": "Worked Conversion: Dollars and Pounds",
+      "title": "Worked Conversion: Pounds and Pounds",
       "labels": [
-        "$1 buys 0.75 pounds",
-        "$400 order costs 300 pounds",
-        "300 pound order costs $400",
+        "£1 buys 0.75 pounds",
+        "£400 order costs 300 pounds",
+        "300 pound order costs £400",
         "Cards flip both ways"
       ],
       "elements": [
@@ -329,7 +329,7 @@
         {
           "type": "currency_card",
           "id": "usd",
-          "label": "400 dollar card",
+          "label": "400 pound card",
           "color": "#548235"
         },
         {
@@ -352,7 +352,7 @@
         },
         {
           "at_sec": 85,
-          "directive": "400 dollar card enters"
+          "directive": "400 pound card enters"
         },
         {
           "at_sec": 94,
@@ -382,7 +382,7 @@
           {
             "in": 82.588,
             "out": 92.471,
-            "text": "A British buyer paying four hundred dollars for sensors needs three hundred pounds, because four hundred times nought point seven five equals three hundred."
+            "text": "A British buyer paying four hundred pounds for sensors needs three hundred pounds, because four hundred times nought point seven five equals three hundred."
           },
           {
             "in": 92.471,
@@ -413,7 +413,7 @@
       "labels": [
         "Dollar depreciates to 0.60 pounds",
         "Pound appreciates",
-        "Export now costs $500",
+        "Export now costs £500",
         "Import now costs 240 pounds"
       ],
       "elements": [
@@ -504,8 +504,8 @@
       "title": "Tariff: The Border Gate Adds a Tax",
       "labels": [
         "Tariff is a tax on imports",
-        "Ten percent on $400 is $40",
-        "Landed cost $440",
+        "Ten percent on £400 is £40",
+        "Landed cost £440",
         "At 0.75 that is 330 pounds"
       ],
       "elements": [
@@ -537,7 +537,7 @@
       "visual_beats": [
         {
           "at_sec": 132,
-          "directive": "400 dollar component reaches gate"
+          "directive": "400 pound component reaches gate"
         },
         {
           "at_sec": 141,
@@ -545,7 +545,7 @@
         },
         {
           "at_sec": 150,
-          "directive": "Funnel adds 40 dollars"
+          "directive": "Funnel adds 40 pounds"
         },
         {
           "at_sec": 160,
@@ -554,7 +554,7 @@
       ],
       "chart": {},
       "narration": {
-        "text": "A tariff is a tax put on imported goods entering the country. Here a border gate adds a ten percent tariff to a four hundred dollar component. That is forty dollars, so the landed cost becomes four hundred forty dollars. At one dollar to seventy five pence, Northstar pays three hundred thirty pounds instead of three hundred. The gate closes on cheap inputs and opens for local rivals.",
+        "text": "A tariff is a tax put on imported goods entering the country. Here a border gate adds a ten percent tariff to a four hundred pound component. That is forty pounds, so the landed cost becomes four hundred forty pounds. At one pound to seventy five pence, Northstar pays three hundred thirty pounds instead of three hundred. The gate closes on cheap inputs and opens for local rivals.",
         "words": 68,
         "wpm": 145.7,
         "captions": [
@@ -566,17 +566,17 @@
           {
             "in": 136.941,
             "out": 143.118,
-            "text": "Here a border gate adds a ten percent tariff to a four hundred dollar component."
+            "text": "Here a border gate adds a ten percent tariff to a four hundred pound component."
           },
           {
             "in": 143.118,
             "out": 148.471,
-            "text": "That is forty dollars, so the landed cost becomes four hundred forty dollars."
+            "text": "That is forty pounds, so the landed cost becomes four hundred forty pounds."
           },
           {
             "in": 148.471,
             "out": 155.471,
-            "text": "At one dollar to seventy five pence, Northstar pays three hundred thirty pounds instead of three hundred."
+            "text": "At one pound to seventy five pence, Northstar pays three hundred thirty pounds instead of three hundred."
           },
           {
             "in": 155.471,
@@ -794,9 +794,9 @@
       "camera_motion": "flip_both_cards_then_reveal_price_arrows",
       "title": "Apply It: Recalculate the Bill",
       "labels": [
-        "$1 buys 0.75 pounds",
-        "Then $1 buys 0.60 pounds",
-        "$400 bill in pounds?",
+        "£1 buys 0.75 pounds",
+        "Then £1 buys 0.60 pounds",
+        "£400 bill in pounds?",
         "Exports dearer or cheaper?"
       ],
       "elements": [
@@ -862,7 +862,7 @@
           {
             "in": 227.724,
             "out": 231.862,
-            "text": "A British firm owes four hundred dollars to a supplier."
+            "text": "A British firm owes four hundred pounds to a supplier."
           },
           {
             "in": 231.862,
@@ -892,7 +892,7 @@
           {
             "in": 253.793,
             "out": 260,
-            "text": "A three hundred pound export now costs five hundred dollars, so overseas buyers pay more."
+            "text": "A three hundred pound export now costs five hundred pounds, so overseas buyers pay more."
           }
         ]
       }
@@ -901,10 +901,10 @@
   "recap_quiz": {
     "question": "At $1 = 0.75 pounds a British importing firm owes $400. If the dollar depreciates to $1 = 0.60 pounds, what happens to the bill in pounds and to British exports sold to America?",
     "options": [
-      "The bill falls to 240 pounds and exports become dearer in dollars",
-      "The bill rises to 500 pounds and exports become cheaper in dollars",
+      "The bill falls to 240 pounds and exports become dearer in pounds",
+      "The bill rises to 500 pounds and exports become cheaper in pounds",
       "The bill stays at 400 pounds because rates do not affect trade",
-      "The bill falls to 240 pounds and exports become cheaper in dollars"
+      "The bill falls to 240 pounds and exports become cheaper in pounds"
     ],
     "correct_index": 0,
     "visual_explanation": "The rate card flips from 0.75 to 0.60, the 400 dollar bill tile shrinks from 300 to 240 pounds, and the export arrow rises from 400 to 500 dollars while the import arrow falls."

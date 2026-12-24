@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "video_id": "VID_U6_0202",
+  "scenes": {
+    "1": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            "Home country",
+            "Host country"
+          ],
+          "rows": [
+            {
+              "l": "What it is",
+              "cells": [
+                "Where the headquarters sit",
+                "Where the business owns factories, shops or offices"
+              ]
+            },
+            {
+              "l": "What it owns there",
+              "cells": [
+                "Headquarters",
+                "Factories, shops, offices"
+              ]
+            },
+            {
+              "l": "Kestrel Bikes",
+              "cells": [
+                {
+                  "t": "UK",
+                  "c": "accent",
+                  "hl": true
+                },
+                {
+                  "t": "Malaysia and Spain",
+                  "c": "accent2",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "One business, many countries: the UK is home, Malaysia and Spain are hosts"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Year 1",
+              "l": "UK sales only",
+              "s": "sells only in the UK",
+              "c": "muted"
+            },
+            {
+              "when": "Year 3",
+              "l": "Exports to Spain",
+              "s": "through a local shop, still not an MNC",
+              "c": "accent"
+            },
+            {
+              "when": "Year 4",
+              "l": "Own office in Madrid",
+              "s": "its own office abroad",
+              "c": "warn"
+            },
+            {
+              "when": "Year 6",
+              "l": "Factory in Malaysia",
+              "s": "owns operations abroad",
+              "c": "good"
+            }
+          ],
+          "note": "Owning operations abroad is what makes it an MNC"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Cost per bike at home",
+              "v": 90,
+              "c": "bad",
+              "sub": "Bristol workshop"
+            },
+            {
+              "l": "Cost per bike in Malaysia",
+              "v": 60,
+              "c": "good",
+              "hl": true,
+              "sub": "labour and materials"
+            }
+          ],
+          "prefix": "£",
+          "max": 160,
+          "ref": {
+            "v": 150,
+            "l": "Selling price £150"
+          },
+          "note": "Profit per bike: £60 at home, £90 in Malaysia. £30 more, so £600,000 on 20,000 bikes"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Investment",
+              "s": "money coming in builds factories and machines",
+              "c": "accent"
+            },
+            {
+              "l": "Jobs and skills",
+              "s": "the plant creates jobs and local workers learn new skills",
+              "c": "good"
+            },
+            {
+              "l": "Exports rise",
+              "s": "bikes made there are sold to other countries",
+              "c": "warn"
+            },
+            {
+              "l": "More choice",
+              "s": "local shoppers gain more choice",
+              "c": "accent2"
+            }
+          ],
+          "note": "Investment the host country did not have to pay for itself"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "2,000",
+              "l": "Jobs at the plant",
+              "s": "Malaysian workers",
+              "c": "good"
+            },
+            {
+              "v": "20,000",
+              "l": "Bikes made a year",
+              "s": "at the Malaysian plant",
+              "c": "accent"
+            },
+            {
+              "v": "15,000",
+              "l": "Bikes exported",
+              "s": "of the 20,000 made",
+              "c": "warn"
+            },
+            {
+              "v": "80",
+              "l": "Local suppliers",
+              "s": "local firms supplying parts",
+              "c": "accent2"
+            }
+          ],
+          "note": "Each figure is a different advantage flowing into the host country"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Increased competition",
+              "s": "local makers lose sales or close",
+              "c": "bad"
+            },
+            {
+              "l": "Pollution",
+              "s": "factories and delivery trucks harm air and rivers",
+              "c": "bad"
+            },
+            {
+              "l": "Resources used up faster",
+              "s": "timber and minerals are used up faster",
+              "c": "warn"
+            },
+            {
+              "l": "Repatriation of profits",
+              "s": "some profit is sent back to headquarters abroad",
+              "c": "accent2"
+            }
+          ],
+          "note": "Not all the profit stays local: some is repatriated"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

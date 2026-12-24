@@ -1,0 +1,645 @@
+/* =========================================================
+   Fresh homepage: a calmer, more professional layout, and "Make Fresh yours"
+   (home-me.js: first-visit setup, the tour, and the "Your subjects" row).
+   Loaded after home.css; uses its tokens, so the Fresh colours stay the same.
+   2. Directory: shorter cards, no outlined number behind the heading
+   4. Since 1958: a lighter, shorter band
+   5. Your subjects
+   6. Setup dialog
+   7. Tour
+   ========================================================= */
+
+/* ---------- 2. Directory ---------- */
+.fresh-home .dir-ghost { display: none; }
+.fresh-home .directory { padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem); }
+.fresh-home .directory h2 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); letter-spacing: -.04em; }
+.fresh-home .section-lede { font-size: 1rem; }
+.fresh-home .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; }
+.fresh-home .card a { padding: 1.1rem 1.15rem 1rem; }
+.fresh-home .card-top { margin-bottom: .8rem; }
+.fresh-home .symbol { min-width: 2.5rem; height: 2.5rem; font-size: 1.1rem; }
+.fresh-home .card h3 { font-size: 1.08rem; }
+.fresh-home .card p {
+  margin: .4rem 0 .9rem;
+  font-size: .9rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.fresh-home .card-tags { display: none; }
+.fresh-home .card-link { margin-top: auto; }
+.fresh-home .card.is-mine { border-color: var(--accent, var(--moss)); }
+.fresh-home .card.is-mine h3::after {
+  content: 'Yours';
+  margin-left: .5rem;
+  padding: .12rem .45rem;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--ink);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  vertical-align: .2em;
+}
+@media (max-width: 1080px) { .fresh-home .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 820px) { .fresh-home .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) {
+  .fresh-home .grid { grid-template-columns: 1fr; gap: .6rem; }
+  .fresh-home .card p { -webkit-line-clamp: 2; }
+}
+
+/* ---------- 4. Since 1958: lighter and shorter ---------- */
+.fresh-home .s58-inner { min-height: clamp(420px, 44vw, 560px); }
+.fresh-home .s58 { padding-bottom: clamp(3rem, 6vw, 5rem); }
+.fresh-home .s58-tag { display: none; }
+
+/* ---------- 5. Your subjects ---------- */
+.fresh-home .me {
+  margin: 0 0 clamp(2.25rem, 4.5vw, 3.25rem);
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1px solid var(--rule);
+  border-radius: 1.4rem;
+  background: var(--card);
+  box-shadow: 0 1px 0 #ffffff inset, 0 18px 40px -32px #203e3299;
+}
+.fresh-home .me[hidden] { display: none; }
+.fresh-home .me-kicker { margin: 0 0 .3rem; color: var(--moss); font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.fresh-home .directory .me-title { margin: 0; color: var(--ink); font-family: inherit; font-size: clamp(1.35rem, 2.2vw, 1.65rem); font-weight: 750; letter-spacing: -.02em; line-height: 1.15; text-transform: none; }
+.fresh-home .me-lede { max-width: 36rem; margin: .5rem 0 0; color: var(--muted); font-size: .98rem; line-height: 1.55; }
+.fresh-home .me-head, .fresh-home .me-setup { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
+.fresh-home .me-head { margin-bottom: 1.1rem; }
+.fresh-home .me-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.fresh-home .me-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: .6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fresh-home .me-tile a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  min-height: 60px;
+  padding: .6rem .9rem .6rem .6rem;
+  border: 1px solid var(--rule);
+  border-radius: .95rem;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color .15s ease, background-color .15s ease, translate .15s ease;
+}
+.fresh-home .me-tile a:hover { border-color: var(--accent, var(--moss)); background: var(--card); translate: 0 -1px; }
+.fresh-home .me-tile a:focus-visible { outline: 3px solid #97532b; outline-offset: 2px; }
+.fresh-home .me-sym {
+  display: grid; place-items: center;
+  min-width: 2.4rem; height: 2.4rem; padding: 0 .35rem;
+  border-radius: .7rem; background: var(--tint, var(--cream));
+  font: 700 1.05rem/1 Georgia, serif;
+}
+.fresh-home .me-name b { display: block; font-size: 1rem; font-weight: 800; letter-spacing: -.01em; }
+.fresh-home .me-name small { display: block; margin-top: .1rem; color: var(--muted); font-size: .8rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fresh-home .me-go { color: var(--moss); font-weight: 800; transition: translate .15s ease; }
+.fresh-home .me-tile a:hover .me-go { translate: 3px 0; }
+
+/* buttons shared by the row, the dialog and the tour */
+.fresh-home .me-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: .6rem 1.1rem;
+  border: 1px solid transparent; border-radius: 999px;
+  font: inherit; font-size: .95rem; font-weight: 750;
+  text-decoration: none; cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, translate .15s ease;
+}
+.fresh-home .me-btn-main { background: var(--brand); color: var(--cream); }
+.fresh-home .me-btn-main:hover { background: #29503f; translate: 0 -1px; }
+.fresh-home .me-btn-main[disabled] { opacity: .45; cursor: default; translate: none; }
+.fresh-home .me-btn-quiet { border-color: var(--rule); background: transparent; color: var(--ink); }
+.fresh-home .me-btn-quiet:hover { border-color: var(--moss); background: var(--paper); }
+.fresh-home .me-btn:focus-visible { outline: 3px solid #97532b; outline-offset: 2px; }
+
+/* ---------- 6. Setup dialog ---------- */
+html.me-lock { overflow: hidden; }
+.fresh-home .me-modal {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: #0b1c16b8;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.fresh-home .me-modal.is-in { opacity: 1; }
+.fresh-home .me-card {
+  width: min(100%, 560px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border-radius: 1.4rem;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 40px 80px -30px #000000b3;
+  translate: 0 8px;
+  transition: translate .25s cubic-bezier(.2, .7, .2, 1);
+}
+.fresh-home .me-modal.is-in .me-card { translate: 0 0; }
+.fresh-home .me-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
+.fresh-home .me-x {
+  min-height: 40px; padding: 0 .8rem; border: 0; border-radius: 999px;
+  background: transparent; color: var(--muted); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer;
+}
+.fresh-home .me-x:hover { background: var(--paper); color: var(--ink); }
+.fresh-home .me-dots { display: flex; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.fresh-home .me-dots li { width: 1.6rem; height: .3rem; border-radius: 999px; background: var(--rule); }
+.fresh-home .me-dots li.is-done { background: var(--moss); }
+.fresh-home .me-dots li.is-now { background: var(--brand); }
+.fresh-home .me-logo { display: block; margin-bottom: 1rem; border-radius: .8rem; }
+.fresh-home .me-q { margin: 0; font-size: clamp(1.45rem, 4vw, 1.85rem); font-weight: 850; letter-spacing: -.035em; line-height: 1.15; }
+.fresh-home .me-sub { margin: .5rem 0 0; color: var(--muted); font-size: 1rem; line-height: 1.55; }
+.fresh-home .me-note { margin: 1rem 0 0; padding: .65rem .85rem; border-radius: .8rem; background: var(--paper); color: var(--muted); font-size: .88rem; }
+.fresh-home .me-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-top: 1.5rem; }
+.fresh-home .me-count { color: var(--muted); font-size: .88rem; font-weight: 700; }
+.fresh-home .me-opts { display: grid; gap: .5rem; margin-top: 1.25rem; }
+.fresh-home .me-years { grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); }
+.fresh-home .me-opt {
+  display: grid; gap: .15rem; justify-items: start;
+  min-height: 52px; padding: .75rem 1rem;
+  border: 1px solid var(--rule); border-radius: .9rem;
+  background: var(--paper); color: var(--ink);
+  font: inherit; text-align: left; cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.fresh-home .me-opt b { font-size: 1rem; font-weight: 800; }
+.fresh-home .me-opt small { color: var(--muted); font-size: .85rem; }
+.fresh-home .me-opt:hover { border-color: var(--moss); background: var(--card); }
+.fresh-home .me-opt[aria-checked="true"] { border-color: var(--brand); background: var(--lime); box-shadow: inset 0 0 0 1px var(--brand); }
+.fresh-home .me-opt:focus-visible, .fresh-home .me-chip:focus-visible { outline: 3px solid #97532b; outline-offset: 2px; }
+.fresh-home .me-pick { margin-top: 1rem; }
+.fresh-home .me-group { margin: 1rem 0 .5rem; color: var(--muted); font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.fresh-home .me-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.fresh-home .me-chip {
+  display: inline-flex; align-items: center; gap: .45rem;
+  min-height: 42px; padding: .3rem .8rem .3rem .35rem;
+  border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--paper); color: var(--ink);
+  font: inherit; font-size: .92rem; font-weight: 700; cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.fresh-home .me-chip:hover { border-color: var(--accent, var(--moss)); }
+.fresh-home .me-chip-sym {
+  display: grid; place-items: center;
+  min-width: 1.9rem; height: 1.9rem; padding: 0 .25rem;
+  border-radius: 999px; background: var(--tint, var(--cream));
+  font: 700 .85rem/1 Georgia, serif;
+}
+.fresh-home .me-tick { display: none; color: var(--brand); font-weight: 900; }
+.fresh-home .me-chip[aria-pressed="true"] { border-color: var(--brand); background: var(--lime); box-shadow: inset 0 0 0 1px var(--brand); }
+.fresh-home .me-chip[aria-pressed="true"] .me-tick { display: inline; }
+.fresh-home .me-done-mark {
+  display: grid; place-items: center;
+  width: 3rem; height: 3rem; margin-bottom: 1rem;
+  border-radius: 50%; background: var(--lime); color: var(--brand);
+  font-size: 1.4rem; font-weight: 900;
+}
+@media (max-width: 520px) {
+  .fresh-home .me-modal { place-items: end center; padding-inline: 8px; }
+  .fresh-home .me-card { border-radius: 1.4rem 1.4rem 1rem 1rem; }
+  .fresh-home .me-foot .me-btn { flex: 1 1 auto; }
+  .fresh-home .me-foot .me-count { flex-basis: 100%; order: -1; }
+}
+
+/* ---------- 7. Tour ---------- */
+.fresh-home .me-tour { position: fixed; inset: 0; z-index: 100; }
+.fresh-home .me-hole {
+  position: fixed;
+  border-radius: 1rem;
+  box-shadow: 0 0 0 200vmax #0b1c16b3, 0 0 0 3px var(--lime);
+  transition: left .25s ease, top .25s ease, width .25s ease, height .25s ease;
+  pointer-events: none;
+}
+.fresh-home .me-tip {
+  position: fixed;
+  padding: 1.1rem 1.2rem 1.1rem;
+  border-radius: 1.1rem;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 30px 60px -24px #000000b3;
+  transition: left .25s ease, top .25s ease;
+}
+.fresh-home .me-tip-n { margin: 0 0 .25rem; color: var(--moss); font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.fresh-home .me-tip-t { margin: 0; font-size: 1.2rem; font-weight: 850; letter-spacing: -.02em; }
+.fresh-home .me-tip-p { margin: .35rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.fresh-home .me-tip .me-foot { margin-top: 1rem; }
+@media (prefers-reduced-motion: reduce) {
+  .fresh-home .me-modal, .fresh-home .me-card, .fresh-home .me-hole, .fresh-home .me-tip { transition: none; }
+}
+
+/* =========================================================
+   8. Studio look: chunky condensed capitals, tilted sticker pills,
+   words that fill in, a drawn line through five big words, chat-style questions and a
+   wordmark across the footer. Moving parts are in home-flow.js. Fresh colours only.
+   The hero stays as it was; Beyond and Extracurricular sit behind "Explore more".
+   ========================================================= */
+@font-face {
+  font-family: "Fresh Display";
+  src: url("assets/home/fonts/anton-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+.fresh-home { --fx: "Fresh Display", Impact, "Arial Narrow", sans-serif; }
+
+/* sticker pills */
+.fresh-home .stk {
+  position: absolute;
+  z-index: 3;
+  display: inline-block;
+  padding: .42em 1em .46em;
+  border-radius: 999px;
+  background: var(--deep);
+  color: var(--cream);
+  font: 700 clamp(.72rem, 1.1vw, .95rem)/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 22px -12px #0b1c16cc;
+  rotate: var(--r, -6deg);
+  pointer-events: none;
+}
+.fresh-home .stk-lime { background: var(--lime); color: var(--deep); }
+.fresh-home .stk-peach { background: var(--peach); color: var(--deep); }
+/* section headings in capitals */
+.fresh-home .directory h2:not(.me-title) {
+  font-family: var(--fx);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  line-height: .95;
+}
+.fresh-home .directory h2:not(.me-title) { font-size: clamp(2.6rem, 6vw, 5rem); }
+.fresh-home .card:hover { rotate: -.6deg; }
+.fresh-home .card:nth-child(even):hover { rotate: .6deg; }
+
+.fresh-home .fx-label { margin: 0 0 1rem; color: var(--moss); font: 800 .8rem/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.fresh-home .fx-big { margin: 0; color: var(--ink); font: 400 clamp(2.8rem, 7vw, 5.6rem)/.92 var(--fx); text-transform: uppercase; }
+
+/* A bit about Fresh */
+.fresh-home .fx-about { padding: clamp(3.5rem, 8vw, 7rem) 0 clamp(2rem, 5vw, 4rem); background: var(--paper); text-align: center; }
+.fresh-home .fx-about .fx-label { color: var(--muted); }
+.fresh-home .fx-say {
+  max-width: 980px;
+  margin: 0 auto;
+  color: var(--ink);
+  font: 400 clamp(1.9rem, 4.2vw, 3.5rem)/1.08 var(--fx);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.fresh-home .fill-w { color: #b9c8b6; transition: color .25s ease; }
+.fresh-home .fill-w.on { color: var(--ink); }
+.fresh-home .fill-w.has-stk { position: relative; }
+.fresh-home .fx-say .stk { left: 50%; top: -.55em; translate: -50% 0; font-size: clamp(.68rem, 1vw, .85rem); opacity: 0; scale: .3; transition: opacity .2s ease, scale .35s cubic-bezier(.3, 1.6, .5, 1); }
+.fresh-home .fx-say .stk.on { opacity: 1; scale: 1; }
+.fresh-home .fx-say .stk-e { --r: 6deg; }
+
+/* Five things Fresh does */
+.fresh-home .fx-how { padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3rem, 7vw, 6rem); background: var(--paper); overflow: clip; }
+.fresh-home .how-map { position: relative; margin-top: clamp(1.5rem, 4vw, 3rem); aspect-ratio: 1200 / 640; }
+.fresh-home .how-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fresh-home .how-line path { fill: none; stroke: var(--brand); stroke-width: 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.fresh-home .how-line-narrow { display: none; }
+.fresh-home .how-list { margin: 0; padding: 0; list-style: none; }
+.fresh-home .how-i { position: absolute; translate: -50% -50%; opacity: .25; transition: opacity .35s ease, scale .35s cubic-bezier(.3, 1.4, .5, 1); scale: .94; }
+.fresh-home .how-i.on { opacity: 1; scale: 1; }
+.fresh-home .how-1 { left: 18%; top: 11%; }
+.fresh-home .how-2 { left: 80%; top: 13%; }
+.fresh-home .how-3 { left: 44%; top: 45%; }
+.fresh-home .how-4 { left: 14%; top: 76%; }
+.fresh-home .how-5 { left: 72%; top: 82%; }
+.fresh-home .how-i a { position: relative; display: grid; justify-items: center; color: var(--ink); text-decoration: none; }
+.fresh-home .how-i b {
+  padding: .05em .25em 0;
+  background: var(--paper);
+  color: var(--brand);
+  font: 400 clamp(2.2rem, 5.4vw, 4.6rem)/1 var(--fx);
+  text-transform: uppercase;
+  transition: color .15s ease;
+}
+.fresh-home .how-i a:hover b { color: #97532b; }
+.fresh-home .how-i span {
+  max-width: 15rem;
+  margin-top: .3rem;
+  padding: .45rem .85rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+  rotate: -3deg;
+  box-shadow: 0 8px 18px -14px #203e3299;
+}
+.fresh-home .how-i:nth-child(even) span { rotate: 3deg; }
+.fresh-home .how-i a:focus-visible { outline: 3px solid #97532b; outline-offset: 4px; border-radius: .5rem; }
+@media (max-width: 760px) {
+  .fresh-home .how-map { aspect-ratio: auto; }
+  .fresh-home .how-line-wide { display: none; }
+  .fresh-home .how-line-narrow { display: block; width: 40px; }
+  .fresh-home .how-list { display: grid; gap: 2.2rem; padding: 1rem 0 1rem 56px; }
+  .fresh-home .how-i { position: static; translate: none; }
+  .fresh-home .how-i a { justify-items: start; }
+  .fresh-home .how-i span { text-align: left; }
+}
+
+/* Questions, as chat bubbles */
+.fresh-home .fx-faq { position: relative; z-index: 2; padding: clamp(3rem, 7vw, 6rem) 0 clamp(4rem, 8vw, 7rem); border-radius: 0 0 var(--sheet) var(--sheet); background: var(--paper); box-shadow: 0 18px 40px -24px #0b1c16b3; }
+.fresh-home .fx-faq-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.fresh-home .fx-faq-side { position: sticky; top: 90px; }
+.fresh-home .fx-faq-logo { display: block; margin-top: 1.5rem; border-radius: 1.2rem; rotate: -8deg; box-shadow: 0 18px 30px -18px #0b1c16aa; }
+.fresh-home .fx-faq-list { display: grid; gap: .6rem; }
+.fresh-home .fx-faq details { justify-self: start; max-width: 100%; }
+.fresh-home .fx-faq summary {
+  display: inline-flex; align-items: center; gap: .6rem;
+  min-height: 46px; padding: .6rem 1.1rem;
+  border: 1px solid var(--rule); border-radius: 1.2rem 1.2rem 1.2rem .35rem;
+  background: var(--card); color: var(--ink);
+  font-weight: 750; cursor: pointer; list-style: none;
+  transition: border-color .15s ease;
+}
+.fresh-home .fx-faq summary::-webkit-details-marker { display: none; }
+.fresh-home .fx-faq summary::after { content: '+'; color: var(--moss); font-weight: 900; }
+.fresh-home .fx-faq details[open] summary::after { content: '–'; }
+.fresh-home .fx-faq summary:hover { border-color: var(--moss); }
+.fresh-home .fx-faq summary:focus-visible { outline: 3px solid #97532b; outline-offset: 2px; }
+.fresh-home .fx-faq details p {
+  max-width: 34rem;
+  margin: .5rem 0 .3rem 2.5rem;
+  padding: .8rem 1.1rem;
+  border-radius: 1.2rem 1.2rem .35rem 1.2rem;
+  background: var(--brand);
+  color: var(--on-dark);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+.fresh-home .fx-faq details p a { color: var(--lime); }
+@media (max-width: 760px) {
+  .fresh-home .fx-faq-grid { grid-template-columns: 1fr; }
+  .fresh-home .fx-faq-side { position: static; }
+  .fresh-home .fx-faq-logo { width: 64px; height: 64px; }
+  .fresh-home .fx-faq details p { margin-left: 1.2rem; }
+}
+
+/* the wordmark across the foot of the page */
+.fresh-home .footer-mark {
+  overflow: hidden;
+  margin: clamp(1.5rem, 4vw, 3rem) 0 0;
+  color: var(--lime);
+  font: 400 31vw/.8 var(--fx);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  opacity: .92;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fresh-home .fill-w, .fresh-home .fx-say .stk, .fresh-home .how-i { transition: none; }
+}
+
+/* phones: subjects two to a row, name and code only, so the list stays short */
+@media (max-width: 520px) {
+  .fresh-home .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .fresh-home .card a { padding: .8rem .8rem .75rem; }
+  .fresh-home .card-top { margin-bottom: .55rem; }
+  .fresh-home .card .code { max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .72rem; }
+  .fresh-home .symbol { min-width: 2.1rem; height: 2.1rem; font-size: .95rem; }
+  .fresh-home .card h3 { font-size: .98rem; }
+  .fresh-home .card p, .fresh-home .card-link { display: none; }
+  .fresh-home .card.is-mine h3::after { display: block; width: max-content; margin: .3rem 0 0; }
+  .fresh-home .fx-say .stk { display: none; }
+}
+.fresh-home .footer-mark { font-size: 19vw; margin-top: clamp(.5rem, 2vw, 1.5rem); }
+
+/* Explore more: Beyond, Extracurricular and the Science hub behind one button */
+.fresh-home .fx-more { padding: clamp(1rem, 3vw, 2rem) 0; background: var(--paper); text-align: center; }
+.fresh-home .more summary {
+  display: inline-flex; flex-direction: column; align-items: center; gap: .15rem;
+  min-height: 52px; padding: .8rem 1.6rem;
+  border-radius: 999px; background: var(--brand); color: var(--cream);
+  cursor: pointer; list-style: none;
+  transition: background-color .15s ease, translate .15s ease;
+}
+.fresh-home .more summary::-webkit-details-marker { display: none; }
+.fresh-home .more summary span { font-weight: 800; font-size: 1rem; }
+.fresh-home .more summary span::after { content: ' ↓'; }
+.fresh-home .more[open] summary span::after { content: ' ↑'; }
+.fresh-home .more summary small { color: var(--on-dark-2); font-size: .8rem; }
+.fresh-home .more summary:hover { background: #29503f; translate: 0 -1px; }
+.fresh-home .more summary:focus-visible { outline: 3px solid #97532b; outline-offset: 3px; }
+.fresh-home .more-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .6rem; max-width: 960px; margin: 1.2rem auto 0; padding: 0; list-style: none; text-align: left; }
+.fresh-home .more-list a {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .8rem;
+  min-height: 64px; padding: .75rem 1rem .75rem .75rem;
+  border: 1px solid var(--rule); border-radius: 1rem; background: var(--card); color: var(--ink); text-decoration: none;
+  transition: border-color .15s ease, translate .15s ease;
+}
+.fresh-home .more-list a:hover { border-color: var(--moss); translate: 0 -1px; }
+.fresh-home .more-mark { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .75rem; background: var(--brand); color: var(--lime); font: 700 1.2rem/1 Georgia, serif; }
+.fresh-home .more-list b { display: block; font-weight: 800; }
+.fresh-home .more-list small { display: block; margin-top: .1rem; color: var(--muted); font-size: .84rem; line-height: 1.35; }
+
+/* ---------- 9. Strengths and the plan that builds itself (home-plan.js) ---------- */
+.fresh-home .sp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.fresh-home .sp-k { margin: 0 0 .2rem; color: var(--moss); font-size: .76rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.fresh-home .sp-h { margin: 0; color: var(--ink); font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; }
+.fresh-home .sp-note { margin: .35rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.45; }
+.fresh-home .sp-bar { display: block; height: .45rem; border-radius: 999px; background: var(--paper-2); overflow: hidden; }
+.fresh-home .sp-bar i { display: block; height: 100%; border-radius: inherit; background: var(--moss); transition: width .3s ease; }
+.fresh-home .sp-bar.is-need i { background: var(--peach); }
+
+.fresh-home .sp-plan { padding: 1rem 1.1rem; border: 1px solid var(--rule); border-radius: 1.1rem; background: var(--paper); }
+.fresh-home .sp-plan.is-ready { border-color: #c9d99a; background: linear-gradient(180deg, #f3f8e3, var(--paper)); }
+.fresh-home .sp-plan-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; }
+.fresh-home .sp-sessions { display: grid; gap: .4rem; margin: .9rem 0 0; padding: 0; list-style: none; }
+.fresh-home .sp-sessions li { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: .6rem; padding: .55rem .75rem; border-radius: .75rem; background: var(--card); font-size: .92rem; }
+.fresh-home .sp-sessions i { width: .6rem; height: .6rem; border-radius: 50%; }
+.fresh-home .sp-sessions span { overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.fresh-home .sp-need { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: .5rem .9rem; margin: .8rem 0 0; padding: 0; list-style: none; }
+.fresh-home .sp-need li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .5rem; font-size: .86rem; }
+.fresh-home .sp-need .sp-bar { grid-column: 1 / -1; order: 2; }
+.fresh-home .sp-need span { color: var(--muted); }
+
+.fresh-home .sp-str-top { margin-bottom: .7rem; }
+.fresh-home .sp-subs { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .2rem; scrollbar-width: thin; }
+.fresh-home .sp-sub {
+  flex: 0 0 auto; display: grid; gap: .35rem; min-width: 10.5rem; min-height: 44px; padding: .65rem .8rem;
+  border: 1px solid var(--rule); border-radius: .9rem; background: var(--card); color: var(--ink);
+  font: inherit; text-align: left; cursor: pointer; transition: border-color .15s ease;
+}
+.fresh-home .sp-sub:hover { border-color: var(--moss); }
+.fresh-home .sp-sub[aria-selected="true"] { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+.fresh-home .sp-sub:focus-visible, .fresh-home .sp-rate button:focus-visible, .fresh-home .sp-go:focus-visible { outline: 3px solid #97532b; outline-offset: 2px; }
+.fresh-home .sp-sub-top { display: flex; justify-content: space-between; gap: .6rem; font-size: .92rem; }
+.fresh-home .sp-sub-top em { color: var(--moss); font-style: normal; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fresh-home .sp-sub small { color: var(--muted); font-size: .78rem; }
+
+.fresh-home .sp-topics { margin-top: .8rem; }
+.fresh-home .sp-topics ul { display: grid; gap: .1rem; margin: .6rem 0 0; padding: 0; list-style: none; max-height: 26rem; overflow-y: auto; }
+.fresh-home .sp-row { display: grid; grid-template-columns: minmax(0, 1fr) 7rem auto 5.5rem; align-items: center; gap: .75rem; padding: .45rem .3rem; border-bottom: 1px solid var(--paper-2); }
+.fresh-home .sp-name { font-size: .92rem; font-weight: 650; line-height: 1.3; }
+.fresh-home .sp-name small { display: block; color: var(--muted); font-size: .76rem; font-weight: 500; }
+.fresh-home .sp-rate { display: inline-flex; padding: 2px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); }
+.fresh-home .sp-rate button { min-height: 32px; padding: 0 .7rem; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: .8rem; font-weight: 750; cursor: pointer; }
+.fresh-home .sp-rate button[aria-pressed="true"][data-v="1"] { background: #f6d6c4; color: #7a3714; }
+.fresh-home .sp-rate button[aria-pressed="true"][data-v="2"] { background: var(--lime); color: var(--deep); }
+.fresh-home .sp-rate button[aria-pressed="true"][data-v="3"] { background: var(--brand); color: var(--cream); }
+.fresh-home .sp-go { color: var(--moss); font-size: .85rem; font-weight: 750; text-align: right; text-decoration: none; }
+.fresh-home .sp-go:hover { color: var(--brand); text-decoration: underline; }
+@media (max-width: 640px) {
+  .fresh-home .sp-row { grid-template-columns: minmax(0, 1fr) auto; gap: .4rem .6rem; }
+  .fresh-home .sp-row .sp-bar { grid-column: 1 / -1; order: 3; }
+  .fresh-home .sp-go { grid-column: 2; grid-row: 1; }
+  .fresh-home .sp-rate { grid-column: 1 / -1; order: 2; justify-self: start; }
+  .fresh-home .sp-topics ul { max-height: 30rem; }
+}
+.fresh-home .sp > *, .fresh-home .sp-str { min-width: 0; }
+
+/* =========================================================
+   10. Flow (after two26.studio): how the page below the hero moves. home-flow.js adds .fx-flow
+   to <html> unless motion is reduced or low graphics mode is on; without it the page is still.
+   ========================================================= */
+/* headings rise a word at a time out of a mask */
+.fx-flow .fresh-home [data-rise] .rw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; margin-bottom: -.06em; }
+.fx-flow .fresh-home [data-rise] .rw > span { display: inline-block; translate: 0 105%; transition: translate .8s cubic-bezier(.2, .75, .2, 1) calc(var(--i) * 60ms); }
+.fx-flow .fresh-home [data-rise].in .rw > span { translate: 0 0; }
+
+/* subject cards come up out of a mask, one after another (home.js gives each its --wait and .in) */
+.fx-flow .fresh-home.fx-reveal .card { clip-path: inset(100% 0 0 0 round var(--radius)); opacity: 1; translate: 0 48px; transition: clip-path .8s cubic-bezier(.2, .75, .2, 1) var(--wait, 0s), translate .8s cubic-bezier(.2, .75, .2, 1) var(--wait, 0s), border-color .2s ease, box-shadow .25s ease, rotate .25s ease; }
+.fx-flow .fresh-home.fx-reveal .card.in { clip-path: inset(0 0 0 0 round var(--radius)); translate: 0 0; }
+
+/* A bit about Fresh: pinned while it fills */
+.fx-flow .fresh-home .fx-about { height: 230vh; padding: 0; }
+.fx-flow .fresh-home .fx-about .fx-pin { position: sticky; top: 0; display: grid; align-content: center; min-height: 100vh; min-height: 100svh; padding-block: 4rem; }
+@media (max-width: 640px) { .fx-flow .fresh-home .fx-about { height: 190vh; } }
+
+/* That's every subject. Want more? */
+.fresh-home .fx-keep { position: relative; padding: clamp(4rem, 10vw, 8rem) 0 clamp(3rem, 7vw, 5rem); background: var(--paper); text-align: center; }
+.fresh-home .fx-keep .wrap { position: relative; }
+.fresh-home .fx-keep-say { max-width: 14ch; margin: 0 auto clamp(1.8rem, 4vw, 2.6rem); color: var(--ink); font: 400 clamp(3rem, 8.5vw, 7.2rem)/.9 var(--fx); text-transform: uppercase; }
+.fresh-home .fx-hl { color: var(--moss); }
+.fresh-home .fx-keep .stk { font-size: clamp(.75rem, 1.2vw, 1rem); }
+.fresh-home .stk-g { --r: -9deg; left: 12%; top: 4%; }
+.fresh-home .stk-h { --r: 6deg; right: 12%; top: 26%; }
+.fresh-home .stk-i { --r: -4deg; left: 20%; top: 52%; }
+.fx-flow .fresh-home .fx-keep .stk { opacity: 0; scale: .3; transition: opacity .2s ease, scale .45s cubic-bezier(.3, 1.6, .5, 1); }
+.fx-flow .fresh-home .fx-keep.in .stk { opacity: 1; scale: 1; }
+.fx-flow .fresh-home .fx-keep.in .stk-g { transition-delay: .5s; }
+.fx-flow .fresh-home .fx-keep.in .stk-h { transition-delay: .65s; }
+.fx-flow .fresh-home .fx-keep.in .stk-i { transition-delay: .8s; }
+@media (max-width: 640px) {
+  .fresh-home .stk-g { left: 2%; top: 0; }
+  .fresh-home .stk-h { right: 2%; top: 30%; }
+  .fresh-home .stk-i { left: 4%; top: 55%; }
+}
+
+/* the questions arrive like a chat */
+.fx-flow .fresh-home .fx-faq-list details { opacity: 0; translate: 0 18px; transition: opacity .45s ease, translate .55s cubic-bezier(.2, .75, .2, 1); }
+.fx-flow .fresh-home .fx-faq-list.in details { opacity: 1; translate: 0 0; }
+.fx-flow .fresh-home .fx-faq-list.in details:nth-child(2) { transition-delay: .12s; }
+.fx-flow .fresh-home .fx-faq-list.in details:nth-child(3) { transition-delay: .24s; }
+.fx-flow .fresh-home .fx-faq-list.in details:nth-child(4) { transition-delay: .36s; }
+.fx-flow .fresh-home .fx-faq-list.in details:nth-child(5) { transition-delay: .48s; }
+.fx-flow .fresh-home .fx-faq-list.in details:nth-child(6) { transition-delay: .6s; }
+.fresh-home .fx-faq details[open] p { animation: fx-bubble .35s cubic-bezier(.3, 1.4, .5, 1); transform-origin: 0 0; }
+@keyframes fx-bubble { from { opacity: 0; scale: .9; } }
+
+/* the end of the page lifts away and the footer is underneath (big enough screens only) */
+.fresh-home main { position: relative; z-index: 1; }
+.fresh-home .s58 { border-radius: 0 0 var(--sheet) var(--sheet); box-shadow: 0 30px 60px -30px #000000; }
+.fx-curtain .fresh-home .site-footer { position: sticky; bottom: 0; z-index: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .fresh-home .fx-faq details[open] p { animation: none; }
+}
+
+/* =========================================================
+   11. Christmas (home-festive.js sets .is-festive from mid-November to 6 January; ?festive=1 to preview).
+   The Fresh colours stay; the season adds the Santa hat's red, snow and a few baubles. All of it goes in January.
+   ========================================================= */
+.fresh-home { --xmas-red: #c8382f; }
+.xmas-only { display: none !important; }
+.is-festive .fresh-home .xmas-only { display: revert !important; }
+.is-festive .fresh-home details.xmas-only { display: block !important; }
+.fresh-home .stk-red { background: var(--xmas-red); color: #fff7ef; }
+
+/* snow over the hero and the footer */
+.fresh-home .xmas-snow { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.fresh-home .xmas-snow i {
+  position: absolute; top: -12px; left: var(--x);
+  width: var(--s); height: var(--s); border-radius: 50%;
+  background: #fffdf6; opacity: var(--o);
+  animation: xmas-fall var(--t) linear var(--d) infinite;
+}
+.fresh-home .xmas-snow.is-away i { animation-play-state: paused; }
+@keyframes xmas-fall {
+  0% { translate: 0 0; }
+  50% { translate: var(--w) 50vh; }
+  100% { translate: 0 105vh; }
+}
+.fresh-home .site-footer { position: relative; overflow: hidden; }
+.fx-curtain .fresh-home .site-footer { position: sticky; }
+.fresh-home .site-footer > :not(.xmas-snow) { position: relative; z-index: 2; }
+
+/* a Santa hat on "All subjects" */
+.is-festive .fresh-home .directory h2:not(.me-title) { position: relative; }
+.is-festive .fresh-home .directory h2:not(.me-title)::before {
+  content: '';
+  position: absolute; left: -.08em; top: -.36em; z-index: 1;
+  width: .78em; height: .7em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Cpath d='M8 44C10 22 22 6 40 6c10 0 16 8 18 18-6-5-12-6-16-2-6 6-6 14-6 22z' fill='%23c8382f'/%3E%3Crect x='2' y='40' width='46' height='12' rx='6' fill='%23fffdf6'/%3E%3Ccircle cx='57' cy='27' r='6' fill='%23fffdf6'/%3E%3C/svg%3E") no-repeat center / contain;
+  rotate: -14deg;
+  pointer-events: none;
+}
+
+/* baubles hang off the five words */
+.is-festive .fresh-home .how-i b { position: relative; }
+.is-festive .fresh-home .how-i b::after {
+  content: '';
+  position: absolute; right: -.5em; top: -.05em;
+  width: .42em; height: .78em;
+  background:
+    linear-gradient(var(--brand), var(--brand)) center top / 2px 46% no-repeat,
+    linear-gradient(#e7c66f, #e7c66f) center 46% / .14em .08em no-repeat,
+    radial-gradient(circle at 36% 36%, #ffffffc0 0 9%, transparent 10%) center bottom / .42em .42em no-repeat,
+    radial-gradient(circle, var(--bauble, var(--xmas-red)) 0 69%, transparent 70%) center bottom / .42em .42em no-repeat;
+  transform-origin: 50% 0;
+  animation: xmas-swing 3.2s ease-in-out infinite alternate;
+}
+.is-festive .fresh-home .how-2 b::after, .is-festive .fresh-home .how-5 b::after { --bauble: var(--peach); animation-delay: -1.2s; }
+.is-festive .fresh-home .how-3 b::after { --bauble: var(--moss); animation-delay: -2s; }
+@keyframes xmas-swing { from { rotate: -9deg; } to { rotate: 9deg; } }
+
+/* stickers: the red one joins "Want more?" */
+.fresh-home .stk-j { --r: 7deg; right: 18%; top: 62%; }
+.fx-flow .fresh-home .fx-keep.in .stk-j { transition-delay: .95s; }
+@media (max-width: 640px) { .fresh-home .stk-j { right: 4%; top: 70%; } }
+.fx-flow .fresh-home .fx-faq-list.in details:nth-child(7) { transition-delay: .72s; }
+
+/* snow on the FRESH letters */
+.is-festive .fresh-home .footer-mark {
+  color: transparent;
+  background:
+    radial-gradient(circle at 50% 0, #fffdf6 0 .07em, transparent .075em) .04em .075em / .24em .2em repeat-x,
+    radial-gradient(circle at 50% 0, #fffdf6 0 .045em, transparent .05em) .16em .075em / .31em .2em repeat-x,
+    linear-gradient(#fffdf6 0 .085em, var(--lime) .085em);
+  -webkit-background-clip: text; background-clip: text;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fresh-home .xmas-snow { display: none; }
+  .is-festive .fresh-home .how-i b::after { animation: none; }
+}
+.is-lite .fresh-home .xmas-snow { display: none; }

@@ -284,9 +284,14 @@
       </div>
       ${topicsHTML(U)}
       <section class="act-sec"><h2>Your records</h2>${recordsHTML(R, K)}</section>
+      <section class="act-sec"><h2>Keep your progress</h2><div id="act-keep"></div></section>
+      ${studyHTML()}
       <p class="act-note">Time counts while the page is open and in use, or while a film or narration plays. ${WL.ai ? 'The summary is written by the AI from the numbers on this page and the names of topics, never your name or account.' : 'The summary is written by the page itself from these numbers.'} Everything here stays in this browser. <button type="button" class="linkbtn" data-act-clear>Clear the activity record</button></p>
     </section>`;
     typeset(view);
+    /* a backup file of everything Twistor keeps in this browser (../../fresh-tools.js) */
+    const keep = $('#act-keep', view), KEEP = { site: 'twistor', name: 'Twistor', prefixes: ['wl-', 'tw-'], btn: 'btn small', btn2: 'btn small ghost' };
+    if (keep && window.FreshBackup) { keep.innerHTML = FreshBackup.card(KEEP); FreshBackup.wire(keep, KEEP); }
     summary(view, P, U, A, U0, A0, K, false);
     const tip = $('.ac-tip', view), wrap = $('.ac-wrap', view);
     const tipAt = (el) => {
@@ -307,8 +312,20 @@
       if ((el = at('[data-kind]'))) { kind = el.dataset.kind; off = 0; render(view); return; }
       if ((el = at('[data-shift]'))) { off = Math.min(0, off + +el.dataset.shift); render(view); return; }
       if (at('[data-sum-new]')) { summary(view, P, U, A, U0, A0, K, true); return; }
+      if (at('[data-ab-leave]') && WL.ab) { WL.ab.leave('pretest'); render(view); return; }
       if (at('[data-act-clear]')) { if (confirm('Clear the record of your activity (time, pages' + (WL.ai ? ' and AI requests' : '') + ') and the summaries? Your progress, answers and tests are kept.')) { X().mutate((o) => { o.d = {}; o.sum = {}; o.since = Date.now(); }); render(view); } return; }
     };
+  }
+  /* the study of prediction questions this browser is part of (js/v6.js, WL.ab), with the anonymous code a student
+     can send to a teacher */
+  function studyHTML() {
+    const seen = WL.ab && WL.ab.seen('pretest'); if (!seen || seen === 'out') return '';
+    const g = WL.ab.arm('pretest'), r = WL.concept && WL.concept.study ? WL.concept.study() : { topics: 0, n: 0, post: 0 }, code = `TW1-${g}-${r.topics}-${r.post}-${r.n}`;
+    return `<section class="act-sec act-study"><h2>A study you are helping with</h2>
+      <p>Fresh is testing whether answering the Think first questions before a lecture helps more than answering them only after it. This browser was put at random in group ${g}: ${g === 'B' ? 'your Think first questions come after the lecture.' : 'your Think first questions come before the lecture, as usual.'}</p>
+      <p>${r.n ? `So far: ${r.post} of ${r.n} right after lectures, on ${r.topics} topic${r.topics === 1 ? '' : 's'}.` : 'No results yet: they come from the questions you answer after a lecture.'} If your teacher asks, send them this code. It holds only your group and these numbers: <code class="act-code">${code}</code></p>
+      ${g === 'B' ? '<p><button type="button" class="btn small ghost" data-ab-leave>Go back to Think first before lectures</button></p>' : ''}
+    </section>`;
   }
   WL.actPage = (view) => { document.body.dataset.page = 'activity'; document.title = 'Your activity · Twistor'; render(view); };
   WL.actPage.period = period; WL.actPage.usage = usage; WL.actPage.achieved = achieved; WL.actPage.streaks = streaks; WL.actPage.payload = payload; WL.actPage.localSummary = localSummary;

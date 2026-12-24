@@ -1,0 +1,3247 @@
+{
+ "syllabus": "Cambridge IGCSE 0625, 2026 to 2028",
+ "ext": "Supplement",
+ "topics": [
+  {
+   "id": "t1",
+   "n": "1",
+   "name": "Motion, forces and energy",
+   "subs": [
+    {
+     "code": "1.1",
+     "title": "Physical quantities and measurement",
+     "points": [
+      {
+       "t": "Measure a length with a ruler placed against the object, with your eye directly in line with the mark, to avoid parallax error."
+      },
+      {
+       "t": "Measure the volume of a liquid with a measuring cylinder on a level surface: read the bottom of the meniscus at eye level."
+      },
+      {
+       "t": "The volume of an irregular solid equals the volume of water it displaces: volume after minus volume before in a measuring cylinder."
+      },
+      {
+       "t": "Measure time with a clock or digital timer. With a hand-held stopwatch your reaction time adds an error; light gates remove it."
+      },
+      {
+       "f": "T = [[time for N oscillations|N]]",
+       "t": "The period T, in s, of a pendulum is the time for one complete oscillation, there and back. Time many (such as 20) and divide."
+      },
+      {
+       "t": "Find a small distance by measuring multiples: the thickness of one sheet is the thickness of the stack divided by the number of sheets."
+      },
+      {
+       "t": "A scalar has magnitude (size) only: distance, speed, time, mass, energy and temperature.",
+       "ext": true
+      },
+      {
+       "t": "A vector has magnitude and direction: force, weight, velocity, acceleration, momentum, electric field strength and gravitational field strength.",
+       "ext": true
+      },
+      {
+       "f": "R = √(F_{1}^{2} + F_{2}^{2})",
+       "t": "The resultant R of two forces (N) at right angles, F_{1} and F_{2}. Two velocities (m/s) at right angles combine in the same way.",
+       "ext": true
+      },
+      {
+       "t": "Graphically: draw the two vectors to scale, nose to tail. The resultant runs from the start of the first to the end of the second; give its size and direction.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "parallax error",
+      "meniscus",
+      "multiples",
+      "one complete oscillation",
+      "magnitude",
+      "direction",
+      "resultant"
+     ],
+     "watch": "One oscillation is there and back. Timing from one side to the other gives only half a period.",
+     "links": [
+      [
+       "Measurement, scalars and vectors",
+       "../physics/index.html#t-gcse-measurement"
+      ],
+      [
+       "Practical: period of a pendulum",
+       "../physics/index.html#prac-g11"
+      ]
+     ]
+    },
+    {
+     "code": "1.2a",
+     "title": "Speed and motion graphs",
+     "points": [
+      {
+       "f": "v = [[s|t]]",
+       "t": "Speed is the distance travelled per unit time: v in m/s, distance s in m, time t in s."
+      },
+      {
+       "t": "Velocity is speed in a given direction."
+      },
+      {
+       "f": "average speed = [[total distance travelled|total time taken]]",
+       "t": "Average speed, in m/s, is the total distance in m divided by the total time in s."
+      },
+      {
+       "t": "Distance–time graph: a horizontal line means at rest; a straight sloping line means constant speed."
+      },
+      {
+       "t": "Distance–time graph: a curve getting steeper means accelerating; a curve getting less steep means decelerating."
+      },
+      {
+       "t": "The gradient of a straight section of a distance–time graph is the speed."
+      },
+      {
+       "t": "Speed–time graph: a horizontal line means constant speed; a line sloping up means accelerating; a line sloping down means decelerating."
+      },
+      {
+       "t": "The area under a speed–time graph is the distance travelled. Split it into rectangles (base × height) and triangles (½ × base × height)."
+      }
+     ],
+     "terms": [
+      "per unit time",
+      "given direction",
+      "total distance",
+      "gradient",
+      "area under",
+      "at rest",
+      "constant speed"
+     ],
+     "watch": "Average speed is not the average of the speeds. Always divide the total distance by the total time, including any stops.",
+     "links": [
+      [
+       "Motion: speed, velocity and acceleration",
+       "../physics/index.html#t-gcse-suvat"
+      ]
+     ]
+    },
+    {
+     "code": "1.2b",
+     "title": "Acceleration and falling objects",
+     "points": [
+      {
+       "t": "Near the Earth’s surface the acceleration of free fall g is approximately constant and is approximately 9.8 m/s^{2}."
+      },
+      {
+       "f": "a = [[Δv|Δt]]",
+       "t": "Acceleration is the change in velocity per unit time: a in m/s^{2}, change in velocity Δv in m/s, time taken Δt in s.",
+       "ext": true
+      },
+      {
+       "t": "The gradient of a speed–time graph is the acceleration. A straight line means constant acceleration; a curve means changing acceleration.",
+       "ext": true
+      },
+      {
+       "t": "A deceleration is a negative acceleration: the speed decreases with time.",
+       "ext": true
+      },
+      {
+       "t": "Without air resistance, all objects in a uniform gravitational field fall with the same constant acceleration g, whatever their mass.",
+       "ext": true
+      },
+      {
+       "t": "With air resistance: at first the only force is weight, so the acceleration is g. As speed increases, air resistance increases, so the resultant force and the acceleration decrease.",
+       "ext": true
+      },
+      {
+       "t": "Terminal velocity is reached when air resistance equals weight: the resultant force is zero, so the object falls at constant velocity.",
+       "ext": true
+      },
+      {
+       "t": "Opening a parachute increases the air resistance above the weight, so the skydiver slows down until a new, lower terminal velocity is reached.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "acceleration of free fall",
+      "change in velocity per unit time",
+      "constant acceleration",
+      "air resistance",
+      "terminal velocity",
+      "resultant force"
+     ],
+     "watch": "At terminal velocity the acceleration is zero, but the object is still moving. The forces are balanced; they have not vanished.",
+     "links": [
+      [
+       "Motion: speed, velocity and acceleration",
+       "../physics/index.html#t-gcse-suvat"
+      ],
+      [
+       "Practical: acceleration",
+       "../physics/index.html#prac-g7"
+      ]
+     ]
+    },
+    {
+     "code": "1.3",
+     "title": "Mass and weight",
+     "points": [
+      {
+       "t": "Mass is a measure of the quantity of matter in an object at rest relative to the observer. It is measured in kg and does not depend on where the object is."
+      },
+      {
+       "t": "Weight is the gravitational force on an object that has mass. It is measured in N."
+      },
+      {
+       "f": "g = [[W|m]]",
+       "t": "Gravitational field strength is the force per unit mass: g in N/kg, weight W in N, mass m in kg. So W = mg."
+      },
+      {
+       "t": "On Earth g is about 9.8 N/kg. It is equivalent to the acceleration of free fall, 9.8 m/s^{2}."
+      },
+      {
+       "t": "Weights, and so masses, may be compared using a balance."
+      },
+      {
+       "t": "Weight is the effect of a gravitational field on a mass. In a weaker field, such as the Moon’s, the weight is less but the mass is the same.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "quantity of matter",
+      "gravitational force",
+      "force per unit mass",
+      "gravitational field strength",
+      "acceleration of free fall"
+     ],
+     "watch": "Do not give a weight in kg. Kilograms measure mass; multiply by g to get the weight in newtons.",
+     "links": [
+      [
+       "Mass, weight and density",
+       "../physics/index.html#t-gcse-mass-weight"
+      ]
+     ]
+    },
+    {
+     "code": "1.4",
+     "title": "Density",
+     "points": [
+      {
+       "f": "ρ = [[m|V]]",
+       "t": "Density is mass per unit volume: ρ in kg/m^{3}, mass m in kg, volume V in m^{3} (or g/cm^{3}, g and cm^{3})."
+      },
+      {
+       "t": "1 g/cm^{3} = 1000 kg/m^{3}. The density of water is 1000 kg/m^{3}, or 1.0 g/cm^{3}."
+      },
+      {
+       "t": "Liquid: find the mass of an empty measuring cylinder, add liquid, read its volume, then find the total mass. Subtract to get the mass of the liquid."
+      },
+      {
+       "t": "Regular solid: measure its mass on a balance and its sides with a ruler, then calculate its volume."
+      },
+      {
+       "t": "Irregular solid that sinks: measure its mass, then lower it into water in a measuring cylinder. The rise in reading is its volume (displacement)."
+      },
+      {
+       "t": "An object floats in a liquid if its density is less than the density of the liquid, and sinks if its density is greater."
+      },
+      {
+       "t": "For two liquids that do not mix, the liquid with the lower density floats on top of the one with the higher density.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "mass per unit volume",
+      "balance",
+      "displacement",
+      "floats",
+      "lower density"
+     ],
+     "watch": "Whether something floats depends on its density, not its mass or weight: a heavy log floats and a light pin sinks.",
+     "links": [
+      [
+       "Mass, weight and density",
+       "../physics/index.html#t-gcse-mass-weight"
+      ],
+      [
+       "Practical: density",
+       "../physics/index.html#prac-g5"
+      ]
+     ]
+    },
+    {
+     "code": "1.5.1",
+     "title": "Effects of forces",
+     "points": [
+      {
+       "t": "A force may change the size and shape of an object. A resultant force may change its velocity by changing its speed or its direction of motion."
+      },
+      {
+       "t": "Load–extension experiment: measure the original length of the spring, add known loads one at a time, measure each new length, and plot load against extension."
+      },
+      {
+       "t": "Resultant of forces along the same straight line: add forces in the same direction and subtract forces in the opposite direction."
+      },
+      {
+       "t": "An object stays at rest, or keeps moving in a straight line at constant speed, unless a resultant force acts on it."
+      },
+      {
+       "t": "Solid friction is the force between two surfaces that may impede motion and produce heating. Drag is friction on an object moving through a liquid or a gas (air resistance)."
+      },
+      {
+       "f": "k = [[F|x]]",
+       "t": "The spring constant is the force per unit extension: k in N/m, force F in N, extension x in m.",
+       "ext": true
+      },
+      {
+       "t": "The limit of proportionality is the point beyond which extension is no longer proportional to load; the load–extension graph stops being a straight line.",
+       "ext": true
+      },
+      {
+       "f": "F = ma",
+       "t": "Resultant force F in N, mass m in kg, acceleration a in m/s^{2}. The acceleration is in the same direction as the resultant force.",
+       "ext": true
+      },
+      {
+       "t": "Motion in a circle needs a force perpendicular to the motion, towards the centre. It changes the direction, not the speed.",
+       "ext": true
+      },
+      {
+       "t": "Circular motion: a larger force gives a higher speed (same mass and radius) or a smaller radius (same mass and speed); a larger mass needs a larger force.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "resultant force",
+      "extension",
+      "drag",
+      "force per unit extension",
+      "limit of proportionality",
+      "perpendicular"
+     ],
+     "watch": "Extension is the increase in length: new length minus original length. Putting the total length into k = F ÷ x is the usual slip.",
+     "links": [
+      [
+       "Forces and Hooke’s law",
+       "../physics/index.html#t-gcse-forces"
+      ],
+      [
+       "Practical: force and extension",
+       "../physics/index.html#prac-g6"
+      ]
+     ]
+    },
+    {
+     "code": "1.5.2",
+     "title": "Turning effect of forces",
+     "points": [
+      {
+       "t": "The moment of a force is a measure of its turning effect. Examples: opening a door, using a spanner, a seesaw."
+      },
+      {
+       "f": "moment = F × d",
+       "t": "Moment in N m, force F in N, and d the perpendicular distance from the pivot to the line of the force, in m."
+      },
+      {
+       "t": "Principle of moments: for an object in equilibrium, the total clockwise moment about a point equals the total anticlockwise moment about that point."
+      },
+      {
+       "t": "To balance a beam with one force on each side: F_{1} × d_{1} = F_{2} × d_{2}."
+      },
+      {
+       "t": "An object is in equilibrium when there is no resultant force and no resultant moment."
+      },
+      {
+       "t": "With several forces, add all the clockwise moments, add all the anticlockwise moments, and make the two totals equal.",
+       "ext": true
+      },
+      {
+       "t": "Take moments about the point where an unknown force acts to leave it out: its distance is zero, so its moment is zero.",
+       "ext": true
+      },
+      {
+       "t": "Experiment: hang known weights each side of a pivoted ruler until it balances, then calculate the moments. Clockwise and anticlockwise totals are equal, so there is no resultant moment.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "turning effect",
+      "perpendicular distance",
+      "clockwise moment",
+      "anticlockwise moment",
+      "equilibrium",
+      "no resultant moment"
+     ],
+     "watch": "Use the distance from the pivot, not from the end of the beam, and it must be perpendicular to the force.",
+     "links": [
+      [
+       "Moments and centre of gravity",
+       "../physics/index.html#t-gcse-moments"
+      ]
+     ]
+    },
+    {
+     "code": "1.5.3",
+     "title": "Centre of gravity",
+     "points": [
+      {
+       "t": "The centre of gravity is the point through which the whole weight of an object may be considered to act."
+      },
+      {
+       "t": "For a uniform, symmetrical object the centre of gravity is at its geometric centre: for a uniform ruler, the middle."
+      },
+      {
+       "t": "Plane lamina: hang it freely from a pin and mark the vertical with a plumb line from the same pin. Repeat from another hole. The centre of gravity is where the lines cross."
+      },
+      {
+       "t": "A freely hanging object comes to rest with its centre of gravity vertically below the pivot."
+      },
+      {
+       "t": "An object is more stable with a low centre of gravity and a wide base."
+      },
+      {
+       "t": "An object topples when the vertical line through its centre of gravity falls outside its base."
+      }
+     ],
+     "terms": [
+      "centre of gravity",
+      "whole weight",
+      "plumb line",
+      "lines cross",
+      "stable",
+      "outside its base"
+     ],
+     "watch": "Do not say all the weight is at the centre of gravity. Say the weight may be considered to act through that point.",
+     "links": [
+      [
+       "Moments and centre of gravity",
+       "../physics/index.html#t-gcse-moments"
+      ]
+     ]
+    },
+    {
+     "code": "1.6",
+     "title": "Momentum",
+     "points": [
+      {
+       "f": "p = mv",
+       "t": "Momentum is mass × velocity: p in kg m/s, mass m in kg, velocity v in m/s. It is a vector, so choose a positive direction.",
+       "ext": true
+      },
+      {
+       "f": "impulse = FΔt = Δ(mv)",
+       "t": "Impulse is force × the time for which it acts, and equals the change in momentum. Unit N s, the same as kg m/s.",
+       "ext": true
+      },
+      {
+       "f": "F = [[Δp|Δt]]",
+       "t": "Resultant force is the change in momentum per unit time: F in N, Δp in kg m/s, Δt in s.",
+       "ext": true
+      },
+      {
+       "t": "Conservation of momentum: the total momentum before a collision or explosion equals the total momentum after it, provided no external resultant force acts.",
+       "ext": true
+      },
+      {
+       "f": "m_{1}u_{1} + m_{2}u_{2} = m_{1}v_{1} + m_{2}v_{2}",
+       "t": "Velocities before (u) and after (v), in m/s. Give velocities in opposite directions opposite signs.",
+       "ext": true
+      },
+      {
+       "t": "If two objects stick together, treat them as one object with their total mass moving at one velocity.",
+       "ext": true
+      },
+      {
+       "t": "Crumple zones, seat belts and airbags increase the time taken to stop, so the same change in momentum needs a smaller force.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "mass × velocity",
+      "change in momentum",
+      "total momentum before",
+      "per unit time",
+      "smaller force"
+     ],
+     "watch": "An object that bounces back has a bigger change in momentum than one that stops, because its velocity changes sign. Do not subtract the speeds.",
+     "links": [
+      [
+       "Momentum and impulse",
+       "../physics/index.html#t-gcse-newton"
+      ]
+     ]
+    },
+    {
+     "code": "1.7.1",
+     "title": "Energy stores and transfers",
+     "points": [
+      {
+       "t": "Energy may be stored as kinetic, gravitational potential, chemical, elastic (strain), nuclear, electrostatic and internal (thermal)."
+      },
+      {
+       "t": "Energy is transferred between stores by forces (mechanical work done), by electrical currents (electrical work done), by heating, and by electromagnetic, sound and other waves."
+      },
+      {
+       "t": "Principle of conservation of energy: energy cannot be created or destroyed, only transferred from one store to another."
+      },
+      {
+       "t": "A flow diagram shows each store and transfer in order: in a torch, chemical energy in the battery is transferred by electrical work to the lamp, then by light and heating to the surroundings."
+      },
+      {
+       "f": "E_{k} = ½mv^{2}",
+       "t": "Kinetic energy E_{k} in J, mass m in kg, speed v in m/s.",
+       "ext": true
+      },
+      {
+       "f": "ΔE_{p} = mgΔh",
+       "t": "Change in gravitational potential energy in J, mass m in kg, g = 9.8 N/kg, change in height Δh in m.",
+       "ext": true
+      },
+      {
+       "t": "If no energy is lost to friction or air resistance, the kinetic energy gained in a fall equals the gravitational potential energy lost: ½mv^{2} = mgΔh.",
+       "ext": true
+      },
+      {
+       "t": "In a Sankey diagram the width of each arrow is proportional to the energy; the output widths add up to the input width.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "kinetic",
+      "gravitational potential",
+      "elastic (strain)",
+      "internal (thermal)",
+      "created or destroyed",
+      "proportional to the energy"
+     ],
+     "watch": "Square only the speed in ½mv^{2}. Doubling the speed makes the kinetic energy four times as large, not twice.",
+     "links": [
+      [
+       "Energy: stores and transfers",
+       "../physics/index.html#t-gcse-energy"
+      ]
+     ]
+    },
+    {
+     "code": "1.7.2",
+     "title": "Work",
+     "points": [
+      {
+       "t": "Mechanical or electrical work done is equal to the energy transferred."
+      },
+      {
+       "f": "W = Fd = ΔE",
+       "t": "Work done W and energy transferred ΔE in J, force F in N, distance d in m moved in the direction of the force."
+      },
+      {
+       "t": "1 joule is the work done when a force of 1 N moves 1 m in the direction of the force."
+      },
+      {
+       "t": "Work done against friction is transferred to the internal (thermal) energy of the surfaces and surroundings."
+      },
+      {
+       "t": "Lifting an object at steady speed needs a force equal to its weight, so the work done is its weight × the height it is raised."
+      }
+     ],
+     "terms": [
+      "work done",
+      "energy transferred",
+      "in the direction of the force",
+      "against friction"
+     ],
+     "watch": "No movement in the direction of the force means no work: holding a bag still, or carrying it along level ground, does no work against gravity.",
+     "links": [
+      [
+       "Work, power and efficiency",
+       "../physics/index.html#t-gcse-work-power"
+      ]
+     ]
+    },
+    {
+     "code": "1.7.3a",
+     "title": "Generating electricity",
+     "points": [
+      {
+       "t": "Fossil fuels, biofuels and nuclear power stations: energy from the fuel heats water in a boiler or reactor, steam turns a turbine, and the turbine turns a generator."
+      },
+      {
+       "t": "Fossil fuels and biofuels store chemical energy, released by burning. Nuclear fuel stores nuclear energy, released by fission."
+      },
+      {
+       "t": "Geothermal: hot rocks underground heat water to make steam, which turns a turbine and generator."
+      },
+      {
+       "t": "Hydroelectric dams, tides, waves and wind turn the turbine directly; no boiler is needed. Water behind a dam stores gravitational potential energy."
+      },
+      {
+       "t": "Solar cells transfer energy from the Sun’s light directly to electrical energy, with no turbine or generator."
+      },
+      {
+       "t": "Solar panels use infrared and other electromagnetic waves from the Sun to heat water."
+      },
+      {
+       "t": "Radiation from the Sun is the main source of energy for all our energy resources except geothermal, nuclear and tidal.",
+       "ext": true
+      },
+      {
+       "t": "Energy is released in the Sun by nuclear fusion. Research is under way into using fusion to produce electrical energy on a large scale.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "boiler",
+      "turbine",
+      "generator",
+      "chemical energy",
+      "solar cells",
+      "solar panels",
+      "nuclear fusion"
+     ],
+     "watch": "Solar cells produce electricity; solar panels heat water. Do not mix up the two names.",
+     "links": [
+      [
+       "Energy resources",
+       "../physics/index.html#t-gcse-resources"
+      ]
+     ]
+    },
+    {
+     "code": "1.7.3b",
+     "title": "Comparing resources and efficiency",
+     "points": [
+      {
+       "t": "Renewable resources will not run out: wind, waves, tides, hydroelectric, geothermal, solar and biofuels. Fossil fuels and nuclear fuel are non-renewable."
+      },
+      {
+       "t": "Fossil fuels are reliable and give large amounts of energy, but burning them releases carbon dioxide, which adds to global warming, and other air pollutants."
+      },
+      {
+       "t": "Nuclear power is reliable, releases a very large amount of energy from a small mass of fuel and no carbon dioxide in use, but leaves radioactive waste."
+      },
+      {
+       "t": "Wind, waves and solar release no carbon dioxide in use but depend on the weather or daylight, and need a large area for a large output."
+      },
+      {
+       "t": "Hydroelectric power is available on demand but floods land; tides are predictable but few places suit a barrage, which harms habitats."
+      },
+      {
+       "t": "A device is more efficient if a larger proportion of its input energy is transferred usefully and less is wasted."
+      },
+      {
+       "f": "efficiency = [[useful energy output|total energy input]] × 100%",
+       "t": "Energies in J. Efficiency itself has no unit.",
+       "ext": true
+      },
+      {
+       "f": "efficiency = [[useful power output|total power input]] × 100%",
+       "t": "Powers in W. The answer is always less than 100% for a real machine.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "renewable",
+      "non-renewable",
+      "reliable",
+      "carbon dioxide",
+      "radioactive waste",
+      "depend on the weather",
+      "useful"
+     ],
+     "watch": "“It is cheap” or “it is clean” earns nothing alone. Say what is cheap or which gas is not released, and compare with the other resource.",
+     "links": [
+      [
+       "Energy resources",
+       "../physics/index.html#t-gcse-resources"
+      ],
+      [
+       "Work, power and efficiency",
+       "../physics/index.html#t-gcse-work-power"
+      ]
+     ]
+    },
+    {
+     "code": "1.7.4",
+     "title": "Power",
+     "points": [
+      {
+       "t": "Power is work done per unit time, and also energy transferred per unit time."
+      },
+      {
+       "f": "P = [[W|t]]",
+       "t": "Power P in W, work done W in J, time t in s."
+      },
+      {
+       "f": "P = [[ΔE|t]]",
+       "t": "Power P in W, energy transferred ΔE in J, time t in s."
+      },
+      {
+       "t": "1 watt is 1 joule per second. 1 kW = 1000 W."
+      },
+      {
+       "t": "To measure your power climbing stairs, multiply your weight by the vertical height climbed, then divide by the time taken."
+      }
+     ],
+     "terms": [
+      "per unit time",
+      "work done",
+      "energy transferred",
+      "joule per second",
+      "vertical height"
+     ],
+     "watch": "Change minutes to seconds and kW to W before using P = W ÷ t.",
+     "links": [
+      [
+       "Work, power and efficiency",
+       "../physics/index.html#t-gcse-work-power"
+      ]
+     ]
+    },
+    {
+     "code": "1.8",
+     "title": "Pressure",
+     "points": [
+      {
+       "f": "p = [[F|A]]",
+       "t": "Pressure is force per unit area: p in Pa, force F in N, area A in m^{2}. 1 Pa = 1 N/m^{2}."
+      },
+      {
+       "t": "Pressure increases if the force increases or the area decreases."
+      },
+      {
+       "t": "Sharp knives and drawing pins have a small area, so the pressure is high. Snowshoes and wide tyres have a large area, so the pressure is low."
+      },
+      {
+       "t": "The pressure beneath the surface of a liquid increases with depth and with the density of the liquid."
+      },
+      {
+       "t": "At a given depth the pressure in a liquid acts equally in all directions."
+      },
+      {
+       "f": "Δp = ρgΔh",
+       "t": "Change in pressure Δp in Pa, density ρ in kg/m^{3}, g = 9.8 N/kg, change in depth Δh in m.",
+       "ext": true
+      },
+      {
+       "t": "The pressure due to the liquid depends on depth, density and g, not on the width or shape of the container.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "force per unit area",
+      "increases with depth",
+      "density of the liquid",
+      "small area",
+      "large area"
+     ],
+     "watch": "Change cm^{2} to m^{2} by dividing by 10 000, not by 100, before giving a pressure in Pa.",
+     "links": [
+      [
+       "Pressure",
+       "../physics/index.html#t-gcse-pressure"
+      ]
+     ]
+    }
+   ],
+   "group": "The syllabus"
+  },
+  {
+   "id": "t2",
+   "n": "2",
+   "name": "Thermal physics",
+   "subs": [
+    {
+     "code": "2.1.1",
+     "title": "States of matter",
+     "points": [
+      {
+       "t": "A solid has a fixed shape and a fixed volume, and cannot flow."
+      },
+      {
+       "t": "A liquid has a fixed volume but takes the shape of its container. It can flow and is very hard to compress."
+      },
+      {
+       "t": "A gas has no fixed shape or volume: it fills its container, can flow and is easily compressed."
+      },
+      {
+       "t": "Melting is solid to liquid. Boiling and evaporation are liquid to gas."
+      },
+      {
+       "t": "Condensation is gas to liquid. Freezing (solidification) is liquid to solid."
+      }
+     ],
+     "terms": [
+      "fixed shape",
+      "fixed volume",
+      "fills its container",
+      "melting",
+      "evaporation",
+      "condensation",
+      "freezing"
+     ],
+     "watch": "A liquid does have a fixed volume. Only its shape changes to fit the container.",
+     "links": [
+      [
+       "The kinetic particle model",
+       "../physics/index.html#t-gcse-particles"
+      ]
+     ]
+    },
+    {
+     "code": "2.1.2",
+     "title": "Particle model",
+     "points": [
+      {
+       "t": "Solid: particles are close together in a regular arrangement and vibrate about fixed positions."
+      },
+      {
+       "t": "Liquid: particles are close together in an irregular arrangement and move around, sliding past each other."
+      },
+      {
+       "t": "Gas: particles are far apart, arranged randomly, and move quickly in random directions."
+      },
+      {
+       "t": "As temperature increases, particles move faster. At absolute zero, −273 °C, they have the least kinetic energy; no lower temperature is possible."
+      },
+      {
+       "t": "Gas pressure is caused by particles colliding with the walls of the container."
+      },
+      {
+       "t": "Brownian motion is the random motion of microscopic particles in a suspension, such as smoke in air, caused by random collisions with gas or liquid particles. It is evidence for the kinetic particle model."
+      },
+      {
+       "t": "Forces between particles are strong in solids, weaker in liquids and negligible in gases. With the distances and motion of the particles, they explain the properties of each state.",
+       "ext": true
+      },
+      {
+       "t": "Each collision of a gas particle with a surface exerts a force; the total force per unit area is the pressure.",
+       "ext": true
+      },
+      {
+       "t": "In Brownian motion the microscopic particles are moved by collisions with light, fast-moving molecules (or atoms), which are too small to be seen.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "regular arrangement",
+      "vibrate about fixed positions",
+      "absolute zero",
+      "colliding with the walls",
+      "random motion",
+      "fast-moving molecules"
+     ],
+     "watch": "What you see through the microscope is smoke particles, not air molecules. The molecules are invisible; you see only their effect.",
+     "links": [
+      [
+       "The kinetic particle model",
+       "../physics/index.html#t-gcse-particles"
+      ]
+     ]
+    },
+    {
+     "code": "2.1.3",
+     "title": "Gases and the absolute scale of temperature",
+     "points": [
+      {
+       "t": "Fixed mass of gas at constant volume: a higher temperature gives a higher pressure, because particles move faster and hit the walls harder and more often."
+      },
+      {
+       "t": "Fixed mass of gas at constant temperature: a smaller volume gives a higher pressure, because particles hit the walls more often."
+      },
+      {
+       "f": "T (in K) = θ (in °C) + 273",
+       "t": "T is the temperature in kelvin and θ the temperature in degrees Celsius."
+      },
+      {
+       "t": "A change of 1 K is the same size as a change of 1 °C. Absolute zero is 0 K."
+      },
+      {
+       "f": "pV = constant",
+       "t": "For a fixed mass of gas at constant temperature: pressure p in Pa, volume V in m^{3}.",
+       "ext": true
+      },
+      {
+       "f": "p_{1}V_{1} = p_{2}V_{2}",
+       "t": "Any units may be used, as long as both pressures match and both volumes match.",
+       "ext": true
+      },
+      {
+       "t": "A graph of p against V is a curve that never touches the axes; a graph of p against 1 ÷ V is a straight line through the origin.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "constant volume",
+      "constant temperature",
+      "harder and more often",
+      "kelvin",
+      "fixed mass of gas"
+     ],
+     "watch": "When the volume falls at constant temperature the particles do not move faster. They hit the walls more often at the same speed.",
+     "links": [
+      [
+       "The kinetic particle model",
+       "../physics/index.html#t-gcse-particles"
+      ]
+     ]
+    },
+    {
+     "code": "2.2.1",
+     "title": "Thermal expansion",
+     "points": [
+      {
+       "t": "Solids, liquids and gases expand when they are heated at constant pressure, and contract when they cool."
+      },
+      {
+       "t": "Uses: the liquid in a thermometer expands along a narrow tube; a bimetallic strip bends when heated and can switch a circuit in a thermostat."
+      },
+      {
+       "t": "A tight metal lid loosens in hot water because the metal expands more than the glass."
+      },
+      {
+       "t": "Problems: railway lines may buckle and bridges may be damaged on hot days, so expansion gaps are left. Overhead cables are hung slack because they contract in cold weather."
+      },
+      {
+       "t": "For the same temperature rise, gases expand much more than liquids, and liquids expand more than solids.",
+       "ext": true
+      },
+      {
+       "t": "Heating a solid makes its particles vibrate more, so they move slightly further apart. In a liquid the forces are weaker, so the particles separate more.",
+       "ext": true
+      },
+      {
+       "t": "In a gas the forces between particles are negligible, so as the particles move faster they spread much further apart at constant pressure.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "expand",
+      "contract",
+      "expansion gaps",
+      "bimetallic strip",
+      "further apart"
+     ],
+     "watch": "Particles do not expand when heated. They stay the same size and move further apart.",
+     "links": [
+      [
+       "Thermal expansion",
+       "../physics/index.html#t-gcse-expansion"
+      ]
+     ]
+    },
+    {
+     "code": "2.2.2",
+     "title": "Specific heat capacity",
+     "points": [
+      {
+       "t": "A rise in the temperature of an object increases its internal energy."
+      },
+      {
+       "t": "An increase in the temperature of an object increases the average kinetic energy of all its particles.",
+       "ext": true
+      },
+      {
+       "t": "Specific heat capacity is the energy required per unit mass per unit temperature increase.",
+       "ext": true
+      },
+      {
+       "f": "c = [[ΔE|mΔθ]]",
+       "t": "c in J/(kg °C), energy supplied ΔE in J, mass m in kg, temperature change Δθ in °C. So ΔE = mcΔθ.",
+       "ext": true
+      },
+      {
+       "t": "Solid: put a heater and a thermometer in holes in a metal block of known mass. Measure the energy supplied (IVt or a joulemeter) and the temperature rise.",
+       "ext": true
+      },
+      {
+       "t": "Liquid: use an immersion heater in a known mass of liquid, stir it, and measure the energy supplied and the temperature rise.",
+       "ext": true
+      },
+      {
+       "t": "Insulation reduces energy lost to the surroundings. Without it the temperature rise is too small, so the calculated value of c is too high.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "internal energy",
+      "average kinetic energy",
+      "per unit mass",
+      "per unit temperature increase",
+      "energy lost to the surroundings"
+     ],
+     "watch": "Δθ is the change in temperature, not the final temperature. Convert grams to kilograms when c is in J/(kg °C).",
+     "links": [
+      [
+       "Specific heat capacity, melting and boiling",
+       "../physics/index.html#t-gcse-shc"
+      ],
+      [
+       "Practical: specific heat capacity",
+       "../physics/index.html#prac-g1"
+      ]
+     ]
+    },
+    {
+     "code": "2.2.3",
+     "title": "Melting, boiling and evaporation",
+     "points": [
+      {
+       "t": "Melting and boiling need energy input without a change in temperature. The energy goes into separating the particles, not making them move faster."
+      },
+      {
+       "t": "At standard atmospheric pressure, water melts at 0 °C and boils at 100 °C."
+      },
+      {
+       "t": "Condensation: gas particles lose energy, move closer together and form a liquid. Solidification: liquid particles lose energy and settle into fixed positions."
+      },
+      {
+       "t": "Evaporation is the escape of the more energetic particles from the surface of a liquid."
+      },
+      {
+       "t": "Evaporation cools the liquid: the more energetic particles leave, so the average kinetic energy of those left behind falls."
+      },
+      {
+       "t": "Boiling happens at one fixed temperature, throughout the liquid, with bubbles. Evaporation happens at any temperature, only at the surface.",
+       "ext": true
+      },
+      {
+       "t": "Evaporation is faster at a higher temperature, with a larger surface area and with more air movement over the surface.",
+       "ext": true
+      },
+      {
+       "t": "Sweat cools the body: energy is transferred from the skin to the evaporating liquid, so the skin’s temperature falls.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "without a change in temperature",
+      "more energetic particles",
+      "surface of a liquid",
+      "average kinetic energy",
+      "throughout the liquid",
+      "surface area",
+      "air movement"
+     ],
+     "watch": "On a heating graph the flat part does not mean the heating has stopped. Energy is still going in; the state is changing.",
+     "links": [
+      [
+       "Specific heat capacity, melting and boiling",
+       "../physics/index.html#t-gcse-shc"
+      ]
+     ]
+    },
+    {
+     "code": "2.3.1",
+     "title": "Conduction",
+     "points": [
+      {
+       "t": "Conduction is the transfer of thermal energy through a material without the material itself moving along."
+      },
+      {
+       "t": "Metals such as copper and aluminium are good thermal conductors. Wood, plastic, glass, water and air are poor conductors, called thermal insulators."
+      },
+      {
+       "t": "Experiment: fix a drawing pin with wax to one end of equal rods of different materials and heat the other ends. The pin falls first from the best conductor."
+      },
+      {
+       "t": "Make it a fair test: rods of the same length and thickness, with the same heating."
+      },
+      {
+       "t": "In all solids, heated atoms or molecules vibrate more and pass energy to their neighbours: lattice vibrations.",
+       "ext": true
+      },
+      {
+       "t": "In metals, free (delocalised) electrons also gain energy, move through the metal and transfer it by colliding with distant particles, so metals conduct best.",
+       "ext": true
+      },
+      {
+       "t": "Gases conduct badly because their particles are far apart. Most liquids conduct badly too: they have no regular lattice and no free electrons.",
+       "ext": true
+      },
+      {
+       "t": "Many solids conduct better than thermal insulators but less well than good thermal conductors such as metals.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "thermal conductors",
+      "thermal insulators",
+      "vibrate more",
+      "lattice vibrations",
+      "delocalised",
+      "electrons"
+     ],
+     "watch": "Metals feel colder than wood at the same temperature because they conduct energy away from your hand faster, not because they are colder.",
+     "links": [
+      [
+       "Transfer of thermal energy",
+       "../physics/index.html#t-gcse-heat-transfer"
+      ]
+     ]
+    },
+    {
+     "code": "2.3.2",
+     "title": "Convection",
+     "points": [
+      {
+       "t": "Convection is an important method of thermal energy transfer in liquids and gases. It cannot happen in solids, because the particles cannot flow."
+      },
+      {
+       "t": "When a fluid is heated it expands, its density decreases and it rises."
+      },
+      {
+       "t": "Cooler, denser fluid sinks to take its place. The circulation is called a convection current."
+      },
+      {
+       "t": "Experiment: drop a crystal of potassium manganate(VII) into one side of a beaker of water and heat gently below it. The purple colour rises, moves across and sinks."
+      }
+     ],
+     "terms": [
+      "liquids and gases",
+      "expands",
+      "density decreases",
+      "rises",
+      "sinks",
+      "convection current"
+     ],
+     "watch": "Do not write “heat rises”. Write that the hot fluid rises, because it is less dense than the cooler fluid around it.",
+     "links": [
+      [
+       "Transfer of thermal energy",
+       "../physics/index.html#t-gcse-heat-transfer"
+      ]
+     ]
+    },
+    {
+     "code": "2.3.3",
+     "title": "Radiation",
+     "points": [
+      {
+       "t": "Thermal radiation is infrared radiation, and all objects emit it."
+      },
+      {
+       "t": "Thermal energy transfer by radiation does not require a medium, so it can cross a vacuum: this is how energy reaches us from the Sun."
+      },
+      {
+       "t": "Dull black surfaces are the best emitters and the best absorbers. Shiny, white or silver surfaces are poor emitters, poor absorbers and good reflectors."
+      },
+      {
+       "t": "An object stays at constant temperature if it transfers energy away at the same rate as it receives energy.",
+       "ext": true
+      },
+      {
+       "t": "If an object receives energy faster than it transfers it away, its temperature rises; if slower, its temperature falls.",
+       "ext": true
+      },
+      {
+       "t": "The Earth’s temperature depends on the balance between incoming radiation and radiation emitted: more greenhouse gas absorbs more outgoing infrared, so the surface warms.",
+       "ext": true
+      },
+      {
+       "t": "The rate of emission of radiation is greater for a higher surface temperature and a larger surface area.",
+       "ext": true
+      },
+      {
+       "t": "Good emitters: fill a cube with dull black, white and shiny faces with hot water. An infrared detector at equal distances reads most from the dull black face.",
+       "ext": true
+      },
+      {
+       "t": "Good absorbers: put a dull black plate and a shiny plate at equal distances from a heater. The black plate’s temperature rises faster.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "infrared radiation",
+      "does not require a medium",
+      "best emitters",
+      "best absorbers",
+      "same rate",
+      "surface temperature",
+      "surface area"
+     ],
+     "watch": "A shiny surface keeps things hot because it emits little, not only because it reflects. For something cooling down, write about emission.",
+     "links": [
+      [
+       "Transfer of thermal energy",
+       "../physics/index.html#t-gcse-heat-transfer"
+      ],
+      [
+       "Practical: radiation and absorption",
+       "../physics/index.html#prac-g10"
+      ]
+     ]
+    },
+    {
+     "code": "2.3.4",
+     "title": "Consequences of thermal energy transfer",
+     "points": [
+      {
+       "t": "A kitchen pan has a metal base, a good conductor, to heat the food, and a plastic or wooden handle, a poor conductor, to stay cool."
+      },
+      {
+       "t": "A heater warms a room by convection: air near it expands and rises, cooler air sinks, and a convection current spreads the energy."
+      },
+      {
+       "t": "Fibre insulation, wool and double glazing trap air. Air is a poor conductor, and in small pockets it cannot form convection currents."
+      },
+      {
+       "t": "A vacuum flask: the vacuum stops conduction and convection, the silvered walls reduce radiation, and the stopper reduces convection and evaporation."
+      },
+      {
+       "t": "A wood or coal fire warms a room by radiation and by convection; hot gases also rise up the chimney.",
+       "ext": true
+      },
+      {
+       "t": "A car radiator: hot liquid flows from the engine to the radiator, conduction carries energy through the metal, and convection and radiation transfer it to the air.",
+       "ext": true
+      },
+      {
+       "t": "Thin fins give a car radiator a large surface area, so energy is transferred to the air faster.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "good conductor",
+      "poor conductor",
+      "convection current",
+      "trap air",
+      "vacuum",
+      "large surface area"
+     ],
+     "watch": "Trapped air reduces convection and conducts poorly. Do not say insulation “keeps the cold out”: energy flows from hot to cold.",
+     "links": [
+      [
+       "Transfer of thermal energy",
+       "../physics/index.html#t-gcse-heat-transfer"
+      ],
+      [
+       "Practical: thermal insulation",
+       "../physics/index.html#prac-g2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "n": "3",
+   "name": "Waves",
+   "subs": [
+    {
+     "code": "3.1",
+     "title": "General properties of waves",
+     "points": [
+      {
+       "t": "Waves transfer energy without transferring matter."
+      },
+      {
+       "t": "Wavelength λ is the distance from one crest to the next. Amplitude is the greatest displacement from the rest position. A wavefront joins points that are in step, such as a crest."
+      },
+      {
+       "t": "Frequency f is the number of waves passing a point per unit time, in Hz."
+      },
+      {
+       "f": "v = fλ",
+       "t": "Wave speed v in m/s, frequency f in Hz, wavelength λ in m."
+      },
+      {
+       "t": "Transverse waves vibrate at right angles to the direction of travel: electromagnetic waves, water waves and seismic S-waves."
+      },
+      {
+       "t": "Longitudinal waves vibrate parallel to the direction of travel: sound waves and seismic P-waves."
+      },
+      {
+       "t": "Reflection happens at a plane surface. Refraction is a change of direction due to a change of speed. Diffraction is spreading through a narrow gap or round an edge."
+      },
+      {
+       "t": "Ripple tank: a barrier shows reflection, shallower water (slower, shorter wavelength) shows refraction, and a gap or edge shows diffraction."
+      },
+      {
+       "t": "Diffraction through a gap is greatest when the gap is about the same size as the wavelength; a much wider gap gives little spreading.",
+       "ext": true
+      },
+      {
+       "t": "At an edge, a longer wavelength gives more diffraction.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "without transferring matter",
+      "crest",
+      "displacement from the rest position",
+      "at right angles",
+      "parallel",
+      "change of speed",
+      "diffraction"
+     ],
+     "watch": "Amplitude is measured from the middle to a crest, not from trough to crest. When a wave slows down, its frequency stays the same.",
+     "links": [
+      [
+       "General properties of waves",
+       "../physics/index.html#t-gcse-waves"
+      ],
+      [
+       "Practical: waves",
+       "../physics/index.html#prac-g8"
+      ]
+     ]
+    },
+    {
+     "code": "3.2.1",
+     "title": "Reflection of light",
+     "points": [
+      {
+       "t": "The normal is a line at right angles to the surface at the point where the ray hits it. All angles are measured from the normal."
+      },
+      {
+       "f": "angle of incidence = angle of reflection",
+       "t": "The law of reflection, both angles in degrees."
+      },
+      {
+       "t": "The image in a plane mirror is virtual, upright and the same size as the object."
+      },
+      {
+       "t": "The image is the same distance behind the mirror as the object is in front, and it is laterally inverted (left and right swapped)."
+      },
+      {
+       "t": "To construct the image: draw two rays from the object, reflect each with equal angles, and extend the reflected rays back behind the mirror as dashed lines. The image is where they meet.",
+       "ext": true
+      },
+      {
+       "t": "If a mirror is turned through an angle, the normal turns with it. Measure i and r from the new normal.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "normal",
+      "law of reflection",
+      "virtual",
+      "same size",
+      "same distance behind the mirror"
+     ],
+     "watch": "If a question gives the angle between the ray and the mirror, subtract it from 90° first to get the angle of incidence.",
+     "links": [
+      [
+       "Reflection and refraction",
+       "../physics/index.html#t-gcse-reflection-refraction"
+      ],
+      [
+       "Practical: reflection and refraction",
+       "../physics/index.html#prac-g9"
+      ]
+     ]
+    },
+    {
+     "code": "3.2.2",
+     "title": "Refraction of light",
+     "points": [
+      {
+       "t": "Going from air into glass, light slows down and bends towards the normal. Going from glass into air, it speeds up and bends away from the normal."
+      },
+      {
+       "t": "A ray that arrives along the normal passes straight through without bending."
+      },
+      {
+       "t": "Experiment: shine a ray through a glass block on paper, mark the ray with crosses, remove the block, draw the normals and measure the angles with a protractor."
+      },
+      {
+       "t": "The critical angle is the angle of incidence in the denser material for which the angle of refraction is 90°."
+      },
+      {
+       "t": "Total internal reflection happens when light travels in the denser material and the angle of incidence is greater than the critical angle. Uses: periscope prisms, reflectors, optical fibres."
+      },
+      {
+       "t": "Refractive index n is the ratio of the speeds of a wave in two different regions: for glass, the speed in air ÷ the speed in glass. It has no unit.",
+       "ext": true
+      },
+      {
+       "f": "n = [[sin i|sin r]]",
+       "t": "i is the angle of incidence in air and r the angle of refraction in the material.",
+       "ext": true
+      },
+      {
+       "f": "n = [[1|sin c]]",
+       "t": "c is the critical angle. Glass with n = 1.5 has a critical angle of about 42°.",
+       "ext": true
+      },
+      {
+       "t": "Optical fibres, used in telecommunications, carry light by repeated total internal reflection: each time, the angle of incidence is greater than the critical angle.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "towards the normal",
+      "away from the normal",
+      "critical angle",
+      "total internal reflection",
+      "ratio of the speeds",
+      "optical fibres"
+     ],
+     "watch": "Total internal reflection cannot happen going from air into glass. Always give both conditions: denser to less dense, and an angle greater than the critical angle.",
+     "links": [
+      [
+       "Reflection and refraction",
+       "../physics/index.html#t-gcse-reflection-refraction"
+      ],
+      [
+       "Practical: reflection and refraction",
+       "../physics/index.html#prac-g9"
+      ]
+     ]
+    },
+    {
+     "code": "3.2.3",
+     "title": "Thin lenses",
+     "points": [
+      {
+       "t": "A thin converging lens brings a parallel beam of light together. A thin diverging lens spreads a parallel beam out."
+      },
+      {
+       "t": "The principal axis passes through the centre of the lens at right angles to it. Rays parallel to it meet at the principal focus of a converging lens."
+      },
+      {
+       "t": "The focal length is the distance from the centre of the lens to the principal focus."
+      },
+      {
+       "t": "Ray diagram: a ray parallel to the axis refracts through the principal focus; a ray through the centre goes straight on. The image is where they cross."
+      },
+      {
+       "t": "Describe an image as enlarged, same size or diminished; upright or inverted; and real or virtual."
+      },
+      {
+       "t": "A real image is formed where rays meet and can be shown on a screen. A virtual image is where diverging rays only appear to come from; it cannot be shown on a screen."
+      },
+      {
+       "t": "An object closer to a converging lens than its principal focus gives a virtual, upright, enlarged image on the same side as the object. This is a magnifying glass.",
+       "ext": true
+      },
+      {
+       "t": "Short-sightedness: distant objects focus in front of the retina. A diverging lens corrects it.",
+       "ext": true
+      },
+      {
+       "t": "Long-sightedness: near objects would focus behind the retina. A converging lens corrects it.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "converging lens",
+      "diverging lens",
+      "principal axis",
+      "principal focus",
+      "focal length",
+      "inverted",
+      "real image",
+      "virtual image"
+     ],
+     "watch": "Focal length is measured from the centre of the lens to the principal focus, not from the object or from the image.",
+     "links": [
+      [
+       "Lenses",
+       "../physics/index.html#t-gcse-lenses"
+      ],
+      [
+       "Practical: focal length of a lens",
+       "../physics/index.html#prac-g12"
+      ]
+     ]
+    },
+    {
+     "code": "3.2.4",
+     "title": "Dispersion of light",
+     "points": [
+      {
+       "t": "Dispersion is the splitting of white light into its colours by refraction in a glass prism."
+      },
+      {
+       "t": "The order of the visible spectrum is red, orange, yellow, green, blue, indigo, violet."
+      },
+      {
+       "t": "From red to violet the frequency increases and the wavelength decreases: red has the longest wavelength and violet the highest frequency."
+      },
+      {
+       "t": "Violet light is refracted most and red light least, because violet slows down most in glass."
+      },
+      {
+       "t": "Visible light of a single frequency is described as monochromatic.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "dispersion",
+      "refraction",
+      "prism",
+      "longest wavelength",
+      "highest frequency",
+      "monochromatic"
+     ],
+     "watch": "The prism does not add colours to the light. White light already contains them all, and the prism separates them.",
+     "links": [
+      [
+       "Dispersion and the electromagnetic spectrum",
+       "../physics/index.html#t-gcse-em-spectrum"
+      ]
+     ]
+    },
+    {
+     "code": "3.3a",
+     "title": "Electromagnetic spectrum: uses and dangers",
+     "points": [
+      {
+       "t": "In order of increasing frequency: radio waves, microwaves, infrared, visible light, ultraviolet, X-rays, gamma rays. Wavelength decreases in the same order."
+      },
+      {
+       "t": "All electromagnetic waves travel at the same high speed in a vacuum. They are transverse."
+      },
+      {
+       "t": "Radio waves: radio and television transmissions, astronomy, radio frequency identification (RFID). Microwaves: satellite television, mobile phones, microwave ovens."
+      },
+      {
+       "t": "Infrared: electric grills, remote controllers, intruder alarms, thermal imaging, optical fibres. Visible light: vision, photography, illumination."
+      },
+      {
+       "t": "Ultraviolet: security marking, detecting fake bank notes, sterilising water. X-rays: medical scanning, security scanners."
+      },
+      {
+       "t": "Gamma rays: sterilising food and medical equipment, detecting and treating cancer."
+      },
+      {
+       "t": "Excessive exposure: microwaves cause internal heating of body cells; infrared causes skin burns."
+      },
+      {
+       "t": "Ultraviolet damages surface cells and eyes, leading to skin cancer and eye conditions; X-rays and gamma rays damage cells or cause mutations in the body."
+      },
+      {
+       "f": "c = 3.0 × 10^{8} m/s",
+       "t": "The speed of electromagnetic waves in a vacuum. It is approximately the same in air.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "increasing frequency",
+      "same high speed",
+      "vacuum",
+      "internal heating",
+      "skin burns",
+      "skin cancer",
+      "mutations"
+     ],
+     "watch": "Electromagnetic waves do not differ in speed in a vacuum. Higher frequency means shorter wavelength, not a faster wave.",
+     "links": [
+      [
+       "Dispersion and the electromagnetic spectrum",
+       "../physics/index.html#t-gcse-em-spectrum"
+      ]
+     ]
+    },
+    {
+     "code": "3.3b",
+     "title": "Electromagnetic waves in communication",
+     "points": [
+      {
+       "t": "Communication with artificial satellites is mainly by microwaves."
+      },
+      {
+       "t": "Some satellite phones use low orbit artificial satellites."
+      },
+      {
+       "t": "Some satellite phones and direct broadcast satellite television use geostationary satellites, which stay above the same point on the Earth’s surface."
+      },
+      {
+       "t": "Mobile phones and wireless internet use microwaves, because they can penetrate some walls and need only a short aerial.",
+       "ext": true
+      },
+      {
+       "t": "Bluetooth uses radio waves, because they pass through walls, although the signal is weakened as it does so.",
+       "ext": true
+      },
+      {
+       "t": "Optical fibres carry cable television and high-speed broadband by visible light or infrared, because glass is transparent to them and they carry high rates of data.",
+       "ext": true
+      },
+      {
+       "t": "An analogue signal can take any value and varies continuously. A digital signal has only two values: high or low, 1 or 0.",
+       "ext": true
+      },
+      {
+       "t": "A sound can be transmitted as an analogue or a digital signal.",
+       "ext": true
+      },
+      {
+       "t": "Digital signals can be transmitted at a faster rate and over a longer range, because they can be regenerated accurately: noise is removed.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "microwaves",
+      "geostationary satellites",
+      "short aerial",
+      "transparent",
+      "analogue",
+      "digital",
+      "regenerated accurately"
+     ],
+     "watch": "Mobile phones use microwaves, not sound waves. The sound is turned into a signal first.",
+     "links": [
+      [
+       "Dispersion and the electromagnetic spectrum",
+       "../physics/index.html#t-gcse-em-spectrum"
+      ]
+     ]
+    },
+    {
+     "code": "3.4",
+     "title": "Sound",
+     "points": [
+      {
+       "t": "Sound is produced by vibrating sources. Sound waves are longitudinal and need a medium, so they cannot travel through a vacuum."
+      },
+      {
+       "t": "A healthy human ear hears about 20 Hz to 20 000 Hz. Ultrasound is sound with a frequency higher than 20 kHz."
+      },
+      {
+       "t": "The speed of sound in air is about 330–350 m/s."
+      },
+      {
+       "t": "To measure it: stand a measured distance (at least 100 m) from a person making a loud bang you can see, time from seeing to hearing it, and use speed = distance ÷ time."
+      },
+      {
+       "t": "A larger amplitude makes a louder sound. A higher frequency makes a higher pitch."
+      },
+      {
+       "t": "An echo is the reflection of sound waves."
+      },
+      {
+       "t": "A compression is a region where particles are close together (higher pressure). A rarefaction is a region where they are further apart (lower pressure).",
+       "ext": true
+      },
+      {
+       "t": "In general sound travels faster in solids than in liquids, and faster in liquids than in gases.",
+       "ext": true
+      },
+      {
+       "t": "Uses of ultrasound: non-destructive testing of materials, medical scanning of soft tissue, and sonar.",
+       "ext": true
+      },
+      {
+       "f": "d = [[vt|2]]",
+       "t": "Depth or distance d in m from sonar or an echo: speed v in m/s, time t in s for the pulse to go and return.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "longitudinal",
+      "medium",
+      "amplitude",
+      "pitch",
+      "echo",
+      "compression",
+      "rarefaction",
+      "non-destructive testing"
+     ],
+     "watch": "An echo travels there and back. Halve the total distance (or the time) to find how far away the reflector is.",
+     "links": [
+      [
+       "Sound",
+       "../physics/index.html#t-gcse-sound"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "n": "4",
+   "name": "Electricity and magnetism",
+   "subs": [
+    {
+     "code": "4.1",
+     "title": "Simple phenomena of magnetism",
+     "points": [
+      {
+       "t": "Like poles repel; unlike poles attract. A magnet attracts magnetic materials that are not magnets."
+      },
+      {
+       "t": "Magnetic materials: iron, steel, nickel and cobalt. Non-magnetic materials, such as copper, aluminium, wood and plastic, are not attracted."
+      },
+      {
+       "t": "Induced magnetism: a magnetic material near a magnet becomes a magnet itself. The nearer end becomes the opposite pole, so it is attracted."
+      },
+      {
+       "t": "Soft iron makes temporary magnets: easily magnetised, and it loses its magnetism easily. Steel makes permanent magnets: harder to magnetise, but it keeps its magnetism."
+      },
+      {
+       "t": "A magnetic field is a region in which a magnetic pole experiences a force. Its direction at a point is the direction of the force on a N pole there."
+      },
+      {
+       "t": "Field lines round a bar magnet run from the N pole to the S pole and never cross."
+      },
+      {
+       "t": "Plot a field with a small compass: mark where the needle points, move the compass on, and join the marks. Iron filings show the pattern but not the direction."
+      },
+      {
+       "t": "Permanent magnets are used in compasses and fridge-door seals; electromagnets, which can be switched off, in scrapyard cranes and relays."
+      },
+      {
+       "t": "Magnetic forces are due to interactions between magnetic fields.",
+       "ext": true
+      },
+      {
+       "t": "The field is stronger where the field lines are closer together.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "like poles repel",
+      "induced magnetism",
+      "temporary magnets",
+      "permanent magnets",
+      "force on a N pole",
+      "closer together"
+     ],
+     "watch": "Attraction does not prove something is a magnet, because unmagnetised iron is attracted too. Only repulsion proves it.",
+     "links": [
+      [
+       "Magnets and magnetic fields",
+       "../physics/index.html#t-gcse-magnets"
+      ]
+     ]
+    },
+    {
+     "code": "4.2.1",
+     "title": "Electric charge",
+     "points": [
+      {
+       "t": "There are positive and negative charges. Like charges repel; unlike charges attract."
+      },
+      {
+       "t": "Charging a solid by friction transfers only negative charge (electrons). The material gaining electrons becomes negative; the one losing them becomes positive."
+      },
+      {
+       "t": "Experiment: charge a rod by rubbing it with a cloth and hang it freely. Bring up another charged rod: the same charge repels, the opposite charge attracts."
+      },
+      {
+       "t": "To tell conductors from insulators, connect the material in a circuit with a cell and lamp: the lamp lights only for a conductor."
+      },
+      {
+       "t": "In metals, electrons are free to move, so they conduct. In insulators, electrons are not free to move."
+      },
+      {
+       "t": "Charge is measured in coulombs, C.",
+       "ext": true
+      },
+      {
+       "t": "An electric field is a region in which an electric charge experiences a force. Its direction at a point is the direction of the force on a positive charge there.",
+       "ext": true
+      },
+      {
+       "t": "Field lines are radial round a point charge or a charged conducting sphere: outwards if it is positive, inwards if it is negative.",
+       "ext": true
+      },
+      {
+       "t": "Between two oppositely charged parallel plates the field lines are straight, parallel and evenly spaced, from the positive plate to the negative plate.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "unlike charges attract",
+      "electrons",
+      "free to move",
+      "coulombs",
+      "force on a positive charge",
+      "radial"
+     ],
+     "watch": "Positive charges never move when a solid is charged by rubbing. A rod becomes positive because it loses electrons.",
+     "links": [
+      [
+       "Electric charge and fields",
+       "../physics/index.html#t-gcse-static"
+      ]
+     ]
+    },
+    {
+     "code": "4.2.2",
+     "title": "Electric current",
+     "points": [
+      {
+       "t": "Electric current is a flow of charge. In metals it is the movement of free electrons."
+      },
+      {
+       "t": "An ammeter measures current, in A. It is connected in series."
+      },
+      {
+       "t": "Choose an ammeter, analogue or digital, with a range just above the largest current expected."
+      },
+      {
+       "t": "Direct current (d.c.) flows in one direction only. Alternating current (a.c.) repeatedly changes direction."
+      },
+      {
+       "f": "I = [[Q|t]]",
+       "t": "Current is the charge passing a point per unit time: I in A, charge Q in C, time t in s.",
+       "ext": true
+      },
+      {
+       "t": "Conventional current flows from positive to negative. Free electrons flow from negative to positive.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "flow of charge",
+      "free electrons",
+      "in series",
+      "direct current",
+      "alternating current",
+      "per unit time"
+     ],
+     "watch": "Current is not used up in a component. The same current leaves a lamp as enters it; energy is what is transferred.",
+     "links": [
+      [
+       "Current, e.m.f. and p.d.",
+       "../physics/index.html#t-gcse-current-pd"
+      ]
+     ]
+    },
+    {
+     "code": "4.2.3",
+     "title": "Electromotive force and potential difference",
+     "points": [
+      {
+       "t": "Electromotive force (e.m.f.) is the electrical work done by a source in moving a unit charge around a complete circuit. It is measured in volts, V."
+      },
+      {
+       "t": "Potential difference (p.d.) is the work done by a unit charge passing through a component. It is measured between two points, in volts, V."
+      },
+      {
+       "t": "A voltmeter is connected in parallel with the component or source. Choose a range just above the largest value expected."
+      },
+      {
+       "t": "Sources of e.m.f. are cells, batteries, generators and power supplies."
+      },
+      {
+       "f": "E = [[W|Q]]",
+       "t": "E.m.f. E in V, work done by the source W in J, charge Q in C.",
+       "ext": true
+      },
+      {
+       "f": "V = [[W|Q]]",
+       "t": "P.d. V in V, work done by the charge W in J, charge Q in C. So 1 V = 1 J/C.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "work done by a source",
+      "unit charge",
+      "complete circuit",
+      "passing through a component",
+      "in parallel"
+     ],
+     "watch": "E.m.f. is not a force. It is energy transferred per unit charge, measured in volts.",
+     "links": [
+      [
+       "Current, e.m.f. and p.d.",
+       "../physics/index.html#t-gcse-current-pd"
+      ]
+     ]
+    },
+    {
+     "code": "4.2.4",
+     "title": "Resistance",
+     "points": [
+      {
+       "f": "R = [[V|I]]",
+       "t": "Resistance R in Ω, potential difference V in V, current I in A."
+      },
+      {
+       "t": "To measure resistance: connect an ammeter in series and a voltmeter in parallel with the component, read I and V, change the current with a variable resistor, and repeat."
+      },
+      {
+       "t": "A longer wire has a greater resistance. A wire with a larger cross-sectional area (thicker) has a smaller resistance."
+      },
+      {
+       "t": "Constant resistance: the current–voltage graph is a straight line through the origin, so current is proportional to p.d.",
+       "ext": true
+      },
+      {
+       "t": "Filament lamp: the current–voltage graph curves and gets less steep, because the filament gets hotter and its resistance increases.",
+       "ext": true
+      },
+      {
+       "t": "Diode: a current passes in one direction only; in the reverse direction the current is almost zero because the resistance is very high.",
+       "ext": true
+      },
+      {
+       "f": "R ∝ L",
+       "t": "Resistance is directly proportional to length: twice the length L gives twice the resistance (same material and area).",
+       "ext": true
+      },
+      {
+       "f": "R ∝ [[1|A]]",
+       "t": "Resistance is inversely proportional to cross-sectional area: twice the area A gives half the resistance (same material and length).",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "variable resistor",
+      "cross-sectional area",
+      "straight line through the origin",
+      "resistance increases",
+      "one direction only",
+      "directly proportional",
+      "inversely proportional"
+     ],
+     "watch": "Doubling the diameter of a wire makes its area four times as large, so the resistance falls to a quarter, not a half.",
+     "links": [
+      [
+       "Resistance and I–V graphs",
+       "../physics/index.html#t-gcse-circuits"
+      ],
+      [
+       "Practical: resistance of a wire",
+       "../physics/index.html#prac-g3"
+      ],
+      [
+       "Practical: I–V characteristics",
+       "../physics/index.html#prac-g4"
+      ]
+     ]
+    },
+    {
+     "code": "4.2.5",
+     "title": "Electrical energy and electrical power",
+     "points": [
+      {
+       "t": "Electric circuits transfer energy from a source, such as a cell or the mains, to the components and then into the surroundings."
+      },
+      {
+       "f": "P = IV",
+       "t": "Electrical power P in W, current I in A, potential difference V in V."
+      },
+      {
+       "f": "E = IVt",
+       "t": "Electrical energy E in J, current I in A, p.d. V in V, time t in s."
+      },
+      {
+       "t": "One kilowatt-hour (kWh) is the energy transferred by a 1 kW appliance in 1 hour. 1 kWh = 3 600 000 J."
+      },
+      {
+       "f": "energy (kWh) = power (kW) × time (h)",
+       "t": "Cost = energy in kWh × the price of one kWh."
+      }
+     ],
+     "terms": [
+      "into the surroundings",
+      "electrical power",
+      "electrical energy",
+      "kilowatt-hour",
+      "1 hour"
+     ],
+     "watch": "The kilowatt-hour is a unit of energy, not of power. For kWh use kilowatts and hours; for joules use watts and seconds.",
+     "links": [
+      [
+       "Electrical energy, power and cost",
+       "../physics/index.html#t-gcse-power-cost"
+      ]
+     ]
+    },
+    {
+     "code": "4.3.1",
+     "title": "Circuit diagrams and components",
+     "points": [
+      {
+       "t": "A battery is two or more cells joined together. In the symbol for a cell the longer line is the positive terminal."
+      },
+      {
+       "t": "A fixed resistor is a plain rectangle, a variable resistor is a rectangle with an arrow through it, and a fuse is a rectangle with a line running along it."
+      },
+      {
+       "t": "The resistance of an NTC thermistor decreases as its temperature increases."
+      },
+      {
+       "t": "The resistance of a light-dependent resistor (LDR) decreases as the light gets brighter."
+      },
+      {
+       "t": "A relay uses a small current in a coil to operate a switch in another circuit, which may carry a larger current."
+      },
+      {
+       "t": "Connect ammeters in series and voltmeters in parallel."
+      },
+      {
+       "t": "A diode lets current pass in one direction only: the way the triangle in its symbol points.",
+       "ext": true
+      },
+      {
+       "t": "A light-emitting diode (LED) emits light when a current passes through it in the forward direction.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "cells",
+      "variable resistor",
+      "thermistor",
+      "light-dependent resistor",
+      "relay",
+      "diode",
+      "light-emitting diode"
+     ],
+     "watch": "Do not put a line through the resistor symbol: that draws a fuse. Leave no gaps where wires meet components.",
+     "links": [
+      [
+       "Series and parallel circuits",
+       "../physics/index.html#t-gcse-series-parallel"
+      ]
+     ]
+    },
+    {
+     "code": "4.3.2",
+     "title": "Series and parallel circuits",
+     "points": [
+      {
+       "t": "In a series circuit the current is the same at every point."
+      },
+      {
+       "f": "R = R_{1} + R_{2}",
+       "t": "Combined resistance of resistors in series, all in Ω."
+      },
+      {
+       "t": "Cells in series, facing the same way: the combined e.m.f. is the sum of their e.m.f.s."
+      },
+      {
+       "t": "In a parallel circuit the current from the source is larger than the current in each branch."
+      },
+      {
+       "t": "The combined resistance of two resistors in parallel is less than either resistor by itself."
+      },
+      {
+       "t": "Lamps in parallel each get the full supply p.d. and can be switched separately; if one fails, the others stay on."
+      },
+      {
+       "t": "The sum of the currents entering a junction equals the sum of the currents leaving it.",
+       "ext": true
+      },
+      {
+       "t": "In series, the p.d. across the supply equals the sum of the p.d.s across the components. In parallel, the p.d. across each branch is the same.",
+       "ext": true
+      },
+      {
+       "f": "[[1|R]] = [[1|R_{1}]] + [[1|R_{2}]]",
+       "t": "Combined resistance R of two resistors in parallel, in Ω. The same as R = R_{1}R_{2} ÷ (R_{1} + R_{2}).",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "same at every point",
+      "sum of their e.m.f.s",
+      "larger than the current in each branch",
+      "less than either",
+      "junction"
+     ],
+     "watch": "After adding 1 ÷ R_{1} and 1 ÷ R_{2}, turn the answer upside down to get R. It must be smaller than both resistors.",
+     "links": [
+      [
+       "Series and parallel circuits",
+       "../physics/index.html#t-gcse-series-parallel"
+      ]
+     ]
+    },
+    {
+     "code": "4.3.3",
+     "title": "Action and use of circuit components",
+     "points": [
+      {
+       "t": "For a constant current, the p.d. across a conductor increases as its resistance increases, because V = IR."
+      },
+      {
+       "t": "A potential divider is two resistances in series that share the supply p.d.; the larger resistance has the larger p.d.",
+       "ext": true
+      },
+      {
+       "t": "A variable potential divider gives an output p.d. that changes smoothly as its sliding contact moves along a resistor.",
+       "ext": true
+      },
+      {
+       "f": "[[R_{1}|R_{2}]] = [[V_{1}|V_{2}]]",
+       "t": "For two resistors used as a potential divider: resistances in Ω, and V_{1}, V_{2} the p.d.s across them in V.",
+       "ext": true
+      },
+      {
+       "t": "With an NTC thermistor in a potential divider, warming it lowers its resistance, so its share of the p.d. falls and the p.d. across the other resistor rises.",
+       "ext": true
+      },
+      {
+       "t": "With an LDR, brighter light lowers its resistance and its share of the p.d.; darkness raises both. This can switch lamps on at night.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "potential divider",
+      "share the supply p.d.",
+      "larger resistance",
+      "thermistor",
+      "ldr",
+      "sliding contact"
+     ],
+     "watch": "In a potential divider the two p.d.s add up to the supply. If one rises the other must fall, so say which component you mean.",
+     "links": [
+      [
+       "Series and parallel circuits",
+       "../physics/index.html#t-gcse-series-parallel"
+      ]
+     ]
+    },
+    {
+     "code": "4.4",
+     "title": "Electrical safety",
+     "points": [
+      {
+       "t": "Hazards: damaged insulation, overheating cables, damp conditions, and too much current from overloading plugs, extension leads and sockets."
+      },
+      {
+       "t": "A mains circuit has a live wire, a neutral wire and an earth wire."
+      },
+      {
+       "t": "The switch must be connected in the live wire, so that the appliance is disconnected from the live supply when it is switched off."
+      },
+      {
+       "t": "A fuse contains a thin wire that melts if the current is above its rating, breaking the circuit. A trip switch opens the circuit and can be reset."
+      },
+      {
+       "t": "Choose a fuse or trip switch setting just above the normal working current: I = P ÷ V."
+      },
+      {
+       "t": "The outer casing must be either non-conducting (double-insulated) or earthed."
+      },
+      {
+       "t": "If a live wire touches an earthed metal case, a large current flows through the earth wire, the fuse melts and the supply is cut off, so the case does not stay live."
+      },
+      {
+       "t": "A double-insulated appliance needs no earth wire; its fuse still protects the circuit and the cabling."
+      }
+     ],
+     "terms": [
+      "damaged insulation",
+      "live wire",
+      "neutral",
+      "earth wire",
+      "melts",
+      "double-insulated",
+      "earthed"
+     ],
+     "watch": "A fuse does not reduce the current or stop you getting a shock from a live wire. It melts and breaks the circuit to protect cables.",
+     "links": [
+      [
+       "Electrical safety",
+       "../physics/index.html#t-gcse-safety"
+      ]
+     ]
+    },
+    {
+     "code": "4.5.1",
+     "title": "Electromagnetic induction",
+     "points": [
+      {
+       "t": "An e.m.f. is induced in a conductor when it moves across a magnetic field, or when the magnetic field linking with it changes."
+      },
+      {
+       "t": "Experiment: push a magnet into a coil joined to a sensitive meter. The needle moves one way going in, the other way coming out, and not at all when the magnet is still."
+      },
+      {
+       "t": "The induced e.m.f. is larger with faster movement, a stronger magnetic field and more turns on the coil."
+      },
+      {
+       "t": "Reversing the movement or the poles of the magnet reverses the induced e.m.f."
+      },
+      {
+       "t": "The induced e.m.f. acts in a direction that opposes the change causing it.",
+       "ext": true
+      },
+      {
+       "t": "Pushing a N pole into a coil makes that end of the coil a N pole, which repels the magnet. Pulling it out makes that end a S pole, which attracts it.",
+       "ext": true
+      },
+      {
+       "t": "Fleming’s right-hand rule: thumb for the movement of the conductor, first finger for the field (N to S), second finger for the induced current. All are at right angles.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "induced",
+      "moves across a magnetic field",
+      "magnetic field linking",
+      "faster movement",
+      "more turns",
+      "opposes the change"
+     ],
+     "watch": "A stationary magnet inside a coil induces nothing, however strong it is. The field through the coil must be changing.",
+     "links": [
+      [
+       "Electromagnetic induction",
+       "../physics/index.html#t-gcse-induction"
+      ]
+     ]
+    },
+    {
+     "code": "4.5.2",
+     "title": "The a.c. generator",
+     "points": [
+      {
+       "t": "A simple a.c. generator is a coil rotating in a magnetic field, or a magnet rotating near a coil. The changing field through the coil induces an e.m.f.",
+       "ext": true
+      },
+      {
+       "t": "Slip rings turn with the coil and carbon brushes press on them, keeping contact with the outside circuit without twisting the wires.",
+       "ext": true
+      },
+      {
+       "t": "The output alternates because each side of the coil cuts the field up on one half-turn and down on the next.",
+       "ext": true
+      },
+      {
+       "t": "The e.m.f. is greatest (peak or trough) when the plane of the coil is parallel to the field, as its sides cut the field lines fastest.",
+       "ext": true
+      },
+      {
+       "t": "The e.m.f. is zero when the plane of the coil is perpendicular to the field, as its sides move along the field lines.",
+       "ext": true
+      },
+      {
+       "t": "One full turn of the coil gives one complete cycle of the e.m.f.–time graph.",
+       "ext": true
+      },
+      {
+       "t": "Turning the coil faster gives a larger peak e.m.f. and a higher frequency.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "slip rings",
+      "brushes",
+      "parallel to the field",
+      "perpendicular to the field",
+      "one complete cycle",
+      "higher frequency"
+     ],
+     "watch": "An a.c. generator has slip rings. A split-ring commutator belongs to the d.c. motor.",
+     "links": [
+      [
+       "Electromagnetic induction",
+       "../physics/index.html#t-gcse-induction"
+      ]
+     ]
+    },
+    {
+     "code": "4.5.3",
+     "title": "Magnetic effect of a current",
+     "points": [
+      {
+       "t": "The magnetic field round a straight current-carrying wire is a set of concentric circles centred on the wire."
+      },
+      {
+       "t": "Right-hand grip rule: point the thumb along the conventional current and the fingers curl in the direction of the field."
+      },
+      {
+       "t": "The field of a solenoid is like that of a bar magnet outside; inside, the lines are straight and parallel to its axis."
+      },
+      {
+       "t": "Experiment: pass a wire through a horizontal card or wind it as a solenoid, switch on, and plot the field with a small compass or iron filings."
+      },
+      {
+       "t": "Relay: a small current in a coil magnetises a soft-iron core, which attracts an iron armature and closes the contacts of another circuit."
+      },
+      {
+       "t": "Loudspeaker: an alternating current in a coil in the field of a magnet gives a force that keeps changing direction, so the cone vibrates and makes sound."
+      },
+      {
+       "t": "The field of a wire is stronger nearer the wire. The field of a solenoid is strongest inside it, and weaker further away outside.",
+       "ext": true
+      },
+      {
+       "t": "A larger current makes the field stronger. Reversing the current reverses the direction of the field.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "concentric circles",
+      "right-hand grip rule",
+      "solenoid",
+      "soft-iron core",
+      "armature",
+      "reverses the direction"
+     ],
+     "watch": "Draw the circles round a wire further apart as you go outwards. Evenly spaced circles say the field does not get weaker.",
+     "links": [
+      [
+       "Magnetic effect of a current",
+       "../physics/index.html#t-gcse-electromagnets"
+      ]
+     ]
+    },
+    {
+     "code": "4.5.4",
+     "title": "Force on a current-carrying conductor",
+     "points": [
+      {
+       "t": "A current-carrying conductor in a magnetic field experiences a force, unless the current is parallel to the field."
+      },
+      {
+       "t": "Experiment: hang a wire between the poles of a magnet and pass a current through it. The wire moves."
+      },
+      {
+       "t": "Reversing the current reverses the force."
+      },
+      {
+       "t": "Reversing the direction of the magnetic field reverses the force. Reversing both leaves the force unchanged."
+      },
+      {
+       "t": "Fleming’s left-hand rule: thumb for the force (motion), first finger for the field (N to S), second finger for the conventional current. All three are at right angles.",
+       "ext": true
+      },
+      {
+       "t": "A beam of charged particles moving across a magnetic field is deflected by a force at right angles to both its motion and the field.",
+       "ext": true
+      },
+      {
+       "t": "For positive particles the current is in the direction they move; for electrons it is opposite to the direction they move.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "experiences a force",
+      "reversing the current",
+      "fleming’s left-hand rule",
+      "conventional current",
+      "charged particles",
+      "deflected"
+     ],
+     "watch": "Left hand for the motor effect (force on a current), right hand for induction. For electrons, point the second finger opposite to their motion.",
+     "links": [
+      [
+       "Force on a current-carrying conductor",
+       "../physics/index.html#t-gcse-magnetism"
+      ]
+     ]
+    },
+    {
+     "code": "4.5.5",
+     "title": "The d.c. motor",
+     "points": [
+      {
+       "t": "A current-carrying coil in a magnetic field may experience a turning effect, because the forces on its two sides act in opposite directions."
+      },
+      {
+       "t": "The turning effect increases with more turns on the coil."
+      },
+      {
+       "t": "The turning effect increases with a larger current."
+      },
+      {
+       "t": "The turning effect increases with a stronger magnetic field."
+      },
+      {
+       "t": "The split-ring commutator reverses the current in the coil every half-turn, so the coil keeps turning in the same direction.",
+       "ext": true
+      },
+      {
+       "t": "Brushes press against the commutator and carry current from the supply to the rotating coil.",
+       "ext": true
+      },
+      {
+       "t": "The turning effect is greatest when the plane of the coil is parallel to the field and zero when it is perpendicular; momentum carries the coil past that position.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "turning effect",
+      "opposite directions",
+      "more turns",
+      "split-ring commutator",
+      "every half-turn",
+      "brushes"
+     ],
+     "watch": "The commutator reverses the current in the coil, not the current from the supply. Without it the coil would only rock and stop.",
+     "links": [
+      [
+       "The d.c. motor",
+       "../physics/index.html#t-gcse-motor"
+      ]
+     ]
+    },
+    {
+     "code": "4.5.6",
+     "title": "The transformer",
+     "points": [
+      {
+       "t": "A simple transformer has a primary coil and a secondary coil wound on a soft-iron core. It works only with alternating current."
+      },
+      {
+       "f": "[[V_{p}|V_{s}]] = [[N_{p}|N_{s}]]",
+       "t": "Primary and secondary voltages V_{p}, V_{s} in V; numbers of turns on the primary and secondary coils N_{p}, N_{s}."
+      },
+      {
+       "t": "A step-up transformer has more turns on the secondary and raises the voltage. A step-down transformer has fewer turns on the secondary and lowers it."
+      },
+      {
+       "t": "The voltage is stepped up at the power station for transmission, then stepped down for safe use in homes."
+      },
+      {
+       "t": "High-voltage transmission loses less energy in the cables, so thinner, cheaper cables can be used."
+      },
+      {
+       "t": "Alternating current in the primary produces a changing magnetic field; the core links it to the secondary, where it induces an alternating e.m.f.",
+       "ext": true
+      },
+      {
+       "f": "I_{p}V_{p} = I_{s}V_{s}",
+       "t": "For 100% efficiency: power in = power out, with currents in A and voltages in V.",
+       "ext": true
+      },
+      {
+       "f": "P = I^{2}R",
+       "t": "Power lost in the cables P in W, current I in A, resistance of the cables R in Ω.",
+       "ext": true
+      },
+      {
+       "t": "For the same power, a higher voltage means a smaller current, so I^{2}R losses are smaller. Half the current gives a quarter of the loss.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "soft-iron core",
+      "step-up transformer",
+      "step-down transformer",
+      "alternating current",
+      "changing magnetic field",
+      "smaller current"
+     ],
+     "watch": "No current passes through the core from one coil to the other. The core carries the changing magnetic field.",
+     "links": [
+      [
+       "The transformer",
+       "../physics/index.html#t-gcse-transformer"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "n": "5",
+   "name": "Nuclear physics",
+   "subs": [
+    {
+     "code": "5.1.1",
+     "title": "The atom",
+     "points": [
+      {
+       "t": "An atom has a positively charged nucleus and negatively charged electrons in orbit around it."
+      },
+      {
+       "t": "An atom is neutral because it has equal numbers of protons and electrons."
+      },
+      {
+       "t": "An atom that loses electrons becomes a positive ion."
+      },
+      {
+       "t": "An atom that gains electrons becomes a negative ion."
+      },
+      {
+       "t": "Alpha particles were fired at a very thin sheet of metal (gold foil). This gave the evidence for the nuclear model.",
+       "ext": true
+      },
+      {
+       "t": "Most alpha particles went straight through: the nucleus is very small and surrounded by mostly empty space.",
+       "ext": true
+      },
+      {
+       "t": "A few were deflected through large angles: the nucleus is positively charged and repels the positive alpha particles.",
+       "ext": true
+      },
+      {
+       "t": "A very few bounced back: the nucleus contains most of the mass of the atom.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "nucleus",
+      "electrons",
+      "positive ion",
+      "negative ion",
+      "mostly empty space",
+      "positively charged",
+      "most of the mass"
+     ],
+     "watch": "Ions form by losing or gaining electrons, never protons. Changing the number of protons would make a different element.",
+     "links": [
+      [
+       "The atom and the nucleus",
+       "../physics/index.html#t-gcse-atom"
+      ]
+     ]
+    },
+    {
+     "code": "5.1.2",
+     "title": "The nucleus",
+     "points": [
+      {
+       "t": "The nucleus is made of protons and neutrons. Relative charges: proton +1, neutron 0, electron −1."
+      },
+      {
+       "t": "Proton number (atomic number) Z is the number of protons. Nucleon number (mass number) A is the number of protons plus neutrons."
+      },
+      {
+       "f": "number of neutrons = A − Z",
+       "t": "The nuclide notation ^{A}_{Z}X writes A at the top and Z at the bottom, in front of the element’s symbol X."
+      },
+      {
+       "t": "Isotopes of an element have the same number of protons but different numbers of neutrons. An element may have more than one isotope."
+      },
+      {
+       "t": "The relative charge on a nucleus equals its proton number. Its relative mass is approximately its nucleon number.",
+       "ext": true
+      },
+      {
+       "t": "Fission is the splitting of a large nucleus, such as uranium-235 after it absorbs a neutron, into two smaller nuclei. Neutrons and energy are released.",
+       "ext": true
+      },
+      {
+       "f": "^{235}_{92}U + ^{1}_{0}n → ^{141}_{56}Ba + ^{92}_{36}Kr + 3 ^{1}_{0}n",
+       "t": "An example of fission.",
+       "ext": true
+      },
+      {
+       "t": "Fusion is the joining of two small nuclei to make a larger nucleus. It releases energy, and needs a very high temperature.",
+       "ext": true
+      },
+      {
+       "f": "^{2}_{1}H + ^{3}_{1}H → ^{4}_{2}He + ^{1}_{0}n",
+       "t": "An example of fusion. In every nuclear equation the top numbers balance and the bottom numbers balance.",
+       "ext": true
+      },
+      {
+       "t": "In fission and in fusion the total mass decreases slightly; energy is released.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "proton number",
+      "nucleon number",
+      "isotopes",
+      "different numbers of neutrons",
+      "fission",
+      "fusion"
+     ],
+     "watch": "A is not the number of neutrons. Subtract Z from A to find the neutrons.",
+     "links": [
+      [
+       "The atom and the nucleus",
+       "../physics/index.html#t-gcse-atom"
+      ]
+     ]
+    },
+    {
+     "code": "5.2.1",
+     "title": "Detection of radioactivity",
+     "points": [
+      {
+       "t": "Background radiation is the low level of ionising radiation that is always present around us."
+      },
+      {
+       "t": "Main sources: radon gas in the air, rocks and buildings, food and drink, and cosmic rays."
+      },
+      {
+       "t": "Ionising nuclear radiation is measured with a detector, such as a Geiger–Müller tube, connected to a counter."
+      },
+      {
+       "t": "Count rate is measured in counts/s or counts/minute."
+      },
+      {
+       "t": "Readings vary because radioactive decay is random. Counting for longer gives a more reliable average."
+      },
+      {
+       "f": "corrected count rate = measured count rate − background count rate",
+       "t": "All in the same unit. Measure the background with the source far away.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "background radiation",
+      "radon gas",
+      "cosmic rays",
+      "detector",
+      "count rate",
+      "counts/s"
+     ],
+     "watch": "Subtract the background from every reading before you halve anything to find a half-life.",
+     "links": [
+      [
+       "Detecting radiation: α, β and γ",
+       "../physics/index.html#t-gcse-radiation"
+      ]
+     ]
+    },
+    {
+     "code": "5.2.2",
+     "title": "The three types of nuclear emission",
+     "points": [
+      {
+       "t": "Radiation is emitted from a nucleus spontaneously and in a random direction."
+      },
+      {
+       "t": "Alpha (α) is a helium nucleus: two protons and two neutrons. Strongly ionising; stopped by a sheet of paper or a few cm of air."
+      },
+      {
+       "t": "Beta (β) is a high-speed electron. Moderately ionising; stopped by a few mm of aluminium."
+      },
+      {
+       "t": "Gamma (γ) is a high-frequency electromagnetic wave. Weakly ionising; greatly reduced by several cm of lead."
+      },
+      {
+       "t": "To identify a source, place paper, then aluminium, then lead between it and the detector, and see when the count rate falls."
+      },
+      {
+       "t": "In a magnetic or electric field, alpha and beta are deflected in opposite directions because their charges are opposite. Gamma has no charge and is not deflected.",
+       "ext": true
+      },
+      {
+       "t": "Between charged plates alpha bends towards the negative plate and beta towards the positive plate. Beta is deflected more, because its mass is much smaller.",
+       "ext": true
+      },
+      {
+       "t": "Alpha ionises most because it has the largest charge, +2, and a large kinetic energy. Beta has charge −1; gamma has no charge and ionises least.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "spontaneously",
+      "helium nucleus",
+      "high-speed electron",
+      "electromagnetic wave",
+      "ionising",
+      "opposite directions",
+      "not deflected"
+     ],
+     "watch": "Strongest ionising does not mean most penetrating. Alpha ionises most and so penetrates least.",
+     "links": [
+      [
+       "Detecting radiation: α, β and γ",
+       "../physics/index.html#t-gcse-radiation"
+      ]
+     ]
+    },
+    {
+     "code": "5.2.3",
+     "title": "Radioactive decay",
+     "points": [
+      {
+       "t": "Radioactive decay is a change in an unstable nucleus that can result in the emission of α-particles, β-particles and/or γ-radiation."
+      },
+      {
+       "t": "Decay is spontaneous (not affected by temperature or pressure) and random (you cannot tell which nucleus will decay next, or when)."
+      },
+      {
+       "t": "In α-decay or β-decay the nucleus changes to that of a different element."
+      },
+      {
+       "t": "An isotope may be radioactive because its nucleus has an excess of neutrons and/or is too heavy.",
+       "ext": true
+      },
+      {
+       "f": "^{226}_{88}Ra → ^{222}_{86}Rn + ^{4}_{2}α",
+       "t": "α-decay: nucleon number falls by 4 and proton number falls by 2.",
+       "ext": true
+      },
+      {
+       "f": "^{14}_{6}C → ^{14}_{7}N + ^{0}_{−1}β",
+       "t": "β-decay: nucleon number stays the same and proton number rises by 1.",
+       "ext": true
+      },
+      {
+       "f": "neutron → proton + electron",
+       "t": "What happens in the nucleus in β-decay. The electron is emitted as the β-particle.",
+       "ext": true
+      },
+      {
+       "t": "γ-emission removes energy from the nucleus. The proton number and nucleon number do not change.",
+       "ext": true
+      },
+      {
+       "t": "Emission makes the nucleus more stable; α and β decay also reduce its number of excess neutrons.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "unstable nucleus",
+      "spontaneous",
+      "random",
+      "different element",
+      "excess of neutrons",
+      "too heavy",
+      "proton number"
+     ],
+     "watch": "The electron in β-decay comes from the nucleus, when a neutron changes into a proton. It is not one of the orbiting electrons.",
+     "links": [
+      [
+       "Radioactive decay and half-life",
+       "../physics/index.html#t-gcse-radioactivity"
+      ]
+     ]
+    },
+    {
+     "code": "5.2.4",
+     "title": "Half-life",
+     "points": [
+      {
+       "t": "The half-life of an isotope is the time taken for half the nuclei of that isotope in any sample to decay."
+      },
+      {
+       "t": "After 1, 2 and 3 half-lives, ½, ¼ and ⅛ of the original nuclei remain. The count rate from the isotope falls in the same way."
+      },
+      {
+       "t": "From a decay curve: choose a count rate, find half of it, and read the time between the two. Repeat from another point and take an average."
+      },
+      {
+       "t": "Number of half-lives = total time ÷ half-life. Halve the starting value that many times."
+      },
+      {
+       "t": "If the data include background radiation, subtract the background first, then find the half-life from the corrected count rate.",
+       "ext": true
+      },
+      {
+       "t": "Smoke alarms: α, because it ionises air strongly and is stopped by smoke, with a long half-life so the source lasts.",
+       "ext": true
+      },
+      {
+       "t": "Measuring and controlling thickness: β for paper or thin sheets, because it is partly absorbed, with a long half-life so readings stay steady.",
+       "ext": true
+      },
+      {
+       "t": "Sterilising equipment and irradiating food: γ, because it is very penetrating and kills bacteria.",
+       "ext": true
+      },
+      {
+       "t": "Diagnosing cancer: γ, because it passes out of the body to a detector, with a short half-life to limit the dose. Treating cancer: γ kills cancer cells.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "time taken for half the nuclei",
+      "decay curve",
+      "corrected count rate",
+      "long half-life",
+      "short half-life",
+      "very penetrating"
+     ],
+     "watch": "After two half-lives a quarter is left, not nothing. The amount halves again in each half-life.",
+     "links": [
+      [
+       "Radioactive decay and half-life",
+       "../physics/index.html#t-gcse-radioactivity"
+      ]
+     ]
+    },
+    {
+     "code": "5.2.5",
+     "title": "Safety precautions",
+     "points": [
+      {
+       "t": "Ionising nuclear radiation can kill living cells, cause mutations and cause cancer."
+      },
+      {
+       "t": "Move sources with tongs or forceps at arm’s length, and never point them at anyone."
+      },
+      {
+       "t": "Use a source for as short a time as possible, and return it to its box at once."
+      },
+      {
+       "t": "Store sources in a labelled, lead-lined box in a locked store."
+      },
+      {
+       "t": "Reduce exposure time: less radiation is absorbed by the body.",
+       "ext": true
+      },
+      {
+       "t": "Increase the distance between the source and living tissue: less radiation reaches it.",
+       "ext": true
+      },
+      {
+       "t": "Use shielding, such as lead or thick concrete, to absorb the radiation.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "mutations",
+      "cancer",
+      "tongs",
+      "lead-lined box",
+      "exposure time",
+      "distance",
+      "shielding"
+     ],
+     "watch": "“Wear gloves” or “be careful” is not enough. Name the precaution and say how it works: less time, more distance or shielding.",
+     "links": [
+      [
+       "Detecting radiation: α, β and γ",
+       "../physics/index.html#t-gcse-radiation"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "n": "6",
+   "name": "Space physics",
+   "subs": [
+    {
+     "code": "6.1.1",
+     "title": "The Earth",
+     "points": [
+      {
+       "t": "The Earth is a planet that rotates on its axis, which is tilted, once in approximately 24 hours."
+      },
+      {
+       "t": "Day and night: the half of the Earth facing the Sun has day. The Sun appears to move from east to west because the Earth rotates."
+      },
+      {
+       "t": "The Earth orbits the Sun once in approximately 365 days."
+      },
+      {
+       "t": "Seasons: the hemisphere tilted towards the Sun has summer, with the Sun higher in the sky and longer days. Half a year later it is tilted away and has winter."
+      },
+      {
+       "t": "The Moon orbits the Earth in approximately one month."
+      },
+      {
+       "t": "Phases of the Moon: the Sun lights half of the Moon, and we see different amounts of the lit half as it orbits: new, crescent, quarter, gibbous, full, then back."
+      },
+      {
+       "f": "v = [[2πr|T]]",
+       "t": "Average orbital speed v in m/s, average radius of the orbit r in m, orbital period T in s.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "rotates on its axis",
+      "tilted",
+      "24 hours",
+      "365 days",
+      "seasons",
+      "one month",
+      "lit half"
+     ],
+     "watch": "Seasons are caused by the tilt of the Earth’s axis, not by its distance from the Sun. Phases are not caused by the Earth’s shadow.",
+     "links": [
+      [
+       "The Earth and the Moon",
+       "../physics/index.html#t-gcse-earth-moon"
+      ]
+     ]
+    },
+    {
+     "code": "6.1.2a",
+     "title": "The Solar System",
+     "points": [
+      {
+       "t": "The Solar System has one star, the Sun, and eight planets in order: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune."
+      },
+      {
+       "t": "It also has minor planets, including dwarf planets such as Pluto and asteroids in the asteroid belt, moons that orbit planets, and comets."
+      },
+      {
+       "t": "The four planets nearest the Sun are small and rocky. The four furthest are large and gaseous."
+      },
+      {
+       "t": "Accretion model: gravity pulled together an interstellar cloud of gas and dust containing many elements, and the rotating material formed an accretion disc."
+      },
+      {
+       "t": "Near the hot Sun only heavier, solid material could collect, giving rocky planets. Further out it was cool enough for large planets to gather light gases."
+      },
+      {
+       "f": "t = [[d|c]]",
+       "t": "Time t in s for light to travel a distance d in m, with c = 3.0 × 10^{8} m/s. Light takes about 500 s from the Sun to the Earth."
+      }
+     ],
+     "terms": [
+      "eight planets",
+      "dwarf planets",
+      "asteroid belt",
+      "small and rocky",
+      "large and gaseous",
+      "accretion disc",
+      "gravity"
+     ],
+     "watch": "Convert km to m before using the speed of light in m/s, and minutes to seconds.",
+     "links": [
+      [
+       "The Solar System",
+       "../physics/index.html#t-gcse-solar-system"
+      ]
+     ]
+    },
+    {
+     "code": "6.1.2b",
+     "title": "Gravity and orbits",
+     "points": [
+      {
+       "t": "The strength of the gravitational field at a planet’s surface depends on the mass of the planet."
+      },
+      {
+       "t": "The gravitational field strength around a planet decreases as the distance from the planet increases."
+      },
+      {
+       "t": "The Sun contains most of the mass of the Solar System, which is why the planets orbit the Sun."
+      },
+      {
+       "t": "The force that keeps an object in orbit around the Sun is the gravitational attraction of the Sun."
+      },
+      {
+       "t": "Planets, minor planets and comets have elliptical orbits. The Sun is not at the centre of an elliptical orbit, except when the orbit is approximately circular.",
+       "ext": true
+      },
+      {
+       "t": "The Sun’s gravitational field gets weaker with distance, so planets further from the Sun have lower orbital speeds and longer orbital periods.",
+       "ext": true
+      },
+      {
+       "t": "In an elliptical orbit an object travels faster when it is closer to the Sun.",
+       "ext": true
+      },
+      {
+       "t": "Conservation of energy explains this: as the object moves closer, gravitational potential energy is transferred to kinetic energy.",
+       "ext": true
+      },
+      {
+       "t": "Planetary data: surface temperature mostly falls with distance, but Venus is hotter than Mercury because of its thick carbon dioxide atmosphere.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "gravitational field strength",
+      "mass of the planet",
+      "gravitational attraction",
+      "elliptical orbits",
+      "orbital speeds",
+      "closer to the sun"
+     ],
+     "watch": "Gravity does not stop in space. Without the Sun’s gravitational pull the planets would move off in straight lines.",
+     "links": [
+      [
+       "The Solar System",
+       "../physics/index.html#t-gcse-solar-system"
+      ],
+      [
+       "The Earth and the Moon",
+       "../physics/index.html#t-gcse-earth-moon"
+      ]
+     ]
+    },
+    {
+     "code": "6.2.1",
+     "title": "The Sun as a star",
+     "points": [
+      {
+       "t": "The Sun is a star of medium size."
+      },
+      {
+       "t": "It consists mostly of hydrogen and helium."
+      },
+      {
+       "t": "It radiates most of its energy in the infrared, visible light and ultraviolet regions of the electromagnetic spectrum."
+      },
+      {
+       "t": "Stars are powered by nuclear reactions that release energy.",
+       "ext": true
+      },
+      {
+       "t": "In stable stars the nuclear reactions are the fusion of hydrogen into helium.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "medium size",
+      "hydrogen and helium",
+      "infrared",
+      "ultraviolet",
+      "nuclear reactions",
+      "fusion"
+     ],
+     "watch": "The Sun does not burn. Burning is a chemical reaction with oxygen; the Sun’s energy comes from nuclear fusion.",
+     "links": [
+      [
+       "Stars",
+       "../physics/index.html#t-gcse-stars"
+      ]
+     ]
+    },
+    {
+     "code": "6.2.2",
+     "title": "Stars",
+     "points": [
+      {
+       "t": "A galaxy is made up of many billions of stars. The Sun is a star in the galaxy known as the Milky Way."
+      },
+      {
+       "t": "The other stars in the Milky Way are much further away from the Earth than the Sun is."
+      },
+      {
+       "t": "One light-year is the distance travelled in the vacuum of space by light in one year. Astronomical distances can be measured in light-years."
+      },
+      {
+       "f": "1 light-year = 9.5 × 10^{15} m",
+       "t": "Multiply by this to change light-years to metres.",
+       "ext": true
+      },
+      {
+       "t": "Birth: an interstellar cloud of gas and dust, containing hydrogen, collapses under its own gravity to form a protostar, and its temperature increases.",
+       "ext": true
+      },
+      {
+       "t": "Stable star: the inward force of gravity is balanced by an outward force due to the high temperature in the centre of the star.",
+       "ext": true
+      },
+      {
+       "t": "All stars eventually run out of hydrogen as fuel. Most expand to form red giants; more massive stars form red supergiants.",
+       "ext": true
+      },
+      {
+       "t": "Less massive star: red giant, then a planetary nebula with a white dwarf at its centre.",
+       "ext": true
+      },
+      {
+       "t": "More massive star: the red supergiant explodes as a supernova, leaving a neutron star or a black hole at its centre.",
+       "ext": true
+      },
+      {
+       "t": "The supernova forms a nebula containing hydrogen and new heavier elements, from which new stars with orbiting planets may form.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "milky way",
+      "light-year",
+      "protostar",
+      "red giant",
+      "planetary nebula",
+      "white dwarf",
+      "supernova",
+      "neutron star"
+     ],
+     "watch": "A light-year is a distance, not a time. The Sun will become a white dwarf, not a supernova or a black hole.",
+     "links": [
+      [
+       "Stars",
+       "../physics/index.html#t-gcse-stars"
+      ]
+     ]
+    },
+    {
+     "code": "6.2.3",
+     "title": "The Universe",
+     "points": [
+      {
+       "t": "The Milky Way is one of many billions of galaxies that make up the Universe. Its diameter is approximately 100 000 light-years."
+      },
+      {
+       "t": "Redshift is an increase in the observed wavelength of electromagnetic radiation emitted from receding stars and galaxies."
+      },
+      {
+       "t": "Light from distant galaxies appears redshifted compared with light emitted on the Earth."
+      },
+      {
+       "t": "Redshift is evidence that the Universe is expanding, and it supports the Big Bang Theory."
+      },
+      {
+       "t": "Cosmic microwave background radiation (CMBR), microwaves of a specific frequency, is observed at all points in space around us.",
+       "ext": true
+      },
+      {
+       "t": "CMBR was produced shortly after the Universe was formed. As the Universe expanded, it was stretched into the microwave region of the spectrum.",
+       "ext": true
+      },
+      {
+       "t": "The speed v at which a galaxy moves away is found from its redshift. The distance d of a far galaxy is found from the brightness of a supernova in it.",
+       "ext": true
+      },
+      {
+       "f": "H_{0} = [[v|d]]",
+       "t": "Hubble constant H_{0} = 2.2 × 10^{−18} per second, speed of recession v in m/s, distance d in m.",
+       "ext": true
+      },
+      {
+       "f": "[[d|v]] = [[1|H_{0}]]",
+       "t": "An estimate of the age of the Universe in s, about 4.5 × 10^{17} s. It is evidence that all matter was once at a single point.",
+       "ext": true
+      }
+     ],
+     "terms": [
+      "100 000 light-years",
+      "increase in the observed wavelength",
+      "expanding",
+      "big bang theory",
+      "cmbr",
+      "single point"
+     ],
+     "watch": "Redshift does not mean a galaxy looks red. It means its light has a longer wavelength than when it was emitted.",
+     "links": [
+      [
+       "The Universe",
+       "../physics/index.html#t-gcse-orbits"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practical",
+   "n": "P",
+   "name": "Practical skills",
+   "group": "For Papers 5 and 6",
+   "subs": [
+    {
+     "code": "P.1",
+     "title": "Planning an experiment",
+     "points": [
+      {
+       "t": "Independent variable: the one you change. Dependent variable: the one you measure. Control variables: the ones you keep the same so the test is fair."
+      },
+      {
+       "t": "List the apparatus, including the measuring instrument for every quantity: metre rule, balance, stopwatch, thermometer, ammeter, voltmeter."
+      },
+      {
+       "t": "Give the method as steps: what to change, what to measure, how, and what to keep constant."
+      },
+      {
+       "t": "Take at least five different values of the independent variable over a wide range."
+      },
+      {
+       "t": "Repeat each reading and take an average, leaving out any anomalous result."
+      },
+      {
+       "t": "Say how the results will be used: the table headings, the graph to plot, and what it would show."
+      },
+      {
+       "t": "Give a safety precaution for a real hazard, such as letting hot apparatus cool before touching it."
+      }
+     ],
+     "terms": [
+      "independent variable",
+      "dependent variable",
+      "control variables",
+      "measuring instrument",
+      "average",
+      "anomalous",
+      "safety precaution"
+     ],
+     "watch": "“Make it a fair test” earns nothing on its own. Name the variables you keep constant.",
+     "links": [
+      [
+       "All IGCSE practicals",
+       "../physics/index.html#practicals"
+      ],
+      [
+       "Practical: period of a pendulum",
+       "../physics/index.html#prac-g11"
+      ],
+      [
+       "Practical: thermal insulation",
+       "../physics/index.html#prac-g2"
+      ]
+     ]
+    },
+    {
+     "code": "P.2",
+     "title": "Measuring and recording",
+     "points": [
+      {
+       "t": "Read scales with your eye directly in line with the mark, to avoid parallax error, and check for a zero error first."
+      },
+      {
+       "t": "Record every reading to the precision of the instrument: 25.0 cm, not 25 cm, on a rule marked in millimetres."
+      },
+      {
+       "t": "Head each column with the quantity and its unit, such as V / V or t / s. Do not repeat units beside the numbers."
+      },
+      {
+       "t": "Give all the readings in a column to the same number of decimal places."
+      },
+      {
+       "t": "Give a calculated answer to 2 or 3 significant figures, with its unit."
+      },
+      {
+       "t": "Good habits: stir a liquid before reading its temperature, wait until the reading stops rising after heating, and switch off between electrical readings."
+      },
+      {
+       "t": "Use a set square to check a rule is vertical, and a fiducial mark at the centre of a swing to time oscillations."
+      }
+     ],
+     "terms": [
+      "parallax error",
+      "zero error",
+      "precision",
+      "quantity and its unit",
+      "decimal places",
+      "significant figures",
+      "fiducial mark"
+     ],
+     "watch": "Do not write 2 cm when the rule reads exactly 2.0 cm. The zero shows you read to the nearest millimetre.",
+     "links": [
+      [
+       "All IGCSE practicals",
+       "../physics/index.html#practicals"
+      ],
+      [
+       "Practical: focal length of a lens",
+       "../physics/index.html#prac-g12"
+      ],
+      [
+       "Practical: density",
+       "../physics/index.html#prac-g5"
+      ]
+     ]
+    },
+    {
+     "code": "P.3",
+     "title": "Graphs, conclusions and evaluation",
+     "points": [
+      {
+       "t": "Label each axis with the quantity and unit. Choose a simple scale, so that the points fill more than half the grid in both directions."
+      },
+      {
+       "t": "Plot points as small, neat crosses, to within half a small square. Draw one thin best-fit line, straight or a smooth curve, with points balanced on each side."
+      },
+      {
+       "f": "gradient = [[change in y|change in x]]",
+       "t": "Draw a large triangle, more than half the length of the line, show it on the graph, and use points on the line."
+      },
+      {
+       "t": "Directly proportional means a straight line through the origin. A straight line that misses the origin shows a linear relationship, not proportion."
+      },
+      {
+       "t": "Two values agree if they are equal within the limits of experimental accuracy, often taken as about 10%."
+      },
+      {
+       "t": "Support a conclusion with figures from your results, not just a description of the trend."
+      },
+      {
+       "t": "Name a real source of error, say how it affects the result, and give an improvement that fixes it, such as insulating a block to reduce energy loss."
+      }
+     ],
+     "terms": [
+      "quantity and unit",
+      "best-fit line",
+      "large triangle",
+      "straight line through the origin",
+      "limits of experimental accuracy",
+      "source of error",
+      "improvement"
+     ],
+     "watch": "“Human error” earns nothing. Say exactly what was hard to measure and why.",
+     "links": [
+      [
+       "All IGCSE practicals",
+       "../physics/index.html#practicals"
+      ],
+      [
+       "Practical: resistance of a wire",
+       "../physics/index.html#prac-g3"
+      ],
+      [
+       "Practical: force and extension",
+       "../physics/index.html#prac-g6"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

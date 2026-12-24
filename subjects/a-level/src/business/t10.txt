@@ -1,0 +1,434 @@
+# 10 | A2 | Finance and accounting
+
+== 10.1 | Financial statements | The film of the year and the photograph at the end of it.
+S: The statement of profit or loss shows what happened over a year. The statement of financial position shows what the business owns and owes on one day.
+<<<
+## Statement of profit or loss
+!def Statement of profit or loss | An account of a business's revenue, costs and profit over a period.
+| $000 | |
+| **Revenue** | 900 |
+| Cost of sales | (540) |
+| **Gross profit** | 360 |
+| Expenses (overheads) | (240) |
+| **Profit from operations** | 120 |
+| Interest | (20) |
+| **Profit before tax** | 100 |
+| Tax | (25) |
+| **Profit for the year** | 75 |
+| Dividends | (30) |
+| **Retained earnings** | 45 |
+!eq Cost of sales = opening inventory + purchases − closing inventory
+**Amending it:** change the figure, then work down to the bottom. If expenses rise by 20, profit from operations is 100, and tax falls if it is a percentage of profit.
+
+## Statement of financial position
+!def Statement of financial position | A statement of the assets, liabilities and equity of a business on one date.
+| $000 | |
+| **Non-current assets** (buildings, machines) | 500 |
+| Inventory | 60 |
+| Trade receivables | 90 |
+| Cash | 30 |
+| **Current assets** | 180 |
+| **Current liabilities** (payables, overdraft) | (120) |
+| **Net current assets** | 60 |
+| **Non-current liabilities** (long loans) | (160) |
+| **Net assets** | 400 |
+| Share capital | 250 |
+| Reserves (including retained earnings) | 150 |
+| **Total equity** | 400 |
+!eq Net assets = total equity | it must always balance
+**The link:** this year's retained earnings are added to reserves.
+**Intangible assets**, such as a brand, patent or goodwill, may also be included, but are hard to value.
+
+## Valuing inventory
+!def Net realisable value | The amount inventory can be sold for, less any cost of getting it ready and selling it.
+Inventory is shown at the **lower** of cost and net realisable value.
+!eg A coat cost $40. It is damaged and can be sold for $35 after a $5 repair. Net realisable value = **$30**, so it is shown at $30 and profit falls by $10.
+**Difficulties:** goods go out of fashion or spoil, prices change, counting takes time.
+
+## Depreciation
+!def Depreciation | The fall in the value of a non-current asset over its useful life, spread as a cost over the years.
+!eq Annual depreciation (straight line) = [[original cost − residual value|expected useful life in years]]
+!eg A van costs $30 000, will last 5 years and be sold for $5 000. Depreciation = **$5 000 a year**. After 2 years its net book value is **$20 000**.
+It is an **expense** in profit or loss and lowers the **asset** in the financial position. It is **not a cash payment**.
+
+## Worked example: profit or loss for a bike shop
+| $000 | |
+| revenue | 500 |
+| opening inventory | 40 |
+| + purchases | 290 |
+| − closing inventory | (50) |
+| = cost of sales | 280 |
+| **gross profit** | **220** |
+| expenses, including depreciation 12 | (160) |
+| **profit from operations** | **60** |
+| interest | (10) |
+| profit before tax | 50 |
+| tax at 20% | (10) |
+| **profit for the year** | **40** |
+| dividends | (15) |
+| **retained earnings** | **25** |
+
+## One error, many effects
+If closing inventory is overvalued by $5000, cost of sales is $5000 too low, gross profit is $5000 too high, and the statement of financial position shows an asset that is not there. Next year's profit will then be $5000 too low.
+!warn Depreciation is an expense but **no cash** leaves the business when it is recorded.
+>>>
+W: Depreciation is not cash leaving the business. The cash left when the asset was bought.
+W: Gross profit is before expenses. Profit from operations is after them.
+W: Inventory is valued at the lower of cost and net realisable value, never the higher.
+M: Straight-line depreciation :: **(cost − residual value) ÷ useful life**
+M: Link between the two statements :: **retained earnings** for the year are added to **reserves**
+M: Net realisable value :: **selling price − costs** of repair and sale
+C: Opening inventory $20 000, purchases $95 000, closing inventory $25 000. What is cost of sales? | $140 000 | *$90 000 | $100 000 | $95 000 | 20 + 95 − 25.
+C: A machine costs $48 000, lasts 6 years and has a residual value of $6 000. What is annual depreciation? | $8 000 | *$7 000 | $9 000 | $42 000 | 42 000 ÷ 6.
+C: Goods cost $12 and can be sold for $10. How are they shown? | $12 | $11 | *$10 | $22 | The lower figure.
+C: Which appears in the statement of profit or loss? | share capital | trade receivables | *cost of sales | non-current assets | It is a cost of the year.
+C: Revenue is $500 000 and gross profit $220 000. What is cost of sales? | $720 000 | *$280 000 | $220 000 | $60 000 | Revenue less gross profit.
+C: A van costs $30 000, will last 5 years and sell for $5000. What is its net book value after 2 years? | $18 000 | $25 000 | $10 000 | *$20 000 | $5000 a year, so 30 000 − 10 000.
+C: Closing inventory is overstated. What happens to this year's gross profit? | *it is overstated | it is understated | it is unchanged | it becomes negative | Cost of sales is too low.
+C: Which is a non-current asset? | *a delivery van | cash at the bank | inventory for sale | a customer's unpaid bill | It is kept for more than a year.
+C: Where would an overdraft appear? | *current liabilities | non-current liabilities | equity | current assets | It is repayable within a year.
+C: What does equity represent? | the total sales made in the year | *the owners' stake in the business | its yearly sales | its unpaid bills | Assets less liabilities.
+Q: [6] A shop has revenue of $400 000, cost of sales of $220 000 and expenses of $130 000. Tax is 20% of profit before tax, there is no interest, and dividends are $15 000. Calculate gross profit, profit from operations, profit for the year and retained earnings, then explain one use of retained earnings.
++ gross profit $180 000 :: 180 000|180000|180,000
++ profit from operations $50 000 :: 50 000|50000|50,000
++ tax $10 000 :: 10 000|10000|10,000
++ profit for the year $40 000 :: 40 000|40000|40,000
++ retained earnings $25 000 :: 25 000|25000|25,000
++ use: invest without interest or loss of control :: invest|expand|new branch|equipment|repay|buy
+A: Gross profit = 400 000 − 220 000 = $180 000. Profit from operations = 180 000 − 130 000 = $50 000. Tax is $10 000, so profit for the year = $40 000. Retained earnings = 40 000 − 15 000 = $25 000. The shop can invest this in new equipment without paying interest.
+Q: [4] Explain why a business values its inventory at the lower of cost and net realisable value.
++ inventory may lose value, for example out of date :: damaged|out of date|fashion|lose value|obsolete
++ showing cost would overstate the asset :: overstat|too high
++ and overstate profit :: profit
++ prudence, so users are not misled :: misled|mislead|pruden|realistic|true
+A: Goods may be damaged or go out of fashion, so they may sell for less than they cost. If they were still shown at cost, assets and profit would be overstated. Using the lower figure is prudent and stops lenders and owners being misled.
+
+== 10.2a | Liquidity, profitability and efficiency | Can it pay, does it earn, and how fast does it move? (Syllabus 10.2.1 to 10.2.3)
+S: A figure alone says little. Ratios compare figures, so that one year can be set beside another and one business beside its rivals.
+<<<
+## Liquidity: can it pay its bills?
+!def Liquidity | The ability of a business to pay its short-term debts.
+!eq Current ratio = [[current assets|current liabilities]] | often 1.5 to 2 is thought comfortable
+!eq Acid test ratio = [[current assets − inventory|current liabilities]] | often about 1
+!eg Current assets 180, inventory 60, current liabilities 120. Current ratio = **1.5**. Acid test = **1.0**.
+A supermarket can manage with less, because customers pay at once. Too **high** a ratio means idle money.
+**Improve it:** sell unused assets, take a long loan, sell shares, hold less inventory, chase receivables.
+
+## Profitability: does it earn enough?
+!eq Gross profit margin (%) = [[gross profit|revenue]] × 100
+!eq Operating profit margin (%) = [[profit from operations|revenue]] × 100
+!eq ROCE (%) = [[profit from operations|capital employed]] × 100
+!eq Capital employed = issued shares + reserves + non-current liabilities
+!eg Revenue 900, gross profit 360, profit from operations 120, capital employed 400 + 160 = 560. Gross margin = **40%**, operating margin = **13.3%**, ROCE = **21.4%**.
+Compare ROCE with the interest rate: if money in the bank earns as much, why take the risk?
+| To improve | Try | But |
+| **Gross margin** | higher price, cheaper materials | lost sales, lower quality |
+| **Operating margin** | also cut overheads | lower morale or service |
+| **ROCE** | raise profit, or sell idle assets and repay loans | less room to grow |
+!exam If gross margin is steady but operating margin falls, overheads are the problem.
+
+## Financial efficiency: how fast does it move?
+!eq Inventory turnover (times) = [[cost of sales|average inventory]]
+!eq Trade receivables turnover (days) = [[trade receivables|credit sales]] × 365
+!eq Trade payables turnover (days) = [[trade payables|credit purchases]] × 365
+!eg Cost of sales 540, average inventory 60: **9 times** a year. Receivables 90 on credit sales of 730: **45 days**.
+High inventory turnover is good, but depends on the product: a fishmonger's is far higher than a jeweller's. Receivables days should be **low**. Payables days higher help cash, but suppliers may lose patience.
+
+## Worked example: two shops compared
+| | FreshMart | StyleHouse |
+| revenue | $900 000 | $900 000 |
+| gross margin | 22% | 58% |
+| operating margin | 3% | 9% |
+| current ratio | 0.8 | 2.1 |
+| acid test | 0.2 | 0.7 |
+| inventory turnover | 30 times | 4 times |
+FreshMart looks weak on paper but sells food for cash and restocks every 12 days. StyleHouse earns more on each sale but may be left with last season's clothes. **Compare like with like**: a supermarket with another supermarket.
+
+## Improve one ratio, harm another
+Cutting inventory raises turnover but risks empty shelves. Longer credit from suppliers helps cash but may lose discounts. Raising prices lifts the margin, and sales may fall.
+>>>
+W: Always say compared with what: last year, a rival or the industry.
+W: The acid test leaves out inventory, because it may be slow to sell.
+W: ROCE uses profit from operations, not profit for the year.
+M: Current ratio :: **current assets ÷ current liabilities**
+M: ROCE :: **profit from operations ÷ capital employed × 100**
+M: Meaning of a falling acid test ratio :: the business may be **less able to pay short-term debts** without selling inventory
+C: Current assets $75 000, inventory $30 000, current liabilities $50 000. What is the acid test ratio? | 1.5 | *0.9 | 0.6 | 2.1 | 45 ÷ 50.
+C: Profit from operations $90 000; shares $300 000; reserves $150 000; long-term loans $150 000. What is ROCE? | 20% | 30% | *15% | 18% | 90 ÷ 600.
+C: Receivables are $60 000 and credit sales $438 000. What are receivables days? | 7.3 | *50 | 137 | 73 | 60 ÷ 438 × 365.
+C: Gross margin is unchanged but operating margin falls. What is the most likely cause? | dearer materials | lower prices | *higher overheads | higher tax | Only expenses lie between the two.
+C: Gross profit is $52 000 and revenue $130 000. What is the gross profit margin? | 2.5% | *40% | 60% | 52% | 52 ÷ 130 × 100.
+C: Cost of sales is $240 000 and average inventory $30 000. How many times is inventory turned over? | 0.125 | *8 | 12.5 | 80 | 240 ÷ 30.
+C: Payables are $25 000 and credit purchases $182 500. What are payables days? | *50 | 7.3 | 14 | 365 | 25 000 ÷ 182 500 × 365.
+C: The current ratio is 1.8 and the acid test is 0.4. What does this suggest? | the firm has no inventory | the firm is highly profitable | *much of the current assets is inventory | customers owe nothing | Inventory explains the gap.
+C: Operating profit is $45 000 and capital employed $300 000. What is ROCE? | 6.7% | 45% | *15% | 1.5% | 45 ÷ 300 × 100.
+C: Receivables days rise from 30 to 55. What is the likely effect? | *cash flow gets worse | liquidity must improve | profit doubles | sales fall to zero | Customers take longer to pay.
+Q: [8] A sports shop's current ratio fell from 2.0 to 1.1 and its inventory turnover from 6 to 4 times a year. Analyse what this suggests and one action it could take.
++ liquidity has worsened :: liquidity|short-term debts|pay its bills|pay bills
++ only $1.10 of current assets for each $1 owed :: 1.10|for each|for every
++ inventory sells more slowly :: slow|longer|unsold
++ perhaps out-of-fashion goods or weaker demand :: fashion|demand|old|rival|season
++ cash tied up :: tied up|cash
++ risk with suppliers or overdraft :: suppliers|overdraft|creditors
++ action: sale to clear inventory :: discount|reduce price|clear|sell off|order less
++ effect and its cost: cash in, lower margin :: margin|less profit|brings in
+A: Liquidity has worsened: there is now only $1.10 of current assets for each $1 owed, so the shop may struggle to pay suppliers. Inventory also sells more slowly, perhaps because the season's shoes are out of fashion, so cash is tied up on the shelves. It could clear old goods at a discount. That brings in cash and frees space, although the gross margin on those items will be lower.
+Q: [6] A firm has revenue of $600 000, cost of sales of $360 000, expenses of $180 000 and capital employed of $400 000. Calculate the gross margin, operating margin and ROCE, and comment on one of them.
++ gross profit 240 000 :: 240
++ gross margin 40% :: 40%|40 %
++ operating profit is gross profit less expenses :: operating profit is|60 000 ÷ 4|less expenses
++ operating margin 10% :: 10%|10 %
++ ROCE 15% :: 15%|15 %
++ comment, such as compared with interest or last year :: compare|interest rate|last year|rival|bank
+A: Gross profit is 600 000 − 360 000 = $240 000, a margin of 40%. Operating profit is $60 000, a margin of 10%. ROCE is 60 000 ÷ 400 000 = 15%. This is well above what a bank would pay on savings, but it should be compared with rivals and with last year.
+
+== 10.2b | Gearing and investment ratios | How much is borrowed, and is it worth owning the shares? (Syllabus 10.2.4, 10.2.5)
+S: Gearing shows how far a business depends on long-term loans. Investment ratios show shareholders what they get for their money.
+<<<
+## Gearing
+!def Gearing | The share of a business's long-term finance that comes from loans.
+!eq Gearing (%) = [[non-current liabilities|capital employed]] × 100
+!eg Loans 160, capital employed 560: gearing is **28.6%**. Above about 50% is usually called high.
+| High gearing | Low gearing |
+| interest must be paid even in bad years | safer when profits fall |
+| rising interest rates hurt | easy to borrow more |
+| banks may refuse more loans | may be missing chances to grow |
+| owners keep control; good years bring large returns | more shareholders to satisfy |
+**Lower it:** repay loans, sell shares, keep more profit.
+
+## Investment ratios
+!eq Dividend per share = [[total annual dividends|number of issued shares]]
+!eq Dividend yield (%) = [[dividend per share|market price per share]] × 100
+!eq Dividend cover (times) = [[profit for the year|annual dividends]]
+!eq Earnings per share = [[profit for the year|number of issued shares]]
+!eq Price/earnings ratio = [[market price per share|earnings per share]]
+!eg Profit for the year $75 000, dividends $30 000, 250 000 shares at $4.50. Dividend per share = $0.12. Yield = **2.7%**. Cover = **2.5 times**. EPS = $0.30. P/E = **15**.
+
+## Reading them
+| Ratio | High may mean | But |
+| **Dividend yield** | good income | the share price may have fallen because of bad news |
+| **Dividend cover** | dividend is safe, profit kept for growth | shareholders may want more now |
+| **P/E ratio** | investors expect growth | shares may be overpriced |
+**Improve returns:** raise profit, pay a larger share as dividend, buy back shares, explain strategy better to investors. Paying more now leaves less to invest, which may lower later returns.
+
+## Worked example: borrow or sell shares?
+A company needs $2m. It has $4m of equity, no debt, 1m shares and expects operating profit of $1m. Tax is ignored.
+| | Loan at 8% | 500 000 new shares |
+| interest | $160 000 | 0 |
+| profit for owners | $840 000 | $1 000 000 |
+| shares | 1 000 000 | 1 500 000 |
+| **EPS** | **$0.84** | **$0.67** |
+| gearing | 2 ÷ 6 = 33% | 0% |
+If operating profit falls to $300 000, EPS is $0.14 with the loan and $0.20 with shares. Borrowing makes good years **better** and bad years **worse**.
+
+## A high P/E ratio
+It may mean that people expect profit to grow. It may also mean that the share price is too high. A ratio tells you what question to ask next.
+>>>
+W: High gearing is a risk, not a crime. It suits firms with steady income.
+W: Dividend yield rises when the share price falls. That may be a warning.
+W: P/E uses earnings per share, not dividend per share.
+M: Risk of high gearing :: **interest must be paid** even when **profits fall**
+M: Dividend yield :: **dividend per share ÷ market price per share × 100**
+M: High P/E ratio :: investors are **confident** about **future growth in earnings**
+C: Long-term loans $400 000, share capital $350 000, reserves $250 000. What is gearing? | 67% | *40% | 114% | 25% | 400 ÷ 1 000.
+C: Dividend per share $0.20 and share price $5. What is dividend yield? | 25% | *4% | 1% | 0.04% | 0.20 ÷ 5 × 100.
+C: Profit for the year $600 000 and dividends $150 000. What is dividend cover? | 0.25 | 25% | *4 | 450 000 | 600 ÷ 150.
+C: EPS is $0.50 and the P/E ratio is 12. What is the share price? | $24 | *$6 | $12.50 | $0.04 | 12 × 0.5.
+C: Non-current liabilities are $300 000 and capital employed is $1 200 000. What is gearing? | 400% | 20% | *25% | 30% | 300 ÷ 1200 × 100.
+C: Profit for the year is $840 000 and there are 1 000 000 shares. What is EPS? | $1.19 | $8.40 | *$0.84 | $0.16 | Profit divided by the number of shares.
+C: Share price is $9 and EPS is $0.60. What is the P/E ratio? | 5.4 | *15 | 0.07 | 9.6 | 9 ÷ 0.60.
+C: Dividend per share is $0.30 and EPS is $0.90. What is dividend cover? | *3 times | 0.33 times | 0.27 times | 1.2 times | 0.90 ÷ 0.30.
+C: Interest rates rise. Which firm suffers most? | one with no debt | one with much cash | *one with high gearing | one with a low P/E ratio | It has the most interest to pay.
+C: Which would reduce gearing? | borrowing to buy a van | paying a larger dividend | taking a longer overdraft | *selling new shares to repay a loan | Debt falls and equity rises.
+E: [20] Evaluate whether a company with gearing of 55% should borrow more to buy a rival.
++ Meaning: more than half of long-term finance is loans; interest risk
++ Gains from the takeover: market share, economies of scale, higher profit to pay interest
++ Dangers: interest rates, recession, culture clash; lenders may refuse
++ Alternatives: share issue, retained earnings, joint venture
++ Judgement: depends on stability of cash flow and price of the rival; share issue safer
+A: At 55% the company already relies on loans, so more borrowing would raise fixed interest payments just when it faces the cost of joining two firms. If sales are steady, like those of a water company, it could cope, and savings from scale might pay the interest. But many takeovers disappoint, and a rise in interest rates could turn a small loss into a crisis. Unless its cash flow is very stable, it should pay for at least part of the rival by issuing shares, even though control is diluted.
+Q: [8] Analyse two reasons why shareholders might be worried when the gearing of their company rises from 20% to 60%.
++ interest must be paid whatever the profit :: interest
++ so less profit for shareholders :: less profit|lower profit|left for|reduce profit
++ in a recession or bad year :: recession|bad year|sales fall|profit falls
++ dividends may be cut :: dividend
++ risk of failing to repay :: repay|insolven|fail|default
++ share price may fall :: share price|value of
++ harder or dearer to borrow more :: borrow more|further loan|lend|harder to
++ so growth is limited :: growth|expan|invest|opportunit
+A: Interest must be paid whether or not the company does well. In a recession, when sales fall, little profit is left for shareholders and dividends may be cut. There is also a greater risk that it cannot repay its loans, so the share price may fall. Banks will be less willing to lend, so it may miss opportunities to expand.
+
+== 10.3 | Investment appraisal | Is this machine worth it? Four ways to ask.
+S: Investment appraisal compares the cost of a project with what it is expected to earn. Numbers narrow the choice, and judgement makes it.
+<<<
+## Why appraise?
+Large investments are risky and hard to reverse. Appraisal needs forecasts of cost, annual net cash flows, life and residual value. **All of these are estimates.**
+!eq Annual net cash flow = cash inflow − cash outflow
+
+## One example, three methods
+A machine costs $100 000. Net cash flows are $30 000, $40 000, $50 000 and $40 000.
+
+## Payback
+!def Payback period | The time taken for the net cash flows to repay the original cost.
+| Year | Net cash flow | Total so far |
+| 0 | (100 000) | (100 000) |
+| 1 | 30 000 | (70 000) |
+| 2 | 40 000 | (30 000) |
+| 3 | 50 000 | 20 000 |
+| 4 | 40 000 | 60 000 |
+!eq Extra months = [[amount still needed|net cash flow of that year]] × 12
+$30 000 is needed in year 3: 30 ÷ 50 × 12 = 7.2. Payback is **2 years and about 7 months**.
+**For:** simple, good when cash is short or technology changes fast. **Against:** ignores cash after payback and ignores profit.
+
+## Accounting rate of return
+!eq ARR (%) = [[average annual profit|average investment]] × 100
+!eq Average investment = [[original cost + residual value|2]]
+Total profit = 160 000 − 100 000 = 60 000, or 15 000 a year. Average investment = 50 000. ARR = **30%**.
+**For:** uses all the cash flows and measures profit; easy to compare with ROCE or interest rates. **Against:** ignores **when** the money comes.
+
+## Net present value
+!def Net present value (NPV) | Today's value of all the future cash flows, minus the cost of the investment.
+$100 next year is worth less than $100 today, because today's could earn interest. **Discount factors** adjust for this.
+| Year | Net cash flow | Factor at 10% | Present value |
+| 0 | (100 000) | 1.00 | (100 000) |
+| 1 | 30 000 | 0.91 | 27 300 |
+| 2 | 40 000 | 0.83 | 33 200 |
+| 3 | 50 000 | 0.75 | 37 500 |
+| 4 | 40 000 | 0.68 | 27 200 |
+| | | **NPV** | **25 200** |
+A **positive** NPV means the project earns more than the 10% rate. Choose the highest.
+**For:** takes account of time and all cash flows. **Against:** harder to explain; depends on the discount rate chosen.
+
+## Qualitative factors
+Effect on staff, the environment, the firm's image, objectives, legal rules, risk and how sure the forecasts are.
+!exam The projects may rank differently by each method. Say which method matters most for **this** firm.
+
+## Worked example: two machines, three answers
+| $000 | Machine X | Machine Y |
+| cost | 100 | 100 |
+| year 1 | 60 | 20 |
+| year 2 | 40 | 30 |
+| year 3 | 20 | 50 |
+| year 4 | 10 | 70 |
+| payback | **2 years** | 3 years |
+| ARR | (130 − 100) ÷ 4 = 7.5% | (170 − 100) ÷ 4 = **17.5%** |
+| NPV at 10% | 54.54 + 33.04 + 15.02 + 6.83 − 100 = 9.4 | 18.18 + 24.78 + 37.55 + 47.81 − 100 = **28.3** |
+X is safer and quicker, and Y earns more. A firm short of cash may choose X, and one with patience should choose Y. The discount factors at 10% are 0.909, 0.826, 0.751 and 0.683.
+(ARR here divides the average yearly profit by the first cost.)
+>>>
+W: Payback measures time, not profit.
+W: ARR uses profit: take the cost of the investment away from the total cash flows first.
+W: A higher discount rate lowers NPV.
+M: ARR formula :: **average annual profit ÷ average investment × 100**
+M: Why discount cash flows :: money received **in the future** is worth **less than the same amount today**
+M: Drawback of payback :: **ignores cash flows after** the payback date
+C: Cost $80 000; net cash flows are $20 000 every year. What is the payback period? | 3 years | *4 years | 5 years | 40 years | 80 ÷ 20.
+C: Cost $60 000, no residual value, total net cash flows $96 000 over 4 years. What is ARR? | 15% | 60% | *30% | 120% | 9 000 ÷ 30 000.
+C: What happens to NPV if interest rates, and so the discount rate, rise? | it rises | *it falls | it is unchanged | it becomes ARR | Future money is worth less today.
+C: A firm short of cash in a fast-changing industry would probably rely most on what? | ARR | *payback | gearing | dividend cover | It wants its money back soon.
+C: Cost is $90 000 and yearly net cash flow is $36 000. What is payback? | 2 years 5 months | 3 years | 4 months | *2 years 6 months | 90 ÷ 36 = 2.5 years.
+C: A net cash flow of $40 000 has a factor of 0.826. What is its present value? | *$33 040 | $48 426 | $40 826 | $6960 | 40 000 × 0.826.
+C: NPV is negative at 10%. What does this mean? | the project makes a cash loss for certain | payback is quick | *the project earns less than 10% a year | ARR is zero | It is not worth more than its cost at that rate.
+C: What does payback ignore? | the first cost | the timing within the first year | the net cash flows before payback | *cash flows after the payback point | A slow but very profitable project looks bad.
+C: Why are future cash flows discounted? | prices always fall | *money today is worth more than the same sum later | tax falls each year | inflation always makes future projects more profitable | Money now can earn a return.
+C: Which is a qualitative factor in buying a robot? | its purchase price | its yearly saving | *the effect on staff morale | its residual value | It is hard to express in money.
+Q: [8] A bus company can buy a bus for $120 000. Net cash flows are $40 000, $50 000, $60 000 and $30 000 over four years. Calculate payback in years and months and the ARR (no residual value), and give one other factor it should consider.
++ after two years $30 000 is still needed :: 30 000 is|30 000 still|30000|needs 30 000|30,000 is
++ 30 ÷ 60 × 12 = 6 months :: 6 months
++ payback 2 years 6 months :: 2 years
++ total profit $60 000 :: 180 000|180000|180,000
++ average annual profit $15 000 :: 15 000|15000|15,000
++ average investment $60 000, ARR 25% :: 25%
++ other factor: forecasts, pollution, drivers, other uses :: forecast|pollut|driver|environment|interest|estimate|electric
++ why it matters to this decision :: because|so |could|may
+A: After two years 90 000 has come in, so 30 000 is still needed. 30 ÷ 60 × 12 = 6 months, so payback is 2 years 6 months. Total cash flows are 180 000, so profit is 60 000, or 15 000 a year. Average investment is 60 000, so ARR = 25%. The company should also think about the environment: a law against diesel buses could end the bus's life early, so the later cash flows may never arrive.
+E: [20] Evaluate the usefulness of investment appraisal methods to a company deciding whether to build a wind farm.
++ explain payback, ARR and NPV
++ NPV suits a long project, as timing matters
++ payback shows how long money is at risk
++ limits: forecasts of energy price and wind over 25 years, choice of discount rate
++ qualitative: local objections, image, law, government support
++ use of several rates or scenarios
++ judgement: useful but only as good as the forecasts
+A: A wind farm costs a great deal at the start and earns slowly for 25 years, so NPV is the most suitable method, because it counts money in year 20 as worth far less than money now. For the same reason, a small change in the discount rate can turn a yes into a no. The price of electricity in 2045 cannot be known. The company should therefore test several prices and rates. If the project passes most of them, local support and image can decide it.
+
+== 10.4 | Finance and accounting strategy | Using the accounts to choose what to do next.
+S: Accounts are not only a record. Read over time and against rivals, they show what has worked, what is affordable and what may go wrong.
+<<<
+## The annual report
+A public company's report includes: the chair's statement, a review of the business, the statements of profit or loss, financial position and cash flow, notes, and the auditor's report. Many add a social or environmental report.
+| Stakeholder | Uses it to |
+| **Shareholders** | judge dividends and directors |
+| **Lenders** | check ability to repay |
+| **Suppliers** | decide whether to give credit |
+| **Employees** | judge job security and pay claims |
+| **Government** | check tax and the law |
+| **Competitors** | compare performance |
+
+## From ratios to strategy
+Compare **over time** and **with rivals** in the same industry, then ask why.
+| Finding | Possible strategy |
+| falling liquidity | sell assets, delay expansion |
+| low ROCE compared with rivals | leave weak markets, cut costs |
+| low gearing | borrow to grow |
+| slow inventory turnover | JIT, smaller range |
+
+## Decisions change ratios
+| Decision | Effect on ratios |
+| **Borrow to expand** | gearing up; ROCE may fall at first, before new profit arrives |
+| **Issue shares** | gearing down; more shares, so EPS may fall |
+| **Raise dividends** | yield up; cover and reserves down |
+| **Grow by takeover** | revenue up; margins may fall while the firms are joined |
+| **Lease in place of buying** | less borrowing; higher expenses each year |
+
+## Limits of accounts and ratios
+They show the **past**, on one date. They leave out **qualitative** matters: morale, skill, reputation, new products. Firms use **different accounting methods**. Inflation distorts comparisons over time.
+!def Window dressing | Presenting accounts in a way that makes the business look better than it is, within the law.
+!eg Selling an asset just before the year end to raise cash, then leasing it back.
+Ratios point to questions. They do not answer them.
+
+## Case: reading a company in five numbers
+| | Last year | This year |
+| revenue growth | 4% | 18% |
+| operating margin | 12% | 7% |
+| ROCE | 16% | 9% |
+| gearing | 25% | 48% |
+| acid test | 1.1 | 0.6 |
+The company has grown fast by borrowing and cutting prices. Sales look excellent, but each sale earns less, debt has almost doubled and cash is tight. Sensible next steps are to slow the opening of new sites, raise prices where demand is inelastic and turn stock into cash.
+!exam Do not go through ratios one by one. **Group** them into a story: what happened, why, and what to do.
+
+## What the numbers cannot say
+They look back, may be out of date, and leave out the skill of staff, the strength of the brand and what a rival will do next week.
+>>>
+W: One ratio for one year means very little.
+W: A fall in ROCE after a large investment may be a good sign. Profit follows later.
+W: Window dressing is not the same as fraud, but it can mislead.
+M: Limit of published accounts :: they are **historical** and leave out **qualitative factors** such as staff skills
+M: Effect of a share issue on gearing :: **capital employed rises** with no new debt, so gearing **falls**
+M: Use of accounts to a supplier :: to judge **whether to give trade credit**
+C: A company takes a large loan to build a factory. What happens to gearing? | falls | *rises | no change | becomes zero | Non-current liabilities grow.
+C: Dividends rise and profit is unchanged. What happens to dividend cover? | rises | *falls | doubles | no change | Profit is divided by a larger dividend.
+C: Which is not shown by the accounts? | cost of sales | long-term loans | *how motivated the workers are | dividends | It is qualitative.
+C: With which business should a cinema chain compare its ratios? | an oil company | a bank | *another cinema chain | a farm | Same industry, similar assets.
+C: Revenue rises by 18% but operating margin falls. What is a likely cause? | *prices were cut to win sales | costs fell sharply | fewer goods were sold | tax was reduced | More sales were made at a lower margin.
+C: ROCE falls from 16% to 9% while capital employed rises. What does this suggest? | the firm has no debt | *new investment is not yet earning much | profit has doubled | assets were sold | It may improve as projects mature.
+C: What is window dressing? | *presenting accounts to look better than the real position | designing shop fronts | printing the annual report in colour | selling old stock | For example, delaying a purchase until after the year end.
+C: Which source gives a view of a firm's future plans? | last year's statement of profit or loss | the inventory count | *the chairman's report | the tax bill | It comments on strategy, though it may be optimistic.
+C: Why might ratios of two firms not be comparable? | *they value assets in different ways | they both use money | they are in the same industry | they report yearly | Different accounting policies change the figures.
+E: [20] Evaluate the usefulness of ratio analysis to a clothing retailer deciding whether to open 20 new shops.
++ Liquidity and gearing show whether it can afford it
++ Profitability and inventory turnover show whether present shops work; comparison with rivals
++ Past data; fashion and online shopping change quickly; window dressing; qualitative factors
++ Needs investment appraisal, market research and site studies as well
++ Judgement: necessary first test of ability to pay, not enough to decide
+A: Ratios would show whether the retailer has the liquidity and low gearing to pay for 20 shops, and whether margins and inventory turnover in its present shops are as good as its rivals'. If they are falling, more shops may only multiply the problem. But the figures describe last year, while shoppers may be moving online, and they say nothing about sites or staff. Ratio analysis is a necessary test of what the business can afford. Whether the shops will succeed must be judged by market research and investment appraisal.
+Q: [8] A chain of cafés has seen its operating margin fall from 14% to 6% and its gearing rise from 20% to 50% in two years. Analyse two strategies it could use to improve its position.
++ strategy one, such as closing weak cafés or cutting costs :: clos|cut cost|reduce cost|supplier
++ applied: rent, waste, beans, opening hours :: rent|waste|beans|coffee|hours
++ margin rises :: margin should rise|margin rises|higher margin|margin will rise|more profit on each
++ possible harm :: but|however|although
++ strategy two, such as selling shares or using profit to repay loans :: share|repay|sell
++ gearing falls :: gearing falls|gearing will fall|lower gearing|gearing would fall
++ less interest, so profit rises :: interest
++ possible harm, such as loss of control or slower growth :: control|dividend|slower|growth
+A: It could close cafés that make a loss, which saves rent and wages and cuts food waste. The margin should rise, but it may lose some regular customers and the best sites to rivals. It could also sell new shares and use the money to repay loans. Gearing falls and less interest is paid, so more profit is kept. However, the present owners lose some control and growth will be slower.

@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "video_id": "VID_U1_02",
+  "scenes": {
+    "0": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Bramblefield Farms",
+              "s": "raw milk from its cows",
+              "tag": "primary",
+              "c": "good"
+            },
+            {
+              "l": "Meadowline Dairy",
+              "s": "turns the milk into cheese",
+              "tag": "secondary",
+              "c": "warn"
+            },
+            {
+              "l": "Harbourmart Grocers",
+              "s": "sells the cheese to shoppers",
+              "tag": "tertiary",
+              "c": "accent"
+            }
+          ],
+          "note": "Raw milk, processed cheese, then a retail service"
+        }
+      },
+      "layout": "full"
+    },
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Extract and use Earth's resources",
+              "s": "to produce raw materials for other businesses",
+              "c": "accent"
+            },
+            {
+              "l": "Bramblefield Farms",
+              "s": "cows grazing on farmland supply raw milk",
+              "c": "good"
+            },
+            {
+              "l": "Sells the raw milk",
+              "s": "to a processor: Meadowline Dairy",
+              "c": "warn"
+            },
+            {
+              "l": "Farming, mining and forestry",
+              "s": "all belong to the primary sector",
+              "c": "accent2"
+            }
+          ],
+          "note": "Other sectors depend on the primary sector for raw materials"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Raw milk received",
+              "s": "from Bramblefield Farms",
+              "tag": "input",
+              "c": "good"
+            },
+            {
+              "l": "Pasteurise",
+              "s": "process the raw milk",
+              "tag": "process",
+              "c": "warn"
+            },
+            {
+              "l": "Cheese and yoghurt",
+              "s": "physical, tangible goods",
+              "tag": "goods",
+              "c": "accent"
+            },
+            {
+              "l": "Sold to retailers",
+              "s": "for more than the raw milk cost",
+              "tag": "output",
+              "c": "accent2"
+            }
+          ],
+          "note": "Construction and car building are secondary activity too"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Compare",
+            "Goods",
+            "Services"
+          ],
+          "rows": [
+            {
+              "l": "What the buyer gets",
+              "cells": [
+                {
+                  "t": "A physical product",
+                  "c": "accent"
+                },
+                {
+                  "t": "Convenience, not a product",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Can it be held?",
+              "cells": [
+                {
+                  "t": "Yes: tangible",
+                  "c": "accent",
+                  "hl": true
+                },
+                {
+                  "t": "No: intangible",
+                  "c": "warn",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Other examples",
+              "cells": [
+                "Cheese, yoghurt, milk",
+                "Banking, insurance, transport, teaching"
+              ]
+            }
+          ],
+          "note": "The retailer creates value by placing goods near shoppers"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Farm milk",
+              "v": 2,
+              "c": "good",
+              "sub": "primary stage"
+            },
+            {
+              "l": "Dairy sells cheese",
+              "v": 3.2,
+              "c": "warn",
+              "sub": "+£1.20 added"
+            },
+            {
+              "l": "Shop sells",
+              "v": 4.5,
+              "c": "accent",
+              "hl": true,
+              "sub": "+£1.30 added"
+            }
+          ],
+          "prefix": "£",
+          "decimals": 2,
+          "note": "Value grows at each stage: £2.00, £3.20, £4.50"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Before",
+              "l": "Primary work",
+              "s": "farming supplies raw materials",
+              "c": "good"
+            },
+            {
+              "when": "Industrialisation",
+              "l": "Manufacturing grows",
+              "s": "factories and secondary jobs expand",
+              "c": "warn"
+            },
+            {
+              "when": "De-industrialisation",
+              "l": "Secondary sector declines",
+              "s": "factory jobs fall, service jobs grow",
+              "c": "bad"
+            },
+            {
+              "when": "Later",
+              "l": "Tertiary work grows",
+              "s": "employment shifts to services",
+              "c": "accent"
+            }
+          ],
+          "note": "Incomes rise and demand shifts, so employment moves to tertiary work"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

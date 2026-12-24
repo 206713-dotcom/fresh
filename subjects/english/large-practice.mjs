@@ -36,30 +36,91 @@ function caseAt(index) {
   return { ...scenario, role, concern, object, comment };
 }
 
-function languageSource(s) {
+export function languageSource(s) {
   return `Text A · Organiser’s account
-During preparations, ${s.problem}. ${s.image}. ${s.name} first ${s.check}, then ${s.action}. The result was that ${s.benefit}.
+During preparations, ${s.problem}. ${s.image}. The programme had been circulated in advance, so those who arrived early were expecting to follow the printed instructions. The immediate difficulty was to respond without making people guess what the new arrangements meant for them.
+
+${s.name} first ${s.check}, then ${s.action}. Those were separate decisions. The first established what could still be done; the second changed what people actually had to do. Some participants were able to adapt immediately, while others needed an explanation before they could decide whether to wait. A clear update also meant that helpers could give the same answer instead of improvising different instructions.
+
+The result was that ${s.benefit}. That was worth recording, especially since an abandoned session would have offered no help to those already there. For another occasion, the organisers could nominate someone to check arrangements before the busiest period and keep a short record of what changed. A good plan needs a way to explain a decision as well as a way to make one.
 
 Text B · Account from ${s.role}
-“${s.comment}” The report confirms that ${s.limit}. Future plans should account for ${s.concern}.`;
+“${s.comment}” What the organiser saw as a practical recovery could look different to someone who had already made plans around the original arrangements. The report confirms that ${s.limit}. A positive outcome for those who stayed does not tell us whether the people who left, or who never arrived, could have taken part.
+
+Future plans should account for ${s.concern}. Before repeating the arrangement, I would ask people at different stages of the event what they understood and when they heard it. A brief record of the ${s.object} could help someone reconstruct the sequence later. It would also distinguish two questions that tend to become confused: did the response solve the immediate problem, and would it work again without the same people stepping in?
+
+I would keep what helped and change one thing at a time. Give people a reliable place to check the latest information and agree who will respond if the arrangement fails. Then compare similar occasions before deciding whether the change deserves to become permanent.`;
 }
 
 function literatureSource(section, s) {
   const image = s.image[0].toLowerCase() + s.image.slice(1);
   if (section === 'poetry') return `Before we moved, ${image}.
 We waited for a word from ${s.name}.
+The minutes had no edges then,
+just the small noises of people
+pretending that waiting was a kind of work.
+
+Someone opened a hand, then closed it.
+Someone began to explain
+what everyone had understood yesterday.
+A voice ran ahead of the speaker
+and found that nobody was following.
+
 Then came the ${s.object}.
+
+For a moment we all looked
+in the same direction.
+It was such a little thing
+to hold so many eyes.
+
 Afterwards, ${s.benefit};
-I could not forget what still needed doing.`;
-  if (section === 'drama') return `[At the entrance. ${s.image}. ${s.name} looks towards the door.]
+we had something to put beside the word success.
+The voices became voices again.
+People remembered where they were going.
+
+I stayed long enough to hear
+the place when it was no longer ours.
+There was room at last to move,
+but I could not forget what still needed doing.`;
+  if (section === 'drama') return `[At the entrance. ${s.image}. ${s.name} looks towards the door. The other speaker waits just outside.]
 
 ${s.name.toUpperCase()}: We can begin again. I ${s.action}.
 ${s.role.toUpperCase()}: ${s.comment}
 ${s.name.toUpperCase()}: At least ${s.benefit}.
 
+[The door opens a little. Neither speaker goes through it.]
+
+${s.role.toUpperCase()}: You keep telling me what happened after you decided. I am trying to tell you what it was like before anyone told us.
+${s.name.toUpperCase()}: If I had waited until everyone understood, we would still be standing here.
+${s.role.toUpperCase()}: We are still standing here.
+
+[${s.name} looks down at the ${s.object}, then turns it towards the other speaker.]
+
+${s.name.toUpperCase()}: Here. Can you see it now?
+${s.role.toUpperCase()}: Yes. Ask somebody on the other side of the door if they can.
+${s.name.toUpperCase()}: There is nobody there.
+${s.role.toUpperCase()}: There was.
+
+[They listen. A small sound outside could be someone returning, or the door shifting on its hinge.]
+
+${s.name.toUpperCase()}: Shall I leave it open?
+${s.role.toUpperCase()}: That depends. Is that an invitation or are you waiting for me to go?
+
 [A pause. Neither moves. ${sentence(s.limit)}]`;
-  if (section === 'unseen') return `The ${s.object} was the first thing I noticed. ${s.image}. ${s.name} said ${s.benefit}, and at first that seemed enough. Then I heard ${s.role} say, “${s.comment}” Only afterwards did I learn that ${s.limit}.`;
-  return `${s.image}. ${s.name} had already ${s.check} and ${s.action}. Surely that would be enough. Then ${s.role} said, “${s.comment}” The words lingered after everyone left. There had been a result: ${s.benefit}. Even so, ${s.limit}.`;
+  if (section === 'unseen') return `The ${s.object} was the first thing I noticed. ${s.image}. ${s.name} said ${s.benefit}, and at first that seemed enough. I liked the sound of a story with a clean ending. It meant I could hear the rest without having to decide which details mattered.
+
+I stood where I could see the people who had been there from the beginning. They seemed to move with the confidence of a group who had already discussed what to do. I took their silence for agreement. Later, I remembered a hand raised briefly and then lowered, as if the person had realised no one was waiting for their answer.
+
+Then I heard ${s.role} say, “${s.comment}” The comment sounded small in the noise around us. I expected ${s.name} to answer immediately, but instead there was a space in which someone farther away could be heard asking what had happened. Two people gave almost the same reply. They differed about when it had happened, and for the person asking, that turned out to be the important part.
+
+On the way out I looked back for the ${s.object}. From where I stood then, I could see why I had noticed it immediately, and why somebody coming from the other direction might never have seen it at all. I had been describing the whole place from one convenient corner. Only afterwards did I learn that ${s.limit}.`;
+  return `${s.image}. ${s.name} had already ${s.check} and ${s.action}. Surely that would be enough. There was satisfaction in a sequence that could be repeated aloud: first this, then that. A person hearing it later would know exactly why the decision had seemed reasonable.
+
+The place looked different once people began to move again. Sounds that had seemed urgent became ordinary. Someone picked up the ${s.object}, considered it, and set it down in almost the same place. ${s.name} was about to say something reassuring, but the face of the person nearest the door made the words feel premature.
+
+Then ${s.role} said, “${s.comment}” The words lingered after everyone left. They were not especially loud. What made them difficult to forget was that they had arrived just when it seemed safe to stop thinking about what had happened. ${s.name} rehearsed an answer silently. In each version the first half was a defence, the second an admission that the defence answered a slightly different question.
+
+Afterwards it was possible to put things away and leave the place more or less as it had been. It was also possible to tell the story without the interruption, provided nobody asked what another person might have seen from the doorway. That seemed, suddenly, a fairly large thing to leave out. There had been a result: ${s.benefit}. Even so, ${s.limit}.`;
 }
 
 const forms = [

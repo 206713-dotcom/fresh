@@ -30,6 +30,9 @@ function reviewQuestion(topic) {
   return null;
 }
 
+import {PROBLEMS} from '../../data/problems.js';
+import * as cp from '../contest-progress.js';
+
 export async function render(view, ctx) {
   const {store} = ctx;
   ctx.setTitle('Review');
@@ -40,7 +43,7 @@ export async function render(view, ctx) {
     h('h1', null, 'Review'),
     h('p', {class: 'lead'}, 'A few minutes here keeps what you have learned. Topics come back just before you would forget them.')));
   const body = h('div', {class: 'review-body'});
-  view.append(head, body);
+  view.append(head, body, contestRetry() || '');
 
   async function resolveMetas(ids) {
     for (const id of ids) if (!metas.has(id)) { const m = topicMeta(id) || await topicInfo(id); if (m) metas.set(id, m); }
@@ -177,3 +180,21 @@ export async function render(view, ctx) {
   return null;
 }
 
+
+/** Contest problems answered wrong: they come back here a day later until they are solved. */
+function contestRetry() {
+  const list = cp.missed();
+  if (!list.length) return null;
+  const due = list.filter(m => m.due);
+  const byId = new Map(PROBLEMS.map(p => [p.id, p]));
+  return h('section', {class: 'section', 'aria-labelledby': 'rv-cp'},
+    h('div', {class: 'section-head'}, h('h2', {id: 'rv-cp'}, 'Contest problems to retry'),
+      h('span', {class: 'muted small tnum'}, `${due.length} ready now · ${list.length - due.length} later`)),
+    h('ul', {class: 'card card-pad tp-cp rv-cp'}, list.slice(0, 12).map(m => {
+      const p = byId.get(m.id);
+      if (!p) return null;
+      return h('li', null, h('a', {href: `#/problem/${p.id}`},
+        h('span', {class: `tp-cp-tick${m.due ? ' is-due' : ''}`, 'aria-hidden': 'true'}, m.due ? icon('refresh', 12) : null),
+        h('span', null, p.title, h('span', {class: 'muted small'}, ` · ${p.track} · ${m.due ? 'ready to retry' : 'back tomorrow'}`))));
+    })));
+}

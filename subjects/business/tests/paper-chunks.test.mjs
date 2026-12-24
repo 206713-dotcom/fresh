@@ -3,16 +3,16 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
+import { paper2Bank } from './fixtures/paper2-bank.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const readJSON = (p) => JSON.parse(read(p));
 const onDisk = (p) => fileURLToPath(new URL(p, root));
-const KB = 300 * 1024;
 
 const BANKS = [
   { paper: 1, size: 100, idx: readJSON('data/paper1-index.json'), mono: readJSON('data/paper1.json') },
-  { paper: 2, size: null, idx: readJSON('data/paper2-index.json'), mono: readJSON('data/paper2.json') }
+  { paper: 2, size: null, idx: readJSON('data/paper2-index.json'), mono: paper2Bank() }
 ];
 
 for (const bank of BANKS) {
@@ -45,22 +45,22 @@ for (const bank of BANKS) {
       assert.equal(sec.end, pos + sec.count - 1, 'end matches start + count - 1');
       assert.equal(sec.id, `section-${sec.n}`);
       assert.equal(sec.loadName, `${prefix}.sections/${prefix}-section-${sec.n}`);
-      assert.match(sec.gz, new RegExp(`^${prefix}\\.sections/${prefix}-section-${sec.n}\\.json\\.gz$`));
-      const raw = `data/${sec.gz.replace(/\.gz$/, '')}`;
+      /* Both indexes point straight at the raw chunk (the gz copies were deleted). */
+      const advertised = sec.gz || sec.raw;
+      assert.match(advertised, new RegExp(`^${prefix}\\.sections/${prefix}-section-${sec.n}\\.json$`));
+      assert.ok(!('gzBytes' in sec), 'no stale gzBytes for a removed gz copy');
+      const raw = `data/${advertised}`;
       assert.ok(existsSync(onDisk(raw)), `${raw} exists`);
       pos = sec.end + 1;
     });
     assert.equal(pos - 1, mono.length);
   });
 
-  test(`paper ${p}: gz chunks exist and stay under 300 KB`, () => {
+  test(`paper ${p}: raw chunks stay small enough to load one at a time`, () => {
+    /* The gz copies were removed (only the old workspace's fast-load.js read them); the site fetches these. */
     for (const sec of idx.sections) {
-      const gz = onDisk(`data/gz/${sec.gz}`);
-      assert.ok(existsSync(gz), `${sec.gz} exists`);
-      const bytes = readFileSync(gz);
-      assert.ok(bytes.length > 0 && bytes.length < KB,
-        `${sec.gz} is ${bytes.length} bytes (must be < ${KB})`);
-      assert.equal(bytes.length, sec.gzBytes, 'index records the deterministic gz size');
+      const bytes = readFileSync(onDisk(`data/${prefix}.sections/${prefix}-section-${sec.n}.json`)).length;
+      assert.ok(bytes > 0 && bytes < 4 * 1024 * 1024, `chunk ${sec.n} is ${bytes} bytes`);
     }
   });
 }
@@ -191,23 +191,64 @@ function makePracticeHarness(saved) {
 
 const flush = async () => { for (let i = 0; i < 8; i++) await new Promise(r => setImmediate(r)); };
 
-test('study site loads a Paper 1 chunk only, then prefetches the next near its end', async () => {
+/* Until 21 December 2026 opening a section fetched every chunk that holds one of its cases (about 27 MB over the six
+   sections). Now it fetches the chunk with the case on screen, each further case fetches its own, and only a search
+   loads the bank. */
+test('study site opens Paper 1 with one chunk, fetches others as cases are opened, and prefetches the next near its end', async () => {
   const p1 = readJSON('data/paper1-index.json');
-  const local = p1.unit_positions['1'].findIndex(g => g >= p1.sections[0].end - 10);
+  const unit = p1.unit_positions['1'];
+  const chunksOf = h => h.fetched.map(u => /paper1-section-(\d+)\.json/.exec(u)).filter(Boolean).map(m => +m[1]);
+  const chunkOf = g => p1.sections.find(s => g >= s.start && g <= s.end).n;
+  const local = unit.findIndex(g => g >= p1.sections[0].end - 10);
   const h = makePracticeHarness({ 'biz.pr': JSON.stringify({ unit: '1', at: { 'p1-1': local } }) });
   const resp = await h.api.lazyBank(1);
   assert.equal(resp.ok, true, `fetched: ${h.fetched.join(', ')}`);
   const bank = await resp.json();
   await flush();
-  const chunkFetches = h.fetched.filter(u => /paper1-section-\d+\.json/.test(u));
-  assert.equal(chunkFetches.length, 1, 'exactly one Paper 1 chunk is fetched initially');
+  assert.deepEqual(chunksOf(h), [chunkOf(unit[local])], 'only the chunk with the case on screen');
+  assert.equal(bank.length, p1.sections[0].count);
+  /* The section is still whole: its size comes from the index, not from what is loaded ("Case 1 of 17" was the bug). */
   assert.equal(bank.total, 6000);
-  assert.equal(bank.length, 100, 'the lazy bank holds only the current chunk');
-  assert.equal(bank.filter(() => true).length, 100, 'array-like filter still works');
+  assert.equal(bank.caseCount('1'), unit.length);
+
+  const far = unit.findIndex(g => chunkOf(g) > 10), g = unit[far], sec = p1.sections[chunkOf(g) - 1];
+  const sc = await bank.caseAt('1', far);
+  assert.equal(sc.scenario_id, readJSON(`data/${sec.raw}`)[g - sec.start].scenario_id, 'a case in another chunk opens');
+  assert.deepEqual(chunksOf(h), [1, sec.n], 'with one more chunk');
+  await bank.caseAt('1', far);
+  assert.equal(chunksOf(h).length, 2, 'and the chunk is kept');
+
+  bank.prefetch();
   await flush();
-  assert.ok(h.fetched.some(u => /paper1-section-2\.json/.test(u)),
-    'within 10 cases of the chunk end, the next chunk is prefetched');
+  assert.deepEqual(chunksOf(h), [1, sec.n, 2], 'within 10 cases of the chunk end, the next chunk is prefetched');
   assert.ok(!h.fetched.some(u => /paper1\.json/.test(u)), 'the monolithic bank is never fetched');
+});
+
+test('study site loads all of Paper 1 for a search, and finds every case the section offers', async () => {
+  const p1 = readJSON('data/paper1-index.json'), unit = p1.unit_positions['1'], out = new Set(p1.left_out);
+  const h = makePracticeHarness({ 'biz.pr': JSON.stringify({ unit: '1', q: 'bakery', at: {} }) });
+  const bank = await (await h.api.lazyBank(1)).json();
+  await flush();
+  assert.equal(new Set(h.fetched.filter(u => /paper1-section-\d+\.json/.test(u))).size, p1.sections.length);
+  const offered = unit.filter(g => !out.has(g)).length;
+  assert.ok(offered > 0 && offered < unit.length);
+  assert.equal(bank.filter(s => String(s.unit).startsWith('Unit 1:')).length, offered);
+  assert.equal(bank.kept('1').length, offered);
+  assert.ok(!h.fetched.some(u => /paper1\.json/.test(u)), 'the monolithic bank is never fetched');
+});
+
+test('study site maps a section index to the right global case', async () => {
+  const p1 = readJSON('data/paper1-index.json');
+  const h = makePracticeHarness({ 'biz.pr': JSON.stringify({ unit: '1', at: {} }) });
+  const resp = await h.api.lazyBank(1);
+  const bank = await resp.json();
+  assert.equal(bank.globalCase('1', 0), p1.unit_positions['1'][0]);
+  assert.equal(bank.globalCase('1', 999), p1.unit_positions['1'][999]);
+  const first = await bank.caseAt('1', 0);
+  const last = await bank.caseAt('1', 999);
+  assert.ok(first && first.scenario_id, 'the first case of the section loads');
+  assert.ok(last && last.scenario_id, 'the last case of the section loads, not a clamped 17th');
+  assert.notEqual(first.scenario_id, last.scenario_id);
 });
 
 test('study site loads a Paper 2 chunk only, then prefetches the next near its end', async () => {

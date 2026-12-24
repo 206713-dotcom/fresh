@@ -27,7 +27,10 @@
    WebGL2. One frame's worth of particle positions is computed in the vertex shader from the particle's index alone,
    so there are no buffers. Additive points in a half-float target, a small bloom, a soft tone curve. The detail drops
    if frames are slow. Reduced motion: no autoplay; one still per idea, chosen with the dots.
-   API: WL.film.start(canvas, opts) → { stop(), outro(done), supported, detail, renderAt(T), go(i) } — like WL.twistor. */
+   API: WL.film.start(canvas, opts) → { stop(), outro(done), supported, detail, renderAt(T), go(i) } — like WL.twistor.
+   opts: intro (fade in), box / dots (where the words and the dots go; the start screen's by default), at (the idea to
+   fly in to), points (how many points, at most what the device allows), note(i) (more words under idea i),
+   layout(aspect) (where the picture sits: { sx, sy, win }, or nothing for the usual place). */
 (function () {
   'use strict';
   const WL = (window.WL = window.WL || {});
@@ -641,6 +644,7 @@ void main() {
 
     let W = 2, H = 2, dpr = 1, scale = 1, N = 65536, rtS = null, lv = [];
     if (Math.min(innerWidth, innerHeight) < 700 || (navigator.hardwareConcurrency || 8) <= 4) N = 32768;
+    if (o.points) N = Math.max(16384, Math.min(N, Math.round(o.points)));
     function target(w, h) {
       const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -676,6 +680,9 @@ void main() {
     const M = [0]; CH.forEach((c, i) => M.push(M[i] + TR + c.hold));
     const CYCLE = M[CH.length];
     let T = 0, jump = null;
+    const AT = o.at > 0 && o.at < CH.length ? o.at | 0 : 0;
+    if (AT) { T = M[AT]; jump = { from: 9, fromT: 0, at: T }; }                     // fly in out of the stars to a chosen idea
+    const T0 = T;
     function state(Tf) {
       const cyc = Math.floor(Tf / CYCLE), t = Tf - cyc * CYCLE;
       let i = 0; while (i < CH.length - 1 && t >= M[i + 1]) i++;
@@ -698,18 +705,19 @@ void main() {
       return { e: [a[0] + dx * ca - dz * sa, e[1] + 0.06 * Math.sin(t * 0.37), a[2] + dx * sa + dz * ca], a, f: c.f };
     }
     function layout() {
-      const as = W / H;
+      const as = W / H, own = o.layout && o.layout(as);
+      if (own) return own;
       if (as >= 1.25) return { sx: 0.36, sy: -0.1, win: 0.6 };
       if (as >= 0.85) return { sx: 0.18, sy: 0.02, win: 0.76 };
       return { sx: 0, sy: 0.2, win: 0.94 };
     }
 
     /* ---------- the words and the dots ---------- */
-    const box = document.getElementById('tw-film'), dotsEl = document.getElementById('tw-film-dots');
+    const box = o.box !== undefined ? o.box : document.getElementById('tw-film'), dotsEl = o.dots !== undefined ? o.dots : document.getElementById('tw-film-dots');
     if (box) { box.classList.add('tw-film', 'out'); box.innerHTML = ''; }
     const capHTML = (i) => {
       const c = CH[i], eq = c.eq.map((h, k) => '<span style="--i:' + k + '">' + h + '</span>').join('');
-      return '<div><p class="tw-film-eq' + (c.long ? ' long' : '') + '">' + eq + '</p><p class="tw-film-line">' + c.line + '</p><p class="tw-film-who">' + c.who + '</p></div>';
+      return '<div><p class="tw-film-eq' + (c.long ? ' long' : '') + '">' + eq + '</p><p class="tw-film-line">' + c.line + '</p><p class="tw-film-who">' + c.who + '</p>' + (o.note ? o.note(i) || '' : '') + '</div>';
     };
     let capNow = -2, capTimer = 0, dotNow = -1;
     function caption(i) {
@@ -724,7 +732,7 @@ void main() {
       dotsEl.style.setProperty('--acc', CH[i].acc);
       dotsEl.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false'));
     }
-    let still = 0;
+    let still = AT;
     function go(j) {
       j = Math.max(0, Math.min(CH.length - 1, j | 0));
       if (REDUCED) { still = j; draw(performance.now()); return; }
@@ -778,7 +786,7 @@ void main() {
       let pu = [0, 0, 0, 0];
       if (pulse) { const age = (now - pulse.t0) / 1000; if (age > 1.4) pulse = null; else pu = [pulse.x, pulse.y, age, 1 - age / 1.4]; }
       // the outro: everything rushes past
-      let warp = 0, fade = o.intro && !REDUCED && FROZEN == null ? ease(Tf / 1.2) : 1;
+      let warp = 0, fade = o.intro && !REDUCED && FROZEN == null ? ease((Tf - T0) / 1.2) : 1;
       if (outroAt) { const q = Math.min(1, (now - outroAt) / 1800); warp = q * q * (3 - 2 * q); fade *= 1 - ease((q - 0.5) / 0.5); }
       const flash = s.a === 8 && s.b === 0 ? 0.09 * Math.exp(-Math.pow((s.mix - 0.47) / 0.05, 2)) : 0;
 

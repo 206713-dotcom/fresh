@@ -216,29 +216,29 @@
       "visual_type": "animated_scenario_hook",
       "layout": "split_screen_machine_tile_left_stock_tile_right",
       "camera_motion": "smooth_zoom_into_split_streams",
-      "title": "A $62,000 Funding Need",
+      "title": "A £62,000 Funding Need",
       "labels": [
-        "Moulding machine: $50,000",
-        "Stock: $12,000",
-        "Total need: $62,000"
+        "Moulding machine: £50,000",
+        "Stock: £12,000",
+        "Total need: £62,000"
       ],
       "elements": [
         {
           "type": "icon_machine",
           "id": "mould",
-          "label": "Five-year moulding machine $50,000",
+          "label": "Five-year moulding machine £50,000",
           "color": "#2D6A9F"
         },
         {
           "type": "icon_stock",
           "id": "stock",
-          "label": "Three-month timber and fabric $12,000",
+          "label": "Three-month timber and fabric £12,000",
           "color": "#1E7A46"
         },
         {
           "type": "animated_counter",
           "id": "need",
-          "label": "Total need $62,000 counting up",
+          "label": "Total need £62,000 counting up",
           "color": "#E0A229"
         },
         {
@@ -268,7 +268,7 @@
       ],
       "chart": {},
       "narration": {
-        "text": "Here is Northwater's concrete plan. A new moulding machine costs fifty thousand dollars and will last five years. Extra timber and fabric stock costs twelve thousand dollars and sells within three months. The total need is sixty-two thousand dollars. Because one machine is long-term and the stock is short-term, a single source cannot sensibly fund both. So the finance fountain must divide into two separate streams of different lengths.",
+        "text": "Here is Northwater's concrete plan. A new moulding machine costs fifty thousand pounds and will last five years. Extra timber and fabric stock costs twelve thousand pounds and sells within three months. The total need is sixty-two thousand pounds. Because one machine is long-term and the stock is short-term, a single source cannot sensibly fund both. So the finance fountain must divide into two separate streams of different lengths.",
         "words": 69,
         "wpm": 138.0,
         "captions": [
@@ -280,17 +280,17 @@
           {
             "in": 60.174,
             "out": 65.826,
-            "text": "A new moulding machine costs fifty thousand dollars and will last five years."
+            "text": "A new moulding machine costs fifty thousand pounds and will last five years."
           },
           {
             "in": 65.826,
             "out": 71.913,
-            "text": "Extra timber and fabric stock costs twelve thousand dollars and sells within three months."
+            "text": "Extra timber and fabric stock costs twelve thousand pounds and sells within three months."
           },
           {
             "in": 71.913,
             "out": 74.957,
-            "text": "The total need is sixty-two thousand dollars."
+            "text": "The total need is sixty-two thousand pounds."
           },
           {
             "in": 74.957,
@@ -314,34 +314,34 @@
       "camera_motion": "smooth_follow_tiles_into_funnel",
       "title": "Internal Source Tiles",
       "labels": [
-        "Owner's savings: $10,000",
-        "Retained profit: $12,000",
-        "Sale of trailer: $3,000",
-        "Internal total: $25,000"
+        "Owner's savings: £10,000",
+        "Retained profit: £12,000",
+        "Sale of trailer: £3,000",
+        "Internal total: £25,000"
       ],
       "elements": [
         {
           "type": "source_tile",
           "id": "savings",
-          "label": "Owner's savings $10,000",
+          "label": "Owner's savings £10,000",
           "color": "#2D6A9F"
         },
         {
           "type": "source_tile",
           "id": "retained",
-          "label": "Retained profit $12,000",
+          "label": "Retained profit £12,000",
           "color": "#1E7A46"
         },
         {
           "type": "source_tile",
           "id": "asset_sale",
-          "label": "Sale of old trailer $3,000",
+          "label": "Sale of old trailer £3,000",
           "color": "#8A4F1A"
         },
         {
           "type": "animated_counter",
           "id": "internal",
-          "label": "Internal total $25,000",
+          "label": "Internal total £25,000",
           "color": "#E0A229"
         }
       ],
@@ -365,7 +365,7 @@
       ],
       "chart": {},
       "narration": {
-        "text": "Internal finance comes from within the business or its owners. Three tiles drop into the fountain: ten thousand dollars of the owner's savings, twelve thousand dollars of retained profit, and three thousand dollars from selling an old trailer. That gives twenty-five thousand dollars. Internal finance avoids interest payments and keeps control with the owner. The limit is size: savings are finite, and spending retained profit leaves less cash for emergencies.",
+        "text": "Internal finance comes from within the business or its owners. Three tiles drop into the fountain: ten thousand pounds of the owner's savings, twelve thousand pounds of retained profit, and three thousand pounds from selling an old trailer. That gives twenty-five thousand pounds. Internal finance avoids interest payments and keeps control with the owner. The limit is size: savings are finite, and spending retained profit leaves less cash for emergencies.",
         "words": 70,
         "wpm": 140.0,
         "captions": [
@@ -377,12 +377,12 @@
           {
             "in": 92.286,
             "out": 104.286,
-            "text": "Three tiles drop into the fountain: ten thousand dollars of the owner's savings, twelve thousand dollars of retained profit, and three thousand dollars from selling an old trailer."
+            "text": "Three tiles drop into the fountain: ten thousand pounds of the owner's savings, twelve thousand pounds of retained profit, and three thousand pounds from selling an old trailer."
           },
           {
             "in": 104.286,
             "out": 106.429,
-            "text": "That gives twenty-five thousand dollars."
+            "text": "That gives twenty-five thousand pounds."
           },
           {
             "in": 106.429,
@@ -406,21 +406,21 @@
       "camera_motion": "smooth_track_external_coins_into_machine",
       "title": "External Source Tiles",
       "labels": [
-        "Five-year loan: $25,000",
-        "Three-month overdraft: $12,000",
-        "External total: $37,000"
+        "Five-year loan: £25,000",
+        "Three-month overdraft: £12,000",
+        "External total: £37,000"
       ],
       "elements": [
         {
           "type": "source_tile",
           "id": "loan",
-          "label": "Bank loan $25,000 five years",
+          "label": "Bank loan £25,000 five years",
           "color": "#2D6A9F"
         },
         {
           "type": "source_tile",
           "id": "overdraft",
-          "label": "Overdraft $12,000 three months",
+          "label": "Overdraft £12,000 three months",
           "color": "#1E7A46"
         },
         {
@@ -456,7 +456,7 @@
       ],
       "chart": {},
       "narration": {
-        "text": "External finance comes from sources outside the business. A five-year bank loan supplies twenty-five thousand dollars for the machine. A twelve-thousand-dollar overdraft covers stock for three months. A share issue, a government grant or trade credit are other external tiles. External sources raise large sums quickly, but loans charge interest and must be repaid whether profit rises or falls. An overdraft suits a temporary gap, never a ten-year factory expansion.",
+        "text": "External finance comes from sources outside the business. A five-year bank loan supplies twenty-five thousand pounds for the machine. A twelve-thousand-pound overdraft covers stock for three months. A share issue, a government grant or trade credit are other external tiles. External sources raise large sums quickly, but loans charge interest and must be repaid whether profit rises or falls. An overdraft suits a temporary gap, never a ten-year factory expansion.",
         "words": 70,
         "wpm": 140.0,
         "captions": [
@@ -468,12 +468,12 @@
           {
             "in": 121.429,
             "out": 126.143,
-            "text": "A five-year bank loan supplies twenty-five thousand dollars for the machine."
+            "text": "A five-year bank loan supplies twenty-five thousand pounds for the machine."
           },
           {
             "in": 126.143,
             "out": 129.571,
-            "text": "A twelve-thousand-dollar overdraft covers stock for three months."
+            "text": "A twelve-thousand-pound overdraft covers stock for three months."
           },
           {
             "in": 129.571,
@@ -616,7 +616,7 @@
         {
           "type": "animated_counter",
           "id": "total",
-          "label": "Internal $25,000 plus external $37,000",
+          "label": "Internal £25,000 plus external £37,000",
           "color": "#E0A229"
         },
         {
@@ -646,7 +646,7 @@
       ],
       "chart": {},
       "narration": {
-        "text": "Put the sources on a timeline. In months one to three, the overdraft finances stock and is repaid as kayaks sell. Across years one to five, the bank loan pays for the moulding machine as it earns revenue. Because the stock cycle is short and the machine is long-lived, therefore each source is matched to its purpose, so the business lowers its refinancing risk. The internal twenty-five thousand dollars reduces borrowing, and retained profit stays as a cushion.",
+        "text": "Put the sources on a timeline. In months one to three, the overdraft finances stock and is repaid as kayaks sell. Across years one to five, the bank loan pays for the moulding machine as it earns revenue. Because the stock cycle is short and the machine is long-lived, therefore each source is matched to its purpose, so the business lowers its refinancing risk. The internal twenty-five thousand pounds reduces borrowing, and retained profit stays as a cushion.",
         "words": 78,
         "wpm": 156.0,
         "captions": [
@@ -673,7 +673,7 @@
           {
             "in": 202.615,
             "out": 208,
-            "text": "The internal twenty-five thousand dollars reduces borrowing, and retained profit stays as a cushion."
+            "text": "The internal twenty-five thousand pounds reduces borrowing, and retained profit stays as a cushion."
           }
         ]
       }
@@ -770,7 +770,7 @@
     }
   ],
   "recap_quiz": {
-    "question": "Northwater needs $12,000 for timber and fabric that will sell within three months. Which source is most suitable?",
+    "question": "Northwater needs £12,000 for timber and fabric that will sell within three months. Which source is most suitable?",
     "options": [
       "A five-year bank loan secured on the workshop",
       "A three-month bank overdraft",
@@ -778,7 +778,7 @@
       "Selling the moulding machine"
     ],
     "correct_index": 1,
-    "visual_explanation": "A three-month calendar is placed beside a $12,000 stock crate; the overdraft tile slides in and shrinks as sales coins come back, while the five-year loan tile is crossed out."
+    "visual_explanation": "A three-month calendar is placed beside a £12,000 stock crate; the overdraft tile slides in and shrinks as sales coins come back, while the five-year loan tile is crossed out."
   },
   "targets": {
     "browser": "js/views/videos.js :: CanvasSceneRenderer (native, no dependencies)",

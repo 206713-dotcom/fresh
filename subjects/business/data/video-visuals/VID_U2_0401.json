@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "video_id": "VID_U2_0401",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Output per worker rises",
+              "s": "productivity improves",
+              "c": "accent"
+            },
+            {
+              "l": "Careful hands",
+              "s": "better quality",
+              "c": "accent2"
+            },
+            {
+              "l": "People rarely resign",
+              "s": "turnover falls",
+              "c": "good"
+            },
+            {
+              "l": "Fewer shifts lost",
+              "s": "less absence",
+              "c": "warn"
+            },
+            {
+              "l": "Happy staff",
+              "s": "customers come back",
+              "c": "good"
+            }
+          ],
+          "note": "That single fact pulls all five results"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Result",
+            "Team A: keen",
+            "Team B: flat"
+          ],
+          "rows": [
+            {
+              "l": "Trays finished a shift",
+              "cells": [
+                {
+                  "t": "216",
+                  "c": "good",
+                  "hl": true
+                },
+                "180"
+              ]
+            },
+            {
+              "l": "Rejects",
+              "cells": [
+                {
+                  "t": "8",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "30",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "Bakers lost all year",
+              "cells": [
+                {
+                  "t": "0",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "4",
+                  "c": "bad"
+                }
+              ]
+            }
+          ],
+          "note": "Same building, same ovens, different attitude"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Team A: keen",
+              "v": 216,
+              "c": "accent",
+              "hl": true,
+              "sub": "trays a shift"
+            },
+            {
+              "l": "Team B: flat",
+              "v": 180,
+              "c": "warn",
+              "sub": "trays a shift"
+            }
+          ],
+          "max": 240,
+          "note": "Twelve bakers and three ovens each: the 36-tray gap comes from care, not longer hours"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "144",
+              "l": "Shifts lost a year",
+              "s": "Team B, twelve bakers",
+              "c": "bad"
+            },
+            {
+              "v": "12",
+              "l": "Shifts per baker",
+              "s": "Team B, over the year",
+              "c": "bad"
+            },
+            {
+              "v": "36",
+              "l": "Shifts lost a year",
+              "s": "Team A, twelve bakers",
+              "c": "good"
+            },
+            {
+              "v": "3",
+              "l": "Shifts per baker",
+              "s": "Team A, over the year",
+              "c": "good"
+            }
+          ],
+          "note": "Every shift saved keeps output and saves the cost of cover"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Of 1,000 loaves",
+            "Keen team",
+            "Flat team"
+          ],
+          "rows": [
+            {
+              "l": "Sold from the shelf",
+              "cells": [
+                {
+                  "t": "960",
+                  "c": "good",
+                  "hl": true
+                },
+                "800"
+              ]
+            },
+            {
+              "l": "Rejected in the bakehouse",
+              "cells": [
+                {
+                  "t": "40",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "200",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "Returned by customers",
+              "cells": [
+                {
+                  "t": "12",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "90",
+                  "c": "bad"
+                }
+              ]
+            }
+          ],
+          "note": "Fewer rejects protect the price, the reputation and the customer"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "A skilled baker resigns",
+              "s": "the bench stays empty for six weeks",
+              "tag": "exit",
+              "c": "bad"
+            },
+            {
+              "l": "Eleven bakers cover",
+              "s": "the rounds are shared between them",
+              "tag": "cover",
+              "c": "warn"
+            },
+            {
+              "l": "Overtime £1,200",
+              "s": "the price of keeping up",
+              "tag": "cost",
+              "c": "bad"
+            },
+            {
+              "l": "New hands take months",
+              "s": "before they reach the old output",
+              "tag": "slow",
+              "c": "accent"
+            }
+          ],
+          "note": "Keeping staff is far cheaper than replacing them"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

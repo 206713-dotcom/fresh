@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "video_id": "VID_U4_0402",
+  "scenes": {
+    "1": {
+      "spec": {
+        "series": {
+          "series": [
+            {
+              "l": "Cost per loaf",
+              "c": "accent",
+              "values": [
+                2.6,
+                2.3,
+                2.05,
+                1.9
+              ]
+            }
+          ],
+          "xlabels": [
+            "Small scale",
+            "Growing scale",
+            "Larger scale",
+            "Bulk scale"
+          ],
+          "ymin": 0,
+          "ymax": 4,
+          "ydecimals": 0,
+          "yprefix": "£",
+          "yl": "Cost per loaf",
+          "xl": "Scale of output",
+          "values": false,
+          "marks": [
+            {
+              "s": 0,
+              "i": 3,
+              "l": "Resources used more fully",
+              "c": "good"
+            }
+          ],
+          "note": "Savings depend on managing the larger operation well"
+        }
+      },
+      "layout": "split"
+    },
+    "2": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Buy in bulk",
+              "s": "flour, butter and packaging in large orders",
+              "c": "accent"
+            },
+            {
+              "l": "More bargaining power",
+              "s": "bulk orders strengthen our hand",
+              "c": "accent2"
+            },
+            {
+              "l": "Trade discount won",
+              "s": "the agreed price per sack falls",
+              "c": "warn"
+            },
+            {
+              "l": "Cheaper materials",
+              "s": "lower materials cost for every loaf",
+              "c": "good"
+            }
+          ],
+          "note": "Purchasing economies: larger orders, lower supplier prices"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Advertising",
+            "One small shop",
+            "Many larger outlets"
+          ],
+          "rows": [
+            {
+              "l": "Advert cost",
+              "cells": [
+                "One local advert",
+                "The same local advert"
+              ]
+            },
+            {
+              "l": "Loaves it supports",
+              "cells": [
+                "Only a small number",
+                "Many more loaves sold"
+              ]
+            },
+            {
+              "l": "Cost per loaf",
+              "cells": [
+                {
+                  "t": "A heavy share",
+                  "c": "bad"
+                },
+                {
+                  "t": "Spread thinly",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Marketing skill",
+              "cells": [
+                "Owner does it all",
+                "Expertise and wider reach"
+              ]
+            }
+          ],
+          "note": "Marketing economies spread one advert across more units of output"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Technical economies",
+            "Small bakery",
+            "Larger bakery"
+          ],
+          "rows": [
+            {
+              "l": "Equipment",
+              "cells": [
+                "Hand mixing and slicing",
+                "Industrial oven, automatic mixer and slicer"
+              ]
+            },
+            {
+              "l": "Capacity",
+              "cells": [
+                "Small batches",
+                "Far more loaves"
+              ]
+            },
+            {
+              "l": "Labour time",
+              "cells": [
+                "Spent slowly",
+                "Used more effectively"
+              ]
+            },
+            {
+              "l": "Cost per loaf",
+              "cells": [
+                {
+                  "t": "Stays high",
+                  "c": "bad"
+                },
+                {
+                  "t": "Spread over many loaves",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Productive equipment raises capacity and spreads its cost over many loaves"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "series": {
+          "series": [
+            {
+              "l": "Cost per loaf",
+              "c": "accent",
+              "values": [
+                2.6,
+                2.2,
+                1.9,
+                2.05,
+                2.45
+              ]
+            }
+          ],
+          "xlabels": [
+            "Small",
+            "Growing",
+            "Large",
+            "Very large",
+            "Too large"
+          ],
+          "ymin": 0,
+          "ymax": 4,
+          "ydecimals": 0,
+          "yprefix": "£",
+          "yl": "Cost per loaf",
+          "xl": "Scale of output",
+          "values": false,
+          "marks": [
+            {
+              "s": 0,
+              "i": 2,
+              "l": "Lowest cost",
+              "c": "good",
+              "dy": -26
+            },
+            {
+              "s": 0,
+              "i": 4,
+              "l": "Diseconomies of scale",
+              "c": "bad",
+              "dy": -26
+            }
+          ],
+          "note": "Size brings delay, confusion and weaker supervision, so costs rise again"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Too many layers",
+              "s": "instructions pass through several levels",
+              "c": "accent"
+            },
+            {
+              "l": "Messages arrive late",
+              "s": "or distorted on the way down",
+              "c": "warn"
+            },
+            {
+              "l": "Separate plans",
+              "s": "each part follows its own plan",
+              "c": "accent2"
+            },
+            {
+              "l": "Waste and missed orders",
+              "s": "duplicated effort and delays",
+              "c": "bad"
+            }
+          ],
+          "note": "Poor communication and weak coordination both raise cost per unit"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

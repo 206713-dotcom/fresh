@@ -1138,11 +1138,17 @@ $('lyMusic').addEventListener('click', () => {
   $('lyMusic').setAttribute('aria-pressed', musicWanted ? 'true' : 'false');
   try { localStorage.setItem('anf-music', musicWanted ? 'on' : 'off'); } catch (e) { /* ignore */ }
 });
-// browsers only allow sound after a click or key press, so start on the first one
-const FIRST = ['pointerdown', 'keydown', 'click'];
-const firstTouch = () => { if (musicWanted) ambient.start(); for (const t of FIRST) window.removeEventListener(t, firstTouch, true); };
-for (const t of FIRST) window.addEventListener(t, firstTouch, true);
-document.addEventListener('visibilitychange', () => { if (!ambient.ctx) return; if (document.hidden) ambient.ctx.suspend(); else if (ambient.on) ambient.ctx.resume(); });
+// Browsers only allow sound after a click, tap or key press. iPhone and iPad don't count pointerdown,
+// and can suspend audio again after the screen locks or another app plays sound, so keep listening:
+// each real activation retries until the audio is actually running (it's a no-op once it is).
+const GESTURES = ['touchend', 'click', 'keydown'];
+const wakeAudio = () => { if (musicWanted && !ambient.running) ambient.start(); };
+for (const t of GESTURES) window.addEventListener(t, wakeAudio, true);
+document.addEventListener('visibilitychange', () => {
+  if (!ambient.ctx) return;
+  if (document.hidden) ambient.ctx.suspend();
+  else if (ambient.on) { const p = ambient.ctx.resume(); if (p && p.catch) p.catch(() => {}); }
+});
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !document.querySelector('.wheel')) {
     if (document.body.classList.contains('shot')) { document.body.classList.remove('shot'); return; }

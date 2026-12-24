@@ -1,0 +1,80 @@
+/* Since 1958 on phones and iPads. Loaded after style.css; it only adds to it.
+   - every screen: the news page's headlines are dark on its paper (a later h2/h3 rule turned them pale blue)
+   - touch screens: search fields at 16px (no zoom on focus), controls at least 44px to tap
+   - phones: the ☰ menu opens as one solid sheet in a grid, so every item shows without scrolling over the clock
+   - iPad portrait: the right column ends above the Exhibition and Galaxies buttons, which sit under it,
+     and the title no longer runs under the column */
+
+/* ---------- every screen ---------- */
+#news .n-main h2, #news .n-side h3 { color: #1c1a16; }
+
+/* ---------- touch screens ---------- */
+@media (pointer: coarse), (max-width: 760px) {
+  .psearch .ps-in, #objSearch input { font-size: 16px; }
+}
+@media (pointer: coarse) {
+  /* small controls get a larger invisible hit area, so their look does not change */
+  /* (goFresh, the arrows and the two close buttons are already positioned; these four are not) */
+  #brand #brandDevs, .p-close, .p-back, .n-x { position: relative; }
+  #brand #brandDevs::after, #goFresh::after, #overlay .arrow::after, .p-close::after, .p-back::after, #devCard .dv-x::after, .n-x::after, .ab-x::after { content: ""; position: absolute; inset: -6px; }
+  #brand #brandDevs::after { inset: -12px -4px; }
+  #overlay .arrow::after { inset: -8px -2px; }
+  .p-back::after { inset: -10px -4px; }
+  .p-close { width: 36px; height: 36px; }
+  #tlToggle, #objFind { min-height: 40px; }
+  .travel button, .list .pick button { min-height: 44px; }
+  .ev-filters button { min-height: 34px; padding-inline: 12px; }
+  .n-btns button, .n-foot button { min-height: 44px; }
+}
+
+/* ---------- phones (portrait) ---------- */
+@media (max-width: 760px) {
+  /* the time controls: bigger buttons, still on one row */
+  #clock .controls { gap: 5px; }
+  #clock .controls .ic { width: 42px; height: 40px; }
+  #clock .controls .ic.play { width: 52px; }
+  #clock .md button { min-height: 32px; }
+  #clock .next { font-size: 13.5px; padding: 7px 9px; }
+  /* reading text in the panel: 14px and up */
+  .home .home-sum { font-size: 13.5px; }
+  #panel .sub { font-size: 14px; }
+}
+
+/* ---------- phones, portrait and landscape: the ☰ menu as one solid sheet ---------- */
+@media (max-width: 760px), (min-width: 761px) and (max-height: 520px) {
+  #tools.open {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); align-content: start; gap: 6px;
+    width: calc(100vw - 8px); max-width: none; margin: -8px 0 0 -8px; padding: 8px;
+    max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px);
+    background: rgba(7, 11, 19, 0.96); border: 1px solid var(--line-strong, rgba(146, 191, 227, 0.3)); border-radius: 14px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+  }
+  #tools.open > #menuBtn { grid-column: 1 / -1; }
+  #tools.open > .tool:not(#menuBtn), #tools.open > #moreBox > .tool { min-width: 0 !important; width: 100%; min-height: 44px; }
+  #tools.open #goMuseum, #tools.open #goBeyond { position: static; width: 100%; height: auto; min-height: 44px; padding: 8px 12px; right: auto; bottom: auto; }
+}
+@media (min-width: 761px) and (max-height: 520px) {
+  #tools.open { width: calc(100vw - 28px); margin: -6px 0 0 -6px; padding: 6px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); max-height: calc(100dvh - 64px); }
+  #tools.open > .tool:not(#menuBtn), #tools.open > #moreBox > .tool { min-height: 40px; padding-block: 6px; }
+}
+
+/* ---------- iPad portrait (and other touch tablets under 1100px wide) ---------- */
+@media (min-width: 761px) and (max-width: 1100px) and (min-height: 521px) and (pointer: coarse) {
+  #right { bottom: 70px; }
+  #tools #goMuseum { width: 140px; right: 152px; bottom: 12px; height: 48px; letter-spacing: 0.12em; }
+  #tools #goBeyond { width: 136px; right: 8px; bottom: 12px; }
+  #timeline { right: 304px; }
+  #evlist { right: 304px; }
+  #brand { max-width: calc(100vw - 118px - 300px); }
+  #brand h1 .by { display: none; }
+  #hint { left: calc((100vw - 300px) / 2); max-width: calc(100vw - 340px); }
+}
+
+/* touch: finger-size targets for the HUD controls (their look is unchanged) */
+@media (pointer: coarse) {
+  #timeline button.tl-tick, #clock button, header#brand #brandDevs { position: relative; }
+  #timeline button.tl-tick::after { content: ""; position: absolute; left: -4px; right: -4px; top: -13px; bottom: -13px; }
+  #clock button::after, header#brand #brandDevs::after { content: ""; position: absolute; inset: -9px; }
+  #overlay button.arrow { min-height: 44px; }
+  a#goFresh { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+}

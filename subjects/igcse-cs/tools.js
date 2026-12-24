@@ -4,11 +4,11 @@ const pad = (b, n) => b.padStart(n, '0');
 const nib = b => b.replace(/(.{4})(?=.)/g, '$1 ');
 
 export const TOOLS = [
-  {id: 'convert', name: 'Number converter'},
-  {id: 'add', name: 'Binary addition & shifts'},
-  {id: 'twos', name: "Two's complement"},
-  {id: 'filesize', name: 'File size'},
-  {id: 'logic', name: 'Truth tables'},
+  {id: 'convert', name: 'Number converter', blurb: 'Denary, binary and hex, with the place-value working.'},
+  {id: 'add', name: 'Binary addition & shifts', blurb: 'Add two bytes, spot an overflow, shift left and right.'},
+  {id: 'twos', name: "Two's complement", blurb: 'Negative numbers in 8 bits, in both directions.'},
+  {id: 'filesize', name: 'File size', blurb: 'Image and sound file sizes, with the units worked out.'},
+  {id: 'logic', name: 'Truth tables', blurb: 'Type any logic expression and get the full truth table.'},
 ];
 
 export function mountTool(id, root) {

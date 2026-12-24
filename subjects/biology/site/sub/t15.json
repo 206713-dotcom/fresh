@@ -1,0 +1,954 @@
+{
+ "topic": "t15",
+ "subtopics": [
+  {
+   "code": "15.1",
+   "title": "Drugs",
+   "from": [
+    "lesson-t15",
+    "lesson-t15-detail-drugs",
+    "lesson-gis-y10-antibiotics"
+   ],
+   "first": "A drug is any substance taken into the body that changes the chemical reactions in it. Antibiotics are drugs that treat bacterial infections, but they do not affect viruses. Some bacteria are resistant to antibiotics, so antibiotics should be used only when essential.",
+   "notes": [
+    "## What a drug is",
+    "!def Drug | Any substance taken into the body that modifies or affects chemical reactions in the body.",
+    "Both parts are needed in the definition: **taken into the body**, and **modifies or affects chemical reactions** in the body.",
+    "- **Medicines** are drugs used to treat or prevent disease or relieve symptoms, such as antibiotics and insulin.",
+    "- Not every drug is a medicine: caffeine in coffee is a drug because it affects reactions in the body, but it does not treat disease.",
+    "| Substance | A drug? | A medicine? | Why |",
+    "| Penicillin | Yes | Yes | An antibiotic that treats bacterial infections |",
+    "| Insulin injection | Yes | Yes | Treats type 1 diabetes |",
+    "| Caffeine in coffee | Yes | No | Affects chemical reactions but does not treat disease |",
+    "## Antibiotics treat bacterial infections",
+    "**Antibiotics** are drugs used for the **treatment of bacterial infections**. They **kill bacteria** or stop them growing and multiplying inside the body, which gives the immune system time to remove the rest.",
+    "- Penicillin, made by a mould, was the first antibiotic.",
+    "- Antibiotics work by affecting structures or reactions that bacterial cells have, for example making the cell wall or protein synthesis.",
+    "- A course of antibiotics should be taken exactly as prescribed and completed.",
+    "| Infection | Caused by | Will an antibiotic help? |",
+    "| Tuberculosis | Bacterium | Yes, unless the bacteria are resistant |",
+    "| Cholera | Bacterium | Yes, alongside rehydration |",
+    "| Common cold | Virus | No |",
+    "| Influenza | Virus | No |",
+    "## Antibiotics do not affect viruses",
+    "**Antibiotics kill bacteria but do not affect viruses.**",
+    "| Feature | Bacterium | Virus |",
+    "| A living cell? | Yes | No |",
+    "| Cell wall | Present | Absent |",
+    "| Ribosomes | Present | Absent |",
+    "| Genetic material | Circular DNA, often plasmids | Inside a protein coat |",
+    "| Reproduces | On its own | Only inside a host cell |",
+    "| Affected by antibiotics? | Yes, unless resistant | No |",
+    "Viruses are not cells and do not have the structures and reactions that antibiotics act on, so antibiotics have nothing to act on.",
+    "Colds and flu are caused by viruses, so an antibiotic will not cure them; the immune system has to deal with the virus. Giving antibiotics for a viral infection does not help the patient and only exposes bacteria in the body to the antibiotic.",
+    "!warn Antibiotics are not antibodies. An antibiotic is a drug taken into the body; an antibody is a protein made by lymphocytes.",
+    "## Antibiotic resistance",
+    "**Some bacteria are resistant to antibiotics, which reduces the effectiveness of antibiotics.** Resistant bacteria are not killed by the antibiotic, so infections they cause are harder to treat.",
+    "!warn The bacteria become resistant, not the patient. Write 'the bacteria are resistant'.",
+    "## Testing antibiotics on an agar plate",
+    "- Spread bacteria evenly over a sterile agar plate.",
+    "- Place small paper discs soaked in different antibiotics on the surface, and a control disc with no antibiotic.",
+    "- Seal and incubate at about 25 °C (not 37 °C, to reduce the risk of growing human pathogens).",
+    "- A **clear zone** forms around a disc where bacteria are killed or cannot grow. The **larger the clear zone**, the more effective the antibiotic against that bacterium.",
+    "- No clear zone means the bacteria are resistant to that antibiotic.",
+    "| Disc | Diameter of clear zone / mm | Conclusion |",
+    "| Antibiotic A | 24 | Most effective against these bacteria |",
+    "| Antibiotic B | 12 | Less effective |",
+    "| Antibiotic C | 0 | Bacteria are resistant to it |",
+    "| Control (no antibiotic) | 0 | The disc alone does not stop growth |",
+    "The area of a clear zone is πr², where r is half the diameter.",
+    "## How resistance develops [Extended]",
+    "- By chance, a **random mutation** makes a bacterium resistant. The antibiotic does not cause the mutation.",
+    "- When the antibiotic is used, it kills the **non-resistant** (susceptible) bacteria.",
+    "- The **resistant bacteria survive** and **reproduce**, passing on the resistance allele.",
+    "- Over many generations the **proportion of resistant bacteria increases**. This is natural selection (Topic 18).",
+    "Bacteria reproduce asexually and quickly, so resistance can spread through a population in a short time.",
+    "## Limiting the development of resistant bacteria such as MRSA [Extended]",
+    "**MRSA** is a strain of the bacterium *Staphylococcus aureus* that is resistant to many commonly used antibiotics, so its infections are very hard to treat.",
+    "**Using antibiotics only when essential** limits the development of resistant bacteria:",
+    "- each use of an antibiotic kills susceptible bacteria and **selects** for any resistant ones",
+    "- using antibiotics less often means fewer chances for resistant bacteria to survive and multiply",
+    "- so do not use them for viral infections or mild infections the body can clear itself",
+    "| Action | Why it helps |",
+    "| Use antibiotics only when essential | Bacteria exposed less often, so less selection for resistance |",
+    "| Do not use them for viral infections | No benefit to the patient; only exposes bacteria |",
+    "| Complete the prescribed course | Kills as many bacteria as possible, so fewer survive to multiply |",
+    "### Reading data on a course of antibiotics [Extended]",
+    "The number of bacteria falls steeply at first as non-resistant bacteria are killed, then more slowly. If treatment stops early, the number can rise again, and the surviving population contains a higher proportion of resistant bacteria.",
+    "!key Antibiotics kill bacteria but not viruses. Resistant bacteria survive antibiotics, so antibiotics should be used only when essential."
+   ],
+   "watch": [
+    "Saying antibiotics kill viruses or cure colds and flu. They do not affect viruses.",
+    "Saying the patient becomes resistant. The bacteria are resistant.",
+    "Saying bacteria 'get used to' an antibiotic or that the antibiotic causes resistance. A random mutation gives resistance, and resistant bacteria are selected.",
+    "Confusing antibiotics with antibodies."
+   ],
+   "marks": [
+    [
+     "Describe a drug",
+     "any substance **taken into the body** ; that **modifies / affects chemical reactions** in the body"
+    ],
+    [
+     "Use of antibiotics",
+     "**treatment of bacterial infections** ; **kill bacteria** / stop them growing"
+    ],
+    [
+     "Effect of antibiotics on viruses",
+     "antibiotics **do not affect viruses** / kill bacteria but **not viruses**"
+    ],
+    [
+     "Why antibiotics do not affect viruses",
+     "viruses are **not cells** ; lack the **structures / reactions** antibiotics act on (e.g. no cell wall)"
+    ],
+    [
+     "What resistance means for treatment",
+     "some bacteria are **resistant** ; **not killed** by the antibiotic ; **reduces the effectiveness** of antibiotics"
+    ],
+    [
+     "Most effective antibiotic on an agar plate",
+     "**largest clear zone** ; bacteria **killed / could not grow**"
+    ],
+    [
+     "No clear zone around an antibiotic disc",
+     "bacteria are **resistant** to that antibiotic"
+    ],
+    [
+     "How a resistant population develops [Extended]",
+     "**random mutation** ; antibiotic **kills non-resistant** bacteria ; **resistant survive** and **reproduce** ; pass on **resistance allele** ; **natural selection**"
+    ],
+    [
+     "Why use antibiotics only when essential [Extended]",
+     "**fewer** bacteria **exposed** / **less selection** for resistance ; fewer resistant bacteria **survive and multiply** ; limits **MRSA**"
+    ],
+    [
+     "What MRSA is [Extended]",
+     "a strain of bacteria **resistant to many antibiotics** ; **hard to treat**"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "e-t15-01",
+   "tier": "supplement",
+   "subs": [
+    "15.1"
+   ],
+   "intro": "A doctor sees two patients. Patient 1 has a cold. Patient 2 has a throat infection caused by bacteria.",
+   "figs": [
+    {
+     "id": "Fig. 1.1",
+     "kind": "art",
+     "key": "cs-B14.1",
+     "letters": {
+      "A": "cell wall",
+      "B": "plasmid",
+      "C": "circular DNA",
+      "D": "protein coat"
+     },
+     "caption": "Fig. 1.1 shows a bacterium and a virus."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Describe what is meant by the term drug.",
+     "max": 2,
+     "rubric": [
+      "(any) substance taken into the body ;",
+      "that modifies / affects chemical reactions in the body ;"
+     ],
+     "explanation": "A drug is any substance taken into the body that modifies or affects chemical reactions in the body."
+    },
+    {
+     "label": "(b)(i)",
+     "fig": "Fig. 1.1",
+     "stem": "Identify structures A, B, C and D on Fig. 1.1.",
+     "max": 4,
+     "rubric": [
+      "A cell wall ;",
+      "B plasmid ;",
+      "C circular DNA ;",
+      "D protein coat ;"
+     ],
+     "explanation": "A is the cell wall, B a plasmid, C the circular DNA and D the protein coat of the virus."
+    },
+    {
+     "label": "(b)(ii)",
+     "fig": "Fig. 1.1",
+     "stem": "Use Fig. 1.1 to suggest why antibiotics do not affect viruses.",
+     "max": 2,
+     "rubric": [
+      "viruses are not cells ;",
+      "no cell wall / lack the structures antibiotics act on ;",
+      "only protein coat and genetic material ; max 2"
+     ],
+     "explanation": "A virus is not a cell: it is only genetic material in a protein coat, with no cell wall or other structures for an antibiotic to act on."
+    },
+    {
+     "label": "(c)",
+     "stem": "Explain why the doctor prescribes an antibiotic for patient 2 but not for patient 1.",
+     "max": 3,
+     "rubric": [
+      "a cold is caused by a virus ;",
+      "antibiotics do not affect viruses ;",
+      "antibiotics kill bacteria / stop bacteria growing (so treat patient 2) ;",
+      "giving antibiotics to patient 1 has no benefit / only exposes bacteria ; max 3"
+     ],
+     "explanation": "Patient 1's cold is caused by a virus and antibiotics do not affect viruses, so an antibiotic would not help. Patient 2's infection is caused by bacteria, which antibiotics kill or stop growing."
+    },
+    {
+     "label": "(d)",
+     "type": "mcq",
+     "stem": "Which substance is a drug but not a medicine?",
+     "options": [
+      "penicillin",
+      "insulin injection",
+      "caffeine in coffee",
+      "an antibiotic"
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "Caffeine affects chemical reactions in the body, so it is a drug, but it is not taken to treat disease."
+    }
+   ]
+  },
+  {
+   "id": "e-t15-02",
+   "tier": "core",
+   "subs": [
+    "15.1"
+   ],
+   "intro": "A student tested four antibiotics, P, Q, R and S, against one type of bacterium. Bacteria were spread on an agar plate, and paper discs soaked in each antibiotic were placed on it. A fifth disc was soaked in sterile water. The plate was incubated at 25 °C for two days and the diameter of the clear zone around each disc was measured.",
+   "figs": [
+    {
+     "id": "Fig. 2.1",
+     "kind": "graph",
+     "type": "bar",
+     "caption": "Fig. 2.1 shows the diameter of the clear zones.",
+     "x": {
+      "label": "Disc",
+      "categories": [
+       "P",
+       "Q",
+       "R",
+       "S",
+       "Water"
+      ]
+     },
+     "y": {
+      "label": "Diameter of clear zone / mm",
+      "min": 0,
+      "max": 30,
+      "step": 5
+     },
+     "series": [
+      {
+       "name": "Clear zone",
+       "points": [
+        [
+         0,
+         18
+        ],
+        [
+         1,
+         26
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         3,
+         9
+        ],
+        [
+         4,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Explain why a clear zone forms around some discs.",
+     "max": 2,
+     "rubric": [
+      "antibiotic diffuses into the agar ;",
+      "bacteria killed / cannot grow (in that area) ;"
+     ],
+     "explanation": "The antibiotic diffuses out of the disc into the agar and kills the bacteria or stops them growing, so the agar there stays clear."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 2.1",
+     "stem": "State which antibiotic is most effective against these bacteria and give a reason.",
+     "max": 2,
+     "rubric": [
+      "Q ;",
+      "largest clear zone / 26 mm ;"
+     ],
+     "explanation": "Q is the most effective, because it has the largest clear zone, 26 mm."
+    },
+    {
+     "label": "(c)",
+     "fig": "Fig. 2.1",
+     "stem": "Suggest what the result for antibiotic R shows.",
+     "max": 1,
+     "rubric": [
+      "the bacteria are resistant to R / R has no effect on these bacteria ;"
+     ],
+     "explanation": "The bacteria are resistant to antibiotic R."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain the purpose of the disc soaked in sterile water.",
+     "max": 1,
+     "rubric": [
+      "control / to show the disc alone (or water) does not stop growth ;"
+     ],
+     "explanation": "It is a control, showing that the paper disc and water alone do not stop the bacteria growing."
+    },
+    {
+     "label": "(e)",
+     "fig": "Fig. 2.1",
+     "stem": "Calculate the area of the clear zone around disc P. Use the formula area = πr² and π = 3.14.",
+     "max": 2,
+     "rubric": [
+      "r = 9 (mm) / 3.14 × 9 × 9 ;",
+      "254 mm² ; A 254.3"
+     ],
+     "explanation": "Radius = 18 ÷ 2 = 9 mm. Area = 3.14 × 9² = 254 mm²."
+    },
+    {
+     "label": "(f)",
+     "stem": "State why the plate was incubated at 25 °C rather than 37 °C.",
+     "max": 1,
+     "rubric": [
+      "to reduce the risk of growing pathogens / bacteria harmful to humans ;"
+     ],
+     "explanation": "At 25 °C there is less risk of growing bacteria that cause disease in humans, which grow best at body temperature."
+    }
+   ]
+  },
+  {
+   "id": "e-t15-03",
+   "tier": "supplement",
+   "subs": [
+    "15.1"
+   ],
+   "intro": "A patient with a bacterial infection took an antibiotic for 4 days, then stopped because she felt better. The number of bacteria in samples from her infection was estimated each day.",
+   "figs": [
+    {
+     "id": "Fig. 3.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 3.1 shows the number of bacteria.",
+     "x": {
+      "label": "Time / days",
+      "min": 0,
+      "max": 10,
+      "step": 1
+     },
+     "y": {
+      "label": "Number of bacteria / millions per cm³",
+      "min": 0,
+      "max": 100,
+      "step": 10
+     },
+     "series": [
+      {
+       "name": "Bacteria",
+       "points": [
+        [
+         0,
+         80
+        ],
+        [
+         1,
+         45
+        ],
+        [
+         2,
+         22
+        ],
+        [
+         3,
+         12
+        ],
+        [
+         4,
+         8
+        ],
+        [
+         5,
+         10
+        ],
+        [
+         6,
+         16
+        ],
+        [
+         7,
+         26
+        ],
+        [
+         8,
+         40
+        ],
+        [
+         9,
+         58
+        ],
+        [
+         10,
+         78
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 3.1",
+     "stem": "Describe the changes in the number of bacteria shown in Fig. 3.1.",
+     "max": 3,
+     "rubric": [
+      "decreases from day 0 to day 4 ;",
+      "steeply at first, then more slowly ;",
+      "from 80 to 8 million per cm³ ;",
+      "increases after day 4 / when treatment stopped ;",
+      "to 78 million per cm³ at day 10 ; max 3"
+     ],
+     "explanation": "The number falls steeply at first and then more slowly, from 80 million per cm³ at day 0 to 8 million per cm³ at day 4. After she stops taking the antibiotic it rises again, to 78 million per cm³ at day 10."
+    },
+    {
+     "label": "(b)",
+     "stem": "Suggest why the bacteria present at day 10 are more likely to be resistant to the antibiotic than those at day 0.",
+     "max": 4,
+     "rubric": [
+      "(by day 4) non-resistant bacteria killed ;",
+      "resistant bacteria survived ;",
+      "resistant bacteria reproduced ;",
+      "passed on resistance allele / gene ;",
+      "proportion of resistant bacteria increased / natural selection ; max 4"
+     ],
+     "explanation": "The antibiotic killed the non-resistant bacteria first. The bacteria that survived to day 4 were more likely to be resistant. When treatment stopped, they reproduced and passed on the resistance allele, so a higher proportion of the population at day 10 is resistant. This is natural selection."
+    },
+    {
+     "label": "(c)",
+     "stem": "Explain how resistance first arises in a population of bacteria.",
+     "max": 2,
+     "rubric": [
+      "(random) mutation ;",
+      "by chance / not caused by the antibiotic ;"
+     ],
+     "explanation": "Resistance arises by a random mutation in a bacterium; it happens by chance and is not caused by the antibiotic."
+    },
+    {
+     "label": "(d)",
+     "stem": "State why antibiotic resistance is a problem in treating disease.",
+     "max": 1,
+     "rubric": [
+      "reduces effectiveness of antibiotics / infections harder to treat ;"
+     ],
+     "explanation": "Resistance reduces the effectiveness of antibiotics, so infections become harder to treat."
+    }
+   ]
+  },
+  {
+   "id": "e-t15-04",
+   "tier": "supplement",
+   "subs": [
+    "15.1"
+   ],
+   "intro": "Table 4.1 shows the percentage of infections caused by one species of bacterium that were resistant to a common antibiotic in a hospital, before and after a new policy to prescribe antibiotics only when essential.",
+   "figs": [
+    {
+     "id": "Table 4.1",
+     "kind": "table",
+     "caption": "Table 4.1 shows the results.",
+     "headers": [
+      "Year",
+      "Antibiotic prescriptions / thousands per year",
+      "Infections resistant to the antibiotic / %"
+     ],
+     "rows": [
+      [
+       "2016",
+       "52",
+       "34"
+      ],
+      [
+       "2018",
+       "55",
+       "38"
+      ],
+      [
+       "2020 (policy starts)",
+       "41",
+       "37"
+      ],
+      [
+       "2022",
+       "33",
+       "31"
+      ],
+      [
+       "2024",
+       "30",
+       "26"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Table 4.1",
+     "stem": "Calculate the percentage decrease in antibiotic prescriptions between 2018 and 2024.",
+     "max": 2,
+     "rubric": [
+      "(55 − 30) ÷ 55 × 100 ;",
+      "45.5 (%) ; A 45 / 45.45"
+     ],
+     "explanation": "(55 − 30) ÷ 55 × 100 = 45.5%."
+    },
+    {
+     "label": "(b)",
+     "fig": "Table 4.1",
+     "stem": "Describe how the percentage of resistant infections changed after the policy started.",
+     "max": 2,
+     "rubric": [
+      "decreased ;",
+      "from 37% in 2020 to 26% in 2024 ;"
+     ],
+     "explanation": "The percentage of resistant infections decreased, from 37% in 2020 to 26% in 2024."
+    },
+    {
+     "label": "(c)",
+     "stem": "Explain how using antibiotics only when essential can limit the development of resistant bacteria such as MRSA.",
+     "max": 3,
+     "rubric": [
+      "bacteria exposed to antibiotics less often ;",
+      "less selection for resistant bacteria ;",
+      "fewer resistant bacteria survive (when non-resistant are killed) ;",
+      "so fewer resistant bacteria reproduce / pass on resistance ; max 3"
+     ],
+     "explanation": "Using antibiotics less often means bacteria are exposed to them less often. Each exposure kills non-resistant bacteria and selects resistant ones, so with fewer exposures fewer resistant bacteria survive and reproduce, and resistance spreads less."
+    },
+    {
+     "label": "(d)",
+     "stem": "Suggest one reason why the data in Table 4.1 do not prove that the policy caused the fall in resistant infections.",
+     "max": 1,
+     "rubric": [
+      "other factors may have changed / e.g. better hygiene / fewer patients / correlation does not show cause / only one hospital ;"
+     ],
+     "explanation": "Other factors, such as better hygiene in the hospital, may also have changed over the same years, so the data show a correlation but not a cause."
+    },
+    {
+     "label": "(e)",
+     "stem": "State what MRSA is.",
+     "max": 1,
+     "rubric": [
+      "a strain of bacteria resistant to many antibiotics ; A Staphylococcus aureus resistant to antibiotics"
+     ],
+     "explanation": "MRSA is a strain of the bacterium Staphylococcus aureus that is resistant to many antibiotics."
+    }
+   ]
+  },
+  {
+   "id": "e-t15-05",
+   "tier": "core",
+   "subs": [
+    "15.1"
+   ],
+   "intro": "Antibiotics are among the most important medicines. A newspaper printed four statements about them.",
+   "parts": [
+    {
+     "label": "(a)",
+     "type": "mcq",
+     "stem": "Which statement is correct?",
+     "options": [
+      "Antibiotics cure influenza.",
+      "Antibiotics kill bacteria but do not affect viruses.",
+      "Antibiotics are antibodies made by white blood cells.",
+      "Antibiotics make the patient resistant to disease."
+     ],
+     "correct": 1,
+     "max": 1,
+     "explanation": "Antibiotics kill bacteria (or stop them growing) but do not affect viruses such as influenza."
+    },
+    {
+     "label": "(b)",
+     "stem": "Describe the use of antibiotics.",
+     "max": 2,
+     "rubric": [
+      "to treat bacterial infections ;",
+      "kill bacteria / stop bacteria growing or multiplying ;"
+     ],
+     "explanation": "Antibiotics are used to treat bacterial infections; they kill bacteria or stop them multiplying."
+    },
+    {
+     "label": "(c)",
+     "stem": "One statement said: 'Some patients have become resistant to antibiotics.' Rewrite this statement correctly.",
+     "max": 1,
+     "rubric": [
+      "some bacteria are resistant to antibiotics ; R patient resistant"
+     ],
+     "explanation": "Some bacteria are resistant to antibiotics."
+    },
+    {
+     "label": "(d)",
+     "stem": "State the effect of antibiotic resistance on the treatment of bacterial infections.",
+     "max": 1,
+     "rubric": [
+      "reduces the effectiveness of antibiotics / infections harder to treat ;"
+     ],
+     "explanation": "It reduces the effectiveness of antibiotics."
+    },
+    {
+     "label": "(e)",
+     "stem": "A patient feels better after three days of a seven-day course of antibiotics. Explain why she should still complete the course.",
+     "max": 2,
+     "rubric": [
+      "not all bacteria killed yet / some bacteria still present ;",
+      "completing course kills as many bacteria as possible / bacteria could multiply again / infection could return ;"
+     ],
+     "explanation": "After three days some bacteria are still alive. Completing the course kills as many bacteria as possible, so they cannot multiply again and the infection does not return."
+    },
+    {
+     "label": "(f)",
+     "stem": "State one disease caused by a virus that cannot be treated with antibiotics.",
+     "max": 1,
+     "rubric": [
+      "common cold / influenza / flu / HIV ;"
+     ],
+     "explanation": "Influenza."
+    }
+   ]
+  },
+  {
+   "id": "e-t15-06",
+   "tier": "supplement",
+   "subs": [
+    "15.1"
+   ],
+   "intro": "Scientists grew a population of bacteria in a liquid containing a low concentration of an antibiotic. Every day they transferred a sample of the bacteria to fresh liquid containing the antibiotic and tested the bacteria.",
+   "figs": [
+    {
+     "id": "Table 6.1",
+     "kind": "table",
+     "caption": "Table 6.1 shows the percentage of bacteria in the population that were resistant.",
+     "headers": [
+      "Day",
+      "Resistant bacteria / %"
+     ],
+     "rows": [
+      [
+       "0",
+       "0.1"
+      ],
+      [
+       "2",
+       "2"
+      ],
+      [
+       "4",
+       "15"
+      ],
+      [
+       "6",
+       "52"
+      ],
+      [
+       "8",
+       "88"
+      ],
+      [
+       "10",
+       "97"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Table 6.1",
+     "stem": "Describe the change in the percentage of resistant bacteria.",
+     "max": 2,
+     "rubric": [
+      "increases (over 10 days) ;",
+      "from 0.1% to 97% / slowly at first then rapidly (between day 4 and 8) ;"
+     ],
+     "explanation": "The percentage of resistant bacteria increases from 0.1% on day 0 to 97% on day 10, slowly at first and then rapidly between day 4 and day 8."
+    },
+    {
+     "label": "(b)",
+     "stem": "Explain the change shown in Table 6.1.",
+     "max": 4,
+     "rubric": [
+      "resistance present from (random) mutation ;",
+      "antibiotic kills non-resistant bacteria ;",
+      "resistant bacteria survive ;",
+      "reproduce / divide ;",
+      "pass on resistance allele ;",
+      "natural selection ; max 4"
+     ],
+     "explanation": "A few bacteria were already resistant because of a random mutation. The antibiotic killed the non-resistant bacteria, while the resistant ones survived, reproduced and passed on the resistance allele. Each day the proportion of resistant bacteria increased: natural selection."
+    },
+    {
+     "label": "(c)",
+     "stem": "Suggest why resistance spread through the population in only a few days.",
+     "max": 1,
+     "rubric": [
+      "bacteria reproduce (asexually) very quickly / short generation time ;"
+     ],
+     "explanation": "Bacteria reproduce asexually very quickly, so there are many generations in a few days."
+    },
+    {
+     "label": "(d)",
+     "stem": "Use these results to explain why doctors should prescribe antibiotics only when they are essential.",
+     "max": 2,
+     "rubric": [
+      "each use of antibiotic selects for resistant bacteria ;",
+      "less use means fewer resistant bacteria survive and multiply / limits strains such as MRSA ;"
+     ],
+     "explanation": "Each time an antibiotic is used it selects for resistant bacteria, as in the experiment. Using antibiotics only when essential gives resistant bacteria fewer chances to survive and multiply, limiting strains such as MRSA."
+    },
+    {
+     "label": "(e)",
+     "type": "mcq",
+     "stem": "Which describes MRSA?",
+     "options": [
+      "a virus that causes flu",
+      "an antibiotic made by a mould",
+      "a strain of bacteria resistant to many antibiotics",
+      "an antibody against bacteria"
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "MRSA is a strain of Staphylococcus aureus resistant to many antibiotics."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "Drug",
+   "back": "Any substance taken into the body that modifies or affects chemical reactions in the body."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "Medicine",
+   "back": "A drug used to treat or prevent disease or relieve symptoms."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "Example of a drug that is not a medicine",
+   "back": "Caffeine in coffee."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "Antibiotic",
+   "back": "A drug used to treat bacterial infections."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "What antibiotics do to bacteria",
+   "back": "Kill them or stop them growing and multiplying."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "Effect of antibiotics on viruses",
+   "back": "None: antibiotics do not affect viruses."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "Why antibiotics cannot affect viruses",
+   "back": "Viruses are not cells and lack the structures antibiotics act on."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "Can antibiotics cure a cold?",
+   "back": "No. Colds are caused by viruses."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "Can antibiotics treat tuberculosis?",
+   "back": "Yes: it is caused by a bacterium (unless the bacteria are resistant)."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "First antibiotic, made by a mould",
+   "back": "Penicillin."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "Resistant bacteria",
+   "back": "Bacteria not killed by an antibiotic."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "Effect of resistance on antibiotics",
+   "back": "Reduces their effectiveness; infections are harder to treat."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "Who becomes resistant: the patient or the bacteria?",
+   "back": "The bacteria."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "Antibiotic or antibody: which is made by lymphocytes?",
+   "back": "Antibody. An antibiotic is a drug."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "Clear zone around an antibiotic disc",
+   "back": "Area where bacteria were killed or could not grow."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "Most effective antibiotic on an agar plate",
+   "back": "The one with the largest clear zone."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "No clear zone around an antibiotic disc",
+   "back": "The bacteria are resistant to it."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "Incubation temperature for school agar plates",
+   "back": "About 25 °C, to reduce the risk of growing human pathogens."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "Area of a circular clear zone",
+   "back": "πr², with r half the diameter."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "Structures a bacterium has that a virus lacks",
+   "back": "Cell wall, cytoplasm, ribosomes, cell membrane."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "What a virus is made of",
+   "back": "Genetic material inside a protein coat."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "Control disc on an antibiotic plate",
+   "back": "Disc with no antibiotic (e.g. sterile water): shows the disc alone does not stop growth."
+  },
+  {
+   "sub": "15.1",
+   "tier": "supplement",
+   "front": "MRSA",
+   "back": "A strain of Staphylococcus aureus resistant to many antibiotics."
+  },
+  {
+   "sub": "15.1",
+   "tier": "supplement",
+   "front": "How resistance first arises",
+   "back": "A random mutation in a bacterium, by chance."
+  },
+  {
+   "sub": "15.1",
+   "tier": "supplement",
+   "front": "Does the antibiotic cause the resistance mutation?",
+   "back": "No. It was already present; the antibiotic selects for it."
+  },
+  {
+   "sub": "15.1",
+   "tier": "supplement",
+   "front": "What the antibiotic does to non-resistant bacteria",
+   "back": "Kills them, leaving resistant bacteria to survive."
+  },
+  {
+   "sub": "15.1",
+   "tier": "supplement",
+   "front": "How resistance spreads in a population",
+   "back": "Resistant bacteria survive, reproduce and pass on the resistance allele."
+  },
+  {
+   "sub": "15.1",
+   "tier": "supplement",
+   "front": "Process by which resistant bacteria increase",
+   "back": "Natural selection."
+  },
+  {
+   "sub": "15.1",
+   "tier": "supplement",
+   "front": "Why use antibiotics only when essential",
+   "back": "Fewer exposures, less selection, so fewer resistant bacteria survive and multiply."
+  },
+  {
+   "sub": "15.1",
+   "tier": "supplement",
+   "front": "Why resistance can spread in days",
+   "back": "Bacteria reproduce asexually and very quickly."
+  },
+  {
+   "sub": "15.1",
+   "tier": "supplement",
+   "front": "Why complete a course of antibiotics?",
+   "back": "Kills as many bacteria as possible, so fewer survive to multiply."
+  },
+  {
+   "sub": "15.1",
+   "tier": "supplement",
+   "front": "Bacteria numbers if a course stops early",
+   "back": "Rise again, with a higher proportion resistant."
+  },
+  {
+   "sub": "15.1",
+   "tier": "supplement",
+   "front": "Selection pressure in antibiotic resistance",
+   "back": "The antibiotic."
+  },
+  {
+   "sub": "15.1",
+   "tier": "supplement",
+   "front": "Why antibiotics should not be given for viral infections",
+   "back": "No benefit to the patient; only exposes bacteria to selection."
+  },
+  {
+   "sub": "15.1",
+   "tier": "core",
+   "front": "Medicine used to treat type 1 diabetes",
+   "back": "Insulin, by injection."
+  }
+ ]
+}

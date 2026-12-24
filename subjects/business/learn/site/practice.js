@@ -1,9 +1,17 @@
 /* EcBiz Business: exam practice inside the study site, marked on this device by the Business workspace's own
    marker (js/views/ai-marker.js, loaded unchanged). It marks instantly with the Cambridge 0264 examiner rules;
-   "Download local AI" adds the Qwen 3 0.6B model (about 640 MB), the same download the workspace uses. */
+   "Download local AI" adds the Qwen 3 0.6B model (about 639 MB), the same download the workspace uses. */
 (function () {
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  /* A model answer labels what each phrase earns: [k], [app], [an], [eval]. Shown as words when every mark is labelled;
+     where a machine-made answer labels only some, the labels are taken out, as they would teach the wrong count. */
+  const AO_TAG = { k: 'Knowledge', app: 'Application', an: 'Analysis', eval: 'Evaluation' };
+  const modelHtml = (text, marks) => {
+    const t = String(text || ''), re = /\s*\[(k|app|an|eval)\]/g, n = (t.match(re) || []).length;
+    if (!n) return para(t);
+    return n === +marks ? para(t).replace(/\s*\[(k|app|an|eval)\]([.,;]?)/g, (m, k, stop) => `${stop} <i class="ao-tag">${AO_TAG[k]}</i>`) : para(t.replace(re, ''));
+  };
   const para = s => String(s || '').split(/\n\s*\n|\n/).filter(x => x.trim()).map(p => `<p>${esc(p)}</p>`).join('');
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
 
@@ -14,7 +22,7 @@
   };
   let ready = null; const subs = new Set();
   function load() {
-    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-8'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
+    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-15'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
   }
   const ai = () => (window.EC && EC.ai) || null;
   /* The engine persists an explicit Instant Examiner choice under this raw
@@ -38,7 +46,8 @@
     (document.head || document.documentElement).appendChild(l);
   }
   ensureCss();
-  function getLayout() { const v = store.get(LAYOUT_KEY, 'stacked'); return v === 'split' ? 'split' : 'stacked'; }
+  /* Until the student chooses, a computer shows the case beside its questions and a phone shows it above them. */
+  function getLayout() { const v = store.get(LAYOUT_KEY, typeof innerWidth === 'number' && innerWidth >= 1100 ? 'split' : 'stacked'); return v === 'split' ? 'split' : 'stacked'; }
   function setLayout(v) { if (v !== 'stacked' && v !== 'split') return false; store.set(LAYOUT_KEY, v); return true; }
 
   function drafts() { const v = store.get(DRAFTS_KEY, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
@@ -96,9 +105,21 @@
   }
   function resetTimers(root) {
     const all = (root || document).querySelectorAll ? (root || document).querySelectorAll('[data-bp-timer]') : [];
-    for (let i = 0; i < all.length; i++) { all[i].dataset.bpElapsed = '0'; all[i].dataset.bpRunning = '1'; paintClock(all[i]); }
+    for (let i = 0; i < all.length; i++) { all[i].dataset.bpElapsed = '0'; all[i].dataset.bpRunning = '0'; paintClock(all[i]); }
   }
-  const timerHtml = () => `<span class="wq-timer" data-bp-timer data-bp-elapsed="0" data-bp-running="1"><button type="button" class="bp-t-btn" data-bp-timer-toggle aria-label="Pause timer">Pause</button><span class="bp-t-clock">00:00</span><button type="button" class="bp-t-btn" data-bp-timer-reset aria-label="Reset timer">Reset</button></span>`;
+  /* One clock runs at a time: the question being answered. Every other timer on
+     the page (the three parts of a case) is stopped, so they never race. */
+  function startOnlyTimer(card) {
+    const mine = timerOf(card), all = document.querySelectorAll('[data-bp-timer]');
+    for (let i = 0; i < all.length; i++) {
+      const t = all[i], on = t === mine;
+      t.dataset.bpRunning = on ? '1' : '0';
+      if (on && !(+t.dataset.bpElapsed > 0)) t.dataset.bpElapsed = '0';
+      paintClock(t);
+    }
+    ensureTicker();
+  }
+  const timerHtml = () => `<span class="wq-timer" data-bp-timer data-bp-elapsed="0" data-bp-running="0"><button type="button" class="bp-t-btn" data-bp-timer-toggle aria-label="Start timer">Start</button><span class="bp-t-clock">00:00</span><button type="button" class="bp-t-btn" data-bp-timer-reset aria-label="Reset timer">Reset</button></span>`;
   function layoutBarHtml(layout) {
     const opt = (v, title, label) => `<button type="button" class="bp-layout-btn" data-bp-layout-set="${v}" aria-pressed="${layout === v ? 'true' : 'false'}" title="${title}" aria-label="${title}">${label}</button>`;
     return `<div class="bp-layout-bar"><span class="bp-layout-label">Layout</span><span class="bp-seg" role="group" aria-label="Case study layout">${opt('stacked', 'Text at top, questions below', 'Stacked')}${opt('split', 'Case at the side, questions beside it', 'Split')}</span></div>`;
@@ -147,7 +168,7 @@
      Only the published BizHistory API is used (history / forQuestion / render /
      renderOverride / wireOverride / add happens in wireOverride). The markup
      reuses the learn classes panel / chip / kicker / wr-sec / btn small. */
-  const histOvUnwires = new WeakMap(); /* question card -> wireOverride cleanup */
+  const ovUnwires = new WeakMap(); /* override host element -> wireOverride cleanup */
   function historyHtml(id) {
     let n = 0; const H = window.BizHistory;
     if (H && typeof H.forQuestion === 'function') { try { n = H.forQuestion(id).length; } catch (e) { n = 0; } }
@@ -164,12 +185,16 @@
         <p class="def-wait" data-bp-hist-saved hidden></p>
       </div></div>`;
   }
+  function unwireHost(host) {
+    if (!host) return;
+    const u = ovUnwires.get(host);
+    if (u) { ovUnwires.delete(host); try { u(); } catch (e) { } }
+  }
   function unwireHist(root) {
     if (!root || typeof root.querySelectorAll !== 'function') return;
-    const cards = [root].concat(Array.prototype.slice.call(root.querySelectorAll('[data-wq]')));
-    cards.forEach(card => {
-      const u = histOvUnwires.get(card);
-      if (u) { histOvUnwires.delete(card); try { u(); } catch (e) { } }
+    ['data-bp-hist-ov', 'data-bp-result-ov'].forEach(attr => {
+      if (root.getAttribute && root.getAttribute(attr) !== null) unwireHost(root);
+      Array.prototype.forEach.call(root.querySelectorAll('[' + attr + ']'), unwireHost);
     });
   }
   function paintHist(card, find) {
@@ -185,9 +210,28 @@
       count.classList.toggle('is-on', n > 0);
     }
   }
-  function openOverride(card, find) {
+  /* Reflect the latest self-assessment beside the examiner mark on the result
+     card. The maths is history.js's own: e.override.total when present. */
+  function paintResultMarks(card) {
+    if (!card || typeof card.querySelector !== 'function') return;
+    const wrap = card.querySelector('[data-bp-yours]'); if (!wrap) return;
     const H = window.BizHistory, id = card.dataset.wq;
-    const host = card.querySelector('[data-bp-hist-ov]');
+    let past = []; try { if (H && typeof H.forQuestion === 'function') past = H.forQuestion(id); } catch (e) { past = []; }
+    const last = past.length ? past[past.length - 1] : null;
+    const ov = last && last.override;
+    if (ov && ov.total != null) {
+      const b = wrap.querySelector('[data-bp-yours-mark]');
+      if (b) b.textContent = ov.total + '/' + (last.marks != null ? last.marks : '');
+      wrap.hidden = false;
+    } else {
+      wrap.hidden = true;
+    }
+  }
+  /* host: the override panel's mount point. Defaults to the collapsed history
+     panel; the result-card button passes its own [data-bp-result-ov] host. */
+  function openOverride(card, find, host) {
+    const H = window.BizHistory, id = card.dataset.wq;
+    host = host || card.querySelector('[data-bp-hist-ov]');
     if (!H || typeof H.renderOverride !== 'function' || typeof H.wireOverride !== 'function' || !host) return;
     const hit = typeof find === 'function' && find(id), q = (hit && hit[1]) || {}, paper = hit && hit[2];
     const written = saved()[id];
@@ -201,13 +245,14 @@
     /* the exact result of the attempt just marked, when it is still the latest one */
     const live = card._bpLastResult && last && card._bpLastAt === last.at ? card._bpLastResult : null;
     const result = live || { totalScore: total, maxMarks: marks, answer: answer };
-    const previous = histOvUnwires.get(card);
-    if (previous) { histOvUnwires.delete(card); try { previous(); } catch (e) { } }
+    const previous = ovUnwires.get(host);
+    if (previous) { ovUnwires.delete(host); try { previous(); } catch (e) { } }
     host.innerHTML = H.renderOverride(q, result, elapsed, { id: id, paper: paper, marks: marks, answer: answer });
     const ov = host.querySelector('[data-bh-ov]'); if (!ov) return;
     const unwire = H.wireOverride(ov, {
       onSaved(entry, mark) {
         paintHist(card, find);
+        paintResultMarks(card);
         const note = card.querySelector('[data-bp-hist-saved]');
         if (note) { note.hidden = false; note.textContent = 'Self-assessment saved: you awarded ' + mark + '/' + marks + '. It is recorded in Past attempts; the original mark is kept.'; }
       },
@@ -216,19 +261,20 @@
         const note = card.querySelector('[data-bp-hist-saved]'); if (note) note.hidden = true;
       }
     });
-    if (typeof unwire === 'function') histOvUnwires.set(card, unwire);
+    if (typeof unwire === 'function') ovUnwires.set(host, unwire);
   }
 
   /* ---------- the panel that offers the download ---------- */
   function panelHtml() {
     return `<section class="ai-card panel" data-ai><div class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3.5V7M9 12h.01M15 12h.01M9.5 15h5M3 11v3M21 11v3"/></svg></div>
       <div class="ai-main"><p class="kicker">Local AI marking</p><h3 data-ai-title>Loading the marker…</h3><p data-ai-note>Answers are marked on your device with the Cambridge 0264 rules: knowledge, application, analysis and evaluation. Nothing is sent anywhere.</p><div class="ai-bar" hidden><i></i></div><small data-ai-meter aria-live="polite" hidden></small></div>
-      <div class="ai-act"><button type="button" class="btn small" data-ai-download>Download local AI</button><button type="button" class="chip" data-ai-cancel hidden>Cancel</button><span class="seg" data-ai-mode hidden><button type="button" data-v="local">Local AI</button><button type="button" data-v="instant">Instant</button></span><small data-ai-size>Qwen 3 0.6B, about 640 MB, once. Shared with the Business workspace. Instant marking works without it.</small><button type="button" class="chip" data-ai-remove hidden>Remove downloaded model</button></div></section>`;
+      <div class="ai-act"><button type="button" class="btn small" data-ai-download>Download local AI</button><button type="button" class="chip" data-ai-cancel hidden>Cancel</button><span class="seg" data-ai-mode hidden><button type="button" data-v="local">Local AI</button><button type="button" data-v="instant">Instant</button></span><small data-ai-size>Qwen 3 0.6B, about 639 MB, one time. Shared with the Business workspace. Instant marking works without it. Wi-Fi recommended. Nothing is uploaded.</small><button type="button" class="chip" data-ai-remove hidden>Remove downloaded model</button></div></section>`;
   }
   const MB = b => Math.round((b || 0) / 1e6);
   const INTRO = 'Answers are marked on your device with the Cambridge 0264 rules: knowledge, application, analysis and evaluation. Nothing is sent anywhere.';
   function paint(root) {
-    const card = root && root.querySelector('[data-ai]'); if (!card) return; const A = ai(), st = A ? A.state() : null;
+    const card = root && root.querySelector('[data-ai]'); if (!card) return;
+    const A = ai(), st = A ? A.state() : null;
     const readyAI = !!(A && A.isReady()), loading = !!(A && A.isLoading());
     const dev = A && typeof A.device === 'function' ? A.device() : null;
     const blocked = !readyAI && !loading && st && st.errorKind === 'unsupported';
@@ -255,7 +301,11 @@
     if (warn && !loading && !readyAI && !blocked) text += ' ' + dev.reasons.join(' ');
     card.querySelector('[data-ai-note]').textContent = text;
     const dl = card.querySelector('[data-ai-download]'); dl.hidden = !A || readyAI || loading || blocked;
-    dl.textContent = failed && st.errorKind === 'network' ? 'Resume download' : failed ? 'Try again' : partial ? 'Resume download' : savedAll ? (warn ? 'Load it anyway' : 'Load local AI') : warn ? 'Download anyway' : 'Download local AI';
+    dl.textContent = failed && st.errorKind === 'network' ? 'Resume download'
+      : failed ? 'Try again'
+        : partial ? 'Resume download'
+          : savedAll ? (warn ? 'Load it anyway' : 'Load local AI')
+            : warn ? 'Download anyway' : 'Download local AI (about 639 MB, once)';
     card.querySelector('[data-ai-cancel]').hidden = !(loading && st && /download|read/.test(st.phase || ''));
     card.querySelector('[data-ai-remove]').hidden = !A || loading || !(readyAI || savedBytes > 0 || savedAll);
     const mode = card.querySelector('[data-ai-mode]'); mode.hidden = !readyAI; if (readyAI) [...mode.children].forEach(b => b.classList.toggle('is-on', b.dataset.v === A.getMode()));
@@ -266,25 +316,76 @@
     const meter = card.querySelector('[data-ai-meter]'); meter.hidden = !bytes;
     if (bytes) meter.textContent = MB(st.loadedBytes) + ' of ' + MB(st.totalBytes) + ' MB · ' + pct + '%';
   }
+  /* The download itself goes through Fresh's shared pop-up (fresh-ai-gate.js): size, one time, progress, Try again.
+     Answers do not wait for it: Instant marking works without the local AI. */
+  let gate = null;
+  const savedOnDevice = () => { const A = ai(), st = A && A.state(), dev = A && typeof A.device === 'function' ? A.device() : null; return !!(A && (A.isReady() || (dev && dev.cached) || ((st && st.cachedBytes) || 0) >= 639e6)); };
+  function bizGate() {
+    if (gate || !window.FreshAIGate) return gate;
+    gate = window.FreshAIGate.create({
+      id: 'business-marker', subject: 'Business', sizeMB: 639,
+      note: 'It is Business’ own marker, trained on Cambridge 0264 answers.',
+      intro: 'The AI reads your written answers and gives feedback on knowledge, application, analysis and evaluation. Without it, you can still use Instant marking or Mark it myself.',
+      waiting: 'You can keep this open, or hide it and keep answering: Instant marking works meanwhile.',
+      // what is saved here, and whether this device can run it, are only known after the marker's own device check
+      ready: load().then(EC => EC.ai.checkDevice && EC.ai.checkDevice()),
+      check: () => load().then(savedOnDevice, () => false),
+      recommend: () => (ai().device() || {}).verdict !== 'warn',   // short of memory: the panel still offers it, with its warning
+      blocked: () => { const A = ai(), st = A && A.state(), dev = A && A.device && A.device(); return dev && dev.verdict === 'no' && !dev.cached ? dev.reasons.join(' ') : st && st.errorKind === 'unsupported' ? String(st.error || 'The local AI isn’t available on this device.') : ''; },
+      download: report => load().then(() => new Promise((yes, no) => {
+        const A = ai(); let started = false;
+        const watch = () => {
+          const st = A.state() || {};
+          if (A.isReady()) { subs.delete(watch); yes(); return; }
+          if (A.isLoading()) {
+            started = true;
+            if (/download/.test(st.phase || '') && st.totalBytes) report({ loaded: st.loadedBytes, total: st.totalBytes });
+            else report({ phase: 'loading', loaded: +st.percent || 0, total: 100, label: String(st.status || '').replace(/^Local AI:\s*/, '') || 'Loading the local AI…' });
+          } else if (started) { subs.delete(watch); no(Object.assign(new Error(st.error || 'The download stopped. Check your connection and try again.'), st.errorKind === 'cancelled' ? { name: 'AbortError' } : {})); }
+        };
+        subs.add(watch);
+        try { localStorage.setItem('biz.ai_consent', 'granted'); } catch (e) { }
+        A.load(); watch();
+      })),
+      cancel: () => { const A = ai(); if (A && A.cancel) A.cancel(); },
+    });
+    return gate;
+  }
+  /* Starting a written answer: the AI is recommended once a visit if it is not on this device. If it is, it starts
+     while the student writes, so a saved AI marks the answer without being loaded by hand. */
+  let woken = false;
+  function offerAI(box) {
+    const g = bizGate(); if (!g) return Promise.resolve();
+    return g.offer(box).then(() => {
+      const A = ai(); if (woken || !A || A.isReady() || A.isLoading() || !savedOnDevice() || instantPreferred()) return;
+      woken = true; A.load({ auto: true });
+    });
+  }
+  document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('[data-wq] textarea, [data-bt-answer]')) setTimeout(offerAI, 0, e.target); });   // after the browser has finished moving the focus
   function mountPanel(root) {
     paint(root); const f = () => paint(root); subs.add(f);
     load().then(() => {
       f();
-      /* Fresh practice starts the local model in the BACKGROUND: no click, and
-       * marking is never blocked while it loads. The engine's device check
-       * decides ({ auto: true }): it starts on a laptop/desktop that can run the
-       * model, and on a phone or tablet only when the model is already saved.
-       * An explicit Instant Examiner choice persisted on an earlier visit opts
-       * out. EC.ai.load() is itself a no-op while ready/loading/busy, so
-       * repeated mounts cannot start a second download. */
+      /* NO automatic download. The model is only fetched when the student
+       * presses "Download local AI" and grants consent. Instant Examiner
+       * stays the marker until then. The 639 MB model is never fetched
+       * without an explicit tap. */
       const A = ai();
-      if (A && typeof A.checkDevice === 'function' && !A.device()) A.checkDevice().then(f, f);
-      if (!instantPreferred()) {
-        try { if (A && !A.isReady() && !A.isLoading() && !(A.state() || {}).autoSkipped) A.load({ auto: true }); } catch (e) { }
-      }
+      if (!A) return;
     }, () => { const t = root.querySelector('[data-ai-title]'); if (t) t.textContent = 'The marker did not load. Check your connection and reload.'; });
     root.addEventListener('click', e => {
-      if (e.target.closest('[data-ai-download]')) { load().then(() => { ai().load(); f(); }); return; }
+      if (e.target.closest('[data-ai-download]')) {
+        const A = ai();
+        if (!A) return;
+        // not on this device yet: the shared pop-up explains the download and shows its progress
+        if (!savedOnDevice() && bizGate()) { bizGate().open(); return; }
+        const consent = localStorage.getItem('biz.ai_consent');
+        if (consent !== 'granted') {
+          if (!confirm('Download the local AI model (about 639 MB, one time) to mark answers on your device? Wi-Fi is recommended. The model is saved on your device and nothing is uploaded.')) return;
+          try { localStorage.setItem('biz.ai_consent', 'granted'); } catch (e) { }
+        }
+        load().then(() => { ai().load(); f(); }); return;
+      }
       if (e.target.closest('[data-ai-cancel]')) { const A = ai(); if (A && A.cancel) Promise.resolve(A.cancel()).then(f, f); return; }
       if (e.target.closest('[data-ai-remove]')) { const A = ai(); if (A && A.remove) Promise.resolve(A.remove()).then(f, f); return; }
       const m = e.target.closest('[data-ai-mode] button'); if (m && ai()) { ai().setMode(m.dataset.v); f(); }
@@ -305,21 +406,27 @@
     return [c.main_stem, caseText(c.appendix_1_marketing_ops), sum, caseText(c.appendix_3_external_environment)].filter(x => String(x || '').trim()).join('\n');
   }
   function table(t) { return t && t.rows ? `${t.title ? `<h6>${esc(t.title)}</h6>` : ''}<table>${t.headers ? `<thead><tr>${t.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${t.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : para(caseText(t)); }
+  /* the sign over a case: the firm's name and what it sells (rooms.js) */
+  const sign = t => window.BizRooms ? BizRooms.sign(t) : '';
   function caseHtml(sc, paper) {
-    if (paper === 1) return `<div class="wq-case">${para(sc.scenario_stem)}</div>`;
+    if (paper === 1) return `<div class="wq-case">${sign(sc.scenario_stem)}${para(sc.scenario_stem)}</div>`;
     const c = sc.case_study_insert || {};
-    return `<div class="wq-case">${para(c.main_stem)}${c.appendix_1_marketing_ops ? `<h6>Appendix 1</h6>${para(caseText(c.appendix_1_marketing_ops))}` : ''}${c.appendix_2_financial_data ? `<h6>Appendix 2</h6>${table(c.appendix_2_financial_data)}` : ''}${c.appendix_3_external_environment ? `<h6>Appendix 3</h6>${para(caseText(c.appendix_3_external_environment))}` : ''}</div>`;
+    return `<div class="wq-case">${sign(c.main_stem)}${para(c.main_stem)}${c.appendix_1_marketing_ops ? `<h6>Appendix 1</h6>${para(caseText(c.appendix_1_marketing_ops))}` : ''}${c.appendix_2_financial_data ? `<h6>Appendix 2</h6>${table(c.appendix_2_financial_data)}` : ''}${c.appendix_3_external_environment ? `<h6>Appendix 3</h6>${para(caseText(c.appendix_3_external_environment))}` : ''}</div>`;
   }
   const qid = (sc, q) => sc.scenario_id + ':' + (q.part || q.number);
-  /* 181 Paper 2 questions store only sub_parts — show them as numbered text
-     rather than a blank prompt. The source data is never rewritten. */
+  /* A Paper 2 question in parts is marked as its numbered parts; a part with no text is left out, and a
+     question with no text at all is not shown (setHtml). The card also shows the question's lead-in (shown). */
   const questionText = q => {
     if (!q) return '';
-    const parts = q.sub_parts;
-    if (Array.isArray(parts) && parts.length) {
-      return parts.map((sp, i) => `${sp.part || '(' + (i + 1) + ')'} ${sp.question_text || ''}${sp.marks != null ? ' [' + sp.marks + ' marks]' : ''}`).join('\n');
+    const parts = Array.isArray(q.sub_parts) ? q.sub_parts.filter(sp => sp && String(sp.question_text || '').trim()) : [];
+    if (parts.length) {
+      return parts.map((sp, i) => `${sp.part || '(' + (i + 1) + ')'} ${sp.question_text}${sp.marks != null ? ' [' + sp.marks + ' marks]' : ''}`).join('\n');
     }
-    return String(q.question_text || '');
+    return String(q.question_text || '').trim();
+  };
+  const shown = q => {
+    const t = questionText(q), stem = Array.isArray(q.sub_parts) && q.sub_parts.length ? String(q.question_text || '').trim() : '';
+    return stem && stem !== t ? stem + '\n' + t : t;
   };
   /* F6a: wire the optional AO legend chips for one question card. Chips start
      off (marking-view owns that state); the wireAoChips teardown is retained so
@@ -375,16 +482,16 @@
     const text = draft ? draft.text : prev ? prev.answer : '';
     const hint = draft && draft.at ? `<span class="wq-draft-hint">draft saved ${hhmm(draft.at)}</span>` : `<span class="wq-draft-hint" hidden></span>`;
     return `<div class="wq panel" data-wq="${esc(id)}"><div class="wq-top"><span class="tag">Paper ${paper} · ${q.mark_value} marks</span>${timerHtml()}${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.mark_value}</span>` : ''}</div>
-      <p class="wq-q"><b>${esc(label)}</b> ${esc(questionText(q)).replace(/\n/g, '<br>')} <span class="mk">[${q.mark_value}]</span></p>${mv('helpChip', questionText(q))}${window.BizExaminerPanel ? '<div data-ep-slot></div>' : ''}
-      <textarea rows="${q.mark_value >= 8 ? 9 : q.mark_value >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer">${esc(text)}</textarea>${mv('liveHtml', text)}
-      <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button><button type="button" class="chip" data-wq-scheme>Mark scheme</button><button type="button" class="chip" data-bp-clear-draft${draft ? '' : ' hidden'}>Clear draft</button>${hint}<span class="wq-status" aria-live="polite"></span></div>
-      <div class="wq-scheme" hidden><h5>Mark scheme</h5>${Object.entries(q.mark_scheme || {}).map(([k, v]) => `<p class="hm-note" style="margin:6px 0 2px"><b>${esc(k.replace(/_/g, ' ').replace(/\bmax (\d+)/, '(max $1)'))}</b></p><div class="mark-scheme">${esc([].concat(v).join('\n'))}</div>`).join('')}<details class="wr-model" style="margin-top:8px"><summary>Model answer</summary>${para(q.model_answer)}</details></div><div class="wq-result"></div>${historyHtml(id)}</div>`;
+      <p class="wq-q"><b>${esc(label)}</b> ${esc(shown(q)).replace(/\n/g, '<br>')} <span class="mk">[${q.mark_value}]</span></p>${mv('helpChip', questionText(q))}${window.BizExaminerPanel ? '<div data-ep-slot></div>' : ''}
+      <textarea rows="${q.mark_value >= 8 ? 9 : q.mark_value >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer">${esc(text)}</textarea>${mv('liveHtml', text)}${window.BizPhotoAnswer?.markup() || ''}
+      <div class="wq-row">${window.SelfMark ? '<button type="button" class="btn small" data-wq-self>Mark it myself</button>' : ''}<button type="button" class="${window.SelfMark ? 'chip' : 'btn small'}" data-wq-mark>Mark it for me</button><button type="button" class="chip" data-wq-scheme>Mark scheme</button><button type="button" class="chip" data-bp-clear-draft${draft ? '' : ' hidden'}>Clear draft</button>${hint}<span class="wq-status" aria-live="polite"></span></div>
+      <div class="wq-scheme" hidden><h5>Mark scheme</h5>${Object.entries(q.mark_scheme || {}).map(([k, v]) => `<p class="hm-note" style="margin:6px 0 2px"><b>${esc(schemeName(k))}</b></p><div class="mark-scheme">${esc([].concat(v).join('\n'))}</div>`).join('')}${String(q.model_answer || '').trim() ? `<details class="wr-model" style="margin-top:8px"><summary>Model answer</summary>${modelHtml(q.model_answer, q.mark_value)}</details>` : ''}</div><div class="wq-result"></div>${historyHtml(id)}</div>`;
   }
   function setHtml(sc, paper) {
     const key = String((sc && sc.scenario_id) || '') + ':' + paper;
     const cached = Object.keys(setCache); if (cached.length > 80) delete setCache[cached[0]];
     setCache[key] = { sc: sc, paper: paper };
-    const layout = getLayout(), cy = caseHtml(sc, paper), qs = (sc.questions || []).map(q => questionHtml(sc, q, paper)).join('');
+    const layout = getLayout(), cy = caseHtml(sc, paper), qs = (sc.questions || []).filter(q => questionText(q)).map(q => questionHtml(sc, q, paper)).join('');
     const attrs = `data-bp-scenario="${esc(sc.scenario_id)}" data-bp-paper="${esc(paper)}"`;
     if (layout === 'split') {
       return `<div class="bp-layout bp-split" ${attrs}>${layoutBarHtml(layout)}<div class="bp-grid"><aside class="bp-case" aria-label="Case study"><div class="bp-case-head"><b>Case study</b><button type="button" data-bp-case-toggle aria-expanded="false">Show case</button></div><div class="bp-case-body">${cy}</div></aside><div class="bp-questions">${qs}</div></div></div>`;
@@ -468,17 +575,71 @@
     return check && check.show ? `<p class="hm-note wr-ai-note" role="note" style="margin:8px 0;padding:8px 10px;border-radius:10px;background:var(--soft,rgba(0,0,0,.05))">${esc(AI_NOTE)}</p>` : '';
   }
 
-  function resultHtml(r, q, writing) {
+  /* The model answer the STUDENT sees: the question's own model answer, or the
+     local AI's own written answer. Never the instant marker's mark-scheme
+     fragment, and never the internal paragraph audit. Empty => no box at all. */
+  function modelAnswerText(r, q) {
+    const own = String((q && q.model_answer) || '').trim();
+    if (own) return own;
+    if (r && r.isAiEvaluated) return String(r.modelAnswerSnippet || '').trim();
+    return '';
+  }
+  /* The visible self-assessment entry point on every marking result. It shows
+     the examiner mark beside the self-assessed mark and opens the existing
+     BizHistory renderOverride/wireOverride panel (never a second override
+     system). The self-assessed chip is filled in by paintResultMarks() after a
+     save; until then only the examiner mark is shown. */
+  function selfAssessHtml(r, max) {
+    return `<div class="wq-marks" data-bp-marks style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0">` +
+      `<span class="chip">Examiner mark <b data-bp-examiner>${esc(r.totalScore)}/${esc(max)}</b></span>` +
+      `<span class="chip is-on" data-bp-yours hidden>Your mark (self-assessed) <b data-bp-yours-mark></b></span>` +
+      `<button type="button" class="btn small" data-bp-result-self>Self-assess / change mark</button>` +
+      `</div><div data-bp-result-ov></div>`;
+  }
+  function resultHtml(r, q, writing, opts) {
     const max = r.maxMarks || q.mark_value, pct = Math.round((r.totalScore || 0) / max * 100), ao = r.aoBreakdown || {};
+    const selfAssess = !(opts && opts.selfAssess === false);
     const list = (t, a) => a && a.length ? `<div class="wr-sec"><h5>${t}</h5><ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
     const st = ai() && typeof ai().state === 'function' ? ai().state() : null;
     const localRequested = !!(st && st.localAiRequested === true);
     const localNote = !r.isAiEvaluated && localRequested
       ? `<p style="margin:0"><small>Marked by the Instant Examiner — local AI: ${esc(r.localAiNote || '')}</small></p>` : '';
-    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${r.isAiEvaluated ? 'Marked by the local AI' : 'Marked by the instant examiner'}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p></div></div>${localNote}${aiNoteHtml(writing)}
+    /* Who marked it, in one short line, plus the offer to mark again locally. */
+    const readyLocal = !!(ai() && typeof ai().isReady === 'function' && ai().isReady());
+    const byline = r.isAiEvaluated
+      ? 'Marked by Local AI, on this device'
+      : 'Marked by Instant Examiner, a rules-based marker' + (readyLocal ? '' : ' (the local AI is not loaded yet)');
+    const again = !r.isAiEvaluated && readyLocal
+      ? `<p class="wr-again" style="margin:6px 0 0"><button type="button" class="chip" data-wq-remark-local>Mark again with Local AI</button></p>` : '';
+    const model = modelAnswerText(r, q);
+    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${esc(byline)}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p>${again}</div></div>${selfAssess ? selfAssessHtml(r, max) : ''}${localNote}${aiNoteHtml(writing)}
       ${Object.keys(AO).some(k => ao[k] && ao[k].max) ? `<div class="wr-sec wr-ao"><h5>Assessment objectives</h5>${Object.keys(AO).filter(k => ao[k] && ao[k].max).map(k => `<div><span>${AO[k]}</span><span class="meter"><i style="--v:${Math.round(ao[k].score / ao[k].max * 100)}%"></i></span><b>${ao[k].score}/${ao[k].max}</b>${ao[k].feedback ? `<small>${esc(ao[k].feedback)}</small>` : ''}</div>`).join('')}</div>` : ''}
       ${list('What worked', r.strengths)}${list('How to reach full marks', r.improvements)}
-      <details class="wr-model"><summary>Model answer</summary>${para(r.modelAnswerSnippet || q.model_answer)}</details>${mv('auditHtml', r)}</div>`;
+      ${Array.isArray(r.marksAwarded) && r.marksAwarded.length ? `<div class="wr-sec wr-marks"><h5>Mark by mark</h5><p style="margin:0 0 6px"><small>Each quote is copied exactly from your answer. A mark with no quote is not awarded.</small></p><ol>${r.marksAwarded.map(m => `<li><b>${esc(m.ao)} +${esc(m.mark)}</b><blockquote>${esc(m.quote)}</blockquote><small>${esc(m.why)}</small></li>`).join('')}</ol></div>` : ''}
+      ${Array.isArray(r.marksWithheld) && r.marksWithheld.length ? `<div class="wr-sec wr-held"><h5>Marks withheld</h5><ul>${r.marksWithheld.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+      ${model ? `<details class="wr-model"><summary>Model answer</summary>${modelHtml(model, max)}</details>` : ''}</div>`;
+  }
+  /* Mark it myself (../../../self-mark.js): one part per assessment objective, with its points to tick or, where the
+     scheme only describes them, the marks to choose. A levels scheme is shown as it is, with one mark for the answer.
+     Cambridge past papers (pastpapers.js) hold no scheme here, so the student opens the official one. */
+  const PART = { knowledge: 'Knowledge', application: 'Application', analysis: 'Analysis', evaluation: 'Evaluation', application_analysis: 'Application and analysis' };
+  function schemeName(k) {
+    const m = /^(.*)_max_(\d+)$/.exec(k);
+    if (m) return (PART[m[1]] || m[1].replace(/_/g, ' ')) + ' (up to ' + m[2] + (m[2] === '1' ? ' mark)' : ' marks)');
+    return k.replace(/^level_(\d+)_(\d+)_to_(\d+)$/, 'Level $1 ($2 to $3 marks)').replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
+  }
+  function selfMarkHtml(id, q, done, official) {
+    if (official) {
+      const pdf = /^https:\/\//.test(official.mark_scheme_pdf || '') ? official.mark_scheme_pdf : '';
+      return window.SelfMark.html('biz:' + id, { max: q.mark_value, save: done,
+        scheme: pdf ? `<p><a href="${esc(pdf)}" target="_blank" rel="noopener noreferrer">Open the official mark scheme (PDF) ↗</a></p>` : '<p>Use the official Cambridge mark scheme for this paper.</p>' });
+    }
+    const entries = Object.entries(q.mark_scheme || {}), parts = entries.map(([k, v]) => { const m = /^(.*)_max_(\d+)$/.exec(k); return m && Array.isArray(v) ? { title: PART[m[1]] || m[1].replace(/_/g, ' '), max: +m[2], points: v.map(esc) } : null; });
+    const split = parts.length && parts.every(Boolean) && parts.reduce((n, p) => n + p.max, 0) === q.mark_value;
+    return window.SelfMark.html('biz:' + id, {
+      max: q.mark_value, save: done, model: modelHtml(q.model_answer, q.mark_value),
+      ...(split ? { groups: parts } : { scheme: entries.map(([k, v]) => `<p><b>${esc(schemeName(k))}</b><br>${[].concat(v).map(esc).join('<br>')}</p>`).join('') }),
+    });
   }
   function payload(sc, q, paper, answer) {
     const keys = q.qwen_marking_keys || {}, stem = paper === 2 ? p2Context(sc) : sc.scenario_stem;
@@ -504,6 +665,7 @@
       const ta = e.target && e.target.tagName === 'TEXTAREA' ? e.target : null;
       const card = ta && ta.closest && ta.closest('[data-wq]');
       if (card && root.contains(card)) {
+        startOnlyTimer(card);
         recordInput(provenanceOf(ta), { inputType: e.inputType, len: String(ta.value || '').length, t: Date.now() });
         queueDraft(card, ta.value);
       }
@@ -530,20 +692,70 @@
         return;
       }
       if (e.target.closest('[data-bp-hist-self]')) { openOverride(card, find); return; }
+      if (e.target.closest('[data-bp-result-self]')) { openOverride(card, find, card.querySelector('[data-bp-result-ov]')); return; }
       const tt = e.target.closest('[data-bp-timer-toggle]');
       if (tt) { const t = timerOf(card); if (t) { t.dataset.bpRunning = t.dataset.bpRunning === '1' ? '0' : '1'; paintClock(t); } return; }
       if (e.target.closest('[data-bp-timer-reset]')) { const t = timerOf(card); if (t) { t.dataset.bpElapsed = '0'; t.dataset.bpRunning = '1'; paintClock(t); } return; }
       if (e.target.closest('[data-wq-scheme]')) { const s = card.querySelector('.wq-scheme'); s.hidden = !s.hidden; return; }
+      /* Photo answer: open the camera/OCR dialog for this answer box (lazy load). */
+      if (e.target.closest('[data-photo-answer]')) {
+        const ta = card.querySelector('textarea');
+        if (!ta) return;
+        if (window.BizPhotoAnswer) {
+          window.BizPhotoAnswer.open(ta, { replace: () => {
+            card.querySelector('.wq-result').replaceChildren();
+            card.querySelector('.wq-status').textContent = 'Transcript confirmed. Ready for local marking.';
+          } });
+        } else {
+          const s = document.createElement('script');
+          s.src = 'site/biz-photo-answer.js?v=biz-1';
+          s.onload = () => window.BizPhotoAnswer.open(ta, { replace: () => {
+            card.querySelector('.wq-result').replaceChildren();
+            card.querySelector('.wq-status').textContent = 'Transcript confirmed. Ready for local marking.';
+          } });
+          document.head.appendChild(s);
+        }
+        return;
+      }
+      /* F3: mark this answer again with the local model, once it is loaded. */
+      if (e.target.closest('[data-wq-remark-local]')) {
+        const A = ai();
+        if (A && typeof A.setMode === 'function') A.setMode('local');
+        const again = card.querySelector('[data-wq-mark]');
+        if (again) again.click();
+        return;
+      }
+      if (e.target.closest('[data-wq-self]')) {
+        const found = find(card.dataset.wq); if (!found) return; const [sc, sq, sp] = found, id = card.dataset.wq;
+        const box = card.querySelector('textarea'), status = card.querySelector('.wq-status'), text = box.value.trim();
+        if (card.querySelector('[data-wq-mark]').disabled) return;   // being marked already
+        if (!text) { status.textContent = 'Write an answer first.'; box.focus(); return; }
+        status.textContent = ''; saveDraftNow(id, box.value); window.SelfMark.start('biz:' + id); card.querySelector('.wq-scheme').hidden = true;
+        const clock = timerOf(card); if (clock) { clock.dataset.bpRunning = '0'; paintClock(clock); }
+        card.querySelector('.wq-result').innerHTML = `<div class="wr">${selfMarkHtml(id, sq, r => {
+          const answer = box.value.trim(), result = { totalScore: r.score, maxMarks: r.max, selfMarked: true };
+          const all = saved(); all[id] = { answer, score: r.score, at: Date.now(), day: dayKey() }; store.set('biz.written', all);
+          cancelDraft(id); const left = drafts(); delete left[id]; store.set(DRAFTS_KEY, left); paintDraftHint(card);
+          const H = window.BizHistory;
+          if (H && typeof H.add === 'function') H.add({ id, paper: sp, marks: r.max, answer, result, elapsed: elapsedOf(card), source: 'self', override: { total: r.score, reason: 'Marked with the mark scheme', at: Date.now() } });
+          paintHist(card, find);
+          if (onMarked) onMarked(id, result, { id, questionId: id, paper: sp, marks: r.max, answer, result, at: Date.now() });
+        }, sc && sc.verified)}</div>`;
+        return;
+      }
       if (!e.target.closest('[data-wq-mark]')) return;
       const hit = find(card.dataset.wq); if (!hit) return; const [sc, q, paper] = hit;
       const ta = card.querySelector('textarea'), btn = card.querySelector('[data-wq-mark]'), st = card.querySelector('.wq-status'), answer = ta.value.trim();
       if (!answer) { st.textContent = 'Write an answer first.'; ta.focus(); return; }
       cancelDraft(card.dataset.wq);
       const all = saved(); all[card.dataset.wq] = { answer, at: Date.now() }; store.set('biz.written', all);
-      btn.disabled = true; st.textContent = ai() && ai().isReady() && ai().getMode() !== 'instant' ? 'The local AI is marking your answer… this can take a minute.' : 'Marking…';
+      btn.disabled = true; st.textContent = ai() && ai().isReady() && ai().getMode() !== 'instant' ? 'The AI is marking your answer… this can take a minute.' : 'Marking…';
+      const tm = timerOf(card); if (tm) { tm.dataset.bpRunning = '0'; paintClock(tm); }
       try {
-        await load(); const r = await Promise.resolve(EC.autoMark(payload(sc, q, paper, answer))); if (!r) throw new Error('The answer could not be marked.');
+        await load(); const pl = payload(sc, q, paper, answer);
+        const r = await Promise.resolve(EC.autoMark(pl)); if (!r) throw new Error('The answer could not be marked.');
         card.querySelector('.wq-result').innerHTML = resultHtml(r, q, writingCheck(provenance.get(ta), answer, ta.value)); st.textContent = '';
+        paintResultMarks(card);
         if (window.BizExaminerPanel && typeof window.BizExaminerPanel.update === 'function') {
           window.BizExaminerPanel.update(Object.assign({}, r, { questionId: card.dataset.wq }));
         }
@@ -664,13 +876,85 @@
     for (let i = 0; i < this.sections.length; i++) if (+this.sections[i].n === n) return this.sections[i];
     return { n: n, start: (n - 1) * this.sectionSize + 1, end: n * this.sectionSize };
   };
+  /* Real counts, straight from the index (never a hard-coded headline).
+     Paper 1 stores unit_positions[unit] = the 1-based global case numbers of
+     every case in that syllabus section, so its true size is that list's
+     length; Paper 2 is one flat bank. */
+  LazyBank.prototype.unitCount = function (unit) {
+    if (this.cfg.paper !== 1) return Number(this.total) || 0;
+    const pos = this.index && this.index.unit_positions && this.index.unit_positions[String(unit)];
+    return Array.isArray(pos) ? pos.length : 0;
+  };
+  LazyBank.prototype.caseCount = function (unit) {
+    if (this.cfg.paper !== 1) return Number(this.total) || 0;
+    return this.unitCount(unit) || Number(this.total) || 0;
+  };
+  /* Unit-local index (0-based) -> 1-based global case number. */
+  LazyBank.prototype.globalCase = function (unit, i) {
+    if (this.cfg.paper !== 1) return i + 1;
+    const pos = this.index && this.index.unit_positions && this.index.unit_positions[String(unit)];
+    if (Array.isArray(pos) && pos[i] != null) return +pos[i];
+    return i + 1;
+  };
+  /* The bank check (tools/check-paper1.mjs) lists Paper 1 cases with a real defect in the index's left_out. They stay in
+     the bank, so a saved answer or bookmark still opens them, but the sections, Random and search step over them.
+     kept(unit): the unit-local indexes that are offered, in order. */
+  LazyBank.prototype.kept = function (unit) {
+    const memo = this.keptBy || (this.keptBy = {});
+    if (memo[unit]) return memo[unit];
+    const out = this.leftOut || (this.leftOut = new Set((this.index && this.index.left_out) || [])), a = [];
+    for (let i = 0, n = this.caseCount(unit); i < n; i++) if (!out.has(this.globalCase(unit, i))) a.push(i);
+    return (memo[unit] = a);
+  };
+  /* A case's id gives its place in the bank: P1_U3_SET_12 is (12 - 1) * 6 + 3; P1_SET_2001 and P2_SET_12 are 2001 and 12. */
+  const placeOf = id => { const m = /^P[12]_(?:U(\d)_)?SET_(\d+)$/.exec(String(id || '')); return m ? (m[1] ? (+m[2] - 1) * 6 + +m[1] : +m[2]) : 0; };
+  LazyBank.prototype.caseById = function (id) {
+    const g = placeOf(id);
+    return g ? this.caseAtGlobal(g).then(sc => sc && sc.scenario_id === id ? sc : null) : Promise.resolve(null);
+  };
+  /* Fetch exactly the chunk that holds one global case, then that case. */
+  LazyBank.prototype.caseAtGlobal = function (g) {
+    const self = this, cfg = this.cfg, total = Number(this.total) || 0;
+    let n = 1;
+    for (let i = 0; i < this.sections.length; i++) { if (g >= +this.sections[i].start && g <= +this.sections[i].end) { n = +this.sections[i].n; break; } }
+    const size = this.sectionSize || 100;
+    const offset = Math.max(0, g - (this.meta(n).start != null ? +this.meta(n).start : (n - 1) * size + 1));
+    return loadChunk(cfg, n).then(arr => arr[offset] || arr[0] || null).catch(() => null);
+  };
+  LazyBank.prototype.caseAt = function (unit, i) {
+    const n = this.caseCount(unit);
+    const at = Math.max(0, Math.min(n - 1, i | 0));
+    return this.caseAtGlobal(this.globalCase(unit, at));
+  };
+  /* Load only the chunks that hold the selected unit's cases (Paper 1), so a
+     section really contains all of its cases instead of the handful that sit
+     in chunk 1. */
+  LazyBank.prototype.loadUnit = function (unit) {
+    const cfg = this.cfg;
+    if (cfg.paper !== 1) return this.loadAll();
+    const pos = this.index && this.index.unit_positions && this.index.unit_positions[String(unit)];
+    if (!Array.isArray(pos) || !pos.length) return this.loadAll();
+    const size = this.sectionSize || 100, need = new Set();
+    pos.forEach(g => need.add(Math.max(1, Math.ceil(g / size))));
+    const missing = [...need].filter(n => !cfg.cache[n]);
+    if (!missing.length) { this.rebuild(); return Promise.resolve(this); }
+    if (this.loading) return this.loading;
+    this.loading = Promise.all(missing.map(n => loadChunk(cfg, n).catch(() => null))).then(() => {
+      this.loading = null; this.rebuild(); return this;
+    });
+    return this.loading;
+  };
   LazyBank.prototype.rebuild = function () {
     const cfg = this.cfg, out = [];
     this.sections.forEach(sec => { const arr = cfg.cache[sec.n]; if (arr) out.push.apply(out, arr); });
     this.all = out;
     this.full = this.sections.length > 0 && this.sections.every(sec => !!cfg.cache[sec.n]);
   };
-  LazyBank.prototype.filter = function (fn) { this.prefetch(); return Array.prototype.filter.call(this.all, fn); };
+  LazyBank.prototype.filter = function (fn) {
+    this.prefetch(); if (this.cfg.paper === 1) this.kept('1');
+    const out = this.leftOut || new Set();
+    return Array.prototype.filter.call(this.all, sc => !out.has(placeOf(sc.scenario_id)) && fn(sc));
+  };
   LazyBank.prototype.forEach = function (fn) { return Array.prototype.forEach.call(this.all, fn); };
   LazyBank.prototype.map = function (fn) { return Array.prototype.map.call(this.all, fn); };
   LazyBank.prototype.find = function (fn) { return Array.prototype.find.call(this.all, fn); };
@@ -745,10 +1029,13 @@
       } catch (e) { }
       bank.section = initialSection(cfg, idx, at);
       const first = loadChunk(cfg, bank.section);
-      /* A unit filter or a saved search needs every chunk: app.js filters the
-         whole bank by unit/text on every draw. */
-      const needAll = !!q.trim() || (paper === 1 && savedUnit() !== '1');
-      return (needAll ? first.then(() => bank.loadAll()) : first).then(() => {
+      /* A text search needs every chunk. Browsing by number does not: caseAt()
+         fetches just the chunk that holds the case on screen (about 100 KB), so
+         opening a section no longer downloads all ~60 chunks (27 MB) that its
+         cases are spread across. */
+      const needAll = !!q.trim();
+      const after = needAll ? first.then(() => bank.loadAll()) : first;
+      return after.then(() => {
         bank.rebuild();
         /* app.js only reads .ok and .json() from the fetch response. */
         return { ok: true, status: 200, json: () => Promise.resolve(bank) };
@@ -797,12 +1084,7 @@
       const nav = e.target.closest('.case-nav [data-nav]');
       const bank = activeBank();
       if (!bank || bank.loading) return;
-      if (unit) {
-        if (bank.cfg.paper !== 1 || bank.full || unit.dataset.v === '1') return;
-        /* Let app.js store the new unit before redrawing with all its cases. */
-        bank.loadAll().then(() => { status(1, ''); setTimeout(redraw, 0); });
-        return;
-      }
+      if (unit) return; /* app.js fetches the one chunk it needs through caseAt() */
       if (nav) {
         setTimeout(() => { if (bank && !bank.full) bank.prefetch(); }, 0);
       }
@@ -810,7 +1092,8 @@
   }
 
   window.BizPractice = {
-    panelHtml, mountPanel, setHtml, questionHtml, caseHtml, wire, qid, load, loadPaper1: p1LazyBank, loadPaper2: p2LazyBank,
+    modelHtml,
+    panelHtml, mountPanel, offerAI, setHtml, questionHtml, caseHtml, wire, qid, load, loadPaper1: p1LazyBank, loadPaper2: p2LazyBank,
     payload, resultHtml,
     /* how the answer arrived (paste / typing speed) -> the AI-tool notice; it never changes a mark */
     writingCheck, recordInput, newProvenance, aiStyleScore, aiNoteText: AI_NOTE,

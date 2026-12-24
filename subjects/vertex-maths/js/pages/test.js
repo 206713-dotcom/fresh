@@ -431,6 +431,18 @@ async function result(view, ctx) {
         !same && sug && COURSES[sug] ? h('button', {type: 'button', class: 'btn btn-primary', on: {click: () => { store.setCourse(sug); ctx.go('#/path'); }}}, `Switch to ${courseShort(sug)}`, icon('arrow', 18)) : null)));
   }
 
+  // a simulator paper for the recommended (or current) level
+  {
+    const lvl = (rep.track && TRACKS[rep.track]) ? rep.track : course.id;
+    const pick = {junior: ['AMC 8', 'Junior Challenge'], intermediate: ['AMC 10', 'Intermediate Challenge'], senior: ['AMC 12', 'AIME'], olympiad: ['AIME', 'Senior Challenge']}[lvl];
+    if (pick) view.append(h('section', {class: 'card card-pad track-card'},
+      h('span', {class: 'track-icon'}, icon('clock', 24)),
+      h('div', {class: 'track-body'},
+        h('h2', null, `Next: sit a timed ${pick[0]} paper`),
+        h('p', {class: 'muted'}, `The contest simulator builds a fresh ${pick[0]} or ${pick[1]}-style paper and scores it with the real rules. A short version takes about half an hour.`),
+        h('a', {class: 'btn btn-primary', href: '#/mock'}, 'Open the contest simulator', icon('arrow', 18)))));
+  }
+
   // strands
   view.append(h('section', {class: 'section', 'aria-labelledby': 'str-h'},
     h('div', {class: 'section-head'}, h('h2', {id: 'str-h'}, 'Strengths by strand')),

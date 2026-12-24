@@ -1,0 +1,300 @@
+# Krillion: Biology (0610). Format at the top of ../match.js
+?* Name an organ in the human body.
+~ An organ is a group of different tissues working together to do one job.
+1: heart; brain; lung
+2: stomach; liver; kidney
+3: skin; bladder | urinary bladder; small intestine; large intestine; intestine
+4: pancreas; eye; tongue; ear; oesophagus | esophagus | gullet
+5: uterus | womb; ovary; testis | testicle | testes; gall bladder | gallbladder; colon; rectum
+6: spleen; trachea | windpipe; appendix; larynx | voice box; prostate gland | prostate; duodenum; penis; nose; diaphragm
+7: thyroid | thyroid gland; adrenal gland; ileum; pharynx; bone; oviduct | fallopian tube; ureter; urethra; pituitary gland | pituitary; hypothalamus; pineal gland; parathyroid gland | parathyroid; epididymis; jejunum; caecum | cecum
+8: thymus | thymus gland
+x: blood :: Blood is a tissue, not an organ
+x: cell | tissue | neurone | red blood cell :: That is smaller than an organ
+?* Name something found inside a cell.
+~ Plant and animal cells share a nucleus, cytoplasm, ribosomes and mitochondria; walls, chloroplasts and large vacuoles are for plants.
+1: nucleus
+2: cytoplasm; mitochondria | mitochondrion; chloroplast
+3: ribosome; vacuole | sap vacuole; DNA; cell membrane
+4: cell sap | sap; chromosome; chlorophyll; water; enzyme; protein
+5: plasmid; starch grain | starch; vesicle; gene; glucose | sugar
+6: rough endoplasmic reticulum | endoplasmic reticulum | RER | ER | rough ER; glycogen; RNA | mRNA | messenger RNA; ATP; haemoglobin | hemoglobin; Golgi body | Golgi | Golgi apparatus; lysosome; nucleolus; smooth endoplasmic reticulum | smooth ER; ions | ion; amino acid
+7: centriole; cytoskeleton; microtubule; thylakoid; nuclear envelope | nuclear membrane; cristae; grana | granum; stroma; tonoplast; centrosome
+8: peroxisome
+x: cell wall :: The wall is outside the membrane, not inside the cell
+?* Name a specialised cell.
+~ Each one's shape fits its job: a root hair cell has a large surface area for taking in water and ions.
+1: red blood cell | erythrocyte; sperm | sperm cell
+2: white blood cell; root hair cell; nerve cell | neurone | neuron; egg cell | egg | ovum
+3: muscle cell; palisade cell | palisade mesophyll cell; ciliated cell | ciliated epithelial cell
+4: guard cell; xylem vessel | xylem | xylem cell; phagocyte; lymphocyte
+5: phloem | sieve tube element | phloem cell | sieve tube; sensory neurone | sensory neuron; motor neurone | motor neuron; platelet; goblet cell; skin cell
+6: relay neurone | relay neuron; cone cell | cone; rod cell | rod; stem cell; spongy mesophyll cell | spongy cell; memory cell; bone cell; fat cell | adipocyte; companion cell; pollen grain | pollen; epithelial cell; epidermal cell; liver cell | hepatocyte; cardiac muscle cell | heart muscle cell; receptor cell
+7: neutrophil; macrophage; osteocyte | osteoblast; beta cell | islet cell; plasma cell; chondrocyte; T cell | T lymphocyte; B cell | B lymphocyte; cardiomyocyte; keratinocyte; Sertoli cell; mast cell
+8: Schwann cell
+?* Name an enzyme.
+~ Enzymes are proteins that work as biological catalysts, each with an active site that fits one substrate.
+1: amylase
+2: protease; lipase
+3: pepsin; trypsin
+4: maltase; catalase; carbohydrase
+5: lactase; pectinase; cellulase; salivary amylase
+6: DNA polymerase; sucrase | invertase; restriction enzyme; DNA ligase | ligase; peptidase; RNA polymerase | polymerase; helicase | DNA helicase; ATP synthase; reverse transcriptase
+7: carbonic anhydrase; lysozyme; hexokinase; kinase; thrombin; urease; papain; bromelain; chymosin | rennin; acetylcholinesterase; chymotrypsin; phosphorylase; telomerase; alcohol dehydrogenase; elastase; nuclease; Taq polymerase; luciferase; glucose oxidase; enterokinase
+8: rubisco
+x: bile :: Bile emulsifies fats but is not an enzyme
+x: insulin | glucagon | adrenaline :: That is a hormone
+?* Name a hormone.
+~ Hormones are chemicals made by glands and carried in the blood to their target organs.
+1: insulin; adrenaline | epinephrine
+2: testosterone; oestrogen | estrogen
+3: progesterone; glucagon
+4: FSH | follicle stimulating hormone; LH | luteinising hormone | luteinizing hormone; auxin
+5: growth hormone | HGH | human growth hormone; ADH | antidiuretic hormone | vasopressin
+6: melatonin; thyroxine; oxytocin; cortisol; hCG | human chorionic gonadotropin | human chorionic gonadotrophin; ethene | ethylene; prolactin; gibberellin; TSH | thyroid stimulating hormone; noradrenaline | norepinephrine
+7: leptin; ghrelin; aldosterone; cytokinin; abscisic acid; calcitonin; secretin; gastrin; relaxin; parathyroid hormone; somatostatin; ecdysone; cholecystokinin | CCK; ACTH; triiodothyronine | T3
+8: erythropoietin | EPO
+x: dopamine | acetylcholine :: That is best known as a neurotransmitter
+x: glycogen :: Glycogen is the stored carbohydrate; glucagon is the hormone
+?* Name a nutrient or part of a balanced diet.
+~ A balanced diet has carbohydrates, fats, proteins, vitamins, mineral ions, fibre and water in the right amounts.
+1: protein; carbohydrate | carbs
+2: fat | fats; water; vitamin C | ascorbic acid; vitamins | vitamin
+3: fibre | fiber | roughage; calcium; iron; vitamin D
+4: sugar | glucose; starch; minerals | mineral ions | mineral
+5: vitamin A | retinol; oil; vitamin B12 | cobalamin; sodium | salt; amino acid
+6: vitamin E; vitamin K; potassium; magnesium; vitamin B | B vitamins; fatty acid; iodine; zinc; phosphorus | phosphate; folic acid | folate | vitamin B9; vitamin B6; omega 3 | omega 3 fatty acid; cellulose
+7: thiamine | vitamin B1; riboflavin | vitamin B2; niacin | vitamin B3; selenium; copper; biotin | vitamin B7; fluoride; chromium; manganese; pantothenic acid | vitamin B5; choline
+8: molybdenum
+?* Name an infectious disease.
+~ A transmissible disease is one whose pathogen can be passed from one host to another.
+1: covid 19 | covid | coronavirus; flu | influenza
+2: cold | common cold; malaria; HIV | AIDS | HIV AIDS; cholera
+3: tuberculosis | TB; measles; chickenpox | chicken pox; dengue | dengue fever
+4: ebola; rabies; smallpox; polio; hepatitis | hepatitis B | hepatitis A | hepatitis C; food poisoning | salmonella | salmonellosis
+5: chlamydia; gonorrhoea | gonorrhea; syphilis; plague | bubonic plague | black death; pneumonia; mumps; athletes foot; typhoid | typhoid fever
+6: tetanus; rubella | german measles; whooping cough | pertussis; ringworm; yellow fever; zika | zika virus; meningitis; norovirus; SARS; MERS; leprosy; mpox | monkeypox; herpes; tonsillitis | strep throat; diphtheria; scarlet fever; anthrax; dysentery; Lyme disease; HPV | human papillomavirus; hand foot and mouth disease | HFMD; thrush | candidiasis; shingles; RSV; hookworm; tapeworm; glandular fever | mononucleosis | mono
+7: sleeping sickness | African trypanosomiasis | trypanosomiasis; typhus; bilharzia | schistosomiasis; chikungunya; toxoplasmosis; Lassa fever; legionnaires disease; listeriosis; Japanese encephalitis; Chagas disease; leishmaniasis; trachoma; Marburg virus | Marburg; Creutzfeldt Jakob disease | CJD; botulism; nipah | nipah virus; elephantiasis | filariasis; brucellosis; giardiasis
+8: leptospirosis
+x: cancer | diabetes | asthma | scurvy | coronary heart disease | sickle cell anaemia | cystic fibrosis :: That is not caused by a pathogen
+? Name a vertebrate class or an arthropod group.
+~ The five vertebrate groups all have a backbone; arthropods have jointed legs and an exoskeleton.
+1: mammals | mammal; insects | insect
+2: birds | bird; fish; reptiles | reptile
+3: amphibians | amphibian; arachnids | arachnid
+4: crustaceans | crustacean
+5: myriapods | myriapod
+6: centipedes | centipede | chilopoda; millipedes | millipede | diplopoda
+7: bony fish | osteichthyes; cartilaginous fish | chondrichthyes; aves; reptilia; mammalia; amphibia; insecta; arachnida; crustacea; jawless fish | agnatha; horseshoe crabs | horseshoe crab; sea spiders | sea spider; actinopterygii; hexapods | hexapoda
+8: trilobites | trilobite
+x: mollusc | worm | annelid | jellyfish | nematode :: That is an invertebrate, but not an arthropod
+? Name an animal that is an arachnid or a crustacean.
+~ Arachnids have four pairs of legs and two body parts; crustaceans have two pairs of antennae and more than four pairs of legs.
+1: spider; crab
+2: lobster; scorpion; prawn | shrimp
+3: tick; tarantula; crayfish | crawfish
+4: mite; woodlouse | woodlice; barnacle
+5: krill; black widow | black widow spider; king crab; hermit crab; dust mite
+6: daphnia | water flea; harvestman | harvestmen | daddy longlegs; langoustine; mantis shrimp; huntsman spider | huntsman; redback spider | redback; brown recluse; copepod; wolf spider; jumping spider; coconut crab; funnel web spider; spider crab; fiddler crab; orb weaver; soft shell crab | mud crab; deathstalker
+7: amphipod; isopod | giant isopod; pseudoscorpion; camel spider | solifugid; ostracod; triops | tadpole shrimp; pill bug | pillbug; sandhopper; fairy shrimp | brine shrimp; fish louse; varroa mite | varroa; tailless whip scorpion | amblypygid
+8: vinegaroon | whip scorpion
+x: horseshoe crab :: Despite the name, it is not a crustacean
+x: ant | bee | beetle | fly | cockroach | centipede :: That is another kind of arthropod
+?* Name a part of a flower.
+~ The stamen (anther and filament) is male; the carpel (stigma, style and ovary) is female.
+1: petal
+2: stigma; anther; stamen
+3: ovary; sepal; style; pollen | pollen grain
+4: filament; carpel; ovule
+5: nectary; pistil; stem | stalk
+6: receptacle; pollen sac; corolla
+7: calyx; pedicel; pollen tube; gynoecium; androecium; peduncle; embryo sac; bract; placenta; hypanthium; integument; micropyle
+8: tepal
+?* Name a part of the eye.
+~ The iris reflex changes the pupil's size; the ciliary muscles change the lens's shape.
+1: pupil; iris
+2: lens; retina; cornea
+3: optic nerve; blind spot
+4: ciliary muscle; suspensory ligament; fovea
+5: sclera; rods | rod | rod cell; cones | cone | cone cell; eyelid; eyelash
+6: aqueous humour | aqueous humor; vitreous humour | vitreous humor; choroid; tear gland | lacrimal gland; conjunctiva; macula | yellow spot; radial muscle; circular muscle; tear duct
+7: ciliary body; optic disc | optic disk; Schlemms canal | canal of Schlemm; photoreceptor; limbus; ganglion cell; bipolar cell; meibomian gland; sphincter pupillae
+8: zonules | zonule
+?* Name a part of the heart or a blood vessel joined to it.
+~ The left ventricle has the thickest wall because it pumps blood all round the body.
+1: aorta; left ventricle | ventricle; right ventricle
+2: left atrium | atrium; right atrium; vena cava; valve | valves
+3: pulmonary artery; pulmonary vein; septum
+4: coronary artery; tricuspid valve; bicuspid valve
+5: semilunar valve; mitral valve; atrioventricular valve | AV valve
+6: tendon | tendons | heart strings; cardiac muscle; pacemaker; sinoatrial node | SA node | SAN; pericardium; aortic valve; pulmonary valve; superior vena cava; inferior vena cava
+7: papillary muscle; atrioventricular node | AV node | AVN; bundle of His; Purkyne fibres | Purkinje fibres | Purkyne tissue; myocardium; endocardium; epicardium; coronary sinus; foramen ovale; auricle; coronary vein
+8: chordae tendineae
+?* Name something carried in blood plasma.
+~ Plasma is mostly water, so most things it carries are dissolved in it.
+1: water; red blood cells | red blood cell
+2: glucose | sugar; carbon dioxide | CO2; white blood cells | white blood cell; oxygen
+3: hormones | hormone; urea; platelets | platelet; amino acids | amino acid
+4: antibodies | antibody; insulin; ions | mineral ions | mineral salts; proteins | protein | plasma proteins
+5: heat | heat energy; vitamins | vitamin; sodium | sodium ions; fibrinogen; adrenaline
+6: fatty acids; glycerol; cholesterol; lipids | fats; antitoxins; toxins | toxin; calcium | calcium ions; lactic acid | lactate; albumin; hydrogencarbonate | hydrogencarbonate ions | bicarbonate; glucagon; potassium; chloride; oestrogen; testosterone; drugs
+7: prothrombin; globulin; iron; uric acid; creatinine; lipoprotein; clotting factors | clotting factor; transferrin; nitrogen
+8: bilirubin
+x: haemoglobin | hemoglobin :: Haemoglobin stays inside red blood cells
+x: starch | glycogen | fibre :: Too big to be in the blood: it is broken down first
+?* Name a factor that changes the rate of photosynthesis or transpiration.
+~ A limiting factor is something present in such short supply that it holds back the process.
+1: light | light intensity | sunlight; temperature | heat
+2: carbon dioxide | carbon dioxide concentration | CO2; water | water supply
+3: humidity; wind | wind speed | air movement
+4: chlorophyll | amount of chlorophyll; stomata | number of stomata; surface area | leaf area
+5: magnesium | magnesium ions; wavelength | colour of light | light colour | wavelength of light; number of leaves
+6: leaf thickness | thickness of leaf; pollution | dust; waxy cuticle | cuticle; day length | hours of daylight; soil moisture | soil water; nitrate | nitrates; stomatal opening | stomatal aperture; disease; hairs on leaves | leaf hairs
+7: rolled leaves; sunken stomata; air pressure | altitude; soil salinity | salinity; leaf age; oxygen concentration; abscisic acid; root hairs | number of root hairs
+8: vapour pressure deficit
+?* Name a characteristic of living things, or a process in living things.
+~ MRS GREN: movement, respiration, sensitivity, growth, reproduction, excretion, nutrition.
+1: movement; respiration; growth
+2: reproduction; nutrition; excretion; sensitivity
+3: photosynthesis; digestion; breathing
+4: osmosis; diffusion; active transport; mitosis; evolution
+5: meiosis; transpiration; homeostasis; ingestion; absorption; circulation
+6: assimilation; egestion; fertilisation | fertilization; metabolism; pollination; excitation; germination; adaptation; translocation; deamination; protein synthesis; phagocytosis; peristalsis; blood clotting; vasodilation; vasoconstriction; thermoregulation; ovulation
+7: transcription; translation; glycolysis; plasmolysis; endocytosis; exocytosis; gluconeogenesis; phototropism; gravitropism | geotropism; chemosynthesis; osmoregulation; DNA replication; accommodation
+8: apoptosis
+?* Name a variable, feature or disorder that is inherited or affected by genes.
+~ Continuous variation (like height) has a range; discontinuous variation (like blood group) has separate groups.
+1: eye colour; hair colour; height
+2: blood group | blood type; skin colour; sex | gender
+3: tongue rolling; colour blindness | red green colour blindness; sickle cell anaemia | sickle cell
+4: ear lobes | ear lobe shape | earlobe attachment; weight | body mass; Downs syndrome | Down syndrome; freckles
+5: cystic fibrosis; albinism; haemophilia; foot size | shoe size; intelligence; hair type | curly hair | hair texture
+6: Huntingtons disease; dimples; baldness | male pattern baldness; widows peak; nose shape; handedness | left handedness; face shape; lactose intolerance; polydactyly; thalassaemia | thalassemia; fingerprints; hitchhikers thumb; PTC tasting; diabetes; allergies | allergy
+7: phenylketonuria | PKU; muscular dystrophy | Duchenne muscular dystrophy; cleft chin; Tay Sachs disease | Tay Sachs; Marfan syndrome; achondroplasia; heterochromia; Klinefelter syndrome; Turner syndrome; tetrachromacy; favism
+8: photic sneeze reflex
+?* Name a producer, or anything at the bottom of a food chain.
+~ Producers make their own organic nutrients, usually using energy from sunlight.
+1: grass; plants | plant; tree
+2: algae | alga; flower; phytoplankton | plankton
+3: seaweed; wheat; rice; lettuce; leaves | leaf
+4: oak | oak tree; cactus; moss; fern; rose; sunflower; corn | maize; carrot; apple tree
+5: kelp; bamboo; clover; dandelion; mangrove; palm tree | oil palm; pondweed; water lily; cabbage; potato | potato plant; bush | shrub; banana tree
+6: seagrass; nettle; duckweed; sugar cane; barley; pea plant; acacia; heather; coconut tree; cassava; grape vine; ivy; diatoms | diatom; cyanobacteria; elodea; lichen; venus fly trap; pitcher plant; soybean | soya bean; marram grass
+7: euglena; chlorella; spirogyra; chemosynthetic bacteria; volvox; liverwort; spirulina; horsetail; cycad
+8: coccolithophore
+x: mushroom | fungus | fungi | yeast :: Fungi are decomposers, not producers
+x: zooplankton | krill :: That is a primary consumer
+?* Name a cause of an ecosystem being damaged or a species becoming endangered.
+~ Small populations also lose genetic variation, which makes extinction more likely.
+1: deforestation; climate change | global warming; pollution | water pollution | air pollution
+2: hunting | poaching; habitat destruction | habitat loss; overfishing
+3: plastic | plastic waste | plastics; oil spill; introduced species | invasive species; farming | agriculture
+4: urbanisation | urbanization | building | housing; mining; fertiliser | fertilizer | fertilisers; pesticide | insecticide; acid rain; sewage; forest fire | wildfire
+5: eutrophication; monoculture; overgrazing; disease; drought; herbicide; overharvesting | overexploitation; flooding
+6: desertification; soil erosion; greenhouse gases | carbon dioxide | methane; ocean acidification; dams | dam; ozone depletion; pet trade | wildlife trade; nuclear fallout | radioactive waste; coral bleaching; tourism; heavy metals | mercury | lead; bycatch; light pollution; noise pollution; bioaccumulation; inbreeding | loss of genetic variation; quarrying; trawling | bottom trawling; road building | roads
+7: habitat fragmentation | fragmentation; female contraceptive hormones | hormones in water; DDT; ship strikes | boat strikes; ballast water; trophy hunting; chytrid fungus | chytrid; peat extraction; salinisation; microplastics; blast fishing | dynamite fishing; cyanide fishing
+8: ghost nets | ghost fishing
+?* Name a method of conserving a species or its habitat.
+~ Conservation keeps ecosystems working as well as keeping species alive.
+1: zoo | zoos; reforestation | planting trees | replanting trees; nature reserve | reserves
+2: national park; captive breeding | breeding programme; ban hunting | hunting ban | laws against hunting
+3: education | raising awareness; recycling; seed bank
+4: fishing quotas | quotas | quota; botanical garden | botanic garden; closed season | closed seasons; protected area | wildlife reserve | wildlife sanctuary
+5: net size | controlling net types | mesh size; monitoring | monitoring populations; fish farming | aquaculture; reducing pollution; sustainable logging | selective logging
+6: artificial insemination | AI; IVF; reintroduction | reintroducing species | release into the wild; ecotourism; anti poaching patrols | rangers; hedgerows | planting hedgerows; removing invasive species; marine reserve | marine protected area; wildlife corridor | wildlife corridors; CITES; gene bank; legal protection | endangered species list; supplementary feeding
+7: rewilding; frozen zoo | cryopreservation; coppicing; crop rotation; surrogate mothers | surrogacy; dehorning; IUCN red list | red list; debt for nature swap; studbook; biosphere reserve
+8: coral gardening | coral nursery
+?* Name something in, or a part of, the human digestive system.
+~ Food travels mouth, oesophagus, stomach, small intestine, large intestine, anus; the liver, pancreas and gall bladder only add juices.
+1: stomach; mouth
+2: small intestine; large intestine; oesophagus | esophagus | gullet; teeth | tooth
+3: liver; pancreas; tongue; anus; saliva
+4: gall bladder | gallbladder; rectum; villi | villus; salivary gland; bile; colon
+5: duodenum; ileum; hydrochloric acid | stomach acid; amylase; appendix; pepsin; protease; lipase; faeces | feces
+6: microvilli | microvillus; bile duct; mucus; trypsin; maltase; molar; incisor; canine; premolar; epiglottis; bacteria | gut bacteria; pyloric sphincter | sphincter; caecum | cecum; lacteal; jejunum; pancreatic duct; enamel; chyme
+7: goblet cell; brush border; rugae; bolus; parotid gland; cardiac sphincter; peritoneum; uvula; haustra; pylorus; Peyers patch | Peyers patches
+8: crypts of Lieberkuhn | crypt
+
+?* Name a bone.
+~ An adult human has 206 bones; the femur is the longest and the stapes, in the ear, is the smallest.
+1: skull | cranium; rib | ribs; spine | backbone | vertebral column | vertebrae | vertebra
+2: femur | thigh bone; pelvis | hip bone; jaw | jawbone | mandible; collarbone | clavicle
+3: humerus; radius; ulna; tibia | shin bone; fibula; kneecap | patella; shoulder blade | scapula
+4: sternum | breastbone; funny bone; finger bone; toe bone; tailbone | coccyx
+5: phalanges | phalanx; metacarpals | metacarpal; metatarsals | metatarsal; carpals | carpal; tarsals | tarsal; heel bone | calcaneus; cheekbone | zygomatic bone
+6: sacrum; stapes | stirrup; maxilla; atlas; ilium; hyoid; talus; axis; nasal bone
+7: malleus | hammer; incus | anvil; scaphoid; ischium; pubis; occipital bone; temporal bone; parietal bone; frontal bone; sphenoid; vomer; ethmoid; navicular; cuboid; lunate; pisiform; hamate; capitate; trapezium; trapezoid; triquetrum; cuneiform; palatine bone
+8: lacrimal bone
+x: tooth | teeth :: Teeth are not bones: they are covered in enamel
+x: cartilage | muscle | tendon | ligament :: That joins or covers bones; it is not one
+?* Name a drug, medicine or antibiotic.
+~ A drug is any substance taken into the body that modifies or affects chemical reactions in the body.
+1: paracetamol | panadol | acetaminophen; penicillin; alcohol; caffeine
+2: nicotine; aspirin; ibuprofen; heroin; cocaine; cannabis | marijuana | weed
+3: antibiotics | antibiotic; morphine; amoxicillin; steroids | anabolic steroids; insulin; painkiller | painkillers
+4: codeine; statins | statin; antihistamine; testosterone; ecstasy | MDMA; methamphetamine | meth; vaccine; LSD; antiviral | antivirals
+5: fentanyl; ketamine; tramadol; salbutamol | ventolin; warfarin; opium; chemotherapy; melatonin; antifungal; omeprazole; loratadine; cetirizine
+6: streptomycin; tetracycline; diazepam | valium; methicillin; amphetamine; methadone; metformin; antidepressant | prozac | fluoxetine; quinine; oseltamivir | tamiflu; erythromycin; ephedrine; adrenaline | epipen; beta blocker | beta blockers; lidocaine; oxycodone
+7: digitalis | digoxin; vancomycin; artemisinin; ciprofloxacin; clopidogrel; chloroquine; doxycycline; azithromycin; tamoxifen; propranolol; atorvastatin; cephalosporin; naloxone; remdesivir; thalidomide; ivermectin; sildenafil | viagra; psilocybin; nitroglycerin | GTN; semaglutide | ozempic; ritalin | methylphenidate; amlodipine; heparin; prednisolone; gentamicin; rifampicin; isoniazid; lithium; trimethoprim
+8: colchicine
+?* Name a joint, muscle or other tissue you use to move.
+~ Antagonistic muscles work in pairs: when the biceps contracts, the triceps relaxes.
+1: biceps; triceps; knee; elbow
+2: shoulder; hip; hamstring | hamstrings; quadriceps | quads; abs | abdominals; ankle; wrist
+3: tendon; ligament; cartilage; calf | calf muscle | gastrocnemius; ball and socket | ball and socket joint; hinge | hinge joint; gluteus maximus | glutes; pecs | pectorals
+4: deltoid | deltoids; Achilles tendon; diaphragm; trapezius | traps; heart | cardiac muscle; intercostal muscles | intercostals; neck; tongue; bone
+5: latissimus dorsi | lats; synovial joint; pivot joint | pivot; synovial fluid; rotator cuff; soleus; jaw; ciliary muscle; knuckle; skeletal muscle
+6: tibialis anterior; obliques | oblique; smooth muscle; gluteus medius; rectus femoris; brachialis; adductors | adductor; saddle joint; gliding joint | plane joint; ACL | anterior cruciate ligament; masseter; hip flexor; vertebral disc | intervertebral disc
+7: sartorius; sternocleidomastoid; semitendinosus; semimembranosus; biceps femoris; vastus lateralis; vastus medialis; rhomboids | rhomboid; serratus anterior; brachioradialis; iliopsoas | psoas; gracilis; teres major; infraspinatus; supraspinatus; subscapularis; condyloid joint; popliteus; orbicularis oculi; buccinator; temporalis; plantaris; levator scapulae; erector spinae; synovial membrane; actin; myosin; frontalis
+8: stapedius
+?* Name something your body does to keep conditions constant, or a part that helps it.
+~ Homeostasis is the maintenance of a constant internal environment, mostly by negative feedback.
+1: sweating | sweat; shivering | shiver; insulin
+2: vasodilation; vasoconstriction; hair standing up | hairs stand up | goosebumps; kidney | kidneys; skin
+3: glucagon; pancreas; liver; brain; negative feedback; drinking | drinking water; urinating | urine | urination
+4: hypothalamus; hair erector muscle | hair erector muscles; sweat gland | sweat glands; fat | insulation | fatty tissue; glycogen; adrenaline; excretion; breathing; respiration
+5: ADH; temperature receptors | receptors; arterioles; capillaries | shunt vessels; lungs; sensory neurone; blood; breathing faster | increased breathing rate; drinking less; panting; thirst; hunger
+6: osmoregulation; thermoregulation; collecting duct; kidney tubule | nephron; glomerulus; evaporation; metabolism | increased metabolism; pituitary gland; blood pressure control; feeling hot | feeling thirsty; glycogenesis; glycogenolysis
+7: aldosterone; loop of Henle; brown fat | brown adipose tissue; carbonic anhydrase; osmoreceptors | osmoreceptor; baroreceptors | baroreceptor; chemoreceptors | chemoreceptor; islets of Langerhans; gluconeogenesis; podocyte; buffer | buffers; calcitonin; parathyroid hormone; countercurrent multiplier; renin; set point; beta cells | alpha cells
+8: piloerection
+?* Name a stage, part or method in human or plant reproduction.
+~ Fertilisation is the fusion of the nuclei of two gametes to form a diploid zygote.
+1: sperm; egg; fertilisation | fertilization; pregnancy
+2: ovulation; menstruation | period; pollination; birth; embryo; sexual intercourse | sex; uterus; seed
+3: zygote; implantation; fetus | foetus; placenta; umbilical cord; ovary; testes | testis; puberty; gamete
+4: amniotic fluid; amniotic sac; oviduct; vagina; cervix; germination; pollen; fruit; asexual reproduction; ovule; condom; breastfeeding; menstrual cycle; IVF
+5: self pollination; cross pollination; acrosome; jelly coat; cloning; runners; binary fission; seed dispersal; penis; stigma; labour; twins; contraceptive pill | pill; prostate gland; budding; tubers | tuber; mitosis; meiosis; anther
+6: pollen tube; blastocyst; morula; sperm duct; scrotum; lining of uterus | endometrium; corpus luteum; cuttings; bulb; spores | spore; dilation; follicle; artificial insemination; seminal vesicle; tissue culture | micropropagation; vasectomy; IUD | coil; morning sickness
+7: gastrulation; Graafian follicle; parthenogenesis; vas deferens; epididymis; colostrum; chorionic villi; trophoblast; zona pellucida; cleavage; rhizome; corm; endosperm; radicle; plumule; cotyledon; micropyle; double fertilisation; grafting; caesarean section; polar body; oogenesis; spermatogenesis; cortical reaction; fragmentation; apomixis
+8: capacitation
+?* Name an organism that is not a plant, animal or fungus, or a type of microorganism.
+~ The five kingdoms are animals, plants, fungi, prokaryotes and protoctists; viruses fit in none of them.
+1: bacteria | bacterium; virus; E. coli | e coli | escherichia coli
+2: algae | alga; amoeba; coronavirus; influenza | flu virus; protoctist | protist | protoctists; prokaryote | prokaryotes; Salmonella
+3: plankton; HIV; paramecium; malaria parasite | plasmodium; seaweed | kelp; protozoa | protozoan; Lactobacillus | lactobacilli
+4: euglena; MRSA | staphylococcus aureus | staphylococcus; streptococcus; archaea; cyanobacteria | blue green algae; chlorella; cholera bacteria | vibrio cholerae; Ebola virus | ebola; bacteriophage | phage; trypanosome | trypanosoma
+5: spirogyra; diatom | diatoms; slime mould | slime mold; tuberculosis bacteria | mycobacterium tuberculosis; norovirus; TMV | tobacco mosaic virus; volvox; dengue virus; nitrogen fixing bacteria | rhizobium | rhizobia; rabies virus; herpes; dinoflagellate | dinoflagellates; prion; HPV
+6: listeria; giardia; chlamydia; bacillus | bacillus subtilis; clostridium | C. difficile; nitrifying bacteria | nitrosomonas; toxoplasma; cryptosporidium; foraminifera; gonorrhoea bacteria | neisseria; campylobacter; phytophthora; radiolarian | radiolaria; stentor
+7: denitrifying bacteria | pseudomonas; helicobacter pylori | helicobacter; Yersinia pestis | yersinia; agrobacterium; mycoplasma; spirochaete; thermophile | thermophiles; methanogen | methanogens; halophile; leishmania; choanoflagellate; legionella; borrelia; spirulina; anabaena; wolbachia; vorticella; entamoeba; chlamydomonas; mimivirus; viroid; streptomyces
+8: Thermus aquaticus
+x: yeast | mushroom | mould | penicillium :: That is a fungus
+?* Name a word about inheritance, DNA or evolution.
+~ An allele is an alternative form of a gene; the genotype is the alleles an organism has.
+1: gene; DNA; chromosome; natural selection; mutation
+2: dominant; recessive; allele; Darwin | Charles Darwin; genotype; phenotype; survival of the fittest; adaptation
+3: homozygous; heterozygous; variation; Punnett square; inheritance; extinction; fossil | fossils; Mendel | Gregor Mendel; genetics; species; evolution; selective breeding | artificial selection
+4: codominance | codominant; carrier; pure breeding; monohybrid cross | monohybrid; sex linked | sex linkage; X chromosome; Y chromosome; diploid; haploid; double helix; genetic modification | genetic engineering | GMO; RNA; pedigree diagram | family tree; generation; clone; stem cells
+5: test cross; base pair | base pairs; adenine; thymine; guanine; cytosine; sexual selection; codon; genome; antibiotic resistance; ribosome; Galapagos finches | finches; Watson and Crick | Watson | Crick; Rosalind Franklin | Franklin; common ancestor; polygenic; ratio | 3:1; karyotype; meiosis; ionising radiation
+6: peppered moth; nucleotide; histone; plasmid; PCR; mRNA; speciation; gene pool; uracil; crossing over; CRISPR; Wallace | Alfred Russel Wallace; locus; hybrid; transcription; vestigial; convergent evolution; blood groups | ABO; epigenetics; Lamarck; amino acid sequence; genetic drift; deletion; insertion; dihybrid
+7: intron; exon; epistasis; telomere; centromere; founder effect; chromatid; Okazaki fragments; gel electrophoresis; polyploidy; aneuploidy; nondisjunction; Barr body; operon; missense; frameshift; transposon; allopatric speciation; sympatric speciation; phylogeny | phylogenetic tree; homologous structures; punctuated equilibrium; Hardy Weinberg; adaptive radiation; anticodon; Holliday junction; purine | pyrimidine
+8: genetic hitchhiking
+?* Name something found in the lungs or used when breathing.
+~ Alveoli are good at gas exchange: a large surface area, a thin wall, a good blood supply and ventilation.
+1: alveoli | alveolus; oxygen; diaphragm; trachea
+2: carbon dioxide; bronchi | bronchus; bronchioles | bronchiole; nose; mouth; ribs; air; nitrogen
+3: intercostal muscles | external intercostal muscles | internal intercostal muscles; mucus; cilia; capillaries | capillary; larynx; water vapour; ribcage
+4: goblet cells | goblet cell; cartilage | cartilage rings | C shaped cartilage; blood; thorax; red blood cells; argon; tar | tobacco tar; pressure; volume; ciliated cells; throat; smoke
+5: pleural membrane | pleural membranes; pleural fluid; epiglottis; haemoglobin; diffusion; dust; pharynx; nasal cavity | nasal passage; pulmonary artery; pulmonary vein; macrophages | macrophage; bacteria | pathogens; tidal volume; vocal cords; carbon monoxide
+6: surfactant; vital capacity; residual volume; inhaler; spirometer; elastic tissue | elastic fibres; lobes | lobe; sinuses; ventilation; oxyhaemoglobin; sternum; medulla; asthma; peak flow; glottis
+7: medulla oblongata; hilum; type II pneumocyte | pneumocyte; phrenic nerve; carina; turbinates; mediastinum; Bohr shift; carbaminohaemoglobin; uvula; inspiratory reserve volume | expiratory reserve volume; dead space; squamous epithelium; hydrogencarbonate ions; respiratory quotient; carotid body; intrapleural pressure
+8: canals of Lambert

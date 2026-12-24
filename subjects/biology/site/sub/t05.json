@@ -1,0 +1,1175 @@
+{
+ "topic": "t05",
+ "subtopics": [
+  {
+   "code": "5.1",
+   "title": "Enzymes",
+   "from": [
+    "lesson-t05",
+    "lesson-t05-basics",
+    "lesson-gis-y9-enzymes-intro",
+    "lesson-t05-action",
+    "lesson-gis-y9-lock-and-key",
+    "lesson-t05-specificity",
+    "lesson-t05-conditions",
+    "lesson-enzyme",
+    "lesson-t05-temperature",
+    "lesson-t05-ph",
+    "lesson-gis-y9-enzymes-temperature",
+    "lesson-gis-y9-enzymes-ph",
+    "lesson-t05-investigation",
+    "lesson-gis-y9-enzyme-investigation"
+   ],
+   "first": "Enzymes are protein catalysts that make every metabolic reaction in a cell fast enough to keep the organism alive. Each enzyme has an active site whose shape is complementary to its substrate, so anything that changes that shape, such as high temperature or extreme pH, slows the reaction down.",
+   "notes": [
+    "## Catalysts and enzymes",
+    "A **catalyst** speeds up a chemical reaction without being used up. **Enzymes** are the catalysts made by living organisms.",
+    "!def Catalyst | A substance that increases the rate of a chemical reaction and is not changed by the reaction.",
+    "!def Enzymes | Proteins that are involved in all metabolic reactions, where they function as biological catalysts.",
+    "- Enzymes are **proteins**, made by cells from amino acids.",
+    "- **Metabolism** means all the chemical reactions in an organism. Every metabolic reaction is catalysed by an enzyme.",
+    "- An enzyme is **not changed** by the reaction, so it is released at the end and can be **used again**. A small amount of enzyme can convert a large amount of substrate.",
+    "- Enzymes are not alive. They can be **denatured**, but never 'killed'.",
+    "## Why living things need enzymes",
+    "Cells must build new molecules, break down nutrients and release energy all the time. At body temperature these reactions would happen far too slowly without catalysts.",
+    "!key Enzymes make metabolic reactions fast enough, at the temperature of the cell, to give the **reaction rate necessary to sustain life**.",
+    "- Enzymes catalyse **breaking-down** reactions: for example digestion of starch, proteins and fats, and the reactions of respiration that release energy from glucose.",
+    "- Enzymes catalyse **building-up** reactions too: for example joining amino acids to make proteins, and making starch and cellulose from glucose in plant cells.",
+    "- Without enzymes, processes such as respiration, growth and repair could not happen fast enough to keep the organism alive.",
+    "| Enzyme | Substrate | Product(s) | Where it works |",
+    "| Amylase | starch | maltose (simple reducing sugars) | mouth, small intestine |",
+    "| Protease | protein | amino acids | stomach, small intestine |",
+    "| Lipase | fats and oils | fatty acids and glycerol | small intestine |",
+    "| Catalase | hydrogen peroxide | water and oxygen | most cells, e.g. liver, potato |",
+    "## How an enzyme works: the active site",
+    "Each enzyme molecule has a small region called the **active site**. The **substrate** is the molecule the enzyme acts on, and the **products** are the molecules made.",
+    "- The active site has a shape that is **complementary** to the shape of its substrate (it fits, like a key in a lock). Complementary does not mean the same shape.",
+    "- The substrate fits into the active site and the reaction takes place.",
+    "- The **products** are released from the active site.",
+    "- The enzyme is unchanged, so its active site can take another substrate molecule.",
+    "This is the **lock-and-key model**: the enzyme is the lock and the substrate is the key. The model is a simplification: a real substrate is changed into products, and heat or extreme pH can change the shape of the 'lock'.",
+    "!warn The substrate does not have an active site, and 'active site' labels only the pocket in the enzyme, not the whole enzyme.",
+    "## The enzyme–substrate complex [Extended]",
+    "Extended answers explain enzyme action as a sequence, using the terms **active site**, **enzyme–substrate complex**, **substrate** and **product**.",
+    "- Enzyme and substrate molecules move randomly and collide.",
+    "- The substrate binds to the active site, which has a complementary shape.",
+    "- An **enzyme–substrate complex** forms.",
+    "- The substrate is converted into **product(s)**.",
+    "- The products leave the active site; the enzyme is unchanged and can form another enzyme–substrate complex.",
+    "!eq enzyme + substrate -> enzyme–substrate complex -> enzyme + product(s)",
+    "## Specificity [Extended]",
+    "Enzymes are **specific**: each enzyme catalyses only one reaction (or one type of reaction).",
+    "- Only a substrate whose shape is **complementary** to the active site can **fit** and bind.",
+    "- A molecule of a different shape cannot bind, so no enzyme–substrate complex forms and that molecule is not changed.",
+    "- Example: amylase breaks down starch but not protein. A protease mixed with starch leaves the starch unchanged, because starch does not fit the protease's active site.",
+    "- Because enzymes are specific, the body needs many different enzymes, for example amylase, maltase, protease and lipase in digestion.",
+    "- Many enzymes are named after their substrate with the ending -ase: maltase acts on maltose, lactase on lactose.",
+    "## Temperature and enzyme activity",
+    "!def Optimum temperature | The temperature at which an enzyme works fastest (gives the highest rate of reaction).",
+    "- At low temperatures the rate is **slow**.",
+    "- As temperature increases, the rate increases up to a maximum at the **optimum temperature**. Many human enzymes have an optimum of about **37 °C**.",
+    "- Above the optimum the rate **falls quickly**, and reaches zero, because the enzyme is **denatured**.",
+    "!def Denatured | The enzyme's shape, including the shape of its active site, has changed (for example by high temperature or extreme pH), so the substrate no longer fits and the enzyme no longer works.",
+    "- Denaturation is usually **permanent**: cooling a denatured enzyme does not restore its activity.",
+    "- Low temperature does **not** denature enzymes. The enzyme works slowly but recovers when warmed.",
+    "- Not every enzyme has an optimum of 37 °C. Enzymes from bacteria in hot springs have much higher optima. Always read the optimum from the data given.",
+    "| Temperature | What happens | Rate |",
+    "| Low | molecules move slowly; enzyme not denatured | slow |",
+    "| Optimum | substrate fits the active site; most reactions per second | fastest |",
+    "| Well above optimum | active site changes shape; enzyme denatured | falls to zero |",
+    "### Explaining the temperature curve [Extended]",
+    "- **Below the optimum**: increasing temperature gives enzyme and substrate molecules more **kinetic energy**. They move faster, so there are **more frequent effective collisions** between substrate and active site, and more enzyme–substrate complexes form per second. The rate increases.",
+    "- **Above the optimum**: the enzyme molecule vibrates so much that bonds holding its shape break. The **shape** of the active site changes, so the substrate no longer **fits** (it is no longer complementary). Fewer enzyme–substrate complexes form and the rate falls. The enzyme is **denatured**.",
+    "- The fall above the optimum is usually steeper than the rise, because more and more enzyme molecules are denatured and cannot work at all.",
+    "!warn Do not say the rate falls above the optimum because molecules have less kinetic energy. They have more; the active site has changed shape.",
+    "## pH and enzyme activity",
+    "!def Optimum pH | The pH at which an enzyme works fastest.",
+    "- Each enzyme has its own **optimum pH**. Activity is highest at the optimum and decreases on **either side** of it.",
+    "- At a pH far from the optimum (very acidic or very alkaline) the enzyme is **denatured**.",
+    "- Pepsin, the protease in the acidic stomach, has an optimum of about **pH 2**. Salivary amylase works best at about pH 7, and enzymes in the small intestine at about pH 7–8.",
+    "| Enzyme | Where it works | Optimum pH (approx.) |",
+    "| Pepsin (protease) | stomach | 2 |",
+    "| Salivary amylase | mouth | 7 |",
+    "| Pancreatic enzymes (amylase, trypsin, lipase) | small intestine | 7–8 |",
+    "### Explaining the pH curve [Extended]",
+    "- A change of pH away from the optimum changes the **shape** of the enzyme and of its active site.",
+    "- The substrate **fits** less well (it is less complementary), so fewer enzyme–substrate complexes form and the rate decreases.",
+    "- At extreme pH the active site's shape is changed so much that the substrate cannot fit: the enzyme is **denatured**.",
+    "!warn pH is explained by **shape and fit**, not by kinetic energy or collisions. Both sides of a pH curve are explained the same way.",
+    "## Investigating temperature and pH (practical)",
+    "Enzyme activity is investigated by measuring how fast a substrate disappears or a product appears.",
+    "### Amylase and starch: the effect of temperature",
+    "- Put starch solution and amylase solution in **separate** tubes in a water bath at the test temperature for a few minutes, so both reach that temperature before mixing.",
+    "- Mix them and start a stop-clock.",
+    "- Every 30 s, transfer one drop of the mixture to a fresh drop of **iodine solution** on a spotting tile.",
+    "- Iodine turns **blue-black** while starch is present and stays **orange-brown** when the starch has all been broken down.",
+    "- Record the time until the iodine stays orange-brown. Repeat at other temperatures (for example 20, 30, 40, 50, 60 °C).",
+    "- **Independent variable**: temperature. **Dependent variable**: time for the starch to disappear. **Controlled variables**: volume and concentration of starch and amylase, pH (same buffer), volume of iodine, sampling interval.",
+    "- **Control**: a tube with water (or boiled and cooled amylase) instead of active enzyme, to show the starch only disappears because of the enzyme.",
+    "- Repeat each temperature and calculate a mean to improve reliability.",
+    "!eq rate = 1 ÷ time (s⁻¹)",
+    "The shortest time means the fastest rate. For example, 50 s gives a rate of 1 ÷ 50 = 0.020 s⁻¹; 200 s gives 0.005 s⁻¹.",
+    "### Amylase and starch: the effect of pH",
+    "- Use **buffer solutions** to give a range of pH values (for example pH 4, 5, 6, 7, 8), the same volume in each tube.",
+    "- Keep temperature **constant** using a water bath, because temperature also affects the rate.",
+    "- Time how long the starch takes to disappear, as above. The pH with the shortest time is closest to the optimum.",
+    "### Catalase and hydrogen peroxide",
+    "- Catalase, in potato or liver, breaks down hydrogen peroxide into water and oxygen.",
+    "- The rate is measured as the **volume of oxygen** collected per unit time (gas syringe or upturned measuring cylinder), or bubbles per minute, or the height of foam.",
+    "- Control the mass and surface area of the tissue (cylinders of potato cut with a cork borer), and the volume and concentration of hydrogen peroxide.",
+    "- The volume of oxygen levels off when all the hydrogen peroxide has been used: the substrate has run out, not the enzyme.",
+    "- Wear eye protection: hydrogen peroxide is an irritant."
+   ],
+   "watch": [
+    "Enzymes are not killed: they are proteins, not living things. Say they are denatured.",
+    "Low temperature does not denature enzymes; the molecules simply have less kinetic energy and the rate is slow.",
+    "Write 'complementary shape', not 'the same shape', for the active site and substrate.",
+    "The optimum is the temperature or pH with the fastest rate, not the highest temperature or pH tested.",
+    "When a gas-volume curve levels off, the substrate has been used up; the enzyme has not run out."
+   ],
+   "marks": [
+    [
+     "Define a catalyst",
+     "a substance that **increases the rate** of a chemical reaction ; and is **not changed** by the reaction"
+    ],
+    [
+     "Describe enzymes",
+     "**proteins** ; involved in all **metabolic reactions** ; function as **biological catalysts**"
+    ],
+    [
+     "Why enzymes are important to living organisms",
+     "they make reactions **fast enough** at body temperature ; to give the reaction rate **necessary to sustain life**"
+    ],
+    [
+     "Describe how an enzyme acts on its substrate",
+     "substrate **fits** into the **active site** ; shapes are **complementary** ; **products** formed and **released** ; enzyme **unchanged** / reused"
+    ],
+    [
+     "Effect of temperature on enzyme activity",
+     "rate increases up to the **optimum** (about **37 °C** for human enzymes) ; above it rate falls because the enzyme is **denatured**"
+    ],
+    [
+     "What denatured means",
+     "**active site** has **changed shape** ; substrate **no longer fits** / not complementary"
+    ],
+    [
+     "Effect of pH on enzyme activity",
+     "fastest at the **optimum pH** ; activity falls on **either side** ; extreme pH **denatures** the enzyme"
+    ],
+    [
+     "Describe a graph of rate against temperature",
+     "**trend** up to the optimum ; the **optimum with its value and unit** ; trend after it ; **data quoted with units**"
+    ],
+    [
+     "Explain enzyme action using the correct terms [Extended]",
+     "substrate binds to **active site** ; **enzyme–substrate complex** forms ; substrate converted to **products** ; products released"
+    ],
+    [
+     "Explain enzyme specificity [Extended]",
+     "only a substrate with a **complementary shape** can **fit** the active site ; other molecules cannot bind, so **no enzyme–substrate complex** forms"
+    ],
+    [
+     "Explain the rise in rate below the optimum temperature [Extended]",
+     "more **kinetic energy** ; molecules move faster ; more **frequent effective collisions** ; more **enzyme–substrate complexes** formed"
+    ],
+    [
+     "Explain the fall in rate above the optimum temperature [Extended]",
+     "**active site changes shape** / enzyme **denatured** ; substrate **no longer fits** ; **fewer enzyme–substrate complexes**"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "e-t05-01",
+   "tier": "core",
+   "subs": [
+    "5.1"
+   ],
+   "intro": "Enzymes are found in every living cell. Fig. 1.1 shows a model of how an enzyme works.",
+   "figs": [
+    {
+     "id": "Fig. 1.1",
+     "kind": "art",
+     "key": "cs-B5.1",
+     "letters": {
+      "A": "substrate",
+      "B": "active site",
+      "C": "products"
+     },
+     "caption": "Fig. 1.1 shows a model of enzyme action and the effect of temperature on the rate of an enzyme-controlled reaction."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)(i)",
+     "stem": "Define the term catalyst.",
+     "max": 2,
+     "rubric": [
+      "increases / speeds up the rate of a (chemical) reaction ;",
+      "is not changed (by the reaction) / not used up ;"
+     ],
+     "explanation": "A catalyst is a substance that increases the rate of a chemical reaction and is not changed by the reaction."
+    },
+    {
+     "label": "(a)(ii)",
+     "stem": "State the type of molecule that all enzymes are made of.",
+     "max": 1,
+     "rubric": [
+      "protein ;"
+     ],
+     "explanation": "Enzymes are proteins."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 1.1",
+     "stem": "Identify the parts labelled A, B and C on Fig. 1.1.",
+     "max": 3,
+     "rubric": [
+      "A substrate ;",
+      "B active site ;",
+      "C product(s) ;"
+     ],
+     "explanation": "A is the substrate, B is the active site of the enzyme and C is the products."
+    },
+    {
+     "label": "(c)",
+     "fig": "Fig. 1.1",
+     "stem": "Describe how the enzyme in Fig. 1.1 acts on its substrate.",
+     "max": 3,
+     "rubric": [
+      "substrate fits into / binds to the active site ;",
+      "shapes are complementary ;",
+      "reaction occurs / substrate broken down ;",
+      "products released / leave the active site ;",
+      "enzyme unchanged / can be used again ;",
+      "max 3"
+     ],
+     "explanation": "The substrate fits into the active site because their shapes are complementary. The substrate is broken down and the products are released from the active site. The enzyme is unchanged and can be used again."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain why enzymes are important in living organisms.",
+     "max": 2,
+     "rubric": [
+      "(catalyse) all metabolic reactions / reactions in cells ;",
+      "without enzymes reactions would be too slow (at body temperature) ;",
+      "to sustain life / for named process e.g. respiration, growth ;"
+     ],
+     "explanation": "Enzymes catalyse all metabolic reactions. Without them these reactions would be far too slow at body temperature to sustain life, for example to release enough energy in respiration."
+    },
+    {
+     "label": "(e)",
+     "type": "mcq",
+     "stem": "Which statement about enzymes is correct?",
+     "options": [
+      "Enzymes are used up in the reactions they catalyse.",
+      "Enzymes are living cells.",
+      "Each enzyme has an active site with a shape complementary to its substrate.",
+      "All enzymes have an optimum pH of 7."
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "Each enzyme's active site is complementary to its substrate. Enzymes are not used up, are not alive, and have different optimum pH values (pepsin about pH 2)."
+    }
+   ]
+  },
+  {
+   "id": "e-t05-02",
+   "tier": "core",
+   "subs": [
+    "5.1"
+   ],
+   "intro": "A student investigated the effect of temperature on the activity of amylase. Starch solution and amylase solution were mixed at each temperature. Every 30 seconds a drop of the mixture was added to iodine solution on a spotting tile, and the time taken for the starch to disappear was recorded.",
+   "figs": [
+    {
+     "id": "Table 2.1",
+     "kind": "table",
+     "caption": "Table 2.1 shows the student's results.",
+     "headers": [
+      "Temperature / °C",
+      "Mean time for starch to disappear / s",
+      "Rate / s⁻¹"
+     ],
+     "rows": [
+      [
+       "15",
+       "300",
+       "0.0033"
+      ],
+      [
+       "25",
+       "150",
+       "0.0067"
+      ],
+      [
+       "35",
+       "60",
+       ""
+      ],
+      [
+       "45",
+       "90",
+       "0.011"
+      ],
+      [
+       "55",
+       "no end point after 600 s",
+       "less than 0.0017"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "State the colour of iodine solution when starch is present and when starch has disappeared.",
+     "max": 2,
+     "rubric": [
+      "blue-black (when starch present) ;",
+      "orange-brown / yellow-brown / brown (when starch absent) ;"
+     ],
+     "explanation": "Iodine turns blue-black when starch is present and stays orange-brown when no starch is left."
+    },
+    {
+     "label": "(b)(i)",
+     "fig": "Table 2.1",
+     "stem": "The rate was calculated as 1 ÷ time. Calculate the rate at 35 °C. Give your answer to two significant figures.",
+     "max": 2,
+     "rubric": [
+      "1 ÷ 60 ;",
+      "0.017 (s⁻¹) ;"
+     ],
+     "explanation": "Rate = 1 ÷ 60 = 0.0167, which is 0.017 s⁻¹ to two significant figures."
+    },
+    {
+     "label": "(b)(ii)",
+     "fig": "Table 2.1",
+     "stem": "Describe the effect of temperature on the rate of reaction shown in Table 2.1.",
+     "max": 3,
+     "rubric": [
+      "rate increases from 15 °C to 35 °C ;",
+      "highest rate / fastest at 35 °C ;",
+      "rate decreases above 35 °C / at 45 °C and 55 °C ;",
+      "data quote with units e.g. time falls from 300 s at 15 °C to 60 s at 35 °C ;"
+     ],
+     "explanation": "As temperature increases from 15 °C to 35 °C the rate increases, from 0.0033 s⁻¹ to 0.017 s⁻¹. The rate is highest at 35 °C. Above 35 °C the rate decreases, and at 55 °C the starch had not disappeared after 600 s."
+    },
+    {
+     "label": "(b)(iii)",
+     "stem": "Explain why no end point was reached at 55 °C.",
+     "max": 2,
+     "rubric": [
+      "amylase / enzyme denatured ;",
+      "active site changed shape ;",
+      "starch / substrate no longer fits / not complementary ;"
+     ],
+     "explanation": "At 55 °C the amylase is denatured. The shape of its active site has changed, so starch no longer fits and is not broken down."
+    },
+    {
+     "label": "(c)",
+     "stem": "State two variables that the student should keep constant in this investigation.",
+     "max": 2,
+     "rubric": [
+      "volume / concentration of starch ;",
+      "volume / concentration of amylase ;",
+      "pH / same buffer ;",
+      "volume of iodine / drop size ;",
+      "time between samples ;",
+      "max 2"
+     ],
+     "explanation": "The volume and concentration of the starch solution and of the amylase solution, and the pH (same buffer) must be kept constant."
+    },
+    {
+     "label": "(d)",
+     "stem": "Suggest how the student could find the optimum temperature more precisely.",
+     "max": 1,
+     "rubric": [
+      "test more temperatures between 25 °C and 45 °C / smaller intervals around 35 °C e.g. 30, 32.5, 35, 37.5, 40 °C ;"
+     ],
+     "explanation": "Repeat the experiment at smaller temperature intervals between 25 °C and 45 °C, for example every 2 °C."
+    }
+   ]
+  },
+  {
+   "id": "e-t05-03",
+   "tier": "supplement",
+   "subs": [
+    "5.1"
+   ],
+   "intro": "A protease from a human and a protease from a bacterium that lives in hot springs were each tested at different temperatures. All other conditions were kept the same.",
+   "figs": [
+    {
+     "id": "Fig. 3.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 3.1 shows the rate of reaction for the two proteases.",
+     "x": {
+      "label": "Temperature / °C",
+      "min": 0,
+      "max": 100,
+      "step": 10
+     },
+     "y": {
+      "label": "Rate of reaction / arbitrary units",
+      "min": 0,
+      "max": 10,
+      "step": 1
+     },
+     "series": [
+      {
+       "name": "Human protease",
+       "points": [
+        [
+         0,
+         0.5
+        ],
+        [
+         10,
+         1.2
+        ],
+        [
+         20,
+         2.4
+        ],
+        [
+         30,
+         4.4
+        ],
+        [
+         37,
+         6.0
+        ],
+        [
+         45,
+         3.5
+        ],
+        [
+         50,
+         1.2
+        ],
+        [
+         60,
+         0
+        ]
+       ]
+      },
+      {
+       "name": "Bacterial protease",
+       "points": [
+        [
+         20,
+         0.6
+        ],
+        [
+         30,
+         1.2
+        ],
+        [
+         40,
+         2.2
+        ],
+        [
+         50,
+         3.6
+        ],
+        [
+         60,
+         5.4
+        ],
+        [
+         70,
+         7.2
+        ],
+        [
+         75,
+         8.0
+        ],
+        [
+         80,
+         6.5
+        ],
+        [
+         85,
+         3.0
+        ],
+        [
+         90,
+         0.5
+        ],
+        [
+         95,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 3.1",
+     "stem": "State the optimum temperature of each protease.",
+     "max": 2,
+     "rubric": [
+      "human 37 °C ;",
+      "bacterial 75 °C ;"
+     ],
+     "explanation": "The human protease has its optimum at 37 °C and the bacterial protease at 75 °C."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 3.1",
+     "stem": "Explain why the rate of reaction of the human protease increases between 10 °C and 37 °C.",
+     "max": 3,
+     "rubric": [
+      "(molecules gain) more kinetic energy ;",
+      "enzyme and substrate move faster ;",
+      "more (frequent) effective collisions / collide more often ;",
+      "more enzyme–substrate complexes formed (per unit time) ;",
+      "max 3"
+     ],
+     "explanation": "As temperature rises, the enzyme and substrate molecules gain kinetic energy and move faster. There are more frequent effective collisions between substrate and active site, so more enzyme–substrate complexes form per second and the rate increases."
+    },
+    {
+     "label": "(c)",
+     "fig": "Fig. 3.1",
+     "stem": "Explain why the rate of reaction of the human protease is zero at 60 °C.",
+     "max": 3,
+     "rubric": [
+      "enzyme denatured ;",
+      "(bonds break so) active site changes shape ;",
+      "substrate / protein no longer fits / not complementary ;",
+      "no enzyme–substrate complexes form ;",
+      "max 3"
+     ],
+     "explanation": "At 60 °C the human protease is denatured. The shape of its active site has changed, so the protein substrate is no longer complementary and cannot fit. No enzyme–substrate complexes form, so the rate is zero."
+    },
+    {
+     "label": "(d)",
+     "fig": "Fig. 3.1",
+     "stem": "The human protease was kept at 5 °C and then warmed to 37 °C. Its rate rose to 6.0 arbitrary units. Explain why the rate recovered, but would not recover if the enzyme had first been heated to 60 °C.",
+     "max": 2,
+     "rubric": [
+      "low temperature does not denature / does not change the shape of the active site ;",
+      "60 °C denatures enzyme, (shape change) permanent / irreversible ;"
+     ],
+     "explanation": "At 5 °C the molecules have little kinetic energy but the enzyme is not denatured, so its active site keeps its shape and works on warming. At 60 °C it is denatured and the change of shape is permanent."
+    },
+    {
+     "label": "(e)",
+     "stem": "Suggest one use for the bacterial protease, using the information in Fig. 3.1.",
+     "max": 1,
+     "rubric": [
+      "biological washing powder for hot washes / any process at high temperature e.g. 60–80 °C ;"
+     ],
+     "explanation": "It could be used in biological washing powder for a hot wash, because it works fastest at about 75 °C and is not denatured at temperatures that denature human enzymes."
+    }
+   ]
+  },
+  {
+   "id": "e-t05-04",
+   "tier": "supplement",
+   "subs": [
+    "5.1"
+   ],
+   "intro": "Enzymes P and Q are both proteases found in the human alimentary canal. Their activity was measured at different pH values at 37 °C.",
+   "figs": [
+    {
+     "id": "Fig. 4.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 4.1 shows the activity of enzymes P and Q at different pH values.",
+     "x": {
+      "label": "pH",
+      "min": 0,
+      "max": 12,
+      "step": 1
+     },
+     "y": {
+      "label": "Enzyme activity / arbitrary units",
+      "min": 0,
+      "max": 100,
+      "step": 10
+     },
+     "series": [
+      {
+       "name": "Enzyme P",
+       "points": [
+        [
+         1,
+         70
+        ],
+        [
+         2,
+         100
+        ],
+        [
+         3,
+         80
+        ],
+        [
+         4,
+         40
+        ],
+        [
+         5,
+         10
+        ],
+        [
+         6,
+         0
+        ]
+       ]
+      },
+      {
+       "name": "Enzyme Q",
+       "points": [
+        [
+         4,
+         0
+        ],
+        [
+         5,
+         15
+        ],
+        [
+         6,
+         45
+        ],
+        [
+         7,
+         80
+        ],
+        [
+         8,
+         100
+        ],
+        [
+         9,
+         75
+        ],
+        [
+         10,
+         30
+        ],
+        [
+         11,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)(i)",
+     "fig": "Fig. 4.1",
+     "stem": "Suggest which enzyme, P or Q, acts in the stomach. Give a reason for your answer.",
+     "max": 2,
+     "rubric": [
+      "P ;",
+      "optimum pH is acidic / pH 2, and stomach is acidic / contains hydrochloric acid ;"
+     ],
+     "explanation": "Enzyme P, because its optimum is about pH 2 and the stomach contents are acidic because of hydrochloric acid."
+    },
+    {
+     "label": "(a)(ii)",
+     "fig": "Fig. 4.1",
+     "stem": "Calculate the percentage decrease in the activity of enzyme Q when the pH changes from 8 to 10.",
+     "max": 2,
+     "rubric": [
+      "(100 − 30) ÷ 100 × 100 ;",
+      "70 (%) ;"
+     ],
+     "explanation": "Percentage decrease = (100 − 30) ÷ 100 × 100 = 70%."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 4.1",
+     "stem": "Explain why the activity of enzyme Q is lower at pH 6 than at pH 8.",
+     "max": 3,
+     "rubric": [
+      "pH 6 is away from the optimum (pH 8) ;",
+      "shape of active site changes ;",
+      "substrate / protein fits less well / less complementary ;",
+      "fewer enzyme–substrate complexes form ;",
+      "max 3"
+     ],
+     "explanation": "pH 6 is away from the optimum pH of 8. The change in pH alters the shape of the active site, so the protein substrate fits less well. Fewer enzyme–substrate complexes form, so activity is lower."
+    },
+    {
+     "label": "(c)",
+     "stem": "Enzyme Q was mixed with starch at pH 8 and 37 °C. After 30 minutes the starch had not been broken down. Explain this result.",
+     "max": 3,
+     "rubric": [
+      "enzymes are specific ;",
+      "active site (of protease) not complementary to starch ;",
+      "starch cannot bind / fit into active site ;",
+      "no enzyme–substrate complexes form ;",
+      "max 3"
+     ],
+     "explanation": "Enzymes are specific. The active site of protease Q is complementary to protein, not to starch, so starch cannot fit or bind. No enzyme–substrate complexes form and the starch is not broken down."
+    },
+    {
+     "label": "(d)",
+     "type": "mcq",
+     "stem": "Which statement explains why enzyme P has no activity at pH 7?",
+     "options": [
+      "The molecules have too little kinetic energy at pH 7.",
+      "Enzyme P has been used up.",
+      "The active site of enzyme P has changed shape so the substrate cannot fit.",
+      "Enzyme P has been killed by the alkali."
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "At pH 7, far from its optimum of pH 2, enzyme P is denatured: its active site has changed shape so the substrate cannot fit."
+    }
+   ]
+  },
+  {
+   "id": "e-t05-05",
+   "tier": "core",
+   "subs": [
+    "5.1"
+   ],
+   "intro": "Catalase is an enzyme found in potato cells. It breaks down hydrogen peroxide into water and oxygen. A student put 2 g of potato pieces into 20 cm³ of hydrogen peroxide solution at 25 °C and collected the oxygen in a gas syringe.",
+   "figs": [
+    {
+     "id": "Table 5.1",
+     "kind": "table",
+     "caption": "Table 5.1 shows the total volume of oxygen collected.",
+     "headers": [
+      "Time / s",
+      "Total volume of oxygen / cm³"
+     ],
+     "rows": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "30",
+       "12"
+      ],
+      [
+       "60",
+       "21"
+      ],
+      [
+       "90",
+       "27"
+      ],
+      [
+       "120",
+       "30"
+      ],
+      [
+       "150",
+       "31"
+      ],
+      [
+       "180",
+       "31"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Name the substrate and the products of the reaction catalysed by catalase.",
+     "max": 2,
+     "rubric": [
+      "substrate: hydrogen peroxide ;",
+      "products: water and oxygen ;"
+     ],
+     "explanation": "The substrate is hydrogen peroxide and the products are water and oxygen."
+    },
+    {
+     "label": "(b)(i)",
+     "fig": "Table 5.1",
+     "stem": "Calculate the mean rate of oxygen production in the first 60 s. Give the unit.",
+     "max": 2,
+     "rubric": [
+      "21 ÷ 60 ;",
+      "0.35 cm³ per s / cm³ s⁻¹ ;"
+     ],
+     "explanation": "Mean rate = 21 ÷ 60 = 0.35 cm³ per second."
+    },
+    {
+     "label": "(b)(ii)",
+     "fig": "Table 5.1",
+     "stem": "The volume of oxygen stops increasing after 150 s. Suggest why.",
+     "max": 2,
+     "rubric": [
+      "all the hydrogen peroxide / substrate used up / broken down ;",
+      "(enzyme not used up), no substrate left to bind to active site ;"
+     ],
+     "explanation": "All the hydrogen peroxide has been broken down, so there is no substrate left to enter the active sites. The catalase has not been used up."
+    },
+    {
+     "label": "(c)",
+     "stem": "The student repeated the experiment using 2 g of potato cut into smaller pieces. Predict and explain the effect on the initial rate.",
+     "max": 2,
+     "rubric": [
+      "rate increases / faster ;",
+      "larger surface area, so more catalase in contact with / meets hydrogen peroxide / more active sites available ;"
+     ],
+     "explanation": "The initial rate would be faster, because smaller pieces have a larger surface area, so more catalase molecules come into contact with hydrogen peroxide."
+    },
+    {
+     "label": "(d)",
+     "stem": "Describe a control the student could set up to show that the oxygen was produced because of the enzyme.",
+     "max": 2,
+     "rubric": [
+      "use boiled (and cooled) potato / denatured catalase / water instead of potato ;",
+      "everything else the same, e.g. same volume of hydrogen peroxide, same temperature ;"
+     ],
+     "explanation": "Boil the potato pieces and let them cool, then repeat with the same volume and concentration of hydrogen peroxide at the same temperature. No oxygen should be produced, because the catalase is denatured."
+    },
+    {
+     "label": "(e)",
+     "stem": "State one safety precaution the student should take.",
+     "max": 1,
+     "rubric": [
+      "wear eye protection / goggles (hydrogen peroxide is an irritant) ;"
+     ],
+     "explanation": "Wear eye protection, because hydrogen peroxide is an irritant."
+    }
+   ]
+  },
+  {
+   "id": "e-t05-06",
+   "tier": "supplement",
+   "subs": [
+    "5.1"
+   ],
+   "intro": "Lactase is an enzyme that breaks down lactose, the sugar in milk, into glucose and galactose. A food scientist wants to find the optimum pH of lactase.",
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Explain how lactase breaks down lactose. Use the terms active site, enzyme–substrate complex and product in your answer.",
+     "max": 4,
+     "rubric": [
+      "lactose / substrate collides with enzyme / binds to active site ;",
+      "active site complementary (in shape) to lactose ;",
+      "enzyme–substrate complex forms ;",
+      "lactose broken down / converted into glucose and galactose ;",
+      "products released from active site, enzyme unchanged / reused ;",
+      "max 4"
+     ],
+     "explanation": "Lactose collides with lactase and binds to its active site, which has a shape complementary to lactose. An enzyme–substrate complex forms. The lactose is broken down into glucose and galactose, which are the products. The products are released from the active site and the lactase is unchanged, so it can be used again."
+    },
+    {
+     "label": "(b)",
+     "stem": "Outline how the scientist could carry out an investigation to find the optimum pH of lactase.",
+     "max": 5,
+     "rubric": [
+      "use buffer solutions for a range of pH e.g. pH 4 to 9 ;",
+      "same volume and concentration of lactase and lactose in each ;",
+      "constant temperature / water bath ;",
+      "measure rate e.g. glucose produced in a fixed time / time for a set amount of glucose ;",
+      "repeat at each pH and calculate a mean ;",
+      "optimum = pH with highest rate / most glucose / shortest time ;",
+      "max 5"
+     ],
+     "explanation": "Set up tubes with the same volume and concentration of lactose and lactase, each with a buffer at a different pH from pH 4 to pH 9. Keep all tubes at the same temperature in a water bath. Measure the rate, for example the amount of glucose produced in five minutes. Repeat at each pH and calculate means. The pH with the highest rate is the optimum."
+    },
+    {
+     "label": "(c)",
+     "stem": "Explain why the scientist must keep the temperature the same in every tube.",
+     "max": 1,
+     "rubric": [
+      "temperature (also) affects rate / enzyme activity, so only pH should change / fair test ;"
+     ],
+     "explanation": "Temperature also affects the rate of an enzyme reaction, so it must be kept the same so that only pH changes."
+    },
+    {
+     "label": "(d)",
+     "stem": "Lactase is sometimes added to milk for people who cannot digest lactose. Suggest why the milk is not boiled after the lactase is added and before the reaction has finished.",
+     "max": 2,
+     "rubric": [
+      "boiling denatures lactase ;",
+      "active site changes shape, so lactose no longer fits / no more lactose broken down ;"
+     ],
+     "explanation": "Boiling would denature the lactase. Its active site would change shape, so lactose could no longer fit and would not be broken down."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Catalyst",
+   "back": "A substance that increases the rate of a chemical reaction and is not changed by the reaction."
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Enzyme",
+   "back": "A protein involved in all metabolic reactions, where it functions as a biological catalyst."
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "What type of molecule is an enzyme?",
+   "back": "A protein"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Metabolism",
+   "back": "All the chemical reactions that take place in an organism"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Why do organisms need enzymes?",
+   "back": "Without them, reactions in cells would be far too slow at body temperature to sustain life."
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Substrate",
+   "back": "The molecule that an enzyme acts on"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Product",
+   "back": "A molecule made by an enzyme-catalysed reaction, released from the active site"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Active site",
+   "back": "The region of an enzyme that the substrate binds to; its shape is complementary to the substrate"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "How do the shapes of active site and substrate relate?",
+   "back": "They are complementary: the substrate fits into the active site."
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Lock-and-key model",
+   "back": "Enzyme is the lock, substrate the key; only a substrate of complementary shape fits."
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "What happens to the enzyme after the reaction?",
+   "back": "It is unchanged and can be used again."
+  },
+  {
+   "sub": "5.1",
+   "tier": "supplement",
+   "front": "Enzyme–substrate complex",
+   "back": "Formed when the substrate binds to the active site, before it is converted into products"
+  },
+  {
+   "sub": "5.1",
+   "tier": "supplement",
+   "front": "Sequence of enzyme action (Extended)",
+   "back": "Enzyme + substrate → enzyme–substrate complex → enzyme + products"
+  },
+  {
+   "sub": "5.1",
+   "tier": "supplement",
+   "front": "Enzyme specificity",
+   "back": "Each enzyme acts on only one substrate, because only that substrate's shape fits its active site."
+  },
+  {
+   "sub": "5.1",
+   "tier": "supplement",
+   "front": "Why can't amylase digest protein?",
+   "back": "Protein's shape is not complementary to amylase's active site, so no enzyme–substrate complex forms."
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Optimum temperature",
+   "back": "The temperature at which an enzyme works fastest"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Optimum temperature of most human enzymes",
+   "back": "About 37 °C (body temperature)"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Denatured",
+   "back": "The enzyme's shape and active site have changed, so the substrate no longer fits."
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "What denatures enzymes?",
+   "back": "High temperature (above the optimum) or extreme pH"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Effect of low temperature on an enzyme",
+   "back": "Works slowly; not denatured, so activity returns on warming"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Is denaturation reversible?",
+   "back": "Usually not: a denatured enzyme does not recover on cooling"
+  },
+  {
+   "sub": "5.1",
+   "tier": "supplement",
+   "front": "Why does rate rise below the optimum temperature? (Extended)",
+   "back": "More kinetic energy → more frequent effective collisions → more enzyme–substrate complexes"
+  },
+  {
+   "sub": "5.1",
+   "tier": "supplement",
+   "front": "Effective collision (enzymes)",
+   "back": "A substrate meets the active site so that it binds and an enzyme–substrate complex forms"
+  },
+  {
+   "sub": "5.1",
+   "tier": "supplement",
+   "front": "Why does rate fall above the optimum temperature? (Extended)",
+   "back": "Active site changes shape; substrate no longer fits; enzyme denatured; fewer complexes"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Optimum pH",
+   "back": "The pH at which an enzyme works fastest"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Optimum pH of pepsin",
+   "back": "About pH 2 (acidic stomach)"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Optimum pH of enzymes in the small intestine",
+   "back": "About pH 7–8"
+  },
+  {
+   "sub": "5.1",
+   "tier": "supplement",
+   "front": "How does pH away from the optimum reduce activity? (Extended)",
+   "back": "Changes the shape of the active site, so the substrate fits less well"
+  },
+  {
+   "sub": "5.1",
+   "tier": "supplement",
+   "front": "Should kinetic energy be used to explain a pH curve?",
+   "back": "No: pH is explained by shape and fit of the active site, and denaturation"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Amylase: substrate and product",
+   "back": "Starch → maltose (simple reducing sugars)"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Protease: substrate and product",
+   "back": "Protein → amino acids"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Lipase: substrate and products",
+   "back": "Fats and oils → fatty acids and glycerol"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Catalase: substrate and products",
+   "back": "Hydrogen peroxide → water and oxygen"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Iodine colour with starch",
+   "back": "Blue-black"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Iodine colour when starch has gone",
+   "back": "Stays orange-brown"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Calculating rate from a time",
+   "back": "Rate = 1 ÷ time (units s⁻¹)"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Why warm enzyme and substrate separately before mixing?",
+   "back": "So the reaction starts at the test temperature"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "How is pH controlled in an enzyme experiment?",
+   "back": "Using buffer solutions"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "How is temperature controlled in an enzyme experiment?",
+   "back": "With a (thermostatically controlled) water bath"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Control for an enzyme experiment",
+   "back": "Boiled and cooled enzyme, or water instead of enzyme"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Measuring catalase activity",
+   "back": "Volume of oxygen collected per unit time (gas syringe or measuring cylinder)"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Why does oxygen volume level off in a catalase experiment?",
+   "back": "All the hydrogen peroxide (substrate) has been used up"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Effect of more surface area of potato on catalase rate",
+   "back": "Faster: more enzyme in contact with hydrogen peroxide"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Enzymes that build molecules up",
+   "back": "e.g. joining amino acids into proteins; glucose into starch or cellulose"
+  },
+  {
+   "sub": "5.1",
+   "tier": "core",
+   "front": "Shape of a temperature–rate graph",
+   "back": "Gradual rise to the optimum, then a steep fall to zero"
+  }
+ ]
+}

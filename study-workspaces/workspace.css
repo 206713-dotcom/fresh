@@ -1,0 +1,106 @@
+:root {
+  color-scheme: light;
+  --paper:#f5f5ee; --card:#fffefa; --ink:#20352e; --muted:#4d6158; --line:#ccd9d0; --accent:#305c49; --light:#e5eedc;
+  font: 16px/1.58 system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink) }
+body[data-subject="history"] { --paper:#f4eee3; --ink:#30261e; --muted:#5d5041; --line:#d9cabb; --accent:#70472e; --light:#f5e5c9 }
+body[data-subject="language"] { --paper:#edf3f8; --ink:#163348; --muted:#3e5869; --line:#c2d4df; --accent:#215975; --light:#daecf5 }
+body[data-subject="literature"] { --paper:#f3eef7; --ink:#332943; --muted:#5d4a69; --line:#d8cde0; --accent:#624682; --light:#eadff3 }
+main,footer { max-width:76rem; width:calc(100% - 2rem); margin-inline:auto }
+footer { padding:2rem 0; color:var(--muted) }
+a { color:var(--accent); text-underline-offset:.2em; overflow-wrap:anywhere }
+h1,h2,h3,h4,p { margin:0 }
+h1,h2,h3,h4 { line-height:1.15; letter-spacing:-.025em }
+p + p, h2 + p, h3 + p, h4 + p { margin-top:.6rem }
+:focus-visible { outline:3px solid #ad582c; outline-offset:3px }
+[hidden] { display:none!important }
+.sw-skip { position:absolute; transform:translateY(-130%); z-index:20; padding:.5rem 1rem; background:white }
+.sw-skip:focus { transform:none }
+.sw-subjects { display:flex; justify-content:center; gap:.35rem; flex-wrap:wrap; padding:.45rem 1rem; background:var(--ink) }
+.sw-subjects a { color:white; padding:.48rem .85rem; text-decoration:none; border-radius:2rem; font-weight:680 }
+.sw-subjects a[aria-current] { color:var(--ink); background:var(--light) }
+.sw-hero { display:grid; grid-template-columns:1.3fr .7fr; overflow:hidden; border-radius:1.4rem; margin:1.4rem 0; background:var(--ink); color:#fffefa }
+.sw-hero > div:first-child { padding:clamp(1.35rem,5vw,3.6rem) }
+.sw-hero h1 { font-size:clamp(2.15rem,6vw,4.8rem); letter-spacing:-.062em; margin:.45rem 0 .8rem; text-wrap:balance }
+.sw-hero p:last-child { max-width:55ch }
+.sw-hero .sw-meta { color:var(--light) }
+.sw-hero-art { background:repeating-linear-gradient(125deg,transparent 0 33px,#ffffff30 34px 35px),radial-gradient(ellipse at 65% 42%,var(--accent),transparent 72%); min-height:7rem }
+body[data-subject="pe"] .sw-hero-art { background:linear-gradient(90deg,#20352e55,transparent), url("../subjects/physical-education/sprint-cover.webp") 65% 50% / cover }
+.sw-meta { text-transform:uppercase; letter-spacing:.09em; font-size:.76rem; font-weight:780; color:var(--muted) }
+.sw-actions,.sw-nav { display:flex; flex-wrap:wrap; gap:.65rem; align-items:center }
+.sw-nav { justify-content:space-between; margin:0 0 1.2rem }
+.sw-actions > * { max-width:100% }
+.sw-shell { display:grid; grid-template-columns:minmax(11rem,.65fr) minmax(0,2.6fr); gap:1rem; align-items:start }
+#sw-index { position:sticky; top:1rem; padding:.75rem; border:1px solid var(--line); border-radius:1rem; background:var(--card); max-height:calc(100vh - 2rem); overflow:auto }
+#sw-index a { display:block; padding:.5rem; border-radius:.6rem; text-decoration:none }
+#sw-index a[aria-current] { font-weight:720; background:var(--light); color:var(--ink) }
+.sw-panel { margin-bottom:1rem; padding:clamp(1rem,3vw,1.55rem); background:var(--card); border:1px solid var(--line); border-radius:1rem; min-width:0 }
+.sw-panel > * + * { margin-top:.85rem }
+.sw-grid,.sw-desk { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem }
+.sw-desk > * { min-width:0 }
+.sw-source { background:var(--light); border-radius:.75rem; padding:1rem; line-height:1.7 }
+.sw-source p { white-space:pre-wrap; overflow-wrap:anywhere }
+.sw-copy { white-space:pre-wrap; overflow-wrap:anywhere }
+.sw-prose { max-width:78ch }
+.sw-reading .sw-source { font:1.2rem/1.85 Georgia,serif }
+.sw-focused .sw-optional { display:none }
+.sw-evidence { list-style:none; padding:0 }
+.sw-evidence li { border-top:1px solid var(--line); padding:.75rem 0; overflow-wrap:anywhere }
+.sw-evidence blockquote { margin:.35rem 0 }
+.sw-controls { display:flex; align-items:end; flex-wrap:wrap; gap:.65rem }
+.sw-status { color:var(--muted); min-height:1.4em }
+button,input,textarea,select { font:inherit;color:inherit }
+label { display:grid; gap:.25rem; font-weight:650; min-width:0 }
+input:not([type=checkbox],[type=radio],[type=range]),textarea,select { width:100%; background:#fff; border:1px solid #82988c; border-radius:.5rem; padding:.45rem .65rem; min-height:2.65rem }
+textarea { resize:vertical; display:block; font-weight:400 }
+button,.sw-button { background:var(--accent); color:white; border:1px solid transparent; min-height:2.65rem; padding:.45rem .85rem; border-radius:.55rem; font-weight:680; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center }
+button[aria-pressed=true] { outline:2px solid var(--ink); outline-offset:2px }
+button:disabled { opacity:.55; cursor:default }
+.sw-secondary { background:var(--light); color:var(--ink); border-color:var(--line) }
+details { border:1px solid var(--line); border-radius:.65rem; padding:.6rem .8rem }
+details > :not(summary) { margin-top:.5rem }
+summary { cursor:pointer; font-weight:700 }
+table { width:100%; border-collapse:collapse }
+th,td { text-align:left; padding:.45rem; border-bottom:1px solid var(--line); overflow-wrap:anywhere }
+figure { margin:.75rem 0 }
+figure img, figure svg { display:block; width:100%; max-height:22rem; object-fit:contain; background:var(--light); border-radius:.65rem }
+figcaption { color:var(--muted); font-size:.9rem; margin-top:.4rem }
+.sw-overlay { background:var(--light); padding:.65rem; border-radius:.55rem }
+.sw-view [data-mobile-pane] { display:none }
+@media (max-width:780px) {
+  .sw-shell,.sw-desk { grid-template-columns:minmax(0,1fr) }
+  #sw-index { position:static; max-height:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.25rem }
+  .sw-view [data-mobile-pane] { display:inline-flex }
+  .sw-view[data-pane=write] .sw-source-column,.sw-view[data-pane=source] .sw-draft-column { display:none }
+  .sw-hero { grid-template-columns:1fr }
+}
+@media (max-width:480px) { .sw-grid { grid-template-columns:1fr } .sw-hero-art { min-height:5.5rem } }
+@media print {
+  .fresh-subject-bar,.sw-subjects,footer,.sw-nav,#sw-index,.sw-hero-art,button,.sw-skip,.sw-no-print { display:none!important }
+  .sw-shell,.sw-grid,.sw-desk { display:block }
+  body,.sw-hero,.sw-panel { background:#fff!important; color:#000!important; border:0 }
+  .sw-hero > div:first-child { padding:0 }
+  .sw-view .sw-source-column,.sw-view .sw-draft-column { display:block!important }
+  .sw-print-entry { break-inside:avoid }
+}
+.sw-radio { display:flex; align-items:baseline; gap:.55rem; min-height:36px; font-weight:500 }
+.sw-controls label:has(input[type=checkbox]), .sw-grid label:has(input[type=checkbox]) { display:flex; align-items:center; gap:.4rem }
+.sw-panel fieldset { min-width:0; border:1px solid var(--line); border-radius:.6rem; margin:0 0 .8rem; padding:.7rem }
+.sw-panel fieldset legend { font-weight:700; padding:0 .35rem }
+.sw-lever { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; padding:.5rem; border-bottom:4px solid var(--accent); list-style:none }
+.sw-lever li { text-align:center; background:var(--light); padding:.65rem }
+.sw-blank-diagram .sw-diagram-label { visibility:hidden }
+.sw-grid video { width:100%; height:auto; display:block; background:#17352e; border-radius:.6rem }
+.sw-grid [data-book=midsummer] { background:linear-gradient(140deg,#e6d9f3,#f2f5dc) }
+.sw-grid [data-book=hullabaloo] { background:linear-gradient(140deg,#f8e6c6,#e6efd2) }
+.sw-panel textarea { color:var(--ink) }
+.sw-source-column > * + *, .sw-draft-column > * + *, .sw-panel > div > * + * { margin-top:.55rem }
+.sw-panel table { table-layout:fixed }
+.sw-hero-art { overflow:hidden }
+body[data-subject="history"] .sw-hero-art { background:linear-gradient(90deg,#30261e77,transparent),url("media/versailles-signatures.webp") center 32% / cover }
+.sw-source li, .sw-panel > ul > li { margin-block:.35rem; }
+.sw-panel > div > .sw-panel { margin-top:.75rem; }
+.sw-source-column .sw-controls input { width:min(100%,24rem); }
+.sw-draft-column label:has(input[type=checkbox]), #sw-organise li label:has(input[type=checkbox]) { display:flex; align-items:center; gap:.45rem; }

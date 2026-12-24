@@ -11,9 +11,30 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&family=Cinzel:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/devices.css?v=2">
+<link rel="stylesheet" href="../gis-points.css?v=9">
+<script src="../gis-points.js?v=25"></script>
+<script src="../fresh-class.js?v=3" data-subject="any" defer></script>
+<style>
+/* the team's awards: on the opening screen and in the Developers card */
+.awards { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 16px 0 0; padding: 0; font-family: var(--ui); }
+.awards li { padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(217, 171, 69, 0.55); background: rgba(48, 39, 18, 0.55); color: var(--kapton); font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.awards li span { color: var(--ink-2); font-weight: 600; text-transform: none; letter-spacing: 0; }
+#devCard .awards { margin: 14px 0 0; }
+/* Fresh's floating buttons (Freshly, GIS Points, Game) on a wide screen: Freshly above Events and Find (--fresh-lift,
+   read by freshly.js), GIS Points and Game beside the right-hand column, above the timeline; all above the event list when open */
+@media (min-width: 761px) {
+  body { --fresh-lift: 50px; }
+  body.tl-open { --fresh-lift: 192px; }
+  .gisp-floating { right: 376px; bottom: 66px; }
+  body.tl-open .gisp-floating { bottom: 208px; }
+  [data-fresh-float="game"] { right: 376px !important; }
+}
+</style>
 <script type="importmap">
 { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
 </script>
+<script>/* Page-view counts (GoatCounter: no cookies, no personal data), live site only */(function(){if(!/^(www\.)?gisfresh\.me$/.test(location.hostname)||document.querySelector('script[data-goatcounter]'))return;var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://gisfresh.goatcounter.com/count');document.head.appendChild(s);})();</script>
 </head>
 <body>
 <canvas id="scene" aria-label="3D view of the Earth, Moon, Mars and Sun"></canvas>
@@ -82,6 +103,10 @@
   <ol class="dv-list">
     <li><b>Team Concinendial</b><span>Students at Garden International School</span></li>
   </ol>
+  <ul class="awards" aria-label="Awards">
+    <li>★ Global Nominee</li>
+    <li>★ Best Global Connection <span>Kuala Lumpur</span></li>
+  </ul>
 </div></div>
 <section id="alerts" aria-live="polite" aria-label="Mars notifications"></section>
 
@@ -131,6 +156,10 @@
 <div id="intro">
   <div class="intro-inner">
     <h2>Since 1958</h2>
+    <ul class="awards" aria-label="Awards">
+      <li>★ Global Nominee</li>
+      <li>★ Best Global Connection <span>Kuala Lumpur</span></li>
+    </ul>
     <p class="i-prob"><span class="sr">Most of the machines we sent into space never came home.</span><span class="i-type" aria-hidden="true"></span><i class="i-caret" aria-hidden="true"></i></p>
     <div class="i-stats">
       <div><b data-n="moon">0</b><span>sites on the Moon</span></div>

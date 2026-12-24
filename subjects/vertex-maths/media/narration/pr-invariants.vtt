@@ -109,17 +109,17 @@ A whole number cannot fall for ever. The process stops at A A A B B B, after exa
 Two traps. First, a matching invariant does not prove a target can be reached. It only fails to rule it out. To show it is possible, give the moves.
 
 28
-00:03:32.526 --> 00:03:40.685
-Second, a monovariant must be a whole number, or fall by a fixed amount. One, a half, a quarter, an eighth, keeps falling for ever.
+00:03:32.526 --> 00:03:45.652
+Second, falling is not enough. A monovariant must also be bounded below and fall by at least a fixed amount, like a whole number that never goes negative. One, a half, a quarter, an eighth, keeps falling for ever.
 
 29
-00:03:41.085 --> 00:03:46.316
+00:03:46.052 --> 00:03:51.283
 And check every kind of move. A quantity that just one move breaks is not an invariant at all.
 
 30
-00:03:46.716 --> 00:03:56.629
+00:03:51.683 --> 00:04:01.596
 Recap. To prove a position is unreachable, find an invariant and compare its values. Good candidates are sums, products, parity, remainders and colourings.
 
 31
-00:03:57.029 --> 00:04:03.033
+00:04:01.996 --> 00:04:08.000
 To prove a process stops, find a whole number that always falls. And it often counts the moves exactly.

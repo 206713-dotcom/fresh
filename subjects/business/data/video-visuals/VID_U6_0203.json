@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "video_id": "VID_U6_0203",
+  "scenes": {
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Compare",
+            {
+              "h": "External cost",
+              "c": "bad"
+            },
+            {
+              "h": "External benefit",
+              "c": "good"
+            }
+          ],
+          "rows": [
+            {
+              "l": "What it is",
+              "cells": [
+                {
+                  "t": "A cost carried by an uninvolved third party",
+                  "c": "bad",
+                  "hl": true
+                },
+                {
+                  "t": "A gain handed to an uninvolved third party",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "In Fenwick Green",
+              "cells": [
+                "The cleanup bill falls on the town",
+                "Trained staff move to other firms"
+              ]
+            },
+            {
+              "l": "Did they choose it?",
+              "cells": [
+                "No say in it",
+                "No payment for it"
+              ]
+            }
+          ],
+          "note": "Nobody agreed to it: both land outside the deal"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Cheapest route",
+              "s": "through the centre",
+              "tag": "choice",
+              "c": "accent"
+            },
+            {
+              "l": "Lorries block parking",
+              "s": "every few minutes",
+              "tag": "spill-over",
+              "c": "warn"
+            },
+            {
+              "l": "Shoppers drive away",
+              "s": "off to the retail park",
+              "tag": "lost trade",
+              "c": "accent2"
+            },
+            {
+              "l": "Café loses £150 a week",
+              "s": "£150 × 52 = £7,800 a year",
+              "tag": "cost",
+              "c": "bad"
+            }
+          ],
+          "note": "One route choice, £7,800 a year carried by the café"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "River cleanup",
+              "v": 26000,
+              "c": "accent",
+              "sub": "the council pays"
+            },
+            {
+              "l": "Lost shop and café trade",
+              "v": 14000,
+              "c": "warn",
+              "sub": "café's £7,800 included"
+            },
+            {
+              "l": "Extra road repairs",
+              "v": 10000,
+              "c": "accent2",
+              "sub": "loaded lorries"
+            }
+          ],
+          "prefix": "£",
+          "max": 56000,
+          "labelW": 260,
+          "ref": {
+            "v": 50000,
+            "l": "Total £50,000"
+          },
+          "note": "Sunridge pays none of it: that is the price of an external cost"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Month 1",
+              "l": "40 new jobs",
+              "s": "people who had no work",
+              "c": "good"
+            },
+            {
+              "when": "Month 9",
+              "l": "£15,000 of street works",
+              "s": "bus shelter, lighting, footpath",
+              "c": "accent"
+            },
+            {
+              "when": "Year 1",
+              "l": "£48,000 extra shop trade",
+              "s": "£4,000 a month for 12 months",
+              "c": "accent2"
+            }
+          ],
+          "note": "Benefits third parties receive free"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£18,000",
+              "l": "Treating the waste water",
+              "s": "what Sunridge would pay",
+              "c": "accent"
+            },
+            {
+              "v": "£26,000",
+              "l": "Cleaning the river",
+              "s": "what the town pays instead",
+              "c": "bad"
+            },
+            {
+              "v": "£8,000",
+              "l": "Gap moved outside the gate",
+              "s": "the difference in the two bills",
+              "c": "warn"
+            }
+          ],
+          "note": "The business saves and the town pays more"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Benefits to outsiders",
+              "v": 63000,
+              "c": "good",
+              "sub": "£48,000 trade, £15,000 works"
+            },
+            {
+              "l": "Costs to outsiders",
+              "v": 50000,
+              "c": "bad",
+              "sub": "cleanup, trade, roads"
+            },
+            {
+              "l": "Net gain to the town",
+              "v": 13000,
+              "c": "accent",
+              "hl": true,
+              "sub": "benefits minus costs"
+            }
+          ],
+          "prefix": "£",
+          "labelW": 280,
+          "note": "Some effects are still left unpriced"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

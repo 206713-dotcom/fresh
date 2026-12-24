@@ -1,4 +1,5 @@
 import {checkpointQuestions, itemById} from './game-items.js';
+import {LESSONS} from './lessons.js';
 import {readLocal, localRecordKey, onLocalChange, localRoomsFor} from './local-preview.js';
 import {calculateRewards, eligibleClaims, emptyWallet} from './shared/pycoin-logic.js?v=balanced';
 import {authorizeRandomCrate, authorizeGearSale} from './shared/gear-crates.js';
@@ -55,10 +56,16 @@ export function syncLocalRewards(uid, progress) {
   return mutateGame(uid, game => applyRewards(game, uid, progress()));
 }
 
+// Every lesson can be opened, so the checkpoint itself checks that its four lessons are finished:
+// without them a good score is practice only and neither passes nor pays.
 export function passLocalCheckpoint(uid, group, answers, progress) {
+  const completed = progress().completed;
+  if (!LESSONS.slice(group * 4, group * 4 + 4).every(lesson => completed.includes(lesson.id))) {
+    throw Error('Finish the four lessons in this unit first.');
+  }
   const questions = checkpointQuestions(group);
   if (questions.filter((question, index) => question.correct === answers[index]).length < 6) {
-    throw Error('Score at least 6/8 to unlock the next group.');
+    throw Error('Score at least 6/8 to pass the checkpoint.');
   }
   return mutateGame(uid, game => {
     if (game.passedCheckpoints.includes(group)) return {coinsAwarded: false, alreadyPassed: true};

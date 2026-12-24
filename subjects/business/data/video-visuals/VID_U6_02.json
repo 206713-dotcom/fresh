@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "video_id": "VID_U6_02",
+  "scenes": {
+    "1": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Private cost",
+              "v": 150000,
+              "c": "accent",
+              "sub": "waste-water treatment"
+            },
+            {
+              "l": "External cost",
+              "v": 400000,
+              "c": "bad",
+              "sub": "harm to the town"
+            },
+            {
+              "l": "Social cost",
+              "v": 550000,
+              "c": "accent2",
+              "hl": true,
+              "sub": "private plus external"
+            }
+          ],
+          "prefix": "£",
+          "max": 600000,
+          "note": "The price of cocoa excludes the damage, so the market overproduces"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£120,000",
+              "l": "Private benefit",
+              "s": "extra productivity",
+              "c": "accent"
+            },
+            {
+              "v": "£200,000",
+              "l": "External benefit",
+              "s": "community skills",
+              "c": "good"
+            },
+            {
+              "v": "£320,000",
+              "l": "Social benefit",
+              "s": "private plus external",
+              "c": "accent2"
+            }
+          ],
+          "note": "The firm gains too: trained workers make fewer mistakes"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Pillar",
+            "What it means",
+            "Cocoa Grove must"
+          ],
+          "rows": [
+            {
+              "l": "Economic",
+              "cells": [
+                {
+                  "t": "Profit",
+                  "c": "warn",
+                  "hl": true
+                },
+                "Earn enough to survive"
+              ]
+            },
+            {
+              "l": "Social",
+              "cells": [
+                {
+                  "t": "Fairness",
+                  "c": "accent",
+                  "hl": true
+                },
+                "Pay farmers and workers fairly"
+              ]
+            },
+            {
+              "l": "Environmental",
+              "cells": [
+                {
+                  "t": "Care",
+                  "c": "good",
+                  "hl": true
+                },
+                "Protect the river"
+              ]
+            }
+          ],
+          "note": "One weak pillar tilts the platform"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Extra wage bill",
+              "v": 480000,
+              "c": "accent",
+              "sub": "£8 to £10 an hour"
+            },
+            {
+              "l": "Extra cocoa cost",
+              "v": 600000,
+              "c": "warn",
+              "sub": "£1,800 to £2,100 a tonne"
+            }
+          ],
+          "prefix": "£",
+          "max": 700000,
+          "note": "Cheaper inputs lift short-term margin but may hide child labour"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "12,000 subscribers",
+              "s": "share a boycott call",
+              "tag": "campaign",
+              "c": "accent"
+            },
+            {
+              "l": "8% of sales lost",
+              "s": "of £5m sales",
+              "tag": "boycott",
+              "c": "warn"
+            },
+            {
+              "l": "£400,000",
+              "s": "lost to the boycott",
+              "tag": "damage",
+              "c": "bad"
+            },
+            {
+              "l": "Firms respond",
+              "s": "engage, report or change suppliers",
+              "tag": "response",
+              "c": "good"
+            }
+          ],
+          "note": "Ignoring concerns can escalate reputational damage and invite legal action"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Treat the waste water",
+              "s": "prices rise slightly, the licence stays safe",
+              "c": "accent"
+            },
+            {
+              "l": "Keep certified cocoa",
+              "s": "for the premium line",
+              "c": "warn"
+            },
+            {
+              "l": "Use cheaper beans",
+              "s": "for standard bars, protecting margin",
+              "c": "accent2"
+            },
+            {
+              "l": "Report transparently",
+              "s": "turns the pressure group into a critic it can answer",
+              "c": "good"
+            }
+          ],
+          "note": "Costs rise, but sales hold and the town keeps clean water"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

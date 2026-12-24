@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "video_id": "VID_U4_0301",
+  "scenes": {
+    "1": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Electricity before",
+              "v": 1200,
+              "c": "bad",
+              "sub": "roastery plus two cafes"
+            },
+            {
+              "l": "After solar panels",
+              "v": 800,
+              "c": "good",
+              "hl": true,
+              "sub": "sunlight and wind, not fuel"
+            },
+            {
+              "l": "Saved each month",
+              "v": 400,
+              "c": "accent",
+              "sub": "a third off the bill"
+            }
+          ],
+          "prefix": "£",
+          "labelW": 260,
+          "note": "Power now comes from sunlight and wind, not fuel that runs out"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Action",
+            "Reusing",
+            "Recycling"
+          ],
+          "rows": [
+            {
+              "l": "The idea",
+              "cells": [
+                "Same item used again, little change",
+                {
+                  "t": "Material broken down and made anew",
+                  "c": "warn",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "At Terra Roast",
+              "cells": [
+                {
+                  "t": "£1 deposit cup, washed and refilled",
+                  "c": "good",
+                  "hl": true
+                },
+                "Torn boxes pulped into new boxes"
+              ]
+            },
+            {
+              "l": "What happens to it",
+              "cells": [
+                "Comes back and is refilled",
+                "Pulped at a mill, pressed fresh"
+              ]
+            }
+          ],
+          "note": "Reusing keeps the item; recycling makes new material"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Weigh the waste",
+              "s": "record what is thrown away weekly",
+              "tag": "audit",
+              "c": "accent"
+            },
+            {
+              "l": "Find the biggest losses",
+              "s": "spilled grounds, stale bakery items",
+              "tag": "losses",
+              "c": "warn"
+            },
+            {
+              "l": "Order and grind to need",
+              "s": "smaller bean lots, grind per shift",
+              "tag": "change",
+              "c": "accent2"
+            },
+            {
+              "l": "Landfill bins: 25 to 10",
+              "s": "a month, down from 25",
+              "tag": "result",
+              "c": "good"
+            }
+          ],
+          "note": "Fewer resources bought, and less thrown away"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Does it use fewer materials?",
+              "s": "less material in each product",
+              "c": "accent"
+            },
+            {
+              "l": "Can it be repaired or refilled?",
+              "s": "so the item stays in use",
+              "c": "good"
+            },
+            {
+              "l": "Can its packaging be recycled?",
+              "s": "packaging that can be recycled",
+              "c": "accent2"
+            },
+            {
+              "l": "Will customers pay for it?",
+              "s": "a test of real demand",
+              "c": "warn"
+            }
+          ],
+          "note": "Fail a test and the idea is rejected: the refillable glass bottle passes"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "series": {
+          "series": [
+            {
+              "l": "Cumulative saving",
+              "c": "good",
+              "values": [
+                400,
+                1200,
+                2400,
+                3600,
+                4800,
+                5200
+              ]
+            },
+            {
+              "l": "Cost of panels",
+              "c": "bad",
+              "dash": true,
+              "values": [
+                4800,
+                4800,
+                4800,
+                4800,
+                4800,
+                4800
+              ]
+            }
+          ],
+          "xlabels": [
+            "Month 1",
+            "Month 3",
+            "Month 6",
+            "Month 9",
+            "Month 12",
+            "Month 13"
+          ],
+          "ymax": 5200,
+          "yprefix": "£",
+          "ydecimals": 0,
+          "yl": "Running total",
+          "xl": "Months",
+          "values": false,
+          "marks": [
+            {
+              "s": 0,
+              "i": 4,
+              "l": "Lines meet at £4,800",
+              "c": "accent",
+              "at": 0.3,
+              "dy": -28
+            },
+            {
+              "s": 0,
+              "i": 5,
+              "l": "£400 a month kept",
+              "c": "good",
+              "at": 0.6,
+              "dy": 26
+            }
+          ],
+          "note": "The £4,800 outlay is repaid by month 12"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "25 to 10",
+              "l": "Landfill bins a month",
+              "s": "down from 25",
+              "c": "good"
+            },
+            {
+              "v": "£800",
+              "l": "Electricity a month",
+              "s": "down £400 from £1,200",
+              "c": "accent"
+            },
+            {
+              "v": "6 in 10",
+              "l": "Cafe drinks in a refillable cup",
+              "s": "or the customer's own container",
+              "c": "accent2"
+            }
+          ],
+          "note": "Both goods and services are produced differently, and savings have covered the spend"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

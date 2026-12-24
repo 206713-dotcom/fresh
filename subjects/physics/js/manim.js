@@ -103,7 +103,7 @@
   function texBuild(src, disp) {
     const key = (disp ? 'D|' : 'I|') + src;
     let o = TEX.get(key); if (o) return o;
-    if (!texOK()) return null;
+    if (!texOK()) { if (window.__mjLoad) window.__mjLoad(); return null; }
     try {
       const node = MathJax.tex2svg(src, { display: disp });
       const svg = node.querySelector('svg'); if (!svg) throw new Error('no svg');

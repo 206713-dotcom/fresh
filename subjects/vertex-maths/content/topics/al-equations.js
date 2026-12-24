@@ -363,7 +363,7 @@ export default {
         const e = a * x + b * y, f = c * x + d * y;
         const g = gcd(b, d), m1 = d / g, m2 = b / g, D = a * m1 - c * m2, Y = b * m1;
         const scaled = (k, p, q, s) => `$${k === 1 ? '' : k === -1 ? '-' : k}(${lin(p, q)}) = ${k === 1 ? '' : k === -1 ? '-' : k}(${s})$ gives $${lin(p * k, q * k)} = ${s * k}$`;
-        const step1 = m1 === 1 && m2 === 1 ? `The $y$ terms already match ($${Y}y$ in both).`
+        const step1 = m1 === 1 && m2 === 1 ? `The $y$ terms already match ($${tex.coef(Y, 'y', true)}$ in both).`
           : `Make the $y$ terms match: ${[m1 !== 1 ? scaled(m1, a, b, e) : null, m2 !== 1 ? scaled(m2, c, d, f) : null].filter(Boolean).join(' and ')}.`;
         const xa = a === 1 ? '' : a === -1 ? '-' : a;
         return {
@@ -372,7 +372,7 @@ export default {
           answer: {type: 'point', value: [x, y]},
           hint: 'Multiply the equations so that the $y$ terms match, then add or subtract to remove $y$.',
           solution: [step1,
-            `Subtract the second from the first to remove $y$: $${D}x = ${e * m1 - f * m2}$, so $x = ${x}$.`,
+            `Subtract the second from the first to remove $y$: $${tex.coef(D, 'x', true)} = ${e * m1 - f * m2}$, so $x = ${x}$.`,
             `Substitute into the first equation: $${xa}(${x}) ${b < 0 ? '-' : '+'} ${Math.abs(b) === 1 ? '' : Math.abs(b)}y = ${e}$, so $y = ${y}$. The solution is $(${x}, ${y})$.`]
         };
       }
@@ -491,7 +491,7 @@ export default {
             const k = r.int(2, 8), d = 9 * r.int(1, 8);
             cond = n => { const [a, b] = dig(n); return b > 0 && n === k * (a + b) && 10 * b + a - n === d; };
             text = `A two-digit number is $${k}$ times the sum of its digits. When $${d}$ is added to it, its digits are reversed. What is the number?`;
-            sol = n => [`Write it as $10a + b$: $10a + b = ${k}(a + b)$, so $${10 - k}a = ${k - 1}b$.`, `Adding $${d}$ reverses it: $9(b - a) = ${d}$, so $b - a = ${d / 9}$.`, `Together these give $a = ${dig(n)[0]}$, $b = ${dig(n)[1]}$: the number is $${n}$.`];
+            sol = n => [`Write it as $10a + b$: $10a + b = ${k}(a + b)$, so $${10 - k}a = ${tex.coef(k - 1, 'b', true)}$.`, `Adding $${d}$ reverses it: $9(b - a) = ${d}$, so $b - a = ${d / 9}$.`, `Together these give $a = ${dig(n)[0]}$, $b = ${dig(n)[1]}$: the number is $${n}$.`];
           }
           hits = all.filter(cond);
         } while (hits.length !== 1);

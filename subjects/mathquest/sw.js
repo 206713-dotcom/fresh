@@ -18,7 +18,7 @@
 //   - the parent site's shared files (gis-points.js …): network first with a timeout, then the cached copy.
 // Registered by js/app.js only on the real site (not on localhost/127.0.0.1, not with ?nosw).
 // Bump VERSION with every release; it must start with js/config.js VERSION (tests/precache.test.mjs checks).
-const VERSION = '2.2.0-1';
+const VERSION = '2.2.0-3';
 const SHELL = `mq-shell-${VERSION}`;
 const RUNTIME = `mq-runtime-${VERSION}`;
 const CONTENT = 'mq-content';
@@ -29,7 +29,7 @@ const NETWORK_TIMEOUT = 3000;
 
 const PRECACHE = [
   './', 'index.html', 'manifest.webmanifest', 'favicon.svg', 'icons/icon-192.png',
-  'css/app.css', 'css/video.css',
+  'css/app.css', 'css/video.css', 'css/device.css',
   'js/app.js', 'js/config.js', 'js/router.js', 'js/ui.js', 'js/topics.js', 'js/tex.js', 'js/catalog.js', 'js/store.js',
   'js/mastery.js', 'js/review.js', 'js/cat.js', 'js/check.js', 'js/expr.js', 'js/gen.js',
   'js/components/search.js', 'js/components/course.js', 'js/components/progress.js', 'js/components/practice.js',

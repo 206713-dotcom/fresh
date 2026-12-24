@@ -194,11 +194,11 @@ function parseNodes(html) {
 }
 
 /* ------------------------------- harness -------------------------------- */
-function makeHarness({ reducedMotion = false } = {}) {
+function makeHarness({ reducedMotion = false, jetpackUnlocked = false, clock = null } = {}) {
   const store = new Map([
     ['ecbiz_coins', '10000'],
     ['ecbiz_study_coins', '10000'],
-    ['ecbiz_jetpack_unlocked', 'false'],
+    ['ecbiz_jetpack_unlocked', jetpackUnlocked ? 'true' : 'false'],
     ['ecbiz_unlocked_armour', '[]'],
     ['ecbiz_armour_id', 'starter'],
     ['ecbiz_unlocked_chars', '[]'],
@@ -265,6 +265,10 @@ function makeHarness({ reducedMotion = false } = {}) {
       return Promise.resolve(i > -1 ? bankParts[i] : []);
     },
   };
+  let now = clock;
+  const ClockDate = clock == null ? Date : class extends Date {
+    static now() { return now; }
+  };
   const window = {
     document, localStorage, FreshPoints, LearnData,
     devicePixelRatio: 1,
@@ -292,7 +296,7 @@ function makeHarness({ reducedMotion = false } = {}) {
   window.window = window;
   const sandbox = {
     window, document, localStorage, console, FreshPoints, LearnData,
-    Object, Array, Promise, JSON, Date, Math, String, Number, Boolean,
+    Object, Array, Promise, JSON, Date: ClockDate, Math, String, Number, Boolean,
     RegExp, Error, isFinite, parseInt, parseFloat,
     setTimeout, clearTimeout, setInterval, clearInterval,
     requestAnimationFrame: window.requestAnimationFrame,
@@ -302,7 +306,10 @@ function makeHarness({ reducedMotion = false } = {}) {
   };
   sandbox.globalThis = sandbox;
   runInNewContext(source, sandbox, { filename: 'boss-canvas.js' });
-  return { window, document, host, store, getCalls, setCalls, queries, rafQueue };
+  return {
+    window, document, host, store, getCalls, setCalls, queries, rafQueue,
+    setClock: (value) => { now = value; },
+  };
 }
 function bossApi(window) {
   const api = window.BizBossCanvas;
@@ -334,6 +341,23 @@ function fire(target, type, props = {}) {
     preventDefault() {}, stopPropagation() {},
   }, props);
   assert.doesNotThrow(() => (target.listeners[type] || []).slice().forEach(fn => fn(event)));
+}
+function runFrame(h, ts = 16) {
+  const fn = h.rafQueue.shift();
+  assert.ok(typeof fn === 'function', 'expected a queued animation frame');
+  fn(ts);
+}
+function jetActive(h) {
+  const stat = h.host.querySelector('#eb-jetstat');
+  return /JETPACK ACTIVE/.test((stat && stat.textContent) || '');
+}
+function jetReady(h) {
+  const stat = h.host.querySelector('#eb-jetstat');
+  return /Jetpack ready/.test((stat && stat.textContent) || '');
+}
+function jetCooling(h) {
+  const stat = h.host.querySelector('#eb-jetstat');
+  return /Thruster cool/.test((stat && stat.textContent) || '');
 }
 
 /* --------------------------------- tests -------------------------------- */
@@ -383,6 +407,161 @@ test('G3: battle registers keyboard and canvas pointer handlers and consumes rea
   fire(h.window, 'keyup', { key: ' ', code: 'Space', target: canvas });
   fire(canvas, 'pointerdown', { pointerId: 1, currentTarget: canvas });
   fire(canvas, 'pointerup', { pointerId: 1, currentTarget: canvas });
+});
+
+test('G3: a 200 ms Space press never starts the jetpack, even after the hold window passes', { skip }, async () => {
+  const T0 = 1_700_000_000_000;
+  const h = makeHarness({ clock: T0, jetpackUnlocked: true });
+  const { mount } = bossApi(h.window);
+  mount(h.host);
+  await flush();
+  const canvas = await startBattle(h);
+
+  fire(h.window, 'keydown', { key: ' ', code: 'Space', target: canvas });
+  h.setClock(T0 + 200);
+  runFrame(h);
+  assert.equal(jetActive(h), false, 'a 200 ms tap must not engage the jetpack');
+
+  fire(h.window, 'keyup', { key: ' ', code: 'Space', target: canvas });
+  h.setClock(T0 + 1300);
+  runFrame(h);
+  assert.equal(jetActive(h), false, 'releasing early must cancel the pending hold');
+  assert.equal(jetReady(h), true, 'a short press must leave the jetpack ready');
+});
+
+test('G3: holding Space past 1000 ms starts the jetpack and release stops it', { skip }, async () => {
+  const T0 = 1_700_000_000_000;
+  const h = makeHarness({ clock: T0, jetpackUnlocked: true });
+  const { mount } = bossApi(h.window);
+  mount(h.host);
+  await flush();
+  const canvas = await startBattle(h);
+
+  fire(h.window, 'keydown', { key: ' ', code: 'Space', target: canvas });
+  h.setClock(T0 + 1000);
+  runFrame(h);
+  assert.equal(jetActive(h), false, 'exactly 1000 ms is not more than one second');
+
+  h.setClock(T0 + 1250);
+  runFrame(h);
+  assert.equal(jetActive(h), true, 'holding beyond 1000 ms must engage the jetpack');
+
+  fire(h.window, 'keyup', { key: ' ', code: 'Space', target: canvas });
+  h.setClock(T0 + 1500);
+  runFrame(h);
+  assert.equal(jetActive(h), true, 'release must not stop the jetpack mid-flight');
+  h.setClock(T0 + 4300);
+  runFrame(h);
+  assert.equal(jetActive(h), false, 'past jetpackEnd the jetpack lands');
+  assert.equal(jetCooling(h), true, 'landing starts the 7 s cooldown');
+});
+
+test('G3: repeated Space keydowns never restart the hold timer', { skip }, async () => {
+  const T0 = 1_700_000_000_000;
+  const h = makeHarness({ clock: T0, jetpackUnlocked: true });
+  const { mount } = bossApi(h.window);
+  mount(h.host);
+  await flush();
+  const canvas = await startBattle(h);
+
+  fire(h.window, 'keydown', { key: ' ', code: 'Space', target: canvas });
+  h.setClock(T0 + 200);
+  fire(h.window, 'keydown', { key: ' ', code: 'Space', target: canvas, repeat: true });
+  h.setClock(T0 + 400);
+  fire(h.window, 'keydown', { key: ' ', code: 'Space', target: canvas, repeat: true });
+
+  h.setClock(T0 + 900);
+  runFrame(h);
+  assert.equal(jetActive(h), false, 'auto-repeat must not start a new 1 s hold');
+
+  h.setClock(T0 + 1250);
+  runFrame(h);
+  assert.equal(jetActive(h), true, 'the timer must still run from the first keydown');
+});
+
+test('G3: Shift fires the jetpack immediately and release starts cooldown', { skip }, async () => {
+  const T0 = 1_700_000_000_000;
+  const h = makeHarness({ clock: T0, jetpackUnlocked: true });
+  const { mount } = bossApi(h.window);
+  mount(h.host);
+  await flush();
+  const canvas = await startBattle(h);
+
+  fire(h.window, 'keydown', { key: 'Shift', code: 'ShiftLeft', target: canvas });
+  runFrame(h);
+  assert.equal(jetActive(h), true, 'Shift must engage the jetpack at 0 ms with no hold');
+
+  fire(h.window, 'keydown', { key: 'Shift', code: 'ShiftRight', target: canvas, repeat: true });
+  assert.equal(jetActive(h), true, 'Shift key repeat must not stack or restart the jetpack');
+
+  fire(h.window, 'keyup', { key: 'Shift', code: 'ShiftLeft', target: canvas });
+  h.setClock(T0 + 300);
+  runFrame(h);
+  assert.equal(jetActive(h), true, 'release must not stop the jetpack mid-flight');
+  h.setClock(T0 + 3100);
+  runFrame(h);
+  assert.equal(jetActive(h), false, 'past jetpackEnd the jetpack lands');
+  assert.equal(jetCooling(h), true, 'landing starts the 7 s cooldown');
+});
+
+test('G3: W and J still require a 1 s hold', { skip }, async () => {
+  for (const [code, key] of [['KeyW', 'w'], ['KeyJ', 'j']]) {
+    const T0 = 1_700_000_000_000;
+    const h = makeHarness({ clock: T0, jetpackUnlocked: true });
+    const { mount } = bossApi(h.window);
+    mount(h.host);
+    await flush();
+    const canvas = await startBattle(h);
+
+    fire(h.window, 'keydown', { key, code, target: canvas });
+    h.setClock(T0 + 900);
+    runFrame(h);
+    assert.equal(jetActive(h), false, code + ' must still wait for the 1 s hold');
+
+    h.setClock(T0 + 1250);
+    runFrame(h);
+    assert.equal(jetActive(h), true, code + ' must engage after a 1 s hold');
+
+    fire(h.window, 'keyup', { key, code, target: canvas });
+    h.setClock(T0 + 1500);
+    runFrame(h);
+    assert.equal(jetActive(h), true, code + ' release must not stop the jetpack mid-flight');
+    h.setClock(T0 + 4300);
+    runFrame(h);
+    assert.equal(jetActive(h), false, code + ' must land past jetpackEnd');
+    assert.equal(jetCooling(h), true, code + ' landing starts the cooldown');
+  }
+});
+
+test('G3: canvas pointer hold uses the same 1 s jetpack rule as Space', { skip }, async () => {
+  const T0 = 1_700_000_000_000;
+  const h = makeHarness({ clock: T0, jetpackUnlocked: true });
+  const { mount } = bossApi(h.window);
+  mount(h.host);
+  await flush();
+  const canvas = await startBattle(h);
+
+  fire(canvas, 'pointerdown', { pointerId: 1, currentTarget: canvas });
+  h.setClock(T0 + 200);
+  runFrame(h);
+  assert.equal(jetActive(h), false, 'a quick canvas tap must not engage the jetpack');
+  fire(canvas, 'pointerup', { pointerId: 1, currentTarget: canvas });
+
+  h.setClock(T0 + 1300);
+  runFrame(h);
+  fire(canvas, 'pointerdown', { pointerId: 2, currentTarget: canvas });
+  h.setClock(T0 + 2500);
+  runFrame(h);
+  assert.equal(jetActive(h), true, 'holding the canvas past 1 s must engage the jetpack');
+
+  fire(canvas, 'pointerup', { pointerId: 2, currentTarget: canvas });
+  h.setClock(T0 + 2750);
+  runFrame(h);
+  assert.equal(jetActive(h), true, 'release must not stop the jetpack mid-flight');
+  h.setClock(T0 + 5600);
+  runFrame(h);
+  assert.equal(jetActive(h), false, 'past jetpackEnd the jetpack lands');
+  assert.equal(jetCooling(h), true, 'landing starts the 7 s cooldown');
 });
 
 test('G3: shop purchase debits FreshPoints and persists legacy ecbiz_* keys', { skip }, async () => {

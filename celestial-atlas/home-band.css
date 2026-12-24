@@ -1,0 +1,5 @@
+/* Fresh homepage: the Celestial Atlas band, under the Practical band and in its style (practical/home-band.css). */
+.sky-art { position: relative; flex: none; width: 64px; height: 64px; }
+.sky-art img { position: absolute; }
+.sky-art img:first-child { inset: 2px auto auto 0; width: 64px; height: auto; }
+.sky-art img:last-child { right: 0; bottom: 0; width: 24px; height: 24px; }

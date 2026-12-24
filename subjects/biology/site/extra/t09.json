@@ -655,7 +655,27 @@
         "Fibrin forms a mesh (that traps red blood cells)"
       ],
       "explanation": "Clotting prevents blood loss from a wound and stops pathogens entering the body. A clot forms when the soluble plasma protein fibrinogen is converted into insoluble fibrin, which forms a mesh that traps red blood cells."
-    }
+    },
+    { "id": "x-t09-32", "lessonId": "lesson-gis-y11-circulatory-systems", "type": "mcq", "tier": "core",
+      "stem": "What is the function of the valves in the circulatory system?",
+      "options": ["They pump the blood", "They exchange oxygen with the tissues", "They keep the blood flowing in one direction", "They make red blood cells"],
+      "correct": 2,
+      "explanation": "Valves close to stop blood flowing backwards, so it flows one way only. The heart is the pump, and exchange with the tissues happens in the capillaries." },
+    { "id": "x-t09-33", "lessonId": "lesson-gis-y11-circulatory-systems", "type": "mcq", "tier": "supplement",
+      "stem": "How many times does blood pass through the heart in one complete circulation of a mammal and of a fish?",
+      "options": ["Mammal once, fish twice", "Mammal twice, fish once", "Both once", "Both twice"],
+      "correct": 1,
+      "explanation": "In the double circulation of a mammal, blood passes through the heart twice: once on its way to the lungs and once on its way to the rest of the body. In the single circulation of a fish it passes through once, going from the heart to the gills and then straight on to the body." },
+    { "id": "x-t09-34", "lessonId": "lesson-gis-y11-blood", "type": "mcq", "tier": "core",
+      "stem": "What are two functions of white blood cells?",
+      "options": ["Phagocytosis and antibody production", "Clotting and carrying oxygen", "Carrying urea and carrying hormones", "Clotting and phagocytosis"],
+      "correct": 0,
+      "explanation": "White blood cells protect the body by phagocytosis and by making antibodies. Platelets are involved in clotting, red blood cells carry oxygen, and plasma carries urea and hormones." },
+    { "id": "x-t09-35", "lessonId": "lesson-gis-y11-blood", "type": "mcq", "tier": "core",
+      "stem": "A person cuts a finger and the blood clots. How does this protect the person?",
+      "options": ["It makes more red blood cells", "It increases the flow of blood to the skin", "It kills every pathogen in the body", "It prevents blood loss and keeps pathogens out"],
+      "correct": 3,
+      "explanation": "A clot seals the cut. This prevents more blood being lost and stops pathogens entering the body. It does not kill pathogens that are already inside: that is the work of white blood cells." }
   ],
   "film": {
     "title": "The body's delivery network",

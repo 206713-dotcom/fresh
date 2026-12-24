@@ -194,7 +194,7 @@
       txt(g, 'Group 14 ●  15 ●  16 ●  17 ●', w - 10, 12, { a: 'right', f: F(10.5), c: INK3 });
       const I = IMF[pick], b = Object.values(HYD).flat().find(x => x[0] === pick)[1];
       read.innerHTML = `<span>${pick} · b.p. ${b} °C</span><span class="big" style="font-size:18px">${I[1] ? 'hydrogen bonding' : I[0] ? 'permanent dipoles' : 'id-id forces only'}</span><span>${I[2]}</span><span><b>Strength:</b> hydrogen bond > pd-pd > id-id (for molecules of similar size).</span>`; }
-    c.addEventListener('click', e => { const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = null, bd = 30; pts.forEach(p => { const d = Math.hypot(p[1] - x, p[2] - y); if (d < bd) { bd = d; best = p[0]; } }); if (best) { pick = best; draw(); } });
+    c.addEventListener('click', e => { const r = c.getBoundingClientRect(), k = c.offsetWidth / r.width, x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k; let best = null, bd = 30; pts.forEach(p => { const d = Math.hypot(p[1] - x, p[2] - y); if (d < bd) { bd = d; best = p[0]; } }); if (best) { pick = best; draw(); } });
     draw();
   }, ['Intermolecular forces', 'Atoms and bonding'], ['ca-3-6']);
 
@@ -374,7 +374,7 @@
   const byLec = {}; Object.entries(LAB).forEach(([k, L]) => L[2].forEach(l => (byLec[l] = byLec[l] || []).push(k)));
   Object.entries(byLec).forEach(([lec, ids]) => WG.add('lab@' + lec, function (root) {
     root.className = 'fig lab-fig';
-    root.innerHTML = `<div class="fig-head"><h3>🧪 Try it in Chem Lab</h3><span class="live-dot" style="background:none">${ids.length > 1 ? ids.length + ' experiments' : 'Experiment'}</span></div><div class="lab-list">${ids.map(id => `<div class="lab-card-in"><div><b>${esc(LAB[id][0])}</b><p>${esc(LAB[id][1])}</p></div><a class="btn small" href="lab/#exp=${id}" target="_blank" rel="noopener">Open ↗</a></div>`).join('')}</div><p class="fig-note">The apparatus is set up for you and the method runs by itself, with the equations shown as each reaction happens.</p>`;
+    root.innerHTML = `<div class="fig-head"><h3 class="lab-h">Try it in Chem Lab</h3><span class="live-dot" style="background:none">${ids.length > 1 ? ids.length + ' experiments' : 'Experiment'}</span></div><div class="lab-list">${ids.map(id => `<div class="lab-card-in"><div><b>${esc(LAB[id][0])}</b><p>${esc(LAB[id][1])}</p></div><a class="btn small" href="lab/#exp=${id}" target="_blank" rel="noopener">Open ↗</a></div>`).join('')}</div><p class="fig-note">The apparatus is set up for you and the method runs by itself, with the equations shown as each reaction happens.</p>`;
   }, null, [lec]));
 
   const st = document.createElement('style');

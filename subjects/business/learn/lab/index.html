@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob: https://gc.zgo.at; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gisfresh.goatcounter.com; font-src 'self' data:; connect-src 'self' https: blob: data:; media-src 'self' blob: https://junyi-chai.github.io; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="EcBiz Business 3D lab: walk the Hearth &amp; Grain bakery and spend £1.25 per loaf on bought-in materials to earn at least £1.20 of added value.">
+<title>3D lab · EcBiz Business</title>
+<link rel="icon" href="../../../../fresh.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f3f2ef">
+<link rel="stylesheet" href="../site/fonts.css?v=biz-7">
+<link rel="stylesheet" href="../../../../fresh-subject-header.css?v=2">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }
+</script>
+<script>
+/* The theme shop saves its theme id under ecbiz_theme; only "midnight" is dark, and it is the same
+   html.dark class theme-shop.js puts on <html> everywhere else. Read here, before first paint, so
+   the room page opens in the theme the student chose. */
+(function () { try { if (/midnight/.test(localStorage.getItem('ecbiz_theme') || '')) document.documentElement.classList.add('dark'); } catch (e) { } })();
+</script>
+<style>
+/* Self-contained on purpose (the idea copied from the Chemistry lab page): the room page keeps its
+   own light/dark palette in the site's forest-green and cream, so nothing here depends on the
+   single-page app's CSS. */
+:root {
+  --lab-bg: #f3f2ef; --lab-panel: #fffefa; --lab-ink: #142a23; --lab-ink2: #3f5a50;
+  --lab-line: rgba(20, 42, 35, .16); --lab-green: #2f7a55; --lab-lime: #cfe2b0;
+  --lab-oak: #8a5a33; --lab-card: #fffefa;
+  --lab-red: #b3261e; --lab-red-bg: rgba(179, 38, 30, .09); --lab-red-panel: #fdf1ef;
+  --lab-amber: #8a5a12; --lab-amber-bg: rgba(138, 90, 18, .09);
+}
+html.dark {
+  --lab-bg: #16211c; --lab-panel: #1b2822; --lab-ink: #e8f0eb; --lab-ink2: #b8c9c0;
+  --lab-line: rgba(232, 240, 235, .18); --lab-green: #6fc394; --lab-lime: #2f4a3c;
+  --lab-oak: #a97a4d; --lab-card: #16211c;
+  --lab-red: #ff9a8d; --lab-red-bg: rgba(255, 154, 141, .12); --lab-red-panel: #2c1b18;
+  --lab-amber: #e8c27a; --lab-amber-bg: rgba(232, 194, 122, .10);
+}
+html, body { margin: 0; padding: 0; overscroll-behavior: none; }
+body { background: var(--lab-bg); color: var(--lab-ink); font: 400 15px/1.55 Jost, system-ui, sans-serif; }
+.lab-main { max-width: 1080px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-left, 0px)) 40px max(16px, env(safe-area-inset-right, 0px)); }
+.lab-head h1 { margin: 10px 0 2px; font: 500 30px/1.15 Jost, system-ui, sans-serif; letter-spacing: -.01em; }
+.lab-head p { margin: 0 0 14px; color: var(--lab-ink2); font-size: 15.5px; }
+.lab-stage { position: relative; height: min(72vh, 660px); min-height: 320px; border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--lab-line); background: #20160e; }
+html.dark .lab-stage { background: #0d1613; }
+.lab-stage { touch-action: none; -webkit-user-select: none; user-select: none; }
+.lab-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.lab-stage canvas[hidden], .lab-poster[hidden], .lab-load[hidden], .lab-enter[hidden], .lab-hud[hidden], .lab-read[hidden], .lab-prompt[hidden], .lab-card[hidden], .lab-stick[hidden], .lab-budget-msg[hidden], .lab-pill[hidden], .lab-guide[hidden], .lab-guidebtn[hidden] { display: none; }
+.lab-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.lab-vig { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 52%, rgba(18, 12, 6, .42) 100%); }
+.lab-load { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; justify-items: center;
+  color: #f3e9d8; font-size: 14px; text-align: center; padding: 0 20px; }
+.lab-bar { display: block; width: min(260px, 60vw); height: 6px; border-radius: 999px; background: rgba(243, 233, 216, .22); overflow: hidden; }
+.lab-bar i { display: block; height: 100%; width: 0%; border-radius: 999px; background: var(--lab-lime); transition: width .2s; }
+.lab-enter { position: absolute; z-index: 4; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; gap: 6px; justify-items: center;
+  border: 1px solid rgba(243, 233, 216, .5); border-radius: 14px; padding: 14px 22px; cursor: pointer;
+  background: rgba(20, 14, 8, .62); color: #f3e9d8; font: 500 17px Jost, system-ui, sans-serif; }
+.lab-enter span { font-size: 12.5px; font-weight: 400; color: rgba(243, 233, 216, .82); }
+.lab-hud { position: absolute; z-index: 3; top: 10px; left: 10px; right: 10px; display: flex; flex-direction: column; gap: 8px;
+  align-items: flex-start; pointer-events: none; }
+.lab-hud > * { pointer-events: auto; }
+.lab-budget { align-self: stretch; background: var(--lab-card); border: 1px solid var(--lab-line); border-radius: 12px;
+  padding: 8px 12px; color: var(--lab-ink2); font-size: 13px; font-variant-numeric: tabular-nums; }
+.lab-budget-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; }
+.lab-budget-row b { color: var(--lab-ink); font-weight: 500; }
+.lab-budget-label b { color: var(--lab-green); }
+.lab-budget-track { display: block; height: 6px; margin-top: 6px; border-radius: 999px; background: var(--lab-line); overflow: hidden; }
+.lab-budget-track i { display: block; height: 100%; width: 0%; border-radius: 999px; background: var(--lab-green); transition: width .18s; }
+.lab-budget.over { border-color: var(--lab-red); background: var(--lab-red-panel); color: var(--lab-red); }
+.lab-budget.over .lab-budget-row b, .lab-budget.over .lab-budget-label b { color: var(--lab-red); }
+.lab-budget.over .lab-budget-track i { background: var(--lab-red); }
+.lab-budget-msg { margin: 6px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--lab-red); }
+.lab-budget-msg button { margin-left: 4px; border: 1px solid var(--lab-red); border-radius: 999px; background: none; color: var(--lab-red);
+  padding: 2px 10px; cursor: pointer; font: 500 12px Jost, system-ui, sans-serif; white-space: nowrap; }
+.lab-read { position: absolute; z-index: 3; left: 10px; top: calc(10px + var(--bar-h, 52px) + 8px); box-sizing: border-box;
+  min-width: 190px; max-width: 220px; background: var(--lab-card); border: 1px solid var(--lab-line); border-radius: 12px; padding: 10px 12px;
+  font-size: 13px; color: var(--lab-ink2); font-variant-numeric: tabular-nums; }
+.lab-read-full { display: grid; gap: 3px; }
+.lab-read-bar { display: none; }
+.lab-r-row { display: flex; justify-content: space-between; gap: 14px; }
+.lab-r-row b { font-weight: 500; color: var(--lab-ink); }
+.lab-r-big b { font-size: 19px; font-weight: 500; color: var(--lab-green); }
+.lab-r-bad b { color: var(--lab-red); }
+.lab-r-ticks { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; padding-top: 6px; border-top: 1px dashed var(--lab-line); font-size: 12px; }
+.lab-r-ticks .on { color: var(--lab-green); font-weight: 500; }
+.lab-r-ticks .bad { color: var(--lab-red); font-weight: 500; }
+/* The guide: every choice with its price. Always visible on wide screens, docked left under the
+   readout (top set from the readout's height by syncBar) so it never sits over the price board
+   ahead; under 700 px it becomes a bottom sheet from the Choices button. Its Close control belongs
+   to that phone sheet only: on desktop the guide is always on and cannot be closed, so the Close
+   control is hidden entirely. */
+.lab-guide { position: absolute; z-index: 3; left: 10px; right: auto; top: var(--guide-top, 194px); box-sizing: border-box;
+  width: 220px; max-height: calc(100% - var(--guide-top, 194px) - 10px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--lab-card); border: 1px solid var(--lab-line); border-radius: 12px; padding: 9px 10px 10px;
+  font-size: 12.5px; color: var(--lab-ink2); font-variant-numeric: tabular-nums; }
+.lab-guide-kicker { margin: 0 0 6px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--lab-green); font-weight: 600; }
+.lab-guide-group { display: grid; gap: 4px; margin: 0 0 8px; }
+.lab-guide-head { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--lab-ink2); font-weight: 500; }
+.lab-g-row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 1px 8px; width: 100%; box-sizing: border-box;
+  border: 1px solid var(--lab-line); border-radius: 9px; padding: 5px 8px; background: none; color: var(--lab-ink);
+  cursor: pointer; font: 500 12.5px/1.25 Jost, system-ui, sans-serif; text-align: left; }
+.lab-g-row:hover:not(.off):not(.sel) { border-color: var(--lab-green); }
+.lab-g-cost { font-weight: 500; color: var(--lab-green); font-variant-numeric: tabular-nums; }
+.lab-g-name i { font-style: normal; color: var(--lab-green); }
+.lab-g-row.sel { border-color: var(--lab-green); background: rgba(47, 122, 85, .10); }
+html.dark .lab-g-row.sel { background: rgba(111, 195, 148, .14); }
+.lab-g-row.off { cursor: not-allowed; border-style: dashed; color: var(--lab-ink2); opacity: .8; }
+.lab-g-row.off .lab-g-cost { color: var(--lab-ink2); text-decoration: line-through; }
+.lab-g-why { grid-column: 1 / -1; font-size: 10.5px; line-height: 1.3; font-weight: 400; color: var(--lab-ink2); }
+.lab-guide-oc { margin: 2px 0 0; padding: 6px 8px; border-radius: 8px; border-left: 3px solid var(--lab-oak); background: var(--lab-amber-bg);
+  color: var(--lab-ink); font-size: 11.5px; line-height: 1.35; }
+.lab-guide-oc[hidden] { display: none; }
+.lab-guide-oc .lab-oc-label { margin-bottom: 2px; font-size: 9.5px; }
+.lab-guide-oc p { margin: 0; }
+.lab-sheet-head { display: none; }
+.lab-guidebtn { position: absolute; z-index: 4; right: 8px; top: calc(var(--bar-h, 56px) + 16px); border: 1px solid rgba(243, 233, 216, .5);
+  border-radius: 999px; padding: 7px 14px; cursor: pointer; background: rgba(20, 14, 8, .68); color: #f3e9d8;
+  font: 500 13px Jost, system-ui, sans-serif; }
+.lab-pill { position: absolute; z-index: 4; left: 50%; bottom: 64px; transform: translateX(-50%); border: 1px solid rgba(243, 233, 216, .5);
+  border-radius: 999px; padding: 8px 16px; cursor: pointer; white-space: nowrap; background: rgba(20, 14, 8, .68); color: #f3e9d8;
+  font: 500 13px Jost, system-ui, sans-serif; transition: opacity .7s ease; }
+.lab-pill.fade { opacity: 0; pointer-events: none; }
+.lab-prompt { position: absolute; z-index: 4; left: 50%; bottom: 18px; transform: translateX(-50%); }
+.lab-prompt button { border: 1px solid rgba(243, 233, 216, .5); border-radius: 999px; padding: 9px 18px; cursor: pointer;
+  background: rgba(20, 14, 8, .68); color: #f3e9d8; font: 500 14px Jost, system-ui, sans-serif; }
+.lab-card { position: absolute; z-index: 5; left: 50%; top: calc(var(--bar-h, 60px) + 20px); transform: translateX(-50%); box-sizing: border-box;
+  width: min(430px, calc(100% - 24px)); max-height: calc(100% - var(--bar-h, 60px) - 30px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--lab-card); border: 1px solid var(--lab-line); border-radius: 14px; padding: 14px 16px;
+  color: var(--lab-ink2); font-size: 14px; box-shadow: 0 10px 30px rgba(10, 8, 4, .22); }
+.lab-card-kicker { margin: 0 0 2px; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--lab-green); font-weight: 500; }
+.lab-card h2 { margin: 0 0 4px; font: 500 18px Jost, system-ui, sans-serif; color: var(--lab-ink); }
+.lab-card-cost { margin: 0 0 8px; font-size: 22px; font-weight: 500; color: var(--lab-green); font-variant-numeric: tabular-nums; }
+.lab-card p { margin: 0 0 7px; }
+.lab-card-lead { font-size: 13px; color: var(--lab-ink2); }
+.lab-card-lead b { color: var(--lab-ink); font-weight: 500; }
+.lab-card-sentence { padding: 8px 10px; border-left: 3px solid var(--lab-green); border-radius: 6px; background: rgba(47, 122, 85, .08); color: var(--lab-ink); }
+html.dark .lab-card-sentence { background: rgba(111, 195, 148, .1); }
+.lab-choices { display: grid; gap: 5px; margin: 0 0 7px; }
+.lab-choice { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%;
+  border: 1px solid var(--lab-line); border-radius: 10px; padding: 9px 12px; background: none; color: var(--lab-ink);
+  cursor: pointer; font: 500 14px Jost, system-ui, sans-serif; text-align: left; }
+.lab-choice b { font-weight: 500; color: var(--lab-green); font-variant-numeric: tabular-nums; }
+.lab-choice:hover { border-color: var(--lab-green); }
+.lab-choice.sel { border-color: var(--lab-green); background: rgba(47, 122, 85, .10); }
+html.dark .lab-choice.sel { background: rgba(111, 195, 148, .14); }
+.lab-undo { display: inline-block; margin: 0 0 8px; border: none; background: none; padding: 0; color: var(--lab-green);
+  cursor: pointer; font: 500 12.5px Jost, system-ui, sans-serif; text-decoration: underline; }
+.lab-refuse { padding: 8px 10px; border-radius: 8px; border-left: 3px solid var(--lab-red); background: var(--lab-red-bg);
+  color: var(--lab-red); font-weight: 500; font-size: 13px; line-height: 1.4; }
+.lab-oc { margin: 0 0 7px; padding: 7px 10px; border-radius: 8px; border-left: 3px solid var(--lab-oak); background: var(--lab-amber-bg);
+  color: var(--lab-ink); font-size: 13px; line-height: 1.4; }
+.lab-oc-label { display: block; margin-bottom: 3px; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--lab-amber); font-weight: 500; }
+.lab-oc-label .lab-oc-short { display: none; }
+.lab-oc p { margin: 0; }
+.lab-decoy { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 7px; padding: 7px 10px;
+  border: 1px dashed var(--lab-line); border-radius: 10px; }
+.lab-decoy.counted { border-color: var(--lab-red); background: var(--lab-red-bg); }
+.lab-decoy-title { display: block; font-size: 13px; font-weight: 500; color: var(--lab-ink); }
+.lab-decoy-sub { display: block; font-size: 12px; color: var(--lab-ink2); }
+.lab-decoy-btn { border: 1px solid var(--lab-line); border-radius: 999px; background: none; color: var(--lab-ink); padding: 5px 12px;
+  cursor: pointer; font: 500 12.5px Jost, system-ui, sans-serif; white-space: nowrap; }
+.lab-decoy.counted .lab-decoy-btn { border-color: var(--lab-red); color: var(--lab-red); }
+.lab-wages-note { margin: 0 0 7px; padding: 7px 10px; border-radius: 8px; border-left: 3px solid var(--lab-red); background: var(--lab-red-bg);
+  color: var(--lab-red); font-size: 12.5px; line-height: 1.4; }
+.lab-working { display: grid; gap: 4px; margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--lab-line); border-radius: 10px;
+  background: rgba(47, 122, 85, .05); font-size: 13px; font-variant-numeric: tabular-nums; }
+html.dark .lab-working { background: rgba(111, 195, 148, .06); }
+.lab-w-row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.lab-w-row b { font-weight: 500; color: var(--lab-ink); white-space: nowrap; }
+.lab-w-energy span, .lab-w-energy b { color: var(--lab-ink2); font-weight: 400; }
+.lab-w-skipped span, .lab-w-skipped b { font-style: italic; }
+.lab-w-total { padding-top: 4px; border-top: 1px dashed var(--lab-line); }
+.lab-w-big b { font-size: 18px; color: var(--lab-green); }
+.lab-w-pass b { color: var(--lab-green); }
+.lab-w-fail b { color: var(--lab-red); }
+.lab-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 4px; }
+.lab-reset { border: 1px solid var(--lab-green); border-radius: 999px; background: var(--lab-green); color: #fff; padding: 8px 18px;
+  cursor: pointer; font: 500 13.5px Jost, system-ui, sans-serif; }
+html.dark .lab-reset { color: #10201a; }
+.lab-decision-back { color: var(--lab-green); font-weight: 500; font-size: 13.5px; text-decoration: none; }
+.lab-decision-back:hover { text-decoration: underline; }
+.lab-see { margin: 0 0 8px; border: 1px solid var(--lab-green); border-radius: 999px; background: none; color: var(--lab-green);
+  padding: 7px 14px; cursor: pointer; font: 500 13px Jost, system-ui, sans-serif; }
+.lab-card .lab-close { margin-top: 2px; border: 1px solid var(--lab-line); border-radius: 999px; background: none;
+  color: var(--lab-ink); padding: 6px 15px; cursor: pointer; font: 500 13.5px Jost, system-ui, sans-serif; }
+.lab-card .lab-close-quiet { display: block; margin: 8px 0 0; border: none; background: none; padding: 0; color: var(--lab-ink2);
+  font-weight: 400; font-size: 12.5px; text-decoration: underline; }
+.lab-stick { position: absolute; z-index: 2; left: 18px; bottom: 18px; width: 112px; height: 112px; border-radius: 50%;
+  border: 1px solid rgba(243, 233, 216, .4); background: rgba(20, 14, 8, .35); touch-action: none; }
+.lab-stick i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
+  background: rgba(243, 233, 216, .75); }
+.lab-note { margin: 16px 0 0; color: var(--lab-ink2); font-size: 14px; max-width: 70ch; }
+.lab-back { margin: 10px 0 0; }
+.lab-back a { color: var(--lab-green); font-weight: 500; text-decoration: none; }
+.lab-back a:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .lab-head h1 { font-size: 24px; }
+  .lab-stage { height: min(64vh, 520px); }
+  .lab-hud { top: 8px; left: 8px; right: 8px; gap: 6px; }
+  .lab-budget { padding: 7px 10px; font-size: 12px; }
+  .lab-budget-row { gap: 2px 10px; }
+  .lab-card { left: 8px; right: 8px; width: auto; transform: none; top: calc(var(--bar-h, 56px) + 18px);
+    max-height: calc(100% - var(--bar-h, 56px) - 26px); padding: 12px 13px; font-size: 13px; }
+  .lab-card h2 { font-size: 17px; }
+  .lab-card-lead { display: none; }
+  .lab-choice { padding: 7px 11px; }
+  .lab-choices { margin-bottom: 6px; }
+  .lab-undo { margin-bottom: 6px; }
+  .lab-refuse, .lab-oc, .lab-wages-note { padding: 7px 9px; margin-bottom: 6px; font-size: 12.5px; line-height: 1.38; }
+  .lab-decoy { padding: 6px 9px; margin-bottom: 6px; }
+  .lab-card .lab-close { padding: 6px 14px; }
+  .lab-oc-label .lab-oc-long { display: none; }
+  .lab-oc-label .lab-oc-short { display: inline; }
+  .lab-prompt { left: auto; right: 12px; bottom: 22px; transform: none; max-width: calc(100% - 160px); }
+  .lab-prompt button { white-space: normal; line-height: 1.3; text-align: left; }
+}
+/* Medium desktop widths: a slightly narrower station card so it clears the left-docked guide.
+   Below 922 px a centred card would reach the guide (stage width under 890 px), so it docks to the
+   right instead and the guide stays fully visible. */
+@media (min-width: 700px) {
+  .lab-guide .lab-sheet-head, .lab-guide .lab-sheet-close { display: none; }
+}
+@media (min-width: 700px) and (max-width: 1024px) {
+  .lab-card { width: min(390px, calc(100% - 24px)); }
+}
+@media (min-width: 700px) and (max-width: 921.98px) {
+  .lab-card { left: auto; right: 10px; transform: none; width: min(390px, calc(100% - 262px)); }
+}
+/* Under 700 px the readout leaves the top corner and becomes one compact line at the bottom of the
+   stage, to the right of the thumbstick (which stays bottom left), with the three ticks as dots. */
+@media (max-width: 699.98px) {
+  .lab-prompt { bottom: 50px; }
+  .lab-read { left: auto; top: auto; right: 8px; bottom: 14px; min-width: 0; max-width: none; padding: 5px 8px;
+    border-radius: 999px; font-size: 11px; line-height: 1; }
+  .lab-read-full { display: none; }
+  .lab-read-bar { display: flex; align-items: center; gap: 4px; white-space: nowrap; color: var(--lab-ink2); font-variant-numeric: tabular-nums; }
+  .lab-b-num { color: var(--lab-ink); font-weight: 500; }
+  .lab-b-num.bad { color: var(--lab-red); }
+  .lab-b-op { color: var(--lab-ink2); }
+  .lab-b-av { color: var(--lab-green); font-weight: 600; font-size: 12px; }
+  .lab-b-pct { margin-left: 1px; }
+  .lab-b-dots { display: inline-flex; align-items: center; gap: 3px; margin-left: 2px; }
+  .lab-b-dots i { display: block; box-sizing: border-box; width: 5px; height: 5px; border-radius: 50%; border: 1.5px solid var(--lab-ink2); opacity: .55; }
+  .lab-b-dots i.on { background: var(--lab-green); border-color: var(--lab-green); opacity: 1; }
+  .lab-b-dots i.bad { background: var(--lab-red); border-color: var(--lab-red); opacity: 1; }
+  /* the guide becomes a bottom sheet above the thumbstick (stick top is 132 px from the stage bottom)
+     and the readout bar, opened from the Choices button. A column flex so the opportunity-cost line,
+     when there is one, sits right under the Choices head where it is seen without scrolling. */
+  .lab-guide { display: none; }
+  .lab-guide.open { display: flex; flex-direction: column; position: absolute; z-index: 6; left: 8px; right: 8px; top: auto; width: auto;
+    bottom: 140px; max-height: calc(100% - 204px); padding: 10px 11px 11px; border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(10, 8, 4, .28); }
+  .lab-guide.open > * { flex: none; }
+  .lab-guide.open .lab-guide-kicker { display: none; }
+  .lab-guide.open .lab-sheet-head { order: -2; }
+  .lab-guide.open .lab-guide-oc { order: -1; margin: 0 0 8px; }
+  .lab-sheet-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 6px; }
+  .lab-sheet-head span { font: 500 15px Jost, system-ui, sans-serif; color: var(--lab-ink); }
+  .lab-sheet-close { border: 1px solid var(--lab-line); border-radius: 999px; background: none; color: var(--lab-ink); padding: 3px 12px; cursor: pointer; font: 500 12px Jost, system-ui, sans-serif; }
+  .lab-g-row { padding: 6px 9px; font-size: 13px; }
+}
+/* Narrow phones (360-375 px and below): keep the bottom bar clear of the thumbstick at bottom left. */
+@media (max-width: 379.98px) {
+  .lab-read { bottom: 12px; padding: 4px 8px; }
+  .lab-read-bar { gap: 3px; }
+  .lab-b-op { display: none; }
+  .lab-b-pct { margin-left: 0; }
+  .lab-b-dots { margin-left: 1px; gap: 2px; }
+  .lab-b-dots i { width: 4px; height: 4px; border-width: 1px; }
+}
+@media (max-width: 349.98px) {
+  .lab-read { right: 6px; padding: 4px 6px; font-size: 10px; }
+  .lab-read-bar { gap: 2px; }
+  .lab-b-av { font-size: 10.5px; }
+}
+@media (max-width: 329.98px) {
+  .lab-read { padding: 3px 5px; font-size: 9px; }
+  .lab-b-av { font-size: 9.5px; }
+  .lab-b-dots i { width: 3.5px; height: 3.5px; }
+}
+</style>
+<link rel="stylesheet" href="look.css?v=3">
+<link rel="stylesheet" href="../site/rooms.css?v=1">
+</head>
+<body>
+<nav class="fresh-subject-bar fresh-subject-course" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="../index.html">EcBiz Business</a>
+</nav>
+
+<main class="lab-main">
+  <header class="lab-head">
+    <h1>3D lab</h1>
+    <p>Walk the Hearth &amp; Grain bakery. You have £1.25 per loaf for bought-in materials — spend it to earn at least £1.20 of added value on a £2.50 loaf.</p>
+  </header>
+
+  <div class="lab-stage" id="labStage">
+    <canvas id="labCanvas" aria-label="A walkable 3D bakery. Move with W A S D or the arrow keys, look with the mouse, and turn towards the ingredients shelf, the packaging stack or the oven to open a station. The Choices panel lists every option with its price." role="img"></canvas>
+    <img id="labPoster" class="lab-poster" alt="A seeded loaf on a wooden board with a paper bag, a printed box and a gift tin." hidden>
+    <div class="lab-vig" aria-hidden="true"></div>
+    <div class="lab-load" id="labLoad"><span class="lab-bar"><i id="labBarI"></i></span><span id="labLoadTxt">Opening the bakery…</span></div>
+    <button type="button" class="lab-enter" id="labEnter" hidden>Click to walk in<span>WASD or arrows to move · mouse to look · Esc to release</span></button>
+    <div class="lab-hud" id="labHud" hidden>
+      <div class="lab-budget" id="labBudget">
+        <div class="lab-budget-row">
+          <span class="lab-budget-label">Budget <b>£1.25</b></span>
+          <span>Spent <b id="labSpent">£0.00</b></span>
+          <span><span id="labLeftLbl">Left</span> <b id="labLeft">£1.25</b></span>
+        </div>
+        <span class="lab-budget-track" aria-hidden="true"><i id="labBudgetFill"></i></span>
+        <p class="lab-budget-msg" id="labBudgetMsg" role="alert" hidden></p>
+      </div>
+    </div>
+    <div class="lab-read" id="labRead" aria-live="polite" hidden></div>
+    <button type="button" class="lab-guidebtn" id="labGuideBtn" aria-expanded="false" aria-controls="labGuide" hidden>Choices</button>
+    <aside class="lab-guide" id="labGuide" aria-label="Choices" hidden></aside>
+    <button type="button" class="lab-pill" id="labPill" hidden>Click to look around</button>
+    <div class="lab-prompt" id="labPrompt" hidden><button type="button" id="labPromptBtn"></button></div>
+    <div class="lab-card" id="labCard" hidden></div>
+    <div class="lab-stick" id="labStick" hidden aria-hidden="true"><i id="labStickKnob"></i></div>
+  </div>
+
+  <p class="lab-note">Added value is the selling price minus the cost of bought-in materials and components. Opportunity cost is the value of the next best alternative forgone. Exam tip: wages, rent, energy and advertising are never deducted when calculating added value — they are paid out of it, not taken off the price first.</p>
+  <p class="lab-back"><a href="../index.html#l1-1">← Back to lesson 1.1 · Business activity, added value &amp; economic sectors</a></p>
+</main>
+
+<script defer src="lab.js?v=lab-13"></script>
+<script defer src="../site/rooms.js?v=1"></script>
+<script>addEventListener('DOMContentLoaded', function () { var h = document.querySelector('.lab-head'), A = window.BizRooms; if (!h || !A) return; h.classList.add('page-head'); h.insertAdjacentHTML('afterbegin', A.band('shop')); });</script>
+</body>
+</html>

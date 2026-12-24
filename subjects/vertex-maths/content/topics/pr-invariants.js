@@ -237,7 +237,7 @@ export default {
     },
     {
       wrong: 'The quantity decreases every move, so the process must stop.',
-      right: 'It must decrease by at least a fixed amount, or be a whole number that is bounded below.',
+      right: 'It must also be bounded below and decrease by at least a fixed amount each move, as a non-negative whole number that strictly falls does.',
       why: '$1, \\tfrac12, \\tfrac14, \\tfrac18, \\dots$ decreases for ever. A non-negative integer cannot.'
     },
     {
@@ -735,7 +735,7 @@ export default {
         beats: [
           {say: 'Two traps. First, a matching invariant does not prove a target can be reached. It only fails to rule it out. To show it is possible, give the moves.',
             do: [{title: 'Watch out'}, {text: 'Equal invariants: **not** a proof of reachability.', tone: 'warn'}]},
-          {say: 'Second, a monovariant must be a whole number, or fall by a fixed amount. One, a half, a quarter, an eighth, keeps falling for ever.',
+          {say: 'Second, falling is not enough. A monovariant must also be bounded below and fall by at least a fixed amount, like a whole number that never goes negative. One, a half, a quarter, an eighth, keeps falling for ever.',
             do: [{math: '1, \\tfrac12, \\tfrac14, \\tfrac18, \\dots \\text{ never stops}', id: 'b'}]},
           {say: 'And check every kind of move. A quantity that just one move breaks is not an invariant at all.',
             do: [{text: 'Check **every** allowed move.', tone: 'accent'}]}

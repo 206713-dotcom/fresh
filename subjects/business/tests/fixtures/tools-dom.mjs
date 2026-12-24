@@ -152,6 +152,7 @@ export class El {
     for (let at = this; at && at.nodeType === 1; at = at.parentNode) if (matchesSelector(at, s)) return at;
     return null;
   }
+  matches(s) { return matchesSelector(this, s); }
   contains(n) { for (let at = n; at; at = at.parentNode) if (at === this) return true; return false; }
   focus() {}
   scrollIntoView() {}

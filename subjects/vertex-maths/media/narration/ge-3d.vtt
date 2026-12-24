@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.951
+Solid geometry in contests is mostly flat geometry in disguise. Here is a box, four wide, four deep and seven tall.
+
+2
+00:00:08.351 --> 00:00:15.145
+How long is the space diagonal, from a bottom corner to the opposite top corner? First cross the floor of the box.
+
+3
+00:00:15.545 --> 00:00:23.125
+That floor diagonal is horizontal, and the edge of seven goes straight up. They meet at a right angle, so use Pythagoras again.
+
+4
+00:00:23.525 --> 00:00:30.124
+The space diagonal is nine. In general it is the square root of a squared plus b squared plus c squared.
+
+5
+00:00:30.524 --> 00:00:37.224
+Remember the volume is a times b times c, and the surface area is twice the sum of the three different face areas.
+
+6
+00:00:37.624 --> 00:00:46.414
+A four by four by four cube is painted and cut into sixty four little cubes. How many little cubes have three, two, one or no painted faces?
+
+7
+00:00:46.814 --> 00:00:51.243
+Sort the cubes by position. The eight corner cubes have three painted faces.
+
+8
+00:00:51.643 --> 00:00:59.069
+Along each of the twelve edges, the cubes between the corners have two painted faces. There are four minus two of them on each edge.
+
+9
+00:00:59.469 --> 00:01:04.530
+In the middle of each face sits a two by two square of cubes with just one painted face.
+
+10
+00:01:04.930 --> 00:01:13.301
+And the hidden core, a two by two by two cube, has no paint. Check: eight plus twenty four plus twenty four plus eight is sixty four.
+
+11
+00:01:13.701 --> 00:01:21.256
+For an n cube the pattern is eight, twelve times n minus two, six times n minus two squared, and n minus two cubed.
+
+12
+00:01:21.656 --> 00:01:28.444
+An ant on a box four wide, two deep and one tall walks from a bottom front corner to the opposite top back corner.
+
+13
+00:01:28.844 --> 00:01:36.654
+It cannot go through the box. It must cross two faces, say the front and then the top. Its best route bends at the top front edge.
+
+14
+00:01:37.054 --> 00:01:44.191
+Unfold the top face so it lies flat above the front face. Together they make a rectangle four wide and three tall.
+
+15
+00:01:44.591 --> 00:01:52.253
+On a flat rectangle the shortest path is a straight line. Its length is the square root of four squared plus three squared, which is five.
+
+16
+00:01:52.653 --> 00:02:01.335
+Always compare the other unfoldings. They give root twenty nine and root thirty seven, both longer. The best one keeps the longest edge on its own.
+
+17
+00:02:01.735 --> 00:02:08.986
+Your turn. A box measures two by three by twelve. How far is it from corner to opposite corner along the surface?
+
+18
+00:02:17.386 --> 00:02:23.880
+Keep the twelve on its own. Two plus three is five, and five, twelve, thirteen is a Pythagorean triple.
+
+19
+00:02:24.280 --> 00:02:32.307
+A cylinder has volume pi r squared h. Its curved surface unrolls into a rectangle, two pi r wide and h tall.
+
+20
+00:02:32.707 --> 00:02:40.358
+A cone in the same cylinder holds exactly a third as much. Its curved surface is pi r l, where l is the slant height.
+
+21
+00:02:40.758 --> 00:02:49.329
+Example. A cone has radius five and slant height thirteen. The height is twelve, by Pythagoras, so the volume is one hundred pi.
+
+22
+00:02:49.729 --> 00:02:54.783
+A sphere has volume four thirds pi r cubed, and surface area four pi r squared.
+
+23
+00:02:55.183 --> 00:03:05.019
+Archimedes was proudest of this. A sphere fills exactly two thirds of its snug cylinder, so cone, sphere and cylinder are in the ratio one to two to three.
+
+24
+00:03:05.419 --> 00:03:12.098
+Double every length of a cube. Each face becomes four times as big, and the volume becomes eight times as big.
+
+25
+00:03:12.498 --> 00:03:18.267
+In general, scale lengths by k, and areas scale by k squared, volumes by k cubed.
+
+26
+00:03:18.667 --> 00:03:28.582
+Example. A cone of volume eighty one is cut parallel to its base, a third of the way down from the tip. The little cone on top is similar, with k one third.
+
+27
+00:03:28.982 --> 00:03:34.168
+So the bottom piece, the frustum, has volume eighty one minus three, which is seventy eight.
+
+28
+00:03:34.568 --> 00:03:41.762
+Your turn. Two similar jugs have heights six and nine. The small one holds sixteen cups. How much does the big one hold?
+
+29
+00:03:50.162 --> 00:03:56.515
+The scale factor is three halves. Cube it to get twenty seven eighths, and sixteen times that is fifty four cups.
+
+30
+00:03:56.915 --> 00:04:04.012
+Count the vertices, edges and faces of a cube: eight, twelve and six. Eight minus twelve plus six is two.
+
+31
+00:04:04.412 --> 00:04:10.877
+A square based pyramid has five vertices, eight edges and five faces. Again, the answer is two.
+
+32
+00:04:11.277 --> 00:04:18.865
+This always happens for a convex polyhedron. It is Euler's formula: vertices minus edges plus faces equals two.
+
+33
+00:04:19.265 --> 00:04:28.736
+A football has twelve pentagons and twenty hexagons. That is one hundred and eighty face sides, and each edge is shared by two faces, so ninety edges.
+
+34
+00:04:29.136 --> 00:04:38.286
+Three faces meet at each vertex, so there are one hundred and eighty over three, sixty vertices. And sixty minus ninety plus thirty two is two.
+
+35
+00:04:38.686 --> 00:04:49.432
+Three traps. Edge cubes of a painted cube exclude the corners. The volume of a cone uses the height, not the slant height. And doubling lengths multiplies volume by eight.
+
+36
+00:04:49.832 --> 00:04:55.955
+To recap. Space diagonals are Pythagoras twice. Paths on a surface are straight lines on a net.
+
+37
+00:04:56.355 --> 00:05:04.896
+Know the round solid formulas, scale by k, k squared and k cubed, and check counts with Euler. Now try the practice questions.

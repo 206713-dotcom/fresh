@@ -116,9 +116,9 @@
       "camera_motion": "smooth_stack_assets_on_left_pan",
       "title": "Loading Total Assets",
       "labels": [
-        "Non-current assets $180,000",
-        "Current assets $50,000",
-        "Total assets $230,000"
+        "Non-current assets £180,000",
+        "Current assets £50,000",
+        "Total assets £230,000"
       ],
       "elements": [
         {
@@ -130,25 +130,25 @@
         {
           "type": "icon_stock",
           "id": "inv",
-          "label": "Inventory $24,000",
+          "label": "Inventory £24,000",
           "color": "#1E7A46"
         },
         {
           "type": "icon_receipt",
           "id": "rec",
-          "label": "Trade receivables $16,000",
+          "label": "Trade receivables £16,000",
           "color": "#E0A229"
         },
         {
           "type": "icon_coin",
           "id": "cash",
-          "label": "Cash $10,000",
+          "label": "Cash £10,000",
           "color": "#5B3FA8"
         },
         {
           "type": "animated_counter",
           "id": "ta",
-          "label": "Total assets $230,000",
+          "label": "Total assets £230,000",
           "color": "#8A4F1A"
         }
       ],
@@ -172,7 +172,7 @@
       ],
       "chart": {},
       "narration": {
-        "text": "Load the left pan. Non-current assets are property, machinery and other assets not turned into cash within one year: grooming tables, dryers and the shop leasehold, worth one hundred eighty thousand dollars. Current assets become cash within one year: twenty-four thousand of inventory, sixteen thousand of trade receivables and ten thousand of cash. That is fifty thousand dollars of current assets. Total assets are one hundred eighty thousand plus fifty thousand, or two hundred thirty thousand dollars.",
+        "text": "Load the left pan. Non-current assets are property, machinery and other assets not turned into cash within one year: grooming tables, dryers and the shop leasehold, worth one hundred eighty thousand pounds. Current assets become cash within one year: twenty-four thousand of inventory, sixteen thousand of trade receivables and ten thousand of cash. That is fifty thousand pounds of current assets. Total assets are one hundred eighty thousand plus fifty thousand, or two hundred thirty thousand pounds.",
         "words": 77,
         "wpm": 144.4,
         "captions": [
@@ -184,7 +184,7 @@
           {
             "in": 31.662,
             "out": 43.299,
-            "text": "Non-current assets are property, machinery and other assets not turned into cash within one year: grooming tables, dryers and the shop leasehold, worth one hundred eighty thousand dollars."
+            "text": "Non-current assets are property, machinery and other assets not turned into cash within one year: grooming tables, dryers and the shop leasehold, worth one hundred eighty thousand pounds."
           },
           {
             "in": 43.299,
@@ -194,12 +194,12 @@
           {
             "in": 52.026,
             "out": 55.351,
-            "text": "That is fifty thousand dollars of current assets."
+            "text": "That is fifty thousand pounds of current assets."
           },
           {
             "in": 55.351,
             "out": 62,
-            "text": "Total assets are one hundred eighty thousand plus fifty thousand, or two hundred thirty thousand dollars."
+            "text": "Total assets are one hundred eighty thousand plus fifty thousand, or two hundred thirty thousand pounds."
           }
         ]
       }
@@ -213,41 +213,41 @@
       "camera_motion": "smooth_stack_liabilities_on_right_pan",
       "title": "Loading Liabilities",
       "labels": [
-        "Current liabilities $40,000",
-        "Non-current liabilities $70,000",
-        "Total liabilities $110,000",
-        "Assets $230,000 exceed liabilities $110,000",
+        "Current liabilities £40,000",
+        "Non-current liabilities £70,000",
+        "Total liabilities £110,000",
+        "Assets £230,000 exceed liabilities £110,000",
         "Equity still to be added"
       ],
       "elements": [
         {
           "type": "icon_invoice",
           "id": "pay",
-          "label": "Trade payables $30,000",
+          "label": "Trade payables £30,000",
           "color": "#B23A2B"
         },
         {
           "type": "icon_bank",
           "id": "od",
-          "label": "Overdraft $10,000",
+          "label": "Overdraft £10,000",
           "color": "#E0A229"
         },
         {
           "type": "icon_loan",
           "id": "loan",
-          "label": "Bank loan $70,000",
+          "label": "Bank loan £70,000",
           "color": "#5B3FA8"
         },
         {
           "type": "animated_counter",
           "id": "tl",
-          "label": "Total liabilities $110,000",
+          "label": "Total liabilities £110,000",
           "color": "#8A4F1A"
         },
         {
           "type": "gap_bracket",
           "id": "gap",
-          "label": "Gap of $120,000: equity still to be added",
+          "label": "Gap of £120,000: equity still to be added",
           "color": "#B23A2B"
         }
       ],
@@ -266,12 +266,12 @@
         },
         {
           "at_sec": 92,
-          "directive": "Right pan holds $110,000 against $230,000 on the left; equity of $120,000 is still missing"
+          "directive": "Right pan holds £110,000 against £230,000 on the left; equity of £120,000 is still missing"
         }
       ],
       "chart": {},
       "narration": {
-        "text": "Fill the right pan. Current liabilities are short-term debts due within one year: thirty thousand dollars owed to suppliers and a ten-thousand-dollar overdraft, totalling forty thousand. Non-current liabilities are long-term debts repaid over more than one year: a seventy-thousand-dollar bank loan for equipment. Total liabilities are forty thousand plus seventy thousand, or one hundred ten thousand dollars. The right pan is still far lighter than the left, so the owners' equity is needed to balance the scale.",
+        "text": "Fill the right pan. Current liabilities are short-term debts due within one year: thirty thousand pounds owed to suppliers and a ten-thousand-pound overdraft, totalling forty thousand. Non-current liabilities are long-term debts repaid over more than one year: a seventy-thousand-pound bank loan for equipment. Total liabilities are forty thousand plus seventy thousand, or one hundred ten thousand pounds. The right pan is still far lighter than the left, so the owners' equity is needed to balance the scale.",
         "words": 77,
         "wpm": 154.0,
         "captions": [
@@ -283,17 +283,17 @@
           {
             "in": 63.558,
             "out": 72.13,
-            "text": "Current liabilities are short-term debts due within one year: thirty thousand dollars owed to suppliers and a ten-thousand-dollar overdraft, totalling forty thousand."
+            "text": "Current liabilities are short-term debts due within one year: thirty thousand pounds owed to suppliers and a ten-thousand-pound overdraft, totalling forty thousand."
           },
           {
             "in": 72.13,
             "out": 78.753,
-            "text": "Non-current liabilities are long-term debts repaid over more than one year: a seventy-thousand-dollar bank loan for equipment."
+            "text": "Non-current liabilities are long-term debts repaid over more than one year: a seventy-thousand-pound bank loan for equipment."
           },
           {
             "in": 78.753,
             "out": 84.208,
-            "text": "Total liabilities are forty thousand plus seventy thousand, or one hundred ten thousand dollars."
+            "text": "Total liabilities are forty thousand plus seventy thousand, or one hundred ten thousand pounds."
           },
           {
             "in": 84.208,
@@ -312,15 +312,15 @@
       "camera_motion": "smooth_level_balance_beam",
       "title": "Equity Balances the Scale",
       "labels": [
-        "Equity $120,000",
-        "Liabilities plus equity $230,000",
-        "Total assets $230,000"
+        "Equity £120,000",
+        "Liabilities plus equity £230,000",
+        "Total assets £230,000"
       ],
       "elements": [
         {
           "type": "source_tile",
           "id": "eq",
-          "label": "Equity $120,000",
+          "label": "Equity £120,000",
           "color": "#1E7A46"
         },
         {
@@ -362,7 +362,7 @@
       ],
       "chart": {},
       "narration": {
-        "text": "Equity completes the right pan. The owners invested one hundred twenty thousand dollars. Add current liabilities of forty thousand, non-current liabilities of seventy thousand, and equity of one hundred twenty thousand. Forty plus seventy plus one hundred twenty equals two hundred thirty thousand dollars. The scale levels perfectly: total assets of two hundred thirty thousand equal total liabilities plus equity. If the two sides did not agree, a figure would be missing.",
+        "text": "Equity completes the right pan. The owners invested one hundred twenty thousand pounds. Add current liabilities of forty thousand, non-current liabilities of seventy thousand, and equity of one hundred twenty thousand. Forty plus seventy plus one hundred twenty equals two hundred thirty thousand pounds. The scale levels perfectly: total assets of two hundred thirty thousand equal total liabilities plus equity. If the two sides did not agree, a figure would be missing.",
         "words": 72,
         "wpm": 135.0,
         "captions": [
@@ -374,7 +374,7 @@
           {
             "in": 94.222,
             "out": 97.778,
-            "text": "The owners invested one hundred twenty thousand dollars."
+            "text": "The owners invested one hundred twenty thousand pounds."
           },
           {
             "in": 97.778,
@@ -384,7 +384,7 @@
           {
             "in": 105.778,
             "out": 111.556,
-            "text": "Forty plus seventy plus one hundred twenty equals two hundred thirty thousand dollars."
+            "text": "Forty plus seventy plus one hundred twenty equals two hundred thirty thousand pounds."
           },
           {
             "in": 111.556,
@@ -408,8 +408,8 @@
       "camera_motion": "smooth_flip_between_two_cards_and_check",
       "title": "Working Capital and Capital Employed",
       "labels": [
-        "Working capital $10,000",
-        "Capital employed $190,000",
+        "Working capital £10,000",
+        "Capital employed £190,000",
         "Method: total assets minus current liabilities"
       ],
       "elements": [
@@ -458,7 +458,7 @@
       ],
       "chart": {},
       "narration": {
-        "text": "Two derived figures matter. Working capital is current assets minus current liabilities: fifty thousand minus forty thousand equals ten thousand dollars. Capital employed, defined here as total assets minus current liabilities, is two hundred thirty thousand minus forty thousand, or one hundred ninety thousand dollars. Check it the other way: non-current assets of one hundred eighty thousand plus working capital of ten thousand also gives one hundred ninety thousand.",
+        "text": "Two derived figures matter. Working capital is current assets minus current liabilities: fifty thousand minus forty thousand equals ten thousand pounds. Capital employed, defined here as total assets minus current liabilities, is two hundred thirty thousand minus forty thousand, or one hundred ninety thousand pounds. Check it the other way: non-current assets of one hundred eighty thousand plus working capital of ten thousand also gives one hundred ninety thousand.",
         "words": 69,
         "wpm": 138.0,
         "captions": [
@@ -470,12 +470,12 @@
           {
             "in": 125.739,
             "out": 133.13,
-            "text": "Working capital is current assets minus current liabilities: fifty thousand minus forty thousand equals ten thousand dollars."
+            "text": "Working capital is current assets minus current liabilities: fifty thousand minus forty thousand equals ten thousand pounds."
           },
           {
             "in": 133.13,
             "out": 143.565,
-            "text": "Capital employed, defined here as total assets minus current liabilities, is two hundred thirty thousand minus forty thousand, or one hundred ninety thousand dollars."
+            "text": "Capital employed, defined here as total assets minus current liabilities, is two hundred thirty thousand minus forty thousand, or one hundred ninety thousand pounds."
           },
           {
             "in": 143.565,
@@ -496,7 +496,7 @@
       "labels": [
         "Current Ratio 1.25:1",
         "Acid-Test Ratio 0.65:1",
-        "Inventory 48% of current assets ($24,000 of $50,000)"
+        "Inventory 48% of current assets (£24,000 of £50,000)"
       ],
       "elements": [
         {
@@ -665,9 +665,9 @@
       "camera_motion": "slow_orbit_around_level_balance_scale",
       "title": "Rebalance Before You Leave",
       "labels": [
-        "Assets $230,000",
-        "Liabilities plus equity $230,000",
-        "Working capital $10,000"
+        "Assets £230,000",
+        "Liabilities plus equity £230,000",
+        "Working capital £10,000"
       ],
       "elements": [
         {
@@ -754,11 +754,11 @@
     }
   ],
   "recap_quiz": {
-    "question": "Paw & Polish has $50,000 current assets including $24,000 inventory, and $40,000 current liabilities. Which liquidity conclusion is correct?",
+    "question": "Paw & Polish has £50,000 current assets including £24,000 inventory, and £40,000 current liabilities. Which liquidity conclusion is correct?",
     "options": [
       "Current Ratio 1.25:1 and Acid-Test Ratio 0.65:1, so it relies on selling inventory",
       "Current Ratio 0.65:1 and Acid-Test Ratio 1.25:1",
-      "Working capital is negative $10,000",
+      "Working capital is negative £10,000",
       "Liquidity is strong because inventory is cash"
     ],
     "correct_index": 0,

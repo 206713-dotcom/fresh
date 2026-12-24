@@ -1,0 +1,306 @@
+{
+ "id": "m6",
+ "title": "Mock paper 6",
+ "q": [
+  {
+   "l": "ofm-1-1",
+   "q": "A $1:25$ scale model of a ship is tested in a towing tank of water. The wave drag on a hull depends only on the water's density $\\rho$, the speed $v$, the hull length $L$ and $g$, and the model copies the ship's wave pattern when the dimensionless group $v^2/gL$ is the same for both. Under that condition, what is the ratio of the wave-drag power of the ship to that of the model?",
+   "o": [
+    "$3.1\\times10^{3}$",
+    "$1.6\\times10^{4}$",
+    "$7.8\\times10^{4}$",
+    "$9.8\\times10^{6}$"
+   ],
+   "a": 2,
+   "y": "Dimensional analysis allows only $F=\\rho v^2L^2\\,f(v^2/gL)$, and with the group matched $f$ is the same for both. Matching $v^2/gL$ means $v\\propto L^{1/2}$, so $F\\propto L^3$ and the power $P=Fv\\propto L^{3.5}$: the ratio is $25^{3.5}=7.8\\times10^{4}$. $1.6\\times10^{4}=25^3$ is the ratio of the forces, not the powers; $9.8\\times10^{6}=25^5$ wrongly scales the speed with $L$; $3.1\\times10^{3}=25^{2.5}$ drops a factor $v$ from $F$."
+  },
+  {
+   "l": "ofm-2-2",
+   "q": "At noon ship A is moving due north at $15.0\\ \\text{km h}^{-1}$, and ship B, $24.0\\ \\text{km}$ due east of A, is moving due west at $20.0\\ \\text{km h}^{-1}$. Both keep their velocities. What is their closest distance, and when does it occur?",
+   "o": [
+    "$14.4\\ \\text{km}$, at about $12{:}46$",
+    "$14.4\\ \\text{km}$, at about $12{:}58$",
+    "$19.2\\ \\text{km}$, at about $12{:}35$",
+    "$19.2\\ \\text{km}$, at about $12{:}46$"
+   ],
+   "a": 0,
+   "y": "Work in A's frame: B moves with $(-20.0,-15.0)\\ \\text{km h}^{-1}$, a speed of $25.0\\ \\text{km h}^{-1}$ along a line at angle $\\theta$ to the east–west line with $\\sin\\theta=0.600$. The closest distance is the perpendicular from A to that line, $24.0\\sin\\theta=14.4\\ \\text{km}$, reached after B covers $24.0\\cos\\theta=19.2\\ \\text{km}$ of relative path, taking $19.2/25.0=0.768\\ \\text{h}=46\\ \\text{min}$. Swapping $\\sin$ and $\\cos$ gives $19.2\\ \\text{km}$ at $35\\ \\text{min}$, and dividing by B's own speed instead of the relative speed gives $58\\ \\text{min}$."
+  },
+  {
+   "l": "ofm-3-1",
+   "q": "A $1.00\\ \\text{kg}$ block slides down the smooth $30.0^\\circ$ face of a $3.00\\ \\text{kg}$ wedge, which rests on a smooth horizontal floor and is free to move. What is the normal force between the block and the wedge?",
+   "o": [
+    "$7.84\\ \\text{N}$",
+    "$8.50\\ \\text{N}$",
+    "$9.15\\ \\text{N}$",
+    "$9.81\\ \\text{N}$"
+   ],
+   "a": 0,
+   "y": "The wedge recoils with $A=\\dfrac{mg\\sin\\theta\\cos\\theta}{M+m\\sin^2\\theta}=\\dfrac{4.25}{3.25}=1.31\\ \\text{m s}^{-2}$. In the wedge's frame the block feels a fictitious force $mA$ that pulls it partly off the face, so $N=m(g\\cos\\theta-A\\sin\\theta)=8.50-0.65=7.84\\ \\text{N}$ (equivalently $N=\\dfrac{Mmg\\cos\\theta}{M+m\\sin^2\\theta}$). $8.50\\ \\text{N}$ is the fixed-wedge value $mg\\cos\\theta$, $9.15\\ \\text{N}$ adds the fictitious force with the wrong sign, and $9.81\\ \\text{N}$ is the weight."
+  },
+  {
+   "l": "ofm-4-1",
+   "q": "A uniform flexible rope $3.00\\ \\text{m}$ long hangs over a small smooth peg, with $1.40\\ \\text{m}$ on one side and $1.60\\ \\text{m}$ on the other. It is released from rest. How fast is the rope moving when its shorter end reaches the peg?",
+   "o": [
+    "$3.71\\ \\text{m s}^{-1}$",
+    "$3.83\\ \\text{m s}^{-1}$",
+    "$5.24\\ \\text{m s}^{-1}$",
+    "$5.42\\ \\text{m s}^{-1}$"
+   ],
+   "a": 1,
+   "y": "At the start the centre of mass is $(1.40^2+1.60^2)/(2\\times3.00)=0.753\\ \\text{m}$ below the peg; when the end reaches the peg the whole rope hangs on one side with its centre $1.50\\ \\text{m}$ below. All parts move at the same speed, so $\\tfrac12v^2=g(1.50-0.753)$ and $v=3.83\\ \\text{m s}^{-1}$. $3.71$ follows only the longer side's centre (from $0.80$ to $1.50\\ \\text{m}$), $5.24$ lets the whole rope fall $1.40\\ \\text{m}$, and $5.42$ forgets that the centre of mass started below the peg. Note that the acceleration grows as the rope moves, so constant-acceleration formulas do not apply."
+  },
+  {
+   "l": "ofm-5-1",
+   "q": "A small $0.500\\ \\text{kg}$ ball is tied by two light strings, each $0.800\\ \\text{m}$ long, to two points $0.800\\ \\text{m}$ apart on a vertical rod. The rod spins about its axis at $8.00\\ \\text{rad s}^{-1}$ and the ball moves in a horizontal circle with both strings taut. What is the tension in the lower string?",
+   "o": [
+    "$7.90\\ \\text{N}$",
+    "$9.88\\ \\text{N}$",
+    "$10.3\\ \\text{N}$",
+    "$17.7\\ \\text{N}$"
+   ],
+   "a": 0,
+   "y": "The strings and rod form an equilateral triangle, so each string is $30^\\circ$ below or above the horizontal and the radius is $L\\cos30^\\circ$. Vertically, $(T_1-T_2)\\sin30^\\circ=mg$, so $T_1-T_2=2mg=9.81\\ \\text{N}$; horizontally, $(T_1+T_2)\\cos30^\\circ=m\\omega^2L\\cos30^\\circ$, so $T_1+T_2=m\\omega^2L=25.6\\ \\text{N}$. Hence $T_2=7.90\\ \\text{N}$ (and $T_1=17.7\\ \\text{N}$, the upper string). $10.3\\ \\text{N}$ takes $T_1-T_2=mg$, forgetting the $\\sin30^\\circ$, and $9.88\\ \\text{N}$ uses $L$ as the radius."
+  },
+  {
+   "l": "ofm-6-2",
+   "q": "The Earth moves round the Sun at $29.8\\ \\text{km s}^{-1}$, and the escape speed from the Earth's surface is $11.2\\ \\text{km s}^{-1}$. Ignoring the Earth's rotation, its atmosphere and the other planets, what is the least launch speed relative to the Earth for a probe to leave the Solar System?",
+   "o": [
+    "$12.3\\ \\text{km s}^{-1}$",
+    "$16.7\\ \\text{km s}^{-1}$",
+    "$23.5\\ \\text{km s}^{-1}$",
+    "$43.6\\ \\text{km s}^{-1}$"
+   ],
+   "a": 1,
+   "y": "For a circular orbit the escape speed from the Sun at the Earth's distance is $\\sqrt2\\times29.8=42.1\\ \\text{km s}^{-1}$; launching along the Earth's motion, the probe needs $12.3\\ \\text{km s}^{-1}$ relative to the Earth once it is clear of the Earth. Energy, not speed, adds: $\\tfrac12v^2=\\tfrac12(11.2)^2+\\tfrac12(12.3)^2$, so $v=\\sqrt{11.2^2+12.3^2}=16.7\\ \\text{km s}^{-1}$. $23.5$ adds the speeds, $12.3$ ignores the Earth's pull, and $43.6$ forgets the Earth's orbital speed."
+  },
+  {
+   "l": "ofm-7-2",
+   "q": "Disc A ($2.00\\ \\text{kg}$, radius $10.0\\ \\text{cm}$) spins at $30.0\\ \\text{rad s}^{-1}$ on a frictionless vertical axle. Disc B ($1.00\\ \\text{kg}$, radius $20.0\\ \\text{cm}$), spinning at $10.0\\ \\text{rad s}^{-1}$ in the opposite sense, is lowered onto A on the same axle, and friction between them brings them to a common rotation. How much energy is turned into heat?",
+   "o": [
+    "$1.33\\ \\text{J}$",
+    "$5.33\\ \\text{J}$",
+    "$5.50\\ \\text{J}$",
+    "$10.7\\ \\text{J}$"
+   ],
+   "a": 1,
+   "y": "$I_A=\\tfrac12(2.00)(0.100)^2=0.0100$ and $I_B=\\tfrac12(1.00)(0.200)^2=0.0200\\ \\text{kg m}^2$. Angular momentum, with signs: $0.300-0.200=0.100$, so $\\omega=0.100/0.0300=3.33\\ \\text{rad s}^{-1}$ in A's sense. The kinetic energy falls from $4.50+1.00=5.50\\ \\text{J}$ to $\\tfrac12(0.0300)(3.33)^2=0.167\\ \\text{J}$, so $5.33\\ \\text{J}$ becomes heat. $1.33\\ \\text{J}$ takes both spins in the same sense, $10.7\\ \\text{J}$ uses $I=mr^2$, and $5.50\\ \\text{J}$ assumes the discs stop."
+  },
+  {
+   "l": "ofm-8-1",
+   "q": "A uniform $20.0\\ \\text{N}$ rod is hinged at its lower end to a vertical wall and points upwards and outwards at $60.0^\\circ$ to the wall. A $40.0\\ \\text{N}$ load hangs from its upper end, which is held by a horizontal string tied to the wall. What is the magnitude of the force of the hinge on the rod?",
+   "o": [
+    "$60.0\\ \\text{N}$",
+    "$66.6\\ \\text{N}$",
+    "$86.6\\ \\text{N}$",
+    "$105\\ \\text{N}$"
+   ],
+   "a": 3,
+   "y": "Take moments about the hinge: the weights have arms $\\tfrac L2\\sin60^\\circ$ and $L\\sin60^\\circ$, the string has arm $L\\cos60^\\circ$, so $T(0.500L)=(10.0+40.0)(0.866L)$ and $T=86.6\\ \\text{N}$. The hinge must supply $60.0\\ \\text{N}$ upwards and $86.6\\ \\text{N}$ horizontally (away from the wall), so its force is $\\sqrt{60.0^2+86.6^2}=105\\ \\text{N}$, along the line through the point where the string's line meets the line of the resultant weight (three forces in equilibrium are concurrent). $60.0$ and $86.6\\ \\text{N}$ are its components alone, and $66.6\\ \\text{N}$ swaps $\\sin$ and $\\cos$ in the moments."
+  },
+  {
+   "l": "ofm-9-1",
+   "q": "A wire's stress–strain graph is a straight line from the origin to $(0.0020,\\ 4.0\\times10^{8}\\ \\text{Pa})$, then a straight line to $(0.0100,\\ 5.0\\times10^{8}\\ \\text{Pa})$. A piece of the wire of volume $2.00\\times10^{-6}\\ \\text{m}^3$ is stretched to a strain of $0.0060$ and then unloaded; on unloading the stress falls along a line parallel to the first part of the graph. How much energy is dissipated in the wire?",
+   "o": [
+    "$1.01\\ \\text{J}$",
+    "$2.18\\ \\text{J}$",
+    "$3.19\\ \\text{J}$",
+    "$4.20\\ \\text{J}$"
+   ],
+   "a": 2,
+   "y": "The loading work per volume is the area under the curve: $\\tfrac12(0.0020)(4.0\\times10^{8})=4.0\\times10^{5}$ plus a trapezium to $0.0060$, where the stress is $4.5\\times10^{8}\\ \\text{Pa}$: $0.0040\\times4.25\\times10^{8}=1.70\\times10^{6}$, total $2.10\\times10^{6}\\ \\text{J m}^{-3}$, or $4.20\\ \\text{J}$. Unloading along the slope $E=2.0\\times10^{11}\\ \\text{Pa}$ recovers the triangle $\\tfrac12\\sigma^2/E=5.06\\times10^{5}\\ \\text{J m}^{-3}$, or $1.01\\ \\text{J}$, so $4.20-1.01=3.19\\ \\text{J}$ is dissipated. $4.20\\ \\text{J}$ is all the work, $1.01\\ \\text{J}$ is the recovered part, and $2.18\\ \\text{J}$ leaves out the $\\tfrac12$ in the recovered triangle."
+  },
+  {
+   "l": "ofm-11-1",
+   "q": "One mole of an ideal diatomic gas (no vibration) is heated so that its state moves along a straight line through the origin of a $p$–$V$ graph, until its temperature has risen by $50.0\\ \\text{K}$. How much heat does it absorb?",
+   "o": [
+    "$0.831\\ \\text{kJ}$",
+    "$1.04\\ \\text{kJ}$",
+    "$1.25\\ \\text{kJ}$",
+    "$1.45\\ \\text{kJ}$"
+   ],
+   "a": 2,
+   "y": "With $p=aV$, the work done by the gas is the area of the trapezium, $\\tfrac12a(V_2^2-V_1^2)=\\tfrac12(p_2V_2-p_1V_1)=\\tfrac12R\\,\\Delta T$. So $Q=\\Delta U+W=\\tfrac52R\\Delta T+\\tfrac12R\\Delta T=3R\\Delta T=3(8.31)(50.0)=1.25\\ \\text{kJ}$: the process has molar heat capacity $C_V+\\tfrac12R$, between $C_V$ and $C_p=C_V+R$. $1.04\\ \\text{kJ}$ is the constant-volume value, $1.45\\ \\text{kJ}$ the constant-pressure value, and $0.831\\ \\text{kJ}$ subtracts the work instead of adding it."
+  },
+  {
+   "l": "ofm-12-1",
+   "q": "A cup of tea cools from $90^\\circ\\text{C}$ to $70^\\circ\\text{C}$ in $5.0\\ \\text{min}$ in a room kept at $20^\\circ\\text{C}$. At every instant its rate of cooling is proportional to the excess of its temperature over the room's. How long does it then take to cool from $70^\\circ\\text{C}$ to $40^\\circ\\text{C}$?",
+   "o": [
+    "$7.5\\ \\text{min}$",
+    "$8.1\\ \\text{min}$",
+    "$11.1\\ \\text{min}$",
+    "$13.6\\ \\text{min}$"
+   ],
+   "a": 3,
+   "y": "A rate proportional to the excess $\\theta$ at every instant makes $\\theta$ decay exponentially, $\\theta=\\theta_0e^{-kt}$. The excess falls from $70$ to $50\\ \\text{K}$ in $5.0\\ \\text{min}$, so $k=\\ln(1.40)/5.0$, and from $50$ to $20\\ \\text{K}$ takes $t=5.0\\ln(2.50)/\\ln(1.40)=13.6\\ \\text{min}$. $11.1\\ \\text{min}$ applies the exponential to the Celsius readings instead of the excess, $8.1\\ \\text{min}$ does the same with kelvin temperatures, and $7.5\\ \\text{min}$ assumes a constant cooling rate of $4\\ \\text{K min}^{-1}$."
+  },
+  {
+   "l": "ofm-13-2",
+   "q": "A thin ring of radius $5.00\\ \\text{cm}$ carries a charge of $+4.00\\ \\text{nC}$ spread uniformly. A bead of mass $2.00\\ \\text{g}$ and charge $-3.00\\ \\mu\\text{C}$ is released from rest on the ring's axis, $8.66\\ \\text{cm}$ from the centre, and can move only along the axis. Ignoring gravity, how fast is it moving as it passes through the centre?",
+   "o": [
+    "$0.734\\ \\text{m s}^{-1}$",
+    "$0.955\\ \\text{m s}^{-1}$",
+    "$1.04\\ \\text{m s}^{-1}$",
+    "$1.47\\ \\text{m s}^{-1}$"
+   ],
+   "a": 2,
+   "y": "Every element of the ring is $\\sqrt{R^2+x^2}$ from a point on the axis, so $V(x)=kQ/\\sqrt{R^2+x^2}$: at $x=\\sqrt3R$ it is $kQ/2R$ and at the centre $kQ/R$. The bead gains $|q|(kQ/R-kQ/2R)=kQ|q|/2R=1.08\\times10^{-3}\\ \\text{J}$, so $v=\\sqrt{2(1.08\\times10^{-3})/0.00200}=1.04\\ \\text{m s}^{-1}$. $0.955$ uses $kQ/x$ at the start, the distance to the centre instead of to the ring's charge, $1.47$ uses the full $kQ|q|/R$, and $0.734$ drops the $2$ in $\\tfrac12mv^2$."
+  },
+  {
+   "l": "ofm-14-1",
+   "q": "An uncharged $50.0\\ \\mu\\text{F}$ capacitor is charged from a $9.00\\ \\text{V}$ battery through a $40.0\\ \\text{k}\\Omega$ resistor. At what time after connection is energy being stored in the capacitor at the greatest rate?",
+   "o": [
+    "$0.693\\ \\text{s}$",
+    "$1.39\\ \\text{s}$",
+    "$2.00\\ \\text{s}$",
+    "$2.77\\ \\text{s}$"
+   ],
+   "a": 1,
+   "y": "The rate of storage is $V_CI=\\dfrac{E^2}{R}\\left(1-e^{-t/\\tau}\\right)e^{-t/\\tau}$, which is zero at $t=0$ (no voltage yet) and at $t\\to\\infty$ (no current). Writing $x=e^{-t/\\tau}$, $x(1-x)$ is greatest at $x=\\tfrac12$, so $t=\\tau\\ln2=2.00\\times0.693=1.39\\ \\text{s}$. $2.00\\ \\text{s}$ is just $\\tau$, $0.693\\ \\text{s}$ is the time for the current squared to halve, and $2.77\\ \\text{s}$ is $\\tau\\ln4$, when the current has fallen to a quarter."
+  },
+  {
+   "l": "ofm-15-1",
+   "q": "The current in a filament lamp is $I=kV^{1/2}$, with $k=0.0500\\ \\text{A V}^{-1/2}$. The lamp is connected in series with a $20.0\\ \\Omega$ resistor to a $12.0\\ \\text{V}$ supply of negligible internal resistance. What power does the lamp dissipate?",
+   "o": [
+    "$0.450\\ \\text{W}$",
+    "$0.735\\ \\text{W}$",
+    "$1.25\\ \\text{W}$",
+    "$1.35\\ \\text{W}$"
+   ],
+   "a": 3,
+   "y": "The voltages must add to $12.0\\ \\text{V}$: $V+20.0\\times0.0500\\sqrt V=12.0$, i.e. $V+\\sqrt V-12=0$, so $\\sqrt V=3$ and $V=9.00\\ \\text{V}$, $I=0.150\\ \\text{A}$. The lamp dissipates $9.00\\times0.150=1.35\\ \\text{W}$. $0.450\\ \\text{W}$ is the resistor's power, $0.735\\ \\text{W}$ shares the supply equally between the two, and $1.25\\ \\text{W}$ uses a fixed lamp resistance taken from its $12.0\\ \\text{V}$ value ($69.3\\ \\Omega$), ignoring that the resistance changes with voltage."
+  },
+  {
+   "l": "ofm-16-2",
+   "q": "A metre bridge with an exact $6.00\\ \\Omega$ standard in the left gap balances at $(40.0\\pm0.1)\\ \\text{cm}$ from the left end when a wire of length $(1.000\\pm0.001)\\ \\text{m}$ and diameter $(0.500\\pm0.005)\\ \\text{mm}$ is in the right gap. The wire's resistivity is calculated from these readings. What is the percentage uncertainty in the resistivity?",
+   "o": [
+    "1.52%",
+    "2.18%",
+    "2.35%",
+    "2.52%"
+   ],
+   "a": 3,
+   "y": "$X=R(100-l)/l$, and $l$ and $100-l$ come from one reading, so an error $\\delta l$ raises one and lowers the other and their effects add: $\\dfrac{\\delta X}{X}=\\dfrac{0.1}{40.0}+\\dfrac{0.1}{60.0}=0.417\\%$. Then $\\rho=X\\pi d^2/4L$, so the fractional uncertainties add with $d$ counted twice: $0.417\\%+2(1.0\\%)+0.1\\%=2.52\\%$. $1.52\\%$ forgets to double the diameter's $1.0\\%$, $2.35\\%$ counts only $l$ in the bridge, and $2.18\\%$ subtracts the two bridge terms as if they cancelled."
+  },
+  {
+   "l": "ofm-17-2",
+   "q": "Two equal lengths of wire carry the same current. One is bent into a circular loop and the other into a square loop. What is the ratio of the magnetic flux density at the centre of the square to that at the centre of the circle?",
+   "o": [
+    "$0.573$",
+    "$0.872$",
+    "$1.15$",
+    "$1.62$"
+   ],
+   "a": 2,
+   "y": "With wire length $\\ell$, the circle has $R=\\ell/2\\pi$ and $B=\\mu_0I/2R=\\pi\\mu_0I/\\ell$. Each side of the square ($a=\\ell/4$) is a finite wire at distance $a/2$ whose ends subtend $45^\\circ$ on each side: $B=\\dfrac{\\mu_0I}{4\\pi(a/2)}(2\\sin45^\\circ)$, and four sides give $\\dfrac{2\\sqrt2\\mu_0I}{\\pi a}=\\dfrac{8\\sqrt2\\mu_0I}{\\pi\\ell}$. The ratio is $8\\sqrt2/\\pi^2=1.15$. $1.62$ treats each side as infinitely long, $0.573$ counts only one end of each side, and $0.872$ is the ratio upside down."
+  },
+  {
+   "l": "ofm-18-1",
+   "q": "An a.c. source of e.m.f. $240\\ \\text{V}$ r.m.s. and internal resistance $100\\ \\Omega$ drives the primary of an ideal transformer with turns ratio $N_p:N_s=5:1$. The secondary feeds a $4.00\\ \\Omega$ resistor. What power is delivered to the resistor?",
+   "o": [
+    "$0.919\\ \\text{W}$",
+    "$16.0\\ \\text{W}$",
+    "$144\\ \\text{W}$",
+    "$576\\ \\text{W}$"
+   ],
+   "a": 2,
+   "y": "Seen from the primary, the load looks like $R(N_p/N_s)^2=4.00\\times25=100\\ \\Omega$, so the primary current is $240/(100+100)=1.20\\ \\text{A}$ and the load receives $1.20^2\\times100=144\\ \\text{W}$ (the matched case: half the source's power). $576\\ \\text{W}$ ignores the internal resistance, $16.0\\ \\text{W}$ moves the source's $100\\ \\Omega$ to the secondary divided by the turns ratio ($20\\ \\Omega$) instead of its square ($4\\ \\Omega$), and $0.919\\ \\text{W}$ scales the load the wrong way, as $4.00/25$."
+  },
+  {
+   "l": "ofm-19-2",
+   "q": "A lamp rated $60.0\\ \\text{W}$, $120\\ \\text{V}$ (purely resistive) is to run normally from $240\\ \\text{V}$ r.m.s., $50.0\\ \\text{Hz}$ mains, using a pure inductor in series. What inductance is needed?",
+   "o": [
+    "$0.764\\ \\text{H}$",
+    "$1.32\\ \\text{H}$",
+    "$1.53\\ \\text{H}$",
+    "$1.71\\ \\text{H}$"
+   ],
+   "a": 1,
+   "y": "The lamp needs $I=0.500\\ \\text{A}$ and has $R=240\\ \\Omega$. The total impedance must be $240/0.500=480\\ \\Omega$, so $X_L=\\sqrt{480^2-240^2}=416\\ \\Omega$ and $L=416/(100\\pi)=1.32\\ \\text{H}$; the voltages across lamp and inductor ($120$ and $208\\ \\text{V}$) add as phasors, not as numbers, and the power factor is $0.500$. $0.764\\ \\text{H}$ puts $240-120=120\\ \\text{V}$ across the inductor, $1.53\\ \\text{H}$ sets $X_L$ equal to the whole impedance, and $1.71\\ \\text{H}$ adds the voltages in quadrature the wrong way round."
+  },
+  {
+   "l": "ofm-20-2",
+   "q": "A lightly damped oscillator loses $4.0\\%$ of its energy in each cycle. After how many complete cycles has its amplitude fallen to half its starting value?",
+   "o": [
+    "$13$",
+    "$17$",
+    "$19$",
+    "$34$"
+   ],
+   "a": 3,
+   "y": "Energy goes as amplitude squared, so the amplitude has halved when the energy is a quarter: $0.96^n=0.25$, giving $n=\\ln4/\\ln(1/0.96)=34.0$, so $34$ cycles. $17$ is when the energy has halved, $13$ takes the amplitude itself to fall by $4\\%$ of the start each cycle, and $19$ takes the energy to fall by a fixed $4\\%$ of its starting value each cycle ($0.75/0.04$) instead of compounding."
+  },
+  {
+   "l": "ofm-21-1",
+   "q": "A uniform rope of length $L$ hangs freely from a ceiling. At the instant a small transverse pulse is started at the bottom end, a pebble is dropped from rest beside the top of the rope. At what height above the bottom of the rope does the pulse meet the falling pebble?",
+   "o": [
+    "$L/5$",
+    "$L/3$",
+    "$L/2$",
+    "$2L/3$"
+   ],
+   "a": 1,
+   "y": "At height $y$ above the free end the tension is the weight of the rope below, so $v=\\sqrt{gy}$. Then $\\dfrac{dy}{dt}=\\sqrt{gy}$ is solved by $y=\\tfrac14gt^2$: the pulse moves up with constant acceleration $g/2$, starting from rest. The pebble is at $y=L-\\tfrac12gt^2$, so they meet when $\\tfrac34gt^2=L$, at $y=\\tfrac14g\\cdot\\dfrac{4L}{3g}=L/3$. $2L/3$ is the distance the pebble has fallen (measured from the wrong end), $L/2$ gives the pulse acceleration $g$, and $L/5$ uses $v=\\sqrt{gy/2}$."
+  },
+  {
+   "l": "ofm-22-1",
+   "q": "A train travels along a straight track at $30.0\\ \\text{m s}^{-1}$, sounding a $500\\ \\text{Hz}$ horn. A listener stands $40.0\\ \\text{m}$ from the track. What frequency does the listener hear for the sound emitted when the train was still $30.0\\ \\text{m}$ before the point of the track nearest to the listener? (Speed of sound $340\\ \\text{m s}^{-1}$.)",
+   "o": [
+    "$475\\ \\text{Hz}$",
+    "$528\\ \\text{Hz}$",
+    "$538\\ \\text{Hz}$",
+    "$548\\ \\text{Hz}$"
+   ],
+   "a": 1,
+   "y": "Only the source's velocity component along the line to the listener at the moment of emission matters. That line is $50.0\\ \\text{m}$ long and makes an angle with $\\cos\\theta=30.0/50.0=0.600$ with the track, so the component is $18.0\\ \\text{m s}^{-1}$ towards the listener and $f=500\\times\\dfrac{340}{340-18.0}=528\\ \\text{Hz}$. $548\\ \\text{Hz}$ uses the full speed, $538\\ \\text{Hz}$ uses $\\cos\\theta=0.800$ (the angle measured from the wrong side), and $475\\ \\text{Hz}$ uses the receding sign although the train is still approaching."
+  },
+  {
+   "l": "ofm-23-1",
+   "q": "A thin rod $10.0\\ \\text{cm}$ long lies along the axis of a concave mirror of focal length $10.0\\ \\text{cm}$, wholly beyond the principal focus, and its real image is $5.00\\ \\text{cm}$ long. How far from the mirror is the nearer end of the rod?",
+   "o": [
+    "$20.0\\ \\text{cm}$",
+    "$24.1\\ \\text{cm}$",
+    "$25.0\\ \\text{cm}$",
+    "$30.0\\ \\text{cm}$"
+   ],
+   "a": 0,
+   "y": "Image each end with $\\tfrac1u+\\tfrac1v=\\tfrac1f$, so $v=\\dfrac{10u}{u-10}$; the nearer end (at $u$) has the farther image. The image length is $\\dfrac{10u}{u-10}-\\dfrac{10(u+10)}{u}=5.00$, which simplifies to $u^2-10u-200=0$, so $u=20.0\\ \\text{cm}$ (the images are at $20.0$ and $15.0\\ \\text{cm}$). The longitudinal magnification $m^2$ holds only for very short objects: setting $m^2=\\tfrac12$ at the near end gives $24.1\\ \\text{cm}$; using $m=\\tfrac12$ instead of $m^2$ puts the rod's middle at $30.0\\ \\text{cm}$, so stopping there gives $30.0\\ \\text{cm}$ and going on to the near end gives $25.0\\ \\text{cm}$."
+  },
+  {
+   "l": "ofm-24-2",
+   "q": "Light of wavelength $550\\ \\text{nm}$ falls on a grating with $600$ lines per mm at an angle of $30.0^\\circ$ to the grating's normal. How many principal maxima (including the zero order) are formed on the far side of the grating?",
+   "o": [
+    "$3$",
+    "$4$",
+    "$5$",
+    "$6$"
+   ],
+   "a": 3,
+   "y": "At oblique incidence the path difference between neighbouring slits is $d(\\sin\\theta+\\sin i)$, so maxima need $\\sin\\theta=n\\lambda/d-\\sin i$ with $|\\sin\\theta|<1$, where $d=1667\\ \\text{nm}$ and $\\lambda/d=0.330$. That gives $-0.5<0.330n<1.5$, so $n=-1,0,1,2,3,4$: six maxima, crowded to one side. $3$ is the highest order at normal incidence, $4$ is the highest order here (one side only), and $5$ forgets the zero order."
+  },
+  {
+   "l": "ofm-25-3",
+   "q": "Hydrogen atoms are excited up to $n=4$ and $\\text{He}^+$ ions up to $n=6$, and each emits every line it can. Ignoring the small difference in reduced mass, how many wavelengths appear in both emission spectra?",
+   "o": [
+    "$1$",
+    "$2$",
+    "$3$",
+    "$6$"
+   ],
+   "a": 2,
+   "y": "For a hydrogen-like ion $1/\\lambda\\propto Z^2(1/n_1^2-1/n_2^2)$, so a $\\text{He}^+$ line from $2n_2\\to2n_1$ matches the hydrogen line $n_2\\to n_1$. With $\\text{He}^+$ only up to $n=6$, the matches are $4\\to2$ ($=2\\to1$), $6\\to2$ ($=3\\to1$) and $6\\to4$ ($=3\\to2$): three wavelengths. $6$ assumes every one of the six hydrogen lines has a partner (which would need $\\text{He}^+$ up to $n=8$), $1$ notices only the famous $4\\to2$ match with Lyman alpha, and $2$ misses $6\\to4$."
+  },
+  {
+   "l": "ofm-26-2",
+   "q": "Radium-226 at rest decays by $\\alpha$ emission to radon-222, which is left in an excited state $0.186\\ \\text{MeV}$ above its ground state. The atomic masses are $^{226}\\text{Ra}$: $226.025410\\ \\text{u}$, $^{222}\\text{Rn}$: $222.017578\\ \\text{u}$, $^{4}\\text{He}$: $4.002603\\ \\text{u}$. What is the kinetic energy of the $\\alpha$ particle?",
+   "o": [
+    "$4.60\\ \\text{MeV}$",
+    "$4.68\\ \\text{MeV}$",
+    "$4.78\\ \\text{MeV}$",
+    "$4.87\\ \\text{MeV}$"
+   ],
+   "a": 0,
+   "y": "The mass defect is $0.005229\\ \\text{u}$, so $Q=0.005229\\times931.5=4.871\\ \\text{MeV}$ for decay to the ground state; leaving radon excited leaves $4.871-0.186=4.685\\ \\text{MeV}$ of kinetic energy. Equal and opposite momenta make kinetic energy inversely proportional to mass, so the $\\alpha$ takes $\\tfrac{222}{226}\\times4.685=4.60\\ \\text{MeV}$ and the radon recoils with $0.083\\ \\text{MeV}$. $4.68\\ \\text{MeV}$ forgets the recoil, $4.78\\ \\text{MeV}$ forgets the excitation energy, and $4.87\\ \\text{MeV}$ forgets both."
+  }
+ ]
+}

@@ -1,8 +1,8 @@
 /* Blueprint revise: flashcards (FreshCards), quick notes for every syllabus subtopic, the glossary, RM Revise's memory
    hooks, and the search index used by the search palette and page. */
-import { $, $$, esc, plural, ARROW, store, KEYS, D, UNITS, UNIT, EDITIONS, ed, inEd, edTag, lessonsNow, sheetNo, subtopicsNow, cardsNow, filmsNow, glossNow, mcqNow, writtenNow, points, idCmp, paperOf } from './core.js?v=5';
-import { cleanups, crumbs, head, rich, unitChip, FIG, techFigHtml, figTitle } from './ui.js?v=5';
-import { mockSearch } from './mock.js?v=5';
+import { $, $$, esc, plural, ARROW, store, KEYS, D, UNITS, UNIT, EDITIONS, ed, inEd, edTag, lessonsNow, sheetNo, subtopicsNow, cardsNow, filmsNow, glossNow, mcqNow, writtenNow, points, idCmp, paperOf } from './core.js?v=12';
+import { cleanups, crumbs, head, rich, unitChip, FIG, techFigHtml, figTitle } from './ui.js?v=12';
+import { mockSearch } from './mock.js?v=12';
 
 let V = null;
 const crumbR = t => crumbs([['#revise', 'Revise'], ['', t]]);
@@ -20,13 +20,13 @@ export function vRevise(view, sub, arg) {
 function vHub() {
   document.title = 'Revise · Blueprint';
   const cs = cardsNow(), n = window.FreshCards ? window.FreshCards.summary(KEYS.cards, cs.map(c => c.id)) : { mastered: 0, due: 0 }, notes = notesNow();
-  V.innerHTML = `<div class="page">${head('Revise', 'Revision', `Short, sharp revision for <b>${esc(EDITIONS[ed()].label)}</b>: cards that come back when they are due, a page of notes for every syllabus subtopic and every key term.`)}
+  V.innerHTML = `<div class="page">${head(esc(EDITIONS[ed()].label), 'Revise', 'Cards, words and notes to go over.')}
     <div class="job-grid">
-      <a class="job" href="#revise/cards"><span class="job-n">1</span><b>Flashcards</b><span>${plural(cs.length, 'card')} by unit. Recall, flip, rate; hard cards come back sooner.</span><small>${n.mastered} mastered · ${n.due} due</small></a>
-      <a class="job" href="#revise/notes"><span class="job-n">2</span><b>Quick notes</b><span>${notes.length ? plural(notes.length, 'subtopic') + ', each with exam-ready points and one thing to watch' : 'Exam-ready points for each subtopic'}.</span><small>In syllabus order</small></a>
-      <a class="job" href="#revise/glossary"><span class="job-n">3</span><b>Glossary</b><span>${plural(glossNow().length, 'key term')} with definitions, A to Z.</span><small>Tap a term in any lesson too</small></a>
-      ${(D.legacy.MNEMO || []).length ? `<a class="job" href="#revise/hooks"><span class="job-n">4</span><b>Memory hooks</b><span>${plural(D.legacy.MNEMO.length, 'mnemonic')} for lists you must remember, from RM Revise.</span><small>ACCESS FM and more</small></a>` : ''}
-      <a class="job" href="#films"><span class="job-n">5</span><b>Films</b><span>${filmsNow().length ? plural(filmsNow().length, 'short film') : 'Short films'} that walk through a lesson.</span><small>Narrated</small></a>
+      <a class="job" href="#revise/cards"><span class="job-n">1</span><b>Flashcards</b><span>${plural(cs.length, 'card')} that come back when they are due.</span><small>${n.mastered} mastered · ${n.due} due</small></a>
+      <a class="job" href="#revise/notes"><span class="job-n">2</span><b>Key notes</b><span>${notes.length ? plural(notes.length, 'subtopic') + ' in short' : 'Every topic in short'}.</span></a>
+      <a class="job" href="#revise/glossary"><span class="job-n">3</span><b>Glossary</b><span>${plural(glossNow().length, 'key term')}, A to Z.</span></a>
+      ${(D.legacy.MNEMO || []).length ? `<a class="job" href="#revise/hooks"><span class="job-n">4</span><b>Memory hooks</b><span>${plural(D.legacy.MNEMO.length, 'mnemonic')} for lists you must remember.</span></a>` : ''}
+      <a class="job" href="#films"><span class="job-n">5</span><b>Films</b><span>${filmsNow().length ? plural(filmsNow().length, 'short film') : 'Short films'} with narration.</span></a>
     </div></div>`;
 }
 
@@ -61,14 +61,16 @@ function notesNow() {
   return out.sort((a, b) => UNIT[a.unit].n - UNIT[b.unit].n || (a.num === b.num ? idCmp(a.id, b.id) : a.num === '2027' ? 1 : -1));
 }
 function vNotes(arg) {
-  document.title = 'Quick notes · Blueprint';
+  document.title = 'Key notes · Blueprint';
   const N = notesNow();
-  V.innerHTML = `<div class="page">${crumbR('Quick notes')}${head('Revise', 'Quick notes', `The exam-ready points for each syllabus subtopic, ${esc(EDITIONS[ed()].label)}. Key terms are in bold; the orange line is the mistake to avoid.`)}
-    ${N.length ? `<div class="notes-wrap"><nav class="notes-index" aria-label="Subtopics">${UNITS.map(u => { const ns = N.filter(n => n.unit === u.key); return ns.length ? `<p>${u.n} · ${esc(u.short)}</p>${ns.map(n => `<a href="#revise/notes/${esc(n.id)}" data-note="${esc(n.id)}"><span>${esc(n.id)}</span>${esc(n.title)}</a>`).join('')}` : ''; }).join('')}</nav>
+  V.innerHTML = `<div class="page">${head(esc(EDITIONS[ed()].label), 'Key notes', 'The points to learn for each part of the syllabus, and the mistake to avoid.')}
+    ${N.length ? `<div class="notes-wrap"><select class="notes-pick" aria-label="Go to a topic"><option value="">Go to a topic…</option>${UNITS.map(u => { const ns = N.filter(n => n.unit === u.key); return ns.length ? `<optgroup label="${u.n} · ${esc(u.short)}">${ns.map(n => `<option value="${esc(n.id)}">${esc(n.id)} ${esc(n.title)}</option>`).join('')}</optgroup>` : ''; }).join('')}</select><nav class="notes-index" aria-label="Subtopics">${UNITS.map(u => { const ns = N.filter(n => n.unit === u.key); return ns.length ? `<p>${u.n} · ${esc(u.short)}</p>${ns.map(n => `<a href="#revise/notes/${esc(n.id)}" data-note="${esc(n.id)}"><span>${esc(n.id)}</span>${esc(n.title)}</a>`).join('')}` : ''; }).join('')}</nav>
     <div class="notes-list">${N.map(n => { const terms = new Set((n.terms || []).map(t => String(t).toLowerCase())); return `<article class="qnote" id="qn-${esc(n.id)}" style="--hue:${UNIT[n.unit].hue}"><header><span class="qn-id">${esc(n.id)}</span><h2>${esc(n.title)}</h2>${n.only ? edTag({ editions: [n.only] }) : ''}</header><ul>${(n.points || []).map(p => `<li>${rich(p, { kw: terms, seenKw: new Set(), seenGl: new Set() })}</li>`).join('')}</ul>${FIG.quick[n.id] ? techFigHtml(FIG.quick[n.id], { small: true }) : ''}${n.watch ? `<p class="qn-watch"><b>Watch out</b> ${esc(n.watch)}</p>` : ''}${n.lessons.length ? `<p class="qn-ls">Lessons: ${n.lessons.map(l => `<a href="#${esc(l.id)}">${sheetNo(l)} ${esc(l.title)}</a>`).join(' · ')}</p>` : ''}</article>`; }).join('')}</div></div>`
-      : '<div class="empty-sheet"><b>The quick notes arrive with the lessons.</b><p>Each unit adds a block of exam-ready points for every syllabus subtopic.</p></div>'}</div>`;
+      : '<div class="empty-sheet"><b>The key notes arrive with the lessons.</b><p>Each unit adds a block of exam-ready points for every syllabus subtopic.</p></div>'}</div>`;
   if (arg) { const t = document.getElementById('qn-' + arg); if (t) requestAnimationFrame(() => { jump(t); t.classList.add('is-flash'); }); }
-  V.querySelector('.page').addEventListener('click', e => { const a = e.target.closest('[data-note]'); if (!a) return; e.preventDefault(); const t = document.getElementById('qn-' + a.dataset.note); if (t) { jump(t); t.classList.remove('is-flash'); void t.offsetWidth; t.classList.add('is-flash'); try { history.replaceState(null, '', '#revise/notes/' + a.dataset.note); } catch (er) { } } });
+  const open = id => { const t = document.getElementById('qn-' + id); if (t) { jump(t); t.classList.remove('is-flash'); void t.offsetWidth; t.classList.add('is-flash'); try { history.replaceState(null, '', '#revise/notes/' + id); } catch (er) { } } };
+  V.querySelector('.page').addEventListener('click', e => { const a = e.target.closest('[data-note]'); if (a) { e.preventDefault(); open(a.dataset.note); } });
+  const sel = V.querySelector('.notes-pick'); if (sel) sel.addEventListener('change', () => { if (sel.value) open(sel.value); });
 }
 
 /* ---------- glossary ---------- */
@@ -110,13 +112,15 @@ export function searchIndex() {
       [...(l.sections || []).map(s => s.h), ...(l.tables || []).map(t => t.title), ...(l.diagrams || []).map(d => d.title)],
       [l.summary, ...(l.sections || []).flatMap(s => s.p), ...(l.tables || []).flatMap(t => t.rows.flat()), ...(l.tips || []), ...(l.mistakes || []), ...(l.diagrams || []).map(d => d.caption)]));
     for (const g of D.glossary) out.push(entry({ k: 'Key terms', t: g.term, sub: g.def, href: '#revise/glossary/' + encodeURIComponent(g.key), ed: g.editions }, [], [], [g.def]));
-    for (const q of Object.values(D.quick)) out.push(entry({ k: 'Quick notes', t: (q.id + ' ' + (((D.syl && D.syl.editions['2028'].subtopics.find(s => s.id === q.id)) || {}).title || '')).trim(), sub: (q.points || [])[0] || '', href: '#revise/notes/' + encodeURIComponent(q.id) }, q.terms || [], [], [...(q.points || []), q.watch]));
+    for (const q of Object.values(D.quick)) out.push(entry({ k: 'Key notes', t: (q.id + ' ' + (((D.syl && D.syl.editions['2028'].subtopics.find(s => s.id === q.id)) || {}).title || '')).trim(), sub: (q.points || [])[0] || '', href: '#revise/notes/' + encodeURIComponent(q.id) }, q.terms || [], [], [...(q.points || []), q.watch]));
     for (const f of D.films) out.push(entry({ k: 'Films', t: f.title, sub: D.byId[f.lesson] ? D.byId[f.lesson].title : '', href: '#films/' + encodeURIComponent(f.id), ed: f.editions }, [], [], f.scenes.map(s => s.say)));
     for (const q of D.written) out.push(entry({ k: 'Written questions', t: q.q, sub: `${q.marks} marks`, href: '#practise/written/' + encodeURIComponent(q.id), ed: q.editions }, [], [], q.scheme || []));
     for (const q of D.mcq) out.push(entry({ k: 'Quick questions', t: q.q, sub: q.options[q.answer], href: q.lesson ? '#' + q.lesson : '#practise/mcq/' + q.unit, ed: q.editions }, [], [], [...q.options, q.why]));
     (D.legacy.MNEMO || []).forEach(m => out.push(entry({ k: 'Memory hooks', t: m[1], sub: m[0], href: '#revise/hooks' }, [], [m[0]], [String(m[2]).replace(/<[^>]+>/g, ''), String(m[3] || '').replace(/<[^>]+>/g, '')])));
     // technical drawings, by their titles and captions
     for (const [id, figs] of Object.entries(FIG.map)) { const l = D.byId[id]; if (l) figs.forEach(f => out.push(entry({ k: 'Figures', t: f.title || figTitle(f.key) || 'Figure', sub: l.title, href: '#' + l.id, ed: l.editions }, [], [], [f.caption]))); }
+    out.push(entry({ k: 'Pages', t: 'Weak spots', sub: 'Lessons to fix first, your mistakes to redo and a map of every lesson', href: '#practise/weak' }, ['weak', 'weak spots', 'mistakes', 'wrong', 'improve', 'fix', 'progress'], ['Weak spots'], []));
+    out.push(entry({ k: 'Pages', t: 'Exams & mocks', sub: 'Mock countdown, four-step plan, mock papers, past papers and cheat sheets', href: '#exams' }, ['exam', 'exams', 'mock', 'mocks', 'revision', 'past papers', 'paper 1', 'paper 3', 'test'], ['Exam and mock revision'], []));
     mockSearch().forEach(m => out.push(entry({ k: 'Mock papers', t: m.title, sub: m.sub, href: m.href, ed: m.ed }, [], [], [m.text])));
     const labs = window.DTLabs && window.DTLabs.list;
     (Array.isArray(labs) ? labs : []).forEach(x => { const o = typeof x === 'string' ? { name: x } : Array.isArray(x) ? { name: x[0], title: x[1], desc: x[2], group: x[3] } : x, n = o.name || o.id; if (n) { const me = String(o.group || '').toLowerCase() === 'me'; out.push(entry({ k: me ? 'Me' : 'Workshop', t: o.title || n, sub: o.desc || o.blurb || '', href: '#' + (me ? 'me/' : 'lab/') + n }, [n], [], [o.desc || o.blurb])); } });

@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "video_id": "VID_U6_03",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            { "l": "Improved transport", "c": "accent" },
+            { "l": "Faster communication", "c": "accent2" },
+            { "l": "Free trade agreements", "s": "buyers in six countries", "c": "good" },
+            { "l": "Overseas rivals undercut prices", "s": "threats travel the same links", "c": "bad" },
+            { "l": "A shock in one country", "s": "travels along every line", "c": "warn" }
+          ],
+          "note": "Opportunity and vulnerability arrive together"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "flow": {
+          "steps": [
+            { "l": "Vantara Devices", "s": "£2,000,000 capital sent out", "tag": "parent", "c": "accent" },
+            { "l": "Vantara Assembly Works", "s": "150 jobs and £5,000,000 exports", "tag": "subsidiary", "c": "good" },
+            { "l": "£600,000 profit", "s": "returns to the parent", "tag": "repatriation", "c": "warn" }
+          ],
+          "note": "Host countries gain investment and jobs, but face profit repatriation"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "stat": {
+          "items": [
+            { "v": "$1 = £0.75", "l": "Exchange rate", "s": "one dollar buys 75 pence", "c": "accent" },
+            { "v": "£300", "l": "Cost of a $400 order", "s": "$400 × 0.75", "c": "warn" },
+            { "v": "$400", "l": "Cost of a £300 order", "s": "£300 ÷ 0.75", "c": "good" }
+          ],
+          "note": "Every purchase crosses the rate, so every price changes twice"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "matrix": {
+          "cols": ["Order", "0.75 per $1", "0.60 per $1"],
+          "rows": [
+            {
+              "l": "£300 export",
+              "cells": [
+                "$400",
+                { "t": "$500", "c": "bad", "hl": true }
+              ]
+            },
+            {
+              "l": "$400 import",
+              "cells": [
+                "£300",
+                { "t": "£240", "c": "good", "hl": true }
+              ]
+            }
+          ],
+          "note": "The pound appreciates: exports dearer, imports cheaper"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "flow": {
+          "steps": [
+            { "l": "Component price", "s": "$400 before the border", "tag": "import", "c": "accent" },
+            { "l": "10% tariff", "s": "adds $40 of tax", "tag": "tariff", "c": "bad" },
+            { "l": "Landed cost", "s": "$440 after the tariff", "tag": "landed", "c": "warn" },
+            { "l": "Northstar pays", "s": "£330 at $1 = £0.75", "tag": "in pounds", "c": "bad" }
+          ],
+          "note": "The gate closes on cheap inputs and opens for local rivals"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "hbars": {
+          "items": [
+            { "l": "Sensors wanted", "v": 12000, "c": "accent", "sub": "orders at the border" },
+            { "l": "Allowed in", "v": 8000, "c": "warn", "sub": "the quota limit" },
+            { "l": "Gap", "v": 4000, "c": "bad", "sub": "cannot be imported" }
+          ],
+          "note": "The 4,000-unit gap pushes the price from £300 to £330"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

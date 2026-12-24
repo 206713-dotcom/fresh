@@ -15,7 +15,7 @@ function loadScript(src) {
 }
 /** Load the v1 Lab scripts once, in order. */
 export function loadLab() {
-  loading ??= loadScript('lab/globals.js').then(() => loadScript('lab/lab-diagrams.js')).then(() => loadScript('lab/lab.js'))
+  loading ??= loadScript('lab/globals.js').then(() => loadScript('lab/lab-diagrams.js')).then(() => loadScript('lab/lab.js')).then(() => loadScript('lab/lab-more.js'))
     .catch(e => { loading = null; throw e; });
   return loading;
 }

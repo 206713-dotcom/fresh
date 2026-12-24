@@ -1,0 +1,67 @@
+.photo-answer-action { margin-block: .55rem; }
+.photo-answer-dialog {
+  width: min(52rem, calc(100% - 1.5rem));
+  max-height: 92dvh;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  background: var(--paper, Canvas);
+  color: var(--ink, CanvasText);
+}
+.photo-answer-dialog::backdrop { background: rgb(15 24 30 / .58); }
+.photo-answer-content { padding: clamp(1rem, 3vw, 1.75rem); }
+.photo-answer-content h2 { margin-block: 0 .5rem; }
+.photo-answer-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.photo-answer-pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1rem;
+  padding-inline-start: 1.5rem;
+}
+.photo-answer-pages:empty { display: none; }
+.photo-answer-pages img { display: block; width: 100%; max-height: 22rem; object-fit: contain; margin-bottom: .4rem; }
+.photo-answer-content textarea { width: 100%; box-sizing: border-box; }
+.photo-answer-content [data-scan-flags] { max-height: 10rem; overflow: auto; overflow-wrap: anywhere; }
+.photo-answer-dialog [hidden], [data-wq-instant][hidden] { display: none; }
+
+.photo-answer-camera { margin-top: .75rem; }
+.photo-answer-camera video {
+  display: block;
+  width: 100%;
+  max-height: 48dvh;
+  object-fit: contain;
+  border-radius: .6rem;
+  background: #151c21;
+  margin-bottom: .5rem;
+}
+
+/* Local AI changes list, rendered below the OCR flags. */
+[data-ai-result] {
+  border-top: 1px solid var(--line, currentColor);
+  padding-top: .75rem;
+  margin-top: .75rem;
+}
+.ai-result-title, .ai-numeric-title {
+  font-size: .75rem;
+  font-weight: 700;
+  margin-block: .5rem .25rem;
+}
+[data-ai-safe-list], [data-ai-numeric-list] {
+  margin: 0 0 .5rem 0;
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
+[data-ai-safe-list] li, [data-ai-numeric-list] li {
+  margin-block: .2rem;
+  font-size: .85rem;
+}
+[data-ai-undo] {
+  margin-top: .5rem;
+}
+[data-ai-numeric-list] button {
+  font-size: 12px;
+}
+[data-ai-numeric-list] button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}

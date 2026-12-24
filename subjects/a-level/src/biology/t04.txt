@@ -1,0 +1,159 @@
+# 4 | AS | Cell membranes and transport
+
+== 4.1 | Fluid mosaic membranes | What each molecule in a membrane does, and how cells send signals.
+S: A membrane is a bilayer of moving phospholipids with proteins set in it like a mosaic. Each part has a job, from cholesterol, which steadies the membrane, to receptors, which let cells respond to signals.
+<<<
+## The fluid mosaic model
+**Fluid**: the phospholipids and most proteins move sideways within their layer. **Mosaic**: seen from above, the proteins are scattered like tiles.
+Phospholipids form a **bilayer** because their hydrophilic phosphate heads face the water on both sides and their hydrophobic tails point inwards. Proteins sit where their R groups suit them: hydrophobic R groups next to the tails, hydrophilic ones in contact with water or lining a pore. The whole membrane is about 7 nm thick.
+!fig membrane | The cell surface membrane, cut through. Sugar chains are only on the outside.
+
+## What each part does
+| Molecule | Where | Role |
+| Phospholipids | the bilayer | barrier to ions and polar molecules; let small non-polar molecules through; give fluidity (more unsaturated tails, more fluid) |
+| Cholesterol | between the phospholipids | makes the membrane **stable**: stops it being too fluid when warm or too rigid when cold; helps stop ions leaking |
+| Channel proteins | span the membrane | water-filled pores for ions, some of them gated |
+| Carrier proteins | span the membrane | change shape to move specific molecules or ions |
+| Glycoproteins | proteins with short sugar chains outside | **receptors** for hormones; **antigens** for cell recognition; cell-to-cell adhesion |
+| Glycolipids | lipids with short sugar chains outside | cell recognition; help stabilise the membrane by hydrogen bonding with water |
+!def Partially permeable | Allowing some substances to pass through but not others.
+
+## Cell signalling
+!def Ligand | A molecule, such as a hormone, that binds to a specific receptor and acts as a signal.
+!def Cell signalling | The process by which a signal released by one cell brings about a response in another.
+!flow How a signal works | A cell secretes a ligand | The ligand travels, often in the blood, to target cells | It binds to a receptor with a complementary shape on the cell surface membrane | A response starts inside the cell
+Only cells with the right receptor respond. That is why a hormone carried everywhere in the blood affects only its **target cells**.
+!note Steroid hormones, such as oestrogen, are lipid-soluble. They pass straight through the membrane and bind to receptors inside the cell.
+
+## Investigating permeability
+Discs of beetroot soaked at different temperatures lose red pigment when their membranes are damaged. As the temperature rises, phospholipids move more; at high temperature membrane proteins denature and gaps appear. Measure how much light the solution absorbs with a colorimeter.
+
+## Worked example: beetroot and temperature
+Discs of beetroot are put in water at different temperatures. Red pigment that leaks out is measured with a colorimeter.
+| Temperature / °C | 20 | 40 | 50 | 60 | 70 |
+| Absorbance | 0.05 | 0.08 | 0.21 | 0.62 | 0.85 |
+Up to 40 °C little leaks. Above about 50 °C proteins in the membrane are **denatured** and the bilayer becomes more fluid, so gaps form.
+Controls: rinse the discs first, same size of disc, same volume of water, same time.
+
+## Why cells need labels
+Glycoproteins and glycolipids act as **cell markers**. They let cells recognise each other, stick together to make tissues, and tell the immune system "this is self".
+>>>
+W: Channel proteins let ions through by diffusion. They do not use ATP.
+W: Carbohydrate chains are only on the outer surface of the cell surface membrane.
+W: Cholesterol does not simply "make the membrane rigid". It regulates fluidity in both directions.
+M: Why "fluid mosaic" :: **phospholipids and proteins move** within the layer; proteins are **scattered** in the bilayer
+M: Role of cholesterol :: **regulates fluidity** and gives **stability**
+M: Role of glycoproteins :: **receptors** in cell signalling; **antigens** in cell **recognition**
+C: Which molecule passes most easily through a phospholipid bilayer? | glucose | sodium ion | *oxygen | amino acid | It is small and non-polar.
+C: Why does a hormone affect only its target cells? | it is only sent to them | *only they have receptors of a complementary shape | other cells destroy it | it is too big for other cells | Hormones travel to every organ in the blood.
+C: What would make a membrane more fluid? | more saturated fatty acids | lower temperature | *more unsaturated fatty acids | fewer phospholipids | Kinked tails pack less tightly.
+C: Which part of the membrane acts as an antigen? | cholesterol | *glycoprotein | phospholipid head | channel protein pore | Its sugar chains and protein are recognised by the immune system.
+C: Why are beetroot discs rinsed before the experiment? | to kill bacteria | to warm them | to add water to the cells | *to remove pigment from cells that were cut | Otherwise it would add to every reading.
+C: How does cholesterol affect a membrane at high temperature? | it breaks it | it forms channels | *it makes it less fluid | it makes ATP | It holds the tails in place, and at low temperature it stops them packing.
+C: Which molecules would be found only on the outer surface? | fatty acid tails | *glycoproteins with carbohydrate chains | cholesterol | all channel proteins | The sugar chains face outwards.
+C: Why is the model called mosaic? | the membrane is coloured | *proteins are scattered among phospholipids | it is made of tiles of cellulose | it never moves | Seen from above, proteins form a pattern.
+C: Which must a target cell have to respond to a hormone? | *a receptor with a complementary shape | a cell wall | the gene for the hormone | a plasmid | Only then can the ligand bind.
+Q: [4] Describe how phospholipids and proteins are arranged in a cell surface membrane.
++ phospholipids form a bilayer :: bilayer|double layer|two layers
++ hydrophilic heads face outwards to the water :: hydrophilic
++ hydrophobic tails face inwards :: hydrophobic
++ proteins are scattered, some span the membrane :: span|scattered|embedded|through the|transmembrane
++ molecules can move about within the layer :: fluid|move
+A: The phospholipids form a bilayer, with their hydrophilic heads facing the water on each side and their hydrophobic tails facing inwards. Proteins are scattered in the bilayer, and some span it completely. The molecules can move sideways, so the membrane is fluid.
+Q: [4] Explain why ethanol makes the pigment leak out of beetroot cells.
++ ethanol dissolves lipid :: dissolv
++ phospholipid bilayer disrupted :: phospholipid|bilayer
++ proteins may be denatured :: protein|denatur
++ gaps so vacuole contents escape across tonoplast and surface membrane :: gap|hole|tonoplast|vacuole|permeab
+A: Ethanol dissolves lipids, so it disrupts the phospholipid bilayer. It can also change the shape of membrane proteins. Gaps form in the tonoplast and the cell surface membrane, and the pigment diffuses out of the vacuole.
+
+== 4.2 | Movement into and out of cells | Diffusion, osmosis, active transport and bulk transport, with the practicals.
+S: Substances cross membranes passively down a gradient, or actively using ATP. Water moves by osmosis from higher to lower water potential, and large amounts move in vesicles.
+<<<
+## Six ways across
+!def Diffusion | The net movement of molecules or ions from a region of higher concentration to a region of lower concentration, down a concentration gradient, as a result of their random movement.
+!def Facilitated diffusion | Diffusion of a substance through a channel protein or carrier protein, down its concentration gradient, without using ATP.
+!def Osmosis | The net movement of water molecules from a region of higher water potential to a region of lower water potential through a partially permeable membrane.
+!def Active transport | The movement of molecules or ions through a carrier protein against their concentration gradient, using energy from ATP.
+| Process | Direction | Protein needed | ATP | Example |
+| Simple diffusion | down the gradient | no | no | oxygen, carbon dioxide |
+| Facilitated diffusion | down the gradient | channel or carrier | no | glucose, ions |
+| Osmosis | down the water potential gradient | no (faster through aquaporins) | no | water |
+| Active transport | against the gradient | carrier | yes | ions into root hair cells |
+| Endocytosis | into the cell, in vesicles | no | yes | a neutrophil taking in a bacterium |
+| Exocytosis | out of the cell, in vesicles | no | yes | secretion of enzymes |
+In **endocytosis** the cell surface membrane folds round material and pinches off a vesicle: solids by phagocytosis, liquids by pinocytosis. In **exocytosis** a vesicle fuses with the membrane and empties outside.
+
+## What makes diffusion faster
+A steeper concentration gradient, a higher temperature, a larger surface area, a thinner exchange surface, and smaller or non-polar molecules. Facilitated diffusion also depends on the **number of proteins**: once they are all in use, the rate levels off.
+!plot Two kinds of diffusion | concentration difference | rate | simple diffusion: 0,0 10,8 | facilitated diffusion: 0,0 1,3 2,4.8 4,6.4 6,7 8,7.2 10,7.3
+
+## Surface area to volume ratio
+| Cube side | Surface area | Volume | Ratio |
+| 1 cm | 6 cm² | 1 cm³ | 6 : 1 |
+| 2 cm | 24 cm² | 8 cm³ | 3 : 1 |
+| 4 cm | 96 cm² | 64 cm³ | 1.5 : 1 |
+As a cell or organism gets bigger, its surface area to volume ratio gets **smaller**, so diffusion alone cannot supply the middle. To show this, cut agar blocks containing an indicator and alkali to different sizes, put them in dilute acid and time how long each takes to lose its colour. The largest takes longest.
+Visking (dialysis) tubing models a partially permeable membrane: glucose passes out through its pores but starch, which is too large, does not.
+
+## Water potential
+!def Water potential | The tendency of water to move out of a solution; pure water at atmospheric pressure has the highest value, 0 kPa, and dissolved solutes make it more negative.
+Water always moves towards the **more negative** water potential, for example from −200 kPa to −500 kPa.
+| Solution outside | Animal cell | Plant cell |
+| Higher water potential | gains water, swells and **bursts** | gains water and becomes **turgid**; the wall stops it bursting |
+| Same water potential | no net movement | no net movement |
+| Lower water potential | loses water and shrinks (**crenates**) | loses water; the cytoplasm pulls away from the wall (**plasmolysis**) |
+
+## Estimating the water potential of a tissue
+1. Cut equal cylinders of potato, blot them dry and weigh each.
+2. Leave them in a range of sucrose solutions of known concentration for the same time.
+3. Blot, weigh again and work out the **percentage change in mass**.
+4. Plot percentage change against concentration. Where the line crosses **zero**, no net osmosis happened, so the tissue and that solution have the same water potential.
+!eq percentage change = [[final mass − initial mass|initial mass]] × 100 | Percentages allow for cylinders that started at different masses.
+!plot Finding the water potential | sucrose concentration | change in mass (5 = none) | potato: 0,9 2,7.6 4,6 6,4.3 8,2.9 10,1.9 | no change: 0,5 10,5
+
+## Worked example: which way does water go?
+Three cells touch: P at −400 kPa, Q at −700 kPa and R at −550 kPa.
+Water moves from the **higher** (less negative) water potential to the **lower**. So P loses water to both R and Q, and R loses water to Q. The largest difference, 300 kPa, is between P and Q.
+
+## Worked example: potato in sucrose
+| Sucrose / mol dm⁻³ | 0 | 0.2 | 0.4 | 0.6 |
+| change in mass / % | +18 | +6 | −7 | −15 |
+The line crosses zero at about **0.3 mol dm⁻³**. There the potato and the solution have the same water potential. Percentage change is used because the pieces do not all start with the same mass.
+>>>
+W: Never say "water concentration". Use water potential at A Level.
+W: −500 kPa is lower than −200 kPa. Think of a number line.
+W: Osmosis does not stop at equilibrium: water still moves both ways, but there is no net movement.
+M: Define osmosis :: **net** movement of water from **higher to lower water potential** through a **partially permeable membrane**
+M: Active transport and facilitated diffusion compared :: both use **carrier proteins**; active transport uses **ATP** and goes **against** the gradient
+M: Why percentage change in mass :: the **starting masses** were **different**, so it allows a fair **comparison**
+C: A cell at −600 kPa is placed in a solution at −300 kPa. What happens? | water leaves the cell | *water enters the cell | no net movement | solutes leave the cell | Water moves to the lower, more negative, water potential.
+C: Which process needs ATP? | osmosis | diffusion through a channel | *exocytosis | diffusion of oxygen | Moving and fusing vesicles needs energy.
+C: Why does the rate of facilitated diffusion level off? | ATP runs out | *all the carrier or channel proteins are in use | the gradient disappears | the membrane bursts | The number of proteins becomes the limiting factor.
+C: What is the surface area to volume ratio of a cube of side 3 cm? | 1 : 1 | *2 : 1 | 3 : 1 | 6 : 1 | 54 cm² to 27 cm³.
+C: Why do animal cells burst in pure water but plant cells do not? | plant cells take in no water | *plant cells have a strong cell wall | plant cells pump water out | animal cells have no vacuole | The wall pushes back on the swollen cell.
+C: Cell X is at −300 kPa and cell Y at −900 kPa. Which way does water move? | *from X to Y | from Y to X | in neither direction | both ways equally | Towards the more negative value.
+C: A potato piece goes from 2.50 g to 2.20 g. What is the percentage change? | *−12% | −30% | −13.6% | +12% | −0.30 ÷ 2.50 × 100.
+C: What is the surface area to volume ratio of a cube of side 6 mm? | 6 : 1 | 1 : 6 | 36 : 1 | *1 : 1 | 216 mm² and 216 mm³.
+C: Which process brings a bacterium into a white blood cell? | exocytosis | facilitated diffusion | osmosis | *endocytosis | The membrane folds round it.
+C: Which change would stop active transport but not diffusion? | *a poison that stops respiration | a lower concentration outside | a larger surface area | a thinner membrane | Active transport needs ATP.
+C: What is seen when a plant cell is plasmolysed? | the wall has shrunk away from the membrane | the wall dissolves | *the membrane has pulled away from the wall | the vacuole swells | Water has left by osmosis.
+Q: [4] Describe how to find the water potential of potato tissue using sucrose solutions.
++ use a range of concentrations :: range|different concentrations|several concentrations|series
++ weigh before and after, blotting dry :: weigh|mass before|initial mass
++ calculate percentage change in mass :: percentage
++ plot a graph :: graph|plot
++ find where there is no change, which has the same value as the tissue :: no change|zero|crosses
+A: Weigh equal cylinders of potato and leave them in a range of concentrations of sucrose for the same time. Blot them, weigh them again and calculate the percentage change in mass. Plot a graph of this against concentration. Where the line crosses zero there is no net movement of water, so that solution has the same water potential as the tissue.
+Q: [3] Compare facilitated diffusion with active transport.
++ both use proteins in the membrane :: both & protein
++ both are specific to certain molecules or ions :: specific
++ active transport uses ATP, the other does not :: atp|energy
++ active transport works against the gradient :: against
+A: Both use carrier proteins in the membrane, which are specific to certain substances. Active transport uses ATP, and facilitated diffusion does not. Active transport moves substances against their concentration gradient.
+Q: [4] Red blood cells and onion cells are placed in pure water. Explain what happens to each.
++ water enters both by osmosis :: osmosis
++ from higher to lower water potential :: water potential
++ red blood cell bursts :: burst|lys
++ onion cell becomes turgid, wall resists :: turgid|wall
+A: Water enters both by osmosis, because pure water has the highest water potential. The red blood cell swells and bursts, as its thin membrane cannot resist the pressure. The onion cell becomes turgid, because its strong wall pushes back.

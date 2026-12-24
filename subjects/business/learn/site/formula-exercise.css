@@ -1,0 +1,120 @@
+/* EcBiz Business — "Test yourself" statement exercises (site/formula-exercise.js).
+   Built from the Formulas page's own bf-* family: the .panel card, numbered
+   circular badges, unit pills, and the display/body type scale. Every colour is
+   a site token or a color-mix of one, so all five themes re-skin it. */
+
+.fx { --fx-a: var(--accent); display: grid; gap: 14px; padding: 16px 18px 18px; animation: bfIn .32s ease both; }
+.bf .fx.panel { border-top: 4px solid var(--fx-a); }
+.fx, .fx * { min-width: 0; }
+.fx [hidden] { display: none !important; }
+.fx .fx-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- heading ---------- */
+.fx-head { display: grid; gap: 3px; }
+.fx-kicker { margin: 0; font: 600 11.5px var(--display);  color: var(--fx-a); }
+.fx-title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.fx-head h2 { margin: 0; font: 400 24px/1.15 var(--display); letter-spacing: -.01em; color: var(--ink); }
+.fx-head-unit { margin-left: 0; flex: none; }
+.fx-lede { margin: 0; font: 400 14.5px/1.55 var(--body); color: var(--ink-2); }
+.fx-error { margin: 0; font: 400 14px/1.5 var(--body); color: var(--ink-2); }
+
+/* ---------- the statement table ---------- */
+.fx-sheet { border: 1px solid var(--line); border-radius: 13px; background: color-mix(in srgb, var(--card, var(--card, #fff)) 72%, transparent); padding: 4px 10px 8px; }
+.fx-tablewrap { overflow-x: auto; }
+.fx-table { width: 100%; border-collapse: collapse; table-layout: fixed; font: 400 14.5px/1.35 var(--body); color: var(--ink); font-variant-numeric: tabular-nums; }
+.fx-table th, .fx-table td { padding: 7px 8px; text-align: right; vertical-align: middle; border-bottom: 1px solid var(--line-2); }
+.fx-table th { font-weight: 400; }
+.fx-table thead th { padding-top: 9px; padding-bottom: 9px; font: 600 11.5px var(--display);  color: var(--ink-2); border-bottom: 1.5px solid var(--line); white-space: nowrap; }
+.fx-table thead th .fx-yr-unit { font-weight: 500; letter-spacing: .02em; color: var(--ink-3); text-transform: none; }
+.fx-table thead th.fx-rowhead { text-align: left; }
+.fx-table tbody th[scope="row"] { text-align: left; padding-right: 10px; }
+.fx-grp th { padding-top: 15px; padding-bottom: 6px; text-align: left; font: 600 11px var(--display);  color: var(--ink-2); border-bottom: 1px solid var(--line); }
+.fx-grp:first-child th { padding-top: 8px; }
+.fx-leaf th { padding-left: 16px; color: var(--ink); }
+.fx-extra-row th { color: var(--ink-2); }
+.fx-num { white-space: nowrap; }
+.fx-sub th, .fx-sub td { font-weight: 600; }
+.fx-total th, .fx-total td { font-weight: 600; border-top: 1.5px solid var(--line); }
+.fx-equity th, .fx-equity td { border-bottom: 3px double var(--line); }
+.fx-grp-ratio th { color: var(--fx-a); }
+.fx-rlabel { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; }
+.fx-cardn { display: inline-grid; place-content: center; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 50%; background: var(--fx-a); color: #fff; font: 600 10.5px var(--display); font-variant-numeric: tabular-nums; }
+.fx-tag { display: inline-flex; align-items: center; height: 19px; padding: 0 7px; margin-left: 6px; border-radius: 99px; background: color-mix(in srgb, var(--lime, var(--accent)) 42%, transparent); color: var(--ink-2); font: 600 9.5px var(--display); letter-spacing: .03em; white-space: nowrap; vertical-align: middle; }
+
+/* ---------- lettered input cells ---------- */
+.fx-gapcell { padding-left: 4px !important; padding-right: 4px !important; }
+.fx-field { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 3px; width: 100%; max-width: 168px; height: 34px; margin-left: auto; padding: 0 6px 0 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--card, var(--card, #fff)); transition: border-color .15s, box-shadow .15s; }
+.fx-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+.fx-field.is-right { border-color: var(--good, #2f7d4f); background: color-mix(in srgb, var(--good, #2f7d4f) 9%, var(--card, var(--card, #fff))); }
+.fx-field.is-wrong { border-color: #c0392b; background: color-mix(in srgb, #c0392b 8%, var(--card, var(--card, #fff))); }
+.fx-field .fx-l { width: 18px; height: 18px; min-width: 18px; padding: 0; font-size: 10px; }
+.fx-input { width: 100%; min-width: 0; height: 100%; padding: 0 1px; border: 0; outline: 0; background: transparent; color: var(--ink); font: 600 13.5px var(--display); text-align: right; font-variant-numeric: tabular-nums; }
+.fx-input::placeholder { color: var(--ink-3); font-weight: 500; }
+.fx-suffix { font: 600 9.5px var(--display); letter-spacing: .02em; color: color-mix(in srgb, var(--gold, var(--accent)) 58%, var(--ink)); white-space: nowrap; }
+.fx-fb { display: block; margin-top: 3px; text-align: right; font: 600 11px var(--display); line-height: 1.25; font-variant-numeric: tabular-nums; }
+.fx-fb:empty { display: none; }
+.fx-fb.is-right { color: var(--good, #2f7d4f); }
+.fx-fb.is-wrong { color: #b03a2e; }
+
+.fx-l { display: inline-grid; place-content: center; flex: none; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 50%; background: var(--fx-a); color: #fff; font: 600 11.5px var(--display); font-variant-numeric: tabular-nums; }
+
+/* ---------- buttons ---------- */
+.fx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.fx-actions .btn { cursor: pointer; }
+.fx-status { margin: 0 0 0 auto; font: 500 13px var(--display); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* ---------- the pale yellow working panel ---------- */
+.fx-work { display: grid; gap: 12px; padding: 14px 16px 16px; border: 1px solid color-mix(in srgb, var(--gold, #c99a1e) 34%, var(--line)); border-radius: 14px; background: color-mix(in srgb, var(--gold, #c99a1e) 15%, var(--card, var(--card, #fff))); }
+.fx-work[hidden] { display: none !important; }
+.fx-work-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.fx-work-head h3 { margin: 0; font: 400 18px/1.2 var(--display); color: var(--ink); }
+.fx-work-unit { margin-left: auto; }
+.fx-work-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.fx-work-item { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--gold, #c99a1e) 24%, var(--line-2)); border-radius: 11px; background: color-mix(in srgb, var(--card, var(--card, #fff)) 55%, transparent); }
+.fx-work-top { display: flex; align-items: flex-start; gap: 8px; }
+.fx-work-meta { display: grid; gap: 2px; }
+.fx-work-meta b { font: 600 13.5px/1.3 var(--display); color: var(--ink); }
+.fx-src { display: inline-flex; align-items: center; gap: 5px; font: 600 11.5px var(--display); color: var(--ink-2); }
+.fx-src .fx-cardn { min-width: 17px; height: 17px; font-size: 10px; }
+.fx-src-stmt { display: inline-flex; align-items: center; height: 18px; padding: 0 7px; border-radius: 99px; background: color-mix(in srgb, var(--lime, var(--accent)) 42%, transparent); color: var(--ink-2); font: 600 10px var(--display); letter-spacing: .03em; width: max-content; }
+.fx-formula { margin: 2px 0 0; font: 500 13px/1.5 var(--body); color: var(--ink); overflow-wrap: anywhere; }
+.fx-subst { margin: 0; font: 400 13px/1.5 var(--body); color: var(--ink-2); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.fx-answer { margin: 2px 0 0; font: 600 12.5px var(--display); color: var(--ink-2); }
+.fx-answer b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* ---------- wider screens ---------- */
+@media (min-width: 900px) {
+  .fx { padding: 18px 22px 20px; gap: 16px; }
+  .fx-table th, .fx-table td { padding: 8px 10px; }
+  .fx-gapcell { padding-left: 6px !important; padding-right: 6px !important; }
+  .fx-work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 560px) {
+  .fx { padding: 13px 12px 14px; gap: 12px; }
+  .fx-head h2 { font-size: 21px; }
+  .fx-lede { font-size: 13.5px; }
+  .fx-sheet { padding: 2px 4px 6px; border-radius: 12px; }
+  .fx-table { font-size: 12.5px; }
+  .fx-table th, .fx-table td { padding: 6px 4px; }
+  .fx-table thead th { font-size: 10.5px; letter-spacing: .02em; padding-top: 7px; padding-bottom: 7px; }
+  .fx-table thead th .fx-yr-unit { font-size: 9.5px; }
+  .fx-leaf th { padding-left: 8px; }
+  .fx-grp th { font-size: 10px; padding-top: 12px; }
+  .fx-gapcell { padding-left: 2px !important; padding-right: 2px !important; }
+  .fx-field { height: 31px; padding: 0 4px 0 3px; gap: 2px; border-radius: 8px; }
+  .fx-field .fx-l { width: 15px; height: 15px; min-width: 15px; font-size: 8.5px; }
+  .fx-input { font-size: 12px; }
+  .fx-suffix { font-size: 8px; }
+  .fx-fb { font-size: 10px; }
+  .fx-tag { margin-left: 0; margin-top: 2px; height: 17px; padding: 0 6px; font-size: 9px; }
+  .fx-cardn { min-width: 17px; height: 17px; font-size: 9.5px; }
+  .fx-rlabel { gap: 4px; }
+  .fx-actions .btn { flex: 1 1 auto; }
+  .fx-status { flex: 1 1 100%; margin-left: 0; }
+  .fx-work { padding: 12px; }
+  .fx-work-item { padding: 9px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .fx { animation: none; } }

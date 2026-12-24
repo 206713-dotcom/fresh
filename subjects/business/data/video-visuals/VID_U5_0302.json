@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "video_id": "VID_U5_0302",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Revenue",
+              "s": "what the business earns from selling its goods",
+              "c": "accent"
+            },
+            {
+              "l": "less Cost of sales",
+              "s": "deducted next",
+              "c": "bad"
+            },
+            {
+              "l": "Gross profit",
+              "s": "the answer after cost of sales",
+              "c": "good"
+            },
+            {
+              "l": "less Expenses",
+              "s": "rent, wages and electricity",
+              "c": "bad"
+            },
+            {
+              "l": "Profit",
+              "s": "the final figure at the bottom",
+              "c": "accent"
+            }
+          ],
+          "note": "You read and calculate from the statement; you do not build it"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Cost of sales",
+              "v": 7000,
+              "c": "bad",
+              "hl": true,
+              "sub": "the mugs that were sold"
+            },
+            {
+              "l": "Wages",
+              "v": 2000,
+              "c": "warn",
+              "sub": "running the pottery"
+            },
+            {
+              "l": "Rent",
+              "v": 1800,
+              "c": "warn"
+            },
+            {
+              "l": "Electricity",
+              "v": 350,
+              "c": "warn"
+            },
+            {
+              "l": "Insurance",
+              "v": 150,
+              "c": "warn"
+            }
+          ],
+          "prefix": "£",
+          "decimals": 0,
+          "note": "Expenses add up to £4,300; cost of sales is separate at £7,000"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "wf": {
+          "steps": [
+            {
+              "l": "Revenue",
+              "v": 12000,
+              "t": "total",
+              "c": "accent"
+            },
+            {
+              "l": "Cost of sales",
+              "v": 7000,
+              "t": "down",
+              "c": "bad"
+            },
+            {
+              "l": "Gross profit",
+              "t": "total",
+              "c": "good"
+            },
+            {
+              "l": "Expenses",
+              "v": 4300,
+              "t": "down",
+              "c": "bad"
+            },
+            {
+              "l": "Profit",
+              "t": "total",
+              "c": "accent"
+            }
+          ]
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            {
+              "h": "Line"
+            },
+            {
+              "h": "June, one month",
+              "c": "accent"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Revenue",
+              "cells": [
+                {
+                  "t": "£12,000",
+                  "c": "accent",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "less Cost of sales",
+              "cells": [
+                {
+                  "t": "−£7,000",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "Gross profit",
+              "cells": [
+                {
+                  "t": "£5,000",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "less Expenses",
+              "cells": [
+                {
+                  "t": "−£4,300",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "Profit",
+              "cells": [
+                {
+                  "t": "£700",
+                  "c": "accent",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Each figure sits beside its label, and each deduction comes before the line it changes"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Price £9 a mug",
+              "s": "Priya's plan for July",
+              "c": "accent"
+            },
+            {
+              "l": "Revenue £10,800",
+              "s": "9 times 1,200 mugs",
+              "c": "accent2"
+            },
+            {
+              "l": "Gross profit £5,200",
+              "s": "after £5,600 cost of sales",
+              "c": "good"
+            },
+            {
+              "l": "Profit £900",
+              "s": "expenses stay at £4,300",
+              "c": "good"
+            }
+          ],
+          "note": "One figure changed at the top moves every line below it"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "June",
+              "l": "1,500 mugs sold",
+              "s": "£8 a mug, £700 profit",
+              "c": "accent"
+            },
+            {
+              "when": "July",
+              "l": "1,200 mugs sold",
+              "s": "£9 a mug, £900 profit",
+              "c": "good"
+            }
+          ],
+          "note": "The £4,300 expenses are unchanged; fewer sales can still mean more profit"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

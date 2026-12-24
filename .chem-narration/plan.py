@@ -8,6 +8,6 @@ r = open('.chem-narration/render.mjs').read()
 VOICE = re.search(r"VOICE = '([^']+)'", r).group(1); SPEED = float(re.search(r'SPEED = ([0-9.]+)', r).group(1))
 for lid, x in cues.items():
     j = dest / f'{lid}.json'
-    if not (j.exists() and (dest / f'{lid}.mp3').exists() and (lambda m: m.get('sig') == x['sig'] and m.get('voice') == VOICE and m.get('speed') == SPEED)(json.loads(j.read_text()))):
+    if not (j.exists() and (os.environ.get('SPARSE') or (dest / f'{lid}.mp3').exists()) and (lambda m: m.get('sig') == x['sig'] and m.get('voice') == VOICE and m.get('speed') == SPEED)(json.loads(j.read_text()))):
         todo.append(lid)
 print(json.dumps(todo))

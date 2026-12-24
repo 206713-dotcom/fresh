@@ -227,11 +227,11 @@
       "visual_type": "formula_substitution",
       "on_screen_title": "Advantage to the Business: Lower Costs",
       "on_screen_labels": [
-        "Cost per bike at home: $90",
-        "Cost per bike in Malaysia: $60",
-        "Selling price: $150",
-        "Profit per bike: $60 to $90",
-        "20,000 bikes: $600,000 extra"
+        "Cost per bike at home: £90",
+        "Cost per bike in Malaysia: £60",
+        "Selling price: £150",
+        "Profit per bike: £60 to £90",
+        "20,000 bikes: £600,000 extra"
       ],
       "animation_directives": {
         "layout": "formula_panel_left_with_animated_cost_bars_right",
@@ -239,29 +239,29 @@
           {
             "type": "price_bar",
             "id": "price",
-            "label": "Selling price $150",
+            "label": "Selling price £150",
             "color": "#1F6FEB",
             "from": 0,
             "to": 150,
-            "prefix": "$"
+            "prefix": "£"
           },
           {
             "type": "cost_bar",
             "id": "home_cost",
-            "label": "Home cost $90",
+            "label": "Home cost £90",
             "color": "#C0392B",
             "from": 0,
             "to": 90,
-            "prefix": "$"
+            "prefix": "£"
           },
           {
             "type": "cost_bar",
             "id": "host_cost",
-            "label": "Malaysia cost $60",
+            "label": "Malaysia cost £60",
             "color": "#16A085",
             "from": 0,
             "to": 60,
-            "prefix": "$"
+            "prefix": "£"
           },
           {
             "type": "animated_counter",
@@ -270,7 +270,7 @@
             "color": "#2E8B57",
             "from": 60,
             "to": 90,
-            "prefix": "$"
+            "prefix": "£"
           },
           {
             "type": "formula_panel",
@@ -283,23 +283,23 @@
         "visual_beats": [
           {
             "at_sec": 76,
-            "directive": "Grow the $150 selling price bar across the top"
+            "directive": "Grow the £150 selling price bar across the top"
           },
           {
             "at_sec": 84,
-            "directive": "Drop the $90 home cost bar under it and show $150 minus $90 equals $60"
+            "directive": "Drop the £90 home cost bar under it and show £150 minus £90 equals £60"
           },
           {
             "at_sec": 92,
-            "directive": "Slide in the $60 Malaysia cost bar and show $150 minus $60 equals $90"
+            "directive": "Slide in the £60 Malaysia cost bar and show £150 minus £60 equals £90"
           },
           {
             "at_sec": 98,
-            "directive": "Flash the $30 gap and multiply it by 20,000 bikes for $600,000"
+            "directive": "Flash the £30 gap and multiply it by 20,000 bikes for £600,000"
           }
         ]
       },
-      "voiceover_script": "One big reason to become an MNC is lower costs. At home one e-bike costs ninety dollars to make. In Malaysia, labour and materials cost sixty dollars, with the selling price still one hundred fifty dollars. Home profit is one hundred fifty minus ninety, so sixty dollars. Profit in Malaysia is ninety dollars. That is thirty more on every bike, and on twenty thousand bikes, six hundred thousand dollars extra.",
+      "voiceover_script": "One big reason to become an MNC is lower costs. At home one e-bike costs ninety pounds to make. In Malaysia, labour and materials cost sixty pounds, with the selling price still one hundred fifty pounds. Home profit is one hundred fifty minus ninety, so sixty pounds. Profit in Malaysia is ninety pounds. That is thirty more on every bike, and on twenty thousand bikes, six hundred thousand pounds extra.",
       "word_count": 70,
       "syllabus_concepts_tagged": [
         "advantages of becoming an MNC",

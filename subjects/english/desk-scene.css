@@ -1,0 +1,33 @@
+/* The opening picture of the Language Studio (desk-scene.js, ../wow.css): the writer's desk at evening. */
+.wow.desk-wow { --wow-sky: #0c2a2c; --wow-ink: #fff6e4; --wow-go: #ffd24a; --wow-go-ink: #1c2a24; --wow-sky-chip: #061a1c; --wow-face: 'Source Serif 4'; --wow-top: 114px; }
+.desk-wow h1 { font-weight: 600 !important; letter-spacing: -.02em; }
+@media (min-width: 861px), (min-width: 621px) and (orientation: landscape) { .desk-wow .wow-copy { width: min(56%, 1300px); } .desk-wow h1 { font-size: clamp(44px, 5.9vw, 128px) !important; } }
+.desk-wow .wow-scene { user-select: none; -webkit-user-select: none; }
+.ds text { pointer-events: none; }
+.ds-type { font: 600 27px 'Courier Prime', 'Courier New', Courier, 'Liberation Mono', monospace; fill: #2a2f45; white-space: pre; }
+.ds-k { font: 600 17px Jost, sans-serif; fill: #2b2d5e; text-anchor: middle; } .ds-name { font: 600 17px Jost, sans-serif; letter-spacing: .28em; fill: #4a2d0c; text-anchor: middle; } .ds-hand { font: italic 600 25px 'Source Serif 4', Georgia, serif; fill: #34406b; }
+.ds-key { cursor: pointer; } .ds-cap { transition: transform .09s; } .ds-key.is-down .ds-cap, .ds-key:active .ds-cap { transform: translateY(8px); transition-duration: .03s; }
+.ds-carriage { transition: transform .07s ease-out; } .ds-roll.is-out { transform: translateY(-340px); opacity: 0; transition: transform .5s ease-in, opacity .25s .25s; } .ds-roll.is-in { animation: ds-in .48s ease-out; } @keyframes ds-in { from { transform: translateY(120px); } }
+.ds-bar-hit { opacity: 0; } .ds-bar-hit.is-hit { opacity: 1; }
+.ds :is(.ds-glint, .ds-star, .ds-beam, .ds-boat, .ds-gull, .ds-cloud, .ds-cur, .ds-tail, .ds-steam, .ds-mote, .ds-lamp, .ds-head, .ds-eyes) { transform-box: fill-box; transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .ds-glint { animation: ds-glint var(--t) ease-in-out infinite alternate; } @keyframes ds-glint { from { transform: scaleX(.35); } to { transform: translateX(9px) scaleX(1); } }
+  .ds-star { animation: ds-star 3.6s ease-in-out infinite alternate; } @keyframes ds-star { to { opacity: .15; } }
+  .ds .ds-beam { transform-origin: 0 50%; animation: ds-beam 11s linear infinite; } .ds .ds-beam.is-b { animation-delay: -5.5s; } @keyframes ds-beam { 0% { transform: scaleX(0); opacity: .2; } 12% { transform: scaleX(.75); opacity: .8; } 25% { transform: scaleX(1); opacity: 1; } 38% { transform: scaleX(.75); opacity: .8; } 50% { transform: scaleX(0); opacity: .2; } 62% { transform: scaleX(-.75); } 75% { transform: scaleX(-1); opacity: .8; } 100% { transform: scaleX(0); opacity: .2; } }
+  .ds .ds-boat { transform-origin: 50% 90%; animation: ds-boat 7s ease-in-out infinite alternate; } @keyframes ds-boat { from { transform: translate(-16px, 0) rotate(-2.4deg); } to { transform: translate(26px, 3px) rotate(2.4deg); } }
+  .ds-gull { animation: ds-gull var(--t) linear infinite; } @keyframes ds-gull { 0% { transform: translate(-120px, 26px); } 50% { transform: translate(60px, -22px); } 100% { transform: translate(250px, 14px); } }
+  .ds-cloud { animation: ds-cloud var(--t) ease-in-out infinite alternate; } @keyframes ds-cloud { from { transform: translateX(-26px); } to { transform: translateX(34px); } }
+  .ds .ds-cur { transform-box: view-box; animation: ds-cur 8s ease-in-out infinite alternate; } @keyframes ds-cur { from { transform: skewX(-.7deg); } to { transform: skewX(.9deg) scaleX(1.025); } }
+  .ds .ds-tail { transform-origin: 10% 8%; animation: ds-tail 4.4s ease-in-out infinite alternate; } @keyframes ds-tail { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+  .ds .ds-head { transform-origin: 50% 90%; animation: ds-head 9s ease-in-out infinite; } @keyframes ds-head { 0%, 38%, 100% { transform: rotate(0); } 46%, 70% { transform: rotate(-5deg) translateX(-2px); } 78% { transform: rotate(2deg); } }
+  .ds-eyes { animation: ds-blink 5.2s linear infinite; } @keyframes ds-blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.08); } }
+  .ds-steam { animation: ds-steam 6.4s ease-out infinite; } @keyframes ds-steam { 0% { opacity: 0; transform: translateY(28px) scaleY(.7); } 30% { opacity: .9; } 100% { opacity: 0; transform: translateY(-34px) scaleX(1.5); } }
+  .ds-mote { animation: ds-mote var(--t) ease-in-out infinite; } @keyframes ds-mote { 0%, 100% { opacity: 0; transform: translate(0, 0); } 50% { opacity: .75; transform: translate(26px, -54px); } }
+}
+@media (max-width: 860px) { .wow.desk-wow { --wow-top: calc(114px + var(--bnav, 0px)); } }
+/* the first page: the picture as wide as the window, then the course */
+main:has(> #reading-room:not([hidden])) { zoom: 1; } #reading-room { max-width: none; padding: 0 0 70px; } #reading-room > .desk-wow { zoom: 1; } #reading-room > :not(.wow) { box-sizing: border-box; width: min(100% - 48px, 1200px); margin-inline: auto; zoom: var(--z); }
+.home-meta { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding-top: 20px; } .home-meta .stage-meta { display: grid; gap: 6px; flex: 0 1 460px; font-size: 15px; color: var(--ink-2); }
+@media (min-width: 1300px) { #reading-room > :not(.wow) { width: calc(100% - 2 * clamp(32px, 3.6vw, 76px)); } }
+@media (max-width: 620px) { #reading-room > :not(.wow) { width: calc(100% - 28px); } }
+@media (min-width: 2200px) { .wow.desk-wow { --wow-top: 131px; } }

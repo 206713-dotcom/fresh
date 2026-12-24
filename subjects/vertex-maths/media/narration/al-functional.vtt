@@ -93,41 +93,41 @@ Your turn. Same step rule, but now f of zero is seven. What is f of ten?
 The steps add up to ten squared, one hundred. So f of ten is one hundred and seven.
 
 24
-00:03:03.922 --> 00:03:12.171
-A harder one. Find every f from the rationals to the rationals with f of x plus f of y equal to f of x plus y.
+00:03:03.922 --> 00:03:12.733
+A harder one. Find every f from the rationals to the rationals such that f of the sum x plus f of y equals f of x, plus y.
 
 25
-00:03:12.571 --> 00:03:21.364
+00:03:13.133 --> 00:03:21.926
 First, f is injective. If f of a equals f of b, the left side is the same for y equal a and y equal b, so a equals b.
 
 26
-00:03:21.764 --> 00:03:34.563
+00:03:22.326 --> 00:03:35.125
 Put y equal to zero. Then f of x plus f of zero equals f of x. Injectivity says f of zero is zero. And x equal to zero gives f of f of y equals y.
 
 27
-00:03:34.963 --> 00:03:41.713
+00:03:35.525 --> 00:03:42.275
 Now replace y by f of y. That turns the equation into Cauchy’s equation, so f of x is c x.
 
 28
-00:03:42.113 --> 00:03:51.263
+00:03:42.675 --> 00:03:51.825
 Finally f of f of y is c squared y, which must be y. So c is one or minus one. Both work: there are exactly two solutions.
 
 29
-00:03:51.663 --> 00:03:58.143
+00:03:52.225 --> 00:03:58.705
 Trap one: never assume f is linear. That guess can miss solutions, or invent ones the problem rules out.
 
 30
-00:03:58.543 --> 00:04:05.073
+00:03:59.105 --> 00:04:05.635
 Trap two: do not divide by f of zero, or by anything that might be zero, without handling that case first.
 
 31
-00:04:05.473 --> 00:04:12.026
+00:04:06.035 --> 00:04:12.588
 Trap three: forgetting the check. Substitutions only tell you what f must be. Only the check proves it works.
 
 32
-00:04:12.426 --> 00:04:20.434
+00:04:12.988 --> 00:04:20.996
 Recap. Substitute zero, one, x equal y, and y equal minus x. Find f of zero, and split into cases.
 
 33
-00:04:20.834 --> 00:04:29.296
+00:04:21.396 --> 00:04:29.858
 Look for Cauchy’s equation, telescope recursions, use injectivity to cancel f, and always check your answer in the original equation.

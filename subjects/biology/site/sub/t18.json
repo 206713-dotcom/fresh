@@ -1,0 +1,1351 @@
+{
+ "topic": "t18",
+ "subtopics": [
+  {
+   "code": "18.1",
+   "title": "Variation",
+   "from": [
+    "lesson-t18-detail-variation",
+    "lesson-gis-y11-variation",
+    "lesson-t18"
+   ],
+   "first": "No two individuals of a species are exactly alike. Some differences come in a smooth range, such as body mass, while others fall into a few clear groups, such as blood group. New alleles, the raw material of variation, are formed by mutation.",
+   "notes": [
+    "## What variation is",
+    "!def Variation | Differences between individuals of the same species.",
+    "Variation can be caused by the **genes** (alleles) an individual inherits, by its **environment**, or by both.",
+    "- Genetic variation: differences in the alleles inherited, for example ABO blood group.",
+    "- Environmental variation: differences caused by conditions such as diet, light, temperature or injury, for example a scar.",
+    "- Many features are affected by both: a person's height depends on their alleles and on their diet while growing.",
+    "!warn Only genetic variation can be passed on to offspring. A feature acquired during life, such as large muscles from training, is not inherited.",
+    "## Continuous variation",
+    "!def Continuous variation | Variation that results in a range of phenotypes between two extremes; examples include body length and body mass.",
+    "- Any value between the two extremes is possible, so there are **intermediates**.",
+    "- It is caused by **both genes and the environment**.",
+    "- Most individuals are near the middle of the range and few are at the extremes, so a large sample often gives a bell-shaped distribution.",
+    "## Discontinuous variation",
+    "!def Discontinuous variation | Variation that results in a limited number of phenotypes with no intermediates; examples include ABO blood groups, seed shape in peas and seed colour in peas.",
+    "- ABO blood group: A, B, AB or O, and nothing in between.",
+    "- Seed shape in peas: round or wrinkled. Seed colour in peas: yellow or green.",
+    "- It is usually caused by **genes only**; the environment has little or no effect.",
+    "| Feature | Continuous variation | Discontinuous variation |",
+    "| Phenotypes | A range between two extremes | A limited number of distinct phenotypes |",
+    "| Intermediates | Yes | No |",
+    "| Usually caused by | Genes and the environment | Genes only |",
+    "| Syllabus examples | Body length, body mass | ABO blood group, pea seed shape, pea seed colour |",
+    "| How to show the data | Histogram, bars touching | Bar chart, gaps between bars |",
+    "!exam For an unfamiliar feature, ask: can it be measured on a scale with in-between values (continuous), or does each individual fit exactly one category (discontinuous)?",
+    "## Investigating variation",
+    "Investigate and describe examples of both types by recording one feature in a **large sample** of the same species.",
+    "### Continuous: for example hand span or leaf length",
+    "- Measure the feature in many individuals, for example 30 or more, with a ruler, in the same units.",
+    "- Group the results into **equal class intervals**, such as 18.0–18.9 cm and 19.0–19.9 cm, and count how many fall in each (a tally chart).",
+    "- Plot a **histogram**: the bars touch because the intervals form a continuous scale.",
+    "- The interval with the most individuals is the modal class.",
+    "### Discontinuous: for example blood group or ability to roll the tongue",
+    "- Record which category each individual belongs to and count each category.",
+    "- Plot a **bar chart** with gaps between the bars, because the categories are separate.",
+    "!key A larger sample gives a more reliable picture of the variation in a population.",
+    "## Mutation",
+    "!def Mutation | Genetic change.",
+    "- Mutation is **the way in which new alleles are formed**. Without it there would be no new alleles for selection to act on.",
+    "- Mutations happen at random. Their rate is increased by **ionising radiation** (for example X-rays and gamma rays) and by **some chemicals** (for example some chemicals in tobacco smoke).",
+    "- Most mutations have no effect or are harmful; only occasionally is a new allele an advantage in a particular environment.",
+    "- A mutation is passed on to offspring only if it is in a cell that forms gametes.",
+    "## Gene mutation [Extended]",
+    "!def Gene mutation | A random change in the base sequence of DNA.",
+    "- A base may be replaced by a different base, or a base may be added or lost. The changed gene is a new allele.",
+    "- The base sequence codes for the sequence of amino acids, so the protein made may have a different amino acid sequence, a different shape and a different function, or it may still work normally.",
+    "!exam Explain the effect of a gene mutation in stages: changed base sequence → changed amino acid sequence → changed protein shape → changed function.",
+    "## Sources of genetic variation [Extended]",
+    "Mutation, meiosis, random mating and random fertilisation are sources of genetic variation in populations.",
+    "| Source | How it creates variation |",
+    "| Mutation | Forms new alleles |",
+    "| Meiosis | Gametes receive different combinations of alleles |",
+    "| Random mating | Any individual may breed with any other, bringing different sets of alleles together |",
+    "| Random fertilisation | Which male gamete fuses with which female gamete is a matter of chance |",
+    "- In organisms that reproduce only asexually, mutation is the only source of genetic variation."
+   ],
+   "watch": [
+    "Saying all mutations are harmful. Most have no effect, many are harmful and a few are advantageous.",
+    "Saying continuous variation is caused by genes only. It is caused by genes and the environment; discontinuous variation is usually caused by genes only.",
+    "Drawing a histogram with gaps, or a bar chart of blood groups with touching bars. Continuous data: bars touch; discontinuous data: gaps.",
+    "Thinking a feature gained during life, such as a scar or trained muscles, can be inherited. Only genetic variation is passed on."
+   ],
+   "marks": [
+    [
+     "Define variation",
+     "differences between **individuals** of the **same species**"
+    ],
+    [
+     "Define continuous variation",
+     "a **range of phenotypes** between **two extremes**; e.g. body length / body mass"
+    ],
+    [
+     "Define discontinuous variation",
+     "a **limited number of phenotypes** with **no intermediates**; e.g. ABO blood group / pea seed shape / pea seed colour"
+    ],
+    [
+     "Causes of continuous and discontinuous variation",
+     "continuous: **genes and environment** ; discontinuous: usually **genes only**"
+    ],
+    [
+     "How to present data on each type of variation",
+     "continuous: **histogram**, bars touching ; discontinuous: **bar chart**, gaps between bars"
+    ],
+    [
+     "Define mutation",
+     "**genetic change** ; the way **new alleles** are formed"
+    ],
+    [
+     "Factors that increase the rate of mutation",
+     "**ionising radiation** / X-rays / gamma rays ; (some) **chemicals** / e.g. in tobacco smoke"
+    ],
+    [
+     "Define gene mutation [Extended]",
+     "**random** change in the **base sequence** of **DNA**"
+    ],
+    [
+     "Sources of genetic variation in populations [Extended]",
+     "**mutation** ; **meiosis** ; **random mating** ; **random fertilisation**"
+    ],
+    [
+     "How a gene mutation can change a protein [Extended]",
+     "changed **base sequence** ; changed **amino acid sequence** ; changed **shape** / function of protein"
+    ]
+   ]
+  },
+  {
+   "code": "18.2",
+   "title": "Adaptive features",
+   "from": [
+    "lesson-gis-y11-adaptive-features",
+    "lesson-t18-detail-variation"
+   ],
+   "first": "Organisms have inherited features that suit them to where they live. To describe an adaptive feature, name it and say how it helps the organism survive and reproduce in that environment. Plants that live in very dry or very wet places show especially clear adaptations.",
+   "notes": [
+    "## What an adaptive feature is",
+    "!def Adaptive feature | An inherited feature that helps an organism to survive and reproduce in its environment.",
+    "- Adaptive features are **inherited**: they are coded for by alleles and passed on, not developed during an individual's life.",
+    "- A feature is only an advantage in a particular environment. White fur helps on snow but makes an animal easy to see on dark ground.",
+    "## Interpreting adaptive features from images and information",
+    "Questions often show a picture or table about an unfamiliar organism. Use the information given and link three things:",
+    "- **the feature** (what you can see or are told),",
+    "- **what it does** (insulates, camouflages, reduces water loss),",
+    "- **how that helps survival or reproduction** in that environment.",
+    "| Organism and habitat | Feature | How it helps |",
+    "| Arctic fox, cold tundra | Thick white winter fur | Insulation reduces heat loss; camouflage on snow, so prey see it less |",
+    "| Arctic fox, cold tundra | Small ears, compact body | Smaller surface area, so less heat lost |",
+    "| Polar bear, Arctic | Thick layer of fat | Insulation; an energy store |",
+    "| Desert fox, hot desert | Very large ears | Large surface area, so more heat lost to the air |",
+    "| Camel, desert | Wide, flat feet | Spread the weight, so they do not sink into sand |",
+    "| Cactus, desert | Spines instead of leaves | Less water lost; deter animals from eating it |",
+    "!exam If a question says the animal lives in a hot desert, explain its features in terms of losing heat or saving water, not keeping warm.",
+    "## Xerophytes [Extended]",
+    "!def Xerophyte | A plant adapted to living in dry conditions (deserts, sand dunes, windy places).",
+    "The main problem is **water loss by transpiration**. Water vapour diffuses out through the stomata, so most features reduce that diffusion or reduce the surface area for evaporation.",
+    "| Feature | How it helps |",
+    "| Thick waxy cuticle | Waterproof layer; less water evaporates from the leaf surface |",
+    "| Few stomata, or stomata only on the lower surface | Fewer pores through which water vapour can diffuse out |",
+    "| Sunken stomata, in pits | Moist air is trapped outside the stoma, so the water vapour concentration gradient is smaller and diffusion is slower |",
+    "| Rolled leaves | Stomata are enclosed in a space of humid air, reducing the concentration gradient; less surface is exposed to wind |",
+    "| Hairs on the leaf | Trap a layer of moist air near the stomata, reducing the concentration gradient |",
+    "| Small leaves or spines | Smaller surface area, so less water is lost |",
+    "| Deep or widespread shallow roots | Absorb as much water as possible, from deep underground or from rain over a wide area |",
+    "| Swollen stems (e.g. cacti) | Store water for dry periods |",
+    "!exam Explain each feature: say how it reduces water loss (for example, a smaller water vapour concentration gradient), do not just list it.",
+    "## Hydrophytes [Extended]",
+    "!def Hydrophyte | A plant adapted to living in water (wholly or partly submerged).",
+    "| Feature | How it helps |",
+    "| Large air spaces in leaves and stems | Make the plant buoyant so leaves float near the light; store oxygen and carbon dioxide and let gases diffuse to submerged parts |",
+    "| Stomata on the upper surface of floating leaves | The upper surface is in contact with the air, so gas exchange can take place |",
+    "| Little or no waxy cuticle | Water loss is not a problem |",
+    "| Little xylem and little supporting tissue | The surrounding water supports the plant, and water is all around it |",
+    "| Small roots, or none | Water and some ions can be absorbed over the whole surface |",
+    "!key Xerophytes are built to save water; hydrophytes are built to float and exchange gases where water is plentiful."
+   ],
+   "watch": [
+    "Saying an organism develops an adaptive feature because it needs it. Adaptive features are inherited.",
+    "Listing features without explaining how each one helps survival in that environment.",
+    "Saying sunken stomata or hairs stop water loss. They reduce it, by trapping moist air and reducing the concentration gradient.",
+    "Putting the stomata of a floating leaf on the lower surface. That surface is in the water, so stomata are on the upper surface."
+   ],
+   "marks": [
+    [
+     "Define adaptive feature",
+     "**inherited** feature ; helps an organism to **survive and reproduce** in its **environment**"
+    ],
+    [
+     "How thick fur helps an animal in a cold habitat",
+     "**insulation** / traps air ; **reduces heat loss**"
+    ],
+    [
+     "How white fur helps an animal on snow",
+     "**camouflage** ; less likely to be **seen by predators** / prey"
+    ],
+    [
+     "How large ears help a desert animal",
+     "**large surface area** ; **more heat lost** to the air"
+    ],
+    [
+     "Describing adaptive features from an image",
+     "name the **feature** ; say what it **does** ; link to **survival** in that environment"
+    ],
+    [
+     "Define xerophyte and hydrophyte [Extended]",
+     "xerophyte: plant adapted to **dry** conditions ; hydrophyte: plant adapted to living in **water**"
+    ],
+    [
+     "Thick waxy cuticle in a xerophyte [Extended]",
+     "**waterproof** ; reduces **evaporation** / water loss from leaf surface"
+    ],
+    [
+     "Sunken stomata, hairs and rolled leaves [Extended]",
+     "trap **moist / humid air** near stomata ; reduce the **water vapour concentration gradient** ; less **diffusion** of water vapour out"
+    ],
+    [
+     "Spines / small leaves and deep roots [Extended]",
+     "spines: **smaller surface area** for water loss ; deep / widespread roots: **absorb more water**"
+    ],
+    [
+     "Stomata on upper surface of floating leaves [Extended]",
+     "upper surface in contact with **air** ; allows **gas exchange**"
+    ],
+    [
+     "Large air spaces and little xylem in hydrophytes [Extended]",
+     "air spaces: **buoyancy** / leaves float, **store gases** ; little xylem / support: **water supports** the plant"
+    ]
+   ]
+  },
+  {
+   "code": "18.3",
+   "title": "Selection",
+   "from": [
+    "lesson-gis-y11-natural-selection",
+    "lesson-t18-detail-selection",
+    "lesson-gis-y11-selective-breeding",
+    "lesson-t18-detail-resistance",
+    "lesson-t18"
+   ],
+   "first": "In natural selection the environment decides which individuals survive and breed, so the alleles of the better adapted become more common over generations. In selective breeding humans make that choice instead, to produce crops and animals with features useful to people.",
+   "notes": [
+    "## Natural selection",
+    "Natural selection explains how a population changes over many generations. The syllabus describes it in five points; use them in order.",
+    "- **(a) Genetic variation within populations**: individuals differ because they have different alleles.",
+    "- **(b) Production of many offspring**: organisms produce more offspring than the environment can support.",
+    "- **(c) Struggle for survival, including competition for resources**: food, water, light, space and mates are limited; predators, disease and harsh conditions also kill many.",
+    "- **(d) A greater chance of reproduction by individuals that are better adapted** to the environment than others.",
+    "- **(e) These individuals pass on their alleles to the next generation.**",
+    "Over many generations, the alleles for the advantageous feature, and the feature itself, become more common in the population.",
+    "| Step | Example: fur thickness in rabbits in a cold region |",
+    "| Genetic variation | Fur thickness varies because of different alleles |",
+    "| Many offspring | More young are born than can survive |",
+    "| Struggle for survival | Cold winters; competition for limited food |",
+    "| Better adapted reproduce | Thick-furred rabbits lose less heat, so are more likely to survive and breed |",
+    "| Alleles passed on | Young inherit the alleles for thick fur |",
+    "| Over many generations | Thick fur becomes more common in the population |",
+    "!warn Individuals do not change because they need to. The variation must already exist; new alleles arise by random mutation, not in response to the environment.",
+    "!exam Say better adapted individuals are more likely to survive and reproduce (not that they all survive), and always write that they pass on their alleles.",
+    "## Selective breeding",
+    "Selective breeding (artificial selection) is carried out by humans. The syllabus describes it in three points:",
+    "- **(a) Selection by humans of individuals with desirable features.**",
+    "- **(b) Crossing these individuals to produce the next generation.**",
+    "- **(c) Selection of offspring showing the desirable features.**",
+    "The process is repeated **over many generations**, so the desirable feature becomes more pronounced and more common.",
+    "## Selective breeding to improve crops and livestock",
+    "| Organism | Desirable feature | Benefit |",
+    "| Dairy cattle | High milk yield | More milk per cow |",
+    "| Beef cattle | Fast growth, more muscle | More meat |",
+    "| Wheat | High yield of grain | More food from each field |",
+    "| Wheat | Resistance to a fungal disease | Fewer plants lost |",
+    "| Wheat | Short, strong stems | Less likely to be flattened by wind and rain |",
+    "| Sheep | Fine, thick wool | Better wool |",
+    "### Applying it: breeding disease-resistant wheat",
+    "- Grow many wheat plants and expose them to the disease.",
+    "- Select the plants least affected by the disease.",
+    "- Cross them by transferring pollen from one to another.",
+    "- Grow the seeds, expose the offspring to the disease and select the most resistant again.",
+    "- Repeat over many generations.",
+    "!exam For milk yield, bulls cannot be judged directly, so breeders use bulls whose mothers or daughters had high milk yields.",
+    "- Drawbacks: breeding from a few selected, often related, individuals reduces genetic variation, so a new disease or a change in conditions could affect the whole variety; harmful recessive features become more likely; some animals suffer welfare problems.",
+    "## Adaptation [Extended]",
+    "!def Adaptation | The process, resulting from natural selection, by which populations become more suited to their environment over many generations.",
+    "- It is a change in the population (in how common particular alleles are), not a change within one organism.",
+    "- If the environment changes, different features may be selected, and the population changes in a new direction.",
+    "## Antibiotic resistance in bacteria [Extended]",
+    "The development of strains of antibiotic-resistant bacteria is an example of natural selection.",
+    "- A random **mutation** gives a few bacteria an allele for resistance to an antibiotic.",
+    "- When the antibiotic is used, it kills the **susceptible** (non-resistant) bacteria.",
+    "- The **resistant bacteria survive** and **reproduce** by binary fission, and their offspring inherit the allele for resistance.",
+    "- The proportion of resistant bacteria increases, and a resistant strain develops, for example **MRSA** (methicillin-resistant Staphylococcus aureus).",
+    "Bacteria reproduce very quickly, as often as every 20 minutes in ideal conditions, and populations are huge, so resistance can spread within days.",
+    "!key Each use of an antibiotic is a selection pressure that favours resistant bacteria. Using antibiotics only when essential limits the development of resistance; antibiotics have no effect on viruses.",
+    "## Natural and artificial selection compared [Extended]",
+    "| Feature | Natural selection | Artificial selection |",
+    "| What does the selecting | The environment | Humans |",
+    "| Features selected | Those that help survival and reproduction | Those useful to humans |",
+    "| Speed of change | Usually slow, over many generations | Usually faster |",
+    "| Effect on genetic variation | Variation remains in the population | Often reduces genetic variation |",
+    "| Example | Antibiotic-resistant bacteria | High-yield wheat, high-milk cattle |",
+    "Both depend on genetic variation, and both change how common alleles are over generations."
+   ],
+   "watch": [
+    "Writing that organisms adapt or mutate because they need to. Mutation is random; selection acts on variation that already exists.",
+    "Forgetting the step about alleles being passed on to the next generation, which is where many marks are lost.",
+    "Saying the bacteria became immune to, or got used to, the antibiotic. A resistant mutant survives and reproduces.",
+    "Confusing selective breeding with genetic modification. Selective breeding only crosses whole organisms of the species."
+   ],
+   "marks": [
+    [
+     "Describe natural selection",
+     "**genetic variation** in population ; **many offspring** produced ; **struggle for survival** / **competition** for resources ; **better adapted** more likely to **survive and reproduce** ; **pass on alleles** to next generation"
+    ],
+    [
+     "Over what time does a population change?",
+     "over **many generations**"
+    ],
+    [
+     "Describe selective breeding",
+     "humans **select** individuals with **desirable features** ; **cross** them ; **select offspring** showing the features ; **repeat** over **many generations**"
+    ],
+    [
+     "Selective breeding for milk yield",
+     "breed cows with **highest milk yield** ; with bull whose **mother / daughters** had high yield"
+    ],
+    [
+     "Examples of selective breeding",
+     "crops: **high yield** / **disease resistance** ; livestock: **high milk yield** / fast growth"
+    ],
+    [
+     "A drawback of selective breeding",
+     "reduces **genetic variation** ; whole variety vulnerable to **new disease** / change in conditions"
+    ],
+    [
+     "Define adaptation (process) [Extended]",
+     "process resulting from **natural selection** ; populations become **more suited** to their environment ; over **many generations**"
+    ],
+    [
+     "Antibiotic resistance as natural selection [Extended]",
+     "**mutation** gives resistance ; antibiotic **kills susceptible** bacteria ; **resistant survive and reproduce** ; **allele** for resistance passed on / resistant **strain** spreads"
+    ],
+    [
+     "Why using antibiotics only when essential limits resistance [Extended]",
+     "**less selection** for resistant bacteria / fewer chances for resistant bacteria to increase"
+    ],
+    [
+     "Natural vs artificial selection [Extended]",
+     "natural: **environment** selects, features for **survival** ; artificial: **humans** select, features **useful to humans** ; artificial **faster**"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "e-t18-01",
+   "tier": "core",
+   "subs": [
+    "18.1"
+   ],
+   "intro": "A student measured the height of 60 sunflower plants of the same species, all grown from seed in the same field.",
+   "figs": [
+    {
+     "id": "Fig. 1.1",
+     "kind": "graph",
+     "type": "bar",
+     "caption": "Fig. 1.1 shows the student's results.",
+     "x": {
+      "label": "Height / cm",
+      "categories": [
+       "140–149",
+       "150–159",
+       "160–169",
+       "170–179",
+       "180–189",
+       "190–199"
+      ]
+     },
+     "y": {
+      "label": "Number of plants",
+      "min": 0,
+      "max": 20,
+      "step": 2
+     },
+     "series": [
+      {
+       "name": "Sunflowers",
+       "points": [
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         8
+        ],
+        [
+         2,
+         14
+        ],
+        [
+         3,
+         18
+        ],
+        [
+         4,
+         12
+        ],
+        [
+         5,
+         5
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)(i)",
+     "fig": "Fig. 1.1",
+     "stem": "State the type of variation shown in Fig. 1.1. Give a reason for your answer.",
+     "max": 2,
+     "rubric": [
+      "continuous (variation) ;",
+      "range of phenotypes / heights between two extremes / intermediates / measured on a continuous scale ;"
+     ],
+     "explanation": "Continuous variation, because height shows a range of values between two extremes, with intermediates, rather than a few separate groups."
+    },
+    {
+     "label": "(a)(ii)",
+     "fig": "Fig. 1.1",
+     "stem": "State the height range with the most plants.",
+     "max": 1,
+     "rubric": [
+      "170–179 (cm) ;"
+     ],
+     "explanation": "The 170–179 cm class has the most plants (18)."
+    },
+    {
+     "label": "(a)(iii)",
+     "fig": "Fig. 1.1",
+     "stem": "Calculate the percentage of plants that were 180 cm or taller.",
+     "max": 2,
+     "rubric": [
+      "(12 + 5) = 17 ÷ 60 × 100 / correct working ;",
+      "28.3 (%) A 28 ;"
+     ],
+     "explanation": "12 + 5 = 17 plants. 17 ÷ 60 × 100 = 28.3%."
+    },
+    {
+     "label": "(b)",
+     "stem": "Suggest two reasons why the sunflower plants grew to different heights.",
+     "max": 2,
+     "rubric": [
+      "different alleles / genes / genetic variation ;",
+      "environment, e.g. different amounts of light / water / mineral ions / soil conditions / shading ;",
+      "competition for resources between plants ;"
+     ],
+     "explanation": "The plants inherited different alleles (genetic variation). They also grew in slightly different conditions, for example some received more light, water or mineral ions than others."
+    },
+    {
+     "label": "(c)",
+     "type": "mcq",
+     "stem": "Which feature shows discontinuous variation?",
+     "options": [
+      "body mass of adult humans",
+      "length of leaves on oak trees",
+      "seed colour in peas",
+      "height of sunflower plants"
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "Seed colour in peas is either yellow or green, with no intermediates, so it is discontinuous."
+    },
+    {
+     "label": "(d)",
+     "stem": "Describe what is meant by a mutation and state two factors that increase the rate of mutation.",
+     "max": 3,
+     "rubric": [
+      "genetic change / change in DNA / way new alleles are formed ;",
+      "ionising radiation / X-rays / gamma rays ;",
+      "(some) chemicals / named chemical, e.g. chemicals in tobacco smoke ;"
+     ],
+     "explanation": "A mutation is a genetic change; it is the way new alleles are formed. Its rate is increased by ionising radiation such as X-rays or gamma rays, and by some chemicals, such as some in tobacco smoke."
+    }
+   ]
+  },
+  {
+   "id": "e-t18-02",
+   "tier": "core",
+   "subs": [
+    "18.2",
+    "18.3"
+   ],
+   "intro": "The Arctic hare lives on the cold, open tundra of northern Canada and Greenland. In winter the ground is covered in snow and temperatures can fall below −30 °C. Its main predators are Arctic foxes and wolves.",
+   "figs": [
+    {
+     "id": "Table 2.1",
+     "kind": "table",
+     "caption": "Table 2.1 shows some features of the Arctic hare.",
+     "headers": [
+      "Feature",
+      "Description"
+     ],
+     "rows": [
+      [
+       "Fur",
+       "thick and white in winter"
+      ],
+      [
+       "Ears",
+       "shorter than those of hares living in warmer regions"
+      ],
+      [
+       "Hind feet",
+       "large and wide, covered in thick fur"
+      ],
+      [
+       "Body",
+       "large and rounded"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Define the term adaptive feature.",
+     "max": 2,
+     "rubric": [
+      "inherited feature ;",
+      "helps an organism to survive and reproduce in its environment ;"
+     ],
+     "explanation": "An adaptive feature is an inherited feature that helps an organism to survive and reproduce in its environment."
+    },
+    {
+     "label": "(b)",
+     "fig": "Table 2.1",
+     "stem": "Use the information in Table 2.1 to explain how three of the features help the Arctic hare to survive.",
+     "max": 4,
+     "rubric": [
+      "thick fur: insulation / traps air / reduces heat loss ;",
+      "white fur: camouflage against snow ;",
+      "so less likely to be seen by predators / foxes / wolves ;",
+      "short ears: smaller surface area, so less heat lost ;",
+      "large wide feet: spread weight / do not sink into snow ;",
+      "furred feet: insulate feet from cold snow ;",
+      "large rounded body: small surface area to volume, so less heat lost ;"
+     ],
+     "explanation": "Thick fur traps air and insulates the body, reducing heat loss. White fur camouflages the hare against snow, so foxes and wolves are less likely to see it. Short ears have a smaller surface area, so less heat is lost from them. Large, wide feet spread its weight so it does not sink into the snow."
+    },
+    {
+     "label": "(c)",
+     "stem": "Long ago, the ancestors of Arctic hares had fur that was less thick. Explain how natural selection could have led to Arctic hares with thick fur.",
+     "max": 5,
+     "rubric": [
+      "variation in fur thickness (in the population) ;",
+      "caused by different alleles / genetic ;",
+      "many offspring produced / competition / struggle for survival ;",
+      "hares with thicker fur lose less heat / better adapted ;",
+      "more likely to survive (cold) and reproduce ;",
+      "pass on alleles for thick fur to offspring ;",
+      "over many generations thick fur becomes more common ;"
+     ],
+     "explanation": "There was genetic variation in fur thickness, caused by different alleles. More young were born than could survive, so there was a struggle for survival in the cold. Hares with thicker fur lost less heat, so they were more likely to survive and reproduce. They passed on their alleles for thick fur to their offspring, so over many generations thick fur became more common."
+    },
+    {
+     "label": "(d)",
+     "type": "mcq",
+     "stem": "Which statement about natural selection is correct?",
+     "options": [
+      "Hares grow thicker fur during their lives and pass it on.",
+      "All hares with thick fur survive and all others die.",
+      "Individuals that are better adapted are more likely to pass on their alleles.",
+      "The cold causes mutations that give thick fur."
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "Selection changes the chance of survival and reproduction; better adapted individuals are more likely to pass on their alleles."
+    }
+   ]
+  },
+  {
+   "id": "e-t18-03",
+   "tier": "supplement",
+   "subs": [
+    "18.2"
+   ],
+   "intro": "Three species of plant, P, Q and R, grow in different habitats: a pond, a garden and a sand dune. A student counted the stomata on the upper and lower surfaces of their leaves.",
+   "figs": [
+    {
+     "id": "Fig. 3.1",
+     "kind": "art",
+     "key": "cs-B6.2",
+     "letters": {
+      "A": "waxy cuticle",
+      "B": "air space",
+      "C": "stoma",
+      "D": "guard cell"
+     },
+     "caption": "Fig. 3.1 shows a section through a typical leaf."
+    },
+    {
+     "id": "Table 3.1",
+     "kind": "table",
+     "caption": "Table 3.1 shows the student's results.",
+     "headers": [
+      "Species",
+      "Stomata per mm² on upper surface",
+      "Stomata per mm² on lower surface",
+      "Thickness of cuticle / µm"
+     ],
+     "rows": [
+      [
+       "P",
+       "0",
+       "95",
+       "12"
+      ],
+      [
+       "Q",
+       "45",
+       "210",
+       "3"
+      ],
+      [
+       "R",
+       "420",
+       "0",
+       "0.5"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 3.1",
+     "stem": "Identify the structures labelled A and C on Fig. 3.1.",
+     "max": 2,
+     "rubric": [
+      "A waxy cuticle ;",
+      "C stoma ;"
+     ],
+     "explanation": "A is the waxy cuticle; C is a stoma."
+    },
+    {
+     "label": "(b)(i)",
+     "fig": "Table 3.1",
+     "stem": "Identify which species, P, Q or R, is a hydrophyte with floating leaves. Explain your answer using Table 3.1.",
+     "max": 3,
+     "rubric": [
+      "R ;",
+      "stomata (only) on upper surface ;",
+      "upper surface in contact with air / lower surface in water, so gas exchange possible ;",
+      "thin / almost no cuticle, as water loss is not a problem ;"
+     ],
+     "explanation": "R. All its stomata are on the upper surface, which is in contact with the air, so gases can be exchanged; the lower surface is in the water. Its cuticle is very thin because water loss is not a problem."
+    },
+    {
+     "label": "(b)(ii)",
+     "fig": "Table 3.1",
+     "stem": "Species P grows on a sand dune. Explain how the features of P shown in Table 3.1 help it to survive.",
+     "max": 3,
+     "rubric": [
+      "thick (waxy) cuticle ;",
+      "reduces evaporation / water loss from leaf surface ;",
+      "no stomata on upper surface / few stomata ;",
+      "less water vapour diffuses out / less transpiration ;"
+     ],
+     "explanation": "P has the thickest waxy cuticle, which reduces evaporation of water from the leaf surface. It has no stomata on the upper surface and fewer stomata overall, so less water vapour diffuses out of the leaf by transpiration."
+    },
+    {
+     "label": "(c)",
+     "stem": "The leaves of species P are also rolled, with hairs on the inner surface where the stomata are. Explain how these features reduce water loss.",
+     "max": 3,
+     "rubric": [
+      "moist / humid air trapped (inside the roll / by hairs) ;",
+      "near the stomata ;",
+      "reduces (water vapour) concentration gradient ;",
+      "so less diffusion of water vapour out ;",
+      "less surface exposed to wind / moving air ;"
+     ],
+     "explanation": "Rolling encloses the stomata, and the hairs trap a layer of moist air close to them. This reduces the water vapour concentration gradient between the inside of the leaf and the air, so less water vapour diffuses out. Less of the surface is exposed to the wind."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain why the leaves of the hydrophyte have very large air spaces, like B in Fig. 3.1 but larger.",
+     "max": 2,
+     "rubric": [
+      "buoyancy / help leaves float ;",
+      "to stay near the light / for photosynthesis ;",
+      "store / allow diffusion of gases (oxygen, carbon dioxide) to submerged parts ;"
+     ],
+     "explanation": "Large air spaces make the leaves buoyant so they float at the surface, near the light for photosynthesis. They also store gases and allow oxygen and carbon dioxide to diffuse to parts under the water."
+    }
+   ]
+  },
+  {
+   "id": "e-t18-04",
+   "tier": "supplement",
+   "subs": [
+    "18.1",
+    "18.3"
+   ],
+   "intro": "A hospital tested samples of the bacterium Staphylococcus aureus taken from patients each year. It recorded the percentage of samples that were resistant to the antibiotic methicillin.",
+   "figs": [
+    {
+     "id": "Fig. 4.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 4.1 shows the results.",
+     "x": {
+      "label": "Year of the study",
+      "min": 0,
+      "max": 10,
+      "step": 1
+     },
+     "y": {
+      "label": "Samples resistant to methicillin / %",
+      "min": 0,
+      "max": 50,
+      "step": 5
+     },
+     "series": [
+      {
+       "name": "Resistant samples",
+       "points": [
+        [
+         0,
+         4
+        ],
+        [
+         1,
+         5
+        ],
+        [
+         2,
+         7
+        ],
+        [
+         3,
+         11
+        ],
+        [
+         4,
+         17
+        ],
+        [
+         5,
+         24
+        ],
+        [
+         6,
+         31
+        ],
+        [
+         7,
+         37
+        ],
+        [
+         8,
+         40
+        ],
+        [
+         9,
+         42
+        ],
+        [
+         10,
+         42
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 4.1",
+     "stem": "Describe the changes shown in Fig. 4.1.",
+     "max": 3,
+     "rubric": [
+      "increase (overall) ;",
+      "slow increase at first, then faster / steepest from year 3 to 7 ;",
+      "levels off / increases slowly after year 8 ;",
+      "data quote with units, e.g. from 4% in year 0 to 42% in year 10 ;"
+     ],
+     "explanation": "The percentage of resistant samples increased overall from 4% in year 0 to 42% in year 10. It rose slowly at first, then rapidly between years 3 and 7, then levelled off at about 42% from year 9."
+    },
+    {
+     "label": "(b)",
+     "stem": "Explain how the use of antibiotics led to the increase shown in Fig. 4.1.",
+     "max": 4,
+     "rubric": [
+      "(random) mutation gave some bacteria resistance / allele for resistance ;",
+      "antibiotic kills susceptible / non-resistant bacteria ;",
+      "resistant bacteria survive ;",
+      "reproduce / divide / binary fission ;",
+      "pass on allele for resistance to offspring ;",
+      "proportion of resistant bacteria increases / natural selection ;"
+     ],
+     "explanation": "A random mutation gave some bacteria an allele for resistance. When methicillin was used it killed the susceptible bacteria, but resistant ones survived. These reproduced by binary fission and passed on the allele for resistance, so the proportion of resistant bacteria increased. This is natural selection."
+    },
+    {
+     "label": "(c)",
+     "stem": "Describe what is meant by a gene mutation.",
+     "max": 2,
+     "rubric": [
+      "random ;",
+      "change in the base sequence (of DNA) ;"
+     ],
+     "explanation": "A gene mutation is a random change in the base sequence of DNA."
+    },
+    {
+     "label": "(d)",
+     "stem": "Suggest one way the hospital could reduce the spread of resistant bacteria and explain your answer.",
+     "max": 2,
+     "rubric": [
+      "use antibiotics only when essential / do not use for viral infections ;",
+      "less selection (pressure) for resistant bacteria ;",
+      "OR hygiene / hand washing / isolate infected patients ;",
+      "reduces transmission of resistant bacteria to other patients ;"
+     ],
+     "explanation": "Use antibiotics only when they are essential. Each use kills susceptible bacteria and leaves resistant ones, so fewer uses means less selection for resistance."
+    },
+    {
+     "label": "(e)",
+     "stem": "Adaptation and selective breeding both change populations over many generations. Outline two differences between natural selection and artificial selection.",
+     "max": 2,
+     "rubric": [
+      "natural: environment selects; artificial: humans select ;",
+      "natural: features that help survival / reproduction; artificial: features useful to humans ;",
+      "artificial usually faster / natural slower ;",
+      "artificial often reduces genetic variation ;"
+     ],
+     "explanation": "In natural selection the environment does the selecting, favouring features that help survival and reproduction; in artificial selection humans choose, favouring features useful to people. Artificial selection is usually faster."
+    }
+   ]
+  },
+  {
+   "id": "e-t18-05",
+   "tier": "core",
+   "subs": [
+    "18.3"
+   ],
+   "intro": "A dairy farmer has used selective breeding to increase the milk yield of a herd of cows.",
+   "figs": [
+    {
+     "id": "Fig. 5.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 5.1 shows the mean yearly milk yield per cow in the herd over 30 years.",
+     "x": {
+      "label": "Time / years",
+      "min": 0,
+      "max": 30,
+      "step": 5
+     },
+     "y": {
+      "label": "Mean milk yield per cow / thousand litres per year",
+      "min": 0,
+      "max": 10,
+      "step": 1
+     },
+     "series": [
+      {
+       "name": "Mean yield",
+       "points": [
+        [
+         0,
+         5.0
+        ],
+        [
+         5,
+         5.6
+        ],
+        [
+         10,
+         6.3
+        ],
+        [
+         15,
+         7.0
+        ],
+        [
+         20,
+         7.6
+        ],
+        [
+         25,
+         8.1
+        ],
+        [
+         30,
+         8.5
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 5.1",
+     "stem": "Calculate the percentage increase in mean milk yield between year 0 and year 30.",
+     "max": 2,
+     "rubric": [
+      "(8.5 − 5.0) ÷ 5.0 × 100 / correct working ;",
+      "70 (%) ;"
+     ],
+     "explanation": "(8.5 − 5.0) ÷ 5.0 × 100 = 70%."
+    },
+    {
+     "label": "(b)",
+     "stem": "Describe how the farmer could have used selective breeding to increase the milk yield.",
+     "max": 4,
+     "rubric": [
+      "select cows with the highest milk yield ;",
+      "select bull whose mother / female relatives / daughters had high milk yield ;",
+      "cross / breed these ;",
+      "select (female) offspring with highest milk yield (to breed) ;",
+      "repeat over many generations ;"
+     ],
+     "explanation": "Select the cows that give the most milk and a bull whose mother had a high milk yield, and breed them. From the offspring, select the females with the highest yields and breed from them. Repeat over many generations."
+    },
+    {
+     "label": "(c)",
+     "stem": "Suggest why the farmer cannot select bulls by measuring their own milk yield.",
+     "max": 1,
+     "rubric": [
+      "bulls / males do not produce milk ;"
+     ],
+     "explanation": "Bulls do not produce milk, so they are chosen by the yields of their female relatives."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain one disadvantage of breeding from a small number of selected animals for many generations.",
+     "max": 2,
+     "rubric": [
+      "reduces genetic variation ;",
+      "so herd less able to cope with a new disease / change in conditions ;",
+      "OR harmful recessive features / alleles more likely to be inherited (from related parents) ;",
+      "OR welfare problems, e.g. very large udders ;"
+     ],
+     "explanation": "It reduces genetic variation in the herd. If a new disease appears, there may be no cows with alleles for resistance, so the whole herd could be affected."
+    },
+    {
+     "label": "(e)",
+     "stem": "State one feature, other than high yield, that plant breeders select for in crop plants and explain why it is useful.",
+     "max": 2,
+     "rubric": [
+      "disease resistance: fewer plants lost / higher yield ;",
+      "short / strong stems: less likely to fall over / be flattened ;",
+      "resistance to drought / pests: survive / less damage ;",
+      "early ripening / uniform size: easier harvesting ;"
+     ],
+     "explanation": "Resistance to a disease, so fewer plants are lost to the disease and more grain is harvested."
+    }
+   ]
+  },
+  {
+   "id": "e-t18-06",
+   "tier": "core",
+   "subs": [
+    "18.1",
+    "18.3"
+   ],
+   "intro": "A species of land snail has shells that are either yellow or brown, with no intermediate colours. Thrushes eat the snails. A survey counted snails in two habitats: a grassy field and a dark woodland.",
+   "figs": [
+    {
+     "id": "Table 6.1",
+     "kind": "table",
+     "caption": "Table 6.1 shows the results of the survey.",
+     "headers": [
+      "Habitat",
+      "Number of yellow snails",
+      "Number of brown snails",
+      "Brown snails / %"
+     ],
+     "rows": [
+      [
+       "Grassy field",
+       "164",
+       "36",
+       "18"
+      ],
+      [
+       "Dark woodland",
+       "42",
+       "158",
+       ""
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Table 6.1",
+     "stem": "Calculate the percentage of brown snails in the dark woodland.",
+     "max": 2,
+     "rubric": [
+      "158 ÷ (42 + 158) × 100 / 158 ÷ 200 × 100 ;",
+      "79 (%) ;"
+     ],
+     "explanation": "158 ÷ 200 × 100 = 79%."
+    },
+    {
+     "label": "(b)",
+     "stem": "State the type of variation shown by shell colour and give one reason.",
+     "max": 2,
+     "rubric": [
+      "discontinuous ;",
+      "limited number of phenotypes / only two colours / no intermediates ;"
+     ],
+     "explanation": "Discontinuous variation: there are only two distinct colours with no intermediates."
+    },
+    {
+     "label": "(c)",
+     "fig": "Table 6.1",
+     "stem": "Explain how natural selection could cause the difference in shell colour between the two habitats.",
+     "max": 5,
+     "rubric": [
+      "variation in shell colour (in population) ;",
+      "brown snails camouflaged in dark woodland / yellow snails camouflaged in grass ;",
+      "thrushes see and eat more of the conspicuous snails ;",
+      "brown snails more likely to survive and reproduce in woodland ;",
+      "pass on alleles for brown shell ;",
+      "over many generations brown becomes more common (in woodland) ;"
+     ],
+     "explanation": "Shell colour varies. In the dark woodland, brown snails are camouflaged, so thrushes see and eat fewer of them than yellow snails. Brown snails are more likely to survive and reproduce, passing on their alleles for brown shells, so over many generations brown snails become more common. In the grassy field the reverse happens for yellow snails."
+    },
+    {
+     "label": "(d)",
+     "stem": "Suggest one reason why the survey counted 200 snails in each habitat rather than 10.",
+     "max": 1,
+     "rubric": [
+      "larger sample is more reliable / representative / reduces effect of chance ;"
+     ],
+     "explanation": "A large sample is more representative of the population, so the percentages are more reliable."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "sub": "18.1",
+   "tier": "core",
+   "front": "Variation",
+   "back": "Differences between individuals of the same species."
+  },
+  {
+   "sub": "18.1",
+   "tier": "core",
+   "front": "Continuous variation",
+   "back": "Variation resulting in a range of phenotypes between two extremes, e.g. body length and body mass."
+  },
+  {
+   "sub": "18.1",
+   "tier": "core",
+   "front": "Discontinuous variation",
+   "back": "Variation resulting in a limited number of phenotypes with no intermediates, e.g. ABO blood group."
+  },
+  {
+   "sub": "18.1",
+   "tier": "core",
+   "front": "Cause of discontinuous variation",
+   "back": "Usually genes only."
+  },
+  {
+   "sub": "18.1",
+   "tier": "core",
+   "front": "Cause of continuous variation",
+   "back": "Both genes and the environment."
+  },
+  {
+   "sub": "18.1",
+   "tier": "core",
+   "front": "Two syllabus examples of continuous variation",
+   "back": "Body length and body mass."
+  },
+  {
+   "sub": "18.1",
+   "tier": "core",
+   "front": "Three syllabus examples of discontinuous variation",
+   "back": "ABO blood groups, seed shape in peas, seed colour in peas."
+  },
+  {
+   "sub": "18.1",
+   "tier": "core",
+   "front": "Graph for continuous variation data",
+   "back": "A histogram, with the bars touching."
+  },
+  {
+   "sub": "18.1",
+   "tier": "core",
+   "front": "Graph for discontinuous variation data",
+   "back": "A bar chart, with gaps between the bars."
+  },
+  {
+   "sub": "18.1",
+   "tier": "core",
+   "front": "Shape of a histogram for a large sample of a continuous feature",
+   "back": "Roughly bell-shaped: most near the middle, few at the extremes."
+  },
+  {
+   "sub": "18.1",
+   "tier": "core",
+   "front": "Mutation",
+   "back": "Genetic change."
+  },
+  {
+   "sub": "18.1",
+   "tier": "core",
+   "front": "How new alleles are formed",
+   "back": "By mutation."
+  },
+  {
+   "sub": "18.1",
+   "tier": "core",
+   "front": "Factors that increase the rate of mutation",
+   "back": "Ionising radiation (e.g. X-rays, gamma rays) and some chemicals (e.g. in tobacco smoke)."
+  },
+  {
+   "sub": "18.1",
+   "tier": "core",
+   "front": "Are most mutations harmful?",
+   "back": "Most have no effect or are harmful; a few are advantageous."
+  },
+  {
+   "sub": "18.1",
+   "tier": "core",
+   "front": "Can a scar or trained muscles be inherited?",
+   "back": "No. Only genetic variation is passed on to offspring."
+  },
+  {
+   "sub": "18.1",
+   "tier": "supplement",
+   "front": "Gene mutation",
+   "back": "A random change in the base sequence of DNA."
+  },
+  {
+   "sub": "18.1",
+   "tier": "supplement",
+   "front": "Four sources of genetic variation in populations",
+   "back": "Mutation, meiosis, random mating and random fertilisation."
+  },
+  {
+   "sub": "18.1",
+   "tier": "supplement",
+   "front": "How meiosis causes variation",
+   "back": "Gametes receive different combinations of alleles."
+  },
+  {
+   "sub": "18.1",
+   "tier": "supplement",
+   "front": "Only source of variation in organisms that reproduce asexually",
+   "back": "Mutation."
+  },
+  {
+   "sub": "18.1",
+   "tier": "supplement",
+   "front": "Possible effect of a gene mutation on a protein",
+   "back": "Changed amino acid sequence, so changed shape and function (or no effect)."
+  },
+  {
+   "sub": "18.2",
+   "tier": "core",
+   "front": "Adaptive feature",
+   "back": "An inherited feature that helps an organism to survive and reproduce in its environment."
+  },
+  {
+   "sub": "18.2",
+   "tier": "core",
+   "front": "Thick white fur in an Arctic animal",
+   "back": "Insulation reduces heat loss; camouflage against snow."
+  },
+  {
+   "sub": "18.2",
+   "tier": "core",
+   "front": "Very large ears in a desert fox",
+   "back": "Large surface area, so more heat is lost to the air."
+  },
+  {
+   "sub": "18.2",
+   "tier": "core",
+   "front": "Small ears in an Arctic fox",
+   "back": "Smaller surface area, so less heat is lost."
+  },
+  {
+   "sub": "18.2",
+   "tier": "core",
+   "front": "Wide, flat feet of a camel",
+   "back": "Spread its weight, so it does not sink into sand."
+  },
+  {
+   "sub": "18.2",
+   "tier": "supplement",
+   "front": "Xerophyte",
+   "back": "A plant adapted to living in dry conditions."
+  },
+  {
+   "sub": "18.2",
+   "tier": "supplement",
+   "front": "Hydrophyte",
+   "back": "A plant adapted to living in water."
+  },
+  {
+   "sub": "18.2",
+   "tier": "supplement",
+   "front": "Thick waxy cuticle in a xerophyte",
+   "back": "Waterproof; reduces evaporation from the leaf surface."
+  },
+  {
+   "sub": "18.2",
+   "tier": "supplement",
+   "front": "Sunken stomata",
+   "back": "Trap moist air, reducing the water vapour gradient, so less water vapour diffuses out."
+  },
+  {
+   "sub": "18.2",
+   "tier": "supplement",
+   "front": "Rolled leaves in marram grass",
+   "back": "Enclose stomata in humid air, reducing water loss."
+  },
+  {
+   "sub": "18.2",
+   "tier": "supplement",
+   "front": "Spines instead of leaves in a cactus",
+   "back": "Small surface area, so less water lost; also deter grazing."
+  },
+  {
+   "sub": "18.2",
+   "tier": "supplement",
+   "front": "Deep or widespread roots in a xerophyte",
+   "back": "Absorb water from deep underground or over a wide area."
+  },
+  {
+   "sub": "18.2",
+   "tier": "supplement",
+   "front": "Swollen stem of a cactus",
+   "back": "Stores water."
+  },
+  {
+   "sub": "18.2",
+   "tier": "supplement",
+   "front": "Stomata of a water lily leaf",
+   "back": "On the upper surface, in contact with the air."
+  },
+  {
+   "sub": "18.2",
+   "tier": "supplement",
+   "front": "Large air spaces in a hydrophyte",
+   "back": "Buoyancy so leaves float; store gases for submerged parts."
+  },
+  {
+   "sub": "18.2",
+   "tier": "supplement",
+   "front": "Why hydrophytes have little xylem or support tissue",
+   "back": "Water supports the plant and is all around it."
+  },
+  {
+   "sub": "18.3",
+   "tier": "core",
+   "front": "Five points of natural selection",
+   "back": "Genetic variation; many offspring; struggle for survival; better adapted reproduce more; they pass on alleles."
+  },
+  {
+   "sub": "18.3",
+   "tier": "core",
+   "front": "Resources organisms compete for",
+   "back": "Food, water, light, space and mates."
+  },
+  {
+   "sub": "18.3",
+   "tier": "core",
+   "front": "Who passes on their alleles in natural selection?",
+   "back": "Individuals better adapted to the environment, which have a greater chance of reproducing."
+  },
+  {
+   "sub": "18.3",
+   "tier": "core",
+   "front": "Selective breeding: three steps",
+   "back": "Humans select individuals with desirable features; cross them; select offspring showing the features."
+  },
+  {
+   "sub": "18.3",
+   "tier": "core",
+   "front": "How long selective breeding takes",
+   "back": "Many generations."
+  },
+  {
+   "sub": "18.3",
+   "tier": "core",
+   "front": "Example of selective breeding in livestock",
+   "back": "Dairy cattle bred for high milk yield."
+  },
+  {
+   "sub": "18.3",
+   "tier": "core",
+   "front": "Examples of selective breeding in crops",
+   "back": "Wheat with high yield, disease resistance, or short strong stems."
+  },
+  {
+   "sub": "18.3",
+   "tier": "core",
+   "front": "Drawback of selective breeding",
+   "back": "Reduced genetic variation, so a new disease could affect the whole variety."
+  },
+  {
+   "sub": "18.3",
+   "tier": "supplement",
+   "front": "Adaptation (the process)",
+   "back": "The process, resulting from natural selection, by which populations become more suited to their environment over many generations."
+  },
+  {
+   "sub": "18.3",
+   "tier": "supplement",
+   "front": "Origin of antibiotic resistance",
+   "back": "A random mutation in a bacterium."
+  },
+  {
+   "sub": "18.3",
+   "tier": "supplement",
+   "front": "What the antibiotic does in selection for resistance",
+   "back": "Kills susceptible bacteria; resistant ones survive and reproduce."
+  },
+  {
+   "sub": "18.3",
+   "tier": "supplement",
+   "front": "MRSA",
+   "back": "A strain of Staphylococcus aureus resistant to several antibiotics."
+  },
+  {
+   "sub": "18.3",
+   "tier": "supplement",
+   "front": "Why resistance spreads quickly in bacteria",
+   "back": "Rapid reproduction by binary fission and huge populations."
+  },
+  {
+   "sub": "18.3",
+   "tier": "supplement",
+   "front": "How to limit antibiotic resistance",
+   "back": "Use antibiotics only when essential; never for viral infections."
+  },
+  {
+   "sub": "18.3",
+   "tier": "supplement",
+   "front": "What selects in natural vs artificial selection",
+   "back": "Natural: the environment. Artificial: humans."
+  },
+  {
+   "sub": "18.3",
+   "tier": "supplement",
+   "front": "Which is usually faster: natural or artificial selection?",
+   "back": "Artificial selection."
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+# 1 | AS | Information representation
+
+== 1.1a | Number systems | Binary, hexadecimal, BCD and two's complement, with the arithmetic. (Syllabus 1.1, numbers)
+S: Everything in a computer is stored in binary. You need to move easily between binary, denary and hexadecimal, and to add, subtract and store negative numbers.
+<<<
+## Prefixes
+| Decimal prefix | Value | Binary prefix | Value |
+| **kilo** | 10^{3} | **kibi** | 2^{10} = 1024 |
+| **mega** | 10^{6} | **mebi** | 2^{20} |
+| **giga** | 10^{9} | **gibi** | 2^{30} |
+| **tera** | 10^{12} | **tebi** | 2^{40} |
+
+## Converting
+**Binary to denary:** add the place values. 1011 0110 = 128 + 32 + 16 + 4 + 2 = **182**.
+**Binary to hexadecimal:** group in fours from the right. 1011 0110 = **B6**.
+**Denary to binary:** take away the largest place value that fits, again and again.
+**Hexadecimal uses:** memory addresses, colour codes, error codes, MAC addresses. It is shorter than binary, with fewer mistakes, and converts easily.
+
+## Binary coded decimal
+!def Binary coded decimal (BCD) | A system in which each denary digit is stored in its own group of four bits.
+!eg 582 in BCD is **0101 1000 0010**. The patterns 1010 to 1111 are never used.
+**Uses:** digital clocks, calculators, and money, because decimal fractions are stored exactly.
+
+## Negative numbers
+!def One's complement | Every bit of the binary number is inverted.
+!def Two's complement | A way of storing signed integers in which the most significant bit has a negative place value.
+**To make a number negative:** invert the bits, then add 1.
+!eg 52 = 0011 0100. Invert: 1100 1011. Add 1: **1100 1100** = −52. Check: −128 + 64 + 8 + 4 = −52.
+In 8 bits, two's complement holds **−128 to +127**.
+
+## Adding and subtracting
+Rules: 0 + 1 = 1, 1 + 1 = 0 carry 1, 1 + 1 + 1 = 1 carry 1. To **subtract**, add the two's complement.
+```
+  0110 0100   (100)
++ 1100 1100   (−52)
+-----------
+1 0011 0000   (48; the carry out of the last bit is ignored)
+```
+!def Overflow | The result of a calculation is too large to be stored in the bits available.
+!warn In two's complement, adding two positive numbers and getting a negative answer shows overflow.
+
+## Worked example: one byte, four meanings
+What does 1001 0110 stand for?
+| Read as | Value |
+| unsigned binary | 128 + 16 + 4 + 2 = **150** |
+| two's complement | −128 + 16 + 4 + 2 = **−106** |
+| hexadecimal | **96** |
+| BCD | 9 and 6 = **96** |
+The bits do not say what they mean. The **program** decides.
+
+## A quick way to negate
+To find −44: write 44 as 0010 1100. Start from the right, copy up to and including the **first 1**, then flip the rest: 1101 0**100**.
+Check: −128 + 64 + 16 + 4 = −44.
+
+## Where each is used
+- **Hexadecimal**: colours such as #FF8800, MAC addresses, memory dumps. It is short and easy to turn into binary.
+- **BCD**: clocks, calculators and money, where each decimal digit must be exact.
+>>>
+W: A kibibyte is 1024 bytes. A kilobyte is 1000 bytes.
+W: BCD is not ordinary binary. 25 is 0010 0101 in BCD but 0001 1001 in binary.
+W: A carry out of the last bit is not always overflow when you use two's complement.
+M: Why hexadecimal is used :: **shorter** than binary and **easier to read**, so **fewer errors**
+M: Overflow :: the result **cannot be represented** in the **number of bits** available
+M: Two's complement of a number :: **invert all the bits** and **add 1**
+C: What is the 8-bit two's complement value 1111 0110 in denary? | 246 | *−10 | −118 | −9 | −128 + 64 + 32 + 16 + 4 + 2.
+C: What is 3A in hexadecimal as denary? | 310 | 48 | *58 | 45 | 3 × 16 + 10.
+C: How is 907 stored in BCD? | *1001 0000 0111 | 0011 1000 1011 | 1001 0111 | 1001 1010 0111 | One group of four bits for each digit.
+C: What is the range of a 6-bit two's complement integer? | −31 to +31 | 0 to 63 | *−32 to +31 | −64 to +63 | −2 to the power 5, up to 2 to the power 5 minus 1.
+C: What is 1101 0100 as an 8-bit two's complement integer? | 212 | −84 | *−44 | 84 | −128 + 64 + 16 + 4.
+C: What is 200 in hexadecimal? | *C8 | 8C | D8 | 128 | 12 × 16 + 8.
+C: Which cannot be a BCD digit? | 1001 | *1100 | 0000 | 0111 | BCD digits go only from 0000 to 1001.
+C: How many bytes are in 4 KiB? | 4000 | *4096 | 4024 | 32 768 | 4 × 1024.
+C: Adding 0110 0100 and 0011 0010 in 8-bit two's complement gives 1001 0110. What has happened? | underflow | a parity error | nothing unusual | *overflow | 100 + 50 = 150 is above 127, so the sign is wrong.
+Q: [4] Show how a computer works out 45 − 70 in 8-bit two's complement binary, and check your answer in denary.
++ 45 as 0010 1101 :: 0010 1101|00101101
++ 70 as 0100 0110 and −70 as 1011 1010 :: 1011 1010|10111010
++ sum 1110 0111 :: 1110 0111|11100111
++ equals −25 :: −25|-25
+A: 45 = 0010 1101. 70 = 0100 0110, so −70 = 1011 1010. Adding: 0010 1101 + 1011 1010 = 1110 0111. Check: −128 + 64 + 32 + 4 + 2 + 1 = −25.
+Q: [4] Convert the denary number −93 to 8-bit two's complement and to hexadecimal, showing your working.
++ 93 = 0101 1101 :: 0101 1101|01011101
++ invert: 1010 0010 :: 1010 0010|10100010|invert|flip
++ add 1: 1010 0011 :: 1010 0011|10100011
++ A3 :: a3
+A: 93 = 64 + 16 + 8 + 4 + 1 = 0101 1101. Invert the bits to get 1010 0010, then add 1 to get 1010 0011. In groups of four this is 1010 = A and 0011 = 3, so it is A3.
+
+== 1.1b | Characters, images and sound | How text, pictures and music become bits. (Syllabus 1.1 characters, 1.2)
+S: Text uses a code for each character. Images are stored as pixels or as drawing instructions. Sound is measured many times a second.
+<<<
+## Text
+!def Character set | All the characters a computer can represent, each with its own binary code.
+| Code | Bits | Characters |
+| **ASCII** | 7 | 128: English letters, digits, symbols, control codes |
+| **Extended ASCII** | 8 | 256: adds accents and some symbols |
+| **Unicode** | up to 32 | almost every language and emoji; its first 128 match ASCII |
+Unicode needs more storage for each character.
+
+## Bitmap images
+!def Pixel | The smallest picture element that can be given its own colour.
+!def Colour depth | The number of bits used to store the colour of each pixel (also called bit depth).
+**Image resolution** is the number of pixels wide × high. **Screen resolution** is the number of pixels a display can show.
+A **file header** stores data about the image: file type, width, height, colour depth, compression used.
+!eq File size (bits) = width × height × colour depth | then divide by 8 for bytes; the header adds a little
+!eg 1200 × 800 pixels at 24 bits: 1200 × 800 × 24 = 23 040 000 bits = **2 880 000 bytes**, about 2.75 MiB.
+Higher resolution or colour depth gives a better picture and a bigger file.
+
+## Vector graphics
+!def Vector graphic | An image stored as a list of drawing objects, each with its properties.
+**Drawing object:** a circle, line or curve. **Property:** centre, radius, line colour, fill. **Drawing list:** all the objects in the image.
+| | Bitmap | Vector |
+| **Best for** | photographs | logos, plans, diagrams |
+| **Enlarging** | becomes blocky (pixelated) | stays sharp: it is redrawn |
+| **File size** | large | usually small |
+| **Editing** | pixel by pixel | object by object |
+
+## Sound
+Sound is **analogue**: it changes continuously. A computer needs **digital** data.
+!def Sampling | Measuring the amplitude of a sound wave at regular intervals.
+!def Sampling rate | The number of samples taken per second, in hertz.
+!def Sampling resolution | The number of bits used to store each sample.
+!fig sampling | Each sample is stored as the nearest level available. More samples and more levels follow the wave more closely.
+!eq File size (bits) = sampling rate × sampling resolution × seconds × channels
+!eg 10 s of mono sound at 44 100 Hz and 16 bits: 7 056 000 bits = **882 000 bytes**.
+
+## Worked example: three file sizes
+1. **Image**: 1200 × 800 pixels with 16 777 216 colours. 2²⁴ = 16 777 216, so the depth is 24 bits. Size = 1200 × 800 × 24 ÷ 8 = 2 880 000 bytes, or 2880 KB.
+2. **Sound**: 20 s, stereo, 44 100 Hz, 16 bits. Size = 20 × 2 × 44 100 × 16 ÷ 8 = 3 528 000 bytes, about 3.5 MB.
+3. **Text**: 5000 characters in 8-bit extended ASCII = 5000 bytes. The same text in 16-bit Unicode is 10 000 bytes.
+!exam Write the multiplication out before you use the calculator. The method earns marks even if the last figure slips.
+
+## Bitmap or vector?
+| Task | Best | Why |
+| holiday photo | bitmap | every pixel is different |
+| road sign to print at any size | vector | shapes are drawn again, with no blur |
+| editing one hair in a portrait | bitmap | works pixel by pixel |
+| floor plan | vector | each wall can be moved alone |
+>>>
+W: Image resolution is a number of pixels. It is not the same as colour depth.
+W: A higher sampling rate gives more samples per second. A higher sampling resolution makes each one more accurate.
+W: The file header is extra. Estimates from the formula are always a little low.
+M: Drawing list :: the **set of commands** for **each object** and its **properties** that make up the image
+M: Effect of a higher sampling resolution :: **more accurate** amplitude (smaller quantisation error) but a **larger file**
+M: Why vectors suit a logo :: can be **enlarged without losing quality**, as the image is **recalculated**
+C: How many bytes are needed for a 100 × 80 image with 256 colours, ignoring the header? | 64 000 | *8 000 | 1 000 | 2 048 000 | 256 colours need 8 bits, or one byte, a pixel.
+C: What does the header of a bitmap file contain? | the drawing list | *the width, height and colour depth | the sampling rate | the author's password | It tells the software how to read the pixels.
+C: What happens if the sampling rate is doubled? | file size stays the same | file size is squared | *file size doubles and the sound is closer to the original | each sample uses twice as many bits | Twice as many samples.
+C: Which is a property of a drawing object? | the circle | *the line thickness | the drawing list | the pixel | It describes how the object looks.
+C: How many bits per pixel are needed for 1000 colours? | 9 | 100 | *10 | 1000 | 2⁹ = 512 is too few, 2¹⁰ = 1024 is enough.
+C: What is the size of a 640 × 480 image with a depth of 8 bits? | 2 457 600 bytes | *307 200 bytes | 38 400 bytes | 1120 bytes | One byte for each pixel.
+C: A drawing is enlarged ten times and stays sharp. What kind of image is it? | *vector | bitmap | JPEG | screenshot | Its shapes are worked out again.
+C: What does a higher sampling resolution give? | more samples each second | a shorter recording | a smaller file | *smaller errors in each sample | More levels fit the wave more closely.
+C: Why is Unicode needed as well as ASCII? | it stores each character in fewer bits | it is only for numbers | *it can store the characters of many languages | it compresses text | ASCII has only 128 codes.
+Q: [4] A student records a 30-second voice message in mono at 8 000 Hz with 8-bit samples. Calculate the size in bytes, and explain one effect of raising the sampling rate.
++ method: 8 000 × 8 × 30 :: 1920000|1 920 000|1,920,000|8 000 × 30|8000 × 30|8000 x 30
++ size is 240 000 bytes :: 240000|240 000|240,000
++ more samples each second, so closer to the original sound :: closer|accurate|quality|clearer
++ larger file :: larger|bigger|more storage
+A: 8 000 × 8 × 30 = 1 920 000 bits, which is 240 000 bytes. A higher sampling rate takes more samples each second, so the recording is closer to the original sound, but the file is larger.
+Q: [4] A photo is 2000 × 1500 pixels with 256 colours. Calculate its size in megabytes, and explain the effect of using a depth of 4 bits.
++ 256 colours = 8 bits or 1 byte :: 8 bits|1 byte|one byte
++ 3 000 000 bytes = 3 MB :: 3 mb|3 000 000|3000000|3mb
++ 4 bits halves the size :: half|halve|1.5
++ only 16 colours, so banding or poorer picture :: 16
+A: 256 colours need 8 bits, or 1 byte, for each pixel. The size is 2000 × 1500 × 1 = 3 000 000 bytes = 3 MB. With 4 bits the file is halved to 1.5 MB, but only 16 colours are possible, so smooth areas such as sky show bands.
+
+== 1.3 | Compression | Make files smaller, with or without losing anything.
+S: Compression reduces the number of bits needed. Lossless methods give back exactly what went in. Lossy methods throw away detail that people hardly notice.
+<<<
+## Why compress?
+Smaller files need less storage, move faster over a network, use less bandwidth and make streaming possible.
+
+## Lossy and lossless
+!def Lossless compression | The original data can be rebuilt exactly from the compressed file.
+!def Lossy compression | Some data is removed for good, so the original cannot be rebuilt exactly.
+| | Lossless | Lossy |
+| **File size** | smaller | much smaller |
+| **Quality** | unchanged | a little lost |
+| **Use for** | text, program code, medical images | photographs, music, video for streaming |
+**Never** use lossy compression for text or programs: one changed character could ruin them.
+
+## Run-length encoding
+!def Run-length encoding (RLE) | A lossless method that replaces a run of repeated values with one copy of the value and a count.
+!eg WWWWWWBBBWW becomes **6W 3B 2W**. Eleven values become three pairs.
+It works well with large areas of one colour, as in logos. If few values repeat, the "compressed" file may be **bigger**.
+
+## Methods for each kind of file
+| File | Lossless | Lossy |
+| **Text** | RLE for repeated letters; a dictionary of repeated words | not suitable |
+| **Bitmap** | RLE on pixels of the same colour | lower resolution or colour depth; merge similar colours |
+| **Vector** | already small; repeated objects can be listed once | rarely needed: remove tiny details |
+| **Sound** | RLE on repeated samples | remove sounds people cannot hear; lower sampling rate or resolution |
+!def Perceptual coding | Removing parts of a sound or image that people cannot hear or see.
+!eg A quiet note at the same moment as a loud one of nearly the same pitch is masked, so it can be left out.
+
+## Worked example: does RLE help?
+| Row of pixels | As it is | With RLE (count, colour) |
+| WWWWWWWWWWBBBBBB | 16 bytes | 10 W 6 B = 4 bytes |
+| WBWBWBWB | 8 bytes | 1 W 1 B 1 W 1 B … = **16 bytes** |
+RLE can make a file **larger** if neighbours rarely match. This is why it suits icons and not photos.
+
+## Compression ratio
+A 12 MB bitmap becomes a 1.5 MB JPEG. Ratio = 12 ÷ 1.5 = **8 : 1**. The reduction is 10.5 ÷ 12 = 87.5%.
+
+## Choosing: ask one question
+**Will anyone notice, or be harmed, if some data is gone?**
+- program code, bank records, text: yes, so **lossless**
+- a song on a phone, a video call: hardly, so **lossy**
+- a medical scan: perhaps, so be careful
+>>>
+W: Lossless does not mean "no change in size". It means the original can be rebuilt.
+W: Lossy files cannot be turned back into the original.
+W: RLE can make a file bigger if there are few repeats.
+M: Lossless compression :: the **original file can be reconstructed exactly**, with **no data lost**
+M: RLE :: **repeated consecutive values** are stored as **one value and a count**
+M: Why music can be compressed with loss :: sounds that **humans cannot hear** are removed, with **little noticeable** change
+C: Which file should always be compressed without loss? | a holiday photo | a song for streaming | *a program's source code | a video call | One changed character can break it.
+C: Which row of pixels is reduced most by RLE? | RGBRGBRG | *RRRRRRRR | RGRGRGRG | RBGYWKPO | One value and one count.
+C: Which reduces the size of a sound file with loss? | storing it with run-length encoding | *lowering the sampling resolution | adding a header | using Unicode | Detail in each sample is thrown away.
+C: Why is compression needed for video calls? | to raise quality | *to send data fast enough over limited bandwidth | to encrypt the call | to store sound as vectors | Fewer bits a second are needed.
+C: A 60 MB file is compressed to 12 MB. What is the ratio? | 1 : 5 of the original, larger | *5 : 1 | 48 : 1 | 72 : 1 | 60 ÷ 12.
+C: RLE is used on ABABAB with one byte for each count and letter. What happens? | it halves | *the file gets larger | it stays the same | data is lost | Each letter needs two bytes.
+C: Which stores 8 red, 2 blue, 8 red with RLE? | 16R 2B | *8R 2B 8R | 18RB | R B R | The order of runs must be kept.
+C: What does perceptual coding remove from music? | the loudest notes | *sounds people can hardly hear | the words | every second sample | For example, a quiet sound hidden by a loud one.
+C: Why must a program file be compressed without loss? | *one changed bit could stop it working | programs are too small | it has no text | lossy is slower | Every instruction must be exact.
+Q: [4] A company logo has four flat colours. Explain why RLE is a suitable way to compress its bitmap, and why lossy compression would be a poor choice.
++ large areas of the same colour :: same colour|areas
++ long runs of identical pixels :: run|identical|consecutive|repeated
++ stored as a colour and a count, so far fewer values :: count|number of times|how many
++ lossy would blur edges, or change colours that must be exact :: blur|exact|edge|sharp|lost|quality
+A: The logo has large areas of the same colour, so there are long runs of identical pixels. RLE stores each run as one colour and a count, which needs far fewer values. Lossy compression would blur the sharp edges and could change the exact colours of the brand.
+Q: [4] A music service offers "standard" files of 4 MB and "lossless" files of 28 MB for the same song. Explain the difference and why someone might choose each.
++ standard removes data, cannot be restored :: remove|permanent|cannot be restored|discard|lost
++ such as sounds that people do not hear :: hear|perceptual
++ lossless can be rebuilt exactly :: exact|rebuilt|original
++ choice: mobile data or storage against quality for editing or good speakers :: storage|download|data plan|stream|quality|speakers
+A: The standard file has had data permanently removed, mostly sounds that people can hardly hear. The lossless file can be rebuilt exactly as it was recorded. A person on a phone may choose the small file to save storage and stream it easily. Someone with good speakers, or who edits music, may choose the large one.

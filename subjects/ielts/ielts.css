@@ -1,0 +1,62 @@
+/* Fresh IELTS: what the lesson site adds to Quilio's layout (app.css). */
+:root { --py: var(--body); }
+
+/* ---------- start screen: the band calculator ---------- */
+
+.band-big { display: flex; align-items: baseline; gap: 10px; } .band-big b { font: 300 64px/1 var(--display); color: var(--accent-2); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .band-big span { font-size: 14px; color: var(--ink-3); }
+.band-rows { display: grid; gap: 8px; }
+.band-row { display: grid; grid-template-columns: 78px 1fr 34px; gap: 10px; align-items: center; font-size: 14.5px; color: var(--ink-2); }
+.band-row b { font-weight: 500; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+.band-row input { width: 100%; accent-color: var(--accent); height: 24px; margin: 0; }
+.band-note { font: 400 14px/1.45 var(--body); color: var(--ink-2); } .band-note b { color: var(--ink); }
+
+/* ---------- what to study next ---------- */
+.band-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.band-chips span { display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--tint); font-size: 13.5px; color: var(--ink-2); } .band-chips b { font-weight: 500; font-size: 16px; color: var(--accent-2); }
+
+/* ---------- lessons ---------- */
+.say { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--accent); vertical-align: middle; padding: 0; }
+.say:hover { border-color: var(--accent); background: var(--tint); } .say svg { width: 17px; height: 17px; }
+.ex { display: flex; gap: 14px; align-items: flex-start; padding: 12px 16px; border-radius: 12px; background: #f4fbf9; border: 1px solid var(--line-2); margin: 10px 0; }
+.ex > div { display: grid; gap: 3px; min-width: 0; }
+.ex-t { font: 400 18px/1.5 var(--body); color: var(--ink); } .ex-n { font: italic 400 15.5px/1.45 var(--body); color: var(--ink-2); }
+.call.def b.term { font-weight: 600; margin-right: 8px; }
+.formulas .pat { font: 400 17px/1.4 var(--body); color: var(--ink); }
+.try-test { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; margin: 26px 0 0; color: var(--ink); border-left: 3px solid var(--hue, var(--accent)); }
+.try-test:hover { background: #fff; color: var(--ink); } .try-test span { display: grid; gap: 2px; } .try-test b { font-weight: 500; font-size: 17px; } .try-test small { font: 400 14.5px/1.4 var(--body); color: var(--ink-2); }
+
+/* "Hide the words" in a Listening lesson: hear a line and answer it before you read it */
+.hear-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 16px; margin: 14px 0 0; } .hear-bar span { display: grid; gap: 2px; } .hear-bar b { font-weight: 500; font-size: 16px; } .hear-bar small { font: 400 14.5px/1.4 var(--body); color: var(--ink-2); } .hear-bar .chip { flex: none; }
+.show-w { display: none; justify-self: start; font-family: var(--display); } .hear-bar .chip { font-family: var(--display); } .q-top .say { align-self: flex-start; }
+.hear-only .hearable:not(.is-shown) .heard, .hear-only .hearable:not(.is-shown) .heard * { color: transparent; background: #dcebe7; border-radius: 4px; user-select: none; box-decoration-break: clone; -webkit-box-decoration-break: clone; border-color: transparent; text-decoration: none; }
+.hear-only .ex.hearable:not(.is-shown) .ex-n { display: none; } .hear-only .ex.hearable:not(.is-shown) .show-w { display: inline-flex; }
+@media (max-width: 620px) { .hear-bar { display: grid; justify-items: start; gap: 8px; } }
+.lesson-fig { margin: 16px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.lesson-fig .chart > svg { max-width: 560px; margin: 0 auto; } .chart .chart-data .tb { margin-top: 8px; }
+
+/* ---------- glossary and flashcards ---------- */
+.filterbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.filterbar input { flex: 1 1 260px; height: 36px; border-radius: 999px; border: 1px solid var(--line); background: #fff; padding: 0 14px; font: 400 15px var(--display); color: var(--ink); }
+.voc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.voc-item { display: grid; grid-template-columns: minmax(110px, auto) 1fr auto; gap: 12px; align-items: baseline; padding: 10px 14px; border-left: 3px solid var(--hue); }
+.voc-item b { font-weight: 500; font-size: 16.5px; } .voc-item .en { font: 400 15px/1.4 var(--body); color: var(--ink-2); min-width: 0; } .voc-item > a { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.fc-opts { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+.fc-opts select { height: 36px; border-radius: 999px; border: 1px solid var(--line); background: #fff; padding: 0 12px; font: 500 14px var(--display); color: var(--ink); }
+.fc { max-width: 560px; min-height: 260px; margin: 0 auto; display: grid; place-items: center; padding: 28px; text-align: center; cursor: pointer; background: #fff; }
+.fc-face { display: grid; gap: 10px; justify-items: center; }
+.fc-term { font: 300 clamp(34px, 6vw, 52px)/1.1 var(--display); color: var(--ink); } .fc-en { font: 400 22px/1.4 var(--body); color: var(--ink); } .fc-en2 { font: 400 16px/1.4 var(--body); color: var(--ink-3); } .fc-face a { font-size: 13px; }
+.fc-row { display: flex; gap: 10px; justify-content: center; margin: 16px 0 8px; } .fc-row .btn { min-width: 130px; }
+.fc-stat { text-align: center; font-size: 13.5px; color: var(--ink-3); margin-top: 10px; }
+
+/* keep the calculator clear of the floating GIS Points button on the right */
+@media (max-width: 980px) {
+
+   .voc-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .band-big b { font-size: 48px; }
+
+  .voc-item { grid-template-columns: 1fr; gap: 2px; } .voc-item > a { display: none; }
+
+}
+@media (pointer: coarse) { .say { width: 44px; height: 44px; } #bar .search input { font-size: 16px; } .band-row input { height: 34px; } }

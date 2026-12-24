@@ -126,14 +126,18 @@ h1 em {
 @media (max-width: 900px) { .site-nav .nav-points { display: none; } }
 @media (max-width: 640px) {
   :root { --header-h: 58px; }
-  .site-nav .nav-science, .nav-long { display: none; }
+  .nav-long { display: none; }
   .site-nav .nav-beyond::before { display: none; }
   .site-nav a { padding-inline: .6rem; font-size: .9rem; }
+  .site-nav { min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }  /* phones: the links scroll sideways */
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a { flex: none; }
   .brand { font-size: 1.3rem; }
   .brand img { width: 32px; height: 32px; }
 }
 @media (max-width: 380px) { .site-nav a { padding-inline: .45rem; font-size: .85rem; } }
 </style>
+<script>/* Page-view counts (GoatCounter: no cookies, no personal data), live site only */(function(){if(!/^(www\.)?gisfresh\.me$/.test(location.hostname)||document.querySelector('script[data-goatcounter]'))return;var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://gisfresh.goatcounter.com/count');document.head.appendChild(s);})();</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -143,7 +147,7 @@ h1 em {
     <nav class="site-nav" aria-label="Main navigation">
       <a href="/#subjects">Subjects</a>
       <a class="nav-beyond" href="/beyond/">Beyond</a>
-      <a class="nav-science" href="/subjects/science.html">Science hub</a>
+      <a class="nav-science" href="/since-1958/" title="Since 1958: Beyond. Global Nominee and Best Global Connection, Kuala Lumpur">Since 1958</a>
       <a class="nav-points" href="/points.html">GIS Points</a>
       <a href="/contacts.html">About<span class="nav-long">&nbsp;us &amp; contacts</span></a>
     </nav>

@@ -1,0 +1,1229 @@
+{
+ "topic": "t21",
+ "subtopics": [
+  {
+   "code": "21.1",
+   "title": "Biotechnology and genetic modification",
+   "from": [
+    "lesson-gis-y10-biotech-intro",
+    "lesson-t21-detail-biotechnology",
+    "lesson-t21",
+    "lesson-t21-detail-industrial"
+   ],
+   "first": "Biotechnology uses living organisms, mostly microorganisms, or their enzymes to make useful products. Bacteria are especially useful because they multiply very fast and can make complex molecules such as proteins; they also carry plasmids and raise few ethical concerns.",
+   "notes": [
+    "## What biotechnology is",
+    "!def Biotechnology | The use of living organisms, usually microorganisms, or the enzymes they make, to produce useful products.",
+    "- Organisms used in this topic: **yeast** (a single-celled fungus), **bacteria**, and the fungi that make penicillin and mycoprotein.",
+    "- Products: foods (bread, lactose-free milk, mycoprotein), fuels (ethanol), enzymes (pectinase, washing powder enzymes) and medicines (insulin, penicillin).",
+    "- Genetic modification extends biotechnology by giving organisms genes they did not have before.",
+    "## Why bacteria are useful",
+    "Bacteria are useful in biotechnology and genetic modification due to two features:",
+    "- **Rapid reproduction rate**: they divide by binary fission, some as often as every 20 minutes in good conditions, so huge numbers, and large amounts of product, are produced in a short time.",
+    "- **Ability to make complex molecules**: they make proteins, including enzymes and, when genetically modified, human proteins such as insulin.",
+    "!key Rapid reproduction + ability to make complex molecules: learn these two in the syllabus wording.",
+    "- Bacteria can be grown in fermenters on relatively cheap nutrients and the product collected from the culture.",
+    "## Further reasons [Extended]",
+    "- **Few ethical concerns** over their manipulation and growth: bacteria can be grown, modified and destroyed in huge numbers, which raises far fewer concerns than genetic work with animals.",
+    "- **The presence of plasmids**: plasmids are small circles of DNA, separate from the main circular chromosome. A plasmid can be cut open, given a new gene and put back into a bacterium, where it is copied each time the bacterium divides.",
+    "| Feature | Why it helps | Tier |",
+    "| Rapid reproduction | Large populations, and much product, quickly | Core |",
+    "| Make complex molecules | Can produce proteins such as enzymes and insulin | Core |",
+    "| Few ethical concerns | Can be grown and destroyed in bulk | Extended |",
+    "| Plasmids | Carry new genes into the cell; copied when the cell divides | Extended |",
+    "!warn Bacteria have no nucleus. A plasmid is a small loop of DNA in the cytoplasm, not a nucleus and not a protein."
+   ],
+   "watch": [
+    "Saying yeast is a bacterium. Yeast is a single-celled fungus.",
+    "Calling a plasmid the nucleus of a bacterium. Bacteria have no nucleus; a plasmid is a small ring of DNA.",
+    "Writing only \"bacteria grow fast\". Say rapid reproduction rate and the ability to make complex molecules."
+   ],
+   "marks": [
+    [
+     "Why bacteria are useful in biotechnology and genetic modification",
+     "**rapid reproduction** rate ; can make **complex molecules** / proteins"
+    ],
+    [
+     "Why rapid reproduction matters",
+     "large **numbers** of bacteria / large amounts of **product** in a **short time**"
+    ],
+    [
+     "Examples of complex molecules bacteria make",
+     "**proteins** / **enzymes** / human **insulin** (when modified)"
+    ],
+    [
+     "Define biotechnology",
+     "using **living organisms** / microorganisms (or their enzymes) ; to make **useful products**"
+    ],
+    [
+     "Ethical reason bacteria are used [Extended]",
+     "**few ethical concerns** over their **manipulation and growth**"
+    ],
+    [
+     "Why plasmids make bacteria useful [Extended]",
+     "**plasmids** present ; can be **cut** and given a **new gene** ; put back in bacteria / **copied** when bacteria divide"
+    ],
+    [
+     "What a plasmid is [Extended]",
+     "small **circle / ring of DNA** ; separate from the main (circular) chromosome"
+    ]
+   ]
+  },
+  {
+   "code": "21.2",
+   "title": "Biotechnology",
+   "from": [
+    "lesson-gis-y10-biotech-intro",
+    "lesson-t21-detail-biotechnology",
+    "lesson-t21",
+    "lesson-gis-y10-fermenters",
+    "lesson-t21-detail-industrial"
+   ],
+   "first": "Yeast respiring without oxygen makes ethanol for fuel and carbon dioxide that raises bread. Enzymes from microorganisms clarify fruit juice, digest stains in washing powders and remove lactose from milk. Fermenters grow bacteria and fungi on a huge scale under tightly controlled conditions.",
+   "notes": [
+    "## Anaerobic respiration in yeast",
+    "!eq glucose -> ethanol + carbon dioxide",
+    "- When oxygen is in short supply, yeast respires **anaerobically**. Less energy is released than in aerobic respiration, but enough for the yeast to grow.",
+    "- Both products are useful: **ethanol** in biofuel production, **carbon dioxide** in bread-making.",
+    "## Ethanol for biofuels",
+    "- Crops rich in sugar or starch, such as **sugar cane** or **maize**, supply sugar (starch is first broken down to sugar).",
+    "- Yeast is added in a large container **without oxygen** and respires **anaerobically**, converting the sugar into **ethanol** and carbon dioxide.",
+    "- The ethanol is separated (distilled) from the mixture and used as a **fuel**, alone or mixed with petrol.",
+    "- Biofuels are renewable, because new crops can be grown, but land used for fuel crops cannot grow food, and clearing forest for them destroys habitats.",
+    "## Bread-making",
+    "- Flour, water, sugar and yeast are mixed and kneaded into a dough, then left in a **warm** place so the yeast's enzymes work near their optimum.",
+    "- Oxygen in the dough is soon used up, and the yeast respires **anaerobically**.",
+    "- **Carbon dioxide** forms bubbles trapped in the dough, so the **dough rises**.",
+    "- During baking the high temperature kills the yeast, the gas bubbles expand and the **ethanol evaporates**.",
+    "| Feature | Bread-making | Biofuel production |",
+    "| Type of respiration | Anaerobic | Anaerobic |",
+    "| Useful product | Carbon dioxide | Ethanol |",
+    "| What it does | Bubbles make the dough rise | Burned as a fuel |",
+    "| Other product | Ethanol evaporates on baking | Carbon dioxide released |",
+    "## Pectinase in fruit juice production",
+    "- **Pectin** is a substance in plant cell walls that holds the cells together.",
+    "- **Pectinase** breaks down pectin, so the cell walls break down more easily and **more juice is released** from the fruit; the juice is also **clearer**, because pectin makes juice cloudy.",
+    "- Investigation: equal masses of apple pulp, one with pectinase and one with the same volume of water (or boiled pectinase) as a control; same temperature and time; filter and measure the volume of juice collected in a set time. Pectinase gives more, clearer juice.",
+    "- Keep constant: mass and type of fruit, temperature, volume and concentration of enzyme, incubation and filtering time. Repeating at a range of temperatures shows the enzyme's optimum.",
+    "## Biological washing powders",
+    "- Contain enzymes: **proteases** (protein stains such as blood and egg → amino acids), **lipases** (fat and oil stains → fatty acids and glycerol) and often amylases (starch → simple sugars).",
+    "- The products are **small and soluble**, so they dissolve and are **washed away**.",
+    "- They work at **lower temperatures** than non-biological powders, saving energy and protecting delicate fabrics; very hot washes **denature** the enzymes.",
+    "### Investigating biological washing powders",
+    "- Stain equal pieces of the same cloth with the same volume of, for example, egg.",
+    "- Wash each in the same volume of water with the same mass of biological or non-biological powder (and a water-only control) at a range of temperatures, for the same time and with the same stirring.",
+    "- Compare stain removal, for example by the time taken for the stain to disappear or by the area of stain left; repeat and calculate means.",
+    "- Typical result: biological powder removes the stain best at moderate temperatures (about 30–40 °C) and less well at high temperatures, where its enzymes are denatured.",
+    "## Lactase and lactose-free milk [Extended]",
+    "- **Lactose** is the sugar in milk. **Lactase** breaks it down into **glucose and galactose**.",
+    "- People who are **lactose intolerant** make little lactase; undigested lactose is fermented by bacteria in the large intestine, causing gas, bloating and diarrhoea.",
+    "- Adding lactase to milk during processing (often as immobilised enzyme) breaks down the lactose before the milk is drunk, so lactose-intolerant people can still get the protein and calcium in milk. Lactose-free milk tastes slightly sweeter.",
+    "## Fermenters [Extended]",
+    "Fermenters are large vessels used for the **large-scale production** of useful products by **bacteria and fungi**.",
+    "| Product | Microorganism | Use |",
+    "| Insulin | Genetically modified bacteria | Treating type 1 diabetes |",
+    "| Penicillin | The fungus Penicillium | Antibiotic |",
+    "| Mycoprotein | The fungus Fusarium | Protein-rich meat substitute, high in fibre, low in fat |",
+    "- Everything is sterilised (with steam) first, and the air supplied is filtered, so no other microorganisms compete or contaminate the product.",
+    "- A **stirrer** (paddles) mixes the contents, spreading heat, nutrients and oxygen evenly.",
+    "## Conditions controlled in a fermenter [Extended]",
+    "| Condition | How it is controlled | Why |",
+    "| Temperature | Water jacket (cooling water); temperature probe | Kept at the optimum for the microorganism's enzymes: respiration releases heat; too high denatures enzymes; too low slows growth |",
+    "| pH | pH probe; acid or alkali added | Kept at the optimum for enzyme activity; waste products can change the pH |",
+    "| Oxygen | Sterile air bubbled in | For aerobic respiration, which releases energy for growth (not supplied when yeast makes ethanol) |",
+    "| Nutrient supply | Medium added, e.g. glucose and a nitrogen source | Glucose gives energy through respiration; nitrogen (amino acids or ammonium salts) is needed to make proteins |",
+    "| Waste products | Removed / drawn off | Can be toxic or change the pH, slowing growth |",
+    "!exam Pair each condition with its reason in one sentence, for example: \"the temperature is kept at the optimum, because a higher temperature would denature the enzymes\"."
+   ],
+   "watch": [
+    "Saying dough rises because of oxygen or ethanol. Carbon dioxide makes it rise; the ethanol evaporates on baking.",
+    "Saying enzymes in washing powder are killed by heat. Enzymes are not alive: they are denatured.",
+    "Confusing lactase (the enzyme) with lactose (the sugar).",
+    "Saying the stirrer supplies oxygen. Sterile air supplies oxygen; the stirrer mixes it in.",
+    "Saying every fermenter needs oxygen. Yeast making ethanol needs anaerobic conditions."
+   ],
+   "marks": [
+    [
+     "Word equation for anaerobic respiration in yeast",
+     "**glucose → ethanol + carbon dioxide**"
+    ],
+    [
+     "Role of yeast in biofuel production",
+     "respires **anaerobically** ; uses **sugar** from crops (maize / sugar cane) ; makes **ethanol** ; ethanol used as **fuel**"
+    ],
+    [
+     "Role of yeast in bread-making",
+     "**anaerobic** respiration ; **carbon dioxide** produced ; bubbles make **dough rise** ; ethanol **evaporates** on baking"
+    ],
+    [
+     "Use of pectinase in fruit juice production",
+     "breaks down **pectin** (in cell walls) ; **more juice** released ; juice **clearer**"
+    ],
+    [
+     "How biological washing powders remove stains",
+     "contain **enzymes** / **protease** and **lipase** ; break down stains into **small soluble** molecules ; **washed away**"
+    ],
+    [
+     "Advantage of biological washing powders",
+     "work at **lower temperatures** ; save **energy** / protect fabrics"
+    ],
+    [
+     "Washing powder investigation: variables to control",
+     "same **stain** / cloth ; same **mass of powder** / volume of water ; same **temperature** / **time** ; **control** without enzymes"
+    ],
+    [
+     "Use of lactase [Extended]",
+     "breaks down **lactose** ; into **glucose and galactose** ; **lactose-free** milk for **lactose intolerant** people"
+    ],
+    [
+     "Products made in fermenters [Extended]",
+     "**insulin** (bacteria) ; **penicillin** (fungus) ; **mycoprotein** (fungus)"
+    ],
+    [
+     "Controlling temperature in a fermenter [Extended]",
+     "**water jacket** / cooling ; respiration releases **heat** ; kept at **optimum** ; too high **denatures enzymes**"
+    ],
+    [
+     "Controlling pH, oxygen, nutrients and waste [Extended]",
+     "pH at **optimum** for enzymes ; **oxygen** for **aerobic respiration** ; **glucose** for energy, **nitrogen** for proteins ; **waste removed** as **toxic**"
+    ]
+   ]
+  },
+  {
+   "code": "21.3",
+   "title": "Genetic modification",
+   "from": [
+    "lesson-gis-y10-genetic-modification",
+    "lesson-t21-detail-biotechnology",
+    "lesson-t21-detail-gm"
+   ],
+   "first": "Genetic modification changes an organism's genetic material by removing, changing or inserting individual genes. Human genes put into bacteria make human proteins such as insulin, and genes put into crops make them resistant to herbicides or insect pests, or more nutritious.",
+   "notes": [
+    "## What genetic modification is",
+    "!def Genetic modification | Changing the genetic material of an organism by removing, changing or inserting individual genes.",
+    "- A gene can come from a completely different species, because the genetic code is the same in all organisms: the same base sequence codes for the same amino acids.",
+    "## Examples of genetic modification",
+    "| Example | Gene inserted | Benefit |",
+    "| Human genes into bacteria | e.g. the human insulin gene | Bacteria produce human proteins, e.g. insulin to treat diabetes |",
+    "| Herbicide-resistant crops (e.g. soya) | A gene for resistance to a herbicide | The field can be sprayed to kill weeds without harming the crop, reducing competition |",
+    "| Insect-resistant crops (e.g. maize) | A gene, originally from a bacterium, for a protein toxic to certain insect pests | Pests that feed on the crop die; less damage, fewer insecticide sprays |",
+    "| Crops with improved nutritional qualities (e.g. Golden Rice) | Genes so that the grains make beta-carotene | The body converts it to vitamin A, helping reduce vitamin A deficiency where people eat mostly rice |",
+    "- Insulin from GM bacteria is identical to human insulin, can be made in large quantities, and avoids using animal pancreases.",
+    "## Genetic modification compared with selective breeding",
+    "- Selective breeding only uses variation already in the species, over many generations, and many genes are passed on together.",
+    "- Genetic modification adds a single chosen gene, in one step, possibly from another species.",
+    "## Making a human protein in bacteria [Extended]",
+    "The syllabus limits the process to six stages, in this order.",
+    "- **(a) Isolation of the DNA making up a human gene** using **restriction enzymes**, forming **sticky ends** (short single-stranded sections of DNA).",
+    "- **(b) Cutting of bacterial plasmid DNA** with the **same restriction enzymes**, forming **complementary sticky ends**.",
+    "- **(c) Insertion of human DNA into bacterial plasmid DNA** using **DNA ligase**, which joins the DNA, to form a **recombinant plasmid**.",
+    "- **(d) Insertion of recombinant plasmids into bacteria** (details not required).",
+    "- **(e) Multiplication of bacteria** containing recombinant plasmids: each time a bacterium divides, its plasmids are copied too.",
+    "- **(f) Expression in bacteria of the human gene** to make the **human protein**, which is then extracted and purified. Large-scale production uses a fermenter.",
+    "| Tool | What it is | Its job |",
+    "| Restriction enzyme | Enzyme that cuts DNA at a specific base sequence | Cuts out the gene; opens the plasmid |",
+    "| Sticky ends | Short single-stranded ends of DNA | Complementary ends pair up (A with T, C with G) |",
+    "| Plasmid | Small circle of bacterial DNA | Carries the gene into the bacterium |",
+    "| DNA ligase | Enzyme that joins DNA | Seals the gene into the plasmid |",
+    "| Recombinant plasmid | Plasmid containing the human gene | Inserted into bacteria |",
+    "!warn The same restriction enzyme must cut both the human DNA and the plasmid, so that the sticky ends are complementary. Ligase joins DNA; it does not cut it.",
+    "!exam The bacteria express the gene to make the protein; they do not \"make the gene\". Do not leave out the multiplication stage.",
+    "## GM crops: advantages and disadvantages [Extended]",
+    "Discuss with examples such as **soya**, **maize** and **rice**.",
+    "### Advantages",
+    "- **Higher yields**: less competition from weeds (herbicide-resistant soya) and less damage by pests (insect-resistant maize), so more food from the same land.",
+    "- **Less insecticide** needs to be sprayed on insect-resistant crops, so fewer harmless insects are killed and costs are lower.",
+    "- **Improved nutrition**, for example rice that provides a source of vitamin A.",
+    "### Disadvantages",
+    "- **GM seed can be expensive**, and farmers may have to buy new seed each year.",
+    "- **Inserted genes may spread** to wild relatives by pollen, for example producing herbicide-resistant weeds.",
+    "- **Pests may become resistant** to the toxin in insect-resistant crops (natural selection).",
+    "- Herbicide-resistant crops may lead to **heavier herbicide use**, killing more wild plants and **reducing biodiversity**; the toxin may harm insects that are not pests.",
+    "- Some people have concerns about the **safety** of eating GM food, and a GM crop alone does not solve a poor diet.",
+    "!exam \"Discuss\" needs both advantages and disadvantages, each linked to a named crop where possible."
+   ],
+   "watch": [
+    "Using different restriction enzymes for the gene and the plasmid. The sticky ends would not match.",
+    "Saying ligase cuts DNA. Restriction enzymes cut; DNA ligase joins.",
+    "Confusing genetic modification with selective breeding.",
+    "Saying herbicide-resistant crops kill weeds. The crop survives the herbicide; the herbicide kills the weeds."
+   ],
+   "marks": [
+    [
+     "Define genetic modification",
+     "changing the **genetic material** of an organism ; by **removing, changing or inserting** individual **genes**"
+    ],
+    [
+     "Human genes in bacteria",
+     "human gene **inserted into bacteria** ; bacteria make **human protein** / **insulin**"
+    ],
+    [
+     "Herbicide-resistant crops",
+     "gene for **herbicide resistance** inserted ; spray herbicide to **kill weeds** ; crop **unharmed** / less competition"
+    ],
+    [
+     "Insect-resistant crops",
+     "gene inserted ; crop makes **toxin** / protein that **kills insect pests** ; less crop damage / less **insecticide**"
+    ],
+    [
+     "Crops with improved nutritional qualities",
+     "genes inserted to improve **nutrition** ; e.g. rice makes **beta-carotene** / source of **vitamin A**"
+    ],
+    [
+     "Cutting the human gene and the plasmid [Extended]",
+     "**restriction enzyme** ; forms **sticky ends** ; **same** restriction enzyme cuts **plasmid** ; **complementary** sticky ends"
+    ],
+    [
+     "Forming a recombinant plasmid [Extended]",
+     "**DNA ligase** ; joins human DNA into **plasmid** ; **recombinant plasmid**"
+    ],
+    [
+     "After the recombinant plasmid is made [Extended]",
+     "plasmids **inserted into bacteria** ; bacteria **multiply** ; human gene **expressed** ; human **protein** made / collected"
+    ],
+    [
+     "Advantages of GM crops [Extended]",
+     "**higher yield** ; **less insecticide** / pesticide use ; **improved nutrition** (rice)"
+    ],
+    [
+     "Disadvantages of GM crops [Extended]",
+     "seed **expensive** ; genes **spread to wild plants** ; pests / weeds become **resistant** ; reduced **biodiversity** ; **safety** concerns"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "e-t21-01",
+   "tier": "core",
+   "subs": [
+    "21.2"
+   ],
+   "intro": "A student investigated the effect of temperature on the rising of bread dough. Equal masses of dough containing yeast were placed in measuring cylinders and kept at different temperatures for 60 minutes.",
+   "figs": [
+    {
+     "id": "Fig. 1.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 1.1 shows the increase in the volume of dough after 60 minutes.",
+     "x": {
+      "label": "Temperature / °C",
+      "min": 0,
+      "max": 60,
+      "step": 10
+     },
+     "y": {
+      "label": "Increase in volume / cm³",
+      "min": 0,
+      "max": 50,
+      "step": 5
+     },
+     "series": [
+      {
+       "name": "Dough",
+       "points": [
+        [
+         10,
+         4
+        ],
+        [
+         20,
+         14
+        ],
+        [
+         30,
+         30
+        ],
+        [
+         35,
+         38
+        ],
+        [
+         40,
+         36
+        ],
+        [
+         50,
+         12
+        ],
+        [
+         60,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "State the word equation for anaerobic respiration in yeast.",
+     "max": 2,
+     "rubric": [
+      "glucose → ;",
+      "ethanol + carbon dioxide ;"
+     ],
+     "explanation": "glucose → ethanol + carbon dioxide."
+    },
+    {
+     "label": "(b)",
+     "stem": "Explain why the dough increased in volume.",
+     "max": 2,
+     "rubric": [
+      "yeast respires (anaerobically) producing carbon dioxide ;",
+      "gas / bubbles trapped in dough ;"
+     ],
+     "explanation": "The yeast respires anaerobically, producing carbon dioxide gas, which forms bubbles trapped in the dough, so it rises."
+    },
+    {
+     "label": "(c)",
+     "fig": "Fig. 1.1",
+     "stem": "Describe and explain the results shown in Fig. 1.1.",
+     "max": 4,
+     "rubric": [
+      "increase in volume rises from 10 °C to 35 °C ;",
+      "maximum / optimum about 35 °C, 38 cm³ ;",
+      "decreases above 35/40 °C, zero at 60 °C ;",
+      "more kinetic energy / more enzyme activity as temperature rises ;",
+      "enzymes denatured at high temperature / yeast killed ;"
+     ],
+     "explanation": "The increase in volume rose from 4 cm³ at 10 °C to a maximum of 38 cm³ at 35 °C, then fell to 0 cm³ at 60 °C. As temperature rises the yeast's enzymes work faster, so more carbon dioxide is made; above the optimum the enzymes are denatured, and at 60 °C no carbon dioxide is produced."
+    },
+    {
+     "label": "(d)",
+     "stem": "State what happens to the ethanol produced in the dough when the bread is baked.",
+     "max": 1,
+     "rubric": [
+      "evaporates ;"
+     ],
+     "explanation": "It evaporates during baking."
+    },
+    {
+     "label": "(e)",
+     "stem": "Describe the role of anaerobic respiration in yeast in the production of ethanol for biofuels.",
+     "max": 3,
+     "rubric": [
+      "sugar / glucose from crops, e.g. maize / sugar cane ;",
+      "yeast respires anaerobically / without oxygen ;",
+      "produces ethanol ;",
+      "ethanol separated and used as fuel ;"
+     ],
+     "explanation": "Sugar from crops such as sugar cane is fermented by yeast respiring anaerobically, producing ethanol, which is separated and used as a fuel."
+    }
+   ]
+  },
+  {
+   "id": "e-t21-02",
+   "tier": "core",
+   "subs": [
+    "21.2"
+   ],
+   "intro": "A student investigated the use of biological washing powder. Squares of white cotton were stained with the same volume of egg yolk. Each square was washed in 200 cm³ of water containing 2 g of washing powder for 20 minutes, at different temperatures.",
+   "figs": [
+    {
+     "id": "Table 2.1",
+     "kind": "table",
+     "caption": "Table 2.1 shows the percentage of the stain area remaining after washing.",
+     "headers": [
+      "Temperature / °C",
+      "Stain remaining with biological powder / %",
+      "Stain remaining with non-biological powder / %"
+     ],
+     "rows": [
+      [
+       "20",
+       "55",
+       "85"
+      ],
+      [
+       "30",
+       "30",
+       "80"
+      ],
+      [
+       "40",
+       "12",
+       "74"
+      ],
+      [
+       "60",
+       "48",
+       "62"
+      ],
+      [
+       "80",
+       "58",
+       "55"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Name the enzyme in the biological washing powder that digests the protein in egg, and state the product.",
+     "max": 2,
+     "rubric": [
+      "protease ;",
+      "amino acids ;"
+     ],
+     "explanation": "Protease, which breaks down protein to amino acids."
+    },
+    {
+     "label": "(b)",
+     "stem": "Explain how the biological washing powder removes the stain.",
+     "max": 2,
+     "rubric": [
+      "enzymes break down stain into small / soluble molecules ;",
+      "dissolve in water / washed away ;"
+     ],
+     "explanation": "The enzymes digest the large molecules in the stain into small soluble molecules, which dissolve in the water and are washed away."
+    },
+    {
+     "label": "(c)",
+     "fig": "Table 2.1",
+     "stem": "Use Table 2.1 to compare the two powders.",
+     "max": 3,
+     "rubric": [
+      "biological removes more stain at 20–40 °C / lower temperatures ;",
+      "biological best at 40 °C, 12% left ;",
+      "biological less effective above 40 °C / at 80 °C similar to non-biological ;",
+      "non-biological improves steadily as temperature rises ;"
+     ],
+     "explanation": "The biological powder removed far more stain at low and moderate temperatures, working best at 40 °C (12% left, against 74% for the non-biological powder). Above 40 °C it became less effective, and at 80 °C the two were similar (58% and 55%). The non-biological powder improved steadily with temperature."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain why the biological powder is less effective at 80 °C.",
+     "max": 2,
+     "rubric": [
+      "enzymes denatured ;",
+      "active site changes shape / substrate no longer fits ;"
+     ],
+     "explanation": "At 80 °C the enzymes are denatured: the active site changes shape so the stain molecules no longer fit."
+    },
+    {
+     "label": "(e)",
+     "stem": "State two variables, other than those in the description, that the student should keep constant.",
+     "max": 2,
+     "rubric": [
+      "type / size of cloth ;",
+      "age / dryness of stain ;",
+      "amount of stirring / agitation ;",
+      "pH / type of water ;",
+      "same brand of powder ;"
+     ],
+     "explanation": "The amount of stirring and the age of the stain."
+    },
+    {
+     "label": "(f)",
+     "stem": "Pectinase is another enzyme used in industry. Describe its use in fruit juice production.",
+     "max": 2,
+     "rubric": [
+      "breaks down pectin (in cell walls) ;",
+      "more juice released / extracted ;",
+      "juice clearer ;"
+     ],
+     "explanation": "Pectinase breaks down pectin in the fruit cell walls, so more juice is released and the juice is clearer."
+    }
+   ]
+  },
+  {
+   "id": "e-t21-03",
+   "tier": "supplement",
+   "subs": [
+    "21.2"
+   ],
+   "intro": "The fungus Penicillium is grown in large fermenters to produce penicillin.",
+   "figs": [
+    {
+     "id": "Table 3.1",
+     "kind": "table",
+     "caption": "Table 3.1 shows the yield of penicillin from a small fermenter kept at different temperatures for 6 days, with all other conditions kept the same.",
+     "headers": [
+      "Temperature / °C",
+      "Yield of penicillin / arbitrary units"
+     ],
+     "rows": [
+      [
+       "15",
+       "20"
+      ],
+      [
+       "20",
+       "52"
+      ],
+      [
+       "25",
+       "80"
+      ],
+      [
+       "30",
+       "61"
+      ],
+      [
+       "35",
+       "18"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Table 3.1",
+     "stem": "State the optimum temperature for penicillin production shown in Table 3.1, and suggest how the temperature would be kept at this value in a fermenter.",
+     "max": 2,
+     "rubric": [
+      "25 °C ;",
+      "water jacket / cooling water (and temperature probe) ;"
+     ],
+     "explanation": "25 °C. A water jacket with cooling water, controlled by a temperature probe, keeps it there."
+    },
+    {
+     "label": "(b)",
+     "stem": "Explain why the fermenter needs cooling even though the outside air is cooler than 25 °C.",
+     "max": 2,
+     "rubric": [
+      "(fungus) respiration releases heat ;",
+      "temperature would rise above optimum / enzymes denatured ;"
+     ],
+     "explanation": "Large numbers of fungal cells respiring release a lot of heat, which would raise the temperature above the optimum and denature their enzymes."
+    },
+    {
+     "label": "(c)",
+     "stem": "Describe and explain why oxygen, the nutrient supply and pH are controlled in the fermenter.",
+     "max": 5,
+     "rubric": [
+      "sterile air / oxygen supplied for aerobic respiration ;",
+      "releases energy for growth ;",
+      "glucose / sugar provides energy (by respiration) ;",
+      "nitrogen source / amino acids needed to make proteins ;",
+      "pH kept at optimum (by probe and adding acid / alkali) ;",
+      "for enzyme activity / unsuitable pH denatures enzymes ;"
+     ],
+     "explanation": "Sterile air is bubbled in to supply oxygen for aerobic respiration, which releases energy for growth. Nutrients are supplied: glucose for energy and a nitrogen source such as amino acids to make proteins. A pH probe and the addition of acid or alkali keep the pH at the optimum, because a pH away from it reduces enzyme activity."
+    },
+    {
+     "label": "(d)",
+     "stem": "Suggest why waste products are removed from the fermenter.",
+     "max": 1,
+     "rubric": [
+      "toxic / change pH / slow growth ;"
+     ],
+     "explanation": "Waste products can be toxic or change the pH, slowing growth."
+    },
+    {
+     "label": "(e)",
+     "stem": "Name one other product, apart from penicillin, made in fermenters, and the type of microorganism that makes it.",
+     "max": 2,
+     "rubric": [
+      "insulin – (genetically modified) bacteria ;",
+      "mycoprotein – fungus ;",
+      "one product with matching microorganism for 2 marks"
+     ],
+     "explanation": "Insulin, made by genetically modified bacteria (or mycoprotein, made by a fungus)."
+    },
+    {
+     "label": "(f)",
+     "stem": "Explain how lactase is used to produce lactose-free milk.",
+     "max": 2,
+     "rubric": [
+      "lactase breaks down lactose ;",
+      "into glucose and galactose ;",
+      "for lactose-intolerant people ;"
+     ],
+     "explanation": "Lactase is added to milk and breaks down the lactose into glucose and galactose, so the milk can be drunk by people who are lactose intolerant."
+    }
+   ]
+  },
+  {
+   "id": "e-t21-04",
+   "tier": "supplement",
+   "subs": [
+    "21.1",
+    "21.3"
+   ],
+   "intro": "Human insulin is made by genetically modified bacteria.",
+   "figs": [
+    {
+     "id": "Fig. 4.1",
+     "kind": "art",
+     "key": "t02-bacterium",
+     "letters": {
+      "A": "plasmid",
+      "B": "circular DNA",
+      "C": "cell wall"
+     },
+     "caption": "Fig. 4.1 shows a bacterial cell."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 4.1",
+     "stem": "Identify structure A on Fig. 4.1.",
+     "max": 1,
+     "rubric": [
+      "plasmid ;"
+     ],
+     "explanation": "A is a plasmid."
+    },
+    {
+     "label": "(b)",
+     "stem": "State two reasons why bacteria are useful in biotechnology and genetic modification.",
+     "max": 2,
+     "rubric": [
+      "rapid reproduction (rate) ;",
+      "can make complex molecules / proteins ;",
+      "few ethical concerns over manipulation / growth ;",
+      "have plasmids ;"
+     ],
+     "explanation": "They reproduce rapidly and they can make complex molecules such as proteins."
+    },
+    {
+     "label": "(c)",
+     "fig": "Fig. 4.1",
+     "stem": "Outline how the human insulin gene is inserted into a bacterium.",
+     "max": 4,
+     "rubric": [
+      "restriction enzyme cuts out human (insulin) gene ;",
+      "forms sticky ends ;",
+      "plasmid cut with the same restriction enzyme ;",
+      "complementary sticky ends ;",
+      "DNA ligase joins gene into plasmid ;",
+      "recombinant plasmid inserted into bacterium ;"
+     ],
+     "explanation": "The human insulin gene is cut out with a restriction enzyme, leaving sticky ends. A plasmid is cut with the same restriction enzyme, giving complementary sticky ends. DNA ligase joins the gene into the plasmid, forming a recombinant plasmid, which is inserted into a bacterium."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain why it is important to use the same restriction enzyme to cut the human DNA and the plasmid.",
+     "max": 2,
+     "rubric": [
+      "produces complementary / matching sticky ends ;",
+      "so bases pair / gene and plasmid join ;"
+     ],
+     "explanation": "The same enzyme gives complementary sticky ends, so the bases of the gene and plasmid pair up and can be joined by ligase."
+    },
+    {
+     "label": "(e)",
+     "stem": "Describe what happens after the recombinant plasmids are inside the bacteria, to produce large amounts of insulin.",
+     "max": 2,
+     "rubric": [
+      "bacteria multiply / divide, copying plasmid ;",
+      "human gene expressed / insulin made ;",
+      "in a fermenter / insulin extracted and purified ;"
+     ],
+     "explanation": "The bacteria multiply rapidly, copying the recombinant plasmid, and express the human gene to make insulin, which is extracted and purified."
+    },
+    {
+     "label": "(f)",
+     "type": "mcq",
+     "stem": "Which enzyme joins the human gene into the plasmid?",
+     "options": [
+      "amylase",
+      "DNA ligase",
+      "lactase",
+      "restriction enzyme"
+     ],
+     "correct": 1,
+     "max": 1,
+     "explanation": "DNA ligase joins pieces of DNA."
+    }
+   ]
+  },
+  {
+   "id": "e-t21-05",
+   "tier": "core",
+   "subs": [
+    "21.3",
+    "21.1"
+   ],
+   "intro": "A seed company has produced a variety of maize that has been genetically modified to be resistant to an insect pest. A farmer grew the GM maize and an ordinary variety in neighbouring fields.",
+   "figs": [
+    {
+     "id": "Fig. 5.1",
+     "kind": "graph",
+     "type": "bar",
+     "caption": "Fig. 5.1 shows the yield of each variety and the number of times each field was sprayed with insecticide.",
+     "x": {
+      "label": "Variety",
+      "categories": [
+       "ordinary maize",
+       "GM maize"
+      ]
+     },
+     "y": {
+      "label": "Value (see key)",
+      "min": 0,
+      "max": 12,
+      "step": 1
+     },
+     "series": [
+      {
+       "name": "Yield / tonnes per hectare",
+       "points": [
+        [
+         0,
+         8.4
+        ],
+        [
+         1,
+         10.2
+        ]
+       ]
+      },
+      {
+       "name": "Insecticide sprays per season",
+       "points": [
+        [
+         0,
+         5
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Describe what is meant by genetic modification.",
+     "max": 2,
+     "rubric": [
+      "changing the genetic material (of an organism) ;",
+      "by removing / changing / inserting individual genes ;"
+     ],
+     "explanation": "Changing the genetic material of an organism by removing, changing or inserting individual genes."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 5.1",
+     "stem": "Calculate the difference in yield between the two varieties as a percentage of the yield of the ordinary maize.",
+     "max": 2,
+     "rubric": [
+      "(10.2 − 8.4) ÷ 8.4 × 100 ;",
+      "21.4 (%) A 21 ;"
+     ],
+     "explanation": "(10.2 − 8.4) ÷ 8.4 × 100 = 21.4%."
+    },
+    {
+     "label": "(c)",
+     "fig": "Fig. 5.1",
+     "stem": "Suggest explanations for the differences shown in Fig. 5.1.",
+     "max": 3,
+     "rubric": [
+      "GM maize makes a substance / toxin that kills the insect pest ;",
+      "less of the crop eaten / damaged, so higher yield ;",
+      "fewer insecticide sprays needed ;"
+     ],
+     "explanation": "The GM maize contains a gene that makes it produce a protein toxic to the insect pest. Pests feeding on it die, so less of the crop is damaged and the yield is higher, and fewer insecticide sprays are needed."
+    },
+    {
+     "label": "(d)",
+     "stem": "Give two other examples of genetic modification.",
+     "max": 2,
+     "rubric": [
+      "human gene inserted into bacteria to make human protein / insulin ;",
+      "crops resistant to herbicides ;",
+      "crops with improved nutritional qualities / Golden Rice / extra vitamin A ;"
+     ],
+     "explanation": "Inserting the human insulin gene into bacteria to make insulin; and inserting genes into crops to make them resistant to herbicides."
+    },
+    {
+     "label": "(e)",
+     "stem": "Bacteria were used to make the insect-killing protein before its gene was put into maize. State two reasons why bacteria are useful in biotechnology.",
+     "max": 2,
+     "rubric": [
+      "rapid reproduction (rate) ;",
+      "can make complex molecules (e.g. proteins) ;"
+     ],
+     "explanation": "Bacteria reproduce rapidly and are able to make complex molecules such as proteins."
+    }
+   ]
+  },
+  {
+   "id": "e-t21-06",
+   "tier": "supplement",
+   "subs": [
+    "21.3"
+   ],
+   "intro": "Soya, maize and rice are three crops that have been genetically modified. Some farmers grow soya that has been modified to be resistant to a herbicide.",
+   "figs": [
+    {
+     "id": "Table 6.1",
+     "kind": "table",
+     "caption": "Table 6.1 shows data collected over five years from fields of herbicide-resistant soya in one region.",
+     "headers": [
+      "Year",
+      "Mean yield / tonnes per hectare",
+      "Herbicide used / kg per hectare",
+      "Fields with herbicide-resistant weeds / %"
+     ],
+     "rows": [
+      [
+       "1",
+       "2.8",
+       "1.2",
+       "0"
+      ],
+      [
+       "2",
+       "3.0",
+       "1.3",
+       "0"
+      ],
+      [
+       "3",
+       "3.1",
+       "1.5",
+       "4"
+      ],
+      [
+       "4",
+       "3.0",
+       "1.8",
+       "11"
+      ],
+      [
+       "5",
+       "2.9",
+       "2.2",
+       "23"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Explain why herbicide-resistant soya could give a higher yield than ordinary soya.",
+     "max": 2,
+     "rubric": [
+      "herbicide can be sprayed, killing weeds but not soya ;",
+      "less competition for light / water / mineral ions ;"
+     ],
+     "explanation": "The whole field can be sprayed with herbicide, killing the weeds without harming the soya, so the crop has less competition for light, water and mineral ions."
+    },
+    {
+     "label": "(b)",
+     "fig": "Table 6.1",
+     "stem": "Describe the trends shown in Table 6.1 for herbicide use and herbicide-resistant weeds.",
+     "max": 2,
+     "rubric": [
+      "herbicide use increased from 1.2 to 2.2 kg per hectare ;",
+      "resistant weeds appeared in year 3 and rose to 23% of fields ;"
+     ],
+     "explanation": "Herbicide use rose every year from 1.2 to 2.2 kg per hectare. Herbicide-resistant weeds first appeared in year 3 (4% of fields) and rose to 23% by year 5."
+    },
+    {
+     "label": "(c)",
+     "fig": "Table 6.1",
+     "stem": "Suggest how herbicide-resistant weeds could have appeared.",
+     "max": 2,
+     "rubric": [
+      "resistance gene / pollen spread from GM soya to wild relatives / weeds ;",
+      "OR mutation in weeds, selected by herbicide use ;",
+      "resistant weeds survive and reproduce ;"
+     ],
+     "explanation": "Either the inserted gene spread in pollen to related wild plants, or a mutation gave some weeds resistance; repeated herbicide spraying killed the others, so resistant weeds survived and reproduced."
+    },
+    {
+     "label": "(d)",
+     "stem": "Discuss the advantages and disadvantages of genetically modifying crops such as maize and rice.",
+     "max": 5,
+     "rubric": [
+      "advantage: higher yield / more food ;",
+      "advantage: insect-resistant maize needs less insecticide ;",
+      "advantage: rice with improved nutrition / vitamin A ;",
+      "disadvantage: GM seed expensive ;",
+      "disadvantage: genes may spread to wild plants ;",
+      "disadvantage: pests may become resistant ;",
+      "disadvantage: reduced biodiversity / harm to non-pest insects ;",
+      "disadvantage: concerns over safety of eating GM food ;",
+      "max 3 from one side"
+     ],
+     "explanation": "Advantages: higher yields; insect-resistant maize needs fewer insecticide sprays; rice modified to make beta-carotene gives a source of vitamin A. Disadvantages: GM seed is expensive; inserted genes may spread to wild plants; pests may become resistant; biodiversity may fall; and some people worry about eating GM food."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "sub": "21.1",
+   "tier": "core",
+   "front": "Biotechnology",
+   "back": "Using living organisms, usually microorganisms, or their enzymes to make useful products."
+  },
+  {
+   "sub": "21.1",
+   "tier": "core",
+   "front": "Two reasons bacteria are useful in biotechnology",
+   "back": "Rapid reproduction rate and the ability to make complex molecules."
+  },
+  {
+   "sub": "21.1",
+   "tier": "core",
+   "front": "How bacteria reproduce",
+   "back": "Binary fission, as often as every 20 minutes in good conditions."
+  },
+  {
+   "sub": "21.1",
+   "tier": "core",
+   "front": "Is yeast a bacterium?",
+   "back": "No, it is a single-celled fungus."
+  },
+  {
+   "sub": "21.1",
+   "tier": "supplement",
+   "front": "Ethical reason bacteria are used",
+   "back": "Few ethical concerns over their manipulation and growth."
+  },
+  {
+   "sub": "21.1",
+   "tier": "supplement",
+   "front": "Plasmid",
+   "back": "A small circle of DNA in bacteria, separate from the main chromosome."
+  },
+  {
+   "sub": "21.1",
+   "tier": "supplement",
+   "front": "Why plasmids are useful in genetic modification",
+   "back": "They can carry a new gene into a bacterium and are copied when it divides."
+  },
+  {
+   "sub": "21.2",
+   "tier": "core",
+   "front": "Word equation for anaerobic respiration in yeast",
+   "back": "glucose → ethanol + carbon dioxide"
+  },
+  {
+   "sub": "21.2",
+   "tier": "core",
+   "front": "Useful product of yeast in bread-making",
+   "back": "Carbon dioxide, which makes the dough rise."
+  },
+  {
+   "sub": "21.2",
+   "tier": "core",
+   "front": "What happens to ethanol in bread",
+   "back": "It evaporates during baking."
+  },
+  {
+   "sub": "21.2",
+   "tier": "core",
+   "front": "Useful product of yeast in biofuel production",
+   "back": "Ethanol, used as a fuel."
+  },
+  {
+   "sub": "21.2",
+   "tier": "core",
+   "front": "Crops used as sugar sources for bioethanol",
+   "back": "Sugar cane and maize."
+  },
+  {
+   "sub": "21.2",
+   "tier": "core",
+   "front": "Why dough is left somewhere warm",
+   "back": "Yeast enzymes work faster near their optimum, so more carbon dioxide."
+  },
+  {
+   "sub": "21.2",
+   "tier": "core",
+   "front": "Pectinase",
+   "back": "Enzyme that breaks down pectin in cell walls: more juice, and clearer."
+  },
+  {
+   "sub": "21.2",
+   "tier": "core",
+   "front": "Control in a pectinase experiment",
+   "back": "Same volume of water or boiled pectinase added to the pulp."
+  },
+  {
+   "sub": "21.2",
+   "tier": "core",
+   "front": "Enzymes in biological washing powder",
+   "back": "Proteases and lipases (often amylases)."
+  },
+  {
+   "sub": "21.2",
+   "tier": "core",
+   "front": "What protease does to a blood stain",
+   "back": "Breaks protein into soluble amino acids, washed away."
+  },
+  {
+   "sub": "21.2",
+   "tier": "core",
+   "front": "What lipase does to a grease stain",
+   "back": "Breaks fats into fatty acids and glycerol."
+  },
+  {
+   "sub": "21.2",
+   "tier": "core",
+   "front": "Advantage of biological washing powder",
+   "back": "Works at lower temperatures, saving energy."
+  },
+  {
+   "sub": "21.2",
+   "tier": "core",
+   "front": "Why biological powder fails in a very hot wash",
+   "back": "Its enzymes are denatured."
+  },
+  {
+   "sub": "21.2",
+   "tier": "supplement",
+   "front": "Lactase",
+   "back": "Enzyme that breaks down lactose into glucose and galactose."
+  },
+  {
+   "sub": "21.2",
+   "tier": "supplement",
+   "front": "Who needs lactose-free milk",
+   "back": "People who are lactose intolerant."
+  },
+  {
+   "sub": "21.2",
+   "tier": "supplement",
+   "front": "Fermenter",
+   "back": "Vessel for growing microorganisms on a large scale in controlled conditions."
+  },
+  {
+   "sub": "21.2",
+   "tier": "supplement",
+   "front": "Three products made in fermenters",
+   "back": "Insulin, penicillin and mycoprotein."
+  },
+  {
+   "sub": "21.2",
+   "tier": "supplement",
+   "front": "Organism that makes penicillin",
+   "back": "The fungus Penicillium."
+  },
+  {
+   "sub": "21.2",
+   "tier": "supplement",
+   "front": "Mycoprotein",
+   "back": "Protein-rich food made from the fungus Fusarium grown in fermenters."
+  },
+  {
+   "sub": "21.2",
+   "tier": "supplement",
+   "front": "Function of a fermenter's water jacket",
+   "back": "Removes heat from respiration, keeping the temperature at the optimum."
+  },
+  {
+   "sub": "21.2",
+   "tier": "supplement",
+   "front": "Why pH is monitored in a fermenter",
+   "back": "Kept at the optimum for enzyme activity."
+  },
+  {
+   "sub": "21.2",
+   "tier": "supplement",
+   "front": "Why sterile air is bubbled into a fermenter",
+   "back": "Oxygen for aerobic respiration; sterile to avoid contamination."
+  },
+  {
+   "sub": "21.2",
+   "tier": "supplement",
+   "front": "Nutrients supplied in a fermenter",
+   "back": "Glucose for energy; a nitrogen source to make proteins."
+  },
+  {
+   "sub": "21.2",
+   "tier": "supplement",
+   "front": "Why waste products are removed from a fermenter",
+   "back": "They can be toxic or change the pH."
+  },
+  {
+   "sub": "21.2",
+   "tier": "supplement",
+   "front": "Purpose of the stirrer in a fermenter",
+   "back": "Mixes nutrients, oxygen and heat evenly."
+  },
+  {
+   "sub": "21.3",
+   "tier": "core",
+   "front": "Genetic modification",
+   "back": "Changing the genetic material of an organism by removing, changing or inserting individual genes."
+  },
+  {
+   "sub": "21.3",
+   "tier": "core",
+   "front": "Human protein made by GM bacteria",
+   "back": "Insulin."
+  },
+  {
+   "sub": "21.3",
+   "tier": "core",
+   "front": "Herbicide-resistant crop: benefit",
+   "back": "Field sprayed to kill weeds without harming the crop."
+  },
+  {
+   "sub": "21.3",
+   "tier": "core",
+   "front": "Insect-resistant crop: benefit",
+   "back": "Makes a toxin that kills pests, so less damage and less insecticide."
+  },
+  {
+   "sub": "21.3",
+   "tier": "core",
+   "front": "Golden Rice",
+   "back": "GM rice whose grains make beta-carotene, converted to vitamin A."
+  },
+  {
+   "sub": "21.3",
+   "tier": "supplement",
+   "front": "Restriction enzyme",
+   "back": "Cuts DNA at a specific base sequence, leaving sticky ends."
+  },
+  {
+   "sub": "21.3",
+   "tier": "supplement",
+   "front": "Sticky ends",
+   "back": "Short single-stranded ends of DNA that pair with complementary ends."
+  },
+  {
+   "sub": "21.3",
+   "tier": "supplement",
+   "front": "Why the same restriction enzyme cuts gene and plasmid",
+   "back": "To give complementary sticky ends."
+  },
+  {
+   "sub": "21.3",
+   "tier": "supplement",
+   "front": "DNA ligase",
+   "back": "Enzyme that joins DNA, sealing the gene into the plasmid."
+  },
+  {
+   "sub": "21.3",
+   "tier": "supplement",
+   "front": "Recombinant plasmid",
+   "back": "A plasmid that contains an inserted gene from another organism."
+  },
+  {
+   "sub": "21.3",
+   "tier": "supplement",
+   "front": "Last two stages of making a human protein in bacteria",
+   "back": "Bacteria multiply; they express the human gene to make the protein."
+  },
+  {
+   "sub": "21.3",
+   "tier": "supplement",
+   "front": "Advantages of GM crops",
+   "back": "Higher yields, less insecticide, improved nutrition."
+  },
+  {
+   "sub": "21.3",
+   "tier": "supplement",
+   "front": "Disadvantages of GM crops",
+   "back": "Costly seed, genes spread to wild plants, resistant pests, lower biodiversity."
+  }
+ ]
+}

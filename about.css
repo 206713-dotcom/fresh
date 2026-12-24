@@ -548,9 +548,11 @@ body.about {
   .ab-navlinks .ab-nav-points { display: none; }
 }
 @media (max-width: 640px) {
-  .ab-navlinks .ab-nav-science, .ab-nav-long { display: none; }
+  .ab-nav-long { display: none; }
   .ab-navlinks .ab-nav-beyond::before { display: none; }
-  .ab-navlinks a { padding-inline: .55rem; font-size: .9rem; }
+  .ab-navlinks a { padding-inline: .55rem; font-size: .9rem; flex: none; }
+  .ab-navlinks { min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }  /* phones: the links scroll sideways */
+  .ab-navlinks::-webkit-scrollbar { display: none; }
   .ab-topbar { min-height: 58px; }
 }
 @media (max-width: 960px) {

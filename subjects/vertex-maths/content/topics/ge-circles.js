@@ -444,13 +444,13 @@ export default {
           const p = r.int(15, 75);
           return {calc: false,
             prompt: `$${A}${B}$ is a diameter of a circle and $${C}$ is on the circle. $\\angle ${C}${A}${B} = ${p}^\\circ$. Find $\\angle ${A}${B}${C}$.`,
-            figure: circleFig({pts: {[A]: 180 + rot, [B]: rot, [C]: 180 - 2 * p + rot}, oAnchor: away(270 + rot), lines: [[A, B], [A, C], [B, C]],
+            figure: circleFig({pts: {[A]: 180 + rot, [B]: rot, [C]: 2 * p + rot}, oAnchor: away(270 + rot), lines: [[A, B], [A, C], [B, C]],
               right: [[A, C, B]], angles: [[C, A, B, lab(p)], [A, B, C, '$x$', 'pink']]}),
             answer: {type: 'number', value: 90 - p, unit: '°'},
             hint: 'What is the angle at $' + C + '$?',
             solution: [`$\\angle ${A}${C}${B} = 90^\\circ$ (angle in a semicircle).`, `$\\angle ${A}${B}${C} = 180^\\circ - 90^\\circ - ${p}^\\circ = ${90 - p}^\\circ$`]};
         }
-        const pD = 90 + r.int(-35, 35) + rot;
+        const pD = pC + 20;                                 // D sits 65 degrees from C on the major arc
         return {calc: false,
           prompt: `$${A}$, $${B}$, $${C}$, $${D}$ lie on a circle, with $${C}$ and $${D}$ on the same side of $${A}${B}$. $\\angle ${A}${C}${B} = ${x}^\\circ$. Find $\\angle ${A}${D}${B}$.`,
           figure: circleFig({pts: {[A]: pA, [B]: pB, [C]: pC - 20, [D]: pD + 25}, centre: false, lines: [[A, B, 'muted'], [C, A], [C, B], [D, A, 'green'], [D, B, 'green']],

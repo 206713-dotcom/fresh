@@ -36,7 +36,7 @@
       return new URL('economics/index.html#' + to, base).href;
     }
     var p = new URLSearchParams(location.search), open = p.get('open') || p.get('tab') || '';
-    var map = { '': 'start', overview: 'start', practice: 'practice', paper1: 'practice', paper2: 'practice/p2', lessons: 'business', videos: 'films', glossary: 'terms' };
+    var map = { '': 'start', overview: 'start', practice: 'practice', paper1: 'practice', paper2: 'practice/p2', lessons: 'business', videos: 'films', glossary: 'terms', 'boss-battle': 'tool/boss' };
     var l = p.get('lesson');
     var dest;
     if (p.has('open')) {
@@ -56,7 +56,7 @@
         checklist: 'tool/checklist', practice: 'practice', mocks: 'tool/mocks', films: 'films', progress: 'tool/progress',
         sections: 'business', lessons: 'business', glossary: 'terms', terms: 'terms', videos: 'films', flashcards: 'flashcards',
         quiz: 'quiz', tools: 'tools', models: 'models', record: 'record', review: 'tool/review', marker: 'tool/marker',
-        papers: 'tool/papers', pastpapers: 'pastpapers', boss: 'tool/boss', focus: 'tool/focus', themes: 'tool/focus',
+        papers: 'tool/papers', pastpapers: 'pastpapers', boss: 'tool/boss', 'boss-battle': 'tool/boss', focus: 'tool/focus', themes: 'tool/focus',
         achievements: 'tool/achievements', drill: 'tool/drill', compare: 'tool/compare', sheets: 'tool/sheets',
         home: 'start', main: 'start', overview: 'start'
       };

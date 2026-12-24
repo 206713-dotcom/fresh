@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.676
+The equation x squared equals minus one has no real solution. So we invent one, called i, whose square is minus one.
+
+2
+00:00:08.076 --> 00:00:15.206
+Complex numbers are a plus b i. Multiply them like ordinary brackets, and replace i squared by minus one.
+
+3
+00:00:15.606 --> 00:00:27.729
+Powers of i repeat every four steps: i, minus one, minus i, one. For i to the 2026, the remainder on dividing by four is two, so the answer is minus one.
+
+4
+00:00:28.129 --> 00:00:35.944
+To divide, multiply top and bottom by the conjugate, which flips the sign of i. The bottom becomes an ordinary number.
+
+5
+00:00:36.344 --> 00:00:44.605
+Picture a plus b i as the point a, b. The real part goes across and the imaginary part goes up. This is the Argand plane.
+
+6
+00:00:45.005 --> 00:00:54.245
+The modulus is the distance from zero. By Pythagoras, the modulus of three plus four i is five, so it lies on the circle of radius five.
+
+7
+00:00:54.645 --> 00:01:02.860
+The conjugate, three minus four i, is the reflection in the real axis. A number times its conjugate is its modulus squared.
+
+8
+00:01:03.260 --> 00:01:13.905
+And moduli multiply. The modulus of z w is the modulus of z times the modulus of w, so you never need to expand a product to find its size.
+
+9
+00:01:14.305 --> 00:01:22.599
+Multiplying by i turns every point a quarter turn anticlockwise about zero. Three plus i becomes minus one plus three i.
+
+10
+00:01:22.999 --> 00:01:30.751
+So zero, z, and i z are three corners of a square. The fourth corner is z plus i z, which is two plus four i.
+
+11
+00:01:31.151 --> 00:01:39.740
+In general, a complex number has a modulus r and an angle theta. When you multiply, the moduli multiply and the angles add.
+
+12
+00:01:40.140 --> 00:01:49.143
+One plus i has modulus root two and angle 45 degrees. So its square has modulus two and angle 90 degrees. It is two i.
+
+13
+00:01:49.543 --> 00:01:57.555
+Repeat that, and you get De Moivre’s theorem. The n-th power raises the modulus to the n, and multiplies the angle by n.
+
+14
+00:01:57.955 --> 00:02:09.114
+So one plus i, to the 20. One plus i squared is two i, and two i to the tenth is 1024 times i to the tenth, which is minus 1024.
+
+15
+00:02:09.514 --> 00:02:13.417
+Your turn. Find one plus i root three, all to the power nine.
+
+16
+00:02:21.817 --> 00:02:34.250
+The modulus is two and the angle is 60 degrees. Nine times 60 is 540 degrees, which points along the negative real axis. So the answer is minus 512.
+
+17
+00:02:34.650 --> 00:02:43.028
+Which numbers satisfy z to the sixth equals one? Each has modulus one, and six times its angle must be a whole number of turns.
+
+18
+00:02:43.428 --> 00:02:51.125
+So the angles are multiples of 60 degrees, and the six roots sit at the corners of a regular hexagon. Call the first one zeta.
+
+19
+00:02:51.525 --> 00:02:56.457
+By symmetry, the six roots add up to zero: the hexagon balances about its centre.
+
+20
+00:02:56.857 --> 00:03:03.152
+They are exactly the roots of z to the sixth minus one, so that polynomial splits into six linear factors.
+
+21
+00:03:03.552 --> 00:03:14.033
+Divide by z minus one and put z equal to two. The product of two minus zeta to the k is one plus two plus four, up to 32. That is 63.
+
+22
+00:03:14.433 --> 00:03:24.495
+The cube roots of one are one, omega and omega squared, at the corners of an equilateral triangle. Omega cubed is one, and the three roots add to zero.
+
+23
+00:03:24.895 --> 00:03:31.397
+That makes expressions in omega easy. Expand two minus omega, times two minus omega squared.
+
+24
+00:03:31.797 --> 00:03:39.494
+Omega plus omega squared is minus one, and omega cubed is one. So the product is four plus two plus one: seven.
+
+25
+00:03:39.894 --> 00:03:48.174
+Roots of unity can even count. Expand one plus x to the ninth, and add the coefficients of x to the zero, three, six and nine.
+
+26
+00:03:48.574 --> 00:04:00.450
+Put x equal to one, omega and omega squared, and add. A power divisible by three gives three each time. Any other power gives one plus omega plus omega squared, which is zero.
+
+27
+00:04:00.850 --> 00:04:12.447
+One plus omega is minus omega squared, so its ninth power is minus one, and the same for the other. The answer is 512 minus two, over three: 170.
+
+28
+00:04:12.847 --> 00:04:23.940
+Two traps. Root minus four times root minus nine is not six: it is two i times three i, which is minus six. And z cubed equals eight has three roots, not one.
+
+29
+00:04:24.340 --> 00:04:31.142
+To recap. i squared is minus one, powers of i repeat every four, and you divide using the conjugate.
+
+30
+00:04:31.542 --> 00:04:43.711
+Multiplying multiplies moduli and adds angles, which gives De Moivre. The n-th roots of unity form a regular polygon, add to zero, and factorise z to the n minus one.
+
+31
+00:04:44.111 --> 00:04:50.768
+And real polynomials have their non-real roots in conjugate pairs. Now try the practice questions.

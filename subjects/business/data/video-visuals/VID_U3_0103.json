@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "video_id": "VID_U3_0103",
+  "scenes": {
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "What differs",
+            "Mass market",
+            "Niche market"
+          ],
+          "rows": [
+            {
+              "l": "Buyers",
+              "cells": [
+                {
+                  "t": "All consumers",
+                  "c": "accent",
+                  "hl": true
+                },
+                {
+                  "t": "Narrow group, specific needs",
+                  "c": "accent2"
+                }
+              ]
+            },
+            {
+              "l": "Product",
+              "cells": [
+                "One standardised product",
+                "A specialised product"
+              ]
+            },
+            {
+              "l": "Price per unit",
+              "cells": [
+                "Low",
+                {
+                  "t": "Higher",
+                  "c": "accent2",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Volume",
+              "cells": [
+                {
+                  "t": "Very high",
+                  "c": "accent",
+                  "hl": true
+                },
+                "Much lower"
+              ]
+            }
+          ],
+          "note": "Broad and cheap, or small and specialised: neither choice is automatically better"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£2.50",
+              "l": "Brightline price per pair",
+              "s": "60,000 pairs a month",
+              "c": "accent"
+            },
+            {
+              "v": "£150,000",
+              "l": "Brightline monthly revenue",
+              "s": "60,000 pairs at £2.50",
+              "c": "accent"
+            },
+            {
+              "v": "£14.00",
+              "l": "Cairn Edge price per pair",
+              "s": "1,200 pairs a month",
+              "c": "accent2"
+            },
+            {
+              "v": "£16,800",
+              "l": "Cairn Edge monthly revenue",
+              "s": "1,200 pairs at £14.00",
+              "c": "accent2"
+            }
+          ],
+          "note": "Brightline shifts fifty times the volume; Cairn Edge charges more than five times as much for each pair"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "One standard product",
+              "s": "every pair the same design",
+              "c": "accent"
+            },
+            {
+              "l": "Very high output",
+              "s": "60,000 identical pairs",
+              "c": "accent2"
+            },
+            {
+              "l": "Low cost per pair",
+              "s": "cheap to produce at volume",
+              "c": "good"
+            },
+            {
+              "l": "Low price wins shoppers",
+              "s": "£2.50 pulls in more buyers",
+              "c": "accent"
+            }
+          ],
+          "note": "Buyers are scattered across the country, so losing one customer means almost nothing"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "funnel": {
+          "stages": [
+            {
+              "l": "All sock wearers"
+            },
+            {
+              "l": "Wet-hill walkers"
+            },
+            {
+              "l": "Need a wide waterproof wool sock"
+            },
+            {
+              "l": "Loyal niche buyers",
+              "n": "£14.00"
+            }
+          ]
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Buyer group is small",
+              "s": "sales soon stop growing",
+              "c": "warn"
+            },
+            {
+              "l": "Extra customers are hard to find",
+              "s": "the curve flattens quickly",
+              "c": "warn"
+            },
+            {
+              "l": "A large national firm enters",
+              "s": "launches its own sock, charging less",
+              "c": "bad"
+            },
+            {
+              "l": "The curve dips sharply",
+              "s": "buyers switch to the cheaper sock",
+              "c": "bad"
+            }
+          ],
+          "note": "A niche rests on so few buyers that one change in fashion or one large entrant can undo years of work"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Year 1",
+              "l": "Specialists trust the fit",
+              "s": "Cairn Edge thrives",
+              "c": "good"
+            },
+            {
+              "when": "Year 2",
+              "l": "A large firm copies it",
+              "s": "no spare cash to fight back",
+              "c": "bad"
+            },
+            {
+              "when": "Year 3",
+              "l": "Deepen the specialism",
+              "s": "rather than chase volume",
+              "c": "accent"
+            }
+          ],
+          "note": "A niche suits skill and closeness to customers; a mass market needs scale and finance"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

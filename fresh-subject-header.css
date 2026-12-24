@@ -81,3 +81,8 @@ body:has(> #gate:not([hidden], .gone)) > .fresh-subject-course { display: none; 
 @media print {
   .fresh-subject-bar { display: none !important; }
 }
+
+/* touch: the subject title and the "All subjects" link get a full finger-size target */
+@media (pointer: coarse) {
+  .fresh-subject-bar a.fresh-subject-title, .fresh-subject-bar a.fresh-subject-action { display: inline-flex; align-items: center; min-height: 44px; }
+}

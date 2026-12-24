@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "video_id": "VID_U5_0401",
+  "scenes": {
+    "1": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Bucket",
+            "What sits in it",
+            "Time frame"
+          ],
+          "rows": [
+            {
+              "l": "Non-current assets",
+              "cells": [
+                {
+                  "t": "Property and machinery",
+                  "c": "accent"
+                },
+                "Used beyond a year"
+              ]
+            },
+            {
+              "l": "Current assets",
+              "cells": [
+                {
+                  "t": "Inventory, money owed, cash",
+                  "c": "accent2"
+                },
+                "Cash within a year"
+              ]
+            },
+            {
+              "l": "Non-current liabilities",
+              "cells": [
+                {
+                  "t": "Six year bank loan",
+                  "c": "warn"
+                },
+                "Due beyond a year"
+              ]
+            },
+            {
+              "l": "Current liabilities",
+              "cells": [
+                {
+                  "t": "Supplier bills, overdraft",
+                  "c": "bad"
+                },
+                "Due within a year"
+              ]
+            }
+          ],
+          "note": "Every item at Pennine Pedals lands in one of these four buckets"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Workshop property",
+              "v": 60000,
+              "c": "accent",
+              "hl": true,
+              "sub": "non-current: used beyond a year"
+            },
+            {
+              "l": "Fitting machinery",
+              "v": 25000,
+              "c": "accent",
+              "sub": "non-current: used beyond a year"
+            },
+            {
+              "l": "Inventory",
+              "v": 18000,
+              "c": "accent2",
+              "sub": "current: cash within a year"
+            },
+            {
+              "l": "Owed by cycle shops",
+              "v": 12000,
+              "c": "accent2",
+              "sub": "current: cash within a year"
+            },
+            {
+              "l": "Cash",
+              "v": 5000,
+              "c": "accent2",
+              "sub": "current: cash within a year"
+            }
+          ],
+          "prefix": "£",
+          "note": "Non-current assets are kept and used; current assets turn into cash within a year"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Within 12 months",
+              "l": "Current liabilities",
+              "s": "Trade payables £9,000 and an overdraft of £4,000",
+              "c": "bad"
+            },
+            {
+              "when": "Six years",
+              "l": "Non-current liability",
+              "s": "The £40,000 bank loan",
+              "c": "warn"
+            }
+          ],
+          "note": "Long deadlines sit far along the timeline"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£35,000",
+              "l": "Current assets",
+              "s": "£18,000 + £12,000 + £5,000",
+              "c": "accent2"
+            },
+            {
+              "v": "£13,000",
+              "l": "Current liabilities",
+              "s": "£9,000 + £4,000",
+              "c": "bad"
+            },
+            {
+              "v": "£22,000",
+              "l": "Working capital",
+              "s": "£35,000 minus £13,000",
+              "c": "good"
+            }
+          ],
+          "note": "Working capital = current assets minus current liabilities"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "",
+            "Assets",
+            "Liabilities"
+          ],
+          "rows": [
+            {
+              "l": "Non-current (long term)",
+              "cells": [
+                {
+                  "t": "£85,000",
+                  "c": "accent"
+                },
+                {
+                  "t": "£40,000",
+                  "c": "warn"
+                }
+              ]
+            },
+            {
+              "l": "Current (short term)",
+              "cells": [
+                {
+                  "t": "£35,000",
+                  "c": "accent2"
+                },
+                {
+                  "t": "£13,000",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "Total",
+              "cells": [
+                {
+                  "t": "£120,000",
+                  "c": "accent",
+                  "hl": true
+                },
+                {
+                  "t": "£53,000",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Add them: total assets £120,000 against total liabilities £53,000"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Start with total assets",
+              "s": "£120,000",
+              "tag": "total",
+              "c": "accent"
+            },
+            {
+              "l": "Take off current liabilities",
+              "s": "£13,000",
+              "tag": "minus",
+              "c": "bad"
+            },
+            {
+              "l": "Capital employed",
+              "s": "£107,000",
+              "tag": "result",
+              "c": "good"
+            }
+          ],
+          "note": "Only current liabilities come off: the long-term bank loan stays in"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

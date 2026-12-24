@@ -18,6 +18,7 @@ for (const f of [
   "privacy.css", "privacy.js", "search.js", "home.js", "fresh.svg",
   "CNAME", ".nojekyll", "metadata.json", "gis-points.css", "gis-points.js", "fresh-back.js",
   "fresh-bright.svg", "fresh-subject-header.css", "about.css", "about.js",
+  "five-in-a-row-points.html", "five-in-a-row-points.mjs",
 ]) {
   const src = path.join(root, f);
   if (existsSync(src)) cpSync(src, path.join(dist, f));
@@ -28,7 +29,7 @@ const subjectsDir = path.join(root, "subjects");
 const distSubjects = path.join(dist, "subjects");
 mkdirSync(distSubjects, { recursive: true });
 for (const f of readdirSync(subjectsDir)) {
-  if (f.endsWith(".html") || ["fresh-home-link.css", "science.css", "science-loading.css", "science-loading.js", "study-tracks.css", "fresh-embed.js", "fresh-cards.js"].includes(f)) {
+  if (f.endsWith(".html") || ["fresh-home-link.css", "science.css", "science-loading.css", "science-loading.js", "study-tracks.css", "fresh-embed.js", "fresh-cards.js", "format.css", "format-kit.css", "start.css", "start.js"].includes(f)) {
     cpSync(path.join(subjectsDir, f), path.join(distSubjects, f));
   }
 }
@@ -36,7 +37,7 @@ for (const f of readdirSync(subjectsDir)) {
 // Static subject apps and their lesson data. The plain-file subject
 // folders are copied as-is; subjects/business/ is assembled separately below
 // so its React source/build tooling is never included in dist/.
-for (const subject of ["astronomy", "biology", "chemistry", "design-and-technology", "economics", "english", "igcse-cs", "mathquest", "physics", "pyquest", "sat", "sociology", "vertex-maths"]) {
+for (const subject of ["astronomy", "biology", "chemistry", "coordinated-science", "design-and-technology", "drama", "economics", "elements", "english", "igcse-cs", "mathquest", "music", "physical-education", "physics", "pyquest", "sat", "sociology", "vertex-maths"]) {
   const subjectDir = path.join(subjectsDir, subject);
   if (existsSync(subjectDir)) {
     cpSync(subjectDir, path.join(distSubjects, subject), { recursive: true });
@@ -50,14 +51,10 @@ if (existsSync(englishStudyDesk)) {
 }
 
 // freshly/ (the site helper) and beyond/ (university and olympiad courses) are plain static folders
-for (const d of ["freshly", "beyond"]) {
+for (const d of ["freshly", "beyond", "photo-ocr", "krillion", "celestial-atlas"]) {
   const src = path.join(root, d);
   if (existsSync(src)) cpSync(src, path.join(dist, d), { recursive: true });
 }
-
-// Homepage artwork slots and their local fallback.
-const homeAssets = path.join(root, "assets", "home");
-if (existsSync(homeAssets)) cpSync(homeAssets, path.join(dist, "assets", "home"), { recursive: true });
 
 // since-1958/ — the Since 1958 3D experience (a copy of the team's project), opened from the homepage
 const since1958 = path.join(root, "since-1958");
@@ -80,7 +77,7 @@ for (const f of ["Business.html", "video.html", "index.html", "404.html", "legac
   const src = path.join(businessDir, f);
   if (existsSync(src)) cpSync(src, path.join(distBusiness, f));
 }
-for (const d of ["assets", "js", "data", "learn"]) {
+for (const d of ["assets", "js", "data", "learn", "ocr-test"]) {
   const src = path.join(businessDir, d);
   if (existsSync(src)) cpSync(src, path.join(distBusiness, d), { recursive: true });
 }

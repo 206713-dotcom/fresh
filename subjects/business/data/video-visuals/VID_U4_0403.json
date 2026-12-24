@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "video_id": "VID_U4_0403",
+  "scenes": {
+    "1": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Fixed costs",
+              "s": "the same at any output, like monthly rent",
+              "c": "muted"
+            },
+            {
+              "l": "Variable costs",
+              "s": "rise with each extra bottle: steel and labour",
+              "c": "accent2"
+            },
+            {
+              "l": "Total costs",
+              "s": "fixed costs plus variable costs",
+              "c": "warn"
+            },
+            {
+              "l": "Revenue matches costs",
+              "s": "no profit and no loss: break-even",
+              "c": "good"
+            }
+          ],
+          "note": "Break-even is where total revenue exactly equals total costs"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "be": {
+          "fc": 24000,
+          "vc": 9,
+          "pr": 15,
+          "maxQ": 8000,
+          "maxV": 120000,
+          "cur": "£",
+          "unit": "bottles",
+          "xlabel": "Output (bottles)",
+          "zones": false
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Contribution per unit",
+              "s": "£15 − £9 = £6 a bottle",
+              "c": "accent"
+            },
+            {
+              "l": "Divide by contribution",
+              "s": "£24,000 ÷ £6",
+              "c": "warn"
+            },
+            {
+              "l": "Break-even output",
+              "s": "4,000 bottles",
+              "c": "good"
+            }
+          ],
+          "note": "£24,000 ÷ £6 = 4,000 bottles: quicker than reading the chart"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Margin of safety",
+            "Large margin",
+            "Small margin"
+          ],
+          "rows": [
+            {
+              "l": "Cushion",
+              "cells": [
+                {
+                  "t": "Comfortable",
+                  "c": "good",
+                  "hl": true
+                },
+                {
+                  "t": "Thin",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "If demand falls",
+              "cells": [
+                "Time to react",
+                "A slight drop means loss"
+              ]
+            },
+            {
+              "l": "Extra marketing spend",
+              "cells": [
+                "Worth testing",
+                "Adds risk"
+              ]
+            }
+          ],
+          "note": "A wide gap gives the owner time to react before losses begin"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "title": "Break-even output (bottles)",
+        "hbars": {
+          "items": [
+            {
+              "l": "Raise price to £21",
+              "v": 2000,
+              "c": "accent",
+              "hl": true,
+              "sub": "contribution jumps to £12"
+            },
+            {
+              "l": "Cut fixed costs to £18,000",
+              "v": 3000,
+              "c": "good",
+              "sub": "break-even falls"
+            }
+          ],
+          "note": "Cheaper materials lift contribution again; each change moves the lines"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

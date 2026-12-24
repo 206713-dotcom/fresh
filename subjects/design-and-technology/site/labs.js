@@ -231,7 +231,7 @@ const TOOLS = [
 {id:'tapdie',name:'Taps & dies',cat:'machine',use:'Cut threads by hand. Tap (in a tap wrench) cuts an INTERNAL thread in a tapping-size hole – taper, second and plug taps in order. Die (in a die stock) cuts an EXTERNAL thread on a rod. Use cutting compound and turn back to break the swarf.',mat:'Metal, plastic',ic:'tapdie'},
 {id:'strip',name:'Strip heater (line bender)',cat:'machine',use:'Heats a narrow line on thermoplastic sheet (e.g. acrylic) so it can be bent along that line over a former or jig.',mat:'Thermoplastic',ic:'strip'},
 {id:'vacformer',name:'Vacuum former',cat:'machine',use:'Heats thermoplastic sheet and sucks it over a mould to make trays, packaging and casings.',mat:'Thermoplastic (HIPS)',ic:'vac'},
-{id:'laser',name:'Laser cutter',cat:'machine',use:'CNC machine that cuts (vector) and engraves (raster) acrylic, MDF, plywood and card from a CAD drawing. Needs fume extraction; never cut PVC (toxic chlorine gas).',mat:'Acrylic, MDF, ply, card',ic:'laser'},
+{id:'laser',name:'Laser cutter',cat:'machine',use:'CNC machine that cuts (vector) and engraves (raster) acrylic, MDF, plywood and card from a CAD drawing. Needs fume extraction; never cut PVC (toxic chlorine fumes).',mat:'Acrylic, MDF, ply, card',ic:'laser'},
 {id:'router',name:'CNC router / miller',cat:'machine',use:'Computer-controlled spinning cutter removes material in 2D/3D. Routers for wood, MDF and plastics; milling machines for metals.',mat:'All',ic:'cnc'},
 {id:'printer3d',name:'3D printer',cat:'machine',use:'Additive manufacture: builds parts layer by layer from plastic filament (PLA, ABS). Ideal for prototypes and complex shapes.',mat:'Plastic (PLA/ABS)',ic:'printer'},
 // holding
@@ -500,7 +500,7 @@ const QUIZ = [
 ['Product design','A thermostat switching a heater on and off is an example of…',['Open-loop control','Closed-loop control with feedback','A process with no input','Mass production'],1,'The temperature sensor feeds back information to the controller.'],
 ['Product design','Making 500 identical chairs for a chain of cafés is…',['One-off production','Batch production','Continuous production','Prototype'],1,'A set quantity, likely using jigs and templates.'],
 ['CAD/CAM','Which is an advantage of CAM?',['Expensive set-up','Very accurate, repeatable parts','Needs no electricity','Makes workers more skilled'],1,'CNC repeats the same accurate cut many times, 24/7.'],
-['CAD/CAM','Why should PVC NEVER be laser cut?',['It is too hard','It gives off toxic chlorine gas','It is transparent','It is a thermoset'],1,'Chlorine gas is toxic and corrodes the machine.'],
+['CAD/CAM','Why should PVC NEVER be laser cut?',['It is too hard','It gives off toxic chlorine fumes','It is transparent','It is a thermoset'],1,'The fumes contain chlorine, mainly as hydrogen chloride gas, which is toxic and corrodes the machine.'],
 ['Safety','A blue circle sign means…',['Prohibition – do not','Mandatory – you must','Warning – danger','Safe condition'],1,'Blue circle = mandatory, e.g. "eye protection must be worn".'],
 ['Safety','A yellow triangle sign means…',['Warning / hazard','Fire equipment','Mandatory','First aid'],0,'Yellow triangle with black border = warning.'],
 ['Drawing','In isometric drawing, horizontal edges are drawn at…',['45°','30°','60°','90°'],1,'Isometric uses 30° lines either side of vertical lines.'],
@@ -616,7 +616,7 @@ vac(s){
   <rect x="66" y="104" width="22" height="14" fill="${DARK}"/><rect x="312" y="104" width="22" height="14" fill="${DARK}"/>
   ${sheet}
   <rect x="${heaterX}" y="72" width="260" height="16" fill="${s===2?HOT:'#d9dee5'}" stroke="${DARK}"/>${s===2?`<path d="M100 92 L100 100 M150 92 L150 100 M200 92 L200 100 M250 92 L250 100 M300 92 L300 100" stroke="${HOT}" stroke-width="2"/>`:''}
-  <rect x="180" y="216" width="40" height="14" fill="${DARK}"/>${lbl(226,212,'vacuum pump')}
+  <rect x="180" y="216" width="40" height="14" fill="${DARK}"/>${lbl(226,228,'vacuum pump')}
   ${vac}${formed}
   ${lbl(84,206,'platen')}${lbl(16,100,'clamp')}${lbl(heaterX+4,66,'heater')}
   ${co(1,200,s>=3&&s<=4?py-56:py-56,s)}${co(2,50,124,s)}${co(3,s===2?heaterX+130:372,56,s)}${co(4,300,py+5,s)}${co(5,160,226,s)}${co(6,262,30,s)}
@@ -915,7 +915,7 @@ woodlathe:{how:['Mount the blank between centres (spindle) or on a faceplate (bo
 tapdie:{how:['Drill the tapping-size hole (e.g. M6 → 5.0 mm).','Start with the taper tap, keeping it upright; add cutting compound.','Turn ½ a turn forward and ¼ back to break the swarf; follow with second and plug taps.'],safety:'Taps are brittle and snap easily – never force them.',tip:'Tap = internal thread. Die = external thread (in a die stock).'},
 strip:{how:['Mark the bend line on the acrylic.','Lay it on the strip heater with the line over the element; turn it over regularly.','When soft, bend it over a jig/former and hold until cool.'],safety:'The element and hot plastic can burn – don\'t touch; overheating gives off fumes.',tip:'Too hot = bubbles; not hot enough = cracking or stress whitening.'},
 vacformer:{how:['Place the mould on the platen and lower it.','Clamp the thermoplastic sheet (HIPS) and heat until it sags.','Raise the platen, switch on the vacuum, let it cool, then release and trim.'],safety:'Heater and sheet are hot; let the moulding cool before touching.',tip:'Moulds need a draft angle, rounded corners, no undercuts and vent holes.'},
-laser:{how:['Draw the design in 2D CAD (cut lines and engrave areas set by colour).','Set material, power and speed; focus the laser on the sheet.','Close the lid, switch on the extraction and run the job – stay with the machine.'],safety:'Never leave it running unattended (fire risk); never cut PVC (toxic chlorine gas).',tip:'Vector = cutting lines; raster = engraving areas.'},
+laser:{how:['Draw the design in 2D CAD (cut lines and engrave areas set by colour).','Set material, power and speed; focus the laser on the sheet.','Close the lid, switch on the extraction and run the job – stay with the machine.'],safety:'Never leave it running unattended (fire risk); never cut PVC (toxic chlorine fumes).',tip:'Vector = cutting lines; raster = engraving areas.'},
 router:{how:['Create a 3D CAD model and generate the toolpaths (CAM).','Clamp the workpiece to the bed and set the zero point.','Close the guard and run the program, watching for problems.'],safety:'Enclosure closed, dust extraction on, emergency stop within reach.',tip:'CNC = Computer Numerical Control: accurate, repeatable parts that run without a skilled operator.'},
 printer3d:{how:['Export the CAD model as an STL file and slice it (layer height, infill, supports).','Level the bed and load filament (PLA or ABS).','Print – the nozzle builds the object layer by layer, then remove supports.'],safety:'Nozzle (~200 °C) and bed are hot; use ventilation for ABS fumes.',tip:'3D printing is ADDITIVE manufacture – little waste, good for complex prototypes, but slow.'},
 benchvice:{how:['Turn the handle to open the jaws wider than the work.','Place the work low in the jaws (to stop vibration when sawing).','Tighten firmly – the wooden jaw linings protect the work.'],safety:'Don\'t overtighten or hammer the handle; keep fingers clear of closing jaws.',tip:'Many woodwork vices have a quick-release lever to open and close the jaws quickly.'},
@@ -1896,16 +1896,16 @@ const isoPt=(x,y,z,s=1,ox=0,oy=0)=>[ox+(x-y)*Math.cos(Math.PI/6)*s, oy+((x+y)*Ma
 function isoBoxSVG(ox,oy,w,d,h,s,tone=true){const P=(x,y,z)=>isoPt(x,y,z,s,ox,oy).map(v=>v.toFixed(1)).join(',');
   return `<polygon points="${P(0,0,h)} ${P(w,0,h)} ${P(w,d,h)} ${P(0,d,h)}" fill="${tone?'#eef3ff':'none'}"/><polygon points="${P(0,d,0)} ${P(w,d,0)} ${P(w,d,h)} ${P(0,d,h)}" fill="${tone?'#c9d6f5':'none'}"/><polygon points="${P(w,0,0)} ${P(w,d,0)} ${P(w,d,h)} ${P(w,0,h)}" fill="${tone?'#8fa6e0':'none'}"/>`;}
 const DRAW_SVGS = {
-iso:`<svg viewBox="0 0 260 190"><g stroke="#0f1b2d" stroke-width="2" stroke-linejoin="round">${isoBoxSVG(130,40,80,60,70,1)}</g><g stroke="#d23a3a" stroke-width="1.2" stroke-dasharray="4 3"><line x1="130" y1="160" x2="230" y2="102"/><line x1="130" y1="160" x2="30" y2="102"/></g><text x="200" y="150" font-size="12" fill="#d23a3a">30°</text><text x="44" y="150" font-size="12" fill="#d23a3a">30°</text></svg>`,
-obl:`<svg viewBox="0 0 260 190"><g stroke="#0f1b2d" stroke-width="2" stroke-linejoin="round"><polygon points="60,70 160,70 160,160 60,160" fill="#eef3ff"/><polygon points="60,70 95,35 195,35 160,70" fill="#dbe5fb"/><polygon points="160,70 195,35 195,125 160,160" fill="#8fa6e0"/></g><text x="168" y="178" font-size="12" fill="#d23a3a">45°, half depth (cabinet)</text><text x="64" y="186" font-size="11" fill="#3b4a60">front face = true shape</text></svg>`,
-p1:`<svg viewBox="0 0 260 190"><line x1="0" y1="60" x2="260" y2="60" stroke="#d23a3a" stroke-dasharray="5 4"/><circle cx="130" cy="60" r="4" fill="#d23a3a"/><text x="136" y="54" font-size="11" fill="#d23a3a">VP</text><text x="4" y="54" font-size="11" fill="#d23a3a">horizon line</text><g stroke="#9aa6b5" stroke-dasharray="3 3"><line x1="60" y1="110" x2="130" y2="60"/><line x1="160" y1="110" x2="130" y2="60"/><line x1="160" y1="180" x2="130" y2="60"/><line x1="60" y1="180" x2="130" y2="60"/></g><g stroke="#0f1b2d" stroke-width="2"><polygon points="60,110 160,110 160,180 60,180" fill="#eef3ff"/><polygon points="60,110 160,110 145,95 85,95" fill="#dbe5fb"/><polygon points="160,110 145,95 145,147 160,180" fill="#8fa6e0"/></g></svg>`,
+iso:`<svg viewBox="0 -36 260 226"><g stroke="#0f1b2d" stroke-width="2" stroke-linejoin="round">${isoBoxSVG(130,40,80,60,70,1)}</g><g stroke="#d23a3a" stroke-width="1.2" stroke-dasharray="4 3"><line x1="130" y1="160" x2="230" y2="102"/><line x1="130" y1="160" x2="30" y2="102"/></g><text x="200" y="150" font-size="12" fill="#d23a3a">30°</text><text x="44" y="150" font-size="12" fill="#d23a3a">30°</text></svg>`,
+obl:`<svg viewBox="0 0 260 190"><g stroke="#0f1b2d" stroke-width="2" stroke-linejoin="round"><polygon points="60,70 160,70 160,160 60,160" fill="#eef3ff"/><polygon points="60,70 95,35 195,35 160,70" fill="#dbe5fb"/><polygon points="160,70 195,35 195,125 160,160" fill="#8fa6e0"/></g><text x="250" y="22" text-anchor="end" font-size="12" fill="#d23a3a">45°, half depth (cabinet)</text><text x="60" y="179" font-size="11" fill="#3b4a60">front face = true shape</text></svg>`,
+p1:`<svg viewBox="0 0 260 190"><line x1="0" y1="60" x2="260" y2="60" stroke="#d23a3a" stroke-dasharray="5 4"/><circle cx="205" cy="60" r="4" fill="#d23a3a"/><text x="211" y="54" font-size="11" fill="#d23a3a">VP</text><text x="4" y="54" font-size="11" fill="#d23a3a">horizon line</text><g stroke="#9aa6b5" stroke-dasharray="3 3"><line x1="60" y1="110" x2="205" y2="60"/><line x1="160" y1="110" x2="205" y2="60"/><line x1="160" y1="180" x2="205" y2="60"/></g><g stroke="#0f1b2d" stroke-width="2"><polygon points="60,110 160,110 160,180 60,180" fill="#eef3ff"/><polygon points="60,110 160,110 173.5,95 103.5,95" fill="#dbe5fb"/><polygon points="160,110 173.5,95 173.5,144 160,180" fill="#8fa6e0"/></g></svg>`,
 p2:`<svg viewBox="0 0 260 190"><line x1="0" y1="50" x2="260" y2="50" stroke="#d23a3a" stroke-dasharray="5 4"/><circle cx="10" cy="50" r="4" fill="#d23a3a"/><circle cx="250" cy="50" r="4" fill="#d23a3a"/><text x="14" y="44" font-size="11" fill="#d23a3a">VP1</text><text x="220" y="44" font-size="11" fill="#d23a3a">VP2</text><g stroke="#9aa6b5" stroke-dasharray="3 3"><line x1="10" y1="50" x2="120" y2="170"/><line x1="250" y1="50" x2="120" y2="170"/><line x1="10" y1="50" x2="120" y2="90"/><line x1="250" y1="50" x2="120" y2="90"/></g><g stroke="#0f1b2d" stroke-width="2"><polygon points="120,90 120,170 70,128 70,72" fill="#8fa6e0"/><polygon points="120,90 120,170 185,124 185,68" fill="#c9d6f5"/><polygon points="120,90 70,72 128,58 185,68" fill="#eef3ff"/></g></svg>`,
 ortho:`<svg viewBox="0 0 300 230"><g font-size="10" fill="#3b4a60"><text x="40" y="18">PLAN</text><text x="40" y="128">FRONT ELEVATION</text><text x="190" y="128">END ELEVATION</text></g><g stroke="#0f1b2d" stroke-width="2" fill="none"><rect x="40" y="24" width="110" height="60"/><line x1="95" y1="24" x2="95" y2="84"/><path d="M40 210 L40 136 L95 136 L95 170 L150 170 L150 210 Z"/><rect x="190" y="136" width="60" height="74"/><line x1="190" y1="170" x2="250" y2="170"/></g><g stroke="#9aa6b5" stroke-dasharray="3 3"><line x1="40" y1="84" x2="40" y2="136"/><line x1="150" y1="84" x2="150" y2="170"/><line x1="150" y1="136" x2="190" y2="136"/><line x1="150" y1="210" x2="190" y2="210"/></g><g transform="translate(232 30)" stroke="#0f1b2d" stroke-width="1.5" fill="none"><circle cx="40" cy="20" r="14"/><circle cx="40" cy="20" r="6"/><path d="M0 6 L24 12 L24 28 L0 34 Z"/><line x1="-6" y1="20" x2="58" y2="20" stroke-dasharray="6 2 2 2" stroke-width="1"/></g><text x="222" y="80" font-size="10" fill="#3b4a60">3rd angle symbol</text></svg>`,
 exploded:`<svg viewBox="0 0 260 200"><g stroke="#0f1b2d" stroke-width="2" stroke-linejoin="round">${isoBoxSVG(130,100,90,60,20,1)}${isoBoxSVG(130,20,90,60,12,1)}</g><g stroke="#d23a3a" stroke-dasharray="6 3 2 3" stroke-width="1.2"><line x1="70" y1="62" x2="70" y2="110"/><line x1="208" y1="62" x2="208" y2="110"/></g><text x="10" y="190" font-size="11" fill="#3b4a60">parts separated along the line they fit</text></svg>`,
-section:`<svg viewBox="0 0 260 190"><defs><pattern id="h1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#0f1b2d" stroke-width="1.2"/></pattern><pattern id="h2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#0f1b2d" stroke-width="1.2"/></pattern></defs><g stroke="#0f1b2d" stroke-width="2"><rect x="40" y="40" width="70" height="110" fill="url(#h1)"/><rect x="150" y="40" width="70" height="110" fill="url(#h1)"/><rect x="110" y="70" width="40" height="50" fill="url(#h2)"/></g><text x="40" y="172" font-size="11" fill="#3b4a60">hatching at 45°; touching parts hatched in opposite directions</text></svg>`,
+section:`<svg viewBox="0 0 260 190"><defs><pattern id="h1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#0f1b2d" stroke-width="1.2"/></pattern><pattern id="h2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#0f1b2d" stroke-width="1.2"/></pattern></defs><g stroke="#0f1b2d" stroke-width="2"><rect x="40" y="40" width="70" height="110" fill="url(#h1)"/><rect x="150" y="40" width="70" height="110" fill="url(#h1)"/><rect x="110" y="70" width="40" height="50" fill="url(#h2)"/></g><text x="40" y="168" font-size="11" fill="#3b4a60">hatching at 45°; touching parts<tspan x="40" dy="14">hatched in opposite directions</tspan></text></svg>`,
 lines:`<svg viewBox="0 0 300 200"><g stroke="#0f1b2d"><line x1="10" y1="20" x2="120" y2="20" stroke-width="3"/><line x1="10" y1="55" x2="120" y2="55" stroke-width="1"/><line x1="10" y1="90" x2="120" y2="90" stroke-width="1.2" stroke-dasharray="7 4"/><line x1="10" y1="125" x2="120" y2="125" stroke-width="1" stroke-dasharray="16 3 3 3"/><line x1="10" y1="160" x2="120" y2="160" stroke-width="3" stroke-dasharray="16 3 3 3"/></g><g font-size="11" fill="#0f1b2d"><text x="130" y="24">Thick – visible outlines</text><text x="130" y="59">Thin – dimension & projection</text><text x="130" y="94">Thin dashed – hidden detail</text><text x="130" y="129">Thin chain – centre lines</text><text x="130" y="164">Thick chain – cutting plane</text></g></svg>`,
 dims:`<svg viewBox="0 0 300 190"><defs><marker id="dm" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="#0f1b2d"/></marker></defs><g stroke="#0f1b2d" fill="none"><rect x="60" y="60" width="160" height="80" stroke-width="2.5"/><circle cx="180" cy="100" r="20" stroke-width="2.5"/><line x1="150" y1="100" x2="210" y2="100" stroke-dasharray="12 3 3 3"/><line x1="180" y1="70" x2="180" y2="130" stroke-dasharray="12 3 3 3"/><line x1="60" y1="55" x2="60" y2="30"/><line x1="220" y1="55" x2="220" y2="30"/><line x1="62" y1="38" x2="218" y2="38" marker-start="url(#dm)" marker-end="url(#dm)"/><line x1="225" y1="60" x2="255" y2="60"/><line x1="225" y1="140" x2="255" y2="140"/><line x1="248" y1="62" x2="248" y2="138" marker-start="url(#dm)" marker-end="url(#dm)"/><line x1="166" y1="114" x2="120" y2="165" /></g><g font-size="12" fill="#0f1b2d" font-weight="600"><text x="128" y="33">160</text><text x="254" y="104">80</text><text x="88" y="178">Ø40</text></g></svg>`,
-render:`<svg viewBox="0 0 300 190"><defs><linearGradient id="cyl" x1="0" x2="1"><stop offset="0" stop-color="#5a6e9e"/><stop offset=".35" stop-color="#e9eefc"/><stop offset="1" stop-color="#3c4f80"/></linearGradient></defs><g stroke="#0f1b2d" stroke-linejoin="round">${isoBoxSVG(80,30,60,50,60,1)}<path d="M76 136 L76 136" /></g><g transform="translate(200 40)"><rect x="0" y="12" width="70" height="100" fill="url(#cyl)" stroke="#0f1b2d"/><ellipse cx="35" cy="12" rx="35" ry="11" fill="#eef3ff" stroke="#0f1b2d"/><path d="M0 112 A35 11 0 0 0 70 112" fill="none" stroke="#0f1b2d"/></g><path d="M20 20 l20 14" stroke="#e8b730" stroke-width="3"/><circle cx="16" cy="16" r="7" fill="#ffd34d"/><text x="10" y="182" font-size="11" fill="#3b4a60">light source → lightest top, darkest side away from light</text></svg>`
+render:`<svg viewBox="0 -36 300 226"><defs><linearGradient id="cyl" x1="0" x2="1"><stop offset="0" stop-color="#5a6e9e"/><stop offset=".35" stop-color="#e9eefc"/><stop offset="1" stop-color="#3c4f80"/></linearGradient></defs><g stroke="#0f1b2d" stroke-linejoin="round">${isoBoxSVG(80,30,60,50,60,1)}<path d="M76 136 L76 136" /></g><g transform="translate(200 40)"><rect x="0" y="12" width="70" height="100" fill="url(#cyl)" stroke="#0f1b2d"/><ellipse cx="35" cy="12" rx="35" ry="11" fill="#eef3ff" stroke="#0f1b2d"/><path d="M0 112 A35 11 0 0 0 70 112" fill="none" stroke="#0f1b2d"/></g><path d="M20 20 l20 14" stroke="#e8b730" stroke-width="3"/><circle cx="16" cy="16" r="7" fill="#ffd34d"/><text x="10" y="182" font-size="11" fill="#3b4a60">light source → lightest top, darkest side away from light</text></svg>`
 };
 function signSVG(type){
   if(type==='pro')return `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#fff" stroke="#d23a3a" stroke-width="7"/><path d="M24 22 h10 a6 6 0 0 1 0 12 h-6 v10 M22 44 h14" stroke="#0f1b2d" stroke-width="3" fill="none"/><line x1="14" y1="14" x2="50" y2="50" stroke="#d23a3a" stroke-width="7"/></svg>`;
@@ -1979,7 +1979,7 @@ const QWIN=[
 ['Mark a line on metal?','Scriber + engineer\'s square on marking blue.'],
 ['Hold small work on the drill?','Machine vice (never your hand).']];
 const TF=[
-['Balsa is a softwood.',false,'Hardwood – broad-leaved tree.'],['Mild steel can be hardened & tempered.',false,'Too little carbon – case harden it.'],['Thermoplastics can be reheated and reshaped.',true,'That\'s why they recycle.'],['Brass is copper + tin.',false,'Copper + zinc. Bronze has tin.'],['A hacksaw blade is fitted with teeth pointing forward.',true,'Cuts on the push stroke.'],['Anodising works on steel.',false,'Aluminium only.'],['Plywood has an odd number of layers.',true,'Grain alternates at 90°.'],['PVC is safe to laser cut.',false,'Gives off toxic chlorine gas.'],['Third angle: plan above the front view.',true,'See it there, draw it there.'],['A tap cuts an external thread.',false,'Tap = internal; die = external.'],['Annealing makes metal harder.',false,'It softens it.'],['Door height uses the 95th percentile.',true,'Clearance → 95th.'],['Chipboard holds ordinary screws well.',false,'Use KD fittings / chipboard screws.'],['Injection moulding has low unit cost.',true,'But very high mould cost.'],['HIPS is ideal for vacuum forming.',true,'Cheap and forms easily.'],['A centre punch is used to find the centre of a bar.',false,'That\'s a centre square – the punch marks for drilling.'],['Galvanising coats steel with zinc.',true,'Sacrificial protection.'],['Epoxy resin is a thermoplastic.',false,'Thermoset.'],['Kiln seasoning is faster than air seasoning.',true,'Days not years.'],['Oak is fine with steel screws.',false,'Tannic acid – use brass/stainless.'],['MDF can be painted to a smooth finish.',true,'No grain.'],['Natural gas is a renewable energy source.',false,'Finite fossil fuel.'],['A dovetail joint can be pulled apart in any direction.',false,'Only one direction.'],['Nylon is self-lubricating.',true,'Great for gears.']];
+['Balsa is a softwood.',false,'Hardwood – broad-leaved tree.'],['Mild steel can be hardened & tempered.',false,'Too little carbon – case harden it.'],['Thermoplastics can be reheated and reshaped.',true,'That\'s why they recycle.'],['Brass is copper + tin.',false,'Copper + zinc. Bronze has tin.'],['A hacksaw blade is fitted with teeth pointing forward.',true,'Cuts on the push stroke.'],['Anodising works on steel.',false,'Aluminium only.'],['Plywood has an odd number of layers.',true,'Grain alternates at 90°.'],['PVC is safe to laser cut.',false,'Gives off toxic chlorine fumes, mainly hydrogen chloride gas.'],['Third angle: plan above the front view.',true,'See it there, draw it there.'],['A tap cuts an external thread.',false,'Tap = internal; die = external.'],['Annealing makes metal harder.',false,'It softens it.'],['Door height uses the 95th percentile.',true,'Clearance → 95th.'],['Chipboard holds ordinary screws well.',false,'Use KD fittings / chipboard screws.'],['Injection moulding has low unit cost.',true,'But very high mould cost.'],['HIPS is ideal for vacuum forming.',true,'Cheap and forms easily.'],['A centre punch is used to find the centre of a bar.',false,'That\'s a centre square – the punch marks for drilling.'],['Galvanising coats steel with zinc.',true,'Sacrificial protection.'],['Epoxy resin is a thermoplastic.',false,'Thermoset.'],['Kiln seasoning is faster than air seasoning.',true,'Days not years.'],['Oak is fine with steel screws.',false,'Tannic acid – use brass/stainless.'],['MDF can be painted to a smooth finish.',true,'No grain.'],['Natural gas is a renewable energy source.',false,'Finite fossil fuel.'],['A dovetail joint can be pulled apart in any direction.',false,'Only one direction.'],['Nylon is self-lubricating.',true,'Great for gears.']];
 const HACKS={materials:[1,2,4,5,6,16],heat:[3,12,4],tools:[9,10,15],processes:[17,15],joining:[14,15],finishes:[13,14],design:[0,7,11,17],drawing:[8],components:[9],cadcam:[17],safety:[15]};
 const WRITTEN=[
 {p:'Paper 3 · Section A',t:'Materials',m:2,q:'Name a suitable hardwood for a child\'s pull-along toy and give one reason for your choice.',s:['Beech (accept maple / sycamore)','Close grained so it does not splinter / hard-wearing / takes a smooth, safe finish'],tip:'1 mark for the name, 1 for a reason that links to the product.'},
@@ -2417,7 +2417,12 @@ makeKit = function () { const K = _makeKit(); if (!K.__marked) { K.__marked = 1;
 /* ---------- RM Revise's joint models, now as real 3D meshes ---------- */
 function facesGeo(faces, s) {
   const P = [], N = [], U = [];
-  faces.forEach(f => { const p = f.p.map(q => q.map(v => v * s)); for (let i = 1; i < p.length - 1; i++) [p[0], p[i], p[i + 1]].forEach(v => { P.push(v[0], v[1], v[2]); N.push(f.n[0], f.n[1], f.n[2]); U.push(0, 0); }); });
+  // the old drawings were painted back to front, so a face's corners run either way round and its stored normal is not always outward.
+  // Each face takes its normal from its own corners and the joint materials are two-sided (jointDef), so no face is ever culled into a hole.
+  faces.forEach(f => { const p = f.p.map(q => q.map(v => v * s)); let gx = 0, gy = 0, gz = 0;
+    for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length]; gx += (a[1] - b[1]) * (a[2] + b[2]); gy += (a[2] - b[2]) * (a[0] + b[0]); gz += (a[0] - b[0]) * (a[1] + b[1]); }
+    const gl = Math.hypot(gx, gy, gz) || 1, n = [gx / gl, gy / gl, gz / gl];
+    for (let i = 1; i < p.length - 1; i++) [p[0], p[i], p[i + 1]].forEach(v => { P.push(v[0], v[1], v[2]); N.push(n[0], n[1], n[2]); U.push(0, 0); }); });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2));
   return g;
 }
@@ -2427,7 +2432,8 @@ function jointDef(id) {
     build(K) {
       const T = THREE, M = jointModel(id), sc = 0.1;
       const line = new T.LineBasicMaterial({ color: '#0b2545', transparent: true, opacity: .5 });
-      const mk = (faces, mat, edge) => { const g = facesGeo(faces, sc); const m = K.P(g, mat); if (edge !== false) m.add(new T.LineSegments(new T.EdgesGeometry(g, 25), line)); return m; };
+      const two = new Map(), both = mat => { if (!two.has(mat)) { const c = mat.clone(); c.side = T.DoubleSide; c.shadowSide = T.DoubleSide; two.set(mat, c); } return two.get(mat); };
+      const mk = (faces, mat, edge) => { const g = facesGeo(faces, sc); const m = K.P(g, both(mat)); if (edge !== false) m.add(new T.LineSegments(new T.EdgesGeometry(g, 25), line)); return m; };
       const dowelMat = new T.MeshStandardMaterial({ color: '#efd9a8', roughness: .7 }), dark = new T.MeshStandardMaterial({ color: '#4a3423', roughness: .9, polygonOffset: true, polygonOffsetFactor: -2 });
       const A = mk(M.A, K.m.lwood), B = mk(M.B, K.m.wood), parts = [[A, M.dA], [B, M.dB]];
       if (M.C.length) { const C = mk(M.C, dowelMat); parts.push([C, M.dC, true]); }
@@ -2505,6 +2511,45 @@ const FP = () => window.FreshPoints || null;
 /* a stand-in wallet if gis-points.js is not on the page: progress still saves, points just are not counted */
 const NO_WALLET = { balance: () => 0, adjust: a => a > 0, write: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
 let CORE = null;
+/* more to buy: tools, frames, titles, themes, and a few legendary pieces for the very top of the board */
+const EXTRA_SHOP = [
+  ['av_ruler', 'Set Square', 'avatar', '📐', 50, 'Exactly 90 degrees.'], ['av_hammer', 'Hammer', 'avatar', '🔨', 70, 'Hit the target.'], ['av_brick', 'Brick', 'avatar', '🧱', 70, 'Strong in compression.'],
+  ['av_magnet', 'Magnet', 'avatar', '🧲', 90, 'Ferrous only.'], ['av_bulb', 'Bright Idea', 'avatar', '💡', 110, 'Design brief solved.'], ['av_chain', 'Chain', 'avatar', '⛓️', 130, 'Strong in tension.'],
+  ['av_atom', 'Atom', 'avatar', '⚛️', 180, 'Smart materials.'], ['av_ufo', 'Prototype', 'avatar', '🛸', 260, 'Rapid prototyped.'], ['av_dragon', 'Dragon', 'avatar', '🐉', 420, 'Breathes brazing flame.'],
+  ['av_trophy', 'Trophy', 'avatar', '🏆', 600, 'Top of the year.'],
+  ['fr_walnut', 'Walnut frame', 'frame', 'walnut', 160, 'Polished hardwood.'], ['fr_copper', 'Copper frame', 'frame', 'copper', 220, 'Annealed and bright.'],
+  ['fr_ice', 'Ice frame', 'frame', 'ice', 320, 'Cool under pressure.'], ['fr_carbonfibre', 'Carbon fibre frame', 'frame', 'carbonfibre', 450, 'Woven composite.'],
+  ['fr_lava', 'Lava frame', 'frame', 'lava', 700, 'Fresh from the furnace.'], ['fr_holo', 'Holographic frame', 'frame', 'holo', 1200, 'Shifts with the light.'],
+  ['ti_grain', 'Grain Whisperer', 'title', 'Grain Whisperer', 120, ''], ['ti_tol', 'Tolerance Tamer', 'title', 'Tolerance Tamer', 160, ''], ['ti_heat', 'Heat Treat Hero', 'title', 'Heat Treat Hero', 180, ''],
+  ['ti_mock', 'Mock Slayer', 'title', 'Mock Slayer', 250, ''], ['ti_dove', 'Dovetail Duke', 'title', 'Dovetail Duke', 300, ''], ['ti_arch', 'Blueprint Architect', 'title', 'Blueprint Architect', 450, ''],
+  ['th_ocean', 'Ocean theme', 'theme', 'ocean', 350, 'Deep sea teal.'], ['th_forest', 'Forest theme', 'theme', 'forest', 350, 'FSC-certified green.'], ['th_rose', 'Rose theme', 'theme', 'rose', 350, 'Soft pink and plum.'],
+  ['fr_mythic', 'Mythic Forge frame', 'frame', 'mythic', 25000, 'Legendary. Forged from every metal in the workshop.'],
+  ['ti_legend', 'Legend of the Workshop', 'title', 'Legend of the Workshop', 15000, 'Legendary. For students who have done it all.'],
+  ['th_obsidian', 'Obsidian theme', 'theme', 'obsidian', 50000, 'Legendary. Black volcanic glass with molten gold.'],
+  ['av_satellite', 'Satellite', 'avatar', '🛰️', 8000, 'Legendary. Designed for orbit.'], ['av_volcano', 'Volcano', 'avatar', '🌋', 12000, 'Legendary. Molten metal, straight from the earth.'],
+  ['av_planet', 'Ringed Planet', 'avatar', '🪐', 20000, 'Legendary. A whole world of your own.'],
+  ['ti_grandmaster', 'Grandmaster Engineer', 'title', 'Grandmaster Engineer', 60000, 'Legendary. The rarest title on the board.'],
+  ['fr_blackhole', 'Event Horizon frame', 'frame', 'blackhole', 100000, 'Legendary. Nothing escapes it.'],
+  ['th_galaxy', 'Galaxy theme', 'theme', 'galaxy', 150000, 'Legendary. Deep space violet with starlight.'],
+  ['av_pencil', 'Pencil', 'avatar', '✏️', 30, 'Every design starts here.'], ['av_screwdriver', 'Screwdriver', 'avatar', '🪛', 45, 'Righty tighty.'],
+  ['av_axe', 'Axe', 'avatar', '🪓', 85, 'Splits along the grain.'], ['av_compass', 'Compass', 'avatar', '🧭', 100, 'Always finds north.'],
+  ['av_microscope', 'Microscope', 'avatar', '🔬', 140, 'Grain structure up close.'], ['av_plane', 'Jet', 'avatar', '✈️', 230, 'Aluminium alloy airframe.'],
+  ['av_bolt2', 'Lightning', 'avatar', '⚡', 300, 'Fully charged.'], ['av_comet', 'Comet', 'avatar', '☄️', 2500, 'Legendary. Burns bright.'],
+  ['av_unicorn', 'Unicorn', 'avatar', '🦄', 5000, 'Legendary. One of a kind.'], ['av_moon', 'Full Moon', 'avatar', '🌕', 40000, 'Legendary. Shines all night.'],
+  ['av_sun', 'Sun', 'avatar', '☀️', 75000, 'Legendary. The centre of it all.'], ['av_galaxy', 'Galaxy', 'avatar', '🌌', 150000, 'Legendary. A hundred billion stars.'],
+  ['av_infinity', 'Infinity', 'avatar', '♾️', 500000, 'Legendary. No limits.'],
+  ['fr_plywood', 'Plywood frame', 'frame', 'plywood', 90, 'Cross-grain layers.'], ['fr_steel', 'Brushed steel frame', 'frame', 'steel', 120, 'Satin finish.'],
+  ['fr_circuit', 'Circuit board frame', 'frame', 'circuit', 900, 'Copper tracks on green.'], ['fr_aurora', 'Aurora frame', 'frame', 'aurora', 3500, 'Legendary. Northern lights.'],
+  ['fr_diamond', 'Diamond frame', 'frame', 'diamond', 250000, 'Legendary. Cut and polished.'], ['fr_supernova', 'Supernova frame', 'frame', 'supernova', 1000000, 'Legendary. The rarest thing in the shop.'],
+  ['ti_sketch', 'Sketch Artist', 'title', 'Sketch Artist', 60, ''], ['ti_weld', 'Weld Wizard', 'title', 'Weld Wizard', 220, ''], ['ti_cnc', 'CNC Commander', 'title', 'CNC Commander', 350, ''],
+  ['ti_ergo', 'Ergonomics Expert', 'title', 'Ergonomics Expert', 500, ''], ['ti_proto', 'Prototype Pioneer', 'title', 'Prototype Pioneer', 900, ''],
+  ['ti_ace', 'Exam Ace', 'title', 'Exam Ace', 5000, 'Legendary.'], ['ti_titan', 'Titan of Tolerances', 'title', 'Titan of Tolerances', 30000, 'Legendary.'],
+  ['ti_mythic', 'Mythic Maker', 'title', 'Mythic Maker', 120000, 'Legendary.'], ['ti_goat', 'G.O.A.T. of D&T', 'title', 'G.O.A.T. of D&T', 500000, 'Legendary.'],
+  ['ti_final', 'The Final Blueprint', 'title', 'The Final Blueprint', 1000000, 'Legendary. The most expensive title there is.'],
+  ['th_mint', 'Mint theme', 'theme', 'mint', 400, 'Fresh and cool.'], ['th_crimson', 'Crimson theme', 'theme', 'crimson', 800, 'Deep red and charcoal.'],
+  ['th_arctic', 'Arctic theme', 'theme', 'arctic', 25000, 'Legendary. Glacier blue and ice white.'], ['th_molten', 'Molten theme', 'theme', 'molten', 300000, 'Legendary. Fresh from the crucible.'],
+  ['th_diamond', 'Diamond theme', 'theme', 'diamond', 1000000, 'Legendary. The most expensive theme there is.']
+];
 function localCore(points) {
   if (CORE && !points) return CORE; let S = lget(LKEY.db, {}) || {};
   const save = () => { if (points) { points.write(LKEY.db, S); return; } try { localStorage.setItem(LKEY.db, JSON.stringify(S)); } catch (e) { } };
@@ -2518,6 +2563,8 @@ function localCore(points) {
   const uuid = () => { try { return crypto.randomUUID(); } catch (e) { return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => (Math.random() * 16 | 0).toString(16)); } };
   const env = { db, local: true, demo: false, points, balance: () => points ? points.balance() : (FP() ? FP().balance() : 0), now: () => Date.now(), uuid, hash, sendMail() { }, cfg: { SITE_NAME: 'RM Revise', SITE_URL: '', DOMAIN: 'device', OWNER_EMAILS: [], SESSION_DAYS: 30, TZ_HOURS: 8 } };
   const handle = RMCore(env); handle({ action: '_init' });
+  /* items added after the original shop: put into every device's shop once, without touching what students own */
+  if (!points) { const have = new Set(db.rows('shop').map(r => r.id)); EXTRA_SHOP.forEach(([id, name, type, value, price, desc]) => { if (!have.has(id)) db.insert('shop', ['id', 'name', 'type', 'value', 'price', 'active', 'desc'], { id, name, type, value, price, active: 'true', desc }); }); }
   const core = { handle, db, raw: () => S, replace(n) { S = n || {}; save(); CORE = null; } };
   if (!points) CORE = core;
   return core;
@@ -2543,12 +2590,49 @@ const Pack = {
     if (typeof CompressionStream !== 'undefined') { try { const out = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); return 'z' + B64.enc(new Uint8Array(out)); } catch (e) { } }
     return 'j' + B64.enc(raw);
   },
+  // a link locked with a PIN: the packed data is encrypted (AES-GCM, key from the PIN by PBKDF2), so the link alone shows nothing
+  async key(pin, salt) { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(pin)), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 200000 }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); },
+  async lock(code, pin) {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await this.key(pin, salt), new TextEncoder().encode(code)));
+    const all = new Uint8Array(28 + ct.length); all.set(salt); all.set(iv, 16); all.set(ct, 28); return 'e' + B64.enc(all);
+  },
+  async unlock(t, pin) { const b = B64.dec(t.slice(1)); const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28) }, await this.key(pin, b.slice(0, 16)), b.slice(28)); return new TextDecoder().decode(pt); },
+  askPin() {
+    return new Promise(res => {
+      const b = openModal(`<p class="dl-kicker">Master link</p><h2>This link is locked</h2><p class="dl-small dl-muted">Type the PIN you chose when you made it.</p><form class="dl-row" data-pinf><label class="dl-grow"><span class="dl-vh">PIN</span><input type="password" inputmode="numeric" autocomplete="off" data-pin autofocus></label><button class="dl-btn dl-sm" type="submit">Unlock</button></form>`, 'Locked link');
+      let done = false; const fin = v => { if (done) return; done = true; res(v); };
+      b.querySelector('[data-pinf]').onsubmit = e => { e.preventDefault(); const v = b.querySelector('[data-pin]').value; fin(v); closeModal(); };
+      const iv = setInterval(() => { if (!b.isConnected) { clearInterval(iv); fin(null); } }, 300);
+    });
+  },
   async dec(t) {
     t = String(t || '').trim(); const m = t.match(/#(?:sync|card|class)=([A-Za-z0-9_-]+)/); if (m) t = m[1]; else t = t.replace(/^(sync|card|class)[:=]/, '');
+    if (t[0] === 'e') { const pin = await this.askPin(); if (pin == null || pin === '') throw new Error('cancelled'); try { t = await this.unlock(t, pin); } catch (e) { throw new Error('wrong PIN'); } }
     const kind = t[0], bytes = B64.dec(t.slice(1)); let txt;
-    if (kind === 'z') { const out = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer(); txt = new TextDecoder().decode(out); }
+    if (bytes.length > 400000) throw new Error('too big');
+    if (kind === 'z') {   // unpacked a piece at a time and stopped at 3 MB, so a link made to swell up cannot freeze the page
+      const rd = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), parts = []; let n = 0;
+      for (;;) { const { done, value } = await rd.read(); if (done) break; n += value.length; if (n > 3e6) { try { rd.cancel(); } catch (e) { } throw new Error('too big'); } parts.push(value); }
+      txt = await new Blob(parts).text();
+    }
     else if (kind === 'j') txt = new TextDecoder().decode(bytes); else throw new Error('That link or code is not complete');
-    return JSON.parse(txt);
+    const raw = JSON.parse(txt), out = this.clean(raw, 0);
+    // a class update is signed: its signed text must stay exactly as written or the signature check would fail (it is checked, then cleaned when read)
+    const keep = (r, o) => { if (r && o && typeof r.p === 'string' && typeof r.s === 'string') { o.p = r.p.slice(0, 400000); o.s = r.s.slice(0, 400); } };
+    keep(raw, out); if (raw && out) keep(raw.pack, out.pack);
+    return out;
+  },
+  // everything that arrives in a link is treated as untrusted: no markup characters in any text, no keys that reach an object's prototype,
+  // nothing nested too deep or too long. A link someone else made can then only ever carry plain progress data.
+  clean(v, depth) {
+    if (depth > 12) return null;
+    if (typeof v === 'string') return v.slice(0, 20000).replace(/[<>]/g, c => c === '<' ? '\u2039' : '\u203a').replace(/javascript:/gi, '');
+    if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
+    if (v === null || typeof v === 'boolean') return v;
+    if (Array.isArray(v)) return v.slice(0, 5000).map(x => this.clean(x, depth + 1));
+    if (typeof v === 'object') { const o = {}; Object.keys(v).slice(0, 5000).forEach(k => { if (k === '__proto__' || k === 'constructor' || k === 'prototype') return; o[String(k).slice(0, 200).replace(/[<>"'`]/g, '')] = this.clean(v[k], depth + 1); }); return o; }
+    return null;
   },
   kindOf(t) { const m = String(t || '').match(/#(sync|card|class)=/) || String(t || '').match(/^(sync|card|class)[:=]/); return m ? m[1] : ''; }
 };
@@ -2582,7 +2666,7 @@ if (FP()) window.addEventListener(FP().changeEvent, () => { if (!Auth.S.user) re
 const Links = {
   async open(code) {
     const kind = Pack.kindOf(code); let d;
-    try { d = await Pack.dec(code); } catch (e) { toast('That link or code is not complete. Copy the whole thing.'); return; }
+    try { d = await Pack.dec(code); } catch (e) { toast(e.message === 'wrong PIN' ? 'Wrong PIN. Open the link again to retry.' : e.message === 'cancelled' ? 'Link not opened' : 'That link or code is not complete. Copy the whole thing.'); return; }
     const k = d.k || kind; if (k === 'sync') return Sync.ask(d); if (k === 'card') return Friends.add(d); if (k === 'class') return Classroom.receive(d);
     toast('That is not an RM Revise or Blueprint link');
   }
@@ -2590,18 +2674,45 @@ const Links = {
 
 /* ---------- personal sync link ---------- */
 const Sync = {
-  async make() {
+  // Blueprint's own progress (lessons read, questions, written answers, flashcards, papers, mocks, Today's 10), packed small
+  SITE_KEYS: ['read', 'mcq', 'written', 'cards', 'papers', 'mocks', 'daily', 'edition', 'mockdate'],
+  site() {
+    const o = {}; this.SITE_KEYS.forEach(k => { const v = lget('dt.' + k, null); if (v != null) o[k] = v; });
+    if (o.mcq) { const m = {}; Object.keys(o.mcq).forEach(id => { const r = o.mcq[id]; m[id] = [r.n | 0, r.ok | 0, r.lastOk ? 1 : 0, Math.round((r.last || 0) / 60000)]; }); o.mcq = m; }
+    if (o.written) { const w = {}; Object.keys(o.written).forEach(id => { w[id] = (o.written[id] || []).slice(-2).map(a => { const c = Object.assign({}, a); if (typeof c.text === 'string' && c.text.length > 600) c.text = c.text.slice(0, 600); return c; }); }); o.written = w; }
+    if (Array.isArray(o.papers)) o.papers = o.papers.slice(-10); if (Array.isArray(o.mocks)) o.mocks = o.mocks.slice(-10);
+    return o;
+  },
+  siteCount(site) { const s = site || {}; return { read: Object.keys(s.read || {}).length, mcq: Object.keys(s.mcq || {}).length, written: Object.keys(s.written || {}).length }; },
+  loadSite(site, merge) {
+    if (!site || typeof site !== 'object') return false;
+    const get = k => lget('dt.' + k, null), put = (k, v) => { try { localStorage.setItem('dt.' + k, JSON.stringify(v)); } catch (e) { } };
+    const mcq = {}; Object.keys(site.mcq || {}).forEach(id => { const a = site.mcq[id]; if (Array.isArray(a)) mcq[id] = { n: a[0] | 0, ok: a[1] | 0, lastOk: !!a[2], last: (a[3] || 0) * 60000 }; });
+    const byT = (a, b) => { const seen = new Set(), out = []; [].concat(a || [], b || []).forEach(x => { const key = JSON.stringify([x && x.t, x && x.id, x && x.score]); if (!seen.has(key)) { seen.add(key); out.push(x); } }); return out.sort((x, y) => ((x && x.t) || 0) - ((y && y.t) || 0)); };
+    if (!merge) { this.SITE_KEYS.forEach(k => localStorage.removeItem('dt.' + k)); Object.keys(site).forEach(k => { if (this.SITE_KEYS.includes(k)) put(k, k === 'mcq' ? mcq : site[k]); }); return true; }
+    if (site.read) { const R = get('read') || {}; Object.keys(site.read).forEach(id => { if (!R[id]) R[id] = site.read[id]; }); put('read', R); }
+    if (site.mcq) { const M = get('mcq') || {}; Object.keys(mcq).forEach(id => { if (!M[id] || (mcq[id].last || 0) > (M[id].last || 0)) M[id] = mcq[id]; }); put('mcq', M); }
+    if (site.written) { const W = get('written') || {}; Object.keys(site.written).forEach(id => { W[id] = byT(W[id], site.written[id]).slice(-8); }); put('written', W); }
+    if (site.cards) put('cards', this.mergeVal(get('cards'), site.cards));
+    if (site.papers) put('papers', byT(get('papers'), site.papers).slice(-50)); if (site.mocks) put('mocks', byT(get('mocks'), site.mocks).slice(-60));
+    if (site.daily) { const d = get('daily') || {}; put('daily', { days: [...new Set([].concat(d.days || [], site.daily.days || []))].sort().slice(-120) }); }
+    ['edition', 'mockdate'].forEach(k => { if (site[k] != null && get(k) == null) put(k, site[k]); });
+    return true;
+  },
+  async make(pin) {
     const u = localCore().raw().users || []; const pk = lget(LKEY.pack, null); const user = u[0] ? Object.assign({}, u[0]) : null; if (user) delete user.coins;
-    const d = { k: 'sync', v: 1, t: Date.now(), user, prog: this.progress(), friends: lget(LKEY.friends, []), applied: lget(LKEY.applied, []), pack: pk && pk.raw || null };
+    const d = { k: 'sync', v: 1, t: Date.now(), user, prog: this.progress(), site: this.site(), friends: lget(LKEY.friends, []), applied: lget(LKEY.applied, []), pack: pk && pk.raw || null };
     let code = await Pack.enc(d); if (code.length > 6000 && d.pack) { d.pack = null; code = await Pack.enc(d); }
-    lset(LKEY.lastSync, Date.now()); return { code, link: SITE() + '#sync=' + code };
+    if (pin) code = await Pack.lock(code, pin);
+    lset(LKEY.lastSync, Date.now()); return { code, link: SITE() + '#sync=' + code, locked: !!pin };
   },
   progress() { const p = Auth.snapshot(); if (p.sketch && JSON.stringify(p.sketch).length > 6000) delete p.sketch; return p; },
   summary(user, prog) { const s = user ? JSON.parse(user.stats || '{}') : {}; return { name: user ? user.name : '–', xp: user ? +user.xp : 0, syl: Object.values((prog || {}).syl || {}).filter(Boolean).length, quizzes: +s.quizzes || 0 }; },
   ask(d) {
     const here = this.summary((localCore().raw().users || [])[0], Auth.snapshot()), there = this.summary(d.user, d.prog);
-    const b = openModal(`<p class="dl-kicker">Sync link</p><h2>Load progress from another device?</h2><p class="dl-small dl-muted">Saved ${new Date(d.t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}.</p>
-     ${H.table(['', 'From the link', 'On this device'], [['Name', esc(there.name), esc(here.name)], ['XP', fmt(there.xp), fmt(here.xp)], ['Syllabus ticks', there.syl, here.syl], ['Quizzes', there.quizzes, here.quizzes]], 'Compare progress')}
+    const sc = this.siteCount(d.site), hc = this.siteCount(this.site());
+    const b = openModal(`<p class="dl-kicker">Master link</p><h2>Load progress from another device?</h2><p class="dl-small dl-muted">Saved ${new Date(d.t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}.</p>
+     ${H.table(['', 'From the link', 'On this device'], [['Name', esc(there.name), esc(here.name)], ['XP', fmt(there.xp), fmt(here.xp)], ['Lessons read', sc.read, hc.read], ['Questions answered', sc.mcq, hc.mcq], ['Written answers', sc.written, hc.written], ['Syllabus ticks', there.syl, here.syl], ['Quizzes', there.quizzes, here.quizzes]], 'Compare progress')}
      <div class="dl-row"><button type="button" class="dl-btn" data-m autofocus>Combine both</button><button type="button" class="dl-btn dl-ghost" data-r>Replace this device</button><button type="button" class="dl-btn dl-ghost" data-x>Cancel</button></div>
      <p class="dl-small dl-muted"><b>Combine</b> keeps every tick, the higher scores and all cosmetics. Your shared GIS Points stay as they are.</p>`, 'Load progress');
     b.querySelector('[data-x]').onclick = closeModal;
@@ -2627,7 +2738,9 @@ const Sync = {
     localCore().replace(S); const fr = merge ? lget(LKEY.friends, []) : []; (d.friends || []).forEach(f => { const i = fr.findIndex(x => x.uid === f.uid); if (i < 0) fr.push(f); else if (f.t > fr[i].t) fr[i] = f; }); lset(LKEY.friends, fr);
     lset(LKEY.applied, [...new Set((merge ? lget(LKEY.applied, []) : []).concat(d.applied || []))]);
     if (d.pack) { const cur = lget(LKEY.pack, null); if (!cur || cur.t < (d.pack.t || 0)) await Classroom.receive(d.pack, true); }
+    const site = this.loadSite(d.site, merge);
     await Auth.reload(); toast(merge ? 'Progress combined on this device' : 'Progress loaded on this device'); refreshAll();
+    if (site) setTimeout(() => location.reload(), 900);   // the lesson pages read their progress when they open
   },
   stale() { return (lget(LKEY.changed, 0) || 0) > (lget(LKEY.lastSync, 0) || 0); }
 };
@@ -2683,7 +2796,7 @@ const Classroom = {
       if (!window.crypto || !crypto.subtle) throw new Error('This browser cannot check class updates');
       const role = Admin.roleOf(raw.key); if (!role) throw new Error('This class update was not made by an admin of this site, so it was ignored');
       if (!(await Admin.verify(raw.p, raw.s, raw.key))) throw new Error('This class update has been changed since it was made, so it was ignored');
-      const body = JSON.parse(raw.p), cur = lget(LKEY.pack, null); if (cur && cur.t >= body.t) { if (!quiet) toast('You already have this class update (or a newer one)'); return; }
+      const body = Pack.clean(JSON.parse(raw.p), 0), cur = lget(LKEY.pack, null); if (cur && cur.t >= body.t) { if (!quiet) toast('You already have this class update (or a newer one)'); return; }
       const msgs = this.apply(body, role) || []; lset(LKEY.pack, { id: body.id, t: body.t, by: body.by, data: body.data, raw }); await Auth.reload();
       if (!quiet) toast(`Class update from ${body.by} loaded`); msgs.forEach((m, i) => setTimeout(() => toast(m), 1500 * (i + 1))); if (!quiet) refreshAll();
       Game.popups();
@@ -2712,7 +2825,7 @@ const Classroom = {
 /* ---------- coins, avatars, goals, announcements ---------- */
 const Game = {
   _pend: {},
-  item(id) { return (Auth.S.shop || []).find(x => x.id === id) || null; },
+  item(id) { return (Auth.S.shop || []).find(x => x.id === id) || OWNER_ITEMS.find(x => x.id === id) || null; },
   val(eq, slot) { const it = this.item((eq || {})[slot]); return it ? it.value : ''; },
   avatar(eq, name, size) { const av = this.val(eq, 'avatar'), fr = this.val(eq, 'frame'); return `<span class="dl-ava dl-fr-${esc(fr || 'none')}" style="--s:${size || 36}px" aria-hidden="true"><span class="${av ? 'dl-emo' : ''}">${av ? esc(av) : esc(String(name || '?').trim()[0] || '?').toUpperCase()}</span></span>`; },
   title(eq) { const t = this.val(eq, 'title'); return t ? `<span class="dl-ttl">${esc(t)}</span>` : ''; },
@@ -2764,12 +2877,12 @@ const Game = {
 };
 
 /* ---------- privacy: what is saved, and deleting it ---------- */
-const PRIV_UPDATED = '25 November 2026';
+const PRIV_UPDATED = '9 December 2026';
 const Privacy = {
   groups() {
-    let all = []; try { all = Object.keys(localStorage).filter(k => /^rm/.test(k)); } catch (e) { } const has = re => all.filter(k => re.test(k));
+    let all = []; try { all = Object.keys(localStorage).filter(k => /^(rm|dt\.)/.test(k)); } catch (e) { } const has = re => all.filter(k => re.test(k));
     return [
-      { id: 'progress', t: 'Progress and profile', d: 'Ticks, quiz scores, lessons done, XP, cosmetics, your display name, sketches and settings.', keys: has(/^(rmrev_|rmlocal_db|rm_changed|rm_lastsync|rm_applied|rmpop|rmdemo|rmauth)/) },
+      { id: 'progress', t: 'Progress and profile', d: 'Lessons read, question and written-answer results, flashcards, papers, ticks, XP, cosmetics, your display name, sketches and settings.', keys: has(/^(rmrev_|rmlocal_db|rm_changed|rm_lastsync|rm_applied|rmpop|rmdemo|rmauth|dt\.)/) },
       { id: 'friends', t: 'Friends you added', d: 'The cards (names and scores) of friends you added to your leaderboard.', keys: has(/^rm_friends$/) },
       { id: 'class', t: 'Class updates', d: 'Announcements, goals, questions and the class board from your teacher.', keys: has(/^(rm_pack|rm_trust)$/) },
       { id: 'admin', t: 'Admin key and drafts', d: 'Only on a teacher\'s or admin\'s device: the signing key, unpublished drafts and publish history.', keys: has(/^(rm_adminkey|rm_draft|rm_pubhist)$/) },
@@ -2996,7 +3109,7 @@ page('design', 'Design lab', 'The design process, a specification checker, perce
   /* cycle */
   const svg = q('cyc'); let g = ''; const Rr = 145, cx = 200, cy = 200; let cur = 0;
   g += `<circle cx="200" cy="200" r="${Rr}" fill="none" stroke="#d6e4f6" stroke-width="16"/><circle cx="200" cy="200" r="${Rr}" fill="none" stroke="#a9c6ea" stroke-width="1.5" stroke-dasharray="4 6"/>`;
-  STAGES.forEach((s, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / STAGES.length; const x = cx + Rr * Math.cos(a), y = cy + Rr * Math.sin(a); g += `<g class="dl-st" data-i="${i}" tabindex="0" role="button" aria-label="Stage ${i + 1}: ${esc(s[0])}"><circle cx="${x}" cy="${y}" r="38" fill="#fff" stroke="#1f5fd1" stroke-width="2.5"/><text x="${x}" y="${y - 4}" text-anchor="middle" font-size="13" font-weight="800" fill="#1f5fd1">${i + 1}</text>${s[0].split(' ').map((w, j, arr) => `<text x="${x}" y="${y + 10 + j * 12 - (arr.length - 1) * 4}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0b2545">${w}</text>`).join('')}</g>`; });
+  STAGES.forEach((s, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / STAGES.length; const x = cx + Rr * Math.cos(a), y = cy + Rr * Math.sin(a); g += `<g class="dl-st" data-i="${i}" tabindex="0" role="button" aria-label="Stage ${i + 1}: ${esc(s[0])}"><circle cx="${x}" cy="${y}" r="38" fill="#fff" stroke="#1f5fd1" stroke-width="2.5"/><text x="${x}" y="${y - 4}" text-anchor="middle" font-size="13" font-weight="800" fill="#1f5fd1">${i + 1}</text>${s[0].split(/ (?!&)/).map((w, j, arr) => `<text x="${x}" y="${y + 10 + j * 12 - (arr.length - 1) * 4}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0b2545">${w}</text>`).join('')}</g>`; });
   g += `<text x="200" y="196" text-anchor="middle" font-weight="800" font-size="22" fill="#0b2545">Design</text><text x="200" y="220" text-anchor="middle" font-weight="800" font-size="22" fill="#0b2545">process</text>`;
   svg.innerHTML = g;
   const sel = i => { cur = (i + STAGES.length) % STAGES.length; svg.querySelectorAll('.dl-st').forEach(e => e.classList.toggle('dl-on', +e.dataset.i === cur)); q('cycn').textContent = `Stage ${cur + 1} of ${STAGES.length}`; q('cyct').textContent = STAGES[cur][0]; q('cycd').textContent = STAGES[cur][1]; };
@@ -3067,7 +3180,7 @@ page('materials', 'Materials explorer', 'Every wood, metal, plastic, smart and c
   ${H.sec('metals', 'Metals', `<div class="dl-grid dl-g3">${H.card('Ferrous', '<p>Contain <b>iron</b>; most are magnetic and rust (except stainless steel). Cast iron, mild steel, medium/high carbon steel, stainless steel, HSS.</p>')}${H.card('Non-ferrous', '<p>Contain <b>no iron</b>; not magnetic; resist corrosion. Aluminium, copper, zinc, lead, tin (and their alloys).</p>')}${H.card('Alloys', '<p>A metal mixed with other elements to improve properties. Brass (Cu+Zn), bronze (Cu+Sn), duralumin (Al+Cu+Mg+Mn), stainless steel (Fe+Cr+Ni), solder.</p>')}</div>
    ${H.table(['Steel', 'Carbon', 'Properties', 'Uses'], [['Mild steel', '0.15–0.35%', 'Tough, ductile, cannot be hardened', 'Nuts, bolts, car bodies, girders'], ['Medium carbon', '0.35–0.7%', 'Stronger and harder than mild steel', 'Springs, garden tools, rails'], ['High carbon (tool)', '0.7–1.4%', 'Very hard; can be hardened and tempered', 'Chisels, files, saw blades, screwdrivers'], ['Cast iron', '2–4%', 'Hard skin, brittle, strong in compression', 'Vices, machine beds, manhole covers']], 'Carbon steels')}
    <div class="dl-carbon" aria-hidden="true"><div><i style="left:0;width:${0.35 / 4 * 100}%"></i><span>Mild</span></div><div><i style="left:${0.35 / 4 * 100}%;width:${0.35 / 4 * 100}%"></i><span>Medium</span></div><div><i style="left:${0.7 / 4 * 100}%;width:${0.7 / 4 * 100}%"></i><span>High</span></div><div><i style="left:50%;width:50%"></i><span>Cast iron</span></div><p>0% ——— carbon content ——— 4%</p></div>`)}
-  ${H.sec('plastics', 'Plastics', `<div class="dl-grid dl-g2">${H.card('Thermoplastics', '<div class="dl-diag"><svg viewBox="0 0 220 110" aria-hidden="true"><g stroke="#1f5fd1" stroke-width="3" fill="none"><path d="M10 20 Q40 5 70 25 T130 20 T210 30"/><path d="M10 50 Q50 40 80 60 T150 50 T210 60"/><path d="M10 85 Q40 70 90 90 T160 80 T210 95"/></g></svg></div><p>Long polymer chains with weak forces between them and <b>no cross-links</b>. Soften when heated, can be re-shaped many times (plastic memory) and recycled. Processes: vacuum forming, line bending, injection and blow moulding, extrusion.</p>')}${H.card('Thermosetting plastics', '<div class="dl-diag"><svg viewBox="0 0 220 110" aria-hidden="true"><g stroke="#6a3fd1" stroke-width="3" fill="none"><path d="M10 20 Q40 5 70 25 T130 20 T210 30"/><path d="M10 50 Q50 40 80 60 T150 50 T210 60"/><path d="M10 85 Q40 70 90 90 T160 80 T210 95"/></g><g stroke="#e8742a" stroke-width="3"><line x1="40" y1="17" x2="40" y2="47"/><line x1="100" y1="22" x2="100" y2="55"/><line x1="170" y1="25" x2="170" y2="58"/><line x1="65" y1="55" x2="65" y2="82"/><line x1="135" y1="52" x2="135" y2="85"/></g></svg></div><p>Chains are joined by strong <b>cross-links</b> when they set. Cannot be softened or reshaped: they char/burn if overheated. Hard, rigid, heat resistant; good insulators. Not recyclable in the normal way. Compression moulding, casting resins.</p>')}</div><p>Plastics come mostly from crude oil (finite). Bioplastics such as PLA are made from plant starch and can biodegrade under industrial composting.</p>`)}
+  ${H.sec('plastics', 'Plastics', `<div class="dl-grid dl-g2">${H.card('Thermoplastics', '<div class="dl-diag"><svg viewBox="0 0 220 110" aria-hidden="true"><g stroke="#1f5fd1" stroke-width="3" fill="none"><path d="M10 20 Q40 5 70 25 T130 20 T210 30"/><path d="M10 50 Q50 40 80 60 T150 50 T210 60"/><path d="M10 85 Q40 70 90 90 T160 80 T210 95"/></g></svg></div><p>Long polymer chains with weak forces between them and <b>no cross-links</b>. Soften when heated, can be re-shaped many times and recycled. Reheated, they try to go back to their first shape (plastic memory). Processes: vacuum forming, line bending, injection and blow moulding, extrusion.</p>')}${H.card('Thermosetting plastics', '<div class="dl-diag"><svg viewBox="0 0 220 110" aria-hidden="true"><g stroke="#6a3fd1" stroke-width="3" fill="none"><path d="M10 20 Q40 5 70 25 T130 20 T210 30"/><path d="M10 50 Q50 40 80 60 T150 50 T210 60"/><path d="M10 85 Q40 70 90 90 T160 80 T210 95"/></g><g stroke="#e8742a" stroke-width="3"><line x1="40" y1="17" x2="40" y2="47"/><line x1="100" y1="22" x2="100" y2="55"/><line x1="170" y1="25" x2="170" y2="58"/><line x1="65" y1="55" x2="65" y2="82"/><line x1="135" y1="52" x2="135" y2="85"/></g></svg></div><p>Chains are joined by strong <b>cross-links</b> when they set. Cannot be softened or reshaped: they char/burn if overheated. Hard, rigid, heat resistant; good insulators. Not recyclable in the normal way. Compression moulding, casting resins.</p>')}</div><p>Plastics come mostly from crude oil (finite). Bioplastics such as PLA are made from plant starch and can biodegrade under industrial composting.</p>`)}
   ${H.sec('smart', 'Smart, modern and composite materials', `${H.key('<b>Smart material:</b> its properties change reversibly in response to a change in its environment (temperature, light, stress). <b>Composite:</b> two or more materials combined (usually fibres in a resin matrix) to give better properties than each alone.')}<p>Find thermochromic materials, polymorph, SMA, shape memory polymer, GRP, CFRP and Kevlar in the explorer: <button type="button" class="dl-link" data-mx="smart">show smart and composite materials</button>.</p>`)}
   ${H.sec('market', 'Market forms, types and sizes', `<div class="dl-grid dl-g4">${MARKET_FORMS.map(([t, s, d]) => `<div class="dl-mini"><svg viewBox="0 0 120 70" class="dl-mf" aria-hidden="true">${s}</svg><b>${t}</b><p>${d}</p></div>`).join('')}</div>${H.tip('Specify stock like a professional: "<b>PAR</b> pine 20 × 45 mm" (planed all round), "<b>MDF</b> 2440 × 1220 × 12 mm", "<b>bright drawn mild steel</b> round bar Ø10 mm × 1 m", "<b>3 mm cast acrylic</b> sheet 600 × 400". Sizes are usually length × width × thickness in mm.')}`)}
   ${H.learn('materials')}`;
@@ -3786,7 +3899,7 @@ function banners() {
 /* ---------------- PROGRESS ---------------- */
 page('progress', 'My progress', 'Your GIS Points, XP, streak, goals and announcements from your teacher, all in one place.', 'Me', ctx => meReady(ctx, () => {
   const R = ctx.root, u = Auth.S.user, s = u.stats || {}, S = Auth.S.settings || {}, sy = sylCount();
-  R.innerHTML = `${H.head('Me', 'My progress', 'Everything you have done on this device. It is saved in this browser only: make a sync link in My Space to carry it to another device.')}${banners()}
+  R.innerHTML = `${H.head('Me', 'Points and streak', 'Your GIS Points, streak and goals. They are saved in this browser only: make a sync link in My Space to carry it to another device.')}${banners()}
   <div class="dl-card dl-hero"><div class="dl-hero-me">${Game.avatar(u.equipped, u.name, 72)}<div><h2>${esc(u.name)}</h2>${Game.title(u.equipped)}<p class="dl-small dl-muted">Revising since ${new Date(u.joined).toLocaleDateString([], { month: 'long', year: 'numeric' })}</p></div></div>
    <div class="dl-hero-pts"><span class="dl-kicker">GIS Points</span><b class="dl-points" data-bal>${fmt(u.coins)}</b><span class="dl-pill dl-pill-warm">${u.streak}-day streak</span></div></div>
   ${statTiles([[fmt(u.xp), 'total XP'], [fmt(u.weekXp), 'XP this week'], [u.streak, 'day streak'], [s.quizzes || 0, 'quizzes'], [s.perfect || 0, 'perfect 10/10s'], [sy.n + '/' + sy.all, 'syllabus ticks'], [s.wqHigh || 0, 'written marks'], [s.speedBest || 0, 'speed-round best'], [u.chal && u.chal.main ? u.chal.main.score + '/' + u.chal.main.total : '–', 'challenge']])}
@@ -3869,7 +3982,20 @@ page('leaderboard', 'Leaderboard', 'You, your friends and the class board your t
 }));
 
 /* ---------------- SHOP ---------------- */
-const SHOPTYPES = [['avatar', 'Avatars'], ['frame', 'Frames'], ['title', 'Titles'], ['theme', 'Themes']];
+const SHOPTYPES = [['avatar', 'Avatars'], ['frame', 'Frames'], ['title', 'Titles'], ['theme', 'Themes'], ['holiday', 'Holidays']];
+/* free holiday looks (window.DTHol, set up in the page head): they switch on by themselves and wear the bought theme's colours */
+const HOL_ADJ = { gold: 'Golden', sunset: 'Sunset', violet: 'Violet', carbon: 'Carbon', ocean: 'Ocean', forest: 'Forest', rose: 'Rose', obsidian: 'Obsidian', galaxy: 'Galaxy', mint: 'Mint', crimson: 'Crimson', arctic: 'Arctic', molten: 'Molten', diamond: 'Diamond' };
+const holName = (h, th) => (HOL_ADJ[th] ? HOL_ADJ[th] + ' ' : '') + h.name;
+const holDate = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+function holidayGrid() {
+  const DH = window.DTHol; if (!DH) return '<p class="dl-muted">Holiday looks are not available on this page.</p>';
+  const now = Date.now(), th = Game.theme(), cur = DH.current(now), off = DH.pref() === 'off';
+  const cards = DH.list.map(h => { const on = cur && cur.id === h.id, live = DH.live(h, now), nx = DH.next(h, now);
+    return `<div class="dl-shopc dl-holc ${on ? 'dl-eq' : ''}"><div class="dl-pv"><span class="dl-holsw" data-hol="${h.id}"></span></div><b>${esc(holName(h, th))}</b><span class="dl-small dl-muted">${esc(h.when)}</span>
+     <span class="dl-small"><b>Free</b> · ${on ? 'on now' : live && off ? 'switched off' : nx ? 'next on ' + holDate(nx) : 'every year'}</span><button type="button" class="dl-btn dl-ghost dl-sm" data-holtry="${h.id}">Preview</button></div>`; }).join('');
+  return `<div class="dl-card dl-holbar"><div><b>Holiday looks are free</b><p class="dl-small dl-muted">Each one comes on by itself during its holiday and wears the colours of the theme you have on${HOL_ADJ[th] ? ` (${esc(HOL_ADJ[th])} now, so you get ${esc(cur ? holName(cur, th) : 'a ' + HOL_ADJ[th].toLowerCase() + ' version of each one')})` : ''}. Buy a theme and every holiday comes in that colour too.</p></div>
+    <div class="dl-row">${[['auto', 'On automatically'], ['off', 'Off']].map(([v, t]) => `<button type="button" class="dl-btn dl-sm ${(off ? 'off' : 'auto') === v ? '' : 'dl-ghost'}" data-holpref="${v}" aria-pressed="${(off ? 'off' : 'auto') === v}">${t}</button>`).join('')}</div></div>${cards}`;
+}
 page('shop', 'Shop', 'Spend the GIS Points you earn across Fresh on avatars, frames, titles and themes. Style only, never an exam advantage.', 'Me', (ctx, arg) => meReady(ctx, () => {
   const R = ctx.root; let k = SHOPTYPES.some(t => t[0] === arg) ? arg : 'avatar';
   R.innerHTML = `${H.head('Me', 'Cosmetic shop', 'Spend the GIS Points you earn across Fresh. Cosmetics show on your profile and the leaderboard: they never give exam advantages, just style.')}
@@ -3881,6 +4007,7 @@ page('shop', 'Shop', 'Spend the GIS Points you earn across Fresh on avatars, fra
   const draw = () => {
     const u = Auth.S.user; R.querySelector('[data-bal]').textContent = fmt(u.coins);
     q('me').innerHTML = `<div class="dl-row">${Game.avatar(u.equipped, u.name, 52)}<div><b>${esc(u.name)}</b><br>${Game.title(u.equipped) || '<span class="dl-small dl-muted">No title equipped</span>'}</div></div>`;
+    if (k === 'holiday') { q('grid').innerHTML = holidayGrid(); return; }
     const items = Auth.S.shop.filter(i => i.type === k).sort((a, b) => a.price - b.price); const eq = u.equipped[k];
     q('grid').innerHTML = `<div class="dl-shopc ${!eq ? 'dl-eq' : ''}"><div class="dl-pv"><span class="dl-small dl-muted">Default</span></div><b>Default</b><span class="dl-small dl-muted">Free</span><button type="button" class="dl-btn dl-ghost dl-sm" data-eq="" ${!eq ? 'disabled' : ''}>${!eq ? 'Equipped' : 'Use default'}</button></div>` +
       items.map(it => { const own = u.owned.includes(it.id), on = eq === it.id; return `<div class="dl-shopc ${on ? 'dl-eq' : ''}"><div class="dl-pv">${prev(it)}</div><b>${esc(it.name)}</b><span class="dl-small dl-muted">${esc(it.desc || '')}</span>${own ? `<button type="button" class="dl-btn ${on ? 'dl-ghost' : ''} dl-sm" data-eq="${esc(it.id)}" ${on ? 'disabled' : ''}>${on ? 'Equipped' : 'Equip'}</button>` : `<button type="button" class="dl-btn dl-warm dl-sm ${u.coins < it.price ? 'dl-cant' : ''}" data-buy="${esc(it.id)}" aria-label="Buy ${esc(it.name)} for ${fmt(it.price)} GIS Points">${fmt(it.price)} pts</button>`}</div>`; }).join('');
@@ -3888,6 +4015,8 @@ page('shop', 'Shop', 'Spend the GIS Points you earn across Fresh on avatars, fra
   wireChoice(q('tabs'), v => { k = v; draw(); });
   q('grid').onclick = async e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.holpref) { const h = window.DTHol.setPref(b.dataset.holpref); toast(b.dataset.holpref === 'off' ? 'Holiday looks switched off' : h ? `${holName(h, Game.theme())} is on` : 'Holiday looks will come on by themselves'); draw(); return; }
+    if (b.dataset.holtry) { document.documentElement.setAttribute('data-dl-holiday', b.dataset.holtry); toast('Previewing for 6 seconds'); clearTimeout(window.__holTry); window.__holTry = setTimeout(() => { window.DTHol.apply(); }, 6000); return; }
     try {
       if (b.dataset.buy) { const it = Game.item(b.dataset.buy); if (Auth.S.user.coins < it.price) { toast(`You need ${fmt(it.price - Auth.S.user.coins)} more GIS Points`); return; } b.disabled = true; const j = await Api.call('buy', { id: it.id }); Auth.apply(j); const j2 = await Api.call('equip', { slot: it.type, id: it.id }); Auth.apply(j2); toast(`Unlocked ${it.name}`); }
       else if (b.dataset.eq !== undefined) { const j = await Api.call('equip', { slot: k, id: b.dataset.eq }); Auth.apply(j); }
@@ -3903,17 +4032,18 @@ page('profile', 'My Space', 'Your profile, goals, display name, and the sync lin
   R.innerHTML = `${H.head('Me', 'My Space', 'Your profile, goals, and the link that carries your progress to your other devices.')}
   <div class="dl-grid dl-g2"><div class="dl-card dl-pcard">${Game.avatar(u.equipped, u.name, 96)}<h2>${esc(u.name)}</h2>${Game.title(u.equipped)}<p class="dl-small dl-muted">Revising since ${new Date(u.joined).toLocaleDateString([], { month: 'long', year: 'numeric' })}</p><div class="dl-row dl-centerrow"><a class="dl-btn dl-sm" href="${href('shop')}">Shop</a><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="view">Preview my card</button></div></div>
    <div class="dl-card">${statTiles([[`<span data-bal>${fmt(u.coins)}</span>`, 'GIS Points', 'dl-stat-warm'], [fmt(u.xp), 'total XP'], [fmt(u.weekXp), 'XP this week'], [u.streak, 'day streak'], [s.quizzes || 0, 'quizzes'], [s.perfect || 0, 'perfect scores'], [s.sylHigh || 0, 'syllabus ticks'], [s.wqHigh || 0, 'written marks'], [u.chal && u.chal.main ? u.chal.main.score + '/' + u.chal.main.total : '–', 'challenge']])}</div></div>
-  <div class="dl-card dl-sync"><div class="dl-synctop"><div><p class="dl-kicker">Your sync link</p><h3>Carry your progress to your phone, laptop or a school computer</h3><p class="dl-small dl-muted">Everything is saved in this browser only. Your link holds a copy of it, so open it on another device and your ticks, scores and cosmetics come with you.${stale ? ' <b class="dl-stale" data-ps="stale">You have revised since your last link, so make a new one before you switch.</b>' : ''}</p></div><div class="dl-qr" data-ps="qr"></div></div>
-   <div class="dl-row"><button type="button" class="dl-btn dl-warm dl-sm" data-ps="make">Make my link</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="copy" disabled>Copy link</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="mail" disabled>Email it to myself</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="code" disabled>Copy as text code</button></div>
-   <details class="dl-details"><summary>Got a link or code from your other device?</summary><div class="dl-row"><label class="dl-grow"><span class="dl-vh">Sync link or code</span><input type="text" data-ps="in" placeholder="Paste your sync link or code"></label><button type="button" class="dl-btn dl-sm" data-ps="load">Load</button></div></details>
-   <p class="dl-small dl-muted">Keep it private. Anyone with your link can copy your progress, though they cannot change yours. The data sits after the # in the link, which browsers never send to a website, so it never leaves the devices you open it on.</p></div>
+  <div class="dl-card dl-sync"><div class="dl-synctop"><div><p class="dl-kicker">Your master link</p><h3>One link carries all your Blueprint progress to your phone, laptop or a school computer</h3><p class="dl-small dl-muted">Everything is saved in this browser only. Your master link holds a copy of all of it: lessons read, every question and written answer, flashcards, mock papers, your Today’s 10 streak, workshop ticks, shop items and themes. Open it on another device and it all comes with you.${stale ? ' <b class="dl-stale" data-ps="stale">You have revised since your last link, so make a new one before you switch.</b>' : ''}</p></div><div class="dl-qr" data-ps="qr"></div></div>
+   <div class="dl-row"><label class="dl-pinl"><span>Lock it with a PIN (recommended)</span><input type="password" inputmode="numeric" autocomplete="off" maxlength="12" data-ps="pin" placeholder="4 or more digits"></label></div>
+   <div class="dl-row"><button type="button" class="dl-btn dl-warm dl-sm" data-ps="make">Make my master link</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="copy" disabled>Copy link</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="mail" disabled>Email it to myself</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ps="code" disabled>Copy as text code</button></div>
+   <details class="dl-details"><summary>Got a master link or code from your other device?</summary><div class="dl-row"><label class="dl-grow"><span class="dl-vh">Sync link or code</span><input type="text" data-ps="in" placeholder="Paste your sync link or code"></label><button type="button" class="dl-btn dl-sm" data-ps="load">Load</button></div></details>
+   <p class="dl-small dl-muted">With a PIN the link is encrypted: nobody can read it without the PIN, so do not send the PIN with the link. Without a PIN, anyone with the link can copy your progress, though they cannot change yours. The data sits after the # in the link, which browsers never send to a website, so it never leaves the devices you open it on.</p></div>
   <div class="dl-grid dl-g2">${H.card('Goals', Game.goalsHTML())}${H.card('From your teacher', (Game.annHTML(6) || '<p class="dl-muted dl-small">Nothing yet. When your teacher sends a class update link, open it (or paste it above) and the news shows up here.</p>') + (Auth.S.packInfo ? `<p class="dl-small dl-muted">Last class update: ${esc(Auth.S.packInfo.by)}, ${new Date(Auth.S.packInfo.t).toLocaleDateString()}</p>` : ''))}</div>
   <div class="dl-grid dl-g2">${H.card('Display name', `<div class="dl-row"><label class="dl-grow"><span class="dl-vh">Display name</span><input type="text" data-ps="name" maxlength="20" value="${esc(u.name)}"></label><button type="button" class="dl-btn dl-sm" data-ps="nameGo">Save</button></div><p class="dl-small dl-muted">Shown on your card and on friends' boards. Use a nickname, not your full name.</p>`)}
    ${H.card('This device', `<p class="dl-small dl-muted">Clearing your browser data deletes your progress, so keep a recent sync link somewhere safe (emailing it to yourself is easiest).</p><div class="dl-row dl-between"><a class="dl-btn dl-ghost dl-sm" href="${href('privacy')}">Privacy and delete my data</a><a class="dl-small" href="${href('admin')}">Teacher tools</a></div>`)}</div>`;
   const q = x => R.querySelector(`[data-ps="${x}"]`); let cur = null;
-  q('make').onclick = async () => { q('make').disabled = true; try { cur = await Sync.make(); ['copy', 'mail', 'code'].forEach(id => q(id).disabled = false); q('qr').innerHTML = qrSVG(cur.link, 'Scan with your phone camera') || '<p class="dl-small dl-muted">Too much progress to fit in a QR code. Copy or email the link instead.</p>'; copyText(cur.link); const st = q('stale'); if (st) st.remove(); } catch (e) { toast('Could not make the link: ' + e.message); } q('make').disabled = false; };
+  q('make').onclick = async () => { q('make').disabled = true; try { const pin = q('pin').value.trim(); if (pin && pin.length < 4) { toast('Use at least 4 digits for the PIN'); q('make').disabled = false; return; } cur = await Sync.make(pin || null); toast(cur.locked ? 'Link made and locked with your PIN. Copied.' : 'Link made without a PIN. Copied.'); ['copy', 'mail', 'code'].forEach(id => q(id).disabled = false); q('qr').innerHTML = qrSVG(cur.link, 'Scan with your phone camera') || '<p class="dl-small dl-muted">Too much progress to fit in a QR code. Copy or email the link instead.</p>'; copyText(cur.link); const st = q('stale'); if (st) st.remove(); } catch (e) { toast('Could not make the link: ' + e.message); } q('make').disabled = false; };
   q('copy').onclick = () => cur && copyText(cur.link); q('code').onclick = () => cur && copyText('sync:' + cur.code);
-  q('mail').onclick = () => { if (!cur) return; location.href = 'mailto:?subject=' + encodeURIComponent('My Blueprint D&T sync link') + '&body=' + encodeURIComponent('Open this on any device to load my Design & Technology progress:\n\n' + cur.link); };
+  q('mail').onclick = () => { if (!cur) return; location.href = 'mailto:?subject=' + encodeURIComponent('My Blueprint master link') + '&body=' + encodeURIComponent('Open this on any device to load my Design & Technology progress:\n\n' + cur.link); };
   q('load').onclick = () => { const v = q('in').value.trim(); if (!v) { toast('Paste the link or code first'); return; } Links.open(v); };
   q('view').onclick = () => Game.profile(u.uid);
   q('nameGo').onclick = async () => { try { Auth.apply(await Api.call('setName', { name: q('name').value })); toast('Name updated'); refreshAll('profile', 'progress'); } catch (e) { toast(e.message); } };
@@ -3936,7 +4066,7 @@ const Draft = {
     if (pk && pk.data) d = JSON.parse(JSON.stringify(pk.data)); else d = {};
     const bool = v => v === true || v === 'true';
     d.announcements = d.announcements || []; d.goals = d.goals || []; d.questions = d.questions || []; d.board = (Array.isArray(d.board) ? d.board : []).map(cleanCard).filter(x => x && x.uid); d.hall = d.hall || []; d.resets = d.resets || []; d.gifts = d.gifts || []; d.admins = d.admins || lget(LKEY.trust, []);
-    d.shop = d.shop || (db.shop || []).map(r => ({ id: r.id, name: r.name, type: r.type, value: r.value, price: +r.price, active: bool(r.active), desc: r.desc }));
+    d.shop = d.shop || (db.shop || []).filter(r => !OWNER_ITEMS.some(o => o.id === r.id)).map(r => ({ id: r.id, name: r.name, type: r.type, value: r.value, price: +r.price, active: bool(r.active), desc: r.desc }));
     if (!d.settings) { d.settings = {}; (db.settings || []).forEach(r => { if (!/^(hall|maintenance|maintenanceMsg|signupOpen|bannedWords)$/.test(r.key)) d.settings[r.key] = r.value; }); }
     return d;
   },
@@ -3949,7 +4079,7 @@ page('admin', 'Teacher tools', 'Write announcements, set goals, add questions, r
   const G = id => R.querySelector(`[data-ad="${id}"]`);
   if (!K || !K.trusted) {
     R.innerHTML = head + (K ? H.card('Your admin key is waiting for approval', `<p>Send this code to the site owner. They add it under <b>Admins</b> and publish an update. After that, your updates are accepted too.</p><textarea readonly class="dl-code" rows="3" data-ad="pub">${esc(K.name)} | ${esc(K.key)}</textarea><div class="dl-row"><button type="button" class="dl-btn dl-sm" data-ad="pkC">Copy</button><button type="button" class="dl-btn dl-ghost dl-sm" data-ad="pkF">Remove this key from this device</button></div>`)
-      : `<div class="dl-grid dl-g2">${H.card('Set up admin on this device', '<p class="dl-small dl-muted">This makes a private signing key that stays in this browser. Updates you publish are signed with it, so students can tell they really came from you.</p><div class="dl-row"><label class="dl-grow"><span class="dl-vh">Your name</span><input type="text" data-ad="akN" placeholder="Your name, e.g. Mr Tan or 306643" maxlength="40"></label><button type="button" class="dl-btn dl-sm" data-ad="akGo">Create my admin key</button></div>')}${H.card('Already an admin on another device?', '<p class="dl-small dl-muted">Paste the key backup you saved.</p><div class="dl-row"><label class="dl-grow"><span class="dl-vh">Key backup</span><input type="text" data-ad="akR" placeholder="RMKEY.…"></label><button type="button" class="dl-btn dl-ghost dl-sm" data-ad="akRgo">Restore</button></div>')}</div>`);
+      : `<div class="dl-grid dl-g2">${H.card('Set up admin on this device', '<p class="dl-small dl-muted">This makes a private signing key that stays in this browser. Updates you publish are signed with it, so students can tell they really came from you.</p><div class="dl-row"><label class="dl-grow"><span class="dl-vh">Your name</span><input type="text" data-ad="akN" placeholder="Your name, e.g. Ms Rivera or 000000" maxlength="40"></label><button type="button" class="dl-btn dl-sm" data-ad="akGo">Create my admin key</button></div>')}${H.card('Already an admin on another device?', '<p class="dl-small dl-muted">Paste the key backup you saved.</p><div class="dl-row"><label class="dl-grow"><span class="dl-vh">Key backup</span><input type="text" data-ad="akR" placeholder="RMKEY.…"></label><button type="button" class="dl-btn dl-ghost dl-sm" data-ad="akRgo">Restore</button></div>')}</div>`);
     if (G('akGo')) G('akGo').onclick = async () => { const n = G('akN').value.trim(); if (n.length < 2) { toast('Type your name first'); return; } try { await Admin.create(n); Game.notify(); refreshAll('admin'); } catch (e) { toast('This browser cannot make keys: ' + e.message); } };
     if (G('akRgo')) G('akRgo').onclick = async () => { try { await Admin.restore(G('akR').value); Game.notify(); refreshAll('admin'); toast('Admin key restored'); } catch (e) { toast(e.message); } };
     if (G('pkC')) G('pkC').onclick = () => copyText(G('pub').value); if (G('pkF')) G('pkF').onclick = () => askConfirm('Remove the admin key from this device?', 'Remove', () => { Admin.forget(); refreshAll('admin'); });
@@ -4015,7 +4145,7 @@ page('admin', 'Teacher tools', 'Write announcements, set goals, add questions, r
       box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => askConfirm('Delete this question?', 'Delete', () => act(() => del('questions', b.dataset.d), 'Deleted')));
     },
     Shop() {
-      const e = edit || { type: 'avatar', active: true, price: 100 }, vals = { frame: ['bronze', 'silver', 'emerald', 'gold', 'neon', 'rainbow'], theme: ['sunset', 'violet', 'carbon', 'gold'] };
+      const e = edit || { type: 'avatar', active: true, price: 100 }, vals = { frame: ['bronze', 'silver', 'emerald', 'gold', 'neon', 'rainbow', 'walnut', 'copper', 'ice', 'carbonfibre', 'lava', 'holo', 'mythic', 'blackhole', 'plywood', 'steel', 'circuit', 'aurora', 'diamond', 'supernova'], theme: ['sunset', 'violet', 'carbon', 'gold', 'ocean', 'forest', 'rose', 'obsidian', 'galaxy', 'mint', 'crimson', 'arctic', 'molten', 'diamond'] };
       box.innerHTML = H.card((e.id ? 'Edit' : 'New') + ' item', `<div class="dl-grid dl-g2">${fld('Name', inp('sN', e.name, 'e.g. Welding Mask'))}${fld('Type', `<select data-ad="sT">${SHOPTYPES.map(([k, l]) => `<option value="${k}" ${e.type === k ? 'selected' : ''}>${l}</option>`).join('')}</select>`)}<div class="dl-field"><span data-ad="sVl">Value</span><div data-ad="sVbox"></div></div>${fld('Price (points)', inp('sP', e.price, '', 'number'))}${fld('Description', inp('sD', e.desc, 'Short line on the card'))}</div><div class="dl-row">${chk('sA', e.active !== false, 'On sale')}<button type="button" class="dl-btn dl-sm" data-ad="sGo">${e.id ? 'Save' : 'Add item'}</button>${e.id ? '<button type="button" class="dl-btn dl-ghost dl-sm" data-ad="sX">Cancel</button>' : ''}</div>`) +
         H.card('Sale', `<div class="dl-row"><select data-ad="saP" aria-label="Price change"><option value="0.9">10% off everything</option><option value="0.75">25% off</option><option value="0.5" selected>Half price</option><option value="2">Double (undo half price)</option></select><button type="button" class="dl-btn dl-ghost dl-sm" data-ad="saGo">Apply</button></div>`) +
         H.table(['Item', 'Type', 'Value', 'Price', 'On sale', ''], D.shop.map(s => [esc(s.name), s.type, esc(s.value), s.price, s.active !== false ? 'yes' : 'no', `<button type="button" class="dl-btn dl-ghost dl-sm" data-e="${s.id}">Edit</button> <button type="button" class="dl-btn dl-ghost dl-sm" data-d="${s.id}">Delete</button>`]), 'Shop items');
@@ -4084,15 +4214,16 @@ page('admin', 'Teacher tools', 'Write announcements, set goals, add questions, r
 /* ---------------- PRIVACY ---------------- */
 page('privacy', 'Privacy & your data', 'What is saved in this browser, what is never collected, the links you share, and how to delete your data.', 'Me', ctx => {
   const R = ctx.root;
-  R.innerHTML = `${H.head('Me · About', 'Privacy notice', `Short version: everything you do here is saved in your own browser and nowhere else. No accounts, no cookies, no tracking, no adverts. Last updated ${PRIV_UPDATED}.`)}
+  R.innerHTML = `${H.head('Me · About', 'Privacy notice', `Short version: everything you do here is saved in your own browser and nowhere else. No accounts, no cookies, no adverts. Page visits are only counted anonymously. Last updated ${PRIV_UPDATED}.`)}
   <div class="dl-grid dl-g2">
-   ${H.card('What is saved, and where', `<p>Only in this browser, on this device, using its built-in storage (localStorage). The site has no server or database, and nothing you do is sent to the website, to the school, or to anyone else.</p>${H.ul(['<b>Your progress</b>: syllabus ticks, lessons done, quiz and challenge scores, written-question marks, sketches.', '<b>Your game stats</b>: XP, streak, cosmetics, and the display name you pick.', '<b>Friends you add</b>: their card (display name, avatar, scores).', '<b>Class updates</b> you open: your teacher\'s announcements, goals, questions and class board.'])}<p class="dl-small dl-muted">Tip: use a nickname as your display name. You are never asked for your real name, email, student number or password.</p>`)}
-   ${H.card('What is not collected', `${H.ul(['No sign-in, email address, student number or password.', 'No cookies, analytics, tracking pixels or adverts.', 'No location, camera, microphone or contacts.', 'No outside services: the fonts and the 3D library are part of the site, so your browser does not contact Google or any other company while you revise.'])}<p class="dl-small dl-muted">The only outside links are to Cambridge (syllabus and past papers) and past-paper archives, and those open only when you click them.</p>`)}
-   ${H.card('Links you share', `${H.ul(['<b>Sync link</b>: holds a copy of your progress so you can open it on your other devices. The data sits after the # in the link, and browsers never send that part to a website. Keep it private: anyone with it can copy your progress, though they cannot change yours.', '<b>Card link</b>: holds only your display name, avatar and scores. Share it with people you want on your leaderboard.', '<b>Class board</b>: your teacher only sees your card if you send it to them yourself.'])}<p class="dl-small dl-muted">A link you have already sent is a copy. Deleting data here cannot recall it, so ask the person to remove you (friends can tap your name, then "Remove from my leaderboard").</p>`)}
+   ${H.card('What is saved, and where', `<p>Only in this browser, on this device, using its built-in storage (localStorage). The site has no server or database, and your progress is never sent to the website, to the school, or to anyone else.</p>${H.ul(['<b>Your progress</b>: syllabus ticks, lessons done, quiz and challenge scores, written-question marks, sketches.', '<b>Your game stats</b>: XP, streak, cosmetics, and the display name you pick.', '<b>Friends you add</b>: their card (display name, avatar, scores).', '<b>Class updates</b> you open: your teacher\'s announcements, goals, questions and class board.'])}<p class="dl-small dl-muted">Tip: use a nickname as your display name. You are never asked for your real name, email, student number or password.</p>`)}
+   ${H.card('What is not collected', `${H.ul(['No sign-in, email address, student number or password.', 'No cookies, tracking pixels or adverts.', 'Page visits are counted with GoatCounter, as on every Fresh page: the page address, the site you came from, your browser, screen size and approximate country. It sets no cookies, does not store your IP address and cannot identify you.', 'No location, camera, microphone or contacts.', 'The fonts and the 3D library are part of the site, so your browser does not contact Google while you revise.'])}<p class="dl-small dl-muted">The only outside links are to Cambridge (syllabus and past papers) and past-paper archives, and those open only when you click them.</p>`)}
+   ${H.card('Links you share', `${H.ul(['<b>Master link</b>: holds a copy of all your Blueprint progress (lessons, questions, written answers, flashcards, papers, workshop ticks, cosmetics) so you can open it on your other devices. The data sits after the # in the link, and browsers never send that part to a website. Lock it with a PIN and the link is encrypted, so nobody can read it without the PIN; without a PIN, anyone with the link can copy your progress, though they cannot change yours.', '<b>Card link</b>: holds only your display name, avatar and scores. Share it with people you want on your leaderboard.', '<b>Class board</b>: your teacher only sees your card if you send it to them yourself.'])}<p class="dl-small dl-muted">A link you have already sent is a copy. Deleting data here cannot recall it, so ask the person to remove you (friends can tap your name, then "Remove from my leaderboard").</p>`)}
    ${H.card('Teachers and admins', '<p>Class updates are written on the admin\'s own device, signed with their admin key, and shared as a link. The site checks the signature so nobody can fake one. The admin key and drafts never leave the admin\'s device unless they copy the backup themselves.</p><p class="dl-small dl-muted">Questions about this notice: ask your D&amp;T teacher. RM Revise, where these tools began, was made by a student.</p>')}
+   ${H.card('How the site is kept safe', `${H.ul(['<b>Links are treated as untrusted.</b> Anything that arrives in a master link, card link or class update is cleaned before it is used: no hidden code, nothing oversized. Class updates must also carry a valid admin signature.', '<b>No outside code.</b> A content security policy lets the pages run only the site\'s own files, over https.', '<b>No framing.</b> Blueprint will not show inside another website\'s frame, which stops click-tricking.', '<b>Copies are flagged.</b> If this page is ever served from an address that is not gisfresh.me, a red warning appears. The real site never asks for a password, your email or your real name.', '<b>The owner panel</b> is opened with a passphrase that is stored only as a slow salted hash, locks after wrong tries and locks itself when idle.'])}<p class="dl-small dl-muted">Stay safe: check the address bar says <b>gisfresh.me</b>, never send your PIN together with your master link, and only open master links you made yourself. Limits worth knowing: everything is stored in your own browser, so anyone who can use your unlocked device can see or change your progress there, and the site cannot scan files or protect your device from viruses.</p>`)}
   </div>
-  <section class="dl-card dl-delbox" id="dl-del" data-sec="del"><h2 tabindex="-1">Delete my data</h2><p class="dl-muted">Choose what to remove from this browser. This cannot be undone. If you want to keep your progress, make a sync link in My Space first and save it somewhere.</p><div data-pv="list"></div>
-   <div class="dl-row"><button type="button" class="dl-btn dl-bad" data-pv="go">Delete selected</button><button type="button" class="dl-btn dl-ghost" data-pv="all">Select everything</button><a class="dl-btn dl-ghost" href="${href('profile')}">Make a sync link first</a></div>
+  <section class="dl-card dl-delbox" id="dl-del" data-sec="del"><h2 tabindex="-1">Delete my data</h2><p class="dl-muted">Choose what to remove from this browser. This cannot be undone. If you want to keep your progress, make a master link in My Space first and save it somewhere.</p><div data-pv="list"></div>
+   <div class="dl-row"><button type="button" class="dl-btn dl-bad" data-pv="go">Delete selected</button><button type="button" class="dl-btn dl-ghost" data-pv="all">Select everything</button><a class="dl-btn dl-ghost" href="${href('profile')}">Make a master link first</a></div>
    <p class="dl-small dl-muted">After deleting, a fresh, empty profile starts straight away. Your shared GIS Points wallet belongs to all of Fresh and is not touched here. You can also delete everything with your browser's own setting: clear "site data" for this website. Using the site on another device? Delete it there too.</p></section>`;
   const box = R.querySelector('[data-pv="list"]');
   const draw = () => { box.innerHTML = Privacy.groups().map(g => `<label class="dl-delrow ${g.keys.length ? '' : 'dl-empty'}"><input type="checkbox" value="${g.id}" ${g.keys.length ? '' : 'disabled'} ${g.id === 'progress' && g.keys.length ? 'checked' : ''}><span><b>${g.t}</b><small>${g.d}</small></span><em>${g.keys.length ? Privacy.size(g.keys) : 'nothing saved'}</em></label>`).join(''); };
@@ -4100,6 +4231,88 @@ page('privacy', 'Privacy & your data', 'What is saved in this browser, what is n
   R.querySelector('[data-pv="all"]').onclick = () => box.querySelectorAll('input:not(:disabled)').forEach(i => i.checked = true);
   R.querySelector('[data-pv="go"]').onclick = () => { const ids = [...box.querySelectorAll('input:checked')].map(i => i.value); if (!ids.length) { toast('Tick what you want to delete'); return; } const names = Privacy.groups().filter(g => ids.includes(g.id)).map(g => g.t.toLowerCase()).join(', '); askConfirm(`Delete ${names} from this browser? This cannot be undone.`, 'Delete', () => Privacy.wipe(ids)); };
 });
+
+/* ---------------- OWNER PANEL (opened from the search box with the owner's passphrase) ----------------
+   Only a slow salted hash of the passphrase is here (PBKDF2-SHA-256, 310 000 rounds), never the passphrase.
+   Five wrong tries lock the check for 5 minutes, doubling each time (up to a day). The panel locks itself after
+   10 minutes without a click, and keeps a short log of what was done. All of this is in this browser: the site has no server. */
+const OWNER = { salt: '52472df2432ac0a341c990786384a265', hash: '35ec978e18f176f328b2f892b58694e8c66fc8b7ae99a8ccb564d23fde5ae9e1', len: 26, rounds: 310000 };
+const OWNER_TRY = 'dt.owner.try', OWNER_LOG = 'dt.owner.log';
+const ownerRead = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+const ownerWrite = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+const ownerNote = what => { const l = ownerRead(OWNER_LOG, []); l.unshift({ t: Date.now(), what: String(what).slice(0, 80) }); ownerWrite(OWNER_LOG, l.slice(0, 20)); };
+async function ownerCheck(text) {
+  text = String(text || '').toLowerCase().replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s+/g, '');
+  if (!text || text.length !== OWNER.len || !(window.crypto && crypto.subtle)) return false;
+  const tr = ownerRead(OWNER_TRY, {}), now = Date.now();
+  if (tr.until > now) { toast(`Too many wrong tries. Try again in ${Math.ceil((tr.until - now) / 60000)} min.`); return false; }
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(text), 'PBKDF2', false, ['deriveBits']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(OWNER.salt), iterations: OWNER.rounds }, key, 256));
+  const hex = [...bits].map(x => x.toString(16).padStart(2, '0')).join('');
+  let diff = hex.length ^ OWNER.hash.length; for (let i = 0; i < hex.length; i++) diff |= hex.charCodeAt(i) ^ OWNER.hash.charCodeAt(i % OWNER.hash.length);   // same time whatever matches
+  if (diff === 0) { ownerWrite(OWNER_TRY, {}); ownerNote('Unlocked'); return true; }
+  const n = (tr.n || 0) + 1, locks = tr.locks || 0;
+  if (n >= 5) { const mins = Math.min(1440, 5 * 2 ** locks); ownerWrite(OWNER_TRY, { n: 0, locks: locks + 1, until: now + mins * 60000 }); ownerNote(`Locked for ${mins} min after 5 wrong tries`); }
+  else ownerWrite(OWNER_TRY, { n, locks, until: 0 });
+  return false;
+}
+const OWNER_ITEMS = [
+  { id: 'fr_admin', name: 'Admin frame', type: 'frame', value: 'admin', price: 0, active: 'false', desc: 'Only for the site owner.' },
+  { id: 't_admin', name: 'Blueprint Admin', type: 'title', value: 'Blueprint Admin', price: 0, active: 'false', desc: 'Only for the site owner.' }
+];
+async function ownerPanel() {
+  await Auth.boot(); if (!Auth.S.user) await Auth.reload();
+  const SH = ['id', 'name', 'type', 'value', 'price', 'active', 'desc'];
+  const core = () => localCore();
+  const me = () => (core().raw().users || [])[0];
+  const parse = (v, d) => { try { return typeof v === 'string' ? JSON.parse(v || 'null') || d : v || d; } catch (e) { return d; } };
+  const ensureItems = () => { const rows = core().db.rows('shop'); OWNER_ITEMS.forEach(it => { if (!rows.some(r => r.id === it.id)) core().db.insert('shop', SH, it); }); };
+  const setUser = patch => { const u = me(); if (u) core().db.update('users', 'uid', u.uid, patch); };
+  const b = openModal(`<div class="dl-own-head"><span class="dl-own-shield" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></span><div><p class="dl-kicker">Owner</p><h2>Admin panel</h2></div>
+    <div class="dl-own-lock"><span class="dl-own-st"><i></i>Unlocked · locks in <b data-left>10:00</b></span><button type="button" class="dl-btn dl-ghost dl-sm" data-lock>Lock now</button></div></div><div data-own></div>`, 'Admin panel');
+  const box = b.querySelector('[data-own]'), IDLE = 10 * 60000; let last = Date.now();
+  const lock = why => { clearInterval(tick); if (b.isConnected) closeModal(); ownerNote(why); toast(why); };
+  const tick = setInterval(() => { if (!b.isConnected) { clearInterval(tick); return; } const left = IDLE - (Date.now() - last); if (left <= 0) { lock('Admin panel locked'); return; } const el = b.querySelector('[data-left]'); if (el) el.textContent = `${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}`; }, 1000);
+  b.addEventListener('pointerdown', () => { last = Date.now(); }); b.addEventListener('keydown', () => { last = Date.now(); });
+  b.querySelector('[data-lock]').onclick = () => lock('Admin panel locked');
+  const draw = () => {
+    const bal = FP() ? FP().balance() : (Auth.S.user ? Auth.S.user.coins : 0);
+    const rows = core().db.rows('shop'), u0 = me(), owned = u0 ? parse(u0.owned, []).length : 0, log = ownerRead(OWNER_LOG, []);
+    box.innerHTML = `<div class="dl-own-stats"><div><span>GIS Points</span><b>${fmt(bal)}</b></div><div><span>Items owned</span><b>${owned} / ${rows.length}</b></div><div><span>Protection</span><b>On</b></div></div>
+      <div class="dl-own-grid"><div class="dl-card dl-own"><span class="dl-kicker">GIS Points</span><b class="dl-points">${fmt(bal)}</b>
+      <div class="dl-row">${[1000, 10000, 100000].map(n => `<button type="button" class="dl-btn dl-sm" data-add="${n}">+${fmt(n)}</button>`).join('')}</div>
+      <div class="dl-row"><label class="dl-grow"><span class="dl-vh">Amount</span><input type="number" min="1" step="1" data-amt placeholder="Any amount"></label><button type="button" class="dl-btn dl-sm" data-addc>Add</button></div></div>
+      <div class="dl-card dl-own"><span class="dl-kicker">Shop</span><p class="dl-small dl-muted">Own every avatar, frame, title and theme, then equip what you like in the shop.</p><div class="dl-row"><button type="button" class="dl-btn dl-sm" data-all>Unlock everything</button></div></div>
+      <div class="dl-card dl-own"><span class="dl-kicker">Admin look</span><div class="dl-row">${Game.avatar({ frame: 'fr_admin' }, Auth.S.user ? Auth.S.user.name : 'A', 56)}<p class="dl-small dl-muted dl-grow">The Admin frame and the "Blueprint Admin" title. Nobody else can get them.</p></div>
+      <div class="dl-row"><button type="button" class="dl-btn dl-sm" data-wear>Wear the Admin frame and title</button><button type="button" class="dl-btn dl-ghost dl-sm" data-off>Take them off</button></div></div>
+      <div class="dl-card dl-own"><span class="dl-kicker">Security</span><ul class="dl-own-sec"><li>Passphrase kept only as a slow salted hash</li><li>5 wrong tries lock it for 5 minutes, then longer</li><li>This panel locks after 10 minutes idle</li><li>Nothing leaves this browser</li></ul></div></div>
+      <div class="dl-card dl-own"><div class="dl-row dl-between"><span class="dl-kicker">Activity on this device</span><button type="button" class="dl-btn dl-ghost dl-sm" data-clearlog>Clear</button></div>
+      <ol class="dl-own-log">${log.length ? log.slice(0, 8).map(x => `<li><time>${new Date(x.t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</time><span>${esc(x.what)}</span></li>`).join('') : '<li><span>Nothing yet.</span></li>'}</ol></div>`;
+  };
+  const done = async msg => { ownerNote(msg); await Auth.reload(); Game.refresh(); refreshAll(); draw(); toast(msg); };
+  ensureItems(); await Auth.reload(); draw();
+  box.onclick = async e => {
+    const t = e.target.closest('button'); if (!t) return;
+    try {
+      if (t.dataset.clearlog !== undefined) { ownerWrite(OWNER_LOG, []); draw(); return; }
+      if (t.dataset.add || t.dataset.addc !== undefined) {
+        const n = t.dataset.add ? +t.dataset.add : Math.floor(+box.querySelector('[data-amt]').value);
+        if (!Number.isSafeInteger(n) || n < 1) { toast('Type a whole number'); return; }
+        if (FP()) { const ok = await FP().transaction(SUBJECT, w => w.adjust(n, 'Owner top-up')); if (ok === false) { toast('That would be too many points'); return; } }
+        await done(`+${fmt(n)} GIS Points`);
+      } else if (t.dataset.all !== undefined) {
+        ensureItems(); setUser({ owned: JSON.stringify([...new Set(core().db.rows('shop').map(r => r.id))]) }); await done('Everything unlocked');
+      } else if (t.dataset.wear !== undefined) {
+        ensureItems(); const u = me(), own = new Set(parse(u.owned, [])), eq = parse(u.equipped, {});
+        OWNER_ITEMS.forEach(it => own.add(it.id)); eq.frame = 'fr_admin'; eq.title = 't_admin';
+        setUser({ owned: JSON.stringify([...own]), equipped: JSON.stringify(eq) }); await done('Admin frame and title on');
+      } else if (t.dataset.off !== undefined) {
+        const u = me(), eq = parse(u.equipped, {}); if (eq.frame === 'fr_admin') delete eq.frame; if (eq.title === 't_admin') delete eq.title;
+        setUser({ equipped: JSON.stringify(eq) }); await done('Admin look off');
+      }
+    } catch (err) { toast(err.message || 'That did not work'); }
+  };
+}
 
 /* ================================================================================================
    PUBLIC API: window.DTLabs
@@ -4148,6 +4361,8 @@ const API = {
   state() { const u = Auth.S.user; return u ? { name: u.name, coins: u.coins, xp: u.xp, weekXp: u.weekXp, streak: u.streak, equipped: Object.assign({}, u.equipped), theme: Game.theme(), isAdmin: !!Auth.S.isAdmin, syllabus: sylCount(), goals: (Auth.S.goals || []).map(g => Object.assign({}, g)), announcements: (Auth.S.announcements || []).length } : null; },
   avatarHTML: size => { const u = Auth.S.user; return u ? Game.avatar(u.equipped, u.name, size || 32) : ''; },
   ready: () => Auth.boot(),
+  /* the owner's search-box passphrase: true when it matches, and then the admin panel opens */
+  async owner(text) { if (!(await ownerCheck(text))) return false; ownerPanel(); return true; },
   loadThree
 };
 window.DTLabs = API;

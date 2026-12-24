@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.208
+Which is bigger: two to the power 300, or three to the power 200? No calculator can help, and you do not need one.
+
+2
+00:00:07.608 --> 00:00:13.597
+Both exponents are multiples of 100. So write each number as something to the power 100.
+
+3
+00:00:13.997 --> 00:00:21.621
+Eight to the 100 is smaller than nine to the 100. So three to the 200 wins, and we never computed either number.
+
+4
+00:00:22.021 --> 00:00:29.188
+That is the whole topic: rewrite until the answer is obvious. We will do it with powers, with surds and with logarithms.
+
+5
+00:00:29.588 --> 00:00:39.250
+Three laws do most of the work. Multiplying powers of the same base adds the exponents, dividing subtracts them, and a power of a power multiplies them.
+
+6
+00:00:39.650 --> 00:00:46.977
+So a to the zero is one, a to the minus n is one over a to the n, and a to the one over n is an n-th root.
+
+7
+00:00:47.377 --> 00:00:53.609
+Solve four to the x plus one equals eight to the x minus one. Write both sides as powers of two.
+
+8
+00:00:54.009 --> 00:01:01.128
+Equal powers of two have equal exponents. So two x plus two equals three x minus three, and x is five.
+
+9
+00:01:01.528 --> 00:01:05.877
+Your turn. Solve nine to the x equals twenty seven to the x minus two.
+
+10
+00:01:13.277 --> 00:01:17.912
+As powers of three, two x equals three x minus six. So x is six.
+
+11
+00:01:18.312 --> 00:01:27.180
+Now order two to the 600, three to the 400, five to the 300 and seven to the 200. Make every exponent 100.
+
+12
+00:01:27.580 --> 00:01:34.060
+Then compare the bases. Five to the 300 is the largest, and seven to the 200 the smallest.
+
+13
+00:01:34.460 --> 00:01:42.146
+Or match the bases. Thirty two to the ten is two to the 50, which is less than sixteen to the 13, two to the 52.
+
+14
+00:01:42.546 --> 00:01:53.261
+The same move counts. n to the 200 is below five to the 300 exactly when n squared is below 125. That gives eleven values of n.
+
+15
+00:01:53.661 --> 00:02:01.307
+Simplify surds by pulling out square factors. Root 72 is root 36 times root two, which is six root two.
+
+16
+00:02:01.707 --> 00:02:10.284
+To rationalise one over root three minus root two, multiply by the conjugate. The bottom becomes three minus two, which is one.
+
+17
+00:02:10.684 --> 00:02:22.970
+So one over root k plus root k plus one is root k plus one minus root k, and these sums telescope. From one to 99, only root 100 minus root one survives: nine.
+
+18
+00:02:23.370 --> 00:02:31.189
+To denest the root of eight plus two root fifteen, try root m plus root n. Its square is m plus n, plus two root m n.
+
+19
+00:02:31.589 --> 00:02:36.043
+So m plus n is eight and m times n is fifteen. They are five and three.
+
+20
+00:02:36.443 --> 00:02:41.837
+A logarithm asks: what power? Log base two of eight is three, because two cubed is eight.
+
+21
+00:02:42.237 --> 00:02:48.589
+Its graph is two to the x reflected in the line y equals x. Logs only take positive inputs.
+
+22
+00:02:48.989 --> 00:02:56.978
+The log laws are the index laws in disguise. Products become sums, quotients become differences, and powers come down in front.
+
+23
+00:02:57.378 --> 00:03:07.167
+Solve log three of x, plus log three of x minus eight, equals two. Combining, x times x minus eight is nine, so x is nine or minus one.
+
+24
+00:03:07.567 --> 00:03:12.969
+But there is no log of a negative number, so only nine survives. Always check the domain.
+
+25
+00:03:13.369 --> 00:03:18.459
+Change of base: log base a of b is log b over log a, in any base you like.
+
+26
+00:03:18.859 --> 00:03:25.653
+So in log base a of b, times log base b of c, the log b cancels. That leaves log base a of c.
+
+27
+00:03:26.053 --> 00:03:35.331
+A long chain collapses. Log two of three, times log three of four, up to log sixty three of sixty four, is log two of sixty four: six.
+
+28
+00:03:35.731 --> 00:03:40.802
+Your turn. Four to the a is five, and five to the b is sixty four. Find a times b.
+
+29
+00:03:48.202 --> 00:03:53.366
+Four to the a b is five to the b, which is sixty four, or four cubed. So a b is three.
+
+30
+00:03:53.766 --> 00:04:01.318
+How many digits does two to the 100 have? A number with d digits lies between ten to the d minus one and ten to the d.
+
+31
+00:04:01.718 --> 00:04:10.398
+So the digit count is the floor of log ten of N, plus one. Here, log ten of two to the 100 is about 30.103.
+
+32
+00:04:10.798 --> 00:04:15.795
+So two to the 100 sits just past ten to the 30. It has 31 digits.
+
+33
+00:04:16.195 --> 00:04:26.055
+Often you need no logs. Four to the 20 times five to the 38 is two to the 40 times five to the 38. Pair each two with a five to make a ten.
+
+34
+00:04:26.455 --> 00:04:30.003
+That is four followed by 38 zeros: 39 digits.
+
+35
+00:04:30.403 --> 00:04:37.137
+Three traps. Two cubed times three squared is not six to the fifth, and neither roots nor logs split over a sum.
+
+36
+00:04:37.537 --> 00:04:41.717
+To recap. Match the bases to solve, and match the exponents to compare.
+
+37
+00:04:42.117 --> 00:04:46.278
+Rationalise with the conjugate, and denest using a sum and a product.
+
+38
+00:04:46.678 --> 00:04:57.282
+Change of base makes chains collapse, and the floor of log ten, plus one, counts digits. Check log equations for impossible answers. Now try the practice questions.

@@ -570,10 +570,10 @@ export default {
         const [n, k] = r.pick(opts);
         const sum = 180 * (n - 2 * k);
         const each = r.chance(0.5);
-        const ord = k === 2 ? 'two' : k === 3 ? 'three' : k === 4 ? 'four' : k === 5 ? 'five' : k === 6 ? 'six' : `${k}`;
+        const ord = k === 2 ? 'two' : k === 3 ? 'three' : k === 4 ? 'four' : k === 5 ? 'five' : k === 6 ? 'six' : k === 7 ? 'seven' : `${k}`;
         return {
           calc: false,
-          prompt: `${n} points are equally spaced round a circle. Each point is joined to the two points ${ord} places away from it, making a star with ${n} tips. ${each ? 'What is the size of each tip angle?' : 'What is the sum of the tip angles?'}`,
+          prompt: `${n} points are equally spaced round a circle. Each point is joined to the two points ${ord} places away from it, making a star with ${n} tips. ${each ? `What is the size of each tip angle?${sum % n ? ' Give your answer as an exact fraction of a degree.' : ''}` : 'What is the sum of the tip angles?'}`,
           answer: each ? {type: 'number', value: sum / n, exact: true} : {type: 'number', value: sum, unit: '°'},
           hint: 'Each tip is an angle at the circumference. How many of the gaps between neighbouring points lie on the arc it stands on?',
           solution: [`The tip at a point stands on the arc between the two points it is joined to, away from the tip. That arc covers $${n} - 2 \\times ${k} = ${n - 2 * k}$ ${n - 2 * k === 1 ? 'gap' : 'gaps'} of $\\frac{360^\\circ}{${n}}$.`,
@@ -707,10 +707,10 @@ export default {
               {draw: [0, 1, 2, 3, 4].map(i => ({seg: [STAR[i], STAR[(i + 2) % 5]], color: 'blue'}))},
               {draw: [0, 1, 2, 3, 4].map(i => ({angle: [STAR[(i + 2) % 5], STAR[i], STAR[(i + 3) % 5]], color: 'yellow', id: `tip${i}`}))}]},
           {say: 'Look at one small triangle near a tip. Its outside angle equals the two tip angles opposite it, by the exterior angle theorem.',
-            do: [{highlight: 'tip2'}, {highlight: 'tip3'},
+            do: [{highlight: 'tip2'}, {highlight: 'tip4'},
               {text: 'Exterior angle theorem: two tips combine into **one** angle.'}]},
           {say: 'Do the same on the other side. Now the remaining tip and these two combined angles are the three angles of one triangle.',
-            do: [{highlight: 'tip0'}, {highlight: 'tip4'},
+            do: [{highlight: 'tip0'}, {highlight: 'tip3'},
               {math: '\\angle A + (\\angle C + \\angle E) + (\\angle B + \\angle D) = 180^\\circ', id: 's1'}]},
           {say: 'So the five tips always add up to one hundred and eighty degrees, however lopsided the star is.',
             do: [{math: '\\text{tips of a star} = 180^\\circ', id: 's2'}, {box: 's2'}]},

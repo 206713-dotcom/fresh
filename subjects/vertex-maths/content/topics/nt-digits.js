@@ -424,7 +424,7 @@ export default {
           prompt: askSum ? `Find the sum of all two-digit numbers that are ${cond}.` : `How many two-digit numbers are ${cond}?`,
           answer: {type: 'number', value: askSum ? sols.reduce((x, y) => x + y, 0) : sols.length},
           hint: 'Write the number as $10a + b$ and the condition as an equation; collect the $a$ terms and the $b$ terms.',
-          solution: [`$10a + b = ${k}(a + b)${c ? ` + ${c}` : ''}$ gives $${10 - k}a = ${rhs(k - 1, c)}$${g === 1 ? '' : `, so $${p === 1 ? '' : p}a = ${rhs(q, c / g)}$`}.`,
+          solution: [`$10a + b = ${k}(a + b)${c ? ` + ${c}` : ''}$ gives $${10 - k === 1 ? '' : 10 - k}a = ${rhs(k - 1, c)}$${g === 1 ? '' : `, so $${p === 1 ? '' : p}a = ${rhs(q, c / g)}$`}.`,
             sols.length === 1 ? `With $1 \\le a \\le 9$ and $0 \\le b \\le 9$ the only solution is $${sols[0]}$.` : `With $1 \\le a \\le 9$ and $0 \\le b \\le 9$ the solutions are $${sols.join(', ')}$.`,
             askSum ? `Their sum is $${sols.reduce((x, y) => x + y, 0)}$.` : `There ${sols.length === 1 ? 'is $1$ such number' : `are $${sols.length}$ such numbers`}.`]};
       }
@@ -459,7 +459,7 @@ export default {
         const byA = perA.slice(1).map((k, i) => `${k}`).join(', ');
         const word = {3: 'three', 4: 'four', 5: 'five'}[len];
         const shape = {3: '\\overline{aba}', 4: '\\overline{abba}', 5: '\\overline{abcba}'}[len];
-        const why = {3: 'The digit sum decides it: test $a + b + a$.', 9: 'The digit sum decides it: test the digit sum.',
+        const why = {3: `The digit sum decides it: test $${{3: '2a + b', 4: '2a + 2b', 5: '2a + 2b + c'}[len]}$.`, 9: 'The digit sum decides it: test the digit sum.',
           4: 'Only the last two digits matter: $\\overline{ba}$ must be a multiple of $4$, so $a$ is even.', 5: 'The last digit is $a$, which cannot be $0$, so $a = 5$.',
           6: 'It must be even (so $a$ is even) and have digit sum a multiple of $3$.', 11: 'Use the alternating digit sum.', 12: 'Test $4$ on the last two digits and $3$ on the digit sum.'}[m];
         return {calc: false,

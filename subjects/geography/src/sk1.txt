@@ -1,0 +1,622 @@
+# Fresh Geography: Geographical Skills lessons on maps (k1-1 to k1-4) and on command words and marking (k4-1), with their practice.
+
+== k1-1
+S: A **four-figure grid reference** names a whole grid square; a **six-figure grid reference** pins a point to within a tenth of a square. Always give **eastings before northings**. Directions use the **16-point compass**, and a **bearing** is an angle measured **clockwise from grid north**, written with three figures.
+<<<
+## Grid lines, eastings and northings
+Topographical maps such as the 1 : 50 000 and 1 : 25 000 maps used in the exam are covered by a grid of numbered lines. On these maps each grid square is usually **1 km by 1 km**.
+- **Eastings** are the vertical lines. Their numbers increase as you go **east** (to the right), and they are read along the bottom or top edge of the map.
+- **Northings** are the horizontal lines. Their numbers increase as you go **north** (up the map), and they are read up the side.
+The rule is **eastings first, then northings**. Many students remember it as "along the corridor, then up the stairs".
+!def grid reference | a set of numbers that gives the position of a square or point on a map, eastings first and northings second
+!def easting | a vertical grid line, numbered from west to east; the first half of a grid reference
+!def northing | a horizontal grid line, numbered from south to north; the second half of a grid reference
+!warn Giving the northing first is the most common way to lose an easy mark. 2734 and 3427 are two different squares.
+## Four-figure grid references
+A four-figure grid reference names a **whole square**. It uses the easting and the northing that cross at the square's **bottom left (south-west) corner**.
+> Square 3427 | the square to the right of easting 34 and above northing 27
+A four-figure reference is enough for something that fills much of a square, such as a wood, a small village or a lake. It is not exact enough for a single building, a bridge or a spot height.
+!exam If the question asks for a six-figure grid reference, a four-figure answer scores nothing, even if it names the right square.
+## Six-figure grid references, step by step
+A six-figure reference divides each side of the square into **tenths**, so it locates a point to within 100 m on a map with 1 km squares.
+Worked example: a church stands in square 3427. It is about six tenths of the way across the square from the left and about three tenths of the way up from the bottom.
+- Step 1: the easting to the left of the church is **34**.
+- Step 2: estimate the tenths across: **6**. The easting part is **346**.
+- Step 3: the northing below the church is **27**.
+- Step 4: estimate the tenths up: **3**. The northing part is **273**.
+- Step 5: put them together, eastings first: **346273**.
+> 346273 | 34 and 6 tenths across, then 27 and 3 tenths up
+If the point lies exactly on a grid line, the tenth is 0: a crossroads on easting 34, three tenths above northing 27, is 340273.
+!fig sk-grid-refs
+!key Imagine a ruler with ten small marks along each side of the square, or use the romer on a protractor. Estimate from the bottom left corner every time.
+!def six-figure grid reference | a reference that locates a point to the nearest tenth of a grid square (100 m on a map with 1 km squares)
+## Latitude, longitude and co-ordinates
+Atlas and world maps use **latitude and longitude** instead of a grid.
+- **Latitude** is the distance north or south of the **Equator** (0°), up to 90° at each pole. Lines of latitude run east to west and are parallel.
+- **Longitude** is the distance east or west of the **Prime Meridian** (0°, through Greenwich), up to 180°. Lines of longitude run from pole to pole and meet at the poles.
+- A position is written latitude first: 25°N 30°E. Each degree is divided into 60 **minutes**, so 25°30'N is halfway between 25°N and 26°N.
+**Co-ordinates** is the general word for a pair of numbers that fixes a position, whether a grid reference or latitude and longitude.
+!def latitude | the angular distance of a place north or south of the Equator, from 0° to 90°
+!def longitude | the angular distance of a place east or west of the Prime Meridian, from 0° to 180°
+## The 16-point compass
+Compass directions on a map are given from **north at the top**. Between the four cardinal points (N, E, S, W) come the four intercardinal points (NE, SE, SW, NW), and between each of those another eight points, each 22.5° apart.
+| Direction | Bearing | Direction | Bearing |
+| N | 000° | S | 180° |
+| NNE | 022.5° | SSW | 202.5° |
+| NE | 045° | SW | 225° |
+| ENE | 067.5° | WSW | 247.5° |
+| E | 090° | W | 270° |
+| ESE | 112.5° | WNW | 292.5° |
+| SE | 135° | NW | 315° |
+| SSE | 157.5° | NNW | 337.5° |
+The in-between points name the nearer cardinal point first: NNE is "north-north-east", nearer to north than to north-east.
+!fig sk-compass-16
+!warn "The school is south-east of the church" and "the church is south-east of the school" are opposites. Read which place you are going **from** and which you are going **to**.
+## Bearings from grid north
+A bearing is more exact than a compass point.
+- Step 1: draw a straight line joining the two places, from the starting point.
+- Step 2: put the centre of the protractor on the starting point, with 0° pointing to **grid north** (up the eastings).
+- Step 3: measure the angle **clockwise** from north to the line.
+- Step 4: write it with **three figures**: 45° is written 045°.
+Worked example: a line from a farm to a mast makes an angle of 135° clockwise from north. The bearing of the mast from the farm is **135°**, which is south-east. The **back bearing** (from the mast to the farm) is 135° + 180° = **315°**, north-west.
+!fig sk-bearing
+!def bearing | the angle of a direction measured clockwise from north, written as three figures from 000° to 360°
+!def grid north | the direction of the eastings on a map; bearings in the exam are measured from it
+!note Grid north, true north (towards the North Pole) and magnetic north (where a compass points) differ slightly. In the exam, use grid north.
+!exam Direction questions are quick marks. Check from and to, use the full compass point (NNE, not N), and add the degree sign and three figures for a bearing.
+>>>
+F: easting first, then northing :: "along the corridor, then up the stairs"
+F: four-figure reference = easting + northing at the square's bottom left corner :: names a whole 1 km square
+F: six-figure reference = easting + tenths across, northing + tenths up :: locates a point to the nearest 100 m
+F: bearing = angle clockwise from grid north, three figures :: e.g. 045° is north-east
+F: back bearing = bearing ± 180° :: the direction for the return journey
+W: Writing the northing first. The easting (along) always comes first.
+W: Using the top right corner of a square for a four-figure reference. It is the bottom left corner, where the two named lines cross.
+W: Measuring a bearing anticlockwise, or from the wrong place. Start at the place you are going from, at north, and turn clockwise.
+W: Giving the direction backwards ("A from B" when asked for "B from A"). Read the question twice.
+M: Which part of a grid reference comes first? :: The **easting** (the number read **along**), then the northing.
+M: Which corner of a square gives its four-figure reference? :: The **bottom left** (south-west) corner.
+M: How exact is a six-figure reference on a map with 1 km squares? :: To the nearest **tenth** of a square, about **100 m**.
+M: What is a bearing measured from, and in which direction? :: From **grid north**, **clockwise**.
+M: What bearing is west-south-west? :: **247.5°** (between SW at 225° and W at 270°).
+M: What is the back bearing of 070°? :: **250°** (070° + 180°).
+C: [1] On a map, which lines increase in number towards the east? | Northings | *Eastings | Contours | Lines of latitude | Eastings are the vertical lines; their numbers rise from left to right.
+C: [1] A wood fills the square whose bottom left corner is where easting 52 meets northing 18. What is its four-figure reference? | 1852 | 5319 | *5218 | 1853 | Easting first (52), then northing (18), both taken from the bottom left corner.
+C: [1] A bridge is 7 tenths across and 2 tenths up square 0614. What is its six-figure reference? | 061142 | 142067 | 076124 | *067142 | Easting 06 plus 7 tenths gives 067; northing 14 plus 2 tenths gives 142.
+C: [1] On a map with 1 km grid squares, to about what distance does a six-figure reference locate a point? | 1 km | *100 m | 10 m | 1 m | Each tenth of a 1 km square is 100 m.
+C: [1] What is the bearing of north-east? | 090° | 022.5° | *045° | 135° | North-east is halfway between north (000°) and east (090°).
+C: [1] Which compass point lies at 292.5°? | NNW | *WNW | NW | WSW | West is 270° and north-west 315°; halfway between is west-north-west.
+C: [1] A school is on a bearing of 230° from a station. What is the bearing of the station from the school? | 130° | 410° | 320° | *050° | The back bearing is 230° minus 180°, which is 050°.
+C: [1] Lines of latitude are measured from which line? | *The Equator | The Prime Meridian | The Tropic of Cancer | Grid north | Latitude is north or south of the Equator; longitude is east or west of the Prime Meridian.
+C: [1] What is the greatest possible value of longitude? | 90° | 360° | *180° | 60° | Longitude runs to 180° east and 180° west, which meet on the opposite side of the world.
+C: [1] How should a bearing of 8° be written? | 8° | *008° | 80° | 0.8° | Bearings are always written with three figures.
+C: [1] Point A is at 412300 and point B at 412800 on a map with 1 km squares. What is the direction of B from A? | South | East | West | *North | The eastings are the same and B's northing is larger, so B is due north of A.
+C: [1] Which is the best way to locate a single farmhouse on a 1 : 50 000 map? | A four-figure grid reference | A compass direction from the map's edge | *A six-figure grid reference | Latitude to the nearest degree | A six-figure reference narrows the position to about 100 m, enough to find one building.
+Q: [3] Describe how to work out a six-figure grid reference for a church on a map.
++ Easting first, read along the bottom :: easting|along the bottom|along the top|left to right|along the corridor
++ Northing second, read up the side :: northing|up the side|up the stairs|bottom to top
++ Divide the square into tenths and estimate :: tenth|ten equal|ten parts|10 parts|divide the square
+A: First find the easting to the left of the church, reading along the bottom of the map from left to right. Then find the northing below the church, reading up the side. Divide the square into tenths and estimate how many tenths across and how many tenths up the church lies; each estimate becomes the third figure of its half of the reference, easting first.
+Q: [2] State two things a student must do when measuring a bearing on a map with a protractor.
++ Measure from grid north :: north
++ Measure clockwise :: clockwise
++ Write it with three figures :: three figure|3 figure|three digit|3 digit|045
++ Start from the place the bearing is from :: start|from the first|starting point|centre on
+A: Put the centre of the protractor on the starting point, measure the angle from grid north, turn clockwise to the line, and write the answer with three figures, such as 045°.
+Q: [3] Explain the difference between latitude and longitude.
++ Latitude is north or south of the Equator :: equator
++ Longitude is east or west of the Prime Meridian :: prime meridian|greenwich
++ Latitude goes to 90°, longitude to 180° :: 90|180
++ Lines of latitude are parallel; lines of longitude meet at the poles :: parallel|meet at the pole|converge
+A: Latitude measures how far a place is north or south of the Equator, from 0° to 90°, and its lines are parallel. Longitude measures how far a place is east or west of the Prime Meridian through Greenwich, from 0° to 180°, and its lines meet at the poles.
+Q: [3] On a map with 1 km grid squares, a bridge is at 237451 and a farm at 262426. Give the compass direction of the farm from the bridge and explain how you know.
++ South-east :: south east|southeast|=se
++ The easting is larger, so further east :: larger|bigger|greater|higher|increas
++ The northing is smaller, so further south :: smaller|lower|less|decreas
+A: The farm is south-east of the bridge. Its easting is larger (262 against 237), so it is further east, and its northing is smaller (426 against 451), so it is further south. It is 2.5 km east and 2.5 km south, so the direction is exactly south-east.
+Q: [2] On a map with 1 km grid squares, a hospital is at 412785 and a school at 418785. Give the direction and the straight-line distance of the school from the hospital.
++ Due east :: =east
++ 600 m (0.6 km) :: 600|0.6
+A: The school is due east of the hospital, because the northings are the same and its easting is larger. It is 6 tenths of a square away, which is 600 m (0.6 km).
+
+== k1-2
+S: The **scale** of a map links a distance on the map to a distance on the ground: on a **1 : 50 000** map, **1 cm = 500 m**; on a **1 : 25 000** map, **1 cm = 250 m**. Straight distances are measured with a ruler, **winding distances** with the edge of a strip of paper or a piece of string, and **area** is estimated by counting grid squares.
+<<<
+## What a scale means
+A scale written as a ratio, such as **1 : 50 000**, means that 1 unit on the map stands for 50 000 of the same units on the ground.
+| Scale | 1 cm on the map | 1 km on the ground | One 1 km grid square |
+| 1 : 25 000 | 250 m | 4 cm | 4 cm × 4 cm |
+| 1 : 50 000 | 500 m | 2 cm | 2 cm × 2 cm |
+| 1 : 100 000 | 1 km | 1 cm | 1 cm × 1 cm |
+Maps also show scale as a **scale line** (a bar marked in kilometres) or as words ("1 cm to 0.5 km").
+To change a map distance to a real distance: real distance = map distance × scale number, then convert the units. On a 1 : 50 000 map, 4 cm × 50 000 = 200 000 cm = 2000 m = 2 km.
+!fig sk-scale
+!def scale | the relationship between a distance on a map and the same distance on the ground
+!def representative fraction | a scale written as a ratio, such as 1 : 50 000, where one unit on the map equals 50 000 of the same units on the ground
+!key 100 cm = 1 m and 1000 m = 1 km, so 100 000 cm = 1 km. Divide centimetres by 100 000 to get kilometres.
+## Large scale and small scale
+The words can seem the wrong way round.
+- A **large-scale** map (1 : 10 000, 1 : 25 000) shows a **small area in great detail**: single buildings, footpaths, field boundaries.
+- A **small-scale** map (1 : 1 000 000, an atlas map of a continent) shows a **large area with little detail**.
+1 : 25 000 is a larger scale than 1 : 50 000, because 1/25 000 is a bigger fraction than 1/50 000. The same village looks twice as long and twice as wide on the 1 : 25 000 map.
+!def large-scale map | a map that shows a small area in a lot of detail, such as 1 : 25 000
+!def small-scale map | a map that shows a large area with little detail, such as an atlas map of a continent
+## Measuring straight-line distance
+Straight-line distance is "as the crow flies".
+- Step 1: measure between the exact centres of the two features with a ruler, in centimetres and millimetres.
+- Step 2: multiply by the scale, or lay the ruler on the scale line.
+- Step 3: give the answer in the units the question asks for.
+Worked example (1 : 50 000): two churches are 6.4 cm apart. 6.4 × 0.5 km = **3.2 km**. On a 1 : 25 000 map the same 6.4 cm would be 6.4 × 0.25 km = **1.6 km**.
+Using grid references: on 1 km squares, a farm at 412300 and a mill at 412800 differ by 5 tenths in the northing, so they are 0.5 km apart.
+!exam Exam answers usually allow a small range (for example 3.1 to 3.3 km) because rulers and printing vary. Give **one** figure and always add the **unit**: "3.2" alone may not score.
+## Measuring winding distance
+Roads, railways and rivers bend, so a ruler gives too short an answer.
+- Step 1: lay the straight edge of a strip of paper along the route from the start.
+- Step 2: at each bend, mark the paper and the map, then **pivot** the paper with a pencil point so its edge follows the next straight part.
+- Step 3: carry on to the end, marking each bend, then lay the strip along the **scale line** and read off the total.
+A piece of string laid along the route and then straightened along the scale line does the same job.
+Worked example (1 : 50 000): a road measures 9.8 cm along all its bends. 9.8 × 0.5 = **4.9 km**. The straight-line distance between its ends is only 7.0 cm, or 3.5 km.
+!fig sk-winding
+!warn A winding route is always **longer** than the straight-line distance between the same two points. If your answer is shorter, something has gone wrong.
+!def winding distance | the distance along a route that bends, such as a road or river, measured by following its curves
+## Estimating area
+Area is estimated by **counting grid squares**. On 1 : 50 000 and 1 : 25 000 maps each square is 1 km², so the count is the area in square kilometres.
+- Step 1: count the squares the feature **fills completely**.
+- Step 2: count the squares it **partly fills**. A simple rule: count a square if it is more than half filled and leave it out if less, or count every part square as a half.
+- Step 3: add them and give the unit: **km²**.
+Worked example: a forest completely fills 6 squares and partly fills 4 more, each about half. Area ≈ 6 + (4 × 0.5) = **8 km²**.
+For a rectangle the area is length × width: a lake 2 km long and 0.5 km wide covers about 1 km².
+!fig sk-area
+!def area | the amount of surface a feature covers, given in square units such as km² or m²
+!exam "Estimate" means use judgement to give a value with a unit. The mark scheme gives a range, so careful counting will fall inside it.
+## Scale in fieldwork and on sketch maps
+Scale matters outside the topographical map too.
+- A **sketch map** should still have an approximate scale line so distances can be judged.
+- On a **cross-section** or **beach profile**, the horizontal and vertical scales are often different; read both axes.
+- In fieldwork, distances are measured with a **tape measure** or a measuring wheel, in metres. A river 4.2 m wide is measured, not estimated.
+>>>
+F: real distance = map distance × scale number :: then convert cm to m or km
+F: 1 : 50 000: 1 cm = 500 m (2 cm = 1 km) :: the usual Ordnance Survey style map in the exam
+F: 1 : 25 000: 1 cm = 250 m (4 cm = 1 km) :: a larger scale, with more detail
+F: area ≈ full squares + part squares (counted as halves) :: in km² when squares are 1 km
+F: 100 000 cm = 1 km :: divide centimetres by 100 000 to get kilometres
+W: Using a ruler on a winding road. Follow the bends with a paper strip or string.
+W: Forgetting the unit, or giving km² for a distance and km for an area.
+W: Thinking 1 : 50 000 is a larger scale than 1 : 25 000. A larger scale shows a smaller area in more detail.
+W: Measuring from the edge of a symbol instead of its centre.
+M: On a 1 : 50 000 map, what does 1 cm stand for? :: **500 m** (0.5 km).
+M: How many cm is 1 km on a 1 : 25 000 map? :: **4 cm**.
+M: What tool helps measure a winding road? :: A **strip of paper** (marked and **pivoted** at each bend) or a piece of **string**.
+M: How are part squares counted when estimating area? :: As **halves**, or counted only if **more than half** filled.
+M: Which shows more detail, a large-scale or a small-scale map? :: A **large-scale** map (a small area in detail).
+C: [1] On a 1 : 50 000 map, two villages are 5 cm apart. How far apart are they on the ground? | 5 km | *2.5 km | 25 km | 0.5 km | 5 × 0.5 km is 2.5 km.
+C: [1] On a 1 : 25 000 map, how long is one side of a 1 km grid square? | 1 cm | 2 cm | 2.5 cm | *4 cm | 1 km is 100 000 cm, and 100 000 divided by 25 000 is 4 cm.
+C: [1] Which scale is the largest? | 1 : 50 000 | 1 : 1 000 000 | *1 : 10 000 | 1 : 100 000 | The smaller the number after the colon, the larger the scale and the more detail shown.
+C: [1] A small-scale map is best for showing which of these? | The buildings in one town centre | *The rivers of a whole continent | The footpaths around a farm | The shops on one street | Small-scale maps cover large areas with little detail.
+C: [1] Why is a ruler a poor tool for measuring the length of a river on a map? | Rivers are shown in blue | *A ruler cannot follow the bends | Rivers have no width on a map | The scale line is too short | A ruler measures straight lines only, so the result would be too short.
+C: [1] A lake fills 3 grid squares completely and partly fills 6 more, each about half. On 1 km squares, what is its area? | 9 km² | 3 km² | *6 km² | 4.5 km² | 3 + (6 × 0.5) = 6 km².
+C: [1] A road measures 12 cm along its bends on a 1 : 50 000 map. What is its length? | 24 km | *6 km | 12 km | 3 km | 12 × 0.5 km is 6 km.
+C: [1] What area does one grid square cover on a 1 : 50 000 map with 1 km squares? | *1 km² | 2 km² | 4 km² | 0.5 km² | The square is 1 km by 1 km whatever the scale of the map.
+C: [1] How many centimetres are in one kilometre? | 1 000 | 10 000 | 1 000 000 | *100 000 | 100 cm in 1 m and 1000 m in 1 km give 100 000 cm.
+C: [1] Which of these answers to "How far is the church from the station?" would score full marks? | About 3 | 3.2 cm | *3.2 km | 3.2 km², roughly | It needs the ground distance with the right unit; 3.2 cm is the map distance and km² is an area.
+C: [1] The straight-line distance between two towns is 8 km. What could the road distance between them be? | 6 km | *11 km | 8 km exactly | 4 km | A road that bends must be longer than the straight line between its ends.
+Q: [2] On a 1 : 50 000 map, a straight road measures 7.2 cm. Calculate its length on the ground in kilometres.
++ Uses 1 cm = 0.5 km (500 m) :: 0.5|500 m|half a kilomet
++ Answer 3.6 km :: 3.6
+A: On a 1 : 50 000 map 1 cm is 0.5 km (500 m), so 7.2 × 0.5 = 3.6 km.
+Q: [3] Describe how to measure the length of a winding road between two points on a map.
++ Use a strip of paper or string :: string|paper|strip
++ Mark and pivot at each bend :: bend|pivot|curve
++ Lay it against the scale line :: scale
++ Give the answer in kilometres :: kilomet|=km
+A: Lay the straight edge of a strip of paper along the road from the start. At each bend, mark the paper and pivot it so it follows the next straight stretch. At the end, lay the strip along the scale line and read the total distance in kilometres.
+Q: [3] Explain how to estimate the area of a lake on a map with 1 km grid squares.
++ Count the squares it fills completely :: whole|full|complete
++ Count part-filled squares, as halves or if more than half :: half|part
++ Add them and give the answer in km² :: square kilomet|km2|sq km|add
+A: Count the squares the lake fills completely, then count the squares it only partly fills, taking each as a half. Add the two totals; each square is 1 km², so the answer is in square kilometres.
+Q: [2] Explain the difference between a large-scale map and a small-scale map.
++ Large scale shows a small area in detail :: small area|smaller area|more detail|great detail|lot of detail
++ Small scale shows a large area with little detail :: large area|larger area|less detail|little detail|wide area
+A: A large-scale map, such as 1 : 25 000, shows a small area in great detail. A small-scale map, such as an atlas map of a continent, shows a large area with little detail.
+Q: [2] How many centimetres on a 1 : 25 000 map represent a distance of 2.5 km on the ground? Show your working.
++ 1 cm = 250 m, or 4 cm = 1 km :: 250 m|250 metres|0.25 km|4 cm
++ 10 cm :: =10 cm|10 centimet
+A: On a 1 : 25 000 map 1 cm is 250 m, so 4 cm is 1 km. 2.5 km × 4 cm = 10 cm.
+
+== k1-3
+S: **Contour lines** join points of equal height; the closer they are, the **steeper** the slope. **Spot heights** give exact heights, so you can **calculate differences in height**. **Gradient = vertical interval ÷ horizontal equivalent**, written as a ratio such as 1 : 20, and a **cross-section** shows the shape of the land along a line.
+<<<
+## Contours, spot heights and relief
+**Relief** is the height and shape of the land. Topographical maps show it in three ways.
+- **Contour lines**: brown lines joining points of equal height above sea level. Every fifth one is often thicker and numbered.
+- **Spot heights**: a dot with a height beside it, in metres, for an exact point.
+- **Triangulation pillars**: a triangle with a dot and a height, usually on a hilltop.
+The **contour interval** is the difference in height between one contour and the next: 10 m on many 1 : 50 000 maps and 5 m on many 1 : 25 000 maps. Check the key.
+!def contour line | a line on a map joining points of equal height above sea level
+!def contour interval | the difference in height between two neighbouring contour lines
+!def spot height | a point on a map with its exact height marked in metres
+!def relief | the height and shape of the land surface
+## Reading contour patterns
+| Pattern of contours | What it shows |
+| Close together | a steep slope |
+| Far apart | a gentle slope |
+| No contours over a wide area | flat or almost flat land |
+| Closed rings, heights rising inwards | a hill or summit |
+| V shapes pointing **uphill** (towards higher numbers), often with a stream | a **valley** |
+| V or U shapes pointing **downhill** (towards lower numbers) | a **spur** |
+| Close at the bottom, far apart at the top | a **convex** slope |
+| Far apart at the bottom, close at the top | a **concave** slope |
+!fig sk-contour-patterns
+!key In a valley the V points upstream, towards the river's source. A stream in the bottom of the V is the easiest proof.
+!def spur | a ridge of higher land sticking out from a hill, often into a valley; its contours form a V pointing downhill
+## Describing relief and drainage from a map
+A question that asks you to describe relief wants height, slope and landforms, with map evidence.
+> The land rises from about 40 m in the west to a summit of 412 m at 346273, with steep slopes on its eastern side where the contours are close together. | heights with units, a direction, a grid reference and evidence from the contour pattern
+Drainage means the rivers and streams.
+- How many rivers, which way they flow (from higher contours to lower), and where they join.
+- The **drainage density**: many streams or few.
+- Features such as marsh, lakes or a reservoir.
+!exam Name the **heights** with their unit, give a **direction** (rises towards the north-east) and support each point with a **grid reference** or a spot height. "It is hilly" earns little.
+## Calculating differences in height
+The difference in height is the higher value minus the lower value.
+Worked example: a summit has a spot height of 507 m. A village lies on the 230 m contour. Difference in height = 507 − 230 = **277 m**.
+If a point lies between two contours, estimate. A farm halfway between the 100 m and 110 m contours is about 105 m.
+## Gradient
+Gradient measures how steep a slope is.
+**gradient = vertical interval (VI) ÷ horizontal equivalent (HE)**
+- **Vertical interval**: the difference in height between the two points.
+- **Horizontal equivalent**: the distance between them on the map, converted to ground distance in the **same unit** as the vertical interval (metres).
+- Write the answer as a ratio **1 : n**, which means a rise of 1 m for every n metres along the ground.
+Worked example (1 : 50 000): point A is at 285 m and point B is at 85 m. They are 2 cm apart on the map.
+- VI = 285 − 85 = **200 m**
+- HE = 2 cm × 500 m = **1000 m**
+- Gradient = 200 ÷ 1000 = 1/5, written **1 : 5**
+A gradient of 1 : 5 is steeper than 1 : 20: the smaller the second number, the steeper the slope.
+!fig sk-gradient
+!def gradient | the steepness of a slope, worked out as vertical interval divided by horizontal equivalent and written as 1 : n
+!def vertical interval | the difference in height between two points
+!def horizontal equivalent | the ground distance between two points, measured on the map
+!warn Both distances must be in the **same unit**. 200 m ÷ 1 km does not give 1 : 5 unless 1 km is changed to 1000 m first.
+In fieldwork, slope angles are measured in degrees with a **clinometer**, sighted between two **ranging poles** set a measured distance apart. A steeper slope gives a larger angle.
+## Cross-sections and transects
+A **cross-section** is a side view of the land along a straight line between two points.
+- Step 1: lay the straight edge of a strip of paper between the two points.
+- Step 2: mark each place where a contour crosses the edge and write its height. Mark the two ends and features such as rivers, roads and woods.
+- Step 3: draw axes on graph paper: the horizontal axis the same length as the line, the vertical axis in metres with a suitable scale.
+- Step 4: lay the strip along the horizontal axis and plot each mark at its height.
+- Step 5: join the points with a **smooth curve** (land does not have sharp corners) and **label** the features, with a title.
+The vertical scale is usually stretched (**vertical exaggeration**) so that the relief can be seen. Slopes then look steeper than they really are.
+!fig sk-cross-section
+A **transect** is a line along which data is recorded at set intervals: a slope survey, a beach profile, a river cross-section, or a land use transect from the CBD outwards.
+!def cross-section | a side view of the land surface along a line drawn between two points on a map
+!def transect | a line across an area along which measurements or observations are made at regular intervals
+!exam When asked to complete a cross-section, plot the missing heights accurately against both axes and continue the smooth line. Label features exactly where the question asks.
+>>>
+F: gradient = vertical interval ÷ horizontal equivalent :: both in the same unit; write as 1 : n
+F: difference in height = higher height − lower height :: in metres
+F: 1 : 5 is steeper than 1 : 20 :: the smaller the second number, the steeper the slope
+F: contour close together = steep; far apart = gentle :: no contours = flat
+W: Dividing metres by kilometres in a gradient. Change both to metres first.
+W: Mixing up valleys and spurs. In a valley the V points uphill (upstream); on a spur it points downhill.
+W: Joining the points of a cross-section with straight lines. Land is drawn as a smooth curve.
+W: Describing relief with no heights or grid references. Map evidence earns the marks.
+M: What does a contour line join? :: Points of **equal height** above sea level.
+M: How do contours show a steep slope? :: They are **close together**.
+M: What is the gradient formula? :: **Vertical interval ÷ horizontal equivalent**, written as **1 : n**.
+M: Which way does the V of contours point in a valley? :: **Uphill** (upstream, towards higher numbers).
+M: Why is the vertical scale of a cross-section exaggerated? :: So that the **relief can be seen**; slopes look **steeper** than they are.
+M: Which instrument measures a slope angle in the field? :: A **clinometer** (sighted between two ranging poles).
+C: [1] What does the contour interval tell you? | The distance between two contour lines on the map | *The difference in height between neighbouring contours | The height of the highest point | The steepness of the steepest slope | It is the vertical step between one contour and the next.
+C: [1] Contours that are far apart at the bottom of a slope and close together at the top show which slope? | Convex | Uniform | *Concave | Flat | Steep at the top and gentle at the bottom is a concave slope.
+C: [1] A V-shaped pattern of contours points towards higher numbers, with a stream in it. What is it? | A spur | A ridge | A summit | *A valley | In a valley the contours point uphill, upstream, and a stream runs along the bottom.
+C: [1] Point A is at 340 m and point B at 120 m. What is the difference in height? | 460 m | *220 m | 120 m | 280 m | 340 minus 120 is 220 m.
+C: [1] The vertical interval is 50 m and the horizontal equivalent is 1 km. What is the gradient? | 1 : 50 | 1 : 2 | *1 : 20 | 1 : 1000 | 1 km is 1000 m, and 1000 divided by 50 is 20.
+C: [1] Which gradient is the steepest? | 1 : 40 | 1 : 25 | 1 : 100 | *1 : 8 | The smaller the second number, the less distance it takes to rise 1 m.
+C: [1] On a 1 : 50 000 map two points are 3 cm apart. What is the horizontal equivalent? | 3000 m | 150 m | *1500 m | 600 m | 3 × 500 m is 1500 m.
+C: [1] How should the points of a cross-section be joined? | With straight ruled lines | *With a smooth curve | With a dotted line | They should not be joined | The land surface curves, so a smooth line gives a truer shape.
+C: [1] What is the main effect of vertical exaggeration on a cross-section? | The section looks longer | Heights are wrong | *Slopes look steeper than they are | Rivers disappear | The vertical axis is stretched more than the horizontal one, so slopes look steeper.
+C: [1] Which feature on a map gives an exact height at a single point? | A contour line | A grid line | A scale line | *A spot height | A spot height is a dot with its height written beside it.
+C: [1] A slope is surveyed by sighting between two ranging poles. Which instrument measures its angle? | A flow meter | A quadrat | *A clinometer | A noise meter | A clinometer measures angles of slope in degrees.
+Q: [3] On a 1 : 50 000 map, point A has a spot height of 285 m and point B is on the 85 m contour. They are 2 cm apart. Calculate the gradient from A to B. Show your working.
++ Vertical interval 200 m :: 200
++ Horizontal equivalent 1000 m :: 1000|1 000
++ Gradient 1 : 5 :: =1 5|1 in 5
+A: The vertical interval is 285 − 85 = 200 m. The horizontal equivalent is 2 cm × 500 m = 1000 m. Gradient = 200 ÷ 1000 = 1/5, so the gradient is 1 : 5.
+Q: [4] Describe how to draw a cross-section between two points on a map.
++ Lay a strip of paper between the points :: paper|strip
++ Mark where each contour crosses and its height :: mark
++ Transfer to axes with a vertical scale :: axis|axes|graph
++ Join the points with a smooth curve :: smooth|join
++ Label features and add a title :: label|title
+A: Lay the edge of a strip of paper between the two points. Mark each place where a contour crosses the edge and write its height. Draw axes, with the horizontal axis the same length as the line and a vertical scale in metres, and plot each mark at its height. Join the points with a smooth curve and label features such as rivers and roads.
+Q: [3] State three pieces of map evidence that show that a feature is a valley rather than a spur.
++ The V of the contours points uphill or upstream :: uphill|upstream|higher|point up
++ A river or stream runs along it :: river|stream
++ Heights are lower in the middle than on either side :: lower in the middle|lower in the centre|lowest|falls towards|either side
+A: The contours form a V that points uphill, towards higher numbers and upstream. A stream runs along the bottom of the V. The land is lowest in the middle and rises on either side.
+Q: [3] Explain how contour lines show how steep the land is.
++ Close together means steep :: close
++ Far apart means gentle :: far apart|wide apart|spread|spaced & gentle
++ No contours means flat land :: flat
+A: Where contour lines are close together, the height changes a lot over a short distance, so the slope is steep. Where they are far apart, the slope is gentle. An area with no contours is flat or almost flat.
+Q: [2] Calculate the difference in height between a summit with a spot height of 507 m and a village on the 230 m contour.
++ Correct answer of 277 :: 277
++ Unit given :: =m|metre
+A: 507 − 230 = 277 m.
+Q: [2] Explain why a cross-section is usually drawn with an exaggerated vertical scale, and give one problem this causes.
++ So that small changes in height can be seen :: see|visible|show up|clear|noticeable
++ Slopes look steeper than they really are :: steeper|more steep|too steep
+A: Without it, the heights would be tiny compared with the distance, so stretching the vertical scale makes the relief visible. The problem is that slopes look steeper than they really are.
+
+== k1-4
+S: Different **types of map** suit different data: a **choropleth** map shades areas by value, an **isoline** map joins points of equal value, a **flow line** map shows the amount of movement by the width of its lines, and a **desire line** map joins where journeys start and end with straight lines. In the exam you **interpret** them, **complete** them and say what they **cannot show**.
+<<<
+## The maps the syllabus names
+The syllabus lists these types of map. You should be able to read each one and say why it was used.
+| Map | What it shows |
+| Atlas map | a small-scale map of a country, continent or the world, often of one theme such as climate or population |
+| Base map | an outline map (coast, boundaries, roads) on which other information is added |
+| Choropleth map | areas shaded by the value of one variable |
+| Desire line map | straight lines joining the start and end of journeys |
+| Distribution map | where something is found, often with dots or symbols |
+| Flow line map | movement along routes, with line width in proportion to the amount |
+| Isoline map | lines joining places of equal value |
+| Maps of different scales | including 1 : 50 000 and 1 : 25 000 topographical maps |
+| Route map | the path taken between places, such as a bus route or a trail |
+| Sphere of influence map | the area from which a service or settlement draws its customers |
+| Sketch map | a simple hand-drawn map of selected features, labelled |
+| Thematic map | one topic (theme) shown over an area, such as land use or rainfall |
+| Topographical map | a detailed map of relief, rivers, settlements, communications and land use, with conventional symbols and a key |
+!fig sk-map-types
+!def thematic map | a map that shows one topic, such as rainfall or land use, over an area
+!def topographical map | a detailed map showing natural and human features, such as relief, rivers, roads and settlements, using symbols explained in a key
+## Choropleth maps
+Each area (a country, a district, a ward) is shaded by its value. The data is put into **classes**, and the darker or stronger the shade, the higher the value.
+How to complete one: find the area's value, find its class in the key, and shade it in exactly that pattern.
+Strengths: the pattern is seen at a glance, and areas are easy to compare.
+Limitations:
+- Each area has **one shade**, so it looks as if the value is the **same everywhere** inside it.
+- Values seem to change **suddenly at boundaries**, which real data rarely does.
+- Grouping into **classes** hides differences: 21% and 39% get the same shade in a 20 to 39% class.
+- Large areas catch the eye even if few people live there.
+!def choropleth map | a map in which areas are shaded according to the value of a variable, darker shades showing higher values
+## Isoline maps
+An **isoline** is a line joining places of **equal value**. Contours are isolines of height; isotherms join equal temperature, isohyets equal rainfall and isobars equal pressure. In fieldwork an isoline map can show noise levels or pedestrian counts around a town centre.
+How to complete one:
+- Find the readings either side of the value you need.
+- **Interpolate**: if the 20 line runs between readings of 18 and 22, it passes halfway between them.
+- Draw a **smooth** line. Isolines **never cross** or touch, and each is labelled with its value.
+Strengths: shows gradual change and steep gradients well. Limitations: needs many evenly spread readings, and the line between readings is an estimate.
+!def isoline | a line on a map joining points of equal value
+!def interpolate | estimate a value between two known values
+## Flow line and desire line maps
+**Flow line maps** show movement along a route. The **width** of each line is **in proportion** to the amount moving, so a line twice as wide shows twice as much traffic, migration or trade. Arrows show direction.
+- Strength: shows both the route and the volume.
+- Limitation: wide lines overlap and hide each other near busy centres, and the scale can be hard to read.
+**Desire line maps** join the place each journey starts (the **origin**) to the place it ends (the **destination**) with a **straight line**. Each line usually stands for one person or a set number of people.
+- Strength: shows where people come from, so the size of a **sphere of influence** can be seen.
+- Limitation: the lines do not show the **real route** along roads, and many lines become cluttered.
+| | Flow line map | Desire line map |
+| Line | follows the actual route | straight, origin to destination |
+| Amount shown by | width of the line | number of lines |
+| Typical use | traffic on roads, migration | where shoppers travel from |
+!def flow line map | a map with lines along routes whose width is in proportion to the amount of movement
+!def desire line map | a map with straight lines joining the origin and destination of each journey
+## Distribution maps, proportional symbols and sphere of influence maps
+A **distribution map** shows where things are. On a **dot map**, each dot stands for a set number (one dot = 1000 people), so crowded dots mean a high density. Dots can merge in crowded areas, which makes counting hard.
+**Proportional symbols** (circles, squares or bars) are drawn with their size in proportion to the value at each place. They compare places well but can overlap.
+A **sphere of influence map** shows the area served by a shop, school, hospital or town. It is often drawn from a questionnaire: mark where each customer lives (or draw desire lines), then draw a boundary around most of the points. A higher-order service, such as a department store, has a larger sphere of influence than a corner shop.
+!def sphere of influence | the area around a settlement or service from which people travel to use it
+## Sketch maps, route maps and reading a topographical map
+A **sketch map** is drawn by hand to show only the features that matter for a purpose. A good one has a **title**, a **north arrow**, an approximate **scale**, a **key** or **labels**, and **annotations** that explain.
+A **route map** shows the path between places, such as a walking trail, a bus route or the route of a fieldwork transect.
+On a topographical map, the exam often asks you to describe:
+- **Settlement**: its site (on a river terrace, at a bridging point) and pattern: **nucleated** (clustered), **linear** (along a road or river) or **dispersed** (scattered farms).
+- **Communications**: main roads, railways, where they run (along valleys, avoiding steep slopes).
+- **Land use**: woodland, farmland, built-up areas, from the symbols in the key.
+!exam When a question says "Using map evidence", every point needs evidence from the map: a grid reference, a name, a height or a distance. Use the key; never guess what a symbol means.
+>>>
+F: choropleth: shade by class, darker = higher :: one shade per area
+F: isoline: join equal values, interpolate between readings :: smooth, never crossing, labelled
+F: flow line: width ∝ amount :: follows the route
+F: desire line: straight line from origin to destination :: one line per journey or group
+W: Saying a desire line shows the road taken. It is straight and shows only where the journey starts and ends.
+W: Shading a choropleth area by guesswork. Find the value's class in the key and copy its shading exactly.
+W: Drawing isolines that cross or end in the middle of the map.
+W: Describing map patterns with no evidence. Give names, grid references, values.
+M: What does a choropleth map shade? :: **Areas**, by the **value** of one variable, darker for **higher**.
+M: What does the width of a flow line show? :: The **amount** of movement (it is in **proportion**).
+M: What does a desire line join? :: The **origin** and **destination** of a journey, with a **straight** line.
+M: Name an isoline that joins places of equal rainfall. :: An **isohyet**.
+M: Give three features of a good sketch map. :: A **title**, a **north arrow**, a **scale**, a **key** or **labels** (any three).
+M: What does a sphere of influence map show? :: The **area** from which a service draws its **customers**.
+C: [1] Which map would best show the percentage of homes with internet access in each district of a city? | Flow line map | Desire line map | *Choropleth map | Route map | Values for areas are shown by shading each area: a choropleth map.
+C: [1] On a choropleth map, what is usually shown by a darker shade? | *A higher value | A larger area | A more recent date | Missing data | Darker or denser shading is used for higher classes.
+C: [1] Which is a limitation of a choropleth map? | It cannot show areas | It shows only one point | *It suggests the value is the same everywhere within an area | It cannot use a key | One shade covers the whole area, hiding variation inside it.
+C: [1] An isohyet joins places with equal what? | Temperature | Pressure | Height | *Rainfall | Isotherms join temperature, isobars pressure, contours height and isohyets rainfall.
+C: [1] Readings of 14 and 18 are 2 cm apart. Where does the 16 isoline pass? | *Halfway between them | Through the 14 reading | Through the 18 reading | Nowhere between them | 16 is halfway between 14 and 18, so by interpolation the line passes halfway.
+C: [1] On a flow line map, a road with twice the traffic of another is shown by a line that is what? | Twice as long | Darker | *Twice as wide | Dotted | Flow line width is in proportion to the amount of movement.
+C: [1] Why do desire lines not show the route people actually took? | They are drawn in colour | They show only traffic | They follow rivers | *They are straight lines from start to end | A desire line joins origin and destination directly, ignoring the road network.
+C: [1] A student surveyed 50 shoppers about where they live. Which map best shows the shop's sphere of influence? | Isoline map | *Desire line map | Choropleth map of income | Cross-section | Desire lines from each home to the shop show how far, and from where, customers travel.
+C: [1] Which map type is an outline on which other information is added? | *Base map | Topographical map | Flow line map | Atlas map | A base map gives the outline, such as coast and boundaries, for other data to be plotted on.
+C: [1] A village whose buildings stretch out along a single road has which settlement pattern? | Nucleated | Dispersed | *Linear | Isolated | Linear settlements follow a line such as a road, river or valley floor.
+C: [1] Which map shows a small area in the most detail? | An atlas map of Africa | A 1 : 1 000 000 road map | A world climate map | *A 1 : 25 000 topographical map | 1 : 25 000 is the largest scale of these, so it shows the most detail.
+C: [1] Which is the main limitation of a dot distribution map in crowded areas? | Dots cannot be counted anywhere | Dots show only one value | *Dots merge so the number is hard to count | It needs a key with classes | Where many dots touch, the individual dots, and so the totals, are lost.
+Q: [4] Describe what a choropleth map shows, and give two of its limitations.
++ Areas shaded or coloured by their value :: shad|colour|color
++ Darker shades show higher values :: dark|dens
++ Suggests the value is the same within each area :: same|even|uniform|whole area
++ Values seem to change suddenly at boundaries :: boundar|border|sudden
++ Classes hide differences between values :: class|categor|group
+A: A choropleth map shows areas shaded by the value of one variable, with darker shades for higher values. One limitation is that each area has one shade, so it looks as if the value is the same everywhere within it. Another is that values seem to change suddenly at boundaries, and putting data into classes hides differences.
+Q: [3] Explain why a desire line map does not show the route people actually take.
++ Lines are straight :: straight
++ They join the origin to the destination :: origin|start|home & destin|end|shop|where
++ Real roads bend or wind :: road|bend|wind|curve
++ Each line shows one journey, not a path :: one person|each line|one journey|individual
+A: Desire lines are straight lines drawn from the origin of each journey, such as a shopper's home, to its destination. Real roads bend and wind, so the route travelled is longer and follows a different line. Each line only records that one journey took place between those two points.
+Q: [3] Compare a flow line map with a desire line map.
++ Flow line width shows the amount :: width|wide|thick
++ Flow lines follow the actual route :: follow|along the road|along the route|real route|actual route
++ Desire lines are straight :: straight
++ Each desire line is one journey or person :: one person|each line|one journey|individual|number of lines
+A: A flow line follows the actual route, and its width is in proportion to the amount of movement. A desire line is straight, from origin to destination, and each line stands for one journey, so the amount is shown by the number of lines.
+Q: [3] Describe how to draw an isoline for a value of 20 on a map of temperature readings.
++ Join points of equal value :: equal|same value
++ Interpolate between readings either side of 20 :: interpolat|between|halfway|estimat
++ Smooth line that never crosses another :: smooth|cross|touch
++ Label the line :: label
+A: Find the readings on either side of 20 and interpolate between them, so the line passes halfway between 18 and 22. Join all the places of equal value with a smooth line that never crosses another isoline, and label it 20.
+Q: [3] State three things a good sketch map of a fieldwork site should include.
++ A title :: title
++ A north arrow :: north
++ A scale :: scale
++ A key or labels :: key|label|annotat
+A: It should have a title, a north arrow, an approximate scale, and labels or a key for the features shown.
+
+== k4-1
+S: Every question starts with a **command word** that tells you what to do: **describe** says what is there, **explain** says why, **compare** sets things side by side, and **evaluate** or **assess** ends in a **judgement**. Short answers earn **one mark per valid point**; extended answers are marked in **levels**, where **development and detail**, not the number of points, decide the mark.
+<<<
+## The papers and what they reward
+All candidates take Paper 1 (Physical Geography) and Paper 2 (Human Geography), each 1 hour 45 minutes and 75 marks. They then take either Component 3 (Coursework) or Paper 4 (Geographical Investigations, 1 hour 30 minutes, 60 marks, two compulsory 30-mark questions). Calculators may be used in all examinations.
+Marks are given for three assessment objectives.
+| Objective | What it rewards | Papers 1 and 2 | Paper 4 |
+| AO1 Knowledge and understanding | terms, processes, places, causes and consequences | 37% | 20% |
+| AO2 Skills and analysis | using maps, graphs and data; finding patterns, trends and relationships | 43% | 60% |
+| AO3 Evaluation and decision-making | judging importance, limitations, options and success | 20% | 20% |
+So almost half of all marks (48%) are for skills and analysis: reading the resource carefully is worth as much as learning the notes.
+!def assessment objective | one of the three kinds of skill the marks are given for: AO1 knowledge and understanding, AO2 skills and analysis, AO3 evaluation and decision-making
+## The command words
+These are the syllabus's command words and their meanings, exactly as Cambridge gives them.
+| Command word | What it means |
+| Assess | make an informed judgement |
+| Calculate | work out from given facts, figures or information |
+| Compare | identify/comment on similarities and/or differences |
+| Define | give precise meaning |
+| Describe | state the points of a topic / give characteristics and main features |
+| Devise | create a questionnaire to present other information according to specific requirements |
+| Discuss | write about issue(s) or topic(s) in depth in a structured way |
+| Estimate | use judgement to give a unit value to a distance or area |
+| Evaluate | judge or calculate the quality, importance, amount, or value of something |
+| Explain | set out purposes or reasons / make the relationships between things clear / say why and/or how and support with relevant evidence |
+| Give | produce an answer from a given source or recall/memory |
+| Identify | name/select/recognise |
+| Justify | support a case with evidence/argument |
+| Locate | indicate the position of a place, feature or entity from/in a resource |
+| Plan | create a method to obtain or present certain information (such as a questionnaire) according to specific requirements |
+| Plot | mark point(s) on a graph/diagram/map |
+| Predict | suggest what may happen based on available information |
+| Sketch | make a simple freehand drawing showing the key features, taking care over proportions |
+| State | express in clear terms |
+| Suggest | apply knowledge and understanding to situations where there are a range of valid responses in order to make proposals / put forward considerations |
+Phrases such as "How far do you agree ...?" and "To what extent ...?" may also be seen. Treat them like assess or evaluate: weigh both sides and reach a judgement.
+!fig sk-command-ladder
+!def command word | the word at the start of a question that tells you what kind of answer is needed
+## Doing what the word asks
+Most lost marks come from answering a different question from the one set.
+- **Describe** asks what, where, how much. No reasons. With a graph or map: the overall trend or pattern, figures with units read from the resource, and any anomaly.
+- **Explain** asks why or how. Each point needs a reason, linked to the result with "because", "so" or "which means".
+- **Compare** needs both things in the same sentence, with comparative words: "whereas", "while", "higher than", "both". Two separate descriptions are not a comparison.
+- **Suggest** means there is more than one acceptable answer: apply what you know to an unfamiliar place or data.
+- **Assess**, **evaluate**, **discuss** and **to what extent** need both sides and a **judgement** that you **justify**.
+- **Calculate** needs working and the **unit**; **estimate** needs a value with a unit; **plot** and **sketch** are done on the resource itself.
+> Describe: Pedestrian counts fall from 96 people per 10 minutes at site 1 to 12 at site 6, except at site 4 (58), which is near the bus station. | trend, figures with units, an anomaly, and no reason given for the trend
+> Explain: Counts fall away from the centre because the main shops are at site 1, so most people walk there; further out, there are mainly houses, so fewer people pass. | each point gives a reason and links it to the result
+!warn "Describe" and "explain" are never the same task. Reasons in a describe answer earn nothing, and description in an explain answer earns nothing.
+## Point marking for short answers
+Questions worth 1 to 4 marks are usually **point marked**: each correct, separate point earns one mark, up to the total.
+- Make **as many separate points as there are marks**, plus one if you have time.
+- A point that is **developed** (taken a step further) may earn a second mark where the mark scheme allows it. Mark schemes often show this as "dev".
+- With a resource ("Using Fig. 3"), answers usually need **figures** from it, and some mark schemes limit the marks if none are used.
+- Repeating the same idea in different words earns one mark, not two.
+> Two marks: The beach is steeper at site 3 (12°) than at site 1 (4°). | one comparison, two figures with units
+!exam A 4-mark question with three vague points cannot score 4. Count your points against the marks.
+## Levels marking for 6- and 7-mark answers
+Extended answers are marked in **levels**. The examiner reads the whole answer, decides which level description fits it best (**best fit**), and then gives a mark within that level. The specimen mark schemes for 2027 use these three levels for 7-mark answers:
+| Level | Marks | What the answer is like |
+| Level 3 | 6 to 7 | developed points, accurate and detailed, with place-specific detail from the example; a clear judgement where one is asked for |
+| Level 2 | 3 to 5 | several developed points, or a range of simple points with some detail |
+| Level 1 | 1 to 2 | simple statements, little development, general rather than specific |
+| 0 | 0 | nothing creditable |
+For a 6-mark answer the bands are Level 3 at 5 to 6 marks, Level 2 at 3 to 4 and Level 1 at 1 to 2. The exact bands are printed in each question's mark scheme, with **indicative content**: a list of the points a good answer might make. It is a guide, not a checklist; other valid points are credited.
+Within a level, the syllabus's guidance on levels-based marking applies: work that **convincingly** meets the level statement gets the highest mark, work that **adequately** meets it a middle mark, and work that **just** meets it the lowest mark.
+!def levels marking | marking an extended answer by deciding which level description best fits the whole answer, then placing it within that level
+!def developed point | a point taken further with a reason, a consequence or detail, rather than left as a bare statement
+!def place-specific detail | facts that belong only to the named example (names, figures, dates), so the answer could not be about anywhere else
+## Writing a top-level answer
+A long list of simple points stays in Level 1 or low Level 2, however long it is. Quality moves an answer up a level, not quantity.
+!fig sk-levels
+- **Develop** each point: say what happens, then why, then what it leads to.
+- **Be specific**: for a case study, use names, figures and facts that belong only to your example.
+- **Answer the exact question**: if it asks for impacts on people, do not describe causes.
+- **Judge** where asked: a short conclusion that answers "to what extent" or "how successful", with a reason.
+> Simple (Level 1): The flood damaged houses and people had to move. | true, but could be about any flood
+> Developed and specific (Level 3): In the case study town, floodwater 2 m deep entered homes in the low-lying district by the river, so families had to move to temporary shelters for several weeks. | where, how much, and what it led to
+!exam Plan a 6- or 7-mark answer in a few words first: three or four main points, each with a "because" or "so", and one or two specific facts for each.
+>>>
+F: Describe :: state the points of a topic / give characteristics and main features
+F: Explain :: set out purposes or reasons / make the relationships between things clear / say why and/or how and support with relevant evidence
+F: Compare :: identify/comment on similarities and/or differences
+F: Evaluate :: judge or calculate the quality, importance, amount, or value of something
+F: Assess :: make an informed judgement
+F: Suggest :: apply knowledge and understanding to situations where there are a range of valid responses in order to make proposals / put forward considerations
+W: Giving reasons when asked to describe. Describe the pattern with figures; save reasons for explain.
+W: Writing two separate descriptions for compare. Use "whereas" or "than" and put both in one sentence.
+W: Thinking more points always means more marks in a levels-marked answer. Developed, specific points move it up a level.
+W: Leaving out the judgement in an assess, evaluate or "to what extent" question.
+M: What does "Describe" mean in the syllabus? :: **State the points** of a topic / give **characteristics and main features**.
+M: What does "Identify" mean? :: **Name/select/recognise**.
+M: What does "Estimate" mean? :: Use **judgement** to give a **unit value** to a distance or area.
+M: What does "Justify" mean? :: **Support a case** with **evidence/argument**.
+M: What is AO2, and what share of Paper 4 is it? :: **Skills and analysis**, **60%** of Paper 4.
+M: How is a 7-mark answer marked? :: In **levels** (1 to 2, 3 to 5, 6 to 7), by **best fit**, rewarding **developed** and **place-specific** points.
+C: [1] Which command word means "name/select/recognise"? | State | Describe | *Identify | Define | The syllabus defines Identify as name/select/recognise.
+C: [1] Which command word means "make an informed judgement"? | *Assess | Explain | Describe | Give | Assess asks for a judgement based on evidence.
+C: [1] A question says "Describe the trend shown in Fig. 2". What should the answer NOT include? | The overall trend | Figures with units | An anomaly | *Reasons for the trend | Describe asks what the data shows; reasons belong to explain.
+C: [1] Which command word means "support a case with evidence/argument"? | Predict | Suggest | Plot | *Justify | Justify asks you to back a decision or view with evidence.
+C: [1] Which answer is a comparison? | Site A is 4 m wide. Site B is 7 m wide. | *Site B is 3 m wider than site A. | Site B is wide. | Both sites are rivers. | A comparison links the two in one statement with a comparative.
+C: [1] In the syllabus, what does "Plot" mean? | Draw a full graph from nothing | Describe a graph | *Mark point(s) on a graph/diagram/map | Work out a line of best fit | Plot means mark points on a resource.
+C: [1] What share of the marks on Paper 4 is for AO2 Skills and analysis? | 20% | *60% | 43% | 37% | Paper 4 is weighted 20% AO1, 60% AO2 and 20% AO3.
+C: [1] In levels marking, how does the examiner choose a level? | By counting the points | By the length of the answer | By the number of case studies named | *By the level description that best fits the whole answer | The marker makes a best-fit judgement on the answer as a whole.
+C: [1] A 7-mark answer is made of many simple, general points. Where is it most likely to be placed? | Level 3 | *Level 1 or low Level 2 | Level 2, top mark | Full marks if there are seven points | Simple points without development or detail stay in the lower levels.
+C: [1] Which phrase should be treated like "evaluate"? | Describe the pattern | State one reason | *To what extent | Give the grid reference | "To what extent" needs both sides weighed and a judgement.
+C: [1] What is "indicative content" in a mark scheme? | The only points that score | *A guide to points a good answer might make | The marks for each level | A list of wrong answers | Other valid points are credited too; it is a guide, not a checklist.
+C: [1] Which command word asks you to put forward ideas where several answers are valid? | Define | Calculate | Identify | *Suggest | Suggest means applying what you know where there is a range of valid responses.
+Q: [2] Explain the difference between the command words describe and explain.
++ Describe: say what something is like, its main features :: characteristic|main feature|what it is like|what is there|what happens|state the points
++ Explain: give reasons, why or how :: reason|why
+A: Describe asks you to state the points or main features, saying what is there or what happens. Explain asks you to give reasons, saying why or how something happens and supporting it with evidence.
+Q: [3] A question says: "Using Fig. 2, describe the pattern of pedestrian counts in a town centre." State three things a full-mark answer should contain.
++ The overall trend or general pattern :: overall|general|main trend|highest|lowest
++ Figures with units from the resource :: figure|data|number|value|unit|statistic
++ Any anomaly or exception :: anomal|exception|does not fit
++ No reasons :: no reason|not explain|not why|without reason
+A: It should give the overall pattern, such as where counts are highest and lowest, quote figures with units read from Fig. 2, and point out any anomaly that does not fit the pattern. It should give no reasons, because the question asks only for a description.
+Q: [3] Explain how levels marking works for a 7-mark answer.
++ Level 1 for simple statements :: simple
++ Level 2 for developed points :: develop
++ Level 3 for detailed, place-specific answers :: detail|place specific|specific
++ The examiner chooses the best-fit level for the whole answer :: best fit|whole answer|overall
+A: The examiner reads the whole answer and chooses the level that is the best fit. Simple statements are placed in Level 1 (1 to 2 marks), several developed points in Level 2 (3 to 5 marks), and developed points with accurate, place-specific detail in Level 3 (6 to 7 marks).
+Q: [3] For an "assess" or "to what extent" question, state three things a high-level answer must include.
++ A judgement or conclusion :: judg|conclu|decision|verdict
++ Both sides, for and against :: both side|for and against|strength|advantage|weakness
++ Evidence or examples :: evidence|example|data|figure
++ Developed points :: develop|reason|because
+A: It must weigh both sides, the points for and against, support each point with evidence such as figures or examples, develop each with a reason, and finish with a clear judgement that answers the question.
+Q: [2] State two things a full-mark answer to a "Calculate" question should contain.
++ Working :: working|method|steps
++ The unit :: unit
++ Correct rounding or decimal places :: decimal|round|significant|accura
+A: It should show the working, step by step, and give the final answer with its unit, rounded to the number of decimal places asked for.
+Q: [4] Explain why a student who writes six simple points may not reach the top level of a 6-mark question.
++ Simple points belong in a lower level :: level 1|lowest level|lower level|bottom level
++ Points must be developed or explained :: develop|elaborat|expand|further
++ Specific detail, examples or place facts are needed :: specific|detail|example|place
++ Marking is best fit on quality, not the number of points :: quality|best fit|not counted|not the number|counting
+A: Levels marking is a best fit on quality, not the number of points, so six simple points still describe a lower level such as Level 1. To reach the top level, points must be developed further with reasons and consequences, and supported with specific detail, such as figures and facts from a named place.
+Q: [2] A question asks a student to compare two fieldwork sites. Explain what makes an answer a comparison.
++ Similarities and/or differences :: similar|differen
++ Both sites in one statement with comparative words :: whereas|while|than|both|however
+A: A comparison identifies similarities and differences between the two sites, putting both in the same sentence with comparative words, for example site A is wider than site B, whereas both have the same depth.

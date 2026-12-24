@@ -1,7 +1,8 @@
 /* Quilio: Practice sets. Every topic's questions arranged into fixed, numbered sets of about ten, for class work.
    Each set mixes multiple choice, calculations, written answers and diagram questions, in the same order for everyone,
    so a teacher can say "everyone do Set 2". Answers are marked straight away (this is practice, not homework).
-   Routes: #practice-sets · #practice-sets/<topic hash> · #practice-sets/<topic hash>/<set number> */
+   Routes: #practice-sets · #practice-sets/<topic hash> · #practice-sets/<topic hash>/<set number>
+   A topic's page lists its exam questions first (js/exam-questions.js, #practice-sets/<topic hash>/e<number>). */
 (function () {
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -46,13 +47,14 @@
   function hub(view) {
     const D = done(), stages = G().IDX.stages;
     view.innerHTML = `<div class="page ps">${crumbs([['#practice-sets', 'Practice sets']])}<header class="page-head"><h1>Practice sets</h1><p>Every topic's questions in numbered sets of about ten, the same on every device, so a class can all do “Set 2” together. Each set mixes multiple choice, calculations, written answers and diagram questions. Answers are marked as you go.</p></header>
-      ${stages.map(S => `<section class="ps-stage" style="--hue:var(--${S.id})"><h2>${esc(S.label)}</h2><div class="ps-topics">${S.topics.map(T => { const k = Object.keys(D).filter(x => x.startsWith(T.hash + '/')).length; return `<a class="panel ps-topic" href="#practice-sets/${T.hash}"><span class="ps-n">${T.n}</span><b>${esc(T.title)}</b><small>${T.lectures.length} lectures${k ? ` · ${k} set${k === 1 ? '' : 's'} done` : ''}</small></a>`; }).join('')}</div></section>`).join('')}</div>`;
+      ${stages.map(S => `<section class="ps-stage" style="--hue:var(--${S.id})"><h2>${esc(S.label)}</h2><div class="ps-topics">${S.topics.map(T => { const k = Object.keys(D).filter(x => x.startsWith(T.hash + '/')).length; return `<a class="panel ps-topic" href="#practice-sets/${T.hash}"><span class="ps-n">${T.n}</span><b>${esc(T.title)}</b><small>${T.lectures.length} lectures${k ? ` · ${k} done` : ''}</small></a>`; }).join('')}</div></section>`).join('')}</div>`;
   }
   async function topicPage(view, T) {
     view.innerHTML = `<div class="page ps">${crumbs([['#practice-sets', 'Practice sets'], ['#practice-sets/' + T.hash, T.title]])}<header class="page-head" style="--hue:var(--${T.stage.id})"><p class="kicker">${esc(T.stage.label)} · Topic ${T.n}</p><h1>${esc(T.title)}</h1><p>Loading the sets…</p></header><div class="ps-sets"></div></div>`;
-    const sets = await setsFor(T), D = done(); if (!$('.ps-sets', view)) return;
+    const [sets, exam] = await Promise.all([setsFor(T), window.ExamQs ? window.ExamQs.list(T).catch(() => '') : '']), D = done(); if (!$('.ps-sets', view)) return;
+    if (exam) $('.ps-sets', view).insertAdjacentHTML('beforebegin', exam);
     $('.page-head p:last-child', view).textContent = `${sets.length} set${sets.length === 1 ? '' : 's'} · ${sets.reduce((a, s) => a + s.length, 0)} questions from ${T.lectures.length} lectures. Pick a set and work through it in order.`;
-    $('.ps-sets', view).innerHTML = sets.map((s, k) => { const r = D[T.hash + '/' + (k + 1)]; return `<a class="panel ps-set${r ? ' is-done' : ''}" href="#practice-sets/${T.hash}/${k + 1}"><b>Set ${k + 1}</b><span>${s.length} questions</span><small>${esc(mix(s))}</small>${r ? `<em>Best: ${r.got}/${r.max}</em>` : ''}</a>`; }).join('');
+    $('.page > .ps-sets', view).innerHTML = sets.map((s, k) => { const r = D[T.hash + '/' + (k + 1)]; return `<a class="panel ps-set${r ? ' is-done' : ''}" href="#practice-sets/${T.hash}/${k + 1}"><b>Set ${k + 1}</b><span>${s.length} questions</span><small>${esc(mix(s))}</small>${r ? `<em>Best: ${r.got}/${r.max}</em>` : ''}</a>`; }).join('');
   }
   async function setPage(view, T, n) {
     view.innerHTML = `<div class="page ps">${crumbs([['#practice-sets', 'Practice sets'], ['#practice-sets/' + T.hash, T.title], ['', 'Set ' + n]])}<p class="cr-wait">Loading Set ${n}…</p></div>`;
@@ -77,11 +79,12 @@
       res[k] = [got, marks]; tally(); });
     page.addEventListener('click', e => { if (e.target.closest('[data-ps="again"]')) { e.preventDefault(); setPage(view, T, n); } });
   }
-  function crumbs(list) { return `<nav class="crumbs" aria-label="You are here"><a href="#chemistry">Chemistry</a>${list.map(([h, t]) => ` <span aria-hidden="true">›</span> ${h ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`}`).join('')}</nav>`; }
+  function crumbs(list) { return `<nav class="crumbs" aria-label="You are here"><a href="#chemistry">Chemistry</a>${list.map(([h, t]) => `<span>${h ? `<a href="${h}">${esc(t)}</a>` : esc(t)}</span>`).join('')}</nav>`; }
   function page(view, h) {
     const parts = h.split('/'); document.title = 'Practice sets · Quilio';
     if (parts.length === 1) return hub(view);
     const T = topicBy(parts[1]); if (!T) return hub(view);
+    if (/^e\d+$/.test(parts[2] || '') && window.ExamQs) return window.ExamQs.page(view, T, +parts[2].slice(1), crumbs);
     if (parts[2]) return setPage(view, T, Math.max(1, parseInt(parts[2], 10) || 1));
     return topicPage(view, T);
   }

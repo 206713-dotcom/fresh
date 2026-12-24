@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "video_id": "VID_U1_0201",
+  "scenes": {
+    "1": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Primary sector",
+              "s": "extracts or harvests natural resources: beans, fish, coal, timber",
+              "tag": "link 1",
+              "c": "good"
+            },
+            {
+              "l": "Secondary sector",
+              "s": "manufactures and builds: roasting beans, constructing a factory",
+              "tag": "link 2",
+              "c": "warn"
+            },
+            {
+              "l": "Tertiary sector",
+              "s": "sells products and provides services: cafes, banks, transport",
+              "tag": "link 3",
+              "c": "accent"
+            }
+          ],
+          "note": "Resources to finished product: a chain of three links"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            {
+              "h": "Sector"
+            },
+            {
+              "h": "Main work",
+              "c": "accent"
+            },
+            {
+              "h": "Bellgrove firms",
+              "c": "accent"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Primary",
+              "cells": [
+                "Takes resources from nature",
+                {
+                  "t": "Coffee farm, fishing boats, quarry",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Secondary",
+              "cells": [
+                "Makes or builds things",
+                {
+                  "t": "Roastery, bakery, builders",
+                  "c": "warn",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Tertiary",
+              "cells": [
+                "Sells goods or gives a service",
+                {
+                  "t": "Shops, bank, cafe",
+                  "c": "accent",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Judge each firm by its main work"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            {
+              "h": "Who owns it"
+            },
+            {
+              "h": "Private sector",
+              "c": "accent"
+            },
+            {
+              "h": "Public sector",
+              "c": "accent2"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Owned by",
+              "cells": [
+                "Individuals or shareholders",
+                "Central or local government"
+              ]
+            },
+            {
+              "l": "Bellgrove examples",
+              "cells": [
+                {
+                  "t": "Family cafe, big brewery",
+                  "c": "accent",
+                  "hl": true
+                },
+                {
+                  "t": "State school, library, fire service",
+                  "c": "accent2",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Main aim",
+              "cells": [
+                "Make a profit",
+                "Provide services paid for by taxation"
+              ]
+            }
+          ],
+          "note": "A second division: ownership, not the kind of work"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Picked on the farm",
+              "s": "it begins in the soil",
+              "tag": "primary",
+              "c": "good"
+            },
+            {
+              "l": "Roasted, ground and packed",
+              "s": "in the Meridian plant",
+              "tag": "secondary",
+              "c": "warn"
+            },
+            {
+              "l": "Served by a barista",
+              "s": "in the cafe",
+              "tag": "tertiary",
+              "c": "accent"
+            }
+          ],
+          "note": "The same bean passes through all three sectors to your cup"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "2016",
+              "l": "Farm only",
+              "s": "a primary business",
+              "c": "good"
+            },
+            {
+              "when": "2019",
+              "l": "Roasting plant opens",
+              "s": "now a secondary business too",
+              "c": "warn"
+            },
+            {
+              "when": "2022",
+              "l": "High street cafes",
+              "s": "adds a service: tertiary",
+              "c": "accent"
+            }
+          ],
+          "note": "One firm, three sectors: a business can span them all"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "flow": {
+          "vertical": true,
+          "steps": [
+            {
+              "l": "Some services matter to everyone",
+              "s": "street lighting and the fire service",
+              "tag": "need",
+              "c": "accent"
+            },
+            {
+              "l": "Private firms may ignore them",
+              "s": "they make little profit",
+              "tag": "profit",
+              "c": "bad"
+            },
+            {
+              "l": "So the government steps in",
+              "s": "and supplies them to all",
+              "tag": "state",
+              "c": "warn"
+            },
+            {
+              "l": "Funded by taxation",
+              "s": "everyone pays in, so everyone can use it",
+              "tag": "tax",
+              "c": "good"
+            }
+          ],
+          "note": "So these businesses sit in the public sector, not the private one"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

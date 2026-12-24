@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "video_id": "VID_U3_0401",
+  "scenes": {
+    "1": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Stop misleading promotion",
+              "s": "adverts and labels must be truthful",
+              "c": "accent"
+            },
+            {
+              "l": "Cover faulty goods",
+              "s": "satisfactory quality, fit for purpose",
+              "c": "accent2"
+            },
+            {
+              "l": "Give customers a remedy",
+              "s": "when something goes wrong",
+              "c": "good"
+            }
+          ],
+          "note": "That protection gives people confidence when they spend"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Advert claim",
+              "v": 2,
+              "c": "warn"
+            },
+            {
+              "l": "Delivered",
+              "v": 1,
+              "c": "bad",
+              "hl": true
+            }
+          ],
+          "suffix": " L",
+          "max": 2.5,
+          "decimals": 0,
+          "note": "Misleading: the claim is false, or leaves customers confused"
+        }
+      },
+      "layout": "split"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "A bold claim",
+              "s": "catches your eye",
+              "tag": "claim",
+              "c": "accent"
+            },
+            {
+              "l": "You buy",
+              "s": "the blender because of the claim",
+              "tag": "purchase",
+              "c": "accent"
+            },
+            {
+              "l": "It does not match",
+              "s": "you feel cheated",
+              "tag": "mismatch",
+              "c": "warn"
+            },
+            {
+              "l": "You complain",
+              "s": "a legal problem for the business",
+              "tag": "complaint",
+              "c": "bad"
+            }
+          ],
+          "note": "Legal controls break the chain by requiring accurate promotion"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Test",
+            {
+              "h": "What the law expects"
+            },
+            {
+              "h": "The Storm Blender",
+              "c": "bad"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Satisfactory quality",
+              "cells": [
+                "Works as a buyer expects",
+                {
+                  "t": "Stopped after two days",
+                  "c": "bad",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Fit for purpose",
+              "cells": [
+                "Does the job it is sold for",
+                {
+                  "t": "Failed in normal use",
+                  "c": "bad"
+                }
+              ]
+            },
+            {
+              "l": "A remedy",
+              "cells": [
+                "Repair, replacement or refund",
+                {
+                  "t": "Owed to the customer",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Keep the receipt: it shows where and when the product was bought"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "The customer",
+              "s": "loses time and trust",
+              "c": "bad"
+            },
+            {
+              "l": "The business",
+              "s": "pays for returns, repairs and refunds",
+              "c": "warn"
+            },
+            {
+              "l": "Marketing",
+              "s": "must check every claim and label",
+              "c": "accent"
+            }
+          ],
+          "note": "Prevention is cheaper than fixing complaints later"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Before launch",
+              "l": "Verify claims, test goods",
+              "s": "faulty items do not reach customers",
+              "c": "accent"
+            },
+            {
+              "when": "At the sale",
+              "l": "Match labels to goods",
+              "s": "descriptions fit what is delivered",
+              "c": "warn"
+            },
+            {
+              "when": "After sale",
+              "l": "Deal with complaints quickly",
+              "c": "good"
+            }
+          ],
+          "note": "Legal rules become everyday marketing habits"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

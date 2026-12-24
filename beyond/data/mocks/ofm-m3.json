@@ -1,0 +1,306 @@
+{
+ "id": "m3",
+ "title": "Mock paper 3",
+ "q": [
+  {
+   "l": "ofm-1-2",
+   "q": "Two vectors $\\mathbf{A}$ and $\\mathbf{B}$ satisfy $|\\mathbf{A}| = 2|\\mathbf{B}|$, and the vector $\\mathbf{A} + \\mathbf{B}$ is perpendicular to the vector $\\mathbf{A} - 3\\mathbf{B}$. What is the angle between $\\mathbf{A}$ and $\\mathbf{B}$?",
+   "o": [
+    "$75.5^\\circ$",
+    "$80.4^\\circ$",
+    "$104.5^\\circ$",
+    "$120.0^\\circ$"
+   ],
+   "a": 0,
+   "y": "Perpendicular means the dot product is zero: $(\\mathbf{A} + \\mathbf{B})\\cdot(\\mathbf{A} - 3\\mathbf{B}) = A^2 - 3\\,\\mathbf{A}\\cdot\\mathbf{B} + \\mathbf{B}\\cdot\\mathbf{A} - 3B^2 = A^2 - 2AB\\cos\\theta - 3B^2 = 0$. With $A = 2B$: $4B^2 - 4B^2\\cos\\theta - 3B^2 = 0$, so $\\cos\\theta = \\tfrac14$ and $\\theta = 75.5^\\circ$. $80.4^\\circ$ drops the $\\mathbf{B}\\cdot\\mathbf{A}$ term ($\\cos\\theta = \\tfrac16$), $120.0^\\circ$ drops the $-3\\,\\mathbf{A}\\cdot\\mathbf{B}$ term ($\\cos\\theta = -\\tfrac12$), and $104.5^\\circ$ gets the sign of the cross term wrong ($\\cos\\theta = -\\tfrac14$)."
+  },
+  {
+   "l": "ofm-2-2",
+   "q": "A ball is thrown from the foot of a smooth plane inclined at $30^\\circ$ to the horizontal, in the vertical plane containing the line of greatest slope, at a given speed and with the launch angle chosen so that it lands as far up the plane as possible. Air resistance is negligible. At what angle to the surface of the plane is the ball moving when it lands?",
+   "o": [
+    "$30^\\circ$",
+    "$45^\\circ$",
+    "$60^\\circ$",
+    "$90^\\circ$"
+   ],
+   "a": 2,
+   "y": "For maximum range up a plane of angle $\\alpha$ the launch direction bisects the angle between the plane and the vertical, so it is $45^\\circ + \\alpha/2 = 60^\\circ$ above the horizontal. Time of flight $t = \\dfrac{2u\\sin(60^\\circ - 30^\\circ)}{g\\cos30^\\circ} = 1.155\\,u/g$, so at impact $v_x = 0.500u$ and $v_y = 0.866u - 1.155u = -0.289u$: the ball moves $30^\\circ$ below the horizontal while the plane rises at $30^\\circ$, an angle of $60^\\circ$ between them. The impact velocity is perpendicular to the launch velocity, not to the plane, which is the trap behind $90^\\circ$; $30^\\circ$ is the angle to the horizontal."
+  },
+  {
+   "l": "ofm-3-2",
+   "q": "Two pucks slide towards each other on smooth ice along the same line: a $0.20\\ \\text{kg}$ puck at $4.0\\ \\text{m s}^{-1}$ east and a $0.30\\ \\text{kg}$ puck at $1.0\\ \\text{m s}^{-1}$ west. In the head-on collision $0.60\\ \\text{J}$ of kinetic energy is converted to other forms. What is the coefficient of restitution?",
+   "o": [
+    "$0.400$",
+    "$0.600$",
+    "$0.632$",
+    "$0.775$"
+   ],
+   "a": 3,
+   "y": "Only the kinetic energy of motion relative to the centre of mass can be lost: $K_{\\text{rel}} = \\tfrac12\\mu u_{\\text{rel}}^2$ with reduced mass $\\mu = \\dfrac{0.20\\times0.30}{0.50} = 0.12\\ \\text{kg}$ and closing speed $u_{\\text{rel}} = 4.0 + 1.0 = 5.0\\ \\text{m s}^{-1}$, so $K_{\\text{rel}} = 1.50\\ \\text{J}$. After the collision this becomes $e^2K_{\\text{rel}}$, so $1.50(1 - e^2) = 0.60$, $e^2 = 0.60$ and $e = 0.775$. $0.600$ stops at $e^2$, $0.400$ is $1 - e^2$, and $0.632$ takes the square root of the wrong one."
+  },
+  {
+   "l": "ofm-4-1",
+   "q": "A car of mass $1200\\ \\text{kg}$ has a maximum engine power of $60\\ \\text{kW}$. Its only resistance is air drag proportional to the square of its speed, and its top speed on a level road is $50\\ \\text{m s}^{-1}$. What is its top speed up a straight hill that rises $1$ m for every $20$ m along the road?",
+   "o": [
+    "$33.5\\ \\text{m s}^{-1}$",
+    "$35.7\\ \\text{m s}^{-1}$",
+    "$39.9\\ \\text{m s}^{-1}$",
+    "$41.9\\ \\text{m s}^{-1}$"
+   ],
+   "a": 3,
+   "y": "On the level $P = kv^3$, so $k = 60\\,000/50^3 = 0.48\\ \\text{kg m}^{-1}$. Up the hill $mg\\sin\\theta = 1200\\times9.81\\times0.05 = 588.6\\ \\text{N}$ and at top speed $P = (kv^2 + mg\\sin\\theta)v$, i.e. $0.48v^3 + 588.6v = 60\\,000$, solved by $v = 41.9\\ \\text{m s}^{-1}$ (check: $0.48\\times41.9^3 + 588.6\\times41.9 \\approx 60\\,000$). $33.5\\ \\text{m s}^{-1}$ freezes the drag at its $1200\\ \\text{N}$ level-road value, $35.7\\ \\text{m s}^{-1}$ keeps the engine force at $1200\\ \\text{N}$ instead of the power fixed, and $39.9\\ \\text{m s}^{-1}$ subtracts the climbing power at $50\\ \\text{m s}^{-1}$ instead of at the new speed."
+  },
+  {
+   "l": "ofm-5-1",
+   "q": "A small bob on a light string of length $L$ hangs from a fixed point. It is given a horizontal speed $\\sqrt{3.5gL}$ at the lowest point and moves in a vertical circle until the string goes slack. What is the greatest height above the lowest point that the bob reaches?",
+   "o": [
+    "$1.50L$",
+    "$1.69L$",
+    "$1.75L$",
+    "$2.00L$"
+   ],
+   "a": 1,
+   "y": "At angle $\\theta$ above the horizontal through the centre the string goes slack when $T = 0$, i.e. $v^2 = gL\\sin\\theta$; energy gives $3.5gL = v^2 + 2gL(1 + \\sin\\theta)$, so $3\\sin\\theta = 1.5$, $\\sin\\theta = 0.5$, height $1.5L$ and $v^2 = 0.5gL$. The bob then flies as a projectile; its velocity is along the tangent, at $60^\\circ$ to the horizontal, so its vertical component squared is $v^2\\cos^2 30^\\circ = 0.375gL$ and it rises a further $0.375gL/2g = 0.1875L$, to $1.69L$. $1.75L = u^2/2g$ forgets that the bob keeps its horizontal velocity at the top of its flight, and $1.50L$ stops at the slack point."
+  },
+  {
+   "l": "ofm-6-2",
+   "q": "Air drag makes an $800\\ \\text{kg}$ satellite spiral slowly inward, its nearly circular orbit shrinking from radius $6.80\\times10^{6}\\ \\text{m}$ to $6.75\\times10^{6}\\ \\text{m}$ (mass of the Earth $5.97\\times10^{24}\\ \\text{kg}$). How much thermal energy does the drag produce, and how does the satellite's kinetic energy change?",
+   "o": [
+    "$174\\ \\text{MJ}$; its kinetic energy rises by $174\\ \\text{MJ}$",
+    "$174\\ \\text{MJ}$; its kinetic energy falls by $174\\ \\text{MJ}$",
+    "$347\\ \\text{MJ}$; its kinetic energy rises by $174\\ \\text{MJ}$",
+    "$347\\ \\text{MJ}$; its kinetic energy falls by $347\\ \\text{MJ}$"
+   ],
+   "a": 0,
+   "y": "In a circular orbit $E_k = \\dfrac{GMm}{2r}$, $E_p = -\\dfrac{GMm}{r}$ and $E = -\\dfrac{GMm}{2r}$. Here $\\dfrac{GMm}{2}\\left(\\dfrac1{6.75\\times10^6} - \\dfrac1{6.80\\times10^6}\\right) = 1.74\\times10^{8}\\ \\text{J}$: the total energy falls by $174\\ \\text{MJ}$ (that is the heat), the potential energy falls by twice that, $347\\ \\text{MJ}$, and the kinetic energy rises by $174\\ \\text{MJ}$. Drag speeds the satellite up. Options with $347\\ \\text{MJ}$ of heat use the change in potential energy, and \"falls\" assumes drag must slow a body down, which is false for an orbit."
+  },
+  {
+   "l": "ofm-7-2",
+   "q": "A uniform solid ball (moment of inertia $\\tfrac25mR^2$) is struck so that it starts sliding along a rough horizontal table at $3.0\\ \\text{m s}^{-1}$ with backspin: its angular speed $\\omega_0$ satisfies $R\\omega_0 = 2.0\\ \\text{m s}^{-1}$, in the sense that would roll it backwards. What is its speed when it starts to roll without slipping?",
+   "o": [
+    "$1.00\\ \\text{m s}^{-1}$",
+    "$1.57\\ \\text{m s}^{-1}$",
+    "$2.14\\ \\text{m s}^{-1}$",
+    "$2.71\\ \\text{m s}^{-1}$"
+   ],
+   "a": 1,
+   "y": "Friction acts at the contact point, and weight and normal force cancel, so angular momentum about a fixed point on the table in the line of contact is conserved. Initially $L = mv_0R - \\tfrac25mR(R\\omega_0) = mR(3.0 - 0.8) = 2.2mR$; when rolling, $L = mvR + \\tfrac25mR^2(v/R) = \\tfrac75mvR$. So $v = \\tfrac57\\times2.2 = 1.57\\ \\text{m s}^{-1}$, whatever the coefficient of friction. $2.14\\ \\text{m s}^{-1}$ ignores the spin, $2.71\\ \\text{m s}^{-1}$ treats it as topspin, and $1.00\\ \\text{m s}^{-1}$ drops the factor $\\tfrac25$ and the final rotational term."
+  },
+  {
+   "l": "ofm-8-1",
+   "q": "A uniform crate $0.60\\ \\text{m}$ wide and $1.20\\ \\text{m}$ tall stands on a rough floor. A rope tied to the top edge of its front face pulls forwards at $30^\\circ$ above the horizontal, and the tension is increased slowly from zero. What is the largest coefficient of static friction for which the crate slides before it starts to tip?",
+   "o": [
+    "$0.250$",
+    "$0.292$",
+    "$0.500$",
+    "$0.703$"
+   ],
+   "a": 1,
+   "y": "The rope is fixed directly above the front bottom edge, so about that edge only its horizontal component has a moment: tipping starts when $T\\cos30^\\circ\\times1.20 = mg\\times0.30$, i.e. $T = 0.2887mg$. Sliding needs $T\\cos30^\\circ = \\mu(mg - T\\sin30^\\circ)$, because the rope's upward pull reduces the normal force. Setting $T = 0.2887mg$: $\\mu = \\dfrac{0.2887\\times0.866}{1 - 0.2887\\times0.5} = 0.292$, and for smaller $\\mu$ the crate slides first. $0.250$ forgets that the rope lifts the crate, $0.500$ uses the full width as the weight's moment arm and ignores the angle, and $0.703$ uses the full width with the angle."
+  },
+  {
+   "l": "ofm-9-1",
+   "q": "A $2.0\\ \\text{kg}$ mass is attached to the lower end of a steel wire of length $2.0\\ \\text{m}$ and cross-sectional area $1.0\\ \\text{mm}^2$ (Young modulus $2.0\\times10^{11}\\ \\text{Pa}$), whose upper end is fixed. The mass is lifted to $2.0\\ \\text{cm}$ above the position where the wire just becomes taut and released from rest. What is the greatest stress in the wire?",
+   "o": [
+    "$1.96\\times10^{7}\\ \\text{Pa}$",
+    "$3.92\\times10^{7}\\ \\text{Pa}$",
+    "$2.80\\times10^{8}\\ \\text{Pa}$",
+    "$3.00\\times10^{8}\\ \\text{Pa}$"
+   ],
+   "a": 3,
+   "y": "The wire acts as a spring of stiffness $k = EA/L = 1.0\\times10^{5}\\ \\text{N m}^{-1}$. The mass falls $h = 0.020\\ \\text{m}$ freely and then a further $x$ while stretching the wire, so at the lowest point $mg(h + x) = \\tfrac12kx^2$: $5.0\\times10^4x^2 - 19.62x - 0.392 = 0$, giving $x = 3.00\\times10^{-3}\\ \\text{m}$. The stress is $Ex/L = 3.00\\times10^{8}\\ \\text{Pa}$. $2.80\\times10^{8}\\ \\text{Pa}$ leaves out the loss of potential energy during the stretch, $3.92\\times10^{7}\\ \\text{Pa}$ is a load released from the just-taut position, and $1.96\\times10^{7}\\ \\text{Pa}$ is the static stress $mg/A$."
+  },
+  {
+   "l": "ofm-10-1",
+   "q": "A beam of argon atoms (mass $40u$), all moving at $500\\ \\text{m s}^{-1}$, with $2.0\\times10^{18}$ atoms per cubic metre in the beam, strikes a flat wall at $60^\\circ$ to the normal and every atom rebounds elastically like a ball. What pressure does the beam exert on the wall?",
+   "o": [
+    "$8.30\\times10^{-3}\\ \\text{Pa}$",
+    "$1.66\\times10^{-2}\\ \\text{Pa}$",
+    "$3.32\\times10^{-2}\\ \\text{Pa}$",
+    "$4.98\\times10^{-2}\\ \\text{Pa}$"
+   ],
+   "a": 1,
+   "y": "Each atom's momentum normal to the wall reverses, a change of $2mv\\cos60^\\circ$. The atoms arriving per unit area per second are those in a slanted column of length $v$ and cross-section $\\cos60^\\circ$, i.e. $nv\\cos60^\\circ$. So $p = 2nmv^2\\cos^2 60^\\circ = 2\\times2.0\\times10^{18}\\times(40\\times1.66\\times10^{-27})\\times500^2\\times0.25 = 1.66\\times10^{-2}\\ \\text{Pa}$. $3.32\\times10^{-2}\\ \\text{Pa}$ includes only one factor of $\\cos60^\\circ$ (it forgets that a slanted beam delivers fewer atoms per unit area), $4.98\\times10^{-2}\\ \\text{Pa}$ uses $\\sin^2$ for $\\cos^2$, and $8.30\\times10^{-3}\\ \\text{Pa}$ treats the atoms as stopped rather than bounced."
+  },
+  {
+   "l": "ofm-13-1",
+   "q": "A solid insulating sphere of radius $10\\ \\text{cm}$ carries uniform charge density $2.0\\ \\mu\\text{C m}^{-3}$, except inside a spherical cavity of radius $3.0\\ \\text{cm}$ whose centre is $5.0\\ \\text{cm}$ from the centre of the sphere. Point P lies inside the cavity, $1.0\\ \\text{cm}$ from the cavity's centre and $6.0\\ \\text{cm}$ from the sphere's centre. What is the electric field strength at P?",
+   "o": [
+    "$3770\\ \\text{N C}^{-1}$",
+    "$4520\\ \\text{N C}^{-1}$",
+    "$5270\\ \\text{N C}^{-1}$",
+    "$11300\\ \\text{N C}^{-1}$"
+   ],
+   "a": 0,
+   "y": "By Gauss's law a uniform ball of density $\\rho$ has field $\\dfrac{\\rho\\mathbf{r}}{3\\varepsilon_0}$ inside it. Treat the cavity as the full sphere plus a small sphere of density $-\\rho$: $\\mathbf{E} = \\dfrac{\\rho}{3\\varepsilon_0}(\\mathbf{r} - \\mathbf{r}') = \\dfrac{\\rho\\mathbf{d}}{3\\varepsilon_0}$, where $\\mathbf{d}$ joins the two centres. The field is uniform in the cavity: $E = \\dfrac{2.0\\times10^{-6}\\times0.050}{3\\times8.85\\times10^{-12}} = 3770\\ \\text{N C}^{-1}$, whatever P's position. $4520\\ \\text{N C}^{-1}$ ignores the cavity, $5270\\ \\text{N C}^{-1}$ adds the cavity's field instead of subtracting it, and $11300\\ \\text{N C}^{-1}$ drops the $3$."
+  },
+  {
+   "l": "ofm-13-1",
+   "q": "A long straight wire carrying $+4.0\\ \\text{nC}$ per metre lies along the axis of a long thick conducting cylindrical shell of inner radius $2.0\\ \\text{cm}$ and outer radius $3.0\\ \\text{cm}$. The charge on the outer surface of the shell has surface density $-3.20\\times10^{-8}\\ \\text{C m}^{-2}$. What is the electric field strength at $5.0\\ \\text{cm}$ from the axis?",
+   "o": [
+    "$731\\ \\text{N C}^{-1}$",
+    "$1080\\ \\text{N C}^{-1}$",
+    "$2170\\ \\text{N C}^{-1}$",
+    "$3610\\ \\text{N C}^{-1}$"
+   ],
+   "a": 2,
+   "y": "The outer surface holds $\\lambda_{\\text{out}} = 2\\pi(0.030)(-3.20\\times10^{-8}) = -6.03\\ \\text{nC m}^{-1}$. A coaxial Gaussian cylinder of radius $5.0\\ \\text{cm}$ encloses the wire ($+4.0$), the inner surface (which must hold $-4.0\\ \\text{nC m}^{-1}$, so that the field in the metal is zero) and the outer surface: in total just $\\lambda_{\\text{out}}$. So $E = \\dfrac{|\\lambda_{\\text{out}}|}{2\\pi\\varepsilon_0r} = \\dfrac{6.03\\times10^{-9}}{2\\pi\\times8.85\\times10^{-12}\\times0.050} = 2170\\ \\text{N C}^{-1}$, inward. $731\\ \\text{N C}^{-1}$ adds the wire's charge to the outer surface's and forgets the inner surface, $3610\\ \\text{N C}^{-1}$ adds the inner surface's charge but forgets the wire, and $1080\\ \\text{N C}^{-1}$ uses $\\dfrac{\\lambda}{4\\pi\\varepsilon_0r}$, dropping the $2$ of a line charge."
+  },
+  {
+   "l": "ofm-14-1",
+   "q": "An air-filled parallel-plate capacitor of capacitance $300\\ \\text{pF}$ stays connected to a $40\\ \\text{V}$ battery while its plates are pulled slowly apart from separation $d$ to $3d$. How much work is done by the person pulling the plates?",
+   "o": [
+    "$0.80\\times10^{-7}\\ \\text{J}$",
+    "$1.60\\times10^{-7}\\ \\text{J}$",
+    "$3.20\\times10^{-7}\\ \\text{J}$",
+    "$4.80\\times10^{-7}\\ \\text{J}$"
+   ],
+   "a": 1,
+   "y": "The capacitance falls from $300$ to $100\\ \\text{pF}$ at fixed $V$, so the stored energy falls by $\\tfrac12(C_1 - C_2)V^2 = 1.60\\times10^{-7}\\ \\text{J}$ and charge $(C_1 - C_2)V$ is pushed back into the battery, which gains $(C_1 - C_2)V^2 = 3.20\\times10^{-7}\\ \\text{J}$. Energy balance, $W + \\Delta U_{\\text{cap}} = E_{\\text{battery}}$, gives $W = 3.20 - 1.60 = 1.60\\times10^{-7}\\ \\text{J}$, positive because the plates attract. $3.20\\times10^{-7}\\ \\text{J}$ is the battery's gain, $4.80\\times10^{-7}\\ \\text{J}$ is the work if the capacitor were isolated, and $0.80\\times10^{-7}\\ \\text{J}$ is the final stored energy."
+  },
+  {
+   "l": "ofm-15-1",
+   "q": "A copper coil of resistance $50.0\\ \\Omega$ at $20\\ ^\\circ\\text{C}$ (temperature coefficient $4.3\\times10^{-3}\\ \\text{K}^{-1}$ referred to $20\\ ^\\circ\\text{C}$) is in series with a fixed $50.0\\ \\Omega$ resistor across an ideal $12\\ \\text{V}$ supply. By what percentage does the power dissipated in the coil change when the coil warms to $80\\ ^\\circ\\text{C}$?",
+   "o": [
+    "$-20.5\\%$",
+    "$-11.4\\%$",
+    "$-1.31\\%$",
+    "$+25.8\\%$"
+   ],
+   "a": 2,
+   "y": "The coil's resistance becomes $50.0(1 + 4.3\\times10^{-3}\\times60) = 62.9\\ \\Omega$. Its power is $\\dfrac{V^2R}{(R + 50)^2}$: $\\dfrac{144\\times50}{100^2} = 0.720\\ \\text{W}$ before and $\\dfrac{144\\times62.9}{112.9^2} = 0.711\\ \\text{W}$ after, a change of $-1.31\\%$. The coil started at the maximum-power-transfer point $R = 50\\ \\Omega$, so small changes of $R$ hardly change its power. $+25.8\\%$ assumes constant current, $-20.5\\%$ assumes constant voltage across the coil, and $-11.4\\%$ is the change in the total power."
+  },
+  {
+   "l": "ofm-16-1",
+   "q": "A battery delivers exactly $8.0\\ \\text{W}$ to a $2.0\\ \\Omega$ resistor, and also exactly $8.0\\ \\text{W}$ when the $2.0\\ \\Omega$ resistor is replaced by an $8.0\\ \\Omega$ resistor. What is the greatest power the battery can deliver to any external resistor?",
+   "o": [
+    "$9.0\\ \\text{W}$",
+    "$9.8\\ \\text{W}$",
+    "$18\\ \\text{W}$",
+    "$36\\ \\text{W}$"
+   ],
+   "a": 0,
+   "y": "Equal power in $R_1$ and $R_2$ needs $\\dfrac{R_1}{(R_1 + r)^2} = \\dfrac{R_2}{(R_2 + r)^2}$, which gives $r = \\sqrt{R_1R_2} = 4.0\\ \\Omega$. Then $8.0 = \\dfrac{E^2\\times2.0}{6.0^2}$, so $E = 12\\ \\text{V}$, and the maximum, at $R = r$, is $\\dfrac{E^2}{4r} = \\dfrac{144}{16} = 9.0\\ \\text{W}$. $9.8\\ \\text{W}$ takes $r$ as the arithmetic mean $5.0\\ \\Omega$, $18\\ \\text{W}$ uses $E^2/2r$, and $36\\ \\text{W}$ is $E^2/r$, the power wasted inside the battery on short circuit."
+  },
+  {
+   "l": "ofm-17-1",
+   "q": "Three long parallel wires pass through the corners A, B and C of an equilateral triangle of side $5.0\\ \\text{cm}$, each carrying $10\\ \\text{A}$. The currents in A and B are out of the page and the current in C is into the page. What is the magnitude of the force per metre on wire A?",
+   "o": [
+    "$4.00\\times10^{-4}\\ \\text{N m}^{-1}$",
+    "$5.66\\times10^{-4}\\ \\text{N m}^{-1}$",
+    "$6.93\\times10^{-4}\\ \\text{N m}^{-1}$",
+    "$8.00\\times10^{-4}\\ \\text{N m}^{-1}$"
+   ],
+   "a": 0,
+   "y": "Each pair interacts with $F = \\dfrac{\\mu_0I^2}{2\\pi a} = \\dfrac{2\\times10^{-7}\\times100}{0.050} = 4.00\\times10^{-4}\\ \\text{N m}^{-1}$. On A, B attracts (parallel currents) along AB and C repels (antiparallel) along CA extended. The directions A→B and C→A are $120^\\circ$ apart, so the resultant of two equal forces is $2F\\cos60^\\circ = F = 4.00\\times10^{-4}\\ \\text{N m}^{-1}$. $6.93\\times10^{-4}\\ \\text{N m}^{-1}$ is the force on C, where both forces push away and are $60^\\circ$ apart; $8.00\\times10^{-4}$ adds magnitudes and $5.66\\times10^{-4}$ takes the forces as perpendicular."
+  },
+  {
+   "l": "ofm-18-1",
+   "q": "A straight metal rod $1.00\\ \\text{m}$ long rotates at $20\\ \\text{rad s}^{-1}$ in a horizontal plane about a vertical axis through a point $0.25\\ \\text{m}$ from one end. A uniform vertical magnetic field of $0.50\\ \\text{T}$ acts. What is the emf between the two ends of the rod?",
+   "o": [
+    "$2.50\\ \\text{V}$",
+    "$2.81\\ \\text{V}$",
+    "$3.13\\ \\text{V}$",
+    "$5.00\\ \\text{V}$"
+   ],
+   "a": 0,
+   "y": "A segment from the axis out to radius $r$ has emf $\\tfrac12B\\omega r^2$, with the outer end at the same sign of potential on both sides of the pivot. The two arms, $0.75\\ \\text{m}$ and $0.25\\ \\text{m}$, give $\\tfrac12\\times0.50\\times20\\times0.5625 = 2.81\\ \\text{V}$ and $\\tfrac12\\times0.50\\times20\\times0.0625 = 0.31\\ \\text{V}$, both making the ends positive (or both negative) relative to the pivot. The emf between the ends is the difference, $2.81 - 0.31 = 2.50\\ \\text{V}$. $3.13\\ \\text{V}$ adds the two arms, $2.81\\ \\text{V}$ is the long arm alone, and $5.00\\ \\text{V}$ treats the rod as pivoted at one end."
+  },
+  {
+   "l": "ofm-19-2",
+   "q": "A resistor is in series with a coil that has both inductance and resistance, across a $70\\ \\text{V}$ rms sinusoidal supply. An ideal voltmeter reads $30\\ \\text{V}$ across the resistor and $50\\ \\text{V}$ across the coil. What is the power factor of the whole circuit?",
+   "o": [
+    "$0.429$",
+    "$0.500$",
+    "$0.714$",
+    "$0.786$"
+   ],
+   "a": 3,
+   "y": "Let the coil's resistive and inductive voltages be $V_r$ and $V_L$. Then $V_r^2 + V_L^2 = 50^2$ and $(30 + V_r)^2 + V_L^2 = 70^2$; subtracting, $900 + 60V_r = 2400$, so $V_r = 25\\ \\text{V}$ and $V_L = 43.3\\ \\text{V}$. The voltage in phase with the current is $30 + 25 = 55\\ \\text{V}$, so the power factor is $55/70 = 0.786$. $0.429 = 30/70$ treats the coil as a pure inductor, $0.500$ is the coil's own power factor, and $0.714 = 50/70$ uses the coil's voltage."
+  },
+  {
+   "l": "ofm-20-1",
+   "q": "A simple pendulum of length $1.00\\ \\text{m}$ hangs from the roof of a trolley that runs freely down a smooth slope inclined at $30^\\circ$ to the horizontal. What is the period of small oscillations of the pendulum relative to the trolley?",
+   "o": [
+    "$1.87\\ \\text{s}$",
+    "$2.01\\ \\text{s}$",
+    "$2.16\\ \\text{s}$",
+    "$2.84\\ \\text{s}$"
+   ],
+   "a": 2,
+   "y": "In the trolley's frame there is an inertial force $-m\\mathbf{a}$ with $a = g\\sin30^\\circ$ down the slope, which cancels the component of gravity along the slope. The effective gravity is the perpendicular component, $g\\cos30^\\circ = 8.50\\ \\text{m s}^{-2}$, and the pendulum hangs perpendicular to the slope. So $T = 2\\pi\\sqrt{\\dfrac{1.00}{8.50}} = 2.16\\ \\text{s}$. $2.84\\ \\text{s}$ uses $g\\sin30^\\circ$, $2.01\\ \\text{s}$ ignores the acceleration, and $1.87\\ \\text{s}$ uses $g/\\cos30^\\circ$."
+  },
+  {
+   "l": "ofm-21-1",
+   "q": "A string $1.20\\ \\text{m}$ long, fixed at both ends, vibrates in its third harmonic. Point P is $0.10\\ \\text{m}$ and point Q is $0.95\\ \\text{m}$ from the same end. What is the ratio of Q's amplitude to P's, and how are their motions related?",
+   "o": [
+    "$0.58$, in antiphase",
+    "$1.00$, phase difference $\\pi/8$",
+    "$1.31$, in phase",
+    "$1.93$, in antiphase"
+   ],
+   "a": 2,
+   "y": "The third harmonic has three loops, so $\\lambda = 2L/3 = 0.80\\ \\text{m}$, nodes at $0, 0.40, 0.80, 1.20\\ \\text{m}$ and amplitude $A|\\sin(2\\pi x/\\lambda)|$. At P, $\\sin45^\\circ = 0.707$; at Q, $\\sin(427.5^\\circ) = \\sin67.5^\\circ = 0.924$; the ratio is $0.924/0.707 = 1.31$. P is in the first loop and Q in the third, and loops two apart move together (neighbouring loops are in antiphase), so they are in phase. $1.00$ with $\\pi/8$ applies the progressive-wave rule $\\Delta\\phi = 2\\pi\\Delta x/\\lambda$, which does not hold in a stationary wave; $0.58$ in antiphase takes the third harmonic to be the third overtone ($\\lambda = 0.60\\ \\text{m}$); $1.93$ in antiphase counts three nodes, ends included, instead of three loops ($\\lambda = 1.20\\ \\text{m}$)."
+  },
+  {
+   "l": "ofm-22-1",
+   "q": "A sonometer wire and a tuning fork sounded together give $3$ beats per second. When the tension in the wire is increased by exactly $2.0\\%$, the wire and fork again give $3$ beats per second. What is the frequency of the fork?",
+   "o": [
+    "$303\\ \\text{Hz}$",
+    "$597\\ \\text{Hz}$",
+    "$603\\ \\text{Hz}$",
+    "$606\\ \\text{Hz}$"
+   ],
+   "a": 3,
+   "y": "Since $f \\propto \\sqrt{T}$, raising the tension raises the wire's frequency, so it must go from $f - 3$ to $f + 3$: $\\dfrac{f + 3}{f - 3} = \\sqrt{1.02} = 1.009950$. Then $f - 3 = \\dfrac{6}{0.009950} = 603.0\\ \\text{Hz}$ and $f = 606\\ \\text{Hz}$. $603\\ \\text{Hz}$ is the wire's first frequency (or the result of rounding $\\sqrt{1.02}$ to $1.01$), $597\\ \\text{Hz}$ puts the wire on the wrong side of the fork, and $303\\ \\text{Hz}$ forgets the square root."
+  },
+  {
+   "l": "ofm-23-1",
+   "q": "A converging lens of focal length $20\\ \\text{cm}$ and a diverging lens of focal length $10\\ \\text{cm}$ share an axis, $15\\ \\text{cm}$ apart. An object stands $30\\ \\text{cm}$ in front of the converging lens, on the side away from the diverging lens. Compared with the object, the final image is",
+   "o": [
+    "$0.364$ times as tall, and inverted",
+    "$0.400$ times as tall, and upright",
+    "$0.571$ times as tall, and upright",
+    "$2.00$ times as tall, and inverted"
+   ],
+   "a": 2,
+   "y": "The converging lens alone: $\\dfrac1v = \\dfrac1{20} - \\dfrac1{30}$, $v = 60\\ \\text{cm}$, magnification $2$, inverted. That image would lie $45\\ \\text{cm}$ beyond the diverging lens, so it is a virtual object for it ($u = -45\\ \\text{cm}$, real-is-positive): $\\dfrac1v = -\\dfrac1{10} + \\dfrac1{45}$, $v = -12.9\\ \\text{cm}$, a virtual image, magnification $12.9/45 = 0.286$, and inverted again relative to the virtual object. Overall $2\\times0.286 = 0.571$, upright. $0.364$ treats the virtual object as real, $0.400$ combines the lenses as if they were in contact, and $2.00$ stops after the converging lens."
+  },
+  {
+   "l": "ofm-24-1",
+   "q": "A soap film of refractive index $1.33$, with air on both sides, is lit by white light at normal incidence. In the reflected light the visible wavelengths reflected most strongly are $630\\ \\text{nm}$ and $450\\ \\text{nm}$, with no maximum between them. What is the thickness of the film?",
+   "o": [
+    "$474\\ \\text{nm}$",
+    "$592\\ \\text{nm}$",
+    "$788\\ \\text{nm}$",
+    "$1184\\ \\text{nm}$"
+   ],
+   "a": 1,
+   "y": "Only the reflection at the front surface (air to film) has a phase change of $\\pi$, so the maxima satisfy $2nt = (m + \\tfrac12)\\lambda$. Adjacent orders give $(m + \\tfrac12)630 = (m + \\tfrac32)450$, so $180m = 360$ and $m = 2$: $2nt = 2.5\\times630 = 1575\\ \\text{nm}$ and $t = 1575/2.66 = 592\\ \\text{nm}$ (orders $1$ and $4$ give $1050$ and $350\\ \\text{nm}$, outside the visible). $474\\ \\text{nm}$ takes $2nt = 2\\times630\\ \\text{nm}$, a whole number of wavelengths, missing the half order that the phase change adds, $788\\ \\text{nm}$ forgets the refractive index, and $1184\\ \\text{nm}$ forgets that the light crosses the film twice."
+  },
+  {
+   "l": "ofm-25-2",
+   "q": "An electron is trapped in a one-dimensional box of length $0.50\\ \\text{nm}$ with impenetrable walls, so its de Broglie waves must be standing waves with nodes at the walls. It falls from the $n = 3$ state to the ground state and emits a photon. What is the wavelength of the photon?",
+   "o": [
+    "$0.333\\ \\text{nm}$",
+    "$25.8\\ \\text{nm}$",
+    "$91.6\\ \\text{nm}$",
+    "$103\\ \\text{nm}$"
+   ],
+   "a": 3,
+   "y": "Standing waves need $\\lambda_n = 2L/n$, so $p_n = nh/2L$ and $E_n = \\dfrac{p_n^2}{2m} = \\dfrac{n^2h^2}{8mL^2}$, with $E_1 = \\dfrac{(6.63\\times10^{-34})^2}{8\\times9.11\\times10^{-31}\\times(0.50\\times10^{-9})^2} = 2.41\\times10^{-19}\\ \\text{J}$ ($1.51\\ \\text{eV}$). The photon carries $E_3 - E_1 = 8E_1 = 1.93\\times10^{-18}\\ \\text{J}$, so $\\lambda = hc/\\Delta E = 103\\ \\text{nm}$. $91.6\\ \\text{nm}$ uses $E_3$ alone, forgetting the ground-state energy is not zero; $25.8\\ \\text{nm}$ fits a whole wavelength, $\\lambda_n = L/n$, in the box; and $0.333\\ \\text{nm}$ is the electron's de Broglie wavelength in the $n = 3$ state, not the photon's."
+  },
+  {
+   "l": "ofm-26-2",
+   "q": "Natural uranium today contains $^{235}\\text{U}$ and $^{238}\\text{U}$ atoms in the ratio $0.00725$. Their half-lives are $7.04\\times10^{8}$ years and $4.47\\times10^{9}$ years. How long ago was this ratio $0.0300$?",
+   "o": [
+    "$0.744\\times10^{9}\\ \\text{years}$",
+    "$1.25\\times10^{9}\\ \\text{years}$",
+    "$1.44\\times10^{9}\\ \\text{years}$",
+    "$1.71\\times10^{9}\\ \\text{years}$"
+   ],
+   "a": 3,
+   "y": "Both isotopes decay, so the ratio changes as $e^{-(\\lambda_{235} - \\lambda_{238})t}$, with $\\lambda_{235} = \\ln2/0.704 = 0.985$ and $\\lambda_{238} = \\ln2/4.47 = 0.155$ per $10^9$ years. Going back in time, $0.0300 = 0.00725\\,e^{0.830t}$, so $t = \\dfrac{\\ln4.14}{0.830} = 1.71\\times10^{9}$ years. $1.44\\times10^{9}$ years forgets that $^{238}\\text{U}$ also decays, $1.25\\times10^{9}$ years adds the decay constants instead of subtracting them, and $0.744\\times10^{9}$ years uses $\\log_{10}$ for $\\ln$."
+  }
+ ]
+}

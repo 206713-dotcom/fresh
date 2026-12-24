@@ -1,0 +1,306 @@
+{
+ "id": "m5",
+ "title": "Mock paper 5",
+ "q": [
+  {
+   "l": "ofm-1-1",
+   "q": "Two stars, each of mass $m$, orbit each other at separation $d$. The power they radiate as gravitational waves is proportional to $G^4$ and otherwise depends only on $m$, $d$ and the speed of light $c$. If $d$ is halved and each mass is doubled, by what factor does the radiated power increase?",
+   "o": [
+    "$32$",
+    "$64$",
+    "$512$",
+    "$1024$"
+   ],
+   "a": 3,
+   "y": "Write $P = kG^4m^a d^b c^e$ with $[P]=\\mathrm{ML^2T^{-3}}$ and $[G]=\\mathrm{M^{-1}L^3T^{-2}}$. Mass: $-4+a=1$, so $a=5$; time: $-8-e=-3$, so $e=-5$; length: $12+b+e=2$, so $b=-5$. Hence $P\\propto G^4m^5/(c^5d^5)$ and the factor is $2^5\\times2^5=1024$. Option $32$ forgets that the masses double, $512$ uses the dimensions of energy instead of power (giving $d^{-4}$), and $64$ comes from writing $[G]=\\mathrm{M^{-1}L^2T^{-2}}$ (giving $d^{-1}$)."
+  },
+  {
+   "l": "ofm-2-2",
+   "q": "A river $150\\ \\text{m}$ wide flows at $4.00\\ \\text{m s}^{-1}$. A boat moves at $2.40\\ \\text{m s}^{-1}$ relative to the water, so it cannot reach the point directly opposite. The pilot chooses a fixed heading so that the boat lands as little distance downstream as possible. How far downstream of the starting point does it land?",
+   "o": [
+    "$113\\ \\text{m}$",
+    "$200\\ \\text{m}$",
+    "$217\\ \\text{m}$",
+    "$250\\ \\text{m}$"
+   ],
+   "a": 1,
+   "y": "Head at angle $\\alpha$ upstream of the perpendicular: the drift is $x=d\\,(v-u\\sin\\alpha)/(u\\cos\\alpha)$. It is least when the boat's velocity relative to the water is perpendicular to its resultant velocity, i.e. $\\sin\\alpha=u/v=0.600$, giving $x=d\\sqrt{v^2-u^2}/u=150\\times3.20/2.40=200\\ \\text{m}$. Heading straight across gives $250\\ \\text{m}$ (shortest time, not least drift), using $\\cos\\alpha=u/v$ instead of $\\sin\\alpha$ gives $217\\ \\text{m}$, and $113\\ \\text{m}$ inverts the ratio $\\sqrt{v^2-u^2}/u$."
+  },
+  {
+   "l": "ofm-3-1",
+   "q": "Block A ($2.00\\ \\text{kg}$) rests on block B ($4.00\\ \\text{kg}$), which lies on a horizontal floor. The coefficient of friction between A and B is $0.300$ and between B and the floor is $0.100$ (static and kinetic values equal). A horizontal force of $40.0\\ \\text{N}$ is applied to B, starting from rest. A starts $0.500\\ \\text{m}$ from the rear edge of B. How long after the start does A fall off the back of B?",
+   "o": [
+    "$0.376\\ \\text{s}$",
+    "$0.423\\ \\text{s}$",
+    "$0.466\\ \\text{s}$",
+    "$0.493\\ \\text{s}$"
+   ],
+   "a": 3,
+   "y": "Friction can give A at most $\\mu_1g=2.94\\ \\text{m s}^{-2}$, but moving together would need $(40.0-0.100\\times6.00\\times9.81)/6.00=5.69\\ \\text{m s}^{-2}$, so A slips. For B: $4.00a_B=40.0-0.300(2.00)(9.81)-0.100(6.00)(9.81)=28.2\\ \\text{N}$, so $a_B=7.06\\ \\text{m s}^{-2}$; the floor's normal force carries both blocks. A's acceleration relative to B is $2.94-7.06=-4.11\\ \\text{m s}^{-2}$, so $t=\\sqrt{2(0.500)/4.11}=0.493\\ \\text{s}$. $0.376\\ \\text{s}$ ignores A's own forward acceleration, $0.423\\ \\text{s}$ forgets the floor friction, and $0.466\\ \\text{s}$ takes the floor's normal force as B's weight alone."
+  },
+  {
+   "l": "ofm-4-1",
+   "q": "A uniform chain of length $1.20\\ \\text{m}$ lies straight on a rough horizontal table, perpendicular to the edge, with $0.400\\ \\text{m}$ hanging over a smooth edge. The coefficient of friction between chain and table is $0.200$. The chain is released and slides off. What is its speed as the last link leaves the table?",
+   "o": [
+    "$2.71\\ \\text{m s}^{-1}$",
+    "$2.89\\ \\text{m s}^{-1}$",
+    "$2.98\\ \\text{m s}^{-1}$",
+    "$3.07\\ \\text{m s}^{-1}$"
+   ],
+   "a": 3,
+   "y": "It does start: the hanging weight $\\tfrac13mg$ exceeds the greatest friction $0.200\\times\\tfrac23mg$. The centre of mass falls by $(L^2-x_0^2)/2L=0.533\\ \\text{m}$, releasing $5.23m$ J. When a length $x$ hangs, friction is $\\mu mg(L-x)/L$, so the work against it is $\\mu mg(L-x_0)^2/2L=0.523m$ J (the area of a triangle). Then $\\tfrac12v^2=5.23-0.523=4.71\\ \\text{J kg}^{-1}$ and $v=3.07\\ \\text{m s}^{-1}$. $2.89$ keeps the friction at its starting value $\\mu mg(L-x_0)/L$ for the whole slide, $2.98$ averages it between $\\mu mg$ and zero, and $2.71$ uses the whole chain's weight, $\\mu mg$, throughout."
+  },
+  {
+   "l": "ofm-5-1",
+   "q": "A smooth circular hoop of radius $20.0\\ \\text{cm}$ spins at $2.00$ revolutions per second about its vertical diameter. A bead threaded on the hoop settles at rest relative to the hoop, away from the bottom. How high above the lowest point of the hoop is the bead?",
+   "o": [
+    "$0.99\\ \\text{cm}$",
+    "$6.21\\ \\text{cm}$",
+    "$13.8\\ \\text{cm}$",
+    "$19.0\\ \\text{cm}$"
+   ],
+   "a": 2,
+   "y": "The bead moves in a horizontal circle of radius $R\\sin\\theta$, where $\\theta$ is measured from the downward vertical. Resolving the normal force: $N\\cos\\theta=mg$ and $N\\sin\\theta=m\\omega^2R\\sin\\theta$, so $\\cos\\theta=g/\\omega^2R=9.81/((4\\pi)^2\\times0.200)=0.311$. The height above the bottom is $R(1-\\cos\\theta)=20.0\\times0.689=13.8\\ \\text{cm}$. $6.21\\ \\text{cm}$ is the depth below the centre ($R\\cos\\theta$), $19.0\\ \\text{cm}$ is the radius of the bead's circle ($R\\sin\\theta$), and $0.99\\ \\text{cm}$ swaps $\\sin$ and $\\cos$."
+  },
+  {
+   "l": "ofm-6-2",
+   "q": "Two stars of masses $2M$ and $M$, a fixed distance $d$ apart, move in circles about their common centre of mass under their mutual gravitation. What is the orbital speed of the lighter star?",
+   "o": [
+    "$\\sqrt{\\dfrac{4GM}{3d}}$",
+    "$\\sqrt{\\dfrac{2GM}{d}}$",
+    "$\\sqrt{\\dfrac{3GM}{d}}$",
+    "$\\sqrt{\\dfrac{9GM}{2d}}$"
+   ],
+   "a": 0,
+   "y": "The lighter star circles at $r=\\tfrac23d$ from the centre of mass, but the force on it is $G(2M)M/d^2$, with the full separation. So $M\\omega^2\\tfrac23d=2GM^2/d^2$, giving $\\omega^2=3GM/d^3$, and $v=\\omega r=\\tfrac23d\\sqrt{3GM/d^3}=\\sqrt{4GM/3d}$. $\\sqrt{2GM/d}$ treats the heavy star as fixed, $\\sqrt{3GM/d}$ uses the total mass at radius $d$, and $\\sqrt{9GM/2d}$ uses the total mass at radius $\\tfrac23d$."
+  },
+  {
+   "l": "ofm-7-2",
+   "q": "A uniform rod of mass $1.20\\ \\text{kg}$ and length $0.800\\ \\text{m}$ hangs at rest from a frictionless pivot at its top end. A bullet of mass $20.0\\ \\text{g}$ moving horizontally at $80.0\\ \\text{m s}^{-1}$ embeds itself in the bottom end. Through what maximum angle from the vertical does the rod swing?",
+   "o": [
+    "$32.5^\\circ$",
+    "$47.0^\\circ$",
+    "$68.1^\\circ$",
+    "$71.3^\\circ$"
+   ],
+   "a": 2,
+   "y": "Only angular momentum about the pivot is conserved (the pivot exerts an impulse): $mvL=1.28\\ \\text{kg m}^2\\text{s}^{-1}$ and $I=\\tfrac13ML^2+mL^2=0.2688\\ \\text{kg m}^2$, so $\\omega=4.76\\ \\text{rad s}^{-1}$ and the kinetic energy is $3.05\\ \\text{J}$. The potential energy rises by $(M\\tfrac L2+mL)g(1-\\cos\\theta)=4.87(1-\\cos\\theta)$ J, so $\\cos\\theta=0.374$ and $\\theta=68.1^\\circ$. Leaving the bullet out of $I$ and of the rise gives $71.3^\\circ$, taking the bullet's angular momentum as $mv\\tfrac L2$ (the arm to the rod's centre of mass instead of to the point of impact) gives $32.5^\\circ$, and placing the rod's centre of mass at $L$ gives $47.0^\\circ$."
+  },
+  {
+   "l": "ofm-9-1",
+   "q": "A steel wire of length $2.00\\ \\text{m}$ and diameter $0.800\\ \\text{mm}$ hangs from a fixed support and carries an $8.00\\ \\text{kg}$ mass, which is set oscillating vertically. The Young modulus of steel is $2.00\\times10^{11}\\ \\text{Pa}$ and its elastic limit is $2.50\\times10^{8}\\ \\text{Pa}$. What is the largest amplitude for which the stress never exceeds the elastic limit?",
+   "o": [
+    "$0.939\\ \\text{mm}$",
+    "$1.88\\ \\text{mm}$",
+    "$2.11\\ \\text{mm}$",
+    "$2.50\\ \\text{mm}$"
+   ],
+   "a": 0,
+   "y": "The wire acts as a spring of constant $k=EA/L=2.00\\times10^{11}\\times5.03\\times10^{-7}/2.00=5.03\\times10^{4}\\ \\text{N m}^{-1}$. The tension is greatest at the bottom of the swing, $mg+kA_{\\max}$, and must not exceed $\\sigma A=125.7\\ \\text{N}$; so $A_{\\max}=(125.7-78.5)/5.03\\times10^{4}=0.939\\ \\text{mm}$ (less than the static extension, $1.56\\ \\text{mm}$, so the wire stays taut). $2.50\\ \\text{mm}$ forgets the weight already stretching the wire, $1.88\\ \\text{mm}$ is the peak-to-peak range, and $2.11\\ \\text{mm}$ uses the diameter as the radius."
+  },
+  {
+   "l": "ofm-10-1",
+   "q": "Treat an $\\text{O}_2$ molecule as two point atoms, each of mass $16.0\\ \\text{u}$, held a fixed distance $1.21\\times10^{-10}\\ \\text{m}$ apart. What is the root-mean-square angular speed of rotation of the molecules in oxygen gas at $300\\ \\text{K}$?",
+   "o": [
+    "$3.26\\times10^{12}\\ \\text{rad s}^{-1}$",
+    "$4.61\\times10^{12}\\ \\text{rad s}^{-1}$",
+    "$6.53\\times10^{12}\\ \\text{rad s}^{-1}$",
+    "$7.99\\times10^{12}\\ \\text{rad s}^{-1}$"
+   ],
+   "a": 2,
+   "y": "A rigid diatomic molecule has two rotational degrees of freedom, so by equipartition its mean rotational energy is $2\\times\\tfrac12k_BT=k_BT=4.14\\times10^{-21}\\ \\text{J}$. The moment of inertia about the centre is $I=2m(d/2)^2=1.94\\times10^{-46}\\ \\text{kg m}^2$, and $\\tfrac12I\\overline{\\omega^2}=k_BT$ gives $\\omega_{\\text{rms}}=\\sqrt{2k_BT/I}=6.53\\times10^{12}\\ \\text{rad s}^{-1}$. $4.61\\times10^{12}$ gives rotation only one degree of freedom, $7.99\\times10^{12}$ gives it three, and $3.26\\times10^{12}$ uses $I=2md^2$ (the full bond length as the radius)."
+  },
+  {
+   "l": "ofm-11-1",
+   "q": "A mixture of $2.00\\ \\text{mol}$ of helium and $3.00\\ \\text{mol}$ of nitrogen, both ideal, is compressed adiabatically and reversibly to half its volume. Vibration of the nitrogen molecules is not excited. By what factor does its absolute temperature rise?",
+   "o": [
+    "$1.32$",
+    "$1.39$",
+    "$1.42$",
+    "$1.45$"
+   ],
+   "a": 1,
+   "y": "Heat capacities add, not $\\gamma$ values: $C_V=\\dfrac{2(\\tfrac32R)+3(\\tfrac52R)}{5}=2.10R$ per mole of mixture, and $C_p=C_V+R=3.10R$, so $\\gamma=1.476$. Then $TV^{\\gamma-1}$ is constant, so $T_2/T_1=2^{0.476}=1.39$. Averaging the two $\\gamma$ values by moles gives $\\gamma=1.507$ and $1.42$; a plain average of $\\tfrac53$ and $\\tfrac75$ gives $1.45$; and treating the mixture as diatomic gives $1.32$."
+  },
+  {
+   "l": "ofm-13-2",
+   "q": "Four point charges sit at the corners of a square of side $10.0\\ \\text{cm}$: $+2.00\\ \\mu\\text{C}$ at two adjacent corners and $-2.00\\ \\mu\\text{C}$ at the other two. How much work must an external agent do to move the four charges slowly to infinite separation from one another?",
+   "o": [
+    "$-0.509\\ \\text{J}$",
+    "$+0.254\\ \\text{J}$",
+    "$+0.509\\ \\text{J}$",
+    "$+1.02\\ \\text{J}$"
+   ],
+   "a": 2,
+   "y": "Sum over the six pairs with $kq^2/a=0.360\\ \\text{J}$: the two like pairs on sides give $+2kq^2/a$, the two unlike pairs on sides give $-2kq^2/a$, and the two diagonals are both unlike, giving $-2kq^2/(\\sqrt2a)$. So $U=-\\sqrt2\\,kq^2/a=-0.509\\ \\text{J}$: the system is bound, and the agent must supply $+0.509\\ \\text{J}$ to pull it apart. $-0.509\\ \\text{J}$ is the potential energy itself (the wrong sign for the work needed), $+1.02\\ \\text{J}$ counts each pair twice, and $+0.254\\ \\text{J}$ halves a correct pair sum."
+  },
+  {
+   "l": "ofm-14-1",
+   "q": "A $12.0\\ \\text{V}$ battery of negligible internal resistance, a $6.00\\ \\text{k}\\Omega$ resistor and a $3.00\\ \\text{k}\\Omega$ resistor are connected in series. An uncharged $50.0\\ \\mu\\text{F}$ capacitor is connected across the $3.00\\ \\text{k}\\Omega$ resistor at $t=0$. When does the capacitor voltage reach $3.00\\ \\text{V}$?",
+   "o": [
+    "$0.0288\\ \\text{s}$",
+    "$0.0863\\ \\text{s}$",
+    "$0.129\\ \\text{s}$",
+    "$0.139\\ \\text{s}$"
+   ],
+   "a": 3,
+   "y": "Seen from the capacitor, the rest of the circuit is a Thevenin source of $V_{\\text{th}}=12.0\\times\\tfrac{3}{9}=4.00\\ \\text{V}$ with $R_{\\text{th}}=6\\parallel3=2.00\\ \\text{k}\\Omega$, so $\\tau=R_{\\text{th}}C=0.100\\ \\text{s}$ and $V_C=4.00(1-e^{-t/\\tau})$. Setting $V_C=3.00\\ \\text{V}$: $t=0.100\\ln4=0.139\\ \\text{s}$. $0.0288\\ \\text{s}$ uses the right $\\tau$ but lets the voltage head for $12.0\\ \\text{V}$; $0.0863\\ \\text{s}$ uses the $6.00\\ \\text{k}\\Omega$ alone and $12.0\\ \\text{V}$; $0.129\\ \\text{s}$ uses $9.00\\ \\text{k}\\Omega$ and $12.0\\ \\text{V}$."
+  },
+  {
+   "l": "ofm-15-1",
+   "q": "A copper wire of resistance $R$ is drawn through a die so that its diameter falls by $10\\%$; its volume and resistivity do not change. The drawn wire is then cut into two equal lengths, which are connected in parallel. What is the resistance of the combination?",
+   "o": [
+    "$0.309R$",
+    "$0.343R$",
+    "$0.381R$",
+    "$0.762R$"
+   ],
+   "a": 2,
+   "y": "At constant volume, $L\\propto1/d^2$ and $A\\propto d^2$, so $R=\\rho L/A\\propto d^{-4}$: the drawn wire has $R/0.9^4=1.524R$. Each half has $0.762R$, and two equal halves in parallel give $0.762R/2=0.381R$. $0.309R$ forgets that the wire lengthens ($d^{-2}$ only), $0.343R$ lengthens it by $1/0.9$ instead of $1/0.9^2$, and $0.762R$ is one half on its own, not the parallel pair."
+  },
+  {
+   "l": "ofm-16-2",
+   "q": "A potentiometer wire $1.00\\ \\text{m}$ long has resistance $3.00\\ \\Omega$. It is driven by a cell of e.m.f. $2.00\\ \\text{V}$ and internal resistance $0.500\\ \\Omega$ through a $1.50\\ \\Omega$ series resistor. A test cell, connected through a $10.0\\ \\Omega$ protective resistor and a galvanometer, balances at $72.0\\ \\text{cm}$. A $4.00\\ \\Omega$ resistor is then connected directly across the test cell's terminals, and the balance point moves to $60.0\\ \\text{cm}$. What current flows in the $4.00\\ \\Omega$ resistor?",
+   "o": [
+    "$0.180\\ \\text{A}$",
+    "$0.200\\ \\text{A}$",
+    "$0.216\\ \\text{A}$",
+    "$0.257\\ \\text{A}$"
+   ],
+   "a": 0,
+   "y": "The driver current is $2.00/(0.500+1.50+3.00)=0.400\\ \\text{A}$, so the wire's potential gradient is $0.400\\times3.00=1.20\\ \\text{V m}^{-1}$. With the $4.00\\ \\Omega$ resistor connected, the balance measures the test cell's terminal p.d. (no current in the galvanometer branch, so the protective resistor drops nothing): $1.20\\times0.600=0.720\\ \\text{V}$, and the current is $0.720/4.00=0.180\\ \\text{A}$ (the cell's e.m.f. is $0.864\\ \\text{V}$ and its internal resistance $0.800\\ \\Omega$). $0.200\\ \\text{A}$ forgets the driver's internal resistance, $0.216\\ \\text{A}$ divides the e.m.f. (the $72.0\\ \\text{cm}$ reading) by $4.00\\ \\Omega$, and $0.257\\ \\text{A}$ forgets the series resistor."
+  },
+  {
+   "l": "ofm-17-2",
+   "q": "A long wire is bent into a hairpin: two long straight parallel sections joined by a semicircle of radius $2.00\\ \\text{cm}$. It carries a current of $5.00\\ \\text{A}$. What is the magnetic flux density at the centre of the semicircle?",
+   "o": [
+    "$7.85\\times10^{-5}\\ \\text{T}$",
+    "$1.29\\times10^{-4}\\ \\text{T}$",
+    "$1.57\\times10^{-4}\\ \\text{T}$",
+    "$1.79\\times10^{-4}\\ \\text{T}$"
+   ],
+   "a": 1,
+   "y": "The semicircle gives half a loop's field, $\\mu_0I/4a=7.85\\times10^{-5}\\ \\text{T}$. Each straight section is a semi-infinite wire ending level with the centre, giving $\\mu_0I/4\\pi a=2.50\\times10^{-5}\\ \\text{T}$, and the current runs out along one and back along the other, so both add to the arc's field. Total: $\\dfrac{\\mu_0I}{4a}\\left(1+\\dfrac2\\pi\\right)=1.29\\times10^{-4}\\ \\text{T}$. $7.85\\times10^{-5}$ ignores the straight parts, $1.57\\times10^{-4}$ is a full loop, and $1.79\\times10^{-4}$ treats each straight part as infinitely long."
+  },
+  {
+   "l": "ofm-18-1",
+   "q": "A long solenoid of radius $2.00\\ \\text{cm}$ has $2000$ turns per metre and carries $3.00\\ \\text{A}$. A small coil of $50$ turns and radius $1.00\\ \\text{cm}$, near the middle of the solenoid, has its axis at $60^\\circ$ to the solenoid's axis; its ends are joined so that the total resistance of its circuit is $2.00\\ \\Omega$. The solenoid current is reversed steadily, to $-3.00\\ \\text{A}$, in $0.200\\ \\text{s}$. What charge flows round the small coil's circuit?",
+   "o": [
+    "$5.92\\times10^{-5}\\ \\text{C}$",
+    "$1.03\\times10^{-4}\\ \\text{C}$",
+    "$1.18\\times10^{-4}\\ \\text{C}$",
+    "$2.37\\times10^{-4}\\ \\text{C}$"
+   ],
+   "a": 0,
+   "y": "The induced current is $\\mathcal{E}/R=-\\dfrac{N}{R}\\dfrac{d\\Phi}{dt}$, so the charge is $N\\,\\Delta\\Phi/R$ whatever the time taken (the $0.200\\ \\text{s}$ is not needed). Each turn links $\\mu_0nI\\,\\pi r^2\\cos60^\\circ$, using the coil's own area, and reversing the current changes $I$ by $6.00\\ \\text{A}$: $\\Delta\\Phi=(4\\pi\\times10^{-7})(2000)(6.00)\\pi(0.0100)^2(0.500)=2.37\\times10^{-6}\\ \\text{Wb}$, so $q=50\\times2.37\\times10^{-6}/2.00=5.92\\times10^{-5}\\ \\text{C}$. $1.03\\times10^{-4}$ uses $\\sin60^\\circ$, $1.18\\times10^{-4}$ ignores the tilt, and $2.37\\times10^{-4}$ uses the solenoid's cross-section instead of the coil's."
+  },
+  {
+   "l": "ofm-19-2",
+   "q": "A motor on the $240\\ \\text{V}$ r.m.s., $50.0\\ \\text{Hz}$ mains draws $5.00\\ \\text{A}$ r.m.s. and $600\\ \\text{W}$. It behaves as a resistance in series with an inductance. What capacitance connected in parallel with the motor makes the power factor of the whole load equal to $1$?",
+   "o": [
+    "$28.7\\ \\mu\\text{F}$",
+    "$57.4\\ \\mu\\text{F}$",
+    "$66.3\\ \\mu\\text{F}$",
+    "$76.6\\ \\mu\\text{F}$"
+   ],
+   "a": 1,
+   "y": "The apparent power is $1200\\ \\text{VA}$, so the power factor is $0.500$ ($\\phi=60^\\circ$) and the reactive power is $1200\\sin60^\\circ=1039\\ \\text{var}$. A parallel capacitor across the full $240\\ \\text{V}$ must supply this: $\\omega CV^2=1039$, so $C=1039/(100\\pi\\times240^2)=57.4\\ \\mu\\text{F}$. $76.6\\ \\mu\\text{F}$ cancels the motor's reactance $X_L=41.6\\ \\Omega$ as if the capacitor were in series, $66.3\\ \\mu\\text{F}$ sets $X_C$ equal to the impedance $48.0\\ \\Omega$, and $28.7\\ \\mu\\text{F}$ is half the correct value."
+  },
+  {
+   "l": "ofm-20-2",
+   "q": "The amplitude of a lightly damped oscillator falls from $10.0\\ \\text{cm}$ to $8.00\\ \\text{cm}$ in $12$ complete oscillations. Taking the amplitude to decay as $A_0e^{-\\gamma t}$, what is the quality factor $Q=\\omega_0/2\\gamma$?",
+   "o": [
+    "$84.5$",
+    "$169$",
+    "$209$",
+    "$338$"
+   ],
+   "a": 1,
+   "y": "Over $12$ periods $e^{-12\\gamma T}=0.800$, so $\\gamma T=\\ln1.25/12$. Then $Q=\\dfrac{\\omega_0}{2\\gamma}=\\dfrac{2\\pi/T}{2\\gamma}=\\dfrac{\\pi}{\\gamma T}=\\dfrac{12\\pi}{\\ln1.25}=169$. $84.5$ applies $e^{-\\gamma t}$ to the energy (a factor $1.25^2$) instead of the amplitude, $338$ drops the $2$ in $2\\gamma$, and $209$ spreads the $36\\%$ energy loss evenly over the $12$ cycles in $Q=2\\pi E/\\Delta E$, which is not small enough a loss for that linear estimate."
+  },
+  {
+   "l": "ofm-21-1",
+   "q": "A uniform rope of length $4.00\\ \\text{m}$ hangs vertically from a ceiling. A small block whose mass equals the rope's mass is fixed to the rope's lower end. How long does a small transverse pulse take to travel from the bottom of the rope to the top?",
+   "o": [
+    "$0.264\\ \\text{s}$",
+    "$0.452\\ \\text{s}$",
+    "$0.529\\ \\text{s}$",
+    "$0.639\\ \\text{s}$"
+   ],
+   "a": 2,
+   "y": "At height $y$ above the block the tension supports the block and the rope below: $T=\\mu g(L+y)$, so $v=\\sqrt{T/\\mu}=\\sqrt{g(L+y)}$. Then $t=\\displaystyle\\int_0^L\\frac{dy}{\\sqrt{g(L+y)}}=\\frac{2}{\\sqrt g}\\left(\\sqrt{2L}-\\sqrt L\\right)=2(\\sqrt2-1)\\sqrt{L/g}=0.529\\ \\text{s}$. $0.264\\ \\text{s}$ loses the factor $2$ from integrating $(L+y)^{-1/2}$, $0.452\\ \\text{s}$ uses the tension at the top all the way, and $0.639\\ \\text{s}$ uses the block's weight alone as the tension."
+  },
+  {
+   "l": "ofm-22-1",
+   "q": "A train moving at $30.0\\ \\text{m s}^{-1}$ straight towards a cliff sounds a $500\\ \\text{Hz}$ horn. The speed of sound in still air is $340\\ \\text{m s}^{-1}$. What beat frequency does the driver hear between the horn and its echo from the cliff?",
+   "o": [
+    "$44.1\\ \\text{Hz}$",
+    "$48.4\\ \\text{Hz}$",
+    "$88.2\\ \\text{Hz}$",
+    "$96.8\\ \\text{Hz}$"
+   ],
+   "a": 3,
+   "y": "The cliff is a stationary observer of a moving source: it receives $500\\times340/310$ and reflects that frequency. The driver is then an observer moving towards a stationary source: $f''=500\\times\\dfrac{340+30}{340-30}=596.8\\ \\text{Hz}$. The horn itself is heard at $500\\ \\text{Hz}$ (source and driver move together), so the beat frequency is $96.8\\ \\text{Hz}$. $88.2\\ \\text{Hz}$ is the small-speed approximation $2fu/v$, which is $10\\%$ off here, while $48.4\\ \\text{Hz}$ and $44.1\\ \\text{Hz}$ include only one of the two Doppler shifts."
+  },
+  {
+   "l": "ofm-23-1",
+   "q": "A small object on the axis of a concave mirror of focal length $20.0\\ \\text{cm}$ is $25.0\\ \\text{cm}$ from the mirror and moving towards it at $2.0\\ \\text{cm s}^{-1}$. At that instant, how fast is the image moving, and in which direction?",
+   "o": [
+    "$8.0\\ \\text{cm s}^{-1}$ away from the mirror",
+    "$8.0\\ \\text{cm s}^{-1}$ towards the mirror",
+    "$32\\ \\text{cm s}^{-1}$ towards the mirror",
+    "$32\\ \\text{cm s}^{-1}$ away from the mirror"
+   ],
+   "a": 3,
+   "y": "From $\\tfrac1u+\\tfrac1v=\\tfrac1f$, $v=100\\ \\text{cm}$ and the magnification is $m=v/u=4.0$. Differentiating, $\\dfrac{dv}{dt}=-\\dfrac{v^2}{u^2}\\dfrac{du}{dt}=-m^2\\dfrac{du}{dt}$: $u$ falls at $2.0\\ \\text{cm s}^{-1}$, so $v$ grows at $16\\times2.0=32\\ \\text{cm s}^{-1}$ and the real image runs away from the mirror (towards infinity as the object nears $F$). The $8.0\\ \\text{cm s}^{-1}$ options use $m$ instead of $m^2$ for the longitudinal magnification, and \"towards\" misses the minus sign."
+  },
+  {
+   "l": "ofm-24-2",
+   "q": "Light containing only the wavelengths $400\\ \\text{nm}$ and $600\\ \\text{nm}$ falls normally on a diffraction grating with $400$ lines per mm. A semicircular screen catches every diffracted beam. How many distinct bright lines appear on the screen, counting the central one?",
+   "o": [
+    "$13$",
+    "$17$",
+    "$19$",
+    "$21$"
+   ],
+   "a": 1,
+   "y": "$d=2500\\ \\text{nm}$, so $\\sin\\theta=n\\lambda/d<1$ allows $n\\le6$ for $400\\ \\text{nm}$ and $n\\le4$ for $600\\ \\text{nm}$: ten lines each side. But $n\\lambda$ coincides at $1200\\ \\text{nm}$ ($3\\times400=2\\times600$) and at $2400\\ \\text{nm}$ ($6\\times400=4\\times600$), so each side has $10-2=8$ distinct lines, and the total is $2\\times8+1=17$. $21$ ignores the overlaps, $19$ notices only the first one, and $13$ assumes every $600\\ \\text{nm}$ line falls on a $400\\ \\text{nm}$ line."
+  },
+  {
+   "l": "ofm-24-2",
+   "q": "The sodium doublet, $589.0\\ \\text{nm}$ and $589.6\\ \\text{nm}$, is examined in the second order with a grating ruled at $300$ lines per mm. What is the least width of the grating that must be illuminated for the two lines to be just resolved?",
+   "o": [
+    "$0.818\\ \\text{mm}$",
+    "$1.64\\ \\text{mm}$",
+    "$3.27\\ \\text{mm}$",
+    "$6.55\\ \\text{mm}$"
+   ],
+   "a": 1,
+   "y": "The resolving power needed is $\\lambda/\\Delta\\lambda=589.3/0.6=982$, and a grating gives $nN$ with $N$ the number of lines illuminated. In the second order $N=982/2=491$ lines, which at $300$ lines per mm is a width of $1.64\\ \\text{mm}$. $3.27\\ \\text{mm}$ forgets the order, $0.818\\ \\text{mm}$ divides by the order twice, and $6.55\\ \\text{mm}$ also takes half the line separation as $\\Delta\\lambda$ in the first order."
+  },
+  {
+   "l": "ofm-25-3",
+   "q": "$\\text{He}^+$ ions are excited to the $n=6$ level and emit every possible line as they return to the ground state. Which transitions give lines in the visible range, $400$ to $700\\ \\text{nm}$? ($E_n=-54.4/n^2\\ \\text{eV}$.)",
+   "o": [
+    "$4\\to3$ and $6\\to4$",
+    "$3\\to2$ and $4\\to2$",
+    "$4\\to3$ and $5\\to3$",
+    "$5\\to4$ and $6\\to4$"
+   ],
+   "a": 0,
+   "y": "Visible photons have energies $hc/\\lambda$ between $1.78$ and $3.11\\ \\text{eV}$ ($hc=1243\\ \\text{eV nm}$). For $\\text{He}^+$, $4\\to3$ gives $54.4(\\tfrac19-\\tfrac1{16})=2.64\\ \\text{eV}$ ($470\\ \\text{nm}$) and $6\\to4$ gives $1.89\\ \\text{eV}$ ($658\\ \\text{nm}$); $5\\to3$ ($3.87\\ \\text{eV}$, $321\\ \\text{nm}$) and $6\\to3$ are ultraviolet, $5\\to4$ ($1016\\ \\text{nm}$) and $6\\to5$ are infrared. $3\\to2$ and $4\\to2$ are the hydrogen Balmer lines, but $Z^2=4$ pushes them into the ultraviolet ($164$ and $122\\ \\text{nm}$)."
+  },
+  {
+   "l": "ofm-26-2",
+   "q": "$^{238}_{92}\\text{U}$ decays through a chain of $\\alpha$ and $\\beta^-$ decays to stable $^{206}_{82}\\text{Pb}$. In an old rock all the helium produced is trapped. What volume would the helium from the complete decay of $1.00\\ \\text{g}$ of uranium-238 occupy at $273\\ \\text{K}$ and $1.01\\times10^{5}\\ \\text{Pa}$?",
+   "o": [
+    "$0.0944\\ \\text{L}$",
+    "$0.566\\ \\text{L}$",
+    "$0.755\\ \\text{L}$",
+    "$1.32\\ \\text{L}$"
+   ],
+   "a": 2,
+   "y": "Only $\\alpha$ decays change $A$, so there are $(238-206)/4=8$ of them; they lower $Z$ by $16$ to $76$, so $6$ $\\beta^-$ decays bring it up to $82$. Each uranium nucleus therefore yields $8$ helium atoms: $8\\times\\dfrac{1.00}{238}=0.0336\\ \\text{mol}$, and $V=nRT/p=0.0336\\times8.31\\times273/1.01\\times10^{5}=7.55\\times10^{-4}\\ \\text{m}^3=0.755\\ \\text{L}$. $0.0944\\ \\text{L}$ counts one $\\alpha$ per nucleus, $0.566\\ \\text{L}$ uses the number of $\\beta$ decays, and $1.32\\ \\text{L}$ counts all $14$ decays as making helium."
+  }
+ ]
+}

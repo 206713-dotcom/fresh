@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "video_id": "VID_U5_0503",
+  "scenes": {
+    "1": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Internal user",
+            "What they study",
+            "What they want to know"
+          ],
+          "rows": [
+            {
+              "l": "Owners",
+              "cells": [
+                {
+                  "t": "Profit and the return",
+                  "c": "accent",
+                  "hl": true
+                },
+                "Return on their investment"
+              ]
+            },
+            {
+              "l": "Managers",
+              "cells": [
+                "Costs against budget",
+                "Plan, control, cut costs"
+              ]
+            },
+            {
+              "l": "Employees",
+              "cells": [
+                "Profit and prospects",
+                "Job security and pay claims"
+              ]
+            }
+          ],
+          "note": "Internal users work inside the business"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Suppliers",
+              "s": "Will they be paid? Trade credit is at risk",
+              "c": "accent"
+            },
+            {
+              "l": "Government",
+              "s": "Tax owed, and whether the rules are followed",
+              "c": "warn"
+            },
+            {
+              "l": "Lenders and banks",
+              "s": "Can it repay a £12,000 loan plus interest?",
+              "c": "good"
+            }
+          ],
+          "note": "Unlike owners, they rely on published figures"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "series": {
+          "series": [
+            {
+              "l": "Profit",
+              "c": "good",
+              "values": [
+                8000,
+                11000,
+                15000
+              ]
+            }
+          ],
+          "xlabels": [
+            "Year 1",
+            "Year 2",
+            "Year 3"
+          ],
+          "ymax": 20000,
+          "yprefix": "£",
+          "yl": "Profit at the year end",
+          "xl": "Years",
+          "dots": true,
+          "marks": [
+            {
+              "s": 0,
+              "i": 0,
+              "l": "£8,000"
+            },
+            {
+              "s": 0,
+              "i": 1,
+              "l": "£11,000"
+            }
+          ],
+          "note": "Rising profit rewards the money put in, so owners and investors add capital"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Ask for £12,000 for an oven",
+              "s": "the bakehouse goes to the bank",
+              "tag": "request",
+              "c": "accent"
+            },
+            {
+              "l": "Can it afford repayments?",
+              "s": "repayments plus interest",
+              "tag": "check 1",
+              "c": "warn"
+            },
+            {
+              "l": "What if sales fall?",
+              "s": "the figures behind security",
+              "tag": "check 2",
+              "c": "warn"
+            },
+            {
+              "l": "Lend, refuse or ask for security",
+              "s": "one request becomes a decision",
+              "tag": "outcome",
+              "c": "good"
+            }
+          ],
+          "note": "Rising profit supports the loan; falling profit may kill it"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "30 April",
+              "l": "Financial year ends",
+              "s": "the accounts are closed",
+              "c": "accent"
+            },
+            {
+              "when": "Eleven months later",
+              "l": "Statement is read",
+              "s": "not until March",
+              "c": "accent2"
+            },
+            {
+              "when": "In March",
+              "l": "Bank decides",
+              "s": "on figures nearly a year old",
+              "c": "warn"
+            },
+            {
+              "when": "By then",
+              "l": "Supermarket customer gone",
+              "s": "lost in the gap",
+              "c": "bad"
+            }
+          ],
+          "note": "Accounts are historical: they show the past, not this month"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£15,000",
+              "l": "Reported profit",
+              "s": "as the accounts show it",
+              "c": "warn"
+            },
+            {
+              "v": "£3,500",
+              "l": "December flour bills",
+              "s": "unpaid and unrecorded",
+              "c": "bad"
+            },
+            {
+              "v": "£11,500",
+              "l": "Honest profit",
+              "s": "add the bills back in",
+              "c": "good"
+            }
+          ],
+          "note": "Window dressing: the accounts look better than the truth"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+/* Fresh: how a marked written answer looks in IGCSE Computer Science and Coordinated Science (subjects/local-marker.js).
+   Colours and fonts are each site's own variables (sky-skin.css), so the marking matches the page it is on.
+   A point that was found is green (#16935a); a point that was not is muted. */
+
+/* ---------- the notice at the top of the Written tab ---------- */
+.lm-note { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; max-width: 100%; margin: 0 0 18px; padding: 12px 44px 12px 14px;
+  background: #fff; border: 1px solid var(--q-line, rgba(12, 42, 26, .12)); border-radius: 16px;
+  font: 400 14.5px/1.5 var(--q-display, system-ui, sans-serif); color: var(--q-ink, #0c2a1a); }
+.lm-note[data-state="ready"] { background: #e3f6ec; border-color: rgba(22, 147, 90, .22); }
+.lm-ico { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--tint, #e0f5e7); color: var(--accent, #17804a); }
+.lm-note[data-state="ready"] .lm-ico { background: #fff; color: #16935a; }
+.lm-ico svg { width: 20px; height: 20px; }
+.lm-main { flex: 1 1 260px; min-width: 0; }
+.lm-t { font-weight: 500; }
+.lm-s { color: var(--q-ink-2, #3a5a48); }
+.lm-bar { height: 6px; margin-top: 8px; border-radius: 99px; background: var(--q-line, rgba(12, 42, 26, .12)); overflow: hidden; }
+.lm-bar i { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--accent, #17804a); transition: width .3s; }
+.lm-meter { display: block; margin-top: 4px; font-size: 12.5px; color: var(--q-ink-3, #688a76); }
+.lm-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lm-act:not(:has(button:not([hidden]))) { display: none; }
+.lm-x { position: absolute; top: 7px; right: 7px; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--q-ink-3, #688a76); font: 400 18px/1 var(--q-display, system-ui, sans-serif); cursor: pointer; }
+.lm-x:hover { background: var(--tint, #e0f5e7); color: var(--q-ink, #0c2a1a); }
+.lm-x:focus-visible, .lm-scheme > summary:focus-visible { outline: 2px solid var(--accent, #17804a); outline-offset: 2px; }
+
+/* ---------- under an answer box: the button, the result, the mark scheme ---------- */
+.lm { margin-top: 14px; }
+.lm-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.lm-last { font: 400 14px/1.4 var(--q-display, system-ui, sans-serif); color: var(--q-ink-3, #688a76); }
+.lm-last b { font-weight: 500; color: var(--q-ink-2, #3a5a48); }
+.lm-out { margin-top: 16px; padding: 16px 18px; background: #fff; border: 1px solid var(--q-line, rgba(12, 42, 26, .12)); border-radius: 16px; }
+.lm-out:empty { display: none; }
+.lm-score { margin: 0; font: 400 16px/1.2 var(--q-display, system-ui, sans-serif); color: var(--q-ink-2, #3a5a48); }
+.lm-score b { margin-right: 3px; font-weight: 500; font-size: 30px; color: var(--q-ink, #0c2a1a); }
+.lm-score.is-full b { color: #16935a; }
+.lm-any { margin: 6px 0 0; font: 400 13.5px/1.4 var(--q-display, system-ui, sans-serif); color: var(--q-ink-3, #688a76); }
+.lm-pts { list-style: none; margin: 10px 0 0; padding: 0; }
+.lm-pts li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 4px 10px; align-items: start; padding: 9px 0; border-top: 1px solid var(--q-line, rgba(12, 42, 26, .12));
+  font: 400 16px/1.5 var(--q-body, Georgia, serif); color: var(--q-ink, #0c2a1a); }
+.lm-pts li:first-child { border-top: 0; }
+.lm-tick { display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border: 1.5px solid var(--q-line, rgba(12, 42, 26, .12)); border-radius: 50%; color: #fff; }
+.lm-tick svg { width: 13px; height: 13px; }
+.lm-pts .is-hit .lm-tick { background: #16935a; border-color: #16935a; }
+.lm-pts .is-miss .lm-pt { color: var(--q-ink-3, #688a76); }
+.lm-who { padding-top: 3px; font: 400 12.5px/1.5 var(--q-display, system-ui, sans-serif); color: var(--q-ink-3, #688a76); white-space: nowrap; }
+.lm-pts .is-hit .lm-who { color: #16935a; }
+.lm-pts.is-plain li { grid-template-columns: 22px minmax(0, 1fr); }
+.lm-pts.is-plain li::before { content: ""; width: 6px; height: 6px; margin: 9px 0 0 8px; border-radius: 50%; background: var(--accent, #17804a); }
+.lm-by { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 0; font: 400 14px/1.45 var(--q-display, system-ui, sans-serif); color: var(--q-ink-3, #688a76); }
+.lm-out > .lm-by:first-child { margin-top: 0; }
+.lm-by svg { flex: none; width: 17px; height: 17px; margin-top: 1px; color: var(--accent, #17804a); }
+.lm-by b { font-weight: 500; color: var(--q-ink-2, #3a5a48); }
+.lm-by.is-ai b, .lm-by.is-ai svg { color: #16935a; }
+.lm-spin { display: inline-block; width: 11px; height: 11px; margin: 0 7px -1px 0; border: 2px solid var(--accent, #17804a); border-right-color: transparent; border-radius: 50%; animation: lm-turn .8s linear infinite; }
+@keyframes lm-turn { to { transform: rotate(360deg); } }
+.lm-model { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--q-line, rgba(12, 42, 26, .12)); }
+.lm-model > :first-child { margin-top: 0; }
+.lm-model > :last-child { margin-bottom: 0; }
+.lm-scheme { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--q-line, rgba(12, 42, 26, .12)); }
+.lm-scheme > summary { font: 500 15px/1.4 var(--q-display, system-ui, sans-serif); color: var(--accent-2, #0f6338); cursor: pointer; }
+.lm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .lm-note { padding: 12px 40px 12px 12px; }
+  .lm-act { width: 100%; }
+  .lm-out { padding: 14px; }
+  .lm-pts li { grid-template-columns: 22px minmax(0, 1fr); }
+  .lm-who { grid-column: 2; padding-top: 0; white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { .lm-spin { animation: none; } .lm-bar i { transition: none; } }

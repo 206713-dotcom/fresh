@@ -13,7 +13,7 @@ const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[name]+
 const $ = selector => document.querySelector(selector);
 document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
 
-const titles = {home:"Home",syllabus:"Exam guide",skills:"Skills",texts:"Set texts",lessons:"Lessons & study guides",practice:"Practice exercises",mcq:"Multiple-choice practice",anthology:"Songs of Ourselves",timed:"Writing practice",writing:"Writing help & samples",reference:"Essay reference",strategies:"Exam strategies",resources:"Resources & downloads",about:"About & contact",progress:"My progress"};
+const titles = {home:"Home",syllabus:"Exam guide",skills:"Skills",texts:"Set texts",lessons:"Lessons & study guides",practice:"Practice",quotes:"Quote practice",mcq:"MCQs",anthology:"Songs of Ourselves",poem:"Line by line",timed:"Exam practice",writing:"Model answers",reference:"Essay reference",strategies:"Exam strategies",resources:"Resources & downloads",about:"About & contact",progress:"My progress",mistakes:"Mistakes to fix",videos:"Video lessons",video:"Video lesson","history-settings":"Course settings"};
 const key = "english-study-desk-v1";
 let saved = {lessons:[],scores:{},large:false,activity:{},examYear:2027};
 try { saved = {...saved,...JSON.parse(localStorage.getItem(key))}; } catch {}
@@ -39,11 +39,11 @@ function updateTextSize() {
 updateTextSize();
 $("#type").onclick = () => { saved.large = !saved.large; persist(); updateTextSize(); };
 function applyTheme() {
-  const dark = saved.theme ? saved.theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const dark = saved.theme === "dark";
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   $("#theme").textContent = dark ? "Light" : "Dark";
   $("#theme").setAttribute("aria-label",dark ? "Switch to light theme" : "Switch to dark theme");
-  $('meta[name="theme-color"]').content = dark ? "#101a29" : "#f6f8fa";
+  $('meta[name="theme-color"]').content = dark ? "#0f2118" : "#e3f3ea";
 }
 applyTheme();
 $("#theme").onclick = () => {
@@ -51,15 +51,10 @@ $("#theme").onclick = () => {
   persist();
   applyTheme();
 };
-$(".progress-link").setAttribute("aria-label","My progress");
 
 const cat = id => categories.find(item => item.id === id);
 const lesson = id => lessons.find(item => item[1] === id);
-const categoryCards = (base) => '<div class="cards">'+categories.map(c => {
-  const total = base === 'practice' ? quizzes[c.id].length+' questions' : lessons.filter(l=>l[0]===c.id).length+' lessons';
-  return '<a class="card" href="#'+base+'/'+c.id+'"><span class="tile '+c.color+'">'+icon(c.icon)+'</span><h3>'+c.title+'</h3><p>'+c.desc+'</p><small>'+total+'</small></a>';
-}).join("")+'</div>';
-$("#home-cards").outerHTML = skillsCards();
+const categoryCards = (base) => '<div class="hm-row">'+categories.map(c => LitLook.chip('#'+base+'/'+c.id, c.title)).join("")+'</div>';
 
 const panel = (title,body) => '<section class="panel"><h2>'+title+'</h2>'+body+'</section>';
 const list = (items,tag="ul") => '<'+tag+'>'+items.map(item=>'<li>'+item+'</li>').join("")+'</'+tag+'>';
@@ -86,20 +81,99 @@ function syllabus() {
 function lessonView(id) {
   const [category,lessonId,title,explanation,example,prompt,answer] = lesson(id);
   const complete = saved.lessons.includes(lessonId);
-  return panel("Learn the skill",'<p>'+explanation+'</p><div class="steps" aria-label="Study sequence"><span>Read the task</span><span>Pick a detail</span><span>Explain your choice</span></div><h3>Worked example</h3><div class="example">'+example+'</div><h3>Try it</h3><p>'+prompt+'</p><details><summary>Reveal a sample response</summary><p>'+answer+'</p></details><p id="lesson-status" aria-live="polite">'+(complete?"Completed":"")+'</p><div class="actions"><button id="complete" class="primary" type="button" '+(complete?"disabled":"")+'>Mark complete</button><a class="secondary" href="#practice/'+category+'">Practise '+cat(category).title.toLowerCase()+'</a></div>');
+  const steps = lessonTeaching[lessonId];
+  const teaching = steps ? '<h3>How to apply it</h3><ol>' + steps.map(step=>'<li><p>'+step+'</p></li>').join("") + '</ol>' : '';
+  return panel("Learn the skill",'<p>'+explanation+'</p>'+teaching+'<h3>Worked example</h3><div class="example lesson-worked">'+example+'</div><h3>Try it</h3><p>'+prompt+'</p><details><summary>Reveal a sample response</summary><p>'+answer+'</p></details><p id="lesson-status" aria-live="polite">'+(complete?"Completed":"")+'</p><div class="actions"><button id="complete" class="primary" type="button" '+(complete?"disabled":"")+'>Mark complete</button><a class="secondary" href="#practice/'+category+'">Practise '+cat(category).title.toLowerCase()+'</a></div>')+lessonExtrasHtml(lessonId);
+}
+
+// Long pages get a row of jump links to their sections.
+function addPageJumps() {
+  const page = $("#page");
+  const heads = [...page.querySelectorAll(".page > .panel > h2, .page > section > h2, .page > .panel > header > h2")].filter(h=>h.textContent.trim());
+  if (heads.length < 4) return;
+  const links = heads.map((h,i)=>{
+    h.id ||= "part-"+i+"-"+h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,40);
+    return '<a href="#'+location.hash.slice(1)+'" data-jump="'+h.id+'">'+h.textContent.trim()+'</a>';
+  }).join("");
+  page.querySelector(".page-head").insertAdjacentHTML("afterend",'<nav class="page-jumps" aria-label="On this page"><span>On this page</span>'+links+'</nav>');
+  page.querySelector(".page-jumps").addEventListener("click",event=>{
+    const jump = event.target.closest("[data-jump]");
+    if (!jump) return;
+    event.preventDefault();
+    const target = document.getElementById(jump.dataset.jump);
+    target.setAttribute("tabindex","-1");
+    target.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+    target.focus({preventScroll:true});
+  });
+}
+
+// Richer teaching for a lesson (lesson-extras.js): key terms, a weak and a strong answer, common mistakes, a check and set poems.
+function lessonExtrasHtml(id) {
+  const x = typeof lessonExtras === "object" ? lessonExtras[id] : null;
+  if (!x) return "";
+  const m = x.model;
+  return (x.terms?.length ? panel("Key terms",'<dl class="lesson-terms">'+x.terms.map(([term,meaning])=>'<div><dt>'+term+'</dt><dd>'+meaning+'</dd></div>').join("")+'</dl>') : "")+
+    (m ? panel("Weak answer, strong answer",'<figure class="lesson-extract"><blockquote>'+m.extract.split("\n").join("<br>")+'</blockquote><figcaption>'+m.source+'</figcaption></figure><p class="lesson-question"><b>Question:</b> '+m.question+'</p>'+
+      '<div class="lesson-compare"><div class="lesson-weak"><h3>Weak</h3><p>'+m.weak+'</p></div><div class="lesson-strong"><h3>Strong</h3><p>'+m.strong+'</p></div></div><h3>Why the strong one scores higher</h3>'+list(m.why)) : "")+
+    (x.mistakes?.length ? '<section class="panel lesson-mistakes"><h2>Watch out: common mistakes</h2>'+list(x.mistakes)+'</section>' : "")+
+    (x.check?.length ? '<section class="panel lesson-check" aria-live="polite"><h2>Check your understanding</h2><div class="lesson-check-body"></div></section>' : "")+
+    (x.poems?.length ? panel("Use it on a set poem",'<ul class="lesson-poems">'+x.poems.map(p=>'<li>'+link("#poem/"+p.key,p.label)+'</li>').join("")+'</ul>') : "");
+}
+
+function wireLessonCheck(id) {
+  const items = typeof lessonExtras === "object" ? lessonExtras[id]?.check : null;
+  const host = document.querySelector(".lesson-check-body");
+  if (!items || !host) return;
+  let at = 0, right = 0;
+  const show = () => {
+    if (at >= items.length) {
+      host.innerHTML = '<p class="lesson-check-score">'+right+' / '+items.length+'</p><p>'+(right===items.length?"All correct.":"Reread the steps and key terms for the ones you missed.")+'</p><button type="button" class="secondary" data-check="again">Try again</button>';
+      return;
+    }
+    const item = items[at];
+    host.innerHTML = '<p class="lesson-check-meta">Question '+(at+1)+' of '+items.length+'</p><fieldset><legend>'+item.q+'</legend>'+item.options.map((o,i)=>'<button type="button" class="lesson-check-option" data-option="'+i+'">'+o+'</button>').join("")+'</fieldset><p class="lesson-check-why" hidden></p>';
+  };
+  host.onclick = event => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (button.dataset.check === "again") { at = 0; right = 0; return show(); }
+    if (button.dataset.check === "next") { at++; return show(); }
+    const item = items[at];
+    const pick = Number(button.dataset.option);
+    if (pick === item.answer) right++;
+    const les = lesson(id);
+    if (window.LitMistakes) LitMistakes.record({src:"lesson/"+id, where:"Lesson · "+(les ? les[2] : id), href:"#lesson/"+id, q:item.q, options:item.options, answer:item.answer, chosen:pick, why:item.why});
+    host.querySelectorAll(".lesson-check-option").forEach((option,i)=>{
+      option.disabled = true;
+      if (i === item.answer) option.dataset.result = "correct";
+      else if (i === pick) option.dataset.result = "incorrect";
+    });
+    const why = host.querySelector(".lesson-check-why");
+    why.hidden = false;
+    why.innerHTML = '<b>'+(pick===item.answer?"Correct.":"Not quite.")+'</b> '+item.why;
+    why.insertAdjacentHTML("afterend",'<button type="button" class="primary" data-check="next">'+(at+1<items.length?"Next question":"See your score")+'</button>');
+  };
+  show();
 }
 
 function lessonList(category) {
   if (!category) return categoryCards("lessons");
-  return lessons.filter(l=>l[0]===category).map(l=>panel(l[2],'<p>'+l[3]+'</p><a class="secondary" href="#lesson/'+l[1]+'">'+(saved.lessons.includes(l[1])?"Review lesson":"Open lesson")+'</a>')).join("");
+  return '<ol class="lesson-rows">'+lessons.filter(l=>l[0]===category).map((l,i)=>{
+    const done = saved.lessons.includes(l[1]);
+    return '<li><a href="#lesson/'+l[1]+'"'+(done?' data-done':'')+'><b aria-hidden="true">'+(i+1)+'</b><span><strong>'+l[2]+'</strong><small>'+l[3]+'</small></span><i>'+(done?"Done · review":"Start")+' <span aria-hidden="true">→</span></i></a></li>';
+  }).join("")+'</ol>';
 }
 function practice(category) {
-  if (!category) return panel("Writing practice",'<p>Practise a poetry or set-text response with a timer and word counter.</p><div class="actions"><a class="primary" href="#timed/poetry">Poetry skills</a><a class="secondary" href="#timed/texts">Set-text skills</a><a class="secondary" href="#timed/unseen">Unseen prose</a><a class="secondary" href="#anthology">Songs of Ourselves</a><a class="secondary" href="#mcq">Multiple-choice practice</a></div>')+categoryCards("practice")+panel("Exam-style practice",'<p>Start with a topic quiz, then apply the skill to an original timed prompt or a Cambridge paper from your exam series.</p>'+list([download("timed-practice.txt","Timed practice prompts by topic"),link("#resources","Official past papers and mark schemes")]));
+  // the ways to practise, then the short quizzes on each skill
+  if (!category) return '<div class="ps-cta">'+LitMenu.pick(["#timed","#mcq","#quotes","#cards","#mistakes","../subjects/key-notes/#english-literature"])+'</div>'+
+    panel("Write on one text",'<div class="hm-row">'+[["timed/volume-1","Set poems"],["timed/hullabaloo","Hullabaloo"],["timed/bank-hullabaloo","Hullabaloo, by chapter"],["timed/midsummer","A Midsummer Night’s Dream"],["timed/poetry","Poetry skills"],["timed/unseen","Unseen prose"]].map(([to,name])=>LitLook.chip("#"+to,name)).join("")+'</div>')+
+    '<section class="panel"><h2>Short skills quizzes</h2>'+categoryCards("practice")+'</section>'+
+    panel("On paper",list([download("timed-practice.txt","Timed practice prompts by topic, to print"),link("#resources","Official past papers and mark schemes")]));
   return quizForm(quizzes[category]);
 }
 
 function quizForm(questions) {
-  return '<form id="quiz" class="panel">'+questions.map(([question,answers],i)=>'<fieldset><legend>'+(i+1)+'. '+question+'</legend>'+answers.map((a,j)=>'<label class="choice"><input type="radio" name="q'+i+'" value="'+j+'" '+(j===0?"required":"")+'> '+a+'</label>').join("")+'<p class="feedback" id="feedback-'+i+'"></p></fieldset>').join("")+'<div class="actions"><button class="primary" type="submit">Check answers</button><button class="secondary" type="reset">Try again</button></div><p id="quiz-result" role="status"></p></form>';
+  return '<form id="quiz" class="panel">'+questions.map(([question,answers],i)=>'<fieldset'+(i ? ' hidden' : '')+'><legend>'+(i+1)+'. '+question+'</legend>'+answers.map((a,j)=>'<label class="choice"><input type="radio" name="q'+i+'" value="'+j+'"> '+a+'</label>').join("")+'<p class="feedback" id="feedback-'+i+'"></p></fieldset>').join("")+'<div class="actions"><button class="primary" type="submit" disabled>Check answers</button><button class="secondary" type="reset">Try again</button></div><p id="quiz-result" role="status"></p></form>';
 }
 
 function progress() {
@@ -107,11 +181,36 @@ function progress() {
   const question = recent && timedTopics[recent.topic]?.questions[recent.question];
   const practicePanel = panel("Writing review",'<p id="next-improvement"></p>'+(question?'<p>'+link("#timed/"+recent.topic+"/"+recent.question,question.prompt)+'</p>': '<p>'+link("#timed","Try a writing question")+'</p>'));
 
-  const count = saved.lessons.length;
+  const revisions = Object.entries(saved.paragraphRevisions || {}).flatMap(([id, records]) => {
+    const [topic, number] = id.split("/");
+    const prompt = timedTopics[topic]?.questions[number]?.prompt;
+    return prompt && records.length ? [link("#timed/" + id, prompt) + " · " + records.length + " saved"] : [];
+  });
+  const revisionPanel = revisions.length ? panel("Paragraph revisions",list(revisions)) : "";
+  const course = LitCourse.progress();
   const recallScores = Object.entries(recallTopics).filter(([id])=>saved.scores["recall/"+id]!==undefined);
   const recallPanel = recallScores.length ? panel("Text and poetry recall scores",list(recallScores.map(([id,topic])=>
     link("#mcq/"+id,topic.title)+" · "+saved.scores["recall/"+id]+" / "+topic.questions.length))) : "";
-  return practicePanel+recallPanel+panel("Lesson progress",'<p>'+count+' of '+lessons.length+' lessons completed.</p><progress aria-label="Completed lessons" max="'+lessons.length+'" value="'+count+'"></progress>'+ (count?list(saved.lessons.map(id=>lesson(id)).filter(Boolean).map(l=>link("#lesson/"+l[1],l[2]))):'<p><a href="#lessons">Choose a lesson to get started</a>.</p>'))+
+  const mine = typeof poemProgress === "function" ? poemProgress() : {};
+  const poems = Object.entries(anthologySets).filter(([id,set])=>set.years.includes(saved.examYear) && (id==="volume-1" || Object.keys(mine).some(key=>key.startsWith(id+"/")))).flatMap(([id,set])=>set.poems.map(([author,title],i)=>({key:id+"/"+i,author,title})));
+  const studied = poems.filter(p=>mine[p.key]);
+  const poemPanel = panel("Poems line by line",'<p>'+studied.length+' of '+poems.length+' poems in your anthology studied.</p><progress aria-label="Poems studied" max="'+poems.length+'" value="'+studied.length+'"></progress>'+
+    (studied.length?list(studied.map(p=>link("#poem/"+p.key,p.title)+" · "+(mine[p.key].out?"best quiz "+mine[p.key].best+" / "+mine[p.key].out:"quiz not tried yet"))):'<p><a href="#anthology">Open the anthology to start</a>.</p>'));
+  const quizzed = studied.filter(p=>mine[p.key].out);
+  const average = quizzed.length ? Math.round(100*quizzed.reduce((sum,p)=>sum+mine[p.key].best/mine[p.key].out,0)/quizzed.length) : null;
+  const stat = (value,label,href) => '<a class="review-stat" href="'+href+'"><b>'+value+'</b><span>'+label+'</span></a>';
+  const toFix = window.LitMistakes ? LitMistakes.count() : 0;
+  const stats = '<div class="review-stats">'+stat(toFix,toFix===1?"mistake to fix":"mistakes to fix","#mistakes")+stat(course.done+"/"+course.total,"lessons done","#course")+stat(studied.length+"/"+poems.length,"poems studied","#anthology")+
+    stat(quizzed.length,"poem quizzes taken","#anthology")+stat(average===null?"–":average+"%","average best poem quiz","#anthology")+'</div>';
+  const topicPanel = panel("Your topics",'<ul class="lit-topics">'+course.topics.map(t=>'<li><a href="#t/'+t.id+'"><b>'+t.name+'</b><span>'+t.done+' / '+t.total+'</span><i style="--w:'+Math.round(t.done/t.total*100)+'%"></i></a>'+
+    (t.next?'<small>'+(t.done?"Next: ":"Start with: ")+link("#l/"+t.next.id,t.next.title)+'</small>':'<small>All done. '+link("#cards/"+t.id,"Go over its flashcards")+'</small>')+'</li>').join("")+'</ul>');
+  const timedStarted = Object.keys(timedDrafts).reverse().flatMap(id=>{
+    const [topic, number] = id.split("/"), q = timedTopics[topic]?.questions[number];
+    return q ? [link("#timed/"+id,q.prompt)] : [];
+  }).slice(0,8);
+  const drafts = [...course.drafts.map(d=>link("#l/"+d.id,d.title)+" · "+d.words+(d.words===1?" word":" words")),...timedStarted];
+  const draftPanel = drafts.length ? panel("Answers you have started",list(drafts)) : "";
+  return stats+topicPanel+draftPanel+practicePanel+revisionPanel+recallPanel+poemPanel+
     panel("Best quiz scores",list(categories.map(c=>link("#practice/"+c.id,c.title)+" · "+(saved.scores[c.id]===undefined?"Awaiting first attempt":saved.scores[c.id]+" / "+quizzes[c.id].length)))+'<p>'+(storageFailed?"Browser storage is unavailable. Progress will last for this session.":"Progress and study activity are stored in this browser.")+'</p><p>Lessons opened: '+(saved.activity.lessonViews||0)+' · Quizzes submitted: '+(saved.activity.quizSubmissions||0)+'</p>');
 }
 
@@ -130,16 +229,24 @@ function resources() {
 }
 
 const descriptions = {
-  syllabus:"Find the assessment route and official syllabus for Literature in English (0475) and your exam year.",
+  syllabus:"The papers for your exam year, what they ask, and Cambridge’s own files.",
+  anthology:"Every set poem. Open one to read it a few lines at a time, with the meaning, methods and themes.",
+  texts:"The novel and the play: every chapter and scene, the key moments and practice questions.",
+  mcq:"Quick recall on the poems, the novel, the play and the techniques. Misses go to Mistakes to fix.",
+  skills:"Poetry, prose, drama and unseen texts, one skill at a time.",
   lessons:"Study a skill, read a worked example and try it yourself.",
-  timed:"Choose a poetry or set-text question and write a timed response. Check your exam-year syllabus for your set texts.",
-  practice:"Answer topic questions and get feedback as soon as you submit.",
-  reference:"Look up literary techniques, analytical vocabulary and structures for different essay tasks.",
-  writing:"See how a task becomes a structured response, then use a template to draft your own.",
-  strategies:"Make a revision plan and practise the decisions you will face under exam conditions.",
-  resources:"Find official exam materials and print study resources for offline revision.",
-  about:"English Study Desk is an independent revision site for students, teachers and families.",
-  progress:"Review your completed lessons and best quiz scores on this device."
+  timed:"Choose a question, write against the clock, then mark your answer.",
+  quotes:"One quotation at a time: say what it shows, how, and check.",
+  practice:"Write, recall and fix. Choose one.",
+  reference:"Techniques, words for analysis and paragraph plans to look up.",
+  writing:"Sample answers with why they work, and templates to start your own.",
+  strategies:"What to do before and during the exam.",
+  resources:"Official exam materials, printable study sheets and the glossary.",
+  about:"An independent revision site for students, teachers and families.",
+  progress:"What you have done, topic by topic, and what to open next. Saved on this device.",
+  mistakes:"Every question you got wrong. Get one right and it leaves the list.",
+  videos:"A film for every chapter of the novel and every scene of the play. Work through them in order.",
+  "history-settings":"Your exam year, text size and colours. Saved on this device."
 };
 const views = {
   syllabus,
@@ -150,6 +257,7 @@ const views = {
   texts:textsView,
   lessons:lessonList,
   practice,
+  quotes:quotePracticeView,
   timed:timedView,
   writing:() => models.map(([title,track,prompt,model,reason])=>panel(title,'<p><strong>'+track+'</strong></p><p>'+prompt+'</p><div class="example model">'+model+'</div><p>'+reason+'</p>')).join("")+panel("Writing templates",'<p>'+download("writing-templates.txt","Download literature response templates")+'</p>'),
   strategies:() => panel("Before the exam",list([
@@ -165,41 +273,53 @@ const views = {
   ])+'<p>'+download("revision-timetable.csv","Download the revision timetable")+'</p>'),
   resources,
   progress,
-  about:() => panel("About the study desk",'<p>English Study Desk was created as an independent, self-paced resource for Literature in English (0475). Cambridge International provides the official syllabus, specimen papers and mark schemes linked here.</p>')+panel("Share feedback",'<p>Prepare a feedback draft to share with a teacher or the person who gave you this site link.</p><form id="contact"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Message<textarea name="message" required></textarea></label><button class="primary" type="submit">Download feedback draft</button><p id="contact-status" role="status"></p></form><p>'+link("https://www.youtube.com/@CambridgeInt","Cambridge International on YouTube")+'</p>')
+  mistakes:() => '<div class="lit-mis-host"></div>',
+  about:() => panel("About the study desk",'<p>English Study Desk was created as an independent, self-paced resource for Literature in English (0475). Cambridge International provides the official syllabus, specimen papers and mark schemes linked here.</p>')+panel("Share feedback",'<p>Prepare a feedback draft to share with a teacher or the person who gave you this site link.</p><p>Questions, ideas or a mistake to report? '+link("https://docs.google.com/forms/d/e/1FAIpQLSf57McBEJnYkM99qsrUHeWS54umPlMcRUQtXr7GAxyG388Tew/viewform","Send feedback with the Literature in English contact form")+'</p><p>'+link("https://www.youtube.com/@CambridgeInt","Cambridge International on YouTube")+'</p>')
 };
+
+const pictures = {syllabus:"exam",anthology:["v1-9","v1-14","v1-5"],texts:["hb-2","md-3"],mcq:"practise",skills:"unseen",lessons:"more",timed:"exam",quotes:"quotes",practice:"practise",reference:"more",writing:"essays",strategies:"exam",resources:"more",about:"more",progress:"mistakes",mistakes:"mistakes",videos:"film","history-settings":"more"};
+const textPictures = {hullabaloo:"novel",midsummer:"play"};
 
 function updateExamYear(event) {
   saved.examYear = Number(event.target.value);
   persist();
   render();
-  $(/^#(?:syllabus|anthology)/.test(location.hash) ? "#page .exam-year" : "#home-exam-year .exam-year").focus();
+  $(/^#(?:syllabus|anthology|texts)/.test(location.hash) ? "#page .exam-year" : "#home-exam-year .exam-year").focus();
 }
 
 function render() {
+  stopSetTextPlayer();
   clearInterval(timerInterval);
   const [raw, sub, detail] = location.hash.slice(1).split("/");
+  if (typeof LitCourse === "object" && LitCourse.render(raw, sub, detail)) return;
   const route = raw === "lesson" && lesson(sub) ? "lesson" : Object.hasOwn(titles,raw) ? raw : "home";
+  if (route === "home") return void LitCourse.render("home");   // an address the site does not know
   const currentLesson = route === "lesson" ? lesson(sub) : null;
   const category = ["practice","lessons"].includes(route) ? cat(sub) : null;
-  const title = currentLesson?.[2] || category?.title || titles[route];
-  document.title = route==="home" ? "English Study Desk | Cambridge IGCSE Literature (0475)" : title+" | English Study Desk";
-  document.querySelectorAll(".nav nav a").forEach(a=>{
-    if (a.hash==="#"+(route==="lesson"?"lessons":route==="timed"?"practice":route)) a.setAttribute("aria-current","page");
-    else a.removeAttribute("aria-current");
-  });
-  $("#home").hidden = route !== "home";
-  $("#page").hidden = route === "home";
-  $("#home-progress").textContent = saved.lessons.length ? saved.lessons.length+" of "+lessons.length+" lessons completed." : "Your lesson and quiz progress will appear here.";
+  const guide = route === "texts" && Object.hasOwn(setTextGuides, sub) ? setTextGuides[sub] : null;
+  const poemEntry = route === "poem" ? poemEntryFor(sub, detail) : null;
+  const videoTitle = route === "video" && typeof LitVideo === "object" ? LitVideo.titleFor(sub, Number(detail)) : null;
+  if (route === "video" && !videoTitle) { location.replace("#videos"); return; }
+  const title = currentLesson?.[2] || category?.title || guide?.title || poemEntry?.poem[1] || videoTitle || titles[route];
+  document.title = title+" | Literature Desk";
+  document.body.dataset.litRoute = route;
+  $("#page").hidden = false;
+  $("#history-settings").hidden = route !== "history-settings";
   $("#home-exam-year").innerHTML = examYearPicker();
   $("#home-exam-year .exam-year").onchange = updateExamYear;
-  updateResume();
-  if (route === "home") return;
-  const trail = currentLesson
-    ? " / "+link("#lessons","Lessons")+" / "+link("#lessons/"+currentLesson[0],cat(currentLesson[0]).title)
-    : category ? " / "+link("#"+route,titles[route]) : "";
+  const text = textPictures[sub], shown = title.replace(/&/g,"&amp;");
+  const trail = currentLesson ? [["#course/skills","Unseen & essays"]]
+    : category || guide ? [["#"+route,titles[route]]]
+    : route === "poem" ? [["#course/poetry","Poetry"],["#anthology",titles.anthology]]
+    : route === "video" ? [["#videos",titles.videos],["#texts/"+sub,setTextGuides[sub].title]] : [];
   if (currentLesson) count("lessonViews");
-  $("#page").innerHTML = '<div class="crumb" aria-label="Breadcrumb">'+link("#home","Home")+trail+' / '+title+'</div><h1 class="page-title" tabindex="-1">'+title+'</h1><p class="intro">'+(descriptions[route]||"")+'</p>'+
-    (currentLesson ? lessonView(sub) : views[route](["skills","texts","mcq"].includes(route) ? sub : category?.id));
+  const head = LitLook.head({crumbs:[["#course","Literature"],...trail,["",title]],title:shown,
+    text:guide || poemEntry || category || route === "video" ? "" : descriptions[route] || "",
+    pic:poemEntry ? LitLook.lessonPlate({"volume-1":"v1-","volume-2-part-3":"v2-","volume-3":"v3-"}[sub]+Number(detail)) : route === "video" ? "film" : ["texts","timed","mcq"].includes(route) && text || pictures[route] || "",
+    kicker:poemEntry ? poemEntry.poem[0] : guide ? textLibrary[sub].author : route === "video" ? setTextGuides[sub].title : ""});
+  const body = currentLesson ? lessonView(sub) : route === "poem" ? poemLinesView(sub, detail) : route === "videos" ? LitVideo.hub(sub) : route === "video" ? LitVideo.lessonView(sub, Number(detail)) : route === "history-settings" ? "" : views[route](["skills","texts","mcq"].includes(route) ? sub : category?.id);
+  $("#page").innerHTML = '<div class="page">'+head+body+'</div>';
+  if (currentLesson) wireLessonCheck(sub);
   if (currentLesson) $("#complete").onclick = () => {
     saved.lessons.push(sub);
     persist();
@@ -209,26 +329,26 @@ function render() {
   if (route==="practice" && category) wireQuiz(category.id);
   if (route==="mcq" && sub==="bank") wireLiteratureBank(detail);
   if (route==="mcq" && Object.hasOwn(recallTopics,sub)) wireQuiz("recall/"+sub,recallTopics[sub].questions);
+  if (route==="quotes") wireQuotePractice();
   if (route==="timed") wireTimed(detail === undefined ? sub : sub+"/"+detail);
   if (route==="anthology") wireAnthology();
+  if (route==="poem") wirePoemLines(sub, detail);
+  if (route==="video") LitVideo.wireLesson(sub, Number(detail));
+  if ((route==="texts" && sub) || route==="reference") addPageJumps();
   if (route==="reference") wireWritingReference();
-  if (route==="syllabus" || route==="anthology") $("#page .exam-year").onchange = updateExamYear;
+  if (guide) {
+    wireSetTextPlayer(sub);
+    wireSetTextCoverage(sub);
+  }
+  if (route==="syllabus" || route==="anthology" || route==="texts") $("#page .exam-year").onchange = updateExamYear;
+  if (route==="mistakes" && window.LitMistakes) LitMistakes.wire($("#page"));
   if (route==="progress") $("#next-improvement").textContent = saved.improvement || "Save an improvement after reviewing a response.";
-  if (route==="about") $("#contact").onsubmit = event => {
-    event.preventDefault();
-    const draft = new FormData(event.target);
-    const blob = new Blob(["English Study Desk feedback\n\nName: "+draft.get("name")+"\nEmail: "+draft.get("email")+"\n\n"+draft.get("message")+"\n"],{type:"text/plain"});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "study-desk-feedback.txt";
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-    $("#contact-status").textContent = "Feedback draft prepared.";
-  };
 }
-function wireQuiz(category,questions = quizzes[category]) {
+async function wireQuiz(category,questions = quizzes[category]) {
   const form = $("#quiz");
+  const {mountQuizPages} = await import("../subjects/english/quiz-pages.mjs");
+  if (!form.isConnected) return;
+  mountQuizPages(form, [...form.querySelectorAll("fieldset")]);
   form.onsubmit = event => {
     event.preventDefault();
     const answers = new FormData(form);
@@ -237,15 +357,23 @@ function wireQuiz(category,questions = quizzes[category]) {
       const answer = answers.get("q"+i);
       const right = answer !== null && Number(answer) === correct;
       score += Number(right);
+      if (answer !== null && window.LitMistakes) {
+        const recall = category.startsWith("recall/"), topic = recall ? recallTopics[category.slice(7)] : null, cat = recall ? null : categories.find(c => c.id === category);
+        LitMistakes.record({src:category, where:(recall ? topic && topic.title : cat && cat.title)+" quiz", href:recall ? "#mcq/"+category.slice(7) : "#practice/"+category, q:questions[i][0], options:questions[i][1], answer:correct, chosen:Number(answer), why:explanation});
+      }
       const response = $("#feedback-"+i);
       response.dataset.result = right ? "correct" : "incorrect";
-      response.textContent = (right ? "Correct. " : "Incorrect. Correct answer: "+options[correct]+" — ") + explanation;
+      response.textContent = (right ? "Correct. " : "Incorrect. Correct answer: "+options[correct]+" ") + explanation;
+      response.parentNode.querySelectorAll(".choice").forEach((label,j)=>{ if (j === correct) label.dataset.result = "right"; else if (answer !== null && j === Number(answer)) label.dataset.result = "wrong"; else delete label.dataset.result; });
     });
     saved.scores[category] = Math.max(saved.scores[category] || 0,score);
     count("quizSubmissions");
     $("#quiz-result").textContent = "You scored "+score+" out of "+questions.length+". "+(storageFailed?"Score saved for this session.":"Your best score is saved.");
   };
+  // a new answer to a marked question takes its marks away until it is checked again
+  form.onchange = event => event.target.closest("fieldset")?.querySelectorAll(".choice").forEach(label => delete label.dataset.result);
   form.onreset = () => {
+    form.querySelectorAll(".choice").forEach(label => delete label.dataset.result);
     form.querySelectorAll(".feedback").forEach(el=>{
       el.textContent="";
       delete el.dataset.result;
@@ -256,15 +384,15 @@ function wireQuiz(category,questions = quizzes[category]) {
 const search = $("#search");
 const dialog = $("#search-dialog");
 const index = [
-  ...Object.entries(titles).map(([id,title])=>[id,title,descriptions[id]||""]),
-  ...Object.keys(textLibrary).map(id=>["texts/"+id,timedTopics[id].title,textLibrary[id].author]),
-  ...Object.entries(anthologySets).flatMap(([id,set])=>set.poems.map(([author,title],i)=>["timed/"+id+"/"+i,title,author+" Songs of Ourselves "+set.title])),
+  ...Object.entries(titles).filter(([id])=>!["poem","home","video"].includes(id)).map(([id,title])=>[id,title,descriptions[id]||""]),
+  ...Object.keys(textLibrary).map(id=>["texts/"+id,timedTopics[id].title,textLibrary[id].author+" plot characters themes chapters scenes analysis video"]),
+  ...Object.entries(anthologySets).flatMap(([id,set])=>set.poems.map(([author,title],i)=>["poem/"+id+"/"+i,title+" · line by line",author+" Songs of Ourselves "+set.title+" poem notes analysis"])),
   ["mcq/bank","Literature question bank","Multiple-choice poetry prose drama unseen"],
   ...Object.entries(recallTopics).map(([id,topic])=>["mcq/"+id,topic.title+" quiz","MCQ recall multiple choice"]),
   ["timed/poetry","Poetry skills writing practice","Unseen poetry imagery sound structure timer word counter"],
   ["timed/texts","Set-text writing practice","Hullabaloo in the Guava Orchard A Midsummer Night’s Dream"],
   ["syllabus/0475","0475 literature papers","paper 1 poetry prose paper 2 drama unseen coursework"],
-  ...lessons.map(([id,slug,title,desc])=>["lesson/"+slug,title,id+" "+desc]),
+  ...(typeof LitCourse === "object" ? [["course","Course: every topic and lesson","lessons poetry prose drama unseen essays"],["cards","Flashcards","cards recall spaced review"],...LitCourse.ALL.map(l=>["l/"+l.id,l.code+" "+l.title,(l.poet||"")+" "+LitCourse.T[l.topic].name+" lesson film notes exam question"])] : lessons.map(([id,slug,title,desc])=>["lesson/"+slug,title,id+" "+desc])),
   ...categories.map(c=>["practice/"+c.id,c.title+" quiz",c.desc]),
   ...glossary.map(([term,meaning])=>["resources",term+" · Glossary",meaning])
 ];
@@ -288,6 +416,6 @@ window.addEventListener("hashchange",()=>{
   if (location.hash === "#main") return;
   render();
   window.scrollTo(0,0);
-  ($("#page").hidden ? $("#main") : $(".page-title"))?.focus({preventScroll:true});
+  ($(".page-title") || $("#main"))?.focus({preventScroll:true});
 });
 literatureSectionBank.then(render, render);

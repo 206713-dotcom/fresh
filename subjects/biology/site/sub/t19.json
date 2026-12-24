@@ -1,0 +1,1552 @@
+{
+ "topic": "t19",
+ "subtopics": [
+  {
+   "code": "19.1",
+   "title": "Energy flow",
+   "from": [
+    "lesson-t19",
+    "lesson-t19-detail-energy",
+    "lesson-gis-y10-food-chains"
+   ],
+   "first": "Almost all life on Earth runs on energy from the Sun. Producers trap light energy and store it as chemical energy, which passes along food chains when organisms are eaten. At every stage some energy is transferred to the environment, mostly as heat, so energy flows through an ecosystem and is never recycled.",
+   "notes": [
+    "## The Sun: the source of energy",
+    "!key The Sun is the principal source of energy input to biological systems.",
+    "- Light energy from the Sun reaches the Earth continuously.",
+    "- Only a small part of it is trapped by producers: some light is reflected, some passes through leaves, some falls on bare ground and some is of wavelengths that chlorophyll does not absorb well.",
+    "## Light energy becomes chemical energy",
+    "- **Producers** (plants and algae) absorb light energy with **chlorophyll**.",
+    "- In **photosynthesis** they transfer it to **chemical energy** stored in glucose and the other organic compounds they make (starch, cellulose, proteins, fats).",
+    "- Some of this chemical energy is released in the plant's own respiration; the rest becomes new biomass, which is the only part available to herbivores.",
+    "## Energy passes along food chains",
+    "- When an animal eats a plant or another animal, chemical energy in the food's organic compounds is transferred to the consumer.",
+    "- **Decomposers** obtain chemical energy from dead organisms and waste such as faeces and fallen leaves.",
+    "## Energy is transferred to the environment",
+    "- At every stage organisms **respire**, releasing energy from organic compounds. Much of it is used for movement, growth and keeping warm, and it ends up as **heat** in the surroundings.",
+    "- Eventually **all** the energy that entered the food chain as light is transferred to the environment as heat.",
+    "- Heat cannot be used by producers, so energy is **not recycled**. An ecosystem needs a constant input of light energy.",
+    "!eq light energy (Sun) -> chemical energy in producers -> chemical energy in consumers and decomposers -> heat to the environment",
+    "## Energy flows; nutrients cycle",
+    "| Feature | Energy | Carbon and nitrogen |",
+    "| Enters the ecosystem as | Light from the Sun | Already present on Earth |",
+    "| Passes between organisms by | Feeding, as chemical energy | Feeding, in organic compounds |",
+    "| Leaves organisms as | Heat to the surroundings | Carbon dioxide, ammonium ions, urea |",
+    "| Used again by producers? | No: flows in one direction | Yes: recycled |",
+    "!warn Energy is not used up, made or recycled: it is transferred, finally to the surroundings as heat."
+   ],
+   "watch": [
+    "Saying energy is recycled. Only chemical elements such as carbon and nitrogen are recycled; energy leaves as heat.",
+    "Saying plants get their energy from the soil. Producers trap light energy from the Sun.",
+    "Saying energy is used up or lost from the ecosystem without saying where it goes. It is transferred to the environment as heat."
+   ],
+   "marks": [
+    [
+     "Principal source of energy for biological systems",
+     "the **Sun**"
+    ],
+    [
+     "Form of energy absorbed by producers",
+     "**light** energy ; absorbed by **chlorophyll**"
+    ],
+    [
+     "What photosynthesis does to the energy",
+     "transfers light energy to **chemical energy** ; in **glucose** / organic compounds / biomass"
+    ],
+    [
+     "How energy passes to consumers",
+     "by **feeding** / eating ; as **chemical energy** in food"
+    ],
+    [
+     "How energy eventually leaves living organisms",
+     "**respiration** releases energy ; transferred to the **environment** as **heat**"
+    ],
+    [
+     "Why an ecosystem needs a constant supply of sunlight",
+     "energy is **not recycled** ; heat **cannot be used** by producers"
+    ],
+    [
+     "Energy flow compared with carbon",
+     "energy **flows** in one direction ; carbon is **recycled**"
+    ]
+   ]
+  },
+  {
+   "code": "19.2",
+   "title": "Food chains and food webs",
+   "from": [
+    "lesson-gis-y10-food-chains",
+    "lesson-t19-detail-energy",
+    "lesson-gis-y10-pyramids",
+    "lesson-t19-detail-cycles"
+   ],
+   "first": "A food chain shows how energy passes from a producer to a series of consumers; many chains linked together make a food web. Each step is a trophic level. Because so much energy is lost at each step, the amount of living material and energy falls up the chain, which pyramids of numbers, biomass and energy show.",
+   "notes": [
+    "## Feeding roles",
+    "!def Producer | An organism that makes its own organic nutrients, usually using energy from sunlight, through photosynthesis.",
+    "!def Consumer | An organism that gets its energy by feeding on other organisms.",
+    "!def Herbivore | An animal that gets its energy by eating plants.",
+    "!def Carnivore | An animal that gets its energy by eating other animals.",
+    "!def Decomposer | An organism that gets its energy from dead or waste organic material.",
+    "- Decomposers are mainly **bacteria** and **fungi**. They secrete enzymes onto dead material, digest it outside their cells and absorb the products.",
+    "- An omnivore, such as a human, eats both plants and animals, so it can feed at more than one trophic level.",
+    "## Food chains",
+    "!def Food chain | A diagram showing the transfer of energy from one organism to the next, beginning with a producer.",
+    "!eq grass -> grasshopper -> frog -> snake -> hawk",
+    "- Each **arrow** shows the direction of **energy transfer**: it points from the organism eaten to the organism that eats it.",
+    "- The chain begins with the producer. The Sun supplies the energy but is not an organism in the chain.",
+    "- To construct a chain from a description, start with the producer and add each consumer in order.",
+    "## Trophic levels",
+    "!def Trophic level | The position of an organism in a food chain, food web or ecological pyramid.",
+    "Consumers may be classed as primary, secondary, tertiary and quaternary according to their position in a food chain.",
+    "| Trophic level | Name | Example (chain above) | Feeding type |",
+    "| 1 | Producer | Grass | Photosynthesis |",
+    "| 2 | Primary consumer | Grasshopper | Herbivore |",
+    "| 3 | Secondary consumer | Frog | Carnivore |",
+    "| 4 | Tertiary consumer | Snake | Carnivore |",
+    "| 5 | Quaternary consumer | Hawk | Carnivore |",
+    "## Food webs",
+    "!def Food web | A network of interconnected food chains.",
+    "- A web shows that most animals eat, and are eaten by, more than one species.",
+    "- One organism can be at different trophic levels in different chains: always say which chain you mean.",
+    "- To count food chains, start at each producer and follow every route to a top consumer.",
+    "!exam Predicting a change: follow the arrows one link at a time. If frogs are removed, grasshoppers may increase (fewer eaten), grass may decrease (more eaten), and hawks may eat more of another prey. Use may or could, and give a reason for each step.",
+    "## Human impact on food webs",
+    "- **Overharvesting** a food species (for example overfishing) makes its population fall. Its predators lose a food source and may decline or switch prey; the organisms it fed on may increase.",
+    "- **Introducing a foreign species** to a habitat: it may have no natural predators, so it increases rapidly; it may eat native species or compete with them for food and space. Native species have not adapted to it.",
+    "- Either change can pass through several links of the web.",
+    "## Pyramids of numbers and biomass",
+    "- A **pyramid of numbers** shows the number of organisms at each trophic level, as horizontal bars with the producer at the bottom.",
+    "- A **pyramid of biomass** shows the mass of living material (usually dry mass) at each trophic level.",
+    "- Drawing: bars stacked with producers at the base, each bar's width proportional to the number or the biomass, each bar labelled.",
+    "- A pyramid of numbers can have an odd shape: one oak tree supports thousands of caterpillars, so the producer bar is narrow; many parasites can live on one host.",
+    "| Trophic level | Organism | Number | Dry biomass / kg |",
+    "| Producer | Oak tree | 1 | 2000 |",
+    "| Primary consumer | Caterpillars | 20000 | 2 |",
+    "| Secondary consumer | Blue tits | 20 | 0.06 |",
+    "!key Advantage of a pyramid of biomass over a pyramid of numbers: it takes into account the size (mass) of the organisms, so a large producer such as a tree does not distort it, and it is usually pyramid-shaped.",
+    "- Biomass is measured as **dry mass** because water content varies. Drying kills the organisms, so only small samples are taken and scaled up.",
+    "## Pyramids of energy [Extended]",
+    "- A **pyramid of energy** shows the energy transferred to each trophic level per unit area per unit time, for example kJ per m² per year.",
+    "- It is **never inverted**: no trophic level can receive more energy than the level below supplied.",
+    "| Pyramid | Each bar shows | Can it be inverted? | Main weakness |",
+    "| Numbers | Number of organisms | Yes | Ignores size |",
+    "| Biomass | Dry mass of organisms | Occasionally | A snapshot at one time |",
+    "| Energy | Energy transferred per area per year | Never | Hard to measure |",
+    "Advantages of a pyramid of energy over numbers or biomass:",
+    "- it takes into account the **size** of organisms and **how much energy** each gram of biomass contains;",
+    "- it includes **time**, so it shows how much energy flows through each level over a year, not just what is present at one moment (a biomass sample can show fewer, fast-reproducing phytoplankton than the zooplankton that eat them);",
+    "- it is always pyramid-shaped, and food chains can be **compared fairly**.",
+    "## Why energy transfer is inefficient [Extended]",
+    "Usually only about 10% of the energy in one trophic level is transferred to the next. The rest is lost:",
+    "- **respiration**: energy released is used for movement and other processes and is lost as **heat**;",
+    "- **parts not eaten**, such as roots, bones and wood;",
+    "- **egestion**: undigested food leaves in faeces;",
+    "- **excretion**: energy in urea and other wastes.",
+    "!eq efficiency (%) -> energy transferred to the next level ÷ energy in the level below × 100",
+    "- Example: grass 20 000 kJ per m² per year; rabbits 1 600 kJ per m² per year. Efficiency = 1600 ÷ 20000 × 100 = 8%.",
+    "## Why food chains are short [Extended]",
+    "- Energy is lost at every transfer, so the energy available falls at each trophic level.",
+    "- After four or so transfers there is too little energy left to support a population of another level, so food chains usually have **fewer than five trophic levels**.",
+    "## Eating crops or livestock [Extended]",
+    "- It is more energy efficient for humans to eat crop plants than livestock fed on crop plants.",
+    "- Eating crops makes the food chain **shorter**: there is one fewer trophic level, so the energy losses of the livestock (respiration, heat, movement, egestion, excretion) are avoided.",
+    "- So more of the energy trapped by the crop reaches humans, and the same area of land feeds more people."
+   ],
+   "watch": [
+    "Drawing food chain arrows from the eater to the eaten. Arrows show energy flow, towards the consumer.",
+    "Starting a food chain with the Sun. The chain begins with the producer.",
+    "Saying energy is used up between levels. It is transferred to the environment, mainly as heat from respiration.",
+    "Naming a trophic level in a web without saying which chain. An animal can be a secondary consumer in one chain and tertiary in another.",
+    "Saying a pyramid of biomass is the number of organisms. Biomass is the mass (usually dry mass) of living material."
+   ],
+   "marks": [
+    [
+     "Define food chain",
+     "shows the **transfer of energy** from one organism to the next ; beginning with a **producer**"
+    ],
+    [
+     "Define food web",
+     "a **network** of **interconnected food chains**"
+    ],
+    [
+     "Define producer",
+     "makes its own **organic nutrients** ; usually using energy from **sunlight** ; through **photosynthesis**"
+    ],
+    [
+     "Define consumer, herbivore and carnivore",
+     "consumer: gets energy by **feeding on other organisms** ; herbivore: eats **plants** ; carnivore: eats **other animals**"
+    ],
+    [
+     "Define decomposer",
+     "gets its energy from **dead or waste organic material**"
+    ],
+    [
+     "Define trophic level",
+     "the **position** of an organism in a **food chain, food web or ecological pyramid**"
+    ],
+    [
+     "Effect of overharvesting a fish on its predator",
+     "predator population **decreases** / switches prey ; **less food** available"
+    ],
+    [
+     "Effect of an introduced species",
+     "**no natural predators** so increases ; **eats** / **competes with** native species"
+    ],
+    [
+     "Advantage of a pyramid of biomass over numbers",
+     "takes into account the **size / mass** of organisms ; e.g. one **large tree** does not distort it"
+    ],
+    [
+     "Advantages of a pyramid of energy [Extended]",
+     "never **inverted** ; includes **time** / energy per year ; takes into account **energy content** of biomass ; allows **comparison**"
+    ],
+    [
+     "Why energy transfer is inefficient [Extended]",
+     "energy lost as **heat** from **respiration** ; **parts not eaten** ; **egestion** / faeces ; **excretion**"
+    ],
+    [
+     "Why food chains usually have fewer than five trophic levels [Extended]",
+     "energy **lost at each level** ; **not enough energy** left to support another level"
+    ],
+    [
+     "Why eating crops is more energy efficient than eating livestock [Extended]",
+     "**shorter food chain** / one **fewer trophic level** ; avoids energy **lost by livestock** (respiration, heat) ; **more energy** reaches humans / feeds more people"
+    ]
+   ]
+  },
+  {
+   "code": "19.3",
+   "title": "Nutrient cycles",
+   "from": [
+    "lesson-gis-y10-carbon-cycle",
+    "lesson-t19-detail-cycles",
+    "lesson-gis-y10-nitrogen-cycle"
+   ],
+   "first": "Unlike energy, chemical elements are recycled. Carbon moves between carbon dioxide in the air and organic compounds in living things; nitrogen moves between nitrogen gas, ions in the soil and proteins. Microorganisms carry out many of the key steps.",
+   "notes": [
+    "## The carbon cycle",
+    "The syllabus limits the carbon cycle to six processes.",
+    "| Process | Carried out by | Carbon moves from | Carbon moves to |",
+    "| Photosynthesis | Plants and algae | Carbon dioxide in the air | Carbohydrates and other organic compounds in producers |",
+    "| Feeding | Consumers | Organic compounds in food | Organic compounds in the consumer |",
+    "| Respiration | All organisms: plants, animals, decomposers | Organic compounds | Carbon dioxide in the air |",
+    "| Decomposition | Decomposers (bacteria, fungi) | Dead organisms and waste | Decomposers, then air as carbon dioxide |",
+    "| Formation of fossil fuels | Burial, heat and pressure over millions of years | Undecayed remains | Coal, oil, natural gas |",
+    "| Combustion | Burning | Fossil fuels and wood | Carbon dioxide in the air |",
+    "- **Photosynthesis** is the only process in the cycle that removes carbon dioxide from the air.",
+    "- **Respiration** by plants, animals and decomposers, and **combustion**, return carbon dioxide to the air.",
+    "- Plants respire all the time, day and night, as well as photosynthesising in the light.",
+    "## Fossil fuels",
+    "- When dead organisms are buried before decomposers can break them down, often where there is little oxygen (waterlogged swamps, sea floor), decay is prevented.",
+    "- Over millions of years heat and pressure turn the remains into **coal, oil and natural gas**, which store carbon fixed by photosynthesis long ago.",
+    "- **Combustion** releases this carbon as carbon dioxide far faster than new fossil fuels form.",
+    "!key Burning fossil fuels and cutting down forests increase the carbon dioxide concentration of the atmosphere: more carbon dioxide is added and less is removed.",
+    "## Why nitrogen matters [Extended]",
+    "- Nitrogen is needed to make **amino acids** and so **proteins** (including enzymes); it is also in DNA.",
+    "- Air is about 78% nitrogen gas, but plants and animals cannot use nitrogen gas directly.",
+    "- Plants absorb **nitrate ions** from the soil through root hair cells (by active transport); animals obtain nitrogen by eating protein.",
+    "## The nitrogen cycle [Extended]",
+    "- **Nitrogen fixation**: nitrogen gas is converted into nitrogen compounds by **lightning** and by **nitrogen-fixing bacteria**, which live free in the soil or in the **root nodules** of legumes (peas, beans, clover).",
+    "- **Absorption of nitrate ions** by plant roots.",
+    "- **Production of amino acids and proteins**: plants use nitrate (and glucose) to make amino acids, then proteins.",
+    "- **Feeding and digestion of proteins**: animals eat plants or other animals and digest the proteins to amino acids, which they absorb and build into their own proteins.",
+    "- **Deamination**: excess amino acids are broken down in the liver; the nitrogen-containing part forms **urea**, which is excreted.",
+    "- **Decomposition**: decomposers break down plant and animal protein (in dead organisms) and urea in waste to **ammonium ions**.",
+    "- **Nitrification**: **nitrifying bacteria** convert ammonium ions to nitrite ions and then to **nitrate ions**. They need oxygen.",
+    "- **Denitrification**: **denitrifying bacteria** convert nitrate ions back to **nitrogen gas**. They are most active where oxygen is lacking, such as waterlogged soil.",
+    "## Roles of microorganisms in the nitrogen cycle [Extended]",
+    "| Microorganisms | Process | Change |",
+    "| Decomposers (bacteria and fungi) | Decomposition | Protein and urea → ammonium ions |",
+    "| Nitrifying bacteria | Nitrification | Ammonium ions → nitrite → nitrate ions |",
+    "| Nitrogen-fixing bacteria | Nitrogen fixation | Nitrogen gas → nitrogen compounds (ammonium) |",
+    "| Denitrifying bacteria | Denitrification | Nitrate ions → nitrogen gas |",
+    "!exam Generic names of individual bacteria (for example Rhizobium) are not required: name the type, such as nitrifying bacteria.",
+    "- Farming link: draining and ploughing let air into soil, favouring nitrifying bacteria and reducing denitrification; growing legumes adds nitrogen compounds to the soil."
+   ],
+   "watch": [
+    "Forgetting that plants respire as well as photosynthesise. Respiration by plants returns carbon dioxide to the air.",
+    "Mixing up nitrogen fixation, nitrification and denitrification. Fixation: nitrogen gas → compounds; nitrification: ammonium → nitrate; denitrification: nitrate → nitrogen gas.",
+    "Saying plants absorb nitrogen gas. Plants absorb nitrate ions from the soil.",
+    "Saying decomposers turn protein straight into nitrate. Decomposers produce ammonium ions; nitrifying bacteria make nitrate."
+   ],
+   "marks": [
+    [
+     "Process that removes carbon dioxide from the air",
+     "**photosynthesis**"
+    ],
+    [
+     "Processes that return carbon dioxide to the air",
+     "**respiration** (by plants, animals, decomposers) ; **combustion**"
+    ],
+    [
+     "How carbon passes from plants to animals",
+     "**feeding** ; carbon compounds / **organic** molecules eaten"
+    ],
+    [
+     "Role of decomposers in the carbon cycle",
+     "break down **dead organisms** / waste ; **respire** ; release **carbon dioxide**"
+    ],
+    [
+     "How fossil fuels form",
+     "dead organisms **not decayed** / decay prevented (no oxygen, waterlogged) ; **heat and pressure** ; **millions of years**"
+    ],
+    [
+     "Nitrogen fixation [Extended]",
+     "**nitrogen gas** converted to nitrogen compounds ; by **lightning** / **nitrogen-fixing bacteria** (in soil / root nodules)"
+    ],
+    [
+     "Role of decomposers in the nitrogen cycle [Extended]",
+     "break down **protein** / urea ; to **ammonium ions**"
+    ],
+    [
+     "Nitrification [Extended]",
+     "**nitrifying bacteria** ; convert **ammonium ions** to **nitrate ions** (via nitrite)"
+    ],
+    [
+     "Denitrification [Extended]",
+     "**denitrifying bacteria** ; convert **nitrate ions** to **nitrogen gas** ; in **waterlogged** / anaerobic soil"
+    ],
+    [
+     "What plants do with nitrate [Extended]",
+     "**absorb nitrate ions** (by roots) ; make **amino acids** ; then **proteins**"
+    ],
+    [
+     "Deamination [Extended]",
+     "removal of nitrogen-containing part of **excess amino acids** ; in the **liver** ; forms **urea**"
+    ]
+   ]
+  },
+  {
+   "code": "19.4",
+   "title": "Populations",
+   "from": [
+    "lesson-gis-y10-populations",
+    "lesson-t19-detail-population",
+    "lesson-t19-detail-growth-limit"
+   ],
+   "first": "A population is all the members of one species in one place at one time. Its size depends on the balance of births and deaths, which food supply, competition, predation and disease affect. With limited resources, a population grows along an S-shaped (sigmoid) curve with four phases.",
+   "notes": [
+    "## Population, community and ecosystem",
+    "!def Population | A group of organisms of one species, living in the same area, at the same time.",
+    "!def Community | All of the populations of different species in an ecosystem.",
+    "!def Ecosystem | A unit containing the community of organisms and their environment, interacting together.",
+    "| Term | In a pond |",
+    "| Population | All the frogs of one species |",
+    "| Community | Frogs, snails, algae, pondweed, bacteria and every other species there |",
+    "| Ecosystem | The community plus water, light, temperature, dissolved oxygen, all interacting |",
+    "!warn Two species of frog in a pond are two populations, not one.",
+    "## Factors affecting the rate of population growth",
+    "The syllabus limits these to four factors. Each acts through births or deaths.",
+    "| Factor | Main effect | Example |",
+    "| Food supply | More food allows more births and fewer deaths; shortage does the reverse | Rabbits in a good grass year |",
+    "| Competition | Fewer births, more deaths when food, water, space, light or mates are limited | Plants competing for light |",
+    "| Predation | More deaths | Foxes eating rabbits |",
+    "| Disease | More deaths; spreads more easily in crowded populations | Infection in a dense colony |",
+    "- Births and immigration add individuals; deaths and emigration remove them. In a closed laboratory culture, only births and deaths matter.",
+    "## The sigmoid growth curve",
+    "A population growing in an environment with **limited resources** (for example yeast in a flask of sugar solution) follows an S-shaped (sigmoid) curve.",
+    "| Phase | Shape of the curve | What happens to numbers |",
+    "| Lag | Flat start | Increase slowly |",
+    "| Exponential (log) | Steepest part | Increase rapidly |",
+    "| Stationary | Levels off | Stay roughly constant |",
+    "| Death | Falls | Decrease |",
+    "## Interpreting population graphs",
+    "- A steep rise means births far exceed deaths; a flat line means births equal deaths; a fall means deaths exceed births.",
+    "- Identify a phase by giving its time range, for example \"between day 4 and day 10\".",
+    "- Compare rates of growth by the gradient: steeper means faster growth.",
+    "- Describe questions want the trend and data quoted with units, for example \"increased from 200 to 1800 cells per cm³ between day 2 and day 8\".",
+    "- Mean rate of increase = change in number ÷ time taken, e.g. (400 − 100) ÷ 6 days = 50 individuals per day.",
+    "## Explaining each phase [Extended]",
+    "- **Lag phase**: there are few individuals; they are adjusting to the new conditions (for example, making enzymes) and few are reproducing, so numbers rise slowly.",
+    "- **Exponential phase**: resources such as food and space are plentiful and **no factor is limiting**, so the birth rate is much greater than the death rate; each new individual also reproduces, so numbers rise faster and faster.",
+    "- **Stationary phase**: a **limiting factor** such as food, space or oxygen runs short, competition increases, and waste may build up or disease spread; the **birth rate equals the death rate**.",
+    "- **Death phase**: resources run out and/or **toxic waste** builds up (for example ethanol in a yeast culture), so the **death rate exceeds the birth rate** and the population falls.",
+    "| Phase | Births and deaths | Reason |",
+    "| Lag | Few births | Few individuals, still adjusting |",
+    "| Exponential | Births far exceed deaths | No factor limiting |",
+    "| Stationary | Births equal deaths | Food, space or oxygen limiting; competition |",
+    "| Death | Deaths exceed births | Resources used up; toxic waste |",
+    "!exam Name the resource or waste product and link it to births and deaths. Avoid vague phrases such as \"they run out of stuff\".",
+    "- In natural populations the stationary phase often fluctuates, and the population may not enter a death phase unless conditions change."
+   ],
+   "watch": [
+    "Saying nothing is born or dies in the stationary phase. Births and deaths continue at equal rates.",
+    "Leaving \"same species\" or \"same time\" out of the definition of a population.",
+    "Defining an ecosystem as just a place. It is the community and its environment interacting.",
+    "Confusing population size with rate of growth. The exponential phase has the fastest growth, not the largest population."
+   ],
+   "marks": [
+    [
+     "Define population",
+     "organisms of **one species** ; in the **same area** ; at the **same time**"
+    ],
+    [
+     "Define community",
+     "all of the **populations** of **different species** in an ecosystem"
+    ],
+    [
+     "Define ecosystem",
+     "the **community** of organisms **and their environment** ; **interacting** together"
+    ],
+    [
+     "Factors affecting the rate of population growth",
+     "**food supply** ; **competition** ; **predation** ; **disease**"
+    ],
+    [
+     "Phases of the sigmoid curve, in order",
+     "**lag** ; **exponential / log** ; **stationary** ; **death**"
+    ],
+    [
+     "Describing a population graph",
+     "overall **trend** ; named **phases** / changes in gradient ; **data quote** with time and **units**"
+    ],
+    [
+     "Lag phase explained [Extended]",
+     "**few individuals** / few reproducing ; **adjusting** to conditions ; numbers rise **slowly**"
+    ],
+    [
+     "Exponential phase explained [Extended]",
+     "resources **plentiful** / **no limiting factor** ; **birth rate much greater than death rate**"
+    ],
+    [
+     "Stationary phase explained [Extended]",
+     "**limiting factor** (food / space / oxygen) ; **competition** increases ; **birth rate equals death rate**"
+    ],
+    [
+     "Death phase explained [Extended]",
+     "resources **run out** / **toxic waste** builds up ; **death rate greater than birth rate**"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "e-t19-01",
+   "tier": "core",
+   "subs": [
+    "19.1",
+    "19.2"
+   ],
+   "intro": "A student studied the feeding relationships in a freshwater pond.",
+   "figs": [
+    {
+     "id": "Table 1.1",
+     "kind": "table",
+     "caption": "Table 1.1 shows what each organism in the pond eats.",
+     "headers": [
+      "Organism",
+      "Food eaten"
+     ],
+     "rows": [
+      [
+       "algae",
+       "none (makes its own food)"
+      ],
+      [
+       "pondweed",
+       "none (makes its own food)"
+      ],
+      [
+       "water flea",
+       "algae"
+      ],
+      [
+       "pond snail",
+       "algae, pondweed"
+      ],
+      [
+       "dragonfly nymph",
+       "water flea"
+      ],
+      [
+       "stickleback (small fish)",
+       "water flea, dragonfly nymph"
+      ],
+      [
+       "perch (large fish)",
+       "stickleback, pond snail"
+      ],
+      [
+       "heron",
+       "perch, stickleback"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Table 1.1",
+     "stem": "Use Table 1.1 to construct a food chain that contains five organisms.",
+     "max": 2,
+     "rubric": [
+      "algae → water flea → dragonfly nymph → stickleback → perch / heron ;",
+      "arrows pointing towards the consumer / correct order and direction ;",
+      "A algae → water flea → stickleback → perch → heron ;"
+     ],
+     "explanation": "algae → water flea → dragonfly nymph → stickleback → heron (or → perch)."
+    },
+    {
+     "label": "(b)(i)",
+     "fig": "Table 1.1",
+     "stem": "Name one producer and one herbivore in the pond.",
+     "max": 2,
+     "rubric": [
+      "producer: algae / pondweed ;",
+      "herbivore: water flea / pond snail ;"
+     ],
+     "explanation": "Producer: algae (or pondweed). Herbivore: water flea (or pond snail)."
+    },
+    {
+     "label": "(b)(ii)",
+     "stem": "State the trophic level of the perch in the food chain pondweed → pond snail → perch.",
+     "max": 1,
+     "rubric": [
+      "secondary consumer ;"
+     ],
+     "explanation": "The perch eats a primary consumer, so it is a secondary consumer."
+    },
+    {
+     "label": "(c)",
+     "stem": "Describe how energy from the Sun is transferred through this food web and eventually to the environment.",
+     "max": 3,
+     "rubric": [
+      "light energy absorbed / trapped by producers / algae / pondweed ;",
+      "photosynthesis converts it to chemical energy (in organic compounds) ;",
+      "chemical energy passed to consumers by feeding ;",
+      "respiration releases energy, lost / transferred to environment as heat ;"
+     ],
+     "explanation": "Producers absorb light energy and, by photosynthesis, transfer it to chemical energy in organic compounds. This passes to consumers when they feed. At each level respiration releases energy, which is eventually transferred to the environment as heat."
+    },
+    {
+     "label": "(d)",
+     "stem": "People catch large numbers of perch from the pond. Suggest and explain the effects on the populations of herons and pond snails.",
+     "max": 4,
+     "rubric": [
+      "herons decrease ;",
+      "less food for herons / herons may eat more sticklebacks ;",
+      "pond snails increase ;",
+      "fewer eaten by perch ;",
+      "AW snails may later decrease as food / algae / pondweed runs short ;"
+     ],
+     "explanation": "The heron population may decrease because it has less food, or herons may eat more sticklebacks instead. Pond snails may increase because fewer are eaten by perch."
+    }
+   ]
+  },
+  {
+   "id": "e-t19-02",
+   "tier": "core",
+   "subs": [
+    "19.2"
+   ],
+   "intro": "Scientists studied the food chain rose bush → aphids → ladybirds in a garden.",
+   "figs": [
+    {
+     "id": "Table 2.1",
+     "kind": "table",
+     "caption": "Table 2.1 shows the number and dry biomass of organisms at each trophic level.",
+     "headers": [
+      "Trophic level",
+      "Organism",
+      "Number",
+      "Total dry biomass / g"
+     ],
+     "rows": [
+      [
+       "producer",
+       "rose bush",
+       "1",
+       "850"
+      ],
+      [
+       "primary consumer",
+       "aphids",
+       "4000",
+       "16"
+      ],
+      [
+       "secondary consumer",
+       "ladybirds",
+       "40",
+       "1.6"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Define the term trophic level.",
+     "max": 1,
+     "rubric": [
+      "position of an organism in a food chain / food web / (ecological) pyramid ;"
+     ],
+     "explanation": "The position of an organism in a food chain, food web or ecological pyramid."
+    },
+    {
+     "label": "(b)",
+     "fig": "Table 2.1",
+     "stem": "Describe the shape of a pyramid of numbers drawn from Table 2.1 and explain why it has this shape.",
+     "max": 3,
+     "rubric": [
+      "producer bar narrow / narrower than primary consumers / inverted at base ;",
+      "primary consumer bar widest ;",
+      "one rose bush is large / supports many aphids ;",
+      "numbers do not take size into account ;"
+     ],
+     "explanation": "The producer bar would be very narrow (one bush) and the aphid bar very wide, with a narrow ladybird bar on top, so the base is inverted. This is because one large rose bush supports thousands of small aphids; a pyramid of numbers ignores the size of organisms."
+    },
+    {
+     "label": "(c)",
+     "stem": "Explain why a pyramid of biomass is a better way to represent this food chain than a pyramid of numbers.",
+     "max": 2,
+     "rubric": [
+      "takes into account size / mass of organisms ;",
+      "gives a pyramid shape / biomass decreases at each level / shows true amount of living material ;"
+     ],
+     "explanation": "It takes into account the mass of the organisms, so the large rose bush gives the widest bar and the pyramid is the correct shape, showing the amount of living material at each level."
+    },
+    {
+     "label": "(d)",
+     "fig": "Table 2.1",
+     "stem": "Calculate the mean dry mass of one aphid.",
+     "max": 2,
+     "rubric": [
+      "16 ÷ 4000 ;",
+      "0.004 g ;"
+     ],
+     "explanation": "16 ÷ 4000 = 0.004 g."
+    },
+    {
+     "label": "(e)",
+     "type": "mcq",
+     "stem": "Which organism is a decomposer?",
+     "options": [
+      "a fungus that feeds on dead leaves",
+      "a ladybird that eats aphids",
+      "an aphid that feeds on plant sap",
+      "a rose bush that photosynthesises"
+     ],
+     "correct": 0,
+     "max": 1,
+     "explanation": "A decomposer gets its energy from dead or waste organic material, like a fungus on dead leaves."
+    },
+    {
+     "label": "(f)",
+     "stem": "Ladybirds are sometimes introduced to new countries to control aphids. Suggest one way that introducing a foreign species could harm a habitat.",
+     "max": 2,
+     "rubric": [
+      "may have no natural predators so population increases rapidly ;",
+      "eats / outcompetes native species (e.g. native ladybirds) ;",
+      "native species may decline / become extinct / food web altered ;"
+     ],
+     "explanation": "The introduced ladybirds may have no natural predators, so their numbers increase rapidly. They may eat or outcompete native insects, causing native species to decline and changing the food web."
+    }
+   ]
+  },
+  {
+   "id": "e-t19-03",
+   "tier": "supplement",
+   "subs": [
+    "19.2"
+   ],
+   "intro": "Ecologists measured the energy transferred to each trophic level in a grassland food chain.",
+   "figs": [
+    {
+     "id": "Table 3.1",
+     "kind": "table",
+     "caption": "Table 3.1 shows their results.",
+     "headers": [
+      "Trophic level",
+      "Organism",
+      "Energy / kJ per m² per year"
+     ],
+     "rows": [
+      [
+       "producer",
+       "grass",
+       "24000"
+      ],
+      [
+       "primary consumer",
+       "grasshopper",
+       "2160"
+      ],
+      [
+       "secondary consumer",
+       "shrew",
+       "180"
+      ],
+      [
+       "tertiary consumer",
+       "owl",
+       "12"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Table 3.1",
+     "stem": "Calculate the efficiency of energy transfer from the grass to the grasshoppers.",
+     "max": 2,
+     "rubric": [
+      "2160 ÷ 24000 × 100 ;",
+      "9 (%) ;"
+     ],
+     "explanation": "2160 ÷ 24000 × 100 = 9%."
+    },
+    {
+     "label": "(b)",
+     "stem": "Explain why the transfer of energy from the grasshoppers to the shrews is not efficient.",
+     "max": 3,
+     "rubric": [
+      "energy released in respiration lost as heat ;",
+      "used in movement (then lost as heat) ;",
+      "not all of grasshopper eaten / parts not eaten ;",
+      "egestion / undigested food in faeces ;",
+      "excretion / energy in urea / waste ;"
+     ],
+     "explanation": "Grasshoppers use much of their energy in respiration, for movement, and it is lost as heat. Not all of each grasshopper is eaten, some of what is eaten is not digested and is egested in faeces, and some energy is lost in excretory products."
+    },
+    {
+     "label": "(c)",
+     "fig": "Table 3.1",
+     "stem": "Use Table 3.1 to explain why this food chain has fewer than five trophic levels.",
+     "max": 2,
+     "rubric": [
+      "energy lost at each transfer / only 12 kJ per m² per year reaches owls ;",
+      "not enough energy (left) to support another trophic level ;"
+     ],
+     "explanation": "Energy is lost at each transfer, so only 12 kJ per m² per year reaches the owls, which is too little to support a population at another trophic level."
+    },
+    {
+     "label": "(d)",
+     "stem": "Suggest two advantages of using a pyramid of energy rather than a pyramid of biomass to represent this food chain.",
+     "max": 2,
+     "rubric": [
+      "never inverted / always pyramid shape ;",
+      "takes into account time / energy over a year / rate of production ;",
+      "takes into account energy content of different tissues ;",
+      "allows fair comparison of different food chains / ecosystems ;"
+     ],
+     "explanation": "A pyramid of energy is never inverted, and it shows energy flow over a whole year rather than the biomass present at one moment, so it allows different food chains to be compared fairly."
+    },
+    {
+     "label": "(e)",
+     "stem": "A farmer could grow wheat for people to eat, or use the same land to grow wheat to feed cattle. Explain why growing wheat for people to eat is more energy efficient.",
+     "max": 3,
+     "rubric": [
+      "shorter food chain / fewer trophic levels ;",
+      "energy lost at each transfer between trophic levels ;",
+      "cattle lose energy as heat in respiration / movement / egestion / excretion ;",
+      "so more energy reaches humans / more people fed from the same land ;"
+     ],
+     "explanation": "Eating wheat gives a shorter food chain with one fewer trophic level. When cattle eat the wheat, much energy is lost in their respiration as heat, in movement, egestion and excretion, so less reaches humans. Eating the wheat directly feeds more people from the same area."
+    }
+   ]
+  },
+  {
+   "id": "e-t19-04",
+   "tier": "core",
+   "subs": [
+    "19.3",
+    "19.1"
+   ],
+   "intro": "Carbon is recycled between the atmosphere and living organisms.",
+   "figs": [
+    {
+     "id": "Fig. 4.1",
+     "kind": "art",
+     "key": "cs-B18.3",
+     "letters": {
+      "A": "photosynthesis",
+      "B": "feeding",
+      "C": "combustion",
+      "D": "fossilisation"
+     },
+     "caption": "Fig. 4.1 shows part of the carbon cycle. Letters A to D are processes."
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 4.1",
+     "stem": "Name the processes A, B and C.",
+     "max": 3,
+     "rubric": [
+      "A photosynthesis ;",
+      "B feeding / eating / consumption ;",
+      "C combustion / burning ;"
+     ],
+     "explanation": "A is photosynthesis, B is feeding, C is combustion."
+    },
+    {
+     "label": "(b)",
+     "fig": "Fig. 4.1",
+     "stem": "Describe how fossil fuels are formed (process D).",
+     "max": 3,
+     "rubric": [
+      "dead organisms / remains do not decay / decomposition prevented ;",
+      "e.g. lack of oxygen / waterlogged / acidic conditions ;",
+      "buried / heat and pressure ;",
+      "over millions of years ;",
+      "form coal / oil / natural gas ;"
+     ],
+     "explanation": "Dead organisms are buried in conditions where they cannot decay, such as waterlogged soil lacking oxygen. Over millions of years heat and pressure turn the remains into coal, oil and natural gas."
+    },
+    {
+     "label": "(c)",
+     "stem": "Explain the role of decomposers in the carbon cycle.",
+     "max": 3,
+     "rubric": [
+      "feed on / break down dead organisms / waste ;",
+      "respire ;",
+      "release carbon dioxide (into the air) ;",
+      "so carbon is available for photosynthesis again ;"
+     ],
+     "explanation": "Decomposers feed on dead organisms and waste, breaking down their carbon compounds. They respire, releasing carbon dioxide into the air, where producers can use it again in photosynthesis."
+    },
+    {
+     "label": "(d)",
+     "type": "mcq",
+     "stem": "Which process removes carbon dioxide from the atmosphere?",
+     "options": [
+      "combustion",
+      "decomposition",
+      "photosynthesis",
+      "respiration"
+     ],
+     "correct": 2,
+     "max": 1,
+     "explanation": "Photosynthesis is the only process in the carbon cycle that removes carbon dioxide from the air."
+    },
+    {
+     "label": "(e)",
+     "stem": "Energy is not recycled in the same way as carbon. Explain why.",
+     "max": 2,
+     "rubric": [
+      "energy (eventually) transferred to environment as heat ;",
+      "heat cannot be used by producers / energy flows in one direction / needs constant input from Sun ;"
+     ],
+     "explanation": "Energy is eventually transferred to the environment as heat, which producers cannot use, so energy flows through an ecosystem in one direction and a constant input from the Sun is needed."
+    }
+   ]
+  },
+  {
+   "id": "e-t19-05",
+   "tier": "supplement",
+   "subs": [
+    "19.3"
+   ],
+   "intro": "Nitrogen is recycled in an ecosystem. Several of the processes in the nitrogen cycle are carried out by microorganisms.",
+   "figs": [
+    {
+     "id": "Table 5.1",
+     "kind": "table",
+     "caption": "Table 5.1 shows four processes in the nitrogen cycle.",
+     "headers": [
+      "Process",
+      "Substance at the start",
+      "Substance at the end"
+     ],
+     "rows": [
+      [
+       "P",
+       "nitrogen gas",
+       "ammonium compounds"
+      ],
+      [
+       "Q",
+       "ammonium ions",
+       "nitrate ions"
+      ],
+      [
+       "R",
+       "nitrate ions",
+       "nitrogen gas"
+      ],
+      [
+       "S",
+       "protein in dead leaves",
+       "ammonium ions"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Table 5.1",
+     "stem": "Name processes P, Q and R.",
+     "max": 3,
+     "rubric": [
+      "P nitrogen fixation ;",
+      "Q nitrification ;",
+      "R denitrification ;"
+     ],
+     "explanation": "P is nitrogen fixation, Q is nitrification, R is denitrification."
+    },
+    {
+     "label": "(b)",
+     "fig": "Table 5.1",
+     "stem": "State the type of microorganism that carries out process S.",
+     "max": 1,
+     "rubric": [
+      "decomposers / bacteria and fungi (of decay) ;"
+     ],
+     "explanation": "Decomposers (bacteria and fungi)."
+    },
+    {
+     "label": "(c)",
+     "stem": "Process P can also happen without microorganisms. State how.",
+     "max": 1,
+     "rubric": [
+      "lightning ;"
+     ],
+     "explanation": "Lightning fixes nitrogen gas."
+    },
+    {
+     "label": "(d)",
+     "stem": "A field became waterlogged for several weeks. Suggest and explain the effect on the concentration of nitrate ions in the soil.",
+     "max": 3,
+     "rubric": [
+      "decreases ;",
+      "little / no oxygen in soil ;",
+      "denitrifying bacteria (more active) convert nitrate to nitrogen gas ;",
+      "nitrifying bacteria need oxygen so less nitrate made ;"
+     ],
+     "explanation": "The nitrate concentration decreases. Waterlogged soil lacks oxygen, so denitrifying bacteria convert nitrate ions to nitrogen gas, and nitrifying bacteria, which need oxygen, make less nitrate."
+    },
+    {
+     "label": "(e)",
+     "stem": "Describe how nitrogen in nitrate ions in the soil becomes part of a protein in a cow and then returns to the soil as ammonium ions.",
+     "max": 5,
+     "rubric": [
+      "plant roots absorb nitrate ions ;",
+      "plant makes amino acids then proteins ;",
+      "cow eats plant / feeding ;",
+      "digests protein to amino acids, absorbed, (used to) make cow proteins ;",
+      "excess amino acids deaminated (in liver) to form urea ;",
+      "urea / dead cow broken down by decomposers to ammonium ions ;"
+     ],
+     "explanation": "Roots absorb nitrate ions, and the plant uses them to make amino acids and then proteins. The cow eats the plant, digests its protein to amino acids, absorbs them and builds its own proteins. Excess amino acids are deaminated in the liver, forming urea. Decomposers break down urea and, later, the dead cow's protein to ammonium ions."
+    }
+   ]
+  },
+  {
+   "id": "e-t19-06",
+   "tier": "core",
+   "subs": [
+    "19.4"
+   ],
+   "intro": "Twenty rabbits were released on a small island where no rabbits had lived before. The island has grass but no foxes. Scientists estimated the number of rabbits each year.",
+   "figs": [
+    {
+     "id": "Fig. 6.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 6.1 shows the rabbit population on the island.",
+     "x": {
+      "label": "Time / years",
+      "min": 0,
+      "max": 12,
+      "step": 1
+     },
+     "y": {
+      "label": "Number of rabbits",
+      "min": 0,
+      "max": 1400,
+      "step": 200
+     },
+     "series": [
+      {
+       "name": "Rabbits",
+       "points": [
+        [
+         0,
+         20
+        ],
+        [
+         1,
+         30
+        ],
+        [
+         2,
+         60
+        ],
+        [
+         3,
+         140
+        ],
+        [
+         4,
+         320
+        ],
+        [
+         5,
+         640
+        ],
+        [
+         6,
+         980
+        ],
+        [
+         7,
+         1180
+        ],
+        [
+         8,
+         1220
+        ],
+        [
+         9,
+         1200
+        ],
+        [
+         10,
+         1230
+        ],
+        [
+         11,
+         1210
+        ],
+        [
+         12,
+         1220
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "stem": "Describe a population.",
+     "max": 3,
+     "rubric": [
+      "group of organisms of one species ;",
+      "living in the same area ;",
+      "at the same time ;"
+     ],
+     "explanation": "A group of organisms of one species, living in the same area, at the same time."
+    },
+    {
+     "label": "(b)(i)",
+     "fig": "Fig. 6.1",
+     "stem": "Name the phase of population growth between year 3 and year 6.",
+     "max": 1,
+     "rubric": [
+      "exponential / log ;"
+     ],
+     "explanation": "The exponential (log) phase."
+    },
+    {
+     "label": "(b)(ii)",
+     "fig": "Fig. 6.1",
+     "stem": "Describe the changes in the rabbit population shown in Fig. 6.1.",
+     "max": 3,
+     "rubric": [
+      "slow increase at first / years 0–2 / lag ;",
+      "rapid increase from year 2/3 to year 7 ;",
+      "levels off / stays constant from year 7 / 8 ;",
+      "data quote with years, e.g. 20 rabbits at year 0 rising to about 1200 by year 8 ;"
+     ],
+     "explanation": "The population increased slowly from 20 to 60 rabbits in the first two years, then rapidly to about 1180 by year 7. From year 8 it levelled off at about 1200–1230 rabbits."
+    },
+    {
+     "label": "(b)(iii)",
+     "fig": "Fig. 6.1",
+     "stem": "Calculate the mean rate of increase in the rabbit population between year 4 and year 6.",
+     "max": 2,
+     "rubric": [
+      "(980 − 320) ÷ 2 ;",
+      "330 rabbits per year ;"
+     ],
+     "explanation": "(980 − 320) ÷ 2 = 330 rabbits per year."
+    },
+    {
+     "label": "(c)",
+     "stem": "Foxes are then introduced to the island. State two factors, other than predation, that could limit the growth of the rabbit population.",
+     "max": 2,
+     "rubric": [
+      "food supply / amount of grass ;",
+      "competition (for food / space / burrows / mates) ;",
+      "disease ;"
+     ],
+     "explanation": "Food supply and disease (also competition)."
+    },
+    {
+     "label": "(d)",
+     "stem": "Describe what is meant by a community on the island.",
+     "max": 1,
+     "rubric": [
+      "all the populations of different species (in the ecosystem) ;"
+     ],
+     "explanation": "All of the populations of different species living on the island."
+    }
+   ]
+  },
+  {
+   "id": "e-t19-07",
+   "tier": "supplement",
+   "subs": [
+    "19.4"
+   ],
+   "intro": "A student grew yeast in a flask containing 100 cm³ of sugar solution at 25 °C. No more sugar was added during the investigation. The student counted the yeast cells every two days.",
+   "figs": [
+    {
+     "id": "Fig. 7.1",
+     "kind": "graph",
+     "type": "line",
+     "caption": "Fig. 7.1 shows the student's results.",
+     "x": {
+      "label": "Time / days",
+      "min": 0,
+      "max": 16,
+      "step": 2
+     },
+     "y": {
+      "label": "Number of yeast cells / millions per cm³",
+      "min": 0,
+      "max": 70,
+      "step": 10
+     },
+     "series": [
+      {
+       "name": "Yeast",
+       "points": [
+        [
+         0,
+         1
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         4,
+         8
+        ],
+        [
+         6,
+         32
+        ],
+        [
+         8,
+         58
+        ],
+        [
+         10,
+         64
+        ],
+        [
+         12,
+         63
+        ],
+        [
+         14,
+         42
+        ],
+        [
+         16,
+         18
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "fig": "Fig. 7.1",
+     "stem": "Identify the phases of growth shown between day 0 and day 2, and between day 10 and day 12.",
+     "max": 2,
+     "rubric": [
+      "day 0–2: lag ;",
+      "day 10–12: stationary ;"
+     ],
+     "explanation": "Day 0–2 is the lag phase; day 10–12 is the stationary phase."
+    },
+    {
+     "label": "(b)",
+     "stem": "Explain why the population grows slowly between day 0 and day 2.",
+     "max": 2,
+     "rubric": [
+      "few cells (to reproduce) ;",
+      "cells adjusting to conditions / making enzymes ;"
+     ],
+     "explanation": "There are few yeast cells, and they are adjusting to the new conditions, for example making the enzymes needed to use the sugar, so few are reproducing yet."
+    },
+    {
+     "label": "(c)",
+     "stem": "Explain the shape of the curve between day 4 and day 8.",
+     "max": 3,
+     "rubric": [
+      "plenty of sugar / food / resources ;",
+      "no limiting factor ;",
+      "birth rate much greater than death rate ;",
+      "each new cell also reproduces / numbers double ;"
+     ],
+     "explanation": "Sugar and space are plentiful and no factor is limiting, so the rate of reproduction is much greater than the death rate. Each new cell also divides, so the numbers rise exponentially."
+    },
+    {
+     "label": "(d)",
+     "stem": "Explain why the number of yeast cells falls after day 12.",
+     "max": 3,
+     "rubric": [
+      "sugar / food runs out / used up ;",
+      "toxic waste / ethanol builds up ;",
+      "death rate greater than birth rate ;"
+     ],
+     "explanation": "The sugar is used up and ethanol from anaerobic respiration builds up to toxic levels, so the death rate exceeds the birth rate and the population falls."
+    },
+    {
+     "label": "(e)",
+     "stem": "Suggest one change to the investigation that would make the stationary phase last longer.",
+     "max": 1,
+     "rubric": [
+      "add more sugar / larger volume of sugar solution / remove waste / ethanol ;"
+     ],
+     "explanation": "Add more sugar solution (or remove the ethanol), so the limiting resource or toxic waste takes longer to cause deaths."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "sub": "19.1",
+   "tier": "core",
+   "front": "Principal source of energy for biological systems",
+   "back": "The Sun."
+  },
+  {
+   "sub": "19.1",
+   "tier": "core",
+   "front": "How producers trap energy",
+   "back": "Chlorophyll absorbs light energy; photosynthesis stores it as chemical energy."
+  },
+  {
+   "sub": "19.1",
+   "tier": "core",
+   "front": "Form of energy passed along a food chain",
+   "back": "Chemical energy in organic compounds."
+  },
+  {
+   "sub": "19.1",
+   "tier": "core",
+   "front": "How energy finally leaves living organisms",
+   "back": "As heat to the environment, mainly from respiration."
+  },
+  {
+   "sub": "19.1",
+   "tier": "core",
+   "front": "Is energy recycled in an ecosystem?",
+   "back": "No. It flows in one direction; only elements such as carbon and nitrogen are recycled."
+  },
+  {
+   "sub": "19.2",
+   "tier": "core",
+   "front": "Food chain",
+   "back": "Shows the transfer of energy from one organism to the next, beginning with a producer."
+  },
+  {
+   "sub": "19.2",
+   "tier": "core",
+   "front": "Food web",
+   "back": "A network of interconnected food chains."
+  },
+  {
+   "sub": "19.2",
+   "tier": "core",
+   "front": "Producer",
+   "back": "An organism that makes its own organic nutrients, usually using energy from sunlight, through photosynthesis."
+  },
+  {
+   "sub": "19.2",
+   "tier": "core",
+   "front": "Consumer",
+   "back": "An organism that gets its energy by feeding on other organisms."
+  },
+  {
+   "sub": "19.2",
+   "tier": "core",
+   "front": "Herbivore",
+   "back": "An animal that gets its energy by eating plants."
+  },
+  {
+   "sub": "19.2",
+   "tier": "core",
+   "front": "Carnivore",
+   "back": "An animal that gets its energy by eating other animals."
+  },
+  {
+   "sub": "19.2",
+   "tier": "core",
+   "front": "Decomposer",
+   "back": "An organism that gets its energy from dead or waste organic material."
+  },
+  {
+   "sub": "19.2",
+   "tier": "core",
+   "front": "Trophic level",
+   "back": "The position of an organism in a food chain, food web or ecological pyramid."
+  },
+  {
+   "sub": "19.2",
+   "tier": "core",
+   "front": "Direction of arrows in a food chain",
+   "back": "From the organism eaten to the organism that eats it: the direction of energy flow."
+  },
+  {
+   "sub": "19.2",
+   "tier": "core",
+   "front": "Consumer levels in order",
+   "back": "Primary, secondary, tertiary, quaternary."
+  },
+  {
+   "sub": "19.2",
+   "tier": "core",
+   "front": "Trophic level of a herbivore",
+   "back": "Primary consumer."
+  },
+  {
+   "sub": "19.2",
+   "tier": "core",
+   "front": "Two human actions that change food webs",
+   "back": "Overharvesting food species and introducing foreign species."
+  },
+  {
+   "sub": "19.2",
+   "tier": "core",
+   "front": "Effect of overfishing on the fish's predators",
+   "back": "Less food, so they may decline or switch prey."
+  },
+  {
+   "sub": "19.2",
+   "tier": "core",
+   "front": "Why an introduced species often spreads",
+   "back": "It may have no natural predators in its new habitat."
+  },
+  {
+   "sub": "19.2",
+   "tier": "core",
+   "front": "Pyramid of numbers",
+   "back": "Shows the number of organisms at each trophic level."
+  },
+  {
+   "sub": "19.2",
+   "tier": "core",
+   "front": "Pyramid of biomass",
+   "back": "Shows the mass of living material (usually dry mass) at each trophic level."
+  },
+  {
+   "sub": "19.2",
+   "tier": "core",
+   "front": "Why a pyramid of numbers can look inverted",
+   "back": "It ignores size: one large tree can support many insects."
+  },
+  {
+   "sub": "19.2",
+   "tier": "core",
+   "front": "Advantage of a pyramid of biomass over numbers",
+   "back": "Takes into account the size (mass) of organisms."
+  },
+  {
+   "sub": "19.2",
+   "tier": "core",
+   "front": "Why biomass is measured as dry mass",
+   "back": "Water content varies, so fresh mass is misleading."
+  },
+  {
+   "sub": "19.2",
+   "tier": "supplement",
+   "front": "Pyramid of energy",
+   "back": "Shows energy transferred to each trophic level per unit area per unit time, e.g. kJ per m² per year."
+  },
+  {
+   "sub": "19.2",
+   "tier": "supplement",
+   "front": "Can a pyramid of energy be inverted?",
+   "back": "Never."
+  },
+  {
+   "sub": "19.2",
+   "tier": "supplement",
+   "front": "Advantage of a pyramid of energy",
+   "back": "Includes time and energy content, never inverted, so food chains can be compared fairly."
+  },
+  {
+   "sub": "19.2",
+   "tier": "supplement",
+   "front": "Typical efficiency of energy transfer between trophic levels",
+   "back": "About 10%."
+  },
+  {
+   "sub": "19.2",
+   "tier": "supplement",
+   "front": "Formula for efficiency of energy transfer",
+   "back": "Energy transferred to next level ÷ energy in level below × 100."
+  },
+  {
+   "sub": "19.2",
+   "tier": "supplement",
+   "front": "Ways energy is lost between trophic levels",
+   "back": "Heat from respiration, uneaten parts, egestion (faeces), excretion."
+  },
+  {
+   "sub": "19.2",
+   "tier": "supplement",
+   "front": "Why food chains usually have fewer than five trophic levels",
+   "back": "Energy is lost at each level, leaving too little to support another."
+  },
+  {
+   "sub": "19.2",
+   "tier": "supplement",
+   "front": "Why eating crops is more energy efficient than eating livestock",
+   "back": "One fewer trophic level, so the livestock's energy losses are avoided."
+  },
+  {
+   "sub": "19.3",
+   "tier": "core",
+   "front": "Carbon cycle processes in the syllabus",
+   "back": "Photosynthesis, respiration, feeding, decomposition, formation of fossil fuels, combustion."
+  },
+  {
+   "sub": "19.3",
+   "tier": "core",
+   "front": "Only process that removes CO₂ from the air",
+   "back": "Photosynthesis."
+  },
+  {
+   "sub": "19.3",
+   "tier": "core",
+   "front": "Processes that release CO₂ to the air",
+   "back": "Respiration (plants, animals, decomposers) and combustion."
+  },
+  {
+   "sub": "19.3",
+   "tier": "core",
+   "front": "Conditions in which fossil fuels form",
+   "back": "Decay prevented (no oxygen, waterlogged); buried; heat and pressure over millions of years."
+  },
+  {
+   "sub": "19.3",
+   "tier": "core",
+   "front": "Three fossil fuels",
+   "back": "Coal, oil and natural gas."
+  },
+  {
+   "sub": "19.3",
+   "tier": "supplement",
+   "front": "Nitrogen fixation",
+   "back": "Converting nitrogen gas into nitrogen compounds, by lightning or nitrogen-fixing bacteria."
+  },
+  {
+   "sub": "19.3",
+   "tier": "supplement",
+   "front": "Where nitrogen-fixing bacteria live",
+   "back": "Free in soil, or in root nodules of legumes."
+  },
+  {
+   "sub": "19.3",
+   "tier": "supplement",
+   "front": "Nitrification",
+   "back": "Nitrifying bacteria convert ammonium ions to nitrite then nitrate ions; needs oxygen."
+  },
+  {
+   "sub": "19.3",
+   "tier": "supplement",
+   "front": "Denitrification",
+   "back": "Denitrifying bacteria convert nitrate ions to nitrogen gas, mainly in waterlogged soil."
+  },
+  {
+   "sub": "19.3",
+   "tier": "supplement",
+   "front": "Decomposition in the nitrogen cycle",
+   "back": "Decomposers break down protein and urea to ammonium ions."
+  },
+  {
+   "sub": "19.3",
+   "tier": "supplement",
+   "front": "Form in which plants absorb nitrogen",
+   "back": "Nitrate ions, through root hair cells."
+  },
+  {
+   "sub": "19.3",
+   "tier": "supplement",
+   "front": "What plants make from nitrate",
+   "back": "Amino acids, then proteins."
+  },
+  {
+   "sub": "19.3",
+   "tier": "supplement",
+   "front": "Deamination",
+   "back": "Breakdown of excess amino acids in the liver, forming urea."
+  },
+  {
+   "sub": "19.4",
+   "tier": "core",
+   "front": "Population",
+   "back": "A group of organisms of one species, living in the same area, at the same time."
+  },
+  {
+   "sub": "19.4",
+   "tier": "core",
+   "front": "Community",
+   "back": "All of the populations of different species in an ecosystem."
+  },
+  {
+   "sub": "19.4",
+   "tier": "core",
+   "front": "Ecosystem",
+   "back": "A unit containing the community of organisms and their environment, interacting together."
+  },
+  {
+   "sub": "19.4",
+   "tier": "core",
+   "front": "Four factors affecting the rate of population growth",
+   "back": "Food supply, competition, predation and disease."
+  },
+  {
+   "sub": "19.4",
+   "tier": "core",
+   "front": "Four phases of a sigmoid growth curve",
+   "back": "Lag, exponential (log), stationary, death."
+  },
+  {
+   "sub": "19.4",
+   "tier": "core",
+   "front": "Steepest part of a sigmoid curve",
+   "back": "The exponential (log) phase."
+  },
+  {
+   "sub": "19.4",
+   "tier": "supplement",
+   "front": "Why growth is slow in the lag phase",
+   "back": "Few individuals, still adjusting to conditions, few reproducing."
+  },
+  {
+   "sub": "19.4",
+   "tier": "supplement",
+   "front": "Birth and death rates in the exponential phase",
+   "back": "Birth rate much greater than death rate; no factor limiting."
+  },
+  {
+   "sub": "19.4",
+   "tier": "supplement",
+   "front": "Birth and death rates in the stationary phase",
+   "back": "Equal, because a limiting factor such as food or space runs short."
+  },
+  {
+   "sub": "19.4",
+   "tier": "supplement",
+   "front": "Cause of the death phase",
+   "back": "Resources run out or toxic waste builds up, so deaths exceed births."
+  }
+ ]
+}

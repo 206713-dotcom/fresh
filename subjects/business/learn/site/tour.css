@@ -1,0 +1,154 @@
+/* EcBiz Business — the first-time tour.
+ *
+ * Everything is scoped under .biz-tour so nothing can leak into the site.
+ * The dim is four fixed rectangles placed around the target, so the
+ * highlighted control stays at full brightness and the rest of the page is
+ * dimmed. They ignore the pointer, as does the ring, so the page stays
+ * clickable and scrollable (the tour is non-modal).
+ *
+ * Colours and fonts come from the site's own custom properties.
+ */
+
+.biz-tour {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  font-family: var(--display);
+}
+
+.biz-tour-shade {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  background: rgba(19, 44, 39, .55);
+  pointer-events: none;
+}
+
+.biz-tour-ring {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 0;
+  height: 0;
+  border-radius: 14px;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px var(--lime, #e4eeb2);
+}
+
+.biz-tour-card {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 9001;
+  width: min(440px, calc(100vw - 24px));
+  box-sizing: border-box;
+  padding: 16px 18px 14px;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink, #132c27);
+  border: 1px solid var(--line, rgba(19, 44, 39, .13));
+  box-shadow: 0 24px 60px -20px rgba(19, 44, 39, .55);
+  pointer-events: auto;
+  animation: biz-tour-in .22s ease-out both;
+}
+
+.biz-tour-card.is-top {
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  bottom: auto;
+}
+
+.biz-tour-copy { display: grid; gap: 6px; }
+
+.biz-tour-kicker {
+  margin: 0;
+  font: 600 11px/1 var(--display);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent, #2f6b4f);
+}
+
+.biz-tour-title {
+  margin: 0;
+  font: 500 19px/1.25 var(--display);
+  letter-spacing: -.005em;
+  color: var(--ink, #132c27);
+}
+
+.biz-tour-body {
+  margin: 0;
+  font: 400 14.5px/1.45 var(--body, Georgia, serif);
+  color: var(--ink-2, #3d5a4c);
+}
+
+.biz-tour-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.biz-tour-grow { flex: 1 1 auto; }
+
+.biz-tour-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(19, 44, 39, .13));
+  background: #fff;
+  color: var(--ink, #132c27);
+  font: 500 14px/1 var(--display);
+  cursor: pointer;
+}
+
+.biz-tour-btn:hover { border-color: rgba(19, 44, 39, .3); }
+
+.biz-tour-next {
+  background: var(--fresh, #203e32);
+  border-color: var(--fresh, #203e32);
+  color: var(--lime, #e4eeb2);
+}
+
+.biz-tour-next:hover { background: var(--fresh-deep, #132c27); border-color: var(--fresh-deep, #132c27); }
+
+.biz-tour-skip {
+  min-height: 42px;
+  padding: 0 4px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-2, #3d5a4c);
+  text-decoration: underline;
+}
+
+.biz-tour-skip:hover { border-color: transparent; color: var(--ink, #132c27); }
+
+.biz-tour-prev:disabled { opacity: .4; cursor: default; }
+
+.biz-tour-btn:focus-visible {
+  outline: 2px solid var(--fresh, #203e32);
+  outline-offset: 2px;
+}
+
+.biz-tour-card:focus { outline: none; }
+
+@keyframes biz-tour-in {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (max-width: 420px) {
+  .biz-tour-card { padding: 14px 16px 12px; border-radius: 16px; }
+  .biz-tour-title { font-size: 18px; }
+  .biz-tour-btn { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .biz-tour-card { animation: none; }
+  .biz-tour-card, .biz-tour-ring { transition: none; }
+}

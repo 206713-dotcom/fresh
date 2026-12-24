@@ -1,0 +1,30 @@
+// International Mathematical Olympiad 2020, Day 1 · International Mathematical Olympiad. Problems © IMO; solutions written for Vertex from the official shortlist.
+export const meta = {
+  id: 'imo-d1-2020', contest: 'imo', series: 'd1', name: 'International Mathematical Olympiad 2020, Day 1', short: 'IMO 2020 D1',
+  year: 2020, date: '2020-09-21', level: 'olympiad', minutes: 270, style: 'proof',
+  scoring: {correct: 7},
+  org: 'International Mathematical Olympiad', permission: false,
+  paper: 'https://www.imo-official.org/assets/documents/problems/2020/2020_eng.pdf',
+  solutions: 'https://www.imo-official.org/assets/documents/problems/2020/IMO2020SL.pdf',
+};
+export default [
+  {q: 'Consider the convex quadrilateral $ABCD$. The point $P$ is in the interior of $ABCD$. The following ratio equalities hold:\n$$\\angle PAD : \\angle PBA : \\angle DPA = 1 : 2 : 3 = \\angle CBP : \\angle BAP : \\angle BPC.$$\nProve that the following three lines meet in a point: the internal bisectors of angles $\\angle ADP$ and $\\angle PCB$ and the perpendicular bisector of segment $AB$.',
+    t: 'ge-circles',
+    s: ['Let $\\varphi = \\angle PAD$ and $\\psi = \\angle CBP$. Then $\\angle PBA = 2\\varphi$, $\\angle DPA = 3\\varphi$, $\\angle BAP = 2\\psi$ and $\\angle BPC = 3\\psi$.',
+      'Let $X$ be the point on segment $AD$ with $\\angle XPA = \\varphi$ (it exists because $\\angle DPA = 3\\varphi > \\varphi$). By the exterior angle of triangle $AXP$, $\\angle PXD = \\angle PAX + \\angle XPA = 2\\varphi$, and $\\angle DPX = \\angle DPA - \\angle XPA = 2\\varphi$. So triangle $DPX$ is isosceles with $DX = DP$, and the internal bisector of $\\angle ADP = \\angle XDP$ is the perpendicular bisector of $XP$.',
+      'In the same way, let $Y$ be the point on segment $BC$ with $\\angle BPY = \\psi$. Then $\\angle PYC = \\angle PBY + \\angle BPY = 2\\psi = \\angle CPB - \\angle BPY = \\angle CPY$, so $CY = CP$, and the internal bisector of $\\angle PCB$ is the perpendicular bisector of $PY$.',
+      'Now $\\angle AXP = 180^\\circ - \\angle PXD = 180^\\circ - 2\\varphi = 180^\\circ - \\angle PBA$, so the quadrilateral $AXPB$ is cyclic: $X$ lies on the circumcircle of triangle $APB$. Likewise $\\angle BYP = 180^\\circ - \\angle PYC = 180^\\circ - 2\\psi = 180^\\circ - \\angle BAP$, so $Y$ also lies on this circle.',
+      'So $A$, $B$, $P$, $X$, $Y$ all lie on one circle, with centre $O$ say. The perpendicular bisectors of the chords $XP$, $PY$ and $AB$ all pass through $O$. These are exactly the two angle bisectors and the perpendicular bisector of $AB$, so the three lines meet at $O$.']},
+  {q: 'The real numbers $a, b, c, d$ are such that $a \\geq b \\geq c \\geq d > 0$ and $a + b + c + d = 1$. Prove that\n$$(a + 2b + 3c + 4d)\\, a^a\\, b^b\\, c^c\\, d^d < 1.$$',
+    t: 'al-inequalities',
+    s: ['The weighted AM–GM inequality with the positive weights $a, b, c, d$ (which add up to 1), applied to the numbers $a, b, c, d$, gives\n$$a^a b^b c^c d^d \\le a \\cdot a + b \\cdot b + c \\cdot c + d \\cdot d = a^2 + b^2 + c^2 + d^2.$$\nSo it suffices to prove that $(a + 2b + 3c + 4d)(a^2 + b^2 + c^2 + d^2) < 1 = (a + b + c + d)^3$.',
+      'Expanding, $(a + b + c + d)^3$ is the sum of all the cubes, plus 3 times each term $x^2y$ with $x \\ne y$ among $a, b, c, d$, plus $6(abc + abd + acd + bcd)$. Dropping the last group, which is positive,\n$$(a + b + c + d)^3 > a^2(a + 3b + 3c + 3d) + b^2(3a + b + 3c + 3d) + c^2(3a + 3b + c + 3d) + d^2(3a + 3b + 3c + d).$$',
+      'Now compare each bracket with $a + 2b + 3c + 4d$, using $a \\ge b \\ge c \\ge d$:\n$(a + 3b + 3c + 3d) - (a + 2b + 3c + 4d) = b - d \\ge 0$,\n$(3a + b + 3c + 3d) - (a + 2b + 3c + 4d) = 2a - b - d \\ge 0$,\n$(3a + 3b + c + 3d) - (a + 2b + 3c + 4d) = 2a + b - 2c - d \\ge 0$,\n$(3a + 3b + 3c + d) - (a + 2b + 3c + 4d) = 2a + b - 3d \\ge 0$.',
+      'Hence the right-hand side above is at least $(a^2 + b^2 + c^2 + d^2)(a + 2b + 3c + 4d)$, and so\n$$(a + 2b + 3c + 4d)\\,a^a b^b c^c d^d \\le (a + 2b + 3c + 4d)(a^2 + b^2 + c^2 + d^2) < (a + b + c + d)^3 = 1.$$']},
+  {q: 'There are $4n$ pebbles of weights $1, 2, 3, \\ldots, 4n$. Each pebble is coloured in one of $n$ colours and there are four pebbles of each colour. Show that we can arrange the pebbles into two piles so that the following two conditions are both satisfied:\n• The total weights of both piles are the same.\n• Each pile contains two pebbles of each colour.',
+    t: 'co-graphs',
+    s: ['Pair the pebbles whose weights add up to $4n + 1$: $\\{1, 4n\\}, \\{2, 4n - 1\\}, \\ldots, \\{2n, 2n + 1\\}$, giving $2n$ pairs. It suffices to split these pairs into two groups so that each group contains two pebbles of each colour. Then each group has $2n$ pebbles, that is $n$ pairs, so both groups weigh $n(4n + 1)$.',
+      'Make a multigraph $G$ (loops and repeated edges allowed) whose $n$ vertices are the colours, with one edge for each pair, joining the colours of its two pebbles (a loop if they have the same colour). Each colour has four pebbles, so every vertex has degree 4 (a loop counting twice). Splitting the pairs as required means colouring the edges red and blue so that every vertex has red degree 2 and blue degree 2.',
+      'Do this separately in each connected component $G_1$ of $G$. All degrees are even, so $G_1$ has an Euler circuit, a closed walk using every edge of $G_1$ exactly once. The number of edges of $G_1$ is half the sum of its degrees, that is $2 \\times$ (number of vertices), which is even. So we can walk along the circuit colouring the edges alternately red and blue, and the first and last edges also get different colours.',
+      'Each time the circuit passes through a vertex it arrives along one edge and leaves along the next; these two consecutive edges have different colours. So the edge-ends at each vertex are paired up into one red end and one blue end (a loop gives one end to each of two consecutive passages). Hence every vertex has equal red and blue degrees, both equal to 2. Putting the red pairs in one pile and the blue pairs in the other gives the required arrangement.']},
+];

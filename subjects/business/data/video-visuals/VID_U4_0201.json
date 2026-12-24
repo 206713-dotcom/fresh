@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "video_id": "VID_U4_0201",
+  "scenes": {
+    "1": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Point",
+            {
+              "h": "Mechanisation",
+              "c": "accent2"
+            },
+            {
+              "h": "Automation",
+              "c": "accent"
+            }
+          ],
+          "rows": [
+            {
+              "l": "Who steers the tool",
+              "cells": [
+                "A worker still guides it",
+                {
+                  "t": "Nobody: it follows a program",
+                  "c": "accent",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "At Brightline",
+              "cells": [
+                "An electric grinder in a fitter's hand",
+                "A robotic weld cell runs every seam"
+              ]
+            },
+            {
+              "l": "Who is still needed",
+              "cells": [
+                "The worker, driving the machine",
+                {
+                  "t": "One worker loads parts, machines do the rest",
+                  "c": "accent",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Human-led is mechanisation; no hand on the tool is automation"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Draw the bracket",
+              "s": "an engineer saves the drawing",
+              "tag": "stage 1",
+              "c": "accent"
+            },
+            {
+              "l": "Mill reads the file",
+              "s": "the computer controls the cut",
+              "tag": "stage 2",
+              "c": "warn"
+            },
+            {
+              "l": "48 brackets an hour",
+              "s": "each one identical, one operator on two machines",
+              "tag": "stage 3",
+              "c": "good"
+            }
+          ],
+          "note": "Change the drawing and the next part changes, with no new tooling"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Point",
+            {
+              "h": "CAM: the mill",
+              "c": "accent"
+            },
+            {
+              "h": "3D printing",
+              "c": "accent2"
+            }
+          ],
+          "rows": [
+            {
+              "l": "How it shapes",
+              "cells": [
+                "Subtracts: cuts metal from a solid block",
+                "Adds: builds layer by layer"
+              ]
+            },
+            {
+              "l": "Best for",
+              "cells": [
+                {
+                  "t": "300 strong steel parts",
+                  "c": "accent",
+                  "hl": true
+                },
+                "One odd shape in an evening"
+              ]
+            },
+            {
+              "l": "Offcuts",
+              "cells": [
+                "Metal cut away from the block",
+                {
+                  "t": "Almost none",
+                  "c": "good",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Print the prototype, then machine the winner"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Contactless",
+              "v": 60,
+              "c": "good",
+              "hl": true,
+              "sub": "30 seconds a customer"
+            },
+            {
+              "l": "Chip-and-pin",
+              "v": 30,
+              "c": "warn",
+              "sub": "60 seconds a customer"
+            },
+            {
+              "l": "Cash",
+              "v": 20,
+              "c": "bad",
+              "sub": "90 seconds a customer"
+            }
+          ],
+          "labelW": 250,
+          "note": "Three times the customers in the same half hour, from the same two staff"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "flow": {
+          "vertical": true,
+          "steps": [
+            {
+              "l": "Tap, then approved",
+              "s": "the terminal clears the payment in seconds",
+              "tag": "step 1",
+              "c": "accent"
+            },
+            {
+              "l": "The queue shortens",
+              "s": "no walking to the till between flat whites",
+              "c": "accent2"
+            },
+            {
+              "l": "Fewer coins",
+              "s": "fewer counting mistakes, no daily trip to the bank",
+              "c": "warn"
+            },
+            {
+              "l": "Takings rise",
+              "s": "more customers served at the peak",
+              "c": "good"
+            }
+          ],
+          "note": "More served at peak lifts takings, with no second unit and no extra staff"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Hand filers: eight become three",
+              "s": "jobs are lost, and those who stay fear the next round",
+              "c": "bad"
+            },
+            {
+              "l": "Two robot technicians, one programmer",
+              "s": "new roles, better paid and harder to fill",
+              "c": "good"
+            },
+            {
+              "l": "Brightline funds the retraining",
+              "s": "staff learn to run the new machines",
+              "c": "warn"
+            },
+            {
+              "l": "Machines carry the heavy lifting",
+              "s": "fewer backs give out on the shop floor",
+              "c": "accent2"
+            }
+          ],
+          "note": "Repetitive work goes, and so does variety"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

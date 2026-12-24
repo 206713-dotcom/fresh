@@ -1,0 +1,206 @@
+.lander-glass,.contact-row {display:none}
+.pad-guide {
+ display:none;position:absolute;inset:0;width:100%;height:100%;stroke:#abffff;
+ pointer-events:none;filter:drop-shadow(0 1px 2px #071015) drop-shadow(0 0 3px #050d18);
+}
+.moon-heading button[data-f=lastMetres] {pointer-events:auto;display:inline-flex;margin:5px auto 0;padding:0 12px;color:#cdf8ff;border-color:#538593;background:#113340}
+.lunar-seat .moon-heading button[data-f=lastMetres] {margin:0}
+.moon-heading button[data-f=lastMetres]:hover {background:#285260}
+.moon-heading:has([data-f=lastMetres]:not([hidden])) .moon-mode {display:none}
+@media(max-width:640px){
+ .lunar-seat .moon-heading:has([data-f=lastMetres]:not([hidden])):has([data-f=resumeMoon]:not([hidden])) h2{display:none}
+ .lunar-seat .moon-heading button[data-f] {padding:0 9px;font-size:13px}
+}
+.moon-heading [data-f=resumeMoon] {pointer-events:auto; margin:10px auto; padding:0 22px; color:#061624; background:linear-gradient(#ffe2ac,#ffb451);border-color:#ffcf87}
+.moon-heading [data-f=resumeMoon]:hover {background:#fff2da;color:#071a27}
+.lunar-seat .moon-heading {
+ inset:clamp(76px,10vh,102px) auto auto 50%; transform:translateX(-50%);
+ display:flex; align-items:center; gap:12px; width:max-content; white-space:nowrap;
+ background:#07101cec; border:1px solid #a4ceed44; border-radius:8px; padding:8px 13px;
+ box-shadow:0 3px 10px #0005; text-shadow:none;
+}
+.lunar-seat .moon-heading h2 {margin:0;font:640 17px/1.2 var(--sans);letter-spacing:-.02em}
+.lunar-seat .moon-mode {font-size:14px;color:#ffda9f;background:none;border:0;border-left:1px solid #cbdef349;border-radius:0;padding:0 0 0 12px}
+.lunar-seat .moon-destination {display:none}
+.lunar-seat .moon-heading button {margin:0;height:32px;padding:0 14px}
+.lunar-seat .moon-heading:has(button:not([hidden])) .moon-mode {display:none}
+.lunar-seat .lander-glass {
+ position:absolute; top:44%; transform:translate(-50%,-50%);left:50%; width:min(60vw,930px);
+ display:flex;justify-content:space-between;align-items:center;
+ color:#c1ffff;filter:drop-shadow(0 1px 2px #00131d) drop-shadow(0 0 3px #021426aa);
+}
+.lunar-seat:is([data-lunar-phase=landed],[data-lunar-phase=hard]) .lander-glass {display:none}
+.lunar-seat.downward .lander-glass {top:42%}
+.lunar-seat.downward .lander-glass svg {transform:translateY(1px)}
+.lunar-seat.downward .lander-glass svg path {display:none}
+.lunar-seat.downward .lander-glass::before,.lunar-seat.downward .lander-glass::after {
+ content:"";position:absolute;top:50%;left:50%;width:36px;height:1px;background:linear-gradient(90deg,currentColor 30%,transparent 30% 70%,currentColor 70%);transform:translate(-50%,-50%);
+}
+.lunar-seat.downward .lander-glass::after {transform:translate(-50%,-50%) rotate(90deg)}
+.lander-glass svg {width:clamp(54px,7vw,110px);opacity:.85}
+.landing-tape {position:relative;font:700 22px/1.25 var(--mono);text-align:right;min-width:84px}
+.landing-tape small {position:absolute;bottom:calc(100% + 4px);left:0;right:0;font-size:13px;letter-spacing:.04em}
+.landing-tape b {display:block;padding:3px 9px;background:#04182bad;border:1px solid;border-radius:3px}
+.landing-tape i {
+ position:absolute;left:calc(100% + 7px);top:50%;height:clamp(80px,18vh,184px);width:25px;transform:translateY(-50%);
+ border-left:1px solid;background:repeating-linear-gradient(currentColor 0 2px,transparent 2px 48px) 0 calc(50% + var(--shift))/100% 48px,
+ repeating-linear-gradient(currentColor 0 1px,transparent 1px 12px) 0 calc(50% + var(--shift))/45% 12px repeat-y;
+ mask-image:linear-gradient(transparent,black 23%,black 77%,transparent)
+}
+.rate-tape {text-align:left}
+.rate-tape i {left:auto;right:calc(100% + 7px);transform:translateY(-50%) scaleX(-1)}
+.rate-tape.caution {color:#ffbc79}
+.lunar-seat .moon-bottom {
+ --gap:clamp(8px,1.1vw,24px);--deck:clamp(185px,23.5vh,234px);
+ position:absolute;display:grid;align-items:stretch;bottom:0;left:0;width:100%;transform:none;
+ height:var(--deck);grid-template-columns:min(13vw,180px) 1fr minmax(430px,1.75fr) min(22vw,345px);
+ padding:14px 3% 13px;gap:var(--gap);border-top:5px solid #566477;
+ border-radius:24px 24px 0 0;box-shadow:0 -5px 0 #141c29,0 -10px 0 #354152,0 -14px 18px #0007;
+ overflow:hidden;
+}
+.lunar-seat .moon-bottom::before{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:radial-gradient(circle at 1.4% 11%,#101823 3px,#8d96a3 4px,#121824 6px,transparent 7px),
+ radial-gradient(circle at 98.6% 11%,#101823 3px,#8d96a3 4px,#121824 6px,transparent 7px);
+ box-shadow:inset 0 3px 2px #b2daf233,inset 0 -18px 26px #01091575;
+}
+.lunar-seat .moon-bottom>*:not(.gear-screen) {
+ z-index:2;position:relative;inset:auto;transform:none;
+ background:linear-gradient(140deg,#0d1e2c,#060e19);border:1px solid #586374;
+ border-radius:10px;box-shadow:0 1px 1px #ffffff45,0 -2px 2px #000d,inset 0 0 0 4px #080f17,inset 0 0 16px #000c;
+ width:100%;min-width:0;max-width:none;
+}
+.lunar-seat .moon-instruments {grid-column:2;grid-row:1;display:flex;justify-content:center;flex-direction:column;padding:5px}
+.lunar-seat .moon-readings {display:grid;grid-template-columns:1fr 1fr;gap:0;border:0;background:none}
+.lunar-seat .moon-readings>div {border:none;padding:6px 8px}
+.lunar-seat .moon-readings dt {font-size:clamp(12px,1vw,15px)}
+.lunar-seat .moon-readings b {font:650 clamp(18px,1.8vw,29px)/1 var(--mono)}
+.lunar-seat .moon-readings small {font-size:12px}
+.lunar-seat .moon-profile {display:none}
+.lunar-seat .moon-instruments.recorded .moon-readings::before {padding:4px 8px 1px;text-transform:uppercase;font:650 12px var(--mono);letter-spacing:.08em}
+.lunar-seat .moon-radar {grid-column:1;grid-row:1;gap:4px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:7px}
+.lunar-seat .moon-sight {height:min(calc(var(--deck) - 98px),10vw);width:auto}
+.lunar-seat .moon-radar>span {display:block;font:650 12px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.lunar-seat .moon-radar small {display:none}
+.lunar-seat .moon-braking {padding-top:4px;font-size:12px}
+.lunar-seat .moon-braking strong {display:inline;font-size:14px;margin-left:4px}
+.lunar-seat .moon-board {grid-column:3;grid-row:1;padding:9px 14px;display:flex;flex-direction:column;justify-content:space-evenly;gap:5px}
+.lunar-seat .moon-board-row {flex-direction:column;align-items:stretch;margin:0;gap:5px}
+.lunar-seat .moon-note {font-size:14px;color:#cfdfed;order:3}
+.lunar-seat .moon-controls {display:grid;grid-template-columns:auto 1fr 55px;align-items:center;gap:10px;width:100%}
+.lunar-seat .moon-controls input {margin:0;grid-column:2;grid-row:1}
+.lunar-seat .moon-controls output {grid-column:3;text-align:right;font:650 18px var(--mono)}
+.lunar-seat .thrust-scale {display:none}
+.lunar-seat .moon-keys {flex-wrap:nowrap;gap:7px}
+.lunar-seat .moon-keys button {font-size:clamp(13px,1vw,16px);padding:0 8px;flex:auto;min-height:36px;height:clamp(36px,4.6vh,49px)}
+.lunar-seat .contact-row {display:flex;gap:6px}
+.contact-row span {
+ flex:1;text-align:center;font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;
+ color:#8491a0;background:#111b26;border:1px solid #060d14;box-shadow:0 1px #656d7940;border-radius:4px;padding:6px 1px
+}
+.contact-row span.live {background:#103530;color:#8ffddd;text-shadow:0 0 6px #8ffddd66}
+.contact-row span::before {content:"";display:inline-block;margin-right:7px;width:6px;height:6px;background:currentColor;border-radius:50%;vertical-align:2px}
+.contact-row span.live::before {box-shadow:0 0 9px currentColor}
+.lunar-seat button.gear-screen {
+ grid-row:1;grid-column:4;position:relative;height:auto;align-self:stretch;display:block;overflow:hidden;
+ border:5px solid #070e17;outline:1px solid #616e7f;background:none;pointer-events:auto;padding:0;
+ box-shadow:0 0 0 120vw #252f3e;
+}
+.gear-screen:hover {outline-color:var(--flight-accent)!important}
+.gear-feed {position:absolute;inset:0;box-shadow:inset 0 0 22px #06142678;
+ background:repeating-linear-gradient(#09121b0d 0 1px,transparent 1px 3px)}
+.gear-feed::before,.gear-feed::after {content:"";position:absolute;left:50%;top:50%;width:24px;height:1px;transform:translate(-50%,-50%);background:#b8ffff;box-shadow:0 1px 2px #001}
+.gear-feed::after {transform:translate(-50%,-50%) rotate(90deg)}
+.gear-screen .gear-label,.gear-screen svg {position:absolute;top:6px;color:#e2fbff;background:#001324cc;padding:4px;border-radius:4px}
+.gear-screen .gear-label {left:6px;font:650 12px var(--mono);text-transform:uppercase;letter-spacing:.075em}
+.gear-screen svg {right:6px}
+.lunar-seat:not([data-lunar-phase=final]) .moon-instruments {grid-column:1/3}
+.lunar-seat:not([data-lunar-phase=final]) .moon-profile {display:block;padding:4px 12px;width:42%;border:none}
+@media(max-width:1150px){
+ .lunar-seat .moon-bottom {padding-inline:2.4%;grid-template-columns:13vw 1fr minmax(360px,1.8fr) 21vw}
+ .lunar-seat .moon-board {padding:7px 10px}
+ .lunar-seat .moon-readings>div {padding:6px 4px}
+ .lunar-seat .moon-readings dt {font-size:11px}
+ .lunar-seat .moon-keys button {font-size:13px;padding:0 6px}
+ .lunar-seat .moon-braking strong {display:block}
+ .lunar-seat .moon-sight {height:min(calc(var(--deck) - 112px),10vw)}
+}
+@media(max-width:990px) and (min-height:546px){
+ .lunar-seat .moon-bottom {height:clamp(230px,31vh,315px);padding:9px 2.5%;grid-template-columns:22% 1fr 35%;grid-template-rows:1fr 1fr;gap:5px}
+ .lunar-seat .moon-board {grid-row:2;grid-column:1/-1;padding:5px 9px}
+ .lunar-seat button.gear-screen {grid-column:3}
+ .lunar-seat .moon-radar {padding:4px;gap:2px}
+ .lunar-seat .moon-radar>span {display:none}
+ .lunar-seat .moon-sight {height:clamp(63px,9vh,102px);max-width:18vw;max-height:18vw}
+ .lunar-seat .moon-braking,.lunar-seat .moon-braking strong {display:block;border:0;font-size:11px;line-height:1.1;padding:0}
+ .lunar-seat .moon-readings {margin:0;align-items:center}
+ .lunar-seat .moon-readings>div {border:0;padding:3px}
+ .lunar-seat .moon-readings b {font-size:16px}
+ .lunar-seat .moon-readings small {font-size:10px}
+ .lunar-seat .moon-readings dt {font-size:10.5px}
+ .lunar-seat .moon-readings dd {gap:2px;margin-top:1px}
+ .lunar-seat .moon-keys {gap:4px}
+ .lunar-seat .moon-keys button {min-height:33px;height:35px;font-size:clamp(11px,3.3vw,14px);padding:0 4px}
+ .lunar-seat .moon-board-row {gap:4px}
+ .lunar-seat .moon-note {display:none}
+ .lunar-seat:not([data-lunar-phase=final]) .moon-note {display:block;font-size:12px}
+ .lunar-seat:not([data-lunar-phase=final]) .moon-profile {display:none}
+ .lunar-seat .moon-instruments.recorded .moon-readings::before {padding:0;font-size:10px}
+ .lunar-seat .contact-row span {padding:4px 1px;font-size:11px}
+ .lunar-seat .moon-controls label,.lunar-seat .moon-controls output {font-size:14px}
+ .lunar-seat .moon-controls {grid-template-columns:auto 1fr 40px}
+ .lunar-seat .moon-bottom::before{display:none}
+ .lunar-seat .lander-glass {top:40%;width:72vw}
+ .lunar-seat .moon-heading {top:114px;max-width:93vw;padding:6px 9px;gap:8px}
+ .lunar-seat .moon-heading h2,.lunar-seat .moon-mode {font-size:13px}
+ .lunar-seat .moon-mode {padding-left:8px}
+}
+@media(max-width:600px), (max-height:545px){
+ .landing-tape {min-width:56px;font-size:16px}
+ .landing-tape small {font-size:10px;white-space:nowrap}
+ .landing-tape b {padding:3px 4px}
+ .landing-tape i {width:14px;height:86px}
+ .gear-screen .gear-label {font-size:10px;top:2px;left:2px}
+ .gear-screen svg {top:2px;right:2px}
+ .lunar-seat .moon-heading h2,.lunar-seat .moon-mode {white-space:normal}
+}
+@media(max-height:695px) and (min-height:546px) and (max-width:990px){
+ .lunar-seat .moon-bottom {height:225px;padding-block:5px;grid-template-rows:minmax(0,1fr) 100px}
+ .lunar-seat .moon-board {gap:1px}
+ .lunar-seat .moon-heading {top:112px;padding-block:3px}
+ .lunar-seat .moon-braking strong {font-size:10px}
+ .lunar-seat .moon-readings>div {padding:2px}
+}
+@media(max-height:545px){
+ .lunar-seat.downward .moon-heading {left:3%;transform:none;top:59px}
+ .lunar-seat.downward .moon-heading h2 {display:none}
+ .lunar-seat.downward .moon-mode {padding-left:0;border:none}
+ .lunar-seat .moon-bottom {height:clamp(109px,29vh,145px);padding:6px 1.5%;gap:5px;grid-template-columns:14vw 1fr 25vw}
+ .lunar-seat .moon-instruments {display:none}
+ .lunar-seat .moon-radar {padding:3px;gap:2px}
+ .lunar-seat .moon-radar>span,.lunar-seat .moon-bottom::before,.lunar-seat .moon-note {display:none}
+ .lunar-seat .moon-sight {height:clamp(52px,15vh,80px);max-width:12vw;max-height:12vw}
+ .lunar-seat .moon-braking,.lunar-seat .moon-braking strong {font-size:10px;border:0;padding:0}
+ .lunar-seat .moon-braking strong {display:inline}
+ .lunar-seat .moon-board {grid-column:2;gap:2px;padding:5px 8px}
+ .lunar-seat .contact-row span {font-size:10px;padding:3px 2px}
+ .lunar-seat .moon-keys button {min-height:30px;height:32px;font-size:clamp(10px,1.62vw,14px);padding:0 3px}
+ .lunar-seat .moon-board-row {gap:2px}
+ .lunar-seat .moon-controls {grid-template-columns:auto 1fr 36px}
+ .lunar-seat .moon-controls label,.lunar-seat .moon-controls output {font-size:12px}
+ .lunar-seat button.gear-screen {grid-column:3}
+ .lunar-seat .moon-heading {top:55px;padding:4px 10px}
+ .lunar-seat .moon-heading h2,.lunar-seat .moon-mode {font-size:12px}
+ .lunar-seat .lander-glass {top:41%}
+ .lunar-seat:not([data-lunar-phase=final]) .moon-board {grid-column:1/3}
+ .lunar-seat:not([data-lunar-phase=final]) .moon-note {display:block;font-size:12px}
+}
+@media(max-width:630px) and (max-height:545px){
+ .lunar-seat.downward .moon-heading {top:55px;max-width:32vw}
+ .lunar-seat.downward .moon-heading:has(button:not([hidden])) {top:98px;max-width:none}
+ .lunar-seat .moon-heading {top:96px}
+ .lunar-seat .moon-keys {gap:2px}
+ .lunar-seat .moon-keys button {white-space:normal}
+ .lunar-seat .moon-controls {gap:4px}
+}
+.lunar-seat:not([data-lunar-phase=final]) .moon-instruments {flex-direction:row;align-items:center;justify-content:space-evenly}

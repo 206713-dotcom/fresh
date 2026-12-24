@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "video_id": "VID_U4_0501",
+  "scenes": {
+    "1": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Effect",
+            { "h": "Poor quality", "c": "bad" },
+            { "h": "Consistent quality", "c": "good" }
+          ],
+          "rows": [
+            {
+              "l": "The customer",
+              "cells": [
+                { "t": "Complaint, refund, replacement", "c": "bad" },
+                { "t": "Loyalty and repeat orders", "c": "good", "hl": true }
+              ]
+            },
+            {
+              "l": "Reputation",
+              "cells": [
+                { "t": "An angry review pushes buyers away", "c": "bad" },
+                { "t": "Reputation protected", "c": "good" }
+              ]
+            },
+            {
+              "l": "Price",
+              "cells": [
+                { "t": "Cutting price to win sales", "c": "bad" },
+                { "t": "A higher price instead of a cut", "c": "good", "hl": true }
+              ]
+            }
+          ],
+          "note": "Quality protects revenue and reputation, and keeps Kestrel out of price wars"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "1,000",
+              "l": "Bottles made a week",
+              "s": "at the Kestrel factory",
+              "c": "accent"
+            },
+            {
+              "v": "40",
+              "l": "Faulty bottles",
+              "s": "4% of 1,000",
+              "c": "warn"
+            },
+            {
+              "v": "£280",
+              "l": "Material wasted",
+              "s": "40 x £7 of steel, plastic and rubber",
+              "c": "bad"
+            },
+            {
+              "v": "£720",
+              "l": "Sales lost",
+              "s": "those 40 cannot be sold at £18",
+              "c": "bad"
+            }
+          ],
+          "note": "Rework time adds to the cost of every faulty bottle"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Set the standard",
+              "s": "lid holds pressure for 60 seconds",
+              "tag": "stage 1",
+              "c": "accent"
+            },
+            {
+              "l": "Inspect at the end",
+              "s": "every bottle, or a sample",
+              "tag": "stage 2",
+              "c": "warn"
+            },
+            {
+              "l": "Rework or scrap",
+              "s": "faulty bottles caught at the end",
+              "tag": "stage 3",
+              "c": "bad"
+            }
+          ],
+          "note": "Detection, not prevention: the fault has already been made"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "timeline": {
+          "items": [
+            {
+              "when": "Design",
+              "l": "Test the drawings",
+              "s": "before any steel is cut",
+              "c": "accent"
+            },
+            {
+              "when": "Delivery",
+              "l": "Check the rubber seals",
+              "s": "every delivery is checked",
+              "c": "accent2"
+            },
+            {
+              "when": "Each stage",
+              "l": "Worker signs off",
+              "s": "caught where it starts",
+              "c": "good"
+            },
+            {
+              "when": "Monthly",
+              "l": "Managers audit",
+              "s": "the process is reviewed",
+              "c": "muted"
+            }
+          ],
+          "note": "Standards are built in, so far fewer bottles fail"
+        }
+      },
+      "layout": "full"
+    },
+    "7": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Quality control: wasted material",
+              "sub": "found at the end",
+              "v": 14000,
+              "c": "bad"
+            },
+            {
+              "l": "Quality assurance: wasted material",
+              "sub": "prevented early",
+              "v": 3500,
+              "c": "good",
+              "hl": true
+            },
+            {
+              "l": "Quality assurance: training and checks",
+              "sub": "paid every year",
+              "v": 6000,
+              "c": "warn"
+            }
+          ],
+          "prefix": "£",
+          "decimals": 0,
+          "max": 14000,
+          "note": "QA costs £9,500 a year, so Kestrel saves £4,500 net over 50 production weeks"
+        }
+      },
+      "layout": "full"
+    },
+    "8": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Could a fault injure a customer?",
+              "s": "then every single unit must be checked",
+              "c": "bad"
+            },
+            {
+              "l": "Is output large and repetitive?",
+              "s": "then prevention is cheaper per unit",
+              "c": "good"
+            },
+            {
+              "l": "Can the business fund the training?",
+              "s": "if not, end inspection suits a one-off job",
+              "c": "warn"
+            },
+            {
+              "l": "Volume, safety and a brand to protect",
+              "s": "so quality assurance plus a sample check wins",
+              "c": "accent"
+            }
+          ]
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

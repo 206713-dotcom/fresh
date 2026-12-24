@@ -1,0 +1,76 @@
+.steady-option{display:flex;gap:.6rem;align-items:center;font-weight:650;color:#bdf4ff}
+.steady-option input{width:20px;height:20px;accent-color:#a9edf9}
+.flight-deck.exploring .lunar-fade,.flight-deck.exploring .deck-top .lens,.flight-deck.exploring .moon-hud{display:none}
+.flight-deck .moon-heading button[data-f=eva],.flight-deck .eva-action button{
+ pointer-events:auto;border-radius:8px;padding:0 18px;background:#ffcf87;color:#0d1925;
+ border:1px solid #ffe3b9;box-shadow:0 4px 20px #0005;font-weight:720
+}
+.flight-deck .moon-heading button[data-f=eva]:hover,.flight-deck .eva-action button:hover{background:#ffe2b7;color:#0d1925}
+.flight-deck.exterior .moon-heading [data-f=eva]{display:inline-flex;margin:5px}
+.eva{position:absolute;inset:0;pointer-events:none;--edge:clamp(16px,3vw,58px);--bottom:max(3.8vh,18px);
+ background:linear-gradient(180deg,#02071181,transparent 19%,transparent 71%,#080d174d)}
+.eva button{pointer-events:auto;white-space:nowrap;min-height:40px;border-radius:24px;background:#09131ff0;
+ border:1px solid #b5dafa54;box-shadow:0 3px 10px #0003;padding:0 17px}
+.eva .eva-cams,.eva-tools,.eva-touch,.eva-action,.eva-nav,.eva-pin{display:flex;align-items:center;position:absolute}
+.eva .eva-cams{left:50%;top:clamp(13px,2.6vh,30px);transform:translateX(-50%);border:1px solid #b6def850;
+ background:#091320ed;padding:3px;gap:1px;border-radius:25px}
+.eva-cams button{border:1px solid transparent;height:34px;min-height:34px;background:none;box-shadow:none;color:#cbdae5;font-size:14px}
+.eva-cams button[aria-pressed=true]{background:#bbf3ff;color:#091521;border-color:#e2faff}
+.eva-pin{transform:translate(-50%,-100%);flex-direction:column;gap:6px;font:600 13px var(--mono);
+ color:#cdfaff;text-shadow:0 1px 4px #000;white-space:nowrap}
+.eva-pin.overhead{margin-top:-13px}
+.eva-pin span{background:#071723da;padding:6px 10px;border-radius:5px;border:1px solid #96f1ff50}
+.eva-pin:after{content:"";width:8px;height:8px;border:solid #a2f7ff;border-width:0 2px 2px 0;transform:rotate(45deg);filter:drop-shadow(0 2px 2px black)}
+.eva-nav{bottom:var(--bottom);left:var(--edge);gap:14px;padding:8px 20px 8px 8px;
+ background:#060e1ce8;border:1px solid #b7d6ee50;box-shadow:0 6px 20px #0003;border-radius:70px 20px 20px 70px}
+.eva-nav canvas{position:static;width:104px;height:104px}
+.eva-nav div{display:grid;gap:4px;text-align:left}
+.eva-nav small{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a5edff}
+.eva-nav strong{font:650 26px var(--sans);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.eva-nav span{font:500 13px var(--mono);color:#ffd295}
+.eva-tools{right:var(--edge);bottom:var(--bottom);gap:7px}
+.eva-action{bottom:var(--bottom);left:50%;transform:translateX(-50%);flex-direction:column;gap:9px}
+.eva-action div{border-radius:20px;padding:9px 16px;background:#051222e3;white-space:pre;color:#def5ff;font:550 14px var(--sans)}
+.eva-action button:not([hidden]){height:46px;min-width:155px;font-size:17px}
+.eva-touch{display:none}
+@media(pointer:coarse),(max-width:900px){
+ .eva-touch{display:grid;grid-template-columns:repeat(3,46px);gap:5px;left:var(--edge);bottom:var(--bottom)}
+ .eva-touch button{width:46px;height:46px;font:600 24px system-ui;touch-action:none}
+ .eva-touch button:last-child{grid-column:2}
+ .eva-tools{flex-direction:column-reverse;align-items:end}
+ .eva-tools button{touch-action:none}
+ .eva-nav{top:113px;bottom:auto;padding:4px 10px 4px 4px;gap:5px}
+ .eva-nav canvas{width:68px;height:68px}
+ .eva-nav small{font-size:10px}
+ .eva-nav strong{font-size:18px}
+ .eva-nav span{font-size:11px}
+}
+@media(max-width:1000px){
+ .eva .eva-cams{top:61px}
+ .eva-cams button{padding-inline:10px;font-size:13px}
+}
+@media(max-width:630px){
+ .eva{--edge:12px}
+ .eva-action{bottom:calc(var(--bottom) + 107px);gap:5px}
+ .eva-action div{font-size:12px;padding:7px 13px}
+ .eva-pin{font-size:11px}
+ .eva-nav{top:108px}
+ .flight-deck .moon-heading button[data-f=eva]{padding-inline:8px;font-size:13px}
+ .flight-deck.lunar-seat .moon-heading:has([data-f=eva]:not([hidden])) h2{display:none}
+}
+@media(max-height:540px){
+ .eva{--edge:12px;--bottom:10px}
+ .eva-nav{top:60px;gap:4px;padding:3px 9px 3px 3px}
+ .eva-nav canvas{width:54px;height:54px}
+ .eva-nav div{gap:1px}
+ .eva-nav strong{font-size:16px}
+ .eva-cams button{min-height:28px;height:28px;padding-inline:8px}
+ .eva-action div{font-size:12px}
+ .eva-action button:not([hidden]){height:36px;min-height:36px;font-size:14px}
+}
+@media(max-height:540px) and (min-width:810px){.eva .eva-cams{top:13px;left:43%}}
+@media(max-height:540px) and (max-width:630px){.eva-nav{top:61px}.eva-nav div,.eva-action div{display:none}.eva-action{bottom:var(--bottom)}}
+.eva-you {position:absolute;width:31px;height:31px;border-radius:50%;border:2px solid #98f2ff;box-shadow:0 0 0 1px #081224aa,inset 0 0 0 1px #081224aa}
+.eva-you::after{content:"";position:absolute;left:50%;top:-12px;transform:translateX(-50%);border:6px solid transparent;border-top:0;border-bottom:8px solid #b4fbff;filter:drop-shadow(0 1px 2px black)}
+@media(max-height:540px) and (max-width:809px){.eva .eva-cams{left:55%}}
+@media(max-width:370px){.eva .eva-cams button{font-size:12px;padding-inline:7px}}

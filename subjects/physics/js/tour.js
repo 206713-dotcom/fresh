@@ -18,7 +18,7 @@
   const NAV = (h) => `header.top nav.nav a[href="#${h}"]`;
   const TOURS = {
     home: [
-      { title: 'Welcome to Twistor', body: 'Physics and the maths it is written in, from Key Stage 3 to A-Level. This short tour shows you where everything is. It takes about thirty seconds.', next: 'Show me around' },
+      { title: 'Welcome to Twistor', body: 'Physics and the maths it is written in, from Key Stage 3 to Cambridge AS & A Level. This short tour shows you where everything is. It takes about thirty seconds.', next: 'Show me around' },
       { at: [NAV('physics'), NAV('maths')], title: 'Two tracks', body: 'Physics, and the maths it needs. Each track is laid out in stages. Open one and start at the stage that matches where you are.' },
       { at: [NAV('study')], title: 'Study', body: 'Everything about your own learning, on one page. Today’s review mixes the questions you got wrong, your flashcards and the topics due for review into one round, and the number beside Study says how many are waiting. Your notebook, formula sheet, planner and knowledge map are there too.' },
       { at: ['header.top .navddb[aria-controls=dd-practise]'], title: 'Practise', body: WL.ai ? 'Timed tests and practicals for exams. When you want more: olympiad problems, competition papers, and lessons Einstein writes one step beyond what you know. Whenever you finish a set of questions, Einstein can write ten more at the level you choose.' : 'Timed tests and practicals for exams, and competition papers when you want more.' },
@@ -29,7 +29,7 @@
       { title: 'You are ready', body: 'Not sure where to start? A few quick questions find your level in about three minutes. Or pick a track yourself. Each topic has a lecture of ten minutes or more, notes, a derivation and practice. You can replay this tour from the bottom of any page.', end: [['Find my level', '#level'], ['Physics', '#physics'], ['Maths', '#maths']] }
     ],
     topic: [
-      { at: ['.glance ol.study'], title: 'Every topic in four steps', body: 'Watch the lecture, read the notes, follow the derivation, then practise. Press a step to jump to it. Each line of a derivation has a <b>Why?</b> button' + (WL.tutor ? ' that asks Einstein about that line' : ' that explains it') + '.' },
+      { at: ['.glance ol.study'], title: 'Every topic in five steps', body: 'Watch the lecture, read the notes, follow the derivation, practise, then revise your way. Press a step to jump to it. Each line of a derivation has a <b>Why?</b> button' + (WL.tutor ? ' that asks Einstein about that line' : ' that explains it') + '.' },
       { at: ['#tt-practice'], title: 'Practice that keeps going', body: 'Core questions are checked as soon as you answer. ' + (WL.ai ? 'When you have finished them, ask Einstein for ten more at the difficulty you choose.' : 'When you have finished them, the endless practice below writes new numbers every time.') },
       { at: ['.nbcard'], title: 'Your study', body: 'Save the topic, keep your own notes, and open its full lecture, flashcards and formula sheet. Select words in the lesson to highlight them.' },
       { at: ['.glance .ustate'], title: 'Mark it understood', body: 'When you can do the Core questions without opening the solutions, mark the topic. It comes back for a short review the next day, then at widening gaps.', last: 'Got it' }
@@ -123,6 +123,7 @@
       else if (act === 'go') close();   // the link itself navigates
     });
     addEventListener('resize', queue); addEventListener('scroll', queue, true); document.addEventListener('keydown', onKey, true);
+    addEventListener('hashchange', close, { once: true });   // a tour belongs to its page: leaving it (to a lecture, say) ends it
     show(0, 1);
     return true;
   }
@@ -136,7 +137,7 @@
     const A = WL.auth; if (A && A.onEnter) A.onEnter(() => settle()); else settle();
   }
   function maybe(name) {
-    if (seen()[name] || cur) return;
+    if (seen()[name] || cur || /[?&]from=planner(&|$)/.test(location.search)) return;   // a topic link from the Fresh Planner opens the topic itself; the tour waits for a normal visit
     const page = name === 'topic' ? 'topic' : 'home';
     ready(() => { if (!cur && !seen()[name] && document.body.dataset.page === page) start(name); });
   }

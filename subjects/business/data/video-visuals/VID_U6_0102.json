@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "video_id": "VID_U6_0102",
+  "scenes": {
+    "1": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "Tax",
+            "Where it falls",
+            "What moves"
+          ],
+          "rows": [
+            {
+              "l": "Corporation tax",
+              "cells": [
+                "Profit itself",
+                {
+                  "t": "Profit",
+                  "c": "accent",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "Income tax",
+              "cells": [
+                "What people earn",
+                {
+                  "t": "Demand",
+                  "c": "warn",
+                  "hl": true
+                }
+              ]
+            },
+            {
+              "l": "VAT",
+              "cells": [
+                "The price of what they buy",
+                {
+                  "t": "Demand",
+                  "c": "warn",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "Move any one of the three and demand or profit moves with it"
+        }
+      },
+      "layout": "full"
+    },
+    "2": {
+      "spec": {
+        "stat": {
+          "items": [
+            {
+              "v": "£80,000",
+              "l": "Profit before tax",
+              "s": "Fernbrook Fitness",
+              "c": "muted"
+            },
+            {
+              "v": "£20,000",
+              "l": "Corporation tax at 25%",
+              "s": "leaves £60,000 after tax",
+              "c": "bad"
+            },
+            {
+              "v": "£15,200",
+              "l": "Corporation tax at 19%",
+              "s": "leaves £64,800 after tax",
+              "c": "good",
+              "delta": "+£4,800"
+            }
+          ],
+          "note": "The extra £4,800 stays in the business to buy new machines"
+        }
+      },
+      "layout": "full"
+    },
+    "3": {
+      "spec": {
+        "flow": {
+          "steps": [
+            {
+              "l": "Pay: £30,000 a year",
+              "s": "what the trainer earns",
+              "tag": "pay",
+              "c": "accent"
+            },
+            {
+              "l": "Income tax at 20%",
+              "s": "£6,000 taken, £24,000 left",
+              "tag": "now",
+              "c": "warn"
+            },
+            {
+              "l": "Income tax cut to 15%",
+              "s": "£4,500 taken, £25,500 left",
+              "tag": "after",
+              "c": "good"
+            },
+            {
+              "l": "Gyms order more",
+              "s": "the extra money is spent",
+              "tag": "demand",
+              "c": "accent2"
+            }
+          ],
+          "note": "Income tax reaches Fernbrook through its customers"
+        }
+      },
+      "layout": "full"
+    },
+    "4": {
+      "spec": {
+        "matrix": {
+          "cols": [
+            "The price tag",
+            "VAT at 20%",
+            "VAT at 25%"
+          ],
+          "rows": [
+            {
+              "l": "Before VAT",
+              "cells": [
+                "£600",
+                "£600"
+              ]
+            },
+            {
+              "l": "VAT added",
+              "cells": [
+                "£120",
+                "£150"
+              ]
+            },
+            {
+              "l": "Customer pays",
+              "cells": [
+                {
+                  "t": "£720",
+                  "c": "accent"
+                },
+                {
+                  "t": "£750",
+                  "c": "warn",
+                  "hl": true
+                }
+              ]
+            }
+          ],
+          "note": "£30 dearer, or hold the price and accept less profit"
+        }
+      },
+      "layout": "full"
+    },
+    "5": {
+      "spec": {
+        "hbars": {
+          "items": [
+            {
+              "l": "Annual revenue",
+              "v": 1200000,
+              "c": "accent",
+              "sub": "Fernbrook today"
+            },
+            {
+              "l": "Public leisure-centre orders",
+              "v": 120000,
+              "c": "warn",
+              "sub": "one tenth of revenue"
+            },
+            {
+              "l": "Revenue after the cut",
+              "v": 1080000,
+              "c": "bad",
+              "hl": true,
+              "sub": "those orders disappear"
+            }
+          ],
+          "prefix": "£",
+          "max": 1300000,
+          "note": "Spending on roads and rail lowers everyone's delivery costs too"
+        }
+      },
+      "layout": "full"
+    },
+    "6": {
+      "spec": {
+        "reveal": {
+          "items": [
+            {
+              "l": "Interest at 5%: £10,000 a year",
+              "s": "on the £200,000 loan",
+              "c": "accent"
+            },
+            {
+              "l": "Interest at 8%: £16,000 a year",
+              "s": "£6,000 more every year",
+              "c": "bad"
+            },
+            {
+              "l": "Fewer customers buy on credit",
+              "s": "an expensive machine can wait",
+              "c": "warn"
+            },
+            {
+              "l": "Saving looks better than spending",
+              "s": "so demand weakens as costs rise",
+              "c": "warn"
+            }
+          ],
+          "note": "Costs rise while demand falls"
+        }
+      },
+      "layout": "full"
+    }
+  }
+}

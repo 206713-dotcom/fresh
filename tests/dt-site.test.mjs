@@ -145,14 +145,16 @@ test('Blueprint fits phones, iPads and computers and is easy to find your way ar
   const labsSrc = read('scripts/dt-labs/src/labs.css');
   assert.match(labsSrc, /@media \(pointer: coarse\)[\s\S]*font-size: 16px; min-height: 44px;/);
   assert.equal(read('subjects/design-and-technology/site/labs.css').replace(/\r/g, ''), labsSrc.replace(/\r/g, ''), 'site/labs.css is the built copy of scripts/dt-labs/src/labs.css');
-  // navigation: Home in the rail, a lesson pager at the top, unit links into the map, a marked place in the section strips,
+  // navigation: Home in the rail, the way on at the end of each lesson (../nav.js), unit links into the map, a marked place in the section strips,
   // quick links on the start screen and the next tool at the foot of every workshop page
   assert.match(html, /<a href="#start" data-nav="start"[^>]*>/);
-  assert.match(app, /class="pager" aria-label="Lessons"/);
+  assert.match(app, /<div data-fn-end><\/div>/); assert.match(app, /FreshNav\.lesson\(/);
   assert.match(app, /\['#learn\/' \+ u\.key, /, 'the unit crumb opens the map at that unit');
   assert.match(app, /vLearn\(b\)/);
   assert.match(app, /spy\(\$\('\.spec-index', view\), 'to'\)/);
-  for (const h of ['#practise"', '#practise/mock"', '#lab"']) assert.ok(app.includes(`<a href="${h}><b>`), `the start screen links to ${h}`);
+  for (const h of ['#practise"', '#exams"', '#lab"']) assert.match(app, new RegExp(`<a href="${h}(?: class="[^"]*")?><b>`), `the start screen links to ${h}`);
+  // the mock papers sit in the Exams & mocks hub the start screen opens
+  assert.match(read('subjects/design-and-technology/site/exams.js'), /\['#practise\/mock', /, 'Exams & mocks links to the mock papers');
   assert.match(app, /className = 'spec-pn lab-pn'/);
   // a page opened part-way down (a question set started from the map) keeps its place: the scroll resets before drawing
   assert.ok(app.indexOf('if (fresh) window.scrollTo(0, 0);') < app.indexOf("if (!h || a === 'start')"));
@@ -236,4 +238,19 @@ test('the marker knows synonyms, alternatives and negation', () => {
   assert.equal(M.mark('It contains iron so it will corrode; powder coating stops moisture reaching it', t, 2, 'Explain why mild steel garden furniture is powder coated.').score, 2);
   assert.equal(M.mark('it is not ferrous and it will not rust', ['It rusts'], 1).score, 0);
   assert.equal(M.mark('Plywood layers have grain at right angles', ['Grain of each layer is at 90° to the next'], 1).score, 1);
+});
+
+test('a lesson opens one part at a time, keeps its place and still offers every question', () => {
+  const app = read('subjects/design-and-technology/site/app.js'), core = read('subjects/design-and-technology/site/core.js');
+  assert.match(core, /place: 'dt\.place'/);
+  assert.match(app, /const lessonAt = h =>/, '#<lesson>, #<lesson>/<part> and #lesson/<lesson> all open the lesson');
+  assert.match(app, /SHEET\.show\(les\.n\)/, 'another part of the same sheet is shown without drawing the page again');
+  assert.match(app, /data-whole="1"/); assert.match(app, /data-whole="0"/);
+  // Check yourself holds every multiple-choice question (the Planner ticks a session when all have been answered), and only one already right this visit is left out
+  assert.match(app, /<div class="check-mcq">\$\{mcq\.map\(/);
+  assert.match(app, /\.ask \.mcq\[data-done="right"\]/);
+  for (const u of UNITS) for (const l of JSON.parse(read(`subjects/design-and-technology/site/content/${u}.json`)).lessons) {
+    assert.ok(l.sections.filter(s => s.ask != null).length >= l.sections.length / 2, `${l.id}: at least half of its parts end with a question`);
+    for (const x of [...l.tables, ...l.diagrams]) assert.ok(Number.isInteger(x.after), `${l.id}: "${x.title}" says which section it follows`);
+  }
 });

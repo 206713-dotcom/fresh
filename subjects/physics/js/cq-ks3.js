@@ -4,11 +4,11 @@
 (function () { const W = (window.WL = window.WL || {}); W.cq = Object.assign(W.cq || {}, {
 'ks3-energy': [
   { q: 'A ball is dropped. Each bounce is lower than the last, until it lies still on the floor. What has happened to the energy it started with?',
-    o: ['It has been used up and no longer exists', 'It is still stored in the ball, ready for another bounce', 'It has spread into the ball, the floor and the air, warming them slightly', 'Gravity has taken it back'],
+    o: ['It has been used up by the bouncing, so it no longer exists anywhere', 'It is still stored in the ball, ready for another bounce', 'It has spread into the ball, the floor and the air, warming them slightly', 'Gravity has taken it back, pulling it into the ground below the ball'],
     a: 2, w: ['Energy is never used up. It can stop being useful, but the total amount stays the same.', 'A ball lying still on the floor has less energy than it had at the start, so the energy has left it.', '', 'Gravity is a force, not a place where energy is kept. The energy has gone to warming the ball, the floor and the air.'],
     e: 'At every bounce some energy heats the ball, the floor and the air, and a little leaves as sound. The total is the same as at the start, but it is now too spread out to be useful.' },
   { q: 'A book lies still on a high shelf. Does it have any energy that could be transferred?',
-    o: ['Yes: energy in a gravitational store, because of its height', 'No: only moving things have energy', 'No: the energy was used up lifting it there', 'Yes, but only while somebody is holding it'],
+    o: ['Yes: energy in a gravitational store, because of its height', 'No: only things that are moving have energy to transfer', 'No: the energy was all used up when it was lifted up there', 'Yes, but only while somebody is holding it'],
     a: 0, w: ['', 'Movement is one way of storing energy, not the only one. A raised object stores energy too, and shows it when it falls.', 'The work done lifting the book was not used up: it is now in the gravitational store of the book and the Earth.', 'The store depends on the height of the book, not on whether a hand or a shelf holds it there.'],
     e: 'Lifting the book transferred energy to a gravitational store. If the book falls, that energy shifts to a kinetic store, and then heats the floor and air when it lands.' } ],
 'ks3-forces': [
@@ -49,7 +49,7 @@
     e: 'The pressure in a liquid depends on the depth (and the liquid’s density), not on the shape or width of the container.' } ],
 'ks3-density': [
   { q: 'A steel nail sinks in water, but a steel ship floats. Why?',
-    o: ['The ship weighs less than the nail', 'Big objects float better than small ones', 'The ship is hollow: steel and air together have a lower density than water', 'The water pushes up only on things that move'],
+    o: ['The ship weighs less than the nail, so the water can hold it up', 'Big objects always float better than small objects of the same metal', 'The ship is hollow: steel and air together have a lower density than water', 'The water pushes up only on things that move, and a ship is moving'],
     a: 2, w: ['The ship weighs millions of times more than the nail. Weight alone does not decide floating.', 'Size does not decide it either: a big solid steel block sinks just like the nail.', '', 'Water pushes up on anything in it, moving or not.'],
     e: 'What matters is density: mass ÷ volume. The ship’s hull encloses a huge volume of air, so its average density is less than that of water.' },
   { q: 'A block of wood floats with half of it under water. You saw the block into two equal pieces. Each piece will:',
@@ -58,7 +58,7 @@
     e: 'Density does not depend on the size of the piece. Wood with half the density of water floats half submerged, whatever its size.' } ],
 'ks3-particles': [
   { q: 'A metal bar gets longer when it is heated. What happens to its particles?',
-    o: ['They get bigger', 'They vibrate more and sit slightly further apart', 'There are more of them', 'They melt inside the bar'],
+    o: ['Each particle swells and gets bigger', 'They vibrate more and sit slightly further apart', 'More particles are made in the bar', 'They melt inside the bar and flow apart'],
     a: 1, w: ['The particles stay the same size. It is the spacing between them that grows.', '', 'Heating does not make new particles: the mass of the bar stays the same.', 'The bar is still solid: its particles stay in their places and only vibrate more.'],
     e: 'Heating gives the particles more energy, so they vibrate more and push each other slightly further apart. The bar expands; the particles do not.' },
   { q: 'What is in the space between the particles of a gas such as air?',
@@ -67,7 +67,7 @@
     e: 'Between the particles of a gas there is empty space. That is why a gas can be squeezed into a much smaller volume.' } ],
 'ks3-heat': [
   { q: 'A metal spoon and a wooden spoon have been lying in the same room all day. The metal one feels colder to the touch. Why?',
-    o: ['The metal spoon is at a lower temperature', 'Metal takes in cold from the air', 'Both are at room temperature, but metal carries energy away from your hand faster', 'Wood makes a little heat of its own'],
+    o: ['The metal spoon is at a lower temperature, because metals stay cool in a room', 'Metal takes in cold from the air around it and passes it on to your hand', 'Both are at room temperature, but metal carries energy away from your hand faster', 'Wood makes a little heat of its own, so the wooden spoon stays warmer'],
     a: 2, w: ['After a day in the same room both spoons are at the same temperature. Your skin is not a thermometer.', 'There is no “cold” that flows. Energy moves from the hotter object to the cooler one.', '', 'Wood does not produce heat. It is a poor conductor, so it takes energy from your hand slowly.'],
     e: 'Your hand is warmer than the room. Metal is a good conductor, so energy leaves your skin quickly and the spoon feels cold. Wood conducts slowly, so it feels warmer.' },
   { q: 'Which has more energy in its thermal store: a cup of tea at 80 °C or a full bath of water at 40 °C?',
@@ -80,7 +80,7 @@
     a: 1, w: ['The wave carries energy across the pond, not the water itself, so the leaf is not carried along.', '', 'Nothing pulls the leaf back towards the source. It just moves up and down as the wave passes.', 'The leaf does move: it rises and falls as each crest and trough goes by.'],
     e: 'A wave transfers energy without transferring matter. The water, and the leaf on it, moves up and down while the wave travels on.' },
   { q: 'Why can sound not travel through a vacuum?',
-    o: ['There are no particles to pass the vibrations on', 'A vacuum sucks the sound away', 'Sound can only travel through air', 'Sound is too weak to cross empty space'],
+    o: ['There are no particles to pass the vibrations on', 'A vacuum sucks the sound away before it can spread', 'Sound can only travel through air, not other materials', 'Sound is far too weak to cross that much empty space'],
     a: 0, w: ['', 'A vacuum does not pull on anything. There is simply nothing there to vibrate.', 'Sound travels through water, steel and brick too, faster than through air. It needs particles, not air in particular.', 'Loudness is not the problem. Even the loudest sound has nothing to travel in.'],
     e: 'Sound is a vibration passed from particle to particle. With no particles, as in a vacuum, there is nothing to carry it.' } ],
 'ks3-sound': [
@@ -103,7 +103,7 @@
     e: 'The image in a flat mirror is as far behind the mirror as the object is in front. You are 2 m in front, so the image appears 2 m behind.' } ],
 'ks3-colour': [
   { q: 'A glass prism spreads a beam of white light into the colours of the rainbow. Where do the colours come from?',
-    o: ['The glass adds colour to the light', 'The prism weakens the light, and weak light is coloured', 'Each colour is made by a different part of the prism', 'White light is a mixture of all the colours, and the prism bends each by a different amount'],
+    o: ['The glass adds its own colours to the light as the beam passes through it', 'The prism weakens the light inside it, and light that has been weakened looks coloured', 'Each colour is made by a different part of the prism, from the thin edge to the thick base', 'White light is a mixture of all the colours, and the prism bends each by a different amount'],
     a: 3, w: ['Clear glass has no colour to add. A second prism can put the colours back together into white.', 'Dim white light is still white. Colour is not a sign of weakness.', 'Every part of the prism treats the light in the same way: each colour is bent by its own amount wherever it enters.', ''],
     e: 'White light already contains all the colours. Glass slows violet light more than red, so violet bends most and the colours fan out.' },
   { q: 'A red T-shirt is taken into a room lit only by pure green light. What colour does it look?',
@@ -148,11 +148,11 @@
     e: 'Mass (in kg) is the amount of matter and is the same everywhere. Weight (in N) is the pull of gravity on that mass, so it is smaller on the Moon.' } ],
 'ks3-tides-eclipses': [
   { q: 'What causes an eclipse of the Sun?',
-    o: ['The Earth passes between the Sun and the Moon', 'The Moon passes between the Sun and the Earth, and its shadow falls on the Earth', 'Thick cloud blocks the Sun', 'The Sun moves round behind the Moon'],
+    o: ['The Earth passes between the Sun and the Moon, and its shadow covers the Sun', 'The Moon passes between the Sun and the Earth, and its shadow falls on the Earth', 'A thick layer of cloud blocks the Sun completely for a few minutes', 'The Sun moves round behind the Moon during its daily journey across the sky'],
     a: 1, w: ['That arrangement gives an eclipse of the Moon: the Earth’s shadow falls on the Moon.', '', 'Cloud dims the Sun but is not an eclipse. In an eclipse the Moon’s disc covers the Sun.', 'The Sun is about 400 times further away than the Moon. It is the Moon that moves in front of it.'],
     e: 'In a solar eclipse the Moon comes exactly between the Sun and the Earth, and people in the Moon’s shadow see the Sun covered.' },
   { q: 'Most coasts have two high tides a day. What is the main cause?',
-    o: ['The wind pushing the sea towards the land', 'The Sun heating the sea so that it expands', 'The Moon’s gravity stretching the oceans into two bulges, which the spinning Earth passes through', 'The Earth tilting backwards and forwards each day'],
+    o: ['The wind blowing in from the ocean twice a day, pushing the sea up towards the land', 'The Sun heating the surface of the sea each day, so that the water expands and rises', 'The Moon’s gravity stretching the oceans into two bulges, which the spinning Earth passes through', 'The Earth tilting backwards and forwards on its axis each day, tipping the water to and fro'],
     a: 2, w: ['Wind makes waves, but it does not raise the whole sea twice a day on a regular timetable.', 'Heating over a day changes the sea level far too little, and would give one rise a day, not two.', '', 'The Earth’s tilt stays almost fixed. It gives the seasons, not the tides.'],
     e: 'The Moon pulls harder on the near side of the Earth than on the far side. This stretches the oceans into two bulges, and each coast passes through both in a day.' } ],
 'ks3-solar-system': [
@@ -175,7 +175,7 @@
     e: 'Earthquake (seismic) waves change speed and direction where the material changes, and one type cannot pass through liquid. The pattern of waves arriving round the world reveals the layers.' } ],
 'ks3-climate': [
   { q: 'How do gases such as carbon dioxide warm the Earth (the greenhouse effect)?',
-    o: ['They make a hole in the ozone layer, which lets in more sunlight', 'They absorb infrared radiation given off by the warm Earth and send some of it back down', 'They reflect sunlight back down to the ground', 'They are hot when they are released, and heat the air directly'],
+    o: ['They make a hole in the ozone layer, which lets more sunlight through to heat the ground', 'They absorb infrared radiation given off by the warm Earth and send some of it back down', 'They reflect incoming sunlight back down to the ground, like a mirror over the Earth', 'They are hot when they are released from engines, and they heat the air around them directly'],
     a: 1, w: ['The ozone hole is a different problem, caused by different gases, and is about ultraviolet light.', '', 'These gases let sunlight straight through. What they absorb is the infrared radiation leaving the Earth.', 'The warmth of exhaust gases is tiny. The effect comes from the gas trapping radiation for many years afterwards.'],
     e: 'The ground absorbs sunlight and gives out infrared radiation. Greenhouse gases absorb some of that infrared and re-emit it in all directions, part of it back down, which keeps the surface warmer.' },
   { q: 'A tree grows from a small seed into something weighing several tonnes. Where does most of that mass come from?',

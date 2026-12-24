@@ -1,0 +1,35 @@
+/* Quilio Chemistry: finger-size targets on touch screens, and no iPhone zoom in the search box.
+   Loaded after app.css; layout and look are unchanged. */
+@media (pointer: coarse) {
+  #bar #tabs a { display: inline-flex; align-items: center; min-height: 44px; }
+  #bar a.tool { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+  #bar .search input { font-size: 16px; }
+  .rail .rail-box a { display: flex; align-items: center; min-height: 44px; }
+  .q .q-in button.btn.small, .q .q-in button.chip { min-height: 44px; }
+  .sheet nav.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  #lectBody .sec-chips button.chip { min-height: 44px; }
+  #bar button.icon-btn { min-width: 44px; min-height: 44px; }
+     /* iPad and phone: no KS3 / IGCSE / AS / A Level cards on the home screen */
+}
+
+/* Small screens and tablets: the home screen's buttons and cards are smaller and in proportion.
+   Sizes only; nothing moves. */
+
+/* Sky-blue Explore button on every screen */
+
+/* iPad (any touch input, 700px and wider; a trackpad iPad still counts): larger, wider headline (buttons stay small). */
+
+/* Phones: tables fit the screen where they can, and any that are still wider scroll inside their own box,
+   with a soft shadow at the edge that still has more to show. The page itself never scrolls sideways. */
+@media (max-width: 620px) {
+  .notes table { font-size: 13.5px; line-height: 1.4; }
+  .notes th, .notes td { padding: 7px 8px; }
+  .notes th { white-space: normal; }
+  .tb-wrap { -webkit-overflow-scrolling: touch;
+    background: linear-gradient(90deg, #fff 30%, rgba(255, 255, 255, 0)) left / 28px 100% no-repeat local,
+      linear-gradient(270deg, #fff 30%, rgba(255, 255, 255, 0)) right / 28px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(10, 36, 64, .18), rgba(10, 36, 64, 0)) left / 12px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(10, 36, 64, .18), rgba(10, 36, 64, 0)) right / 12px 100% no-repeat scroll #fff; }
+  .tr-hist, .emp-t { display: block; max-width: 100%; overflow-x: auto; }
+  .eq, .svgbox, .pt-scroll { max-width: 100%; }
+}

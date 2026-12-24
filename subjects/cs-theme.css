@@ -1,0 +1,162 @@
+/* Computer Science theme: code-editor dark panels, monospace headings, neon syntax accents on cool paper.
+   Loaded last on python.html (body.cs-theme), IGCSE CS (body.cs-igcse) and PyQuest (body.cs-pyquest). Layout untouched. */
+.cs-theme, .cs-igcse, .cs-pyquest {
+  --c-ink: #0f1522;
+  --c-muted: #566072;
+  --c-paper: #eef1f6;
+  --c-line: #dde2ea;
+  --c-editor: #0b1020;
+  --c-editor-2: #131c33;
+  --c-mint: #3ef0b0;     /* neon, only on dark */
+  --c-mint-ink: #08755a; /* the same hue, dark enough for text on white */
+  --c-cyan: #5ad8ff;
+  --c-violet: #c792ea;
+  --c-amber: #ffcb6b;
+  --c-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --c-dots: radial-gradient(circle at 1px 1px, rgba(15, 21, 34, .09) 1px, transparent 1.5px);
+  --c-editor-bg: radial-gradient(520px 300px at 92% 0%, rgba(62, 240, 176, .2), transparent 65%),
+                 radial-gradient(420px 280px at 0% 100%, rgba(199, 146, 234, .18), transparent 62%),
+                 linear-gradient(155deg, var(--c-editor-2), var(--c-editor) 72%);
+}
+
+/* ---------- python.html (track page) ---------- */
+body.cs-theme { min-height: 100vh; color: var(--c-ink); background: var(--c-dots) 0 0 / 20px 20px, var(--c-paper); }
+.cs-theme main a:focus-visible, .cs-theme .footer a:focus-visible { outline-color: #6d28d9; }
+.cs-theme .back { font-family: var(--c-mono); font-size: .92rem; color: var(--c-mint-ink); }
+.cs-theme .back:hover { color: var(--c-ink); }
+.cs-theme .track-intro {
+  border: 1px solid #24304d;
+  border-radius: 1rem;
+  background-color: var(--c-editor);
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .1) 1px, transparent 1.5px), var(--c-editor-bg);
+  background-size: 22px 22px, auto, auto, auto;
+  box-shadow: 0 2px 4px rgba(11, 16, 32, .1), 0 24px 50px -26px rgba(11, 16, 32, .7);
+}
+.cs-theme .track-intro .eyebrow { color: var(--c-mint); font-family: var(--c-mono); letter-spacing: .08em; }
+.cs-theme .eyebrow::before { content: "// "; content: "// " / ""; opacity: .7; }
+.cs-theme .track-intro h1 { font-family: var(--c-mono); font-weight: 700; letter-spacing: -.04em; color: #fff; }
+.cs-theme .track-intro h1::after { content: ""; display: inline-block; width: .09em; height: .78em; margin-left: .12em; vertical-align: -.04em; background: var(--c-mint); }
+.cs-theme .track-intro p:not(.eyebrow) { color: #c6cfdf; }
+.cs-theme .track-intro .symbol {
+  color: var(--c-mint);
+  font-family: var(--c-mono);
+  font-weight: 700;
+  background: var(--c-editor);
+  border: 1px solid rgba(62, 240, 176, .45);
+  box-shadow: 0 0 0 4px rgba(62, 240, 176, .08), 0 0 28px -6px rgba(62, 240, 176, .55);
+}
+.cs-theme .track-intro a:focus-visible { outline-color: var(--c-amber); }
+.cs-theme .track-intro .button { background: var(--c-mint); color: var(--c-editor); font-family: var(--c-mono); text-decoration: none; transition: background-color .15s, box-shadow .15s; }
+.cs-theme .track-intro .button:hover { background: var(--c-cyan); box-shadow: 0 0 22px -6px rgba(90, 216, 255, .8); }
+.cs-theme .track-intro .track-secondary { color: #fff; text-decoration-color: rgba(199, 146, 234, .7); }
+.cs-theme .track-intro .track-secondary:hover { color: var(--c-violet); }
+
+.cs-theme .track-section h2 { font-family: var(--c-mono); font-weight: 700; letter-spacing: -.03em; }
+.cs-theme .track-section h2::before { content: "# "; content: "# " / ""; color: #8b5cc4; }
+
+.cs-theme .card { border-color: var(--c-line); border-radius: .8rem; background: #fff; box-shadow: 0 1px 2px rgba(15, 21, 34, .05); transition: border-color .15s, box-shadow .15s, transform .2s; }
+.cs-theme .track-option { --track-accent: var(--c-mint-ink); --glow: rgba(62, 240, 176, .35); border-top: 3px solid var(--track-accent); }
+.cs-theme .track-option.competition { --track-accent: #7c3aed; --glow: rgba(199, 146, 234, .45); }
+.cs-theme .track-option:hover { border-color: var(--track-accent); box-shadow: 0 0 0 3px var(--glow), 0 14px 30px -18px rgba(11, 16, 32, .5); }
+.cs-theme .card a:hover { box-shadow: none; }
+.cs-theme .card h3 { font-family: var(--c-mono); font-weight: 700; letter-spacing: -.02em; }
+.cs-theme .card p { color: var(--c-muted); }
+.cs-theme .track-option .symbol { background: var(--c-editor); color: var(--c-mint); font-family: var(--c-mono); font-size: 1.15rem; }
+.cs-theme .track-option.competition .symbol { color: var(--c-violet); }
+.cs-theme .track-option .code { font-family: var(--c-mono); color: var(--c-muted); border-color: var(--c-line); background: var(--c-paper); }
+.cs-theme .track-option .card-link { color: var(--track-accent); font-family: var(--c-mono); }
+.cs-theme main > p { color: var(--c-muted); }
+.cs-theme .footer { border-top-color: var(--c-line); color: var(--c-muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .cs-theme .track-option:hover { transform: translateY(-3px); }
+  .cs-theme .track-intro h1::after { animation: cs-caret 1.1s steps(1) infinite; }
+}
+@keyframes cs-caret { 50% { opacity: 0; } }
+
+/* ---------- IGCSE Computer Science ---------- */
+.cs-igcse {
+  --bg: var(--c-paper); --paper: #fff; --ink: var(--c-ink); --muted: var(--c-muted); --line: var(--c-line);
+  --navy: var(--c-editor); --navy-2: var(--c-editor-2);
+  --teal: var(--c-mint); --teal-deep: var(--c-mint-ink); --teal-soft: #dcfbef;
+  --display: var(--c-mono);
+}
+body.cs-igcse { background: var(--c-dots) 0 0 / 20px 20px, var(--bg); }
+.cs-igcse .main :focus-visible { outline-color: #6d28d9; }
+.cs-igcse .side { background: radial-gradient(360px 240px at 0% 0%, rgba(62, 240, 176, .13), transparent 70%), linear-gradient(180deg, var(--c-editor-2), var(--c-editor)); }
+.cs-igcse .hero { background: var(--c-editor-bg); border: 1px solid #24304d; }
+.cs-igcse .hero .eyebrow { color: var(--c-mint); }
+.cs-igcse .hero h1 em { color: var(--c-violet); }
+.cs-igcse .eyebrow::before { content: "// "; content: "// " / ""; opacity: .7; }
+.cs-igcse .hero h1, .cs-igcse .topic-title h1, .cs-igcse .paper-head h2, .cs-igcse .notes > h2, .cs-igcse .how h2 { letter-spacing: -.035em; font-weight: 700; }
+.cs-igcse .paper-head h2::before, .cs-igcse .how h2::before { content: "# "; content: "# " / ""; color: #8b5cc4; }
+.cs-igcse .btn:hover:not(:disabled) { background: #1a2540; }
+.cs-igcse .btn-quiet:hover:not(:disabled) { background: #f3f5f9; border-color: var(--c-mint-ink); }
+.cs-igcse .btn-sun { background: var(--c-amber); }
+.cs-igcse .topic-card:hover { border-color: var(--c-mint-ink); box-shadow: 0 0 0 3px rgba(62, 240, 176, .3), var(--shadow-lg); }
+.cs-igcse .topic-emoji { background: #eef1f6; }
+.cs-igcse .tabs { background: #e3e7ee; }
+.cs-igcse .tabs a.on { box-shadow: inset 0 -2px 0 var(--c-mint-ink), var(--shadow-sm); }
+.cs-igcse .sub-nav a:hover { background: #e6eaf1; }
+.cs-igcse .sub-nav a.on { box-shadow: inset 3px 0 0 var(--c-mint-ink), var(--shadow); }
+.cs-igcse .terms dl > div { background: #f5f7fb; }
+.cs-igcse .terms dt { font-family: var(--c-mono); color: var(--c-mint-ink); }
+.cs-igcse .option .letter { background: #eef1f6; }
+.cs-igcse .option:hover:not(:disabled) { border-color: var(--c-mint-ink); }
+.cs-igcse .dots i { background: #e1e6ee; }
+.cs-igcse .meter { background: #e3e7ee; }
+.cs-igcse .code { background: var(--c-editor); border: 1px solid #24304d; }
+.cs-igcse .code pre { border-left: 2px solid rgba(62, 240, 176, .35); }
+
+/* ---------- PyQuest ---------- */
+.cs-pyquest {
+  --bg: var(--c-paper); --white: #fff; --ink: var(--c-ink); --muted: var(--c-muted); --border: var(--c-line);
+  --purple: #0b6e55; --purple-light: #dcfbef; --green: var(--c-mint-ink); --dark: var(--c-editor);
+  --lime: var(--c-mint); --lime-soft: #dcfbef; --sun: var(--c-amber); --sun-soft: #fff3d6;
+  --display: var(--c-mono);
+}
+/* scroll with the page instead of the old background-attachment: fixed (cheaper to paint) */
+body.cs-pyquest {
+  background: radial-gradient(1100px 520px at 100% -10%, rgba(62, 240, 176, .1), transparent 60%), var(--c-dots) 0 0 / 20px 20px, var(--bg);
+  background-attachment: scroll;
+}
+.cs-pyquest ::selection { background: var(--c-mint); color: var(--c-editor); }
+.cs-pyquest .workspace-layout .sidebar { background: radial-gradient(420px 260px at 0% 0%, rgba(62, 240, 176, .1), transparent 70%), linear-gradient(180deg, var(--c-editor-2), var(--c-editor)); }
+.cs-pyquest .workspace-layout .nav button { color: #c9d3e3; }
+.cs-pyquest .workspace-layout .nav button.active { color: var(--c-editor); }
+.cs-pyquest .workspace-layout .nav .nav-icon { color: #aebbd0; }
+.cs-pyquest .workspace-layout .nav-group-heading { color: #8b99b3; font-family: var(--c-mono); }
+.cs-pyquest .workspace-layout .side-bottom { color: #95a3ba; }
+.cs-pyquest .workspace-layout .top { background: rgba(238, 241, 246, .85); }
+.cs-pyquest .workspace-layout .page-head h1, .cs-pyquest .course-page-head h1, .cs-pyquest .section-head h2, .cs-pyquest .home-tools h2, .cs-pyquest .home-lessons h2, .cs-pyquest .home-intro h2 { font-weight: 700; letter-spacing: -.035em; }
+.cs-pyquest .section-head h2::before, .cs-pyquest .home-tools h2::before, .cs-pyquest .home-lessons h2::before { content: "# "; content: "# " / ""; color: #8b5cc4; }
+.cs-pyquest .home-intro { background: var(--c-editor-bg); }
+.cs-pyquest .workspace-layout .btn-primary { background: #0b6e55; box-shadow: 0 6px 14px -8px rgba(11, 110, 85, .9); }
+.cs-pyquest .workspace-layout .btn-primary:not(:disabled):hover { background: var(--c-editor); }
+.cs-pyquest .workspace-layout .btn-light:hover { background: #f3f5f9; }
+.cs-pyquest .home-intro .home-overview .btn-primary { background: var(--c-mint); color: var(--c-editor); }
+.cs-pyquest .home-intro .home-overview .btn-primary:hover { background: var(--c-cyan); }
+.cs-pyquest .workspace-layout .lesson-card:hover { border-color: var(--c-mint-ink); box-shadow: 0 0 0 3px rgba(62, 240, 176, .3), var(--shadow-lg); }
+.cs-pyquest .course-unit[data-recommended="true"] { border-color: #7fe3c0; box-shadow: 0 0 0 3px rgba(62, 240, 176, .3), var(--shadow); }
+.cs-pyquest .course-unit summary:hover, .cs-pyquest .course-unit[open] summary { background: #f0f4f9; }
+.cs-pyquest .course-unit-index, .cs-pyquest .course-lesson-number { background: #e8edf4; color: #34415a; font-family: var(--c-mono); }
+.cs-pyquest .course-lesson-row:not(:disabled):hover, .cs-pyquest .home-tool:hover { background: #f0f4f9; }
+.cs-pyquest .course-lesson-row.recommended { box-shadow: inset 3px 0 0 var(--c-mint-ink); }
+.cs-pyquest .course-lesson-status.done { color: var(--c-mint-ink); }
+.cs-pyquest .unit-checkpoint { background: #f3f5f9; }
+.cs-pyquest .home-tool > span[aria-hidden] { background: #e8edf4; }
+.cs-pyquest .course-progress progress::-webkit-progress-value { background: linear-gradient(90deg, var(--c-mint-ink), var(--c-mint)); }
+.cs-pyquest .course-progress progress::-moz-progress-bar { background: linear-gradient(90deg, var(--c-mint-ink), var(--c-mint)); }
+.cs-pyquest .workspace-layout .code-area { background: linear-gradient(180deg, var(--c-editor-2), var(--c-editor)); }
+.cs-pyquest .workspace-layout .code-input { caret-color: var(--c-mint); }
+.cs-pyquest .workspace-layout .answer:not(:disabled):hover { border-color: var(--c-mint-ink); }
+.cs-pyquest .workspace-layout .answer.selected { border-color: #0b6e55; }
+.cs-pyquest .workspace-layout .sample { background: #f3f5f9; color: #2d3a8c; }
+.cs-pyquest .workspace-layout .tag { background: #dcfbef; color: var(--c-mint-ink); }
+
+/* monospace is wider: let long headings wrap on phones instead of scrolling sideways */
+.cs-theme h1, .cs-theme h2, .cs-theme h3, .cs-igcse h1, .cs-igcse h2, .cs-igcse h3, .cs-pyquest h1, .cs-pyquest h2, .cs-pyquest h3 { overflow-wrap: break-word; hyphens: auto; }
+@media (max-width: 560px) {
+  .cs-igcse .hero h1 { font-size: clamp(26px, 7.6vw, 34px); }
+  .cs-igcse .topic-title h1 { font-size: clamp(24px, 7vw, 32px); }
+  .cs-igcse .notes > h2 { font-size: 21px; }
+}

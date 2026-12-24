@@ -149,6 +149,65 @@
   };
   const SPEEDS = [[0.8, '0.8× slow'], [0.9, '0.9×'], [1, '1× normal'], [1.15, '1.15×'], [1.3, '1.3×']];
 
+  /* ---------- the board: chalk on black, as on Elements ----------
+     Every lecture is drawn the way Elements draws: a black board with a faint grain of chalk dust and darker edges, the
+     renderer's bright colours turned into soft chalk on the way to the canvas (blue to chalk cyan, yellow to gold, red
+     to pink; glows turned down to a soft edge), words in the system sans and symbols in serif italic. On a phone the
+     board is about 340 px wide, so a label drawn 16 units high would be under 6 px: words and symbols drawn below a
+     readable size are enlarged (up to twice) until they reach about 11.5 px. */
+  const CHALK = { '88,196,221': '112,198,244', '199,233,241': '200,228,246', '41,171,202': '94,142,240', '35,107,142': '46,86,136',
+    '92,208,179': '108,206,186', '73,168,143': '78,158,140', '131,193,103': '92,207,143', '105,156,82': '84,160,112',
+    '244,211,69': '240,198,80', '255,255,0': '240,198,80', '240,172,95': '236,184,120', '199,141,70': '196,150,98',
+    '252,98,85': '227,104,140', '207,80,68': '196,92,120', '197,95,115': '200,112,140', '154,114,172': '172,142,212', '202,163,232': '208,188,236',
+    '255,134,47': '238,158,94', '209,71,189': '214,122,196', '220,117,205': '222,152,210',
+    '236,236,236': '230,234,239', '255,255,255': '230,234,239', '187,187,187': '198,202,208', '136,136,136': '142,148,156', '138,143,152': '142,148,156' };
+  const chalkMemo = new Map();
+  function toChalk(v) {
+    if (typeof v !== 'string') return v;
+    let o = chalkMemo.get(v); if (o) return o;
+    const t = v.trim().toLowerCase(); let rgb = null, a = 1, m;
+    if ((m = t.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/))) { const h = m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1]; rgb = [0, 2, 4].map((i) => parseInt(h.substr(i, 2), 16)).join(','); }
+    else if ((m = t.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)$/))) { rgb = [m[1], m[2], m[3]].join(','); if (m[4] != null) a = +m[4]; }
+    o = rgb && CHALK[rgb] ? `rgba(${CHALK[rgb]},${a})` : v;
+    if (chalkMemo.size < 4000) chalkMemo.set(v, o);
+    return o;
+  }
+  function chalkCtx(ctx) {
+    if (ctx.__chalk) return; ctx.__chalk = true;
+    const P = Object.getPrototypeOf(ctx);
+    ['fillStyle', 'strokeStyle', 'shadowColor'].forEach((k) => { const d = Object.getOwnPropertyDescriptor(P, k); if (d) Object.defineProperty(ctx, k, { configurable: true, get() { return d.get.call(this); }, set(v) { d.set.call(this, toChalk(v)); } }); });
+    const sb = Object.getOwnPropertyDescriptor(P, 'shadowBlur');
+    if (sb) Object.defineProperty(ctx, 'shadowBlur', { configurable: true, get() { return sb.get.call(this); }, set(v) { sb.set.call(this, Math.min(4, (+v || 0) * 0.25)); } });
+    ['createLinearGradient', 'createRadialGradient'].forEach((k) => { const f = P[k]; if (!f) return; ctx[k] = function () { const g = f.apply(this, arguments), add = g.addColorStop; g.addColorStop = (at, c) => add.call(g, at, toChalk(c)); return g; }; });
+  }
+  const BSANS = '-apple-system, "SF Pro Text", "Segoe UI", Roboto, "IBM Plex Sans", system-ui, sans-serif';
+  const MINPX = 11.5;
+  function boardStyle(r) {
+    chalkCtx(r.ctx); r.k = 1; r.board = true;
+    const R0 = Object.getPrototypeOf(r);
+    /* a size that reads at least MINPX on the screen; k is CSS pixels per board unit */
+    r.fit = (size, cap = 2) => { const css = size * r.k; return css >= MINPX ? size : Math.min(size * cap, MINPX / r.k); };
+    let dust = null, vign = null;
+    r.bg = function () {
+      const c = this.ctx; c.fillStyle = '#000'; c.fillRect(-10, -10, this.W + 20, this.H + 20);
+      if (!dust) {
+        const cv = document.createElement('canvas'); cv.width = cv.height = 24; const x = cv.getContext('2d'); x.fillStyle = 'rgba(230,234,239,.05)'; x.beginPath(); x.arc(12, 12, 0.7, 0, 7); x.fill();
+        dust = c.createPattern(cv, 'repeat'); vign = c.createRadialGradient(480, 270, 250, 480, 270, 620); vign.addColorStop(0, 'rgba(0,0,0,0)'); vign.addColorStop(1, 'rgba(0,0,0,.5)');
+      }
+      c.fillStyle = dust; c.fillRect(0, 0, this.W, this.H); c.fillStyle = vign; c.fillRect(0, 0, this.W, this.H);
+    };
+    r.txt = function (str, x, y, o = {}) {
+      const p = o.p == null ? 1 : o.p; if (p <= 0) return; const c = this.ctx, size = o.nofit ? o.size || 22 : this.fit(o.size || 22);
+      c.font = `${o.italic ? 'italic ' : ''}${o.bold ? '600 ' : o.weight ? o.weight + ' ' : ''}${size}px ${o.serif ? '"STIX Two Text", "Times New Roman", serif' : BSANS}`;
+      c.textAlign = o.align || 'left'; c.textBaseline = o.base || 'middle';
+      c.globalAlpha = WL.clamp((o.a == null ? 1 : o.a) * this._a); c.fillStyle = o.c || C.ink;
+      const s = String(str), n = Math.ceil(s.length * p); c.fillText(p >= 1 ? s : s.slice(0, n), x, y);
+    };
+    r.math = function (str, x, y, o = {}) { return R0.math.call(this, str, x, y, { ...o, size: o.nofit ? o.size || 24 : this.fit(o.size || 24) }); };
+    r.glow = function (x, y, rad, col, a = 0.45) { return R0.glow.call(this, x, y, rad, col, a * 0.3); };
+  }
+  LEC.boardStyle = boardStyle;
+
   class Player {
     constructor(host, spec, o = {}) {
       this.spec = spec; this.P = plan(spec); this.host = host; this.o = o; this.alive = true;
@@ -158,6 +217,8 @@
       this.from = null; this.fromW = 0; this.dirty = true; this.ready = false; this.hold = false; this.lastSave = 0;
       this.build();
       this.r = new WL.R(this.ctx, { W: 960, H: 540, draw() {} });
+      boardStyle(this.r);
+      if (window.ResizeObserver) { this.ro = new ResizeObserver(() => { const w = this.cv.clientWidth; if (w) { this.r.k = w / 960; this.dirty = true; } }); this.ro.observe(this.cv); }
       const pr = LEC.progress(spec.id); if (pr && pr.g > 20 && pr.g < this.P.total - 25) this.resumeAt = pr.g;
       this.loop = this.loop.bind(this); this.raf = requestAnimationFrame(this.loop);
       LEC.current = this; this.waitTex();
@@ -210,7 +271,7 @@
       });
     }
     async waitTex() {
-      const t0 = performance.now();
+      const t0 = performance.now(); if (window.__mjLoad) window.__mjLoad();
       while (this.alive && !(WL.texReady && WL.texReady()) && performance.now() - t0 < 12000) await new Promise((r) => setTimeout(r, 120));
       if (!this.alive) return;
       for (let i = 0; i < Math.min(3, this.P.scenes.length); i++) { this.prewarm(i); await new Promise((r) => setTimeout(r, 0)); }
@@ -380,7 +441,7 @@
       if (k === '[' || k === 'PageUp') { this.chapterJump(-1); return true; }
       return false;
     }
-    kill() { if (!this.alive) return; this.save(true); this.alive = false; cancelAnimationFrame(this.raf); this.hush(); const V = WL.narrate && WL.narrate.voice; if (V) V.release(this); if (LEC.current === this) LEC.current = null; }
+    kill() { if (!this.alive) return; this.save(true); this.alive = false; if (this.ro) this.ro.disconnect(); cancelAnimationFrame(this.raf); this.hush(); const V = WL.narrate && WL.narrate.voice; if (V) V.release(this); if (LEC.current === this) LEC.current = null; }
   }
   LEC.Player = Player;
 })();
