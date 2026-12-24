@@ -23,7 +23,7 @@ BVL.add('ofm-13-1', {
       { k: 'pts', h: 'By the end you can',
         p: ['Add the fields of several charges as vectors', "Use Gauss's law to find whole fields in two lines", 'Spheres, lines, sheets and conductors'],
         at: [0.1, 0.5, 0.8],
-        n: "By the end you will add the fields of several charges as vectors, and use Gauss's law to find whole fields in two lines: spheres, lines, sheets and conductors." },
+        n: "By the end, you'll add the fields of several charges as vectors, and use Gauss's law to find whole fields in two lines: spheres, lines, sheets and conductors." },
       { k: 'def', term: "Coulomb's law", text: 'The force between two point charges is proportional to the product of the charges and inversely proportional to the square of their separation: $F = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q_1q_2}{r^2}$, with $\\dfrac{1}{4\\pi\\varepsilon_0} = 8.99\\times10^9\\ \\text{N m}^2\\,\\text{C}^{-2}$.',
         n: "Coulomb's law, in the words an examiner wants: the force between two point charges is proportional to the product of the charges, and inversely proportional to the square of their separation. The constant is eight point nine nine times ten to the nine." },
       { k: 'q', q: 'Two point charges repel with force $F$. One charge is tripled and their separation is tripled. The new force is',
@@ -100,7 +100,7 @@ BVL.add('ofm-13-1', {
             { t: 'text', x: 818, y: 296, s: '$60^\\circ$', col: 'gold2', px: 17, at: 2.4 },
             { t: 'text', x: 720, y: 495, s: '$\\Phi = EA\\cos\\theta = \\tfrac12 EA$', al: 'c', col: 'gold', px: 22, at: 3 } ]) },
       { k: 'draw', h: 'A closed surface round a charge',
-        n: 'Now draw a closed surface round a charge: a Gaussian surface. Every line crosses it once, going out. Make it bigger, and exactly the same lines cross it, so the flux does not change. Now a closed surface that does not contain the charge. Every line that enters also leaves, so its net flux is zero.',
+        n: "Now draw a closed surface round a charge: a Gaussian surface. Every line crosses it once, going out. Make it bigger, and exactly the same lines cross it, so the flux doesn't change. Now a closed surface that doesn't contain the charge. Every line that enters also leaves, so its net flux is zero.",
         items: [
           { t: 'charge', x: 280, y: 320, q: 1, at: 0 },
           { t: 'field', charges: [{ x: 280, y: 320, q: 1 }], lines: 20, rot: -Math.PI / 20, region: [30, 105, 940, 530], at: 0.2, dur: 2.2 },
@@ -112,7 +112,7 @@ BVL.add('ofm-13-1', {
       { k: 'eq', h: 'From Coulomb to Gauss',
         lines: ['\\Phi = E\\times 4\\pi r^2 = \\frac{q}{4\\pi\\varepsilon_0 r^2}\\times 4\\pi r^2', '\\Phi = \\frac{q}{\\varepsilon_0}', '\\oint \\vec E\\cdot d\\vec A = \\frac{Q_{\\text{enc}}}{\\varepsilon_0}'],
         box: 2, at: [0, 1, 3], note: 'True for every closed surface: only the charge inside counts.',
-        n: "For a sphere centred on the charge, the flux is E times four pi r squared. The r squared cancels, leaving q over epsilon nought, whatever the radius. That is the inverse square law at work. Add every charge inside, and you have Gauss's law." },
+        n: "For a sphere centred on the charge, the flux is E times four pi r squared. The r squared cancels, leaving q over epsilon nought, whatever the radius. That's the inverse square law at work. Add every charge inside, and you have Gauss's law." },
       { k: 'q', q: 'A closed surface encloses charges $+3q$ and $-q$. A charge $+5q$ sits just outside it. The total flux out of the surface is',
         qn: 'A closed surface encloses charges plus three q and minus q. A charge plus five q sits just outside it. What is the total flux out of the surface?',
         o: ['$2q/\\varepsilon_0$', '$4q/\\varepsilon_0$', '$7q/\\varepsilon_0$', '$0$'], c: 0, a: '$2q/\\varepsilon_0$', m: 1,
@@ -159,7 +159,7 @@ BVL.add('ofm-13-1', {
           { t: 'circle', x: 854, y: 355.2, r: 6, col: 'gold2', fill: 'gold2', step: 2 } ],
         steps: [
           { s: 'Surface: $E_R = \\dfrac{kQ}{R^2} = \\dfrac{(8.99\\times10^9)(6.0\\times10^{-9})}{0.040^2} = 3.37\\times10^4\\ \\text{N C}^{-1}$', why: 'all the charge is enclosed', n: 'At the surface all the charge is enclosed, so E is k Q over R squared: three point three seven times ten to the four newtons per coulomb.' },
-          { s: 'Inside: $E = E_R\\,\\dfrac{r}{R} = \\tfrac12E_R = 1.69\\times10^4\\ \\text{N C}^{-1}$', why: 'enclosed charge $\\propto r^3$, area $\\propto r^2$', n: 'Inside, the enclosed charge grows as r cubed and the area as r squared, so E is proportional to r. Halfway in, it is half the surface value: one point six nine times ten to the four.' },
+          { s: 'Inside: $E = E_R\\,\\dfrac{r}{R} = \\tfrac12E_R = 1.69\\times10^4\\ \\text{N C}^{-1}$', why: 'enclosed charge $\\propto r^3$, area $\\propto r^2$', n: "Inside, the enclosed charge grows as r cubed and the area as r squared, so E is proportional to r. Halfway in, it's half the surface value: one point six nine times ten to the four." },
           { s: 'Outside: $E = \\dfrac{kQ}{r^2} = \\tfrac14E_R = 8.43\\times10^3\\ \\text{N C}^{-1}$', why: 'twice the distance, a quarter of the field', n: 'Outside, it acts as a point charge. Double the distance, a quarter of the field: eight point four three times ten to the three newtons per coulomb.' } ] },
       { k: 'q', q: 'An insulating sphere of radius $R$ is charged uniformly. The field at $r = R/3$ is $E_1$ and at $r = 3R$ it is $E_2$. What is $E_1/E_2$?',
         qn: 'An insulating sphere of radius R is charged uniformly. The field at a third of R is E one, and at three R it is E two. What is E one over E two?',
@@ -172,7 +172,7 @@ BVL.add('ofm-13-1', {
         n: "In a metal, free electrons move until the field inside is zero, so any net charge sits on the surface. Just outside, the field is perpendicular and equals sigma over epsilon nought, because all the lines leave one face of the pillbox." },
       { k: 'tip', h: "Gauss's law: words that earn marks",
         p: 'State it: "the total electric flux through any closed surface equals the charge enclosed divided by $\\varepsilon_0$." Then name the Gaussian surface and say why $E$ is constant on it and perpendicular to it.',
-        n: "An exam tip. State Gauss's law in full: the total electric flux through any closed surface equals the charge enclosed divided by epsilon nought. Then say why E is constant on your Gaussian surface: that earns a mark." },
+        n: "Here's one for the exam. State Gauss's law in full: the total electric flux through any closed surface equals the charge enclosed divided by epsilon nought. Then say why E is constant on your Gaussian surface: that earns a mark." },
     ] },
 
     { t: 'Olympiad corner', sub: 'The ring, the hole and Earnshaw', s: [
@@ -186,9 +186,9 @@ BVL.add('ofm-13-1', {
         steps: [
           { s: '$E = \\dfrac{kQx}{(x^2 + a^2)^{3/2}}$', why: 'sideways parts cancel round the ring', n: "On the axis, sideways parts cancel round the ring, and the axial parts add up to this." },
           { s: '$\\dfrac{dE}{dx} = kQ\\,\\dfrac{a^2 - 2x^2}{(x^2+a^2)^{5/2}} = 0 \\Rightarrow x = \\dfrac{a}{\\sqrt2} = 0.0707\\ \\text{m}$', why: 'zero at the centre and far away, so a peak between', n: "The field is zero at the centre and far away, so it peaks in between. The derivative is zero when x is a over root two: zero point zero seven zero seven metres." },
-          { s: '$E_{\\max} = \\dfrac{2}{3\\sqrt3}\\,\\dfrac{kQ}{a^2} = 0.385\\times\\dfrac{(8.99\\times10^9)(20\\times10^{-9})}{0.10^2} = 6.92\\times10^3\\ \\text{N C}^{-1}$', why: 'put $x^2 = a^2/2$ back in', n: "Put that back in: two over three root three, about zero point three eight five, times k Q over a squared. That is six point nine two times ten to the three newtons per coulomb." } ] },
+          { s: '$E_{\\max} = \\dfrac{2}{3\\sqrt3}\\,\\dfrac{kQ}{a^2} = 0.385\\times\\dfrac{(8.99\\times10^9)(20\\times10^{-9})}{0.10^2} = 6.92\\times10^3\\ \\text{N C}^{-1}$', why: 'put $x^2 = a^2/2$ back in', n: "Put that back in: two over three root three, about zero point three eight five, times k Q over a squared. That's six point nine two times ten to the three newtons per coulomb." } ] },
       { k: 'draw', h: 'A sphere with an off-centre hole',
-        n: "A favourite Olympiad problem: a uniformly charged sphere, density rho, with an off-centre hole. What is the field inside the hole? Treat it as a full sphere of plus rho, plus a small sphere of minus rho filling the hole. Inside a uniform sphere, Gauss gives rho r over three epsilon nought. Add the two: the positions cancel, leaving the vector d between the centres. So the field in the hole is uniform: rho d over three epsilon nought.",
+        n: "A favourite Olympiad problem: a uniformly charged sphere, density rho, with an off-centre hole. What's the field inside the hole? Treat it as a full sphere of plus rho, plus a small sphere of minus rho filling the hole. Inside a uniform sphere, Gauss gives rho r over three epsilon nought. Add the two: the positions cancel, leaving the vector d between the centres. So the field in the hole is uniform: rho d over three epsilon nought.",
         items: [
           { t: 'circle', x: 360, y: 330, r: 190, col: 'rose', fill: 'rgba(246,165,138,.13)', at: 0.5 },
           { t: 'circle', x: 450, y: 290, r: 85, col: 'rose', fill: '#0f2722', dash: [6, 5], at: 0.8 },
@@ -202,12 +202,12 @@ BVL.add('ofm-13-1', {
           { t: 'text', x: 610, y: 390, s: '$\\vec E = \\dfrac{\\rho\\,\\vec d}{3\\varepsilon_0}$', col: 'lime', px: 24, at: 5 } ] },
       { k: 'tip', oly: true, h: 'Fill a hole with plus and minus',
         p: 'Hole $=$ ($+\\rho$ everywhere) $+$ ($-\\rho$ in the hole), so $\\vec E = \\dfrac{\\rho\\,\\vec d}{3\\varepsilon_0}$ everywhere in it. And Earnshaw: no set of fixed charges holds a charge in stable equilibrium.',
-        n: "The trick: a hole is plus rho everywhere, plus minus rho in the hole. And Earnshaw's theorem: fixed charges can never hold a charge in stable equilibrium, because the field cannot point inward all round an empty point." },
+        n: "The trick: a hole is plus rho everywhere, plus minus rho in the hole. And Earnshaw's theorem: fixed charges can never hold a charge in stable equilibrium, because the field can't point inward all round an empty point." },
       { k: 'q', q: 'A small negative charge sits at the centre of a fixed ring of positive charge. Its equilibrium is',
         qn: 'A small negative charge sits at the centre of a fixed ring of positive charge. What kind of equilibrium is it in?',
         o: ['stable in every direction', 'stable along the axis, unstable in the plane of the ring', 'unstable along the axis, stable in the plane of the ring', 'neutral in every direction'], c: 1, a: 'Stable along the axis, unstable in the plane', m: 2,
         w: ['Along the axis the field pulls it back to the centre.', 'In the plane, the nearer part of the ring pulls harder.', 'Earnshaw: never stable in every direction.'],
-        an: "B. Moved along the axis, it is pulled back to the centre, so it oscillates. Moved sideways in the plane, the nearer part of the ring pulls harder, so it runs away. A breaks Earnshaw's theorem, and C has the directions swapped." },
+        an: "B. Moved along the axis, it's pulled back to the centre, so it oscillates. Moved sideways in the plane, the nearer part of the ring pulls harder, so it runs away. A breaks Earnshaw's theorem, and C has the directions swapped." },
     ] },
 
     { t: 'Exam practice and summary', sub: 'A structured question, then the big picture', s: [
@@ -227,7 +227,7 @@ BVL.add('ofm-13-1', {
       { k: 'sum',
         p: ['$F = \\dfrac{q_1q_2}{4\\pi\\varepsilon_0 r^2}$, $\\ \\vec E = \\vec F/q_0$', 'Add fields as vectors: resolve, cancel, then add', "Gauss: $\\oint\\vec E\\cdot d\\vec A = Q_{\\text{enc}}/\\varepsilon_0$", 'Sphere $1/r^2$, line $1/r$, sheet $\\sigma/2\\varepsilon_0$', 'Conductor: $E = 0$ inside, $\\sigma/\\varepsilon_0$ just outside'],
         at: [0, 0.5, 1, 2, 3],
-        n: "To sum up. Fields add as vectors. Gauss's law: flux out equals enclosed charge over epsilon nought. With symmetry it gives one over r squared for a sphere, one over r for a line, and a constant for a sheet. And inside a conductor the field is zero." },
+        n: "OK, let's put it all together. Fields add as vectors. Gauss's law: flux out equals enclosed charge over epsilon nought. With symmetry it gives one over r squared for a sphere, one over r for a line, and a constant for a sheet. And inside a conductor the field is zero." },
     ] },
   ],
 });

@@ -15,7 +15,7 @@
     chapters: [
       { t: 'A tenth of the speed of light', sub: 'Why potential is worth knowing', s: [
         { k: 'draw', h: 'An electron gun',
-          n: 'In an old television tube, electrons left a hot plate almost at rest. Two and a half thousand volts pulled them across a gap of a few centimetres. They came out at three times ten to the seven metres per second: a tenth of the speed of light. And the shape of the field and the size of the gap do not matter. Only the potential difference does.',
+          n: "In an old television tube, electrons left a hot plate almost at rest. Two and a half thousand volts pulled them across a gap of a few centimetres. They came out at three times ten to the seven metres per second: a tenth of the speed of light. And the shape of the field and the size of the gap don't matter. Only the potential difference does.",
           items: [
             { t: 'plates', x: 250, y: 150, w: 300, h: 220, n: 5, lines: 4, flip: true, at: 0 },
             { t: 'line', x1: 550, y1: 247, x2: 550, y2: 273, col: '#0e251f', w: 9, at: 0.5 },
@@ -29,14 +29,14 @@
         { k: 'pts', h: 'By the end you can',
           p: ['Find potential energies and potentials as signed sums', 'Use $E = -\\dfrac{dV}{dx}$ and draw equipotentials', 'Use $\\tfrac12mv^2 = qV$ and handle charged conductors'],
           at: [0.1, 0.5, 0.8],
-          n: 'By the end you will add potentials as plain numbers, find the field as the slope of the potential, draw equipotentials, and use energy to get speeds without ever knowing the path.' },
+          n: "By the end, you'll add potentials as plain numbers, find the field as the slope of the potential, draw equipotentials, and use energy to get speeds without ever knowing the path." },
       ] },
 
       { t: 'Energy and potential', sub: 'Work from infinity', s: [
         { k: 'eq', h: 'The energy of two charges',
           lines: ['U = -\\int_{\\infty}^{r}\\frac{q_1 q_2}{4\\pi\\varepsilon_0 x^2}\\,dx', 'U = \\frac{q_1 q_2}{4\\pi\\varepsilon_0 r}', 'U_{\\text{system}} = \\sum_{\\text{pairs}}\\frac{q_i q_j}{4\\pi\\varepsilon_0 r_{ij}}'],
           box: 1, at: [1, 2, 4],
-          n: 'The electric force is conservative, like gravity: the work done between two points does not depend on the path. So a pair of charges has a potential energy, the work done to bring them together from infinity. The integral gives q one q two over four pi epsilon nought r. Like charges give positive energy; unlike charges give negative energy, a bound pair. For many charges, add every pair once.' },
+          n: "The electric force is conservative, like gravity: the work done between two points doesn't depend on the path. So a pair of charges has a potential energy, the work done to bring them together from infinity. The integral gives q one q two over four pi epsilon nought r. Like charges give positive energy; unlike charges give negative energy, a bound pair. For many charges, add every pair once." },
         { k: 'def', term: 'Electric potential', text: 'The work done per unit positive charge in bringing a small test charge from infinity to that point: $V = W/q_0$, in volts ($\\text{J C}^{-1}$). For a point charge $V = \\dfrac{Q}{4\\pi\\varepsilon_0 r}$, and a charge $q$ there has $U = qV$.',
           n: 'Divide by the test charge and you get the electric potential: the work done per unit positive charge in bringing a small test charge from infinity to that point, in volts. For a point charge, V equals Q over four pi epsilon nought r.' },
         { k: 'calc', h: 'Three charges, one energy', q: 'Charges $+4.0\\,\\mu\\text{C}$, $-1.0\\,\\mu\\text{C}$ and $-1.0\\,\\mu\\text{C}$ sit at the corners of an equilateral triangle of side $0.20\\,\\text{m}$. Find the potential energy of the system, and say what it means.',
@@ -125,7 +125,7 @@
             { s: '$E = 0$: $\\dfrac{6.0}{x^2} = \\dfrac{2.0}{(x - 0.40)^2}$, so $x = 0.946\\ \\text{m}$', why: 'only beyond the smaller charge are the fields opposite', n: 'The fields can only cancel beyond the smaller charge, where they point opposite ways. Equal sizes give x equals zero point nine four six metres: exactly where the V graph is flat.' } ] },
         { k: 'tip', warn: true, h: 'Zero field is not zero potential', wrong: 'Where $E = 0$, $V = 0$ too.',
           p: 'The field is the slope of $V$, not $V$ itself. Here $V = 0$ at $0.30\\ \\text{m}$ and $0.60\\ \\text{m}$, but $E = 0$ at $0.946\\ \\text{m}$, where $V$ is flat.',
-          n: 'A common mistake: thinking that where the field is zero, the potential is zero too. It is not. The field is the slope of V, not V itself, so they vanish in different places.', strikeAt: 1 },
+          n: "A common mistake: thinking that where the field is zero, the potential is zero too. It's not. The field is the slope of V, not V itself, so they vanish in different places.", strikeAt: 1 },
         { k: 'q', q: 'Charges $+3.0$, $-1.0$, $+2.0$ and $-2.0\\,\\text{nC}$ sit at the corners of a square of side $0.20\\,\\text{m}$. Find the potential at its centre.',
           qn: 'Charges of plus three, minus one, plus two and minus two nanocoulombs sit at the corners of a square of side zero point two metres. Find the potential at its centre.',
           a: '$V = 127\\ \\text{V}$', m: 2,
@@ -150,7 +150,7 @@
           w: ['Same charge size, same $\\Delta V$: same kinetic energy $eV$.', '$v = \\sqrt{2eV/m}$, so $v\\propto 1/\\sqrt m$.', '$\\sqrt{1.67\\times10^{-27}/9.11\\times10^{-31}} = \\sqrt{1830} = 42.8$'],
           an: 'B. Both gain the same kinetic energy, e V. But v is root two e V over m, so speed goes as one over root m. The mass ratio is about eighteen hundred; its square root is about forty three. A confuses equal energy with equal speed; C forgets the square root.' },
         { k: 'draw', h: 'A charged metal sphere: $V$ and $E$',
-          n: 'For a charged metal sphere, the field inside is zero. So the potential inside cannot change: it stays at its surface value, k Q over R, right to the centre. Outside, V falls as one over r, and E as one over r squared. Notice that E jumps at the surface, but V never jumps: a jump in V would need an infinite field.',
+          n: "For a charged metal sphere, the field inside is zero. So the potential inside can't change: it stays at its surface value, k Q over R, right to the centre. Outside, V falls as one over r, and E as one over r squared. Notice that E jumps at the surface, but V never jumps: a jump in V would need an infinite field.",
           items: [
             { t: 'graph', x: 90, y: 150, w: 360, h: 260, xr: [0, 4], yr: [0, 1.15], xt: [[1, 'R'], [2, '2R'], [3, '3R']], yt: [[1, 'kQ/R']], fns: [{ f: '1', a: 0, b: 1, col: 'violet' }, { f: '1/x', a: 1, b: 4, col: 'violet' }], at: 1, dur: 1.6 },
             { t: 'text', x: 78, y: 132, s: '$V$', al: 'r', col: 'violet', at: 1 }, { t: 'text', x: 470, y: 425, s: '$r$', col: 'dim', at: 1 },
@@ -171,7 +171,7 @@
             { s: 'Same potential: $\\dfrac{kQ_1}{R_1} = \\dfrac{kQ_2}{R_2}$, so $\\dfrac{Q_1}{Q_2} = \\dfrac{R_1}{R_2} = \\dfrac13$', why: 'charge flows until the potentials are equal', n: 'Charge flows along the wire until both spheres are at the same potential. So Q over R is the same for both, and the charges are in the ratio of the radii: one to three.' },
             { s: '$Q_1 = 3.0\\ \\text{nC}$, $\\ Q_2 = 9.0\\ \\text{nC}$', why: 'split $12\\ \\text{nC}$ as $1 : 3$', n: 'Split twelve nanocoulombs one to three: three on the small sphere, nine on the large one.' },
             { s: '$V = \\dfrac{(8.99\\times10^9)(3.0\\times10^{-9})}{0.015} = 1.80\\times10^3\\ \\text{V}$', why: 'the large sphere gives the same', n: 'Their common potential is k Q over R for either sphere: one point eight zero times ten to the three volts.' },
-            { s: '$E = \\dfrac{V}{R}$: $E_1 = 1.20\\times10^5$, $E_2 = 4.00\\times10^4\\ \\text{V m}^{-1}$', why: 'same $V$, so $E\\propto 1/R$', n: 'At a surface, E is V over R. With the same V, the small sphere has three times the field: one point two zero times ten to the five volts per metre, against four point zero zero times ten to the four. That is why sharp points leak charge.' },
+            { s: '$E = \\dfrac{V}{R}$: $E_1 = 1.20\\times10^5$, $E_2 = 4.00\\times10^4\\ \\text{V m}^{-1}$', why: 'same $V$, so $E\\propto 1/R$', n: "At a surface, E is V over R. With the same V, the small sphere has three times the field: one point two zero times ten to the five volts per metre, against four point zero zero times ten to the four. That's why sharp points leak charge." },
             { s: '$U_0 = \\dfrac{kQ^2}{2R_2} = 1.44\\times10^{-5}\\ \\text{J}$, $\\ U = \\tfrac12QV = 1.08\\times10^{-5}\\ \\text{J}$; lost $3.6\\times10^{-6}\\ \\text{J}$', why: 'charge is conserved, energy is not', n: 'Before, the large sphere alone stored k Q squared over two R: one point four four times ten to the minus five joules. After, a half Q V is one point zero eight times ten to the minus five. So three point six times ten to the minus six joules is lost, as heat in the wire.' } ] },
         { k: 'tip', oly: true, h: 'Scaling instead of integrating',
           p: 'A uniformly charged cube: $V \\propto \\rho L^2$. A cube of side $2L$ is 8 cubes of side $L$ meeting at its centre, so $V_{\\text{centre}} = 8V_c$, while its corner is at $4V_c$. So the centre is at exactly twice the corner potential.',
@@ -181,7 +181,7 @@
       { t: 'Exam practice and summary', sub: 'A structured question, then the big picture', s: [
         { k: 'tip', h: 'Defining potential: every phrase scores',
           p: '"The work done per unit positive charge in bringing a small test charge from infinity to the point." Leave out "per unit positive charge" or "from infinity" and you lose a mark.',
-          n: 'An exam tip. Define potential as the work done per unit positive charge in bringing a small test charge from infinity to the point. Every phrase scores.' },
+          n: "Here's one for the exam. Define potential as the work done per unit positive charge in bringing a small test charge from infinity to the point. Every phrase scores." },
         { k: 'xq', ctx: 'An isolated metal sphere of radius $0.15\\,\\text{m}$ is charged to a potential of $+9.0\\,\\text{kV}$. Use $\\dfrac{1}{4\\pi\\varepsilon_0} = 8.99\\times10^9\\ \\text{N m}^2\\,\\text{C}^{-2}$, $e = 1.60\\times10^{-19}\\ \\text{C}$, $m_e = 9.11\\times10^{-31}\\ \\text{kg}$.',
           ctxn: 'An isolated metal sphere of radius zero point one five metres is charged to a potential of plus nine kilovolts.',
           parts: [
@@ -197,7 +197,7 @@
         { k: 'sum',
           p: ['$U = \\dfrac{q_1q_2}{4\\pi\\varepsilon_0 r}$, summed over pairs', '$V = \\dfrac{Q}{4\\pi\\varepsilon_0 r}$: add as signed numbers', '$E = -\\dfrac{dV}{dx}$; between plates $E = V/d$', 'Equipotentials cross field lines at right angles', '$\\tfrac12mv^2 = qV$; joined conductors share $V$'],
           at: [1, 1.4, 2, 2.5, 3],
-          n: 'To sum up. Potential energy is summed over pairs, and potentials add as signed numbers. The field is minus the slope of V, and crosses equipotentials at right angles. A charge falling through V gains q V of kinetic energy, and joined conductors share one potential.' },
+          n: "OK, let's put it all together. Potential energy is summed over pairs, and potentials add as signed numbers. The field is minus the slope of V, and crosses equipotentials at right angles. A charge falling through V gains q V of kinetic energy, and joined conductors share one potential." },
       ] },
     ],
   });

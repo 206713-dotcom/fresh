@@ -91,5 +91,5 @@ test('the opening plays once per session, only at the front door, never for redu
 test('films: the engine knows every scene kind in FORMAT.md, and frames are capped at 30 a second', () => {
   const films = read('js/films.js');
   for (const k of ['title', 'list', 'steps', 'compare', 'equation', 'graph', 'series', 'param', 'polar', 'surface', 'contour', 'field', 'space', 'region']) assert.match(films, new RegExp(`'${k}'`), k);
-  assert.match(films, /FRAME = 1000 \/ 30/); assert.match(films, /IntersectionObserver/); assert.match(read('js/narration.js'), /speechSynthesis/);
+  const player = read('js/video-lessons.js'); assert.match(films, /BVL\._player/); assert.match(player, /FRAME = 1000 \/ 30/); assert.match(player, /visibilitychange/); assert.match(read('js/narration.js'), /speechSynthesis/);
 });

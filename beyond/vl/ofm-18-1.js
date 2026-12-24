@@ -7,7 +7,7 @@ BVL.add('ofm-18-1', {
     // ───────────────────────── 1. Hook ─────────────────────────
     { t: 'A magnet that refuses to fall', sub: 'Faraday\'s discovery', s: [
       { k: 'draw', h: 'Same magnet, two drops',
-        n: 'Drop a magnet beside a copper tube: it falls freely. Drop it down the tube: it drifts down slowly and steadily. Copper is not magnetic, and nothing touches it. So what holds it up? By the end, you will know.',
+        n: "Drop a magnet beside a copper tube: it falls freely. Drop it down the tube: it drifts down slowly and steadily. Copper isn't magnetic, and nothing touches it. So what holds it up? By the end, you'll know.",
         items: [
           { t: 'rect', x: 560, y: 110, w: 80, h: 370, col: 'gold2', at: 0 },
           { t: 'magnet', x: 300, y: '135+330*(t/2-floor(t/2))^2', w: 56, h: 24, at: 0 },
@@ -78,7 +78,7 @@ BVL.add('ofm-18-1', {
           { t: 'arrow', x1: 120, y1: 300, x2: 205, y2: 300, col: 'rose', w: 3.2, at: 3.8, lab: 'held back', lx: 150, ly: 270 } ] },
       { k: 'tip', h: 'Explaining Lenz\'s law (STPM)',
         p: 'What: the induced current\'s field opposes the change in flux. Why: if it helped, the magnet would speed up and energy would be created from nothing; the work done against the opposing force becomes electrical energy.',
-        n: 'Exam tip. To explain Lenz\'s law, say what: the induced current opposes the change in flux. And say why: otherwise energy would be created from nothing. Each earns a mark.' },
+        n: "Here's one for the exam. To explain Lenz's law, say what: the induced current opposes the change in flux. And say why: otherwise energy would be created from nothing. Each earns a mark." },
       { k: 'calc', h: 'A search coil measures a field',
         q: 'A search coil of 150 turns and area $4.0\\,\\text{cm}^2$ has its plane perpendicular to a field $B$. It is flipped through $180^\\circ$ in $0.050\\,\\text{s}$. The circuit resistance is $12\\,\\Omega$ and $3.0\\times10^{-3}\\,\\text{C}$ flows. Find $B$ and the average emf.',
         qn: 'A coil of a hundred and fifty turns, area four centimetres squared, in a twelve ohm circuit, is flipped over in a field B in zero point zero five seconds, and three millicoulombs flow. Find B and the average emf.',
@@ -97,7 +97,7 @@ BVL.add('ofm-18-1', {
           { s: '$Q = \\displaystyle\\int I\\,dt = \\int \\frac{1}{R}\\frac{d(N\\Phi)}{dt}\\,dt = \\frac{2NBA}{R}$', why: 'the charge depends only on the change, not the rate',
             n: 'The current is the emf over R, so the charge is the change in flux linkage over R. The time cancels: the same charge flows however fast you flip.' },
           { s: '$B = \\dfrac{QR}{2NA} = \\dfrac{(3.0\\times10^{-3})(12)}{2(150)(4.0\\times10^{-4})} = 0.30\\,\\text{T}$', why: '$4.0\\,\\text{cm}^2 = 4.0\\times10^{-4}\\,\\text{m}^2$',
-            n: 'So B is Q R over two N A. With the area in metres squared, that is zero point three zero tesla.' },
+            n: "So B is Q R over two N A. With the area in metres squared, that's zero point three zero tesla." },
           { s: '$\\varepsilon_{\\text{avg}} = \\dfrac{2NBA}{\\Delta t} = \\dfrac{0.036}{0.050} = 0.72\\,\\text{V}$', why: 'only the emf needs the time',
             n: 'The change is zero point zero three six webers, so the average emf is zero point seven two volts.' } ] },
     ] },
@@ -177,7 +177,7 @@ BVL.add('ofm-18-1', {
           { s: '$\\varepsilon_0 = NBA\\omega = (250)(0.20)(4.0\\times10^{-3})(188.5) = 37.7\\,\\text{V}$', why: 'peak: plane along the field',
             n: 'The peak emf, N B A omega, is thirty seven point seven volts.' },
           { s: '$\\theta = 90^\\circ - 30^\\circ = 60^\\circ$', why: 'the angle is from the normal, not the plane',
-            n: 'Careful: theta is the angle between the normal and the field, so it is sixty degrees.' },
+            n: "Careful: theta is the angle between the normal and the field, so it's sixty degrees." },
           { s: '$\\varepsilon = \\varepsilon_0\\sin 60^\\circ = 32.6\\,\\text{V}$', why: 'near the peak: the plane is nearly along $\\mathbf B$',
             n: 'So the emf is thirty seven point seven times sine sixty: thirty two point six volts, near the peak, as the plane is close to the field.' } ] },
       { k: 'q', q: 'The emf of a coil turning in a uniform field is zero when',
@@ -185,7 +185,7 @@ BVL.add('ofm-18-1', {
         o: ['the plane of the coil is perpendicular to the field', 'the plane of the coil is parallel to the field', 'the flux through the coil is zero', 'the plane makes $45^\\circ$ with the field'], c: 0,
         a: 'A: plane perpendicular to the field',
         w: ['The flux is then greatest and, for an instant, not changing.', 'B and C are the same moment: flux zero but changing fastest, so the emf is greatest.'],
-        an: 'A. The flux is then greatest, and for an instant not changing. B and C are one moment: zero flux, changing fastest. Do not confuse flux with its rate of change.' },
+        an: "A. The flux is then greatest, and for an instant not changing. B and C are one moment: zero flux, changing fastest. Don't confuse flux with its rate of change." },
     ] },
 
     // ───────────────────────── 6. Inductance ─────────────────────────
@@ -283,7 +283,7 @@ BVL.add('ofm-18-1', {
             w: 'The last B1 needs the direction: the emf opposes the decrease.',
             an: 'One half L I squared is one point eight times ten to the minus two joules. L delta I over delta t gives six hundred volts. The last mark: the emf opposes the fall in current, trying to keep it flowing, so a high voltage jumps the gap.' } ] },
       { k: 'sum', p: ['$\\Phi = BA\\cos\\theta$, $\\theta$ from the normal', 'Faraday: $\\varepsilon = -d(N\\Phi)/dt$; Lenz: oppose (energy)', 'Rod: $\\varepsilon = BLv$; work in $=$ heat out', 'Generator: $NBA\\omega\\sin\\omega t$, peak at zero flux', '$L = \\mu_0N^2A/l$, $\\tfrac12LI^2$, $\\tau = L/R$', 'Transformer: $V_s/V_p = N_s/N_p$'],
-        n: 'To sum up. Flux is B A cos theta; the emf is minus its rate of change, and Lenz sets the direction. A rod gives B L v; a generator, N B A omega sin omega t. A solenoid stores one half L I squared, and transformers follow the turns ratio. And the magnet in the tube? Eddy currents.', at: [1, 1.5, 2, 2.5, 3, 3.5] },
+        n: "OK, let's put it all together. Flux is B A cos theta; the emf is minus its rate of change, and Lenz sets the direction. A rod gives B L v; a generator, N B A omega sin omega t. A solenoid stores one half L I squared, and transformers follow the turns ratio. And the magnet in the tube? Eddy currents.", at: [1, 1.5, 2, 2.5, 3, 3.5] },
     ] },
   ],
 });

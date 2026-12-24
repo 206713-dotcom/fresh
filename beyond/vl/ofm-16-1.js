@@ -48,7 +48,7 @@
             { t: 'text', x: 820, y: 290, s: '$< 10\\,\\text{V}$', col: 'blue', al: 'c', at: 3.6 },
             { t: 'text', x: 820, y: 360, s: 'same $E$, less $V$?', col: 'gold2', al: 'c', at: 4 }] },
         { k: 'pts', h: 'By the end you can use', p: ['$V = E - Ir$ and the $V$–$I$ graph', 'The load that takes the most power', "Kirchhoff's two laws", 'Symmetry shortcuts for networks'], at: [1, 1.3, 1.6, 1.9],
-          n: "By the end you will answer that. You will use the terminal voltage equation and its graph, find the load that takes the most power, and solve circuits with Kirchhoff's laws and symmetry." }] },
+          n: "By the end, you'll answer that. You'll use the terminal voltage equation and its graph, find the load that takes the most power, and solve circuits with Kirchhoff's laws and symmetry." }] },
 
       { t: 'Emf and lost volts', sub: 'Following one coulomb round the loop', s: [
         { k: 'def', term: 'Emf and p.d.', text: 'Emf $E$: energy converted from other forms into electrical energy, per unit charge passing through a source. P.d. $V$: electrical energy converted into other forms, per unit charge, between two points. Both in volts, $\\text{J C}^{-1}$.',
@@ -105,7 +105,7 @@
             { t: 'text', x: 614, y: 199, s: '$1.48$', col: 'lime', px: 16, al: 'r', step: 1 },
             { t: 'text', x: 888, y: 412, s: '$2.96$', col: 'gold', px: 16, al: 'c', step: 2 }],
           steps: [
-            { s: '$r = -\\dfrac{\\Delta V}{\\Delta I} = \\dfrac{1.38 - 1.08}{0.80 - 0.20} = 0.50\\,\\Omega$', why: 'both points lie on $V = E - Ir$', n: "Both readings lie on V equals E minus I r, so r is minus the gradient: zero point three volts lost for zero point six amps more. That is zero point five zero ohms." },
+            { s: '$r = -\\dfrac{\\Delta V}{\\Delta I} = \\dfrac{1.38 - 1.08}{0.80 - 0.20} = 0.50\\,\\Omega$', why: 'both points lie on $V = E - Ir$', n: "Both readings lie on V equals E minus I r, so r is minus the gradient: zero point three volts lost for zero point six amps more. That's zero point five zero ohms." },
             { s: '$E = 1.38 + (0.20)(0.50) = 1.48\\,\\text{V}$', why: 'add back the lost volts', n: "Add the lost volts, zero point one volts, back onto the first reading: E is one point four eight volts." },
             { s: '$I_{\\text{sc}} = \\dfrac{E}{r} = \\dfrac{1.48}{0.50} = 2.96\\,\\text{A}$', why: 'short circuit: $V = 0$', n: "On short circuit V is zero, so the current is E over r, two point nine six amps, the most this cell can give." }] },
         { k: 'q', q: 'A cell reads $9.0\\,\\text{V}$ on open circuit and $7.5\\,\\text{V}$ when it delivers $3.0\\,\\text{A}$. Its internal resistance is', qn: 'A cell reads nine volts on open circuit, and seven point five volts when it delivers three amps. What is its internal resistance?',
@@ -132,7 +132,7 @@
           an: "C, eighteen watts. The best load is half an ohm, so six amps flow, and the load takes thirty six times a half. Seventy two watts is the short circuit power. Thirty six watts is the total converted, half of which heats the battery." }] },
 
       { t: "Kirchhoff's two laws", sub: 'Charge at junctions, energy round loops', s: [
-        { k: 'draw', h: 'The first law: junctions', n: "Kirchhoff's first law is about junctions. Three amps and two amps flow in, and one point five flows out here. What leaves along the last wire? Charge cannot pile up, so five in means five out: three point five amps. This is conservation of charge.",
+        { k: 'draw', h: 'The first law: junctions', n: "Kirchhoff's first law is about junctions. Three amps and two amps flow in, and one point five flows out here. What leaves along the last wire? Charge can't pile up, so five in means five out: three point five amps. This is conservation of charge.",
           items: [
             { t: 'line', x1: 160, y1: 170, x2: 420, y2: 300, col: 'ink', w: 2.4, at: 0 }, { t: 'line', x1: 160, y1: 430, x2: 420, y2: 300, col: 'ink', w: 2.4, at: 0 },
             { t: 'line', x1: 420, y1: 300, x2: 700, y2: 170, col: 'ink', w: 2.4, at: 0 }, { t: 'line', x1: 420, y1: 300, x2: 700, y2: 430, col: 'ink', w: 2.4, at: 0 },
@@ -168,7 +168,7 @@
         { k: 'eq', h: "Kirchhoff's laws", lines: ['\\sum I_{\\text{in}} = \\sum I_{\\text{out}}', '\\sum E = \\sum IR'], at: [1, 2], note: 'Signs: $+IR$ along your current arrow, $-IR$ against it; $+E$ crossing a cell from $-$ to $+$.',
           n: "So, the two laws. At a junction, currents in equal currents out. Round a loop, E M Fs add up to I R drops, with I R plus along your arrow, and E plus from minus to plus." },
         { k: 'tip', h: 'What the mark scheme wants', p: 'Name the law and what it conserves: "By Kirchhoff\'s first law (conservation of charge)…", "By Kirchhoff\'s second law (conservation of energy)…".',
-          n: "Exam tip. In STPM, name the law and what it conserves: charge for the first, energy for the second. That sentence often earns a mark." },
+          n: "Here's one for the exam. In STPM, name the law and what it conserves: charge for the first, energy for the second. That sentence often earns a mark." },
         { k: 'calc', h: 'Two cells, three branches', q: 'Left branch: $9.0\\,\\text{V}$ and $3.0\\,\\Omega$. Middle: $6.0\\,\\Omega$. Right: $3.0\\,\\text{V}$ and $2.0\\,\\Omega$. Both cells have $+$ towards junction A and no internal resistance. Find all three currents.',
           qn: 'Left: a nine volt cell and three ohms. Middle: six ohms. Right: a three volt cell and two ohms. Both cells face junction A and have no internal resistance. Find all three currents.',
           fig: [
@@ -195,7 +195,7 @@
           an: "C, one amp. Opposing E M Fs subtract to six volts, and the resistances add to six ohms. Two amps adds the E M Fs. One point two amps ignores both internal resistances, and one point one counts only one." }] },
 
       { t: 'Symmetry beats algebra', sub: 'The Olympiad way to see a network', s: [
-        { k: 'draw', h: 'Twelve resistors on a cube', n: "An Olympiad favourite: twelve equal resistors R on the edges of a cube. What is the resistance from corner A to the opposite corner, G? Turn the cube a third of a turn about A G, and it looks the same. So the three edges from A carry I over three each, and their far ends share one potential. So do the three corners next to G.",
+        { k: 'draw', h: 'Twelve resistors on a cube', n: "An Olympiad favourite: twelve equal resistors R on the edges of a cube. What's the resistance from corner A to the opposite corner, G? Turn the cube a third of a turn about A G, and it looks the same. So the three edges from A carry I over three each, and their far ends share one potential. So do the three corners next to G.",
           items: [
             ...cube(0, 1.5), ...cubeLabels(1),
             { t: 'line', x1: 300, y1: 430, x2: 630, y2: 140, col: 'dim', w: 1.4, dash: [3, 7], at: 2 },
@@ -250,6 +250,6 @@
             { q: 'Find the greatest power the battery can deliver to an external resistor, and the efficiency then.', m: 3, a: ['M1 greatest when $R = r = 1.0\\,\\Omega$', 'A1 $P_{\\max} = \\dfrac{E^2}{4r} = 9.0\\,\\text{W}$', 'B1 efficiency $= 50\\%$'],
               an: "Method mark for R equals r. Then E squared over four r is nine watts, and the efficiency is fifty percent." }] },
         { k: 'sum', p: ['Emf: energy per unit charge from a source', '$V = E - Ir$ delivering; $V = E + Ir$ charging', '$V$–$I$ graph: intercept $E$, gradient $-r$', 'Most power at $R = r$: $E^2/4r$, 50% efficient', 'Kirchhoff: charge at junctions, energy round loops', 'Look for symmetry before equations'], at: [1, 2, 3, 4, 5, 6],
-          n: "To sum up. E M F is energy per unit charge from a source. Delivering, V is E minus I r; charging, E plus I r. The V I graph gives E and minus r. A load equal to r takes the most power, at half efficiency. Kirchhoff's laws conserve charge and energy. And look for symmetry first." }] }]
+          n: "OK, let's put it all together. E M F is energy per unit charge from a source. Delivering, V is E minus I r; charging, E plus I r. The V I graph gives E and minus r. A load equal to r takes the most power, at half efficiency. Kirchhoff's laws conserve charge and energy. And look for symmetry first." }] }]
   });
 })();

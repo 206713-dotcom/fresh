@@ -3,7 +3,7 @@
    written in line by line, worked examples you try first and then solve one step at a time, questions to pause on with
    every reason given, an exam-style question with its mark scheme, and a summary. Nothing is a video file: every frame is
    drawn from the script (beyond/vl/<lecture>.js), so a lesson costs a few kilobytes plus its recorded narration
-   (audio/vl/<lecture>.mp3, served from the fresh-media repo, with each sentence's timing in <lecture>.json, made by .beyond-narration/vl-render.mjs).
+   (audio/vl2/<lecture>.mp3, served from the fresh-media repo, with each sentence's timing in audio/vl/<lecture>.json; .beyond-narration/README.md says how).
    The picture follows the recording; without one the device's own voice reads the script.
    Frames run at most 30 a second and only while playing. Routes: #videos · #video/<lecture id>                     */
 (function () {
@@ -11,7 +11,7 @@
   const Core = window.BVLCore;
   // lessons that are ready, with their length in minutes (the hub shows it before anything is loaded)
   const READY = { 'ofm-13-1': 12, 'ofm-13-2': 13, 'ofm-14-1': 13, 'ofm-15-1': 13, 'ofm-16-1': 12, 'ofm-16-2': 13, 'ofm-17-1': 12, 'ofm-17-2': 12, 'ofm-18-1': 12, 'ofm-19-1': 13, 'ofm-19-2': 13 };
-  const V = 'v2';
+  const V = 'v4';
   // the recordings live in the fresh-media repo (same paths as here), served beside the site; a local copy is used while testing
   const MEDIA = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? '' : 'https://junyi-chai.github.io/fresh-media/beyond/';
   const W = 960, H = 540, TAU = Math.PI * 2, FRAME = 1000 / 30;
@@ -21,7 +21,7 @@
   const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k;
   const ease = k => { k = cl(k); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const inl = s => window.GC ? GC.inline(s) : esc(s);
+  const inl = s => window.GC ? String(s == null ? '' : s).split(/(\$[^$]+\$[.,;:?!)]+)/).map((x, i) => i % 2 ? `<span class="fm-nb">${GC.inline(x)}</span>` : GC.inline(x)).join('') : esc(s);   // a formula keeps the full stop after it
   const tex = (s, d) => window.GC ? GC.tex(s, d) : esc(s);
   const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
@@ -37,15 +37,17 @@
       const s = document.createElement('script'); s.src = `vl/${id}.js?v=${V}`; s.dataset.vl = id; s.onerror = () => { s.remove(); no(new Error('missing')); }; document.head.appendChild(s);
     });
   }
-  async function withAudio(id, raw) {
-    const v = Core.prepare(raw); v.audio = null;
+  // the recording's timing, used only when it was made from exactly these words
+  async function withRec(v, json, mp3) {
+    v.audio = null;
     try {
-      const r = await fetch(`audio/vl/${id}.json?v=${V}`, { cache: 'no-cache' }); if (!r.ok) return v;
+      const r = await fetch(`${json}?v=${V}`, { cache: 'no-cache' }); if (!r.ok) return v;
       const j = await r.json(), h = Core.sig(v);
-      if (j.sig === h && Array.isArray(j.d) && j.d.length === v.scenes.length && Array.isArray(j.s)) { Core.timeWith(v, j); v.audio = `${MEDIA}audio/vl/${id}.mp3?h=${h}`; }
+      if (j.sig === h && Array.isArray(j.d) && j.d.length === v.scenes.length && Array.isArray(j.s)) { Core.timeWith(v, j); v.audio = `${MEDIA}${mp3}?h=${h}`; }
     } catch (e) { }
     return v;
   }
+  const withAudio = (id, raw) => withRec(Core.prepare(raw), `audio/vl/${id}.json`, `audio/vl2/${id}.mp3`);
 
   /* ---------- expressions in t (seconds since an item appeared), for anything that moves ---------- */
   const FN = new Map();
@@ -272,6 +274,7 @@
   function overlay(s, v, pick) {
     const L = Core.LETTER;
     switch (s.k) {
+      case 'film': return Films.overlay(s.st);
       case 'title': return `<div class="vt-title"><p${A(0)}>Chapter ${s.ch + 1} of ${v.chapters.length}</p><h3${A(0.02)}>${inl(s.t)}</h3>${s.sub ? `<p class="vt-sub"${A(0.5)}>${inl(s.sub)}</p>` : ''}</div>`;
       case 'pts': return `<div class="vt-pts vl-fit">${HEAD(s)}<ul>${s.p.map((x, i) => `<li${A(atOf(s, s.p, i))}>${inl(x)}</li>`).join('')}</ul></div>`;
       case 'sum': return `<div class="vt-pts vt-sum vl-fit"><h4 class="vh"${A(0)}>${inl(s.h || 'Summary')}</h4><ul>${s.p.map((x, i) => `<li${A(atOf(s, s.p, i))}>${inl(x)}</li>`).join('')}</ul></div>`;
@@ -282,9 +285,9 @@
       case 'draw': case 'fx': return `${s.h ? `<div class="vt-dh">${HEAD(s)}</div>` : ''}${labelsHtml(s, s.items, 0)}`;
       case 'q': {
         const opts = s.o ? `<ol class="vt-opts">${s.o.map((o, i) => `<li><button type="button" class="vl-opt${pick === i ? ' is-pick' : ''}${s.phase && i === s.c ? ' is-right' : ''}${s.phase && pick === i && i !== s.c ? ' is-wrong' : ''}" data-opt="${i}"${s.phase ? ' tabindex="-1"' : ''}><b>${LETTERS[i]}</b><span>${inl(o)}</span></button></li>`).join('')}</ol>` : '';
-        if (!s.phase) return `<div class="vt-q vl-fit${s.fig ? ' has-fig' : ''}"><p class="vk is-q"${A(0)}>Your turn · Question ${s.qi}${s.m ? ` · ${s.m} mark${s.m > 1 ? 's' : ''}` : ''}</p><div class="vt-qq"${A(0)}>${inl(s.q)}</div>${opts}</div>${labelsHtml(s, s.fig, 0)}`;
+        if (!s.phase) return `<div class="vt-q vl-fit${s.fig ? ' has-fig' : ''}"><p class="vk is-q"${A(0)}>Your turn${v.bare ? '' : ` · Question ${s.qi}`}${s.m && !v.bare ? ` · ${s.m} mark${s.m > 1 ? 's' : ''}` : ''}</p><div class="vt-qq"${A(0)}>${inl(s.q)}</div>${opts}</div>${labelsHtml(s, s.fig, 0)}`;
         const you = s.o && pick != null ? `<p class="vt-you ${pick === s.c ? 'ok' : 'no'}"${A(0)}>${pick === s.c ? '✓ You chose ' + LETTERS[pick] + ': right.' : 'You chose ' + LETTERS[pick] + '. The answer is ' + LETTERS[s.c] + '.'}</p>` : '';
-        return `<div class="vt-q is-ans vl-fit"><p class="vk is-a"${A(0)}>Question ${s.qi} · answer and why</p><div class="vt-qq is-dim"${A(0)}>${inl(s.q)}</div>${opts}${you}<p class="vt-a"${A(0, 1)}>${inl(s.a)}</p>${(s.w || []).length ? `<ul class="vt-why">${s.w.map((x, i) => `<li${A(atOf(s, s.w, i) + (s.w.length < (s.sen || []).length ? 1 : 0))}>${inl(x)}</li>`).join('')}</ul>` : ''}</div>`;
+        return `<div class="vt-q is-ans vl-fit"><p class="vk is-a"${A(0)}>${v.bare ? 'The answer, and why' : `Question ${s.qi} · answer and why`}</p><div class="vt-qq is-dim"${A(0)}>${inl(s.q)}</div>${opts}${you}<p class="vt-a"${A(0, 1)}>${inl(s.a)}</p>${(s.w || []).length ? `<ul class="vt-why">${s.w.map((x, i) => `<li${A(atOf(s, s.w, i) + (s.w.length < (s.sen || []).length ? 1 : 0))}>${inl(x)}</li>`).join('')}</ul>` : ''}</div>`;
       }
       case 'calc': {
         const fig = s.fig ? labelsHtml(s, s.fig, 0) : '';
@@ -306,14 +309,14 @@
   let stopActive = null;
   function player(root, v, id, opt) {
     const S = v.scenes, KEY = 'bx.vl.pos.' + id, picks = {};
-    root.innerHTML = `<div class="vl-player film"><div class="film-stage vl-stage" tabindex="0" role="group" aria-roledescription="video" aria-label="Video lesson: ${esc(v.title)}. Space plays or pauses; the arrow keys skip 10 seconds."><canvas width="${W}" height="${H}" aria-hidden="true"></canvas><div class="fm-ov vl-ov" aria-hidden="true"></div><button type="button" class="film-big" aria-label="Play the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vl-try" hidden><p><b>Your turn.</b> Take as long as you need.</p><button type="button" class="btn small vl-go">Show me ▶</button></div></div>
+    root.innerHTML = `<div class="vl-player film"><div class="film-stage vl-stage" tabindex="0" role="group" aria-roledescription="video" aria-label="${opt && opt.film ? 'Film' : 'Video lesson'}: ${esc(v.title)}. Space plays or pauses; the arrow keys skip 10 seconds."><canvas width="${W}" height="${H}" aria-hidden="true"></canvas><div class="fm-ov vl-ov" aria-hidden="true"></div><button type="button" class="film-big" aria-label="Play the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><div class="vl-try" hidden><p><b>Your turn.</b> Take as long as you need.</p><button type="button" class="btn small vl-go">Show me ▶</button></div></div>
       <div class="vl-cap" aria-live="off"><span></span></div>
       <div class="vl-bar"><div class="vl-track"><i class="vl-fill"></i>${v.chapters.map(c => `<b style="left:${(c.t0 / v.dur * 100).toFixed(2)}%"></b>`).join('')}</div><input type="range" min="0" max="${v.dur.toFixed(2)}" step="0.1" value="0" aria-label="Position in the video"></div>
       <div class="film-ctl"><button type="button" class="film-pp" aria-label="Play">▶</button><button type="button" class="chip vl-sk" data-sk="-1" aria-label="Previous scene">⏮</button><button type="button" class="chip vl-sk" data-sk="1" aria-label="Next scene">⏭</button><span class="film-time">0:00 / ${mmss(v.dur)}</span><span class="vl-sp"></span><button type="button" class="chip vl-stop" aria-pressed="true" title="Stop at each question and worked example so you can try it first">Stop to try</button><button type="button" class="chip film-rate" aria-label="Playback speed">1×</button><button type="button" class="chip vl-cc" aria-pressed="true" title="Captions">CC</button><button type="button" class="chip vl-voice" aria-pressed="true">Voice</button><button type="button" class="chip vl-fs" aria-label="Full screen">⛶</button></div>
-      <details class="film-script"><summary>Read the script</summary>${v.chapters.map((c, ci) => `<h5>${ci + 1}. ${esc(c.t)}</h5><ol>${S.filter(s => s.ch === ci && s.k !== 'title').map(s => `<li>${esc(s.n)}</li>`).join('')}</ol>`).join('')}</details></div>`;
+      <details class="film-script"><summary>Read the script</summary>${v.chapters.map((c, ci) => `${opt && opt.film ? '' : `<h5>${ci + 1}. ${esc(c.t)}</h5>`}<ol>${S.filter(s => s.ch === ci && s.k !== 'title').map(s => `<li>${esc(s.n)}</li>`).join('')}</ol>`).join('')}</details></div>`;
     const $ = q => root.querySelector(q), c = $('canvas'), g = c.getContext('2d'), ov = $('.vl-ov'), stage = $('.vl-stage'), big = $('.film-big'), pp = $('.film-pp'), bar = $('input[type=range]'), fill = $('.vl-fill'), time = $('.film-time'), rateB = $('.film-rate'), voiceB = $('.vl-voice'), ccB = $('.vl-cc'), stopB = $('.vl-stop'), tryEl = $('.vl-try'), capEl = $('.vl-cap'), capTx = capEl.firstChild;
     let T = cl(store.get(KEY, 0), 0, Math.max(0, v.dur - 1)), playing = false, last = 0, lastDraw = 0, raf = 0, dead = false, rate = 1, at = -1, revs = [], strikes = [], fitK = 1, needFit = false, saveAt = 0;
-    let narr = store.get('bx.vl.voice', true), cc = store.get('bx.vl.cc', true), stopTry = store.get('bx.vl.stop', true), stoppedAt = -1, capNow = null, lastCh = -1;
+    let narr = store.get('bx.vl.voice', true), cc = store.get('bx.vl.cc', true), stopTry = store.get('bx.vl.stop', true), begun = false, stoppedAt = -1, capNow = null, lastCh = -1;
     const Vx = window.BeyondVoice; let speaking = false, spoken = -1, token = 0, spokeAt = 0;
     const tog = (b, on) => { b.setAttribute('aria-pressed', on); };
     tog(ccB, cc); tog(voiceB, narr); tog(stopB, stopTry); capEl.hidden = !cc;
@@ -323,11 +326,13 @@
     if (v.audio) { au = new Audio(); au.preload = 'metadata'; au.setAttribute('playsinline', ''); au.src = v.audio; au.muted = !narr; au.addEventListener('error', () => { if (!au) return; const was = playing; au = null; if (was) { set(false); set(true); } }); }
     const sceneAt = t => { let lo = 0, hi = S.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (S[m].t0 <= t) lo = m; else hi = m - 1; } return lo; };
     const hush = () => { token++; speaking = false; spoken = -1; if (Vx) Vx.stop(); if (au) au.pause(); };
-    function size() { const dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(280, Math.round(c.clientWidth * dpr)); if (c.width !== w) { c.width = w; c.height = Math.round(w * H / W); } const b = c.clientWidth / W * 16, m = c.clientWidth < 700 ? Math.max(b, 8.4) : b; TXT = cl(m / (b || 1), 1, 1.6); ov.style.fontSize = (m * fitK).toFixed(3) + 'px'; }
+    function size() { const dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(280, Math.round(c.clientWidth * dpr)); if (c.width !== w) { c.width = w; c.height = Math.round(w * H / W); } const b = c.clientWidth / W * 16, m = c.clientWidth < 700 ? Math.max(b, 8.4) : b; TXT = cl(m / (b || 1), 1, 1.6); if (window.LA) LA.setText(TXT); ov.style.fontSize = (m * fitK).toFixed(3) + 'px'; }
+    // a picture's label goes under the heading when there is no room beside it
+    function under() { const h = ov.querySelector('.fm-h'), l = ov.querySelector('.fm-label'), st = (S[at] || {}).st; if (!h || !l) return; l.classList.remove('is-under'); l.style.fontSize = l.style.top = ''; const r = document.createRange(); r.selectNodeContents(h); const q = l.getBoundingClientRect(); if (r.getBoundingClientRect().right > q.left - 8 || q.height > ov.clientHeight * .14) { l.classList.add('is-under'); l.style.top = h.offsetTop + h.offsetHeight + 2 + 'px'; } if (l.scrollWidth > l.clientWidth + 1) l.style.fontSize = (parseFloat(getComputedStyle(l).fontSize) * l.clientWidth / l.scrollWidth * .97).toFixed(1) + 'px'; if (st && ov.clientHeight) st.clear = (l.getBoundingClientRect().bottom - ov.getBoundingClientRect().top) / ov.getBoundingClientRect().height * H; }
     // shrink a crowded board until it fits the frame
-    function fit() { if (!c.clientWidth) { needFit = true; return; } needFit = false; const box = ov.querySelector('.vl-fit'); fitK = 1; size(); if (!box) return; for (let i = 0; i < 10 && box.scrollHeight > box.clientHeight + 1 && fitK > .6; i++) { fitK *= .94; size(); } }
+    function fit() { if (!c.clientWidth) { needFit = true; return; } needFit = false; const box = ov.querySelector('.vl-fit'); fitK = 1; size(); under(); if (!box) return; for (let i = 0; i < 12 && (box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1) && fitK > .5; i++) { fitK *= .94; size(); } ov.style.setProperty('--k', fitK.toFixed(3)); }
     function enter(i) {
-      at = i; const s = S[i], items = figOf(s) || []; stoppedAt = stoppedAt === i ? i : -1;
+      at = i; const s = S[i], items = figOf(s) || []; if (s.k === 'film') { s.st = Films.build(s.f, s, s.film); } stoppedAt = stoppedAt === i ? i : -1;
       // a board's items appear with the sentence that names them; a figure beside a question or a worked example is drawn
       // once, at the start, and stays drawn through the steps (an item with "step: k" is added at step k)
       const later = s.si != null || s.phase;
@@ -336,8 +341,9 @@
         if (s.k === 'draw' || s.k === 'fx') it._t0 = Core.uAt(s, atOf(s, items, j)) * s.d;
         else if (it.step != null) it._t0 = s.si == null || it.step > s.si ? Infinity : it.step === s.si ? 0.3 : -100;
         else it._t0 = later ? -100 : (it.at != null ? Core.uAt(s, it.at) * s.d : 0.2 + j * 0.25);
+        if (window.LA && LA.ITEMS[it.t]) LA.timing(it, k => Core.uAt(s, k) * s.d);   // moves inside an item (js/la-kit.js)
       });
-      ov.className = 'fm-ov vl-ov vk-' + s.k; ov.innerHTML = overlay(s, v, s.qi != null ? picks[s.qi] : null);
+      ov.className = 'fm-ov vl-ov vk-' + s.k + (v.bare ? ' is-film' : ''); ov.innerHTML = overlay(s, v, s.qi != null ? picks[s.qi] : null);
       revs = [...ov.querySelectorAll('[data-at]')].map(el => [el, Core.uAt(s, +el.dataset.at) * s.d, -1, el.dataset.w ? cl(el.textContent.length * 0.035, 0.5, 2.6) : 0, -1]);
       ov.querySelectorAll('[data-it]').forEach(el => { const it = items[+el.dataset.it]; if (it) revs.push([el, it._t0 + (it.t === 'text' || it.t === 'tex' ? 0 : (it.dur || 1.1) * .6), -1, cl(el.textContent.length * 0.03, 0.4, 2), -1, it]); });
       strikes = [...ov.querySelectorAll('[data-strike]')].map(el => [el, Core.uAt(s, +el.dataset.strike) * s.d, -1]);
@@ -359,15 +365,16 @@
     function draw() {
       size(); if (needFit) fit(); const k = c.width / W; g.setTransform(k, 0, 0, k, 0, 0);
       const i = sceneAt(T); if (i !== at) enter(i);
-      const s = S[i], t = cl(T - s.t0, 0, s.d), u = t / s.d; bgd(g);
+      const s = S[i], t = !begun && opt && opt.poster && T === 0 ? s.d * .93 : cl(T - s.t0, 0, s.d), u = t / s.d; if (s.k === 'film') { try { Films.paint(g, s.st, u, T, TXT); } catch (e) { if (window.BVL_DEBUG) BVL_DEBUG.push(['film', String(e)]); } } else bgd(g);
       if (s.k === 'title') { const kk = ease(t / 1.6); g.save(); g.strokeStyle = 'rgba(232,189,98,.8)'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(W / 2 - 140 * kk, 318); g.lineTo(W / 2 + 140 * kk, 318); g.stroke(); g.restore(); }
-      else if (s.k !== 'draw' && s.k !== 'fx' && !s.fig) { g.save(); g.globalAlpha = .08; g.fillStyle = C.gold; g.fillRect(40, 44, 4, H - 100); g.restore(); }
+      else if (s.k !== 'draw' && s.k !== 'fx' && s.k !== 'film' && !s.fig && !v.bare) { g.save(); g.globalAlpha = .08; g.fillStyle = C.gold; g.fillRect(40, 44, 4, H - 100); g.restore(); }
       g.save(); paintItems(g, s, figOf(s), t); if (s.k === 'fx' && s.d2) { try { s.d2(g, u, t, T, KITAPI); } catch (e) { if (window.BVL_DEBUG) BVL_DEBUG.push(['fx', String(e)]); } } g.restore();
       if (s.pause && t > s.say + 0.2) { const left = s.d - t, tot = s.d - s.say - 0.2; ring(g, 1 - left / tot, left, s.k === 'q' ? C.rose : s.k === 'xq' ? C.gold : C.blue, W - 62, H - 62, 26); }
-      revs.forEach(r => { const dt = t - r[1], it = r[5]; let o = +cl(dt / 0.35).toFixed(2); if (it && it._t1 != null && t > it._t1) o = +Math.max(it.dim ? .25 : 0, cl(1 - (t - it._t1) / .4)).toFixed(2); if (o !== r[2]) { r[2] = o; r[0].style.opacity = o; r[0].style.transform = r[5] ? r[0].style.transform : (o < 1 ? `translateY(${((1 - o) * 0.5).toFixed(2)}em)` : ''); } if (r[3]) { const w = +cl(dt / r[3]).toFixed(3); if (w !== r[4]) { r[4] = w; r[0].style.clipPath = w < 1 ? `inset(-0.4em ${((1 - w) * 100).toFixed(1)}% -0.4em -0.4em)` : ''; } } });
+      revs.forEach(r => { const dt = t - r[1], it = r[5]; let o = +cl(dt / 0.35).toFixed(2); if (it && it._t1 != null && t > it._t1) o = +Math.max(it.dim ? .25 : 0, cl(1 - (t - it._t1) / .4)).toFixed(2); if (o !== r[2]) { r[2] = o; r[0].style.opacity = o; r[0].style.transform = r[5] ? r[0].style.transform : (o < 1 ? `translateY(${((1 - o) * 0.5).toFixed(2)}em)` : ''); } if (r[3]) { const w = +cl(dt / Math.min(r[3], Math.max(.3, (s.d - r[1]) * .5))).toFixed(3); if (w !== r[4]) { r[4] = w; r[0].style.clipPath = w < 1 ? `inset(-0.4em ${((1 - w) * 100).toFixed(1)}% -0.4em -0.4em)` : ''; } } });
+      if (s.k === 'film') Films.live(ov, s.st, t);
       strikes.forEach(r => { const o = t >= r[1]; if (o !== r[2]) { r[2] = o; r[0].classList.toggle('is-struck', o); } });
-      const fade = Math.min(1, t / 0.3, (s.d - t) / 0.25 + 0.001); if (fade < 1) { g.fillStyle = `rgba(10,25,20,${((1 - cl(fade)) * 0.75).toFixed(3)})`; g.fillRect(0, 0, W, H); }
-      g.fillStyle = 'rgba(240,244,232,.42)'; g.font = '500 13px Jost, system-ui, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText(v.chapters[s.ch].t, 20, H - 14);
+      const fade = opt && opt.film && (i === 0 && t < 1 || i === S.length - 1) ? 1 : Math.min(1, t / 0.3, (s.d - t) / 0.25 + 0.001); if (fade < 1) { g.fillStyle = `rgba(10,25,20,${((1 - cl(fade)) * 0.75).toFixed(3)})`; g.fillRect(0, 0, W, H); }
+      g.fillStyle = 'rgba(240,244,232,.42)'; g.font = '500 13px Jost, system-ui, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; if (!(opt && opt.film)) g.fillText(v.chapters[s.ch].t, 20, H - 14);
       caption(s, t);
       if (s.ch !== lastCh) { lastCh = s.ch; root.dispatchEvent(new CustomEvent('vl-chapter', { detail: s.ch })); }
       bar.value = T; fill.style.width = (T / v.dur * 100) + '%'; time.textContent = `${mmss(T)} / ${mmss(v.dur)}`;
@@ -392,12 +399,12 @@
     }
     function set(on) {
       playing = on; pp.textContent = on ? '❚❚' : '▶'; pp.setAttribute('aria-label', on ? 'Pause' : 'Play'); root.classList.toggle('is-playing', on);
-      if (on) { if (stopActive && stopActive !== stopMe) stopActive(); stopActive = stopMe; tryEl.hidden = true; big.hidden = true; if (T >= v.dur - 0.05) T = 0; last = lastDraw = performance.now(); kickAt = last; cancelAnimationFrame(raf); if (au && narr) kick(); raf = requestAnimationFrame(tick); }
+      if (on) { begun = true; if (stopActive && stopActive !== stopMe) stopActive(); stopActive = stopMe; tryEl.hidden = true; big.hidden = true; if (T >= v.dur - 0.05) T = 0; last = lastDraw = performance.now(); kickAt = last; cancelAnimationFrame(raf); if (au && narr) kick(); raf = requestAnimationFrame(tick); }
       else { hush(); cancelAnimationFrame(raf); store.set(KEY, T); }
     }
     const go = () => { if (stoppedAt >= 0 && sceneAt(T) === stoppedAt) T = Math.max(T, S[stoppedAt].t0 + S[stoppedAt].d - 0.6); set(true); };
     function stopMe() { if (playing) set(false); }
-    const seek = t => { T = cl(t, 0, v.dur - 0.01); stoppedAt = -1; tryEl.hidden = true; hush(); if (au && playing) { if (au.readyState > 0) { try { au.currentTime = T; } catch (e) { } } kickAt = performance.now(); kick(); } store.set(KEY, T); draw(); };
+    const seek = t => { begun = true; big.hidden = true; T = cl(t, 0, v.dur - 0.01); stoppedAt = -1; tryEl.hidden = true; hush(); if (au && playing) { if (au.readyState > 0) { try { au.currentTime = T; } catch (e) { } } kickAt = performance.now(); kick(); } store.set(KEY, T); draw(); };
     const toggle = () => playing ? set(false) : go();
     big.addEventListener('click', () => { big.hidden = true; go(); }); pp.addEventListener('click', toggle); c.addEventListener('click', toggle); ov.addEventListener('click', toggle); $('.vl-go').addEventListener('click', e => { e.stopPropagation(); go(); });
     bar.addEventListener('input', () => seek(+bar.value));
@@ -410,11 +417,12 @@
     const onKey = e => { const tg = e.target || {}; if (!root.isConnected || e.ctrlKey || e.metaKey || e.altKey) return; if (opt && opt.local && !root.contains(tg)) return; if (tg !== stage && (/^(input|textarea|select|button|a|summary)$/i.test(tg.tagName || '') || tg.isContentEditable)) return; if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle(); } else if (e.key === 'ArrowRight') seek(T + 10); else if (e.key === 'ArrowLeft') seek(T - 10); };
     document.addEventListener('keydown', onKey);
     const onVis = () => { if (document.hidden && playing) set(false); }; document.addEventListener('visibilitychange', onVis);
-    let ro = null; if (window.ResizeObserver) { ro = new ResizeObserver(() => { if (!playing) draw(); }); ro.observe(c); }
+    let ro = null; if (window.ResizeObserver) { ro = new ResizeObserver(() => { needFit = true; if (!playing) draw(); }); ro.observe(c); }
+    const refit = () => { needFit = true; if (!playing) draw(); }; if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);   // a maths font can arrive after the board was measured
     const onFs = () => setTimeout(() => { fit(); draw(); }, 60); document.addEventListener('fullscreenchange', onFs);
     if (T > 5) big.setAttribute('aria-label', 'Carry on from ' + mmss(T));
     draw();
-    return { seek, at: () => T, v, stop: () => { dead = true; if (playing) hush(); if (au) { au.pause(); au.removeAttribute('src'); try { au.load(); } catch (e) { } au = null; } store.set(KEY, T); cancelAnimationFrame(raf); document.removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis); document.removeEventListener('fullscreenchange', onFs); if (ro) ro.disconnect(); if (stopActive === stopMe) stopActive = null; } };
+    return { seek, at: () => T, v, stop: () => { dead = true; if (playing) hush(); if (au) { au.pause(); au.removeAttribute('src'); try { au.load(); } catch (e) { } au = null; } store.set(KEY, T); cancelAnimationFrame(raf); document.removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis); document.removeEventListener('fullscreenchange', onFs); if (document.fonts && document.fonts.removeEventListener) document.fonts.removeEventListener('loadingdone', refit); if (ro) ro.disconnect(); if (stopActive === stopMe) stopActive = null; } };
   }
   const KITAPI = { C, col, line, arrow, head, dot, label, poly, lens, ring, ease, cl, lerp, W, H, TAU, KIT, draw: (g, it, k, tt) => { const f = KIT[it.t]; if (f) f(g, it, k, tt || 0); } };
 
@@ -466,5 +474,6 @@
     return () => { dead = true; if (me) { me.stop(); if (current === me) current = null; } };
   }
   const banner = id => READY[id] ? `<a class="panel vl-banner" href="#video/${id}"><span class="vl-play" aria-hidden="true">▶</span><span><b>Watch the video lesson</b><small>${READY[id]} minutes, narrated, with worked examples, questions and an exam-style question</small></span></a>` : '';
-  window.BVL = { cur: () => current, add, load, page, stop, banner, embed, has: id => !!READY[id], READY, KIT, _prepare: Core.prepare, _overlay: overlay, _paint: paintItems, _player: player };
+  if (window.LA) Object.assign(KIT, LA.ITEMS);   // planes, space, matrices, networks (js/la-kit.js)
+  window.BVL = { audio: (id, v, json, mp3) => withRec(v, json, mp3), cur: () => current, add, load, page, stop, banner, embed, has: id => !!READY[id], READY, KIT, _prepare: Core.prepare, _overlay: overlay, _paint: paintItems, _player: player };
 })();
