@@ -18,7 +18,7 @@
     const scenes = [], chapters = []; let qn = 0, xn = 0, en = 0;
     (v.chapters || []).forEach((c, ci) => {
       chapters.push({ t: c.t, at: scenes.length });
-      scenes.push({ k: 'title', ch: ci, t: c.t, sub: c.sub || '', n: c.n || `Chapter ${ci + 1}. ${c.t}.` });
+      if (!v.bare) scenes.push({ k: 'title', ch: ci, t: c.t, sub: c.sub || '', n: c.n || `Chapter ${ci + 1}. ${c.t}.` });
       (c.s || []).forEach(x => {
         if (x.k === 'q') {   // your turn: the question and a pause, then the answer with every reason
           qn++;

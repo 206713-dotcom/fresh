@@ -1,12 +1,12 @@
-/* Fresh Beyond: the maths film engine. Films are data (beyond/films/<part>.json, format in FORMAT.md) drawn live on a
-   canvas, with KaTeX text laid over it, so a film costs a few kilobytes and can be scrubbed like a video.
-   The player is Quilio's (subjects/chemistry/js/films.js): play/pause, seek, captions, a readable script, Voice on/off and
-   speed. Each scene's narration is spoken as the scene starts and the scene waits for the voice to finish.
-   Every frame is a pure function of the time, so seeking just draws another frame. Frames run at most 30 per second and
-   only while a film is playing and on screen. */
+/* Fresh Beyond: the film engine. A film is data (beyond/films/<part>.json, format in FORMAT.md) drawn live on a canvas
+   with KaTeX text laid over it, so it costs a few kilobytes and can be scrubbed like a video.
+   The player is the video lessons' (js/video-lessons.js): recorded narration drives the picture, with captions a phrase at a
+   time, full screen, speed and a stop at each question. This file prepares the scenes and draws them. Every frame is a pure
+   function of the time. What a sentence names appears with that sentence (`when`).
+   Another file can add a kind of scene: Films.kind(name, { build(st), overlay(st), paint(g, st, u, T) }). */
 (function () {
   'use strict';
-  const W = 960, H = 540, TAU = Math.PI * 2, FRAME = 1000 / 30;
+  const W = 960, H = 540, TAU = Math.PI * 2, V = 'f2', MORE = {};
   const C = { bg0: '#0a1914', bg1: '#11302a', grid: 'rgba(228,238,178,.07)', axis: 'rgba(228,238,178,.4)', tick: 'rgba(228,238,178,.62)', ink: '#f0f4e8', dim: '#9fb3a4', gold: '#e8bd62', gold2: '#f5dca2', lime: '#e4eeb2', blue: '#8cc8ff', rose: '#f6a58a', green: '#9fe0b6', fill: 'rgba(232,189,98,.22)' };
   const LINE = [C.lime, C.gold, C.blue, C.rose];
   const KINDS = ['title', 'list', 'steps', 'compare', 'equation', 'graph', 'series', 'param', 'polar', 'surface', 'contour', 'field', 'space', 'region'];
@@ -17,9 +17,8 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const inl = s => window.GC ? GC.inline(s) : esc(s);
   const tx = (s, d) => window.GC ? GC.tex(s, d) : esc(s);
-  const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-  const words = s => String(s || '').split(/\s+/).filter(Boolean).length;
-  const fmt = v => !isFinite(v) ? '–' : Math.abs(v) >= 1000 || (Math.abs(v) < 0.01 && v !== 0) ? v.toExponential(2) : String(+v.toFixed(Math.abs(v) < 1 ? 3 : 2));
+    // a number as it should be read: no 1e-3 where the answer is really 0, and a true minus sign
+  const fmt = v => { if (!isFinite(v)) return '–'; const a = Math.abs(v); if (a < 5e-4) return '0'; return (a >= 1e5 || a < 0.01 ? v.toExponential(2) : String(+v.toFixed(a < 1 ? 3 : 2))).replace('-', '−'); };
   const mexpr = (s, vars) => { try { return BMath.fn(s, vars || ['x']); } catch (e) { return null; } };
   // a label may be LaTeX ("y = x^2", "\\frac{1}{x}") or plain text ("y = x²")
   const label = s => !s ? '' : /[\\^_{}]/.test(s) ? tx(s, false) : esc(s);
@@ -27,20 +26,16 @@
   /* ---------- loading ---------- */
   let FILMS = [], BYL = {};
   function load(parts) {
-    return Promise.all([...new Set(parts)].map(p => fetch(`films/${p}.json?v=b3`).then(r => r.ok ? r.json() : null).catch(() => null))).then(list => {
+    return Promise.all([...new Set(parts)].map(p => fetch(`films/${p}.json?v=${V}`).then(r => r.ok ? r.json() : null).catch(() => null))).then(list => {
       FILMS = []; BYL = {};
-      list.forEach(d => { if (!d || !Array.isArray(d.films)) return; d.films.forEach(f => { if (!f || !f.lecture || !Array.isArray(f.scenes) || (window.BVL && BVL.has(f.lecture))) return; /* a lecture with a video lesson shows that instead */ const g = prep(f); if (!g.scenes.length) return; FILMS.push(g); (BYL[g.lecture] = BYL[g.lecture] || []).push(g); }); });
+      list.forEach(d => { if (!d || !Array.isArray(d.films)) return; d.films.forEach(f => { if (!f || !f.lecture || !Array.isArray(f.scenes) || (window.BVL && BVL.has(f.lecture))) return; /* a lecture with a video lesson shows that instead */ const g = Object.assign({}, f, { title: f.title || 'Film', scenes: f.scenes.filter(s => s && (s.k || KINDS.includes(s.kind) || MORE[s.kind])) }); if (!g.scenes.length) return; FILMS.push(g); (BYL[g.lecture] = BYL[g.lecture] || []).push(g); }); });
       return FILMS;
     });
   }
-  function prep(f) {
-    const scenes = f.scenes.filter(s => s && KINDS.includes(s.kind)).map(s => Object.assign({}, s, { dur: cl(words(s.say) * 0.4 + 1.8, 5, 18) }));
-    let a = 0; scenes.forEach(s => { s.t0 = a; a += s.dur; });
-    return { lecture: f.lecture, title: f.title || 'Film', scenes, dur: a };
-  }
 
   /* ---------- drawing helpers ---------- */
-  function txt(g, s, x, y, px, col, al, wt, font) { g.fillStyle = col || C.ink; g.font = `${wt || 400} ${px || 18}px ${font || 'Jost, system-ui, sans-serif'}`; g.textAlign = al || 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y); }
+  let TS = 1;   // on a phone the numbers are drawn larger than the picture's scale, so they stay readable
+  function txt(g, s, x, y, px, col, al, wt, font) { g.fillStyle = col || C.ink; g.font = `${wt || 400} ${((px || 18) * TS).toFixed(1)}px ${font || 'Jost, system-ui, sans-serif'}`; g.textAlign = al || 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y); }
   function bgd(g) {
     const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, C.bg1); bg.addColorStop(1, C.bg0); g.fillStyle = bg; g.fillRect(0, 0, W, H);
     const vg = g.createRadialGradient(W * .72, -60, 40, W * .72, -60, 720); vg.addColorStop(0, 'rgba(228,238,178,.09)'); vg.addColorStop(1, 'rgba(228,238,178,0)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
@@ -48,7 +43,7 @@
   function niceStep(span, target) { const raw = span / target, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p; }
   // a plot box: maps (x, y) to pixels
   function box(v, r) {
-    const [x0, x1] = v.x, [y0, y1] = v.y, R = r || { l: 70, r: 40, t: 54, b: 56 };
+    const [x0, x1] = v.x, [y0, y1] = v.y, R = r || { l: 70, r: 40, t: 74, b: 44 };
     const L = R.l, T = R.t, Wd = W - R.l - R.r, Hd = H - R.t - R.b;
     return { x0, x1, y0, y1, L, T, Wd, Hd, X: x => L + (x - x0) / (x1 - x0) * Wd, Y: y => T + (1 - (y - y0) / (y1 - y0)) * Hd, ix: px => x0 + (px - L) / Wd * (x1 - x0) };
   }
@@ -78,16 +73,33 @@
     if (cur.length > 1) pieces.push(cur); return pieces;
   }
   function stroke(g, pieces, col, w, dash) { g.save(); g.strokeStyle = col; g.lineWidth = w || 3; g.lineJoin = 'round'; g.lineCap = 'round'; if (dash) g.setLineDash(dash); g.beginPath(); pieces.forEach(p => { g.moveTo(p[0][0], p[0][1]); for (let i = 1; i < p.length; i++) g.lineTo(p[i][0], p[i][1]); }); g.stroke(); g.restore(); }
+  function glow(g, pieces, col, w) { g.save(); g.globalAlpha = .13; stroke(g, pieces, col, (w || 3) * 3.6); g.restore(); stroke(g, pieces, col, w); }
   function clipBox(g, B, upto) { g.beginPath(); g.rect(B.L, B.T - 2, (upto == null ? 1 : upto) * B.Wd, B.Hd + 4); g.clip(); }
   function dot(g, x, y, r, col, hollow) { g.save(); g.beginPath(); g.arc(x, y, r, 0, TAU); if (hollow) { g.fillStyle = C.bg1; g.fill(); g.lineWidth = 2.5; g.strokeStyle = col; g.stroke(); } else { g.fillStyle = col; g.fill(); } g.restore(); }
   function line(g, x1, y1, x2, y2, col, w, dash) { g.save(); g.strokeStyle = col; g.lineWidth = w || 2; g.lineCap = 'round'; if (dash) g.setLineDash(dash); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.restore(); }
-  function tag(g, s, x, y, col, al) { g.save(); g.font = '500 15px Jost, system-ui, sans-serif'; const w = g.measureText(s).width + 16, xx = al === 'right' ? x - w : al === 'center' ? x - w / 2 : x; g.fillStyle = 'rgba(10,25,20,.82)'; g.strokeStyle = col || C.gold; g.lineWidth = 1; if (g.roundRect) { g.beginPath(); g.roundRect(xx, y - 13, w, 26, 13); g.fill(); g.stroke(); } else { g.fillRect(xx, y - 13, w, 26); } txt(g, s, xx + w / 2, y + 1, 15, col || C.gold2, 'center', 500); g.restore(); }
+  let quiet = false;   // no labels on the picture behind a title
+  function tag(g, s, x, y, col, al) { if (quiet) return; g.save(); g.font = `500 ${(16 * TS).toFixed(1)}px Jost, system-ui, sans-serif`; const w = g.measureText(s).width + 20, h = 14 * TS; let xx = al === 'right' ? x - w : al === 'center' ? x - w / 2 : x; xx = cl(xx, 8, W - w - 8); y = cl(y, 62, H - 20); g.fillStyle = 'rgba(10,25,20,.82)'; g.strokeStyle = col || C.gold; g.lineWidth = 1; if (g.roundRect) { g.beginPath(); g.roundRect(xx, y - h, w, 2 * h, h); g.fill(); g.stroke(); } else { g.fillRect(xx, y - h, w, 2 * h); } txt(g, s, xx + w / 2, y + 1, 16, col || C.gold2, 'center', 500); g.restore(); }
   function simpson(f, a, b, n) { n = n || 600; const h = (b - a) / n; let s = 0; for (let k = 0; k <= n; k++) { const x = a + k * h; let y = f(x); if (!isFinite(y)) y = (f(x + h * 1e-3) + f(x - h * 1e-3)) / 2; s += (k === 0 || k === n ? 1 : k % 2 ? 4 : 2) * (isFinite(y) ? y : 0); } return s * h / 3; }
   const limAt = (f, a) => { const l = f(a - 1e-6), r = f(a + 1e-6); return isFinite(l) && isFinite(r) ? (l + r) / 2 : isFinite(l) ? l : r; };
 
   /* ---------- scene preparation: parse the maths once ---------- */
-  function build(s) {
-    const st = { s };
+  // when the i-th of n things on a scene appears, as a share of the scene: with the sentence that names it (scene.at gives
+  // the sentences by hand); `first` is the sentence to start from, kept for the picture itself
+  function senOf(st, i, n, first) {
+    const s = st.s, M = ((st.sc || {}).sen || []).length || 1; if (Array.isArray(s.at) && s.at[i] != null) return s.at[i];
+    if (M === 1) return (first ? .35 : 0) + i * (first ? .5 : .85) / Math.max(1, n);
+    const f = Math.min(first || 0, M - 1), room = M - f; return n <= room ? f + Math.floor(i * room / n) : f + i * room / n;
+  }
+  const when = (st, i, n, first) => window.BVLCore && st.sc ? BVLCore.uAt(st.sc, senOf(st, i, n, first)) : (first ? .32 : .05) + i * .5 / Math.max(1, n);
+  const grow = (st, u, a, secs) => seg(u, a, a + (secs || 1.1) / Math.max(1.5, (st.sc || {}).d || 10));   // 0 to 1 over so many seconds
+  function build(s, sc, film) {
+    const st = { s, sc, film };
+    if (MORE[s.kind]) { if (MORE[s.kind].build) MORE[s.kind].build(st); return st; }
+    if (s.kind === 'title') {   // the title has the film's own first picture behind it
+      const f = ((film || {}).scenes || []).find(x => ['graph', 'surface', 'param', 'polar', 'field', 'space', 'contour', 'region', 'series'].includes(x.kind) && !/limit/.test(String(x.show || '')));
+      if (f) { st.ghost = build(f); st.ghost.sc = { d: 9, sen: [''], ss: [] }; }
+      return st;
+    }
     if (s.kind === 'graph') {
       const shows = [].concat(s.show || []).map(x => String(x).trim().split(/\s+/)), field = shows.some(x => x[0] === 'slopefield');
       const srcs = String(s.fn || '').split(';').map(x => x.trim()).filter(Boolean);
@@ -101,7 +113,7 @@
         if (k === 'tangent') return { k, a, y: f0(a), m: f0.d(a) };
         if (k === 'secant') return { k, a, b, ya: f0(a), yb: f0(b) };
         if (k === 'area') return { k, a, b, val: simpson(f0, a, b) };
-        if (k === 'riemann') { const n = Math.max(1, Math.min(400, parseInt(p[3], 10) || 8)), how = p[4] || 'left', w = (b - a) / n, rs = []; for (let i = 0; i < n; i++) { const xl = a + i * w, xs = how === 'right' ? xl + w : how === 'mid' ? xl + w / 2 : xl; rs.push([xl, w, f0(xs)]); } return { k, a, b, n, how, rs, sum: rs.reduce((t, r) => t + r[1] * (isFinite(r[2]) ? r[2] : 0), 0) }; }
+        if (k === 'riemann') { const n = Math.max(1, Math.min(400, parseInt(p[3], 10) || 8)), how = p[4] || 'left', w = (b - a) / n, rs = []; for (let i = 0; i < n; i++) { const xl = a + i * w, xs = how === 'right' ? xl + w : how === 'mid' ? xl + w / 2 : xl; rs.push([xl, w, f0(xs)]); } const upto = m => { const q = [], wm = (b - a) / m; let t = 0; for (let i = 0; i < m; i++) { const xl = a + i * wm, y = f0(how === 'right' ? xl + wm : how === 'mid' ? xl + wm / 2 : xl); q.push([xl, wm, y]); t += isFinite(y) ? y * wm : 0; } return [q, t]; }; const lad = []; for (let m = 4; m < n; m *= 2) if (n >= 12) lad.push(upto(m)); return { lad, k, a, b, n, how, rs, sum: rs.reduce((t, r) => t + r[1] * (isFinite(r[2]) ? r[2] : 0), 0) }; }
         if (k === 'point') return { k, a, y: f0(a) };
         if (k === 'hole') return { k, a, y: limAt(f0, a) };
         if (k === 'asymptote') { const m = /^([xy])\s*=\s*(.+)$/.exec(p.slice(1).join('')); return m ? { k, ax: m[1], v: BMath.number(m[2]) } : null; }
@@ -116,7 +128,7 @@
       for (let n = n0; n < n0 + N; n++) { const a = f ? f(n) : NaN; terms.push([n, a]); S += isFinite(a) ? a : 0; sums.push([n, S]); }
       const show = s.show || 'both', vals = [].concat(show !== 'terms' ? sums.map(p => p[1]) : [], show !== 'partial' ? terms.map(p => p[1]) : [], s.limit != null ? [s.limit] : [], [0]).filter(isFinite);
       let lo = Math.min(...vals), hi = Math.max(...vals); if (hi - lo < 1e-9) hi = lo + 1; const pad = (hi - lo) * 0.12;
-      Object.assign(st, { f, N, n0, terms, sums, show, B: box({ x: [n0 - 0.8, n0 + N - 0.2], y: [lo - pad, hi + pad] }, { l: 80, r: 40, t: 86, b: 56 }) });
+      Object.assign(st, { f, N, n0, terms, sums, show, B: box({ x: [n0 - 0.8, n0 + N - 0.2], y: [lo - pad, hi + pad] }, { l: 80, r: 40, t: 100, b: 44 }) });
       try { st.tex = BMath.toTex(s.term, { vars: ['n'] }); } catch (e) { st.tex = ''; }
     } else if (s.kind === 'param' || s.kind === 'polar') {
       const t = s.t || [0, TAU], pts = [], fx = s.kind === 'param' ? mexpr(s.x, ['t']) : null, fy = s.kind === 'param' ? mexpr(s.y, ['t']) : null, fr = s.kind === 'polar' ? mexpr(s.r, ['t']) : null;
@@ -124,7 +136,7 @@
       const ok = pts.filter(Boolean); let x0 = Math.min(...ok.map(p => p[0]), 0), x1 = Math.max(...ok.map(p => p[0]), 0), y0 = Math.min(...ok.map(p => p[1]), 0), y1 = Math.max(...ok.map(p => p[1]), 0);
       if (!ok.length) { x0 = y0 = -1; x1 = y1 = 1; }
       // equal scales on both axes, centred
-      const R = { l: 60, r: 60, t: 60, b: 50 }, aw = W - R.l - R.r, ah = H - R.t - R.b, sx = (x1 - x0) * 1.15 || 2, sy = (y1 - y0) * 1.15 || 2, sc = Math.max(sx / aw, sy / ah), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      const R = { l: 60, r: 60, t: 76, b: 40 }, aw = W - R.l - R.r, ah = H - R.t - R.b, sx = (x1 - x0) * 1.15 || 2, sy = (y1 - y0) * 1.15 || 2, sc = Math.max(sx / aw, sy / ah), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
       st.B = box({ x: [cx - aw * sc / 2, cx + aw * sc / 2], y: [cy - ah * sc / 2, cy + ah * sc / 2] }, R); st.pts = pts;
       try { st.tex = s.kind === 'polar' ? 'r = ' + BMath.toTex(s.r, { vars: ['t'] }).replace(/\bt\b/g, '\\theta') : `x = ${BMath.toTex(s.x, { vars: ['t'] })},\\; y = ${BMath.toTex(s.y, { vars: ['t'] })}`; } catch (e) { st.tex = ''; }
     }
@@ -138,33 +150,55 @@
 
   /* ---------- the text layer (KaTeX) for each kind ---------- */
   function overlay(st) {
-    const s = st.s;
+    const s = st.s, at = (i, n, f) => ` data-at="${+senOf(st, i, n, f).toFixed(3)}"`, M = ((st.sc || {}).sen || []).length, lead = n => M > n ? 1 : 0;
+    const head = s.h ? `<h4 class="fm-h" data-at="0">${inl(s.h)}</h4>` : '';
+    if (MORE[s.kind]) return head + (MORE[s.kind].overlay ? MORE[s.kind].overlay(st) || '' : '');
     switch (s.kind) {
-      case 'title': return `<div class="fm-title"><p class="fm-kick" data-at="0.02">Fresh Beyond</p><h3 data-at="0.06">${inl(s.title)}</h3>${s.sub ? `<p class="fm-sub" data-at="0.2">${inl(s.sub)}</p>` : ''}</div>`;
-      case 'list': { const n = (s.items || []).length; return `<div class="fm-list">${s.title ? `<h4 data-at="0">${inl(s.title)}</h4>` : ''}<ul>${(s.items || []).map((x, i) => `<li data-at="${(0.06 + i * 0.7 / Math.max(1, n)).toFixed(3)}">${inl(x)}</li>`).join('')}</ul></div>`; }
-      case 'steps': { const n = Math.min(6, (s.steps || []).length); return `<div class="fm-steps"><ol>${(s.steps || []).slice(0, 6).map((x, i) => `<li data-at="${(0.06 + i * 0.72 / Math.max(1, n)).toFixed(3)}"><b>${i + 1}</b><span>${inl(x)}</span></li>`).join('')}</ol></div>`; }
-      case 'compare': { const col = (c, a0) => `<div class="fm-col" data-at="${a0}"><h4>${inl((c || {}).title || '')}</h4><ul>${((c || {}).items || []).map((x, i) => `<li data-at="${(a0 + 0.06 + i * 0.08).toFixed(3)}">${inl(x)}</li>`).join('')}</ul></div>`; return `<div class="fm-compare">${col(s.left, 0.05)}<span class="fm-vs" data-at="0.3">vs</span>${col(s.right, 0.42)}</div>`; }
-      case 'equation': { const L = s.lines || [], n = L.length; return `<div class="fm-eq">${s.title ? `<h4 data-at="0">${inl(s.title)}</h4>` : ''}${L.map((x, i) => `<div class="fm-line" data-at="${(0.04 + i * 0.78 / Math.max(1, n)).toFixed(3)}" data-cur="${i}">${tx(x, true)}</div>`).join('')}</div>`; }
-      case 'graph': return s.label ? `<div class="fm-label" data-at="0.05">${label(s.label)}</div>` : '';
-      case 'series': return `<div class="fm-label" data-at="0.03">${st.tex ? tx('a_n = ' + st.tex, false) : ''}${s.limit != null && s.show !== 'terms' ? ` <span class="fm-lim">${tx('\\sum a_n \\to ' + fmt(s.limit), false)}</span>` : ''}</div><div class="fm-read" data-at="0.1"><span data-live="sn"></span></div>`;
-      case 'param': case 'polar': case 'surface': case 'contour': case 'field': case 'space': case 'region': return st.tex ? `<div class="fm-label" data-at="0.04">${tx(st.tex, false)}</div>` : '';
+      case 'title': return `<div class="fm-title"><p class="fm-kick" data-at="0">Fresh Beyond</p><h3 data-at="0">${inl(s.title)}</h3>${s.sub ? `<p class="fm-sub" data-at="0.4">${inl(s.sub)}</p>` : ''}</div>`;
+      case 'list': { const L = s.items || [], n = L.length; return `${head}<div class="fm-list${s.h ? ' has-h' : ''} vl-fit">${s.title && !s.h ? `<h4 data-at="0">${inl(s.title)}</h4>` : ''}<ul>${L.map((x, i) => `<li data-cur${at(i, n, lead(n))}>${inl(x)}</li>`).join('')}</ul></div>`; }
+      case 'steps': { const L = (s.steps || []).slice(0, 6), n = L.length; return `${head}<div class="fm-steps${s.h ? ' has-h' : ''} vl-fit"><ol>${L.map((x, i) => `<li data-cur${at(i, n, lead(n))}><b>${i + 1}</b><span>${inl(x)}</span></li>`).join('')}</ol></div>`; }
+      case 'compare': { const col = (c, k) => `<div class="fm-col" data-cur${at(k, 2, M > 2 ? lead(2) : 0)}><h4>${inl((c || {}).title || '')}</h4><ul>${((c || {}).items || []).map(x => `<li>${inl(x)}</li>`).join('')}</ul></div>`; return `${head}<div class="fm-compare${s.h ? ' has-h' : ''}">${col(s.left, 0)}${col(s.right, 1)}</div>`; }
+      case 'equation': { const L = s.lines || [], n = L.length; return `${head}<div class="fm-eq n${n}${s.h ? ' has-h' : ''} vl-fit">${s.title && !s.h ? `<h4 data-at="0">${inl(s.title)}</h4>` : ''}${L.map((x, i) => `<div class="fm-line${i === (s.box != null ? s.box : n > 1 ? n - 1 : -1) ? ' is-box' : ''}" data-cur data-w="1"${at(i, n, 0)}>${tx(x, true)}</div>`).join('')}</div>`; }
+      case 'graph': return head + (s.label ? `<div class="fm-label" data-at="0">${keyed(st)}</div>` : '');
+      case 'series': return `${head}<div class="fm-label" data-at="0">${st.tex ? tx('a_n = ' + st.tex, false) : ''}${s.limit != null && s.show !== 'terms' ? ` <span class="fm-lim">${tx('\\sum a_n \\to ' + fmt(s.limit).replace('−', '-'), false)}</span>` : ''}</div><div class="fm-read" data-at="0"><span data-live="sn"></span></div>`;
+      case 'param': case 'polar': case 'surface': case 'contour': case 'field': case 'space': case 'region': return head + (st.tex ? `<div class="fm-label" data-at="0">${tx(st.tex, false)}</div>` : '');
     }
-    return '';
+    return head;
+  }
+  // "y = eˣ, y = ln x and y = x" beside three curves: each name takes its own curve's colour
+  function keyed(st) {
+    const parts = String(st.s.label).split(/,\s+|\s+and\s+/).filter(Boolean), n = st.fns.length;
+    return n > 1 && parts.length === n ? parts.map((p, i) => `<span style="color:${LINE[i % LINE.length]}">${label(p)}</span>`).join('<i>·</i>') : label(st.s.label);
+  }
+  // after each frame: the line being spoken is the bright one, and a live reading is refreshed
+  function live(ov, st, t) {
+    const L = st.cur || (st.cur = [...ov.querySelectorAll('[data-cur]')].map(el => [el, BVLCore.uAt(st.sc, +el.dataset.at) * st.sc.d])); let c = -1;
+    L.forEach((x, i) => { if (x[1] <= t) c = i; }); if (c !== st.curAt) { st.curAt = c; L.forEach((x, i) => { x[0].classList.toggle('is-cur', i === c); x[0].classList.toggle('is-past', i < c); }); }
+    if (st.liveText) { const el = ov.querySelector('[data-live]'); if (el && el.textContent !== st.liveText) el.textContent = st.liveText; }
   }
 
   /* ---------- the canvas layer for each kind ---------- */
+  let ghostC = null;
   function paint(g, st, u, T) {
     const s = st.s; bgd(g);
-    if (s.kind === 'title') {   // behind the title: a curve across the frame, with its tangent gliding along it
-      const f = x => 438 - 34 * Math.sin(x / 150) - 14 * Math.sin(x / 61 + 1), k = seg(u, 0, .55);
-      g.save(); g.lineCap = 'round'; g.beginPath(); for (let x = -10; x <= W * k + 10; x += 5) { if (x < 0) g.moveTo(x, f(x)); else g.lineTo(x, f(x)); }
-      g.strokeStyle = 'rgba(228,238,178,.14)'; g.lineWidth = 9; g.stroke(); g.strokeStyle = 'rgba(228,238,178,.75)'; g.lineWidth = 2.2; g.stroke();
-      const a = Math.min(W * k, 150 + 660 * seg(u, .25, 1)), m = (f(a + 1) - f(a - 1)) / 2, L = 120 * seg(u, .2, .4);
-      if (L > 1) { line(g, a - L, f(a) - m * L, a + L, f(a) + m * L, 'rgba(232,189,98,.85)', 2); dot(g, a, f(a), 5, C.gold2); }
-      g.restore(); return;
+    if (MORE[s.kind]) { if (MORE[s.kind].paint) MORE[s.kind].paint(g, st, u, T); return; }
+    if (s.kind === 'title') {   // the film's first picture, drawing itself on the right and fading into the ground on the left
+      if (st.ghost) {
+        const c = ghostC || (ghostC = document.createElement('canvas')), k = Math.min(1600, Math.round(g.canvas.width * .74)); if (c.width !== k) { c.width = k; c.height = Math.round(k * H / W); }
+        const q = c.getContext('2d'); q.setTransform(k / W, 0, 0, k / W, 0, 0); q.clearRect(0, 0, W, H); q.save(); quiet = true; inner(q, st.ghost, .1 + .9 * u, T); quiet = false; q.restore();
+        q.globalCompositeOperation = 'destination-in'; const m = q.createLinearGradient(0, 0, W, 0); m.addColorStop(.06, 'rgba(0,0,0,0)'); m.addColorStop(.5, 'rgba(0,0,0,.8)'); m.addColorStop(1, 'rgba(0,0,0,1)'); q.fillStyle = m; q.fillRect(0, 0, W, H); q.globalCompositeOperation = 'source-over';
+        g.drawImage(c, W * .3, H * .1, W * .72, H * .8);
+      } else {
+        const f = x => 448 - 34 * Math.sin(x / 150) - 14 * Math.sin(x / 61 + 1), k = grow(st, u, 0, 2.5), pts = []; for (let x = -10; x <= (W + 20) * k; x += 5) pts.push([x, f(x)]);
+        if (pts.length > 1) glow(g, [pts], 'rgba(228,238,178,.75)', 2.4);
+      }
+      return;
     }
-    if (s.kind === 'steps') { const n = Math.min(6, (s.steps || []).length), k = seg(u, 0.06, 0.06 + 0.72); g.save(); g.globalAlpha = .5; line(g, 132, 118, 132, 118 + (n - 1) * 62 * k, C.gold, 2); g.restore(); return; }
-    if (s.kind === 'list' || s.kind === 'compare' || s.kind === 'equation') { g.save(); g.globalAlpha = .07; g.fillStyle = C.gold; g.fillRect(56, 60, 4, H - 120); g.restore(); return; }
+    if (['list', 'compare', 'equation', 'steps'].includes(s.kind)) return;
+    inner(g, st, u, T);
+  }
+  function inner(g, st, u, T) {
+    const s = st.s;
     if (s.kind === 'graph') return graph(g, st, u, T);
     if (s.kind === 'series') return series(g, st, u);
     if (s.kind === 'param' || s.kind === 'polar') return curveTrace(g, st, u);
@@ -175,13 +209,13 @@
     if (s.kind === 'region') return paintRegion(g, st, u);
   }
   function graph(g, st, u, T) {
-    let B = st.B; const draw = seg(u, 0.02, 0.3);
+    let B = st.B; const nf = st.fns.length, own = nf > 1 && !st.items.some(i => i.k !== 'asymptote'), start = j => own ? when(st, j, nf, 0) : j * .5 / Math.max(3, (st.sc || {}).d || 10), draw = st.fns.map((f, j) => grow(st, u, start(j), 1.7));
     if (st.zoom) {   // zoom towards (a, L): the window shrinks around the point
-      const z = seg(u, 0.32, 0.88), a = st.zoom.a, L = isFinite(st.zoom.y) ? st.zoom.y : 0, k = lerp(1, 1 / 14, z), v = st.v;
+      const z = seg(u, when(st, 0, 1, 1), 0.92), a = st.zoom.a, L = isFinite(st.zoom.y) ? st.zoom.y : 0, k = lerp(1, 1 / 9, z), v = st.v;
       const cx = lerp((v.x[0] + v.x[1]) / 2, a, z), cy = lerp((v.y[0] + v.y[1]) / 2, L, z), hx = (v.x[1] - v.x[0]) / 2 * k, hy = (v.y[1] - v.y[0]) / 2 * k;
       B = box({ x: [cx - hx, cx + hx], y: [cy - hy, cy + hy] });
     }
-    axes(g, B, seg(u, 0, .12));
+    axes(g, B, grow(st, u, 0, .8));
     if (st.field) {   // slope field: short segments of slope f(x, y)
       const cols = 22, rows = 13, k = seg(u, 0.02, 0.4); g.save(); g.strokeStyle = C.blue; g.lineWidth = 1.6; g.globalAlpha = .75; g.beginPath();
       for (let i = 0; i < cols * k; i++) for (let j = 0; j < rows; j++) {
@@ -193,30 +227,41 @@
     }
     const paths = st.zoom ? st.fns.map(f => plot(f, B)) : st.paths;
     // shading first, so the curve sits on top
-    const items = st.items, n = items.length, at = i => 0.32 + i * 0.5 / Math.max(1, n), f0 = st.fns[0];
+    const items = st.items, n = items.length, at = i => when(st, i, n, 1), f0 = st.fns[0];
+    // a chord and a tangent at the same point: the chord's far end slides in until the chord is the tangent
+    const iS = items.findIndex(i => i.k === 'secant'), iT = items.findIndex(i => i.k === 'tangent'), slide = iS >= 0 && iT > iS && Math.abs(items[iS].a - items[iT].a) < 1e-9 ? items[iS] : null;
     items.forEach((it, i) => {
-      const k = seg(u, at(i), at(i) + 0.22); if (k <= 0) return;
-      if (it.k === 'area') { g.save(); clipBox(g, B); g.fillStyle = C.fill; g.beginPath(); const xe = lerp(it.a, it.b, k); g.moveTo(B.X(it.a), B.Y(0)); for (let q = 0; q <= 160; q++) { const x = lerp(it.a, xe, q / 160), y = f0(x); g.lineTo(B.X(x), B.Y(isFinite(y) ? y : 0)); } g.lineTo(B.X(xe), B.Y(0)); g.closePath(); g.fill(); g.restore(); if (k > .95) tag(g, `area ≈ ${fmt(it.val)}`, B.X((it.a + it.b) / 2), B.T + 20, C.gold2, 'center'); }
-      if (it.k === 'riemann') { g.save(); clipBox(g, B); const m = Math.ceil(it.n * k); for (let q = 0; q < m; q++) { const [xl, w, h] = it.rs[q]; if (!isFinite(h)) continue; const X0 = B.X(xl), X1 = B.X(xl + w), Y0 = B.Y(0), Y1 = B.Y(h); g.fillStyle = 'rgba(140,200,255,.18)'; g.fillRect(Math.min(X0, X1), Math.min(Y0, Y1), Math.abs(X1 - X0), Math.abs(Y1 - Y0)); g.strokeStyle = 'rgba(140,200,255,.8)'; g.lineWidth = 1.2; g.strokeRect(Math.min(X0, X1), Math.min(Y0, Y1), Math.abs(X1 - X0), Math.abs(Y1 - Y0)); } g.restore(); if (k > .95) tag(g, `${it.n} ${it.how} rectangles: sum ≈ ${fmt(it.sum)}`, B.L + B.Wd - 10, B.T + 54, C.blue, 'right'); }
+      const k = grow(st, u, at(i), it.k === 'area' ? 2.4 : 2); if (k <= 0) return;
+      if (it.k === 'area') { const xe = lerp(it.a, it.b, k); g.save(); clipBox(g, B); const sh = g.createLinearGradient(0, B.T, 0, B.T + B.Hd); sh.addColorStop(0, 'rgba(232,189,98,.42)'); sh.addColorStop(1, 'rgba(232,189,98,.12)'); g.fillStyle = sh; g.beginPath(); g.moveTo(B.X(it.a), B.Y(0)); for (let q = 0; q <= 160; q++) { const x = lerp(it.a, xe, q / 160), y = f0(x); g.lineTo(B.X(x), B.Y(isFinite(y) ? y : 0)); } g.lineTo(B.X(xe), B.Y(0)); g.closePath(); g.fill(); const ye = f0(xe); if (k < 1 && isFinite(ye)) line(g, B.X(xe), B.Y(0), B.X(xe), B.Y(ye), C.gold2, 2.4); g.restore(); if (k > .06) tag(g, `area ≈ ${fmt(k > .995 ? it.val : simpson(f0, it.a, xe, 80))}`, B.X((it.a + it.b) / 2), B.T + 20, C.gold2, 'center'); }
+      if (it.k === 'riemann') {   // a few wide rectangles first, then twice as many, and again, up to the number named
+        const t = (u - at(i)) * ((st.sc || {}).d || 10), step = it.lad.length ? Math.min(it.lad.length, Math.floor(Math.max(0, t - 1.6) / .8)) : 0, last = step >= it.lad.length, rs = last ? it.rs : it.lad[step][0], sum = last ? it.sum : it.lad[step][1], m = step ? rs.length : Math.ceil(rs.length * k);
+        g.save(); clipBox(g, B); for (let q = 0; q < m; q++) { const [xl, w, h] = rs[q]; if (!isFinite(h)) continue; const X0 = B.X(xl), X1 = B.X(xl + w), Y0 = B.Y(0), Y1 = B.Y(h); g.fillStyle = 'rgba(140,200,255,.22)'; g.fillRect(Math.min(X0, X1), Math.min(Y0, Y1), Math.abs(X1 - X0), Math.abs(Y1 - Y0)); g.strokeStyle = 'rgba(140,200,255,.85)'; g.lineWidth = rs.length > 40 ? .7 : 1.3; g.strokeRect(Math.min(X0, X1), Math.min(Y0, Y1), Math.abs(X1 - X0), Math.abs(Y1 - Y0)); } g.restore();
+        if (k > .6) tag(g, `${rs.length} ${it.how} rectangles: sum ≈ ${fmt(sum)}`, B.L + B.Wd - 10, B.T + 54, C.blue, 'right');
+      }
     });
-    g.save(); clipBox(g, B, st.zoom ? 1 : draw); paths.forEach((p, i) => stroke(g, p, LINE[i % LINE.length], i ? 2.6 : 3.2)); g.restore();
+    paths.forEach((p, i) => {   // each curve is drawn by a moving pen
+      const k = st.zoom && u > .3 ? 1 : draw[i], c = LINE[i % LINE.length]; if (k <= 0) return; g.save(); clipBox(g, B, k); glow(g, p, c, i ? 2.8 : 3.4); g.restore();
+      if (k < 1) { const x = B.x0 + (B.x1 - B.x0) * k, y = st.fns[i](x); if (isFinite(y) && y > B.y0 && y < B.y1) { g.save(); g.globalAlpha = .25; dot(g, B.X(x), B.Y(y), 13, c); g.restore(); dot(g, B.X(x), B.Y(y), 5.5, C.ink); } }
+    });
     items.forEach((it, i) => {
-      const k = seg(u, at(i), at(i) + 0.22); if (k <= 0) return;
+      const k = grow(st, u, at(i), it.k === 'taylor' ? 3.6 : 1.1); if (k <= 0) return;
+      let sec = it; if (it === slide) { const z = seg(u, lerp(at(i), at(iT), .3), at(iT)), b = lerp(it.b, it.a, z * .985); if (u > at(iT) + .06) return; sec = { a: it.a, b, ya: it.ya, yb: f0(b) }; }
       g.save(); clipBox(g, B);
       if (it.k === 'tangent' && isFinite(it.m)) { const L = (B.x1 - B.x0) * 0.6 * k, x1 = it.a - L, x2 = it.a + L; line(g, B.X(x1), B.Y(it.y + it.m * (x1 - it.a)), B.X(x2), B.Y(it.y + it.m * (x2 - it.a)), C.gold2, 2.4); dot(g, B.X(it.a), B.Y(it.y), 6, C.gold2); }
-      if (it.k === 'secant') { const xs = [B.x0, B.x1], m = (it.yb - it.ya) / (it.b - it.a); line(g, B.X(xs[0]), B.Y(it.ya + m * (xs[0] - it.a)), B.X(xs[1]), B.Y(it.ya + m * (xs[1] - it.a)), C.rose, 2, [8, 6]); dot(g, B.X(it.a), B.Y(it.ya), 6, C.rose); dot(g, B.X(it.b), B.Y(it.yb), 6 * k, C.rose); }
+      if (it.k === 'secant') { const xs = [B.x0, B.x1], m = (sec.yb - sec.ya) / (sec.b - sec.a); line(g, B.X(xs[0]), B.Y(sec.ya + m * (xs[0] - sec.a)), B.X(xs[1]), B.Y(sec.ya + m * (xs[1] - sec.a)), C.rose, 2.4, [8, 6]); dot(g, B.X(sec.a), B.Y(sec.ya), 6, C.rose); dot(g, B.X(sec.b), B.Y(sec.yb), 6 * k, C.rose); }
+      if (it.k === 'point' && isFinite(it.y)) { const X = B.X(it.a), Y = B.Y(it.y); line(g, X, Y, X, lerp(Y, cl(B.Y(0), B.T, B.T + B.Hd), k), 'rgba(245,220,162,.45)', 1.4, [4, 5]); line(g, X, Y, lerp(X, cl(B.X(0), B.L, B.L + B.Wd), k), Y, 'rgba(245,220,162,.45)', 1.4, [4, 5]); g.globalAlpha = .22; dot(g, X, Y, 14 * k, C.gold2); g.globalAlpha = 1; }
       if (it.k === 'point') dot(g, B.X(it.a), B.Y(it.y), 6.5 * k, C.gold2);
       if (it.k === 'hole') dot(g, B.X(it.a), B.Y(it.y), 7 * k, C.gold2, true);
       if (it.k === 'asymptote' && isFinite(it.v)) { if (it.ax === 'x') line(g, B.X(it.v), B.T, B.X(it.v), B.T + B.Hd * k, C.rose, 2, [7, 7]); else line(g, B.L, B.Y(it.v), B.L + B.Wd * k, B.Y(it.v), C.rose, 2, [7, 7]); }
-      if (it.k === 'limit') { const w = (B.x1 - B.x0) * 0.42 * (1 - seg(u, at(i), 0.95)) + (B.x1 - B.x0) * 0.04; [-1, 1].forEach(sg => { const x = it.a + sg * w, y = f0(x); if (isFinite(y)) dot(g, B.X(x), B.Y(y), 5.5, sg < 0 ? C.blue : C.green); }); if (isFinite(it.y)) line(g, B.L, B.Y(it.y), B.L + B.Wd, B.Y(it.y), 'rgba(246,220,160,.35)', 1.2, [4, 6]); }
+      if (it.k === 'limit') { const w = (B.x1 - B.x0) * 0.42 * (1 - seg(u, at(i), 0.92)) + (B.x1 - B.x0) * 0.04; [-1, 1].forEach(sg => { const x = it.a + sg * w, y = f0(x); if (isFinite(y)) dot(g, B.X(x), B.Y(y), 5.5, sg < 0 ? C.blue : C.green); }); if (isFinite(it.y)) line(g, B.L, B.Y(it.y), B.L + B.Wd, B.Y(it.y), 'rgba(246,220,160,.35)', 1.2, [4, 6]); }
       if (it.k === 'taylor' && it.c.length) {   // degree 0 up to n, one step at a time
         const deg = Math.min(it.n, Math.floor(k * (it.n + 1) - 1e-9)), P = x => { let s = 0, p = 1; for (let j = 0; j <= deg; j++) { s += (it.c[j] || 0) * p; p *= x - it.a; } return s; };
         stroke(g, plot(P, B, 360), C.blue, 2.6); g.restore(); g.save(); tag(g, `Taylor polynomial, degree ${deg}`, B.L + B.Wd - 10, B.T + 18, C.blue, 'right');
       }
       g.restore();
       if (k > .95) {
-        if (it.k === 'tangent' && isFinite(it.m)) tag(g, `slope = ${fmt(it.m)}`, B.X(it.a) + 14, B.Y(it.y) - 26, C.gold2);
-        if (it.k === 'secant') tag(g, `slope = ${fmt((it.yb - it.ya) / (it.b - it.a))}`, B.X(it.b) + 14, B.Y(it.yb) + 28, C.rose);
+        if (it.k === 'tangent' && isFinite(it.m)) tag(g, `slope = ${fmt(Math.abs(it.m) < .01 ? 0 : it.m)}`, B.X(it.a) + 14, B.Y(it.y) - 26, C.gold2);
+        if (it.k === 'secant') tag(g, `slope = ${fmt((sec.yb - sec.ya) / (sec.b - sec.a))}`, B.X(sec.b) + 14, B.Y(sec.yb) + 28, C.rose);
         if (it.k === 'point' && isFinite(it.y)) tag(g, `(${fmt(it.a)}, ${fmt(it.y)})`, B.X(it.a) + 14, B.Y(it.y) - 24, C.gold2);
         if (it.k === 'hole' && isFinite(it.y)) tag(g, `hole at (${fmt(it.a)}, ${fmt(it.y)})`, B.X(it.a) + 14, B.Y(it.y) - 26, C.gold2);
         if (it.k === 'asymptote' && isFinite(it.v)) tag(g, `${it.ax} = ${fmt(it.v)}`, it.ax === 'x' ? B.X(it.v) + 10 : B.L + 10, it.ax === 'x' ? B.T + 18 : B.Y(it.v) - 18, C.rose);
@@ -235,7 +280,7 @@
   }
   const sub = n => String(n).replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]);
   function curveTrace(g, st, u) {
-    const B = st.B, k = seg(u, 0.06, 0.88), polar = st.s.kind === 'polar';
+    const B = st.B, k = seg(u, 0.02, 0.8), polar = st.s.kind === 'polar';
     if (polar) { g.save(); g.strokeStyle = C.grid; g.lineWidth = 1; const R = Math.max(Math.abs(B.x0), Math.abs(B.x1), Math.abs(B.y0), Math.abs(B.y1)), step = niceStep(R, 4); for (let r = step; r <= R * 1.5; r += step) { g.beginPath(); g.ellipse(B.X(0), B.Y(0), r / (B.x1 - B.x0) * B.Wd, r / (B.y1 - B.y0) * B.Hd, 0, 0, TAU); g.stroke(); } for (let a = 0; a < 12; a++) line(g, B.X(0), B.Y(0), B.X(0) + Math.cos(a * TAU / 12) * 2000, B.Y(0) - Math.sin(a * TAU / 12) * 2000, C.grid, 1); g.restore(); }
     axes(g, B, polar ? .55 : seg(u, 0, .1));
     const m = Math.floor((st.pts.length - 1) * k); g.save(); g.strokeStyle = C.gold; g.lineWidth = 3; g.lineJoin = 'round'; g.beginPath(); let pen = false, tip = null;
@@ -277,7 +322,7 @@
     g.restore();
   }
   function build3(st) {
-    const s = st.s, f = mexpr(s.fn, ['x', 'y']), [x0, x1] = s.x || [-2, 2], [y0, y1] = s.y || [-2, 2], N = 26, Z = [];
+    const s = st.s, f = mexpr(s.fn, ['x', 'y']), [x0, x1] = s.x || [-2, 2], [y0, y1] = s.y || [-2, 2], N = 32, Z = [];
     for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { const v = f ? f(x0 + (x1 - x0) * i / N, y0 + (y1 - y0) * j / N) : NaN; Z.push(isFinite(v) ? v : NaN); }
     const fin = Z.filter(isFinite).sort((a, b) => a - b); let lo = s.z ? s.z[0] : fin[Math.floor(fin.length * .01)] || -1, hi = s.z ? s.z[1] : fin[Math.ceil(fin.length * .99) - 1] || 1; if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
     const nz = z => -0.62 + 1.24 * (cl(z, lo, hi) - lo) / (hi - lo), nx = x => -1 + 2 * (x - x0) / (x1 - x0), ny = y => -1 + 2 * (y - y0) / (y1 - y0);
@@ -286,14 +331,14 @@
     st.items = showList(s).map(t => { const w = words3(t), a = num(w[1]), b = num(w[2]); if (w[0] === 'slice') { const m = /^([xy])\s*=\s*(.+)$/.exec(w.slice(1).join('')); return m ? { k: 'slice', ax: m[1], v: num(m[2]) } : null; } return { k: w[0], a, b }; }).filter(Boolean);
   }
   function paint3(g, st, u, T) {
-    const P = view3(T), grow = seg(u, 0, .28), { N, Z, nz } = st, z0 = -0.74, q = [];
+    const P = view3(T, 184), grown = seg(u, 0, .2), { N, Z, nz } = st, z0 = -0.74, q = [];
     floor3(g, P, z0);
     if (st.items.some(i => i.k === 'contours')) {   // the level curves, drawn on the floor
       const k = seg(u, .3, .6); g.save(); g.globalAlpha = .8 * k; g.strokeStyle = C.lime; g.lineWidth = 1.3; g.beginPath();
       for (let L = 1; L <= 8; L++) march(Z, N, N, st.lo + (st.hi - st.lo) * L / 9).forEach(([p, r]) => { const A = P([-1 + 2 * p[0] / N, -1 + 2 * p[1] / N, z0]), B = P([-1 + 2 * r[0] / N, -1 + 2 * r[1] / N, z0]); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); });
       g.stroke(); g.restore();
     }
-    const V = (i, j) => { const z = Z[j * (N + 1) + i]; return isFinite(z) ? [-1 + 2 * i / N, -1 + 2 * j / N, z0 + (nz(z) - z0) * grow] : null; };
+    const V = (i, j) => { const z = Z[j * (N + 1) + i]; return isFinite(z) ? [-1 + 2 * i / N, -1 + 2 * j / N, z0 + (nz(z) - z0) * grown] : null; };
     const L3 = [-0.45, -0.55, 0.7];
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
       const c = [V(i, j), V(i + 1, j), V(i + 1, j + 1), V(i, j + 1)]; if (c.some(x => !x)) continue;
@@ -308,7 +353,7 @@
     g.restore();
     const on = (x, y) => { const z = st.f(x, y); return [st.nx(x), st.ny(y), nz(z)]; };
     st.items.forEach((it, i) => {
-      const k = seg(u, .36 + i * .14, .5 + i * .14); if (k <= 0 || grow < 1) return;
+      const k = Math.min(1, seg(u, Math.max(.2, when(st, i, st.items.length, 1)), Math.max(.2, when(st, i, st.items.length, 1)) + .14)); if (k <= 0 || grown < 1) return;
       if (it.k === 'point' || it.k === 'gradient' || it.k === 'tangentplane') { const p = on(it.a, it.b), A = P(p), F = P([p[0], p[1], z0]); line(g, A[0], A[1], F[0], F[1], 'rgba(245,220,162,.6)', 1.4, [4, 5]); dot(g, A[0], A[1], 6, C.gold2); }
       if (it.k === 'tangentplane') { const z = st.f(it.a, it.b), fx = st.d(it.a, it.b, 0), fy = st.d(it.a, it.b, 1), r = .3 * k, hx = r * (st.x1 - st.x0) / 2, hy = r * (st.y1 - st.y0) / 2;
         const c = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => { const x = it.a + sx * hx, y = it.b + sy * hy; return P([st.nx(x), st.ny(y), nz(z + fx * (x - it.a) + fy * (y - it.b))]); });
@@ -339,7 +384,7 @@
     const n = st.levels.length;
     st.levels.forEach((lv, k) => { const a = seg(u, .12 + k * .4 / n, .2 + k * .4 / n); if (a <= 0) return; g.save(); g.globalAlpha = a; g.strokeStyle = `rgb(${ramp(.35 + .65 * k / Math.max(1, n - 1)).join(',')})`; g.lineWidth = 1.8; g.beginPath(); march(Z, nx, ny, lv).forEach(([p, q]) => { const A = map(p), Bq = map(q); g.moveTo(A[0], A[1]); g.lineTo(Bq[0], Bq[1]); }); g.stroke(); g.restore(); });
     st.items.forEach((it, i) => {
-      const k = seg(u, .55 + i * .12, .68 + i * .12); if (k <= 0) return;
+      const a0 = Math.max(.3, when(st, i, st.items.length, 1)), k = seg(u, a0, a0 + .13); if (k <= 0) return;
       if (it.k === 'constraint') { g.save(); g.globalAlpha = k; g.strokeStyle = C.gold2; g.lineWidth = 3.4; g.beginPath(); march(it.Z, nx, ny, 0).forEach(([p, q]) => { const A = map(p), Bq = map(q); g.moveTo(A[0], A[1]); g.lineTo(Bq[0], Bq[1]); }); g.stroke(); g.restore(); }
       if (it.k === 'gradients') { g.save(); g.globalAlpha = .85 * k; for (let a = 0; a < 13; a++) for (let b = 0; b < 7; b++) { const x = B.x0 + (B.x1 - B.x0) * (a + .5) / 13, y = B.y0 + (B.y1 - B.y0) * (b + .5) / 7, fx = st.d(x, y, 0), fy = st.d(x, y, 1), m = Math.hypot(fx, fy); if (!isFinite(m) || m < 1e-9) continue; const X = B.X(x), Y = B.Y(y), sx = B.Wd / (B.x1 - B.x0), sy = B.Hd / (B.y1 - B.y0), dx = fx * sx, dy = -fy * sy, dm = Math.hypot(dx, dy); arrow2(g, X, Y, X + dx / dm * 22, Y + dy / dm * 22, C.gold, 1.6, 6); } g.restore(); }
       if (it.k === 'point' || it.k === 'gradient') { dot(g, B.X(it.a), B.Y(it.b), 6 * k, C.gold2); if (k > .95 && it.k === 'point') tag(g, `f = ${fmt(st.f(it.a, it.b))}`, B.X(it.a) + 12, B.Y(it.b) - 22, C.gold2); }
@@ -367,7 +412,7 @@
     const B = st.B, k = seg(u, 0, .35), sx = B.Wd / (B.x1 - B.x0), sy = B.Hd / (B.y1 - B.y0); axes(g, B, seg(u, 0, .1));
     st.arrows.forEach(([x, y, v, m], i) => { if (i / st.arrows.length > k) return; const X = B.X(x), Y = B.Y(y), dx = v[0] * sx, dy = -v[1] * sy, dm = Math.hypot(dx, dy); if (dm < 1e-9) { dot(g, X, Y, 2, C.dim); return; } const L = 8 + 18 * Math.sqrt(m / st.mx); g.save(); g.globalAlpha = .45 + .55 * m / st.mx; arrow2(g, X - dx / dm * L / 2, Y - dy / dm * L / 2, X + dx / dm * L / 2, Y + dy / dm * L / 2, C.lime, 1.6, 6); g.restore(); });
     st.items.forEach((it, i) => {
-      const a = seg(u, .38 + i * .1, .9); if (a <= 0) return;
+      const a0 = Math.max(.25, when(st, i, st.items.length, 1)), a = seg(u, a0, Math.max(a0 + .3, .92)); if (a <= 0) return;
       if (it.k === 'flow') { g.save(); clipBox(g, B); const n = Math.floor(a * 159); it.paths.forEach(pts => { const m = Math.min(n, pts.length - 1); g.strokeStyle = 'rgba(245,220,162,.5)'; g.lineWidth = 1.6; g.beginPath(); for (let j = Math.max(0, m - 10); j <= m; j++) { const X = B.X(pts[j][0]), Y = B.Y(pts[j][1]); if (j > Math.max(0, m - 10)) g.lineTo(X, Y); else g.moveTo(X, Y); } g.stroke(); const e = pts[m]; dot(g, B.X(e[0]), B.Y(e[1]), 3.2, C.gold2); }); g.restore(); }
       if (it.k === 'curve') { g.save(); clipBox(g, B); g.strokeStyle = C.gold; g.lineWidth = 3.2; g.beginPath(); const m = Math.floor(a * 300); for (let j = 0; j <= m; j++) { const p = it.pts[j]; if (!isFinite(p[0]) || !isFinite(p[1])) continue; if (j) g.lineTo(B.X(p[0]), B.Y(p[1])); else g.moveTo(B.X(p[0]), B.Y(p[1])); } g.stroke(); g.restore(); const e = it.pts[m]; if (e && isFinite(e[0])) dot(g, B.X(e[0]), B.Y(e[1]), 6, C.gold2); }
     });
@@ -383,7 +428,7 @@
     st.tex = `\\mathbf r(t) = \\left(${texOf(s.x, ['t'])},\\ ${texOf(s.y, ['t'])},\\ ${texOf(s.z, ['t'])}\\right)`;
   }
   function paintSpace(g, st, u, T) {
-    const P = view3(T, null), k = seg(u, .04, .7), cube = [-1, 1];
+    const P = view3(T, 184), k = seg(u, .02, .55), cube = [-1, 1];
     g.save(); g.strokeStyle = C.grid; g.lineWidth = 1; g.beginPath();
     cube.forEach(a => cube.forEach(b => { [[[a, b, -.8], [a, b, .8]], [[a, -1, b * .8], [a, 1, b * .8]], [[-1, a, b * .8], [1, a, b * .8]]].forEach(([p, q]) => { const A = P(p), Bq = P(q); g.moveTo(A[0], A[1]); g.lineTo(Bq[0], Bq[1]); }); }));
     g.stroke(); g.restore(); floor3(g, P, -0.8);
@@ -391,7 +436,7 @@
     for (let n = 0; n <= m; n++) { const p = st.pts[n]; if (!p) { prev = null; continue; } const S = P(st.N3(p)); if (prev) { const al = cl(.55 - (S[2] + prev[2]) * .25, .25, 1); line(g, prev[0], prev[1], S[0], S[1], `rgba(228,238,178,${al.toFixed(2)})`, 3); } prev = S; }
     if (prev) dot(g, prev[0], prev[1], 6, C.gold2);
     st.items.forEach((it, i) => {
-      const a = seg(u, .72 + i * .08, .86 + i * .08); if (a <= 0) return; const p = st.N3(st.R(it.t)), O = P(p), tip = v => P([p[0] + v[0] * .5 * a, p[1] + v[1] * .5 * a, p[2] + v[2] * .4 * a]);
+      const a0 = Math.max(.45, when(st, i, st.items.length, 1)), a = seg(u, a0, a0 + .12); if (a <= 0) return; const p = st.N3(st.R(it.t)), O = P(p), tip = v => P([p[0] + v[0] * .5 * a, p[1] + v[1] * .5 * a, p[2] + v[2] * .4 * a]);
       dot(g, O[0], O[1], 5.5, C.gold2);
       [['T', it.T, C.lime], ['N', it.N, C.gold], ['B', it.B, C.blue]].forEach(([l, v, col]) => { if (!v || (it.k === 'tangent' && l !== 'T')) return; const E = tip(v); arrow2(g, O[0], O[1], E[0], E[1], col, 3, 11); if (a > .95) txt(g, l, E[0] + (E[0] - O[0]) * .12, E[1] + (E[1] - O[1]) * .12, 17, col, 'center', 600); });
     });
@@ -402,7 +447,7 @@
       const fi = mexpr(s.inner || '0', ['t']), fo = mexpr(s.outer || '1', ['t']), [t0, t1] = s.t || [0, TAU], P = [];
       for (let n = 0; n <= 360; n++) { const t = t0 + (t1 - t0) * n / 360, ri = fi ? fi(t) : 0, ro = fo ? fo(t) : 1; P.push([t, ri, ro]); }
       const xs = P.flatMap(([t, a, b]) => [a * Math.cos(t), b * Math.cos(t)]).filter(isFinite).concat(0), ys = P.flatMap(([t, a, b]) => [a * Math.sin(t), b * Math.sin(t)]).filter(isFinite).concat(0);
-      const R = { l: 60, r: 60, t: 60, b: 50 }, aw = W - R.l - R.r, ah = H - R.t - R.b, x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), sc = Math.max((x1 - x0) * 1.2 / aw, (y1 - y0) * 1.2 / ah, 1e-6), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      const R = { l: 60, r: 60, t: 76, b: 40 }, aw = W - R.l - R.r, ah = H - R.t - R.b, x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), sc = Math.max((x1 - x0) * 1.2 / aw, (y1 - y0) * 1.2 / ah, 1e-6), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
       Object.assign(st, { polar: true, P, fi, fo, t0, t1, B: box({ x: [cx - aw * sc / 2, cx + aw * sc / 2], y: [cy - ah * sc / 2, cy + ah * sc / 2] }, R) });
       st.tex = `${texOf(s.inner || '0', ['t'])} \\le r \\le ${texOf(s.outer || '1', ['t'])}`.replace(/\bt\b/g, '\\theta');
     } else {
@@ -438,108 +483,17 @@
     }
   }
 
-  /* ---------- recorded narration (mp3 rendered by .beyond-narration, the same voice as the Chemistry videos) ---------- */
-  // iPad and iPhone often keep the browser's speech voice silent, so a film plays its recorded track when one matches the script.
-  let REC = null;
-  fetch('audio/films/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(x => { REC = x || {}; }, () => { REC = {}; });
-  // FNV-1a over code points: .beyond-narration/cues.py computes the same value, so an edited script never plays an old recording
-  const fnv = t => { let h = 0x811c9dc5; for (const ch of String(t)) h = Math.imul(h ^ ch.codePointAt(0), 0x01000193) >>> 0; return h.toString(16).padStart(8, '0'); };
-  let recEl = null;   // one shared element: iOS lets it keep playing new scenes once a tap has started it
-  const recAudio = () => { if (!recEl) { recEl = new Audio(); recEl.preload = 'auto'; recEl.setAttribute('playsinline', ''); } return recEl; };
-
-  /* ---------- the player ---------- */
-  let narr = true; try { narr = localStorage.getItem('bx.film.voice') !== 'off'; } catch (e) { }
-  let activeStop = null;
+  /* ---------- the player: the video lessons', with a film's scenes in it ---------- */
+  // the same preparation is used by the recording script, so a recording always matches its film (its sig) or is not used
+  const lesson = f => BVLCore.prepare({ title: f.title, bare: 1, chapters: [{ t: f.title, s: f.scenes.map(s => s.k ? s : { k: 'film', f: s, film: f, n: s.say || '' }) }] });
   function mount(root, f) {
-    if (!f || !f.scenes || !f.scenes.length) { root.remove(); return () => { }; }
-    root.className = 'film'; const uid = 'f' + Math.random().toString(36).slice(2, 8);
-    root.innerHTML = `<div class="film-head"><span class="film-tag">Film</span><h3>${esc(f.title)}</h3><span class="film-len">${mmss(f.dur)}</span></div>
-      <div class="film-stage" tabindex="0" role="group" aria-roledescription="film" aria-label="Film: ${esc(f.title)}. Space plays or pauses; the arrow keys skip."><canvas width="${W}" height="${H}" aria-hidden="true"></canvas><div class="fm-ov" aria-hidden="true"></div><button type="button" class="film-big" aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></div>
-      <p class="film-cap" id="${uid}-cap"></p>
-      <div class="film-ctl"><button type="button" class="film-pp" aria-label="Play">▶</button><input type="range" min="0" max="${f.dur.toFixed(2)}" step="0.05" value="0" aria-label="Position in the film"><span class="film-time">0:00 / ${mmss(f.dur)}</span><button type="button" class="chip film-voice" aria-pressed="${narr}"${window.BeyondVoice && BeyondVoice.supported ? '' : ' hidden'}>Voice: ${narr ? 'on' : 'off'}</button><button type="button" class="chip film-rate" aria-label="Playback speed">1×</button></div>
-      <details class="film-script"><summary>Read the script</summary><ol>${f.scenes.map(s => `<li>${esc(s.say || '')}</li>`).join('')}</ol></details>`;
-    const c = root.querySelector('canvas'), g = c.getContext('2d'), ov = root.querySelector('.fm-ov'), stage = root.querySelector('.film-stage'), big = root.querySelector('.film-big'), pp = root.querySelector('.film-pp'), seek = root.querySelector('input'), cap = root.querySelector('.film-cap'), time = root.querySelector('.film-time'), rateB = root.querySelector('.film-rate'), voiceB = root.querySelector('.film-voice');
-    let T = 0, started = false, poster = f.scenes[0].dur * 0.92, playing = false, last = 0, lastDraw = 0, raf = 0, dead = false, rate = 1, at = -1, st = null, speaking = false, spoken = -1, token = 0, spokeAt = 0, seen = true, revs = [];
-    const V = window.BeyondVoice;
-    let rec, recOn = false, recEnd = 0;
-    const recOf = () => {
-      if (rec !== undefined) return rec;
-      if (!REC) return null;   // index still loading: the browser voice speaks for now
-      const r = REC[f.lecture + '|' + f.title], says = f.scenes.map(s => s.say || '');
-      rec = r && r.s === fnv(says.join('\n')) && r.d.length === says.length
-        ? { url: 'https://junyi-chai.github.io/fresh-media/beyond/audio/films/' + r.f + '.mp3', d: r.d, at: r.d.map((x, k) => r.d.slice(0, k).reduce((a, b) => a + b, 0)) } : null;
-      return rec;
-    };
-    const recStop = () => { if (recOn && recEl) recEl.pause(); recOn = false; };
-    // Plays scene i's part of the recorded track; false when there is no recording (then the browser voice speaks).
-    function recPlay(i) {
-      const r = recOf(); if (!r) return false;
-      const el = recAudio(), from = r.at[i];
-      if (el.dataset.src !== r.url) { el.src = r.url; el.dataset.src = r.url; }
-      el.playbackRate = rate;
-      const seek = () => { try { el.currentTime = from; } catch (e) { } };
-      if (el.readyState >= 1) seek(); else el.addEventListener('loadedmetadata', seek, { once: true });
-      recOn = true; recEnd = from + r.d[i];
-      const p = el.play();
-      if (p && p.catch) p.catch(e => { if (e && e.name === 'AbortError') return; if (recOn) { recOn = false; rec = null; speaking = false; spoken = -1; } });
-      return true;
-    }
-    const speakScene = i => {
-      spoken = i; speaking = true; spokeAt = performance.now();
-      if (recPlay(i)) return;
-      const my = ++token, fin = () => { if (my === token) speaking = false; };
-      V.speak(f.scenes[i].say || '', rate).then(fin, fin);
-    };
-    const canSpeak = () => narr && (recOf() || (V && V.supported));
-    const hush = () => { token++; speaking = false; spoken = -1; recStop(); if (V) V.stop(); };
-    const sceneAt = t => { for (let j = 0; j < f.scenes.length; j++) if (t < f.scenes[j].t0 + f.scenes[j].dur) return j; return f.scenes.length - 1; };
-    function size() { const dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(280, Math.round(c.clientWidth * dpr)); if (c.width !== w) { c.width = w; c.height = Math.round(w * H / W); } ov.style.fontSize = (c.clientWidth / W * 16).toFixed(2) + 'px'; }
-    function enter(i) { at = i; st = build(f.scenes[i]); ov.className = 'fm-ov fm-' + f.scenes[i].kind; ov.innerHTML = overlay(st); revs = [...ov.querySelectorAll('[data-at]')].map(el => [el, +el.dataset.at, -1]); cap.textContent = f.scenes[i].say || ''; }
-    function draw() {
-      size(); const k = c.width / W; g.setTransform(k, 0, 0, k, 0, 0);
-      const TT = started ? T : poster, i = sceneAt(TT); if (i !== at) enter(i);
-      const s = f.scenes[i], t = cl(TT - s.t0, 0, s.dur), u = t / s.dur;
-      try { paint(g, st, u, T); } catch (e) { }
-      revs.forEach(r => { const o = +cl((u - r[1]) / 0.07).toFixed(2); if (o !== r[2]) { r[2] = o; r[0].style.opacity = o; r[0].style.transform = o < 1 ? `translateY(${((1 - o) * 0.6).toFixed(2)}em)` : ''; } });
-      if (s.kind === 'equation') { const ls = ov.querySelectorAll('.fm-line'); let curL = -1; ls.forEach((el, j) => { if (+el.dataset.at <= u) curL = j; }); ls.forEach((el, j) => el.classList.toggle('is-cur', j === curL)); }
-      if (st.liveText) { const el = ov.querySelector('[data-live]'); if (el && el.textContent !== st.liveText) el.textContent = st.liveText; }
-      const fade = Math.min(1, t / 0.35, (s.dur - t) / 0.3 + 0.001); if (fade < 1 && started && T < f.dur - 0.01) { g.fillStyle = `rgba(10,25,20,${((1 - cl(fade)) * 0.8).toFixed(3)})`; g.fillRect(0, 0, W, H); }
-      g.fillStyle = 'rgba(240,244,232,.45)'; g.font = '500 13px Jost, system-ui, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText(`${i + 1} / ${f.scenes.length}`, 20, H - 16);
-      if (!started) return; seek.value = T; time.textContent = `${mmss(T)} / ${mmss(f.dur)}`;
-    }
-    function tick(now) {
-      if (dead || !playing) return; raf = requestAnimationFrame(tick);
-      if (!seen || now - lastDraw < FRAME - 2) return;
-      const dt = Math.min(0.1, (now - last) / 1000); last = now; lastDraw = now;
-      const i = sceneAt(T), end = f.scenes[i].t0 + f.scenes[i].dur;
-      if (spoken !== i && canSpeak()) speakScene(i);
-      if (recOn && recEl && (recEl.ended || recEl.currentTime >= recEnd - 0.04)) { recEl.pause(); recOn = false; speaking = false; }
-      if (speaking && now - spokeAt > (recOn ? 90000 : 30000)) { recStop(); speaking = false; }
-      if (speaking && T + dt * rate >= end - 0.05) { T = Math.max(T, end - 0.05); draw(); return; }   // the scene waits for the voice
-      T += dt * rate;
-      if (T >= f.dur) { T = f.dur; draw(); set(false); big.hidden = false; big.setAttribute('aria-label', 'Play the film again'); return; }
-      draw();
-    }
-    function set(on) {
-      playing = on; if (on) { if (activeStop && activeStop !== stopMe) activeStop(); activeStop = stopMe; } else hush();
-      pp.textContent = on ? '❚❚' : '▶'; pp.setAttribute('aria-label', on ? 'Pause' : 'Play'); root.classList.toggle('is-playing', on);
-      if (on) { started = true; if (T >= f.dur - 0.05) T = 0; big.hidden = true;
-        // start the narration inside the tap itself: iPhone and iPad only allow speech that begins in a tap
-        if (canSpeak()) speakScene(sceneAt(T)); last = lastDraw = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); } else cancelAnimationFrame(raf);
-    }
-    function stopMe() { if (playing) set(false); }
-    const jump = d => { started = true; T = cl(T + d, 0, f.dur); hush(); big.hidden = true; draw(); };
-    voiceB.addEventListener('click', () => { narr = !narr; try { localStorage.setItem('bx.film.voice', narr ? 'on' : 'off'); } catch (e) { } voiceB.setAttribute('aria-pressed', narr); voiceB.textContent = 'Voice: ' + (narr ? 'on' : 'off'); if (!narr) hush(); });
-    big.addEventListener('click', () => set(true)); pp.addEventListener('click', () => set(!playing)); c.addEventListener('click', () => set(!playing)); ov.addEventListener('click', () => set(!playing));
-    seek.addEventListener('input', () => { started = true; T = +seek.value; big.hidden = true; hush(); draw(); });
-    stage.addEventListener('keydown', e => { if (e.target !== stage) return; if (e.key === ' ' || e.key === 'k') { e.preventDefault(); set(!playing); } else if (e.key === 'ArrowRight') { e.preventDefault(); jump(5); } else if (e.key === 'ArrowLeft') { e.preventDefault(); jump(-5); } });
-    rateB.addEventListener('click', () => { rate = rate === 1 ? 1.25 : rate === 1.25 ? 0.8 : 1; rateB.textContent = rate + '×'; if (recEl && recOn) recEl.playbackRate = rate; });
-    const onVis = () => { if (document.hidden && playing) set(false); }; document.addEventListener('visibilitychange', onVis);
-    let io = null; if (window.IntersectionObserver) { io = new IntersectionObserver(es => { es.forEach(e => { seen = e.isIntersecting; if (!seen && playing) set(false); }); }); io.observe(stage); }
-    let ro = null; if (window.ResizeObserver) { ro = new ResizeObserver(() => { if (!playing) draw(); }); ro.observe(stage); }
-    // the poster: the first scene, nearly complete
-    draw(); seek.value = 0; time.textContent = `0:00 / ${mmss(f.dur)}`;
-    return () => { dead = true; if (playing) hush(); if (activeStop === stopMe) activeStop = null; cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', onVis); if (io) io.disconnect(); if (ro) ro.disconnect(); };
+    if (!f || !f.scenes || !f.scenes.length || !window.BVL) { root.remove(); return () => { }; }
+    let p = null, gone = false; root.className = 'film-host'; root.innerHTML = '<div class="film film-wait" aria-busy="true"></div>';
+    BVL.audio('film-' + f.lecture, lesson(f), `audio/films/${f.lecture}.json`, `audio/films2/${f.lecture}.mp3`).then(v => {
+      if (gone) return; p = BVL._player(root, v, 'film-' + f.lecture, { local: true, poster: true, film: true });
+      root.firstChild.insertAdjacentHTML('afterbegin', `<div class="film-head"><span class="film-tag">Film</span><h3>${inl(f.title)}</h3></div>`);
+    });
+    return () => { gone = true; if (p) p.stop(); };
   }
-  window.Films = { load, mount, KINDS, all: () => FILMS.slice(), has: id => !!BYL[id], of: id => BYL[id] || [], get count() { return FILMS.length; }, inCourse: S => FILMS.filter(f => S.all.some(L => L.id === f.lecture)).length };
+  window.Films = { load, mount, lesson, build, overlay, live, KINDS, kind: (name, k) => { MORE[name] = k; }, paint: (g, st, u, T, ts) => { TS = ts || 1; quiet = false; paint(g, st, u, T); }, kit: { C, W, H, box, axes, plot, stroke, glow, line, dot, tag, txt, arrow: arrow2, when, grow, seg, ease, lerp, fmt, view3, floor3, ramp }, all: () => FILMS.slice(), has: id => !!BYL[id], of: id => BYL[id] || [], get count() { return FILMS.length; }, inCourse: S => FILMS.filter(f => S.all.some(L => L.id === f.lecture)).length };
 })();
