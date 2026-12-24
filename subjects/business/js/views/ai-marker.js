@@ -3462,10 +3462,10 @@
    * The quantized GGUF model runs entirely on the CPU through llama.cpp/WASM.
    * It avoids the 650 MB WebGPU ONNX download and its shader-compile stall, and
    * the streamed completion is usually quicker on modest hardware.             */
-  var GGUF_BASE = "https://huggingface.co/SemiLunarz/qwen3-0.6b-igcse-0264-gguf-v2/resolve/main/";
+  var GGUF_BASE = "https://huggingface.co/SemiLunarz/0264-marker-v5-gguf/resolve/main/";
   var WLLAMA_PATH = "https://cdn.jsdelivr.net/npm/@wllama/wllama@3.13.0/esm/";
-  var GGUF_CACHE = "ecbiz-business-qwen3-gguf-v2";
-  var GGUF_CACHED_KEY = "qwen3_gguf_cached_v2";
+  var GGUF_CACHE = "ecbiz-business-qwen3-gguf-v5";
+  var GGUF_CACHED_KEY = "qwen3_gguf_cached_v5";
 
   function dynamicImport(url) {
     return new Promise(function (resolve, reject) {
@@ -3487,7 +3487,7 @@
    * Parts already saved in Cache Storage are kept, so a dropped connection, a
    * closed tab or iOS suspending the page resumes from the next part.         */
   var GGUF_PART_BYTES = 50331648;           /* 48 MiB per part in the pinned repo */
-  var GGUF_TOTAL_BYTES = 804753344;         /* 15 x 48 MiB + a 47.5 MiB last part */
+  var GGUF_TOTAL_BYTES = 639446912;         /* 12 x 48 MiB + a 33.8 MiB last part */
   var IDLE_MS = 60000;                      /* a part that sends no data for 60 s is retried */
   var GGUF_MANIFEST_URL = GGUF_BASE + "SHA256SUMS";
   function namedError(message, kind) { var e = new Error(message); e.kind = kind; return e; }
@@ -3596,13 +3596,13 @@
   function cachedGgufParts() {
     if (typeof caches === "undefined" || !caches || typeof caches.open !== "function") return Promise.resolve({ parts: 0, bytes: 0, total: 0 });
     return caches.has(GGUF_CACHE).then(function (has) { return has ? caches.open(GGUF_CACHE) : null; }).then(function (cache) {
-      if (!cache) return { parts: 0, bytes: 0, total: 16 };
+      if (!cache) return { parts: 0, bytes: 0, total: 13 };
       return cache.keys().then(function (reqs) {
         var n = 0;
         for (var i = 0; i < reqs.length; i++) if (/model\.part-\d{2}$/.test(String(reqs[i].url))) n++;
-        return { parts: n, bytes: Math.min(GGUF_TOTAL_BYTES, n * GGUF_PART_BYTES), total: 16 };
+        return { parts: n, bytes: Math.min(GGUF_TOTAL_BYTES, n * GGUF_PART_BYTES), total: 13 };
       });
-    })["catch"](function () { return { parts: 0, bytes: 0, total: 16 }; });
+    })["catch"](function () { return { parts: 0, bytes: 0, total: 13 }; });
   }
   function gatherDeviceFacts() {
     var nav = (typeof navigator !== "undefined" && navigator) || {};
@@ -3788,7 +3788,7 @@
           parts.push({ hash: m[1], url: GGUF_BASE + m[2] });
         }
         if (!parts.length) throw new Error("model manifest is empty");
-        var total = parts.length === 16 ? GGUF_TOTAL_BYTES : parts.length * GGUF_PART_BYTES;
+        var total = parts.length === 13 ? GGUF_TOTAL_BYTES : parts.length * GGUF_PART_BYTES;
         var blobs = _ggufBlobs = [], index = 0, doneBytes = 0, current = 0;
         function tell(phase) {
           progressCb({ status: "gguf_progress", phase: phase, progress: Math.min(1, (doneBytes + current) / total), index: index, total: parts.length, loaded: doneBytes + current, bytes: total });

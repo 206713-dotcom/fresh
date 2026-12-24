@@ -1,5 +1,5 @@
 /* Fresh A Level, inside a subject's own site. One line in the site's head puts the course there:
-     <script src="../a-level/embed.js?v=11" data-subject="biology"></script>      (before the site's own scripts)
+     <script src="../a-level/embed.js?v=12" data-subject="biology"></script>      (before the site's own scripts)
    data-look: a page of the site whose type to copy, where the first <main> does not have it.
    and the site's menu links to #a-level. Addresses: #a-level (the topics), #a-level/4.1 (a lesson), #a-level/cards, #a-level/test.
    Nothing else is loaded until one of them opens. The page then stands where the site's own page was, under the site's own bar:
@@ -9,7 +9,7 @@
    data-after: where to stand, for a site that draws its own <main> anew on every page. data-hide: what else of the site to put away while A Level is open. data-show: a bar the site keeps hidden on its start screen. */
 (() => {
   'use strict';
-  const V = 11, me = document.currentScript, base = new URL('.', me.src).href, id = me.dataset.subject, root = document.documentElement;
+  const V = 12, me = document.currentScript, base = new URL('.', me.src).href, id = me.dataset.subject, root = document.documentElement;
   const HIDE = ['main:not(.al-host)', me.dataset.hide].filter(Boolean).join(','), SHOW = me.dataset.show || '';
   const mine = () => /^#a-level(\/|$)/.test(location.hash);
   let host = null, engine = null, title = '';
@@ -73,13 +73,32 @@
     el.textContent = "That's part of the IGCSE course. Tap the IGCSE tab to use it.";
     el.classList.add('on'); clearTimeout(tip.t); tip.t = setTimeout(() => el.classList.remove('on'), 3500);
   };
+  // while A Level is open, the site's own menus land on an A Level page instead of an IGCSE one
+  const LAND = {}, land = (to, hrefs) => { for (const h of hrefs) LAND[h] = to; };
+  land('#a-level', ['#start', '#/', '#biology', '#economics', '#geography', '#drama', '#mandarin', '#home', '#main', '#level', '#course', '#learn', '#areas', '../../']);
+  land('#a-level/practice', ['#practice', '#practise', '#revise', '#revise/notes', '#quiz', '#exam', '#exams']);
+  land('#a-level/test', ['#tool/revision-test', '#tool/revision-drills']);
+  land('#a-level/cards', ['#flashcards', '#definitions', '#terms', '#vocabulary', '#glossary']);
+  land('#a-level/soon/videos', ['#films', '#videos']);
+  land('#a-level/soon/diagrams', ['#diagrams']);
+  land('#a-level/soon/lab', ['#lab', '#simulations']);
+  land('#a-level/soon/notes', ['#record', '#me', '#notebook', '#mine', '#view', '#e-1-1']);
+  land('#a-level/soon/models', ['#models']);
+  land('#a-level/soon/mocks', ['#mocks']);
+  land('#a-level/soon/papers', ['#tool/revision-papers']);
+  land('#a-level/soon/revision', ['#tools', '#tool/games', '#tool/revision-checklist', '#tool/revision-corrections', '#tool/revision-diagrams', '#tool/revision-mistakes', '#tool/revision-review', '#tool/sources']);
+  land('#a-level/soon/perform', ['#rehearse', '#extracts', '#create', '#listen']);
+  land('#a-level/soon/cases', ['#cases', '#about', '#sources']);
+  land('#a-level/soon/other-subject', ['../key-notes/', '../dt-graphics/', '../pyquest/']);
+  land('#a-level/soon/planner', ['../../planner.html']);
+  const PASS = new Set(['../../fresh.svg', '../../privacy.html']);   // not course content
   addEventListener('click', e => {
     if (!mine() || !e.target || !e.target.closest) return;
     const a = e.target.closest('a[href]'); if (!a) return;
     const h = a.getAttribute('href') || '';
     if (/^#a-level(\/|$)/.test(h) || a.matches('[data-tool="igcse"]') || a.closest('.tabs')) return;   // the course tabs still work
-    // Planner is a page navigation (../../../planner.html), not a hash, so it has its own branch
-    if (/(^|\/)planner\.html(?:[?#]|$)/.test(h)) { e.preventDefault(); e.stopPropagation(); tip(); return; }
+    if (PASS.has(h)) return;
+    if (LAND[h]) { e.preventDefault(); e.stopPropagation(); location.hash = LAND[h].slice(1); return; }
     e.preventDefault(); e.stopPropagation(); tip();
   }, true);
   // one place lit in the site's menus: A Level while it is open. The site lights its own again when the student goes back to it.
