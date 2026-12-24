@@ -6,7 +6,7 @@
 .science-intro p { max-width: 56ch; margin: 0; color: #41544a; font-size: clamp(1.02rem, 1.1vw + .15rem, 1.7rem); line-height: 1.5; }
 
 .science-subjects { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
-.science-card { position: relative; display: grid; grid-template-rows: 1fr auto; min-width: 0; background: var(--door); color: #fff; }
+.science-card { position: relative; display: grid; grid-template-rows: 1fr auto; grid-template-columns: minmax(0, 1fr); min-width: 0; background: var(--door); color: #fff; }
 .biology-card { --wall: #2f8255; --door: #1a5535; --on: #16482d; }
 .chemistry-card { --wall: #2b7fb4; --door: #14517f; --on: #10446c; }
 .physics-card { --wall: #1a2a50; --door: #0e1833; --on: #14213f; }
@@ -67,3 +67,5 @@
 @keyframes sci-swing { 50% { transform: rotate(0); } }
 @keyframes sci-drip { 70%, 100% { transform: translateY(54px); } }
 @keyframes sci-rise { to { transform: translateY(-34px); } }
+/* four across on an iPad held sideways: a long button takes two lines rather than widening the page */
+@media (max-width: 1240px) { .science-enter { max-width: 100%; white-space: normal; padding-left: 1rem; padding-right: 1rem; } }

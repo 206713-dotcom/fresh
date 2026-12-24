@@ -343,6 +343,13 @@ window.AL_START = at => {
     draw();
   }
 
+  /* ---------- a page the course has not written yet ---------- */
+  const SOON = { videos: 'Videos', diagrams: 'Diagrams', lab: 'Lab', notes: 'Your notes', models: 'Models', mocks: 'Mock exams', papers: 'Exam papers', revision: 'Revision tools', perform: 'Perform', cases: 'Case studies', 'other-subject': 'Other subjects', planner: 'Planner' };
+  function soon(s, slug) {
+    main.innerHTML = `<div class="wrap"><div class="narrow"><section class="panel" style="padding:24px"><h1>${esc(SOON[slug] || 'This part of the course')}</h1><p>This part of the course is not written yet.</p><p><a class="btn" href="#a-level">Back to A Level</a></p></section></div></div>`;
+    plain1();
+  }
+
   /* ---------- the address ---------- */
   let turn = 0, was = false;
   const s = SUBJECTS.find(x => x.id === id);
@@ -351,7 +358,7 @@ window.AL_START = at => {
   async function open(returning) {
     const mine = ++turn, [, a, b] = decodeURIComponent(location.hash.slice(1)).split('/'); let to;
     document.title = `A Level ${s.name} | Fresh`;
-    try { to = await (a === 'cards' ? cards(s, b) : a === 'test' ? test(s, b) : a === 'practice' ? practice(s, b) : level(a) ? subject(s, a.toUpperCase(), b) : a ? lesson(s, a) : subject(s)); }
+    try { to = await (a === 'cards' ? cards(s, b) : a === 'test' ? test(s, b) : a === 'practice' ? practice(s, b) : a === 'soon' ? soon(s, b) : level(a) ? subject(s, a.toUpperCase(), b) : a ? lesson(s, a) : subject(s)); }
     catch { if (mine === turn) { main.innerHTML = '<p class="al-wait">This page did not load. Check your connection. <button class="btn" type="button">Try again</button></p>'; $('button').onclick = () => open(); } }
     if (mine !== turn) return; const course = !a || level(a); if (course) plain1();
     if (returning) scrollTo({ top: returning, behavior: 'instant' });   // Back: to the place the student left (nav.js)

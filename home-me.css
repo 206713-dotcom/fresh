@@ -620,6 +620,7 @@ html.me-lock { overflow: hidden; }
 }
 .is-festive .fresh-home .how-2 b::after, .is-festive .fresh-home .how-5 b::after { --bauble: var(--peach); animation-delay: -1.2s; }
 .is-festive .fresh-home .how-3 b::after { --bauble: var(--moss); animation-delay: -2s; }
+.fx-how.is-away .how-i b::after { animation-play-state: paused; }
 @keyframes xmas-swing { from { rotate: -9deg; } to { rotate: 9deg; } }
 
 /* stickers: the red one joins "Want more?" */

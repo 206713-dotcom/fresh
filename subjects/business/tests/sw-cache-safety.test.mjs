@@ -89,7 +89,7 @@ function fireFetch(w, request) {
 }
 
 test('activate deletes only explicitly owned old caches; the GGUF cache survives', async () => {
-  const survivors = [ASSETS, DATA, GGUF, 'ecbiz-business-qwen3-gguf-v2', 'ecbiz-unrelated-cache'];
+  const survivors = [ASSETS, DATA, GGUF, 'ecbiz-business-qwen3-gguf-v5', 'ecbiz-unrelated-cache'];
   const w = loadWorker({ cacheNames: [...survivors, ...PREV] });
   await fireActivate(w);
 
