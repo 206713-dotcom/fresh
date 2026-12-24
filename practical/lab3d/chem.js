@@ -25,7 +25,7 @@
     'I^-': { z: -1, a: 'iodide', sym: 'I', acid: 'hydriodic acid' }, 'NO3^-': { z: -1, a: 'nitrate', sym: 'NO3', poly: true, acid: 'nitric acid' },
     'SO4^2-': { z: -2, a: 'sulfate', sym: 'SO4', poly: true, acid: 'sulfuric acid' }, 'SO3^2-': { z: -2, a: 'sulfite', sym: 'SO3', poly: true },
     'CO3^2-': { z: -2, a: 'carbonate', sym: 'CO3', poly: true }, 'CH3COO^-': { z: -1, a: 'ethanoate', sym: 'CH3COO', poly: true },
-    'MnO4^-': { z: -1, a: 'manganate(VII)', sym: 'MnO4', poly: true, col: 0x7d1d86, e: 450, w: 'purple' },
+    'MnO4^-': { z: -1, a: 'manganate(VII)', sym: 'MnO4', poly: true, col: 0x5c1068, e: 450, w: 'purple' },
     'ClO^-': { z: -1, a: 'chlorate(I)', sym: 'ClO', poly: true }, 'BrO^-': { z: -1, a: 'bromate(I)', sym: 'BrO', poly: true }, 'IO^-': { z: -1, a: 'iodate(I)', sym: 'IO', poly: true },
     '[Cu(NH3)4]^2+': { z: 2, col: 0x1b2fa6, e: 40, w: 'dark blue', n: 'tetraamminecopper(II) ions' },
     '[Zn(NH3)4]^2+': { z: 2, n: 'tetraamminezinc ions' }, '[Ag(NH3)2]^+': { z: 1, n: 'diamminesilver(I) ions' },
@@ -34,7 +34,7 @@
     NH3: { z: 0, n: 'ammonia' }, CH3COOH: { z: 0, n: 'ethanoic acid' }, H2O2: { z: 0, n: 'hydrogen peroxide' },
     Cl2: { z: 0, n: 'chlorine', col: 0xc9dc82, e: 7, w: 'pale yellow-green' },
     Br2: { z: 0, n: 'bromine', col: 0xe0841a, e: 30, w: 'orange' },
-    I2: { z: 0, n: 'iodine', col: 0x86400f, e: 70, w: 'brown' },
+    I2: { z: 0, n: 'iodine', col: 0x6f330b, e: 70, w: 'brown' },
     SO2: { z: 0, n: 'sulfur dioxide' }, CO2: { z: 0, n: 'carbon dioxide' },
   };
   // solids. ppt: forms as a precipitate. piece: a lump you can see. ions: what it dissolves into. base: how acids dissolve it
@@ -48,7 +48,7 @@
     Ag: { n: 'silver', col: 0xb2b6bb, metal: 'Ag', piece: 'crystals', M: 108, dep: 'grey' },
     'Cu(OH)2': { n: 'copper(II) hydroxide', col: 0x79b8ef, w: 'light blue', ppt: true, base: { h: 2, ion: 'Cu^2+' }, dec: ['CuO'], M: 98 },
     'Fe(OH)2': { n: 'iron(II) hydroxide', col: 0x56713c, w: 'green', ppt: true, base: { h: 2, ion: 'Fe^2+' }, M: 90 },
-    'Fe(OH)3': { n: 'iron(III) hydroxide', col: 0x8f3c15, w: 'red-brown', ppt: true, base: { h: 3, ion: 'Fe^3+' }, dec: ['Fe2O3'], M: 107 },
+    'Fe(OH)3': { n: 'iron(III) hydroxide', col: 0x7a2d0e, w: 'red-brown', ppt: true, base: { h: 3, ion: 'Fe^3+' }, dec: ['Fe2O3'], M: 107 },
     'Zn(OH)2': { n: 'zinc hydroxide', col: 0xf7f7f3, w: 'white', ppt: true, base: { h: 2, ion: 'Zn^2+' }, dec: ['ZnO'], M: 99 },
     'Al(OH)3': { n: 'aluminium hydroxide', col: 0xf7f7f3, w: 'white', ppt: true, base: { h: 3, ion: 'Al^3+' }, M: 78 },
     'Cr(OH)3': { n: 'chromium(III) hydroxide', col: 0x69905a, w: 'green', ppt: true, base: { h: 3, ion: 'Cr^3+' }, M: 103 },
@@ -291,6 +291,8 @@
   ];
 
   // reactions that take time: k is the speed in mmol per second (doubling every 10 °C)
+  // lumps shrink as they react, so the reaction slows down smoothly. one: mmol in one piece
+  const surface = (v, k, one) => Math.pow(amt(v, k) / one, 2 / 3);
   const strength = v => Math.min(3, conc(v, 'H^+') || conc(v, 'CH3COOH'));
   const SLOW = [
     // acid + insoluble bases, carbonates and hydroxides
@@ -303,7 +305,7 @@
         let sp = b.r || (b.gas ? 1.2 : 3);
         if (b.warm && !warm(v)) continue;
         if (s.piece && amt(v, 'CaSO4·2H2O') > 0.02) sp *= 0.03;   // a layer of calcium sulfate stops the marble reacting
-        acidRx(v, b.h, { [k]: 1 }, pr, { k: sp * Math.max(0.15, strength(v)), dH: ox ? -60 : -30, why: `acid + ${s.n} → salt + water${b.gas ? ' + ' + nameOf(b.gas) : ''}`, rate: b.gas ? 'fast' : undefined, key: 'dissolve:' + k });
+        acidRx(v, b.h, { [k]: 1 }, pr, { k: sp * (k === 'CaCO3 chips' ? 1.5 * surface(v, k, 2) : 1) * Math.max(0.15, strength(v)), dH: ox ? -60 : -30, why: `acid + ${s.n} → salt + water${b.gas ? ' + ' + nameOf(b.gas) : ''}`, rate: b.gas ? 'fast' : undefined, key: 'dissolve:' + k });
       }
     },
     // acid + metals above hydrogen in the reactivity series
@@ -313,7 +315,7 @@
         if (E >= 0 || M === 'Ca' || amt(v, M) < EPS) continue;
         // copper on the zinc speeds it up
         const cat = M !== 'Mg' && amt(v, 'Cu') > 0.01 ? 2.5 : 1;
-        acidRx(v, z, { [M]: 1 }, { [ion]: 1, 'g:H2': z / 2 }, { k: K[M] * cat * Math.max(0.1, strength(v)), dH: 96.5 * z * E * 0.9, why: `acid + ${SO[M].n} → salt + hydrogen`, rate: M === 'Mg' ? 'vigorous' : 'slow' });
+        acidRx(v, z, { [M]: 1 }, { [ion]: 1, 'g:H2': z / 2 }, { k: K[M] * cat * (M === 'Mg' ? 0.46 * surface(v, M, 1) : 1) * Math.max(0.1, strength(v)), dH: 96.5 * z * E * 0.9, why: `acid + ${SO[M].n} → salt + hydrogen`, rate: M === 'Mg' ? 'vigorous' : 'slow' });
       }
     },
     v => wet(v) && rx(v, { Ca: 1 }, { 'Ca^2+': 1, 'OH^-': 2, 'g:H2': 1 }, { k: 0.2, dH: -415, eq: 'Ca + 2H2O → Ca(OH)2 + H2', why: 'calcium + water → calcium hydroxide + hydrogen', rate: 'fast' }),

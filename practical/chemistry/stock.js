@@ -38,6 +38,7 @@ window.STOCK = {
     sol(3, 'mgso4', 'Magnesium sulfate', 'MgSO4', { 'Mg^2+': S, 'SO4^2-': S }, '');
     sol(3, 'nh4cl', 'Ammonium chloride', 'NH4Cl', { 'NH4^+': S, 'Cl^-': S }, '');
     sol(4, 'nacl', 'Sodium chloride', 'NaCl', { 'Na^+': S, 'Cl^-': S }, '');
+    sol(4, 'brine', 'Concentrated sodium chloride', 'NaCl', { 'Na^+': 4, 'Cl^-': 4 }, '');
     sol(4, 'kbr', 'Potassium bromide', 'KBr', { 'K^+': S, 'Br^-': S }, '');
     sol(4, 'ki', 'Potassium iodide', 'KI', { 'K^+': S, 'I^-': S }, '');
     sol(4, 'na2so4', 'Sodium sulfate', 'Na2SO4', { 'Na^+': S, 'SO4^2-': 0.1 }, '');
@@ -85,8 +86,10 @@ window.STOCK = {
     sol('X', 'x', 'Solution X', '', typeof my[0] === 'string' ? CHEM.find(c => c.id === my[0]).conc : my[0], '', { tag: 'What is it?', mystery: true, cat: my[1], an: my[2] });
     Object.assign(CHEM.find(c => c.id === 's_chips'), { piece: 2, unit: 'marble chip' });
   },
-  abays: ['Safety', 'Heating', 'Flame tests', 'Test tubes', 'Beakers and flasks', 'Filtering', 'Measuring', 'Gas tests and papers'],
-  app(app) {
+  abays: ['Safety and electricity', 'Heating', 'Flame tests', 'Test tubes', 'Beakers and flasks', 'Separating', 'Measuring', 'Gases and papers'],
+  app(app, M) {
+    window.CHEM_MODELS(M);
+    app(0, 1, [0], 'power', 'Power pack and electrodes', 'power', 'For electrolysis. Connect its electrodes to a beaker of solution.', { r: 1.3, h: 2.1, d: 0.85 });
     app(0, 0, [-3, 0, 3], 'goggles', 'Safety goggles', 'goggles', 'Protects your eyes. Wear them for every practical.', { r: 0.9, h: 0.8 });
     app(1, 0, [-2.7, 2.7], 'bunsen', 'Bunsen burner', 'bunsen', 'Heats things. Put it on a student bench, next to a gas tap.', { r: 1.1, h: 3.1 });
     app(1, 1, [-2.8, 2.8], 'tripod', 'Tripod and gauze', 'tripod', 'Stands over a Bunsen burner and holds a beaker or basin.', { r: 1.45, h: 4.35 });
@@ -98,8 +101,10 @@ window.STOCK = {
     app(4, 0, [-3.6, -1.2], 'b100', 'Beaker (100 cm³)', 'ves', 'For mixing and holding liquids.', { r: 0.9, h: 2 });
     app(4, 0, [1.5, 4.2], 'b250', 'Beaker (250 cm³)', 'ves', 'For larger volumes.', { r: 1.2, h: 2.7 });
     app(4, 1, [-3.2, 0, 3.2], 'flask', 'Conical flask', 'ves', 'For titrations and collecting a filtrate.', { r: 1.25, h: 2.95 });
-    app(5, 0, [-2.6, 2.6], 'funnel', 'Filter funnel and paper', 'funnel', 'Put it on a flask, then pour a mixture through it.', { r: 1, h: 2 });
-    app(5, 1, [-2.8, 0, 2.8], 'basin', 'Evaporating basin', 'ves', 'For heating a solution to get crystals.', { r: 1.25, h: 0.75 });
+    app(5, 0, [2.8], 'cpaper', 'Chromatography paper', 'cpaper', 'Separates the dyes in a mixture. It has a pencil start line.', { live: 'cpaperL', r: 0.75, h: 0.3, d: 1.15 });
+    app(5, 1, [3], 'dyes', 'Dyes and green colouring', 'dyes', 'Three dyes and a food colouring, to spot on chromatography paper.', { r: 1.3, h: 1.35, d: 0.5 });
+    app(5, 0, [-3.3, -0.7], 'funnel', 'Filter funnel and paper', 'funnel', 'Put it on a flask, then pour a mixture through it.', { r: 1, h: 2 });
+    app(5, 1, [-3.2, -0.4], 'basin', 'Evaporating basin', 'ves', 'For heating a solution to get crystals.', { r: 1.25, h: 0.75 });
     app(6, 0, [-3.5], 'balance', 'Balance', 'balance', 'Put something on it to weigh it.', { r: 1.6, h: 0.85 });
     app(6, 0, [0], 'burette', 'Burette and stand', 'burette', 'Adds a solution drop by drop and measures it to 0.05 cm³.', { r: 1.1, h: 9, d: 1.2, front: 1.6 });
     app(6, 0, [3.6], 'cyl', 'Measuring cylinder (50 cm³)', 'ves', 'Measures a volume of liquid.', { r: 0.7, h: 3.7 });
@@ -107,7 +112,8 @@ window.STOCK = {
     app(6, 1, [0.1], 'phm', 'pH meter', 'phm', 'Point it at a liquid to read its pH.', { r: 1.3, h: 0.5, d: 0.5, lie: true, tip: [1.5, 0.17, 0] });
     app(6, 1, [3.5], 'pipette', 'Pipette (25.0 cm³)', 'pipette', 'Measures exactly 25.0 cm³ for a titration.', { r: 1.8, h: 0.6, d: 0.5, lie: true, tip: [1.95, 0.24, 0] });
     app(7, 0, [-3], 'delivery', 'Delivery tube and bung', 'delivery', 'Takes a gas from one tube into another liquid.', { r: 1.3, h: 1.5 });
-    app(7, 0, [1], 'rod', 'Glass stirring rod', 'rod', 'Stirs a mixture.', { r: 1.5, h: 0.4, d: 0.5, lie: true, tip: [1.45, 0.08, 0] });
+    app(7, 0, [3.1], 'syringe', 'Gas syringe (100 cm³)', 'syringe', 'Measures the volume of gas a reaction gives off, and draws the graph.', { live: 'syringeL', r: 1.7, h: 2.1, d: 0.6 });
+    app(7, 0, [-0.3], 'rod', 'Glass stirring rod', 'rod', 'Stirs a mixture.', { r: 1.5, h: 0.4, d: 0.5, lie: true, tip: [1.45, 0.08, 0] });
     app(7, 1, [-4.1], 'redlit', 'Red litmus paper', 'paper', 'Turns blue in alkalis and ammonia gas.', { r: 0.8, h: 0.5 });
     app(7, 1, [-1.4], 'bluelit', 'Blue litmus paper', 'paper', 'Turns red in acids; bleached by chlorine.', { r: 0.8, h: 0.5 });
     app(7, 1, [1.4], 'uipaper', 'Universal indicator paper', 'paper', 'Its colour gives the pH.', { r: 0.8, h: 0.5 });

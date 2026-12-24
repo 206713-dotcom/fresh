@@ -23,7 +23,7 @@
         { q: 'Suggest why the sodium hydroxide should be measured with a pipette and not with a measuring cylinder.', m: 1, a: ['a pipette is more accurate'], w: 'Say “more accurate”. “Better” or “easier” does not score.' },
         { q: 'State how the student can check that the results are reliable.', m: 1, a: ['repeat the titration and compare the results (look for concordant titres)'], w: 'Repeating shows whether the results agree. Repeating and taking a mean of the close ones also reduces the effect of random errors.' }] },
 
-    { id: 'rate', t: 'Speed of a reaction', d: 'Plot a gas graph, find the odd result and explain the curve', ctx: `<p>A student added an excess of magnesium ribbon to 50 ${cm} of dilute hydrochloric acid and measured the volume of hydrogen in a gas syringe every 20 seconds.</p>` + X.table([['time / s', '0', '20', '40', '60', '80', '100', '120'], [`volume of gas / ${cm}`, '0', '20', '34', '37', '48', '50', '50']], { side: true }),
+    { id: 'rate', t: 'Speed of a reaction', lab: 'rate', d: 'Plot a gas graph, find the odd result and explain the curve', ctx: `<p>A student added an excess of magnesium ribbon to 50 ${cm} of dilute hydrochloric acid and measured the volume of hydrogen in a gas syringe every 20 seconds.</p>` + X.table([['time / s', '0', '20', '40', '60', '80', '100', '120'], [`volume of gas / ${cm}`, '0', '20', '34', '37', '48', '50', '50']], { side: true }),
       parts: [
         { q: 'Plot the results on the grid.', m: 2, plot: { x: [0, 120, 20, 'time / s'], y: [0, 60, 10, 'volume of gas / cm³'], pts: [[0, 0], [20, 20], [40, 34], [60, 37], [80, 48], [100, 50], [120, 50]], curve: [[0, 0], [20, 20], [40, 34], [60, 43], [80, 48], [100, 50], [120, 50]] }, w: 'Each small square is 2 cm³ and 4 s. The line is a smooth curve that misses out the odd point. Never join the points with a ruler, dot to dot.' },
         { q: 'One result is anomalous. At what time was it taken?', m: 1, nums: [['', 60, 0, 's']], w: 'The point at 60 s is well below the smooth curve.' },
@@ -63,7 +63,7 @@
         { q: 'How should the crystals be dried in Step 5?', m: 1, pick: ['with a Bunsen flame', 'between sheets of filter paper', 'with a damp cloth', 'by washing them in hot water'], r: 1, w: 'Filter paper takes away the water on the outside and leaves the water of crystallisation inside.' },
         { q: 'Copper(II) carbonate can be used in place of copper(II) oxide. Give two observations that would be different.', m: 2, a: ['there is effervescence (bubbles)', 'the solid is green and not black'], w: 'The carbonate gives off carbon dioxide. When the acid is used up, the bubbles stop.' }] },
 
-    { id: 'chroma', t: 'Chromatography', d: 'Measure distances and work out R<sub>f</sub> values', ctx: '<p>A student used chromatography to compare a food colouring, <b>S</b>, with three dyes, <b>P</b>, <b>Q</b> and <b>R</b>. The solvent was water.</p><div class="x-fig">' + chroma() + '</div>',
+    { id: 'chroma', t: 'Chromatography', lab: 'chroma', d: 'Measure distances and work out R<sub>f</sub> values', ctx: '<p>A student used chromatography to compare a food colouring, <b>S</b>, with three dyes, <b>P</b>, <b>Q</b> and <b>R</b>. The solvent was water.</p><div class="x-fig">' + chroma() + '</div>',
       parts: [
         { q: 'Why is the start line drawn in pencil and not in ink?', m: 1, a: ['pencil does not dissolve in the solvent (ink would dissolve and spread up the paper)'], w: 'The dyes in ink would make extra spots.' },
         { q: 'Why must the start line be above the level of the solvent?', m: 1, a: ['so that the dyes do not dissolve into the solvent in the beaker'], w: 'If the spots were under the solvent, they would wash off the paper.' },
@@ -73,7 +73,7 @@
         { q: 'Dye <b>R</b> did not move. Explain why, and suggest what to change.', m: 2, a: ['R is insoluble in water', 'use a different solvent, such as ethanol'], w: 'A dye moves only if it dissolves in the solvent.' },
         { q: 'The dyes in another experiment are colourless. How can the student see the spots?', m: 1, a: ['spray the paper with a locating agent'], w: 'A locating agent reacts with the colourless substances to give coloured spots.' }] },
 
-    { id: 'electro', t: 'Electrolysis', d: 'Observations at the electrodes and gas tests', also: ['o2', 'h2'], ctx: '<p>A student passed an electric current through concentrated aqueous sodium chloride with inert electrodes. Gas was given off at both electrodes. A few drops of universal indicator were in the solution.</p>',
+    { id: 'electro', t: 'Electrolysis', d: 'Observations at the electrodes and gas tests', lab: 'electro', also: ['o2', 'h2'], ctx: '<p>A student passed an electric current through concentrated aqueous sodium chloride with inert electrodes. Gas was given off at both electrodes. A few drops of universal indicator were in the solution.</p>',
       parts: [
         { q: 'Suggest a suitable material for the electrodes, with a reason.', m: 2, a: ['graphite (carbon) or platinum', 'it conducts electricity and is inert (does not react)'], w: 'Inert electrodes do not take part in the reaction.' },
         { q: 'Which gas is formed at the positive electrode (anode)?', m: 1, pick: ['hydrogen', 'oxygen', 'chlorine', 'nitrogen'], r: 2, w: 'The solution is concentrated, so chloride ions are discharged and not hydroxide ions.' },

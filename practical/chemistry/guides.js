@@ -59,7 +59,8 @@
     { t: 'Pour limewater into the test tube', h: ['lime', TUBE, THIRD], ok: () => !!limeT.get() },
     { t: 'Put marble chips in the boiling tube', s: 'Marble is calcium carbonate.', h: ['s_chips', BT, '3 marble chips'], ok: () => ves(v => amt(v, 'CaCO3 chips') > 0.5) },
     { t: 'Join the two tubes with the delivery tube', s: 'The bung goes in the boiling tube. The other end goes in the limewater.', h: () => { const d = thing('delivery'); return d.link && !d.link.to ? [null, limeT] : ['delivery', BT]; }, ok: () => L.items.some(i => i.link && i.link.to) },
-    { t: 'Add dilute hydrochloric acid to the marble chips', s: 'Then watch the limewater for a few seconds.', h: ['hcl', BT, THIRD], ok: () => did(/limewater turns milky/) },
+    { t: 'Add dilute hydrochloric acid to the marble chips', s: 'It fizzes: carbon dioxide is given off.', h: ['hcl', BT, THIRD], ok: () => did(/hydrochloric acid to Boiling tube|limewater turns milky/) },
+    { t: 'Wait and watch the limewater', s: 'The gas bubbles through it.', ok: () => did(/limewater turns milky/) || ves((v, i) => i.id === 'tube' && amt(v, 'CaCO3') > 0.02) },
     ask('What did you see?', 'The limewater went milky because of a white precipitate of…', 'calcium carbonate', 'calcium chloride', 'calcium hydroxide', 'carbon')], ['Carbon dioxide turns limewater milky', 'CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂', 'CO₂ + Ca(OH)₂ → CaCO₃ + H₂O']);
   const splint = () => L.items.some(i => i.state === 'lit'), lightIt = s => ({ t: 'Light a splint at the burner', s, h: ['splint', 'bunsen', 'Light the splint'], ok: splint });
   const acidT = at('the test tube', (v, i) => i.id === 'tube');
@@ -104,7 +105,8 @@
   guide(T2, 'metals', 'Displacing a metal', 'A more reactive metal takes the place of a less reactive one', ['goggles', 'rack', 'tube*2', 'cuso4', 'znso4', 'm_zn', 'm_cu'], [
     ...rackUp(2),
     { t: 'Pour copper(II) sulfate into one tube', h: ['cuso4', TUBE, THIRD], ok: () => ves(v => amt(v, 'Cu^2+') > 0.3) },
-    { t: 'Drop in zinc granules', s: 'Wait and watch the zinc, then the colour of the solution.', h: ['m_zn', has('the tube with copper(II) sulfate', 'Cu^2+', 0.1), '3 granules'], ok: () => did(/brown solid forms/) },
+    { t: 'Drop in zinc granules', h: ['m_zn', has('the tube with copper(II) sulfate', 'Cu^2+', 0.1), '3 granules'], ok: () => did(/zinc granule|brown solid forms/i) },
+    { t: 'Wait and watch the zinc', s: 'Then look at the colour of the solution.', ok: () => did(/brown solid forms/) || ves(v => amt(v, 'Cu') > 0.15 && amt(v, 'Zn^2+') > 0.1) },
     { t: 'Pour zinc sulfate into the other tube', h: ['znso4', TUBE, THIRD], ok: () => ves(v => amt(v, 'Zn^2+') > 0.3 && !amt(v, 'Zn') && amt(v, 'Cu^2+') < 0.01) },
     { t: 'Drop in copper', s: 'Watch. Does anything change?', h: ['m_cu', at('the tube with zinc sulfate', v => amt(v, 'Zn^2+') > 0.3 && !amt(v, 'Zn') && amt(v, 'Cu^2+') < 0.01), '3 pieces of copper'], ok: () => ves(v => amt(v, 'Cu') > 0.5 && !amt(v, 'Zn') && amt(v, 'Zn^2+') > 0.2) },
     ask('What does this show?', 'Copper does not react with zinc sulfate because…', 'copper is less reactive than zinc', 'copper is more reactive than zinc', 'zinc sulfate is insoluble', 'the solution is too cold')],
@@ -118,6 +120,58 @@
     ask('What does this show?', 'Chlorine displaces bromine and iodine because chlorine is…', 'more reactive', 'less reactive', 'a gas', 'coloured')],
   ['Bromine forms: the solution turns orange. Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂', 'Iodine forms: the solution turns brown. Cl₂ + 2I⁻ → 2Cl⁻ + I₂', 'Reactivity decreases down Group VII']);
   const acT = at('the tube with acid', v => amt(v, 'Cl^-') > 0.1 && !amt(v, 'Na^+')), alT = at('the tube with alkali', v => amt(v, 'Na^+') > 0.1);
+  /* ---------------- measuring: rate, electrolysis, chromatography ---------------- */
+  const vol = (v, a, b) => v.vol > a && v.vol < b, BK = at('an empty beaker', (v, i) => i.ves && /^b\d/.test(i.id) && i.placed && v.vol < 0.05), FL = at('an empty flask', (v, i) => i.id === 'flask' && i.placed && v.vol < 0.05);
+  const two = (id, t) => ({ t, h: [id, 'bench'], ok: () => L.all(id).filter(i => i.placed).length > 1 }), RIB = '3 pieces of ribbon', run = k => (L.runs || [])[k] || {}, syr = () => thing('syringe').fit, pack = () => thing('power');
+  const strongF = at('the flask with only acid', (v, i) => i.id === 'flask' && conc(v, 'H^+') > 0.8), weakF = at('the flask with acid and water', (v, i) => i.id === 'flask' && conc(v, 'Cl^-') > 0.3 && conc(v, 'Cl^-') < 0.7), halfF = at('the flask with 25 cm³ of acid', (v, i) => i.id === 'flask' && vol(v, 20, 30));
+  guide(T2, 'rate', 'Speed of a reaction', 'Collect a gas in a syringe and see how concentration changes the graph', ['goggles', 'flask*2', 'syringe', 'hcl', 'water', 'm_mg'], [
+    two('flask', 'Put both flasks on a bench'),
+    { t: 'Pour 50 cm³ of hydrochloric acid into one flask', h: ['hcl', FL, '50 cm³'], ok: () => ves((v, i) => i.id === 'flask' && vol(v, 45, 55) && conc(v, 'H^+') > 0.8) },
+    { t: 'Fit the gas syringe', s: 'All the gas now goes into the syringe.', h: ['syringe', strongF, 'Fit the bung in it'], ok: () => !!syr() },
+    { t: 'Drop in the magnesium', s: 'The timer starts by itself. Watch how steep the line is at the start.', h: ['m_mg', strongF, RIB], ok: () => !!run(0).n },
+    { t: 'Wait until the line is flat', s: 'A flat line means that no more gas is given off.', ok: () => !!run(0).done },
+    ask('Look at the graph', 'When was the reaction fastest?', 'at the start, where the line is steepest', 'in the middle', 'at the end, where the line is flat'),
+    { t: 'Pour 25 cm³ of acid into the other flask', h: ['hcl', FL, '25 cm³'], ok: () => !!halfF.get() || !!weakF.get() },
+    { t: 'Add 25 cm³ of distilled water', s: 'The volume is the same as before, but the acid is half as concentrated.', h: ['water', halfF, '25 cm³'], ok: () => !!weakF.get() },
+    { t: 'Move the gas syringe to this flask', h: ['syringe', weakF, 'Fit the bung in it'], ok: () => !!syr() && syr() === weakF.get() },
+    { t: 'Drop in the same amount of magnesium', s: 'Change only one thing at a time, so that it is a fair test.', h: ['m_mg', weakF, RIB], ok: () => !!run(1).n },
+    { t: 'Wait until this line is flat too', s: 'Compare the two lines.', ok: () => !!run(1).done },
+    ask('Compare the lines', 'With the less concentrated acid, the line is…', 'less steep, and it levels off at the same volume', 'less steep, and it levels off at half the volume', 'steeper, and it levels off at the same volume'),
+    ask('Explain it', 'Why is the reaction slower?', 'there are fewer acid particles in each cm³, so they collide with the magnesium less often', 'the acid particles have less energy, so they move more slowly', 'there is less magnesium to react'),
+  ], ['Rate = change in volume ÷ change in time', 'More concentrated: more particles in the same volume, so more frequent collisions', 'The magnesium is the same and the acid is in excess, so the final volume is the same', 'Try it with warm acid, or with marble chips']);
+
+  const cuB = has('the beaker with copper(II) sulfate', 'SO4^2-', 1), brB = has('the beaker with sodium chloride', 'Na^+', 10), on = t => () => { const p = pack(); return !!(p.cell && p.on && p.cell.t === t.get()); }, joined = t => () => { const p = pack(); return !!p.cell && p.cell.t === t.get(); };
+  guide(T2, 'electro', 'Electrolysis', 'Pass a current through two solutions and see what forms at each electrode', ['goggles', 'b100*2', 'power', 'cuso4', 'brine', 'bluelit'], [
+    two('b100', 'Put both beakers on a bench'),
+    { t: 'Pour copper(II) sulfate into one beaker', h: ['cuso4', BK, '50 cm³'], ok: () => ves(v => amt(v, 'Cu^2+') > 5) },
+    { t: 'Connect the carbon electrodes', s: 'Carbon conducts electricity and does not react.', h: ['power', cuB, 'Connect the carbon electrodes'], ok: joined(cuB) },
+    { t: 'Switch on the power pack', s: 'Watch both electrodes. The black one (−) is the cathode, the red one (+) is the anode.', h: () => (pack().on ? null : ['', 'power', 'Switch it on']), ok: () => on(cuB)() && did(/Passed a current/) },
+    ask('What did you see?', 'What forms at the cathode (−)?', 'copper, a pink-brown solid', 'oxygen, a colourless gas', 'hydrogen, a colourless gas'),
+    { t: 'Switch it off', s: 'If you leave it on, the blue colour fades as the copper ions are used up.', h: ['', 'power', 'Switch it off'], ok: () => !pack().on },
+    { t: 'Pour concentrated sodium chloride into the other beaker', h: ['brine', BK, '50 cm³'], ok: () => !!brB.get() },
+    { t: 'Connect the electrodes to this beaker', h: ['power', brB, 'Connect the carbon electrodes'], ok: joined(brB) },
+    { t: 'Switch on the power pack', s: 'Now there are bubbles at both electrodes.', h: () => (pack().on ? null : ['', 'power', 'Switch it on']), ok: () => on(brB)() && did(/Passed a current/) },
+    { t: 'Test the gas with damp blue litmus paper', s: 'Chlorine is toxic, so a real class does this in a fume cupboard.', h: ['bluelit', brB, 'Hold it damp at the mouth (tests the gas)'], ok: () => did(/bleached/) },
+    ask('Which gas is it?', 'The damp litmus paper was bleached. Which gas forms at the anode (+)?', 'chlorine', 'oxygen', 'hydrogen'),
+    { t: 'Switch it off', h: ['', 'power', 'Switch it off'], ok: () => !pack().on },
+    ask('And the cathode?', 'Which gas forms at the cathode (−) in concentrated sodium chloride?', 'hydrogen, because sodium is more reactive than hydrogen', 'chlorine, because the solution is concentrated', 'none: sodium metal forms there'),
+  ], ['Cathode (−): copper or silver if their ions are there; if not, hydrogen', 'Anode (+): a halogen if the solution is a concentrated halide; if not, oxygen', 'Concentrated NaCl gives H₂, Cl₂ and a solution of NaOH', 'Try copper electrodes in copper(II) sulfate: the blue colour stays the same']);
+
+  const sheetOf = () => thing('cpaper').st || {}, wetB = at('the beaker of water', (v, i) => /^b\d/.test(i.id) && i.placed && v.vol > 5);
+  guide(T2, 'chroma', 'Chromatography', 'Find out which dyes are in a green food colouring', ['goggles', 'b250', 'water', 'cpaper', 'dyes'], [
+    out('Put the beaker and the paper on a bench', 'b250', 'cpaper'),
+    { t: 'Pour 25 cm³ of distilled water into the beaker', s: 'Only a little: the water must stay below the pencil line.', h: ['water', BK, '25 cm³'], ok: () => !!wetB.get() },
+    { t: 'Put a spot of each dye on the pencil line', s: 'Use small spots, so that they do not run into each other.', h: ['dyes', 'cpaper', 'Put a small spot of each on the pencil line'], ok: () => !!sheetOf().spots },
+    ask('Think', 'Why is the start line drawn in pencil?', 'pencil does not dissolve in the solvent', 'pencil is easier to rub out', 'pencil makes the dyes move faster'),
+    { t: 'Stand the paper in the water', h: ['cpaper', wetB, 'Stand the paper in it'], ok: () => { const p = thing('cpaper'); return !!(p.parent && p.parent.ves); } },
+    { t: 'Wait for the water to rise', s: 'Watch the green spot. Take the paper out before the water reaches the top.', ok: () => !!sheetOf().end },
+    { t: 'Take the paper out', h: ['', wetB, 'Take the paper out'], ok: () => { const p = thing('cpaper'); return !!p.st && !p.parent; } },
+    { t: 'Lay it on the bench', h: ['cpaper', 'bench'], ok: () => { const p = thing('cpaper'); return !!p.placed && !p.parent; } },
+    { t: 'Measure the spots', s: 'Measure from the pencil line to the centre of each spot.', h: ['', 'cpaper', 'Measure the spots'], ok: () => !!sheetOf().read },
+    ask('What is in the green colouring?', 'The green colouring (G) contains…', 'dyes A and B', 'dye C only', 'dyes A, B and C', 'dyes B and C'),
+    ask('Work out an Rf value', 'Dye A moved 6.4 cm and the solvent moved 8.0 cm. The Rf value of dye A is…', '0.80', '1.25', '1.60', '6.40'),
+  ], ['Rf = distance moved by the dye ÷ distance moved by the solvent', 'Two spots at the same height as A and B: the green colouring is a mixture of A and B', 'A pure substance gives only one spot', 'Colourless substances need a locating agent']);
+
   guide(T2, 'ph', 'Indicators and pH', 'Acid, neutral and alkaline with universal indicator', ['goggles', 'rack', 'tube*3', 'ui', 'hcl', 'naoh', 'water'], [
     ...rackUp(3),
     { t: 'Pour hydrochloric acid into the first tube', h: ['hcl', TUBE, CM], ok: () => !!acT.get() }, { t: 'Pour distilled water into the second tube', h: ['water', TUBE, CM], ok: () => ves((v, i) => used('water')(v, i) && v.vol > 1) }, { t: 'Pour sodium hydroxide into the third tube', h: ['naoh', TUBE, CM], ok: () => !!alT.get() },

@@ -126,7 +126,7 @@
       const x = (i % COLS) * CW, y = ((i / COLS) | 0) * CH; g.save(); g.beginPath(); g.rect(x, y, CW, CH); g.clip();
       g.fillStyle = '#fdfcf6'; g.fillRect(x, y, CW, CH); g.fillStyle = HAZ[c.haz] || '#486e57'; g.fillRect(x, y, CW, 12); g.fillRect(x, y + CH - 6, CW, 6);
       g.fillStyle = '#16241d'; let px = 27, L; g.textBaseline = 'alphabetic';
-      do { g.font = `700 ${px}px ${FONT}`; L = wrap(g, c.n, CW - 58); px--; } while ((L.length > 2 || L.some(l => g.measureText(l).width > CW - 54)) && px > 14);
+      do { g.font = `700 ${px}px ${FONT}`; L = wrap(g, c.n, CW - 92); px--; } while ((L.length > 2 || L.some(l => g.measureText(l).width > CW - 88)) && px > 14);
       g.textAlign = 'center'; const y0 = y + (L.length > 1 ? 40 : 52); L.forEach((l, k) => g.fillText(l, x + CW / 2, y0 + k * (px + 3)));
       const f = c.f + (c.kind === 'sol' && c.f && c.id !== 'water' ? '(aq)' : '');
       if (f) rich(g, f, x + CW / 2, y + 106, f.length > 13 ? 22 : f.length > 9 ? 27 : 33, 800);
@@ -204,7 +204,9 @@
       const xc = A.x1 - (d.bay + 0.5) * bw, y = A.rows[d.row], z = A.z - (d.front != null ? 4.9 : d.row ? 2.1 : 3.4);
       HOME[d.id] = d.at.map(a => ({ p: W.V(xc - a, y, z), ry: Math.PI }));
       HOME[d.id].forEach(h => { P.base = W.mat4(h.p.x, h.p.y, h.p.z, 0, h.ry, 0); M[d.model](P); });
-      const mid = d.at.reduce((a, b) => a + b, 0) / d.at.length, w = Math.min(4.6, Math.max(2.3, d.n.length * 0.2));
+      const mids = APP.filter(q => q.bay === d.bay && q.row === d.row).map(q => q.at.reduce((a, b) => a + b, 0) / q.at.length), mid = d.at.reduce((a, b) => a + b, 0) / d.at.length;
+      // a label never covers the one next to it, or sticks out past the end of the shelf
+      const w = Math.min(4.6, Math.max(2.3, d.n.length * 0.2), 2 * (bw / 2 - 0.15 - Math.abs(mid)), ...mids.filter(m => Math.abs(m - mid) > 0.1).map(m => Math.abs(m - mid) - 0.12));
       cards.push({ t: d.n, x: xc - mid, y: d.row ? 14.42 : W.TOP - 0.02, z: d.row ? A.z - 4.1 : A.z - 6.64, ry: Math.PI, w, h: 0.52, flat: !d.row });
     });
     P.base = null; P.mesh(W.room, true);
@@ -237,31 +239,46 @@
   };
   const liqM = () => new T.MeshStandardMaterial({ transparent: true, roughness: 0.1, envMapIntensity: 0.9, depthWrite: false });
   const bitG = { ribbon: new T.BoxGeometry(0.34, 0.03, 0.07), foil: new T.BoxGeometry(0.24, 0.02, 0.2), granule: new T.IcosahedronGeometry(0.1, 0), chips: new T.DodecahedronGeometry(0.12, 0), turnings: new T.TorusGeometry(0.09, 0.025, 5, 9, 4.4), filings: new T.IcosahedronGeometry(0.035, 0), crystals: new T.IcosahedronGeometry(0.05, 0) };
+  // crystals grown from a solution: slanted for the hydrated salts, cubes for sodium chloride
+  const cryG = [new T.BoxGeometry(1, 0.62, 1.5), new T.BoxGeometry(1, 1, 1)]; cryG[0].applyMatrix4(new T.Matrix4().set(1, 0.45, 0.3, 0, 0, 1, 0, 0, 0, 0.2, 1, 0, 0, 0, 0, 1)); cryG[0].computeVertexNormals();
   const mix = (a, b, k) => { const f = s => Math.round(((a >> s) & 255) * (1 - k) + ((b >> s) & 255) * k) << s; return f(16) | f(8) | f(0); };
   K.mix = mix;
+  // strong colours are deep: the bright room light would wash them out. White stays white
+  const deep = (c, k) => { const r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255, m = Math.max(r, g, b, 1); return W.lin(c).multiplyScalar(1 - 0.62 * k * (m - Math.min(r, g, b)) / m); };
   // draw what is inside a vessel. it: { v, ves, disp, sus, dep, g }
   K.view = function (it) {
     const S = it.ves, v = it.v, n = it.view || (it.view = (() => {
-      const o = { liq: new T.Mesh(new T.BufferGeometry(), liqM()), lay: new T.Mesh(new T.BufferGeometry(), new T.MeshStandardMaterial({ roughness: 0.85 })), bits: new T.Group() };
-      o.liq.renderOrder = 4; o.lay.renderOrder = 3; [o.liq, o.lay, o.bits].forEach(m => { m.position.y = (S.y0 || 0) + (S.opaque ? 0.05 : 0); it.g.add(m); }); return o;
+      const o = { liq: new T.Mesh(new T.BufferGeometry(), liqM()), lay: new T.Mesh(new T.BufferGeometry(), new T.MeshStandardMaterial({ roughness: 0.85 })), bits: new T.Group(), cry: new T.Group() };
+      o.liq.renderOrder = 4; o.lay.renderOrder = 3; [o.liq, o.lay, o.bits, o.cry].forEach(m => { m.position.y = (S.y0 || 0) + (S.opaque ? 0.05 : 0); it.g.add(m); }); return o;
     })());
     const l = C.look(v), vol = it.disp;
     const y1 = vol > 0.02 ? Math.max(0.05, S.level(vol)) : 0; it.top = y1 + n.liq.position.y;
     n.liq.visible = y1 > 0;
     // a precipitate clouds the liquid, then sinks slowly
-    let pptN = 0, powder = 0; for (const k in v.m) { const s = C.SO[k]; if (!s || s.piece && !(it.dep && it.dep[k])) continue; if (s.ppt) pptN += v.m[k]; else if (!s.metal) powder += v.m[k]; }
+    const cry = []; let pptN = 0, powder = 0; for (const k in v.m) { const s = C.SO[k]; if (!s || s.piece && !(it.dep && it.dep[k])) continue; if (s.ppt) pptN += v.m[k]; else if (!s.metal) { if (it.evs && it.evs.crystals) cry.push([k, v.m[k]]); else powder += v.m[k]; } }
     const metals = l.pieces.filter(p => !(it.dep && it.dep[p.k])), coat = l.pieces.filter(p => it.dep && it.dep[p.k]);
     const loose = metals.length ? 0 : coat.reduce((a, p) => a + p.n, 0);
-    const sus = pptN ? it.sus : powder ? it.sus * 0.5 : 0, cl = Math.min(0.95, l.ppt * sus);
+    const sus = pptN ? it.sus : powder ? it.sus * 0.5 : 0, cl = Math.min(0.97, (l.ppt ? 0.5 + l.ppt : 0) * Math.sqrt(sus));
     if (y1) {
       const key = y1.toFixed(3); if (n.key !== key) { n.liq.geometry.dispose(); n.liq.geometry = fillGeo(S, 0, y1); n.key = key; }
-      n.liq.material.color.copy(W.lin(mix(l.a > 0.06 ? l.col : 0xd8e9ee, l.pcol, cl))); n.liq.material.opacity = Math.max(cl, l.a > 0.06 ? 0.3 + l.a * 0.65 : 0.24);
+      const A = l.a > 0.06 ? Math.sqrt(l.a) : 0; n.liq.material.color.copy(deep(mix(A ? l.col : 0xd8e9ee, l.pcol, cl), Math.max(A * A, cl))); n.liq.material.opacity = Math.max(cl, A ? 0.24 + A * 0.72 : 0.24);
     }
     const sc = S.cap / 20, amtV = pptN || powder || loose ? (vol > 0.05 && pptN ? Math.min(vol * 0.35, (pptN * 1.6 + 0.12 * sc)) * (1 - it.sus * 0.85) : 0) + (powder + loose) * 0.16 + (powder + loose > 0.01 || (pptN && vol <= 0.05) ? 0.1 * Math.sqrt(sc) + pptN * 0.2 * (vol <= 0.05 ? 1 : 0) : 0) : 0;
     n.lay.visible = amtV > 0.01;
     if (n.lay.visible) {
       const h = Math.max(0.035, S.level(Math.min(S.cap * 0.8, amtV))), key = h.toFixed(3); if (n.lkey !== key) { n.lay.geometry.dispose(); n.lay.geometry = fillGeo(S, 0, h); n.lkey = key; }
-      n.lay.material.color.copy(W.lin(loose > pptN + powder ? C.SO[coat[0].k].col : v.T > 480 && !vol ? mix(l.pcol, 0xff6a2a, 0.35) : l.pcol));
+      n.lay.material.color.copy(deep(loose > pptN + powder ? C.SO[coat[0].k].col : v.T > 480 && !vol ? mix(l.pcol, 0xff6a2a, 0.35) : l.pcol, 0.8));
+    }
+    const ck = cry.map(c => c[0] + Math.ceil(Math.cbrt(c[1]) * 8)).join() + (cry.length ? Math.round(y1 * 25) : '');
+    if (n.ckey !== ck) {
+      n.ckey = ck; n.cry.children.slice().forEach(m => { n.cry.remove(m); m.material.dispose(); });
+      cry.forEach(([k, a], j) => {
+        const s = C.SO[k], cube = k === 'NaCl', cnt = Math.min(26, 5 + Math.ceil(a * 1.6)), sz = Math.min(0.2, 0.075 * Math.cbrt(a) + 0.03) * (cube ? 0.85 : 1), R = Math.max(0.12, S.at(Math.max(0.12, y1)) * 0.86 - sz), mt = new T.MeshStandardMaterial({ color: deep(s.col === undefined ? 0xffffff : s.col, 0.5), roughness: 0.12, envMapIntensity: 1.3, flatShading: true, transparent: true, opacity: 0.93 });
+        for (let i = 0; i < cnt; i++) {
+          const m = new T.Mesh(cryG[cube ? 1 : 0], mt), t = (i + j * 0.5) * 2.4, r = R * Math.sqrt((i + 0.4) / cnt), z = sz * (0.6 + ((i * 7) % 5) * 0.14); let h = 0; while (h < 1 && S.at(h) < r) h += 0.02;
+          m.scale.setScalar(z); m.position.set(Math.cos(t) * r, Math.max(h + z * 0.3, y1 - z * 0.12), Math.sin(t) * r); m.rotation.set((i * 1.3) % 0.7 - 0.3, i * 1.9, (i * 0.9) % 0.6 - 0.3); m.renderOrder = 5; n.cry.add(m);
+        }
+      });
     }
     // lumps of metal or marble
     const want = metals.map(p => p.k + Math.min(8, Math.max(1, Math.ceil(p.n / (p.k === 'Fe' ? 0.25 : 1.2))))).join() + '|' + coat.map(p => p.k + (p.n / (metals[0] ? metals[0].n + p.n : 1)).toFixed(1)).join();

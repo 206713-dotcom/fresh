@@ -126,7 +126,7 @@
   /* ---------------- your hand ---------------- */
   const hand = new T.Group(); camera.add(hand);
   function pose(it) {
-    const g = it.g, tn = Math.tan(camera.fov * me.zoom * Math.PI / 360) * 3.6, x = Math.min(1.75, tn * camera.aspect * 0.6), lie = it.d.lie, s = lie ? 0.62 : Math.min(0.62, 1.55 / Math.max(it.h, it.r * 1.7));
+    const g = it.g, tn = Math.tan(camera.fov * me.zoom * Math.PI / 360) * 3.6, x = Math.min(1.75, tn * camera.aspect * 0.6), lie = it.d.lie, s = lie ? 0.62 : Math.min(0.55, 1.4 / Math.max(it.h, it.r * 1.7));
     g.scale.setScalar(s); g.quaternion.identity();
     if (lie) { g.rotation.set(0, 1.95, 0.32); g.position.set(x * 0.92, -1.12, -3.3); } else { g.rotation.set(0.12, it.kind === 'rack' ? 0.5 : -0.12, 0); g.position.set(x, -0.62 - it.h * s * 0.55, -3.6); }
   }
@@ -241,7 +241,7 @@
   /* ---------------- what happens in a vessel ---------------- */
   // start (or go on with) watching a vessel after something was done to it
   function change(it, actn, o, fn) {
-    if (it.ep) report(it, true); let a = C.snap(it.v); it.sus = 1; const recs = fn() || []; if (o && o.solid) { const w = a.w; a = C.snap(it.v); if (w) a.w = w; } it.awake = 3.2; it.ep = { a, recs: recs.slice(), t: 0, next: 1.1, act: actn, said: new Set(), whys: new Set(), o: o || {} }; L.changed(); W.kick(3000);
+    if (it.ep) report(it, true); let a = C.snap(it.v); it.sus = 1; const recs = fn() || []; if (o && o.solid) { const w = a.w; a = C.snap(it.v); if (w) a.w = w; } it.awake = 3.2; if (L.closeUp) L.closeUp(it); it.ep = { a, recs: recs.slice(), t: 0, next: 1.1, act: actn, said: new Set(), whys: new Set(), o: o || {} }; L.changed(); W.kick(3000);
   }
   function report(it, end) {
     const e = it.ep; if (!e) return; if (heatOf(it)) e.hot = true;
@@ -276,7 +276,7 @@
       }
       const live = it.awake > 0 || hot || !calm, dv = v.vol - it.disp;
       if (Math.abs(dv) > 0.002) { it.disp += dv * (1 - Math.exp(-dt * 5)); if (Math.abs(dv) < 0.02) it.disp = v.vol; on = true; }
-      const ppt = it.sus > 0.13 && C.solidsIn(v).some(k => !C.SO[k].piece); if (ppt && it.awake <= 0.5) { it.sus = Math.max(0.12, it.sus - dt / 26); on = true; }
+      const ppt = it.sus > 0.31 && C.solidsIn(v).some(k => !C.SO[k].piece); if (ppt && it.awake <= 0.5) { it.sus = Math.max(0.3, it.sus - dt / 40); on = true; }
       if (live || on || it.dirty) { it.dirty = false; const h = held(); if (it.placed || it === h || it.out) K.view(it); }
       if (live) on = true;
     }

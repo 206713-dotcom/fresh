@@ -52,7 +52,7 @@
   const card = $('#guide'); let g = null, n = 0, sub = '', wrong = new Set(), stepped = 0, stay = -1, looking = null;
   const parse = s => { const [id, k] = s.split('*'); return { d: K.by[id], n: +(k || 1) }; };
   const haveIt = q => (q.d.id === 'goggles' ? !!L.goggles : L.all(q.d.id).length >= q.n);
-  function start(id) { g = G.find(x => x.id === id); if (!g) return; n = 0; stay = -1; looking = null; wrong = new Set(); from = L.notes[0] || null; L.titres = []; L.samples = []; L.counts = []; L.flameLast = null; const b = $('#book'); if (b.open) b.close(); W.board(g.t, g.steps.slice(0, 5).map((s, i) => `${i + 1}. ${s.t}`)); card.classList.remove('min'); draw(); history.replaceState(null, '', '#' + id); }
+  function start(id) { g = G.find(x => x.id === id); if (!g) return; n = 0; stay = -1; looking = null; wrong = new Set(); from = L.notes[0] || null; L.titres = []; L.samples = []; L.counts = []; if (L.drawRuns) { L.runs = []; L.drawRuns(); } L.flameLast = null; const b = $('#book'); if (b.open) b.close(); W.board(g.t, g.steps.slice(0, 5).map((s, i) => `${i + 1}. ${s.t}`)); card.classList.remove('min'); draw(); history.replaceState(null, '', '#' + id); }
   function stop() { g = null; card.hidden = true; L.find(null); history.replaceState(null, '', location.pathname + location.search); W.board(home[0], home[1]); }
   function go(k) { n = Math.max(0, k); wrong = new Set(); from = L.notes[0] || null; stepped = performance.now(); draw(); }
   // the step in three short lines: what to hold, what to click, what to choose
