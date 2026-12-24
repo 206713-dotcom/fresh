@@ -271,3 +271,20 @@ the opening scene, the picture near x = 720.
   spoken (`say`, `qn`, `an`). About five minutes, three questions, the last scene "Take this with you".
 - After changing a lecture, a film or a kit: `node scripts/check-beyond.mjs`, `node --test tests/beyond*.test.mjs`, then look at the
   changed scenes at 960 and at 390 px.
+
+## 9. Machines to play with (Play) and the Discover courses
+**Machines** are js/play/<group>.js, drawn by js/play.js (its list of fields is at the top): `Play.def(name, {…})` with a name, one line
+that says what to do, controls, a picture and up to three goals. `at` is the list of lectures it belongs to: it opens at the top of the
+first ones and gives a lecture its picture on the course map. In a lesson, `!lab <name>` places one. Rules:
+- Something moves under the finger within a second. The line says what to do, never what will be found out.
+- A goal is something to reach ("Make a full moon"), checked by the machine itself, and it can always be reached. Give each new
+  machine with goals a solver in tests/beyond-play-solve.mjs, which plays it to all its stars.
+- It must work at 390 px and at 1440 px. Give `tall` if the phone needs a taller picture.
+- After a change: `node scripts/build-beyond-play.mjs` (writes js/play-list.js), then with the repo served
+  `node scripts/beyond-play-pictures.mjs http://localhost:8000 <name>` (writes img/play/<name>.webp).
+
+**Discover** (`track: "discover"` in data/courses.json) has short lessons for anyone, with no mathematics needed to begin: `ai` (src/ai1.txt),
+`al` (src/al1.txt), `st` (src/st1.txt), `gm` (src/gm1.txt), `br` (src/br1.txt). A lesson has a `!guess`, at least one machine, short sections
+in plain words, and at least eight questions; no proofs, worked examples or formula list needed. Facts that can change carry their date.
+- `!guess Question | wrong | *right | wrong | why`: a puzzle to guess before reading. Older lectures have theirs in js/guess.js.
+- They have no films yet. When films/<part>.json exist, take the Discover filter off `Films.load` in js/app.js.

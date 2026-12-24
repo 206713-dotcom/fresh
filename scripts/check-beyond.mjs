@@ -179,6 +179,8 @@ for (const [c, p] of partsOf) {
   if (cover < FILM_COVER) note(`films/${p}.json: films for ${Math.round(cover * 100)}% of the part's lectures, at least ${FILM_COVER * 100}% expected`);
 }
 
+// the opening puzzles of the older lectures
+{ const w = {}; new Function('window', readFileSync(path.join(B, 'js/guess.js'), 'utf8'))(w); for (const [k, q] of Object.entries(w.BGUESS)) if (!BY.has(k)) note(`js/guess.js: no lecture ${k}`); else if (q.o.length < 3 || new Set(q.o).size < q.o.length || !q.o[q.a] || !q.y) note(`js/guess.js ${k}: needs three or more different answers and a reason`); }
 if (problems.length) { console.log(problems.join('\n')); console.log(`\n${problems.length} problem${problems.length === 1 ? '' : 's'}.`); process.exit(1); }
 console.log(`Checked ${stats.lectures} lectures (${stats.q} questions: ${stats.c} C, ${stats.n} N, ${stats.x} X, ${stats.m || 0} M, ${stats.w} Q) and ${stats.films} films (${stats.scenes} scenes).`);
 notices.forEach(n => console.log('Note: ' + n));

@@ -127,6 +127,8 @@
   function card(l) { const d = (store.get({})[l.n] || []).filter(Boolean).length, all = l.g && d >= l.g; return `<a class="play-card" href="#play/${l.n}"><img src="img/play/${l.n}.webp" width="480" height="300" loading="lazy" decoding="async" alt=""><span class="play-stars" aria-label="${l.g ? `${d} of ${l.g} goals` : ''}">${l.g ? Array.from({ length: l.g }, (_, i) => `<i class="${i < d ? 'on' : ''}">★</i>`).join('') : ''}</span><b>${esc(l.t)}</b><small>${esc(l.s)}</small></a>`; }
   // one machine for the day, the same for everyone
   const today = () => { const L = (window.PLAY_LIST || []).filter(l => l.g), n = Math.floor((Date.now() + 8 * 36e5) / 864e5); return L[(n * 37 + 11) % L.length]; };
+  // a row of machines for other pages: a different choice each day
+  function row(L, n) { const d = Math.floor(Date.now() / 864e5), M = L.filter(l => l.g), s = Math.max(1, Math.floor(M.length / n)), out = []; for (let i = 0; i < Math.min(n, M.length); i++) out.push(M[(d + i * s) % M.length]); return `<div class="play-row">${out.map(card).join('')}</div>`; }
   function page(view, h) {
     const GC = window.GC, L = window.PLAY_LIST || [], name = h.split('/')[1], l = lab(name), KIND = [...new Set(L.map(x => x.k))];
     if (l) {
@@ -142,6 +144,6 @@
     view.querySelector('.play-kinds').addEventListener('click', e => { const b = e.target.closest('[data-kind]'); if (!b) return; view.querySelectorAll('[data-kind]').forEach(x => x.classList.toggle('is-on', x === b)); view.querySelectorAll('[data-sec-kind]').forEach(x => { x.hidden = !!b.dataset.kind && x.dataset.secKind !== b.dataset.kind; }); });
     return null;
   }
-  window.Play = { kit, def(n, d) { DEF[n] = d; }, C, TAU, clamp, rng, STILL, mount, page, card, today, got, total, DEF };
+  window.Play = { row, kit, def(n, d) { DEF[n] = d; }, C, TAU, clamp, rng, STILL, mount, page, card, today, got, total, DEF };
   if (window.Labs) (window.PLAY_LIST || []).forEach(l => { if (l.f) Labs.add(l.n, el => mount(el, l.n)); });
 })();

@@ -1,5 +1,6 @@
 // Fresh Beyond, Play: every machine draws at every size without a mistake, and every goal can be reached.
 // node --test tests/beyond-play.test.mjs     The way to each goal is in beyond-play-solve.mjs.
+import { existsSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { machines } from '../scripts/build-beyond-play.mjs';
@@ -34,4 +35,7 @@ for (const name of Object.keys(out)) test(`${name}: draws on a phone, a tablet a
   const D = out[name].d; assert.ok(D.title && D.line, 'needs a title and a line'); assert.ok((D.goals || []).length >= 2, 'needs two or three goals');
   for (const w of [440, 620, 800]) { const r = robot(name, w).look(); assert.ok(!r.done.some(Boolean), `goal ${r.done.indexOf(true) + 1} is reached before anything is done`); if (D.step && (D.auto || D.ctl && Object.keys(D.ctl).some(n => n[0] === '!'))) { if (D.auto) r.S.run = 1; else { const b = Object.keys(D.ctl).find(n => n[0] === '!'); r.act(b.slice(1)); } r.run(3); } assert.equal([...r.bad].slice(0, 3).join(' | '), '', 'draws a number that is not one'); }
   const ways = SOLVE[name] || []; D.goals.forEach((q, i) => { assert.ok(ways[i], `no way to goal ${i + 1} (${q[0]}) in beyond-play-solve.mjs`); const r = robot(name); ways[i](r); assert.ok(r.done[i], `goal ${i + 1} not reached: ${q[0]}`); assert.equal([...r.bad].slice(0, 3).join(' | '), ''); });
+});
+test('every machine has its picture (scripts/beyond-play-pictures.mjs)', () => {
+  for (const l of Object.keys(out)) assert.ok(existsSync(new URL(`../beyond/img/play/${l}.webp`, import.meta.url)), `no beyond/img/play/${l}.webp`);
 });

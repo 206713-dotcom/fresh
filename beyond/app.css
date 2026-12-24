@@ -410,12 +410,9 @@ html.rv-on body { overflow: hidden; }
 @media (max-width: 1200px) { .lecture { grid-template-columns: 230px minmax(0, 1fr); } .rail.toc { display: none; } .lab-body { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 1800px) { .icon-btn.search-btn { display: none; } }   /* the search box itself is in the bar here */
 /* eleven courses in the bar: on a sideways tablet the search opens under it and GIS Points shows only its number */
-@media (min-width: 1101px) and (max-width: 1799px) { .bar { flex-wrap: wrap; column-gap: 10px; } .tabs a { padding: 0 11px; } .search { display: none; order: 12; flex: 1 1 100%; margin: 4px 0 8px; } .bar.search-open .search { display: block; } .bx-points span:not(.gisp-star) { display: none; } }
-@media (min-width: 1101px) and (max-width: 1175px) { .bar { column-gap: 4px; } .tabs { margin-left: 0; } .tabs a { padding: 0 3px; font-size: 13px; } }
-@media (min-width: 1176px) and (max-width: 1350px) { .bar { column-gap: 5px; } .tabs { margin-left: 0; } .tabs a { padding: 0 4.5px; font-size: 13.5px; } }
-@media (min-width: 1101px) and (max-width: 1350px) { .brand { font-size: 20px; } .tabs a i { display: none; } }
-@media (min-width: 1351px) and (max-width: 1440px) { .tabs a { padding: 0 8px; } }
-@media (min-width: 1441px) and (max-width: 1799px) { .tool span { display: none; } .tool { padding: 0 11px; } }
+@media (min-width: 1101px) and (max-width: 1799px) { .bar { flex-wrap: wrap; column-gap: 10px; } .search { display: none; order: 12; flex: 1 1 100%; margin: 4px 0 8px; } .bar.search-open .search { display: block; } .bx-points span:not(.gisp-star) { display: none; } }
+@media (min-width: 1101px) and (max-width: 1350px) { .brand { font-size: 20px; } .bar { column-gap: 6px; } .tabs { margin-left: 0; } .tabs a { padding: 0 12px; } .tool span { display: inline; } .tool svg { display: none; } .tool { padding: 0 9px; } }
+@media (min-width: 1351px) and (max-width: 1799px) { .tool span { display: inline; } .tool { padding: 0 11px; } }
 @media (max-width: 1100px) {
   :root { --stick: 0px; } .bar { position: relative; } .read-line { display: none; }   /* the bar may take two rows here, so the lecture strip is the sticky one */
   .search { display: none; order: 12; flex: 1 1 100%; margin: 4px 0 8px; } .bar.search-open .search { display: block; } .bar { flex-wrap: wrap; } .search-btn { display: inline-grid; }
@@ -639,3 +636,4 @@ main#view:focus, main#view:focus-visible { outline: none; }
 .la-side li.is-past { color: var(--text-2); } .la-side li.is-cur { border-color: var(--gold); background: rgba(232, 189, 98, .13); }
 .la-side .katex-display { margin: .2em 0; }
 @media (max-width: 600px) { .la-fig .la-play { position: static; margin: 8px 0 0; } }
+.katex.is-wide { display: block; max-width: calc(100vw - 72px); overflow-x: auto; overflow-y: hidden; padding: 3px 0; }
