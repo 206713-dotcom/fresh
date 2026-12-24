@@ -6,6 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><!-- figma:title --></title>
     <!-- figma:head-end -->
+    <script>
+      // This is the source page. Served as it is (not through Vite), it goes to the built site in app/.
+      if (!document.querySelector('script[src*="@vite"]') && /\/subjects\/sel\/(index\.html)?$/.test(location.pathname)) location.replace('app/' + location.hash);
+    </script>
   </head>
   <body>
     <!-- figma:body-start -->

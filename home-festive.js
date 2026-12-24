@@ -46,6 +46,9 @@
       new IntersectionObserver(([e]) => box.classList.toggle('is-away', !e.isIntersecting)).observe(host);
     }
   };
+  // The baubles on Five things swing only while they are on the screen
+  const how = document.querySelector('.fx-how');
+  if (how && 'IntersectionObserver' in window) new IntersectionObserver((es) => how.classList.toggle('is-away', !es[es.length - 1].isIntersecting)).observe(how);
   snow(opening, innerWidth < 700 ? 14 : 26);
   snow(document.querySelector('.fresh-home .site-footer'), innerWidth < 700 ? 10 : 18);
 })();
