@@ -124,7 +124,9 @@
        "lab": "e",
        "col": "rose",
        "dash": 1,
-       "at": 3
+       "at": 3,
+       "lx": 52,
+       "ly": 96
       }
      ],
      "say": "Here's a line, and a point b that isn't on it. Drop b straight down, like a shadow at noon. The place where it lands is called the projection, p. And the drop itself is the error, e. The two of them make a right angle."
@@ -187,7 +189,9 @@
        ],
        "lab": "e",
        "col": "rose",
-       "at": 0
+       "at": 0,
+       "lx": 14,
+       "ly": 120
       },
       {
        "v": [
@@ -305,7 +309,9 @@
        "lab": "e",
        "col": "rose",
        "dash": 1,
-       "at": 1
+       "at": 1,
+       "lx": -16,
+       "ly": 66
       }
      ],
      "say": "The same idea works for a plane. The shadow p lies in the plane, and the error stands straight up from it. So the error is at a right angle to every arrow in the plane at once. Two arrows are enough to check."
