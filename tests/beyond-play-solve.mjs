@@ -27,7 +27,7 @@ const S2 = {
   bend: [r => cup(r, 12), r => cup(r, 14), r => cup(r, 238)],
   dynamo: [r => { r.set('n', 40); wave(r); }, r => { r.set('n', 40); wave(r); }, r => { r.drag('x', r.w / 2, 100).run(3); }],
   radio: [r => tune(r, 702), r => { tune(r, 702); tune(r, 1053); tune(r, 1440); }, r => { r.set('R', 4); tune(r, 1053); }],
-  swing: [r => { r.set('b', 0); for (let i = 0; i < 12; i++) { let was = r.S.a; r.act('p'); r.run(1); while (!(was < 0 && r.S.a >= 0)) { was = r.S.a; r.run(1 / 60); } } r.run(2); }, r => { r.set('b', 0); r.set('T', 3.8).run(120); }, r => { r.set('b', 5); r.set('T', 2.6).run(60); }],
+  swing: [r => { r.set('b', 0); for (let i = 0; i < 12; i++) { let was = r.S.a; r.act('p'); r.run(1); while (r.S.run && !(was < 0 && r.S.a >= 0)) { was = r.S.a; r.run(1 / 60); } } r.run(2); }, r => { r.set('b', 0); r.set('T', 3.8).run(120); }, r => { r.set('b', 5); r.set('T', 2.6).run(60); }],
   string: [r => r.set('f', 6).run(2), r => r.set('f', 24).run(2), r => { r.set('T', 4); r.set('f', 36).run(2); }],
   siren: [r => r.set('v', .5).run(60), r => r.set('v', 1).run(60), r => r.set('v', 1.5).run(60)],
   lens: [r => { r.drag('u', r.w * .5 - 28 * r.w / 100, 100); }, r => r.drag('u', r.w * .5 - 21 * r.w / 100, 100), r => r.drag('u', r.w * .5 - 8 * r.w / 100, 100)],
@@ -165,4 +165,58 @@ const S8 = {
 const base = (r, i, to) => { for (let q = 0; q < 4 && r.S.q[i] !== to; q++) { const [x, y] = r.D.geo(i, r.w, r.h); r.tap(x, y); } };
 const light3 = (r, t, m) => { r.set('t', t); 'rgb'.split('').forEach((c, i) => r.set(c, m[i])); };
 const light = (r, sec) => { let T = 0; const old = r.D.now; r.D.now = () => T; for (let n = 0; n < 60 && r.S.T.length < 5; n++) { r.act('go'); while (r.S.run && r.S.s === 'wait') { T += 1000 / 60; r.run(1 / 60); } if (r.S.c === 'green') { T += sec * 1000; r.tap(r.w * .3, r.h * .4); } else while (r.S.run) { T += 1000 / 60; r.run(1 / 60); } } r.D.now = old; };
-export default { ...S1, ...S2, ...S3, ...S4, ...S5, ...S6, ...S7, ...S8 };
+const ring = (r, i) => { const [x, y, q] = r.D.geo(i, r.w, r.h); r.drag(i, x + r.S.D[i] * 8 * q, y); };
+const place = r => { const q = r.w / 600; r.tap(r.S.E[0] * q, r.S.E[1] * r.h / 370); };
+const moon = (r, a) => { const [x, y, q] = r.D.L(r.w, r.h); r.drag('m', x + q * Math.cos(a), y - q * Math.sin(a)); };
+const atHour = (r, i, t) => { const [x, y, q] = r.D.G(r.w, r.h), a = t / 24 * Math.PI * 2 - Math.PI / 2; r.drag(i, x + q * Math.cos(a), y + q * Math.sin(a)); };
+const S9 = {
+  quake: [r => ring(r, 0), r => { [0, 1, 2].forEach(i => ring(r, i)); place(r); }, r => { place(r); r.act('new'); place(r); }],
+  drift: [r => { r.set('v', 4); r.set('t', 125); }, r => { r.set('v', 3.8); r.set('t', 130); }, r => { r.set('v', 10); r.set('t', 50); }],
+  hotspot: [r => r.act('go').run(9), r => { r.set('v', 10); r.act('go').run(9); }, r => { r.act('go').run(3); r.act('turn'); r.run(9); }],
+  rain: [r => { r.set('r', 80); r.set('H', 2500); r.act('go').run(6); }, r => { r.set('r', 10); r.set('T', 30); r.set('H', 3000); r.act('go').run(6); }, r => { r.set('r', 80); r.set('H', 4000); r.act('go').run(6); }],
+  storm: [r => { r.set('l', 40); r.act('go').run(12); }, r => { r.set('l', -40); r.act('go').run(12); }, r => { r.set('l', 0); r.act('go').run(12); }],
+  tide: [r => moon(r, 0), r => moon(r, Math.PI / 2), r => { moon(r, 0); moon(r, Math.PI); }],
+  tsunami: [r => { r.set('dd', 5500); r.act('go').run(6); }, r => { r.set('dd', 4000); r.set('D', 3000); r.act('go').run(6); }, r => { r.set('dd', 3500); r.act('go').run(6); }],
+  climate: [r => r.set('g', 0), r => { for (let g = 60; g < 90; g++) r.set('g', g); }, r => { r.set('s', 90); for (let g = 80; g <= 100; g++) r.set('g', g); }],
+  snowball: [r => { r.set('s', 88); r.run(60); }, r => { r.set('s', 88); r.run(60); r.set('s', 100); r.run(60); }, r => { r.set('s', 88); r.run(60); r.set('s', 148); r.run(90); }],
+  tub: [r => r.act('go').run(20), r => { r.set('e', 15); r.act('go').run(20); }, r => { r.set('e', 0); r.act('go').run(20); }],
+  dating: [r => { r.set('a', 3.72); r.act('check'); }, r => { r.set('o', 'ash'); r.set('a', 7.82); r.act('check'); }, r => { r.set('o', 'zir'); r.set('a', 9.64); r.act('check'); }],
+  oneday: [r => { [0, 1, 2].forEach(i => atHour(r, i, r.D.h(i))); r.act('check'); }, r => { [0, 1, 2, 3, 4].forEach(i => atHour(r, i, r.D.h(i))); r.act('check'); }],
+};
+const beam = (r, i) => { const D = r.D, b = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 4], [1, 5], [2, 6], [3, 7], [1, 6], [5, 2], [2, 7], [6, 3]][i], A = D.pt(b[0], r.w, r.h), B = D.pt(b[1], r.w, r.h), t = i > 10 ? .3 : .5; r.tap(A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1])); };
+const gate = (r, want) => want.forEach((g, i) => { for (let n = 0; n < 5 && r.S.g[i] !== g; n++) { const p = r.D.G(r.w, r.h).g[i]; r.tap(...p); } });
+const here = r => { r.set('e', Math.round(r.S.t * 10) / 10); r.tap(r.S.p[0] * r.w, r.S.p[1] * r.h); };
+const S10 = {
+  aerofoil: [r => { for (let v = 20; v < 50; v += .5) r.set('v', v); }, r => r.set('a', 20), r => { r.set('a', 15); for (let v = 20; v < 26; v += .5) r.set('v', v); }],
+  bike: [r => { for (let g = 1; g < 4.4; g += .1) r.set('g', g); }, r => { r.set('h', 10); r.set('g', .6); }, r => { r.set('h', 18); r.set('g', 4.4); }],
+  truss: [r => { beam(r, 12); beam(r, 13); }, r => { beam(r, 12); beam(r, 13); beam(r, 8); beam(r, 10); r.set('m', 10); }, r => { for (const i of [11, 12, 13, 14]) beam(r, i); r.set('m', 14); }],
+  press: [r => { r.set('R', 40); r.act('p'); }, r => { r.set('R', 40); r.set('r', 1); r.set('F', 5); r.act('p'); }, r => { r.set('r', 6); r.set('R', 30); r.set('F', 60); for (let i = 0; i < 3; i++) r.act('ten'); }],
+  gates: [r => gate(r, ['or', 'nand', 'and']), r => gate(r, ['and', 'nor', 'or']), r => gate(r, ['and', 'nand', 'or'])],
+  sample: [r => { r.set('s', 20); r.set('b', 8); }, r => { r.set('f', 15); r.set('s', 16); }, r => { r.set('f', 20); r.set('s', 44); r.set('b', 8); }],
+  quiet: [r => { r.set('a', 100); r.set('l', 5); }, r => { r.set('a', 100); r.set('l', 2.5); }, r => { r.set('n', 'mix'); r.set('a', 100); r.set('l', 0); }],
+  gps: [r => r.set('e', Math.round(r.S.t * 10) / 10), r => here(r), r => { here(r); r.act('new'); here(r); }],
+  pilot: [r => { r.set('p', 3); r.act('go').run(12); }, r => { r.set('p', 5); r.set('v', 4); r.set('i', .5); r.act('go').run(12); }, r => { for (const p of [4, 6, 8, 10]) for (const v of [4, 5, 6, 7]) for (const i of [.5, 1, 2]) { if (r.done[2]) return; r.set('p', p); r.set('v', v); r.set('i', i); r.act('go').run(12); } }],
+  jam: [r => { r.act('b'); r.run(20); }, r => { r.set('a', 3); r.act('b'); r.run(30); }, r => { r.set('n', 16); r.act('b'); r.run(39); }],
+  fridge: [r => { r.set('c', 10); r.set('h', 30); }, r => { r.set('c', -30); r.set('h', 70); }, r => { r.set('c', -18); r.set('h', 25); }],
+  queue: [r => { r.set('c', 6); r.act('go').run(9); }, r => { r.set('l', 120); r.act('go').run(9); }, r => { r.act('go').run(9); r.set('m', 'own'); r.act('go').run(9); }],
+};
+const beat = r => { const G = r.D.G(r.w, r.h); for (let i = 0; i < 8; i++) if (r.S.x[i] === r.S.L[i][i]) r.tap(G.x + (i + .5) * G.q, G.y + 9.6 * G.q); };
+const roles = (r, want) => { want.forEach((v, i) => { if (r.S.r[i] !== v) r.tap(r.D.X(r.S, i, r.w), r.h * .6); }); r.act('c'); };
+const paintMap = r => { const L = r.D.land(r.S.m), c = L.Z.map(() => -1), go = i => i === c.length || [0, 1, 2, 3].some(q => { if ([...L.N[i]].some(j => c[j] === q)) return false; c[i] = q; if (go(i + 1)) return true; c[i] = -1; return false; }); go(0); c.forEach((q, i) => { for (let n = 0; n <= q; n++) r.tap(r.w * .02 + L.Z[i][0] * r.w * .96, r.h * .04 + L.Z[i][1] * r.w * .96); }); };
+const walk = (r, P) => P.forEach(i => r.tap(...r.D.P(r.D.WK[r.S.m].V[i], r.w, r.h)));
+const pal = (r, ...E) => E.forEach(([a, b]) => { r.tap(...r.D.V(a, r.w, r.h)); r.tap(...r.D.V(b, r.w, r.h)); });
+const S11 = {
+  hotel: [r => r.act('one').run(3), r => { r.set('m', 'ten'); r.act('ten').run(3); }, r => { r.set('m', 'bus'); r.act('dbl').run(3); }],
+  diagonal: [r => beat(r), r => { beat(r); r.act('add'); beat(r); }],
+  zeno: [r => { for (let i = 0; i < 6; i++) r.act('s'); }, r => r.set('t', 11.11), r => r.set('v', 11)],
+  flake: [r => r.set('n', 6), r => { r.set('m', 'in'); r.set('n', 5); }],
+  knights: [r => roles(r, [0, 1]), r => { r.set('p', 2); roles(r, [1, 0]); r.set('p', 3); roles(r, [0, 1, 0]); }, r => { r.set('p', 4); r.act('no'); }],
+  hail: [r => r.set('n', 27), r => r.set('n', 27), r => r.set('n', 80)],
+  fourcol: [r => paintMap(r), r => { r.set('m', 2); paintMap(r); }],
+  euler: [r => walk(r, [0, 1, 2, 3, 0, 2, 4, 3, 1]), r => { r.set('m', 'kon'); r.act('no'); }, r => { r.set('m', 'plus'); walk(r, [2, 0, 2, 1, 2, 3, 0, 1, 3]); }],
+  birthday: [r => { r.set('n', 60); r.act('one'); }, r => { r.set('n', 23); r.act('many'); }, r => { r.set('n', 70); r.act('many'); }],
+  oddice: [r => r.act('3'), r => { for (let m = 0; m < 4; m++) { r.set('m', m); r.act(String((m + 3) % 4)); } }],
+  friends: [r => { r.act('clr'); pal(r, [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7]); }, r => { r.act('clr'); pal(r, [0, 1], [2, 3], [4, 5], [6, 7]); }],
+  simpson: [r => { r.set('a', 100); r.set('b', 0); }, r => { r.set('a', 100); r.set('b', 0); }, r => { r.set('a', 0); r.set('b', 100); }],
+};
+export default { ...S1, ...S2, ...S3, ...S4, ...S5, ...S6, ...S7, ...S8, ...S9, ...S10, ...S11 };
