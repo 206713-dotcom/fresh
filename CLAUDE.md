@@ -282,6 +282,12 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 - Junyi's 3D astronomy atlas, put on Fresh at Linze's request (December 2026). It is a copy of dist/ from github.com/Junyi-chai/celestial-atlas: change it there first, run its tests there, then copy it over. Only index.html (the back button, Fresh's scripts), fresh.css and home-band.css differ here, and KaTeX's .ttf and .woff fonts are left out. On screens up to 1300 px wide the floating buttons show only on the Solar System overview, since every other view has text where they stand.
 - It is on the homepage under the Practical band, in Explore more and in the footer. Every view has an address (`#solar/mars`, `#learn/moon`; names in places.js). Do not link Twistor to it without its maintainer.
 
+### Fresh Beyond (beyond/)
+- University and olympiad maths and physics, past the syllabus: Calculus 1 to 3, Linear Algebra, The Proof Toolkit, Olympiad Problem Solving and Olympiad Physics. The format of lectures, films, pictures and labs is beyond/FORMAT.md; read it first.
+- Every lecture has notes with proofs, worked examples, at least 20 marked questions and its own film. All of it is original: never copy olympiad papers or textbooks. Work out every number answer a second time by a program before publishing.
+- After changing it run `node scripts/check-beyond.mjs` and `node --test tests/beyond*.test.mjs`, raise the file's `?v=` in beyond/index.html, and rebuild Freshly (`node scripts/build-freshly-index.mjs`, `node scripts/build-freshly-packs.mjs`).
+- The Planner does not list it.
+
 ### Since 1958: Beyond
 - The Fresh copy of the team's Since 1958 project. No mention of "NASA Space Apps Challenge" or "Abandoned but not Forgotten".
 - Credit Semin Cheon and Ian Lee as its makers.

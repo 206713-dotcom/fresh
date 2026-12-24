@@ -233,3 +233,32 @@ appeared, e.g. `'480+90*sin(1.2*t)'` (functions: sin cos tan exp ln sqrt abs sig
 - Physics exactly right, SI units, constants stated (e = 1.60 × 10⁻¹⁹ C, ε₀ = 8.85 × 10⁻¹² F m⁻¹, μ₀ = 4π × 10⁻⁷ H m⁻¹,
   mₑ = 9.11 × 10⁻³¹ kg, g = 9.81 m s⁻²), answers to sensible significant figures; every number computed, not guessed.
 - Original words and problems: never copy textbooks, past papers, OFM papers or Khan Academy.
+
+## 8. Linear Algebra, The Proof Toolkit and Olympiad Problem Solving
+Courses `linalg` (`src/la*.txt`), `oly-proof` (`src/pf*.txt`) and `oly-ps` (`src/ps*.txt`). They use everything above, and:
+- **Matrix answers**: `M: [marks] question = [[1],[2]]` (rows first; a column is a list of one-number rows). The student fills in a
+  grid, one box an entry; an entry may be typed as a fraction or an expression.
+- **Pictures in the notes**: `!fig {json} | caption`, on a board 960 wide and `h` high (default 380). One item, or
+  `{"items":[…],"h":…}`. Times are `t` in seconds; `"play":1` and `"end"` give a Play button. On a phone a picture centred in the
+  middle is cropped to its middle 600 (`"wide":1` keeps all of it, `"crop":1` crops several items too).
+- **Labs**: `!lab <name>`, some with choices after the name (`!lab geo inscribed cyclic`). They are in js/la-labs.js, js/ps-labs.js
+  and at the end of js/geo-kit.js.
+- Folded headings (`### Proof…`, `### Going deeper…`) fold everything up to the next heading, so a proof that is followed by a
+  picture or a key line is headed `### Why it is true: …` instead.
+
+**Items**, the same in the notes and in films. The list at the top of each file says what every field does:
+- js/la-kit.js: `plane`, `space3`, `matmul`, `pix`, `net`, `scatter`, `flow2`, `bars`, `mat`. i-hat green, j-hat rose, k-hat blue, the
+  vector in question gold, the moved grid lime.
+- js/ps-kit.js: `board`, `tromino`, `gnomon`, `stairs`, `graph`, `holes`, `fall`, `flips`, `numline`. Centred on (`cx`, `cy`).
+- js/geo-kit.js: `geo`, an exact construction. `def` lists the points and circles in order, each worked out from the ones before;
+  `draw` says what is shown; `runs` moves a point and the whole figure follows. Never type in a coordinate that can be constructed.
+
+**Film kind `la`**: `{kind:"la", h, t, side:[…], sat:[…], say, …}`. `t` is the item and its fields sit on the scene; or
+`items:[{t:…}, …]` for several (needed when an item has a field called `k` or `h`, which belong to the scene). `side` is a list
+of short lines on the right, and `sat` the sentence each one comes with; the picture then sits on the left, centred near x = 290.
+In a film every `at` is a sentence number from 0 (`2.5` is half way through the third). With `title` and `sub` in place of `h` it is
+the opening scene, the picture near x = 720.
+- Films talk to one student: contractions, short sentences, a question now and then, no digits or symbols in anything that is
+  spoken (`say`, `qn`, `an`). About five minutes, three questions, the last scene "Take this with you".
+- After changing a lecture, a film or a kit: `node scripts/check-beyond.mjs`, `node --test tests/beyond*.test.mjs`, then look at the
+  changed scenes at 960 and at 390 px.

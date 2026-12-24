@@ -170,7 +170,7 @@
     view.innerHTML = `<div class="hub">
       <section class="hero" aria-labelledby="heroH"><canvas id="heroArt" aria-hidden="true"></canvas>
         <div class="hero-copy"><p class="eyebrow">Fresh Beyond · University and Olympiad</p><h1 id="heroH">Mathematics and physics, <em>beyond</em> the syllabus.</h1>
-          <p class="lede">University calculus and olympiad physics, taught with the care of the best lecture courses: every definition, every theorem and its proof, every law with its derivation, worked examples, and problems marked as you type.</p>
+          <p class="lede">University calculus and linear algebra, the art of proof, olympiad problem solving and olympiad physics: every definition, every theorem and its proof, worked examples, pictures you can drag, and problems marked as you type.</p>
           <div class="hero-cta"><a class="btn" href="#${(STAGE.calc1 || IDX.stages[0] || { hash: 'start' }).hash}">Start Calculus 1 ${ARROW}</a><a class="btn ghost" href="#track-university" data-jump="track-university">Browse the courses</a></div>
           <div class="hero-facts">${[[IDX.stages.filter(S => S.all.length).length, IDX.stages.filter(S => S.all.length).length === 1 ? 'course' : 'courses'], [ALL.length, 'lectures'], [window.Films ? Films.count : 0, 'narrated films']].filter(x => x[0]).map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>
         <p class="hero-cap" id="heroCap" aria-hidden="true"></p></section>
@@ -436,7 +436,7 @@
   }
   function vAbout() {
     document.title = 'About · Fresh Beyond';
-    view.innerHTML = `<div class="page">${crumbs([['', 'About']])}<header class="page-head"><h1>About Fresh Beyond</h1><p>Fresh Beyond is the part of Fresh for students who want more than the school syllabus: university mathematics and olympiad physics, with more olympiad courses to come.</p></header>
+    view.innerHTML = `<div class="page">${crumbs([['', 'About']])}<header class="page-head"><h1>About Fresh Beyond</h1><p>Fresh Beyond is the part of Fresh for students who want more than the school syllabus: university mathematics, proofs and problem solving for mathematics olympiads, and olympiad physics.</p></header>
       <div class="prose panel"><h2>What is here</h2><ul>${IDX.stages.map(S => `<li><a href="#${S.hash}"><strong>${esc(S.label)}</strong></a>: ${esc(S.sub)} ${plural(S.topics.length, 'topic')}, ${plural(S.all.length, 'lecture')}.</li>`).join('')}</ul>
         <h2>How a lecture is built</h2><ul><li><strong>First look</strong>: the idea in plain words.</li><li><strong>Notes</strong>: definitions, theorems, proofs (folded until you open them), worked examples and a "going deeper" section.</li><li><strong>Films</strong> and <strong>labs</strong>: narrated films drawn live, and interactive graphs.</li><li><strong>Questions</strong>: multiple choice, numbers, formulas and written proofs, marked on your device.</li></ul>
         <h2>How formulas are marked</h2><p>When a question asks for a formula, your expression is read by a small maths parser (no code is ever run) and compared with the model answer at many random points. Equivalent forms all count. For an antiderivative, marked (+C), your answer may differ from the model by a constant on each interval.</p>
