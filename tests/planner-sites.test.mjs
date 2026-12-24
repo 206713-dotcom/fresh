@@ -33,6 +33,7 @@ const linked = (sid, re) => uniq(hashes(sid).flatMap((h) => find(h, re)));
      linked   the lessons the Planner links to, written the same way
      spare    lessons that are on the site but left out of the Planner on purpose
      src      where the site's code is (for the saved progress)
+     saves    how to tell that the site's code saves a key it puts together from pieces
      some     the site has no single list: only check that what the Planner links to is there */
 const EL = 'subjects/elements/js/el-curriculum.js', CS = 'subjects/igcse-cs', MA = 'subjects/mandarin/data/tree.json';
 const chinese = { src: ['subjects/mandarin'], on: () => lectures(MA), linked: () => uniq(['mandarin', 'chinese2', 'chinese1'].flatMap((s) => pages(s).flatMap((p) => p.ids || []))) };
@@ -53,6 +54,8 @@ const SITES = {
   coordsci: { src: ['subjects/coordinated-science'], on: () => uniq(files('subjects/coordinated-science').filter((f) => /\/content[^/]*\.js$/.test(f)).flatMap((f) => find(text(f), /\bid: ?'([BCP]\d+)'/g))), linked: () => linked('coordsci', /^\/topic\/([BCP]\d+)\//g) },
   music: { src: ['subjects/music'], on: () => find(text('subjects/music/lessons.js'), /\bchapter\('([\w-]+)'/g), linked: () => linked('music', /^quiz\.([\w-]+)$/g) },
   drama: { src: ['subjects/drama/js'], on: () => uniq(json('subjects/drama/data/tree.json').stages.flatMap((s) => s.topics.flatMap((t) => t.lectures.map((l) => l.id)))), linked: () => linked('drama', /^([a-z]\d-\d)$/g) },
+  ...Object.fromEntries(['french', 'spanish', 'malay', 'esl', 'art', 'photography'].map((s) => [s, { src: ['subjects/course-kit', `subjects/${s}/site.mjs`], on: () => uniq(json(`subjects/${s}/data/tree.json`).stages.flatMap((x) => x.topics.flatMap((p) => p.lectures.map((l) => l.id)))), linked: () => linked(s, /^([a-z]\d-\d+)$/g),
+    saves: (k, code) => code.includes("NS + '.q'") && code.includes(`ns: '${k.replace(/\.q$/, '')}'`) }])),
   mandarin: chinese, chinese2: chinese, chinese1: chinese,   // one site, three courses
   economics: { src: ['subjects/economics'], some: true, on: () => find(text('subjects/economics/catalog.js'), /"id":(\d{4}),"title"/g), linked: () => linked('economics', /^l(\d{4})/g) },
   history: { src: ['subjects/history.js', 'subjects/history-content.js'], some: true, on: () => find(text('subjects/history.js'), /^ {2}'?([\w-]+)'?: \[/gm), linked: () => linked('history', /^history-quiz\/([\w-]+)/g) },
@@ -86,7 +89,7 @@ for (const [sid, S] of Object.entries(SITES)) {
     }
     const code = S.src.flatMap((f) => (/\.\w+$/.test(f) ? [f] : files(f))).map(text).join('\n');
     // some sites write the key in two pieces: 'fresh:pe:aqa:' + 'quiz'
-    const saved = (k) => code.includes(k) || /^.+:/.test(k) && [...k.matchAll(/:/g)].some((m) => { const a = k.slice(0, m.index + 1), b = k.slice(m.index + 1).split(':')[0]; return code.includes(`'${a}'`) && (!b || new RegExp(`['"\`]${b}\\b`).test(code)); });
+    const saved = (k) => S.saves ? S.saves(k, code) : code.includes(k) || /^.+:/.test(k) && [...k.matchAll(/:/g)].some((m) => { const a = k.slice(0, m.index + 1), b = k.slice(m.index + 1).split(':')[0]; return code.includes(`'${a}'`) && (!b || new RegExp(`['"\`]${b}\\b`).test(code)); });
     const lost = uniq(asked).filter((k) => !saved(k));
     assert.deepEqual(lost, [], `the Planner reads ${lost.join(', ')} to tick sessions, but the site does not save it any more. Update count in planner-links.js`);
   });

@@ -14,7 +14,7 @@
   const I = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   const L = I('M15 5l-7 7 7 7'), R = I('M9 5l7 7-7 7'), D = I('M6 9l6 6 6-6'), T = I('M5 12.5l4.5 4.5L19 7.5');
   /* ---- the Planner: a button beside Menu on the opening picture, and a link at a lesson's end (Linze: "make sure it links to the planner nicely") ---- */
-  const me = document.currentScript, plan = me && !/\/(ielts|ielts-test|sat|pyquest)\//.test(location.pathname) ? new URL('../planner.html', me.src).href : '';   // those three are not in the Planner
+  const me = document.currentScript, plan = me && !/\/(ielts|ielts-test|sat|pyquest|psychology)\//.test(location.pathname) ? new URL('../planner.html', me.src).href : '';   // those are not in the Planner
   let from = false; try { if (/\/planner\.html/.test(document.referrer)) sessionStorage.setItem('fresh:nav:plan', '1'); from = sessionStorage.getItem('fresh:nav:plan') === '1'; } catch { /* a private window */ }
   const P = I('M5 5.5h14a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1zM4 10h16M8.5 3v4M15.5 3v4M9 15l2 2 4-4');
   if (plan) { const go = () => document.querySelectorAll('.wow-menu').forEach(m => { const a = document.createElement('a'); a.className = m.className.replace('wow-menu', 'wow-plan'); a.href = plan; a.innerHTML = P + '<span>Planner</span>'; m.before(a); }); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); }

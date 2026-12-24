@@ -178,6 +178,7 @@
     chinese2: { groups: [[0, 'Topic areas'], [4, 'Reading and writing'], [8, 'Listening and speaking'], [10, 'Language']] },
     drama: { groups: [[0, 'Written exam'], [7, PRACTICAL]] },
     art: { groups: [[0, 'Skills'], [6, PRACTICAL]] },
+    photography: { groups: [[0, 'Skills'], [7, PRACTICAL]] },
     ict: { groups: [[0, 'Paper 1: theory'], [10, 'Papers 2 and 3: practical tests']] },
     gp: { groups: [[0, 'Written exam'], [6, 'Coursework']] },
   };
