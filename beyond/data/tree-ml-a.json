@@ -1,0 +1,69 @@
+{
+ "course": "ml",
+ "part": "ml-a",
+ "files": [
+  "src/ml1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Learning from examples",
+   "lectures": [
+    {
+     "id": "ml-1-1",
+     "code": "1.1",
+     "title": "The best straight line",
+     "blurb": "Least squares, from two sides",
+     "mins": 50
+    },
+    {
+     "id": "ml-1-2",
+     "code": "1.2",
+     "title": "Do not fool yourself",
+     "blurb": "Overfitting, validation and honest scores",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Saying which kind",
+   "lectures": [
+    {
+     "id": "ml-2-1",
+     "code": "2.1",
+     "title": "Yes or no",
+     "blurb": "Logistic regression and gradient descent",
+     "mins": 50
+    },
+    {
+     "id": "ml-2-2",
+     "code": "2.2",
+     "title": "Neighbours, questions and Bayes",
+     "blurb": "Three classifiers without a gradient",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Machines that find their own way",
+   "lectures": [
+    {
+     "id": "ml-3-1",
+     "code": "3.1",
+     "title": "The network, opened up",
+     "blurb": "Hidden layers and backpropagation",
+     "mins": 50
+    },
+    {
+     "id": "ml-3-2",
+     "code": "3.2",
+     "title": "Without a teacher",
+     "blurb": "Clusters and directions",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,486 @@
+# Fresh Beyond, Climate Science.
+
+== cl-1-1
+S: Take a planet, 150 million kilometres from its star. How warm is it? With one law from 1884 and a line of algebra you get −18 °C. That is wrong by 33 degrees, and if it were right you would not be here. The missing 33 degrees come from gases that make up less than half a percent of the air.
+<<<
+## The bare planet
+!def Numbers | Sunlight at our distance: $S=1361$ W/m². Share sent back by clouds, ice and sand (**albedo**): $a=0.30$. Every warm body shines: $\sigma T^4$ per square metre, $\sigma=5.67\cdot10^{-8}$.
+!thm Balance | $\frac S4(1-a)=\sigma T_e^4$.
+### Proof
+The Earth catches light as a disc, $\pi R^2$, but shines from its whole surface, $4\pi R^2$. In balance $S(1-a)\pi R^2=4\pi R^2\sigma T_e^4$. $\blacksquare$
+### Worked example 1: minus eighteen
+Find $T_e$.
+Step 1. Taken in: $340\cdot0.70=238$ W/m².
+Step 2. $T_e=\left(\frac{238}{5.67\cdot10^{-8}}\right)^{1/4}=255$ K.
+Step 3. $-18$ °C. Measured at the ground: +15 °C. Satellites, however, see just these 255 K! Both are right: what the satellite sees is not the ground.
+## A blanket of glass
+!key **The greenhouse effect.** Sunlight (short waves) comes through the air. Heat from the ground (long waves) is swallowed by water vapour, CO₂ and methane, which send it on in **all** directions, half of it back down. N₂ and O₂ do nothing: a molecule of two like atoms has no charge to wave about.
+!fig {"t": "draw", "h": 270, "e": ["line 30 225 450 225 ink", "dash 30 110 450 110 blue", "text 90 97 blue |layer of air", "arrow 165 30 165 220 gold", "text 118 50 gold |sunlight 238", "arrow 255 220 255 116 red", "text 280 170 red |476", "arrow 350 104 350 36 red", "text 376 68 red |238", "arrow 410 116 410 218 red", "text 436 168 red |238", "text 240 248 ink |ground: 238 from the Sun and 238 from the air"]} | One layer that lets light through and swallows heat. It shines up and down alike. So the ground must shine twice as much.
+### Worked example 2: one layer
+How warm does the ground get under a layer that swallows all heat?
+Step 1. The top: the layer must send out 238, so it sends 238 down as well.
+Step 2. The ground: $\sigma T^4=2\cdot238$: $T=2^{1/4}\cdot255=303$ K, 30 °C. Too warm.
+Step 3. The real air lets some through: with the share $\varepsilon$ swallowed $T=T_e\left(\frac2{2-\varepsilon}\right)^{1/4}$. For 288 K one needs $\varepsilon=0.77$.
+### Worked example 3: three sisters
+Find $T_e$ for Venus ($S=2600$, $a=0.76$) and Mars ($S=590$, $a=0.25$). Really: 737 K and about 210 K.
+Step 1. Venus: $\left(\frac{156}{\sigma}\right)^{1/4}=229$ K. Mars: $210$ K.
+Step 2. Venus takes in **less** sunlight than we do, since its clouds are so bright. Yet lead melts there. Her air is 96% CO₂ and ninety times as heavy as ours.
+Step 3. Mars has CO₂ as well but hardly any air: no effect to speak of. We are in the middle.
+## Why more CO₂ still counts
+!key People like to say: "The CO₂ has long been swallowing all it can." At the middle of its band, yes. But first, the **edges** of the band widen. Second, what counts is the height from which the heat gets out into space at last. With more CO₂ this height rises, up there it is **colder**, and cold air shines less. Less goes out than comes in. So all below it must warm up.
+!thm Radiative forcing | $F=5.35\ln\frac C{C_0}$ W/m². Each **doubling** gives the same: 3.7.
+### Worked example 4: today
+From 280 ppm (before the steam engine) to 425. Find $F$ and compare it with a light bulb.
+Step 1. $5.35\ln1.518=2.23$ W/m². An old Christmas light on every square metre, day and night.
+Step 2. Over the whole Earth ($5.1\cdot10^{14}$ m²) $1.1\cdot10^{15}$ W: more than fifty times all the energy that humanity uses. The CO₂ warms far more than the fire from which it came.
+### Worked example 5: how long until balance?
+The upper ocean (70 m of water) has $C=3\cdot10^8$ J/m²K. It gives back $\lambda=1.2$ W/m² per degree. With what time constant does it follow?
+Step 1. $C\frac{dT}{dt}=F-\lambda T$, $\tau=\frac C\lambda=2.5\cdot10^8$ s.
+Step 2. $7.92$ years. The deep ocean behind it takes centuries. So part of the warming that belongs to today's air is still to come, if the air stays as it is.
+### Going deeper: the woman with the glass tubes
+In 1856, at a meeting in Albany, a man read out a paper, two pages long. It was by a woman, and she did not read it herself. Eunice Foote had taken two glass cylinders, an air pump and four thermometers. She filled them with different gases and laid them in the sun. The one with "carbonic acid gas" grew hottest by far, and took many times as long to cool. She wrote: an atmosphere of that gas would give to our earth a high temperature. Three years later John Tyndall in London measured with far better instruments which gases swallow heat; he became famous for it. Whether he knew of her work we do not know. In 1896 Svante Arrhenius sat down in Stockholm, in the middle of a sad divorce, and worked out by hand, for a year, from ten to a hundred thousand sums, what a doubling would do: 5 to 6 degrees. He thought it would take three thousand years, and that it would be rather nice in Sweden. Foote was forgotten until 2011, when a retired geologist came upon her two pages. She had also signed the first declaration of the rights of women in America. Her name is the fifth on the list.
+!exam Always say **where** you make the balance: at the top of the air, at the layer, or at the ground. Each must come out even.
+>>>
+F: \frac S4(1-a)=\sigma T_e^4 :: the bare planet
+F: T_s=T_e\left(\frac2{2-\varepsilon}\right)^{1/4} :: one grey layer
+F: F=5.35\ln\frac C{C_0} :: forcing by CO₂
+F: \tau=\frac C\lambda :: how slowly it follows
+W: Forgetting the 4 in $\frac S4$.
+W: "The ozone hole warms the Earth." Another story: ozone keeps off ultraviolet.
+W: "A greenhouse gas throws the heat back like a mirror." It swallows it and shines itself.
+N: [1] Find the average sunlight in W/m² that Earth takes in if $a=0.35$. Give your answer to 3 significant figures. = 221.162 ~ 0.6
+N: [2] And $T_e$ in K in that case. Give your answer to 3 significant figures. = 249.909 ~ 0.6
+N: [2] The Moon: $a=0.12$. Find $T_e$ in K. Give your answer to 3 significant figures. = 269.572 ~ 0.6
+N: [2] Find the forcing in W/m² for 280 → 560 ppm. Give your answer to 3 significant figures. = 3.70834 ~ 0.006
+N: [2] And for 425 → 500 ppm. Give your answer to 3 significant figures. = 0.869476 ~ 0.0006
+N: [2] How many W/m² does ground at 288 K send out? Give your answer to 3 significant figures. = 390.079 ~ 0.6
+N: [2] Two layers that swallow all heat: $T=3^{1/4}T_e$. Find it in K for 255. Give your answer to 3 significant figures. = 335.599 ~ 0.6
+N: [2] The Sun gets brighter by 1%. By how many K does $T_e=255$ K rise? Give your answer to 3 significant figures. = 0.635123 ~ 0.0006
+N: [2] A planet twice as far from the Sun, same albedo: find $T_e$ in K from 255. Give your answer to 3 significant figures. = 180.312 ~ 0.6
+C: [1] Which gas does **not** make a greenhouse effect? | methane | water vapour | *nitrogen | CO₂ | Two like atoms.
+C: [1] Clear winter nights are colder than cloudy ones, because clouds | bring warmth | *shine heat back down | stop the wind | hold the Sun's light | You can feel it.
+C: [2] The upper air (stratosphere) has **cooled** while the ground warmed. This shows that the cause is | the Sun | *greenhouse gases | cities | chance | A brighter Sun would warm both.
+C: [2] Each further ppm of CO₂ has | the same effect | *a little less effect than the last | more effect | none | A logarithm.
+C: [2] Without an atmosphere but with the same albedo it would be | as warm | *33 degrees colder | 100 degrees colder | warmer | $T_e$.
+C: [2] Fresh snow on dark forest ground makes the place | warmer | *colder, since more light goes back | the same | drier | Albedo.
+C: [2] In balance a planet sends to space | more than it gets | *as much as it gets | nothing | only light | Else it warms or cools.
+X: [2] Find $T_e^4$ from the sunlight $S$, albedo $a$ and $s=\sigma$. (in S,a,s) = S*(1-a)/(4*s)
+X: [2] CO₂ grows from $C$ to $kC$. Find the forcing in units of 5.35 W/m². (in k) = ln(k)
+Q: [4] Explain the greenhouse effect to a friend who thinks that the band of CO₂ is "full".
++ light through, heat swallowed :: light|short|through|visible
++ gas shines in all directions, also down :: down|all directions|back
++ height of emission rises with more CO₂ :: height|higher|altitude|level
++ colder up there, less goes out, so warming until balance :: cold|less|balance
+A: Sunlight passes through the air, but the heat from the ground is swallowed by CO₂ and water vapour and sent on in all directions, also back down. Heat gets away for good only from a height above which little gas is left. With more CO₂ this height rises (and the band gets wider). There it is colder, so less is sent out. More comes in than goes out, until everything below has warmed up.
+Q: [3] Why is Venus hotter than Mercury, though Mercury is nearer to the Sun?
++ Mercury has no air :: no air|no atmosphere|Mercury
++ Venus: thick CO₂ :: CO₂|CO2|carbon|thick
++ heat can hardly get out :: trap|greenhouse|get out|escape
+A: Mercury has practically no air; its night side is ice cold. Venus takes in even less sunlight, since her clouds are bright, but her thick air of CO₂ lets hardly any heat out. The ground heats up until enough gets away from the cold top: at 737 K.
+
+
+== cl-1-2
+S: CO₂ by itself is not the whole danger. A doubling alone brings one degree and a bit. But warm air holds more water vapour, and that is a greenhouse gas too. Ice melts, and dark water swallows more sunlight. The first degree calls for a second. How far does this go? The most important number in climate science has been hunted since 1896.
+<<<
+## Gain
+!def Planck | A warmer Earth shines more: $\lambda_0=4\sigma T_e^3\approx3.8$; with the profile of the air 3.2 W/m² per degree. A feedback takes away from this: $\lambda=\lambda_0-\sum\lambda_i$.
+!thm Sensitivity | Warming for a doubling of CO₂, in the long run: $\Delta T=\frac{3.7}{\lambda}=\frac{\Delta T_0}{1-f}$, with $f=\frac{\sum\lambda_i}{\lambda_0}$.
+### Worked example 1: adding up
+Water vapour (with its effect on the profile): +1.3. Ice and snow: +0.35. Clouds: +0.4. $\lambda_0=3.2$. Find $\Delta T$ without and with feedback.
+Step 1. Without: $\frac{3.7}{3.2}=1.16$ °C.
+Step 2. $\lambda=3.2-2.05=1.15$. $\Delta T=3.22$ °C.
+Step 3. Without clouds it would be 2.4. Half of the doubt in all of this hides in the clouds: low ones cool, high thin ones warm, and which will increase?
+!fig {"t":"chart","x":[0,0.95],"y":[0,12.5],"h":290,"lx":"feedback f","ly":"°C for a doubling","xt":[[0.4,"0.4"],[0.64,"0.64"],[0.8,"0.8"]],"yt":[[1.2,"1.2"],[3.2,"3.2"],[5.8,"5.8"]],"c":[{"f":"1.16/(1-x)","from":0,"to":0.904,"col":"red"}],"pts":[{"x":0.64,"y":3.22,"lab":"best guess","dx":-72,"dy":-12,"drop":1},{"x":0.8,"y":5.8,"lab":"a bit more feedback","dx":-138,"dy":-12,"drop":1}]} | Why the upper end is so hard to fix: near 1 a small error in f makes a huge one in the warming.
+### Worked example 2: a lopsided doubt
+$f=0.64\pm0.10$. Find the range of $\Delta T$ with $\Delta T_0=1.16$.
+Step 1. $f=0.54$: $2.5$; $f=0.74$: $4.46$ °C.
+Step 2. 0.7 downwards, 1.2 upwards. Doubt is no comfort: the surprises lie on the bad side.
+Step 3. The report of the world's scientists (IPCC, 2021): likely 2.5 to 4, best 3 °C.
+## Water vapour
+!thm Clausius and Clapeyron | Air can hold 7% more water vapour per degree: $e_s\propto e^{0.07\,T}$.
+### Worked example 3: heavier rain
+By how much does the vapour grow with 1.5 and with 3 degrees?
+Step 1. $e^{0.105}-1=11\%$; $e^{0.21}-1=23.4$%.
+Step 2. Average rain grows only by 2 to 3% per degree (the energy for evaporation is lacking), but the **heaviest** rain by 7% and more. In between it is dry for longer. Both come together: more droughts **and** more floods.
+Step 3. "But water vapour is the strongest greenhouse gas!" Yes. It rains out after 9 days, though. It cannot start anything; it follows the temperature, and makes it stronger.
+## Two planets in one
+### Worked example 4: snowball
+An Earth all in white has $a=0.62$. With the same greenhouse effect (+33 K), would it thaw?
+Step 1. $T_e=\left(\frac{340\cdot0.38}{\sigma}\right)^{1/4}=219$ K; at the ground 252 K, −21 °C. It stays white.
+Step 2. So with the **same** Sun there are two Earths, a blue one and a white one. Which one you have depends on its past.
+Step 3. Around 700 million years ago it was white, at least twice: scratched stones from glaciers lie at the equator of that time. It came free because volcanoes went on puffing CO₂, which no rain washed out, for millions of years.
+!fig {"t":"chart","x":[0.8,1.4],"y":[215,305],"h":300,"lx":"strength of the Sun (today 1)","ly":"K at the ground","xt":[[1,"1"],[1.2,"1.2"]],"yt":[[250,"250"],[288,"288"]],"c":[{"p":[[0.9,268],[0.93,276],[0.97,284],[1,288],[1.1,294],[1.2,298],[1.35,303]],"col":"blue","lab":"blue Earth","at":1.2,"dx":0,"dy":-14},{"p":[[0.82,239],[0.9,245],[1,251],[1.1,257],[1.2,262],[1.27,266]],"col":"t","lab":"white Earth","at":1.1,"dx":26,"dy":26},{"p":[[0.9,268],[0.94,264],[1,262],[1.1,262],[1.2,264],[1.27,266]],"col":"dim","dash":1}],"pts":[{"x":1,"y":288,"lab":"we","dx":-24,"dy":-8,"col":"red"},{"x":0.9,"y":268,"lab":"tips","dx":-38,"dy":4,"col":"red"},{"x":1.27,"y":266,"lab":"thaws","dx":8,"dy":4,"col":"red"}]} | A sketch, not to scale. Between the red points there are two states. Whoever falls off the upper branch does not come back by the same way.
+!def Tipping | A change that goes on by itself once a threshold is passed, and does not turn back when the push does. Candidates: the ice of Greenland and West Antarctica, the warm-water corals, the Amazon forest, the Atlantic current.
+### Worked example 5: ice that goes down with itself
+The ice of Greenland is 3 km thick. Its top is cold because it is high: 6.5 °C per km. It melts and becomes 500 m lower. How much warmer is it at the top?
+Step 1. $0.5\cdot6.5=3.25$ °C, without any change of climate.
+Step 2. So it melts even faster: a feedback of height. Its point of no return is guessed to lie between 0.8 and 3 °C of warming. All of it: 7 m of sea.
+Step 3. That would take a thousand years and more. But the decision would fall in this century.
+### Going deeper: ice remembers
+In the ice of Antarctica lie bubbles of old air. Whoever drills three kilometres down gets eight hundred thousand years, layer on layer; one can hear it crackle in a glass of whisky, a researcher said, and that gave Claude Lorius the idea one evening in 1965 that the air in there might still be the old one. At Vostok, where the thermometer once fell to −89 °C, Soviet and French drilled together in the middle of the Cold War, and American planes brought the ice out. In 1987 the curves lay on the table: temperature and CO₂, up and down together through a whole ice age. Between 180 and 300 ppm, never more. The beat comes from the orbit of the Earth, as Milutin Milankovitch had worked out, in part as a prisoner of war. But the change in sunlight is far too weak by itself. It starts things off; the sea then gives off CO₂, the ice shrinks, and these make it large. "But the CO₂ comes **after** the warming!" In part, yes: there it was the amplifier. Today we give it out ourselves, and it is the push. The line that went up and down between 180 and 300 for eight hundred thousand years stands at 425.
+!exam A **positive** feedback is one that strengthens, not one that is good. Name the chain and close it: warmer → less ice → darker → more light swallowed → warmer.
+>>>
+F: \Delta T=\frac{\Delta T_0}{1-f} :: gain
+F: \Delta T=\frac F\lambda :: warming in balance
+F: e_s\propto e^{0.07\,\Delta T} :: seven per cent a degree
+W: Taking "positive" for "good".
+W: "Water vapour is stronger, so CO₂ does not matter." It follows; CO₂ leads.
+W: Thinking that what melts at one temperature freezes again at the same.
+N: [1] $F=3.7$, $\lambda=1.0$: find the warming in °C. = 3.7 ~ 0.015
+N: [2] $\Delta T_0=1.16$, $f=0.5$. Find $\Delta T$ in °C. = 2.32 ~ 0.0093
+N: [2] $\Delta T=4$, $\Delta T_0=1.16$. Find $f$. = 0.71 ~ 0.0028
+N: [2] By how many % does saturated vapour grow for 2 °C (7% per degree, exponential)? Give your answer to 3 significant figures. = 15.0274 ~ 0.06
+N: [2] $4\sigma T^3$ at 255 K: find it in W/m²K. Give your answer to 3 significant figures. = 3.76066 ~ 0.006
+N: [2] 425 ppm for ever, sensitivity 3 °C per doubling. Find the warming in °C. Give your answer to 3 significant figures. = 1.80611 ~ 0.006
+N: [2] How many ppm for 2 °C at a sensitivity of 3 (from 280)? Give your answer to 3 significant figures. = 444.472 ~ 0.6
+N: [2] Ice sheet: top 800 m lower, 6.5 °C per km. How much warmer in °C? = 5.2 ~ 0.021
+N: [2] $a$ falls from 0.30 to 0.29. By how many W/m² more is taken in? Give your answer to 3 significant figures. = 3.4025 ~ 0.006
+C: [1] Less ice → darker → warmer → less ice is a | negative feedback | *positive feedback | balance | tide | It strengthens.
+C: [1] The strongest **negative** feedback is | clouds | ice | *a warmer Earth shines more | plants | Planck.
+C: [2] The Arctic warms three to four times as fast as the rest, partly since | the Sun is near | *ice and snow vanish | people live there | the sea is salt | Dark sea instead of white ice.
+C: [2] Permafrost that thaws gives off | oxygen | nitrogen | *CO₂ and methane | ozone | One more feedback.
+C: [2] After a volcano (1991, Pinatubo) it cooled by 0.5 °C for two years. This helped to | prove the models wrong | *test the feedback of water vapour | cool for good | make ozone | The air dried just as predicted.
+C: [2] Between two states a system stays where it was. This is called | resonance | *hysteresis | noise | gain | Two answers to one Sun.
+C: [2] $f$ near 1 would mean | no warming | *a runaway | cooling | an exact forecast | Division by nearly zero.
+X: [2] $F$ (W/m²) acts, $L$ (W/m² per degree) is Planck, $a$ and $b$ are two feedbacks. Find the warming. (in F,L,a,b) = F/(L-a-b)
+X: [2] Sensitivity $s$ per doubling: find the warming for CO₂ that is $k$ times as high. (in s,k) = s*ln(k)/ln(2)
+Q: [4] "In the ice cores CO₂ comes after the temperature. So it cannot be the cause today." Answer.
++ the ice ages begin with the Earth's orbit :: orbit|Milankov|sun
++ then the sea gives off CO₂, which strengthens :: ocean|sea|strength|amplif|feedback
++ without CO₂ the size cannot be explained :: size|too weak|explain|half
++ today we put it in directly, it leads :: today|we|human|burn
+A: The ice ages were started by small changes of the Earth's orbit. The warming sea then gave off CO₂, and that warmed the whole globe further: CO₂ was an amplifier. The orbit alone is much too weak to explain the size. A gas works whatever its source. Today it comes first, from coal, oil and gas, and the temperature follows.
+Q: [3] Why does warming bring both more floods and more droughts?
++ air holds 7% more water per degree :: 7|seven|holds|vapour
++ heaviest rain gets heavier :: heav|rain|flood
++ air sucks soil dry, longer gaps :: dry|soil|evapor|longer|gap
+A: Warm air can take up 7% more vapour per degree. When it rains hard, more comes down at once. On the other hand thirstier air draws more water from the soil, and it takes longer until it is full again. So wet hours get wetter, dry spells longer and drier.
+
+
+== cl-2-1
+S: Why is there a belt of deserts round the Earth, at the same distance from the equator in north and south? Why do the winds there blow from the east, so that Columbus got across, and further north from the west, so that he got home? One warm equator and one spin are enough to explain it.
+<<<
+## Warm in the middle, cold at the ends
+!key The tropics take in more than they send out, the poles less. Air and sea carry the difference, about 5 petawatt, to the poles. Without them the tropics would be some 14 °C hotter, the poles 25 °C colder. **Weather is the Earth evening itself out.**
+!def Hadley cell | At the equator warm, moist air rises, cools, and rains (rainforest). High up it flows towards the poles, sinks dry at 30° (deserts), and streams back along the ground: the **trade winds**.
+!thm Coriolis | On a turning Earth all that moves is pushed aside: $f=2\Omega\sin\varphi$, to the right in the north, to the left in the south. $\Omega=7.29\cdot10^{-5}$ /s.
+### Worked example 1: does the bathtub care?
+Find the sideways acceleration (a) for the water in a basin at 50° N moving at 0.1 m/s, (b) for a wind of 20 m/s. Compare with a tilt of the basin by one degree, and for the wind how far it is pushed aside in a day.
+Step 1. $f=2\cdot7.29\cdot10^{-5}\cdot0.766=1.12\cdot10^{-4}$ /s.
+Step 2. (a) $1.1\cdot10^{-5}$ m/s². A tilt of one degree: $9.81\cdot0.0175=0.17$: fifteen thousand times as much. The basin decides, not the Earth.
+Step 3. (b) $2.2\cdot10^{-3}$. That turns a wind right round within $\frac{2\pi}f=15.6$ hours. What lasts for days feels the spin. What lasts for a minute does not.
+!thm Geostrophic wind | Far above the ground the wind does not blow from high to low but **along** the lines of equal pressure: $v=\frac1{\rho f}\frac{\Delta p}{\Delta x}$.
+### Worked example 2: read a weather map
+At 50° N two lines 4 hPa apart lie 250 km from each other, $\rho=1.2$. Find the wind.
+Step 1. $\frac{400}{250\,000}=1.6\cdot10^{-3}$ Pa/m.
+Step 2. $v=\frac{1.6\cdot10^{-3}}{1.2\cdot1.12\cdot10^{-4}}=11.9$ m/s, 43 km/h. The closer the lines, the stronger the wind.
+Step 3. In the north: with the wind at your back the low is on your **left** (Buys Ballot, 1857). Try it.
+!fig {"t": "draw", "h": 310, "e": ["arc 240 290 230 0 180 ink", "line 10 290 470 290 ink", "text 240 304 dim |equator", "text 240 48 ink |pole", "arrow 36 280 60 192 red", "text 104 264 red |rises: rain", "arrow 444 280 420 192 red", "text 376 264 red |rises: rain", "text 240 188 gold |30°: air sinks, desert", "arrow 330 222 180 222 t", "text 255 240 t |trade winds from the east", "arrow 175 138 305 138 blue", "text 240 124 blue |west winds, storms", "arrow 275 90 205 90 dim", "text 250 78 dim |cold east winds"]} | From the equator to the pole: rain, desert, west winds. The same pattern lies mirrored in the south.
+## Water makes the storm
+!thm Lapse rate | Rising air cools: dry by $\frac g{c_p}=9.8$ °C per km. As soon as clouds form, heat is set free: only about 5 to 6 °C per km.
+### Proof
+A parcel gives its heat for the work against the weight: $c_p\,dT=-g\,dz$. $\blacksquare$
+### Worked example 3: warm wind behind the mountain
+Air at 20 °C comes to a range of 3000 m. From 1000 m up clouds form (5.5 per km), it rains out, and on the other side it comes down dry. How warm is it there?
+Step 1. Up: $20-9.8=10.2$; $10.2-2\cdot5.5=-0.8$ °C.
+Step 2. Down: $-0.8+3\cdot9.8=28.6$ °C. Warmer by 8.6 and bone-dry: foehn, chinook, "snow-eater".
+Step 3. Where did the heat come from? From the water: it was put in as vapour over the sea.
+### Worked example 4: the engine of a hurricane
+The sea is 28 °C (301 K), the top of the storm −70 °C (203 K). It draws $5\cdot10^{14}$ W from the sea. How much can become wind at most?
+Step 1. Carnot: $\eta=1-\frac{203}{301}=0.33$.
+Step 2. $163$ TW at the very most, some eight times what all of humanity uses.
+Step 3. It needs the sea at 26 °C or more. Over land it starves. Each degree lets the strongest winds grow by about 5%; and the damage grows about with the third power of the wind or faster.
+## The seesaw of the Pacific
+!key **El Niño.** Usually the trades push warm water to Indonesia, and cold water rises off Peru. Every two to seven years the trades weaken; the warm water sloshes back; the rain moves with it. Drought in Australia and Indonesia, floods in Peru, and the whole world is 0.1 to 0.2 °C warmer. That is why a single hot year proves little, and thirty years a great deal.
+### Worked example 5: signal and noise
+It warms by 0.2 °C in ten years; single years scatter by ±0.1 °C. Is a year warmer than the one before? And than the one ten years ago?
+Step 1. From one year to the next: +0.02 with a scatter of $0.1\sqrt2=0.14$. Chance to be warmer: 56%. Almost a coin.
+Step 2. Over ten years: $\frac{0.2}{0.14}=1.41$ standard deviations: 92%.
+Step 3. "It has not warmed since 1998" was said for years. That was the year of a great El Niño. Whoever picks the start can prove anything.
+### Going deeper: a forecast by hand
+Lewis Fry Richardson was a Quaker and would not shoot; so in 1916 he drove an ambulance in France. Between journeys, in the wet straw of a barn, he worked out a weather forecast for a single place, by hand, from the laws of physics: six hours ahead. It took him about six weeks. The result was wildly wrong: the pressure was to rise by 145 hPa. In the Battle of Champagne his papers got lost and turned up months later in Belgium under a heap of coal. He published it all the same, mistake and all, with a dream: a round hall like a theatre, a map of the world painted on its walls, and in it 64 000 people who calculate, each his own little patch, and in the middle a conductor who throws rosy light on those who are too fast and blue on those who lag behind. In 1950 the first computer did it, in about 24 hours for 24 hours. Today a forecast for six days is as good as one for three was forty years ago. In 2006 Peter Lynch found Richardson's mistake: the numbers at the start had not been smoothed. With that, his sum comes out right. When he learnt that his work on the air was of use for poison gas, Richardson gave it up, and spent the rest of his life trying to find out by mathematics why there are wars.
+!exam Warm air rises, but the wind that counts is the one that is **turned**. Give the direction by where the wind comes **from**.
+>>>
+F: f=2\Omega\sin\varphi :: Coriolis
+F: v=\frac1{\rho f}\frac{\Delta p}{\Delta x} :: wind along the isobars
+F: \Gamma_d=\frac g{c_p}=9.8\text{ K/km} :: rising dry air
+W: "The Coriolis force decides which way the bath drains."
+W: "Hot air rises, so it is warmer on a mountain." It cools while it expands.
+W: Taking weather for climate.
+N: [1] Dry air rises by 2.5 km. By how many °C does it cool (9.8 per km)? = 24.5 ~ 0.098
+N: [2] Find $f$ at 30° in units of $10^{-5}$ /s. = 7.29 ~ 0.029
+N: [2] $\frac{\Delta p}{\Delta x}=2\cdot10^{-3}$ Pa/m, $\rho=1.0$, $f=10^{-4}$. Find $v$ in m/s. = 20 ~ 0.08
+N: [2] Air at 15 °C goes over 2000 m: clouds from 500 m (6 per km), dry down again. How warm in °C? = 20.7 ~ 0.083
+N: [2] 1 kg of vapour condenses (2500 kJ) in 100 kg of air ($c_p=1.0$ kJ/kg K). By how many °C does it warm? = 25 ~ 0.1
+N: [2] 30 mm of rain fall on 100 km². How many million tonnes of water? = 3 ~ 0.012
+N: [2] How much heat did this set free, in $10^{15}$ J (2.5 MJ per kg)? = 7.5 ~ 0.03
+N: [2] Wind energy goes with $v^3$. By which factor does it grow from 40 to 60 m/s? Give your answer to 3 significant figures. = 3.375 ~ 0.006
+N: [2] Sea 303 K, top 200 K. Find the greatest efficiency in %. Give your answer to 3 significant figures. = 33.9934 ~ 0.06
+C: [1] The great deserts lie at 30°, since the air there | rises | *sinks | stands still | is cold | Sinking air gets warm and dry.
+C: [1] A sea breeze by day blows | from land to sea | *from sea to land | upwards only | along the coast | Land heats up faster.
+C: [2] Hurricanes never form right at the equator, because there | it is too cold | *the Coriolis effect is zero | there is no rain | ships are lacking | Nothing makes them turn.
+C: [2] The monsoon is like | a hurricane | *a huge sea breeze lasting half a year | a foehn | El Niño | Asia heats up in summer.
+C: [2] The jet stream blows from west to east because of | the Sun's path | *the temperature difference between south and north and the spin | the Moon | the mountains | Thermal wind.
+C: [2] A flight from New York to London is shorter than back, mainly since | the Earth turns below it | *of the jet stream | it goes downhill | of the time zones | A tail wind.
+C: [2] In the north the air round a low turns | clockwise | *anticlockwise | not at all | either way | Pushed to the right on its way in.
+X: [2] Air of temperature $T$ climbs $h$ km dry (rate $a$ per km), then $k$ km in cloud (rate $b$), then all the way down dry. How warm does it arrive? (in T,k,a,b) = T-k*b+k*a
+X: [2] Pressure falls by $p$ over the distance $x$; density $r$, Coriolis $f$. Find the wind. (in p,x,r,f) = p/(x*r*f)
+Q: [4] Why are there rainforests at the equator and deserts at 30°? Follow one parcel of air.
++ warm moist air rises at the equator :: rise|equator|warm
++ cools, water condenses: rain :: cool|condens|rain
++ flows polewards high up, sinks at 30° :: sink|30|descend
++ warms and is dry; flows back as trade wind :: dry|warm|trade
+A: At the equator the Sun heats air over wet ground. It rises, cools, and its water falls as rain. High up it flows off towards the poles, now dry. At about 30° it sinks, is pressed together and warms up, so that no cloud can form: desert. Along the ground it flows back to the equator as the trade wind and takes up water again over the sea.
+Q: [3] "They cannot even forecast next week's weather, and want to know the climate in 2100?" Answer.
++ weather depends on the start (chaos) :: start|chaos|initial
++ climate is the average, set by energy balance :: average|statist|balance|energy
++ a comparison: summer/winter, dice :: summer|dice|coin|season
+A: Weather is a single throw: tiny errors at the start grow, and after two weeks nothing is left. Climate is the average over many throws, and this follows from the energy balance. I do not know whether it will rain on 3 July, but I do know that July will be warmer than January.
+
+
+== cl-2-2
+S: More than nine tenths of the extra heat go into the sea. If all that the upper ocean took up between 1955 and 2010 were suddenly let loose into the lowest ten kilometres of the air, these would become some 36 degrees hotter. The sea is our great protector. It is also a creditor, and it does not forget.
+<<<
+## Where the heat goes
+### Worked example 1: water against air
+Heat needed for one degree: the air ($5.1\cdot10^{18}$ kg, 1000 J/kg K) against the sea ($1.35\cdot10^{21}$ kg, 4000 J/kg K).
+Step 1. $5.1\cdot10^{21}$ J and $5.4\cdot10^{24}$ J.
+Step 2. The sea needs $1060$ times as much. The upper **three metres** of the sea hold as much heat as all of the air.
+### Worked example 2: the bill of the ocean
+In the years 2005 to 2025 the ocean took up about $11\cdot10^{21}$ J a year. How many W/m² of the Earth is this? How many atom bombs of the size of Hiroshima ($6.3\cdot10^{13}$ J) a second?
+Step 1. $\frac{11\cdot10^{21}}{5.1\cdot10^{14}\cdot3.16\cdot10^7}=0.683$ W/m².
+Step 2. $\frac{3.5\cdot10^{14}}{6.3\cdot10^{13}}=5.53$ a second, day and night.
+Step 3. How do we know? Nearly 4000 robots drift in all oceans, dive to 2000 m every ten days, and radio up what they have measured (**Argo**, since 2000).
+## The great conveyor
+!key Cold, **salty** water is heavy. Between Greenland and Norway it sinks, creeps along the bottom as far as the Pacific, and comes up again after about a thousand years. In its place warm water flows north at the surface: the Atlantic overturning (**AMOC**), 17 million m³ a second, 1.2 petawatt.
+### Worked example 3: heating for Europe
+17 Sv ($17\cdot10^6$ m³/s) go north at 20 °C and come back at 4 °C deep down. How much heat is carried?
+Step 1. $17\cdot10^6\cdot1025\cdot4000\cdot16=1.12$ PW.
+Step 2. Sixty times all that humanity uses. Meltwater from Greenland makes the sea fresher, and so lighter: it sinks less. The current is expected to weaken in this century. Whether and when it could stop altogether is one of the big open questions; the last time, 12 900 years ago, Europe fell back into the ice age for over a thousand years.
+!fig {"t": "draw", "h": 240, "e": ["line 30 60 450 60 blue", "poly 30 224 30 200 120 206 200 186 240 206 330 206 450 200 450 224 ink", "arrow 60 86 340 86 red", "text 190 104 red |warm water flows north", "curve 372 88 440 128 372 168 blue", "text 428 128 blue |sinks", "arrow 366 170 70 170 blue", "text 200 152 blue |cold, salty water creeps south", "text 56 46 dim |equator", "text 412 46 dim |Greenland"]} | A slice through the Atlantic. What sinks in the north must be made up for from the south.
+## The sea rises
+!def Two causes | Warm water takes more room (coefficient $\beta\approx2\cdot10^{-4}$ per °C), and ice **on land** flows into the sea. Ice that already swims changes next to nothing (Archimedes).
+!thm Ice to sea level | 360 billion tonnes of ice give 1 mm: the sea covers $3.6\cdot10^{14}$ m².
+### Worked example 4: taking it apart
+(a) The upper 700 m warm by 0.2 °C. (b) Greenland loses 270, Antarctica 150, the glaciers 270 billion tonnes a year. Find the rise in each case.
+Step 1. (a) $700\cdot2\cdot10^{-4}\cdot0.2=28$ mm.
+Step 2. (b) $\frac{690}{360}=1.92$ mm a year.
+Step 3. Together with the warm water today over 4 mm a year, twice as fast as in 1993, 11 cm since then.
+### Worked example 5: how much is up there?
+Greenland: $2.9\cdot10^6$ km³ of ice (density 0.917). How far would the sea rise?
+Step 1. Mass: $2.9\cdot10^{15}\cdot917=2.66\cdot10^{18}$ kg $=2.66\cdot10^6$ billion tonnes.
+Step 2. $\frac{2.66\cdot10^6}{360}=7400$ mm $=7.39$ m.
+Step 3. Antarctica: 58 m. Twenty thousand years ago the sea stood 120 m **lower**: people walked from France to England and from Malaya to Borneo.
+### Worked example 6: what 50 cm do
+In a harbour the height of the yearly highest tide scatters so that a flood 26 cm higher is ten times as rare. The sea rises by 50 cm. How often does the "flood of the century" come then?
+Step 1. $10^{50/26}=83.8$ times as often.
+Step 2. Once in a hundred years becomes about every year. It is not the average that drowns a town. It is the one night, and it starts from a higher step.
+## The other trouble with CO₂
+!key The sea swallows more than a quarter of our CO₂. It turns to acid: CO₂ + H₂O → H⁺ + HCO₃⁻. The pH has gone from 8.2 to 8.1. That sounds like nothing.
+### Worked example 7: a tenth
+By how many percent did the H⁺ grow? And for 7.8?
+Step 1. $10^{0.1}=1.26$: 26% more.
+Step 2. $10^{0.4}=2.51$: two and a half times. Corals, mussels and small snails can then hardly build their chalk; some shells begin to dissolve.
+### Going deeper: a map that nobody believed
+Marie Tharp was not allowed on the research ships: women bring bad luck. So she sat in New York and drew. Bruce Heezen brought her the soundings of the depths, thousands of them, and by 1952 she had put together six long cuts across the Atlantic. In the middle ran a mountain range, and in its ridge, in every cut at the same place, a deep notch. She understood: the Earth is tearing apart here. "Girl talk," said Heezen; it looked too much like continental drift, and that was thought to be nonsense. Then a colleague at the next desk entered the earthquakes on a map of the same scale. They laid one on the other over a lamp. The quakes lay in her notch, all the way round the Earth. Jacques Cousteau did not believe it either, sailed out with a camera on a sledge to prove her wrong, and brought back films of a valley with black cliffs. In 1977 her map of the whole ocean floor was finished. "I had a blank canvas to fill with extraordinary possibilities," she wrote later. The currents, the heat, the sinking water: all of it has to go round those mountains. Even today only about a quarter of the sea floor has been measured well. We know the face of Mars better.
+!exam Before you write "melting ice raises the sea": is it on **land** or in the **water**? The North Pole swims. Greenland does not.
+>>>
+F: \Delta h=h\beta\Delta T :: warm water takes more room
+F: 360\text{ Gt}=1\text{ mm} :: ice to sea level
+F: \text{heat}=Q\rho c\,\Delta T :: what a current carries
+W: "When the ice at the North Pole melts, the sea rises." It is swimming already.
+W: "It is only 4 mm a year." It gets faster, and storms start from there.
+W: Taking a tenth of a pH for a small change.
+N: [1] 1800 Gt of ice melt on land. By how many mm does the sea rise? = 5 ~ 0.02
+N: [2] The upper 2000 m warm by 0.5 °C, $\beta=2\cdot10^{-4}$. Find the rise in cm. = 20 ~ 0.08
+N: [2] pH from 8.2 to 7.9: by which factor does H⁺ grow? Give your answer to 3 significant figures. = 1.99526 ~ 0.006
+N: [2] 4.5 mm a year, growing by 0.1 mm/year each year. How far does the sea rise in 50 years, in mm? = 350 ~ 1.4
+N: [2] A current of 30 Sv carries water 10 °C warmer. Find the heat in PW ($\rho c=4.1\cdot10^6$). = 1.23 ~ 0.0049
+N: [2] 6 m of snow and ice a year melt off a glacier of 50 km² (density 0.9). How many million tonnes? = 270 ~ 1.1
+N: [2] A flood every 100 years, a factor of 10 for each 30 cm. The sea is 30 cm higher. Every how many years now? = 10 ~ 0.04
+N: [2] To melt 1 kg of ice takes 334 kJ. How many Gt of ice could $1\cdot10^{21}$ J melt? Give your answer to 3 significant figures. = 2994.01 ~ 6.0
+N: [2] An iceberg of density 0.917 swims in sea water of 1.025. Which % looks out? Give your answer to 3 significant figures. = 10.5366 ~ 0.06
+C: [1] Most of the extra heat has gone into | the air | the ice | *the sea | the ground | Over 91%.
+C: [1] The sea does **not** rise when this melts: | Greenland | Alpine glaciers | *swimming sea ice | West Antarctica | Archimedes.
+C: [2] Rome and New York lie on the same latitude, yet Rome has milder winters. The main reason: | Italy is higher | *west winds bring sea air to Europe, land air to New York | the Moon | the volcanoes | The wind comes from the west.
+C: [2] Ice shelves swim, so their loss matters because | they are salty | *they hold back the glaciers behind them | they are large | they are white only | Like a cork.
+C: [2] Corals bleach when it is too warm, since they | dissolve | *throw out the algae that feed them | freeze | grow too quickly | One degree too much for some weeks.
+C: [2] Even if all emissions stopped now, the sea would go on rising for centuries, because | the Moon helps | *the deep sea and the ice sheets are slow | rain increases | rivers bring sand | Thousand-year giants.
+C: [2] Warm water at the top mixes less with the depths. For fish this is | good | *bad: food from below and oxygen from above are lacking | the same | a matter of colour | Like oil on water.
+X: [2] A layer of depth $h$ warms by $t$ degrees; coefficient $b$. By how much does the sea rise? (in h,t,b) = h*t*b
+X: [2] A flood is ten times as rare for each height $d$. The sea rises by $h$. How many times as often does the old flood come? (in h,d) = 10^(h/d)
+Q: [4] Explain why the sea level goes on rising long after the air has stopped warming. Name both causes.
++ deep sea warms slowly (centuries) :: deep|slow|mix
++ warm water expands :: expand|room|volume
++ ice sheets need long to come into balance :: ice sheet|Greenland|Antarct|glacier
++ feedback of height / shelves; centuries :: height|lower|shelf|shelves|centur
+A: Heat gets only slowly from the surface into the depths, over centuries, and as long as water warms it expands. The great ice sheets are just as slow: with the air of today they go on losing ice until they fit the new climate, and as they get lower their surface comes into warmer air. So the rise goes on for hundreds of years; but how fast and how far, we decide now.
+Q: [3] Why does floating ice not raise the sea when it melts? And why "next to nothing" and not "nothing"?
++ pushes aside its own weight of water :: displac|weight|Archimed|pushes
++ meltwater fills just that room :: fill|same|room|volume
++ meltwater is fresh and lighter than sea water: a tiny bit more :: fresh|salt|lighter
+A: Ice that swims pushes aside just its own weight of sea water. Its meltwater weighs as much and nearly fills that room. As it is fresh water, however, and thus a little lighter than salt water, it takes up 2 to 3% more: a tiny rise is left.
+
+
+== cl-3-1
+S: In 1958 a young chemist carried a device up a volcano in Hawaii, to measure CO₂. Before that nobody had managed to: the values jumped about. He found a line so clean that others thought he had drawn it. Each spring it falls, when the forests of the north put on leaves. Each autumn it rises. The Earth breathes. And each year it stands higher than the year before.
+<<<
+## The great household
+!def Units | 1 Gt = a billion tonnes. 1 t of carbon = 3.67 t of CO₂ ($\frac{44}{12}$). 1 ppm in the air = 7.8 Gt CO₂.
+!key **In and out.** Plants and sea take in about 750 Gt CO₂ a year and give back about as much: a circle. We add some 42 (38 from coal, oil, gas and cement; 4 from cleared forest). It is only five or six per cent, but it goes in **one** direction, each year again.
+### Worked example 1: where does it all go?
+42 Gt a year; the air gains 2.5 ppm a year. Which share stays in the air? Where is the rest?
+Step 1. $2.5\cdot7.8=19.5$ Gt.
+Step 2. $\frac{19.5}{42}=46.4$%. The rest: more than a quarter in the sea, about as much in the forests.
+Step 3. So nature takes back half, for nothing. Its share has so far kept up with us. If it tires, all becomes much faster.
+!fig {"t":"chart","x":[1956,2030],"y":[300,440],"h":300,"lx":"year","ly":"ppm CO₂","xt":[[1960,"1960"],[1990,"1990"],[2025,"2025"]],"yt":[[317,"317"],[354,"354"],[426,"426"]],"c":[{"p":[[1958,315],[1960,317],[1965,320],[1970,325.7],[1975,331.1],[1980,338.8],[1985,346.1],[1990,354.4],[1995,360.8],[2000,369.6],[2005,379.8],[2010,389.9],[2015,400.8],[2020,414.2],[2025,426]],"col":"red"}],"pts":[{"x":2025,"y":426,"lab":"now","dx":-44,"dy":-6}]} | The Keeling curve (yearly averages). It is bent upwards: each year adds more than the last. The highest value of the 800 000 years before was 300.
+### Worked example 2: how do we know it is ours?
+Give four witnesses.
+Step 1. **Sums**: what we burn is twice what stays. We need no other source.
+Step 2. **Oxygen** falls, just as it must when something burns.
+Step 3. **¹³C**: plants shun the heavy carbon. The air gets lighter: so it comes from plants, or from what they turned into.
+Step 4. **¹⁴C** falls apart within some thousand years. Coal has none left. The air is being thinned out with old carbon. (Volcanoes: less than 1% of what we give off.)
+## How long does it stay?
+!key A single molecule soon goes into a leaf or a wave, but another comes out. What counts is how long the **extra** stays: after a hundred years about 40% is still there, after a thousand years about 20%. The rest goes only as the rocks weather: hundred thousand years.
+!thm Response | $R(t)\approx0.22+0.22e^{-t/394}+0.28e^{-t/36.5}+0.28e^{-t/4.3}$ ($t$ in years): the share of a puff of CO₂ that is still in the air.
+### Worked example 3: a flight, a hundred years later
+Return flight from London to New York: about 1.0 t of CO₂ a head. How much of it is in the air after 20 and 100 years?
+Step 1. $R(20)=0.22+0.209+0.162+0.003=0.594$ t.
+Step 2. $R(100)=0.22+0.171+0.018=0.409$ t. Your great-grandchildren will still have it.
+!def Methane | From cows, rice, swamps and leaky gas pipes. Stays for 12 years, but warms 80 times as strongly as CO₂ over 20 years, and 28 times over 100 years.
+### Worked example 4: tap and bathtub
+Emissions are cut by half and stay there: 21 Gt. What does the CO₂ in the air do, if the sinks still take 22?
+Step 1. The air gains $21-22\approx0$: it **stops rising**, at first.
+Step 2. But the sinks are driven by the excess in the air. After some decades they slacken, and it rises again.
+Step 3. For methane it is different: with a life of 12 years its level follows the emissions. Half the methane means half the extra, soon. That is why it is the quickest brake.
+## The one number
+!thm Budget | Warming goes with the **sum** of all CO₂ ever given off: $\Delta T\approx0.45$ °C per 1000 Gt. So the sum must stop growing: **net zero**.
+### Worked example 5: what is left?
+About 2700 Gt have been given off so far. The warming of all things together is at about 1.4 °C. According to the Global Carbon Budget 170 Gt were left for 1.5 °C at the end of 2025. For 2 °C about 1050 Gt. How many years at 42 Gt?
+Step 1. $\frac{170}{42}=4.05$ years; $\frac{1050}{42}=25$ years.
+Step 2. If emissions fell in a straight line to zero, the budget would last twice as long (area of a triangle): 8 and 50 years.
+Step 3. 1.5 degrees will most likely be passed. But no cliff stands there: 1.6 is better than 1.7, and 1.7 better than 1.8. It is never too late to stop.
+### Worked example 6: planting trees
+A hectare of young forest takes in 10 t of CO₂ a year for some decades. Which area would be needed for 42 Gt?
+Step 1. $4.2\cdot10^9$ ha $=42$ million km².
+Step 2. More than a quarter of all land, more than all the forests that there are ($4.06$ billion ha). And after sixty years they are full. Trees are good. They are no way out.
+### Going deeper: the man who would not stop measuring
+Charles David Keeling was twenty-seven, played the piano, loved rivers, and had built a gas meter that was more exact than anyone needed. He took it camping and measured the air by night, in the forest, by the sea, every few hours. Everywhere he found 310, once the wind had mixed it. So one place was enough, if it was far away from everything. He took Mauna Loa, 3400 m up in the Pacific, in March 1958: 313. Then began his real life's work: not to be stopped. In 1964 the money was gone, and there is a gap of three months in the curve. Officials told him that it was routine by now, that one knew the result; they wanted "discoveries". He wrote letters, for thirty years. "The most important data set on the environment in the 20th century," a colleague called it later. In 2005 he died after a walk on his land in Montana. His son Ralph measures on; he was the one who showed that oxygen falls. When lava cut off the road and the power in November 2022, they moved the instruments to the next volcano within two weeks. It takes a minute to look at a curve. It takes a whole life to make one.
+!exam Distinguish the **flow** (Gt a year) and the **stock** (Gt in the air). If the flow falls, the stock goes on growing, only more slowly. Most people get this wrong.
+>>>
+F: 1\text{ ppm}=7.8\text{ Gt CO}_2 :: air
+F: 1\text{ t C}=3.67\text{ t CO}_2 :: carbon and CO₂
+F: \Delta T\approx0.45\text{ °C}\cdot\frac E{1000\text{ Gt}} :: the sum counts
+W: "If emissions fall, CO₂ falls." Only if they fall below what the sinks take.
+W: "Volcanoes give off more than we do." Less than a hundredth.
+W: Mixing up tonnes of carbon and tonnes of CO₂.
+N: [1] 10 t of carbon are how many t of CO₂? Give your answer to 3 significant figures. = 36.6667 ~ 0.06
+N: [1] The air gains 15.6 Gt of CO₂. How many ppm? = 2 ~ 0.008
+N: [2] How much CO₂ in Gt has the air gained from 280 to 425 ppm? Give your answer to 3 significant figures. = 1131.0 ~ 6.0
+N: [2] 500 Gt more: how many °C at 0.45 per 1000 Gt? = 0.225 ~ 0.0009
+N: [2] 60 kg of petrol (85% carbon) in the tank: how many kg of CO₂? = 187 ~ 0.75
+N: [2] 38 Gt for 8.2 billion people: how many t each? Give your answer to 3 significant figures. = 4.63415 ~ 0.006
+N: [2] Methane has a life of 12 years ($e^{-t/12}$). Which % is left after 30 years? Give your answer to 3 significant figures. = 8.2085 ~ 0.006
+N: [2] Budget 400 Gt, emissions 40 Gt falling in a straight line to 0. After how many years must they be zero? = 20 ~ 0.08
+N: [2] $R(t)$ after 50 years: find the share in %. Give your answer to 3 significant figures. = 48.4942 ~ 0.06
+C: [1] The curve falls a little each spring and summer, because | it is warm | *the forests of the north grow | cars rest | it rains | Most land lies in the north.
+C: [1] Net zero means | no emissions at all | *as much is taken out as is put in | half | no more oil | The sum stops growing.
+C: [2] Emissions rise, then stay the same for ever. The CO₂ in the air | stays the same | falls | *goes on rising | jumps | The tap is still running.
+C: [2] Breathing out does not add to the problem, since the carbon | is not CO₂ | *came out of the air a short time ago, through plants | is too little | goes to the sea | A closed circle.
+C: [2] That ¹⁴C in the air is getting thinner shows that the new carbon | is from volcanoes only | *is very old, from fossil fuel | is from forests of today | is from the Sun | Fossil carbon has none.
+C: [2] Methane from cows counts, although the grass took up the carbon before, since | cows are many | *methane warms far more than the CO₂ it was | grass is no plant | it is poison | Until it has decayed again.
+C: [2] Cutting methane by half shows after | centuries | *one to two decades | days | never | Short life.
+X: [2] Emissions $E$ per year fall in a straight line to zero within $n$ years. Find the total. (in E,n) = E*n/2
+X: [2] Of $m$ tonnes of a gas with lifetime $L$ how much is left after $t$ years? (in m,L,t) = m*exp(-t/L)
+Q: [4] Give the evidence that the CO₂ rise comes from burning fossil fuel.
++ balance: we give off twice what stays :: twice|sum|balance|amount|more than
++ oxygen falls :: oxygen|O₂|O2
++ ¹³C falls: plant origin :: 13|light|isotope|plant
++ ¹⁴C falls: very old :: 14|old|radio
+A: First, the books balance: we give off about twice as much as the air gains, so nature is a sink and not a source. Second, oxygen falls as it must when something burns. Third, the share of ¹³C falls: the carbon comes from plants, living or fossil. Fourth, the share of ¹⁴C falls: it is very old. Only coal, oil and gas fit all four.
+Q: [3] Why must emissions of CO₂ go to net zero and not just get smaller, if the temperature is to stop rising?
++ CO₂ stays for centuries, adds up :: stay|add|accumul|centur
++ warming goes with the sum :: sum|total|cumulative
++ any emission above zero raises the sum :: any|zero|further|rise
+A: A good part of each tonne stays in the air for centuries, so it adds up. The warming follows the sum of all emissions. As long as anything is added, the sum grows and it gets warmer, only more slowly. Only at net zero does it stop.
+
+
+== cl-3-2
+S: In 1967 two men in Washington let a computer with less power than a musical birthday card work out what CO₂ does to the air. They said: 2.3 degrees for a doubling. The ground will warm, the upper air will **cool**. More than fifty years on, both have come true. One of them, Syukuro Manabe, got the Nobel Prize for it in 2021, when he was ninety.
+<<<
+## A world in boxes
+!def Climate model | The Earth is cut into boxes (100 km wide, some 50 to 100 layers), and in each the laws for air, water, heat and light are solved, every half hour of the model's time. What is smaller than a box (clouds!) must be described by rules of thumb.
+### Worked example 1: why not finer?
+A model with boxes of 100 km needs a week on a big computer. How long with 10 km? With 1 km?
+Step 1. Ten times finer in two directions: 100 times as many boxes; and the time step must be ten times shorter.
+Step 2. $10^3$ weeks: 19 years. And $10^6$ weeks: 19 000 years.
+Step 3. So one takes a trick (rules of thumb, short runs, lately also neural networks) instead of waiting.
+### Worked example 2: can one trust them?
+A model of 1990 foretold +0.3 °C in ten years; from 1990 to 2020 it was +0.2. Was it wrong?
+Step 1. It had assumed that emissions of methane and CFCs would grow more. Forcing in the model 0.055 W/m² a year, in truth 0.036.
+Step 2. Per W/m²: model $\frac{0.030}{0.055}=0.55$, truth $\frac{0.020}{0.036}=0.556$. The physics was right.
+Step 3. Of 17 models from 1970 to 2007, checked in this way in 2019, 14 agreed with what happened. They had been printed **before**.
+!fig {"t":"chart","x":[1880,2032],"y":[-0.4,1.7],"h":310,"lx":"year","ly":"°C above 1880–1900","xt":[[1900,"1900"],[1950,"1950"],[2000,"2000"]],"yt":[[0,"0"],[0.5,"0.5"],[1,"1"],[1.5,"1.5"]],"c":[{"p":[[1880,0.03],[1890,-0.05],[1900,0.0],[1910,-0.08],[1920,0.05],[1930,0.13],[1940,0.3],[1950,0.15],[1960,0.24],[1970,0.25],[1980,0.45],[1990,0.62],[2000,0.75],[2010,0.98],[2015,1.12],[2020,1.25],[2024,1.42]],"col":"red","lab":"measured","at":2000,"dx":-46,"dy":-16},{"p":[[1880,0.0],[1890,-0.1],[1900,0.0],[1910,-0.05],[1920,0.03],[1930,0.08],[1940,0.12],[1950,0.1],[1960,0.08],[1970,0.0],[1980,0.03],[1990,0.02],[2000,0.05],[2010,0.05],[2024,0.05]],"col":"blue","lab":"Sun and volcanoes only","at":1980,"dx":26,"dy":-12}]} | Smoothed, drawn after the published curves. Without us the models find nothing after 1950. With us they find what the thermometers show.
+## Was it us?
+!thm Attribution | $FAR=1-\frac{p_0}{p_1}$: the share of the risk that is due to the change; $p_1$ is the chance of an event today, $p_0$ in a world without our gases.
+### Worked example 3: a heatwave
+At a place the hottest day of the year is $35\pm2$ °C (bell curve). Now it is all 1.5 °C warmer. How much more often do 40 °C occur?
+Step 1. Before: $z=2.5$, $p_0=0.0062$: every 160 years.
+Step 2. After: $z=1.75$, $p_1=0.040$: every 25 years.
+Step 3. $6.5$ times as often. $FAR=1-\frac1{6.5}=84.5$%. And 42 °C: $z=3.5$ → 2.75: thirteen times. The more extreme, the more it changes. A small shift of the hill, and a big one in its tail.
+!fig {"t":"chart","x":[28,44],"y":[0,0.23],"h":280,"lx":"hottest day of the year, °C","ly":"","xt":[[35,"35"],[40,"40"]],"yt":[],"v":[{"x":40,"col":"dim"}],"c":[{"f":"0.1995*exp(-(x-35)^2/8)","col":"blue","lab":"before","at":33,"dx":-56,"dy":-10},{"f":"0.1995*exp(-(x-36.5)^2/8)","col":"red","lab":"now","at":38,"dx":26,"dy":-10}]} | The same hill, pushed on by 1.5 degrees. Right of the line lies six times as much.
+## Choices
+!key Three levers: **give off less** (sun, wind, electric cars, heat pumps, less waste, less beef), **adapt** (dykes, shade, warning systems), **take back** (forest; machines, still very dear). What comes later than the first costs more.
+### Worked example 4: which one first?
+Give the cost per tonne of CO₂ saved: (a) an LED: costs £2, saves 50 kWh a year for 10 years, at 0.3 kg and £0.25 per kWh; (b) a solar power plant instead of coal: 0 to £20; (c) taking CO₂ out of the air with machines: about £500.
+Step 1. (a) CO₂: $500\cdot0.3=150$ kg. Money: $2-125=-123$. $\frac{-123}{0.15}=-820$ pounds per tonne: you **earn** by it.
+Step 2. Begin on the left. With £1000 one saves two tonnes with (c), over fifty with (b).
+### Worked example 5: a price that learns
+Solar modules became 20% cheaper with each doubling of all that was ever built. From 2000 to 2023 the amount grew from 1.25 to 1600 GW. What should the price be?
+Step 1. $\log_2 1280=10.3$ doublings.
+Step 2. $0.8^{10.3}=0.0999$: a tenth of the price. In truth it fell further still, by about 95%.
+Step 3. That is why sunlight is the cheapest electricity ever in many countries. Nobody had forecast it. Every agency was too pessimistic, for twenty years running.
+### Worked example 6: what is tomorrow worth?
+A flood in 100 years will cost £1 billion. How much may one spend today to prevent it, at a discount rate of 1.4% or 5%?
+Step 1. $\frac{10^9}{1.014^{100}}=£249$ million.
+Step 2. $\frac{10^9}{1.05^{100}}=£7.60$ million.
+Step 3. A factor of 33, from **one** number. It is not physics. It says how much people who are not born yet are worth to you. So look for it first in any study on "what climate action costs".
+### Going deeper: the time it worked
+In 1974 Mario Molina and Sherwood Rowland worked out in California that the harmless gas from spray cans and fridges, CFC, rises to the ozone layer and destroys it there: one chlorine atom, a hundred thousand molecules of ozone. "The work is going very well," Rowland told his wife, "but it looks like the end of the world." The industry called it science fiction and warned of ruin. In 1985 three Britons with an old instrument on the ice of Antarctica reported a **hole**. A satellite of NASA had seen it as well, but its program had marked such low values as probable errors. Two years after that the states signed in Montreal. It became the first treaty of the United Nations that every country in the world ratified. Substitutes were found, more cheaply than feared. The hole is slowly closing; by about 2066 the layer over Antarctica should be as it was in 1980. And since CFCs are strong greenhouse gases as well, the treaty spared us, by the way, about half a degree or more by the end of this century. CO₂ is harder: it hangs on almost everything we do. But whoever says that mankind has never yet managed such a thing has forgotten something. It has.
+!exam Keep apart **what is** (physics: measured, with error bars) and **what should be** (values: your turn). A good answer names both, and says which is which.
+>>>
+F: FAR=1-\frac{p_0}{p_1} :: share of the blame
+F: \text{price}\propto0.8^{\log_2(\text{built})} :: learning
+F: PV=\frac{X}{(1+r)^t} :: tomorrow in today's money
+W: "It is only a model." So is every forecast, and this one has been tested.
+W: "This flood was/was not climate change." Ask: how much more likely has it become?
+W: Hiding the discount rate.
+N: [1] $p_0=0.01$, $p_1=0.04$. Find $FAR$ in %. = 75 ~ 0.3
+N: [2] Boxes four times finer in two directions and in time: how many times the work? = 64 ~ 0.26
+N: [2] Price 100, 25% cheaper per doubling. What after 5 doublings? Give your answer to 3 significant figures. = 23.7305 ~ 0.06
+N: [2] £1 million of damage in 50 years at 3%. What is it worth today, in £1000? Give your answer to 3 significant figures. = 228.107 ~ 0.6
+N: [2] A measure costs £6000 and saves 2 t of CO₂ a year for 15 years. Find £ per tonne. = 200 ~ 0.8
+N: [2] A heatwave once in 50 years becomes 5 times as likely. How likely is at least one in 10 years, in %? Give your answer to 3 significant figures. = 65.1322 ~ 0.06
+N: [2] Forcing grows by 0.04 W/m² a year, 0.55 °C per W/m². How many °C in 30 years? = 0.66 ~ 0.0026
+N: [2] Car: 12 000 km a year, 6 l per 100 km, 2.4 kg CO₂ per litre. How many t a year? Give your answer to 3 significant figures. = 1.728 ~ 0.006
+N: [2] Electric: 17 kWh per 100 km, 0.25 kg per kWh. How many t a year for the same way? = 0.51 ~ 0.002
+C: [1] The most uncertain part of the models is | the Sun | *the clouds | gravity | the Moon | Smaller than a box.
+C: [1] Which one is adaptation? | wind power | *a higher dyke | an electric car | insulation of a gas-heated house only | Living with the change.
+C: [2] That nights warm faster than days points to | the Sun | *greenhouse gases | cities only | chance | The Sun does not shine at night.
+C: [2] The biggest doubt about the year 2100 lies in | the laws of radiation | *what people will do | the spin of the Earth | the thermometers | A choice, not a fate.
+C: [2] Countries that gave off least are often hit hardest. This is a question of | physics | *justice | statistics | chemistry | Facts do not answer it, but they pose it.
+C: [2] A carbon tax works, according to economists, because | it punishes | *whoever can save cheaply does so first | it forbids | it is secret | One price for all.
+C: [2] A small rise of the mean changes extreme days | hardly | as much as normal ones | *many times over | never | The tail of the hill.
+X: [2] An event had the chance $a$ and now has $b$. Which share of the risk is due to the change? (in a,b) = 1-a/b
+X: [2] Damage $X$ in $t$ years, rate $r$. Find the value today. (in X,t,r) = X/(1+r)^t
+Q: [4] A friend says: "The climate has always changed." Agree with what is right and answer.
++ true: ice ages, orbit, volcanoes :: true|right|ice age|orbit|always
++ the causes are known and not at work now / Sun does not fit :: cause|sun|volcano|known
++ the fingerprint: upper air cools, isotopes :: stratosph|upper air|cools|isotope|fingerprint
++ the speed: ten times as fast; we live here now :: speed|fast|rate|billion|cities
+A: It is true, and we know why: orbit, volcanoes, continents, CO₂. These causes are being measured and do not explain the warming since 1950. The fingerprint fits greenhouse gases: the upper air cools, nights warm faster, the carbon is old. And it is some ten times as fast as at the end of the ice age, with eight billion people who have built their cities by the sea. That there were forest fires before there were people does not prove that nobody can set one.
+Q: [3] Why can one say how much climate change has added to a heatwave, though each single one also has chance causes?
++ compare chances with and without :: with|without|compare|chance|probab
++ many model runs / long records :: model|run|record
++ like loaded dice / smoking :: dice|smok|risk|share
+A: One works out how often such a heatwave occurs in the world of today and in one without our gases, from long records and many runs of models. If it is six times as likely, five sixths of the risk are due to the change. It is as with a loaded die: no single six is proof, but one can say how many more there are.

@@ -33,10 +33,16 @@
         if (warn && rows.some(r => r.length !== rows[0].length)) warn.push(id + ': ragged table "' + rows[0].join(' / ').slice(0, 60) + '"');
         B.push(['tb', rows]); continue;
       }
+      if (L.trim() === '```') { const body = []; i++; while (i < lines.length && lines[i].trim() !== '```') { body.push(lines[i].replace(/\s+$/, '')); i++; } i++; B.push(['code', body.join('\n')]); continue; }   // a program or pseudocode, set as it is
       if (/^\$\$.*\$\$\s*$/.test(L.trim())) { B.push(['eq', L.trim().slice(2, -2).trim()]); i++; continue; }
       if (L.trim() === '$$') { const body = []; i++; while (i < lines.length && lines[i].trim() !== '$$') { body.push(lines[i]); i++; } i++; B.push(['eq', body.join('\n').trim()]); continue; }
       if (L.startsWith('!def ')) { const s = L.slice(5), k = s.indexOf('|'); if (k < 0) { if (warn) warn.push(id + ': !def without |'); B.push(['p', s.trim()]); } else B.push(['def', s.slice(0, k).trim(), s.slice(k + 1).trim()]); i++; continue; }
       if (L.startsWith('!thm ')) { const s = L.slice(5), k = s.indexOf('|'); B.push(k < 0 ? ['thm', '', s.trim()] : ['thm', s.slice(0, k).trim(), s.slice(k + 1).trim()]); i++; continue; }
+      if (L.startsWith('!guess ')) {   // a question to guess at before reading: the right answer is starred, the last part says why
+        const s = splitOut(L.slice(7), ' | ').map(x => x.trim()), o = s.slice(1, -1), a = o.findIndex(x => x.startsWith('*'));
+        if (s.length < 4 || a < 0 || o.filter(x => x.startsWith('*')).length !== 1) { if (warn) warn.push(id + ': bad !guess "' + s[0].slice(0, 50) + '"'); } else B.push(['guess', { q: s[0], o: o.map(x => x.replace(/^\*/, '')), a, y: s[s.length - 1] }]);
+        i++; continue;
+      }
       const m = /^!(key|warn|exam|note|analogy|lab|fig)\s+(.*)$/.exec(L);
       if (m) { B.push([m[1], m[2].trim()]); i++; continue; }
       if (warn && L.startsWith('!')) warn.push(id + ': unknown block ' + L.slice(0, 30));

@@ -101,9 +101,9 @@
     const groups = []; ids.forEach(id => { const d = dayOf(R.L[id].t); let g = groups[groups.length - 1]; if (!g || g.d !== d) groups.push(g = { d, ids: [] }); g.ids.push(id); });
     const row = id => { const L = GC.BY[id], e = R.L[id], qs = Object.values(e.q), ok = qs.filter(p => p[0]).length, isDone = GC.done.has(id);
       return `<div class="rec-row panel"><a class="rec-main" href="#${id}"><span class="tag">${esc(L.stage.short)} ${esc(L.code)}</span><b>${esc(L.title)}</b><small>Topic ${esc(L.topic.n)} · ${esc(L.topic.title)}</small></a><div class="rec-nums"><span>${e.n ? mins(e.s) : 'practised'}</span><span>${qs.length ? `${ok} of ${qs.length} correct` : 'no questions yet'}</span>${isDone ? '<span class="rec-done">Done ✓</span>' : ''}</div><button type="button" class="chip" data-rv="revise" data-id="${id}">Revise</button></div>`; };
-    const courses = GC.IDX.stages.map(S => { const d = S.all.filter(l => GC.done.has(l.id)).length; return `<a class="panel rec-course" href="#${S.hash}"><b>${esc(S.label)}</b><div class="meter"><i style="--v:${S.all.length ? Math.round(d / S.all.length * 100) : 0}%"></i></div><span>${d} of ${S.all.length} lectures done</span></a>`; }).join('');
+    const courses = GC.IDX.stages.map(S => { const d = S.all.filter(l => GC.done.has(l.id)).length; return `<a class="rec-course${d ? ' is-begun' : ''}" href="#${S.hash}" data-sec="${S.sec}">${window.Atlas ? Atlas.svg(S.id, { list: S.all, done: GC.done, sec: S.sec }) : ''}<b>${esc(S.label)}</b><span>${d} of ${S.all.length}</span></a>`; }).join('');
     v.innerHTML = `<div class="page rec">${GC.crumbs([['', 'Tracker']])}<header class="page-head"><p class="kicker">Saved in this browser only</p><h1>Your tracker</h1><p>Every lecture you study is saved here, with your answers. The next time you open Fresh Beyond, it asks a few questions on what you studied last time.</p></header>
-      <div class="rec-courses">${courses}</div>
+      <h2 class="rec-h">Your sky <small>${GC.done.size} of ${GC.ALL.length} stars lit</small></h2><div class="rec-courses">${courses}</div>
       ${ids.length ? `<div class="rec-stats">${[[ids.length, ids.length === 1 ? 'lecture studied' : 'lectures studied'], [asked, asked === 1 ? 'question answered' : 'questions answered'], [asked ? Math.round(right / asked * 100) + '%' : '–', 'correct, last try'], [streak, streak === 1 ? 'day in a row' : 'days in a row'], [secs < 3600 ? Math.round(secs / 60) : (secs / 3600).toFixed(1), secs < 3600 ? 'minutes of study' : 'hours of study']].map(x => `<div class="panel"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
       ${tracker(today)}
       <div class="rec-go"><button type="button" class="btn" data-rv="revise-all">Revise now ${ARROW}</button><span>Five questions from what you studied most recently.</span></div>
@@ -143,9 +143,9 @@
   async function cards(v, h) {
     document.title = 'Flashcards · Fresh Beyond';
     const want = h.split('/')[1] || '', stages = GC.IDX.stages, T0 = stages.flatMap(S => S.topics).find(T => T.hash === want);
-    let S = T0 ? T0.stage : stages.find(s => s.hash === want) || stages[0], T = T0 || null;
+    let S = T0 ? T0.stage : stages.find(s => s.hash === want) || (GC.BY[store.get('bx.last', '')] || {}).stage || stages.find(s => s.hash === 'calc1') || stages[0], T = T0 || null;
     v.innerHTML = `<div class="page fc">${GC.crumbs([['', 'Flashcards']])}<header class="page-head"><h1>Flashcards</h1><p>Every definition, theorem and formula from the lectures. Say the answer in your head, flip the card, then be honest: <b>Got it</b> or <b>Again</b>. The ones you miss come back sooner.</p></header>
-      <div class="fc-bar"><div class="seg" id="fcS" role="group" aria-label="Course">${stages.map(s => `<button type="button" data-v="${s.hash}" class="${s === S ? 'is-on' : ''}">${esc(s.short)}</button>`).join('')}</div><label class="sr" for="fcT">Topic</label><select id="fcT"></select></div>
+      <div class="fc-bar"><label class="sr" for="fcS">Course</label><select id="fcS">${GC.IDX.sections.map(X => `<optgroup label="${esc(X.title)}">${stages.filter(s => s.sec === X.id && s.all.length).map(s => `<option value="${s.hash}"${s === S ? ' selected' : ''}>${esc(s.label)}</option>`).join('')}</optgroup>`).join('')}</select><label class="sr" for="fcT">Topic</label><select id="fcT"></select></div>
       <div id="fcHere"><p class="fine">Loading the cards…</p></div></div>`;
     root = $('#fcHere');
     const fill = async () => {
@@ -153,7 +153,7 @@
       $('#fcT').innerHTML = `<option value="">All topics</option>` + S.topics.map(t => `<option value="${t.hash}"${T === t ? ' selected' : ''}>${esc(t.n)}. ${esc(t.title)} (${t.lectures.flatMap(cardsOf).length})</option>`).join('');
       start((T ? T.lectures : S.all).flatMap(cardsOf));
     };
-    $('#fcS').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S = stages.find(s => s.hash === b.dataset.v); T = null; $$('#fcS button').forEach(x => x.classList.toggle('is-on', x === b)); fill(); });
+    $('#fcS').addEventListener('change', e => { S = stages.find(s => s.hash === e.target.value); T = null; fill(); });
     $('#fcT').addEventListener('change', e => { T = S.topics.find(t => t.hash === e.target.value) || null; start((T ? T.lectures : S.all).flatMap(cardsOf)); });
     fill();
   }

@@ -1,0 +1,69 @@
+{
+ "course": "lw",
+ "part": "lw-a",
+ "files": [
+  "src/lw1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Thinking like a lawyer",
+   "lectures": [
+    {
+     "id": "lw-1-1",
+     "code": "1.1",
+     "title": "What makes a rule a law?",
+     "blurb": "Sources, cases and how to argue",
+     "mins": 45
+    },
+    {
+     "id": "lw-1-2",
+     "code": "1.2",
+     "title": "A deal is a deal",
+     "blurb": "Contract",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Harm and guilt",
+   "lectures": [
+    {
+     "id": "lw-2-1",
+     "code": "2.1",
+     "title": "Whose fault is it?",
+     "blurb": "Negligence and the law of torts",
+     "mins": 50
+    },
+    {
+     "id": "lw-2-2",
+     "code": "2.2",
+     "title": "Crime and punishment",
+     "blurb": "Criminal law",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Power and rights",
+   "lectures": [
+    {
+     "id": "lw-3-1",
+     "code": "3.1",
+     "title": "The limits of power",
+     "blurb": "Constitution and human rights",
+     "mins": 50
+    },
+    {
+     "id": "lw-3-2",
+     "code": "3.2",
+     "title": "Law for a new world",
+     "blurb": "Property, ideas and machines",
+     "mins": 45
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "course": "oc",
+ "part": "oc-a",
+ "files": [
+  "src/oc1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "The shape of molecules",
+   "lectures": [
+    {
+     "id": "oc-1-1",
+     "code": "1.1",
+     "title": "Bonds, shapes and how to draw a molecule",
+     "blurb": "Zigzags, orbitals and where the electrons sit",
+     "mins": 45
+    },
+    {
+     "id": "oc-1-2",
+     "code": "1.2",
+     "title": "Mirror images",
+     "blurb": "Two molecules that are the same in every way but one",
+     "mins": 45
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Reactions: follow the electrons",
+   "lectures": [
+    {
+     "id": "oc-2-1",
+     "code": "2.1",
+     "title": "Substitution and elimination",
+     "blurb": "Curly arrows, and who wins",
+     "mins": 50
+    },
+    {
+     "id": "oc-2-2",
+     "code": "2.2",
+     "title": "Alkenes: adding to a double bond",
+     "blurb": "Why the H goes where the H's are",
+     "mins": 45
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "The two great families",
+   "lectures": [
+    {
+     "id": "oc-3-1",
+     "code": "3.1",
+     "title": "The carbonyl group",
+     "blurb": "One carbon, short of electrons, and half of all chemistry",
+     "mins": 50
+    },
+    {
+     "id": "oc-3-2",
+     "code": "3.2",
+     "title": "Benzene and aromatic rings",
+     "blurb": "Six electrons in a circle that refuse to be disturbed",
+     "mins": 45
+    }
+   ]
+  }
+ ]
+}

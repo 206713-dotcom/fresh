@@ -1,0 +1,449 @@
+# Fresh Beyond, Discover: Algorithms and Secret Codes.
+
+== al-1-1
+S: A game: think of a number up to a million, and I will find it with twenty questions. No magic, only one good habit: always cut what is left in half.
+<<<
+!guess You look for one name in a list of a million, sorted by the alphabet. You open it in the middle each time. How many looks do you need at most? | 500,000 | 1,000 | 100 | *20 | Each look throws away half. After 20 halvings a million has become less than one.
+## Halve it
+Guess the middle. Whatever the answer is, higher or lower, half of all numbers are gone. Guess the middle of what is left. And so on.
+!lab search
+Start with 100: after one question at most 50 are left, then 25, 12, 6, 3, 1. Seven questions always do it. If you guess at random instead, or start from 1 and count up, you may need a hundred.
+!def Algorithm | A list of exact steps that always leads to the answer. A cooking recipe is nearly one, but "a pinch of salt" is not exact enough.
+This algorithm is called binary search. It works only if things are in order. In a messy pile you cannot throw anything away after one look, and must look at everything.
+## Doubling costs one more
+What happens if the list gets twice as long? You need one more question. That is all.
+| Things | Questions at most |
+| 100 | 7 |
+| 1,000 | 10 |
+| 1,000,000 | 20 |
+| 8,000,000,000 (all people) | 33 |
+The number of halvings has a name in mathematics, the logarithm to base 2. It grows so slowly that you can find one person among everyone alive with 33 yes-or-no questions, if the questions split people exactly in half.
+!key Order makes things fast. In a sorted list, each look throws away half.
+!note Even the pros slip here. The idea is easy, but for years many printed versions of this small program had a mistake in them that showed up only with gigantic lists: the sum of the two ends became too big for the computer to hold.
+>>>
+F: 2^{k}\ge n :: $k$ questions are enough for $n$ things
+W: Using halving on a list that is not sorted. It then throws away the wrong half.
+W: Thinking twice as much data means twice as much work. Here it means one step more.
+C: [1] What must be true of a list before you can halve it? | It must be short | *It must be sorted | It must contain only numbers | It must have an even length | Only then does one look tell you on which side to go on.
+N: [1] How many questions do you need at most for a number from 1 to 16, if the last question may be "is it 7?" and you can only ask yes-or-no questions? = 4 ~ 0
+A: $16\to8\to4\to2\to1$: four halvings.
+N: [1] A list of 1,000 needs 10 looks. How many does a list of 2,000 need? = 11 ~ 0
+A: The first look halves it to 1,000. So one more.
+N: [2] How many yes-or-no questions do you need for a pack of 52 cards? = 6 ~ 0
+A: $2^5=32$ is too few, $2^6=64$ is enough.
+C: [2] Your friend always guesses the middle of what is left. What is the worst that can happen for numbers up to 100? | 50 guesses | 10 guesses | *7 guesses | It depends on luck, up to 100 | $2^7=128$ is more than 100, so seven always do.
+C: [2] A list is messy, and you need one thing from it just once. What is quickest? | Sort it first, then halve | *Look through it once from the front | Halve it anyway | Look at random places | Sorting costs more than one look at each thing. If you search often, sorting first pays off.
+C: [1] Why is guessing the middle better than guessing 10 out of 100? | It is a round number | *Whatever the answer is, much is thrown away | It is more likely to be right | It is not better | With 10 you may be lucky and leave 9, but mostly you leave 90.
+Q: [2] A light in a string of 64 lamps is broken and the whole string is dark. You can test any stretch of it. How do you find the broken lamp quickly, and how many tests do you need?
++ test one half, and go on in the half that is broken :: half|halv|32|middle
++ six tests :: 6|six
+A: Test the first 32 lamps. If they are fine, the fault is in the other half. Go on halving: 32, 16, 8, 4, 2, 1. That is six tests.
+
+== al-1-2
+S: Putting things in order is one of the oldest jobs of a computer. There are clumsy ways and clever ways, and with a million things the difference is minutes against weeks.
+<<<
+!guess Two rows of 500 cards are each in order already. How do you make one sorted row of 1,000 out of them quickly? | Mix them and start again | *Always take the smaller of the two front cards | Put one behind the other | Sort all 1,000 from the beginning | Each step needs one look at two cards. After at most 999 looks you are done.
+## The clumsy way
+Go through the row and swap neighbours that stand the wrong way round. Then do it again, and again, until nothing moves. It works. But for 100 bars it needs up to $100\times99\div2=4\,950$ comparisons, and for twice as many bars about four times as many.
+!lab sorting
+## The clever way
+Cut the row in half. Sort each half. Then zip them together as in the question above. But how do you sort a half? The same way: cut it in half. In the end there are single bars, and one bar is always in order.
+!def Divide and conquer | Cut a problem into smaller ones of the same kind, solve those, and put the answers together.
+How much work is it? Zipping costs about one comparison for each bar. And you can halve 1,000 bars only about 10 times. So it is about $1\,000\times10$ comparisons, not half a million.
+| Bars | Clumsy, about | Clever, about |
+| 100 | 5,000 | 700 |
+| 1,000 | 500,000 | 10,000 |
+| 1,000,000 | 500 billion | 20 million |
+## The best way depends
+Try the row that is nearly sorted. There the simple method that puts each bar into its place among the ones before it wins easily, because it hardly has to do anything. The one that sorts everything from scratch does not notice that most is done.
+!key There is no best method for everything. Look at what you have before you choose.
+!warn Counting comparisons is fair, because it does not depend on the computer. Measuring seconds on two different computers is not.
+!note It can be proved that no method that only compares two things at a time can beat the clever ones by much. The number of possible orders is just too large.
+>>>
+F: \dfrac{n(n-1)}{2} :: comparisons of the clumsy way, at most
+F: n\log_2 n :: comparisons of the clever ways, about
+W: Judging a method by a row of ten. With so few, everything is fast.
+W: Thinking that the method with the longest name is always best. For nearly sorted things the simplest can win.
+N: [1] How many comparisons does the clumsy way need at most for 10 cards? = 45 ~ 0
+A: $10\times9\div2=45$.
+C: [1] The clumsy way needs a second for a list. How long, about, for one that is ten times as long? | 10 seconds | 20 seconds | *100 seconds | 1,000 seconds | Ten times as many things, each compared with ten times as many others.
+C: [1] How do you join two sorted rows? | Sort them again from the start | *Take the smaller of the two front cards each time | Put them one behind the other | Swap neighbours | Each comparison puts one card in its final place.
+N: [2] Two sorted rows with 8 cards each are joined. How many comparisons do you need at most? = 15 ~ 0
+A: Each comparison lays down one card. The last card needs none: $16-1=15$.
+C: [2] A list of 5,000 names is sorted. Five new names are added at the end. Which way is good? | Start the clumsy way with all | *Put each new name into its place | Mix it all and sort | Leave it | Nearly everything is already done. Use that.
+C: [2] What is the trick behind divide and conquer? | Use two computers | *The parts are the same problem, only smaller | Throw half away | Guess the answer | And a problem of size one is solved already.
+C: [2] Why count comparisons and not seconds? | Seconds are hard to read | *It does not depend on how fast the computer is | Comparisons are always equally many | It is a rule | So two people can compare their methods fairly.
+Q: [2] You have to sort 200 exam papers by name, together with three friends. Describe a quick way.
++ share them out in piles, each person sorts one :: pile|share|split|divide|each|50|four
++ join two sorted piles by always taking the one that comes first :: join|merge|front|first|top|combine|put together
+A: Split them into four piles of 50. Everyone sorts one pile. Then two people join two piles by always taking the top paper that comes first in the alphabet, and at the end the two big piles are joined the same way.
+
+== al-1-3
+S: Your computer does a billion steps a second. Surely that is enough for anything? No. There are small-looking tasks that would take it longer than the universe has existed.
+<<<
+!guess A method tries every possible choice from a list: take it or leave it. With 30 things it needs one second. How long with 60 things? | 2 seconds | 4 seconds | One minute | *More than 30 years | Each extra thing doubles the time. Thirty doublings make about a billion seconds, which is 34 years.
+## It is the shape that counts
+Two methods can both be fast with ten things. The question is what happens when there are more. Do the steps grow like the number of things, like its square, or do they double with each new thing?
+!lab grow
+| Method | 10 things | 100 things | 1,000 things |
+| Halve it | 4 | 7 | 10 |
+| Look at each | 10 | 100 | 1,000 |
+| Clever sorting | 33 | 660 | 10,000 |
+| Every pair | 45 | 4,950 | 499,500 |
+| Every choice | 1,024 | a number with 31 digits | hopeless |
+!def Big O | A short way to say how the work grows. $O(n)$: twice as much, twice the work. $O(n^2)$: twice as much, four times the work. $O(2^n)$: one more thing, twice the work.
+## A faster computer does not save you
+Suppose the new computer is 1,000 times faster. With "look at each" you can handle 1,000 times as many things. With "every pair", about 32 times as many. And with "every choice"? Ten things more. That is all, because $2^{10}$ is about 1,000.
+!key A better method beats a faster computer, sooner or later.
+## The million-dollar question
+For some puzzles, such as a very large sudoku, you can check an answer in a moment, but nobody knows a fast way to find one. Is there one that nobody has thought of yet? Or can it be proved that there is none? This is called P versus NP. There is a prize of a million dollars for the answer, and it has been open for over fifty years.
+!note Sometimes slow is good. Every password relies on it: with each extra letter there are many times more to try.
+>>>
+F: 2^{10}=1024\approx1000 :: ten doublings are about a thousand
+W: Testing a program with five things and thinking it will be fine with five million.
+W: Thinking that $2^n$ and $n^2$ are much the same. For $n=50$ the second is 2,500 and the first about a million billion.
+N: [1] A method does $n^2$ steps. How many for $n=300$? = 90000 ~ 0
+A: $300^2=90\,000$.
+N: [1] A method doubles its steps for every new thing. With 5 things it needs 32 steps. How many with 8? = 256 ~ 0
+A: $32\times2\times2\times2=256$.
+N: [2] An $n^2$ method takes 3 seconds for a list. How many seconds for a list 10 times as long? = 300 ~ 0
+A: $10^2=100$ times as long.
+C: [1] Which grows fastest in the long run? | $1000n$ | $n^2$ | $n^{3}$ | *$2^n$ | However large the numbers in the others are, doubling wins in the end.
+C: [2] For $n=20$, which needs fewer steps: $100n$ or $n^2$? | $100n$, always | *$n^2$, because 400 is less than 2,000 | They are equal | You cannot tell | Up to $n=100$ the square is smaller. Growth decides only later on.
+C: [2] A computer is 1,000 times faster. A method that tries every choice can now handle... | 1,000 times as many things | 32 times as many | twice as many | *about 10 more things | Ten more things mean about 1,000 times as many choices.
+C: [2] What makes puzzles like a giant sudoku special? | Nobody can solve them | *An answer is easy to check, but no fast way is known to find it | They have no answer | They need luck | That is just what the question P versus NP is about.
+Q: [2] A program checks every pair of students in a school for the same birthday. It is fine with 100 students. Why might it be too slow for a whole country?
++ the number of pairs grows with the square :: square|pairs|n^2|n²|squared|four times
++ so for very many people it becomes enormous :: enormous|huge|billion|million|too many|trillion|much more|grows
+A: The number of pairs grows like the square of the number of people. 100 students make about 5,000 pairs, but 30 million people make about 450 million million. Sorting everyone by birthday first would be far quicker.
+
+== al-2-1
+S: How does a map app find the quickest way in half a second, through a country with millions of crossings? It spreads out like water.
+<<<
+!guess Water flows from your house through all streets at the same speed. Where does it arrive first? | At the far end of the town | *At the nearest places, in order of distance | Everywhere at once | At the largest street | So the moment when it reaches a place tells you the shortest distance to it.
+## Like a wave
+Mark your house with 0. All squares next to it get 1. All squares next to those that have no number yet get 2, and so on. When the wave reaches the flag, its number is the length of the shortest way. To find the way itself, walk backwards, always to a smaller number.
+!lab route
+!def Breadth-first search | Search in rings: first everything one step away, then everything two steps away, and so on.
+It can never miss a shorter way, because it looks at all short ways before any longer ones.
+## Roads are not all equal
+On a real map, a kilometre of motorway takes less time than a kilometre of village street. So the wave has to run faster on some roads than on others. The rule becomes: always go on from the place you can reach soonest. Edsger Dijkstra found it in 1956. He said it took him about twenty minutes, over a cup of coffee, without pencil and paper.
+## Look where you are going
+A wave spreads in all directions, also away from the goal. That is a waste. So let the search prefer places that lie towards the flag: add to each the distance still to go as the crow flies. In the box this is "lean". The search looks at far fewer squares.
+!def A* (say "A star") | Add the way so far to a guess of the way that is left, and go on from the place with the smallest sum. If the guess is never too large, the way found is still a shortest one.
+!key A good guess in the right direction saves most of the work, and as long as it never exaggerates, it costs nothing.
+!warn If you lean too hard, and ignore the way so far, you run straight into dead ends. You get a way quickly, but perhaps not the shortest.
+!note The same search finds the fewest moves in a puzzle, the way a character walks in a game, and how many friends of friends lie between you and a stranger.
+>>>
+F: \text{way so far}+\text{guess of the rest} :: what A* makes as small as possible
+W: Thinking that the shortest way always starts towards the goal. A wall or a river can force you to go back first.
+W: Mixing up the shortest way and the quickest one.
+C: [1] The number on a square is 7. What does it mean? | It is the seventh square we looked at | *The shortest way to it has 7 steps | It costs 7 | It is 7 squares from the flag | The wave reached it in the seventh round.
+C: [1] How do you get the way itself from the numbers? | Start at the house and guess | *Start at the flag and always step to a smaller number | Take the largest numbers | Add all the numbers | Each smaller number is one step closer to the house.
+N: [2] No walls. How many squares are exactly 3 steps from the house, moving only up, down, left and right? = 12 ~ 0
+A: They form a diamond with $4\times3=12$ squares.
+N: [2] A way has 40 km of motorway at 100 km/h and 10 km of small road at 40 km/h. How many minutes does it take? = 39 ~ 0.1
+A: $24+15=39$ minutes.
+C: [2] When may A* give a way that is not the shortest? | Always | *When its guess of the rest is too large | When there are walls | When the guess is too small | A guess that is too small only makes it look at more squares. One that is too large can make it overlook a better way.
+C: [2] What happens if you use the guess 0 everywhere? | It finds nothing | *It becomes the plain wave in all directions | It runs straight to the goal | It takes the longest way | Then it has no idea where the goal is.
+C: [1] For which of these can you use the same kind of search? | Adding fractions | *The fewest moves to solve a sliding puzzle | Weighing an apple | Translating a word | Each position is a "place" and each move is a "street".
+Q: [2] Why can the search in rings never miss a shorter way?
++ it looks at all places that are fewer steps away first :: first|before|ring|order|one step|nearer|closer
++ so when it reaches the goal, all shorter ways have been tried already :: shorter|already|tried|checked|looked
+A: It looks at everything one step away first, then everything two steps away, and so on. When it reaches the goal, it has already tried all shorter ways, so there cannot be one.
+
+== al-2-2
+S: You may take 20 kg and there are nine things you want. It sounds like a job for common sense. It turns out that common sense, politely, loses.
+<<<
+!guess Always pack the thing with the best value per kilo, until nothing more fits. Is that the best bag? | Yes, always | *Often good, but not always the best | No, it is always bad | Only if all weigh the same | It can leave a gap of a few kilos that nothing fits into. A slightly worse choice may fill the bag better.
+## Grab the best first
+The idea to take what looks best right now is called greedy. It is quick and easy, and for some tasks it is perfect. Here it is good but not always best.
+Take a bag for 10 kg and three things: 6 kg worth 66, and two of 5 kg worth 50 each. The first is worth 11 per kilo, the others 10. Greedy packs the 6 kg, and nothing else fits: 66. The two others together give 100.
+!lab backpack
+## Try everything
+Nine things: each is in or out, so there are $2^9=512$ bags. A computer checks them in no time. With 60 things there are more than a billion billion.
+## Remember what you know
+There is a clever way in between. Do not ask only about the 20 kg bag. Ask: what is the best bag for 1 kg, for 2 kg, for 3 kg, and so on, first with one thing, then with two, then with three. Each answer is made from answers you already have.
+!def Dynamic programming | Solve the small versions first, write the answers down, and build the large answer from them.
+For a new thing of 5 kg worth 58 and a bag of 20 kg there are only two choices. Leave it: the best bag for 20 kg without it. Or take it: 58 plus the best bag for the other 15 kg. Take whichever is larger. With 9 things and 20 sizes that is only 180 small sums.
+!key Greedy looks only at the next step. Writing down small answers lets you look at all of them without doing the work twice.
+!note The same question appears when a firm chooses projects for a fixed budget, or when a ship or a rocket is loaded.
+>>>
+F: 2^n :: the number of ways to pack $n$ things, each in or out
+W: Trusting a rule because it worked in one example.
+W: Thinking that the bag must be full. The best bag sometimes has a gap.
+N: [1] How many different bags can you pack from 6 things, the empty one included? = 64 ~ 0
+A: $2^6=64$.
+N: [1] A thing weighs 4 kg and is worth 38. What is it worth per kilo? = 9.5 ~ 0.01
+A: $38\div4=9.5$.
+C: [1] What is a greedy method? | One that needs much memory | *One that always takes what looks best right now | One that tries everything | One that cheats | It never looks back and never looks ahead.
+N: [2] A bag holds 10 kg. Things: 7 kg worth 70, 5 kg worth 48, 5 kg worth 46. What is the best value? = 94 ~ 0
+A: Greedy takes the 7 kg first and gets 70. The two others fill the bag: $48+46=94$.
+C: [2] Best bag for 12 kg so far: 80. New thing: 3 kg worth 25. Best bag for 9 kg without it: 60. What is the best for 12 kg now? | 80 | *85 | 105 | 60 | Take it: $25+60=85$. That beats 80.
+C: [2] For which of these is greedy always best? | Packing a bag | The shortest round trip | *Paying 80 sen with as few coins as possible, using 50, 20, 10 and 5 | Nothing at all | With these coins, taking the largest first always works. With strange coins, such as 1, 3 and 4, it does not: try 6.
+C: [2] What makes dynamic programming fast? | It guesses | It uses a big computer | *It writes down each small answer and never works it out twice | It leaves things out | The memory saves the time.
+Q: [2] Coins are worth 1, 3 and 4. Show that "largest coin first" does not give the fewest coins for 6.
++ greedy gives 4 + 1 + 1, three coins :: 4 + 1 + 1|4+1+1|three|3 coins|4, 1, 1|4,1,1
++ 3 + 3 needs only two :: 3 + 3|3+3|two|2 coins
+A: Largest first gives $4+1+1$, which is three coins. But $3+3$ needs only two.
+
+== al-2-3
+S: Visit every town once and come home by the shortest way. A child understands the question. With thirty towns there are so many tours that no computer could ever try them all.
+<<<
+!guess There are 10 towns. You start at home and visit the other 9 in any order. How many orders are there? | 10 | 90 | 1,000 | *362,880 | Nine choices for the first, eight for the next, and so on: $9\times8\times7\times\dots\times1$.
+## Too many to try
+Each tour can be walked in both directions, so there are really half as many different ones: 181,440. A computer does that at once. But with 20 towns there are about 60 million billion, and with 30 about 4 followed by thirty zeros.
+$$\dfrac{(n-1)!}{2}$$
+!lab salesman
+## Good enough, quickly
+You have just found a good tour by looking. How do computers do it?
+1. Always go to the nearest town that is left. It is quick, but the last way home is often very long. On average the tour is about a quarter too long.
+2. Then repair it. If two roads of the tour cross, uncross them: that always makes it shorter.
+3. Go on with small changes until none helps any more.
+!def Heuristic | A rule of thumb that usually gives a good answer quickly, without a promise that it is the best.
+Why does uncrossing always help? Where two roads cross, they are the diagonals of a four-sided shape. Two opposite sides of that shape are together always shorter than its two diagonals.
+## The best, after all
+For hard cases people do prove what is best. In 2004 a team found the shortest tour through all 24,978 cities, towns and villages in Sweden, about 72,500 km, and proved that there is no shorter one. It took computers that together worked for many years.
+!key If the best answer is out of reach, ask for a good one, and for a promise how far away the best can be.
+!note It is not only about salesmen. A machine that drills thousands of holes in a circuit board, a van with parcels, and a telescope that has to turn to many stars all have the same problem.
+>>>
+F: \dfrac{(n-1)!}{2} :: different round trips through $n$ towns
+W: Thinking that nearest-first gives the shortest tour.
+W: Thinking that nobody can ever find the best tour. For many maps it has been done. There is just no way known that is always fast.
+N: [1] How many different round trips are there through 4 towns? = 3 ~ 0
+A: $3!\div2=3$.
+N: [2] And through 6 towns? = 60 ~ 0
+A: $5!\div2=60$.
+C: [1] Your tour crosses itself. What do you know? | It is the shortest | *It can be made shorter | It is the longest | Nothing | Uncross the two roads.
+C: [1] What is a heuristic? | A proof | *A rule of thumb that is quick and mostly good | A kind of map | A list of all tours | It gives no promise, but often a fine answer.
+C: [2] Why is the nearest-first tour often bad at the end? | It gets tired | *Towns that were left out on the way must be fetched at the end | The last town is always far | It visits a town twice | It never thinks about later.
+C: [2] From 10 to 11 towns: how many times as many tours are there? | Twice | *10 times | 11 times | 100 times | $10!\div9!=10$.
+C: [2] A program says: "This tour is at most 3% longer than the best." Why is that useful, although it does not know the best? | It is not useful | It means it is the best | *You know that more searching can save 3% at most | It is 3% shorter | It is a promise about how much can still be gained.
+Q: [2] A parcel driver has 25 stops. The boss wants "the very best way, please, in one minute". What would you answer?
++ there are far too many orders to try all of them :: too many|all|every|billion|huge|enormous
++ a good way can be found quickly by a rule of thumb and small repairs :: good|nearest|improv|rule|almost|close|swap|repair|heuristic
+A: There are far too many orders to try them all. But a program can find a very good way quickly: start with the nearest stop each time and then improve it by small changes. It will probably be very close to the best.
+
+== al-3-1
+S: Your photos, your messages, your music: inside the computer they are all the same thing. Rows of switches, on or off.
+<<<
+!guess Eight switches, each on or off. How many different patterns can they make? | 8 | 16 | 64 | *256 | Two for the first, times two for the second, and so on: $2^8=256$.
+## Why only two?
+A computer could use ten levels of electricity for the ten digits. But a small disturbance would turn a 6 into a 7. With only "on" and "off", it takes a very big disturbance to go wrong. So we use two, and a lot of them.
+!def Bit and byte | A bit is one switch: 0 or 1. A byte is eight of them.
+## Reading them as a number
+In our usual numbers the places are worth 1, 10, 100. With two digits they are worth 1, 2, 4, 8, 16, 32, 64, 128. So 00101010 is $32+8+2=42$.
+!lab bits
+## The same switches, another meaning
+A byte does not know what it is. 01000110 can be the number 70, the letter F, or a fairly dark grey. It depends only on who reads it.
+| Read as | 01000110 means |
+| a number | 70 |
+| a letter | F |
+| a grey | 70 out of 255, fairly dark |
+Letters have a list that everyone agreed on: A is 65, B is 66 and so on. Today's list, Unicode, has room for every script in the world, and for emoji. A 😀 usually takes four bytes.
+!key Bits have no meaning of their own. The meaning is an agreement about how to read them.
+## How much is that?
+A page of plain text is about 2,000 letters, 2,000 bytes. A photo from a phone has about 12 million dots with three bytes each: 36 million bytes, before it is squashed. How to squash it is the next lesson.
+!note Open a photo in a text editor and you see nonsense. Nothing is broken. You are reading greys as letters.
+>>>
+F: 2^n :: patterns that $n$ switches can make
+W: Reading the places from the wrong end. The one on the right is worth 1.
+W: Thinking that 8 bits can count to 256. They have 256 patterns, but the first is 0, so the largest is 255.
+N: [1] What number is 00001101? = 13 ~ 0
+A: $8+4+1=13$.
+N: [1] And 10000001? = 129 ~ 0
+A: $128+1=129$.
+N: [2] A is 65. Which number stands for H? = 72 ~ 0
+A: H is the 8th letter: $65+7=72$.
+N: [2] How many bits do you need so that each of 26 letters gets its own pattern? = 5 ~ 0
+A: $2^4=16$ is too few, $2^5=32$ is enough.
+C: [1] What is the largest number in one byte? | 8 | 128 | *255 | 256 | $128+64+32+16+8+4+2+1=255$.
+C: [2] What happens to a number when you add a 0 at its right end in bits? | It becomes ten times as large | *It doubles | It stays the same | It gets 1 larger | Each switch moves to a place worth twice as much.
+C: [2] A number in bits ends in 1. What do you know? | It is prime | It is larger than 128 | *It is odd | It is even | All other places are worth even numbers.
+Q: [2] A friend finds the byte 01000001 and asks "What does it mean?" What do you answer?
++ it depends on how it is read, or what it is used for :: depends|agree|read|use
++ as a number it is 65, as a letter A :: 65|A
+A: It depends on how it is read. As a number it is 65, as a letter it is A, and as a shade it is a dark grey. The bits alone do not tell you.
+
+== al-3-2
+S: A song on your phone takes a tenth of the space it once did. Nobody threw nine tenths of the music away. How can the same message become shorter?
+<<<
+!guess In English, E is far more common than Z. How do you save space with that? | Leave out all E | Write E in small letters | *Give E a short code and Z a long one | Give both the same code | Most letters become shorter, a few become longer. In total you win.
+## Short codes for common letters
+Normally every letter takes 8 bits. That is comfortable but wasteful. Samuel Morse's code did it better almost two hundred years ago: E is one dot, Q is long.
+But there is a trap. If A is 0, B is 1 and C is 01, what does 01 mean? AB or C? To be safe, no code may be the beginning of another.
+## Build a tree
+David Huffman was a student in 1951. The professor let the class choose: sit the final exam, or find the best way to do this. He had nearly given up when he saw it: begin at the bottom. Take the two rarest letters and join them. Now treat them as one, and join the two rarest again. Go on until everything is one tree.
+!lab squash
+Then read the code from the top: left is 0, right is 1. Letters that were joined late are near the top and get short codes. And because every letter sits at the end of a branch, no code is the beginning of another.
+!key Join the two rarest, again and again. Huffman proved that no code of this kind can be shorter.
+## Throwing away what nobody notices
+A squashed text must come back exactly. A photo or a song need not. JPEG leaves out fine patterns that your eye hardly sees, MP3 leaves out sounds that are drowned by louder ones. That is how a song gets ten times smaller.
+!def Lossless and lossy | Lossless: every bit comes back (ZIP, PNG). Lossy: it only looks or sounds the same (JPEG, MP3).
+!warn Nothing can squash every file. There are fewer short files than long ones, so if a method makes some shorter, it must make others longer. Squash a ZIP again and you win nothing.
+>>>
+F: \text{bits}=\sum(\text{how often})\times(\text{length of code}) :: the length of the whole message
+W: Using a code that is the beginning of another one. The message can then be read in two ways.
+W: Saving a JPEG again and again. Each time a little more is lost.
+C: [1] Which letters should get the shortest codes? | The first in the alphabet | *The most common | The rarest | Vowels | They are used most, so there you save most.
+C: [2] Which set of codes is safe? | 0, 1, 01 | 0, 01, 11 | *0, 10, 11 | 1, 10, 0 | Only here is no code the beginning of another.
+N: [1] A message has 5 A, 2 B and 1 C. The codes are A = 0, B = 10, C = 11. How many bits is it long? = 11 ~ 0
+A: $5\times1+2\times2+1\times2=11$.
+N: [2] The same 8 letters with 8 bits each: how many bits does the code save? = 53 ~ 0
+A: $64-11=53$.
+C: [2] Letters and how often: A 6, B 3, C 2, D 1. Which two do you join first? | A and B | B and C | *C and D | A and D | The two rarest: 2 and 1.
+C: [1] For which file may you use a lossy method? | A program | A bank list | *A holiday photo | Your homework in text | In the others one wrong bit can spoil everything.
+C: [2] Someone sells a program that makes every file at least 1 bit shorter. Why can it not exist? | Computers are too slow | *Use it again and again, and every file would shrink to nothing | It is too expensive | Some files are secret | Then different files would end up the same, and nobody could get them back.
+Q: [2] Decode 0110100 with A = 0, B = 10, C = 11, and say why there is only one way to read it.
++ A C A B A :: ACABA|A C A B A
++ no code is the beginning of another :: beginning|prefix|start|begin
+A: It reads A C A B A: 0, 11, 0, 10, 0. No code is the beginning of another, so as soon as a code is complete you know it, and there is only one way.
+
+== al-3-3
+S: Bits get flipped: by a scratch, by a weak signal, by a particle from space. And yet your messages arrive without a mistake. The trick is to send a little more than you need.
+<<<
+!guess You send every bit three times: 000 or 111. The other side receives 010. What did you send? | 1 | *Most likely 0 | It cannot be known | 010 | One flip is more likely than two. So the majority wins, and the mistake is mended.
+## One extra bit
+Three times is expensive. Here is something cheaper. Count the ones in your message and add one more bit so that the number of ones is even. If a single bit gets flipped on the way, the number becomes odd, and the other side knows: something is wrong.
+!def Parity bit | An extra bit that makes the number of ones even.
+It knows that there is a mistake, but not where. For that you need a second look from another side.
+## Rows and columns
+Write the bits in a square and add a parity bit to each row and to each column. Now a flipped bit makes one row odd and one column odd. Where they cross, there it is. Flip it back.
+!lab parity
+!key One check tells you that something is wrong. Two that cross tell you where.
+## Where they cheat
+Flip two cards in the same row. The row is even again and says nothing. Only the two columns complain. You know that something is wrong, but not what. Flip four cards in a rectangle, and nobody notices at all.
+!warn Every such code has a limit. It can find or mend a certain number of mistakes, and beyond that it is blind, or worse, mends the wrong thing.
+## Where you meet them
+Richard Hamming worked at Bell Labs in the 1940s. The computer ran his jobs at weekends, and whenever it found an error it just stopped. "If the machine can detect an error, why can't it find it and correct it?" he asked, and invented such codes. Today they are in every phone, on every disc, and in the black and white QR codes: with the strongest setting, about 30% of the pattern may be damaged and it can still be read.
+!note The last digit of the number under a barcode is such a check as well. If the person at the till types a digit wrongly, the sum does not work out.
+>>>
+W: Thinking that a parity bit mends a mistake. Alone, it only notices one.
+W: Forgetting that the extra bit itself can be flipped too.
+C: [1] The message is 1011001. Which bit makes the number of ones even? | *0 | 1 | 2 | It does not matter | There are four ones already.
+C: [1] Even parity. You receive 110100. What do you know? | All is well | *At least one bit is wrong | The first bit is wrong | The message is empty | There are three ones, an odd number.
+C: [2] Two bits in the same message get flipped. What does a single parity bit say? | Two mistakes | One mistake | *Nothing, the number is even again | It mends them | Two changes cancel out.
+N: [2] A block of 8 by 8 bits gets a parity bit for each row and each column. How many extra bits is that? = 16 ~ 0
+A: $8+8=16$ extra bits for 64.
+C: [2] In the square, row 3 and column 5 are odd. What do you do? | Ask for everything again | *Flip the bit where row 3 and column 5 cross | Flip all of row 3 | Nothing | One flip there puts both right.
+C: [2] Every bit is sent three times. What happens if two of the three are flipped? | It is noticed | It is mended | *It is "mended" to the wrong value | Nothing arrives | The majority is now wrong.
+N: [2] A message of 1,000 bits is sent with each bit three times. How many bits is that in all? = 3000 ~ 0
+A: That is expensive: two thirds of what you send is only for safety.
+Q: [2] Explain how you find the turned card in the square.
++ one row has an odd number of gold cards :: row
++ one column too, and the card is where they cross :: column & cross|meet|both|where
+A: The turned card makes the number of gold cards odd in its row and in its column. So look for the odd row and the odd column. The card is where they cross.
+
+== al-4-1
+S: Two thousand years ago Julius Caesar moved every letter three places along the alphabet. Today a child can break his code, and once you see how, you will never trust a code because it "looks complicated".
+<<<
+!guess A message is in Caesar's code, but you do not know by how many places the letters were moved. How many keys must you try at most? | 3 | *25 | 26 × 26 | Millions | There are only 25 real moves. The 26th brings you back to where you were.
+## Caesar's way
+A becomes D, B becomes E, and at the end of the alphabet you start again at A. The number 3 is the key. Whoever knows it moves the letters back.
+!def Key | The secret part. The method may be known to everyone. Without the key it should be useless.
+!lab caesar
+## A better one, and why it falls too
+So do not move the letters, mix them: A becomes Q, B becomes F, in any wild order. Now there are 26! keys, a number with 27 digits. Trying them all is hopeless.
+And yet you can break it with a pencil. In English, E is the most common letter, then T and A. "THE" is the most common word of three letters. Count the letters of the secret message. The one that turns up most often is probably E. A single letter standing alone is A or I. After a few of these the rest falls like dominoes.
+!key A code can have an enormous number of keys and still be weak, if the pattern of the language shows through.
+Al-Kindi wrote this down in Baghdad in the ninth century. It is the oldest known text on breaking codes by counting letters.
+## The one that cannot be broken
+Give every letter its own move: the first by 7, the second by 22, the third by 1, all by pure chance, as many as the message is long, and use them only once. Then every message is equally possible, and counting tells you nothing. This is the one-time pad, and it has been proved that nobody can break it. The price: you need a key as long as the message, and you have to bring it to the other side secretly.
+!warn If you can bring the key safely, why not bring the message? That is the question the next two lessons answer.
+!note Never invent your own code for real secrets. The good ones are public, and thousands of clever people have tried to break them and failed. That is why we trust them.
+>>>
+W: Thinking that a secret method makes a code safe. Only the key should have to be secret.
+W: Thinking that many keys are enough. Patterns can give a message away.
+C: [1] In Caesar's code with key 3, what does DOG become? | ALD | *GRJ | GRK | EPH | D to G, O to R, G to J.
+C: [1] Decode with key 1: DBU | *CAT | ECV | DOG | BAT | Each letter goes back by one.
+N: [1] Key 3 was used, then key 5 on the result. Which single key does the same? = 8 ~ 0
+A: $3+5=8$. Using the code twice makes it no safer.
+C: [2] In a long secret English text, X appears most often. What is it probably? | X | Z | *E | Q | E is the most common letter in English.
+C: [2] There are 26! ways to mix the alphabet. Why is such a code still weak? | 26! is a small number | *Common letters stay common under their new names | Computers try them all in a second | Letters get lost | Only the name of E changes, not how often it appears.
+C: [2] What makes the one-time pad perfect? | Its method is secret | *A random key as long as the message, used once | It uses numbers | It is very old | Then every text of that length fits just as well.
+C: [2] A spy catches two messages that were made with the same one-time pad. Why is that bad? | It is not | *By comparing them, the key drops out and patterns show | The pad gets shorter | The spy has the key | Used twice, it is no longer perfect. That mistake has really been made, and messages were read because of it.
+Q: [2] Your friend sends all messages with "a code I invented, and I don't tell anyone how it works". What do you say?
++ a method can be found out, or guessed from patterns :: pattern|found out|find out|guess|count|break|discover
++ better use a well-tested method, where only the key is secret :: key|tested|public|known
+A: Someone can find out the method, or see patterns in the messages and break it. A method that everyone knows and many people have tried to break is safer, as long as the key is secret.
+
+== al-4-2
+S: You and a friend stand at opposite ends of a full room. You may only shout. Everybody hears every word. Can you agree on a secret number? For thousands of years people would have said: of course not.
+<<<
+!guess Which of these is easy to do and hard to undo? | Adding 5 | Putting on a hat | *Mixing two paints | Writing a word | You can mix yellow and blue in a second. Getting them apart again is nearly impossible. We need a sum like that.
+## The paint trick
+Agree in public on yellow. Each of you secretly picks a colour of your own and mixes it with the yellow. Then you exchange the mixtures, in front of everyone. Now each adds the own secret colour to the mixture that came. Both have yellow, plus yours, plus hers. The same colour. The others saw only the mixtures and cannot take them apart.
+## The same with numbers
+We need a sum that is easy forwards and hard backwards. Here it is: take powers, and keep only the remainder. Say $5^x$, remainder by 23.
+| x | 1 | 2 | 3 | 4 | 5 | 6 |
+| $5^x$ | 5 | 25 | 125 | 625 | 3125 | 15625 |
+| remainder by 23 | 5 | 2 | 10 | 4 | 20 | 8 |
+The powers grow neatly. The remainders jump about like dice. If I tell you "the remainder is 8", you must try them all.
+!lab secret
+You choose 6 and shout 8. Bela chooses a number too, and shouts what comes out. You take her number to the power 6, she takes yours to the power of her number, and both of you get $5^{\text{yours}\times\text{hers}}$.
+$$(g^{a})^{b}=(g^{b})^{a}$$
+!key Mixing is easy, unmixing is hard. That is all you need to agree on a secret in public.
+Whitfield Diffie and Martin Hellman published this in 1976. (Three people in the British secret service had found much the same a few years before, but were not allowed to tell anyone.)
+## How hard is hard?
+With 23, the spy tries 22 numbers. In real life the number has hundreds of digits, and trying them all would take longer than the universe has existed. Your phone does this every time a web address starts with https.
+!warn There is one catch. You know that you share a secret with somebody. Are you sure that it is Bela? Someone in the middle could be talking to you both. That is why websites also need a certificate, a kind of passport.
+!note Nobody has proved that unmixing really is hard. We only know that no one has found a fast way. A large quantum computer could do it, and that is why new methods are already being introduced.
+>>>
+F: (g^a)^b=(g^b)^a=g^{ab} :: both get the same number
+W: Thinking that the shouted numbers are the secret. The secret is never spoken at all.
+W: Taking a small number in the middle. Then the spy just tries everything.
+N: [1] What is the remainder of $5^2$ by 23? = 2 ~ 0
+A: $25-23=2$.
+N: [2] And of $5^4$? Use the last answer. = 4 ~ 0
+A: $5^4=(5^2)^2$, so the remainder is $2^2=4$.
+N: [2] With 3 instead of 5 and 7 instead of 23: you choose 2, Bela chooses 3. What is the shared secret, the remainder of $3^6$ by 7? = 1 ~ 0
+A: You shout 2 (from $9$), she shouts 6 (from $27$). Yours: $6^2=36$, remainder 1. Hers: $2^3=8$, remainder 1.
+C: [1] What does the spy in the room hear? | Your secret number | *Only the two mixed numbers and the public ones | The shared secret | Nothing | From those the spy would have to unmix.
+C: [1] Why do both get the same result? | By luck | They tell each other | *The order of the two powers does not matter | 23 is prime | $a\times b=b\times a$.
+C: [2] What makes the spy's task hard? | The numbers are in code | *The remainders jump about, so there is no "warmer, colder" | The room is loud | There is no answer | With plain powers one could halve and halve. With remainders that does not work.
+C: [2] What does this trick alone not protect you from? | A spy who listens | *Someone who pretends to be Bela | A spy with paper and pencil | Loud rooms | You need to know who is at the other end. That is what certificates are for.
+Q: [2] Explain the paint trick to a ten-year-old.
++ each adds an own secret colour to the same public colour and they swap the mixtures :: secret & swap|exchange|give|mix
++ each adds the own secret again, so both have the same three colours :: again|same|both|add
+A: We both start with yellow. I add my secret colour, you add yours, and we swap the pots. Then I put my secret into your pot and you put yours into mine. Now both have yellow, my colour and your colour: the same. Someone who only saw the pots go past cannot get the colours out again.
+
+== al-4-3
+S: Imagine you could hand out open padlocks to the whole world and keep the only key. Anyone could send you a locked box, and nobody but you could open it. In 1977 three people built that lock out of two prime numbers.
+<<<
+!guess Which is harder without a calculator? | $53\times61$ | *Finding two numbers above 1 whose product is 3,233 | Both the same | Neither can be done | Multiplying takes a minute. Backwards you must try 2, 3, 5, 7, 11... until 53 works.
+## Easy forwards, hard backwards
+Multiplying two primes is easy, even with hundreds of digits. Finding the two primes from the product is not. No fast way is known. By late 2026 the largest numbers of this kind that people had taken apart in public had about 270 digits, and it took a huge amount of computing. With every few digits more it gets clearly harder.
+!def Public key and private key | The public key is the open lock: anyone may use it to shut a message in. The private key opens it, and never leaves you.
+!lab padlock
+## How the lock works
+1. Choose two primes, say 5 and 11. Their product is $n=55$. That is the lock.
+2. Work out $(5-1)\times(11-1)=40$. This stays secret.
+3. Choose a small number that has no factor in common with 40, say 3. Together, 55 and 3 are the public key.
+4. Find a number $d$ for which $3\times d$ leaves remainder 1 by 40. That is 27, because $81=2\times40+1$. This is your private key.
+To send 7: $7^3=343$, remainder by 55 is 13. Send 13. To open it: $13^{27}$, remainder by 55 is 7 again.
+!key Everyone may know $n$. Only someone who knows the two primes can find $d$.
+It is called RSA, after Ron Rivest, Adi Shamir and Leonard Adleman.
+## Signing
+Turn it round. Shut something with your private key, and everyone can open it with the public one. That is no secret at all, but it proves that it came from you. This is how your phone knows that an update really comes from its maker.
+!warn The numbers here are toys. With $n=2\,491$ a pencil is enough. Real locks have more than 600 digits.
+!note Around 300 BC, Euclid proved that there are endlessly many primes. For two thousand years it was admired as completely useless. G. H. Hardy was even proud that number theory would never be of use for anything. Today every card payment depends on it.
+>>>
+F: n=p\times q :: the lock, a product of two primes
+F: c=m^{e}\bmod n,\quad m=c^{d}\bmod n :: shutting and opening
+W: Giving away $p$ or $q$. With one of them, everyone can work out everything.
+W: Mixing up the keys. The public one shuts, the private one opens.
+N: [1] What is the lock $n$ for the primes 7 and 13? = 91 ~ 0
+A: $7\times13=91$.
+N: [2] Break this lock: $n=221$. What is the smaller prime? = 13 ~ 0
+A: $221=13\times17$. Try 2, 3, 5, 7, 11, 13.
+N: [2] Lock 55, public number 3. You want to send 2. What do you send? = 8 ~ 0
+A: $2^3=8$, and that is already smaller than 55.
+N: [2] Lock 33 with primes 3 and 11, public number 3. The secret number is $2\times10=20$. Find $d$ below 20 so that $3d$ leaves remainder 1 by 20. = 7 ~ 0
+A: $3\times7=21=20+1$.
+C: [1] Who may know your public key? | Only you | Only your friends | *Everyone | Nobody | It can only shut, not open.
+C: [2] Up to which number do you have to try when you look for a factor of 2,491? | 2,490 | 1,245 | *49 | 10 | If both factors were larger than the square root, about 49.9, the product would be too large.
+C: [2] You want to prove that a message comes from you. Which key do you use? | The public one | *The private one | Both at once | None | Only you have it, and everyone can check it with the public one.
+Q: [2] Why is it safe to show everyone the number $n$?
++ to break it you need the two primes :: prime|factor
++ finding them from a very large product takes far too long :: long|hard|slow|difficult|impossible|no fast
+A: To open messages you need the two primes that make $n$. For a number with hundreds of digits, nobody knows a way to find them that does not take far too long. So $n$ alone is of no use to a spy.

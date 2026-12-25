@@ -1,0 +1,493 @@
+# Fresh Beyond, Real Analysis.
+
+== ra-1-1
+S: On the number line of fractions there is a hole. Walk towards $\sqrt2$ and you come as near as you like, but the point is missing. Nearly everything in calculus depends on the promise that the real line has no holes. In this lecture we write that promise down. It is one sentence, and the rest of the course lives on it.
+<<<
+## Bounds
+!def Upper bound and supremum | $M$ is an **upper bound** of a set $A$ if $a\le M$ for every $a\in A$. The **supremum** $\sup A$ is the **least** upper bound. The **infimum** $\inf A$ is the greatest lower bound.
+A maximum is a supremum that belongs to the set. $(0,1)$ has no maximum, yet $\sup(0,1)=1$.
+!key Two things must be shown for $s=\sup A$: (1) $s$ is an upper bound; (2) nothing smaller is: for every $\varepsilon>0$ there is an $a\in A$ with $a>s-\varepsilon$.
+### Worked example 1: prove a supremum
+Show that $A=\left\{\frac n{n+1}:n\in\mathbb N\right\}$ has $\sup A=1$ and no maximum.
+Step 1. Upper bound: $\frac n{n+1}<1$ for every $n$.
+Step 2. Least: let $\varepsilon>0$. We need $\frac n{n+1}=1-\frac1{n+1}>1-\varepsilon$, that is $n+1>\frac1\varepsilon$. Such an $n$ exists.
+Step 3. No element equals 1, so there is no maximum. $\blacksquare$
+## The promise
+!def Completeness | Every non-empty set of real numbers that has an upper bound has a supremum **in the real numbers**.
+The fractions break it: $\{x\in\mathbb Q:x^2<2\}$ is bounded, but has no least upper bound among the fractions.
+!thm There is a square root of 2 | Some real $s>0$ has $s^2=2$.
+### Proof
+Let $A=\{x>0:x^2<2\}$. It contains 1 and is bounded by 2. Let $s=\sup A$, so $1\le s\le2$. If $s^2<2$, take $h=\frac{2-s^2}{5}$, so $0<h<1$ and $(s+h)^2=s^2+h(2s+h)<s^2+5h=2$. So $s+h\in A$, larger than $s$: impossible. If $s^2>2$, take $h=\frac{s^2-2}{2s}$. Then $(s-h)^2>s^2-2sh=2$, so $s-h$ is already an upper bound, smaller than $s$: impossible. Only $s^2=2$ is left. $\blacksquare$
+### Worked example 2: a set in disguise
+Find $\sup$ and $\inf$ of $B=\{x\in\mathbb R:x^2-4x<5\}$.
+Step 1. $x^2-4x-5<0$ means $(x-5)(x+1)<0$, so $-1<x<5$.
+Step 2. $\inf B=-1$, $\sup B=5$. Neither belongs to $B$.
+## Two gifts of completeness
+!thm Archimedes | For every real $x$ there is a natural number $n>x$. So $\frac1n$ gets below every $\varepsilon>0$.
+### Proof
+Suppose not. Then $\mathbb N$ is bounded and has a supremum $s$. As $s-1$ is no upper bound, some $n>s-1$. Then $n+1>s$ and $n+1\in\mathbb N$: a contradiction. $\blacksquare$
+!thm Fractions are everywhere | Between any two real numbers $a<b$ there is a fraction.
+### Proof
+Take $n$ with $\frac1n<b-a$: steps of $\frac1n$ are too short to jump over the gap. Let $m$ be the smallest whole number with $\frac mn>a$. Then $\frac{m-1}n\le a$, so $\frac mn\le a+\frac1n<b$. $\blacksquare$
+### Worked example 3: use the recipe
+Find a fraction between $\sqrt2$ and $\sqrt2+0.03$ by the proof.
+Step 1. $\frac1n<0.03$: take $n=34$.
+Step 2. $34\sqrt2=48.08$, so $m=49$.
+Step 3. $\frac{49}{34}=1.44$, and $\sqrt2=1.4142<1.4412<1.4442$. It works.
+### Worked example 4: sup of a sum
+Show that $\sup(A+B)=\sup A+\sup B$, where $A+B=\{a+b\}$.
+Step 1. $a+b\le\sup A+\sup B$ for all $a,b$: an upper bound.
+Step 2. Let $\varepsilon>0$. Choose $a>\sup A-\frac\varepsilon2$ and $b>\sup B-\frac\varepsilon2$.
+Step 3. Then $a+b>\sup A+\sup B-\varepsilon$. So nothing smaller will do. $\blacksquare$ (Splitting $\varepsilon$ into halves is the most used trick of the subject.)
+### Going deeper: more than you can list
+There are as many fractions as natural numbers: you can write them in one endless list. But not the real numbers. Suppose somebody gives you a list of all reals between 0 and 1. Take a closed interval that avoids the first one. Inside it take a smaller closed one that avoids the second. And so on. By completeness these nested intervals have a point in common (the supremum of their left ends). It is a real number, and it is not on the list. Georg Cantor proved this in 1874. So "most" numbers are not fractions, nor even roots of equations with whole coefficients, though it is hard to name one that you can prove is not. The holes in the line of fractions are far more than the points.
+!exam For "show that $\sup A=s$" write the two parts under each other: upper bound, and least. Each earns its own marks.
+>>>
+F: \forall\varepsilon>0\;\exists a\in A:\;a>s-\varepsilon :: the second half of $s=\sup A$
+F: \sup(A+B)=\sup A+\sup B :: supremum of a sum
+F: \forall x\in\mathbb R\;\exists n\in\mathbb N:\;n>x :: Archimedes
+W: Saying "the supremum is the largest element". There may be no largest element.
+W: Proving only that $s$ is an upper bound, and forgetting "least".
+W: Using $\sqrt2$ in a proof that $\sqrt2$ exists.
+N: [1] Find $\sup\{3-\frac2n:n\in\mathbb N\}$. = 3 ~ 0.012
+N: [1] Find $\inf\{3-\frac2n:n\in\mathbb N\}$. = 1 ~ 0.004
+N: [2] Find $\sup\{x:x^2+2x<8\}$. = 2 ~ 0.008
+N: [2] Find $\sup\left\{\frac{(-1)^n n}{n+1}:n\in\mathbb N\right\}$. = 1 ~ 0.004
+N: [2] Find $\sup\{\sin x+\cos x:x\in\mathbb R\}$. Give your answer to 3 significant figures. = 1.41421 ~ 0.006
+N: [2] $A=\{\frac n{n+1}\}$ has supremum 1. What is the smallest $n$ whose element is larger than $1-0.01$? = 100 ~ 0.4
+N: [2] $\sup A=4$, $\inf A=-3$. Find $\sup\{-2a:a\in A\}$. = 6 ~ 0.024
+N: [2] $\sup A=5$ and $\inf B=2$. Find $\sup\{a-b:a\in A,b\in B\}$. = 3 ~ 0.012
+N: [2] In the recipe with $n=10$, which numerator $m$ gives a fraction $\frac m{10}$ just above $\pi$? = 32 ~ 0.13
+C: [1] $\sup A$ belongs to $A$ exactly when | $A$ is bounded | *$A$ has a maximum | $A$ is an interval | $A$ is finite | Then the two are the same.
+C: [1] Which set has **no** supremum in $\mathbb R$? | $(0,1)$ | $\{1,2,3\}$ | *$\mathbb N$ | $\{\frac1n\}$ | It has no upper bound (Archimedes).
+C: [2] Completeness fails for $\mathbb Q$ because | there are too few fractions to be useful | *some bounded sets of fractions have no least upper bound that is a fraction | fractions cannot be ordered | between two fractions there is none | For example $\{x^2<2\}$.
+C: [2] If $A\subseteq B$ (both non-empty and bounded), then | $\sup A=\sup B$ | *$\sup A\le\sup B$ | $\sup A\ge\sup B$ | $\inf A\le\inf B$ | Every upper bound of $B$ is one of $A$.
+C: [2] $a\le b+\varepsilon$ holds for every $\varepsilon>0$. Then | $a<b$ | $a=b$ | *$a\le b$ | nothing follows | If $a>b$, take $\varepsilon=\frac{a-b}2$.
+C: [2] Every element of $A$ is **less than** 7. Then | $\sup A<7$ | $\sup A=7$ | *$\sup A\le7$ | $A$ has no maximum | For $A=(0,7)$ the supremum is 7 itself.
+C: [2] Between two different real numbers there are | no fractions, if they are close | exactly one fraction | *infinitely many fractions | only irrational numbers | Use the theorem again and again.
+X: [2] $A=\{x>0:x^2<c\}$ for some $c>0$. Find $\sup A$. (in c) = sqrt(c)
+X: [2] Find $\sup\left\{\frac{an}{n+b}:n\in\mathbb N\right\}$ for $a,b>0$. (in a,b) = a
+Q: [4] Prove that $\sup\left\{2-\frac1{n^2}:n\in\mathbb N\right\}=2$.
++ upper bound: $2-\frac1{n^2}<2$ :: <2|< 2|\le 2|upper bound
++ let $\varepsilon>0$ :: varepsilon|epsilon
++ need $\frac1{n^2}<\varepsilon$, so $n>\frac1{\sqrt\varepsilon}$ :: sqrt|n^2|1/n
++ exists by Archimedes :: Archimed|exists|there is
+A: $\frac1{n^2}>0$, so $2-\frac1{n^2}<2$ and 2 is an upper bound. Let $\varepsilon>0$. By Archimedes there is an $n>\frac1{\sqrt\varepsilon}$. For it $\frac1{n^2}<\varepsilon$, so $2-\frac1{n^2}>2-\varepsilon$. So no number below 2 is an upper bound, and 2 is the least.
+Q: [3] Let $A$ be non-empty and bounded above, and $c>0$. Prove that $\sup(cA)=c\sup A$.
++ $ca\le c\sup A$ :: ca|upper bound
++ given $\varepsilon$ choose $a>\sup A-\frac\varepsilon c$ :: varepsilon/c|\frac\varepsilon c|epsilon/c|{c}
++ then $ca>c\sup A-\varepsilon$ :: ca>|ca >|-\varepsilon|least
+A: For $a\in A$ we have $a\le\sup A$, so $ca\le c\sup A$: an upper bound. Let $\varepsilon>0$. There is an $a\in A$ with $a>\sup A-\frac\varepsilon c$. Then $ca>c\sup A-\varepsilon$. So nothing smaller is an upper bound of $cA$.
+
+
+== ra-1-2
+S: "It gets closer and closer to 1" is what people say about limits. But $0.9,\,0.99,\,0.999,\dots$ also gets closer and closer to 5. What we mean is stronger: as close as **you** ask, and it stays there. That is a game with two players, and once you see the game the famous definition is easy.
+<<<
+## The game
+!def Limit of a sequence | $a_n\to L$ if for every $\varepsilon>0$ there is an $N$ such that $|a_n-L|<\varepsilon$ for **all** $n\ge N$.
+Your opponent names a tolerance $\varepsilon$. You answer with an $N$, after which the sequence never leaves the band again. If you always have an answer, you win.
+!fig {"t":"chart","x":[0,24],"y":[0,2.1],"h":290,"lx":"n","ly":"a_n","xt":[[9,"N"]],"yt":[[1,"L"]],"fill":[{"f":"1.2","g":"0.8","from":0,"to":24,"col":"t"}],"c":[{"f":"1","col":"dim","dash":1},{"f":"1+1.6*cos(3.14159*x)/x","from":60,"to":61,"col":"dim"}],"v":[{"x":9,"y0":0,"y1":2}],"pts":[{"x":2,"y":1.8},{"x":3,"y":0.47},{"x":4,"y":1.4},{"x":5,"y":0.68},{"x":6,"y":1.27},{"x":7,"y":0.77},{"x":8,"y":1.2},{"x":9,"y":0.82,"col":"t"},{"x":10,"y":1.16,"col":"t"},{"x":11,"y":0.855,"col":"t"},{"x":12,"y":1.133,"col":"t"},{"x":13,"y":0.877,"col":"t"},{"x":14,"y":1.114,"col":"t"},{"x":15,"y":0.893,"col":"t"},{"x":16,"y":1.1,"col":"t"},{"x":17,"y":0.906,"col":"t"},{"x":18,"y":1.089,"col":"t"},{"x":19,"y":0.916,"col":"t"},{"x":20,"y":1.08,"col":"t"},{"x":21,"y":0.924,"col":"t"},{"x":22,"y":1.073,"col":"t"}]} | From $N$ on, every point is inside the band of half-width $\varepsilon$.
+### Worked example 1: a complete proof
+Show that $\frac{3n+1}{n+2}\to3$.
+Step 1. On rough paper: $\left|\frac{3n+1}{n+2}-3\right|=\frac5{n+2}$. I want this below $\varepsilon$: $n>\frac5\varepsilon-2$.
+Step 2. The proof: let $\varepsilon>0$. Choose $N$ with $N>\frac5\varepsilon$.
+Step 3. For $n\ge N$: $\left|a_n-3\right|=\frac5{n+2}<\frac5n\le\frac5N<\varepsilon$. $\blacksquare$
+Step 4. $N$ need not be the smallest. Any that works is good, so make life easy.
+### Worked example 2: make it larger, simply
+Show that $\frac{2n^2+n}{n^2+5}\to2$.
+Step 1. $|a_n-2|=\frac{|n-10|}{n^2+5}\le\frac{n+10}{n^2}\le\frac{11n}{n^2}=\frac{11}n$.
+Step 2. Choose $N>\frac{11}\varepsilon$. Done. A rough bound that is simple beats an exact one that is ugly.
+## Rules
+!thm Limits are unique | A sequence has at most one limit.
+### Proof
+Suppose $a_n\to L$ and $a_n\to M$ with $L\ne M$. Take $\varepsilon=\frac{|L-M|}2$. For large $n$ both $|a_n-L|<\varepsilon$ and $|a_n-M|<\varepsilon$. Then $|L-M|\le|L-a_n|+|a_n-M|<2\varepsilon=|L-M|$: impossible. $\blacksquare$
+!thm The algebra of limits | If $a_n\to A$ and $b_n\to B$, then $a_n+b_n\to A+B$, $a_nb_n\to AB$, and $\frac{a_n}{b_n}\to\frac AB$ if $B\ne0$.
+### Proof
+(Product.) $|a_nb_n-AB|\le|a_n||b_n-B|+|B||a_n-A|$. A convergent sequence is bounded: $|a_n|\le K$. For large $n$ make $|b_n-B|<\frac\varepsilon{2K}$ and $|a_n-A|<\frac\varepsilon{2(|B|+1)}$. The sum is below $\varepsilon$. $\blacksquare$
+!thm Bounded and rising | A rising sequence with an upper bound converges, to its supremum.
+### Proof
+Let $s=\sup\{a_n\}$ and $\varepsilon>0$. Some $a_N>s-\varepsilon$. For $n\ge N$: $s-\varepsilon<a_N\le a_n\le s$. $\blacksquare$ This is where completeness goes to work.
+### Worked example 3: a limit you cannot see
+$a_1=1$, $a_{n+1}=\sqrt{2+a_n}$. Show that it converges and find the limit.
+Step 1. Bounded: if $a_n<2$, then $a_{n+1}<\sqrt4=2$.
+Step 2. Rising: $a_{n+1}^2-a_n^2=2+a_n-a_n^2=(2-a_n)(1+a_n)>0$.
+Step 3. So it converges, to $L$ say. Take the limit in $a_{n+1}^2=2+a_n$: $L^2=2+L$, so $L=2$ (not $-1$).
+Step 4. Without steps 1 and 2 this would be worthless. For $a_{n+1}=2a_n+1$, $a_1=1$ the same trick gives $L=-1$, and the sequence goes to infinity.
+## Parts of a sequence
+!thm Bolzano–Weierstrass | Every bounded sequence has a subsequence that converges.
+### Proof
+The sequence lies in some $[a,b]$. Cut it into halves. One half holds infinitely many terms: keep it and cut again. Pick one term from each, further and further along. The left ends rise and are bounded, so they converge, and the lengths $\frac{b-a}{2^k}$ go to 0. The chosen terms are squeezed to the same limit. $\blacksquare$
+### Worked example 4: show that there is no limit
+Show that $a_n=(-1)^n+\frac1n$ has no limit.
+Step 1. Even $n$: $a_n\to1$. Odd $n$: $a_n\to-1$.
+Step 2. If $a_n\to L$, every subsequence goes to $L$ too. So $L=1$ and $L=-1$: impossible.
+### Going deeper: Cauchy's test
+To check $a_n\to L$ you must know $L$. Often you do not. Augustin-Louis Cauchy looked only at the terms themselves: a sequence is **Cauchy** if for every $\varepsilon$ there is an $N$ with $|a_n-a_m|<\varepsilon$ for all $n,m\ge N$. In the real numbers this is **the same** as converging. (Cauchy sequences are bounded, so some subsequence converges by Bolzano–Weierstrass, and it pulls all the others along.) In the fractions it is not: $1,\,1.4,\,1.41,\,1.414,\dots$ is Cauchy and has no limit there. One can even turn it round and **build** the real numbers from this: a real number **is** a Cauchy sequence of fractions, where two count as the same if their difference goes to 0. When you write $3.14159\dots$, that is just what you do.
+!exam Do the rough work first, backwards, on the side. Then write the proof forwards, starting with "Let $\varepsilon>0$."
+>>>
+F: \forall\varepsilon>0\;\exists N\;\forall n\ge N:\;|a_n-L|<\varepsilon :: $a_n\to L$
+F: |x+y|\le|x|+|y| :: triangle inequality
+F: |a_n-a_m|<\varepsilon\text{ for all }n,m\ge N :: Cauchy sequence
+W: Choosing $N$ before $\varepsilon$. $N$ may depend on $\varepsilon$, never the other way round.
+W: Finding $L$ from the recurrence without showing that there is a limit.
+W: Thinking that a bounded sequence must converge. $(-1)^n$ does not.
+N: [1] Find $\lim\frac{4n-1}{2n+7}$. = 2 ~ 0.008
+N: [2] $a_n=\frac1{\sqrt n}$. Find the smallest $N$ such that $a_n<0.1$ for all $n\ge N$. = 101 ~ 0.4
+N: [2] $a_n=\frac{5}{n+2}$. Find the smallest $N$ such that $a_n<0.01$ for all $n\ge N$. = 499 ~ 2.0
+N: [2] $a_1=1$, $a_{n+1}=\sqrt{12+a_n}$. Find the limit. = 4 ~ 0.016
+N: [2] $a_1=2$, $a_{n+1}=\frac12\left(a_n+\frac5{a_n}\right)$. Find the limit. Give your answer to 3 significant figures. = 2.23607 ~ 0.006
+N: [2] Find $\lim\left(\sqrt{n^2+6n}-n\right)$. = 3 ~ 0.012
+N: [2] $a_1=0$, $a_{n+1}=\frac{a_n+6}4$. Find the limit. = 2 ~ 0.008
+N: [2] How many different limits do the subsequences of $a_n=\cos\frac{n\pi}3$ have? = 4 ~ 0.016
+N: [2] Find $\lim\left(1+\frac3n\right)^n$. Give your answer to 3 significant figures. = 20.0855 ~ 0.06
+C: [1] "$a_n\to L$" says that every band round $L$ | contains some terms | contains infinitely many terms | *contains all terms from some point on | contains all terms | "Infinitely many" is not enough: think of $(-1)^n$.
+C: [1] Which one is true? | bounded sequences converge | *convergent sequences are bounded | rising sequences converge | convergent sequences are monotone | Only finitely many terms are outside the band.
+C: [2] A sequence takes the value 0 infinitely often, and it converges. Its limit is | not known | *0 | 1 | any number | A subsequence goes to 0, so the whole does.
+C: [2] $a_n\to0$ and $b_n$ is bounded. Then $a_nb_n$ | need not converge | *goes to 0 | is constant | goes to infinity | $|a_nb_n|\le K|a_n|$.
+C: [2] $|a_{n+1}-a_n|\to0$. Then $a_n$ | converges | is Cauchy | *need not converge | is bounded | $a_n=\sqrt n$, or the sums of $\frac1n$.
+C: [2] A rising sequence that is not bounded | converges | goes back | *goes to infinity | has two limits | It passes every bound and never comes back.
+C: [2] Bolzano–Weierstrass says that $\sin n$ | converges | *has a convergent subsequence | is monotone | is periodic | It is bounded, and that is enough.
+X: [2] $a_{n+1}=\sqrt{c+a_n}$ with $c>0$ and $a_1=0$. Find the limit. (in c) = (1+sqrt(1+4*c))/2
+X: [2] Find the smallest real number $x$ so that $n>x$ gives $\frac a{n+b}<k$, for $a,b,k>0$. (in a,b,k) = a/k-b
+Q: [4] Prove from the definition that $\frac{2n+3}{n+1}\to2$.
++ $|a_n-2|=\frac1{n+1}$ :: 1/(n+1)|\frac1{n+1}|\frac{1}{n+1}
++ let $\varepsilon>0$, choose $N>\frac1\varepsilon$ :: varepsilon|epsilon
++ for $n\ge N$ :: n\ge N|n \ge N|n>=N|n ≥ N|for all n
++ $\frac1{n+1}<\frac1N<\varepsilon$ :: <\varepsilon|< \varepsilon|<epsilon|< epsilon
+A: $\left|\frac{2n+3}{n+1}-2\right|=\frac1{n+1}$. Let $\varepsilon>0$ and choose $N>\frac1\varepsilon$. For all $n\ge N$: $\frac1{n+1}<\frac1n\le\frac1N<\varepsilon$. So $a_n\to2$.
+Q: [3] Prove that every convergent sequence is bounded.
++ take $\varepsilon=1$: from $N$ on $|a_n|<|L|+1$ :: \varepsilon=1|epsilon=1|epsilon = 1|\varepsilon = 1|+1
++ only finitely many terms before :: finite|first|before
++ take the maximum of those and $|L|+1$ :: max
+A: Let $a_n\to L$. With $\varepsilon=1$ there is an $N$ such that $|a_n-L|<1$, so $|a_n|<|L|+1$, for all $n\ge N$. Before that there are only finitely many terms. So $K=\max(|a_1|,\dots,|a_{N-1}|,|L|+1)$ is a bound for all.
+
+
+== ra-2-1
+S: "You can draw it without lifting the pen." That helps until you meet a function that is continuous at every irrational number and at no fraction. For two hundred years people argued about calculus because this word had no exact meaning. Bolzano, Cauchy and Weierstrass gave it one, and three great theorems came for free.
+<<<
+## The definition
+!def Continuous at a | For every $\varepsilon>0$ there is a $\delta>0$ such that $|x-a|<\delta$ implies $|f(x)-f(a)|<\varepsilon$.
+The opponent asks for a tolerance in the **output**. You answer with a tolerance for the **input** that is good enough.
+!thm With sequences | $f$ is continuous at $a$ exactly when $f(x_n)\to f(a)$ for **every** sequence $x_n\to a$.
+### Proof
+If $f$ is continuous and $x_n\to a$: given $\varepsilon$ take $\delta$; from some $N$ on $|x_n-a|<\delta$, so $|f(x_n)-f(a)|<\varepsilon$. If $f$ is not continuous, some $\varepsilon$ has no good $\delta$. So for each $n$ the choice $\delta=\frac1n$ fails: there is an $x_n$ with $|x_n-a|<\frac1n$ and $|f(x_n)-f(a)|\ge\varepsilon$. Then $x_n\to a$ but $f(x_n)\not\to f(a)$. $\blacksquare$
+### Worked example 1: a delta for x²
+Show that $f(x)=x^2$ is continuous at 3. Which $\delta$ will do for $\varepsilon=0.1$?
+Step 1. $|x^2-9|=|x-3||x+3|$. The second factor must be kept in check.
+Step 2. Agree first that $\delta\le1$. Then $2<x<4$ and $|x+3|<7$.
+Step 3. So $|x^2-9|<7|x-3|$. Take $\delta=\min\left(1,\frac\varepsilon7\right)$. $\blacksquare$
+Step 4. For $\varepsilon=0.1$: $\delta=\frac1{70}\approx0.0143$.
+### Worked example 2: one jump is enough
+$f(x)=\sin\frac1x$ for $x\ne0$ and $f(0)=0$. Show that it is not continuous at 0.
+Step 1. $x_n=\frac1{2\pi n+\pi/2}\to0$, but $f(x_n)=1$ for every $n$.
+Step 2. $1\not\to f(0)=0$. One bad sequence is enough. And no other value at 0 would help, since other sequences give $-1$.
+Step 3. $x\sin\frac1x$ **is** continuous at 0, for $\left|x\sin\frac1x\right|\le|x|$: take $\delta=\varepsilon$.
+## Three theorems about closed intervals
+Let $f$ be continuous on $[a,b]$.
+!thm Intermediate value | If $f(a)<c<f(b)$, there is an $x$ in $(a,b)$ with $f(x)=c$.
+### Proof
+Let $A=\{x\in[a,b]:f(x)<c\}$ and $s=\sup A$. If $f(s)<c$, then by continuity $f<c$ a little to the right of $s$ as well (and $s\ne b$), so $s$ is no upper bound. If $f(s)>c$, then $f>c$ also a little to the left of $s$, so a smaller upper bound exists. Both are impossible, so $f(s)=c$. $\blacksquare$
+!thm Extreme value | $f$ is bounded and has a largest and a smallest value on $[a,b]$.
+### Proof
+Suppose $f$ is not bounded above. Then there are $x_n$ with $f(x_n)>n$. By Bolzano–Weierstrass a subsequence goes to some $x\in[a,b]$. Then $f(x_{n_k})\to f(x)$, though it should grow without limit: impossible. So $M=\sup f$ is finite. Choose $x_n$ with $f(x_n)>M-\frac1n$. Again a subsequence goes to some $x$, and $f(x)=M$. $\blacksquare$
+### Worked example 3: every condition counts
+Show with examples that the theorem fails if the interval is open, endless, or if $f$ is not continuous.
+Step 1. Open: $\frac1x$ on $(0,1]$ is not bounded.
+Step 2. Endless: $\arctan x$ on $[0,\infty)$ has the supremum $\frac\pi2$ and never gets there.
+Step 3. Not continuous: $f(x)=x$ for $x<1$, $f(1)=0$ on $[0,1]$. The supremum 1 is not taken.
+### Worked example 4: a fixed point
+$f:[0,1]\to[0,1]$ is continuous. Show that $f(x)=x$ for some $x$.
+Step 1. Let $g(x)=f(x)-x$. It is continuous.
+Step 2. $g(0)=f(0)\ge0$ and $g(1)=f(1)-1\le0$.
+Step 3. If one of them is 0, done. Otherwise $g$ passes 0 in between, by the intermediate value theorem. $\blacksquare$ So a stirred, one-dimensional cup of coffee always has a drop just where it was.
+!thm Uniform continuity | On a closed interval $[a,b]$ one $\delta$ works for all points at once. On other sets it need not: $x^2$ on $\mathbb R$, or $\frac1x$ on $(0,1)$.
+### Going deeper: continuous only at the irrationals
+Let $f(x)=0$ for irrational $x$, and $f\left(\frac pq\right)=\frac1q$ for fractions in lowest terms (Thomae's function, 1875). At a fraction it jumps: irrational numbers next to it give 0, not $\frac1q$. At an irrational $a$ it is continuous! Given $\varepsilon$, only fractions with $q\le\frac1\varepsilon$ have $f\ge\varepsilon$. Near $a$ there are only finitely many of these, so some small interval round $a$ contains none. No pen could draw it, yet the definition answers without trouble. And the other way round, continuous only at the fractions? There is **no** such function. That follows from a theorem by René Baire on how the line can be cut up. The definition knows more than those who made it.
+!exam In a $\delta$ proof with a product, first agree on $\delta\le1$. It tames the second factor.
+>>>
+F: |x-a|<\delta\Rightarrow|f(x)-f(a)|<\varepsilon :: continuity at $a$
+F: x_n\to a\Rightarrow f(x_n)\to f(a) :: continuity with sequences
+F: \delta=\min\left(1,\frac\varepsilon{K}\right) :: the usual form of the answer
+W: Letting $\delta$ depend on $x$. It may depend on $a$ and $\varepsilon$ only.
+W: Checking one sequence and calling $f$ continuous. One is enough only to **disprove** it.
+W: Using the extreme value theorem on an open interval.
+N: [1] $f(x)=5x-2$. Find the largest $\delta$ that works for $\varepsilon=0.1$ at any point. = 0.02 ~ 8e-05
+N: [2] $f(x)=x^2$ at $a=5$ with $\delta\le1$: by which number is $|x+5|$ bounded? = 11 ~ 0.044
+N: [2] $f(x)=x^2$ at $a=2$. Find the largest $\delta$ that works for $\varepsilon=0.41$. = 0.1 ~ 0.0004
+N: [2] For which $k$ is $f(x)=kx+1$ ($x<2$), $f(x)=x^2$ ($x\ge2$) continuous? = 1.5 ~ 0.006
+N: [2] $f(x)=\frac{x^2-9}{x-3}$ for $x\ne3$. Which value at 3 makes it continuous? = 6 ~ 0.024
+N: [2] $x^3+x=1$ has a solution in $[0,1]$. After halving the interval 10 times, how long is the interval that still holds it? Give your answer to 3 significant figures. = 0.000976562 ~ 6e-07
+N: [2] For Thomae's function find $f(0.35)$. = 0.05 ~ 0.0002
+N: [2] How many points in $(0,1)$ have $f(x)\ge\frac14$ for Thomae's function? = 5 ~ 0.02
+N: [2] $f$ is continuous on $[0,3]$ with $f(0)=-1$, $f(1)=2$, $f(2)=-3$, $f(3)=4$. At least how many zeros does it have? = 3 ~ 0.012
+C: [1] In the definition the first to be chosen is | $\delta$ | *$\varepsilon$ | $x$ | $f(x)$ | The opponent begins.
+C: [1] $f$ is continuous on $[0,1]$ and never 0, with $f(0)>0$. Then $f(1)$ is | negative | *positive | 0 | anything | Otherwise it would pass 0.
+C: [2] A continuous function on $(0,1)$ | is bounded | has a maximum | *may be neither bounded nor have a maximum | is uniformly continuous | $\frac1x$.
+C: [2] The function that is 1 at fractions and 0 at all other numbers is continuous | everywhere | at 0 only | *nowhere | at the irrationals | Near each point there are both kinds.
+C: [2] $f$ is continuous and $f(x)=0$ for every fraction. Then | $f$ is 0 at some irrationals | *$f$ is 0 everywhere | $f$ can be anything elsewhere | $f$ cannot exist | Take fractions that go to $x$.
+C: [2] Which one is uniformly continuous on all of $\mathbb R$? | $x^2$ | $e^x$ | *$\sin x$ | $x\sin x$ | $|\sin x-\sin y|\le|x-y|$, so $\delta=\varepsilon$ works everywhere.
+C: [2] $x_n\to a$ and $f(x_n)\to f(a)$ for one sequence. Then $f$ | is continuous at $a$ | is not continuous at $a$ | *may or may not be continuous at $a$ | is constant | It must hold for every sequence.
+X: [2] $f(x)=mx+c$ with $m>0$. Find the largest $\delta$ for the tolerance $\varepsilon=k$. (in m,k) = k/m
+X: [3] $f(x)=\sqrt x$ on $x\ge0$. Which $\delta$ is the largest that works at $a=0$ for the tolerance $\varepsilon=k$? (in k) = k^2
+Q: [4] Prove with $\varepsilon$ and $\delta$ that $f(x)=x^2+x$ is continuous at 1.
++ $|f(x)-2|=|x-1||x+2|$ :: x+2|x-1
++ $\delta\le1$ gives $|x+2|<4$ :: 4
++ $\delta=\min(1,\frac\varepsilon4)$ :: min|varepsilon/4|epsilon/4|\varepsilon4|\varepsilon}{4}
++ conclusion below $\varepsilon$ :: <\varepsilon|< \varepsilon|<epsilon|< epsilon
+A: $|x^2+x-2|=|x-1||x+2|$. Let $\varepsilon>0$ and $\delta=\min\left(1,\frac\varepsilon4\right)$. If $|x-1|<\delta$, then $0<x<2$, so $|x+2|<4$, and $|f(x)-f(1)|<4|x-1|<4\cdot\frac\varepsilon4=\varepsilon$.
+Q: [4] Show that at any moment there are two opposite points on the equator with the same temperature.
++ $g(x)=T(x)-T(x+\pi)$ :: T(x)-T|T(x) - T|difference|opposite
++ continuous :: continuous
++ $g(\pi)=-g(0)$ :: -g|opposite sign|changes sign
++ intermediate value theorem gives a zero :: intermediate|zero|IVT
+A: Let $T(x)$ be the temperature at the angle $x$, a continuous function with period $2\pi$. Put $g(x)=T(x)-T(x+\pi)$. Then $g(\pi)=T(\pi)-T(2\pi)=-g(0)$. If $g(0)=0$ we are done. Otherwise $g$ is continuous and changes sign between 0 and $\pi$, so by the intermediate value theorem $g(x)=0$ for some $x$, and there $T(x)=T(x+\pi)$.
+
+
+== ra-2-2
+S: If you drive 180 km in two hours, then at some moment your speedometer showed exactly 90. It sounds obvious. But it is the bridge from "at one point" to "on the whole way", and almost everything useful about derivatives crosses it. We also meet a curve that is continuous everywhere and has a slope nowhere.
+<<<
+## One point
+!def Derivative | $f'(a)=\lim\limits_{x\to a}\dfrac{f(x)-f(a)}{x-a}$, if the limit exists.
+!thm Differentiable means continuous | If $f'(a)$ exists, $f$ is continuous at $a$. The other way fails: $|x|$ at 0.
+### Proof
+$f(x)-f(a)=\frac{f(x)-f(a)}{x-a}(x-a)\to f'(a)\cdot0=0$. $\blacksquare$
+### Worked example 1: a slope that cannot be found by the rules
+$f(x)=x^2\sin\frac1x$, $f(0)=0$. Find $f'(0)$. Is $f'$ continuous at 0?
+Step 1. $\frac{f(x)-0}{x}=x\sin\frac1x\to0$. So $f'(0)=0$.
+Step 2. For $x\ne0$ the rules give $f'(x)=2x\sin\frac1x-\cos\frac1x$.
+Step 3. As $x\to0$ the cosine goes on swinging between $-1$ and 1: no limit. So $f'$ exists everywhere, but is **not** continuous at 0.
+!thm At a peak the slope is zero | If $f$ has a largest value at an **inner** point $c$ and $f'(c)$ exists, then $f'(c)=0$.
+### Proof
+For $x>c$ the quotient $\frac{f(x)-f(c)}{x-c}\le0$, for $x<c$ it is $\ge0$. The limit is both $\le0$ and $\ge0$. $\blacksquare$
+## The whole way
+!thm Rolle | If $f$ is continuous on $[a,b]$, differentiable on $(a,b)$ and $f(a)=f(b)$, then $f'(c)=0$ for some $c$ in $(a,b)$.
+### Proof
+By the extreme value theorem $f$ has a largest and a smallest value. If both are at the ends, $f$ is constant and every $c$ will do. Otherwise one is at an inner point, where the slope is zero. $\blacksquare$
+!thm Mean value theorem | If $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$, there is a $c$ in $(a,b)$ with $f'(c)=\dfrac{f(b)-f(a)}{b-a}$.
+### Proof
+Take away the chord: $g(x)=f(x)-\frac{f(b)-f(a)}{b-a}(x-a)$. Then $g(a)=g(b)=f(a)$. By Rolle $g'(c)=0$, and that is the claim. $\blacksquare$
+!fig {"t":"chart","x":[0,5],"y":[0,6],"h":290,"c":[{"f":"1+0.2*x^2+0.6*sin(1.6*x)","col":"t","lab":"f","at":3.9,"dy":18},{"f":"1.79+0.8197*(x-1)","from":0.6,"to":4.6,"col":"dim","dash":1,"lab":"chord","at":1.7,"dx":-26,"dy":-14},{"f":"2.108+0.8197*(x-2.747)","from":1.6,"to":4,"col":"blue","lab":"same slope","at":3.6,"dx":36,"dy":10}],"pts":[{"x":1,"y":1.7997,"lab":"a","dx":-16},{"x":4,"y":4.2699,"lab":"b","dy":-12}],"xt":[[1,"a"],[4,"b"]]} | Somewhere between $a$ and $b$ the curve runs just as steeply as the chord.
+### Worked example 2: from slope to shape
+Show: if $f'(x)=0$ on an interval, $f$ is constant there. If $f'>0$, $f$ is rising.
+Step 1. Take $x<y$. By the mean value theorem $f(y)-f(x)=f'(c)(y-x)$.
+Step 2. With $f'(c)=0$ this is 0: constant. With $f'(c)>0$ it is positive: rising. $\blacksquare$
+Step 3. "Obvious"? On the fractions alone it is false: $f=0$ for $x^2<2$ and $f=1$ for $x^2>2$ has slope 0 at every fraction and is not constant. Completeness is hidden in the proof.
+### Worked example 3: inequalities
+Show that $|\sin x-\sin y|\le|x-y|$, and estimate $\sqrt{101}$.
+Step 1. $\sin x-\sin y=\cos c\cdot(x-y)$, and $|\cos c|\le1$. $\blacksquare$
+Step 2. $\sqrt{101}-\sqrt{100}=\frac1{2\sqrt c}$ with $100<c<101$. So it is less than $\frac1{20}=0.05$ and more than $\frac1{2\sqrt{101}}>0.0497$.
+Step 3. $10.0497<\sqrt{101}<10.05$: a value **with a guarantee**.
+!thm Taylor with a remainder | If $f$ has $n+1$ derivatives, $f(x)=\sum\limits_{k=0}^n\dfrac{f^{(k)}(a)}{k!}(x-a)^k+\dfrac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}$ for some $c$ between $a$ and $x$.
+### Worked example 4: e is not a fraction
+Use Taylor's theorem to show that $e$ is irrational.
+Step 1. $e=1+1+\frac1{2!}+\dots+\frac1{n!}+R$ with $R=\frac{e^c}{(n+1)!}$, $0<c<1$, so $0<R<\frac3{(n+1)!}$.
+Step 2. Suppose $e=\frac pq$. Take $n\ge q$ and $n\ge3$, and multiply by $n!$. Then $n!\,e$ is a whole number, and so are all $\frac{n!}{k!}$.
+Step 3. So $n!\,R$ is a whole number as well. But $0<n!\,R<\frac3{n+1}<1$. There is none between 0 and 1. $\blacksquare$
+### Going deeper: a monster
+In 1872 Karl Weierstrass showed the Berlin Academy the function $\sum a^k\cos(b^k\pi x)$, with $0<a<1$ and $b$ large enough. The sum converges so well that it is continuous. But each new wave is lower and **much** steeper, so the slopes at a point never settle: it has no derivative anywhere. "I turn away with fright and horror from this lamentable evil," wrote Hermite. Today we know that it is the smooth functions that are rare: in an exact sense almost every continuous function is such a monster. The path of a grain in Brownian motion is one, and so, in the usual models, is the price of a share. The rule was the exception.
+!exam Before you use the mean value theorem, write the two conditions: continuous on $[a,b]$, differentiable on $(a,b)$.
+>>>
+F: f(b)-f(a)=f'(c)(b-a) :: mean value theorem
+F: |f(x)-f(y)|\le M|x-y|\text{ if }|f'|\le M :: a bound on the slope bounds the change
+F: R_n=\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1} :: Taylor's remainder
+W: Thinking that $f'(c)=0$ makes a peak. $x^3$ at 0 is none.
+W: Looking for peaks only where $f'=0$, and forgetting the ends and points without a derivative.
+W: Using the mean value theorem for $|x|$ on $[-1,1]$. The slope is missing at 0.
+N: [2] $f(x)=x^2$ on $[1,5]$. Find the $c$ of the mean value theorem. = 3 ~ 0.012
+N: [2] $f(x)=x^3$ on $[0,3]$. Find $c$. Give your answer to 3 significant figures. = 1.73205 ~ 0.006
+N: [2] $f(x)=\frac1x$ on $[1,4]$. Find $c$. = 2 ~ 0.008
+N: [2] $f(0)=2$ and $f'(x)\le3$ for all $x$. What is the largest possible $f(4)$? = 14 ~ 0.056
+N: [2] $f(x)=|x|^{3/2}$. Find $f'(0)$. = 0 ~ 1e-09
+N: [2] $e^x$ is replaced by $1+x+\frac{x^2}2$ on $[0,0.1]$. By Taylor's remainder with $e^c\le1.2$, how large is the error at most? = 0.0002 ~ 8e-07
+N: [2] $x^3-3x+1$ has how many zeros in $[-1,1]$? = 1 ~ 0.004
+N: [2] For how many whole numbers $n\ge1$ is $f(x)=x^n\sin\frac1x$, $f(0)=0$ **not** differentiable at 0? = 1 ~ 0.004
+N: [3] How many terms $\frac1{k!}$ ($k=0,1,2,\dots$) give $e$ with an error below $10^{-4}$ by the bound $R<\frac3{(n+1)!}$? = 8 ~ 0.032
+C: [1] Differentiable at $a$ implies | $f'$ continuous at $a$ | *$f$ continuous at $a$ | $f$ rising | a peak | And not the other way round.
+C: [1] Rolle's theorem is the mean value theorem with | $a=b$ | *$f(a)=f(b)$ | $f'=0$ everywhere | $c=0$ | The chord is flat.
+C: [2] $f'(x)=g'(x)$ on an interval. Then | $f=g$ | *$f-g$ is constant | $f=-g$ | nothing | The difference has slope 0.
+C: [2] $f'(x)=0$ for all $x\ne0$, and $f$ is defined on $x\ne0$ only. Then $f$ | is constant | *may take two values, one on each side | is 0 | does not exist | The set is not one interval.
+C: [2] A polynomial of degree 5 has 5 different real zeros. Its derivative has | at least 5 | *exactly 4 real zeros | at most 3 | none | Rolle gives one between each two neighbours, and degree 4 allows no more.
+C: [2] $f'(c)>0$ at one point. Then $f$ is rising in a whole interval round $c$ | always | *if $f'$ is continuous, but not always | never | only if $f''>0$ | $x+2x^2\sin\frac1x$ has slope 1 at 0 and is not rising near it.
+C: [2] A car passes two cameras 6 km apart in 3 minutes, with a limit of 110 km/h. The fine is justified by | the speed at the cameras | *the mean value theorem | Taylor's theorem | luck | At some moment it went exactly 120.
+X: [2] $f(x)=x^2$ on $[a,b]$. Find $c$. (in a,b) = (a+b)/2
+X: [2] $f(x)=\sqrt x$ on $[0,b]$. Find $c$. (in b) = b/4
+Q: [4] Prove that $e^x>1+x$ for every $x\ne0$, with the mean value theorem.
++ $e^x-e^0=e^c(x-0)$ with $c$ between :: e^c|mean value
++ $x>0$: $e^c>1$, so $e^x-1>x$ :: x>0|x > 0|positive
++ $x<0$: $e^c<1$ :: x<0|x < 0|negative
++ multiplied by negative $x$ gives $e^cx>x$ :: >x|> x|negative|turns
+A: By the mean value theorem $e^x-1=e^cx$ for some $c$ between 0 and $x$. If $x>0$, then $c>0$ and $e^c>1$, so $e^cx>x$. If $x<0$, then $c<0$ and $e^c<1$; multiplying by the negative $x$ turns the sign, so again $e^cx>x$. In both cases $e^x>1+x$.
+Q: [4] Prove that $x^5+x-1=0$ has exactly one real solution.
++ $f(0)=-1<0$, $f(1)=1>0$ :: f(0)|f(1)|-1
++ intermediate value theorem: at least one :: intermediate|at least one|continuous
++ if there were two, Rolle gives $f'(c)=0$ :: Rolle|two|increasing|rising
++ but $f'(x)=5x^4+1>0$ :: 5x^4|>0|> 0
+A: $f(x)=x^5+x-1$ is continuous, $f(0)=-1$ and $f(1)=1$, so by the intermediate value theorem there is a zero in $(0,1)$. If there were two, Rolle's theorem would give a point between them with $f'(c)=0$. But $f'(x)=5x^4+1>0$ always. So there is exactly one.
+
+
+== ra-3-1
+S: What is an area? Not a rectangle, not a triangle, but the area under any curve you like. Riemann's answer in 1854 was to catch it between two staircases, one below and one above. If the two can be brought as close as you want, there is just one number between them. And that number, strangely, comes from running a derivative backwards.
+<<<
+## Two staircases
+Let $f$ be bounded on $[a,b]$. A **partition** $P$ cuts it at $a=x_0<x_1<\dots<x_n=b$.
+!def Lower and upper sums | $L(f,P)=\sum\inf f\cdot\Delta x_i$ and $U(f,P)=\sum\sup f\cdot\Delta x_i$, with inf and sup on the $i$th piece.
+!fig {"t":"chart","x":[0,4.3],"y":[0,5],"h":300,"fill":[{"f":"1.0625","from":0,"to":0.5,"col":"blue"},{"f":"1.25","from":0.5,"to":1,"col":"blue"},{"f":"1.5625","from":1,"to":1.5,"col":"blue"},{"f":"2","from":1.5,"to":2,"col":"blue"},{"f":"2.5625","from":2,"to":2.5,"col":"blue"},{"f":"3.25","from":2.5,"to":3,"col":"blue"},{"f":"4.0625","from":3,"to":3.5,"col":"blue"},{"f":"1","from":0,"to":0.5,"col":"t"},{"f":"1.0625","from":0.5,"to":1,"col":"t"},{"f":"1.25","from":1,"to":1.5,"col":"t"},{"f":"1.5625","from":1.5,"to":2,"col":"t"},{"f":"2","from":2,"to":2.5,"col":"t"},{"f":"2.5625","from":2.5,"to":3,"col":"t"},{"f":"3.25","from":3,"to":3.5,"col":"t"}],"c":[{"f":"1+x^2/4","to":3.75,"col":"ink","lab":"f","at":3.6,"dx":16,"dy":4}],"xt":[[0.5,""],[1,""],[1.5,""],[2,""],[2.5,""],[3,""],[3.5,"b"]]} | The lower sum is too small, the upper sum is too large. The area is caught between them.
+!key More cuts push $L$ up and $U$ down. And every lower sum is at most every upper sum, whichever partitions they use.
+!def Riemann integral | $f$ is **integrable** if $\sup_PL(f,P)=\inf_PU(f,P)$. The common value is $\int_a^bf$.
+!thm Riemann's test | $f$ is integrable exactly when for every $\varepsilon>0$ some $P$ has $U(f,P)-L(f,P)<\varepsilon$.
+### Worked example 1: x² from the ground up
+Find $\int_0^1x^2\,dx$ with $n$ equal pieces.
+Step 1. $x^2$ rises, so the sup is at the right end: $U_n=\sum\left(\frac in\right)^2\frac1n=\frac{(n+1)(2n+1)}{6n^2}$. The inf is at the left end: $L_n=\frac{(n-1)(2n-1)}{6n^2}$.
+Step 2. $U_n-L_n=\frac{6n}{6n^2}=\frac1n\to0$: integrable.
+Step 3. Both go to $\frac26=\frac13$.
+## Which functions are integrable?
+!thm Rising or continuous is enough | Every monotone function and every continuous function on $[a,b]$ is integrable.
+### Proof
+Monotone (rising): with equal pieces $U-L=\sum(f(x_i)-f(x_{i-1}))\frac{b-a}n=(f(b)-f(a))\frac{b-a}n\to0$. Continuous: by uniform continuity there is a $\delta$ such that $f$ changes by less than $\frac\varepsilon{b-a}$ on every piece shorter than $\delta$. Then $U-L<\frac\varepsilon{b-a}(b-a)=\varepsilon$. $\blacksquare$
+### Worked example 2: one that is not
+$D(x)=1$ for fractions, 0 for other numbers, on $[0,1]$.
+Step 1. Each piece, however short, holds fractions and irrationals. So each sup is 1 and each inf 0.
+Step 2. $U=1$ and $L=0$ for **every** $P$. Not integrable.
+### Worked example 3: one bad point does no harm
+$f(x)=0$ except $f(\frac12)=100$, on $[0,1]$. Show that $\int f=0$.
+Step 1. $L=0$ always. Put $\frac12$ in a piece of width $\frac\varepsilon{200}$.
+Step 2. $U\le100\cdot\frac\varepsilon{200}=\frac\varepsilon2<\varepsilon$. So the integral is 0. $\blacksquare$
+## The bridge
+!thm The fundamental theorem | (1) If $f$ is continuous, $F(x)=\int_a^xf$ has $F'(x)=f(x)$. (2) If $G'=f$ and $f$ is integrable, then $\int_a^bf=G(b)-G(a)$.
+### Proof
+(1) $\frac{F(x+h)-F(x)}h=\frac1h\int_x^{x+h}f$ is an average of $f$ between $x$ and $x+h$. It lies between the smallest and the largest value there, and both go to $f(x)$. (2) For any $P$ the mean value theorem gives $G(x_i)-G(x_{i-1})=f(c_i)\Delta x_i$. Add up: $G(b)-G(a)=\sum f(c_i)\Delta x_i$, which lies between $L$ and $U$ for every $P$. Only the integral does that. $\blacksquare$
+### Worked example 4: a limit in disguise
+Find $\lim\limits_{n\to\infty}\left(\frac1{n+1}+\frac1{n+2}+\dots+\frac1{2n}\right)$.
+Step 1. It is $\sum\limits_{i=1}^n\frac1{1+i/n}\cdot\frac1n$: a sum of boxes for $\frac1{1+x}$ on $[0,1]$.
+Step 2. So the limit is $\int_0^1\frac{dx}{1+x}=\ln2=0.693$.
+### Worked example 5: a derivative with moving ends
+$H(x)=\int_0^{x^2}\cos(t^2)\,dt$. Find $H'(x)$.
+Step 1. $H=F(x^2)$ with $F'(u)=\cos(u^2)$.
+Step 2. Chain rule: $H'(x)=2x\cos(x^4)$. There is no formula for $H$ itself, and none is needed.
+### Going deeper: count the money by coins, not by order
+Riemann's integral cuts the $x$ axis. Around 1902 Henri Lebesgue, still a student, cut the $y$ axis. He explained it with money: to pay a bill, Riemann takes the coins from his pocket one by one, in the order in which they come. Lebesgue sorts them first, and counts how many there are of each kind. For this he had to give a "length" to strange sets, such as all $x$ where $f$ lies between 2 and 3. The fractions have length 0, for you can cover them, one after the other, with intervals of total length as small as you like. So for Lebesgue the function $D$ has an integral: 0. His theory also says exactly which functions Riemann can handle: those that are bounded and whose jumps form a set of length 0. All modern probability is written in Lebesgue's language.
+!exam For a limit of sums: take out $\frac1n$, write the rest with $\frac in$, and read off $f$.
+>>>
+F: L(f,P)\le\int_a^bf\le U(f,P) :: the staircases catch the integral
+F: \frac d{dx}\int_a^xf(t)\,dt=f(x) :: fundamental theorem, part 1
+F: \int_a^bG'=G(b)-G(a) :: fundamental theorem, part 2
+F: \lim_{n\to\infty}\frac1n\sum_{i=1}^nf\left(\frac in\right)=\int_0^1f :: sums that become integrals
+W: Taking the right end as the sup without checking that $f$ rises.
+W: Using part 2 across a point where $f$ is not bounded: $\int_{-1}^1\frac{dx}{x^2}$ is not $-2$.
+W: Forgetting the chain rule when the end moves as $x^2$.
+N: [1] $f(x)=x$ on $[0,1]$ with 4 equal pieces. Find the upper sum. = 0.625 ~ 0.0025
+N: [2] $f(x)=x^2$ on $[0,2]$ with 4 equal pieces. Find the lower sum. = 1.75 ~ 0.007
+N: [2] $f$ rises on $[0,3]$ from 1 to 7. How many equal pieces make $U-L=0.01$? = 1800 ~ 7.2
+N: [2] Find $\lim\frac1n\sum_{i=1}^n\left(\frac in\right)^3$. = 0.25 ~ 0.001
+N: [2] Find $\lim\sum_{i=1}^n\frac n{n^2+i^2}$. Give your answer to 3 significant figures. = 0.785398 ~ 0.0006
+N: [2] $F(x)=\int_1^x\frac{dt}{1+t^3}$. Find $F'(2)$. Give your answer to 3 significant figures. = 0.111111 ~ 0.0006
+N: [2] $F(x)=\int_0^{3x}e^{-t^2}dt$. Find $F'(0)$. = 3 ~ 0.012
+N: [2] $f(x)=2$ for fractions and 5 for other numbers, on $[0,4]$. Find $U-L$. = 12 ~ 0.048
+N: [2] $f$ is continuous on $[0,5]$ with $\int_0^5f=15$. Which value must $f$ take somewhere? = 3 ~ 0.012
+C: [1] When a cut is added, the lower sum | falls or stays | *rises or stays | doubles | becomes the integral | The inf on each new piece is at least as large.
+C: [1] Which function on $[0,1]$ is **not** Riemann integrable? | $|x-\frac12|$ | a staircase with 7 steps | *the one that is 1 at fractions and 0 elsewhere | $e^{x^2}$ | $U=1$, $L=0$ always.
+C: [2] $\int_0^1f=0$ and $f\ge0$ is **continuous**. Then | $f$ may be positive somewhere | *$f=0$ everywhere | $f=0$ at fractions only | nothing | If $f(c)>0$, it is positive on a whole interval.
+C: [2] Two integrable functions differ at 1000 points only. Their integrals | differ by at most 1000 | *are equal | cannot be compared | differ | Finitely many points weigh nothing.
+C: [2] $\int_0^1e^{x^2}dx$ | does not exist, as there is no formula for it | *exists, because $e^{x^2}$ is continuous | is infinite | equals $e-1$ | Having an integral and having a formula are different things.
+C: [2] $|f|$ is integrable. Then $f$ | is integrable | *need not be integrable | is continuous | is positive | $f=1$ at fractions and $-1$ elsewhere.
+C: [2] In part 1 of the fundamental theorem continuity of $f$ at $x$ is needed because | $F$ would not exist | *the averages near $x$ must go to $f(x)$ | $f$ must be positive | $h$ must be positive | At a jump of $f$, $F$ has a corner.
+X: [2] $f(x)=x$ on $[0,1]$ with $n$ equal pieces. Find the upper sum. (in n) = (n+1)/(2*n)
+X: [2] Find $\frac d{dx}\int_x^{x^2}\frac{\sin t}t\,dt$ for $x>0$. (in x) = (2*sin(x^2)-sin(x))/x
+Q: [4] Prove that a rising function on $[a,b]$ is integrable, though it may have jumps.
++ equal pieces, sup at the right end and inf at the left :: right|left
++ $U-L=\sum(f(x_i)-f(x_{i-1}))\frac{b-a}n$ :: sum|\sum
++ the sum collapses to $f(b)-f(a)$ :: collaps|telescop|f(b)-f(a)|f(b) - f(a)
++ goes to 0 :: 0|\varepsilon|epsilon
+A: Take $n$ equal pieces of length $\frac{b-a}n$. As $f$ rises, the sup on a piece is $f(x_i)$ and the inf $f(x_{i-1})$. So $U-L=\frac{b-a}n\sum(f(x_i)-f(x_{i-1}))=\frac{b-a}n(f(b)-f(a))$, because the sum collapses. This is below any $\varepsilon$ for large $n$. By Riemann's test $f$ is integrable.
+Q: [3] What is wrong here? "$\left(-\frac1x\right)'=\frac1{x^2}$, so $\int_{-1}^1\frac{dx}{x^2}=\left[-\frac1x\right]_{-1}^1=-2$."
++ $\frac1{x^2}$ is not bounded near 0 / not defined at 0 :: 0|bounded|undefined|defined
++ so the theorem does not apply on $[-1,1]$ :: not apply|does not hold|condition|cannot use
++ a positive function cannot have a negative integral; it is infinite :: positive|negative|infinite|diverge
+A: The function is not defined at 0 and not bounded near it, so it is not integrable on $[-1,1]$ and the fundamental theorem does not apply. The answer cannot be right, since $\frac1{x^2}$ is positive. In fact the area is infinite.
+
+
+== ra-3-2
+S: Every one of the functions $x,x^2,x^3,\dots$ on $[0,1]$ is as smooth as can be. Their limit has a jump. In 1821 the great Cauchy "proved" that this could not happen. Five years later the young Niels Abel politely mentioned an exception. The repair is one little change in the order of two quantifiers.
+<<<
+## Two ways to converge
+!def Pointwise and uniform | $f_n\to f$ **pointwise**: for each $x$ and each $\varepsilon$ there is an $N$ (it may depend on $x$). **Uniformly**: for each $\varepsilon$ there is **one** $N$ that works for all $x$ at once.
+!key Uniform means that the largest distance goes to 0: $\|f_n-f\|=\sup_x|f_n(x)-f(x)|\to0$. The whole graph of $f_n$ lies in a tube round $f$.
+!fig {"t":"chart","x":[0,1.05],"y":[0,1.12],"h":300,"lx":"x","xt":[[0.5,"0.5"],[1,"1"]],"c":[{"f":"x","to":1,"col":"dim","lab":"x","at":0.4,"dx":-4,"dy":-12},{"f":"x^3","to":1,"col":"blue","lab":"x³","at":0.72,"dx":-20,"dy":-10},{"f":"x^10","to":1,"col":"gold","lab":"x¹⁰","at":0.86,"dx":-24,"dy":-6},{"f":"x^60","to":1,"col":"red","lab":"x⁶⁰","at":0.965,"dx":-26,"dy":-14}],"pts":[{"x":1,"y":1,"lab":""}]} | Each curve is continuous, but the limit is 0 for $x<1$ and 1 at $x=1$.
+### Worked example 1: test two sequences
+Are $f_n(x)=x^n$ on $[0,1)$ and $g_n(x)=\frac xn$ on $[0,1]$ uniformly convergent?
+Step 1. $f_n\to0$ pointwise. But $\sup x^n=1$ for every $n$: not uniform.
+Step 2. $\sup\frac xn=\frac1n\to0$: uniform.
+Step 3. On $[0,0.9]$ the $f_n$ are uniform too: $\sup=0.9^n\to0$. The trouble sits only near 1.
+### Worked example 2: a bump that walks away
+$f_n(x)=nxe^{-nx}$ on $[0,\infty)$. Pointwise limit? Uniform?
+Step 1. For each $x>0$: $nxe^{-nx}\to0$, and $f_n(0)=0$. Limit 0.
+Step 2. Largest value: $f_n'=0$ at $x=\frac1n$, where $f_n=e^{-1}$.
+Step 3. $\sup=0.368$ for every $n$: not uniform. The bump gets narrower and moves to 0, but does not get lower.
+## What survives
+!thm Uniform limits of continuous functions are continuous | If all $f_n$ are continuous and $f_n\to f$ uniformly, $f$ is continuous.
+### Proof
+Three pieces of $\frac\varepsilon3$. Choose $n$ with $|f_n(x)-f(x)|<\frac\varepsilon3$ for all $x$. For this **one** $n$ choose $\delta$ with $|f_n(x)-f_n(a)|<\frac\varepsilon3$ for $|x-a|<\delta$. Then $|f(x)-f(a)|\le|f(x)-f_n(x)|+|f_n(x)-f_n(a)|+|f_n(a)-f(a)|<\varepsilon$. $\blacksquare$ (Cauchy had missed that $n$ must be the same at $x$ and at $a$.)
+!thm Integrals pass through | If $f_n\to f$ uniformly on $[a,b]$ and all are integrable, $\int_a^bf_n\to\int_a^bf$.
+### Proof
+$\left|\int f_n-\int f\right|\le\int|f_n-f|\le(b-a)\|f_n-f\|\to0$. $\blacksquare$
+### Worked example 3: without "uniform" it fails
+$f_n$ is a triangle on $\left[0,\frac2n\right]$ with height $n$. Compare the limit of the integrals with the integral of the limit.
+Step 1. The area is $\frac12\cdot\frac2n\cdot n=1$ for every $n$.
+Step 2. For each $x$, $f_n(x)=0$ as soon as $\frac2n<x$. So the limit is 0, with integral 0.
+Step 3. $1\ne0$. The area slipped away through a narrow, high gap.
+!warn Derivatives are more delicate. $\frac{\sin(nx)}{\sqrt n}\to0$ uniformly, but the slopes $\sqrt n\cos(nx)$ grow without limit. You need the **derivatives** to converge uniformly.
+## Series of functions
+!thm The M-test (Weierstrass) | If $|f_k(x)|\le M_k$ for all $x$ and $\sum M_k$ converges, then $\sum f_k$ converges uniformly.
+### Proof
+The tail satisfies $\left|\sum_{k>n}f_k(x)\right|\le\sum_{k>n}M_k$, which goes to 0 and does not depend on $x$. $\blacksquare$
+### Worked example 4: Fourier's kind of sum
+Show that $\sum\frac{\cos kx}{k^2}$ is continuous on $\mathbb R$.
+Step 1. $\left|\frac{\cos kx}{k^2}\right|\le\frac1{k^2}=M_k$, and $\sum\frac1{k^2}$ converges.
+Step 2. So it converges uniformly, and all partial sums are continuous. The limit is continuous. $\blacksquare$
+!thm Power series are friendly | Inside its radius $R$ a power series converges uniformly on $[-r,r]$ for each $r<R$, and may be integrated and differentiated term by term.
+### Worked example 5: a series for a logarithm
+Find a series for $\ln(1+x)$ and use it for $\ln1.1$ to four places.
+Step 1. $\frac1{1+t}=1-t+t^2-\dots$ for $|t|<1$. Integrate from 0 to $x$: $\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\dots$
+Step 2. $0.1-0.005+0.000333-0.000025=0.0953$. The next term is $2\times10^{-6}$.
+Step 3. $\ln1.1=0.0953$.
+### Going deeper: a space whose points are functions
+Take all continuous functions on $[0,1]$ and call $\|f-g\|$ their distance. Now functions are points, uniform convergence is just convergence, and the first theorem says: this space has no holes. It is **complete**, like the real line. That pays at once. To solve $y'=F(x,y)$, $y(0)=y_0$, write it as $y=y_0+\int_0^xF(t,y)\,dt$. The right side is a machine that turns a function into another one. For a short interval (and a well-behaved $F$) it brings any two functions closer together. Feed its output back in again and again. The results form a Cauchy sequence, so they have a limit, and that is the solution, and the only one. So Picard and Banach proved that differential equations **have** solutions. The promise from the first lecture, "no holes", has come all the way to here.
+!exam To test for uniform: find the pointwise limit $f$ first, then the largest value of $|f_n-f|$ by calculus, then let $n\to\infty$.
+>>>
+F: \|f_n-f\|=\sup_x|f_n(x)-f(x)|\to0 :: uniform convergence
+F: |f_k|\le M_k,\;\sum M_k<\infty\Rightarrow\sum f_k\text{ uniform} :: M-test
+F: \left|\int_a^bf_n-\int_a^bf\right|\le(b-a)\|f_n-f\| :: integrals pass through
+F: \ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\cdots :: for $-1<x\le1$
+W: Showing convergence for each $x$ and calling it uniform.
+W: Swapping $\lim$ and $\int$ (or $\sum$ and $\frac d{dx}$) without a word. Say why you may.
+W: Thinking that a uniform limit of differentiable functions must be differentiable.
+N: [1] $f_n(x)=\frac{x}{n}$ on $[0,5]$. Find $\|f_{10}\|$. = 0.5 ~ 0.002
+N: [2] $f_n(x)=\frac{x}{1+n^2x^2}$ on $[0,\infty)$. Find $\|f_5\|$. = 0.1 ~ 0.0004
+N: [2] $f_n(x)=x^n(1-x)$ on $[0,1]$. Find $\|f_1\|$. = 0.25 ~ 0.001
+N: [2] $f_n(x)=x^n$ on $[0,\frac12]$. For which smallest $n$ is $\|f_n\|<0.001$? = 10 ~ 0.04
+N: [2] $f_n(x)=n^2xe^{-nx}$ on $[0,\infty)$. Find $\lim\int_0^\infty f_n$. = 1 ~ 0.004
+N: [2] Find $\lim_{n\to\infty}\int_0^1\frac{n+x}{n+1}\,dx$. = 1 ~ 0.004
+N: [2] $S(x)=\sum_{k=1}^\infty\frac{\cos kx}{2^k}$. Find $S(0)$. = 1 ~ 0.004
+N: [2] Find $\sum_{k=1}^\infty kx^{k}$ at $x=\frac12$ by differentiating the geometric series. = 2 ~ 0.008
+N: [2] Find $\sum_{k=1}^\infty\frac1{k\,3^k}$. Give your answer to 3 significant figures. = 0.405465 ~ 0.0006
+C: [1] In uniform convergence the number $N$ may depend on | $x$ only | *$\varepsilon$ only | both | neither | One $N$ for all $x$.
+C: [1] Continuous functions converge pointwise to a function with a jump. Then the convergence is | uniform | *not uniform | impossible | absolute | A uniform limit would be continuous.
+C: [2] Uniform convergence on $[0,1]$ implies | convergence of the derivatives | *pointwise convergence | that all $f_n$ are continuous | that the limit is 0 | It is the stronger one.
+C: [2] $\sum_{k}\frac{\sin(k^2x)}{k^2}$ is | continuous and may be differentiated term by term | *continuous, but term by term the derivatives $\cos(k^2x)$ do not even go to 0 | not continuous | divergent | The M-test gives continuity only.
+C: [2] $f_n\to f$ pointwise on $[0,1]$, and $f$ is continuous. Then the convergence | is uniform | *need not be uniform | is never uniform | makes $f=0$ | The walking bump has the limit 0.
+C: [2] The geometric series $\sum x^k$ on $(-1,1)$ converges | uniformly | *pointwise, and uniformly on each $[-r,r]$ with $r<1$ | nowhere | only at 0 | The tail $\frac{x^{n+1}}{1-x}$ is not bounded near 1.
+C: [2] The space of continuous functions on $[0,1]$ with $\|\cdot\|$ is complete. That means | every function is bounded | *every Cauchy sequence of its functions has a limit in it | all its functions are smooth | it has no end | Uniform limits stay continuous.
+X: [2] $f_n(x)=\frac x{1+n^2x^2}$ on $[0,\infty)$. Find $\|f_n\|$. (in n) = 1/(2*n)
+X: [2] For $|x|<1$ find $\sum_{k=1}^\infty kx^{k-1}$. (in x) = 1/(1-x)^2
+Q: [4] Is $f_n(x)=\frac{nx}{1+nx}$ on $[0,1]$ uniformly convergent? Prove your answer in two ways, or in one way with all details.
++ pointwise limit: 0 at $x=0$, 1 for $x>0$ :: 0 at|1 for|x=0|jump|x>0
++ the limit is not continuous :: not continuous|jump|discontinuous
++ all $f_n$ are continuous, so not uniform :: not uniform|continuous
++ or: $|f_n(\frac1n)-1|=\frac12$ for all $n$ :: 1/n|1/2|\frac12|\frac1n|sup
+A: For $x>0$ we get $\frac{nx}{1+nx}=1-\frac1{1+nx}\to1$, and $f_n(0)=0$. The limit has a jump at 0, while each $f_n$ is continuous. A uniform limit of continuous functions is continuous, so the convergence is not uniform. Directly: at $x=\frac1n$ the distance is $\left|\frac12-1\right|=\frac12$ for every $n$, so the sup does not go to 0.
+Q: [4] Explain the difference between pointwise and uniform convergence with quantifiers, and give an example that is one but not the other.
++ pointwise: $\forall x\,\forall\varepsilon\,\exists N$ :: for each x|\forall x|every x|depend on x|depends on x
++ uniform: $\forall\varepsilon\,\exists N\,\forall x$ :: one N|same N|\exists N|all x
++ example $x^n$ on $[0,1)$ :: x^n|nx|example
++ reason: sup is 1 :: sup|1
+A: Pointwise: $\forall x\,\forall\varepsilon\,\exists N\,\forall n\ge N:|f_n(x)-f(x)|<\varepsilon$, so $N$ may depend on $x$. Uniform: $\forall\varepsilon\,\exists N\,\forall n\ge N\,\forall x$, so one $N$ serves all $x$. Example: $x^n$ on $[0,1)$ goes to 0 for each $x$, but $\sup x^n=1$ for every $n$, since numbers near 1 need longer and longer. So it is pointwise and not uniform.

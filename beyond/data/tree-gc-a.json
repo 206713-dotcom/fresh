@@ -1,0 +1,69 @@
+{
+ "course": "gc",
+ "part": "gc-a",
+ "files": [
+  "src/gc1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Networks",
+   "lectures": [
+    {
+     "id": "gc-1-1",
+     "code": "1.1",
+     "title": "Dots and lines",
+     "blurb": "Degrees, trees and shortest nets",
+     "mins": 50
+    },
+    {
+     "id": "gc-1-2",
+     "code": "1.2",
+     "title": "Colours and pairs",
+     "blurb": "Colouring, matchings and Hall's theorem",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "The art of counting",
+   "lectures": [
+    {
+     "id": "gc-2-1",
+     "code": "2.1",
+     "title": "Count without listing",
+     "blurb": "Bijections, inclusion and exclusion, pigeons",
+     "mins": 50
+    },
+    {
+     "id": "gc-2-2",
+     "code": "2.2",
+     "title": "A washing line for numbers",
+     "blurb": "Generating functions and recursions",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Chance and flow",
+   "lectures": [
+    {
+     "id": "gc-3-1",
+     "code": "3.1",
+     "title": "Proof by coin toss",
+     "blurb": "The probabilistic method and random networks",
+     "mins": 50
+    },
+    {
+     "id": "gc-3-2",
+     "code": "3.2",
+     "title": "Flow",
+     "blurb": "How much can a network carry?",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}

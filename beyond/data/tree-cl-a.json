@@ -1,0 +1,69 @@
+{
+ "course": "cl",
+ "part": "cl-a",
+ "files": [
+  "src/cl1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "The balance of a planet",
+   "lectures": [
+    {
+     "id": "cl-1-1",
+     "code": "1.1",
+     "title": "Sunlight in, heat out",
+     "blurb": "A planet as an oven",
+     "mins": 50
+    },
+    {
+     "id": "cl-1-2",
+     "code": "1.2",
+     "title": "When warming feeds itself",
+     "blurb": "Feedbacks, sensitivity and tipping",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Air and ocean",
+   "lectures": [
+    {
+     "id": "cl-2-1",
+     "code": "2.1",
+     "title": "Why the wind blows",
+     "blurb": "Weather, rain belts and deserts",
+     "mins": 50
+    },
+    {
+     "id": "cl-2-2",
+     "code": "2.2",
+     "title": "The slow giant",
+     "blurb": "Oceans, ice and sea level",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Carbon and the future",
+   "lectures": [
+    {
+     "id": "cl-3-1",
+     "code": "3.1",
+     "title": "Follow the carbon",
+     "blurb": "Where it comes from and how long it stays",
+     "mins": 50
+    },
+    {
+     "id": "cl-3-2",
+     "code": "3.2",
+     "title": "What the models say",
+     "blurb": "Models, blame and choices",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}

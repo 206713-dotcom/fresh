@@ -41,7 +41,8 @@ test('geo-kit: constructions come out exactly, wherever the points are', () => {
 });
 
 test('every picture in the notes uses a kind that exists', () => {
-  const ok = new Set([...Object.keys(LA.ITEMS), 'text', 'tex']), bad = [];
+  const w = {}; vm.runInNewContext(read('js/sketch.js'), { window: w });   // the printed diagrams
+  const ok = new Set([...Object.keys(LA.ITEMS), 'text', 'tex', ...Object.keys(w.Sketch.KINDS)]), bad = [];
   for (const c of JSON.parse(read('data/courses.json')).courses) for (const p of c.parts || []) {
     for (const f of JSON.parse(read(`data/tree-${p}.json`)).files) for (const m of read(f.split('?')[0]).matchAll(/^!fig (\{.*\}) \|/gm)) { const o = JSON.parse(m[1]); for (const i of o.items || [o]) if (!ok.has(i.t)) bad.push(`${f}: ${i.t}`); }
   }

@@ -1,0 +1,513 @@
+# Fresh Beyond, Molecules of Life.
+
+== bi-1-1
+S: Each of your cells holds thousands of kinds of tiny machine. Every one is made as a plain string of beads, and folds itself into shape. The best of them speed up a reaction so much that what would take millions of years is over in a blink. You will learn what holds them together and how to measure how good they are.
+<<<
+## Twenty beads
+!def Amino acid | A central carbon with $\mathrm{NH_{2}}$, $\mathrm{COOH}$, $\mathrm{H}$ and a **side chain** R. There are 20 standard ones, and only R differs.
+Amino acids join by a **peptide bond**: $\mathrm{COOH}$ of one with $\mathrm{NH_{2}}$ of the next, and one water leaves. A chain has a direction, from the N end to the C end.
+| Side chains | Examples | Where they like to be |
+| oily | valine, leucine, phenylalanine | inside, away from water |
+| polar | serine, asparagine | outside, or bonded in pairs |
+| charged | lysine (+), aspartate (−) | outside, or at the active site |
+| special | cysteine, glycine, proline | S–S bridges; tight turns; breaks in a helix |
+### Worked example 1: how heavy, how long, how many?
+A protein has 300 amino acids. An amino acid in a chain weighs about 110 g/mol and adds 0.36 nm to a stretched chain. Find the mass, the stretched length and the number of possible sequences.
+Step 1. Mass: $300\times110=33\,000$ g/mol, or 33 kDa.
+Step 2. Length: $300\times0.36=108$ nm. Folded, it is a ball about 4 nm across.
+Step 3. Sequences: $20^{300}=10^{390}$. The visible universe has about $10^{80}$ atoms. Evolution has tried next to none of them.
+## Folding
+| Level | What it is | Held by |
+| primary | the order of the amino acids | peptide bonds |
+| secondary | $\alpha$ helix, $\beta$ sheet | hydrogen bonds in the backbone |
+| tertiary | the whole folded chain | side chains: oily core, hydrogen bonds, charges, S–S |
+| quaternary | several chains together | the same forces |
+!key The main push is the **hydrophobic effect**: water is freer when oily side chains hide inside.
+!thm Anfinsen's result | For many small proteins the sequence alone fixes the shape. Unfolded ribonuclease folds back by itself in the test tube, and works again.
+### Worked example 2: only just stable
+Folding a protein has $\Delta H=-200$ kJ/mol and $\Delta S=-0.56$ kJ/(mol K). Is it folded at 37 °C (310 K)? When does it unfold?
+Step 1. $\Delta G=\Delta H-T\Delta S=-200+310\times0.56=-26.4$ kJ/mol. Folded.
+Step 2. It unfolds when $\Delta G=0$: $T=\frac{200}{0.56}=357$ K, about 84 °C.
+Step 3. Two large numbers nearly cancel. A few lost hydrogen bonds can be enough to unfold it. That is why a high fever is dangerous.
+## Enzymes
+!def Enzyme | A protein (sometimes an RNA) that speeds up a reaction by lowering its **activation energy**. It is not used up and does not move the equilibrium.
+!fig {"t":"chart","x":[0,10],"y":[0,10],"h":290,"lx":"progress","ly":"free energy","c":[{"f":"5-0.3*x+5*exp(-((x-5)^2)/1.6)-1.2*tanh((x-6)*1.4)","col":"dim","dash":1,"lab":"without","at":4.1,"dx":-34,"dy":-6},{"f":"5-0.3*x+1.7*exp(-((x-5)^2)/1.6)-1.2*tanh((x-6)*1.4)","col":"t","lab":"with the enzyme","at":2.8,"dx":-34,"dy":18}]} | The enzyme lowers the hill. The start and the end stay where they are.
+### Worked example 3: what lowering a hill is worth
+Rates go as $e^{-E_a/RT}$. An enzyme lowers $E_a$ from 80 to 46 kJ/mol. How much faster is the reaction at 310 K?
+Step 1. $RT=8.314\times310=2577$ J/mol.
+Step 2. Factor: $e^{34000/2577}=e^{13.2}\approx5.36\times10^{5}$. Half a million times.
+Step 3. Each 5.9 kJ/mol less makes it ten times faster. That is less than the strength of one good hydrogen bond.
+## Michaelis and Menten
+$$\text{E}+\text{S}\rightleftharpoons\text{ES}\to\text{E}+\text{P}$$
+!thm Michaelis–Menten | $v=\dfrac{V_{max}[S]}{K_M+[S]}$ with $V_{max}=k_{cat}[E]_{total}$. $K_M$ is the concentration at which the enzyme works at half speed.
+### Proof
+While $[ES]$ is steady, as much is made as is lost: $k_1[E][S]=(k_{-1}+k_{cat})[ES]$. Put $K_M=\frac{k_{-1}+k_{cat}}{k_1}$, so $[E][S]=K_M[ES]$. With $[E]=[E]_t-[ES]$: $[ES]=\frac{[E]_t[S]}{K_M+[S]}$. And $v=k_{cat}[ES]$. $\blacksquare$
+!fig {"t":"chart","x":[0,20],"y":[0,12],"h":290,"lx":"[S]","ly":"v","c":[{"f":"10*x/(2+x)","col":"t","lab":"no inhibitor","at":12,"dy":-16},{"f":"10*x/(6+x)","col":"red","lab":"competitive","at":15,"dy":18},{"f":"5*x/(2+x)","col":"blue","lab":"non-competitive","at":15,"dy":18},{"f":"10","col":"dim","dash":1,"lab":"V_{max}","at":16,"dy":-12}],"pts":[{"x":2,"y":5,"lab":"K_M","dx":-26,"dy":-6}]} | An inhibitor in the active site can be outcompeted by more substrate. One that sits elsewhere cannot.
+### Worked example 4: read the numbers
+An enzyme (2 nM) has $V_{max}=1.0$ µM/s and $K_M=50$ µM. Find $k_{cat}$, the speed at $[S]=25$ µM, and the $[S]$ for 90% of full speed.
+Step 1. $k_{cat}=\frac{1.0\times10^{-6}}{2\times10^{-9}}=500$ per second for each enzyme.
+Step 2. $v=1.0\times\frac{25}{75}=0.333$ µM/s.
+Step 3. $\frac{[S]}{50+[S]}=0.9$ gives $[S]=9K_M=450$ µM.
+Step 4. Efficiency $\frac{k_{cat}}{K_M}=10^7$ per M per s. The upper limit is about $10^8$ to $10^9$: as fast as molecules bump into each other.
+A competitive inhibitor makes $K_M$ look larger by the factor $1+\frac{[I]}{K_i}$ and leaves $V_{max}$. Many medicines work this way.
+### Going deeper: a computer learns to fold
+In 1969 Cyrus Levinthal made a sum. If each of 100 amino acids had only 3 positions, there would be $3^{100}\approx5\times10^{47}$ shapes, and trying them all would take far longer than the age of the universe. Proteins fold in seconds or less. So they do not search at random. They roll down a funnel, where each good contact makes the next one more likely. To **predict** the final shape stayed out of reach for fifty years. In 2020 AlphaFold 2 did it for most test proteins nearly as well as an experiment, having learned from about 170 000 known structures and from how related sequences change together. Its makers shared the Nobel Prize in Chemistry in 2024. It tells us **where** a protein ends up. How it gets there is another question.
+!exam With inhibitors look at two things: does $V_{max}$ change, does $K_M$ change?
+>>>
+F: \Delta G=\Delta H-T\Delta S :: folded when negative
+F: v=\frac{V_{max}[S]}{K_M+[S]} :: Michaelis–Menten
+F: V_{max}=k_{cat}[E]_{total} :: full speed
+F: K_M'=K_M\left(1+\frac{[I]}{K_i}\right) :: with a competitive inhibitor
+W: Saying that an enzyme changes the equilibrium. Both directions become faster by the same factor.
+W: Reading a large $K_M$ as "binds well". A **small** $K_M$ means that little substrate is enough.
+W: Saying that heat "breaks the peptide bonds". Unfolding breaks weak bonds only.
+N: [1] A protein weighs 55 kDa. About how many amino acids does it have (110 g/mol each)? = 500 ~ 2.0
+N: [1] $V_{max}=12$ µM/s and $K_M=4$ µM. Find $v$ in µM/s at $[S]=8$ µM. = 8 ~ 0.032
+N: [2] $K_M=20$ µM. Which $[S]$, in µM, gives 80% of $V_{max}$? = 80 ~ 0.32
+N: [2] $V_{max}=6$ µM/s with 3 nM of enzyme. Find $k_{cat}$ per second. = 2000 ~ 8.0
+N: [2] Folding has $\Delta H=-150$ kJ/mol and $\Delta S=-0.45$ kJ/(mol K). At which temperature, in K, does the protein unfold? Give your answer to 3 significant figures. = 333.333 ~ 0.6
+N: [2] For that protein find $\Delta G$ at 300 K, in kJ/mol. = -15 ~ 0.06
+N: [2] An enzyme lowers the activation energy by 25 kJ/mol. By which factor is the reaction faster at 300 K? ($R=8.314$ J/(mol K)) Give your answer to 3 significant figures. = 22544.7 ~ 60.0
+N: [2] $K_M=10$ µM, a competitive inhibitor has $K_i=5$ µM and is there at 20 µM. Find the new apparent $K_M$ in µM. = 50 ~ 0.2
+N: [3] With this inhibitor and $[S]=10$ µM, what fraction of the speed **without** inhibitor is left? Give your answer to 3 significant figures. = 0.333333 ~ 0.0006
+N: [2] How many different chains of 4 amino acids are there? = 160000 ~ 640.0
+C: [1] The secondary structure is held by | S–S bridges | peptide bonds | *hydrogen bonds in the backbone | charges on side chains | Helix and sheet.
+C: [1] Which side chain would you expect in the middle of a protein? | lysine | aspartate | *leucine | serine | Oily.
+C: [2] At $[S]$ far below $K_M$, doubling $[S]$ makes $v$ | *about twice as large | hardly larger | four times as large | half as large | $v\approx\frac{V_{max}}{K_M}[S]$.
+C: [2] An inhibitor halves $V_{max}$ and leaves $K_M$. More substrate | brings back the full speed | *cannot bring back the full speed | stops the reaction | removes the inhibitor | It does not sit in the active site.
+C: [2] A mutation swaps an oily amino acid in the core for a charged one. Most likely the protein | works better | *folds badly | gets longer | is unchanged | A charge is costly in an oily core.
+C: [2] Anfinsen showed that the information for the shape is | in the ribosome | *in the sequence | in the DNA only | in the water | It folded back in a test tube.
+X: [2] Find the substrate concentration at which $v$ is the fraction $f$ of $V_{max}$. Write K for $K_M$. (in f,K) = f*K/(1-f)
+X: [2] Find $v$ with a competitive inhibitor. Write V for $V_{max}$, S and I for the concentrations, K for $K_M$ and k for $K_i$. (in V,S,K,I,k) = V*S/(K*(1+I/k)+S)
+Q: [4] Methanol is turned by an enzyme into poisons that can blind you. An old treatment is to give the patient ethanol. Explain why this works, with Michaelis–Menten, and why much of it is needed when a lot of methanol was drunk.
++ both use the same active site of the same enzyme :: same|active site|enzyme
++ ethanol competes, so methanol is turned over more slowly :: compet|slow
++ apparent $K_M$ of methanol rises by $1+[I]/K_i$ :: K_M|1+|apparent|factor
++ it leaves the body unchanged through breath and kidneys; with more methanol more ethanol is needed to compete :: more|kidney|breath|leave|outcompete
+A: Both alcohols fit the same active site of the same enzyme. Ethanol competes, and raises the apparent $K_M$ of methanol by the factor $1+[I]/K_i$, so methanol is turned into poison much more slowly and can leave the body unchanged. Since the two compete, a high concentration of methanol can win the site back, so more ethanol is needed.
+Q: [3] Boil an egg and it goes white and stays white. Say what happens to the proteins, and why it does not go back when it cools, though Anfinsen's protein did.
++ weak bonds break, the chains unfold :: unfold|weak|hydrogen
++ oily parts come out and stick to those of other chains :: oily|hydrophobic|stick|clump|tangle|aggregate
++ in the egg they are very crowded, in Anfinsen's tube they were far apart :: crowd|concentrat|dilute|far apart|close
+A: Heat breaks the weak bonds and the chains unfold. Their oily parts, once hidden, now stick to those of other chains and form a tangled net that scatters light, so it looks white. In the egg the chains are crowded and tangle before they could fold again. Anfinsen's proteins were few and far apart, so each could find its own shape.
+
+
+== bi-1-2
+S: Every living cell has a skin about 5 millionths of a millimetre thick. Across it lies a voltage, small as a number, but over that distance as strong as the field in a lightning cloud, and more. You read this sentence because that voltage flips, a thousand times over, along your nerves.
+<<<
+## The wall
+Phospholipids have a head that likes water and two oily tails. In water they line up tail to tail by themselves: a **bilayer**, about 5 nm thick. It is a two-dimensional liquid with proteins floating in it.
+| Goes through by itself | Needs help |
+| $\mathrm{O_{2}}$, $\mathrm{CO_{2}}$, steroids | ions, glucose, amino acids |
+| water, slowly | water, fast, through **aquaporins** |
+!def Ways across | **Passive** transport goes downhill, through the wall or through a channel. **Active** transport goes uphill and must be paid for, with ATP or with another substance running downhill.
+### Worked example 1: how long does diffusion take?
+A molecule spreads over a distance $x$ in about $t=\frac{x^2}{2D}$. For a small molecule in water $D=10^{-9}$ m²/s. How long for a cell (10 µm) and for an arm (0.7 m)?
+Step 1. Cell: $\frac{(10^{-5})^2}{2\times10^{-9}}=0.05$ s.
+Step 2. Arm: $\frac{0.49}{2\times10^{-9}}=2.45\times10^8$ s: nearly 8 years.
+Step 3. The time goes with the **square** of the distance. So cells are small, and large animals have blood and nerves.
+## The price of going uphill
+!thm Free energy of transport | To move one mole of an ion with charge $z$ into the cell: $\Delta G=RT\ln\dfrac{c_{in}}{c_{out}}+zFV$, where $V$ is the voltage inside compared with outside and $F=96\,500$ C/mol.
+### Worked example 2: keeping sodium out
+Outside 145 mM $\mathrm{Na^{+}}$, inside 12 mM, $V=-70$ mV, $T=310$ K. What does it cost to push one mole **out**?
+Step 1. Going in: $RT\ln\frac{12}{145}=2.577\times(-2.492)=-6.42$ kJ/mol.
+Step 2. $zFV=96.5\times(-0.070)=-6.76$ kJ/mol. Together $-13.2$: sodium wants in, for two reasons.
+Step 3. Out costs $+13.2$ kJ/mol. The pump moves 3 $\mathrm{Na^{+}}$ out and 2 $\mathrm{K^{+}}$ in for one ATP, worth about 50 kJ/mol in a cell. Three sodium ions cost 39.5. It can just be paid, and potassium costs little, since the voltage helps it.
+Step 4. This pump alone uses a fifth or more of the energy of your body at rest.
+## Where the voltage comes from
+!thm Nernst | An ion is in balance at $V=\dfrac{RT}{zF}\ln\dfrac{c_{out}}{c_{in}}$. At 37 °C this is $\dfrac{61.5\text{ mV}}z\log_{10}\dfrac{c_{out}}{c_{in}}$.
+### Proof
+In balance $\Delta G=0$: $zFV=-RT\ln\frac{c_{in}}{c_{out}}=RT\ln\frac{c_{out}}{c_{in}}$. Divide by $zF$. $\blacksquare$
+### Worked example 3: potassium and sodium
+$\mathrm{K^{+}}$: 5 mM outside, 140 mM inside. $\mathrm{Na^{+}}$: 145 outside, 12 inside. Find the voltage at which each is in balance.
+Step 1. K: $61.5\log_{10}\frac5{140}=61.5\times(-1.447)=-89.0$ mV.
+Step 2. Na: $61.5\log_{10}\frac{145}{12}=66.6$ mV.
+Step 3. At rest mostly potassium channels are open, so the cell sits near the potassium value: about $-70$ mV. Potassium leaks out, leaves negative charge behind, and is held back by it.
+!key The voltage goes to the balance value of whichever ion has its channels open.
+## The nerve impulse
+| Phase | Channels | Voltage |
+| rest | some K open | $-70$ mV |
+| threshold passed (about $-55$) | Na channels open, which lifts $V$, which opens more | shoots up to about $+40$ |
+| fall | Na channels shut and lock, K channels open | back down, a little too far |
+| pause | Na channels still locked for 1 to 2 ms | cannot fire again: so it runs one way only |
+!fig {"t":"chart","x":[0,6],"y":[-95,62],"h":300,"lx":"ms","ly":"mV","xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"],[5,"5"]],"yt":[[40,"+40"],[-55,"−55"],[-70,"−70"]],"c":[{"f":"-70+15*exp(-((x-1.1)^2)/0.08)+108*exp(-((x-1.75)^2)/0.09)-14*exp(-((x-2.8)^2)/0.35)","col":"t"},{"f":"-55","col":"dim","dash":1,"lab":"threshold","at":5.1,"dy":-10}]} | All or nothing: a stronger touch does not give taller spikes, but more of them.
+### Worked example 4: how few ions it takes
+A membrane stores about 1 µF for each cm². How many sodium ions per cm² lift it by 110 mV? Compare with what a thick nerve holds.
+Step 1. $Q=CV=10^{-6}\times0.11=1.1\times10^{-7}$ C.
+Step 2. Divide by $e=1.6\times10^{-19}$ C: $6.88\times10^{11}$ ions, or $1.1\times10^{-12}$ mol.
+Step 3. A squid's giant nerve, 0.5 mm wide, has 0.0125 cm³ for each cm² of skin, with $1.5\times10^{-7}$ mol of sodium at 12 mM. One spike adds less than one part in 100 000. The pumps can rest: thousands of spikes run on the store.
+A sheath of **myelin** lets the impulse jump from gap to gap: up to about 100 m/s, against about 1 m/s without. At the end of the nerve calcium enters, and packets of a messenger are set free to cross the gap to the next cell.
+### Going deeper: a filter that beats common sense
+A potassium channel lets through about a hundred million ions a second, and yet for each sodium ion some thousand or more potassium ions pass. But sodium is **smaller**. How can a hole keep out the smaller one? Roderick MacKinnon's crystal structure of 1998 gave the answer. An ion in water wears a coat of water molecules, and must take it off to enter. In the channel, rings of oxygen atoms sit just where the coat would be, for potassium. It changes one coat for another and pays nothing. Sodium is too small to touch all the oxygens, so it would lose its coat and get nothing in return. It stays outside. It is not a sieve. It is a glove.
+!exam Voltage is always inside compared with outside. Check signs with common sense: positive ions like to go to the negative side.
+>>>
+F: t\approx\frac{x^2}{2D} :: time to diffuse a distance $x$
+F: \Delta G=RT\ln\frac{c_{in}}{c_{out}}+zFV :: moving an ion into the cell
+F: V=\frac{RT}{zF}\ln\frac{c_{out}}{c_{in}} :: Nernst
+F: V\approx\frac{61.5\text{ mV}}z\log_{10}\frac{c_{out}}{c_{in}} :: Nernst at 37 °C
+W: Turning the ratio in Nernst upside down. It is out over in.
+W: Thinking the pump makes each impulse. It only fills the store.
+W: Forgetting $z$ for $\mathrm{Ca^{2+}}$ (2) or $\mathrm{Cl^{-}}$ ($-1$).
+N: [1] $\mathrm{K^{+}}$ is 4 mM outside and 40 mM inside. Find its balance voltage in mV at 37 °C. = -61.5 ~ 0.25
+N: [2] $\mathrm{Cl^{-}}$ is 110 mM outside and 10 mM inside. Find its balance voltage in mV at 37 °C. Give your answer to 3 significant figures. = -64.0457 ~ 0.06
+N: [2] $\mathrm{Ca^{2+}}$ is 1.2 mM outside and 0.0001 mM inside. Find its balance voltage in mV at 37 °C. Give your answer to 3 significant figures. = 125.435 ~ 0.6
+N: [2] $D=5\times10^{-10}$ m²/s. How many seconds does it take to diffuse 20 µm? = 0.4 ~ 0.0016
+N: [1] Over a distance 3 times as long diffusion takes how many times as long? = 9 ~ 0.036
+N: [2] The voltage is 70 mV across 5 nm. Find the electric field in V/m. = 14000000 ~ 56000.0
+N: [2] $c_{in}=c_{out}$ and $V=-70$ mV. What does it cost to bring one mole of $\mathrm{Cl^{-}}$ **in**, in kJ/mol? ($F=96\,500$) Give your answer to 3 significant figures. = 6.755 ~ 0.006
+N: [2] Glucose (no charge) must be pumped up to 100 times the concentration outside, at 310 K. Find the cost in kJ/mol. ($R=8.314$) Give your answer to 3 significant figures. = 11.8691 ~ 0.06
+N: [2] An impulse runs at 80 m/s. How many ms does it need for 1.2 m? = 15 ~ 0.06
+N: [2] A nerve must wait 2 ms between impulses. How many can it send in a second at most? = 500 ~ 2.0
+C: [1] Which goes through a pure lipid bilayer most easily? | $\mathrm{Na^{+}}$ | glucose | *$\mathrm{O_{2}}$ | an amino acid | Small and without charge.
+C: [1] A stronger touch is reported by a nerve through | taller spikes | *more spikes each second | faster spikes | longer spikes | All or nothing.
+C: [2] A poison blocks the sodium channels (as in puffer fish). Then nerves | fire all the time | *cannot fire | lose their resting voltage at once | become faster | No rise without sodium.
+C: [2] More potassium is put **outside** a cell. The resting voltage becomes | *less negative | more negative | zero at once | the same | $\frac{c_{out}}{c_{in}}$ comes nearer to 1.
+C: [2] An impulse does not turn back because | nerves have valves | *the sodium channels behind it are locked for a moment | potassium pushes it | the pump stops | The pause after each spike.
+C: [2] Glucose enters gut cells against its gradient together with sodium. The energy comes from | glucose itself | *sodium running downhill, thanks to the pump | heat | the voltage of glucose | Paid by ATP in the end.
+X: [2] Find the voltage at which an ion with charge $z$ is in balance. The concentration is $a$ outside and $b$ inside. (in R,T,z,F,a,b) = R*T/(z*F)*ln(a/b)
+X: [2] Diffusion over $x$ takes $\frac{x^2}{2D}$. Find how far a molecule comes in the time $t$. (in D,t) = sqrt(2*D*t)
+Q: [4] Explain where the resting voltage of about $-70$ mV comes from. Use: gradient, channel, charge, balance.
++ the pump keeps potassium high inside :: pump|high inside|gradient
++ potassium channels are open, so potassium leaks out :: channel|leak|out
++ it leaves negative charge behind, which pulls it back :: negative|charge|pull
++ balance when the pull equals the push of the gradient, near $-89$; a little sodium leaks in, so $-70$ :: balance|equal|sodium
+A: The pump keeps much more potassium inside than outside. At rest potassium channels are open, and potassium leaks out down its gradient. Each ion that leaves takes a positive charge with it, so the inside becomes negative and pulls potassium back. When the pull balances the push of the gradient there is no net flow. That would be at about $-89$ mV. A little sodium leaks in as well, so the real value is about $-70$ mV.
+Q: [3] Why can't an animal cell the size of a football exist? Use diffusion and one more argument.
++ time grows with the square of the distance :: square|x^2|slow|years|hours|long
++ 10 cm would take about two months for a small molecule :: month|days|weeks|long
++ surface grows with $r^2$, volume with $r^3$, so too little skin to feed it :: surface|volume
+A: Diffusion time grows with the square of the distance. Over 10 cm a small molecule needs $\frac{0.01}{2\times10^{-9}}=5\times10^6$ s, about two months, so the middle would starve. And the volume that needs food grows as $r^3$, while the skin that lets it in grows only as $r^2$.
+
+
+== bi-2-1
+S: You began as one cell with about two metres of DNA, folded into a space a few thousandths of a millimetre wide. It holds three thousand million letters. A copying machine reads them at fifty letters a second and makes about one mistake in ten thousand million. Let us look over its shoulder.
+<<<
+## Two strands
+Each strand is a chain of sugar and phosphate with four **bases**: A pairs with T, and G with C. The strands run in opposite directions, from $5'$ to $3'$.
+!key Because each base fixes its partner, each strand holds the whole message. That makes copying possible, and repair as well.
+!fig {"t":"cells","rows":[{"lab":"5′ → 3′","v":["A","T","G","G","C","T","A","A","C"]},{"lab":"3′ → 5′","v":["T","A","C","C","G","A","T","T","G"]},{"lab":"mRNA 5′","v":["A","U","G","G","C","U","A","A","C"],"hot":[0,1,2]}]} | The mRNA is copied from the lower strand, so it reads like the upper one, with U for T.
+### Worked example 1: Chargaff's rule
+In the DNA of an animal 30% of all bases are A. Find the others. A gene has 1200 base pairs: how many hydrogen bonds hold it, with 2 for A–T and 3 for G–C?
+Step 1. T is 30% as well. The rest, 40%, is shared: G 20%, C 20%.
+Step 2. 60% of the pairs are A–T: 720, and 480 are G–C.
+Step 3. $720\times2+480\times3=2880$.
+## Copying
+**DNA polymerase** adds letters at the $3'$ end only. So one new strand grows smoothly, and the other in short pieces that are sewn together afterwards.
+### Worked example 2: how many starting points?
+Human DNA has $3.2\times10^9$ pairs in each set, so $6.4\times10^9$ in a cell. A fork copies 50 letters a second. How long would it take from one starting point (two forks), and how many starting points are needed for 8 hours?
+Step 1. $\frac{6.4\times10^9}{100}=6.4\times10^7$ s: about two years.
+Step 2. In 8 h $=28\,800$ s one starting point does $2.88\times10^6$ letters.
+Step 3. At least $\frac{6.4\times10^9}{2.88\times10^6}=2220$. In fact cells use tens of thousands.
+Polymerase makes about one mistake in $10^5$. It checks its last letter and corrects ($\times10^{-2}$). A second team repairs what is left ($\times10^{-3}$). Together: one in $10^{10}$.
+## Reading
+!def The way of the message | **Transcription**: RNA polymerase copies a gene into **mRNA** (with U for T). **Translation**: a **ribosome** reads the mRNA in steps of three letters, a **codon**, and builds the protein.
+In our cells the first copy also has stretches called **introns**, which are cut out before the mRNA leaves the nucleus. By cutting differently one gene can give several proteins.
+### Worked example 3: read a gene
+The mRNA is $5'$-GCAUGGCUUUUAAAUGAGC-$3'$. Which protein does it give? (AUG Met and start, GCU Ala, UUU Phe, AAA Lys, UGA stop)
+Step 1. Find the first AUG: GC **AUG** …
+Step 2. Read in threes: AUG GCU UUU AAA UGA.
+Step 3. Met–Ala–Phe–Lys, then stop.
+There are $4^3=64$ codons for 20 amino acids and a stop. So most amino acids have several codons, often with only the last letter different. That softens many mistakes.
+| Change | Example | Effect |
+| silent | GC**U** → GC**C** | the same amino acid |
+| missense | G**A**G → G**U**G (Glu → Val) | another one: sickle cell disease |
+| nonsense | UA**U** → UA**A** | stop: the protein is cut short |
+| frameshift | one letter lost | **everything** after it is misread |
+### Worked example 4: which is worse?
+A gene for 200 amino acids loses (a) one letter, (b) three letters in a row, near its start. What happens?
+Step 1. (a) All later codons shift. 3 of the 64 codons mean stop, so in a random text a stop comes after about 21 codons. The protein is short and useless.
+Step 2. (b) One amino acid is missing (perhaps a neighbour is changed too), and the rest is right. Often it still works, but not always: the most common change in cystic fibrosis is just this, one lost phenylalanine out of 1480 amino acids.
+## Switches
+All your cells have the same DNA. A nerve cell and a liver cell differ in which genes are **on**. **Transcription factors** are proteins that sit on the DNA near a gene and help the polymerase, or block it. Tight packing of the DNA, and small chemical marks on it, close whole regions.
+In the bacterium **E. coli** the genes for using lactose are blocked by a repressor. Lactose pulls it off (in the form of a close relative, allolactose). So the tools are made only when there is something to use them on. Jacob and Monod found this around 1960: the first switch of life that was understood.
+### Going deeper: which came first?
+DNA is needed to make proteins. Proteins are needed to copy DNA. How did it begin? A hint lies in the ribosome. In 2000 its structure was seen, atom by atom, and the place where the peptide bond is made is all **RNA**. The proteins sit round the outside. RNA can carry a message, like DNA, and it can speed up reactions, like a protein. So perhaps there was once an **RNA world**, before both. The oldest machine in your cells would then be a fossil, still running.
+!exam Write the direction ($5'$ or $3'$) on every strand you draw. Most mistakes come from reading one backwards.
+>>>
+F: A=T,\quad G=C :: Chargaff's rule for double strands
+F: 4^3=64 :: codons
+F: \text{letters}=3\times\text{amino acids}+3 :: coding length with the stop
+W: Reading from the first letter instead of from the first AUG.
+W: Thinking that different cells have different genes. They use different ones.
+W: Using $A=T$ for a single strand such as mRNA.
+N: [1] 22% of the bases in a DNA are G. What percentage is A? = 28 ~ 0.11
+N: [1] How many letters code for a protein of 150 amino acids, with the stop codon? = 453 ~ 1.8
+N: [2] A piece of 500 pairs has 1300 hydrogen bonds. How many of its pairs are G–C? = 300 ~ 1.2
+N: [2] Base pairs are 0.34 nm apart. How long, in cm, is a human chromosome of $1.5\times10^8$ pairs? = 5.1 ~ 0.02
+N: [2] A bacterium has $4.6\times10^6$ pairs and one starting point with two forks, each at 1000 letters a second. How many minutes does copying take? Give your answer to 3 significant figures. = 38.3333 ~ 0.06
+N: [2] With one mistake in $10^{10}$ letters, how many new mistakes does a human cell with $6.4\times10^9$ pairs make in one copying (both new strands: $1.28\times10^{10}$ letters)? = 1.28 ~ 0.0051
+N: [2] A ribosome reads 6 codons a second. How many seconds does a protein of 300 amino acids take? = 50 ~ 0.2
+N: [2] After 3 rounds of copying in light medium, what fraction of the double helices still has a strand of the first, heavy DNA? = 0.25 ~ 0.001
+N: [3] In a random text each codon is a stop with probability $\frac3{64}$. What is the probability that 100 codons in a row have no stop? Give your answer to 3 significant figures. = 0.00822216 ~ 6e-06
+C: [1] The DNA strand $5'$-ATGC-$3'$ pairs with | $5'$-TACG-$3'$ | *$5'$-GCAT-$3'$ | $5'$-ATGC-$3'$ | $5'$-CGTA-$3'$ | It runs the other way: $3'$-TACG-$5'$.
+C: [1] In mRNA the partner of A in the DNA is | T | *U | G | C | RNA has U instead of T.
+C: [2] A letter is lost in the last codon but one of a gene. The harm is likely to be | total | *small | the same as at the start | impossible to repair | Only the very end is misread.
+C: [2] A nerve cell does not make insulin because | it has no insulin gene | *the gene is switched off there | it has no ribosomes | insulin would harm it | All cells have the same genes.
+C: [2] A repressor that can no longer bind to the DNA leaves the lactose genes | off for ever | *on all the time | on only with lactose | destroyed | Nothing blocks them.
+C: [2] That most amino acids have several codons means that | the code is unclear | *some changes in the DNA have no effect on the protein | proteins are longer | RNA is not needed | Silent changes.
+C: [2] The new strand made on one side of the fork comes in short pieces because | the DNA breaks | *polymerase adds letters at the $3'$ end only, and that side points away from the fork | it is copied by the ribosome | primers are missing | The two strands run in opposite directions.
+C: [2] That the active part of the ribosome is RNA supports the idea that | proteins came first | DNA came first | *RNA came before both | ribosomes are viruses | The RNA world.
+X: [2] A piece of DNA has $n$ pairs, and the fraction $g$ of them is G–C. Find the number of hydrogen bonds. (in n,g) = n*(2+g)
+Q: [4] Meselson and Stahl grew bacteria in heavy nitrogen, moved them to light nitrogen, and weighed the DNA after one and after two rounds of copying. After one round there was one band, halfway. After two there were two bands, halfway and light. Explain why this proves that each new helix has one old and one new strand.
++ after one round every helix is half old, half new :: half|one old|hybrid|halfway
++ rules out that the old helix stays whole, which would give a heavy and a light band :: heavy|whole|conserv|rule
++ after two rounds half are old-new and half are new-new :: two|light|new-new|half
++ rules out a mix in pieces, which would give one band that gets lighter :: pieces|dispers|one band|mix
+A: If the old helix stayed whole, there would be a heavy and a light band after one round. There was only one, halfway, so every helix has old and new parts. If old and new were mixed in pieces along both strands, there would still be a single band after two rounds, only lighter. There were two: halfway (one old strand and one new) and light (both new). Only "one old, one new strand" fits both.
+Q: [4] A bacterium reads human genes without trouble. What does this tell us about life, and why must introns be taken out first if a bacterium is to make human insulin?
++ the code is (almost) the same in all living things :: same|universal|code
++ points to a common ancestor :: ancestor|common|origin|related
++ bacteria cannot cut out introns :: cannot|do not|splic|cut
++ they would be read as codons, giving a wrong protein :: wrong|read|stop|codons
+A: The same codon means the same amino acid in nearly all living things. The simplest reason is that we all come from one ancestor that used this code. But bacteria do not cut introns out of their messages. They would read them as codons and build a wrong protein, or stop early. So one uses a copy made from the finished mRNA, without introns.
+
+
+== bi-2-2
+S: In 1983 Kary Mullis had an idea while driving at night: a way to turn one molecule of DNA into a thousand million in an afternoon. In 2003 the first human genome was read (nearly all of it), after thirteen years and nearly three thousand million dollars. Today it takes about a day and some hundreds of dollars. And now we can write as well.
+<<<
+## PCR: copy just this piece
+!def PCR | Heat to about 95 °C: the strands part. Cool to about 55 °C: short **primers** stick to both ends of the piece you want. Warm to 72 °C: a heat-proof polymerase fills in the rest. Repeat.
+!thm Doubling | From $N_0$ molecules you get $N=N_0(1+e)^n$ after $n$ rounds, with the efficiency $e$ between 0 and 1. If all goes well, $N=N_0\,2^n$.
+### Worked example 1: one cell is enough
+A hair root gives 10 copies of a gene. How many are there after 30 perfect rounds? And after 30 rounds with 90% efficiency?
+Step 1. Perfect: $10\times2^{30}=1.07\times10^{10}$.
+Step 2. With $e=0.9$: $10\times1.9^{30}=2.30\times10^{9}$. A small loss each time makes a factor of nearly 5.
+### Worked example 2: measuring with doublings
+A machine watches the copies glow. Sample A crosses the line after 22 rounds, B after 27. How much more was in A at the start?
+Step 1. B needed 5 more doublings.
+Step 2. $2^5=32$ times as much. That is how a virus test says how **much** virus there was: a small number of rounds means a lot.
+### Worked example 3: how long must a primer be?
+How long must a primer be to fit in only one place in the human genome, by chance?
+Step 1. A given word of $n$ letters is expected $\frac{6.4\times10^9}{4^n}$ times (counting both strands).
+Step 2. That is below 1 when $4^n>6.4\times10^9$: $n>\frac{\ln(6.4\times10^9)}{\ln4}=16.3$.
+Step 3. So at least 17. In practice people take about 20 to be safe.
+## Reading
+Sanger's method (1977) adds a few letters that stop the chain. You get pieces of every length, each ending in a known letter, and sort them by size. Modern machines read hundreds of millions of short pieces at once, and a computer lays the overlaps on top of each other.
+!def Coverage | $c=\dfrac{NL}G$: how often each letter is read on average, with $N$ pieces of length $L$ and a genome of $G$ letters.
+!thm Lander–Waterman, simple form | The chance that a given letter is missed is about $e^{-c}$.
+### Proof
+Each piece covers a given letter with probability $\frac LG$. All $N$ miss it with probability $\left(1-\frac LG\right)^N\approx e^{-NL/G}=e^{-c}$. $\blacksquare$
+### Worked example 4: how much is enough?
+How many letters of a human genome ($3.2\times10^9$) are missed at 5-fold and at 30-fold coverage?
+Step 1. $c=5$: $3.2\times10^9\times e^{-5}=2.16\times10^{7}$: far too many.
+Step 2. $c=30$: $3.2\times10^9\times e^{-30}=2.99\times10^{-4}$. None, by chance.
+Step 3. Each letter is read about 30 times, so a reading mistake is outvoted. What still makes trouble are long repeats, where the pieces fit in many places. That is why the last 8% of the human genome was finished only in 2022, with machines that read very long pieces.
+!fig {"t":"chart","x":[0,8],"y":[0,1.08],"h":270,"lx":"coverage c","ly":"part of the genome read","c":[{"f":"1-exp(-x)","col":"t"},{"f":"1","col":"dim","dash":1}],"pts":[{"x":1,"y":0.632,"drop":1,"lab":"63%","dx":12,"dy":10},{"x":5,"y":0.9933,"lab":"99.3%","dy":18}],"xt":[[1,"1"],[3,"3"],[5,"5"],[7,"7"]]} | Reading as many letters as the genome has leaves a third of it unread.
+## Writing: CRISPR
+Bacteria keep small pieces of the DNA of viruses that once attacked them, as a wanted list. An RNA copy guides the protein **Cas9** to any DNA that matches, and it cuts both strands. In 2012 Jennifer Doudna and Emmanuelle Charpentier showed that you can write the guide yourself: 20 letters of your choice. (Nobel Prize 2020)
+| After the cut the cell … | and we get |
+| glues the ends, often losing or adding a letter or two | a broken gene (a frameshift) |
+| copies from a template that we add | the change we want, but more rarely |
+### Worked example 5: how often does it break the gene?
+After a cut the ends are joined with some letters lost or added, and suppose that every number is equally likely to be a multiple of three or not. How often is one copy broken? And both copies of a cell?
+Step 1. The reading frame stays only if the number is a multiple of 3: $\frac13$. So broken with $\frac23$.
+Step 2. Both copies: $\left(\frac23\right)^2=\frac49$.
+In late 2023 the first CRISPR medicine was approved, for sickle cell disease. It does not mend the sickle letter itself. It cuts a switch, so that the body makes again the form of haemoglobin that it had before birth.
+### Going deeper: can versus may
+In 2018 a scientist in China announced the birth of twin girls whose genes he had changed as embryos. Nearly all other scientists were appalled, and he went to prison. Why such anger? Changing the blood cells of an ill adult affects one person, who agreed. Changing an embryo affects all that come after, and none of them was asked. The cut can land in the wrong place as well, and what a gene does in fifty years nobody knows. But if one day it were safe, should parents be allowed to spare a child a deadly illness? And where would you stop? The science will not answer that. It only makes the question urgent.
+!exam Check with powers of 2: ten rounds are about a thousand, twenty a million, thirty a thousand million.
+>>>
+F: N=N_0(1+e)^n :: copies after $n$ rounds of PCR
+F: \frac G{4^n} :: how often a word of $n$ letters is expected by chance
+F: c=\frac{NL}G,\quad P(\text{missed})\approx e^{-c} :: coverage
+W: Thinking that PCR copies the whole genome. The primers choose the piece.
+W: Reading a high round number as "a lot of virus". It means little.
+W: Saying that CRISPR "inserts genes". It cuts. The cell does the rest.
+N: [1] How many copies come from one molecule after 20 perfect rounds? Give your answer to 3 significant figures. = 1048580.0 ~ 6000.0
+N: [2] Sample A crosses the line 7 rounds before B. How many times as much did it have at the start? = 128 ~ 0.51
+N: [2] After how many perfect rounds does one molecule become more than a million copies? = 20 ~ 0.08
+N: [2] After 25 rounds 1 molecule has become $5\times10^6$. Find the efficiency $e$. Give your answer to 3 significant figures. = 0.853356 ~ 0.0006
+N: [2] How often is a given word of 8 letters expected in $4.6\times10^6$ letters? Give your answer to 3 significant figures. = 70.1904 ~ 0.06
+N: [1] $6\times10^8$ pieces of 150 letters are read from a genome of $3\times10^9$. Find the coverage. = 30 ~ 0.12
+N: [2] What fraction of a genome is missed at coverage 3? Give your answer to 3 significant figures. = 0.0497871 ~ 6e-05
+N: [2] Which coverage is needed so that only one letter in 10 000 is missed? Give your answer to 3 significant figures. = 9.21034 ~ 0.006
+N: [2] A primer has 12 A or T and 8 G or C. By the rule of thumb (2 °C for each A or T, 4 °C for each G or C) at which temperature in °C does it come off? = 56 ~ 0.22
+C: [1] The heating step in PCR | kills germs | *parts the two strands | cuts the DNA | starts the polymerase | Hydrogen bonds break, the chains do not.
+C: [1] The piece that is copied is chosen by | the polymerase | the temperature | *the primers | the number of rounds | They mark both ends.
+C: [2] PCR needs a polymerase from a bacterium that lives in hot springs because | it is faster | *it survives the heating | it makes no mistakes | it needs no primers | An ordinary one would unfold at 95 °C.
+C: [2] Long repeats are hard to read with short pieces because | they break | *a piece fits in many places | they have no letters | polymerase avoids them | The computer cannot tell where it belongs.
+C: [2] The guide RNA in CRISPR | cuts the DNA | *finds the place by pairing with it | brings a new gene | repairs the cut | Cas9 does the cutting.
+C: [2] To switch a gene off, it is usually enough to | cut and add a template | *cut and let the cell glue the ends | heat the cell | remove the chromosome | The glue often loses a letter.
+C: [2] A change in the skin cells of an adult | goes to the children | *stays with that person | changes all cells | is impossible | Only eggs, sperm and early embryos pass it on.
+X: [2] PCR with efficiency $e$ starts with $a$ copies. After how many rounds are there $b$? (in a,b,e) = ln(b/a)/ln(1+e)
+X: [2] Pieces of length $L$ are read from a genome of $G$ letters. How many pieces are needed so that only the fraction $p$ is missed? (in G,L,p) = -G/L*ln(p)
+Q: [4] A PCR test for a virus is negative, but the person falls ill two days later. Give two reasons, and explain why a later test with fewer rounds needed is not good news.
++ too early: too few viruses :: early|too few|little
++ the swab missed it, or the virus has changed where the primer binds :: swab|sample|primer|mutat|changed
++ fewer rounds means more virus at the start :: more virus|more at the start
++ each round fewer is a factor of 2 :: factor|double|twice|2
+A: The test may have been too early, when there were too few viruses to catch, or the swab missed the place where they were. The virus may also have changed just where a primer should bind. If the later test needs fewer rounds, there was more virus at the start, twice as much for each round less. So the infection has grown.
+Q: [4] Give one strong argument for and one against allowing changes in human embryos to prevent a deadly inherited illness, and say which facts would change your mind.
++ for: spares the child and all after it :: spare|prevent|child|suffering
++ against: cannot agree, passed on, mistakes, or a slope to choosing traits :: agree|consent|passed on|mistake|wrong place|traits|unequal|rich
++ other ways: choosing among embryos already works for most :: other way|choos|test|screen|select
++ facts: how often it cuts wrongly, long-term results :: safe|how often|long|facts|risk
+A: For: it could spare a child, and all who come after, a deadly illness. Against: mistakes would be passed on too, to people who could not agree, and most couples can already have a healthy child by testing embryos. I would think again if it were shown over decades in animals that the cut never lands in the wrong place, and for couples for whom testing embryos cannot help. Then only the question of where to stop would be left.
+
+
+== bi-3-1
+S: You turn over about your own weight in ATP each day, though you hold only some 50 grams of it at any moment. Each molecule is used and charged again about a thousand times a day. The charger is a real motor, with a shaft that turns more than a hundred times a second. When Peter Mitchell explained in 1961 what drives it, hardly anyone believed him.
+<<<
+## The small change of life
+!def ATP | A carrier of energy. $\mathrm{ATP + H_{2}O \longrightarrow  ADP + P_i}$ has $\Delta G^{\circ}=-30.5$ kJ/mol, and about $-50$ in a cell, because the cell keeps far more ATP than ADP.
+!key The energy is not "in the bond". It is there because the cell keeps the reaction far from balance, as a dammed lake is above the valley.
+A reaction that goes uphill can run if it is **coupled** to ATP, so that the sum is negative.
+### Worked example 1: pay for an uphill step
+To put a phosphate on glucose costs $+13.8$ kJ/mol. Coupled to ATP ($-30.5$), find $\Delta G^{\circ}$ and the equilibrium constant at 298 K.
+Step 1. $13.8-30.5=-16.7$ kJ/mol.
+Step 2. $K=e^{16700/(8.314\times298)}=e^{6.74}\approx846$. Alone it would be $e^{-5.57}=0.0038$.
+## Burning sugar slowly
+$$\mathrm{C_{6}H_{12}O_{6} + 6\,O_{2} \longrightarrow  6\,CO_{2} + 6\,H_{2}O}\qquad\Delta G^{\circ}=-2870\text{ kJ/mol}$$
+| Stage | Where | What comes out, for one glucose |
+| glycolysis | cytoplasm | 2 ATP, 2 NADH, 2 pyruvate |
+| pyruvate to acetyl-CoA | mitochondrion | 2 NADH, 2 $\mathrm{CO_{2}}$ |
+| citric acid cycle (two turns) | mitochondrion | 2 ATP (or GTP), 6 NADH, 2 $\mathrm{FADH_{2}}$, 4 $\mathrm{CO_{2}}$ |
+| electron chain and ATP synthase | inner membrane | the rest |
+**NADH** and **$\mathrm{FADH_{2}}$** carry electrons. The chain passes them down, step by step, to oxygen. That is the only thing we need oxygen for.
+### Worked example 2: count the ATP
+Each NADH gives about 2.5 ATP and each $\mathrm{FADH_{2}}$ about 1.5. The 2 NADH from glycolysis are made outside and may give only 1.5 each. How much ATP from one glucose, and how good is that?
+Step 1. Direct: 4. NADH inside: $8\times2.5=20$. $\mathrm{FADH_{2}}$: $2\times1.5=3$. NADH outside: 3 to 5.
+Step 2. Total 30 to 32.
+Step 3. At $-50$ kJ/mol in the cell, $32\times50=1600$ of 2870: about 56%. A car engine gets about 30%. (Older books say 38. They took too many ATP for each NADH.)
+## Mitchell's idea: a dam of protons
+As electrons go down the chain, protons are pumped out across the inner membrane. They can come back only through **ATP synthase**, and turn it as they pass.
+!thm Proton motive force | For one mole of protons that comes in: $\Delta G=-F\,(|V|+61.5\text{ mV}\times\Delta\text{pH})$, at 37 °C.
+!fig {"t":"draw","h":250,"e":["box 20 104 440 44 dim |","text 100 126 dim |inner membrane","ring 226 126 30 blue |chain","ring 374 126 30 t |motor","arrow 226 94 226 42 blue |","text 262 62 blue |H^+","arrow 374 42 374 92 t |","text 402 62 t |H^+","arrow 374 160 374 204 t |","text 374 224 t |ADP + P → ATP","text 226 176 blue |NADH, then O_2","text 60 24 dim |outside: many H^+","text 66 236 dim |matrix: few H^+"]} | The chain pumps protons up, the motor lets them down and makes ATP.
+### Worked example 3: how strong is the dam?
+$V=-160$ mV and the inside is 0.6 pH units higher. How much energy does a proton bring, and how many are needed for one ATP?
+Step 1. $160+61.5\times0.6=197$ mV.
+Step 2. $96.5\times0.197=19.0$ kJ/mol.
+Step 3. $\frac{50}{19}=2.6$, so at least 3. In our mitochondria it is about 2.7 for the motor and 1 more to bring in phosphate and swap ATP for ADP.
+Proof of the idea: in 1974 Racker and Stoeckenius put ATP synthase and a light-driven proton pump from another organism into empty bubbles of fat. Light on, and ATP appeared. Nothing else was needed.
+## Photosynthesis: the dam again
+Light lifts electrons from water, oxygen is left over, protons are pumped and ATP and NADPH are made. The **Calvin cycle** then uses them to build sugar from $\mathrm{CO_{2}}$. The enzyme that catches $\mathrm{CO_{2}}$, **rubisco**, is slow (about 3 a second), and may be the commonest protein on earth.
+### Worked example 4: how good is a leaf?
+Red light of 680 nm. At least 8 photons are needed for each $\mathrm{CO_{2}}$. Fixing one mole stores 478 kJ. How efficient is that?
+Step 1. One mole of photons: $\frac{N_Ahc}\lambda=\frac{0.1196}{680\times10^{-9}}=176$ kJ.
+Step 2. Eight: 1407 kJ. $\frac{478}{1407}=0.340$: a third.
+Step 3. But a leaf cannot use green well, wastes strong light, and breathes at night. Whole fields store about 1% of the sunlight. A solar panel makes 20%, though not into food.
+### Going deeper: an old power plant inside you
+Mitochondria have their own ring of DNA, their own ribosomes of the kind that bacteria have, two membranes, and they divide by themselves. Lynn Margulis took this seriously in 1967: they **were** bacteria, swallowed about two thousand million years ago and never digested. Her paper was turned down by many journals. Chloroplasts tell the same story, with another guest. The proton dam is even older. All known life uses it, which is strange, for it is not the obvious way to store energy. One idea is that life began at warm springs on the sea floor, where alkaline water met an acid ocean across thin walls of mineral: a proton dam, free of charge, before there was anybody to build one.
+!exam Say **where** each stage is. It is the easiest mark, and the one most often lost.
+>>>
+F: \Delta G^{\circ}=-RT\ln K :: equilibrium constant
+F: \Delta p=|V|+61.5\text{ mV}\times\Delta\text{pH} :: proton motive force (37 °C)
+F: E=\frac{N_Ahc}\lambda :: energy of one mole of photons
+W: Saying that plants do not respire. They do, day and night.
+W: Saying that the oxygen from plants comes from $\mathrm{CO_{2}}$. It comes from water.
+W: Thinking that "burning" in the cell makes the ATP directly. Nearly all of it goes through the proton dam.
+N: [2] Fat: one palmitic acid gives 8 acetyl-CoA, 7 NADH and 7 $\mathrm{FADH_{2}}$, and costs 2 ATP. Each acetyl-CoA gives 10 ATP in the end. How many ATP in total (2.5 for NADH, 1.5 for $\mathrm{FADH_{2}}$)? = 106 ~ 0.42
+N: [1] How many ATP come from one glucose without oxygen (glycolysis only)? = 2 ~ 0.008
+N: [2] A reaction costs $+22$ kJ/mol. It is coupled to one ATP ($-30.5$). Find the total $\Delta G^{\circ}$ in kJ/mol. = -8.5 ~ 0.034
+N: [2] A person uses 8000 kJ a day, and half of it goes through ATP at 50 kJ/mol. ATP weighs 507 g/mol. How many kg of ATP is that a day? Give your answer to 3 significant figures. = 40.56 ~ 0.06
+N: [2] $V=-150$ mV and $\Delta$pH $=0.8$. Find the proton motive force in mV. Give your answer to 3 significant figures. = 199.2 ~ 0.6
+N: [2] How much energy in kJ/mol does a proton bring at 180 mV? ($F=96.5$ kJ/(mol V)) Give your answer to 3 significant figures. = 17.37 ~ 0.06
+N: [2] ATP synthase turns 120 times a second and makes 3 ATP in each turn. How many ATP a minute? = 21600 ~ 86.0
+N: [2] $\Delta G^{\circ}=-11.4$ kJ/mol at 298 K. Find $K$. ($R=8.314$) Give your answer to 3 significant figures. = 99.6116 ~ 0.06
+N: [2] $1.2\times10^{-3}$ mol of $\mathrm{O_{2}}$ is taken up while $1.2\times10^{-3}$ mol of $\mathrm{CO_{2}}$ is given off. How many mmol of glucose were burned? = 0.2 ~ 0.0008
+C: [1] Oxygen in respiration | burns the sugar directly | *takes the electrons at the end of the chain | makes $\mathrm{CO_{2}}$ | carries ATP | And becomes water.
+C: [1] Glycolysis happens in | the nucleus | the matrix | *the cytoplasm | the inner membrane | It is older than mitochondria.
+C: [2] A drug makes the inner membrane leaky for protons. Then | more ATP is made | *food is burned fast, but as heat | the chain stops | glycolysis stops | The dam leaks. Brown fat does it on purpose.
+C: [2] Cyanide blocks the last step of the chain. ATP synthase then stops because | cyanide sits in it | *no protons are pumped any more | there is no ADP | oxygen is used up | The dam runs empty.
+C: [2] In the dark the Calvin cycle soon stops because | it needs light directly | *it runs out of ATP and NADPH | rubisco sleeps | there is no $\mathrm{CO_{2}}$ | They come from the light reactions.
+C: [2] Yeast without oxygen makes alcohol in order to | get more ATP from it | *turn NADH back into NAD⁺, so that glycolysis can go on | get rid of sugar | make oxygen | No more ATP comes from that step itself.
+C: [2] Which does **not** support the idea that mitochondria were bacteria? | their own ring of DNA | ribosomes like those of bacteria | *that they make ATP | two membranes | The cytoplasm makes ATP too, without any guest.
+X: [2] A reaction with $\Delta G=a$ is coupled to $n$ ATP, each giving $-b$. How many are needed for balance? (in a,b) = a/b
+X: [2] Find the efficiency of catching light when $n$ photons of energy $E$ store the energy $s$. (in n,E,s) = s/(n*E)
+Q: [4] Describe an experiment that shows that a difference in protons **alone** can make ATP, without light, food or oxygen.
++ take membranes or bubbles with ATP synthase :: bubble|vesicle|chloroplast|membrane|mitochondri
++ make inside and outside different in pH, for example soak in acid, then move to alkaline :: acid|alkaline|pH
++ in the dark, no food, with ADP and phosphate :: dark|ADP|phosphate
++ ATP appears, and not with a leak or no difference :: appear|made|control|leak|no difference
+A: Soak chloroplast membranes in the dark in an acid solution (pH 4) until the inside is acid too. Then move them quickly into an alkaline solution (pH 8) with ADP and phosphate. Protons rush out through ATP synthase, and ATP appears, without light or food. As a control add a substance that lets protons leak, or leave out the change of pH: no ATP. (Jagendorf did this in 1966.)
+Q: [3] Why does burning glucose in a flame give no useful work, while a cell gets more than half of its energy out? The total $\Delta G$ is the same.
++ in the flame all at once as heat :: heat|at once
++ in the cell many small steps :: small steps|step
++ each coupled to a carrier or pump :: coupled|carrier|NADH|proton|pump|ATP
+A: In a flame the whole energy is set free at once as heat, which spreads out. The cell takes the electrons down in many small steps, and each step is coupled to something that stores a part of the energy: a carrier such as NADH, or a pumped proton. As the steps are small, little is lost at each one.
+
+
+== bi-3-2
+S: Around 1850 nearly all peppered moths near Manchester were light. Fifty years later nearly all were dark. Can a small advantage really do that so fast? And why does nature keep an illness that kills children? Darwin had the idea but not the sums. They came with Hardy, Fisher, Haldane and Wright, and they fit on one page.
+<<<
+## Nothing happens: Hardy and Weinberg
+!def Allele frequency | If a gene has two forms, A and a, let $p$ be the share of A among all copies and $q=1-p$ the share of a.
+!thm Hardy–Weinberg | If mating is random, the population is large, and there is no selection, mutation or migration, then AA, Aa and aa have the shares $p^2$, $2pq$ and $q^2$, and $p$ does not change.
+### Proof
+A child is two draws from the pool: AA with $p\cdot p$, Aa with $pq+qp$, aa with $q\cdot q$. The new share of A is $p^2+\frac12\cdot2pq=p(p+q)=p$. $\blacksquare$
+### Worked example 1: hidden carriers
+Cystic fibrosis needs two copies of a. It is found in about 1 of 2500 births in northern Europe. How many people carry one copy without knowing?
+Step 1. $q^2=\frac1{2500}$, so $q=0.02$.
+Step 2. $2pq=2\times0.98\times0.02=0.0392$: about 1 in 25.
+Step 3. There are 98 copies of a in healthy carriers for every 2 in ill people. Selection hardly sees a rare hidden allele.
+## Selection
+!def Fitness | How many children a type leaves, compared with the best type. $w=1-s$: the type has a disadvantage $s$.
+!thm One step of selection | $p'=\dfrac{p^2w_{AA}+pq\,w_{Aa}}{\bar w}$ with $\bar w=p^2w_{AA}+2pq\,w_{Aa}+q^2w_{aa}$.
+### Worked example 2: dark moths
+Dark (A) is dominant. In a sooty wood the light moths (aa) have $w=0.7$, and dark ones 1. Now $p=0.1$. Find $p$ one generation later.
+Step 1. $q^2=0.81$. $\bar w=1-0.81\times0.3=0.757$.
+Step 2. $p'=\frac{0.01+0.09}{0.757}=0.132$. In a single year from 10% to 13%.
+Step 3. With one generation a year a few dozen years are enough. Haldane made this very estimate in 1924. When the air became clean again, the dark form lost in the same way.
+!fig {"t":"chart","x":[0,60],"y":[0,1.08],"h":290,"lx":"generations","ly":"share of A","c":[{"f":"1/(1+exp(-(x-14)*0.33))","col":"t","lab":"strong selection","at":21,"dx":54,"dy":18},{"f":"1/(1+exp(-(x-38)*0.13))","col":"blue","lab":"weaker","at":40,"dx":38,"dy":10}],"xt":[[20,"20"],[40,"40"],[60,"60"]],"yt":[[0.5,"0.5"],[1,"1"]]} | A new advantage rises slowly at first, then fast, then slowly again. (A sketch of the shape.)
+### Worked example 3: why sickle cells stay
+Two sickle alleles (ss) make you very ill: $w=0.2$. None (AA) leaves you open to malaria: $w=0.88$. One of each (As) is best: $w=1$. Where does selection settle?
+Step 1. Let AA lose $t=0.12$ and ss lose $s=0.8$. In balance both alleles do equally well: $1-pt=1-qs$.
+Step 2. $pt=qs$ gives $q=\frac t{s+t}=\frac{0.12}{0.92}=0.130$.
+Step 3. So 13% of the copies are s, and $q^2=1.7\%$ of children are born very ill. Nature does not look for the best for each one. It has no eyes at all. Where there is no malaria the allele only does harm, and slowly goes.
+## Chance
+!def Drift | In a small population shares change by luck. With $N$ people there are $2N$ copies, and in one generation $p$ jumps by about $\sqrt{\dfrac{pq}{2N}}$.
+!thm Neutral alleles | An allele without any effect, at the share $p$, will in the end be the only one with probability $p$. A new one ($\frac1{2N}$) nearly always dies out.
+### Worked example 4: luck or advantage?
+A new allele has the advantage $s=0.01$ in those who carry one copy. By Haldane's rule it survives with probability about $2s$. Compare with luck alone in a population of 10 000.
+Step 1. With the advantage: $2\%$. So 98 of 100 good new ideas are lost!
+Step 2. By luck alone: $\frac1{20\,000}=0.005\%$.
+Step 3. The advantage makes it 400 times as likely. Selection beats luck when $4Ns$ is much larger than 1. Here it is 400. In a group of 20 animals it would be 0.8, and luck would rule. That is why small groups gather harmful alleles.
+## Clocks and trees
+Changes that do nothing add up at a steady rate: the mutation rate itself, whatever the size of the population. So the number of differences is a **clock**.
+### Worked example 5: how long ago?
+Humans and chimpanzees differ in 1.2% of the letters that can be compared. Each line changes about $10^{-9}$ per letter per year. When did they part?
+Step 1. Both lines have been changing: $1.2\times10^{-2}=2\times10^{-9}\times t$.
+Step 2. $t=6\times10^6$ years.
+Step 3. It fits the fossils. But the rate itself is uncertain by a third or more, so say "five to ten million years".
+### Going deeper: why the clock does not care about size
+A large population has more new mutations: $2N\mu$ in each generation. But each one has a smaller chance to take over: $\frac1{2N}$. Multiply: $2N\mu\times\frac1{2N}=\mu$. The size cancels. Motoo Kimura found this in 1968 and drew a bold conclusion: at the level of DNA **most** change is luck, not selection. It started a long quarrel. Today most agree that both matter: luck writes most of the letters, and selection most of what you can see. It is one of the loveliest cancellations in science, and it lets us read dates in blood.
+!exam Start from $q^2$, the share of those who **show** the hidden trait, and take the root. Never start from $p^2$.
+>>>
+F: p^2+2pq+q^2=1 :: Hardy–Weinberg
+F: p'=\frac{p^2w_{AA}+pq\,w_{Aa}}{\bar w} :: one step of selection
+F: \hat q=\frac t{s+t} :: balance when Aa is best (AA loses $t$, aa loses $s$)
+F: t=\frac d{2\mu} :: age of a split from the share $d$ of differences
+W: Saying that dominant alleles spread. Without selection their share stays.
+W: Saying that a creature adapts "because it needs to". The need makes no mutation. Those that had it left more children.
+W: Forgetting that **both** lines change after a split.
+N: [1] 9% of a population show a hidden (recessive) trait. Find $q$. = 0.3 ~ 0.0012
+N: [1] What share are carriers (Aa) there? = 0.42 ~ 0.0017
+N: [2] In a sample there are 36 AA, 48 Aa and 16 aa. Find $p$. = 0.6 ~ 0.0024
+N: [2] An illness that needs two copies is found in 1 of 10 000. What share of the people are carriers? = 0.0198 ~ 7.9e-05
+N: [2] $p=0.5$, and aa has fitness 0 while the others have 1. Find $p$ after one generation. Give your answer to 3 significant figures. = 0.666667 ~ 0.0006
+N: [2] AA loses 0.1 and aa loses 0.3, Aa is best. Find the balance value of $q$. = 0.25 ~ 0.001
+N: [2] Two species differ in 3% of letters, and each line changes $1.5\times10^{-9}$ per letter per year. How many million years ago did they part? = 10 ~ 0.04
+N: [2] A new allele has $s=0.03$ in one copy. Find the chance, by Haldane's rule, that it does **not** die out. = 0.06 ~ 0.00024
+N: [2] A population has 50 animals and $p=0.5$. About how large is the jump of $p$ by luck in one generation? = 0.05 ~ 0.0002
+N: [3] A deadly recessive allele (aa has $w=0$) has $q=0.1$. Find $q$ after one generation. Give your answer to 3 significant figures. = 0.0909091 ~ 6e-05
+C: [1] Under Hardy–Weinberg the share of a rare allele | rises | falls | *stays the same | goes to one half | Nothing pushes it.
+C: [1] Drift is strongest in | large populations | *small populations | old species | plants | Luck averages out in large numbers.
+C: [2] A harmful recessive allele is hard to remove because | it mutates | *nearly all copies hide in healthy carriers | it is dominant | selection is always weak | $2pq$ is much larger than $q^2$ for small $q$.
+C: [2] Antibiotics make bacteria resistant by | teaching them | causing just the right mutation | *leaving alive those that were resistant already | making them stronger | Selection from what is there.
+C: [2] In a region without malaria the sickle allele will | stay at the same share | *become rarer | become more common | disappear at once | Aa has no advantage there.
+C: [2] A sample has far fewer Aa than $2pq$. A likely reason is | mutation | *that relatives, or people of the same group, have children together | drift | that Aa is fitter | Mating is not random.
+C: [2] The number of neutral changes that take over in each generation depends on | the size of the population | the climate | *only the mutation rate | the length of life | The size cancels.
+X: [2] aa has fitness $1-s$, the others 1. Find $\bar w$. (in q,s) = 1-s*q^2
+X: [2] aa is deadly ($w=0$), and now the share of a is $q$. Find the share after $n$ generations. (in q,n) = q/(1+n*q)
+Q: [4] Someone says: "If evolution were true, harmful genes would have gone long ago." Give three reasons why they have not.
++ hidden in carriers :: hidden|carrier|recessive
++ a good side in one copy, as with sickle cells :: malaria|one copy|advantage|sickle|heterozyg
++ new mutations all the time :: new|mutation
++ luck in small groups, or harm only in old age :: luck|drift|small|old age|after|late
+A: First, recessive alleles hide in healthy carriers, where selection cannot see them. Second, some help in one copy, as the sickle allele does against malaria. Third, new harmful mutations appear in every generation. (And in small groups luck can carry a harmful allele up, and harm that comes only after having children hardly counts.)
+Q: [4] In a large population the peppered moth went from light to dark in about 50 years. How would you show that this was selection by birds and not luck?
++ luck in a large population is far too slow :: slow|large|too small
++ same change in many polluted places, not in clean ones :: many places|polluted|clean|same
++ experiment: release both kinds in both woods and count how many are caught again or eaten :: release|catch|recapt|count|eaten|experiment
++ it turned round when the air became clean :: turned|reverse|clean air|back
+A: In a large population luck changes shares far too slowly. The same change happened in many sooty regions at once and not in clean ones, and luck has no reason to do that. One can test it: put equal numbers of marked dark and light moths into a sooty and a clean wood and see which are eaten or caught again. The dark ones do better in the sooty wood and the light ones in the clean one. And when the air became clean, the change ran backwards.

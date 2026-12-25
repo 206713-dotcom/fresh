@@ -1,0 +1,493 @@
+# Fresh Beyond, Classical Mechanics.
+
+== cm-1-1
+S: At school you put numbers into $F=ma$. At university $F=ma$ becomes an equation about an unknown function: the position. Once you know the force and the start, there is only one possible future. This lecture shows how to find it.
+<<<
+## From formula to equation
+Let $x(t)$ be the position of a particle of mass $m$. Its velocity is $v=\dot x$ and its acceleration is $a=\dot v=\ddot x$. A dot means one derivative with respect to time.
+!def Equation of motion | Newton's second law for a particle, $m\ddot x=F(x,\dot x,t)$. The force may depend on the position, the velocity and the time.
+It is a second-order differential equation, so it needs two facts to pin down one solution: where the particle starts, $x(0)=x_0$, and how fast, $\dot x(0)=v_0$.
+!key The force and the two starting values decide the whole motion.
+There are three easy cases, and which one you have tells you how to begin.
+| The force depends on | Write the acceleration as | Then |
+| time only, $F(t)$ | $\dfrac{dv}{dt}$ | integrate twice |
+| velocity only, $F(v)$ | $\dfrac{dv}{dt}$ | separate $v$ and $t$ |
+| position only, $F(x)$ | $v\dfrac{dv}{dx}$ | separate $v$ and $x$ |
+The last form is the chain rule: $\dfrac{dv}{dt}=\dfrac{dv}{dx}\dfrac{dx}{dt}=v\dfrac{dv}{dx}$.
+## A force that depends on time
+### Worked example 1: a growing push
+A 2 kg cart starts from rest at $x=0$. The push on it grows as $F=6t$ (in newtons, $t$ in seconds). Find its speed and position after 3 s.
+Step 1. The equation of motion: $2\dfrac{dv}{dt}=6t$, so $\dfrac{dv}{dt}=3t$.
+Step 2. Integrate once: $v=\tfrac32t^2+C$. At $t=0$, $v=0$, so $C=0$.
+Step 3. Integrate again: $x=\tfrac12t^3$, since $x(0)=0$.
+Step 4. At $t=3$: $v=13.5\ \text{m s}^{-1}$ and $x=13.5$ m. (Equal by chance.)
+!warn The formulas $v=u+at$ and $s=ut+\tfrac12at^2$ hold only for a **constant** acceleration. Here they give a wrong answer.
+## A force that depends on speed
+Air pushes back harder the faster you go. For small slow things in a thick fluid the drag is proportional to the speed, $F=-bv$. For balls, cars and people in air it is closer to $F=-cv^2$.
+### Worked example 2: falling through a thick fluid
+A small ball of mass $m$ is let go at rest. The drag is $bv$. Find $v(t)$.
+Step 1. Take down as positive: $m\dfrac{dv}{dt}=mg-bv$.
+Step 2. When $mg=bv$ the acceleration is zero. Call this speed $v_T=\dfrac{mg}{b}$. Then $\dfrac{dv}{dt}=\dfrac bm(v_T-v)$.
+Step 3. Separate: $\displaystyle\int_0^v\frac{dv'}{v_T-v'}=\int_0^t\frac bm\,dt'$, so $-\ln\!\left(1-\dfrac v{v_T}\right)=\dfrac{bt}m$.
+Step 4. Solve for $v$: $v=v_T\left(1-e^{-t/\tau}\right)$ with $\tau=\dfrac mb$.
+!fig {"t":"chart","x":[0,5],"y":[0,1.25],"h":270,"lx":"time in units of τ","ly":"v / v_T","c":[{"f":"1-exp(-x)","col":"t"},{"f":"1","col":"dim","dash":1},{"f":"x","to":1.2,"col":"red","dash":1,"lab":"no drag","at":0.6,"dx":-36,"dy":0}],"pts":[{"x":1,"y":0.632,"lab":"63% after one τ","dy":18}],"xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"]],"yt":[[1,"1"]]} | At first the ball falls freely. Then the drag catches up and the speed settles at $v_T$.
+!key Terminal speed is where the forces balance. You can find it without solving anything.
+### Worked example 3: a skydiver
+A skydiver with equipment has a mass of 80 kg and a drag of $0.25v^2$. Find the terminal speed, with $g=9.81$.
+Step 1. Balance: $mg=cv^2$.
+Step 2. $v=\sqrt{\dfrac{mg}c}=\sqrt{\dfrac{80\times9.81}{0.25}}=56.0\ \text{m s}^{-1}$, about 200 km/h.
+## A force that depends on position
+### Worked example 4: how fast to leave the Earth?
+A stone is thrown straight up from the surface with speed $v_0$. Gravity at distance $r$ from the centre is $\dfrac{GMm}{r^2}$. Ignore the air. What is the smallest $v_0$ for which the stone never comes back?
+Step 1. The force depends on position, so use $v\,\dfrac{dv}{dr}$: $\;v\dfrac{dv}{dr}=-\dfrac{GM}{r^2}$.
+Step 2. Integrate from the surface $R$: $\;\tfrac12v^2-\tfrac12v_0^2=\dfrac{GM}r-\dfrac{GM}R$.
+Step 3. To reach any distance, $v^2$ must stay positive as $r\to\infty$. So $\tfrac12v_0^2\ge\dfrac{GM}R$.
+Step 4. $v_0=\sqrt{\dfrac{2GM}R}=\sqrt{2gR}=\sqrt{2\times9.81\times6.37\times10^6}=11.2\ \text{km s}^{-1}$. The mass of the stone does not matter.
+### Going deeper: does the future have to be unique?
+Take a particle with $m\ddot x=F(x)$ at rest where $F=0$. "It stays" is always a solution. For a smooth force it is the only one. But for a strange force such as $\ddot x=12\sqrt{x}$ with $x\ge0$, both $x=0$ and $x=t^4$ start from rest at zero: the particle may stay, or leave for no reason. (Check: $\ddot x=12t^2=12\sqrt{t^4}$.) The theorem of Picard and Lindelöf says what rules this out: the force must not change infinitely steeply, and $\sqrt x$ does at $x=0$.
+!exam Write the equation of motion first, with a clear positive direction. Then say which of the three cases it is. Marks are given for both.
+>>>
+F: m\ddot x=F(x,\dot x,t) :: the equation of motion
+F: a=\frac{dv}{dt}=v\frac{dv}{dx} :: use the second form when the force depends on position
+F: v=v_T\left(1-e^{-bt/m}\right),\quad v_T=\frac{mg}b :: falling from rest with drag $bv$
+F: v_{esc}=\sqrt{\frac{2GM}R} :: escape speed
+W: Using $s=ut+\tfrac12at^2$ when the acceleration changes.
+W: Forgetting the constant of integration, or not using the starting values to find it.
+W: Giving drag a fixed sign. It always points against the velocity, so its sign changes when the direction does.
+N: [1] A 3 kg particle has the force $F=12t$ N on it. Find its acceleration at $t=2$ s, in m s⁻². = 8 ~ 0.032
+N: [2] A 3 kg particle starts from rest and $F=12t$ N. Find its speed after 5 s, in m s⁻¹. = 50 ~ 0.2
+N: [2] The same particle ($m=3$ kg, $F=12t$ N, from rest at $x=0$). Find its position after 3 s, in m. = 18 ~ 0.072
+N: [1] A ball of mass 0.020 kg has drag $bv$ with $b=0.049$ kg s⁻¹. With $g=9.8$, find its terminal speed in m s⁻¹. = 4 ~ 0.016
+N: [2] For drag $bv$, a ball falls from rest. Find the fraction of the terminal speed it has at $t=2m/b$. Give your answer to 3 significant figures. = 0.864665 ~ 0.0006
+N: [2] For drag $bv$ with $m/b=0.50$ s, how many seconds does it take from rest to reach 90% of the terminal speed? Give your answer to 3 significant figures. = 1.15129 ~ 0.006
+N: [2] A 90 kg cyclist rolls down a slope that pulls with 45 N along it. The air drag is $0.20v^2$. Find the terminal speed in m s⁻¹. = 15 ~ 0.06
+N: [2] The Moon has $g=1.62$ m s⁻² and a radius of $1.74\times10^6$ m. Find its escape speed in km s⁻¹. Give your answer to 3 significant figures. = 2.37436 ~ 0.006
+N: [3] A boat of 400 kg moving at 6 m s⁻¹ turns off its engine. The water drags with $80v$ N. How far does it go before it stops, in m? = 30 ~ 0.12
+N: [3] A 1 kg particle moves along $x$ with force $F=-4x$ N. At $x=0$ its speed is 6 m s⁻¹. How far does it get, in m? = 3 ~ 0.012
+C: [1] How many starting values does $m\ddot x=F(x)$ need for one definite solution? | none | one | *two | three | It is second order: a position and a velocity.
+C: [1] The force depends only on $x$. The best form of the acceleration is | $\frac{dv}{dt}$ | *$v\frac{dv}{dx}$ | $\frac{v}{t}$ | $\frac{dx}{dv}$ | Then the equation has only $v$ and $x$ in it and separates.
+C: [2] A ball is thrown up in air with drag. On the way up, its acceleration is | less than $g$ | exactly $g$ | *more than $g$ | zero | Gravity and drag both point down on the way up.
+C: [2] Two balls of the same size and shape, one of steel and one of wood, fall in air. The steel one has the higher terminal speed because | the drag on steel is smaller | *it needs a higher speed before drag equals its larger weight | gravity accelerates steel more | steel is smoother | $v_T=\sqrt{mg/c}$ grows with $m$.
+C: [2] A drag of $bv$ slows a boat with no engine. The boat | stops after a time $m/b$ | *never quite stops, but travels a finite distance | travels infinitely far | turns back | $v=v_0e^{-bt/m}$ is never zero, and its integral is $mv_0/b$.
+X: [2] A particle of mass 1 starts from rest at $x=0$ with the force $F=\cos t$. Find $x(t)$. (in t) = 1 - cos(t)
+X: [2] A boat with $m\dot v=-bv$ starts with speed $u$. Find its speed at time $t$. (in u,b,m,t) = u*exp(-b*t/m)
+X: [3] A particle of mass $m$ moves with drag $cv^2$ only and starts with speed $u$. Find its speed at time $t$. (in u,c,m,t) = u/(1 + c*u*t/m)
+Q: [4] A ball is thrown straight up with speed $u$ in air with drag $bv$ (mass $m$). Show that it reaches the top at $t=\frac mb\ln\left(1+\frac{bu}{mg}\right)$.
++ equation of motion $m\dot v=-mg-bv$ :: -mg-bv|-mg - bv|-(mg+bv)|-g-|mg + bv|mg+bv
++ separates and integrates to a logarithm :: ln|log|\ln
++ uses $v=u$ at the start and $v=0$ at the top :: v=0|v = 0|zero at the top|top
+A: Up is positive, so $m\dot v=-mg-bv$. Separate: $\frac{m\,dv}{mg+bv}=-dt$. Integrate from $v=u$ at $t=0$ to $v=0$ at the top: $\frac mb\ln\frac{mg}{mg+bu}=-t$. So $t=\frac mb\ln\left(1+\frac{bu}{mg}\right)$.
+Q: [3] In the last question, show that for a very small $b$ the time becomes the school answer $u/g$.
++ $\ln(1+x)\approx x$ for small $x$ :: approx|\approx|small|≈
++ $\frac mb\cdot\frac{bu}{mg}=\frac ug$ :: u/g|\frac ug|\frac{u}{g}
+A: For small $x$, $\ln(1+x)\approx x$. With $x=\frac{bu}{mg}$, $t\approx\frac mb\cdot\frac{bu}{mg}=\frac ug$.
+
+
+== cm-1-2
+S: Some forces keep a perfect account: what they take from the motion they give back later. For them there is one number, the energy, that never changes. Draw one graph and you can read off where a particle can go, where it rests and how it wobbles, without solving any equation.
+<<<
+## Work, and forces that give it back
+!def Work and kinetic energy | The work done by a force $F(x)$ from $a$ to $b$ is $W=\int_a^bF\,dx$. The kinetic energy is $T=\tfrac12mv^2$.
+!thm Work–energy theorem | The work done by the total force equals the change in kinetic energy: $\int_a^bF\,dx=\tfrac12mv_b^2-\tfrac12mv_a^2$.
+### Proof
+Newton's law in the form $mv\frac{dv}{dx}=F$ gives $\int_a^bF\,dx=\int_{v_a}^{v_b}mv\,dv=\tfrac12mv_b^2-\tfrac12mv_a^2$. $\blacksquare$
+!def Potential energy | If the force depends only on position, define $V(x)=-\int_{x_0}^xF\,dx'$. Then $F=-\dfrac{dV}{dx}$. Such a force is called **conservative**.
+Then $\tfrac12mv^2+V(x)$ is the same at every moment. We call it the energy $E$.
+!key The force is minus the slope of the potential. Things are pushed downhill on the graph of $V$.
+In three dimensions $\mathbf F=-\nabla V$, and a force is conservative when the work around every closed loop is zero. Friction is not: it takes energy on the way there and on the way back.
+## Reading an energy graph
+Draw $V(x)$ and a horizontal line at the height $E$. Since $\tfrac12mv^2=E-V\ge0$, the particle can only be where the line is above the curve. Where they meet, $v=0$ and it turns round: a **turning point**.
+!fig {"t":"chart","x":[-2.1,2.1],"y":[-1.4,2],"h":320,"lx":"x","ly":"energy","c":[{"f":"x^4-2*x^2","col":"t","lab":"V","at":1.72,"dx":18,"dy":0},{"f":"-0.5","col":"red","from":-1.9,"to":1.9,"lab":"E = −0.5","at":-0.02,"dy":15},{"f":"0.8","col":"blue","from":-1.9,"to":1.9,"lab":"E = 0.8","at":0.35}],"pts":[{"x":-1,"y":-1},{"x":1,"y":-1},{"x":0,"y":0,"col":"red"}],"xt":[[-1,"−1"],[1,"1"]]} | $V=x^4-2x^2$ (with $m=1$). At the low energy the particle is trapped in one valley. At the high energy it crosses the hill between them.
+!def Equilibrium | A point with $V'(x)=0$. It is **stable** if $V$ has a minimum there ($V''>0$) and **unstable** if it has a maximum.
+### Worked example 1: a double well
+A particle of mass 1 has $V=x^4-2x^2$. Find its equilibria and the least speed it needs at $x=1$ to reach the other valley.
+Step 1. $V'=4x^3-4x=4x(x-1)(x+1)$, so the equilibria are $x=0,\pm1$.
+Step 2. $V''=12x^2-4$. At $\pm1$ it is $8>0$: stable. At $0$ it is $-4<0$: unstable.
+Step 3. It must get over the hill at $x=0$, where $V=0$. At $x=1$, $V=-1$.
+Step 4. $\tfrac12v^2-1\ge0$, so $v\ge\sqrt2$.
+## Small wobbles at the bottom of any valley
+Near a minimum $x_0$ every smooth potential looks like a parabola: $V\approx V(x_0)+\tfrac12V''(x_0)(x-x_0)^2$. That is a spring with stiffness $k=V''(x_0)$.
+!thm Small oscillations | Near a stable equilibrium with $V''(x_0)>0$ a particle oscillates with angular frequency $\omega=\sqrt{V''(x_0)/m}$.
+!key Everything at the bottom of a valley is a spring, if you only nudge it a little.
+### Worked example 2: two atoms
+The energy of two atoms at a distance $r$ is modelled by $V=\varepsilon\left[\left(\frac ar\right)^{12}-2\left(\frac ar\right)^6\right]$. Find the resting distance and the stiffness there.
+Step 1. $V'=\varepsilon\left[-\frac{12a^{12}}{r^{13}}+\frac{12a^6}{r^7}\right]$. This is zero when $r=a$, and $V(a)=-\varepsilon$.
+Step 2. $V''=\varepsilon\left[\frac{156a^{12}}{r^{14}}-\frac{84a^6}{r^8}\right]$. At $r=a$: $V''=\dfrac{72\varepsilon}{a^2}$.
+Step 3. So near $a$ the bond is a spring with $k=\dfrac{72\varepsilon}{a^2}$, and it takes the energy $\varepsilon$ to break it.
+### Worked example 3: a pendulum from energy
+A pendulum of length $L$ has height $L(1-\cos\theta)$. Find its small-swing frequency, and the speed at the bottom if it is let go from 60°.
+Step 1. $E=\tfrac12mL^2\dot\theta^2+mgL(1-\cos\theta)$.
+Step 2. For small angles $1-\cos\theta\approx\tfrac12\theta^2$, so $E\approx\tfrac12(mL^2)\dot\theta^2+\tfrac12(mgL)\theta^2$. Compare with $\tfrac12m\dot x^2+\tfrac12kx^2$: $\omega^2=\frac{mgL}{mL^2}=\frac gL$.
+Step 3. From 60°: $\tfrac12v^2=gL(1-\tfrac12)$, so $v=\sqrt{gL}$. No small-angle approximation is needed here.
+### Worked example 4: how long does it take?
+Energy also gives the time. A particle moves from $x_1$ to $x_2$ with energy $E$. Write the time as an integral, and check it for a spring.
+Step 1. $v=\frac{dx}{dt}=\sqrt{\frac2m(E-V)}$, so $t=\displaystyle\int_{x_1}^{x_2}\frac{dx}{\sqrt{\frac2m(E-V(x))}}$.
+Step 2. For $V=\tfrac12kx^2$ and amplitude $A$, $E=\tfrac12kA^2$. From $0$ to $A$: $t=\sqrt{\frac mk}\int_0^A\frac{dx}{\sqrt{A^2-x^2}}=\sqrt{\frac mk}\cdot\frac\pi2$.
+Step 3. A full period is four of these: $2\pi\sqrt{m/k}$. The amplitude has dropped out.
+### Going deeper: when the swing gets bigger
+For the pendulum the integral in Example 4 depends on the amplitude. Expanding it gives $T=2\pi\sqrt{\frac Lg}\left(1+\frac{\theta_0^2}{16}+\cdots\right)$ with $\theta_0$ in radians. At 20° the period is about 0.8% longer, and a pendulum clock would lose about 11 minutes a day if its swing grew from almost nothing to 20°. In a potential $V\propto x^4$ it goes the other way: larger swings are faster.
+>>>
+F: F=-\frac{dV}{dx} :: force from potential
+F: E=\tfrac12mv^2+V(x) :: constant for a conservative force
+F: \omega=\sqrt{\frac{V''(x_0)}m} :: small oscillations about a stable equilibrium
+F: t=\int\frac{dx}{\sqrt{\frac2m(E-V)}} :: time from energy
+W: Reading the graph of $V$ as the track of the particle. The particle moves along the $x$ axis only.
+W: Calling every point with $F=0$ stable. Look at $V''$.
+W: Forgetting friction: with it, $E$ goes down by the work done against it.
+N: [1] $V=3x^2-12x$ (in J, $x$ in m). Find the position of the equilibrium in m. = 2 ~ 0.008
+N: [1] $V=3x^2-12x$. Find the force at $x=5$ m, in N (with its sign). = -18 ~ 0.072
+N: [2] $V=3x^2-12x$ and the mass is 1.5 kg. Find the angular frequency of small oscillations in rad s⁻¹. = 2 ~ 0.008
+N: [2] $V=x^3-12x$ and $m=2$. Find the angular frequency of small oscillations about the stable equilibrium. Give your answer to 3 significant figures. = 2.44949 ~ 0.006
+N: [2] A 2 kg particle has $V=x^3-12x$ and rests at the stable equilibrium. What is the least speed that lets it escape over the hill? Give your answer to 3 significant figures. = 5.65685 ~ 0.006
+N: [2] A pendulum of length 1.6 m is let go from 60°. With $g=10$, find its speed at the bottom in m s⁻¹. = 4 ~ 0.016
+N: [2] A 0.50 kg block with speed 4.0 m s⁻¹ hits a spring of stiffness 200 N m⁻¹ on a smooth table. Find the largest compression in m. = 0.2 ~ 0.0008
+N: [3] The same block and spring, but with friction $\mu=0.40$ on the table under the spring ($g=10$). Find the largest compression in m. Give your answer to 3 significant figures. = 0.19025 ~ 0.0006
+N: [2] By what percentage is a pendulum's period longer at an amplitude of 0.40 rad than for tiny swings, using $1+\theta_0^2/16$? = 1 ~ 0.01
+N: [3] $V=\dfrac{4}{x^2}+x$ for $x>0$, $m=1$. Find the position of the equilibrium. = 2 ~ 0.008
+N: [2] For $V=\dfrac4{x^2}+x$ and $m=1$, find the angular frequency of small oscillations about the equilibrium. Give your answer to 3 significant figures. = 1.22474 ~ 0.006
+C: [1] On a graph of $V(x)$ the force is | the height | the slope | *minus the slope | the area under it | $F=-V'(x)$.
+C: [1] A turning point is where | $V=0$ | *$V=E$ | $V'=0$ | $E=0$ | Then nothing is left for kinetic energy.
+C: [2] A particle sits at a point where $V'=0$ and $V''<0$. A tiny push makes it | oscillate | *move away faster and faster | stay | come back slowly | It is on top of a hill.
+C: [2] Which force is not conservative? | gravity | a spring | an electric force from a fixed charge | *sliding friction | Its work round a closed path is negative, not zero.
+C: [2] In $V=\tfrac12kx^2$ you double the energy. The amplitude becomes | twice as large | *$\sqrt2$ times as large | four times as large | the same | $E=\tfrac12kA^2$.
+X: [1] $V(x)=x\,e^{-x}$. Find the force $F(x)$. = (x-1)*exp(-x)
+X: [2] The force is $F=6x^2-4x$. Find the potential $V(x)$ with $V(0)=0$. = 2*x^2 - 2*x^3
+Q: [3] Show that if $F=-\frac{dV}{dx}$ then $E=\frac12m\dot x^2+V(x)$ does not change with time.
++ differentiates with the chain rule: $\dot E=m\dot x\ddot x+V'(x)\dot x$ :: chain|\ddot x|m\dot x|V'|dV
++ uses $m\ddot x=F=-V'$ to get 0 :: =0|= 0|zero|cancel
+A: $\frac{dE}{dt}=m\dot x\ddot x+V'(x)\dot x=\dot x(m\ddot x+V'(x))$. Newton's law says $m\ddot x=-V'(x)$, so the bracket is zero and $E$ is constant.
+Q: [4] A bead slides without friction inside a bowl $y=\frac{x^2}{2R}$. Explain why its small oscillations have $\omega=\sqrt{g/R}$, like a pendulum of length $R$.
++ $V=mgy=\frac{mgx^2}{2R}$ :: mg|potential
++ near the bottom the speed is almost only horizontal, so $T\approx\frac12m\dot x^2$ :: horizontal|small|\dot y|approx
++ $V''=mg/R$ and $\omega^2=V''/m=g/R$ :: g/R|\frac gR|\frac{g}{R}
+A: The potential energy is $V=mgy=\frac{mg}{2R}x^2$. Near the bottom $\dot y=\frac xR\dot x$ is tiny compared with $\dot x$, so $T\approx\frac12m\dot x^2$. So it is a spring with $k=V''=\frac{mg}R$ and $\omega=\sqrt{k/m}=\sqrt{g/R}$. A pendulum bob also moves on a curve of radius $R$ near its lowest point.
+
+
+== cm-1-3
+S: When two things push each other the pushes are equal and opposite, always. From that one fact comes a quantity that survives every crash and explosion. It also explains how a rocket can speed up with nothing to push against.
+<<<
+## Why momentum is conserved
+!def Momentum | $\mathbf p=m\mathbf v$. Newton's second law is $\mathbf F=\dfrac{d\mathbf p}{dt}$.
+!thm Conservation of momentum | If no outside force acts on a set of particles, their total momentum $\mathbf P=\sum\mathbf p_i$ is constant.
+### Proof
+$\dot{\mathbf P}=\sum_i\mathbf F_i$. Each inside force $\mathbf F_{ij}$ (on $i$ from $j$) comes with its partner $\mathbf F_{ji}=-\mathbf F_{ij}$, so inside forces cancel in pairs. Only outside forces are left, and there are none. $\blacksquare$
+!def Centre of mass | $\mathbf R=\dfrac{\sum m_i\mathbf r_i}{M}$ with $M=\sum m_i$. Then $\mathbf P=M\dot{\mathbf R}$ and $M\ddot{\mathbf R}=\mathbf F_{\text{outside}}$.
+!key The centre of mass moves as if all the mass were there and all the outside forces acted on it.
+A firework bursts into a thousand pieces, and until something lands, their centre of mass keeps flying along the same parabola.
+## Collisions
+Momentum is kept in every collision. Kinetic energy is kept only in an **elastic** one. In a **perfectly inelastic** one the bodies stick together.
+### Worked example 1: a truck and a car
+A 3000 kg van at 12 m s⁻¹ runs into a 1000 kg car at rest, and they lock together. Find the speed after, and the fraction of the kinetic energy that is lost.
+Step 1. Momentum: $3000\times12=4000v$, so $v=9\ \text{m s}^{-1}$.
+Step 2. Energy before: $\tfrac12\cdot3000\cdot144=216$ kJ. After: $\tfrac12\cdot4000\cdot81=162$ kJ.
+Step 3. Lost: $54/216=\tfrac14$. It is always $\dfrac{m_2}{m_1+m_2}$ when $m_2$ was at rest.
+### Worked example 2: elastic, in one line
+Mass $m_1$ with speed $u$ hits $m_2$ at rest, elastically and head-on. Find both speeds after.
+Step 1. Go to the centre-of-mass frame, which moves at $V=\frac{m_1u}{m_1+m_2}$. There an elastic collision only turns each velocity round.
+Step 2. In that frame $m_1$ comes in with $u-V$ and leaves with $-(u-V)$. Back in the lab: $v_1=2V-u=\dfrac{m_1-m_2}{m_1+m_2}u$.
+Step 3. $m_2$ comes in with $-V$ and leaves with $+V$. In the lab: $v_2=2V=\dfrac{2m_1}{m_1+m_2}u$.
+Step 4. Check: equal masses swap ($v_1=0$, $v_2=u$). A wall ($m_2\to\infty$) sends the ball back at $-u$. A truck hitting a ping-pong ball gives it almost $2u$.
+!note Choosing a clever frame turns two equations into none.
+## Bodies that change their mass: the rocket
+At a moment the rocket has mass $m$ and speed $v$. In a short time it throws out a little gas $|dm|$ backwards at speed $u$ **relative to the rocket**.
+!fig {"t":"draw","h":190,"e":["poly 210 60 330 60 368 85 330 110 210 110 t","box 236 72 70 26 t |m","arrow 372 85 452 85 blue","text 415 66 blue |v + dv","disc 150 85 10 red","disc 122 74 6 red","disc 118 98 7 red","arrow 104 85 34 85 red","text 66 66 red |u, relative","text 135 128 dim |gas −dm","text 288 146 dim |rocket"]} | In the rocket's own frame, momentum before is zero. After it is $m\,dv$ forwards and $u\,|dm|$ backwards.
+!thm Tsiolkovsky's rocket equation | In empty space, far from gravity, $\Delta v=u\ln\dfrac{m_0}{m_1}$, where $m_0$ and $m_1$ are the masses at the start and at the end.
+### Proof
+In the frame that moves with the rocket at that moment the total momentum is zero before and after, so $m\,dv=u\,|dm|=-u\,dm$. So $dv=-u\frac{dm}m$, and integrating from $m_0$ to $m_1$ gives $\Delta v=u\ln\frac{m_0}{m_1}$. $\blacksquare$
+The logarithm is cruel. To double $\Delta v$ you must **square** the mass ratio.
+### Worked example 3: to orbit
+To reach a low orbit a rocket needs about 9.4 km s⁻¹ (with the losses to gravity and air). Its gas leaves at 3.5 km s⁻¹. What fraction of the launch mass can reach orbit, with one stage?
+Step 1. $\ln\frac{m_0}{m_1}=\frac{9.4}{3.5}=2.69$.
+Step 2. $\frac{m_0}{m_1}=e^{2.69}=14.7$.
+Step 3. So $\frac{m_1}{m_0}=0.0682$: about 7%, and that must include the tanks and engines. This is why rockets drop their empty stages.
+### Worked example 4: sand on a belt
+Sand falls straight down at 50 kg s⁻¹ onto a belt that moves at 2 m s⁻¹. What force keeps the belt at a steady speed, and what power is needed?
+Step 1. Each second 50 kg of sand gains the momentum $50\times2=100$ kg m s⁻¹. So $F=\frac{dp}{dt}=100$ N.
+Step 2. Power: $Fv=200$ W.
+Step 3. The sand gains kinetic energy at only $\tfrac12\cdot50\cdot4=100$ W. The other half goes into heat as the sand slides before it reaches the speed of the belt. It is exactly half whatever the friction is.
+### Going deeper: energy in the centre-of-mass frame
+The kinetic energy splits into two parts with no mixing: $T=\tfrac12MV^2+T'$, where $T'$ is measured in the centre-of-mass frame. In a collision nobody can touch the first part, because $\mathbf P$ cannot change. Only $T'$ can turn into heat or new particles. For two bodies $T'=\tfrac12\mu v_{rel}^2$ with the **reduced mass** $\mu=\frac{m_1m_2}{m_1+m_2}$. This is why particle physicists let two beams hit head-on: with a target at rest most of the energy is stuck in the first part.
+!exam Say why momentum is conserved (no outside force in that direction) before you use it.
+>>>
+F: \mathbf F_{\text{outside}}=\frac{d\mathbf P}{dt}=M\ddot{\mathbf R} :: motion of the centre of mass
+F: v_1=\frac{m_1-m_2}{m_1+m_2}u,\quad v_2=\frac{2m_1}{m_1+m_2}u :: elastic, head-on, $m_2$ at rest
+F: \Delta v=u\ln\frac{m_0}{m_1} :: rocket equation
+F: \mu=\frac{m_1m_2}{m_1+m_2} :: reduced mass
+W: Using conservation of kinetic energy when the bodies stick together.
+W: Writing $F=ma$ for a body whose mass changes. Go back to the momentum of everything, gas included.
+W: Losing signs: momentum is a vector.
+N: [1] A 2 kg trolley at 6 m s⁻¹ hits a 4 kg trolley at rest and sticks to it. Find the speed after, in m s⁻¹. = 2 ~ 0.008
+N: [2] For that collision find the kinetic energy lost, in J. = 24 ~ 0.096
+N: [2] A 1 kg ball at 8 m s⁻¹ hits a 3 kg ball at rest, elastically and head-on. Find the velocity of the 1 kg ball after, in m s⁻¹ (with sign). = -4 ~ 0.016
+N: [1] For the same collision, find the speed of the 3 kg ball after, in m s⁻¹. = 4 ~ 0.016
+N: [2] A rocket's gas leaves at 3000 m s⁻¹ and 80% of its launch mass is fuel. Find its $\Delta v$ in space, in m s⁻¹. Give your answer to 3 significant figures. = 4828.31 ~ 6.0
+N: [2] What mass ratio $m_0/m_1$ gives a rocket $\Delta v$ equal to twice its exhaust speed? Give your answer to 3 significant figures. = 7.38906 ~ 0.006
+N: [3] A two-stage rocket has gas at 3.0 km s⁻¹. Each stage has a mass ratio of 4 when it burns. Find the total $\Delta v$ in km s⁻¹. Give your answer to 3 significant figures. = 8.31777 ~ 0.006
+N: [2] A 60 kg person walks 4 m from one end of a 180 kg raft to the other. There is no friction with the water. How far does the raft move, in m? = 1 ~ 0.004
+N: [2] A hose sends 12 kg of water a second at 15 m s⁻¹ straight at a wall, where it stops. Find the force on the wall in N. = 180 ~ 0.72
+N: [2] A 5 kg shell flying at 20 m s⁻¹ splits in two. A 2 kg piece stops dead. Find the speed of the other piece in m s⁻¹. Give your answer to 3 significant figures. = 33.3333 ~ 0.06
+N: [3] Two protons of equal mass collide at low speed. One is at rest, the other has 10 MeV of kinetic energy. How much of it is available in the centre-of-mass frame, in MeV? = 5 ~ 0.02
+C: [1] A shell explodes in the air. Right after the explosion the centre of mass | stops | speeds up | *goes on along the old path | falls straight down | The forces of the explosion are inside forces.
+C: [1] In an elastic collision in the centre-of-mass frame each body | stops | *keeps its speed | swaps its speed with the other | doubles its speed | Both total momentum (zero) and energy are kept only that way.
+C: [2] To double a rocket's $\Delta v$ with the same fuel type you must | double the fuel | double the mass ratio | *square the mass ratio | burn twice as fast | $\ln(r^2)=2\ln r$.
+C: [2] A rocket in space burns its fuel in half the time. Its final speed is | doubled | *the same | halved | four times larger | The rocket equation has no time in it (without gravity).
+C: [2] A ball bounces off a heavy moving bat that comes towards it at speed $V$, elastically. The ball came in at speed $u$. It leaves at about | $u$ | $u+V$ | *$u+2V$ | $2u$ | In the bat's frame it comes in and leaves at $u+V$. Add $V$ for the ground.
+X: [2] A body of mass $m$ and speed $u$ sticks to a body of mass $M$ at rest. Find the kinetic energy after. (in m,M,u) = m^2*u^2/(2*(m+M))
+X: [2] A mass $m$ hits a mass $k\,m$ at rest, elastically and head-on. Find the fraction of the kinetic energy it passes on. (in k) = 4*k/(1+k)^2
+Q: [3] For which mass ratio does a head-on elastic collision pass on all of the kinetic energy? Prove it.
++ fraction $\frac{4k}{(1+k)^2}$ :: 4k|\frac{4|(1+k)
++ equals 1 only if $(k-1)^2=0$ :: (k-1)|(1-k)|k=1|k = 1
++ equal masses :: equal|same mass
+A: The fraction passed on is $\frac{4k}{(1+k)^2}$ with $k=m_2/m_1$. It is 1 exactly when $4k=(1+k)^2$, that is $(k-1)^2=0$, so $k=1$: equal masses. For every other $k$ it is less than 1.
+Q: [4] A rocket takes off straight up in constant gravity $g$. Its mass flow is constant and it burns for a time $t_b$. Show that $\Delta v=u\ln\frac{m_0}{m_1}-gt_b$, and say why rockets burn quickly at the start.
++ $m\,dv=-u\,dm-mg\,dt$ :: mg|-g|gravity
++ divides by $m$ and integrates :: integrat|\ln|ln
++ a shorter burn loses less to gravity :: less|short|quick|loss
+A: Now an outside force acts: $m\,dv=-u\,dm-mg\,dt$. Divide by $m$: $dv=-u\frac{dm}m-g\,dt$. Integrate over the burn: $\Delta v=u\ln\frac{m_0}{m_1}-gt_b$. The second term is a pure loss, and it is smaller when the burn is short.
+
+== cm-2-1
+S: For turning things there is a second set of Newton's laws. Torque plays the part of force and angular momentum the part of momentum. With them you can say which cylinder wins a race down a hill, and why a spinning wheel refuses to fall.
+<<<
+## Angular momentum
+!def Angular momentum and torque | About a fixed point $O$: $\mathbf L=\mathbf r\times\mathbf p$ and $\boldsymbol\tau=\mathbf r\times\mathbf F$. For a set of particles, add them all up.
+!thm The law of turning | $\dfrac{d\mathbf L}{dt}=\boldsymbol\tau_{\text{outside}}$, if the inside forces act along the lines joining the particles.
+### Proof
+For one particle $\dot{\mathbf L}=\dot{\mathbf r}\times\mathbf p+\mathbf r\times\dot{\mathbf p}=\mathbf v\times m\mathbf v+\mathbf r\times\mathbf F=\boldsymbol\tau$, since $\mathbf v\times\mathbf v=0$. For a pair, the inside torques add to $(\mathbf r_i-\mathbf r_j)\times\mathbf F_{ij}$. This is zero because $\mathbf F_{ij}$ points along $\mathbf r_i-\mathbf r_j$. $\blacksquare$
+!key No outside torque: the angular momentum is constant, in size and in direction.
+## Rigid bodies and the moment of inertia
+In a body that turns about a fixed axis with angular velocity $\omega$, a piece at distance $r$ has speed $r\omega$. Add up: $L=\sum mr^2\omega=I\omega$ and $T=\tfrac12I\omega^2$.
+!def Moment of inertia | $I=\sum m_ir_i^2=\int r^2\,dm$, with $r$ the distance from the axis.
+| Body | Axis | $I$ |
+| thin ring | through the centre, across the ring | $MR^2$ |
+| solid disc or cylinder | its own axis | $\tfrac12MR^2$ |
+| solid ball | through the centre | $\tfrac25MR^2$ |
+| thin rod, length $L$ | through the middle | $\tfrac1{12}ML^2$ |
+!thm Parallel axis theorem | $I=I_{cm}+Md^2$, for an axis at distance $d$ from a parallel one through the centre of mass.
+### Worked example 1: a disc from rings
+Find $I$ of a uniform disc of mass $M$ and radius $R$ about its own axis.
+Step 1. Mass per area: $\sigma=\frac M{\pi R^2}$. A thin ring at radius $r$ has $dm=\sigma\,2\pi r\,dr$.
+Step 2. $I=\int_0^Rr^2\,\sigma2\pi r\,dr=2\pi\sigma\frac{R^4}4=\tfrac12MR^2$.
+### Worked example 2: a rod about its end
+A uniform rod of length $L$ swings from one end. Find its $I$ and its angular acceleration when let go from horizontal.
+Step 1. Parallel axes: $I=\tfrac1{12}ML^2+M\left(\tfrac L2\right)^2=\tfrac13ML^2$.
+Step 2. The weight acts at the middle: $\tau=Mg\tfrac L2$.
+Step 3. $\ddot\theta=\frac\tau I=\frac{3g}{2L}$.
+Step 4. So the far end starts with $L\ddot\theta=\tfrac32g$. It falls faster than a stone!
+## Rolling
+A wheel that rolls without slipping has $v=R\omega$. Its kinetic energy is $\tfrac12Mv^2+\tfrac12I\omega^2=\tfrac12Mv^2(1+\beta)$, where $I=\beta MR^2$.
+### Worked example 3: the race down the hill
+A ring, a disc and a ball roll down a slope of angle $\alpha$ from rest. Which is first?
+Step 1. Energy: $Mgh=\tfrac12Mv^2(1+\beta)$, so $v^2=\frac{2gh}{1+\beta}$.
+Step 2. With $h=s\sin\alpha$ and $v^2=2as$: $a=\dfrac{g\sin\alpha}{1+\beta}$.
+Step 3. Ball: $\beta=\tfrac25$, $a=\tfrac57g\sin\alpha$. Disc: $\tfrac23g\sin\alpha$. Ring: $\tfrac12g\sin\alpha$. The ball wins. Mass and size do not matter at all, only the shape.
+!lab race
+### Worked example 4: a skater pulls in the arms
+A skater turns at 1.5 turns a second with $I=4.0$ kg m². With the arms in, $I=1.6$ kg m². Find the new rate, and how much the energy changes.
+Step 1. No outside torque about the vertical axis: $4.0\times1.5=1.6f$, so $f=3.75$ turns a second.
+Step 2. $T=\frac{L^2}{2I}$, so the energy grows by the factor $\frac{4.0}{1.6}=2.5$.
+Step 3. The extra comes from the skater, who does work pulling the arms in.
+### Going deeper: why a spinning wheel does not fall
+Hold one end of the axle of a fast wheel on a stand. Gravity gives a torque $\tau=Mgd$, and it points sideways. In a time $dt$ it adds $d\mathbf L=\boldsymbol\tau\,dt$ to $\mathbf L$, at right angles to $\mathbf L$. That does not make $\mathbf L$ longer or tip it down. It turns it sideways through the angle $d\phi=\frac{\tau\,dt}L$. So the axle goes slowly round at $\Omega=\dfrac{Mgd}{I\omega}$. This is **precession**. The faster the wheel, the slower it goes round. The Earth does it too, once in about 26 000 years.
+!exam Always say about which point or axis you take torques. A clever choice makes an unknown force disappear.
+>>>
+F: \frac{d\mathbf L}{dt}=\boldsymbol\tau :: torque changes angular momentum
+F: I=\int r^2\,dm,\qquad I=I_{cm}+Md^2 :: moment of inertia, parallel axes
+F: a=\frac{g\sin\alpha}{1+I/MR^2} :: rolling down a slope
+F: \Omega=\frac{Mgd}{I\omega} :: slow precession of a fast top
+W: Measuring $r$ from a point when you need the distance from the **axis**.
+W: Using the parallel axis theorem between two axes when neither goes through the centre of mass.
+W: Thinking that $\tfrac12I\omega^2$ stays the same when a skater pulls in the arms. $L$ does.
+N: [1] A solid disc of 4 kg and radius 0.5 m turns at 6 rad s⁻¹. Find its angular momentum in kg m² s⁻¹. = 3 ~ 0.012
+N: [1] Find the kinetic energy of that disc in J. = 9 ~ 0.036
+N: [2] A rod of 3 kg and length 2 m turns about its end. Find $I$ in kg m². = 4 ~ 0.016
+N: [2] A solid ball rolls down a slope with $\sin\alpha=0.35$. With $g=10$, find its acceleration in m s⁻². = 2.5 ~ 0.01
+N: [2] A ring rolls down through a height of 0.90 m from rest. With $g=10$, find its speed in m s⁻¹. = 3 ~ 0.012
+N: [2] A disc with $I=0.30$ spins at 20 rad s⁻¹. A second disc at rest with $I=0.10$ drops on it, and they turn together. Find the rate in rad s⁻¹. = 15 ~ 0.06
+N: [2] What percentage of the kinetic energy is lost when the two discs join? = 25 ~ 0.1
+N: [2] A gyroscope wheel has $M=0.50$ kg, $I=6.0\times10^{-4}$ kg m² and spins at 300 rad s⁻¹. Its centre is 4.0 cm from the support. With $g=9.8$, find $\Omega$ in rad s⁻¹. Give your answer to 3 significant figures. = 1.08889 ~ 0.006
+N: [2] Find $I$ in kg m² of a solid ball of 5 kg and radius 0.2 m about a line that touches its surface. = 0.28 ~ 0.0011
+N: [3] A uniform rod of length 1.2 m stands on its end and falls over without slipping. With $g=9.81$, find the speed of its top when it hits the ground, in m s⁻¹. Give your answer to 3 significant figures. = 5.94273 ~ 0.006
+N: [3] A string is wound round a solid cylinder, and it falls as the string unwinds (a yo-yo). With $g=9.81$, find its acceleration in m s⁻². = 6.54 ~ 0.026
+C: [1] A cylinder and a much larger, heavier cylinder, both solid, roll down the same slope. Which is first? | the large one | the small one | *they arrive together | it depends on friction | Only $I/MR^2$ matters, and it is $\frac12$ for both.
+C: [1] A tin of clear soup and a tin of the same size full of stiff paste race down a slope. The soup wins because | it is lighter | *the liquid hardly has to turn with the tin | it has less friction | it has a larger $I$ | What does not turn takes no turning energy.
+C: [2] An ice skater pulls in the arms. The kinetic energy | falls | is unchanged | *rises, by the work the skater does | rises, by friction | $T=L^2/2I$ with $L$ fixed and $I$ smaller.
+C: [2] A ball rolls without slipping on level ground at a steady speed. The friction force on it is | $\mu Mg$ forwards | $\mu Mg$ backwards | *zero | equal to its weight | A force would change $v$, and its torque would change $\omega$.
+C: [2] The wheel of a gyroscope spins twice as fast. The precession is | twice as fast | *half as fast | the same | four times slower | $\Omega=Mgd/I\omega$.
+X: [2] A body with $I=\beta MR^2$ rolls from rest down through a height $h$. Find its speed, writing $b$ for $\beta$. (in g,h,b) = sqrt(2*g*h/(1+b))
+X: [2] Find $I$ of a rod of mass $M$ and length $L$ about an axis at a quarter of its length from one end. (in M,L) = 7*M*L^2/48
+Q: [4] Show that a solid ball rolling on a slope does not slip only if $\tan\alpha\le\frac72\mu$.
++ friction $f$ from $Mg\sin\alpha-f=Ma$ with $a=\frac57g\sin\alpha$ :: 5/7|\frac57|\frac{5}{7}
++ $f=\frac27Mg\sin\alpha$ :: 2/7|\frac27|\frac{2}{7}
++ $f\le\mu N=\mu Mg\cos\alpha$ :: \mu|cos|normal
+A: For the ball $a=\frac57g\sin\alpha$. Along the slope $Mg\sin\alpha-f=Ma$, so $f=\frac27Mg\sin\alpha$. Friction can be at most $\mu N=\mu Mg\cos\alpha$. So $\frac27\sin\alpha\le\mu\cos\alpha$, which is $\tan\alpha\le\frac72\mu$.
+Q: [3] The Moon slowly takes angular momentum from the Earth's spin through the tides. What happens to the length of the day and to the Moon's orbit? Explain.
++ the Earth spins more slowly, days get longer :: longer|slower|slows
++ total angular momentum is conserved :: conserv|total
++ the Moon's orbit gets larger :: larger|away|farther|further|recede
+A: The total angular momentum of Earth and Moon is conserved. The Earth's spin loses some, so it turns more slowly and days get longer. The Moon's orbit gains it. For a circular orbit $L=m\sqrt{GMr}$, so $r$ grows: the Moon moves away, by about 3.8 cm a year.
+
+
+== cm-2-2
+S: Newton asked what happens if gravity falls off as one over the distance squared. Out came ellipses, and Kepler's three laws, which had been read from tables of numbers. The trick is to turn a problem in a plane into a problem on a line.
+<<<
+## Central forces
+A central force points at a fixed centre and depends only on the distance $r$. Its torque about the centre is zero, so $\mathbf L$ is constant. Two things follow. The motion stays in one plane, and in polar coordinates
+$$L=mr^2\dot\theta=\text{constant}.$$
+!thm Kepler's second law | The line from the centre to the planet sweeps out equal areas in equal times: $\dfrac{dA}{dt}=\tfrac12r^2\dot\theta=\dfrac L{2m}$.
+This holds for **every** central force, not only gravity.
+## A plane problem on a line
+The speed has a part along $r$ and a part across it: $v^2=\dot r^2+r^2\dot\theta^2$. Put $\dot\theta=\frac L{mr^2}$ into the energy:
+$$E=\tfrac12m\dot r^2+\underbrace{\frac{L^2}{2mr^2}+V(r)}_{V_{\text{eff}}(r)}$$
+!def Effective potential | $V_{\text{eff}}(r)=\dfrac{L^2}{2mr^2}+V(r)$. The distance $r$ behaves like a particle on a line in this potential.
+The first term is a wall near the centre. With any angular momentum at all, a planet cannot fall into the Sun.
+!fig {"t":"chart","x":[0,6],"y":[-0.75,0.8],"h":320,"lx":"r","ly":"energy","c":[{"f":"0.5/x^2-1/x","from":0.36,"col":"t","lab":"V_{eff}","at":5.4,"dy":16},{"f":"0.5/x^2","from":0.7,"col":"dim","dash":1,"lab":"L^2/2mr^2","at":1.15,"dx":44},{"f":"-1/x","from":1.2,"col":"dim","dash":1,"lab":"−GMm/r","at":2,"dy":20,"dx":18},{"f":"-0.3","from":0.61,"to":2.72,"col":"red","lab":"ellipse","at":3.3},{"f":"0.25","from":0.42,"col":"blue","lab":"hyperbola","at":4}],"pts":[{"x":1,"y":-0.5,"lab":"circle","dy":17,"dx":-16}]} | $V_{\text{eff}}$ for gravity (units with $GM=m=L=1$). At the bottom $r$ stays the same: a circle. With $E<0$, $r$ goes to and fro between two values. With $E\ge0$ the body comes in once and leaves for ever.
+### Worked example 1: circular orbits
+Find the speed, the period and the energy of a circular orbit of radius $r$.
+Step 1. $\frac{mv^2}r=\frac{GMm}{r^2}$, so $v=\sqrt{\frac{GM}r}$.
+Step 2. $T=\frac{2\pi r}v$, so $T^2=\dfrac{4\pi^2}{GM}r^3$: Kepler's third law.
+Step 3. $E=\tfrac12mv^2-\frac{GMm}r=-\dfrac{GMm}{2r}$. The kinetic energy is $-E$ and the potential energy is $2E$.
+## The shape of the orbit
+!thm Orbits under gravity | $r(\theta)=\dfrac{p}{1+e\cos\theta}$ with $p=\dfrac{L^2}{GMm^2}$: a circle ($e=0$), an ellipse ($0<e<1$), a parabola ($e=1$) or a hyperbola ($e>1$), with the centre of force at a focus.
+### Proof
+Put $w=1/r$ and use $\theta$ in place of time. Since $\dot\theta=\frac{Lw^2}m$, we get $\dot r=-\frac Lm\frac{dw}{d\theta}$ and $\ddot r=-\frac{L^2w^2}{m^2}\frac{d^2w}{d\theta^2}$. Newton's law along $r$ is $\ddot r-r\dot\theta^2=-GMw^2$. It becomes $\frac{d^2w}{d\theta^2}+w=\frac{GMm^2}{L^2}$. This is a spring with a constant push. Its solution is $w=\frac{GMm^2}{L^2}(1+e\cos\theta)$, when $\theta$ is measured from the nearest point. $\blacksquare$
+!key For an ellipse with half the long axis $a$: $E=-\dfrac{GMm}{2a}$, and Kepler's third law holds with $a$ in place of $r$.
+From the energy comes the most useful formula for spaceflight, the **vis-viva equation**:
+$$v^2=GM\left(\frac2r-\frac1a\right)$$
+### Worked example 2: Halley's comet
+Halley's comet comes within 0.586 au of the Sun and returns about every 75.3 years. How far out does it go?
+Step 1. In years and au, $T^2=a^3$. So $a=75.3^{2/3}=17.8$ au.
+Step 2. Nearest plus farthest is $2a$: $r_{max}=2\times17.8-0.586=35.1$ au, beyond Neptune.
+Step 3. $e=1-\frac{0.586}a=0.967$. A very long ellipse.
+### Worked example 3: to a higher orbit
+A satellite goes round at $r_1=6700$ km. It must reach $r_2=42\,200$ km. The cheapest simple way is half an ellipse that touches both circles (a Hohmann transfer). How long does the trip take? $GM=3.986\times10^{14}$ m³ s⁻².
+Step 1. $2a=r_1+r_2$, so $a=24\,450$ km.
+Step 2. Half a period: $t=\pi\sqrt{\frac{a^3}{GM}}=19000$ s, about 5.3 hours.
+Step 3. The first push: from $v=\sqrt{GM/r_1}=7.71$ km s⁻¹ to $\sqrt{GM\left(\frac2{r_1}-\frac1a\right)}=10.1$ km s⁻¹.
+### Worked example 4: braking makes you faster
+A satellite low in the air loses a little energy to drag. What happens to its speed?
+Step 1. On a circle $E=-\frac{GMm}{2r}$. A lower $E$ means a smaller $r$.
+Step 2. $v=\sqrt{GM/r}$ gets **larger**.
+Step 3. The potential energy falls by twice as much as the drag takes. Half of that goes to heat and half to speed.
+### Going deeper: only two laws close the loop
+For most central forces an orbit does not close: it draws a rosette. **Bertrand's theorem** says that only two force laws give closed paths for every orbit that stays near: $F\propto r^{-2}$ and $F\propto r$. So the fact that planets come back to the same line year after year is a sharp test of the inverse square. Mercury fails it by 43 seconds of arc in a century, after the pull of the other planets is taken off. That tiny number was the first success of general relativity.
+!exam Two conserved quantities, $E$ and $L$, solve nearly every orbit problem. At the nearest and farthest points $v$ is at right angles to $r$, so $L=mrv$ there.
+>>>
+F: V_{\text{eff}}(r)=\frac{L^2}{2mr^2}+V(r) :: effective potential
+F: v^2=GM\left(\frac2r-\frac1a\right) :: vis-viva
+F: T^2=\frac{4\pi^2}{GM}a^3 :: Kepler's third law
+F: E=-\frac{GMm}{2a} :: energy of a bound orbit
+W: Using $v=\sqrt{GM/r}$ on an ellipse. It holds only on a circle.
+W: Measuring distance from the surface. In every formula $r$ is from the centre.
+W: Thinking that a satellite needs a force to keep going forwards.
+N: [1] A planet is 4 au from a star like the Sun. Find its year in Earth years. = 8 ~ 0.032
+N: [1] A comet goes between 1 au and 7 au from the Sun. Find its period in years. = 8 ~ 0.032
+N: [2] A satellite is on a circular orbit of radius $7.0\times10^6$ m, $GM=3.99\times10^{14}$ (SI). Find its speed in km s⁻¹. Give your answer to 3 significant figures. = 7.54983 ~ 0.006
+N: [2] Find the period of that satellite in minutes. Give your answer to 3 significant figures. = 97.0933 ~ 0.06
+N: [2] At its nearest point, 2 units from the centre, a planet moves at speed 9. Its farthest point is 6 units away. Find its speed there. = 3 ~ 0.012
+N: [2] A comet is 0.5 au from the Sun at its nearest and has $e=0.9$. Find its farthest distance in au. = 9.5 ~ 0.038
+N: [2] By what factor must you multiply the speed on a circular orbit to escape? Give your answer to 3 significant figures. = 1.41421 ~ 0.006
+N: [3] A spacecraft goes from the Earth's orbit (1 au) to that of Mars (1.524 au) by a Hohmann transfer. Find the time in days (365.25 days a year). Give your answer to 3 significant figures. = 258.91 ~ 0.6
+N: [3] A body falls from rest at the Earth's distance straight into the Sun. In days, how long does it take? (Hint: a very thin ellipse with $a=\frac12$ au.) Give your answer to 3 significant figures. = 64.5677 ~ 0.06
+N: [2] A planet's nearest and farthest distances are 3 and 5 units. Find the eccentricity $e$ of its orbit. = 0.25 ~ 0.001
+N: [2] A satellite on a circular orbit has kinetic energy 3 GJ. Find its total energy in GJ. = -3 ~ 0.012
+C: [1] Which law holds for every central force? | Kepler's first | *Kepler's second | Kepler's third | none | It is only the conservation of $L$.
+C: [1] A body near the Sun has a total energy of exactly zero. Its path is | a circle | an ellipse | *a parabola | a straight line | It is the border between staying and leaving.
+C: [2] An astronaut on a circular orbit gives a short push **forwards**. The point where the push happened becomes | the farthest point of the new orbit | *the nearest point of the new orbit | a point the new orbit misses | the centre of the new orbit | More energy means a longer ellipse that still goes through that point.
+C: [2] To catch a space station ahead on the same circular orbit you should first | speed up | *slow down | push sideways | do nothing | You drop to a lower, quicker orbit and catch up.
+C: [2] The mass of the satellite is doubled. Its orbit speed at the same radius is | doubled | halved | $\sqrt2$ times larger | *the same | $m$ cancels.
+X: [2] The force is $F=-kr$ towards the centre (mass $m$). Find the angular speed of a circular orbit. (in k,m) = sqrt(k/m)
+X: [3] A satellite moves from a circular orbit of radius $r$ to one of radius $2r$. Find the energy it needs, with $\mu=GM$ written as $k$. (in k,m,r) = k*m/(4*r)
+Q: [3] Prove Kepler's second law from the conservation of angular momentum.
++ area in time $dt$ is $\frac12r^2d\theta$ :: \frac12r^2|1/2 r|half|triangle|½
++ $L=mr^2\dot\theta$ is constant because the force has no torque :: torque|constant|central
++ $\dot A=L/2m$ :: L/2m|\frac{L}{2m}|\frac L{2m}|L/(2m)
+A: In a short time the line sweeps a thin triangle of area $dA=\frac12r^2\,d\theta$, so $\dot A=\frac12r^2\dot\theta$. The force points at the centre, so its torque is zero and $L=mr^2\dot\theta$ is constant. So $\dot A=\frac L{2m}$ is constant.
+Q: [4] Show with the effective potential that a circular orbit is stable for $F=-k/r^n$ only if $n<3$.
++ $V_{eff}'=-\frac{L^2}{mr^3}+\frac k{r^n}=0$ :: r^3|L^2
++ $V_{eff}''=\frac{3L^2}{mr^4}-\frac{nk}{r^{n+1}}$ :: 3L|V''|second derivative
++ using the first equation, the sign is that of $3-n$ :: 3-n|3 - n|n<3|n < 3
+A: $V_{eff}'=-\frac{L^2}{mr^3}+\frac k{r^n}$, and on the circle $\frac k{r^n}=\frac{L^2}{mr^3}$. Then $V_{eff}''=\frac{3L^2}{mr^4}-\frac{nk}{r^{n+1}}=\frac{3L^2}{mr^4}-\frac nr\cdot\frac{L^2}{mr^3}=\frac{L^2}{mr^4}(3-n)$. It is a minimum, and the orbit stable, exactly when $n<3$.
+
+
+== cm-2-3
+S: Newton's method gets painful when things slide on wires, swing from other swinging things or turn on tables. Lagrange found a way with no forces and no arrows. Write down the kinetic and the potential energy in any coordinates you like. One rule gives all the equations of motion.
+<<<
+## The rule
+Choose any numbers $q_1,\dots,q_n$ that say where everything is: angles, distances, whatever is handy. These are **generalised coordinates**.
+!def Lagrangian | $\mathcal L=T-V$, the kinetic minus the potential energy, written in the $q$'s and $\dot q$'s.
+!thm Lagrange's equations | For each coordinate, $\dfrac{d}{dt}\left(\dfrac{\partial\mathcal L}{\partial\dot q}\right)=\dfrac{\partial\mathcal L}{\partial q}$.
+When you take $\partial/\partial\dot q$, treat $q$ and $\dot q$ as if they had nothing to do with each other. Only then does $\frac d{dt}$ see that they do.
+!key The recipe: choose coordinates, write $T$ and $V$, take $T-V$, turn the handle.
+Forces that do no work, such as the tension of a rod or the push of a smooth track, never appear. That is the great saving.
+### Worked example 1: check it against Newton
+A particle on a line with potential $V(x)$.
+Step 1. $\mathcal L=\tfrac12m\dot x^2-V(x)$.
+Step 2. $\frac{\partial\mathcal L}{\partial\dot x}=m\dot x$ and $\frac{\partial\mathcal L}{\partial x}=-V'(x)$.
+Step 3. Lagrange: $m\ddot x=-V'(x)$. It is Newton's law.
+### Worked example 2: the pendulum in three lines
+A mass $m$ on a light rod of length $\ell$.
+Step 1. One coordinate, the angle $\theta$ from straight down. $T=\tfrac12m\ell^2\dot\theta^2$ and $V=-mg\ell\cos\theta$.
+Step 2. $\frac{\partial\mathcal L}{\partial\dot\theta}=m\ell^2\dot\theta$ and $\frac{\partial\mathcal L}{\partial\theta}=-mg\ell\sin\theta$.
+Step 3. $\ddot\theta=-\frac g\ell\sin\theta$. The tension was never mentioned.
+## Where it shines
+### Worked example 3: a bead on a turning hoop
+A bead slides without friction on a circular hoop of radius $R$. The hoop turns about its vertical diameter at a constant rate $\Omega$. Where can the bead rest?
+!fig {"t":"draw","h":296,"e":["dash 240 14 240 266 dim","ring 240 140 100 ink","line 240 140 311 211 dim","disc 311 211 9 t","arc 240 140 34 270 315 t |θ","text 285 162 dim |R","curl 205 32 240 48 275 32 blue","text 300 24 blue |Ω","arrow 311 211 311 262 red |mg"]} | The hoop turns about the dashed line. The bead's distance from that line is $R\sin\theta$.
+Step 1. The bead moves along the hoop at $R\dot\theta$ and round the axis at $R\Omega\sin\theta$. $T=\tfrac12mR^2(\dot\theta^2+\Omega^2\sin^2\theta)$, $V=-mgR\cos\theta$.
+Step 2. Lagrange: $R\ddot\theta=R\Omega^2\sin\theta\cos\theta-g\sin\theta$.
+Step 3. At rest: $\sin\theta\,(\Omega^2R\cos\theta-g)=0$. So $\theta=0$, $\theta=\pi$, or $\cos\theta=\dfrac g{\Omega^2R}$.
+Step 4. The last one exists only if $\Omega>\sqrt{g/R}$. Turn slowly, and the bead sits at the bottom. Turn faster than this critical rate, and the bottom becomes unstable and the bead climbs up one side.
+### Worked example 4: two masses, one string
+Masses $m_1$ and $m_2$ hang from a string over a light pulley. Find the acceleration.
+Step 1. One coordinate: $m_1$ is $x$ below the pulley, and then $m_2$ is $\ell-x$ below it.
+Step 2. $T=\tfrac12(m_1+m_2)\dot x^2$ and $V=-m_1gx-m_2g(\ell-x)$.
+Step 3. $(m_1+m_2)\ddot x=(m_1-m_2)g$. Done, with no tension and no pair of equations to solve.
+## Symmetry and conservation
+!def Cyclic coordinate | A coordinate $q$ that does not appear in $\mathcal L$ (only $\dot q$ does). Then $p=\dfrac{\partial\mathcal L}{\partial\dot q}$ is constant.
+### Proof
+If $\frac{\partial\mathcal L}{\partial q}=0$, Lagrange's equation says $\frac d{dt}\frac{\partial\mathcal L}{\partial\dot q}=0$. $\blacksquare$
+!thm Noether's theorem, in words | Every continuous symmetry of the Lagrangian gives a conserved quantity. If it does not matter where you are, momentum is conserved. If it does not matter which way you face, angular momentum is. If it does not matter when, energy is.
+### Worked example 5: a planet
+In a plane, $\mathcal L=\tfrac12m(\dot r^2+r^2\dot\theta^2)-V(r)$. What is conserved?
+Step 1. $\theta$ does not appear, only $\dot\theta$. So $\frac{\partial\mathcal L}{\partial\dot\theta}=mr^2\dot\theta$ is constant: the angular momentum.
+Step 2. $t$ does not appear, so the energy is constant too.
+### Going deeper: where the rule comes from
+Of all the paths a particle could take from here now to there then, nature takes one for which the **action** $S=\int\mathcal L\,dt$ does not change to first order when the path is bent a little. Change $q$ to $q+\eta$ with $\eta=0$ at both ends. Then $\delta S=\int\left(\frac{\partial\mathcal L}{\partial q}\eta+\frac{\partial\mathcal L}{\partial\dot q}\dot\eta\right)dt=\int\left(\frac{\partial\mathcal L}{\partial q}-\frac d{dt}\frac{\partial\mathcal L}{\partial\dot q}\right)\eta\,dt$, by parts. For this to vanish for every $\eta$ the bracket must be zero: Lagrange's equation. In quantum physics this stops being a mystery. A particle tries every path, and only near the path of stationary action do the waves agree.
+!exam State your coordinates and find $T$ from actual velocities. For moving frames write $x$ and $y$ first and differentiate. Most errors are in $T$.
+>>>
+F: \mathcal L=T-V :: the Lagrangian
+F: \frac d{dt}\frac{\partial\mathcal L}{\partial\dot q}=\frac{\partial\mathcal L}{\partial q} :: one equation for each coordinate
+F: p=\frac{\partial\mathcal L}{\partial\dot q} :: generalised momentum, constant if $q$ does not appear in $\mathcal L$
+F: T=\tfrac12m(\dot r^2+r^2\dot\theta^2) :: kinetic energy in polar coordinates
+W: Writing $T+V$. The Lagrangian is $T-V$.
+W: Forgetting that $\frac d{dt}$ acts on everything, for example on $r^2$ in $\frac d{dt}(mr^2\dot\theta)$.
+W: Using more coordinates than the system can really change, without a constraint.
+N: [1] $\mathcal L=3\dot x^2-12x^2$. Find the angular frequency of the motion. = 2 ~ 0.008
+N: [2] Masses of 5 kg and 3 kg hang over a light pulley. With $g=9.8$, find the acceleration in m s⁻². = 2.45 ~ 0.0098
+N: [2] The same, but the pulley is a solid disc of 4 kg. Find the acceleration in m s⁻², with $g=9.8$. = 1.96 ~ 0.0078
+N: [2] A hoop has radius 0.40 m. With $g=10$, find the rate $\Omega$ in rad s⁻¹ above which the bead leaves the bottom. = 5 ~ 0.02
+N: [2] The hoop with $R=0.40$ m turns at 10 rad s⁻¹ ($g=10$). Find the resting angle $\theta$ in degrees. Give your answer to 3 significant figures. = 75.5225 ~ 0.06
+N: [2] For the hoop with $R=0.40$ m, $g=10$ at $\Omega=3$ rad s⁻¹, find the angular frequency of small oscillations about the bottom. = 4 ~ 0.016
+N: [2] $\mathcal L=\frac12\dot q^2+2\dot q-\frac12\cdot9q^2$. Find the angular frequency. = 3 ~ 0.012
+N: [3] A 1 kg block slides down a smooth wedge of 3 kg and angle 45°, and the wedge is free to slide on a smooth table. With $g=10$, find the acceleration of the wedge in m s⁻². Give your answer to 3 significant figures. = 1.42857 ~ 0.006
+N: [1] How many generalised coordinates does a double pendulum in a plane need? = 2 ~ 0.008
+N: [1] How many generalised coordinates does a rigid body free in space need? = 6 ~ 0.024
+C: [1] The tension in a pendulum's rod does not appear in Lagrange's method because it | is small | *does no work | is constant | is an inside force of the bob | It is always at right angles to the motion.
+C: [1] $\mathcal L$ does not depend on $x$ but does on $\dot x$. Then | $x$ is constant | $\dot x$ is zero | *$\partial\mathcal L/\partial\dot x$ is constant | the energy is zero | $x$ is cyclic.
+C: [2] You add a constant to $V$. The equations of motion | get an extra force | *do not change | change sign | only hold for small motion | Only derivatives of $\mathcal L$ matter.
+C: [2] Which symmetry gives the conservation of energy? | moving in space | turning | *moving in time | mirror images | If the laws are the same tomorrow, energy is conserved.
+C: [2] You use $\mathcal L'=\mathcal L+\frac{d}{dt}f(q,t)$ in place of $\mathcal L$. The equations of motion are | always different | *the same | the same only if $f=0$ | reversed in time | It adds only a constant from the end points to the action.
+X: [2] $\mathcal L=\frac12m\dot x^2-\frac14kx^4$. Find $\ddot x$. (in x,k,m) = -k*x^3/m
+X: [2] A bead slides on a smooth wire $y=x^2$ (mass 1). Write its kinetic energy in $x$ and $v=\dot x$. (in x,v) = v^2*(1+4*x^2)/2
+X: [3] A bead on a smooth straight wire that turns in a horizontal plane at a constant rate $w$ is let go from rest at $r=a$. Find $r(t)$. (in a,w,t) = a*(exp(w*t)+exp(-w*t))/2
+Q: [4] A mass $m_1$ on a smooth table is tied to a string that goes through a hole to a hanging mass $m_2$. Write $\mathcal L$ in $r$ and $\theta$, and find both equations of motion.
++ $T=\frac12(m_1+m_2)\dot r^2+\frac12m_1r^2\dot\theta^2$ :: m_1+m_2|(m_1 + m_2)|m1+m2
++ $V=m_2gr$ (up to a constant) :: m_2g|m_2 g|m2g
++ $m_1r^2\dot\theta=L$ constant :: constant|conserved
++ $(m_1+m_2)\ddot r=m_1r\dot\theta^2-m_2g$ :: \ddot r|r''
+A: Both masses move with $\dot r$ along the string, and $m_1$ also goes round. $\mathcal L=\frac12(m_1+m_2)\dot r^2+\frac12m_1r^2\dot\theta^2-m_2gr$. $\theta$ is cyclic, so $m_1r^2\dot\theta$ is constant. For $r$: $(m_1+m_2)\ddot r=m_1r\dot\theta^2-m_2g$.
+Q: [3] Two equal masses are joined by a spring on a smooth line. Use the centre $X=\frac{x_1+x_2}2$ and the distance $s=x_2-x_1$ as coordinates and show that the motion splits into two simple ones.
++ $T=m\dot X^2+\frac14m\dot s^2$ :: \dot X^2|\frac14|1/4|¼
++ $X$ is cyclic: the centre moves at constant velocity :: constant|cyclic|steady
++ $s$ oscillates with $\omega^2=2k/m$ :: 2k/m|\frac{2k}{m}|\frac{2k}m|oscillat
+A: $x_{1,2}=X\mp\frac s2$, so $T=\frac12m(\dot x_1^2+\dot x_2^2)=m\dot X^2+\frac14m\dot s^2$ and $V=\frac12k(s-\ell)^2$. $X$ does not appear, so $2m\dot X$ is constant: the centre moves steadily. For $s$: $\frac12m\ddot s=-k(s-\ell)$, an oscillation with $\omega^2=\frac{2k}m$. The two never mix.

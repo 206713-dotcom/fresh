@@ -1,0 +1,478 @@
+# Fresh Beyond, Structures and Materials.
+
+== se-1-1
+S: Nail four sticks to a square and lean on it: it folds up. Nail three to a triangle and it stands like a rock. Every crane, every bridge of steel bars and every roof is made of this one discovery. And with nothing but "the forces add up to zero" you can find the force in each single bar.
+<<<
+## Nothing moves
+!def Equilibrium | A body stays at rest if the forces add up to zero **and** the turning effects about some point add up to zero. In the plane: three equations, $\sum F_x=0$, $\sum F_y=0$, $\sum M=0$.
+### Worked example 1: a beam on two supports
+A beam of 6 m, 40 kg, lies on supports at its ends. A person of 70 kg stands 2 m from the left. Find the forces of the supports.
+Step 1. Moments about the left end: $B\cdot6=40g\cdot3+70g\cdot2=260g$. $B=425$ N.
+Step 2. $A=110g-B=654$ N.
+Step 3. Check about the right end: $A\cdot6=40g\cdot3+70g\cdot4=400g$. ✓
+### Worked example 2: the ladder
+A ladder of 5 m, weight $W$, leans on a smooth wall at the angle $\theta$ to the ground. Friction at the ground is at most $0.4$ of the normal force. How flat may it stand?
+Step 1. Wall: a force $N$, level. Ground: $W$ upwards, friction $N$.
+Step 2. Moments about the foot: $N\cdot5\sin\theta=W\cdot2.5\cos\theta$, so $N=\frac W{2\tan\theta}$.
+Step 3. $N\le0.4W$: $\tan\theta\ge1.25$, $\theta\ge51.3°$. The rule for builders is 75°: a person near the top makes it worse.
+## Trusses
+!def Truss | Bars joined by hinges, loaded only at the joints. Then every bar is only **pulled** (tension, +) or **pushed** (compression, −) along its own direction.
+!thm Counting | A plane truss with $j$ joints, held by 3 support forces, needs $b=2j-3$ bars. Fewer: it moves. More: it is still safe, but the forces cannot be found from equilibrium alone.
+### Proof
+Each joint gives 2 equations, $2j$ in all. Unknown: $b$ bar forces and 3 supports. $\blacksquare$ (This is necessary. The bars must also be in the right places.)
+!key Method of **joints**: cut out one joint after the other, starting where only two bars are unknown. Method of **sections**: cut the whole truss in two through three bars, and take moments about the point where two of them meet. The third comes out in one line.
+### Worked example 3: a roof
+Two rafters at 30° to the level meet at the ridge, where 12 kN of snow and tiles press. A tie joins their feet. Find all forces.
+Step 1. Ridge: $2C\sin30°=12$: $C=12$ kN, pushed.
+Step 2. Foot: tie $T=C\cos30°=10.4$ kN, pulled. Support: 6 kN each.
+Step 3. Without the tie the walls would have to take 10.4 kN sideways. They would fall outwards. That is why old churches have buttresses.
+### Worked example 4: a bridge
+A truss has panels of 4 m, height 3 m, 6 panels. A load of 60 kN hangs in the middle at the bottom. Find the force in the top bar over the third panel... with one cut.
+Step 1. Supports: 30 kN each.
+Step 2. Cut through panel 3; the diagonal and the bottom bar meet at the middle joint at the bottom, 12 m from the support.
+Step 3. Moments about it, left part: $30\cdot12+F\cdot3=0$: $F=-120$ kN, pushed. Twice the height would halve it.
+!fig {"t":"draw","h":230,"e":["line 40 160 440 160 ink","line 107 70 373 70 red","line 40 160 107 70 red","line 440 160 373 70 red","line 107 70 107 160 t","line 107 70 173 160 t","line 173 70 173 160 ink","line 173 70 240 160 t","line 240 70 240 160 ink","line 307 70 240 160 t","line 307 70 307 160 ink","line 373 70 307 160 t","line 373 70 373 160 t","disc 40 160 4 ink |","disc 440 160 4 ink |","disc 107 160 4 ink |","disc 173 160 4 ink |","disc 240 160 4 ink |","disc 307 160 4 ink |","disc 373 160 4 ink |","disc 107 70 4 ink |","disc 173 70 4 ink |","disc 240 70 4 ink |","disc 307 70 4 ink |","disc 373 70 4 ink |","arrow 240 168 240 206 gold","text 276 200 gold |60 kN","arrow 40 206 40 168 blue","arrow 440 206 440 168 blue","text 74 200 blue |30 kN","text 406 200 blue |30 kN","dash 214 44 200 184 dim","text 214 34 dim |the cut"]} | Red bars are pushed, green ones pulled. One cut and one equation give the force in the top bar.
+## Cables and arches
+!thm A cable with a level load | For a load $q$ per metre of span, span $L$ and sag $f$: the cable is a parabola, with the level pull $H=\frac{qL^2}{8f}$.
+### Proof
+Cut at the lowest point. The half carries $\frac{qL}2$ at $\frac L4$ from its end. Moments about the tower: $Hf=\frac{qL}2\cdot\frac L4$. $\blacksquare$
+### Worked example 5: a big bridge
+$L=1280$ m, $f=143$ m, $q=150$ kN/m on each cable. Find $H$ and the greatest pull.
+Step 1. $H=\frac{150\cdot1280^2}{8\cdot143}=215$ MN.
+Step 2. At the tower the vertical part is $\frac{qL}2=96$ MN: $T=\sqrt{215^2+96^2}=235$ MN.
+Step 3. A steel of 1200 MPa, used to 40%: 0.49 m², a cable of 80 cm. (Those of the Golden Gate Bridge are 92 cm wide.)
+### Going deeper: a chain on its head
+In 1675 Robert Hooke hid a discovery in a jumble of letters, so that nobody could steal it. After his death it was solved: "Ut pendet continuum flexile, sic stabit contiguum rigidum inversum." As hangs the chain, so, upside down, stands the arch. A hanging chain can only be pulled, so it finds by itself the shape in which there is nothing but pull. Turn it over, and every pull becomes a push: the shape in which a wall of loose stones stands without mortar. Antoni Gaudí used this for the crypt of the Colònia Güell near Barcelona. For ten years he worked on a model of strings, four metres high, with little sacks of lead shot as loads. Then he photographed it, and turned the photograph upside down. That was his drawing. A computer today does the same with ten thousand strings, in a second.
+!exam Draw every bar as pulled. If a minus comes out, it is pushed. Never change arrows halfway through.
+>>>
+F: \sum F_x=\sum F_y=\sum M=0 :: equilibrium
+F: b=2j-3 :: bars for $j$ joints
+F: H=\frac{qL^2}{8f} :: pull in a cable
+W: Forgetting the forces of the supports. Find them first.
+W: Taking moments with the length instead of the **perpendicular** distance.
+W: Loading a truss in the middle of a bar. Then it bends, and the method fails.
+N: [1] How many bars does a plane truss with 8 joints need? = 13 ~ 0.052
+N: [2] A seesaw: 30 kg sits 2 m from the pivot. At which distance in m must 40 kg sit? = 1.5 ~ 0.006
+N: [2] A picture of 5 kg hangs on two strings, each at 30° to the level. Find the pull in each in N. Give your answer to 3 significant figures. = 49.05 ~ 0.06
+N: [2] The same with strings at 10° to the level, in N. Give your answer to 3 significant figures. = 141.234 ~ 0.6
+N: [2] Two rafters at 45° carry 20 kN at the ridge. Find the pull in the tie in kN. = 10 ~ 0.04
+N: [2] A truss 2 m high has the bending moment 300 kN m at a cut. Find the force in the top bar in kN (size). = 150 ~ 0.6
+N: [2] A cable: $q=2$ kN/m, $L=100$ m, $f=10$ m. Find $H$ in kN. = 250 ~ 1.0
+N: [2] And its greatest pull in kN. Give your answer to 3 significant figures. = 269.258 ~ 0.6
+N: [2] A shelf of 0.3 m depth carries 200 N in its middle. The screw sits 0.1 m above the lower edge of the bracket. Find the pull on the screw in N. = 300 ~ 1.2
+C: [1] A square of four hinged bars is made stiff by | a fifth joint | *one diagonal | thicker bars | longer bars | Two triangles.
+C: [1] A rope can take | pushes | *only pulls | both | only bending | It goes slack.
+C: [2] A washing line cannot be pulled quite straight, because | rope is weak | *the pull would have to be infinite | it is wet | posts bend | $H=\frac{qL^2}{8f}$, $f\to0$.
+C: [2] In the method of sections you take moments about the point where two cut bars meet, because | it is in the middle | *these two then have no turning effect | it is a joint | the load is there | One unknown is left.
+C: [2] An arch pushes its feet | inwards | *outwards | upwards | not at all | So it needs firm ground or a tie.
+C: [2] A bar with zero force in a truss | can always be left out | *may be needed for other loads or to hold others from buckling | is a mistake | carries bending | Wind may come from the other side.
+C: [2] A cable under its own weight along its length hangs as | a parabola | *a hyperbolic cosine | a circle | a triangle | The parabola belongs to a load that is even over the span.
+X: [2] A beam of length $L$ on two ends carries $P$ at the distance $a$ from the left. Find the force of the right support. (in P,a,L) = P*a/L
+X: [2] Two equal bars at the angle $t$ to the level carry $P$ at their top. Find the push in each. (in P,t) = P/(2*sin(t))
+Q: [4] A crane has a level jib of 4 m, hinged at the wall, held at its end by a rope to a point 3 m above the hinge. 10 kN hang at its end. Find the pull in the rope and the push in the jib.
++ rope length 5, slope 3:5 :: 5|3/5|0.6
++ $T\cdot\frac35=10$ :: 10|vertical
++ $T=16.7$ kN :: 16.7|16.67
++ jib $T\cdot\frac45=13.3$ kN :: 13.3
+A: At the end of the jib: rope (length 5 m) upwards $T\cdot\frac35=10$, so $T=16.7$ kN. Level: the jib is pushed with $T\cdot\frac45=13.3$ kN.
+Q: [3] Why is a triangle stiff and a square not?
++ three lengths fix a triangle :: length|sides|fix|determine
++ a square can turn into a rhombus with the same sides :: rhombus|lozenge|diamond|angle
++ to deform a triangle you must stretch a bar :: stretch|bar|shorten
+A: The three side lengths fix the angles of a triangle (SSS). To change its shape a bar must get longer or shorter, which takes great force. With four sides the angles are free: the square folds to a rhombus without any bar changing length.
+
+
+== se-1-2
+S: A steel wire of one square millimetre holds a big man. Silk of the same thickness holds two. Chalk holds almost nothing if you pull it, but stands under a tower. To compare materials we must take the size away: not the force counts but the force per area, not the stretch but the stretch per length.
+<<<
+## Two ratios
+!def Stress and strain | $\sigma=\frac FA$ (in MPa $=$ N/mm²) and $\varepsilon=\frac{\Delta L}L$ (no unit).
+!thm Hooke | For small strains $\sigma=E\varepsilon$, so $\Delta L=\frac{FL}{EA}$. $E$: rubber 0.01–0.1 GPa, wood 11, concrete 30, aluminium 70, glass 70, steel 210, diamond 1000.
+### Worked example 1: a lift
+A lift of 1200 kg hangs on 4 steel ropes with 60 mm² of steel each, 80 m long. Find the stress, and by how much it sinks when 600 kg get in ($E=110$ GPa for rope).
+Step 1. $\sigma=\frac{11\,772}{240}=49$ MPa.
+Step 2. $\Delta L=\frac{5886\cdot80}{110\cdot10^9\cdot2.4\cdot10^{-4}}=17.8$ mm.
+Step 3. The rope could hold 1500 MPa: a safety of 30 empty, 20 full. (Elisha Otis showed in 1854 what happens if it is cut all the same: he had it done while he stood on the platform. The brake caught it.)
+!fig {"t":"chart","x":[0,32],"y":[0,620],"h":290,"lx":"strain, %","ly":"stress, MPa","xt":[[10,"10"],[20,"20"]],"yt":[[250,"250"],[500,"500"]],"c":[{"p":[[0,0],[0.6,300],[2.5,300],[4,350],[7,410],[11,445],[16,460],[20,455],[24,425],[27,385]],"col":"t","lab":"steel","at":9,"dx":0,"dy":26},{"p":[[0,0],[0.9,560]],"col":"red"},{"p":[[0,0],[6,18],[14,40],[22,75],[30,150]],"col":"blue","lab":"rubber","at":18,"dx":-10,"dy":-20}],"pts":[{"x": 2.7, "y": 300, "lab": "yields", "dx": 0, "dy": 22},{"x": 16, "y": 460, "lab": "strongest", "dx": -30, "dy": -16},{"x": 27, "y": 385, "lab": "breaks", "dx": 6, "dy": 18},{"x": 0.9, "y": 560, "lab": "glass: no warning", "dx": 12, "dy": -4}]} | Pull until it breaks. Steel gives way slowly and warns you. (The start is drawn wider than it is.)
+!def Words that count | **Yield stress** $\sigma_y$: from here on it stays bent. **Strength** $\sigma_u$: the most it can take. **Ductile**: it stretches a lot before it breaks (steel, copper). **Brittle**: it breaks without warning (glass, cast iron, chalk). **Toughness**: the energy that it swallows, the area under the curve.
+### Worked example 2: how much energy?
+A steel rod of 1 m and 1 cm² is pulled until it breaks at 27% with a mean stress of 420 MPa. How much energy? And at the end of the springy part (300 MPa)?
+Step 1. $420\cdot10^6\cdot0.27\cdot10^{-4}=11.3$ kJ: enough to lift a car by 1 m.
+Step 2. Springy: $\frac{\sigma^2}{2E}V=\frac{9\cdot10^{16}}{4.2\cdot10^{11}}\cdot10^{-4}=21$ J.
+Step 3. Five hundred times more. In a crash the front of a car folds up: it buys time and swallows energy, once.
+## Sideways and hot
+!def Poisson's ratio | What is stretched gets thinner: $\varepsilon_\perp=-\nu\varepsilon$. Steel 0.3, rubber nearly 0.5 (its volume stays), cork nearly 0. That is why one can push a cork into a bottle.
+!thm Heat | $\varepsilon=\alpha\,\Delta T$; steel and concrete $12\cdot10^{-6}$/K, both by luck the same. If it is held: $\sigma=E\alpha\,\Delta T$.
+### Worked example 3: rails in summer
+Rails welded without gaps are laid at 25 °C. Find the stress at 60 °C, and the force in a rail of 77 cm².
+Step 1. $210\cdot10^9\cdot12\cdot10^{-6}\cdot35=88$ MPa.
+Step 2. $F=679$ kN, however long the rail is. In winter it is pulled as strongly.
+Step 3. If the stones do not hold the sleepers, the track jumps sideways within a second.
+### Worked example 4: a glass and hot tea
+Thick glass ($E=70$ GPa, $\alpha=9\cdot10^{-6}$) is cooled suddenly by 80 K at the surface. Pyrex has $\alpha=3.3\cdot10^{-6}$. Compare.
+Step 1. Held by the warm inside: $\sigma\approx\frac{E\alpha\Delta T}{1-\nu}=\frac{50.4}{0.78}=65$ MPa, pull. Glass with tiny scratches breaks at 30 to 70 MPa.
+Step 2. Pyrex: $21.1$ MPa. It holds.
+Step 3. Pull is the danger, so **cooling** the surface is worse than heating it.
+### Going deeper: stiff is not strong
+People say "strong" and mean three different things. **Stiff** is what gives little: that is $E$. **Strong** is what takes much stress before it breaks. **Tough** is what swallows much energy. Glass is as stiff as aluminium and, without a scratch, stronger than steel. But it is not tough at all, so nobody builds a hammer from it. A spider's thread is about as strong as steel at a sixth of its weight, and stretches by a third before it breaks: it is three times as tough as Kevlar. It must be: a stiff net would throw the fly back out. And here is a strange thing. You can make steel ten times stronger by adding a little carbon and cooling it quickly. But you cannot make it stiffer. $E$ belongs to the bonds between the atoms, and these are the same in a needle and in a paper clip. So if a bridge swings too much, better steel does not help. You need more steel.
+!exam Work in N and mm: then stresses come out in MPa, and $E=210\,000$ N/mm².
+>>>
+F: \sigma=\frac FA,\ \varepsilon=\frac{\Delta L}L :: stress and strain
+F: \sigma=E\varepsilon :: Hooke
+F: \Delta L=\frac{FL}{EA} :: stretch of a bar
+F: \sigma=E\alpha\,\Delta T :: heat stress, held at both ends
+W: Taking strong steel for stiffer steel. $E$ is the same.
+W: mm² and m². $1\text{ mm}^2=10^{-6}\text{ m}^2$.
+W: Forgetting that a free bar gets no stress from heat.
+N: [1] 10 kN pull at a rod of 50 mm². Find the stress in MPa. = 200 ~ 0.8
+N: [1] A 2 m bar gets 1 mm longer. Find the strain in %. = 0.05 ~ 0.0002
+N: [2] It is of steel. Find its stress in MPa. = 105 ~ 0.42
+N: [2] A bridge of steel is 300 m long. By how much does it grow from −10 to 40 °C, in mm? = 180 ~ 0.72
+N: [2] A column of concrete, 40 × 40 cm, 3 m high, carries 1600 kN. How much shorter does it get, in mm? = 1 ~ 0.004
+N: [2] A rope must hold 50 kN with a safety of 5; strength 1500 MPa. Which area in mm²? Give your answer to 3 significant figures. = 166.667 ~ 0.6
+N: [2] A bar 20 mm wide is strained by 0.1%, $\nu=0.3$. How much thinner does it get, in µm? = 6 ~ 0.024
+N: [2] Find the energy per volume at 400 MPa in spring steel in MJ/m³. Give your answer to 3 significant figures. = 0.380952 ~ 0.0006
+N: [2] How long may a steel wire hanging down freely be before it breaks under its own weight ($\sigma_u=2000$ MPa, 7850 kg/m³), in km? Give your answer to 3 significant figures. = 25.9712 ~ 0.06
+C: [1] The slope at the beginning of the curve is | the strength | *the stiffness $E$ | the toughness | the weight | Hooke.
+C: [1] The area under the whole curve is | the strength | *the energy per volume until it breaks | the stiffness | the strain | Toughness.
+C: [2] Steel and concrete work together so well, because | both are grey | *they grow equally with heat, and concrete takes the push, steel the pull | both rust | both are cheap | A happy accident.
+C: [2] A wire twice as thick (in width) and twice as long stretches under the same load | the same | *half as much | twice as much | a quarter | $\frac{2}{4}$.
+C: [2] A copper wire bent to and fro gets | softer | *harder and then breaks | longer | stiffer in $E$ | Work hardening.
+C: [2] Concrete under a pull | is as strong as under a push | *breaks at about a tenth | does not break | stretches a lot | Cracks open.
+C: [2] A chewing gum pulled slowly gets long, pulled fast it snaps. So its behaviour depends on | its colour | *the rate of strain | gravity | its length only | Silly putty even bounces.
+X: [2] A bar hangs from the ceiling: length $L$, density $d$, stiffness $E$. How much longer does it get by its own weight? (in d,g,L,E) = d*g*L^2/(2*E)
+X: [2] Two bars of areas $A$ and $B$ and stiffness $E$ and $F$ side by side carry the load $P$ together. Find the stress in the first. (in P,A,B,E,F) = P*E/(E*A+F*B)
+Q: [4] A column of reinforced concrete: 0.16 m², of which 2% is steel. It carries 2.0 MN. Find the stress in both ($E=30$ and 210 GPa).
++ the same strain :: same strain|equal strain|strain
++ $\varepsilon=\frac{P}{E_cA_c+E_sA_s}$ :: E_c|sum|E A
++ $4.704+0.672=5.376$ GN, $\varepsilon=3.72\cdot10^{-4}$ :: 3.72|5.37|5.38
++ 11.2 and 78 MPa :: 11.2|78
+A: Both are shortened equally. $E_cA_c+E_sA_s=30\cdot0.1568+210\cdot0.0032=4.704+0.672=5.376$ GN. $\varepsilon=\frac{2.0\cdot10^6}{5.376\cdot10^9}=3.72\cdot10^{-4}$. Concrete 11.2 MPa, steel 78 MPa: seven times as much, like the $E$.
+Q: [3] Why do engineers like materials that yield before they break?
++ they give a warning, visible bending :: warn|visible|see|bend
++ load is passed on to neighbours :: share|neighbour|redistribut|pass
++ energy is swallowed (earthquake, crash) :: energy|earthquake|crash|absorb
+A: A ductile beam sags visibly before it fails: there is time to leave. Where it yields, neighbouring parts take over load. And in an earthquake or a crash yielding swallows energy that would otherwise break something. A brittle part goes at once and without a sign.
+
+
+== se-2-1
+S: Lay a ruler flat over a gap and press: it sags. Put it on its edge: it does not move. It is the same ruler, the same plastic. In 1638 Galileo, old and under house arrest, was the first to ask how strong a beam is. His answer was wrong by a factor of three, but his question founded a science.
+<<<
+## Inside a bent beam
+!def Shear force and moment | Cut a beam at $x$. To hold the left part you need a cross force $V(x)$ and a **bending moment** $M(x)$. $\frac{dV}{dx}=-q$, $\frac{dM}{dx}=V$ ($q$: load per metre).
+!thm Two to know by heart | On two supports, span $L$: single load $P$ in the middle: $M_{max}=\frac{PL}4$. Even load $q$: $M_{max}=\frac{qL^2}8$. For a beam held at one end (**cantilever**) $PL$ and $\frac{qL^2}2$.
+### Worked example 1: a shelf
+A board of 1.2 m carries books of 300 N/m. Find $M$ in the middle, and at the wall if it were held at one end.
+Step 1. $\frac{300\cdot1.44}8=54$ N m.
+Step 2. $\frac{300\cdot1.44}2=216$ N m: four times as much. A second support is worth a lot.
+!thm Bending stress | The top is pressed, the bottom pulled, and in between lies a **neutral** line without strain. At the distance $y$ from it: $\sigma=\frac{My}I$, $I=\int y^2\,dA$. For a rectangle $I=\frac{bh^3}{12}$, greatest stress $\frac{6M}{bh^2}$.
+### Proof
+Bent to a circle of radius $R$, a fibre at $y$ has the length $(R+y)\varphi$ instead of $R\varphi$: $\varepsilon=\frac yR$, $\sigma=\frac{Ey}R$. Moment: $M=\int\sigma y\,dA=\frac{EI}R$. So $\frac ER=\frac MI$ and $\sigma=\frac{My}I$. $\blacksquare$
+!key Depth is everything. Twice as **wide**: twice as strong. Twice as **high**: four times as strong, eight times as stiff.
+### Worked example 2: the ruler
+A ruler 30 mm × 2 mm. Compare its stiffness flat and on edge.
+Step 1. Flat: $\frac{30\cdot8}{12}=20$ mm⁴. On edge: $\frac{2\cdot27000}{12}=4500$ mm⁴.
+Step 2. Ratio $\left(\frac{30}2\right)^2=225$.
+### Worked example 3: the letter I
+A steel bar of 40 cm² as a square; the same steel as an I: two flanges of 150 × 10 mm, a web of 200 × 5 mm between them. Compare $I$ and the greatest moment at 235 MPa.
+Step 1. Square, side 63.2 mm: $\frac{a^4}{12}=1.33\cdot10^6$ mm⁴.
+Step 2. I: web $\frac{5\cdot200^3}{12}=3.33\cdot10^6$; flanges $2\left(1500\cdot105^2+\frac{150\cdot10^3}{12}\right)=33.1\cdot10^6$. In all $36.4\cdot10^6$ mm⁴: 27 times as stiff.
+Step 3. $M=\frac{\sigma I}{h/2}$: square $235\cdot\frac{1.33\cdot10^6}{31.6}=9.9$ kN m; I: $235\cdot\frac{36.4\cdot10^6}{110}=78$ kN m. Eight times as strong, with the same steel. The middle of a beam is lazy, so leave it out.
+!fig {"t":"draw","h":240,"e":["poly 60 50 170 50 170 64 122 64 122 176 170 176 170 190 60 190 60 176 108 176 108 64 60 64 t","dash 40 120 200 120 dim","text 116 214 ink |the I","line 330 50 330 190 ink","line 250 50 410 190 red","arrow 330 58 262 58 blue","arrow 330 78 284 78 blue","arrow 330 98 307 98 blue","arrow 330 142 353 142 gold","arrow 330 162 376 162 gold","arrow 330 182 398 182 gold","text 274 34 blue |pressed","text 390 214 gold |pulled","dash 230 120 430 120 dim","text 448 110 dim |zero"]} | The stress grows from the middle to the edges. So put the material there.
+## Sagging
+!thm Beam equation | $EI\,y''=M(x)$, so $EI\,y''''=q$. Largest sag: load in the middle $\frac{PL^3}{48EI}$; even load $\frac{5qL^4}{384EI}$; cantilever with load at the end $\frac{PL^3}{3EI}$.
+### Proof
+Cantilever, load $P$ at $x=L$: $M=P(L-x)$. Integrate twice with $y(0)=y'(0)=0$: $EIy=P\left(\frac{Lx^2}2-\frac{x^3}6\right)$. At $L$: $\frac{PL^3}3$. $\blacksquare$
+### Worked example 4: a floor
+Wooden joists (7 × 22 cm, $E=11$ GPa) span 4.5 m, one every 60 cm. The floor carries 2.5 kN/m². Find stress and sag.
+Step 1. $q=2.5\cdot0.6=1.5$ kN/m. $M=\frac{1.5\cdot20.25}8=3.80$ kN m.
+Step 2. $\sigma=\frac{6\cdot3.80\cdot10^6}{70\cdot220^2}=6.7$ MPa. Wood holds more than 24.
+Step 3. $I=\frac{70\cdot220^3}{12}=6.21\cdot10^7$ mm⁴. Sag $\frac{5\cdot1.5\cdot4500^4}{384\cdot11000\cdot6.21\cdot10^7}=11.7$ mm $=\frac L{384}$. The usual limit is $\frac L{300}$. For floors it is nearly always the sag that decides, not the strength.
+### Worked example 5: a diving board
+A board 3 m long bends down by 0.30 m under a diver of 60 kg standing still at the end. How fast does it swing with them?
+Step 1. $k=\frac{588.6}{0.30}=1962$ N/m.
+Step 2. $f=\frac1{2\pi}\sqrt{\frac km}=\frac1{2\pi}\sqrt{\frac g{0.30}}=0.91$ Hz.
+Step 3. Any structure swings with about $\frac{0.5}{\sqrt{\text{sag in m}}}$ Hz. A footbridge that sags by 1.6 cm: 4 Hz. By 6 cm: 2 Hz, the rate of steps. In June 2000 London's new Millennium Bridge, swaying sideways at 1 Hz under its walkers, had to be closed after two days.
+### Going deeper: concrete under a trick
+Concrete is cheap, takes a push of 40 MPa, and breaks under a pull of 3. So a beam of plain concrete cracks at the bottom under hardly more than its own weight. In 1867 a French gardener, Joseph Monier, tired of broken flower tubs, put iron wire into the cement. The iron takes the pull. That is reinforced concrete, and most of the modern world is made of it. The engineer Eugène Freyssinet went a step further. In 1928 he had steel cables pulled tight before the concrete set, and then let go. The cables want to shrink, and press the concrete together. Now a load must first use up this pressure before there is any pull at all. It is as if you carry a row of books: press from both ends, and you can lift them like a plank. Your bridge is a row of books.
+!exam First $M$, then $I$, then the stress and the sag. Always in N and mm.
+>>>
+F: M_{max}=\frac{PL}4,\ \frac{qL^2}8 :: beams on two supports
+F: \sigma=\frac{My}I :: bending stress
+F: I=\frac{bh^3}{12} :: rectangle
+F: y=\frac{PL^3}{3EI} :: cantilever, load at the end
+W: Mixing up $b$ and $h$. The height is the side in the direction of the load.
+W: For parts away from the middle line forgetting $A\,d^2$ (Steiner).
+W: Taking $I$ in cm⁴ and $E$ in N/mm².
+N: [1] $P=8$ kN in the middle of 5 m. Find $M$ in kN m. = 10 ~ 0.04
+N: [2] $q=4$ kN/m on 6 m. Find $M$ in kN m. = 18 ~ 0.072
+N: [2] A wooden beam 10 × 20 cm carries $M=10$ kN m. Find the stress in MPa. = 15 ~ 0.06
+N: [2] By which factor does the sag grow if the span is doubled under an even load? = 16 ~ 0.064
+N: [2] A beam is made 20% higher. By which percentage does the sag fall? Give your answer to 3 significant figures. = 42.1296 ~ 0.06
+N: [2] Steel cantilever 1 m, $I=2\cdot10^6$ mm⁴, 2 kN at the end. Find the sag in mm. Give your answer to 3 significant figures. = 1.5873 ~ 0.006
+N: [2] A tube 60 mm wide outside, 50 mm inside: find $I=\frac\pi{64}(D^4-d^4)$ in 10⁵ mm⁴. Give your answer to 3 significant figures. = 3.29376 ~ 0.006
+N: [2] A solid rod with the same area: find its $I$ in 10⁵ mm⁴ (width² $=1100$ mm²). Give your answer to 3 significant figures. = 0.593957 ~ 0.0006
+N: [2] A bridge sags by 4 cm under its own weight. About how fast does it swing, in Hz ($\frac{0.5}{\sqrt{s}}$)? = 2.5 ~ 0.01
+C: [1] In a beam on two supports loaded from above the bottom is | pressed | *pulled | free of stress | twisted | There concrete cracks.
+C: [1] Of the same material and area, the stiffest beam is | flat | *high and thin | round | square | Up to where it tips sideways.
+C: [2] Bones and bamboo are tubes, because | they need marrow | *material in the middle does little against bending | it is prettier | they grow like that | For the same weight stiffer.
+C: [2] Where should you drill a hole through a beam in the middle of its span? | at the bottom | *at half its height | at the top | anywhere | There the bending stress is zero.
+C: [2] In a beam with even load $M$ is greatest | at the supports | *in the middle, where $V=0$ | at a quarter | everywhere the same | $M'=V$.
+C: [2] A beam runs over three supports instead of lying as two beams. Its largest moment | falls to zero | *now sits over the middle support, and the sag gets smaller | stays at mid-span | doubles | There the top is pulled.
+C: [2] Better steel (same $E$) in a beam that sags too much | halves the sag | *does not change it | doubles it | helps a little | Only $EI$ counts.
+X: [2] A cantilever of length $L$ carries an even load $q$. Find its sag at the end. (in q,L,E,I) = q*L^4/(8*E*I)
+X: [2] A beam of width $b$ and height $h$ is cut from a round log of width $D$. Give its strength $bh^2$ as a function of $b$. (in b,D) = b*(D^2-b^2)
+Q: [4] Which rectangle, cut from a round log of diameter $D$, makes the strongest beam?
++ $bh^2=b(D^2-b^2)$ :: b(D|D^2-b^2|D²
++ derivative $D^2-3b^2=0$ :: 3b^2|derivative|=0
++ $b=\frac D{\sqrt3}$ :: sqrt3|sqrt{3}|0.577|0.58
++ $h=\sqrt{\frac23}D$, ratio $\sqrt2$ :: sqrt2|sqrt{2}|1.41|0.816
+A: Strength $\propto bh^2=b(D^2-b^2)$. Derivative: $D^2-3b^2=0$, $b=\frac D{\sqrt3}=0.577D$, $h=0.816D$. So $\frac hb=\sqrt2$. Old carpenters used 7 to 5.
+Q: [3] Explain why a sheet of paper that cannot carry a pencil can do so when it is folded into a zigzag.
++ material moves away from the neutral line :: away|height|higher|depth
++ $I$ grows with the square or cube of the height :: I|cube|square|h^3|h^2
++ same weight :: same|weight|area|material
+A: Flat paper has a height of 0.1 mm, so its $I$ is tiny. Folded, most of the paper lies millimetres away from the neutral line. $I=\int y^2dA$ grows with the square of this distance, thousands of times, with the same amount of paper. Corrugated iron and cardboard use it.
+
+
+== se-2-2
+S: Stand a plastic ruler on end and press. Long before the plastic breaks, it pops out sideways. In 1907 the largest bridge of its time was being built over the Saint Lawrence at Quebec. An inspector saw that plates in a pushed bar were already bent. The telegram to stop the work came too late. In fifteen seconds 75 men were dead.
+<<<
+## Euler's column
+!thm Buckling load | A straight bar, hinged at both ends, pops out at $P_{cr}=\frac{\pi^2EI}{L^2}$.
+### Proof
+Let it be bent by $y(x)$. Then the push $P$ has the moment $-Py$: $EIy''=-Py$. Solution $y=a\sin\left(\sqrt{\frac P{EI}}x\right)$. It must vanish at $L$: $\sqrt{\frac P{EI}}L=\pi$. Below this load the bar springs back. $\blacksquare$
+!key The strength of the material does not appear, only its stiffness. And length counts squared. For other ends use $\frac{\pi^2EI}{(KL)^2}$: both ends clamped $K=0.5$, one end free $K=2$.
+!fig {"t":"draw","h":258,"e":["line 60 40 60 200 dim","curve 60 40 112 120 60 200 t","arrow 60 12 60 36 red","text 60 226 ink |K = 1","line 180 40 180 200 dim","curve 180 40 180 62 192 80 t","curve 192 80 216 120 192 160 t","curve 192 160 180 178 180 200 t","line 160 200 200 200 ink","line 160 40 200 40 ink","arrow 180 12 180 36 red","text 180 226 ink |K = 0.5","line 310 40 310 200 dim","curve 310 200 310 120 352 44 t","line 290 200 330 200 ink","arrow 352 14 352 38 red","text 310 226 ink |K = 2","text 60 246 dim |once","text 180 246 dim |4 times","text 310 246 dim |a quarter"]} | How the ends are held decides. Clamped at both ends a bar takes four times as much, with a free top only a quarter.
+### Worked example 1: the ruler
+A plastic ruler: 30 cm, 30 × 2 mm, $E=3$ GPa. When does it buckle, and when would it be crushed (60 MPa)?
+Step 1. $I=20$ mm⁴. $P=\frac{\pi^2\cdot3000\cdot20}{90\,000}=6.6$ N.
+Step 2. Crushed: $60\cdot60=3600$ N. It fails at 0.2% of its strength.
+### Worked example 2: a steel column
+A steel tube, 100 mm wide outside, 90 mm inside, 4 m long, hinged. Yield at 235 MPa. Which comes first?
+Step 1. $I=\frac\pi{64}(100^4-90^4)=1.688\cdot10^6$ mm⁴, $A=1492$ mm².
+Step 2. Buckling: $\frac{\pi^2\cdot210\,000\cdot1.688\cdot10^6}{16\cdot10^6}=219$ kN. Yield: $235\cdot1492=351$ kN.
+Step 3. Buckling first. As a solid rod of the same area (43.6 mm wide): $I=1.77\cdot10^5$, only 23 kN.
+### Worked example 3: how high can a tree grow?
+A slender trunk of radius $r$ buckles under its own weight at $H=\left(2\cdot\frac{E r^2}{\rho g}\right)^{1/3}$ (about). For wood $E=10$ GPa, $\rho=800$ (fresh). How high for $r=0.5$ m?
+Step 1. $\frac{2\cdot10^{10}\cdot0.25}{7848}=6.4\cdot10^5$ m³.
+Step 2. $H=86.0$ m. Real trees stop at a third of this.
+Step 3. $H\propto r^{2/3}$: a tree twice as high is nearly three times as thick. The same law holds for the legs of a mouse and an elephant.
+## Twisting
+!thm Torsion | A round shaft: $\tau=\frac{Tr}J$ with $J=\frac\pi2R^4$ (solid), twist $\varphi=\frac{TL}{GJ}$. $G$: shear stiffness, steel 80 GPa.
+### Worked example 4: a drive shaft
+A car engine gives 300 N m; in first gear the shaft carries 4 times that. A tube 70 mm wide outside, 65 mm inside. Find the shear stress.
+Step 1. $J=\frac\pi2(35^4-32.5^4)=6.05\cdot10^5$ mm⁴.
+Step 2. $\tau=\frac{1.2\cdot10^6\cdot35}{6.05\cdot10^5}=69.5$ MPa.
+Step 3. Twist chalk until it breaks: the crack runs as a screw at 45°, along the lines of greatest pull. A leg broken while skiing looks the same.
+## Round walls
+!thm Boiler formula | A thin round vessel of radius $r$ and wall $t$ under the pressure $p$: round about $\sigma=\frac{pr}t$, lengthwise half of it. A ball: $\frac{pr}{2t}$.
+### Proof
+Cut it lengthwise. The pressure pushes the halves apart with $p\cdot2rL$. Two cut walls hold: $2\sigma tL$. $\blacksquare$
+### Worked example 5: a sausage and a plane
+Why does a sausage always burst lengthwise? And find the stress in the skin of a plane: $r=2.0$ m, $t=1.6$ mm, 0.55 bar.
+Step 1. The pull round about is twice the pull lengthwise.
+Step 2. $\sigma=\frac{55\,000\cdot2.0}{0.0016}=69$ MPa. Aluminium holds 450.
+Step 3. Then why did two Comets, the first jet airliners, break up in 1954? Because each flight pumps the cabin up and lets it down again. That is the subject of the next lecture.
+### Going deeper: the can
+An empty drinks can holds you, if you stand on it gently. Its wall is a tenth of a millimetre thick, thinner than the skin of an egg would allow at that size. Now let a friend touch the wall lightly with two pencils. It collapses at once, with a bang. Shells carry fantastic loads as long as they are perfect. But they have a dark side: the smallest dent makes them fail at a fraction of the calculated load. When engineers first tested tubes in the 1930s, they broke at a quarter of what theory said, and scattered wildly. It took thirty years to understand. For its Moon rocket NASA simply divided by a safety number from a report of 1968. Half a century later they crushed whole rocket tanks on purpose, eight metres wide, and found that one may be bolder. A full can, by the way, holds much more: the pressure inside keeps the wall taut and straight. Rockets fly like that. Some of them could not even stand up when empty.
+!exam For a pushed bar always check **both**: yield $\sigma_yA$ and buckling $\frac{\pi^2EI}{(KL)^2}$, with the **smaller** $I$. The bar chooses the easy way.
+>>>
+F: P_{cr}=\frac{\pi^2EI}{(KL)^2} :: buckling
+F: \tau=\frac{Tr}J :: twisting
+F: \sigma=\frac{pr}t :: round vessel
+F: J=\frac\pi2R^4 :: solid shaft
+W: Using the larger $I$. A flat bar buckles over its thin side.
+W: Curing buckling with stronger steel. Only $E$, $I$ and $L$ count.
+W: Putting the diameter into $\frac{pr}t$.
+N: [2] A bar buckles at 40 kN. How much does it take, in kN, if it is supported in the middle? = 160 ~ 0.64
+N: [2] The same bar, clamped below and free at the top, in kN. = 10 ~ 0.04
+N: [2] $E=210$ GPa, $I=8\cdot10^5$ mm⁴, $L=3$ m. Find $P_{cr}$ in kN. Give your answer to 3 significant figures. = 184.233 ~ 0.6
+N: [2] A wooden stick 2 × 2 cm, 1.5 m long ($E=11$ GPa) is pushed. Find $P_{cr}$ in N. Give your answer to 3 significant figures. = 643.352 ~ 0.6
+N: [2] A gas bottle: $r=10$ cm, 200 bar, wall 8 mm. Find the stress in MPa. = 250 ~ 1.0
+N: [2] A bicycle tyre, 25 mm wide, 7 bar: find the pull in the cloth in N per mm. = 8.75 ~ 0.035
+N: [2] A solid shaft is made 10% thicker. By which percentage does the greatest twisting moment rise? = 33.1 ~ 0.13
+N: [2] A screwdriver, 6 mm thick, takes 5 N m. Find the greatest shear stress in MPa. Give your answer to 3 significant figures. = 117.893 ~ 0.6
+N: [2] A column with $K=1$ and $L=4$ m. How long may it be with both ends clamped for the same load, in m? = 8 ~ 0.032
+C: [1] A long thin bar under a push fails by | crushing | *buckling | melting | twisting | Euler.
+C: [1] Twice the length, a hinged bar holds | half | *a quarter | the same | an eighth | $L^2$.
+C: [2] A sausage bursts lengthwise, because | it is longer than wide | *the pull round about is twice as large | of the skin's fibres | it is hot | $\frac{pr}t$ and $\frac{pr}{2t}$.
+C: [2] The best cross section for a pushed column of given weight is | a solid rod | a flat bar | *a thin tube | a T | $I$ large in all directions.
+C: [2] Bicycle spokes are so thin, because they | are light only | *are only pulled, so they cannot buckle | carry nothing | are of diamond | The wheel hangs on the upper ones, or loses pull at the lower ones.
+C: [2] A drive shaft may be a tube, because | the oil runs in it | *the middle carries little twist | it is cheaper to bend | it must be cooled | $\tau\propto r$.
+C: [2] Gas tanks are balls, because a ball | rolls | *needs half the wall of a tube and has the least surface | is easy to weld | looks good | $\frac{pr}{2t}$.
+X: [2] A tube of radius $r$ and thin wall $t$ is to be compared with a solid rod of the same area. Find its $I$ (thin wall). (in r,t) = pi*r^3*t
+X: [2] Two equal columns stand next to each other, height $L$. Glued into one of twice the thickness in the weak direction, by which factor does the buckling load of the **pair** grow? As a number times $k$, if $k$ is the load of the pair unglued. (in k) = 4*k
+Q: [4] Derive Euler's buckling load for a bar hinged at both ends.
++ $M=-Py$, $EIy''=-Py$ :: EIy|M=-P|-Py
++ solution sine :: sin
++ $y(L)=0$ gives $kL=\pi$ :: pi|\pi
++ $P=\frac{\pi^2EI}{L^2}$ :: EI/L^2|\pi^2EI|\pi^2 EI
+A: In the bent state the push has the lever $y$: $EIy''=-Py$. With $k^2=\frac P{EI}$: $y=a\sin kx+b\cos kx$. $y(0)=0$: $b=0$. $y(L)=0$ with $a\ne0$: $kL=\pi$. So $P=\frac{\pi^2EI}{L^2}$.
+Q: [3] Why are the walls of a dam or a submarine curved outwards against the pressure and not flat?
++ curved: only push along the wall :: push|compress|along
++ flat: bending with large stress :: bend|flat
++ concrete is strong under push; a ring takes it evenly :: concrete|even|ring|strong
+A: A flat wall must carry the pressure by bending, which stresses only its faces and pulls one of them. A curved wall is pressed together along itself, evenly over its whole thickness, like an arch. That uses all the material, and concrete is strong just under a push. The sides of the valley, or the rest of the ring, hold it.
+
+
+== se-3-1
+S: On 16 January 1943 the tanker *Schenectady* lay in calm water at the dock, brand new. With a bang that was heard for a mile, she broke in two. The stress was a third of what her steel could carry. Of the ships welded in a hurry during that war more than a thousand had cracks. The secret was in small notches and sharp corners.
+<<<
+## The sharp corner
+!thm Inglis (1913) | At the end of a notch of depth $a$ with the tip radius $r$ the stress is $\sigma\left(1+2\sqrt{\frac ar}\right)$. A round hole: 3 times.
+### Worked example 1: scratches
+A sheet carries 50 MPa. Find the stress at the end of a scratch 1 mm deep with the tip radius 1 µm, and what happens if one drills a hole of 5 mm width at its end.
+Step 1. $50(1+2\sqrt{1000})=3210$ MPa.
+Step 2. With the hole: $a\approx3.5$ mm, $r=2.5$ mm: $50(1+2\cdot1.18)=168$ MPa.
+Step 3. So a crack in a window or an aeroplane is stopped by a hole at its end. Making it larger makes it safer!
+## Energy decides
+!key **Griffith (1920).** Inglis's formula cannot be the whole truth: a very sharp crack ($r\to0$) would break everything. Griffith asked for the energy. When a crack grows, springy energy is set free. But new surface costs energy. The first grows with $a^2$, the second with $a$. So small cracks are harmless and long ones run away.
+!thm Griffith and Irwin | A crack of half length $a$ runs away when $\sigma\sqrt{\pi a}=K_c$. $K_c$, the **fracture toughness**, belongs to the material: glass 0.75, plastic glass 1, concrete 1, aluminium alloys 25–35, steel 50–200 MPa√m.
+### Proof
+(In outline.) In a plate of thickness 1 the crack relieves about a disc of radius $a$: energy set free $\frac{\pi\sigma^2a^2}E$. Cost: $2a\,G_c$. The sum $2aG_c-\frac{\pi\sigma^2a^2}E$ is greatest at $\pi\sigma^2a=EG_c=K_c^2$. Beyond this it goes downhill by itself. $\blacksquare$
+!fig {"t":"chart","x":[0,2.6],"y":[-1.4,2.6],"h":300,"lx":"length","ly":"energy","xt":[[1,"critical"]],"c":[{"f":"2*x","to":1.25,"col":"blue","lab":"cost of new surface","at":1.25,"dx":78,"dy":10},{"f":"-x^2","to":1.18,"col":"dim","lab":"set free","at":1.0,"dx":-34,"dy":12},{"f":"2*x-x^2","to":2.5,"col":"red","lab":"together","at":1.75,"dx":36,"dy":-10}],"pts":[{"x": 1, "y": 1, "lab": "from here it runs by itself", "dx": 6, "dy": -18}]} | A short crack needs help to grow. A long one does not.
+### Worked example 2: three plates
+Each carries 100 MPa. How long may a crack $2a$ be in glass (0.75), aluminium (30) and tough steel (120)?
+Step 1. $a=\frac1\pi\left(\frac{K_c}\sigma\right)^2$.
+Step 2. Glass: 18 µm, so $2a=36$ µm. Aluminium: $2a=57.3$ mm. Steel: 92 cm.
+Step 3. In steel you see the crack with bare eyes before anything happens. That is what toughness is worth.
+!key Below a certain temperature many steels lose their toughness within a few degrees. The *Schenectady* broke at $-3$ °C (air) with a sharp corner, bad steel and a welded hull, in which a crack finds no seam where it must stop. The *Titanic* too had such steel.
+## Again and again
+!def Fatigue | A load far below the strength, repeated often enough, makes a crack grow a little each time. **Wöhler** curve: stress amplitude against number of cycles to failure, $N=\left(\frac{\sigma_0}{\sigma}\right)^m$. Steel has a limit below which it holds for ever; aluminium has none.
+!thm Paris | Growth per cycle: $\frac{da}{dN}=C(\Delta K)^m$, $\Delta K=\Delta\sigma\sqrt{\pi a}$, $m\approx3$ to 4.
+### Worked example 3: the Comet
+Near a window of the cabin the stress was about 300 MPa at each flight. Suppose $\Delta K=\Delta\sigma\sqrt{\pi a}$, $C=10^{-11}$ (m, MPa√m), $m=4$, and a first flaw of 0.1 mm. How many flights?
+Step 1. $\frac{da}{dN}=C\,\Delta\sigma^4\pi^2a^2$. Separate: $N=\frac1{C\Delta\sigma^4\pi^2}\left(\frac1{a_0}-\frac1{a_c}\right)$.
+Step 2. $C\Delta\sigma^4\pi^2=10^{-11}\cdot8.1\cdot10^9\cdot9.87=0.80$. $N\approx\frac{10^4}{0.80}=12500$.
+Step 3. The first Comet broke up after 1290 flights, the second after 903: real windows were worse than this rough sum. Investigators sank a whole plane in a tank of water and "flew" it by pumping, until it burst.
+Step 4. Nearly all the life is spent while the crack is tiny. With half the stress it would last $2^4=16$ times as long.
+### Worked example 4: when to look
+A crack can be seen from 5 mm on; it becomes dangerous at 60 mm. By the formula with $\Delta\sigma=80$ MPa, how many flights lie between?
+Step 1. $C\Delta\sigma^4\pi^2=10^{-11}\cdot4.10\cdot10^7\cdot9.87=4.04\cdot10^{-3}$.
+Step 2. $N=\frac{200-16.7}{4.04\cdot10^{-3}}=45400$.
+Step 3. So look every 15 000 flights: then you have three chances to find it. Planes do not fly because they have no cracks. They fly because we know how fast these grow.
+### Going deeper: the axle of Versailles
+The train from Versailles to Paris on 8 May 1842 was full of people who had come to see the king's fountains. An axle broke, the engines fell over and caught fire, and the doors of the coaches were locked, as was usual. More than fifty people burnt. The axle had been good iron, with a smooth, sharp shoulder where the wheel sat. "The metal has become crystals from shaking", people said. A Scottish engineer, William Rankine, saw that cracks had crept inwards from the sharp shoulder, a little on each turn, and that a rounded one would hold. It took August Wöhler twenty years of turning axles, day and night, up to millions of turns, to make a law of it. Bend a paper clip to and fro: that is the whole story. The last words of the axle are always the same: beach marks, fine lines on the broken face, like those the tide leaves on sand. Each line is a stop. Those who can read them know when it began.
+!exam Two questions, two formulas. Will it break **now**? $\sigma\sqrt{\pi a}$ against $K_c$. When will it break? Integrate Paris.
+>>>
+F: \sigma_{tip}=\sigma\left(1+2\sqrt{\frac ar}\right) :: notch
+F: \sigma\sqrt{\pi a}=K_c :: a crack runs away
+F: \frac{da}{dN}=C(\Delta K)^m :: Paris, growth per cycle
+F: a_c=\frac1\pi\left(\frac{K_c}\sigma\right)^2 :: critical half length
+W: Taking the whole length for $a$. Inside a plate it is half.
+W: "It held yesterday, so it holds today." Fatigue counts the times.
+W: Stronger is better. Stronger steel is usually **less** tough.
+N: [1] A round hole in a sheet under 80 MPa. Find the stress at its edge in MPa. = 240 ~ 0.96
+N: [2] A notch 4 mm deep, tip radius 1 mm, 60 MPa. Find the stress at the tip in MPa. = 300 ~ 1.2
+N: [2] $K_c=30$ MPa√m, $a=2$ mm. At which stress does it break, in MPa? Give your answer to 3 significant figures. = 378.47 ~ 0.6
+N: [2] $K_c=60$, $\sigma=200$ MPa. Find the critical $a$ in mm. Give your answer to 3 significant figures. = 28.6479 ~ 0.06
+N: [2] A crack is four times as long. By which factor does the stress at failure fall? = 2 ~ 0.008
+N: [2] $m=3$: the stress is raised by 20%. By which factor does the crack grow faster? Give your answer to 3 significant figures. = 1.728 ~ 0.006
+N: [2] $N=\left(\frac{900}\sigma\right)^{10}$, valid for each amplitude. How many cycles at 300 MPa? Give your answer to 3 significant figures. = 59049.0 ~ 60.0
+N: [2] $\Delta\sigma=100$ MPa, $a=1$ mm, $C=10^{-11}$, $m=3$. Find the growth per cycle in nm. Give your answer to 3 significant figures. = 1.76086 ~ 0.006
+N: [2] A machine runs with 50 turns a second. After how many hours has it made ten million cycles? Give your answer to 3 significant figures. = 55.5556 ~ 0.06
+C: [1] A crack in glass is stopped by | glue only | *a hole drilled at its end | cooling | pressing | A round tip.
+C: [1] A paper clip bent many times breaks by | melting | *fatigue | rust | buckling | Cracks grow each time.
+C: [2] Windows in planes have round corners, | for looks | *because sharp corners concentrate stress | to save glass | to be opened | Learnt from the Comet.
+C: [2] A glass cutter only scratches the glass, because | it is lazy | *a scratch is the crack that then runs | glass is soft | it heats it | Then a small bend is enough.
+C: [2] Fibres of glass are far stronger than a pane, since | they are colder | *they are too thin to hold large flaws | they are softer | they have more bonds | Griffith's own discovery.
+C: [2] Safety glass for cars is pressed together at its surface, so that | it is heavier | *a scratch is held shut | it bends | it is clearer | The pull must first undo the push.
+C: [2] Wood splits along the grain easily, but not across: | it is weak | *across the grain a crack is led astray along the fibres | it is wet | of the bark | Fibre materials copy this.
+X: [2] A crack in a sheet under stress $s$ has the critical half length. Give it by $k=K_c$ and $s$. (in k,s) = k^2/(pi*s^2)
+X: [2] With $m=2$: $\frac{da}{dN}=C\pi s^2a$. Find the number of cycles from $a$ to $b$. (in C,s,a,b) = ln(b/a)/(C*pi*s^2)
+Q: [4] Explain with Griffith's energies why there is a critical crack length.
++ springy energy set free grows with $a^2$ :: a^2|square
++ surface costs energy proportional to $a$ :: surface|proportional|linear
++ short: cost wins; long: gain wins :: short|small|long|wins|more
++ $\sigma\sqrt{\pi a}=K_c$ at the border :: K_c|sqrt|critical|maximum
+A: A crack of half length $a$ relaxes a region of area $\sim a^2$, so the energy set free grows as $a^2$. The new surface costs energy in proportion to $a$. For short cracks the cost is larger, and the crack stands still. From the critical length on each further step sets free more than it costs, and it runs away. The border is $\sigma\sqrt{\pi a}=K_c$.
+Q: [3] A pressure tank is to "leak before it bursts". What does it mean and how do you get it?
++ the critical crack must be longer than the wall is thick :: longer|thicker|wall|thickness
++ then the crack goes through and it leaks, you notice :: leak|notice|hiss|see
++ tough material, thin wall, low stress :: tough|thin|low
+A: A crack that grows through the wall lets gas out, and this is noticed. It must then still be shorter than the critical length: $a_c=\frac1\pi\left(\frac{K_c}\sigma\right)^2$ larger than the wall thickness. So take a tough material and a modest stress. Reactor vessels and gas bottles are designed like this.
+
+
+== se-3-2
+S: Why is a bicycle frame made of aluminium, a tennis racket of carbon and a spade of steel? Not because someone likes it. For each task there is one number, made from stiffness, strength, density and price, that puts all materials of the world in a row. The trick to find it was invented in Cambridge, and it takes four lines.
+<<<
+## The number that decides
+!key **Ashby's recipe.** 1. Write down what must be small (weight). 2. Write down what must be fulfilled (stiffness, strength). 3. Throw out the size that you may choose. 4. What is left of the material is the **index**.
+### Worked example 1: a light stiff rod under pull
+Length $L$, stiffness $\frac F{\Delta L}=S$ given, area $A$ free. Find the index.
+Step 1. $m=\rho AL$, $S=\frac{EA}L$, so $A=\frac{SL}E$.
+Step 2. $m=SL^2\cdot\frac\rho E$. Take the largest $\frac E\rho$.
+Step 3. In GPa per t/m³: steel $\frac{210}{7.85}=26.8$; aluminium 25.9; titanium 25.6; wood along the grain 20; carbon fibre with resin 90. The common metals are all the same!
+!thm Three shapes | Light and stiff: **pull** $\frac E\rho$; **beam** of free thickness (square) $\frac{\sqrt E}\rho$; **plate** (free thickness) $\frac{\sqrt[3]E}\rho$.
+### Proof
+Beam: stiffness $\propto\frac{EI}{L^3}$ with $I=\frac{A^2}{12}$, so $A\propto\frac1{\sqrt E}$ and $m\propto\frac\rho{\sqrt E}$. Plate of width $b$: $I=\frac{bh^3}{12}$, $h\propto E^{-1/3}$, $m\propto\frac\rho{E^{1/3}}$. $\blacksquare$
+### Worked example 2: a wing of wood?
+Compare steel, aluminium and spruce (10 GPa, 0.45) for a beam and a plate.
+Step 1. Beam $\frac{\sqrt E}\rho$: steel 1.85; aluminium $\frac{\sqrt{70}}{2.7}=3.10$; spruce $7.03$.
+Step 2. Plate: steel 0.76; aluminium 1.53; spruce 4.79.
+Step 3. Wood wins by far. That is why the first planes were of wood, and one of the fastest planes of the Second World War, the Mosquito, too. And why nobody has built a better oar for a thousand years, until carbon came (beam: 7.5).
+!fig {"t":"chart","x":[-0.6,1.2],"y":[-0.2,3.2],"h":310,"lx":"density","ly":"E, GPa","xt":[[-0.301,"0.5"],[0,"1"],[0.301,"2"],[0.602,"4"],[0.903,"8"]],"yt":[[1,"10"],[2,"100"],[3,"1000"]],"c":[{"f":"2*x+1.69","from":-0.58,"to":0.65,"col":"red","lab":"equally good beams","at":-0.3,"dx":-10,"dy":-48,"dash":1}],"pts":[{"x": 0.895, "y": 2.32, "lab": "steel", "dx": -14, "dy": -16},{"x": 0.431, "y": 1.845, "lab": "aluminium", "dx": 10, "dy": 18},{"x": -0.347, "y": 1.0, "lab": "wood", "dx": 8, "dy": 14},{"x": 0.19, "y": 2.146, "lab": "carbon fibre", "dx": 10, "dy": 8},{"x": 0.38, "y": 1.48, "lab": "concrete", "dx": 6, "dy": 18},{"x": 0.041, "y": 0.48, "lab": "nylon", "dx": 8, "dy": 18},{"x": 0.653, "y": 2.06, "lab": "titanium", "dx": 8, "dy": 10}]} | Each step on the axes is a factor. Along the red line all beams weigh the same. What lies above it is better.
+### Worked example 3: price
+Which is the cheapest stiff beam? Prices per kg (rough): steel 0.8, aluminium 2.5, spruce 0.5, carbon 40. Index $\frac{\sqrt E}{\rho\cdot\text{price}}$.
+Step 1. Steel 2.3; aluminium 1.24; spruce 14; carbon $\frac{7.5}{40}=0.19$.
+Step 2. So houses are built of wood where there is wood. Steel for everything that is thin, hot or heavily loaded. Carbon where each saved kilogram earns money for thirty years: in the air.
+## How safe is safe?
+!def Safety factor | $\frac{\text{strength}}{\text{load}}$. Lift rope 10 to 12, bridge 2 to 3, plane 1.5, spacecraft 1.25 to 1.4. The better you know loads and material, and the more you test, the smaller it may be.
+!thm Load against strength | If load $S$ and strength $R$ are normal and independent, then it fails when $R-S<0$: probability $\Phi(-\beta)$, $\beta=\frac{\mu_R-\mu_S}{\sqrt{\sigma_R^2+\sigma_S^2}}$.
+### Worked example 4: which bridge is safer?
+A: mean strength 200, spread 30; B: mean strength 170, spread 10. The load is 100 with the spread 15.
+Step 1. A: $\beta=\frac{100}{\sqrt{900+225}}=2.98$: fails with 0.14%.
+Step 2. B: $\beta=\frac{70}{\sqrt{100+225}}=3.88$: 0.005%.
+Step 3. B has the smaller safety factor (1.7 against 2.0) and is 28 times safer. Even quality is worth more than a high mean.
+### Worked example 5: a chain
+A chain has 100 links. Each fails under a given load with 0.1%. How safe is the chain?
+Step 1. $0.999^{100}=0.905$: it fails with 9.5%.
+Step 2. A rope of 100 wires is different: if one breaks, the others take over.
+Step 3. So build ropes, not chains: with a second way for the load. In 1967 at Point Pleasant, West Virginia, a bridge hung on chains with only two bars side by side. One bar broke, from a crack of 3 mm. In a minute the whole bridge lay in the river, with 31 cars. 46 people died.
+## Square and cube
+!thm Galileo's law | If everything is made $k$ times larger, weight grows with $k^3$, strength with $k^2$. Stress grows with $k$.
+### Worked example 6: a giant
+A person of 1.75 m and 70 kg grows to 17.5 m in the same shape. Find the weight and the stress in the legs.
+Step 1. $70\cdot1000=70$ t.
+Step 2. Ten times the stress. Thigh bones break at about ten times the stress of standing. The first step would be the last.
+Step 3. So an elephant is not a large mouse. And a model bridge that holds proves nothing for the big one: its stresses are smaller.
+### Going deeper: the crooked tower that did not fall
+In 1978 New York's Citicorp Center was new, 279 metres high, standing on four legs in the **middle** of its sides, because a church stood in one corner. An engineering student wrote a thesis about it and asked about slanting winds. The designer, William LeMessurier, worked it out again. Slanting winds gave 40% more force in the braces. That might have been all right. But he learnt that the joints, planned welded, had been bolted to save money. A storm of the kind that comes about every sixteen years could break them. He could have kept silent. He told the owners. Night after night, from August on, welders covered two hundred joints with steel plates, while a hurricane came up the coast and turned away. Newspapers were on strike; the public heard about it only in 1995. Some say it was the best hour of his profession, others that the people in the streets should have been told. Both are right.
+!exam When you derive an index, the free size must vanish. If it is still in your formula, you have not used the condition.
+>>>
+F: \frac E\rho,\ \frac{\sqrt E}\rho,\ \frac{\sqrt[3]E}\rho :: rod, beam, plate: light and stiff
+F: \beta=\frac{\mu_R-\mu_S}{\sqrt{\sigma_R^2+\sigma_S^2}} :: safety index
+F: \sigma\propto k :: stress when all is made $k$ times larger
+W: Comparing materials by $E$ alone. Steel is stiffer than wood, but not per kilogram as a beam.
+W: Believing that a safety factor of 2 means "twice as safe".
+W: Making a model that holds and scaling it up.
+N: [2] Find $\frac{\sqrt E}\rho$ for aluminium (70 GPa, 2.7 t/m³). Give your answer to 3 significant figures. = 3.09874 ~ 0.006
+N: [2] A steel beam (index 1.85) weighs 10 kg. How much does an equally stiff one of aluminium (3.10) weigh, in kg? Give your answer to 3 significant figures. = 5.96774 ~ 0.006
+N: [2] How long may a rope hang freely, at most: carbon fibre, 4000 MPa, 1800 kg/m³, in km? Give your answer to 3 significant figures. = 226.526 ~ 0.6
+N: [2] $\mu_R=300$, $\sigma_R=20$, $\mu_S=200$, $\sigma_S=15$. Find $\beta$. = 4 ~ 0.016
+N: [2] A chain of 50 links, each fails with 0.2%. Find the probability that the chain fails in %. Give your answer to 3 significant figures. = 9.52532 ~ 0.006
+N: [2] Two independent cables; one is enough. Each fails with 1%. Find the probability in % that both fail. = 0.01 ~ 4e-05
+N: [2] A model of 1:20 has 2 MPa under its own weight. Find the stress in the real thing in MPa. = 40 ~ 0.16
+N: [2] A plane saves 1000 kg. Each kg saves 0.03 kg of fuel per flight hour. How many tonnes in 60 000 hours? = 1800 ~ 7.2
+N: [2] A sandwich plate: two skins of 1 mm, 20 mm apart (middle to middle), instead of one sheet of 2 mm. By which factor is it stiffer (skins only, $2\cdot t\cdot10^2$ against $\frac{2^3}{12}$)? = 300 ~ 1.2
+C: [1] A safety factor allows for | profit | *what we do not know | the weight | the colour | Loads, material, mistakes.
+C: [1] A flea jumps 100 times its height. A flea as large as you would | jump 180 m | *jump about as high as a flea | fly | not jump at all | Work per mass does not depend on size.
+C: [2] A sandwich of thin skins and light foam is so stiff, because | foam is stiff | *the skins lie far from the neutral line | it is thick and heavy | it is glued | Like an I-beam, for plates.
+C: [2] Planes have a safety factor of only 1.5. This is possible, because | they are never loaded | *loads are well known, all is tested and inspected | they are cheap | there are few | More would be too heavy to fly.
+C: [2] The strongest design is one | with a single perfect bar | *in which another way takes over the load when one part fails | with a chain | of glass | Redundancy.
+C: [2] Why do small animals have such thin legs? | they eat less | *weight per area of bone falls with size | their bones are better | they run less | Galileo.
+C: [2] Why is steel not replaced by carbon fibre in bridges? | it is weaker | *for a bridge the price per stiffness counts more than weight | it rusts | it is too light | See the third example.
+X: [2] For a light **strong** rod under pull (strength $s$, density $d$) give the index that must be large. (in s,d) = s/d
+X: [2] The weight limit: a rod of density $d$ and strength $s$ hangs from above. Find its greatest length. (in s,d,g) = s/(d*g)
+Q: [4] Derive the index for a light, stiff beam with a square cross section.
++ $m=\rho AL$ :: rho A|\rho AL|mass
++ stiffness $\propto EI$, $I=\frac{A^2}{12}$ :: A^2|I=
++ $A\propto E^{-1/2}$ :: sqrt|1/2|\sqrt
++ $\frac{\sqrt E}\rho$ large :: sqrt E|\sqrt E|E^{1/2}
+A: Mass $m=\rho AL$. Stiffness $S=c\frac{EI}{L^3}$ with $I=\frac{A^2}{12}$, so $A=\sqrt{\frac{12SL^3}{cE}}$. Then $m=\rho L\sqrt{\frac{12SL^3}{cE}}\propto\frac\rho{\sqrt E}$. The lightest beam has the largest $\frac{\sqrt E}\rho$.
+Q: [3] Explain why a mouse survives a fall down a mine shaft, a rat is stunned and a horse splashes (J. B. S. Haldane).
++ weight grows with $L^3$, drag with $L^2$: falls faster :: L^3|L^2|faster|volume|area|terminal
++ stress in the body grows with size :: stress|strength|bones
++ small ones fall slowly and are strong for their weight :: small|slow|light
+A: Weight grows with the cube of the size, the air's resistance and the strength of bones only with the square. A large animal falls faster ($v\propto\sqrt L$) and has more mass for each cm² of bone to stop. A mouse reaches only a small speed and is strong for its weight; it walks off. A horse does not.

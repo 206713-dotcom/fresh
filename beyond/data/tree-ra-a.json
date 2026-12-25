@@ -1,0 +1,69 @@
+{
+ "course": "ra",
+ "part": "ra-a",
+ "files": [
+  "src/ra1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "The real numbers",
+   "lectures": [
+    {
+     "id": "ra-1-1",
+     "code": "1.1",
+     "title": "The gap that is not there",
+     "blurb": "Suprema and completeness",
+     "mins": 50
+    },
+    {
+     "id": "ra-1-2",
+     "code": "1.2",
+     "title": "Sequences that settle",
+     "blurb": "Epsilon and N, done calmly",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Functions",
+   "lectures": [
+    {
+     "id": "ra-2-1",
+     "code": "2.1",
+     "title": "Continuity",
+     "blurb": "Small changes in, small changes out",
+     "mins": 50
+    },
+    {
+     "id": "ra-2-2",
+     "code": "2.2",
+     "title": "Derivatives, honestly",
+     "blurb": "The mean value theorem and what it is good for",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Adding up without end",
+   "lectures": [
+    {
+     "id": "ra-3-1",
+     "code": "3.1",
+     "title": "The integral",
+     "blurb": "Boxes from below, boxes from above",
+     "mins": 50
+    },
+    {
+     "id": "ra-3-2",
+     "code": "3.2",
+     "title": "Limits of functions",
+     "blurb": "When may you swap two limits?",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}

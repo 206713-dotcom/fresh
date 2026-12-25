@@ -1,0 +1,483 @@
+# Fresh Beyond, Heat, Entropy and Statistical Physics.
+
+== th-1-1
+S: Rub your hands and they get warm. Pump up a tyre and the pump gets warm. No fire anywhere. In the 1840s a brewer from Manchester, James Joule, stirred water with paddles and measured how much warmer it got, to a hundredth of a degree. He found one of the deepest rules of all: energy changes its form, never its amount.
+<<<
+## State and change
+!def State | A gas in balance is described by a few numbers: pressure $p$, volume $V$, temperature $T$ (always in kelvin) and amount $n$. For an ideal gas $pV=nRT=Nk_BT$, with $R=8.314$ J/(mol K) and $k_B=1.38\times10^{-23}$ J/K.
+!thm The first law | $\Delta U=Q+W$: the **internal energy** changes by the heat $Q$ put in and the work $W$ done **on** the gas. For a slow change $W=-\int p\,dV$.
+!key $U$ belongs to the state. $Q$ and $W$ belong to the **path**. You cannot say how much heat is "in" a gas, only how much energy.
+### Worked example 1: the same ends, two paths
+A gas at $p=200$ kPa and $V=1$ L goes to 100 kPa and 3 L. Path A: first expand at 200 kPa, then cool at 3 L. Path B: first cool at 1 L, then expand at 100 kPa. Find the work done **by** the gas.
+Step 1. A: $200\,000\times0.002=400$ J.
+Step 2. B: $100\,000\times0.002=200$ J.
+Step 3. The work is the area under the path. The same start and end, but different work, and so different heat. $\Delta U$ is the same.
+!fig {"t":"chart","x":[0,4],"y":[0,260],"h":290,"lx":"V (L)","ly":"p (kPa)","xt":[[1,"1"],[3,"3"]],"yt":[[100,"100"],[200,"200"]],"fill":[{"f":"100","from":1,"to":3,"col":"blue"},{"f":"200","g":"100","from":1,"to":3,"col":"t"}],"c":[{"f":"200","from":1,"to":3,"col":"t","lab":"A","at":2,"dy":-12},{"f":"100","from":1,"to":3,"col":"blue","lab":"B","at":2,"dy":-12}],"v":[{"x":1,"y0":100,"y1":200},{"x":3,"y0":100,"y1":200}],"pts":[{"x":1,"y":200,"lab":"start","dy":-14,"dx":-14},{"x":3,"y":100,"lab":"end","dx":10}]} | The work done by the gas is the area under its path.
+## How much energy is in a gas?
+Each independent way in which a molecule can hold energy as a square ($\frac12mv_x^2$, for example) holds $\frac12k_BT$ on average. This is **equipartition**.
+| Gas | Ways $f$ | $U$ | $C_V$ for each mole | $\gamma=\frac{C_p}{C_V}$ |
+| one atom (He, Ar) | 3 (moving) | $\frac32nRT$ | $\frac32R$ | $\frac53$ |
+| two atoms (N₂, O₂) near room temperature | 5 (moving, turning) | $\frac52nRT$ | $\frac52R$ | $\frac75$ |
+!thm Two heat capacities | $C_p=C_V+R$ for one mole of an ideal gas.
+### Proof
+At constant $p$: $Q=\Delta U+p\,\Delta V=nC_V\Delta T+nR\,\Delta T$. The gas pushes its surroundings away, and that has to be paid for as well. $\blacksquare$
+### Worked example 2: heat a room
+A room holds 50 m³ of air at 100 kPa and 290 K. How much heat warms it by 10 K, if it stays closed? (Treat air as a gas of two-atom molecules.)
+Step 1. $n=\frac{pV}{RT}=\frac{5\times10^6}{8.314\times290}=2070$ mol.
+Step 2. $Q=n\cdot\frac52R\cdot10=4.31\times10^{5}$ J, about 430 kJ: a heater of 2 kW in under four minutes.
+Step 3. In fact it takes much longer. The walls soak up far more heat than the air.
+## Two special paths
+!def Isothermal and adiabatic | **Isothermal**: $T$ stays the same (slow, in touch with a bath). **Adiabatic**: no heat goes in or out (fast, or well wrapped).
+Isothermal, ideal gas: $\Delta U=0$, so the gas turns heat into work: $W_{by}=nRT\ln\frac{V_2}{V_1}$.
+!thm The adiabatic rule | $pV^\gamma$ stays the same, and so does $TV^{\gamma-1}$.
+### Proof
+$dQ=0$: $nC_V\,dT=-p\,dV=-\frac{nRT}V\,dV$. So $\frac{dT}T=-\frac R{C_V}\frac{dV}V=-(\gamma-1)\frac{dV}V$. Integrate: $\ln T+(\gamma-1)\ln V$ is constant. $\blacksquare$
+### Worked example 3: a diesel engine has no spark
+Air at 300 K is squeezed quickly to $\frac1{18}$ of its volume. How hot does it get?
+Step 1. $T_2=T_1\left(\frac{V_1}{V_2}\right)^{\gamma-1}=300\times18^{0.4}$.
+Step 2. $T_2=953$ K, about 680 °C. The fuel catches fire by itself.
+### Worked example 4: slow or fast?
+One mole at 300 K doubles its volume. How much work does it do if (a) isothermal, (b) adiabatic with $\gamma=\frac53$?
+Step 1. (a) $8.314\times300\times\ln2=1730$ J.
+Step 2. (b) $T_2=300\times2^{-2/3}=189$ K.
+Step 3. $W_{by}=-\Delta U=\frac32R(300-189)=1380$ J. Less, because the gas cools and its pressure falls faster.
+### Going deeper: why mountains are cold
+Hot air rises. So why is it cold on a mountain? A parcel of air that rises comes to lower pressure and swells. It is too large to trade much heat, so the change is adiabatic: it pays for the swelling with its own energy and cools. The sum gives $\frac{dT}{dh}=-\frac g{c_p}$, with $c_p=1005$ J/(kg K) for air: about $-9.8$ °C for each kilometre. The real value is nearer to $-6.5$, because water vapour turns to droplets on the way and gives heat back. The same sum tells you why the wind that comes **down** from the Alps, the Föhn, is warm and dry: it lost its water on the other side and comes back with the heat.
+!exam Write down first what is zero: $\Delta U$ (isothermal), $Q$ (adiabatic) or $W$ (constant volume).
+>>>
+F: \Delta U=Q+W,\quad W=-\int p\,dV :: first law ($W$ done on the gas)
+F: U=\frac f2nRT :: internal energy of an ideal gas
+F: C_p=C_V+R,\quad\gamma=\frac{C_p}{C_V} :: heat capacities
+F: pV^\gamma=\text{const},\quad TV^{\gamma-1}=\text{const} :: adiabatic, slow
+F: W_{by}=nRT\ln\frac{V_2}{V_1} :: isothermal
+W: Putting °C into the gas law.
+W: Mixing up work done **by** the gas and **on** the gas. Say which you mean.
+W: Thinking that no heat means no change of temperature. An adiabatic change does change it.
+N: [1] A gas takes in 500 J of heat and does 200 J of work. Find $\Delta U$ in J. = 300 ~ 1.2
+N: [1] Find the internal energy of 2 mol of helium at 300 K, in J. Give your answer to 3 significant figures. = 7482.6 ~ 6.0
+N: [1] A gas expands from 2 L to 5 L at 120 kPa. Find the work it does in J. = 360 ~ 1.4
+N: [2] How much heat in J warms 3 mol of nitrogen by 20 K at constant pressure? Give your answer to 3 significant figures. = 1745.94 ~ 6.0
+N: [2] 2 mol at 400 K expand isothermally to 3 times the volume. Find the heat taken in, in J. Give your answer to 3 significant figures. = 7307.09 ~ 6.0
+N: [2] Helium at 300 K is squeezed adiabatically to $\frac18$ of its volume. Find the new temperature in K. = 1200 ~ 4.8
+N: [2] Air ($\gamma=1.4$) at 100 kPa is squeezed adiabatically to $\frac15$ of its volume. Find the pressure in kPa. Give your answer to 3 significant figures. = 951.827 ~ 0.6
+N: [2] Water falls 100 m and all its energy becomes heat. By how many kelvin does it get warmer? ($c=4180$, $g=9.81$) Give your answer to 3 significant figures. = 0.234689 ~ 0.0006
+N: [2] A gas goes round a closed loop on a $p$–$V$ diagram: a rectangle from 1 to 4 L and from 100 to 250 kPa, clockwise. Find the work it does each time, in J. = 450 ~ 1.8
+C: [1] In a full cycle, back to the start, $\Delta U$ is | positive | *zero | equal to $Q$ | equal to $W$ | $U$ belongs to the state.
+C: [1] A gas is heated in a rigid box. Then | *all the heat becomes internal energy | it does work | its temperature stays | its pressure falls | $W=0$.
+C: [2] You let a gas expand slowly in touch with a bath at $T$. The energy for the work comes from | the gas | *the bath | nowhere | the pressure | $\Delta U=0$, so $Q=W_{by}$.
+C: [2] On a $p$–$V$ diagram through the same point the adiabat is | flatter than the isotherm | *steeper than the isotherm | the same | horizontal | The gas also cools, so $p$ falls faster.
+C: [2] The same heat goes into 1 mol of helium and 1 mol of nitrogen, at constant volume. Which gets hotter? | nitrogen | *helium | both the same | neither | Nitrogen also puts energy into turning.
+C: [2] A gas goes from state 1 to state 2 along two different paths. Which is the same for both? | the heat | the work | *$Q+W$ | the time | That sum is $\Delta U$.
+C: [2] A gas expands into empty space in a wrapped box. For an ideal gas | it cools | it warms | *its temperature stays the same | its pressure stays the same | No heat and no work, so $\Delta U=0$.
+X: [2] Find the work done **by** a gas that goes at constant pressure $p$ from temperature $T_1$ to $T_2$, for $n$ moles. Write $a$ for $T_1$ and $b$ for $T_2$. (in n,R,a,b) = n*R*(b-a)
+X: [2] A gas with the ratio $g=\gamma$ is squeezed adiabatically from $V$ to $V/r$. By which factor does $T$ rise? (in r,g) = r^(g-1)
+Q: [3] Explain why it takes more heat to warm a gas by one degree at constant pressure than at constant volume.
++ the same $\Delta U$ in both cases :: same|internal
++ at constant pressure the gas expands :: expand|swell|volume
++ and does work, which must be paid for with extra heat :: work
+A: The internal energy rises by the same amount in both cases, since it depends only on the temperature. At constant pressure the gas also expands and does work on its surroundings. The energy for that must come in as extra heat. For one mole and one kelvin it is just $R=8.3$ J.
+Q: [4] A bicycle pump gets warm when you pump. Give the two possible reasons, and describe an experiment to find out which one matters more.
++ friction of the piston :: friction|rub
++ fast squeezing does work on the air, nearly adiabatic :: squeez|compress|work|adiabat
++ experiment: pump the same number of times with the outlet open, so without squeezing much :: open|without|same number|no tyre
++ compare the temperature, especially at the end where air is squeezed :: compare|temperature|end|measure
+A: It could be friction of the piston, or the work done on the air when it is squeezed quickly. Pump fifty times with the outlet open, so that the air is hardly squeezed but the friction is about the same, and measure the temperature. Then do it again on a hard tyre. If it gets much warmer the second time, mostly at the end where the air is squeezed, it is the squeezing.
+
+
+== th-1-2
+S: Film a swinging pendulum and play it backwards: nobody notices. Film an egg that falls on the floor, backwards: everybody laughs. Yet every atom in the egg obeys laws that work just as well in reverse. So where does the arrow of time come from? The answer began with a young French engineer who wondered how good a steam engine could be.
+<<<
+## Engines
+!def Heat engine | Takes heat $Q_h$ from something hot, does work $W$ and gives $Q_c=Q_h-W$ to something cold. Its **efficiency** is $\eta=\dfrac W{Q_h}$.
+!thm Carnot | No engine between $T_h$ and $T_c$ can be better than $\eta_{max}=1-\dfrac{T_c}{T_h}$. A perfectly slow engine without friction reaches it, whatever it is made of.
+!fig {"t":"draw","h":270,"e":["box 150 14 180 44 red |hot: T_h","ring 240 136 34 t |engine","box 150 214 180 44 blue |cold: T_c","arrow 240 62 240 98 red |","text 272 80 red |Q_h","arrow 240 174 240 210 blue |","text 272 192 blue |Q_c","arrow 278 136 372 136 t |","text 412 136 t |W = Q_h − Q_c"]} | Some heat must always go to the cold side. The question is only how much.
+### Worked example 1: a power station
+Steam at 550 °C, river at 20 °C. What is the best efficiency? The station reaches 42% and gives 800 MW of electricity. How much heat goes into the river?
+Step 1. $1-\frac{293}{823}=0.644$.
+Step 2. $Q_h=\frac{800}{0.42}=1900$ MW.
+Step 3. River: $1905-800=1105$ MW. More than half, and that is no bad work by the engineers. It is mostly the law.
+## Entropy
+!def Entropy (Clausius) | $dS=\dfrac{dQ_{rev}}T$: the heat taken in, slowly, divided by the temperature at which it comes in. $S$ belongs to the **state**.
+!thm The second law | The entropy of a closed system never falls. $\Delta S_{total}\ge0$, with $=0$ only for changes that can be turned round.
+### Proof
+(Carnot from the second law.) The hot side loses $\frac{Q_h}{T_h}$ and the cold side gains $\frac{Q_c}{T_c}$. The engine itself comes back to its start. So $\frac{Q_c}{T_c}\ge\frac{Q_h}{T_h}$, and $\eta=1-\frac{Q_c}{Q_h}\le1-\frac{T_c}{T_h}$. $\blacksquare$
+### Worked example 2: ice in a warm room
+100 g of ice at 0 °C melts in a room at 20 °C. The melting heat is 334 J/g. Find the change of entropy of the ice, the room and both.
+Step 1. $Q=33\,400$ J. Ice: $\frac{33400}{273}=122$ J/K.
+Step 2. Room: $-\frac{33400}{293}=-114$ J/K.
+Step 3. Total: $+8.35$ J/K. Positive, so it happens. The reverse, water freezing in a warm room, would be $-8.35$. It never happens.
+### Worked example 3: mix hot and cold
+1 kg of water at 360 K is mixed with 1 kg at 280 K. $c=4180$ J/(kg K). Find $\Delta S$.
+Step 1. They meet at 320 K.
+Step 2. For each, $\Delta S=\int\frac{mc\,dT}T=mc\ln\frac{T_2}{T_1}$.
+Step 3. $4180\left(\ln\frac{320}{360}+\ln\frac{320}{280}\right)=4180\ln\frac{320^2}{360\times280}=65.8$ J/K.
+Step 4. No energy is lost. But an engine between the two could have done work, and that chance is now gone for ever.
+## Running it backwards
+A fridge or heat pump uses work to carry heat uphill. Best heating: $\dfrac{Q_h}W=\dfrac{T_h}{T_h-T_c}$.
+### Worked example 4: a heat pump
+It is 0 °C outside. The heating water needs 35 °C. How much heat could 1 kWh of electricity bring in at most?
+Step 1. $\frac{308}{35}=8.8$ kWh.
+Step 2. Real ones reach 3 to 5. That is still several times as good as an electric heater, which gives exactly 1. At 60 °C water the limit is only $\frac{333}{60}=5.6$. That is why heat pumps like large radiators with lukewarm water.
+### Going deeper: the demon
+Maxwell imagined in 1867 a tiny being at a small door between two boxes of gas. It lets fast molecules pass to the right and slow ones to the left. One side gets hot and the other cold, without work. The second law is broken! For over sixty years nobody could say clearly what was wrong. Leo Szilard saw in 1929 that the demon needs **information**. Rolf Landauer (1961) and Charles Bennett finished the thought: the demon has to write down what it sees, and its notebook fills up. To **erase** one bit costs at least $k_BT\ln2$ of heat, and this pays exactly what the demon had won. In 2012 the tiny heat of erasing a bit was measured for the first time. Information is physical.
+!exam Entropy of water, ice or the body **alone** can fall. Always add up everything that takes part.
+>>>
+F: \eta\le1-\frac{T_c}{T_h} :: Carnot
+F: dS=\frac{dQ_{rev}}T :: entropy
+F: \Delta S=mc\ln\frac{T_2}{T_1} :: warming something
+F: \Delta S=nR\ln\frac{V_2}{V_1} :: ideal gas, same temperature
+F: \frac{Q_h}W\le\frac{T_h}{T_h-T_c} :: heat pump
+W: Using °C in Carnot's formula.
+W: Saying that a fridge breaks the second law. The kitchen gains more entropy than the food loses.
+W: Taking $Q=0$ in a sudden expansion to mean $\Delta S=0$. Use a slow path between the same states.
+N: [1] Find the best efficiency between 600 K and 300 K. = 0.5 ~ 0.002
+N: [1] An engine takes in 900 J and gives 600 J to the cold side. Find its efficiency. Give your answer to 3 significant figures. = 0.333333 ~ 0.0006
+N: [2] 1 kg of ice melts at 273 K (334 kJ/kg). Find the change of its entropy in J/K. Give your answer to 3 significant figures. = 1223.44 ~ 6.0
+N: [2] 2 mol of an ideal gas double their volume at constant temperature. Find $\Delta S$ in J/K. Give your answer to 3 significant figures. = 11.5257 ~ 0.06
+N: [2] 1000 J of heat flow from 500 K to 250 K. Find the total $\Delta S$ in J/K. = 2 ~ 0.008
+N: [2] How much work, in J, could an engine have got from those 1000 J at most? = 500 ~ 2.0
+N: [2] A fridge at 275 K in a kitchen at 295 K. How many joules of heat can 1 J of work carry out at most? Give your answer to 3 significant figures. = 13.75 ~ 0.06
+N: [2] 2 kg of water are warmed from 290 K to 350 K. Find $\Delta S$ in J/K. ($c=4180$) Give your answer to 3 significant figures. = 1572.12 ~ 6.0
+N: [3] Two equal blocks at 400 K and 100 K drive a perfect engine until they have the same temperature. What is that temperature, in K? = 200 ~ 0.8
+C: [1] The entropy of a closed system | always stays | *never falls | never rises | can do anything | The second law.
+C: [1] A perfect Carnot engine with $T_c=0$ °C would be 100% efficient. This is | right | *wrong, one must use kelvin | right only for steam | wrong because of friction | $T_c=273$ K, not 0.
+C: [2] You leave the fridge door open in a closed kitchen. The kitchen | cools | stays the same | *gets warmer | cools at first and stays cool | All the electricity ends up as heat.
+C: [2] Water freezes in the freezer: its entropy falls. The second law holds because | ice is not a system | *the surroundings gain more | the law is only for gases | energy is conserved | Always add up everything.
+C: [2] A gas expands into empty space, wrapped up. $\Delta S$ is | zero, since $Q=0$ | *positive | negative | not defined | $nR\ln\frac{V_2}{V_1}$ along a slow path between the same states.
+C: [2] Which change could be turned round without leaving a trace? | milk mixing with tea | a hot spoon cooling in air | *a very slow expansion in touch with a bath | a ball rolling to a stop | Slow, without friction, and with no jump in temperature.
+C: [2] To make a Carnot engine better by 10 K it is best to | raise $T_h$ | *lower $T_c$ | do both by 5 K | it makes no difference | $\frac{T_c}{T_h}$ changes more with the smaller number.
+X: [2] Equal masses $m$ with heat capacity $c$ at $a$ and $b$ kelvin are mixed. Find $\Delta S$. (in m,c,a,b) = m*c*ln((a+b)^2/(4*a*b))
+X: [3] Two equal blocks at $a$ and $b$ kelvin drive a perfect engine until they are equal. Find the final temperature. (in a,b) = sqrt(a*b)
+Q: [4] "Life makes order from disorder, so it breaks the second law." Answer this.
++ the law is for closed systems :: closed|isolated|whole
++ living things take in food or light and give off heat :: food|light|sun|heat
++ the entropy of the surroundings rises by more :: surroundings|more|rises
++ example with the earth: few hot photons in, many cold ones out :: sun|photon|infrared|earth|space|total
+A: The law speaks about closed systems. A living thing is open: it takes in food or light, which has little entropy, and gives off heat and waste, which have much. Its own entropy may fall, but that of its surroundings rises by more. It is the same for the whole earth: for every photon from the hot sun it sends about twenty cool ones into space, and this pays for all the order here.
+Q: [3] Show that if heat could flow by itself from cold to hot, the total entropy would fall.
++ cold body loses $Q/T_c$ :: Q/T_c|T_c|loses
++ hot body gains $Q/T_h$, which is smaller :: Q/T_h|smaller|less|T_h
++ sum is negative :: negative|falls|<0|< 0
+A: The cold body gives $Q$ and loses the entropy $\frac Q{T_c}$. The hot one gains $\frac Q{T_h}$. As $T_h>T_c$, the gain is smaller than the loss, and the sum $\frac Q{T_h}-\frac Q{T_c}$ is negative.
+
+
+== th-2-1
+S: On Ludwig Boltzmann's grave in Vienna stands one line: $S=k\log W$. It says that entropy is not a kind of stuff. It is a count: in how many ways can the parts be arranged so that the whole looks the same? With that, the second law turns from a mystery into something you can check with coins.
+<<<
+## Small and large
+!def Microstate and macrostate | The **macrostate** is what you see from outside: energy, volume, "7 heads". A **microstate** says what every single part is doing. $W$ is the number of microstates that belong to a macrostate.
+!thm Boltzmann | $S=k_B\ln W$, if all microstates are equally likely.
+### Proof
+(Why a logarithm?) Put two systems side by side. For each state of the first, the second can be in any of its own: $W=W_1W_2$. But entropies should **add**. The function that turns products into sums is the logarithm. $\blacksquare$
+### Worked example 1: coins
+You toss 100 coins. Compare "all heads" with "50 heads".
+Step 1. All heads: $W=1$.
+Step 2. 50 heads: $W=\binom{100}{50}=1.01\times10^{29}$.
+Step 3. Every single sequence is as unlikely as "all heads". But "about half" covers nearly all sequences: 96% of them have between 40 and 60 heads. A shaken box of coins goes there not because something pulls it, but because nearly everything **is** there.
+!fig {"t":"chart","x":[0,1],"y":[0,1.1],"h":290,"lx":"share of heads","ly":"number of ways (scaled)","xt":[[0.25,"25%"],[0.5,"50%"],[0.75,"75%"]],"c":[{"f":"exp(-20*(x-0.5)^2)","col":"dim","dash":1,"lab":"10 coins","at":0.8,"dx":34,"dy":-14},{"f":"exp(-200*(x-0.5)^2)","col":"blue","lab":"100","at":0.565,"dx":24},{"f":"exp(-2000*(x-0.5)^2)","col":"t","lab":"1000","at":0.505,"dx":44,"dy":-6}]} | The more parts, the sharper the peak. With $10^{23}$ of them it is a needle.
+## The arrow of time
+### Worked example 2: all the air in one half
+How likely is it that all molecules of a gas are in the left half of the room, for 10, 100 and $10^{23}$ molecules?
+Step 1. $2^{-N}$. For 10: $\frac1{1024}$. For 100: $8\times10^{-31}$.
+Step 2. For $10^{23}$: a number with $3\times10^{22}$ zeros after the point. It is not forbidden. It just never happens.
+Step 3. Entropy: from half the room to all of it, $W$ grows by $2^N$, so $\Delta S=Nk_B\ln2=nR\ln2$. Just what Clausius gave.
+!key The second law is a law of large numbers. Entropy grows because there are more ways to be mixed than to be sorted.
+## Temperature from counting
+Two bodies share energy. It settles where the total number of ways is greatest, so where moving a little energy no longer helps: $\frac{dS_1}{dU_1}=\frac{dS_2}{dU_2}$. That is what "the same temperature" means:
+!def Temperature | $\dfrac1T=\dfrac{dS}{dU}$. Cold things gain **a lot** of entropy from a little energy.
+### Worked example 3: sharing packets
+Solids made of oscillators take energy in equal packets. $q$ packets on $N$ oscillators can lie in $\binom{q+N-1}q$ ways. A has 3 oscillators and B has 3. Together they hold 4 packets. How likely is each split?
+Step 1. For 3 oscillators the ways for $q=0,\dots,4$ are 1, 3, 6, 10, 15.
+| packets in A | ways A × ways B |
+| 0 | $1\times15=15$ |
+| 1 | $3\times10=30$ |
+| 2 | $6\times6=36$ |
+| 3 | 30 |
+| 4 | 15 |
+Step 2. Total $126=\binom94$, as it should be for 4 packets on 6 oscillators.
+Step 3. The even split is likeliest with $\frac{36}{126}=0.286$. "All in A" still has 12%. With $10^{23}$ oscillators only the even split is left. That is heat flowing from hot to cold.
+### Worked example 4: disorder that will not freeze out
+In a crystal of CO the molecules can lie as CO or OC, with almost the same energy. When it is cooled quickly, they stay as they are. How much entropy is left per mole at $T=0$?
+Step 1. $W=2^{N_A}$.
+Step 2. $S=k_BN_A\ln2=R\ln2=5.76$ J/(mol K).
+Step 3. The measured value is about 4.6. So most, though not all, are frozen at random. You can weigh disorder.
+### Going deeper: Boltzmann's enemies, and the past
+Boltzmann's friends asked a hard question. The laws for the atoms work the same in both directions of time. So if entropy nearly always **grows** towards the future, the same count says that it should also have been larger in the **past**! Why was it not? Counting alone cannot say. We must add that the universe began in a state with very low entropy, and nobody knows why it did. Every arrow you see, the egg, your memory, your growing older, points away from that beginning. Many physicists of his time did not even believe in atoms. Boltzmann, who was ill, took his own life in 1906. Within three years Jean Perrin's experiments had convinced nearly everyone that he had been right.
+!exam Say what the microstates are before you count anything.
+>>>
+F: S=k_B\ln W :: Boltzmann
+F: W=\binom Nn :: ways to choose which $n$ of $N$ are "heads"
+F: W=\binom{q+N-1}q :: $q$ equal packets on $N$ oscillators
+F: \frac1T=\frac{dS}{dU} :: temperature
+W: Saying entropy "is disorder" and stopping there. It is the logarithm of a number of ways.
+W: Adding numbers of ways for two systems side by side. Multiply them.
+W: Thinking that a sorted state is forbidden. It is only very, very unlikely.
+N: [1] In how many ways can 6 coins show exactly 2 heads? = 15 ~ 0.06
+N: [1] In how many ways can 5 packets lie on 3 oscillators? = 21 ~ 0.084
+N: [2] How likely is it that all of 8 molecules are in the left half of a box? Give your answer to 3 significant figures. = 0.00390625 ~ 6e-06
+N: [2] A system goes from $W$ to $10^{20}W$ ways. Find $\frac{\Delta S}{k_B}$. Give your answer to 3 significant figures. = 46.0517 ~ 0.06
+N: [2] Half a mole of gas goes from 2 L to 10 L at constant temperature. Find $\Delta S$ in J/K. Give your answer to 3 significant figures. = 6.69043 ~ 0.006
+N: [2] Each molecule in a crystal can lie in 3 ways with the same energy. Find the entropy left per mole in J/(mol K). Give your answer to 3 significant figures. = 9.13386 ~ 0.006
+N: [2] Two solids, each with 2 oscillators, share 3 packets. How likely is it that the first has all three? = 0.2 ~ 0.0008
+N: [2] How many heads-tails sequences of 10 coins have 4, 5 or 6 heads? = 672 ~ 2.7
+N: [3] $S=a\sqrt U$ with $a=2$ J$^{1/2}$/K. Find $T$ in K at $U=900$ J. = 30 ~ 0.12
+C: [1] A macrostate with more microstates is | hotter | *more likely | less likely | heavier | If all microstates are equally likely.
+C: [1] Two systems with $W_1=10$ and $W_2=20$ have together | 30 | *200 | 2 | $10^{20}$ | ways: one of each, so multiply.
+C: [2] In a fair game the sequence HHHHHHHH is, compared with HTTHTHHT, | less likely | *just as likely | more likely | impossible | One microstate each.
+C: [2] The entropy of a perfect crystal at $T=0$ is zero because | it does not move | *there is only one way to arrange it | it has no energy | it has no temperature | $\ln1=0$.
+C: [2] Heat flows from hot to cold since | cold pulls heat | hot atoms are heavier | *there are more ways to share energy that way | energy is conserved | The cold side gains more ways than the hot side loses.
+C: [2] With 4 coins, "2 heads" is likely with $\frac6{16}$. With 4000 coins "exactly 2000 heads" is | more likely | just as likely | *less likely, but "about half" is nearly certain | impossible | The peak is spread over more values, yet narrow compared with the whole.
+C: [2] You mix two **different** gases at the same $T$ and $p$. The entropy | *rises | stays | falls | is not defined | Each gas has more room: $W$ grows.
+X: [2] $N$ molecules go from volume $V$ to $rV$. Find $\Delta S$, with $k$ for $k_B$. (in N,k,r) = N*k*ln(r)
+X: [2] For an ideal gas of single atoms $S=\frac32Nk\ln U+\dots$ (the rest without $U$). Use $\frac1T=\frac{dS}{dU}$ to find $U$. (in N,k,T) = 3*N*k*T/2
+Q: [4] Explain with counting why milk mixes with coffee and never unmixes, though the laws for each molecule work in both directions.
++ microstates: where each molecule is :: where|position|microstate|arrange
++ hugely more of them look mixed :: more|most|nearly all
++ the molecules wander from state to state without aim :: random|wander|any|without
++ unmixing is not forbidden, only absurdly unlikely :: not forbidden|unlikely|possible|never in
+A: A microstate says where every molecule is. Of all these arrangements nearly every one looks mixed, and only a tiny part has all the milk in one corner. The molecules wander from one arrangement to the next without any aim, so they are almost surely soon among the mixed ones, and stay there. Going back is not forbidden by any law for molecules. It is just so unlikely that you would wait far longer than the age of the universe.
+Q: [3] Why must entropy be the **logarithm** of the number of ways?
++ two systems: ways multiply :: multipl|product|W_1W_2
++ entropy should add :: add|sum
++ the logarithm turns a product into a sum :: log|ln
+A: For two systems side by side the numbers of ways multiply, because each state of one goes with every state of the other. But the entropy of two equal cups of tea should be twice that of one, so entropies must add. The logarithm is the function that turns products into sums: $\ln(W_1W_2)=\ln W_1+\ln W_2$.
+
+
+== th-2-2
+S: Here is perhaps the most useful formula in all of physics: $e^{-E/k_BT}$. It says how likely a state is if it costs the energy $E$. Why the air gets thin on mountains, why milk goes sour faster on a warm day, how fast molecules fly, how a magnet lets go when heated: all of it is this one line.
+<<<
+## The formula
+!thm Boltzmann factor | In something in touch with a bath at temperature $T$, a state with energy $E$ has a probability in proportion to $e^{-E/k_BT}$.
+### Proof
+If the system takes $E$, the bath has $E$ less, and its entropy falls by $\frac ET$ (from $\frac1T=\frac{dS}{dU}$). So its number of ways $W=e^{S/k_B}$ shrinks by $e^{-E/k_BT}$. States of the system are likely in proportion to the ways they leave to the bath. $\blacksquare$
+!key Energy is not "avoided". It is only that taking it leaves the rest of the world fewer ways. $k_BT$ is the small change of the world: at 300 K it is $4.1\times10^{-21}$ J, or $0.0259$ eV.
+!def Partition function | $Z=\sum_ie^{-E_i/k_BT}$. Then $P_i=\dfrac{e^{-E_i/k_BT}}Z$. If several states have the same energy, count each one.
+### Worked example 1: two levels
+A state lies 0.05 eV above the ground state. How many are up there at 300 K?
+Step 1. $\frac E{k_BT}=\frac{0.05}{0.02585}=1.934$.
+Step 2. Factor: $e^{-1.934}=0.145$.
+Step 3. $P=\frac{0.145}{1.145}=0.126$.
+Step 4. When it is very hot both are equally full. More than half up there cannot be reached by heating. (A laser needs that, and must use a trick.)
+### Worked example 2: air on a mountain
+A molecule of air has $m=4.8\times10^{-26}$ kg. How thin is the air on Everest (8850 m), if we take 250 K all the way?
+Step 1. $\frac{mgh}{k_BT}=\frac{4.8\times10^{-26}\times9.81\times8850}{1.38\times10^{-23}\times250}=1.21$.
+Step 2. $e^{-1.21}=0.299$. About a third of what you have at the sea, and that is what climbers find.
+## How fast do molecules fly?
+!thm Maxwell's speeds | The share of molecules with the speed $v$ goes as $v^2e^{-mv^2/2k_BT}$. The likeliest speed is $\sqrt{\dfrac{2k_BT}m}$, and $\sqrt{\overline{v^2}}=\sqrt{\dfrac{3k_BT}m}$.
+The Boltzmann factor makes high speeds rare. The $v^2$ is there because there are more **directions** for a fast arrow: a larger sphere.
+!fig {"t":"chart","x":[0,1500],"y":[0,1.12],"h":300,"lx":"speed (m/s)","ly":"share of molecules","xt":[[500,"500"],[1000,"1000"]],"c":[{"f":"2.718*(x/422)^2*exp(-(x/422)^2)","col":"blue","lab":"300 K","at":420,"dx":0,"dy":-12},{"f":"1.57*(x/731)^2*exp(-(x/731)^2)","col":"red","lab":"900 K","at":900,"dx":22,"dy":-10}]} | Nitrogen. When it is hotter, the curve becomes lower and wider, and the fast tail grows enormously.
+### Worked example 3: why the moon has no air
+Find $\sqrt{\overline{v^2}}$ for nitrogen ($4.65\times10^{-26}$ kg) and hydrogen ($3.35\times10^{-27}$ kg) at 300 K. Compare with the escape speed: earth 11.2 km/s, moon 2.4 km/s.
+Step 1. Nitrogen: $\sqrt{\frac{3\times1.38\times10^{-23}\times300}{4.65\times10^{-26}}}=517$ m/s. Faster than sound, which is no accident.
+Step 2. Hydrogen: $1930$ m/s.
+Step 3. If the mean is above about a sixth of the escape speed, the fast tail leaks away within thousands of millions of years. The earth lost its hydrogen and kept its nitrogen. The moon lost everything.
+## Why a little warmth does so much
+A reaction needs an energy $E_a$ to start. Its rate goes as $e^{-E_a/RT}$ (**Arrhenius**).
+### Worked example 4: milk
+Milk goes sour with $E_a\approx75$ kJ/mol. How much slower is it at 4 °C than at 24 °C?
+Step 1. $\ln\frac{k_{24}}{k_4}=\frac{75000}{8.314}\left(\frac1{277}-\frac1{297}\right)=2.19$.
+Step 2. A factor of $8.96$. The temperature in kelvin changed by only 7%, but the fast tail changed nine times over.
+### Going deeper: when equipartition breaks
+Equipartition gives $\frac12k_BT$ to each way of moving, always. But hydrogen gas cooled below about 80 K stops **turning**: its heat capacity falls from $\frac52R$ to $\frac32R$. Why? Turning, like all motion in small things, comes in steps, and the first step costs energy $E$. If $k_BT$ is much smaller than $E$, the factor $e^{-E/k_BT}$ is almost zero and the motion is frozen. The same thing saved the world from a famous nonsense: by equipartition a hot oven would hold an endless amount of energy in short waves. In 1900 Max Planck found that it all fits if light takes energy only in packets $hf$. For high $f$ the factor $e^{-hf/k_BT}$ kills them. Quantum physics began as a problem about heat.
+!exam Work out $\frac E{k_BT}$ first. It is a pure number, and it tells you at once if the answer is "nearly all" or "nearly none".
+>>>
+F: P_i=\frac{e^{-E_i/k_BT}}Z,\quad Z=\sum_ie^{-E_i/k_BT} :: Boltzmann
+F: p(h)=p_0\,e^{-mgh/k_BT} :: air at a constant temperature
+F: \sqrt{\overline{v^2}}=\sqrt{\frac{3k_BT}m} :: typical speed in a gas
+F: k=A\,e^{-E_a/RT} :: Arrhenius
+W: Forgetting to count how many states have the same energy.
+W: Mixing $k_B$ (for one molecule) and $R$ (for one mole).
+W: Thinking that twice the temperature gives twice the speed. It gives $\sqrt2$ times.
+N: [1] $E=k_BT$. How large is the Boltzmann factor? Give your answer to 3 significant figures. = 0.367879 ~ 0.0006
+N: [2] Two states with energies 0 and $k_BT$. Find the probability of the upper one. Give your answer to 3 significant figures. = 0.268941 ~ 0.0006
+N: [2] One state at energy 0 and **three** states at $2k_BT$. Find the probability that the energy is $2k_BT$. Give your answer to 3 significant figures. = 0.288765 ~ 0.0006
+N: [2] Find $\sqrt{\overline{v^2}}$ in m/s for helium ($6.65\times10^{-27}$ kg) at 300 K. Give your answer to 3 significant figures. = 1366.63 ~ 6.0
+N: [2] At what height in m has the pressure fallen to half, at 280 K? ($m=4.8\times10^{-26}$ kg, $g=9.81$, $k_B=1.38\times10^{-23}$) Give your answer to 3 significant figures. = 5687.9 ~ 6.0
+N: [2] At 300 K a reaction has $E_a=50$ kJ/mol. By which factor is it faster at 310 K? Give your answer to 3 significant figures. = 1.90916 ~ 0.006
+N: [2] Two states 0.1 eV apart. Find the ratio (upper to lower) at 1000 K. ($k_B=8.617\times10^{-5}$ eV/K) Give your answer to 3 significant figures. = 0.313331 ~ 0.0006
+N: [2] By which factor do molecules fly faster on average at 1200 K than at 300 K? = 2 ~ 0.008
+N: [3] Two states 0 and $E$ are filled 3 to 1. Find $\frac E{k_BT}$. Give your answer to 3 significant figures. = 1.09861 ~ 0.006
+C: [1] At very high temperature two states with different energies are | *nearly equally full | only the upper one full | only the lower one full | both empty | $e^0=1$.
+C: [1] At very low temperature a system is | equally in all states | *in its lowest state | in its highest state | without states | All other factors go to zero.
+C: [2] In the same warm room hydrogen and oxygen molecules have the same average | speed | momentum | *kinetic energy | mass | $\frac32k_BT$ each.
+C: [2] In Maxwell's formula the $v^2$ is there because | energy is $\frac12mv^2$ | *there are more ways to have a large speed: more directions | molecules collide | fast ones are heavier | A sphere's surface grows as $v^2$.
+C: [2] A higher $E_a$ makes a reaction | faster, and less sensitive to temperature | *slower, and more sensitive to temperature | faster at all temperatures | the same | $\ln k$ falls more steeply with $\frac1T$.
+C: [2] $\frac{E}{k_BT}=20$ for a certain state. It is | nearly always filled | filled half the time | *almost never filled | impossible | $e^{-20}\approx2\times10^{-9}$.
+C: [2] Hydrogen below 80 K has the heat capacity of a gas of single atoms because | it splits into atoms | *a step of turning costs more than $k_BT$ | it becomes liquid | it has no energy | Turning is frozen.
+X: [2] Two states 0 and $E$. Find the average energy, with $k$ for $k_B$. (in E,k,T) = E/(1+exp(E/(k*T)))
+X: [2] Find the height at which the pressure is $\frac1r$ of that on the ground. (in k,T,m,g,r) = k*T/(m*g)*ln(r)
+Q: [4] Sweat cools you although it is not cold. Explain it with the speeds of molecules, and say why wind helps and damp air does not.
++ only the fastest molecules leave :: fast|quickest|high energy
++ those left are slower on average, so cooler :: slower|average|cooler|lower
++ wind carries the vapour away, so fewer come back :: wind|carries|away
++ in damp air as many come back as leave :: damp|humid|come back|return
+A: To leave the water a molecule needs a high energy, so only the fastest ones get away. Those left behind are slower on average, and that means cooler. Your skin gives heat to warm them again. Wind carries the vapour away, so hardly any molecules come back. In damp air nearly as many come back as leave, and bring their energy with them.
+Q: [3] Derive how air pressure falls with height from the Boltzmann factor, and say which assumption is not true in the real atmosphere.
++ energy at height $h$ is $mgh$ :: mgh|energy
++ share goes as $e^{-mgh/kT}$, and pressure goes with the density :: e^|exp|density|number
++ the temperature is not the same everywhere :: temperature|constant|same
+A: A molecule at height $h$ has the extra energy $mgh$. So the number for each volume goes as $e^{-mgh/k_BT}$, and at the same temperature the pressure goes with the number: $p=p_0e^{-mgh/k_BT}$. This takes the same temperature at all heights. In fact it falls by about 6.5 °C for each kilometre, up to some 11 km.
+
+
+== th-3-1
+S: Your body shines. You give off about as much power as a bright old light bulb, only in a colour nobody can see. With one formula you can weigh the light of a star, find out how warm the earth should be, and see that something is missing. Then we ask why water does not freeze a little at $+1$ °C, but all at once at 0.
+<<<
+## Hot things shine
+!thm Stefan–Boltzmann | A black body with the area $A$ gives off $P=\sigma AT^4$, with $\sigma=5.67\times10^{-8}$ W/(m² K⁴).
+!thm Wien | It shines most strongly at $\lambda_{max}=\dfrac{2.90\text{ mm K}}T$.
+### Worked example 1: the colour of the sun and of you
+The sun has 5770 K, your skin 306 K. Where do they shine most?
+Step 1. Sun: $\frac{2.90\times10^{-3}}{5770}=5.03\times10^{-7}$ m, about 500 nm: right in the middle of what we can see. That is no accident. Our eyes grew up under this star.
+Step 2. You: $\frac{2.90\times10^{-3}}{306}=9.48\times10^{-6}$ m, about 9.5 µm: infrared.
+### Worked example 2: your own power
+Skin 1.7 m² at 306 K, room at 293 K. How much power do you lose by radiation? (For infrared your skin is almost black.)
+Step 1. Out: $5.67\times10^{-8}\times1.7\times306^4=845$ W.
+Step 2. In from the walls: $5.67\times10^{-8}\times1.7\times293^4=710$ W.
+Step 3. Net loss: 135 W, more than the 100 W that your body makes at rest. That is why you wear clothes.
+### Worked example 3: how warm should the earth be?
+Sunlight brings $S=1361$ W/m² to a disc $\pi R^2$. 30% is thrown back. The whole sphere $4\pi R^2$ radiates. Find $T$.
+Step 1. In $=$ out: $0.7S\pi R^2=\sigma\cdot4\pi R^2T^4$.
+Step 2. $T=\left(\frac{0.7\times1361}{4\times5.67\times10^{-8}}\right)^{1/4}=255$ K, that is $-18$ °C.
+Step 3. In fact it is about $+15$ °C. The missing 33 degrees are the **greenhouse effect**: water vapour and $\mathrm{CO_{2}}$ let sunlight in, but catch infrared on its way out.
+## Phases
+!def Free energy | At constant $T$ and $p$ nature makes $G=U+pV-TS$ as small as it can. Low energy and high entropy pull in opposite directions, and $T$ decides who wins.
+Ice has less energy, water more entropy. Below 273 K the first wins, above it the second. At 273 K both have the same $G$, and they can live side by side.
+!def Latent heat | $L=T\,\Delta S$: the heat that melts or boils something without warming it. It buys entropy.
+!fig {"t":"chart","x":[250,296],"y":[0,10],"h":280,"lx":"temperature","ly":"G","xt":[[273,"273 K"]],"c":[{"f":"7-0.07*(x-250)","col":"blue","lab":"ice","at":288,"dy":-14},{"f":"8.84-0.15*(x-250)","col":"t","lab":"water","at":257,"dy":-14}],"pts":[{"x":273,"y":5.39,"drop":0,"lab":"both","dy":-16}],"v":[{"x":273,"y0":0,"y1":5.39}]} | Nature takes the lower line. The lines cross at an angle, so the change comes at once.
+!thm Clausius–Clapeyron | Along the line between two phases $\dfrac{dp}{dT}=\dfrac L{T\,\Delta V}$. For a vapour: $\ln\dfrac{p_2}{p_1}=\dfrac LR\left(\dfrac1{T_1}-\dfrac1{T_2}\right)$, with $L$ for one mole.
+### Proof
+On the line $G_1=G_2$, and one step along it still so: $-S_1dT+V_1dp=-S_2dT+V_2dp$. So $\frac{dp}{dT}=\frac{\Delta S}{\Delta V}=\frac L{T\Delta V}$. For a vapour $\Delta V\approx\frac{RT}p$. That gives $\frac{dp}p=\frac L{RT^2}dT$, and you integrate. $\blacksquare$
+### Worked example 4: tea on Everest
+The pressure is 34 kPa there. At what temperature does water boil? ($L=40.7$ kJ/mol, 101 kPa at 373 K)
+Step 1. $\frac1{T}=\frac1{373}+\frac{8.314}{40700}\ln\frac{101}{34}=0.002681+0.000222$.
+Step 2. $T=344$ K, about 71 °C. Poor tea. A pressure cooker does the opposite.
+### Worked example 5: does pressure make skates glide?
+Ice **shrinks** when it melts: $\Delta V=-9.1\times10^{-5}$ m³/kg, $L=334$ kJ/kg. A skater puts 5 MPa on the ice. How far does the melting point fall?
+Step 1. $\frac{dT}{dp}=\frac{T\Delta V}L=\frac{273\times(-9.1\times10^{-5})}{334000}=-7.4\times10^{-8}$ K/Pa.
+Step 2. $5\times10^6\times7.4\times10^{-8}=0.37$ K. Far too little at $-10$ °C.
+Step 3. So the story in many old books is wrong. The top layers of ice are loose even far below 0 °C, and friction warms them. A good formula can also show that a nice explanation is not true.
+### Going deeper: where the difference ends
+Heat water in a strong closed vessel. The vapour gets denser, the liquid thinner. At 647 K and 22 MPa they become the same: the **critical point**. Beyond it there is no boiling any more, and you can walk round it from water to steam without crossing any line. Near this point patches of all sizes appear, and the clear fluid turns milky. Strangely, a magnet that loses its force at 1043 K follows the same numbers, the same powers, as many a fluid. The details, atoms or little magnets, do not matter any more, only the number of dimensions and the symmetry. Kenneth Wilson explained this **universality** in the 1970s by looking at the same system through coarser and coarser glasses. It is one of the great ideas of the last century: why a simple model can be exactly right about a complicated world.
+!exam $T^4$ hits hard: a mistake of 10% in $T$ makes 46% in the power.
+>>>
+F: P=\sigma AT^4 :: Stefan–Boltzmann
+F: \lambda_{max}T=2.90\times10^{-3}\text{ m K} :: Wien
+F: L=T\,\Delta S :: latent heat
+F: \frac{dp}{dT}=\frac L{T\,\Delta V} :: the line between two phases
+F: \ln\frac{p_2}{p_1}=\frac LR\left(\frac1{T_1}-\frac1{T_2}\right) :: vapour pressure
+W: Forgetting what comes **in** from the surroundings.
+W: Using $4\pi R^2$ for the sunlight that is caught. The earth catches a disc.
+W: Thinking that the temperature rises during boiling. All heat goes into the change.
+N: [1] $T$ is doubled. By which factor does the radiated power grow? = 16 ~ 0.064
+N: [1] A star shines most strongly at 290 nm. Find its temperature in K. = 10000 ~ 40.0
+N: [2] A black plate of 0.5 m² has 400 K. Find the power it radiates on both sides together (1 m² in all), in W. Give your answer to 3 significant figures. = 1451.52 ~ 6.0
+N: [2] A star has twice the radius of the sun and the same temperature. How many times as bright is it? = 4 ~ 0.016
+N: [2] A star is 81 times as bright as the sun and has the same radius. How many times as hot is it? = 3 ~ 0.012
+N: [2] Mars gets 590 W/m² and throws back 25%. Find its temperature by the simple sum, in K. Give your answer to 3 significant figures. = 210.168 ~ 0.6
+N: [2] Water boils at 373 K with $L=40.7$ kJ/mol. Find the entropy change in J/(mol K). Give your answer to 3 significant figures. = 109.115 ~ 0.6
+N: [2] In a pressure cooker there are 202 kPa. At which temperature in K does water boil? ($L=40.7$ kJ/mol, 101 kPa at 373 K) Give your answer to 3 significant figures. = 393.798 ~ 0.6
+N: [2] A substance melts with $\Delta H=6000$ J/mol and $\Delta S=20$ J/(mol K). Find its melting point in K. = 300 ~ 1.2
+C: [1] A piece of iron is heated more and more. Its glow goes | from blue to red | *from red to white | from white to red | it stays red | $\lambda_{max}$ gets shorter.
+C: [1] While water boils in an open pot, more heat makes | it hotter | *more steam at the same temperature | it boil at a lower temperature | no difference | Latent heat.
+C: [2] Without its atmosphere the earth would be | hotter on average | *colder on average, about 255 K | the same | without radiation | No greenhouse effect.
+C: [2] Two planets, one twice as far from the same star. Its temperature is lower by the factor | 2 | 4 | *$\sqrt2$ | $2^4$ | Light goes as $\frac1{d^2}$, and $T$ as its fourth root.
+C: [2] Most solids melt at a **higher** temperature under pressure. Water does not, because | it is a liquid | *ice takes more room than water | its $L$ is negative | it has hydrogen | $\Delta V<0$.
+C: [2] On the line between ice and water, both at 273 K, ice has | the same entropy as water | more entropy | *less entropy, but the same $G$ | a higher $G$ | The heat of melting pays for the difference.
+C: [2] Shiny foil keeps food warm mainly since it | conducts badly | *radiates little | is thin | holds the air | A shiny surface is a poor radiator.
+X: [2] A planet absorbs everything it gets and lies where the sunlight is $S$. Find its temperature, with $s$ for $\sigma$. (in S,s) = (S/(4*s))^(1/4)
+X: [2] Find the boiling temperature at pressure $p$, if it is $a$ at the pressure $q$. (in a,p,q,L,R) = 1/(1/a-R/L*ln(p/q))
+Q: [4] Explain the greenhouse effect with a simple model: one layer of air that lets sunlight through and absorbs all infrared.
++ the layer radiates up and down equally :: up and down|both sides|both ways
++ for balance with space the layer must radiate what comes from the sun :: balance|space|equal
++ the ground gets sunlight and as much again from the layer :: twice|double|again|sunlight and
++ so the ground is warmer, by $2^{1/4}$ :: warmer|2^|1.19|303
+A: Sunlight $J$ (after what is thrown back) reaches the ground. All infrared from the ground is caught by the layer, which radiates the same amount up and down. Seen from space only the layer radiates, so in balance it sends $J$ upwards, and therefore also $J$ downwards. The ground gets $2J$ and must radiate $2J$. So $\sigma T^4=2J$, and it is warmer by the factor $2^{1/4}=1.19$: about 303 K in place of 255. The true value, 288 K, lies between, because real air catches only a part.
+Q: [3] Why does water freeze at one sharp temperature and not little by little? Use $G$.
++ nature takes the phase with the lower $G$ :: lower|smallest|G
++ the two lines of $G$ cross at one temperature, with different slopes (entropy) :: cross|slope|entropy
++ below it all ice has the lower $G$, above it all water :: below|above
+A: At given $T$ and $p$ the phase with the lower $G$ wins. $G$ of ice and of water are two lines over the temperature with different slopes, since water has more entropy, and they cross at just one temperature. Below it ice has the lower $G$ and above it water. So the change is complete on one side and has not begun on the other.
+
+
+== th-3-2
+S: In 1827 the botanist Robert Brown saw tiny grains under his microscope dance without end. Alive? No: dust from old stone danced too. In 1905 Albert Einstein, aged 26, showed that the dance is made by molecules nobody could see, and that with a ruler and a clock one could count them. That was the end of the doubt about atoms.
+<<<
+## A drunkard's walk
+!def Random walk | In each step you go $+a$ or $-a$, with even chances, whatever you did before.
+!thm Root of N | After $N$ steps you are on average where you began, but $\overline{x^2}=Na^2$. So the typical distance is $a\sqrt N$.
+### Proof
+$x_N=x_{N-1}\pm a$. Square: $x_N^2=x_{N-1}^2\pm2ax_{N-1}+a^2$. On average the middle part cancels, so each step adds $a^2$. $\blacksquare$
+!fig {"t":"chart","x":[0,100],"y":[-24,24],"h":300,"lx":"steps","ly":"distance","xt":[[25,"25"],[64,"64"]],"yt":[[8,"8"],[-8,"−8"]],"c":[{"f":"sqrt(x)","col":"t","lab":"√N","at":90,"dy":-14},{"f":"-sqrt(x)","col":"t"},{"f":"2*sqrt(x)","col":"dim","dash":1,"lab":"95 of 100 walks stay inside","at":40,"dy":-26},{"f":"-2*sqrt(x)","col":"dim","dash":1},{"f":"2.6*sin(x/7)+1.6*sin(x/2.3)+0.05*x+0.9*sin(x*1.7)","col":"red","lab":"one walk","at":76,"dy":26}]} | Four times as many steps bring you only twice as far.
+### Worked example 1: light on its way out of the sun
+Deep in the sun light goes about 1 mm before it is thrown in a new direction. The radius is $7\times10^8$ m. How long does it take to get out?
+Step 1. In three dimensions too the distance is $l\sqrt N$. So $N=\left(\frac{7\times10^8}{10^{-3}}\right)^2=4.9\times10^{23}$ steps.
+Step 2. Total way: $4.9\times10^{20}$ m. Divide by $c$: $1.6\times10^{12}$ s.
+Step 3. That is about 50 000 years. Straight out it would be 2.3 seconds. (Better models with changing density give some ten to a hundred thousand years or more.)
+## From steps to diffusion
+!def Diffusion constant | $\overline{x^2}=2Dt$ along one direction, with $D=\dfrac{a^2}{2\tau}$ for steps $a$ every $\tau$. In three dimensions $\overline{r^2}=6Dt$.
+!thm Fick and the diffusion equation | Stuff flows from much to little: $J=-D\dfrac{\partial c}{\partial x}$. As nothing gets lost, $\dfrac{\partial c}{\partial t}=D\dfrac{\partial^2c}{\partial x^2}$.
+### Proof
+In a thin slice between $x$ and $x+dx$ the amount changes by what flows in minus what flows out: $\frac{\partial c}{\partial t}dx=J(x)-J(x+dx)=-\frac{\partial J}{\partial x}dx$. Put in Fick's law. $\blacksquare$
+Heat follows the same equation. So does the price of a share, more or less.
+### Worked example 2: how long must an egg boil?
+In an egg heat spreads with $D\approx1.3\times10^{-7}$ m²/s. A hen's egg is about 2.2 cm from the shell to the middle, an ostrich egg 7 cm. Compare the times.
+Step 1. $t\sim\frac{x^2}{D}$ times a number that is the same for both. Hen: $\frac{(0.022)^2}{1.3\times10^{-7}}=3700$ s; the number is about 0.15 for a hard egg, so 9 minutes.
+Step 2. Ostrich: $\left(\frac7{2.2}\right)^2=10.1$ times as long: about an hour and a half. That is indeed what cooks say.
+## Einstein's trick
+!thm Einstein 1905 | $D=\dfrac{k_BT}{\zeta}$, where $\zeta$ is the friction: force $=\zeta\times$ speed. For a small ball $\zeta=6\pi\eta r$.
+### Proof
+Let small balls settle under a force $F$. They drift down with $\frac F\zeta$, and diffuse back up. In balance $c\frac F\zeta=-D\frac{dc}{dx}$. But in balance Boltzmann gives $c\propto e^{-Fx/k_BT}$, so $\frac{dc}{dx}=-\frac F{k_BT}c$. Put it in: $\frac1\zeta=\frac D{k_BT}$. $\blacksquare$
+!key What shakes the grain and what slows it down are the same molecules. So shaking ($D$) and friction ($\zeta$) must belong together.
+### Worked example 3: count the atoms
+A ball with $r=0.5$ µm in water ($\eta=1.0\times10^{-3}$ Pa s, 293 K) moves in one direction by $\overline{x^2}=2.6\times10^{-11}$ m² in 30 s. Find $k_B$ and then Avogadro's number.
+Step 1. $D=\frac{2.6\times10^{-11}}{60}=4.33\times10^{-13}$ m²/s.
+Step 2. $\zeta=6\pi\times10^{-3}\times5\times10^{-7}=9.42\times10^{-9}$ kg/s.
+Step 3. $k_B=\frac{D\zeta}T=1.39\times10^{-23}$ J/K.
+Step 4. $N_A=\frac R{k_B}=5.96\times10^{23}$ per mole. Perrin did this in 1908 and got the Nobel Prize for it in 1926.
+## Noise and averages
+### Worked example 4: measure better
+One measurement has an error of 2 mm. How many do you need for 0.1 mm?
+Step 1. The sum of $N$ errors is a random walk: it grows as $\sqrt N$. The mean divides by $N$: $\frac{2}{\sqrt N}$.
+Step 2. $\sqrt N=20$, so $N=400$.
+Step 3. Ten times better costs a hundred times the work. It is the same $\sqrt N$ that makes a gas look smooth: with $10^{22}$ molecules the pressure shakes by one part in $10^{11}$.
+### Going deeper: will the drunkard come home?
+A walker in one dimension who walks for ever is sure to come back to the start. In two dimensions, on a grid of streets, as well: with probability 1. In three dimensions, not: the chance is only about 34%. George Pólya proved it in 1921. "A drunk man will find his way home, but a drunk bird may be lost for ever," as Shizuo Kakutani put it. The reason: after $N$ steps the walker is somewhere among about $N^{d/2}$ places, so the chance to be at home then is about $N^{-d/2}$. Add this up over all $N$. For $d=1$ and $d=2$ the sum grows without limit, for $d=3$ it stays finite. A theorem about a pure sum, and it decides whether molecules on a surface meet again and again, or lose each other in space.
+!exam If the question says "how long does it take to spread", think $t\propto x^2$ before anything else.
+>>>
+F: \sqrt{\overline{x^2}}=a\sqrt N :: random walk
+F: \overline{x^2}=2Dt :: diffusion in one direction
+F: \frac{\partial c}{\partial t}=D\frac{\partial^2c}{\partial x^2} :: diffusion equation
+F: D=\frac{k_BT}{6\pi\eta r} :: small ball in a liquid (Stokes–Einstein)
+F: \frac\sigma{\sqrt N} :: error of the mean of $N$ measurements
+W: Thinking that twice the time means twice the distance.
+W: Saying that the walker "should be back at 0" after many steps. The mean is 0, but the typical distance grows.
+W: Taking the diameter for the radius in $6\pi\eta r$.
+N: [1] A random walk of 400 steps of 0.5 m each. Find the typical distance in m. = 10 ~ 0.04
+N: [1] A mean of 25 measurements, each with an error of 3 g. Find the error of the mean in g. = 0.6 ~ 0.0024
+N: [2] $D=2\times10^{-9}$ m²/s. How many seconds until $\sqrt{\overline{x^2}}$ is 1 mm in one direction? = 250 ~ 1.0
+N: [2] Steps of 0.3 nm every $10^{-11}$ s in one direction. Find $D$ in m²/s. = 4.5e-09 ~ 1e-09
+N: [2] Heat needs 20 s to go through a wall of glass 3 mm thick. About how many seconds does it need for 9 mm? = 180 ~ 0.72
+N: [2] Find $D$ in m²/s for a virus of radius 50 nm in water at 293 K ($\eta=10^{-3}$ Pa s, $k_B=1.38\times10^{-23}$). Give your answer to 3 significant figures. = 4.29018e-12 ~ 6e-15
+N: [2] How likely is it to be back at the start after exactly 4 steps in one dimension? = 0.375 ~ 0.0015
+N: [2] A poll asks 1600 people and finds 50%. The error for one person is 0.5. Find the error of the result in percentage points. = 1.25 ~ 0.005
+N: [2] How many steps does a walk need so that the typical distance is 30 steps? = 900 ~ 3.6
+C: [1] The average position after many even random steps is | far to the right | *the start | $\sqrt N$ | $N$ | Left and right cancel.
+C: [1] To make a mean 3 times as exact you need | 3 times | 6 times | *9 times | 27 times | as many measurements: $\sqrt N$.
+C: [2] A ball twice as large in the same water diffuses | *half as fast ($D$ is half) | twice as fast | four times as slowly | just as fast | $D\propto\frac1r$.
+C: [2] The grains that Brown saw danced because | they were alive | the light pushed them | *molecules hit them unevenly from all sides | the water flowed | Chance makes one side win for a moment.
+C: [2] Perfume from the other end of the room reaches you in a minute. Mostly this is | diffusion | *moving air | fast molecules | gravity | Diffusion alone would take many hours or days.
+C: [2] The diffusion equation says that a peak in $c$ | grows | moves | *gets lower | splits | At a peak $\frac{\partial^2c}{\partial x^2}<0$.
+C: [2] A walker on a line has gone 10 steps to the right by luck. After 100 **more** steps you expect them on average | at 0 | *at 10 | at 20 | at $-10$ | The walk has no memory and does not make up for luck.
+X: [2] A walk goes $+a$ with probability $p$ and $-a$ with $1-p$. Find the mean position after $N$ steps. (in N,a,p) = N*a*(2*p-1)
+X: [2] Find the time for $\overline{x^2}$ in one direction to reach $L^2$. (in L,D) = L^2/(2*D)
+Q: [4] Explain how Einstein could count molecules by watching dancing grains. Which quantities must be measured?
++ the shaking and the friction come from the same molecules :: same|shaking|friction
++ $D=k_BT/6\pi\eta r$ :: D=|D =|k_B|6\pi|formula
++ measure how far grains move in a time, their radius, the temperature and how thick the liquid is :: radius|distance|time|viscos|temperature|thick
++ this gives $k_B$, and $N_A=R/k_B$ :: N_A|Avogadro|R/k
+A: The molecules both push the grain about and slow it down, so diffusion and friction are linked: $D=\frac{k_BT}{6\pi\eta r}$. One measures how far grains get in a given time ($\overline{x^2}=2Dt$), their radius, the temperature and the viscosity of the liquid. That gives $k_B$. Since $R=N_Ak_B$ is known from ordinary gases, one gets $N_A$, the number of molecules in a mole.
+Q: [3] A gambler loses ten times in a row at a fair game and says: "Now my luck must turn." Use the random walk to answer.
++ steps are independent, no memory :: independent|memory|does not know
++ the expected later change is zero :: zero|expected|even|stays
++ the mean per game comes near zero because it is divided by $N$, not because losses are made up for :: divided|N|share|per game|large
+A: Each game is a new step and does not know about the last ones. From now on the expected change is zero, so the gambler should expect to stay ten down. It is true that the **average for each game** comes close to zero after many games. But this is because the ten losses are divided by a larger and larger number, not because they are won back.

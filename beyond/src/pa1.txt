@@ -1,0 +1,447 @@
+# Fresh Beyond, Discover: Paradoxes and Infinity.
+
+== pa-1-1
+S: A hotel with endlessly many rooms, and all of them are taken. A tired guest comes to the desk. "No problem," says the man there. "I will have a room for you in a minute." He is not lying.
+<<<
+!guess A normal hotel is full, and one more guest comes. That is bad luck. What is different if the hotel has rooms 1, 2, 3 and so on for ever? | Nothing | *There is no last room | The rooms are bigger | Somebody always leaves | Everyone can move up by one, and nobody falls off the end.
+## Be the night porter
+!lab hotel
+!def Hilbert's hotel | An imaginary hotel with a room for each of the numbers 1, 2, 3, … David Hilbert told it in a lecture about 100 years ago.
+One guest: all move up by one. Room 1 is free.
+Ten guests: all move up by ten. Rooms 1 to 10 are free.
+A bus with endlessly many: everyone goes to the room with twice their number. From 1 to 2, from 2 to 4, from 3 to 6. Now all the odd rooms are free, and there are endlessly many of those.
+!key An endless set can be just as big as a part of itself. For finite things that never happens. It is how you can tell the two apart.
+## How do you compare without counting?
+There are more chairs than children in a room, or fewer, or the same number. To find out, you need not count. Everyone sits down. If no chair and no child is left over, there are equally many.
+You can do this with endless sets as well. 1 goes with 2, 2 with 4, 3 with 6, and so on. Each number has its even partner, and nobody is left over. So there are just as many even numbers as numbers altogether. That sounds wrong. But it is what "just as many" has to mean here.
+!warn "Infinity" is not a very big number. You cannot walk there, and "infinity minus infinity" has no fixed answer. In the hotel, endless guests can leave, and none are left, or five, or endlessly many. It depends on who goes.
+## Now a harder one
+Endlessly many buses come, each with endlessly many people. Even that works. Seat 3 in bus 2? Give the hotel's own guests the powers of 2, bus 1 the powers of 3, bus 2 the powers of 5, always the next prime number. Seat 3 of bus 2 gets room $5^3=125$. No two get the same room, because every number splits into primes in only one way. Many rooms even stay empty.
+>>>
+F: n\mapsto 2n :: everyone goes to twice their number, and all odd rooms are free
+W: Treating infinity as a number that you can take away from itself.
+W: Sending the new guest "to the end of the corridor". There is no end.
+N: [1] The guest in room 17 follows the order for the endless bus. Which room does he go to? = 34 ~ 0
+A: $2\times17$.
+C: [1] Ten guests come. Which order works? | Everyone one room up | *Everyone ten rooms up | Only room 1 moves | Everyone to room 10 | Then rooms 1 to 10 are free.
+C: [1] Why does this not work in a normal hotel? | The beds are too small | *The person in the last room has nowhere to go | People would complain | It is forbidden | Only an endless hotel has no last room.
+C: [2] Are there more numbers 1, 2, 3, … or more square numbers 1, 4, 9, …? | More numbers | More squares | *Equally many | You cannot say | Pair 1 with 1, 2 with 4, 3 with 9. Nobody is left over.
+N: [2] In the plan with the powers, which room does seat 2 in bus 1 get? Bus 1 has the powers of 3. = 9 ~ 0
+A: $3^2=9$.
+C: [2] Endlessly many guests leave a full endless hotel. How many are left? | None | Endlessly many | Half | *It depends on who leaves | If all odd rooms leave, the even ones are left. If all from room 6 on leave, five are left.
+C: [2] How do you find out if two sets are equally big, without counting? | You weigh them | *You make pairs and see if anyone is left over | You look which looks longer | You cannot | Like children and chairs.
+Q: [2] The hotel is full and a bus with endlessly many people comes. Explain what the porter does and why it works.
++ each guest goes to the room with twice their number :: twice|double|2n|even|times two
++ then all rooms with odd numbers are free :: odd|free|empty
++ there are endlessly many odd numbers, enough for the bus :: endless|infinite|for ever|enough
+A: He sends each guest to the room with twice their number. So all the old guests are in even rooms. All the odd rooms are now free, and there are endlessly many of them. The first in the bus gets room 1, the second room 3, the third room 5, and so on.
+
+== pa-1-2
+S: So all endless sets are equally big? That is what everyone thought. In 1891 Georg Cantor needed half a page to show that it is not true. You can do it yourself, with eight taps.
+<<<
+!guess Someone gives you an endless list and says that every possible row of 0s and 1s is on it. How can you prove them wrong? | Read the whole list | *Build one row that differs from every row on the list | Ask a computer | You cannot | And you can do it with a very simple rule.
+## Beat the list
+!lab diagonal
+Your row differs from the first one at the first place. From the second one at the second place. From the millionth one at the millionth place. So it is none of them. It is not on the list.
+!def Diagonal argument | You go down a list along the diagonal and change each entry. What comes out is on no line of the list.
+"Then I will add yours," says the other one. Do it. Now it is a new list, and the same trick gives you a new row that is missing.
+!key No list can hold them all. There are more rows of 0 and 1 than there are numbers to count them with.
+## What it means
+Numbers like 1, 2, 3 can be put in a list. Fractions as well, with a clever order. But all the points on a line, all the numbers between 0 and 1, cannot. There are more of them. So there are at least two sizes of endless.
+And it goes on. From each endless set you can make one that is bigger still. There is no biggest infinity.
+Many mathematicians were angry. One called Cantor a spoiler of the young. Hilbert said: "No one shall drive us out of the paradise that Cantor has made for us."
+## The same trick breaks computers
+In 1936 Alan Turing used it to show that there are jobs no computer can ever do. For example: look at any program and say for certain if it will ever stop. If there were such a checker, you could build a program that asks it about itself and then does the opposite. So there is no such checker.
+!note And is there a size in between the two? This question was Hilbert's number 1 in 1900. The answer is strange: with the usual rules of mathematics, it can be neither proved nor disproved.
+!warn That someone cannot find a list proves nothing. Cantor showed that there can be none, however clever you are. That is the difference between "nobody has done it" and "it cannot be done".
+>>>
+W: Changing only the first row, or changing the same place in each row. It has to be place 1 in row 1, place 2 in row 2, and so on.
+W: Thinking that adding the missing row fixes the list. The trick works again at once.
+C: [1] Row 1 begins with 0. What must your row begin with? | 0 | *1 | It does not matter | Both | Then the two are different, whatever comes after.
+C: [1] The list is: 010…, 111…, 001…. What are the first three digits of your row? | 011 | *100 | 101 | 010 | The diagonal is 0, 1, 1. Turn each one round.
+C: [1] They add your row to the list. What now? | The list is complete | *The trick gives a new row that is missing | You have lost | You need a bigger computer | It works for every list.
+N: [2] How many different rows of 0 and 1 with exactly 8 digits are there? = 256 ~ 0
+A: $2^8=256$.
+C: [2] Which of these cannot be put in a list? | The even numbers | The fractions | *All numbers between 0 and 1 | The prime numbers | Written in binary, they are endless rows of 0 and 1.
+C: [2] What did Turing show with the same trick? | Computers are slow | *There are jobs that no program can do | Computers can think | All programs stop | For example to say of every program if it will stop.
+C: [2] What is the difference between "nobody has found one" and "there is none"? | None at all | The second is ruder | *The second needs a proof that holds for every try | The first is worth more | Cantor's proof holds for lists nobody has even thought of yet.
+Q: [3] Explain why your row is surely not on the list, not even in row 5,000.
++ your row was made so that it differs from row n at place n :: differ|different|opposite|place|digit
++ so from row 5,000 it differs at place 5,000 :: 5,000|5000|five thousand
++ two rows that differ at one place are not the same :: not the same|not equal|different|cannot be
+A: My row was made so that at place 1 it differs from row 1, at place 2 from row 2, and so on. So at place 5,000 it has a different digit from row 5,000. Two rows that differ anywhere are not the same. That holds for every number, so my row is not on the list.
+
+== pa-1-3
+S: Achilles runs ten times as fast as the tortoise. It gets a start of 100 metres. A man in ancient Greece proved that he can never catch it. Everybody knew that it was false. It took 2,000 years until anyone could say exactly why.
+<<<
+!guess You walk half the way to the door, then half of the rest, then half of the rest again, and so on. Where do you end up? | Before the door, for ever | *At the door | Behind it | Nowhere | All the pieces together make exactly the whole way. The question is only how to add up endlessly many.
+## Run with him
+!lab zeno
+Zeno said: first Achilles must reach the place where the tortoise is now. Until then it has gone a bit further. So he has to go there. And again it has gone on. There are endlessly many steps. So he never gets there.
+All of it is right, up to the last sentence.
+!key Endlessly many steps do not have to take endlessly long. It depends on how fast they get smaller.
+## Add up for ever
+At 10 m and 1 m a second the steps take 10 s, 1 s, 0.1 s, 0.01 s. Together that is 11.111… seconds, and that is $\tfrac{100}{9}$. Not a moment more.
+!def Limit | The number that a sum gets as close to as you like, if you go on for long enough.
+There is a trick for it. Call the sum S. If each step is a tenth of the one before, then a tenth of S is S without its first step:
+$$\tfrac{1}{10}S=S-10$$
+So $\tfrac{9}{10}S=10$, and $S=\tfrac{100}{9}$.
+## Not every sum stops
+$1+\tfrac12+\tfrac14+\tfrac18+\dots$ gives 2. But $1+\tfrac12+\tfrac13+\tfrac14+\dots$ grows beyond every number, although the steps get as small as you like. It is just terribly slow: to get past 10 you need more than 12,000 steps. So "the steps get smaller" is not enough. They must get smaller quickly.
+!note With this you also see why 0.999… = 1. It is $\tfrac{9}{10}+\tfrac{9}{100}+\tfrac{9}{1000}+\dots$, and that sum is exactly 1. It is not "nearly 1". It is another way of writing the same number.
+!warn Is Zeno's puzzle solved now? The sum, yes. Whether space and time can really be cut up for ever, or whether there is a smallest piece, physics does not know to this day.
+>>>
+F: S=\frac{a}{1-r} :: first step a, each next one r times as big, with r between 0 and 1
+W: Thinking that endlessly many pieces must make something endlessly big.
+W: Thinking that a sum always stops growing when its steps get smaller.
+N: [1] $1+\tfrac12+\tfrac14+\tfrac18+\dots$ How much is that? = 2 ~ 0.001
+A: $\dfrac{1}{1-\frac12}=2$.
+C: [1] Which sentence in Zeno's argument is wrong? | Achilles must first reach where the tortoise was | It has gone on in the meantime | There are endlessly many steps | *So it takes for ever | Endlessly many shorter and shorter times add up to 11.1 seconds.
+N: [2] Achilles runs 10 m/s, the tortoise 2 m/s, with a start of 40 m. After how many seconds does he catch it? = 5 ~ 0.01
+A: He gains 8 m each second. $40\div8=5$.
+N: [2] A ball bounces up to half its height each time. It falls from 1 m. How many metres does it travel altogether, up and down? = 3 ~ 0.01
+A: Down 1, then $2\times(\tfrac12+\tfrac14+\dots)=2$. Together 3 m.
+C: [2] What is 0.999…? | A bit less than 1 | *Exactly 1 | The biggest number below 1 | Not a number | If it were less, there would be a number in between. There is none.
+C: [2] $1+\tfrac12+\tfrac13+\tfrac14+\dots$ What happens? | It gets to 2 | It gets to 10 and stops | *It grows past every number, very slowly | It gets smaller | Its steps do not shrink fast enough.
+C: [2] When does Achilles never catch the tortoise? | If it has a big start | *If it is at least as fast as he is | If there are endlessly many steps | Never | Then the steps do not get shorter.
+Q: [3] Explain to Zeno why Achilles does catch the tortoise.
++ there really are endlessly many steps :: endless|infinite|many steps
++ but each takes much less time than the one before :: shorter|less time|smaller|tenth
++ together they give a finite time :: together|sum|add|total|finite|11
+A: You are right that there are endlessly many steps. But each one takes only a tenth of the time of the one before. Together they give 11.11… seconds, a finite time. After that he is past it.
+
+== pa-1-4
+S: How long is the coast of Britain? Ask three books and you get three answers. None of them is wrong. The closer you look, the longer it gets.
+<<<
+!guess You measure a coast with a ruler 100 km long, then with one of 1 km. What do you get? | The same | *With the short ruler it is longer | With the long ruler it is longer | It is random | The short ruler goes into every bay that the long one jumps across.
+## Draw one yourself
+!lab flake
+Each time, every side becomes four sides, each a third as long. So the edge gets $\tfrac43$ times as long. Do that again and again, and it grows past any length. After 100 rounds an edge of one metre is already more than three billion kilometres long.
+And yet the whole thing fits on your page. The area grows as well, but ever more slowly, and stops at exactly $\tfrac85$ of the first triangle.
+!def Fractal | A shape that shows new detail however far you zoom in, often the same shape again and again.
+!key An edge without end can go round an area that is quite small.
+## A dimension in between
+Make a line three times as big: you get 3 of it. Make a square three times as big: you get 9, which is $3^2$. A cube: 27, which is $3^3$. So the dimension is the number on top.
+Now the edge of the snowflake: three times as big gives 4 copies of itself. So 3 to the power of what is 4? About 1.26. It is more than a line and less than an area.
+The west coast of Britain has about 1.25. That is a measure of how rough it is.
+## In nature
+Coasts, clouds, ferns, lightning, rivers and mountains look like this. So do your lungs. They have to bring as much air as possible close to your blood, in a small space. Folded up in your chest there is an area of about 70 m², as big as a flat.
+!note Films use fractals. A landscape can be made from one simple rule that is repeated over and over, and it looks real.
+!warn In nature it does not go on for ever. With a coast, at the latest you stop at the atoms. The endless one exists only in mathematics.
+>>>
+F: L_n=L_0\left(\tfrac43\right)^n :: the edge after n rounds
+W: Thinking that an edge without end needs an area without end.
+W: Asking "how long is this coast?" without saying how long the ruler was.
+N: [1] The triangle has 3 sides. How many sides are there after 2 rounds? = 48 ~ 0
+A: $3\times4\times4=48$.
+C: [1] What happens to the edge from round to round? | It stays | *It gets a third longer | It doubles | It gets shorter | Three thirds become four thirds.
+C: [1] What happens to the area? | It grows for ever, past everything | *It grows, but never past 1.6 times the triangle | It stays the same | It shrinks to zero | It never even leaves the circle round the triangle.
+N: [2] An edge of 27 cm. How many cm long is it after 3 rounds? = 64 ~ 0.01
+A: $27\times\tfrac{64}{27}=64$.
+C: [2] Why do two books give different lengths for the same coast? | One has made a mistake | The coast has moved | *They measured with rulers of different lengths | One measured at high tide | A shorter ruler goes into more bays.
+C: [2] Make a shape twice as big and you get 8 copies of the small one. What dimension does it have? | 2 | *3 | 4 | 8 | $2^3=8$. It is solid, like a cube.
+C: [2] Why are your lungs folded so finely? | To save air | So that they weigh less | *For a huge area in a small space | By chance | Oxygen goes into the blood only through the surface.
+Q: [2] Explain how an edge can be endlessly long and still go round a small area.
++ in each round the edge gets longer by the same factor, 4/3, without end :: 4/3|third|longer|every round|each
++ the new triangles get smaller very quickly, so the area hardly grows :: smaller|area|tiny|less
++ the whole thing always stays inside a circle :: circle|inside|page|bounded|limit
+A: In each round the edge gets a third longer, and so it grows past every length. But the triangles that are added get smaller so quickly that together they add only a limited area. The figure never leaves the circle round the first triangle.
+
+== pa-2-1
+S: "This sentence is false." If it is true, it is false. If it is false, it is true. People have been thinking about it for more than 2,000 years. Let us start with something easier: an island full of liars.
+<<<
+!guess On an island some always tell the truth and the others always lie. You ask someone: "Are you a liar?" What do they say? | Yes | *No, whoever it is | A liar says yes | It depends | The honest one says no truthfully. The liar lies and says no too. So the question is useless.
+## Find the liars
+!lab knights
+How do you get started? Suppose something and see if it goes wrong.
+"We are both liars," says Ana. Suppose she tells the truth. Then she is a liar. That is nonsense. So she lies. Then what she says is false: not both are liars. So Ben tells the truth. Done.
+!def Proof by contradiction | You suppose the opposite and show that it leads to nonsense. So the opposite was wrong.
+!key If something leads to nonsense, it was not true. Nonsense is a useful tool.
+## The sentence nobody can say
+"I am a liar" can be said by nobody on the island. Out of the mouth of an honest person it would be a lie, and out of a liar's mouth the truth.
+And in our world? There are sentences that look normal and are neither true nor false. They talk about themselves. The words are fine, the grammar is fine, and still there is nothing in them.
+## The barber
+In a village the barber shaves everyone who does not shave himself, and nobody else. Who shaves the barber? If he does it himself, he may not. If he does not, he must. The answer: there is no such barber. That sounds like a joke. But in 1901 Bertrand Russell found the same crack in the foundations of mathematics: the set of all sets that do not contain themselves. It took years to repair it.
+Then, in 1931, Kurt Gödel built a sentence of arithmetic that says: "I cannot be proved." If it is false, then something false can be proved. So it is true, and cannot be proved. In every strong enough system of rules there are such sentences.
+!note Raymond Smullyan, a mathematician who was also a magician, invented hundreds of puzzles about such islands. In the end they lead the reader to Gödel, without a single formula.
+!warn In real life people do not lie always or never. These puzzles practise thinking, not judging people.
+>>>
+W: Turning "both are liars" round into "both tell the truth". The opposite is: at least one tells the truth.
+W: Forgetting that a liar's sentence must be false.
+C: [1] Someone on the island says: "2 + 2 = 5." What are they? | Honest | *A liar | You cannot know | Bad at sums | Honest ones say only true things there.
+C: [1] What is the opposite of "all are liars"? | Nobody is a liar | *At least one is not a liar | All are honest | Most are honest | One is enough to make it false.
+C: [2] Ana says: "Ben and I are of different kinds." What do you know for certain? | Ana is honest | Ana is a liar | Ben is honest | *Ben is a liar | If Ana is honest, he is different, a liar. If she lies, they are the same, so he is a liar too.
+C: [2] Ana says: "At least one of us two is a liar." What are they? | Both honest | Both liars | *Ana honest, Ben a liar | Ana a liar, Ben honest | If she lied, there would be no liar, but she would be one.
+C: [2] Who shaves the barber? | He himself | His wife | Nobody | *There can be no such barber | The description contradicts itself.
+N: [2] There are 3 people, each honest or a liar. How many cases do you have to check at most? = 8 ~ 0
+A: $2^3=8$.
+C: [2] You stand where the road forks. One way is right. Someone from the island is there, and you do not know which kind. What do you ask? | "Are you honest?" | "Is left right?" | *"Would you say yes if I asked you whether left is right?" | "How are you?" | A liar must lie about his own lie. That makes it true again.
+Q: [2] Explain why nobody on the island can say "I am a liar."
++ an honest person would be saying something false :: honest|truth|false
++ a liar would be saying something true :: liar|true
++ both are against the rule :: neither|both|against|cannot|rule
+A: If an honest person said it, it would be false, and honest people say nothing false. If a liar said it, it would be true, and liars say nothing true. So neither of them can say it.
+
+== pa-2-2
+S: Take a number. If it is even, halve it. If it is odd, times 3 and plus 1. A child of ten can do it. Why you always end up at 1, not one person on Earth can tell you.
+<<<
+!guess Begin with 6. You get 3, 10, 5, 16, 8, 4, 2, 1. How many steps does 27 need? | 9 | 27 | *111 | It never ends | It goes up to 9,232 on the way. Its neighbour 28 needs only 18.
+## Let it hail
+!lab hail
+They are called hailstone numbers, because they go up and down like hail in a cloud before they fall to the ground.
+!def Collatz conjecture | The guess that every number ends at 1. Lothar Collatz thought of it in 1937.
+Computers have tried every starting number up to $2^{71}$, more than two thousand billion billion. Every one of them ended at 1.
+!key A thousand examples are not a proof. Not even $2^{71}$ are.
+## Why is that not enough?
+Because in mathematics "all" means all. There have been guesses that were right for a very long time and then wrong. Take $n^2+n+41$. Put in 0, 1, 2, 3 and so on: 41, 43, 47, 53, always a prime number. Up to 39. At 40 it is $1681=41\times41$.
+Others go wrong much later. In 1919 George Pólya guessed something about prime factors, and it was right for every number that anybody tried. The first number for which it is false is above 900 million.
+## What could go wrong
+Two things. Perhaps there is a number that climbs for ever. Or there is a ring somewhere that goes round and never reaches 1. If there is one, it must be gigantic: that much has been proved.
+Feeling says that it must come down. After an odd number always comes an even one, so you halve at least once for each time you multiply by 3. On average you halve twice. That makes $\tfrac34$ each time. But "on average" is no proof either.
+!note In 2019 Terence Tao proved: almost all numbers come down almost all the way. That is the best anybody has. He himself says that the last step is still far off.
+!warn Paul Erdős said that mathematics may not be ready for such problems. Play with it by all means. But do not lose a year over it, as others have.
+>>>
+W: Taking many examples for a proof.
+W: Thinking that an easy question must have an easy answer.
+N: [1] What comes after 7? = 22 ~ 0
+A: 7 is odd: $3\times7+1=22$.
+N: [1] How many steps from 8 to 1? = 3 ~ 0
+A: $8\to4\to2\to1$.
+C: [1] After an odd number comes … | always an odd one | *always an even one | sometimes this, sometimes that | 1 | Three times odd is odd, plus 1 is even.
+C: [2] What do the numbers checked by computer prove? | That it is always true | *Only that those numbers end at 1 | That it is false | Nothing at all | There are always endlessly many more.
+N: [2] $n^2+n+41$ for n = 5. Which prime number is it? = 71 ~ 0
+A: $25+5+41=71$.
+C: [2] What would be enough to show that the guess is false? | A thousand numbers that need long | *One single number that never reaches 1 | A bigger computer | Nothing can | One counterexample is enough. And yet no number of examples is enough to prove it.
+C: [2] Which start is quickest down to 1? | 27 | 63 | *64 | 65 | It is a power of 2, so you only halve.
+Q: [2] A friend says: "It worked for a billion numbers, so it is always true." What do you answer?
++ there are endlessly many numbers, so a billion is almost nothing :: endless|infinite|more|nothing|rest
++ there have been guesses that went wrong only very late :: late|wrong|counterexample|example|before
++ only a proof covers all of them :: proof|prove|reason|all
+A: There are endlessly many numbers, so you have hardly begun. There have been guesses that were right for hundreds of millions of numbers and then wrong. You can only be sure with a proof, a reason that holds for all of them at once.
+
+== pa-2-3
+S: In 1852 a young man in London colours in a map of the counties of England. Four colours are enough. He asks his brother: is that always so? The answer takes 124 years.
+<<<
+!guess How many colours do you need so that no two neighbours are the same, for any map at all? | 3 | *4 | 5 | It depends, sometimes 100 | Four are always enough. Three are sometimes too few.
+## Colour it in
+!lab fourcol
+!def Neighbours | Countries that share a piece of border. A single point where corners meet does not count.
+Why are three too few? Think of a country with three others round it that all touch each other. Four countries, and each touches each. So each needs its own colour. Luxembourg is like that, with Belgium, France and Germany.
+!key Showing that you need four is easy: one example will do. Showing that four are always enough is hard: it must hold for every map that anybody could ever draw.
+## The borders do not matter
+A map can be made simpler. Draw a dot for each country and a line between neighbours. Now it is a net, and you colour the dots.
+This helps with quite other things. Dots are exams, a line means "somebody takes both", and colours are the times. Or dots are radio masts, lines mean "too near", and colours are channels. For such nets four are not always enough, because the lines may cross.
+## The first proof by computer
+In 1879 Alfred Kempe published a proof. It was believed for eleven years. Then someone found the mistake. In 1976 Kenneth Appel and Wolfgang Haken did it: they showed that every map must contain at least one of nearly 2,000 special pieces, and let a computer check every single piece, for more than a thousand hours.
+Many were angry. Is it a proof if no human can read all of it? Since then others have done it again in other ways, and other programs have checked those. Nobody doubts it now. But a short proof that you can understand has still not been found.
+!note Map makers hardly noticed. They like to use more than four colours anyway, because it looks nicer.
+!warn It holds for maps on paper and on a globe. On a ring like a doughnut, you may need seven.
+>>>
+W: Counting two countries as neighbours if they touch only at one point.
+W: Thinking that a map with 100 countries needs more colours than one with 10.
+C: [1] A chess board is a map with 64 countries. How many colours does it need? | 1 | *2 | 4 | 64 | Corners do not count, so two are enough.
+C: [1] What is enough to show that three colours are too few? | *One map that needs four | A thousand maps | A proof for all maps | A computer | One example that does not work.
+N: [1] Four countries, and each touches each of the others. How many colours do you need? = 4 ~ 0
+A: No two may be the same.
+C: [2] Dots are exams, and a line means: somebody takes both. What do the colours stand for? | The rooms | The teachers | *The times | The marks | Exams with a line between them must not be at the same time.
+C: [2] Why were many people unhappy about the proof of 1976? | It was wrong | It was too short | *No human could check all of it by hand | It was in German | A computer had gone through the cases.
+N: [2] A ring of 5 countries round nothing: each touches only the two beside it. How many colours do you need at least? = 3 ~ 0
+A: With two they would have to alternate, and with an odd number that does not work out.
+N: [2] In the middle of that ring lies another country that touches all five. How many colours now? = 4 ~ 0
+A: Three for the ring, and a fourth for the middle.
+Q: [2] Explain why it is easy to show that three colours are not enough, but hard to show that four always are.
++ for "not enough" one single map is enough :: one|example|single|map
++ for "always enough" it must hold for all maps :: all|every|any
++ and there are endlessly many of them :: endless|infinite|many|never
+A: To show that three are not enough, you need only one map that needs four. But "four are always enough" is a claim about every map there could ever be, and there are endlessly many. You cannot try them all. You need a reason that covers all of them.
+
+== pa-2-4
+S: Königsberg, 1736. A river, two islands, seven bridges. On Sundays people try to walk across each one exactly once. Nobody can do it. A man in another city takes a pen and explains why. With that, a new part of mathematics begins.
+<<<
+!guess To find out whether it can be done, what do you need to know about the town? | How long the bridges are | How wide the river is | *Only what each bridge joins to what | Where the walk begins | Lengths and shapes do not matter. That was the new thought.
+## Walk it
+!lab euler
+Leonhard Euler thought like this. Whenever you pass through a place, you use two bridges: one in, one out. So every place you only pass through needs an even number of bridges. Only at the start and at the end may it be odd.
+!def Graph | A net of dots and lines. What counts is only what is joined to what.
+!key Count the places with an odd number of ways. None: you can, and you end where you began. Two: you can, from one to the other. More than two: it cannot be done.
+In Königsberg there were four, and all four were odd: 5, 3, 3 and 3. So it cannot be done. Nobody need ever try again.
+## A new kind of answer
+Before that, people tried routes. You could try for a hundred years and still not be sure. Euler did not try one. He found a reason that shuts out all routes at once.
+## Nets everywhere
+Friends, web pages, underground lines, nerve cells and the spread of illnesses are nets. The machine that ranks web pages, the app that finds your way and the one that suggests new friends all grew from this.
+A postman or a snow plough wants just this: down every street once if possible, and home again. Where that does not work, you look for the shortest way to go twice.
+But careful: "each street once" is easy. "Each house once, by the shortest way" is one of the hardest problems there are. One word, and a problem that takes a second becomes one that takes for ever.
+!note Two of the seven bridges were destroyed in the war. The town is now called Kaliningrad. With the bridges that stand there today, the walk can be done, but it does not end where it began.
+!warn The rule needs one more thing: the net must hang together. If there is an island without a bridge, you cannot get there at all.
+>>>
+W: Counting the bridges altogether. What counts is how many there are at each place.
+W: Thinking that you must always end where you started. With two odd places you begin at the one and end at the other.
+C: [1] At a place that you only pass through, how many bridges must there be? | An odd number | *An even number | Two exactly | It does not matter | For each way in you need a way out.
+C: [1] A net has two odd places. Where do you begin? | Anywhere | *At one of the two | In the middle | It cannot be done | And you end at the other.
+C: [1] In Königsberg four places were odd. You build one more bridge between two of them. Can it be done now? | *Yes | No | Only at night | Only backwards | Only two odd ones are left.
+N: [2] A square with both diagonals, but the diagonals do not meet in a dot. How many of its 4 corners are odd? = 4 ~ 0
+A: Three lines meet at each corner. So you cannot draw it in one go.
+C: [2] You add up the number of lines at each dot. What is always true of the sum? | It is odd | *It is even | It is a prime | Nothing | Every line has two ends, so it is counted twice.
+N: [2] A net has 6 dots with 3 lines at each. How many lines are there? = 9 ~ 0
+A: $6\times3\div2=9$.
+C: [2] What was new about Euler's answer? | He knew the town well | He had tried all the routes | *One reason shut out all routes at once | He built a bridge | He did not need to try even one.
+Q: [3] Explain why the walk in Königsberg could not be done.
++ each time you pass through a place you use two bridges :: two|in and out|pair|even
++ so only the start and the end may have an odd number :: start|end|odd
++ but all four places had an odd number :: four|all|odd
+A: Each time you pass through a place you come in by one bridge and leave by another. So you use them in pairs. Only at the start and at the end can one be left over, so at most two places may be odd. In Königsberg all four were odd. So it cannot be done.
+
+== pa-3-1
+S: There are 23 people on a football field: two teams and the referee. I bet that two of them have the same birthday. Would you bet against me? You should not.
+<<<
+!guess How many people must be in a room so that it is as likely as not that two share a birthday? | *23 | 57 | 183 | 366 | Hardly anyone believes it at first. It is not about your birthday, but about any two.
+## Fill the room
+!lab birthday
+Why do most people say 183? They think of themselves: how many others until one has my birthday? But nobody asked that. Anyone may match with anyone.
+!key With 23 people there are 253 pairs. Each pair is a chance.
+## Work it out backwards
+It is easier to work out that nobody matches. The first can have any day. The second must miss one day: $\tfrac{364}{365}$. The third must miss two: $\tfrac{363}{365}$. And so on.
+$$\tfrac{364}{365}\times\tfrac{363}{365}\times\dots\times\tfrac{343}{365}\approx0.493$$
+So with 23 people it stays without a match in 49.3% of cases. And with one in 50.7%. With 57 people it is already 99%.
+!def Complement | The chance that something does not happen. Often it is easier to work out, and then you take it away from 1.
+## What it is good for
+Computers give each file a short number, a kind of fingerprint. Two files with the same number would be a disaster. You might think: with a million possible numbers there is room for hundreds of thousands of files. No. At about 1,200 it is already even odds. So the fingerprints must be very long.
+And the same with "What a coincidence!" You meet your neighbour on holiday. How unlikely! But you know hundreds of people, and you would have been just as surprised by any of them, in any place, on any day. There are so many pairs that something like it has to happen now and then.
+!note For someone to share your own birthday with even odds, you do need 253 other people. It is another question, and it has another answer.
+!warn Birthdays are not spread quite evenly over the year. That makes a match a bit more likely, not less.
+>>>
+F: \text{pairs}=\frac{n(n-1)}{2} :: how many pairs there are among n people
+W: Mixing up "someone like me" with "any two alike".
+W: Taking a coincidence for a sign, without counting how many there could have been.
+N: [1] How many pairs are there among 10 people? = 45 ~ 0
+A: $\frac{10\times9}{2}=45$.
+C: [1] Why are 23 people enough? | People are born in summer | *There are 253 pairs, and each can match | It is a trick | The year is short | Pairs grow much faster than people.
+N: [1] How many people do you need to be completely sure that two match? Take a year of 366 days. = 367 ~ 0
+A: With 366 each could still have a different day. One more, and it must happen.
+N: [2] How likely is it that two people have different birthdays? In per cent, to one decimal place, with 365 days. = 99.7 ~ 0.05
+A: $364\div365=0.99726$.
+C: [2] Twice as many people. How many times as many pairs, roughly? | Twice | *Four times | Eight times | The same | It grows with the square.
+C: [2] There are 30 children in a class. You find no match. What do you say? | The rule is wrong | Someone is lying | *It happens, in about 3 classes out of 10 | It is impossible | With 30 the chance of a match is 71%.
+C: [2] You dream of a friend, and the next day she rings. What should you ask? | How she knew | *How often you dreamed of someone who did not ring | What it means | Nothing | You remember the hits and forget the rest.
+Q: [2] Explain why you need only 23 people and not 183.
++ any two may match, not only with me :: any two|anyone|not only|not me|each other
++ among 23 people there are 253 pairs :: 253|pairs
++ each pair has a small chance, and together that is a lot :: chance|together|add|many
+A: It is not about someone having my birthday. Any two may match. Among 23 people there are 253 pairs, and each pair has a chance of 1 in 365. So many small chances together make about a half.
+
+== pa-3-2
+S: Ana is taller than Ben, and Ben is taller than Cem. So Ana is taller than Cem. It is so obvious that nobody ever says it. For these four dice it is false.
+<<<
+!guess Green beats blue most of the time. Blue beats gold most of the time. What about green and gold? | Green beats gold for certain | Gold beats green for certain | *You cannot know from that | It is a draw | With heights you could know. With dice you cannot.
+## You choose second
+!lab oddice
+| Die | Its faces |
+| Green | 4 4 4 4 0 0 |
+| Blue | 3 3 3 3 3 3 |
+| Gold | 6 6 2 2 2 2 |
+| Pink | 5 5 5 1 1 1 |
+Green beats blue, whenever it shows a 4: 4 times out of 6. Blue beats gold, whenever gold shows a 2: 4 out of 6. Gold beats pink, and pink beats green, each in two cases out of three. A circle!
+!def Transitive | If A comes before B, and B before C, then A comes before C. Being taller is transitive. "Usually beats" is not.
+!key Whoever chooses second always wins in the long run. There is no best die, only a best answer.
+Bradley Efron, a statistician, thought of these dice. The rich investor Warren Buffett is said to have offered them to Bill Gates for a game. Gates looked at them for a while and said: "You choose first."
+## Circles in life
+Rock, paper, scissors is the shortest circle. On the coast of California there are lizards with three colours of throat. Orange ones drive out blue ones, blue ones keep off yellow ones, and yellow ones sneak past the orange ones. None of them ever wins for good, so there are always all three.
+In sport it is normal: A beats B, B beats C, C beats A. So "they beat the champions" does not mean that they are better.
+And with votes it happens too: a majority wants A rather than B, a majority B rather than C, and a majority C rather than A. Then whoever sets the order of the votes decides who wins.
+!note Look at averages: each die has its own, and the fair-looking blue one has 3 exactly. Pink has 3 as well, and still loses to nobody but gold. The average does not tell you who wins.
+!warn Two out of three is not always. In a single throw you can lose with the better die. That is why you play often.
+>>>
+W: Thinking that there must always be a best one.
+W: Comparing only the averages.
+N: [1] Green shows a 4 on four of its six faces. How often does it beat blue in 600 throws, on average? = 400 ~ 0
+A: $\tfrac46\times600$.
+C: [1] The other one takes pink. Which do you take? | Green | Blue | *Gold | Pink too | Gold beats pink in two cases out of three.
+C: [1] Which of these is transitive? | *Being older | Beating someone at football | Being friends with someone | Being in love with someone | Older than someone older is older still.
+C: [2] Why does Gates say: "You choose first"? | To be polite | *For every die there is one that beats it | He wants to lose | Green is the best | The second one always has the right answer.
+N: [2] What is the average of the green die? Two decimal places. = 2.67 ~ 0.01
+A: $16\div6\approx2.67$.
+N: [2] Gold against pink. Gold wins with a 6 (chance 1/3), or with a 2 against a 1 (chance 2/3 × 1/2). How many per cent is that together? = 66.7 ~ 0.1
+A: $\tfrac13+\tfrac13=\tfrac23$.
+C: [2] Three friends vote, and a majority likes A more than B, B more than C, and C more than A. What does that show? | Someone has miscounted | *What a group wants can go in a circle, although each person is clear | They are stupid | A should win | Each one has a clear order. Only the group has not.
+Q: [2] Explain why there is no best die among the four.
++ for each die there is another that beats it :: each|every|another|beats
++ they stand in a circle: green, blue, gold, pink, and back to green :: circle|round|back|loop
++ so it depends on what the other one has chosen :: depends|second|other|choose
+A: Green beats blue, blue beats gold, gold beats pink, and pink beats green again. So for each die there is another that beats it. Which one is good depends on what the other person has taken.
+
+== pa-3-3
+S: Count your friends. Then ask your friends how many they have. For most people the answer is a little sad: they have more. Do not worry. It is so for nearly everyone, and it has nothing to do with you.
+<<<
+!guess How can most people have fewer friends than their friends do? | People lie about it | *Popular people are friends with many, so they are counted many times | It is impossible | Most people are shy | Someone with 100 friends turns up on 100 lists. Someone with one friend on one.
+## Make friends
+!lab friends
+!def Friendship paradox | On average your friends have more friends than you do. Scott Feld worked it out in 1991.
+Look at the star: one in the middle who knows everyone, and seven who know only that one. Those seven have 1 friend each, and that friend has 7. For seven out of eight people it is true.
+!key If you count by meeting someone, you meet the big ones too often.
+## The same trap everywhere
+How full are buses? The company says: 20 people on average. You say: they are always packed! Both are right. Of a bus with 60 people, 60 tell of it. Of an empty bus, nobody does.
+How big are school classes? If you ask the children, they are bigger than if you ask the school. More children sit in the big ones.
+And why is everyone at the gym so fit? Because the ones who come every day are there each time you come, and the ones who come once a year are not.
+!def Sampling bias | You think you have asked just anybody. But some had a better chance of being asked than others.
+## And what it is good for
+You have only a few doses of a vaccine and do not know who has the most contacts. So ask any people you like to name a friend, and vaccinate the friends. They have more contacts on average. In 2010 researchers used it at Harvard: the friends got the flu about two weeks earlier than the others. Whoever watched them was warned in time.
+!note On the internet it is much stronger still, because there a few have millions of followers.
+!warn "On average" does not mean everyone. If you are the one with the most friends, then your friends have fewer than you.
+>>>
+F: \text{average over friends}=\frac{\text{mean of }d^2}{\text{mean of }d} :: d is how many friends each has; it is at least as big as the mean of d
+W: Taking it personally. It is arithmetic.
+W: Asking whoever happens to be there, and thinking that it holds for all.
+C: [1] When do your friends have just as many as you, for everyone? | Never | *If everyone has equally many friends | If nobody has any enemies | In big groups | Then nobody is counted more often than anyone else.
+N: [1] Ana has 7 friends, and seven others know only Ana. How many friends does a person have on average, over all 8? = 1.75 ~ 0.01
+A: $(7+7\times1)\div8=1.75$.
+C: [1] Why do buses seem fuller to you than the company says? | The company lies | You are unlucky | *More people sit in the full ones, so more people tell of them | Buses are small | The empty one has nobody who could tell of it.
+N: [2] Two classes: one with 10 children, one with 30. The school says 20 on average. What do the children say on average? = 25 ~ 0
+A: 10 say "10" and 30 say "30". $(100+900)\div40=25$.
+C: [2] You want to know how long people stay in a hospital, and you ask everyone who lies there today. What goes wrong? | Nothing | *Those who stay long are there more often, so the result is too long | They do not know | It is too short | Someone with one night is almost never caught.
+C: [2] You have 100 vaccine doses. Whom do you give them to? | Whoever comes first | 100 people picked at random | *A friend of each of 100 people picked at random | 100 doctors' children | Friends have more contacts on average.
+C: [2] A magazine asks its readers if reading is important. 95% say yes. What do you learn? | Reading is important | 95% of people read | *What people think who read this magazine | Nothing at all is wrong | Whoever does not read was never asked.
+Q: [2] Explain why your friends have more friends than you, on average.
++ people with many friends are on many lists :: many|popular|lists|often|counted
++ people with few friends are on few lists :: few|less|rare
++ so when you look at friends, you mostly meet the popular ones :: more likely|mostly|meet|average|bias
+A: Someone with many friends is on many people's lists. Someone with few is on few. So if you look at your friends, you are more likely to meet the popular ones. That is why their average is higher.
+
+== pa-3-4
+S: Two hospitals. In one 90% get well, in the other 84%. Where do you go? Careful. It can be that the second one is better for every single patient.
+<<<
+!guess Hospital A is better with easy cases and better with hard ones. Can B still have the better total? | No, never | *Yes, if A gets the harder cases | Only if someone cheats | Only for small numbers | All the numbers are right. Only the question was wrong.
+## Hand out the patients
+!lab simpson
+!def Simpson's paradox | Something is true in every group and turns round when you throw the groups together.
+How can that be? The total is a mixture. If A has mostly hard cases, its total lies near its number for hard cases. If B has mostly easy ones, its total lies near that for easy cases. You are no longer comparing hospitals. You are comparing patients.
+!key Before you compare two averages, ask: are the same kinds of people in them?
+## It really happened
+In 1973 the University of Berkeley in California took 44% of the men who applied and only 35% of the women. It looked clearly unfair. So people looked closer, department by department. There, women did about as well as men, in some even better. The explanation: women had applied more often to departments that took hardly anybody, man or woman.
+In 1986 doctors compared two treatments for kidney stones.
+| | Treatment A | Treatment B |
+| Small stones | 93% | 87% |
+| Large stones | 73% | 69% |
+| All together | 78% | 83% |
+A was better for small stones and better for large ones. But the doctors had used A mostly for the hard cases.
+## So what do you do?
+Split up or not? The numbers alone do not tell you. You have to know how it came about. With patients it is clear: how bad a case is comes before the choice of hospital. So you must split. If something is a result of the treatment, you must not.
+!note The best protection is a coin. If chance decides who gets which treatment, both groups have equally many hard cases. That is why new medicines are tested like that.
+!warn Whoever wants to fool you can choose whichever total suits them. All their numbers can be right. So always ask what is hidden inside.
+>>>
+F: \text{total}=\text{share}_1\cdot p_1+\text{share}_2\cdot p_2 :: a mixture, pulled towards the bigger group
+W: Comparing totals without asking who is in them.
+W: Thinking that somebody must have worked it out wrongly. Every number is right.
+N: [1] 80% of A's patients are hard cases, and 70% of those get well. Of the easy ones 95% do. How many per cent get well altogether? = 75 ~ 0.01
+A: $0.8\times70+0.2\times95=56+19=75$.
+C: [1] How can the better hospital have the worse total? | It works badly | *It gets more of the hard cases | It is smaller | It is dearer | The total then lies near its number for hard cases.
+N: [2] B has 10% hard cases, of whom 60% get well, and of the easy ones 90%. How many per cent altogether? = 87 ~ 0.01
+A: $0.1\times60+0.9\times90=6+81=87$.
+C: [2] What was the explanation at Berkeley? | Women had worse marks | Somebody miscounted | *Women applied more often where hardly anybody got in | There were fewer women | Department by department the difference was mostly gone.
+C: [2] Why does a coin decide in a good test of a medicine? | It is quicker | It is fairer to the doctors | *So that both groups have equally many hard cases | So that nobody knows why | Then there is nothing hidden left in the mixture.
+C: [2] A school has better results than another. What do you ask first? | How old it is | *Which children go there | What colour it is | How big it is | Perhaps the other one takes on harder jobs.
+C: [2] In every age group fewer people die in country A than in B. But in total more die in A. What is likely? | A counts wrongly | *There are more old people in A | A has bad doctors | B is lying | Old people die more often everywhere.
+Q: [3] Explain how hospital A can be better for all patients and still have a worse total.
++ A gets mostly hard cases and B mostly easy ones :: hard|easy|cases|mostly|more
++ hard cases get well less often everywhere :: less|worse|lower|everywhere|both
++ so A's total is pulled down although it is better in each group :: total|average|pulled|down|although|each
+A: Hard cases get well less often, in both hospitals. If A gets mostly hard cases and B mostly easy ones, then A's total is pulled down and B's is pulled up. So B looks better in the total, although A does better in each of the two groups.

@@ -1,0 +1,69 @@
+{
+ "course": "el",
+ "part": "el-a",
+ "files": [
+  "src/el1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Currents that obey",
+   "lectures": [
+    {
+     "id": "el-1-1",
+     "code": "1.1",
+     "title": "Two laws for every circuit",
+     "blurb": "Kirchhoff, Thévenin and bridges",
+     "mins": 45
+    },
+    {
+     "id": "el-1-2",
+     "code": "1.2",
+     "title": "Parts that remember",
+     "blurb": "Capacitors, coils and resonance",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Parts that decide",
+   "lectures": [
+    {
+     "id": "el-2-1",
+     "code": "2.1",
+     "title": "Sand that switches",
+     "blurb": "Diodes and transistors",
+     "mins": 50
+    },
+    {
+     "id": "el-2-2",
+     "code": "2.2",
+     "title": "Feedback",
+     "blurb": "Operational amplifiers and control",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Numbers and waves",
+   "lectures": [
+    {
+     "id": "el-3-1",
+     "code": "3.1",
+     "title": "Thinking with switches",
+     "blurb": "Logic, adders and memory",
+     "mins": 45
+    },
+    {
+     "id": "el-3-2",
+     "code": "3.2",
+     "title": "Voices through the air",
+     "blurb": "Sampling, noise and radio",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}

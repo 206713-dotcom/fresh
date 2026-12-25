@@ -1,0 +1,463 @@
+# Fresh Beyond, Electricity and Magnetism.
+
+== em-1-1
+S: A charge fills the space around it with something real: a field that is ready to push any other charge. Adding up the field of many charges can be hard work. Gauss found a shortcut so strong that it solves whole problems in two lines, if you spot the symmetry.
+<<<
+## From force to field
+Two point charges push each other with $F=\dfrac1{4\pi\varepsilon_0}\dfrac{q_1q_2}{r^2}$, where $\dfrac1{4\pi\varepsilon_0}=8.99\times10^9$ N m² C⁻².
+!def Electric field | $\mathbf E=\mathbf F/q$, the force on a small test charge for each coulomb. A point charge $Q$ makes $\mathbf E=\dfrac1{4\pi\varepsilon_0}\dfrac Q{r^2}\hat{\mathbf r}$.
+Fields simply add, as arrows. This is the **principle of superposition**. For a charge spread over a body, cut it into small pieces $dq$ and integrate.
+### Worked example 1: on the axis of a ring
+A thin ring of radius $R$ carries the charge $Q$. Find the field on its axis at a distance $x$ from the centre.
+Step 1. Every piece $dq$ is at the same distance $s=\sqrt{x^2+R^2}$ and makes $dE=\frac1{4\pi\varepsilon_0}\frac{dq}{s^2}$.
+Step 2. The parts across the axis cancel in pairs. The part along it is $dE\cos\alpha$ with $\cos\alpha=\frac xs$.
+Step 3. $E=\dfrac1{4\pi\varepsilon_0}\dfrac{Qx}{(x^2+R^2)^{3/2}}$.
+Step 4. Check the ends. At $x=0$ it is zero, as it must be by symmetry. For $x\gg R$ it is $\frac1{4\pi\varepsilon_0}\frac Q{x^2}$: from far away a ring is a point.
+!key Test every answer in a case you already know.
+## Flux and Gauss's law
+!def Flux | $\Phi=\displaystyle\int\mathbf E\cdot d\mathbf A$. It counts how much field goes out through a surface. For a flat area and an even field, $\Phi=EA\cos\theta$, with $\theta$ from the normal.
+!thm Gauss's law | For every closed surface, $\displaystyle\oint\mathbf E\cdot d\mathbf A=\frac{Q_{\text{inside}}}{\varepsilon_0}$.
+### Why it is true: the inverse square
+Take a sphere of radius $r$ round a point charge. The field is $\frac Q{4\pi\varepsilon_0r^2}$ and the area is $4\pi r^2$. The $r^2$ cancels, so the flux is $\frac Q{\varepsilon_0}$ for **any** sphere. For a bumpy surface, a tilted patch is larger by $\frac1{\cos\theta}$, but only $E\cos\theta$ goes through it, so nothing changes. A charge outside sends its lines in at one side and out at the other: total zero. Superposition does the rest.
+!warn Gauss's law is always true, but it gives you $E$ only when symmetry lets you take $E$ out of the integral: spheres, long cylinders and wide planes.
+### Worked example 2: a charged ball
+A ball of radius $R$ has the charge $Q$ spread evenly through it. Find $E$ inside and outside.
+Step 1. By symmetry $\mathbf E$ points outwards and depends only on $r$. Take a sphere of radius $r$: $E\cdot4\pi r^2=\frac{Q_{in}}{\varepsilon_0}$.
+Step 2. Outside, $Q_{in}=Q$, so $E=\frac Q{4\pi\varepsilon_0r^2}$: the same as a point charge.
+Step 3. Inside, $Q_{in}=Q\frac{r^3}{R^3}$, so $E=\dfrac{Qr}{4\pi\varepsilon_0R^3}$. It grows evenly from zero at the centre.
+!fig {"t":"chart","x":[0,4],"y":[0,1.2],"h":260,"lx":"r","ly":"E","c":[{"f":"x","from":0,"to":1,"col":"t"},{"f":"1/x^2","from":1,"to":4,"col":"t"}],"v":[{"x":1,"y1":1,"lab":""}],"pts":[{"x":1,"y":1,"lab":"largest at the surface"}],"xt":[[1,"R"],[2,"2R"],[3,"3R"]]} | Inside a charged ball the field rises in a straight line. Outside it falls as one over the square.
+### Worked example 3: a long wire
+A long straight wire has $\lambda$ coulombs on every metre. Find the field at distance $r$.
+Step 1. Take a cylinder of radius $r$ and length $\ell$ round the wire. The field goes out through the curved side only.
+Step 2. $E\cdot2\pi r\ell=\frac{\lambda\ell}{\varepsilon_0}$, so $E=\dfrac\lambda{2\pi\varepsilon_0r}$. It falls as $1/r$, not $1/r^2$.
+### Worked example 4: a wide plate, and two of them
+A large flat sheet has $\sigma$ coulombs on every square metre. Find the field. Then put a second sheet with $-\sigma$ opposite it.
+Step 1. Take a flat box that sticks through the sheet, with lids of area $A$. Flux leaves through both lids: $2EA=\frac{\sigma A}{\varepsilon_0}$.
+Step 2. $E=\dfrac\sigma{2\varepsilon_0}$, however far away you are (as long as the sheet looks wide).
+Step 3. Two sheets with $\pm\sigma$: between them the fields add to $\dfrac\sigma{\varepsilon_0}$. Outside they cancel.
+## Conductors
+In a metal some electrons are free. If there were a field inside, they would move until there was none. So at rest:
+- $\mathbf E=0$ inside the metal, and all extra charge sits on the surface.
+- Just outside, $\mathbf E$ is at right angles to the surface with $E=\dfrac\sigma{\varepsilon_0}$.
+- A hollow in the metal with no charge in it has no field at all. This is a **Faraday cage**, and it is why you are safe in a car in a thunderstorm.
+### Going deeper: the law at a point
+Shrink the closed surface round one point, and divide by its volume. Gauss's law becomes $\nabla\cdot\mathbf E=\dfrac\rho{\varepsilon_0}$, the first of Maxwell's equations. The left side is the divergence from Calculus 3, and the step from one form to the other is the divergence theorem. How exact is the inverse square? If the force went as $1/r^{2+\delta}$ there would be a small field inside a charged metal shell. Nobody has ever found one, and $\delta$ is smaller than about $10^{-16}$.
+!exam Say what surface you use and why $E$ is constant on it. That sentence carries a mark, and it is the real physics.
+>>>
+F: \oint\mathbf E\cdot d\mathbf A=\frac{Q_{in}}{\varepsilon_0} :: Gauss's law
+F: E=\frac Q{4\pi\varepsilon_0r^2} :: point charge, or outside any round body
+F: E=\frac\lambda{2\pi\varepsilon_0r} :: long line
+F: E=\frac\sigma{2\varepsilon_0} :: one wide sheet ($\sigma/\varepsilon_0$ just outside a metal)
+W: Thinking zero flux means zero field. Lines can go in and out again.
+W: Counting charge that is outside the closed surface.
+W: Mixing up $\frac\sigma{2\varepsilon_0}$ (one sheet) and $\frac\sigma{\varepsilon_0}$ (outside a metal, or between two plates).
+N: [1] A closed box holds charges of $+7$ nC and $-4$ nC. Find the total flux out of it in N m² C⁻¹. Give your answer to 3 significant figures. = 338.83 ~ 0.6
+N: [1] Find the field 0.30 m from a point charge of 2.0 nC, in N C⁻¹. Give your answer to 3 significant figures. = 199.733 ~ 0.6
+N: [2] A long wire has 5.0 nC on each metre. Find the field 0.10 m from it, in N C⁻¹. Give your answer to 3 significant figures. = 898.774 ~ 0.6
+N: [2] Two wide plates carry $\pm4.0\times10^{-8}$ C m⁻². Find the field between them in N C⁻¹. Give your answer to 3 significant figures. = 4517.73 ~ 6.0
+N: [2] A ball of radius 10 cm has an even charge and a field of 600 N C⁻¹ at its surface. Find the field 4 cm from its centre, in N C⁻¹. = 240 ~ 0.96
+N: [2] For the same ball find the field 20 cm from its centre, in N C⁻¹. = 150 ~ 0.6
+N: [2] A charge $Q=8.854\times10^{-12}$ C is at the centre of a cube. Find the flux through **one** face, in N m² C⁻¹. Give your answer to 3 significant figures. = 0.166667 ~ 0.0006
+N: [2] A drop with charge $3.2\times10^{-19}$ C hangs still in a field of $4.9\times10^5$ N C⁻¹. With $g=9.8$ find its mass in $10^{-14}$ kg. = 1.6 ~ 0.0064
+N: [3] Near the ground there is a field of 130 N C⁻¹ pointing down. Treat the Earth as a metal ball of radius $6.37\times10^6$ m. Find the size of its charge in units of $10^5$ C. Give your answer to 3 significant figures. = 5.86893 ~ 0.006
+N: [3] A ring of radius 3 cm carries charge. At what distance from its centre, along the axis, is the field largest? Answer in cm. Give your answer to 3 significant figures. = 2.12132 ~ 0.006
+C: [1] A closed surface has zero total flux. Then | there is no field on it | *the total charge inside is zero | there are no charges near | it is a sphere | Charges outside can still make a field on it.
+C: [1] A hollow metal ball is charged. The field in the hollow is | $\frac Q{4\pi\varepsilon_0r^2}$ | the same as on the surface | *zero | infinite | A Gauss sphere in the hollow has no charge in it.
+C: [2] You move from 1 m to 2 m from a very wide charged sheet. The field | falls to a quarter | falls to a half | *stays the same | doubles | $\sigma/2\varepsilon_0$ has no distance in it.
+C: [2] A charge $+q$ is held in the middle of a thick neutral metal shell. The charge on the inner wall of the shell is | $0$ | $+q$ | *$-q$ | $-q/2$ | A Gauss surface inside the metal has $E=0$, so it holds zero charge in all.
+C: [2] Gauss's law is true but does not help you find $E$ for | a ball | a long cylinder | *a short stick with charge on it | a wide sheet | $E$ is not constant on any simple closed surface.
+X: [2] A ball of radius $R$ has the charge density $\rho=ar$ (it grows with $r$). Find the total charge, writing $p$ for $\pi$. (in a,R,p) = p*a*R^4
+X: [2] The field on the axis of a ring is proportional to $\frac x{(x^2+1)^{3/2}}$. Find its derivative with respect to $x$. = (1-2*x^2)/(x^2+1)^(5/2)
+X: [3] A long solid cylinder of radius $R$ has an even charge density $q$ (in C m⁻³). Find $E$ at a distance $r<R$ from its axis, writing $u$ for $\varepsilon_0$. (in q,r,u) = q*r/(2*u)
+Q: [4] Use Gauss's law to show that the field inside a thin, evenly charged round shell is zero.
++ by symmetry $E$ is radial and the same all over a sphere of radius $r$ :: symmetr|radial|same
++ takes a sphere inside the shell :: sphere|inside|r<R
++ no charge inside it, so $E\cdot4\pi r^2=0$ :: no charge|zero|=0|= 0
+A: Take a sphere of radius $r$ smaller than the shell, with the same centre. By symmetry $E$ points along the radius and has the same size all over it, so the flux is $E\cdot4\pi r^2$. There is no charge inside this sphere, so $E\cdot4\pi r^2=0$ and $E=0$.
+Q: [3] Explain why extra charge on a metal body sits only on its surface.
++ $E=0$ inside the metal at rest, or charges would move :: E=0|E = 0|no field|field is zero|zero field
++ any closed surface inside has zero flux, so zero charge :: flux|Gauss|no charge
+A: At rest $E=0$ everywhere inside the metal, because otherwise the free electrons would move. Take any closed surface that lies inside the metal: its flux is zero, so by Gauss's law it holds no net charge. This is true for every such surface, however small, so the charge can only be on the outside surface.
+
+
+== em-1-2
+S: The field is three numbers at each point. There is a simpler map with only one number at each point: the potential, measured in volts. The field is just its steepest slope. With it we can say how charge is stored, and where the energy sits.
+<<<
+## Potential
+The electric force of charges at rest is conservative, so it has a potential energy. For each coulomb we call it the **potential**.
+!def Electric potential | $V(\mathbf r)=-\displaystyle\int_\infty^{\mathbf r}\mathbf E\cdot d\boldsymbol\ell$, in volts (J C⁻¹). Then $\mathbf E=-\nabla V$. A point charge gives $V=\dfrac1{4\pi\varepsilon_0}\dfrac Qr$.
+!key Potentials add as plain numbers, not as arrows. Find $V$ first, then take its slope to get $\mathbf E$.
+Places with the same $V$ form **equipotential** surfaces. The field crosses them at right angles and points to lower $V$. A metal at rest is all at one potential.
+### Worked example 1: the ring again, the easy way
+Find $V$ on the axis of a ring (charge $Q$, radius $R$), and from it the field.
+Step 1. All of $Q$ is at the distance $\sqrt{x^2+R^2}$, so $V=\frac1{4\pi\varepsilon_0}\frac Q{\sqrt{x^2+R^2}}$. No cosines.
+Step 2. $E=-\frac{dV}{dx}=\frac1{4\pi\varepsilon_0}\frac{Qx}{(x^2+R^2)^{3/2}}$. The same as before, for much less work.
+### Worked example 2: a dipole from far away
+Charges $+q$ and $-q$ sit a small distance $d$ apart. Find $V$ far away in the direction $\theta$ from the line that joins them.
+Step 1. $V=\frac q{4\pi\varepsilon_0}\left(\frac1{r_+}-\frac1{r_-}\right)=\frac q{4\pi\varepsilon_0}\frac{r_--r_+}{r_+r_-}$.
+Step 2. Far away $r_--r_+\approx d\cos\theta$ and $r_+r_-\approx r^2$.
+Step 3. $V=\dfrac{p\cos\theta}{4\pi\varepsilon_0r^2}$ with the **dipole moment** $p=qd$. It falls faster than for a single charge, because the two nearly cancel. A water molecule has $p=6.2\times10^{-30}$ C m, and that is why water dissolves salt.
+## Capacitors
+!def Capacitance | Two conductors with charges $\pm Q$ and the voltage $V$ between them have $C=\dfrac QV$, in farads. It depends only on their shape and on what is between them.
+### Worked example 3: two flat plates
+Find $C$ for plates of area $A$ a small distance $d$ apart. How large is it for 1 cm² and 0.1 mm?
+Step 1. $E=\frac\sigma{\varepsilon_0}=\frac Q{\varepsilon_0A}$, and $V=Ed$.
+Step 2. $C=\dfrac QV=\dfrac{\varepsilon_0A}d$.
+Step 3. $C=\frac{8.85\times10^{-12}\times10^{-4}}{10^{-4}}=8.85$ pF. One farad would need plates of over ten square kilometres.
+Filling the gap with an insulator (a **dielectric**) turns its molecules a little, which weakens the field by a factor $\kappa$. So $C$ grows by the same factor $\kappa$. For water it is about 80, for paper 3 to 4.
+## Energy in the field
+To move a little more charge $dq$ across takes the work $V\,dq=\frac qC\,dq$. In all:
+$$U=\int_0^Q\frac qC\,dq=\frac{Q^2}{2C}=\tfrac12CV^2.$$
+!thm The energy is in the field | For flat plates $U=\tfrac12\varepsilon_0E^2\times(\text{volume})$. In general every cubic metre of field holds $u=\tfrac12\varepsilon_0E^2$.
+### Proof
+For plates $U=\frac12CV^2=\frac12\frac{\varepsilon_0A}d(Ed)^2=\frac12\varepsilon_0E^2\cdot Ad$. $\blacksquare$ (For any other field, cut space into tiny capacitors.)
+### Worked example 4: pulling the plates apart
+A charged capacitor is cut off from its battery. The plates are then pulled to twice the distance. What happens to $Q$, $E$, $V$ and $U$?
+Step 1. The charge cannot go anywhere: $Q$ stays. So $E=\frac Q{\varepsilon_0A}$ stays.
+Step 2. $V=Ed$ doubles. $U=\frac12QV$ doubles.
+Step 3. The extra energy comes from you. The plates attract each other, and you did work pulling them apart.
+Step 4. If the battery stays connected instead, $V$ stays, $C$ halves, $Q$ halves and $U=\frac12CV^2$ halves. Always ask first: is $Q$ fixed, or $V$?
+### Going deeper: how large is an electron?
+The field of a charged ball of radius $a$ holds the energy $\int_a^\infty\frac12\varepsilon_0E^2\,4\pi r^2dr=\frac{e^2}{8\pi\varepsilon_0a}$. For a point, $a\to0$, it is infinite! If you demand that the energy is no more than $m_ec^2$, the electron must be at least about $10^{-15}$ m across. Experiments show that it is at least a thousand times smaller than that. Classical physics has no answer. Quantum field theory deals with it by a method called renormalisation, which works to twelve digits and which its own inventors found suspicious.
+!exam For capacitors: write down what is constant ($Q$ or $V$) before anything else.
+>>>
+F: \mathbf E=-\nabla V :: field from potential
+F: V=\frac1{4\pi\varepsilon_0}\frac Qr :: point charge
+F: C=\frac{\varepsilon_0A}d :: flat plates (times $\kappa$ with a dielectric)
+F: U=\tfrac12CV^2=\frac{Q^2}{2C},\quad u=\tfrac12\varepsilon_0E^2 :: energy, and energy in each cubic metre
+W: Thinking $V=0$ means $E=0$. Halfway between $+q$ and $-q$ the potential is zero and the field is large.
+W: Writing $U=QV$ for a capacitor. While it fills, the voltage is on average only half as large.
+W: Dropping the sign of the charge in $V$. For potentials the sign counts.
+N: [1] Find the potential 0.50 m from a charge of 2.0 nC, in V. Give your answer to 3 significant figures. = 35.952 ~ 0.06
+N: [1] The potential along a line is $V=40-15x$ (V, m). Find $E$ along $x$ in V m⁻¹. = 15 ~ 0.06
+N: [2] Two charges of $+3$ nC and $-1$ nC are 0.40 m apart. Find the potential halfway between them, in V. Give your answer to 3 significant figures. = 89.88 ~ 0.06
+N: [2] On the line between those two charges, how far from the $+3$ nC charge is the potential zero, in m? = 0.3 ~ 0.0012
+N: [1] A 100 µF capacitor is charged to 300 V, as in a camera flash. Find its energy in J. = 4.5 ~ 0.018
+N: [2] Plates of 0.020 m² are 0.50 mm apart in air. Find $C$ in pF. Give your answer to 3 significant figures. = 354.16 ~ 0.6
+N: [2] An electron starts at rest and crosses 200 V. Find its speed in $10^6$ m s⁻¹. Give your answer to 3 significant figures. = 8.38737 ~ 0.006
+N: [2] A 2 µF capacitor at 12 V is joined to an empty 4 µF capacitor. Find the voltage after, in V. = 4 ~ 0.016
+N: [2] What fraction of the energy is lost when those two are joined? Give your answer to 3 significant figures. = 0.666667 ~ 0.0006
+N: [3] Air breaks down at $3.0\times10^6$ V m⁻¹. Find the highest voltage a metal ball of radius 15 cm can have in air, in kV. = 450 ~ 1.8
+C: [1] The potential is the same all over a region. The field there is | constant but not zero | *zero | infinite | pointing outwards | No slope, no field.
+C: [1] A capacitor stays connected to its battery, and you slide in a dielectric. The charge on it | falls | stays the same | *rises | becomes zero | $Q=CV$ with $V$ fixed and $C$ larger.
+C: [2] You double the voltage on a capacitor. Its energy is | the same | twice as large | *four times as large | half as large | $\frac12CV^2$.
+C: [2] An electron let go from rest moves towards | lower potential | *higher potential | the same potential | it does not move | Its charge is negative, so its energy $-eV$ falls as $V$ rises.
+C: [2] Two metal balls, one large and one small, are joined by a thin wire and charged. The field is stronger at the surface of | the large one | *the small one | neither: they are equal | the wire only | Same $V$, and $E=V/r$. This is why charge leaks from sharp points.
+X: [1] The potential is $V(x)=x^2e^{-x}$. Find the field $E(x)$. = (x^2-2*x)*exp(-x)
+X: [2] Two capacitors $C$ and $D$ are joined one after the other (in series). Find their total capacitance. (in C,D) = C*D/(C+D)
+X: [2] A capacitor $C$ at voltage $V$ is joined side by side to an empty capacitor $D$. Find the energy after. (in C,D,V) = C^2*V^2/(2*(C+D))
+Q: [4] A conducting sphere has radius $R$ and charge $Q$. Show that its field holds the energy $\frac{Q^2}{8\pi\varepsilon_0R}$ in two ways.
++ integrates $\frac12\varepsilon_0E^2\cdot4\pi r^2$ from $R$ to infinity :: integra|\int|4\pi r^2
++ $E=\frac Q{4\pi\varepsilon_0r^2}$ outside, zero inside :: outside|r^2|zero inside
++ second way: $U=\frac12QV$ with $V=\frac Q{4\pi\varepsilon_0R}$ :: \frac12QV|QV|Q^2/2C|1/2 Q V|\frac{Q^2}{2C}
+A: Field: $\int_R^\infty\frac12\varepsilon_0\left(\frac Q{4\pi\varepsilon_0r^2}\right)^24\pi r^2dr=\frac{Q^2}{8\pi\varepsilon_0}\int_R^\infty\frac{dr}{r^2}=\frac{Q^2}{8\pi\varepsilon_0R}$, as the field is zero inside. Capacitor: the ball is at $V=\frac Q{4\pi\varepsilon_0R}$, so $U=\frac12QV$ gives the same.
+Q: [3] When a full capacitor is joined to an equal empty one, half the energy goes missing, even with wires of almost no resistance. Where does it go?
++ charge is conserved, so each has half the voltage and $U$ halves :: half|halves|charge
++ the current heats the wires :: heat|resist|warm
++ or it is sent out as waves / a spark :: wave|radiat|spark|oscillat
+A: The charge is shared, so each has half the charge and half the voltage: $2\cdot\frac12C\left(\frac V2\right)^2$ is half of $\frac12CV^2$. The missing half is turned into heat in the wires. With less resistance the current is larger for a shorter time, and the heat is the same. If there is almost none, the charge sloshes to and fro and the energy leaves as electromagnetic waves (and a spark).
+
+
+== em-2-1
+S: Switch on a lamp and it seems to happen at once. It does not. Charge has to pile up first, and how long that takes is one product: resistance times capacitance. It sets the speed of your phone's chip, a heart pacemaker and the nerves in your fingers.
+<<<
+## What a current is
+!def Current and resistance | $I=\dfrac{dQ}{dt}$. In many materials $V=IR$ (Ohm's law), and a wire has $R=\dfrac{\rho\ell}A$. The power turned into heat is $P=IV=I^2R$.
+### Worked example 1: how slow are the electrons?
+A copper wire of 1.0 mm² carries 5.0 A. Copper has $8.5\times10^{28}$ free electrons in each cubic metre. How fast do they drift?
+Step 1. In a time $t$ all electrons in a length $vt$ pass: $I=nAve$.
+Step 2. $v=\frac I{nAe}=\frac{5.0}{8.5\times10^{28}\times10^{-6}\times1.60\times10^{-19}}=0.367$ mm s⁻¹.
+Step 3. Slower than a snail. The lamp lights at once because the **field** races along the wire and starts all the electrons together.
+## Kirchhoff's two laws
+!thm Kirchhoff's laws | At a junction, the currents in equal the currents out (charge is conserved). Round any closed loop the voltages add to zero (energy is conserved).
+### Worked example 2: two batteries
+A 12 V battery with 2 Ω and a 6 V battery with 1 Ω, both with their plus at the top, feed one 4 Ω lamp side by side. Find the lamp's voltage.
+Step 1. Call the top $V$ and the bottom 0. Currents out of the batteries: $\frac{12-V}2$ and $\frac{6-V}1$.
+Step 2. Both go through the lamp: $\frac{12-V}2+\frac{6-V}1=\frac V4$.
+Step 3. Times 4: $24-2V+24-4V=V$, so $V=\frac{48}7=6.86$ V.
+Step 4. The second current is $6-6.86=-0.857$ A. It is negative: the strong battery is charging the weak one.
+!key One unknown voltage at each junction, one equation for each. This works for every circuit.
+## Charging a capacitor
+A battery $\mathcal E$, a resistor $R$ and an empty capacitor $C$ in one loop.
+!fig {"t":"draw","h":200,"e":["path 90 80 90 40 190 40","box 190 26 90 28 t |R","path 280 40 390 40 390 88","line 362 88 418 88 ink","line 362 102 418 102 ink","path 390 102 390 160 90 160 90 96","line 66 80 114 80 ink","line 78 96 102 96 ink","text 44 88 ink |ℰ","text 440 95 ink |C","arrow 130 28 168 28 red","text 148 14 red |I"]} | At the start the capacitor is empty and takes all the current it can get. As it fills, it pushes back.
+### Worked example 3: solve it
+Find the charge and the current at time $t$ after the switch closes.
+Step 1. Loop: $\mathcal E-IR-\frac QC=0$ with $I=\frac{dQ}{dt}$.
+Step 2. $\frac{dQ}{dt}=\frac{C\mathcal E-Q}{RC}$. This is the falling ball from mechanics again: a thing that nears its limit.
+Step 3. $Q=C\mathcal E\left(1-e^{-t/RC}\right)$ and $I=\dfrac{\mathcal E}Re^{-t/RC}$.
+Step 4. The **time constant** $\tau=RC$ has the unit of a second. After one $\tau$ the capacitor is 63% full, after five it is over 99% full.
+### Worked example 4: half the energy, always
+How much energy does the battery give while the capacitor fills, and where does it go?
+Step 1. The battery moves $C\mathcal E$ through $\mathcal E$: it gives $C\mathcal E^2$.
+Step 2. The capacitor keeps $\frac12C\mathcal E^2$.
+Step 3. The resistor heats up by $\int_0^\infty I^2R\,dt=\frac{\mathcal E^2}R\cdot\frac{RC}2=\frac12C\mathcal E^2$. Exactly half, whatever $R$ is.
+Every time a transistor in a chip switches, this energy is lost. That is why computers get hot, and why chips run at low voltages: the heat goes as $\mathcal E^2$.
+### Going deeper: a nerve is a leaky capacitor
+The wall of a nerve fibre holds charge on both sides, about 1 µF on each cm². A small signal at one point both leaks out through the wall and runs along the inside, so it fades like $e^{-x/\lambda}$ within a few millimetres. Two tricks help it along. The nerve makes the signal afresh as it goes, and the fast fibres are wrapped in fat (myelin), which cuts both the leak and the capacitance. Then the signal can run at up to about 100 m s⁻¹.
+!exam At $t=0$ an empty capacitor acts like a plain wire. After a long time it acts like a gap. These two pictures answer many questions with no calculus.
+>>>
+F: I=\frac{dQ}{dt},\quad P=I^2R :: current and heat
+F: Q=C\mathcal E\left(1-e^{-t/RC}\right) :: charging
+F: Q=Q_0e^{-t/RC} :: discharging
+F: \tau=RC :: time constant
+W: Thinking the current is used up on the way round. What goes in comes out.
+W: Saying the voltage of a capacitor can jump. Its charge cannot change in no time, so its voltage cannot either.
+W: Using $V=IR$ across a capacitor.
+N: [1] $R=200$ kΩ and $C=5.0$ µF. Find the time constant in s. = 1 ~ 0.004
+N: [2] A capacitor discharges with $\tau=2.0$ s. What fraction of its charge is left after 3.0 s? Give your answer to 3 significant figures. = 0.22313 ~ 0.0006
+N: [2] With $\tau=2.0$ s, how many seconds does it take to fall to half the charge? Give your answer to 3 significant figures. = 1.38629 ~ 0.006
+N: [2] A capacitor charges from empty through a resistor. After how many time constants is it 99% full? Give your answer to 3 significant figures. = 4.60517 ~ 0.006
+N: [2] A 9.0 V battery charges a 470 µF capacitor through a resistor. How much heat does the resistor make in all, in mJ? Give your answer to 3 significant figures. = 19.035 ~ 0.06
+N: [1] A 60 W lamp runs on 240 V. Find its resistance in Ω. = 960 ~ 3.8
+N: [2] A 10 V battery with 2 Ω inside feeds a lamp. What resistance should the lamp have to get the most power, in Ω? = 2 ~ 0.008
+N: [2] How much is that greatest power, in W? = 12.5 ~ 0.05
+N: [2] A 10 V battery with 1 Ω and an 8 V battery with 1 Ω (plus to plus) feed a 2 Ω resistor. Find the voltage across it in V. = 7.2 ~ 0.029
+N: [3] A capacitor of 1000 µF leaks. In 60 s its voltage falls from 12 V to 9 V. Find the resistance of the leak in kΩ. Give your answer to 3 significant figures. = 208.564 ~ 0.6
+C: [1] The instant after the switch closes, an empty capacitor behaves like | a gap | *a plain wire | a battery against the current | a large resistor | No charge, no voltage.
+C: [1] You double both $R$ and $C$. The time constant is | the same | doubled | *four times larger | halved | $\tau=RC$.
+C: [2] Two equal bulbs are in series. You join a plain wire across one of them. The other | goes out | gets dimmer | *gets brighter | stays the same | It now has the full voltage.
+C: [2] A capacitor charges through a small $R$ instead of a large one. The heat made in $R$ in all is | larger | smaller | *the same | zero | It is $\frac12C\mathcal E^2$ in every case.
+C: [2] A wire is pulled to twice its length with the same volume. Its resistance is | twice as large | the same | *four times as large | half as large | Twice the length and half the area.
+X: [2] A capacitor at voltage $V$ discharges through $R$. Find the current at time $t$. (in V,R,C,t) = V/R*exp(-t/(R*C))
+X: [2] Find the power in a resistor $R$ joined to a battery of voltage $V$ with inner resistance $r$. (in V,R,r) = V^2*R/(R+r)^2
+X: [3] An endless ladder of resistors: each step has $R$ in line and $R$ across. Find the total resistance. (in R) = R*(1+sqrt(5))/2
+Q: [4] Show that a battery with inner resistance $r$ gives a lamp $R$ the most power when $R=r$, and say what share of the energy is then wasted.
++ $P=\frac{V^2R}{(R+r)^2}$ :: (R+r)|(R + r)
++ derivative zero gives $R=r$ :: derivative|\frac{dP}|dP|differentiat|R=r|R = r
++ half the energy heats the battery :: half|50
+A: $I=\frac V{R+r}$, so $P=\frac{V^2R}{(R+r)^2}$. $\frac{dP}{dR}=V^2\frac{(R+r)-2R}{(R+r)^3}=0$ gives $R=r$, and the sign changes from plus to minus there, so it is a maximum. The same current goes through equal resistances, so half of the energy heats the battery itself.
+Q: [3] The ladder in the question above is endless. Explain the trick for finding its resistance.
++ taking off the first step leaves the same ladder $X$ :: same ladder|same|again|itself
++ $X=R+\frac{RX}{R+X}$ :: R+\frac|parallel|RX
++ solves the quadratic and keeps the positive root :: quadratic|positive|X^2
+A: Take off the first step, and what is left is the same endless ladder, with the same resistance $X$. So $X=R+\frac{RX}{R+X}$ ($R$ in line, then $R$ side by side with $X$). This gives $X^2-RX-R^2=0$, and the positive root is $X=\frac{1+\sqrt5}2R$, the golden ratio times $R$.
+
+
+== em-2-2
+S: Magnetism is what moving charges do to other moving charges. The force is strange: it never speeds anything up, it only steers. That one fact bends particles into circles, runs every electric motor and saves us from the solar wind.
+<<<
+## The force
+!def Lorentz force | $\mathbf F=q(\mathbf E+\mathbf v\times\mathbf B)$. The magnetic part is at right angles to both $\mathbf v$ and $\mathbf B$ and has the size $qvB\sin\theta$. The unit of $B$ is the tesla.
+!key A magnetic force does no work. It turns the velocity and never changes the speed.
+### Worked example 1: going round
+A particle of mass $m$ and charge $q$ moves with speed $v$ at right angles to an even field $B$. Find its path and how long one turn takes.
+Step 1. The force has a constant size and is always at right angles to $\mathbf v$: a circle. $qvB=\frac{mv^2}r$, so $r=\dfrac{mv}{qB}$.
+Step 2. One turn: $T=\frac{2\pi r}v=\dfrac{2\pi m}{qB}$. The speed has cancelled!
+Step 3. So fast and slow particles take the same time for a turn. This is what makes a **cyclotron** work: one steady beat pushes every particle at the right moment.
+### Worked example 2: a speed filter
+Crossed fields $E$ and $B$ act on a beam. Which particles go straight on?
+Step 1. The forces balance when $qE=qvB$.
+Step 2. $v=\dfrac EB$, whatever the charge and the mass. After the filter, a second field alone sorts the particles by $r=\frac{mv}{qB_2}$. That is a **mass spectrometer**.
+On a wire of length $\ell$ with current $I$ the pushes on all the charges add to $\mathbf F=I\boldsymbol\ell\times\mathbf B$. On a flat loop of area $A$ there is no net force in an even field, but there is a torque $\tau=IAB\sin\theta$. That is an electric motor.
+!lab bend
+## Where the field comes from
+!thm The law of Biot and Savart | A small piece of current makes $d\mathbf B=\dfrac{\mu_0}{4\pi}\dfrac{I\,d\boldsymbol\ell\times\hat{\mathbf r}}{r^2}$, with $\mu_0=4\pi\times10^{-7}$ T m A⁻¹ (very nearly).
+!thm Ampère's law | For steady currents, round any closed path, $\displaystyle\oint\mathbf B\cdot d\boldsymbol\ell=\mu_0I_{\text{through}}$.
+Ampère's law does for magnets what Gauss's law does for charges. It is always true for steady currents, and it gives you $B$ when there is enough symmetry.
+### Worked example 3: a wire and a coil
+Find the field at distance $r$ from a long straight wire, and inside a long coil with $n$ turns on each metre.
+Step 1. The wire: the lines are circles round it. $B\cdot2\pi r=\mu_0I$, so $B=\dfrac{\mu_0I}{2\pi r}$.
+Step 2. The coil: take a rectangle with one side of length $\ell$ inside and one outside, where the field is almost zero. $B\ell=\mu_0n\ell I$.
+Step 3. $B=\mu_0nI$, the same everywhere inside. With 1000 turns a metre and 2 A it is $2.51$ mT, about fifty times the field of the Earth.
+### Worked example 4: the centre of a loop
+Use Biot and Savart to find $B$ at the centre of a round loop of radius $R$.
+Step 1. Every piece $d\ell$ is at the distance $R$ and at right angles to the radius, so $dB=\frac{\mu_0}{4\pi}\frac{I\,d\ell}{R^2}$, and all of them point the same way.
+Step 2. $\int d\ell=2\pi R$, so $B=\dfrac{\mu_0I}{2R}$.
+Two parallel wires with currents $I_1$ and $I_2$ at a distance $d$ pull each other with $\dfrac{\mu_0I_1I_2}{2\pi d}$ on each metre if the currents run the same way. If they run opposite ways, they push apart.
+### Going deeper: magnetism is electricity seen from a moving train
+Take a neutral wire with a current, and a charge outside that moves along with the electrons. From the ground the wire is neutral, and the force on the charge is magnetic. Now ride with the charge. In your frame the charge is at rest, so no magnetic force can act on it, and yet it must still be pushed. The answer is relativity. From the train the distances between the wire's fixed charges are shortened and those between its electrons are not. So the wire is **charged**, and the force is electric. Electrons drift at under a millimetre a second, and the shortening is about one part in $10^{25}$. But there are so many of them that you can feel it. Magnets on your fridge are relativity at a snail's pace.
+!exam Use the right-hand rule for a positive charge, and turn the answer round for an electron.
+>>>
+F: \mathbf F=q(\mathbf E+\mathbf v\times\mathbf B) :: Lorentz force
+F: r=\frac{mv}{qB},\quad T=\frac{2\pi m}{qB} :: circles in a magnetic field
+F: B=\frac{\mu_0I}{2\pi r},\quad B=\mu_0nI,\quad B=\frac{\mu_0I}{2R} :: long wire, long coil, centre of a loop
+F: \oint\mathbf B\cdot d\boldsymbol\ell=\mu_0I :: Ampère's law
+W: Letting a magnetic field change a particle's kinetic energy. It cannot.
+W: Forgetting that a charge at rest, or moving along $\mathbf B$, feels no magnetic force.
+W: Using $\mu_0I/2\pi r$ for the centre of a loop. That one is $\mu_0I/2R$.
+N: [1] Find the field 5.0 cm from a long wire with 10 A, in µT. = 40 ~ 0.16
+N: [2] A proton ($m=1.67\times10^{-27}$ kg, $q=1.60\times10^{-19}$ C) moves at $3.0\times10^6$ m s⁻¹ at right angles to 0.50 T. Find the radius in cm. Give your answer to 3 significant figures. = 6.2625 ~ 0.006
+N: [2] How long does the proton take for one turn, in ns? Give your answer to 3 significant figures. = 131.161 ~ 0.6
+N: [1] In a speed filter $E=6.0\times10^4$ V m⁻¹ and $B=0.15$ T. Which speed goes straight on, in $10^5$ m s⁻¹? = 4 ~ 0.016
+N: [2] A 20 cm wire with 5.0 A crosses a field of 0.30 T at an angle of 30°. Find the force on it in N. = 0.15 ~ 0.0006
+N: [2] A long coil has 400 turns on 25 cm and carries 3.0 A. Find the field inside in mT. Give your answer to 3 significant figures. = 6.03186 ~ 0.006
+N: [2] Two long wires 10 cm apart carry 20 A each in the same direction. Find the force on one metre of a wire, in mN. = 0.8 ~ 0.0032
+N: [2] Those two wires carry 20 A each in **opposite** directions. Find the field halfway between them, in µT. = 160 ~ 0.64
+N: [2] A square loop of side 10 cm with 50 turns carries 2.0 A in a field of 0.40 T. Find its largest torque in N m. = 0.4 ~ 0.0016
+N: [3] Singly charged ions of ²⁰Ne and ²²Ne enter a field with the same speed. The first goes on a circle of radius 40 cm. After half a turn, how far apart do they land, in cm? = 8 ~ 0.032
+C: [1] A charge moves along the direction of $\mathbf B$. The force on it is | $qvB$ | *zero | along $\mathbf B$ | $qvB/2$ | $\sin0=0$.
+C: [1] An electron circles in a magnetic field. The field does work on it that is | positive | negative | *zero | $qvB\cdot2\pi r$ | The force is at right angles to the motion.
+C: [2] A particle's speed is doubled in the same magnetic field. The time for one turn is | halved | doubled | *the same | four times longer | $T=2\pi m/qB$, and the radius doubles as well.
+C: [2] Two parallel beams of electrons fly side by side. Compared with electrons at rest, they push each other apart | more | *less | the same | not at all | The currents run the same way, so there is a magnetic pull as well as the electric push.
+C: [2] Inside a thick wire with an even current, the magnetic field grows with the distance $r$ from the axis as | $1/r$ | *$r$ | $r^2$ | it is constant | The current inside the path goes as $r^2$, its length as $r$.
+X: [2] A wire of radius $a$ carries the current $I$ spread evenly. Find $B$ at $r<a$, writing $u$ for $\mu_0$ and $p$ for $\pi$. (in u,I,r,a,p) = u*I*r/(2*p*a^2)
+X: [2] A charge $q$ of mass $m$ starts at rest, crosses the voltage $V$ and enters a field $B$ at right angles. Find the radius. (in m,V,q,B) = sqrt(2*m*V/q)/B
+X: [2] Find $B$ at the centre of a **half** circle of wire of radius $R$ (the straight leads point at the centre), with $u$ for $\mu_0$. (in u,I,R) = u*I/(4*R)
+Q: [4] A charged particle enters an even field $B$ with its velocity at an angle to the field. Describe its path and find how far it gets along $B$ in one turn.
++ splits the velocity into parts along and across $B$ :: along|parallel|component|across
++ the part along $B$ is not changed, the part across goes round in a circle: a helix :: helix|spiral|screw
++ distance $v\cos\theta\cdot\frac{2\pi m}{qB}$ :: 2\pi m|2πm|\cos|cos
+A: Split $\mathbf v$ into $v\cos\theta$ along $\mathbf B$ and $v\sin\theta$ across it. There is no force along $\mathbf B$, so the first part stays. The second goes round in a circle. Together they make a helix. One turn takes $\frac{2\pi m}{qB}$, so it moves on by $\frac{2\pi mv\cos\theta}{qB}$.
+Q: [3] Use Ampère's law to explain why there can be no field that is even inside a region and drops suddenly to zero at its edge, with no current there.
++ takes a rectangle with one side inside and one outside :: rectangle|loop|path
++ $\oint B\cdot d\ell=B\ell\neq0$ :: B\ell|not zero|non-zero|\neq|Bl
++ but no current goes through, so it is impossible :: no current|contradict|impossible
+A: Take a thin rectangle with one long side $\ell$ inside, along $\mathbf B$, and the other outside. Then $\oint\mathbf B\cdot d\boldsymbol\ell=B\ell$, which is not zero. But no current goes through the rectangle, so by Ampère's law it must be zero. The contradiction shows the field must fade out gradually at the edge.
+
+
+== em-2-3
+S: In 1831 Michael Faraday pushed a magnet into a coil and saw a needle twitch, but only while the magnet was moving. Almost every light you have ever switched on runs on that twitch. The rule is short: what counts is not the magnetic field through a loop, but how fast it changes.
+<<<
+## Faraday's law
+!def Magnetic flux | $\Phi=\displaystyle\int\mathbf B\cdot d\mathbf A$ through a surface with the loop as its edge. For a flat loop in an even field $\Phi=BA\cos\theta$. The unit is the weber.
+!thm Faraday's law | The voltage round a loop is $\mathcal E=-\dfrac{d\Phi}{dt}$. With $N$ turns it is $N$ times as large.
+You can change $\Phi$ in three ways: change $B$, change the area, or turn the loop. All three work.
+!key **Lenz's law** is the minus sign: the current that is made always fights the change that made it.
+If it helped the change instead, a tiny nudge would grow by itself into free energy. So Lenz's law is the conservation of energy.
+### Worked example 1: a rod on rails
+A rod of length $\ell$ slides at speed $v$ on two rails joined by a resistor $R$, in a field $B$ at right angles to them. Find the current, the force you need, and check the energy.
+!fig {"t":"draw","h":210,"e":["path 400 40 90 40 90 80","box 76 80 28 50 t |R","path 90 130 90 170 400 170","line 290 34 290 176 red","arrow 290 105 365 105 blue |v","both 262 44 262 166 dim |","text 248 105 dim |ℓ","text 150 80 dim |⊗","text 210 80 dim |⊗","text 150 135 dim |⊗","text 210 135 dim |⊗","text 180 108 ink |B into the page"]} | As the rod moves, the loop grows and more field goes through it.
+Step 1. $\Phi=B\ell x$, so $|\mathcal E|=B\ell v$ and $I=\dfrac{B\ell v}R$.
+Step 2. The field pushes on this current with $F=BI\ell=\dfrac{B^2\ell^2v}R$, against the motion (Lenz).
+Step 3. You supply $Fv=\frac{B^2\ell^2v^2}R$. The resistor heats at $I^2R=\frac{B^2\ell^2v^2}R$. They agree. Your muscles warm the resistor.
+### Worked example 2: a generator
+A coil with $N$ turns of area $A$ turns at $\omega$ in a field $B$. Find the voltage.
+Step 1. $\Phi=BA\cos\omega t$ for each turn.
+Step 2. $\mathcal E=-N\frac{d\Phi}{dt}=NBA\omega\sin\omega t$. An alternating voltage with the peak $NBA\omega$.
+Step 3. With $N=200$, $A=0.030$ m², $B=0.25$ T at 50 turns a second: $200\times0.25\times0.030\times2\pi\times50=471$ V.
+## Inductance
+A coil also feels the change of its **own** field.
+!def Self-inductance | $\Phi_{\text{total}}=LI$, so $\mathcal E=-L\dfrac{dI}{dt}$. The unit is the henry. A long coil has $L=\mu_0n^2A\ell$.
+A coil resists a change of current as a mass resists a change of speed. Its energy is $\tfrac12LI^2$, and every cubic metre of magnetic field holds $u=\dfrac{B^2}{2\mu_0}$.
+### Worked example 3: switching on a coil
+A battery $\mathcal E$ is joined to a resistor $R$ and a coil $L$. Find $I(t)$.
+Step 1. $\mathcal E-IR-L\frac{dI}{dt}=0$.
+Step 2. The same equation as before: $I=\dfrac{\mathcal E}R\left(1-e^{-Rt/L}\right)$, with the time constant $\tau=L/R$.
+Step 3. Pull the plug suddenly, and $\frac{dI}{dt}$ is huge. So is the voltage: that is the spark at the switch, and in the spark plug of a car.
+### Worked example 4: a coil and a capacitor
+A charged capacitor $C$ is joined to a coil $L$, with no resistance. What happens?
+Step 1. $\frac QC+L\frac{d^2Q}{dt^2}=0$, so $\ddot Q=-\frac1{LC}Q$.
+Step 2. It swings: $Q=Q_0\cos\omega t$ with $\omega=\dfrac1{\sqrt{LC}}$.
+Step 3. The energy goes to and fro between $\frac{Q^2}{2C}$ (electric) and $\frac12LI^2$ (magnetic), like a spring and a mass. Tune $C$ and you tune a radio.
+### Going deeper: what pushes the electrons when nothing moves?
+When a rod moves through a field, the Lorentz force $q\mathbf v\times\mathbf B$ pushes its electrons. But if the loop is at rest and the field changes, there is no $\mathbf v$. Then there must be a real electric field that runs in circles, $\oint\mathbf E\cdot d\boldsymbol\ell=-\frac{d\Phi}{dt}$, even in empty space with no wire at all. At a point: $\nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t}$. Such a field has no potential. Two quite different causes give the same formula, and Einstein opened his 1905 paper on relativity with this very puzzle.
+!exam For the direction, say it in three steps: which way is the flux, is it growing or shrinking, and which current would oppose that.
+>>>
+F: \mathcal E=-N\frac{d\Phi}{dt} :: Faraday's law
+F: \mathcal E=B\ell v :: a rod moving across a field
+F: \mathcal E=-L\frac{dI}{dt},\quad U=\tfrac12LI^2 :: self-inductance and its energy
+F: \omega=\frac1{\sqrt{LC}} :: an electric swing
+W: Thinking that a large flux makes a large voltage. Only the rate of change counts.
+W: Saying the new field always opposes the old one. It opposes the **change**. If the flux shrinks, it helps.
+W: Forgetting the number of turns.
+N: [1] The flux through one loop falls evenly from 0.60 Wb to 0.20 Wb in 0.10 s. Find the voltage in V (its size). = 4 ~ 0.016
+N: [2] A 1.5 m rod moves at 4.0 m s⁻¹ across a field of 0.50 T on rails with $R=2.0$ Ω. Find the current in A. = 1.5 ~ 0.006
+N: [2] What force keeps that rod moving, in N? Give your answer to 3 significant figures. = 1.125 ~ 0.006
+N: [2] A plane with a wing span of 60 m flies at 250 m s⁻¹ where the Earth's field has a vertical part of 50 µT. Find the voltage between its wing tips in V. = 0.75 ~ 0.003
+N: [2] A coil of 100 turns and 0.020 m² turns 25 times a second in 0.10 T. Find the peak voltage in V. Give your answer to 3 significant figures. = 31.4159 ~ 0.06
+N: [1] The current in a 0.20 H coil falls evenly from 5.0 A to zero in 2.0 ms. Find the voltage in V. = 500 ~ 2.0
+N: [2] A coil of 0.50 H with $R=10$ Ω is joined to a battery. After how many ms is the current half of its final value? Give your answer to 3 significant figures. = 34.6574 ~ 0.06
+N: [2] A radio needs $\omega/2\pi=1.0$ MHz with $L=0.10$ mH. Find $C$ in pF. Give your answer to 3 significant figures. = 253.303 ~ 0.6
+N: [2] Find the energy in 1.0 cm³ of a 1.5 T field, in J. Give your answer to 3 significant figures. = 0.895247 ~ 0.0006
+N: [3] A square loop (side 0.20 m, 0.50 Ω) falls out of an even field of 1.2 T, with its lower side already outside. At a steady speed the magnetic force balances its weight. Its mass is 30 g and $g=9.8$. Find that speed in m s⁻¹. Give your answer to 3 significant figures. = 2.55208 ~ 0.006
+C: [1] A magnet rests inside a coil. The voltage in the coil is | large | small but not zero | *zero | it depends on the magnet | Nothing changes.
+C: [1] The north pole of a magnet is pushed towards a loop. The loop's near side becomes | *a north pole | a south pole | neither | first south, then north | It pushes back.
+C: [2] A strong magnet falls through a thick copper pipe. It | sticks to the pipe | falls as fast as in air | *falls slowly at a steady speed | speeds up faster than $g$ | Currents in the pipe fight the change. Copper itself is not magnetic.
+C: [2] A transformer does not work with a steady current because | it has too little power | *the flux does not change | the wires get too hot | iron blocks it | No change, no voltage in the second coil.
+C: [2] A copper ring is dropped onto a north pole, falling flat. While it falls towards the pole, its acceleration is | more than $g$ | *less than $g$ | exactly $g$ | zero | The current in it fights the growing flux by pushing up.
+X: [2] The flux through a loop is $\Phi(t)=t^2e^{-t}$. Find the voltage $\mathcal E(t)$. (in t) = (t^2-2*t)*exp(-t)
+X: [2] A rod of length $\ell$ turns about one end at angular speed $w$ in a field $B$ at right angles to its plane. Find the voltage between its ends, writing $l$ for $\ell$. (in B,w,l) = B*w*l^2/2
+X: [2] The charge in an $LC$ circuit starts at $q$ with no current. Find the largest current. (in q,L,C) = q/sqrt(L*C)
+Q: [4] The rod on rails is given a push $v_0$ and left alone (mass $m$, no friction). Show that it stops after a distance $\frac{mRv_0}{B^2\ell^2}$, though it takes for ever.
++ $m\dot v=-\frac{B^2\ell^2}Rv$ :: B^2|-\frac|m\dot v|ma
++ $v=v_0e^{-t/\tau}$ with $\tau=\frac{mR}{B^2\ell^2}$ :: e^|exp|exponential
++ integrates to $v_0\tau$ :: v_0\tau|integra|\int|v0
+A: The force is $\frac{B^2\ell^2v}R$ against the motion, so $m\dot v=-\frac{B^2\ell^2}Rv$ and $v=v_0e^{-t/\tau}$ with $\tau=\frac{mR}{B^2\ell^2}$. The speed is never exactly zero, but the distance is $\int_0^\infty v\,dt=v_0\tau=\frac{mRv_0}{B^2\ell^2}$.
+Q: [3] Explain with energy why the induced current must oppose the change of flux.
++ if it helped, the flux would grow more and make more current :: grow|more current|help|increase
++ energy from nothing :: energy|nothing|free
++ so it must oppose, and the work done against it becomes electrical energy :: work|oppos|against
+A: Suppose the current helped the change. Then a small push on a magnet would make a current that pulls it in further, which makes still more current, and so on. The kinetic energy and the heat would both grow from nothing. That breaks the conservation of energy. So the current opposes the change, and the work you do against it is where the electrical energy comes from.
+
+
+== em-2-4
+S: In the 1860s James Clerk Maxwell put everything known about electricity and magnetism into one set of equations. One of them did not fit with the rest, so he added a term. The new set had a solution nobody had asked for: a wave. He worked out its speed from two numbers measured on a laboratory bench, and it was the speed of light.
+<<<
+## The missing term
+Ampère's law, $\oint\mathbf B\cdot d\boldsymbol\ell=\mu_0I$, breaks for a capacitor that is charging. Take a loop round the wire. A flat surface across the loop is cut by the current $I$. A bag-shaped surface with the same edge, which passes between the plates, is cut by no current at all. The law gives two answers for one loop.
+!fig {"t":"draw","h":210,"e":["line 20 105 205 105 ink","arrow 50 92 105 92 red","text 78 74 red |I","line 205 40 205 170 ink","line 285 40 285 170 ink","line 285 105 460 105 ink","arrow 212 65 278 65 blue","arrow 212 105 278 105 blue","arrow 212 145 278 145 blue","text 245 186 blue |E grows","curve 135 45 100 105 135 165 t","curve 135 45 170 105 135 165 t","curve 135 45 330 10 330 105 dim","curve 330 105 330 200 135 165 dim","text 135 28 t |the loop","text 385 60 dim |the bag"]} | Through the flat surface runs a current. Through the bag runs none, but between the plates the electric field is growing.
+But something does go through the bag: an electric field that changes. Its flux is $\Phi_E=EA=\frac Q{\varepsilon_0}$, so $\varepsilon_0\frac{d\Phi_E}{dt}=\frac{dQ}{dt}=I$. Exactly the missing amount! Maxwell added it.
+!key A changing electric field makes a magnetic field, just as a changing magnetic field makes an electric one.
+## All four
+| Law | In words | At a point |
+| Gauss | charges are the sources of $\mathbf E$ | $\nabla\cdot\mathbf E=\rho/\varepsilon_0$ |
+| Gauss for magnets | there are no single magnetic poles | $\nabla\cdot\mathbf B=0$ |
+| Faraday | a changing $\mathbf B$ makes a circling $\mathbf E$ | $\nabla\times\mathbf E=-\dfrac{\partial\mathbf B}{\partial t}$ |
+| Ampère and Maxwell | currents and a changing $\mathbf E$ make a circling $\mathbf B$ | $\nabla\times\mathbf B=\mu_0\mathbf J+\mu_0\varepsilon_0\dfrac{\partial\mathbf E}{\partial t}$ |
+Together with $\mathbf F=q(\mathbf E+\mathbf v\times\mathbf B)$ this is all of classical electricity, magnetism and light.
+### Worked example 1: the field between the plates
+Round plates of radius 5.0 cm are charged with 2.0 A. Find $B$ between them, 2.0 cm from the axis.
+Step 1. $E$ is even over the plates, so a circle of radius $r$ gets the share $\frac{r^2}{R^2}$ of the "current" $\varepsilon_0\frac{d\Phi_E}{dt}=I$.
+Step 2. $B\cdot2\pi r=\mu_0I\frac{r^2}{R^2}$, so $B=\frac{\mu_0Ir}{2\pi R^2}=3.2$ µT.
+## The wave
+In empty space there is no charge and no current. Take fields that depend only on $x$ and $t$, with $\mathbf E$ along $y$ and $\mathbf B$ along $z$. Faraday and Ampère–Maxwell become
+$$\frac{\partial E}{\partial x}=-\frac{\partial B}{\partial t},\qquad\frac{\partial B}{\partial x}=-\mu_0\varepsilon_0\frac{\partial E}{\partial t}.$$
+!thm Electromagnetic waves | Both fields obey the wave equation $\dfrac{\partial^2E}{\partial x^2}=\mu_0\varepsilon_0\dfrac{\partial^2E}{\partial t^2}$, with the speed $c=\dfrac1{\sqrt{\mu_0\varepsilon_0}}$.
+### Proof
+Differentiate the first equation by $x$ and the second by $t$: $\frac{\partial^2E}{\partial x^2}=-\frac{\partial^2B}{\partial x\,\partial t}=\mu_0\varepsilon_0\frac{\partial^2E}{\partial t^2}$. A function $f(x-ct)$ solves it exactly when $c^2=\frac1{\mu_0\varepsilon_0}$. $\blacksquare$
+### Worked example 2: the number
+Work out $\frac1{\sqrt{\mu_0\varepsilon_0}}$.
+Step 1. $\mu_0\varepsilon_0=(1.2566\times10^{-6})(8.854\times10^{-12})=1.11\times10^{-17}$ s² m⁻².
+Step 2. $c=3\times10^{8}$ m s⁻¹: light. Two numbers from magnets and capacitors, and out comes what astronomers had measured with the moons of Jupiter.
+### Worked example 3: a wave in full
+A light wave has $E=600\cos(kx-\omega t)$ V m⁻¹ and a wavelength of 500 nm. Find $B_0$ and $\omega$.
+Step 1. Put waves into the first equation: $kE_0=\omega B_0$, so $B_0=\frac{E_0}c=2.00$ µT.
+Step 2. $\omega=\frac{2\pi c}\lambda=3.77\times10^{15}$ rad s⁻¹.
+Step 3. $\mathbf E$, $\mathbf B$ and the direction of travel are all at right angles to each other, and $\mathbf E$ and $\mathbf B$ rise and fall together.
+## Energy and push
+!def Poynting vector | $\mathbf S=\dfrac1{\mu_0}\mathbf E\times\mathbf B$ is the power that flows through each square metre. For a wave, its mean is the intensity $I=\tfrac12c\varepsilon_0E_0^2$.
+Light also carries momentum: energy divided by $c$. So it presses on what it hits, with the pressure $\frac Ic$ if it is absorbed and $\frac{2I}c$ if it is reflected.
+### Worked example 4: sailing on sunlight
+Sunlight brings 1361 W on each square metre near the Earth. Find $E_0$, and the push on a mirror sail of 1 km².
+Step 1. $E_0=\sqrt{\frac{2I}{c\varepsilon_0}}=1010$ V m⁻¹.
+Step 2. Push: $\frac{2I}cA=\frac{2\times1361}{3.00\times10^8}\times10^6=9.08$ N.
+Step 3. Tiny, but free and never ending. Japan's IKAROS sailed this way in 2010.
+### Going deeper: whose speed is it?
+The equations give one speed $c$, and they do not say relative to what. Sound moves at a speed relative to the air, so people looked for an "ether" that light moves in. Michelson and Morley found no trace of it in 1887. Einstein took the equations at their word: $c$ is the same for everybody. To keep that, time and length themselves must give way. So relativity was already hidden in these four lines, forty years before anyone read it there. Newton's laws had to be changed. Maxwell's did not need one letter.
+!exam To check whether a field is possible, put it into the four equations. A drawing that looks right is not enough.
+>>>
+F: \nabla\cdot\mathbf E=\frac\rho{\varepsilon_0},\quad\nabla\cdot\mathbf B=0 :: the two about sources
+F: \nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t},\quad\nabla\times\mathbf B=\mu_0\mathbf J+\mu_0\varepsilon_0\frac{\partial\mathbf E}{\partial t} :: the two about circles
+F: c=\frac1{\sqrt{\mu_0\varepsilon_0}},\quad E_0=cB_0 :: waves in empty space
+F: I=\tfrac12c\varepsilon_0E_0^2,\quad p=\frac Ic :: intensity, and pressure if absorbed
+W: Forgetting the factor $\frac12$ for the mean of $\cos^2$.
+W: Thinking that $\mathbf E$ and $\mathbf B$ take turns in a travelling wave. They are largest together.
+W: Saying that a wave needs something to travel in.
+N: [1] A wave has $E_0=90$ V m⁻¹. With $c=3.0\times10^8$, find $B_0$ in µT. = 0.3 ~ 0.0012
+N: [1] A radio station sends at 100 MHz. With $c=3.0\times10^8$ find the wavelength in m. = 3 ~ 0.012
+N: [2] A laser pointer of 1.0 mW makes a spot of 2.0 mm². Find the intensity in W m⁻². = 500 ~ 2.0
+N: [2] Find $E_0$ in that laser beam in V m⁻¹ ($c=2.998\times10^8$, $\varepsilon_0=8.854\times10^{-12}$). Give your answer to 3 significant figures. = 613.782 ~ 0.6
+N: [2] That beam (1.0 mW) hits a black card. Find the force on it in pN ($c=3.0\times10^8$). Give your answer to 3 significant figures. = 3.33333 ~ 0.006
+N: [2] A capacitor is being charged with 0.50 A. How large is $\varepsilon_0\frac{d\Phi_E}{dt}$ between its plates, in A? = 0.5 ~ 0.002
+N: [2] In glass $\varepsilon$ is 2.25 times $\varepsilon_0$ (at the frequency of light) and $\mu=\mu_0$. How fast is light in it, in $10^8$ m s⁻¹, with $c=3.0\times10^8$? = 2 ~ 0.008
+N: [1] A capacitor's plates have 0.20 A flowing in. How fast does the electric flux between them grow, in $10^{10}$ V m s⁻¹? Give your answer to 3 significant figures. = 2.25887 ~ 0.006
+N: [2] A lamp sends 100 W evenly in all directions. Find the intensity 2.0 m away in W m⁻². Give your answer to 3 significant figures. = 1.98944 ~ 0.006
+N: [3] A dust grain (black ball, density 3000 kg m⁻³) near the Sun is pushed by light and pulled by gravity. Below which radius does the push win, in µm? The Sun gives $3.83\times10^{26}$ W, $GM=1.327\times10^{20}$, $c=2.998\times10^8$ (SI). Give your answer to 3 significant figures. = 0.191525 ~ 0.0006
+N: [3] The field between round plates of radius 4.0 cm grows at $5.0\times10^{12}$ V m⁻¹ s⁻¹. Find $B$ at their edge in µT, with $\mu_0\varepsilon_0=1.113\times10^{-17}$. Give your answer to 3 significant figures. = 1.113 ~ 0.006
+C: [1] Which equation says that you can never have a north pole alone? | $\nabla\cdot\mathbf E=\rho/\varepsilon_0$ | *$\nabla\cdot\mathbf B=0$ | Faraday's law | Ampère's law | Magnetic lines never begin or end.
+C: [1] In empty space a changing electric field makes | a charge | a current | *a magnetic field | nothing | That is Maxwell's added term.
+C: [2] A light wave travels along $+x$ and at one moment $\mathbf E$ is along $+y$. Then $\mathbf B$ is along | $+x$ | $-y$ | *$+z$ | $-z$ | $\mathbf E\times\mathbf B$ must point along $+x$, and $\hat y\times\hat z=\hat x$.
+C: [2] The amplitude $E_0$ of a wave is doubled. Its intensity is | the same | doubled | *four times larger | $\sqrt2$ times larger | $I\propto E_0^2$.
+C: [2] A perfect mirror and a black plate stand in the same light. The push on the mirror is | the same | half as large | *twice as large | zero | The light's momentum is not just stopped but turned round.
+X: [2] For $E=\cos(kx-wt)$, find $\frac{\partial E}{\partial t}$. (in k,x,w,t) = w*sin(k*x-w*t)
+X: [2] A wave has intensity $I$ and falls straight on a surface that reflects the fraction $r$ and absorbs the rest. Find the pressure. (in I,r,c) = I*(1+r)/c
+Q: [4] Show that $E=E_0\cos(kx-\omega t)$ and $B=B_0\cos(kx-\omega t)$ solve the two wave equations of this lecture only if $\omega=ck$ and $E_0=cB_0$.
++ first equation gives $kE_0=\omega B_0$ :: kE_0=\omega B_0|k E_0|kE0
++ second gives $kB_0=\mu_0\varepsilon_0\omega E_0$ :: \mu_0\varepsilon_0|kB_0|k B_0
++ multiplying or dividing gives $\omega=ck$ and $E_0=cB_0$ :: c^2|\omega=ck|ck
+A: $\frac{\partial E}{\partial x}=-\frac{\partial B}{\partial t}$ gives $-kE_0\sin=-\omega B_0\sin$, so $kE_0=\omega B_0$. The second gives $kB_0=\mu_0\varepsilon_0\omega E_0=\frac{\omega E_0}{c^2}$. Multiply them: $k^2=\frac{\omega^2}{c^2}$, so $\omega=ck$. Then $E_0=\frac\omega kB_0=cB_0$.
+Q: [3] Explain why Ampère's law without Maxwell's term cannot be right for a charging capacitor.
++ one loop can be the edge of two surfaces :: surface|same loop|same edge
++ the current goes through one but not the other :: current
++ the changing electric field between the plates supplies the missing part :: changing|displacement|electric field|\varepsilon_0
+A: The same loop is the edge of many surfaces, and the law must give the same answer for all. A flat surface is crossed by the current in the wire. A surface that passes between the plates is crossed by no current. So the old law gives $\mu_0I$ and 0 for the same loop. Between the plates the electric field changes, and $\varepsilon_0\frac{d\Phi_E}{dt}$ is exactly $I$. Adding it makes the answers agree.

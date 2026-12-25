@@ -1,0 +1,69 @@
+{
+ "course": "hp",
+ "part": "hp-a",
+ "files": [
+  "src/hp1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Blood and breath",
+   "lectures": [
+    {
+     "id": "hp-1-1",
+     "code": "1.1",
+     "title": "The pump",
+     "blurb": "Heart, pressure and flow",
+     "mins": 50
+    },
+    {
+     "id": "hp-1-2",
+     "code": "1.2",
+     "title": "Air",
+     "blurb": "Lungs, oxygen and altitude",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Keeping the balance",
+   "lectures": [
+    {
+     "id": "hp-2-1",
+     "code": "2.1",
+     "title": "The filter",
+     "blurb": "Kidney, water and salt",
+     "mins": 50
+    },
+    {
+     "id": "hp-2-2",
+     "code": "2.2",
+     "title": "Messages in the blood",
+     "blurb": "Hormones, sugar and heat",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Attack and defence",
+   "lectures": [
+    {
+     "id": "hp-3-1",
+     "code": "3.1",
+     "title": "An army of strangers",
+     "blurb": "The immune system",
+     "mins": 50
+    },
+    {
+     "id": "hp-3-2",
+     "code": "3.2",
+     "title": "How we know what works",
+     "blurb": "Trials, tests and medicine",
+     "mins": 45
+    }
+   ]
+  }
+ ]
+}

@@ -5,14 +5,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gisfresh.goatcounter.com; font-src 'self' data:; connect-src 'self' https://junyi-chai.github.io https://gisfresh.goatcounter.com; media-src 'self' blob: https://junyi-chai.github.io; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a1914">
-<meta name="description" content="Fresh Beyond: university calculus, linear algebra, probability, differential equations and chaos, relativity and quantum physics, complex numbers and symmetry, proof, olympiad problem solving and olympiad physics (OFM, towards IPhO), with full notes, proofs and derivations, narrated films, live labs and questions marked as you type.">
-<title>Fresh Beyond · University and Olympiad mathematics and physics</title>
+<meta name="description" content="Fresh Beyond: everything past the syllabus. Full courses in maths, physics, chemistry, biology, computing, economics, philosophy and olympiad problem solving, with clear notes, worked examples to try first, marked questions, flashcards, tests and formula sheets.">
+<title>Fresh Beyond · Everything past the syllabus</title>
 <link rel="icon" href="../fresh.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../gis-points.css?v=9">
 <script src="../gis-points.js?v=25"></script>
 <link rel="stylesheet" href="fonts.css?v=b3">
 <link rel="stylesheet" href="katex-core.css?v=b3">
-<link rel="stylesheet" href="app.css?v=c8">
+<link rel="stylesheet" href="app.css?v=c9">
+<link rel="stylesheet" href="play.css?v=2">
+<link rel="stylesheet" href="atlas.css?v=1">
 <link rel="stylesheet" href="../riemann/beyond-card.css?v=1">
 <script>
 /* The opening plays once per browser session, only at Beyond's front door (no address, #start or #enter): never for a deep
@@ -24,14 +26,14 @@
 </head>
 <body data-view="hub">
 <a class="skip" href="#view">Skip to content</a>
-<div id="intro" aria-hidden="true"><canvas></canvas><p class="intro-mark"><span>Fresh</span> <b>Beyond</b><small>University · Olympiad</small></p><button type="button" class="intro-skip" tabindex="-1">Skip</button></div>
+<div id="intro" aria-hidden="true"><canvas></canvas><p class="intro-mark"><span>Fresh</span> <b>Beyond</b><small>Everything past the syllabus</small></p><button type="button" class="intro-skip" tabindex="-1">Skip</button></div>
 <div class="boot" id="boot" role="status"><div><span class="boot-mark" aria-hidden="true"></span><p id="bootMsg">Opening Fresh Beyond…</p><button type="button" class="btn small" id="bootRetry">Try again</button></div></div>
 <noscript><p class="noscript">Fresh Beyond needs JavaScript. <a href="../">Back to Fresh</a></p></noscript>
 
 <header class="bar" id="bar">
   <a class="fresh-logo" href="../" aria-label="Back to the Fresh homepage" title="Back to Fresh"><img src="../fresh-bright.svg" width="30" height="30" alt=""></a>
   <a class="brand" href="#start" aria-label="Fresh Beyond home"><span>Fresh</span> <b>Beyond</b></a>
-  <nav class="tabs" id="tabs" aria-label="Courses"></nav>
+  <nav class="nav5" id="tabs" aria-label="Main"><a href="#courses" data-tool="courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.7 5.1L19 9.5l-4.4 3.1L15.8 18 12 14.8 8.200 18l1.200-5.400L5 9.500l5.300-1.400z"/></svg><span>Courses</span></a><a href="#practice-sets" data-tool="practice-sets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5h10a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 12.5h6M9 16h3"/></svg><span>Practice</span></a><a href="#flashcards" data-tool="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="13" height="12" rx="2"/><path d="M7.5 4.5h11a2 2 0 0 1 2 2v9"/></svg><span>Flashcards</span></a><a href="#films" data-tool="films"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg><span>Videos</span></a><a href="#record" data-tool="record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.500 8.500 0 1 0 2.600-6.100"/><path d="M3.500 4.500v4h4"/><path d="M12 7.500V12l3 2"/></svg><span>Tracker</span></a></nav>
   <span class="grow"></span>
   <div class="search" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
@@ -39,13 +41,6 @@
     <div class="results" id="results" role="listbox" aria-label="Search results" hidden></div>
   </div>
   <button type="button" class="icon-btn search-btn" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
-  <nav class="tools" aria-label="Study tools">
-    <a class="tool" href="#films" data-tool="films" title="Films"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg><span>Films</span></a>
-    <a class="tool" href="#videos" data-tool="videos" title="Video lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m10 8.8 5 3.2-5 3.2z"/></svg><span>Videos</span></a>
-    <a class="tool" href="#practice-sets" data-tool="practice-sets" title="Practice sets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5h10a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 12.5h6M9 16h3"/></svg><span>Practice</span></a>
-    <a class="tool" href="#flashcards" data-tool="flashcards" title="Flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="13" height="12" rx="2"/><path d="M7.5 4.5h11a2 2 0 0 1 2 2v9"/></svg><span>Flashcards</span></a>
-    <a class="tool" href="#record" data-tool="record" title="Tracker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4h4"/><path d="M12 7.5V12l3 2"/></svg><span>Tracker</span></a>
-  </nav>
   <button class="gisp-button bx-points" type="button" data-gis-points-trigger hidden><span class="gisp-star" aria-hidden="true">✦</span><strong data-gisp-count>0</strong><span>GIS Points</span></button>
   <span class="read-line" aria-hidden="true"></span>
 </header>
@@ -54,7 +49,7 @@
 
 <script defer src="js/katex.min.js?v=b3"></script>
 <script defer src="js/mathexpr.js?v=b4"></script>
-<script defer src="js/parse.js?v=b5"></script>
+<script defer src="js/parse.js?v=b6"></script>
 <script defer src="js/narration.js?v=b6"></script>
 <script defer src="js/films.js?v=c2"></script>
 <script defer src="js/la-kit.js?v=5"></script>
@@ -71,14 +66,19 @@
 <script defer src="js/rq-labs.js?v=1"></script>
 <script defer src="js/cx-labs.js?v=1"></script>
 <script defer src="js/geo-kit.js?v=1"></script>
-<script defer src="js/hero.js?v=b4"></script>
+<script defer src="js/play-list.js?v=3"></script>
+<script defer src="js/play.js?v=3"></script>
+<script defer src="js/atlas.js?v=2"></script>
+<script defer src="js/sketch.js?v=2"></script>
 <script defer src="js/vl-core.js?v=c2"></script>
 <script defer src="js/video-lessons.js?v=c2"></script>
 <script defer src="../riemann/js/rh-math.js?v=1"></script>
 <script defer src="../riemann/beyond-card.js?v=1"></script>
-<script defer src="js/app.js?v=b14"></script>
-<script defer src="js/revise.js?v=b5"></script>
-<script defer src="js/practice-sets.js?v=b5"></script>
+<script defer src="js/guess.js?v=1"></script>
+<script defer src="js/study.js?v=2"></script>
+<script defer src="js/app.js?v=c1"></script>
+<script defer src="js/revise.js?v=b6"></script>
+<script defer src="js/practice-sets.js?v=c1"></script>
 <script defer src="js/intro.js?v=b4"></script>
 </body>
 </html>

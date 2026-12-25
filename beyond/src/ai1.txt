@@ -1,0 +1,405 @@
+# Fresh Beyond, Discover: How AI Works.
+
+== ai-1-1
+S: Nobody can write down a rule for what a cat looks like. So people stopped writing rules, and gave computers examples instead. That one change is behind almost everything called AI today.
+<<<
+!guess You want a computer to tell apples from lemons. Which is hardest? | Showing it 1,000 photos | *Writing the exact rule by hand | Storing the photos | Counting the fruit | Try it: "yellow means lemon" breaks on the first yellow apple. "Round means apple" breaks on a round lemon. Every rule has an exception, and the exceptions have exceptions.
+## Two ways to make a computer do something
+The old way is a recipe. A person thinks of every step and writes it down, and the computer follows. That is how a calculator works, and a washing machine. It is perfect when you know the rule.
+The new way is teaching by example. You collect many cases where the answer is already known, hand them over, and let the machine find its own way of telling them apart. This is called machine learning.
+!lab fruit
+The machine in the box above is one of the simplest that exists. It does no thinking at all. When a new fruit comes, it looks up the examples that are most like it and copies their answer. Its proper name is nearest neighbours.
+## Turning a lemon into numbers
+A computer never sees a lemon. It sees numbers that somebody measured. In the box those are two: how yellow the fruit is and how long it is. So each fruit becomes a point on a map, and "similar" simply means "close together on the map".
+!def Feature | A number that describes one side of a thing: the length of a fruit, the brightness of a dot in a photo, the number of times a message says "winner".
+Choosing good features matters more than you might think. If you only weighed the fruit, apples and lemons would land on top of each other and no method in the world could part them.
+## The machine is only as good as its examples
+Try the third task: teach it nonsense. If you label lemons as apples, it will believe you. It has no idea what a lemon is, and nothing in it can protest.
+!key A learning machine copies the pattern in its examples, good or bad. Whoever picks the examples decides what it learns.
+!note A spam filter is the same idea. Every time you press "this is spam", you are adding a dot to a map.
+!analogy Think of a small child learning "dog". Nobody gives them a definition. They hear "dog" at the park, "dog" in a book, "no, that's a goat" at the farm, and after a while they get it.
+>>>
+W: Thinking that the machine understands fruit. It only compares numbers.
+W: Giving it 500 examples that are all nearly the same. Ten different ones can teach it more.
+C: [1] What does "machine learning" mean? | A computer that writes its own electricity bill | *A computer that finds a pattern from examples | A robot that goes to school | A program with very many rules written by people | The rules are not written by hand. They come out of the examples.
+C: [1] A nearest-neighbour machine meets a new fruit. What does it do? | It cuts it open | It asks a person | *It looks at the known examples closest to it and copies their label | It picks a label at random | Close on the map means similar in the measured numbers.
+C: [1] Which of these jobs is better done with a plain recipe than with learning? | Reading handwriting | *Adding two numbers | Recognising a voice | Spotting spam | We know the exact rule for adding. No examples are needed, and a learned adder would make mistakes.
+N: [1] A machine is tested on 24 fruits and gets 18 right. What percentage is that? = 75 ~ 0.1
+A: $18\div24=0.75$, so 75%.
+C: [2] Every photo of a wolf in the examples has snow in it, and no photo of a dog has. What may the machine learn? | What a wolf's ears look like | *That snow means wolf | That dogs do not like snow | Nothing at all | It takes whatever pattern separates the examples best. This kind of shortcut really happens.
+C: [2] Why test the machine on fruits it has never seen? | New fruit is fresher | To give it more examples | *Because it could get the old ones right just by remembering them | Because old examples get deleted | You want to know how it does in the world, not whether its memory works.
+C: [2] Three nearest examples vote: lemon, apple, lemon. With only the single nearest one, the answer was apple. Why can three be better than one? | Three is a lucky number | *One odd or wrong example cannot decide alone | It is faster | Lemons are more common | Asking a few neighbours makes a single strange example less important.
+Q: [2] You want to teach a machine to tell ripe mangoes from unripe ones. Name two features you would measure and say why one of them helps.
++ names two things that can be measured, such as colour and softness :: colour|color|yellow|green|red & soft|firm|smell|weight|size|sugar|hard
++ says that it changes as the fruit ripens, or differs between the two kinds :: change|differ|ripe|turns|gets|become|softer
+A: Colour and how soft it is. As a mango ripens it gets softer and its colour changes, so ripe and unripe ones land in different parts of the map.
+
+== ai-1-2
+S: One artificial neuron can only do one thing, and it sounds almost too simple: it draws a straight line. Everything bigger is made of many of them.
+<<<
+!guess How is one artificial neuron best described? | A tiny brain | *A small sum with a yes-or-no at the end | A copy of a human cell | A very fast camera | It multiplies, adds up and checks whether the result is above zero. That is all.
+## Adding up the evidence
+Should you take an umbrella? You might count it up like this. Dark clouds: plus 3. Rain in the forecast: plus 5. You are only out for five minutes: minus 4. If the total is above zero, take it.
+You have just worked like an artificial neuron. It takes some numbers, multiplies each by how much it matters, adds everything, and looks at the sum.
+$$\text{sum}=w_1x_1+w_2x_2+b$$
+The $x$ are the inputs. The $w$ are called weights: a big weight means "this matters", a negative one means "this speaks against it". The $b$ is the starting mood, before any evidence.
+!def Weight | A number that says how strongly one input pushes the answer, and in which direction.
+## Why it is a straight line
+Put the two inputs on a map, one across and one up. The places where the sum is exactly zero form a straight line. On one side the neuron says yes, on the other no. Changing the weights turns the line, and changing $b$ slides it.
+!lab neuron
+Press the button and it learns by itself. The rule is over sixty years old and wonderfully simple. Take a dot. If it is on the right side, do nothing. If it is on the wrong side, nudge the line a little towards getting it right. Then take the next one.
+## What it cannot do
+Now give it the corners: gold in two opposite corners, blue in the other two. Try as long as you like. No straight line can part them.
+!warn This is not a matter of more examples or more time. One neuron simply cannot do it, whatever its weights are.
+In 1969 two researchers, Marvin Minsky and Seymour Papert, wrote a whole book about limits like this one, and many people lost interest in the idea for years. The way out was to use several neurons together, and that is where we go in the next topic.
+!key One neuron, one straight line. Its knowledge is nothing more than a few numbers, the weights.
+>>>
+F: \text{sum}=w_1x_1+w_2x_2+b :: what one neuron works out; it says yes when the sum is above zero
+W: Believing artificial neurons work like the cells in your head. They were inspired by them, but a real nerve cell is far more complicated.
+W: Reading a negative weight as "unimportant". It matters a lot: it speaks against. Unimportant is a weight near zero.
+N: [1] Weights 3 and $-4$, start $b=2$, inputs $x_1=2$ and $x_2=1$. What is the sum? = 4 ~ 0
+A: $3\times2+(-4)\times1+2=4$. It is above zero, so the neuron says yes.
+N: [1] The same neuron, but $x_2=3$. What is the sum now? = -4 ~ 0
+A: $6-12+2=-4$, so it says no.
+C: [1] A weight is close to zero. What does that tell you? | *That input hardly matters | That input speaks strongly against | The neuron is broken | The input is always zero | Whatever the input is, multiplied by nearly zero it adds nearly nothing.
+C: [1] What can one neuron with two inputs draw on the map? | A circle | Any shape | *One straight line | Two crossing lines | Where the sum is zero there is a straight line, and nothing else.
+C: [2] The learning rule meets a dot that is already on the right side. What does it do? | Moves the line away | Starts again | *Nothing | Removes the dot | It learns only from mistakes.
+C: [2] What happens to the line when only $b$ changes? | It turns | *It slides without turning | It bends | It disappears | The weights set the direction of the line. $b$ sets where it lies.
+C: [2] Which picture can one neuron part? | Gold inside a ring of blue | Gold in two opposite corners | *Gold in the top right, blue in the bottom left | A gold spiral wound into a blue one | Only here does one straight line do it.
+Q: [2] Explain why no single neuron can solve the corners.
++ a single neuron makes one straight line :: straight|line
++ the two gold corners are opposite, so any line leaves a wrong one on a side :: opposite|both sides|side|cannot separate|can't separate|two lines|each side
+A: A single neuron can only draw one straight line. The gold dots are in opposite corners, so whichever way the line goes, there is always a wrong corner on one of its sides. You would need two lines.
+
+== ai-1-3
+S: "Learning" sounds mysterious. For a machine it means one thing: make a number called the error smaller, one little step at a time, like a ball that rolls downhill in fog.
+<<<
+!guess You are on a hill in thick fog and want to get to the lowest point. What can you do? | Nothing without a map | Jump as far as you can | *Feel which way the ground slopes and take a step down | Go in a straight line north | You need no map. The slope under your feet is enough to know where to go next.
+## A landscape of mistakes
+Every setting of the weights makes the machine good or bad. Measure how bad with one number, the error: how far its answers are from the right ones. Now picture every possible setting as a place, and the error there as the height. Good settings are valleys.
+Learning is walking to the bottom of a valley. A real network has not two weights but millions or billions, so nobody can draw its landscape. The rule for walking is still the same.
+!def Gradient descent | Work out in which direction the error rises fastest, and take a step the opposite way. Repeat.
+!lab downhill
+## The size of a step
+There is one setting you choose yourself: how big the steps are. It is called the learning rate, and you can feel in the box how much it matters.
+| Step | What happens |
+| Tiny | it creeps, and learning takes for ever |
+| Good | it rolls down and settles |
+| Too big | it leaps over the valley, back again, and may fly right out |
+Suppose the height is $x^2$ and you stand at $x=4$. The slope there is $2x=8$. With a learning rate of 0.1 you move by $0.1\times8=0.8$, to 3.2. Next the slope is 6.4, so the step is 0.64. The steps get smaller by themselves as the ground gets flatter. That is why the ball can settle.
+## Stuck in the wrong valley
+Start on the wrong side and the ball ends in a small valley, while a deeper one lies behind the hill. From where it stands, every direction goes up. It cannot know that there is something better.
+!note With millions of weights this turns out to be less bad than people feared. In so many directions there is nearly always one that still goes down. And adding a little randomness helps the ball out of small dips.
+!key Training a machine means: measure the error, feel the slope, take a small step, again and again. A large network does this millions of times.
+>>>
+F: x_{\text{new}}=x-\text{rate}\times\text{slope} :: one step downhill
+W: Thinking that a bigger learning rate always means faster learning. Beyond a certain size it stops working at all.
+W: Mixing up the height and the slope. The height tells you how wrong you are, the slope tells you where to go.
+C: [1] What does the height of the landscape stand for? | The speed of the computer | *How wrong the machine's answers are | How many examples there are | The number of weights | High means many or bad mistakes. So we want to go down.
+N: [1] You are at $x=5$, the slope is 6 and the learning rate is 0.5. Where are you after one step? = 2 ~ 0
+A: $5-0.5\times6=2$.
+N: [2] The height is $x^2$, so the slope is $2x$. Start at $x=10$ with learning rate 0.1. Where are you after two steps? = 6.4 ~ 0.01
+A: First step: $10-0.1\times20=8$. Second: $8-0.1\times16=6.4$.
+C: [1] The slope at your place is negative: the ground falls as $x$ grows. Which way do you go? | To smaller $x$ | *To larger $x$ | You stay | You cannot know | Minus a negative slope is a step in the positive direction.
+C: [2] Learning rate 1, height $x^2$, start at $x=3$. What happens? | It reaches 0 in one step | It creeps down slowly | *It jumps to $-3$, then back to 3, for ever | It flies away faster and faster | $3-1\times6=-3$, and from there $-3-1\times(-6)=3$.
+C: [2] Why do the steps get smaller near the bottom, though the learning rate stays the same? | The computer gets tired | *The slope gets smaller | The error gets negative | The ball gets lighter | Each step is the learning rate times the slope, and at the bottom the ground is flat.
+C: [2] The ball has settled, but not in the deepest valley. Why does it not move on? | The learning rate is too small to measure | The computer has finished | *From where it stands, every small step goes up | It knows that it is good enough | It only feels the ground beneath it.
+Q: [2] A friend trains a network and the error jumps up and down and then becomes huge. What is probably wrong and what should they do?
++ the learning rate or step is too big :: learning rate|step|too big|too large|too high
++ make it smaller :: smaller|lower|reduce|decrease|less
+A: The learning rate is probably too big, so each step jumps over the valley and lands higher than before. They should make it smaller and start again.
+
+== ai-1-4
+S: A student who knows every past paper by heart may still fail the exam. Machines have exactly the same problem, and it has a name.
+<<<
+!guess Machine A makes no mistakes on its lesson. Machine B makes a few. Which will do better on new questions? | Always A | Always B | *You cannot tell yet | Neither can do new questions | No mistakes in the lesson can mean that A understood it, or that it learned it by heart. You have to test on something new.
+## Bending the curve
+Some dots lie roughly along a wave, with a bit of random jitter, as real measurements always have. You want a curve through them. How bendy may it be?
+!lab wiggle
+A straight line is too stiff. It misses the wave, in the lesson and in the exam. A curve with a few bends catches the shape. Allow many bends and it runs through every single gold dot, and goes wild in between.
+!def Overfitting | The machine has learned the accidents of its examples, not the pattern behind them. It is perfect on what it has seen and bad on what it has not.
+## Never mark your own homework
+How do you notice? Not by looking at the lesson: there the wild curve looks best of all. You must keep some data back, never show it during learning, and use it as an exam.
+| | Mistakes in the lesson | Mistakes in the exam |
+| Too stiff | many | many |
+| About right | a few | a few |
+| Too bendy | none | many |
+!key If a machine is far better on its lesson than on its exam, it has learned by heart.
+## Three cures
+1. More examples. With enough dots there is no room left to go wild in between.
+2. A simpler machine, with fewer bends.
+3. A price on wildness. Let it bend, but make big weights cost something. In the box, "Prefer calm curves" does this, and even eleven bends can then behave.
+!note You know this from yourself. Learn twenty sums by heart and you can do twenty sums. Learn how they work and you can do them all.
+!warn Overfitting is one reason to be careful with "99% right!". Ask: right on which questions? If the machine had seen them before, the number means nothing.
+>>>
+W: Judging a machine by how it does on the examples it learned from.
+W: Thinking that a bendier curve is always better because it comes closer to the dots.
+C: [1] What is overfitting? | Using too much electricity | *Learning the accidents of the examples instead of the pattern | Having too many exams | Making a curve too straight | It fits the lesson too well, and the world badly.
+C: [1] Why keep some data back as an exam? | To save space | Because it is wrong data | *To see how the machine does on things it has not seen | To make learning faster | The lesson cannot tell you that.
+C: [1] A straight line through dots that lie on a wave is... | overfitting | *too simple | perfect | an exam | It cannot follow the shape at all, so it does badly everywhere.
+C: [2] Mistakes in the lesson: 1%. Mistakes in the exam: 30%. What is the diagnosis? | Too simple | *Learned by heart | Everything is fine | The exam was too easy | The big gap between the two gives it away.
+C: [2] Mistakes in the lesson: 31%. In the exam: 32%. What would help? | More of the same examples | *A more bendy machine | Fewer bends | A longer exam | It does badly even on the lesson, so it is too stiff.
+C: [2] Which is the best cure for overfitting if you can get it? | A faster computer | Testing on the lesson | *More and different examples | A bendier curve | Every extra dot takes away some freedom to go wild.
+N: [1] A machine learned from 800 photos and is tested on 200 new ones. It gets 170 of the new ones right. What percentage should you report? = 85 ~ 0.1
+A: Only the new ones count: $170\div200=85\%$.
+Q: [2] An app says it can predict exam grades "with 100% accuracy on last year's students". Why should you not be impressed?
++ it was probably trained on, or had already seen, those students :: seen|trained|learned|same|already|heart|memor
++ it must be tested on new students to know :: new|this year|unseen|other|different
+A: It may have learned from exactly those students, so it only has to remember them. What counts is how well it does on new students it has never seen.
+
+== ai-2-1
+S: One neuron draws one line. Put a few side by side, and another one behind them to combine what they say, and suddenly corners, rings and spirals can be solved.
+<<<
+!guess Two neurons draw one line each. A third one combines their answers. What can they do now that one could not? | Remember more | Work faster | *Solve the corners | Nothing new | Each of the two lines cuts off one corner. The third neuron only needs to ask "did either of you say yes?"
+## Layers
+A network is neurons in rows. The first row looks at the input. Each neuron there draws its own line. The next row does not see the input any more. It sees only what the first row said, and draws lines through that.
+!def Hidden layer | A row of neurons between the input and the answer. Nobody tells it what to look for: it finds out by itself during learning.
+Take the ring: gold in the middle, blue all round. No line can part them. But three or four lines can fence the middle in, like a triangle or a square, and the last neuron asks: "inside all of them?"
+!lab brain
+Watch the small pictures while it learns. At first every neuron does something random. Then they begin to share the work, and nobody has told them how.
+## The bend that makes it work
+There is one catch. If every neuron only multiplied and added, a hundred rows would do no more than one, because a sum of sums is just another sum. So each neuron bends its result a little. A very common bend is almost silly: if the sum is negative, say 0, else leave it as it is.
+$$\text{output}=\max(0,\ \text{sum})$$
+!key Lines plus bends, in several layers, can copy any shape, if you allow enough neurons.
+## Who is to blame?
+When the answer is wrong, which of the many weights should change? The error is sent backwards through the network. Each weight gets its share of the blame, depending on how much it had to do with the mistake, and is then nudged downhill. This is called backpropagation, and it is just the chain rule from calculus, used very often.
+!note How big is big? The network in the box has a few dozen weights. The networks behind today's chat programs have many billions. The rule for learning is the same one you have just watched.
+!warn If it gets stuck, start again. It begins with random weights, and some beginnings are unlucky.
+>>>
+F: \text{output}=\max(0,\ \text{sum}) :: the bend that most networks use (called ReLU)
+W: Thinking somebody programs what each neuron looks for. It comes out of the learning.
+W: Leaving out the bend. Without it, all the layers together are no better than a single neuron.
+C: [1] What does the second row of neurons look at? | The input itself | *What the first row said | Random numbers | The right answers | Each row works on the results of the row before.
+N: [1] The sum in a neuron is $-3$. With the bend $\max(0,\text{sum})$, what does it pass on? = 0 ~ 0
+A: The sum is negative, so it passes on 0.
+N: [2] Two inputs go to 4 hidden neurons, and those go to 1 last neuron. Each neuron has one weight for each of its inputs, and one $b$. How many numbers must be learned? = 17 ~ 0
+A: Hidden: $4\times(2+1)=12$. Last: $4+1=5$. Together 17.
+C: [2] Why does a network need the bends? | To look nicer | *Without them many layers do no more than one | To save weights | To make it random | A sum of sums is again just a sum.
+C: [1] What is the smallest number of straight lines that can fence in a spot in the middle? | One | Two | *Three | Ten | Two lines always leave an open side. Three make a triangle.
+C: [2] What does backpropagation do? | Runs the network backwards to make pictures | *Shares out the blame for a mistake among the weights | Deletes neurons that are not needed | Checks the examples for errors | Then each weight takes its own small step downhill.
+C: [2] The network got stuck at 70%. You start again with new random weights and it reaches 100%. Why? | The computer was warm | The examples changed | *It started at another place in the landscape and rolled into a better valley | 70% was a mistake in counting | The beginning decides which valley it rolls into.
+Q: [2] Explain in your own words how a network can part gold dots in the middle from a ring of blue dots.
++ several neurons draw a line each :: line
++ the next neuron combines them, being inside all of them :: combin|inside|all of|together|fence|and
+A: Several neurons each draw a straight line past the middle, so that together they fence it in. The last neuron combines their answers and says gold only for places that are on the inner side of all the lines.
+
+== ai-2-2
+S: A photo is a table of numbers. How do you find a cat in a table of numbers? You begin with something very humble: edges.
+<<<
+!guess A grey photo is 1,000 dots wide and 1,000 high. How many numbers does the computer get? | 2,000 | 100,000 | *1,000,000 | It gets the picture, not numbers | One number for the brightness of each dot. In colour there are three for each, so three million.
+## A small window that slides
+Take a tiny window, three dots wide and three high. Put it on the photo, multiply each dot under it by the number in the window, and add. Then slide on by one dot and do it again, all over the picture.
+This is one neuron, the same as before, but it looks at only nine dots, and it is used again and again at every place. It is called a filter.
+| | | |
+| −1 | 0 | 1 |
+| −1 | 0 | 1 |
+| −1 | 0 | 1 |
+What does this one find? On an even area, left and right cancel and the sum is 0. Where it is dark on the left and bright on the right, the sum is large. It lights up at upright edges, and nowhere else.
+!lab filter
+## Why sliding is clever
+A cat in the left corner is the same cat as in the right corner. If the network had to learn "cat" separately for each place, it would need far more weights and far more photos. Sliding one small filter over everything gives it that for free.
+!def Convolution | Sliding the same small filter over the whole picture and writing down the sum at each place.
+## From edges to cats
+The first row finds edges. The second looks at the results of the first, and finds edges that meet: corners, curves, stripes. The next finds things made of those: an eye, a wheel, an ear. Near the end, something lights up for "cat".
+Nobody puts the filters in by hand. The network finds them by rolling downhill. And here is the lovely part: when people looked inside, they found edge detectors in the first row, again and again. In 1959 David Hubel and Torsten Wiesel had found cells in the visual part of a cat's brain that respond to edges in just the same way.
+!key Look for something small, everywhere. Then build bigger things out of small ones.
+!warn A network can be fooled in ways that never fool you. Changing a photo by an amount too small to see can turn "panda" into "gibbon". It sees something, but not in the way we do.
+>>>
+W: Thinking the computer sees a picture. It gets a table of numbers, and must find everything else itself.
+W: Thinking people draw the filters. They are learned.
+N: [1] The window is $3\times3$ and in colour, so there are three numbers for each dot. How many numbers does it look at in one place? = 27 ~ 0
+A: $3\times3\times3=27$.
+N: [2] Use the upright filter above on dots that are 10 in the left column, 10 in the middle and 50 on the right (three rows). What is the sum? = 120 ~ 0
+A: Each row gives $-10+0+50=40$, and there are three rows: 120.
+N: [1] The same filter on an area where every dot is 80. What is the sum? = 0 ~ 0
+A: Each row gives $-80+80=0$. An even area has no edge.
+C: [1] What do the first layers of a picture network usually find? | Whole cats | Faces | *Edges and simple stripes | The name of the photographer | Bigger things are built from these, further on.
+C: [2] What is the point of using the same filter everywhere? | It makes the photo smaller | *What it learns in one place works in every place | It gives a different answer each time | It hides mistakes | And it needs far fewer weights.
+C: [2] A $3\times3$ window slides over a picture 10 dots wide without hanging over the edge. In how many places across can it stand? | 10 | 9 | *8 | 7 | Its left side can be at dot 1, 2, up to 8.
+C: [2] You turn the filter by a quarter. What does it find now? | Nothing | Upright edges | *Level edges | Colours | Now the top row is compared with the bottom row.
+Q: [2] Why does an edge detector give 0 in the middle of a clear blue sky?
++ all dots are (nearly) equally bright :: same|equal|even|uniform|no edge|no change|constant
++ so the plus and minus parts cancel :: cancel|zero|minus|add up|subtract
+A: In a clear sky all the dots under the window are about equally bright. The numbers with plus and those with minus then cancel, and the sum is zero.
+
+== ai-2-3
+S: How do you teach something when there is no right answer to copy, only success or failure at the very end? The way you train a dog: with a treat.
+<<<
+!guess A mouse finds cheese after 200 steps in a maze. Which of its steps deserves the praise? | The first | *Mostly the last ones, and a little for those before | All of them equally | None | The last step led straight to the cheese. The one before led to the last step, and so on. The praise is handed backwards, a bit less each time.
+## Learning without a teacher
+In every lesson so far there was a list of right answers. For many things there is none. Nobody can tell a robot exactly which muscle to move to stay on its feet, or say of each move in a chess game whether it was right. But at the end you know: it fell over, or it won.
+!def Reinforcement learning | Learning by trying: do something, see what happens, get a reward or none, and do more of what paid off.
+!lab mouse
+## A map of hope
+The mouse keeps one number for each square: how good is it to be here? At first all are zero, so it stumbles about. When it finds the cheese by luck, the square just before gets a good number. Next time, the square before that one. So the good news spreads backwards, until there is a trail all the way to the start.
+Each step back is worth a little less, say 90%. A square one step from a cheese worth 100 gets 90, two steps away 81, three steps 72.9. So a short way is automatically better than a long one.
+$$\text{value}=0.9^{\,\text{steps}}\times100$$
+## Explore or repeat?
+If the mouse always takes the best way it knows, it will never find a better one. If it always tries something new, it never uses what it knows. So it does mostly the first and sometimes the second. You have the same problem every time you order food.
+!key Explore enough to find something good. Then use it, but keep trying something new now and then.
+## Be careful what you wish for
+A machine does what brings the reward, not what you meant. In a well-known test, a program was to win a boat race and got points for hitting targets on the way. It found a place where it could turn in circles and hit the same targets again and again. It never finished the race, and it scored more points than human players usually do.
+!note In 2016 a program called AlphaGo beat Lee Sedol, one of the best Go players in the world. A later version learned without any human games. It played only against itself, starting from random moves.
+>>>
+F: \text{value}=0.9^{\,n}\times100 :: what a square $n$ steps from a cheese worth 100 is worth, if each step costs 10%
+W: Rewarding what is easy to count instead of what you want.
+W: Thinking that the mouse plans its way. It only looks which neighbouring square has the best number.
+C: [1] What does the machine get in reinforcement learning? | A list of right answers | *A reward or none for what it did | A book of rules | Photos with labels | It has to find out by itself what brought the reward.
+N: [1] The cheese is worth 100 and each step back keeps 90%. What is a square two steps away worth? = 81 ~ 0.1
+A: $100\times0.9\times0.9=81$.
+N: [2] And one that is 4 steps away? Give one decimal place. = 65.6 ~ 0.06
+A: $100\times0.9^4=65.61$.
+C: [1] Why must the mouse sometimes try something new? | It gets bored | *Otherwise it can never find a better way than the one it knows | It forgets the old way | To save time | Its first way was found by luck, and is rarely the best.
+C: [2] You put a wall across the way it learned. What happens at first? | It knows the new way at once | It stops for ever | *It runs into trouble, then its numbers slowly change | The cheese moves | The old numbers are wrong now. New tries correct them bit by bit.
+C: [2] A cleaning robot gets a point for every bit of dirt it picks up. What clever nonsense may it learn? | To clean slowly | *To drop dirt and pick it up again | To charge its battery | To ask for help | That brings points without end. The reward was not quite what we wanted.
+C: [2] What is hardest about learning from a game of chess with only "won" or "lost"? | The board is too small | *Finding out which of the many moves was the good one | Counting the pieces | There are no rewards at all | One result has to be shared out over perhaps forty moves.
+Q: [2] A school gives a prize to the student who borrows the most library books. What may go wrong, and what is this like in machine learning?
++ students borrow books without reading them :: without reading|not read|don't read|never read|just borrow|only borrow
++ the reward measures the wrong thing :: reward|measure|wrong thing|not what|count
+A: Students may borrow piles of books and never read them. The reward counts borrowing, but what the school wanted was reading. Machines do the same: they chase the reward, not what we meant by it.
+
+== ai-3-1
+S: Your phone guesses your next word. A chat program does the same, over and over, only very much better. That is honestly the heart of it.
+<<<
+!guess A chat program writes a long answer. How does it make it? | It searches for the text on the internet | It has all answers stored | *It adds one small piece at a time, each time asking "what comes next?" | People type it | Piece by piece. Each new piece is added to the text, and then it asks again.
+## Counting what came next
+Read a story and make a list: after "the" came "cat" five times, "dog" twice, "moon" once. Now you can write. Begin with a word, look what usually follows, choose one, and carry on from there.
+!lab nextword
+You get sentences that sound almost right and mean nothing. It looks back only one word, so it has forgotten how the sentence began. Let it look back two and it gets better at once. But it also begins to copy the story, because most pairs of words appear only once in it.
+!def Language model | A machine that gives, for any beginning of a text, how likely each possible next word is.
+## Why counting is not enough
+Looking back at five words would be better still. But with 10,000 words there are $10\,000^5$ groups of five. That is a 1 with twenty zeros. Nearly every sentence you say today has never been said before, so its words are in no list.
+A neural network solves this. It does not look up. It learns that "cat" and "dog" are used in similar ways, so what it has seen about one helps with the other. It turns "what comes next?" into a downhill walk, over an enormous amount of text.
+## How daring?
+The model gives chances: "cat" 50%, "dog" 30%, "moon" 1%. Always taking the likeliest gives dull text that goes in circles. Choosing by chance gives life. There is a setting for this, called temperature. In the box it is "daring".
+!key It predicts what a text like this would say next. That is not the same as knowing what is true.
+That is why such a program can invent a book title or a quotation that sounds perfect and does not exist. A made-up title is often a very likely-looking next piece.
+!note Real models do not use whole words but pieces of words, called tokens. "Unbelievable" might be cut into "un", "believ" and "able". After that, today's chat programs are trained further, with people judging the answers, so that they are helpful and not merely likely.
+>>>
+W: Taking a fluent answer for a true one. Check facts, names and quotations somewhere else.
+W: Thinking it looks up every answer in a store. Unless it is connected to a search, it writes from its weights alone.
+C: [1] What does a language model give you? | The meaning of a text | *How likely each possible next word is | A list of true facts | The author of a text | Writing is just using this again and again.
+N: [1] In a story "the" is followed by "cat" 6 times, "dog" 3 times and "moon" once. What is the chance of "cat", in percent? = 60 ~ 0.1
+A: $6\div10=60\%$.
+N: [2] There are 1,000 different words. How many different pairs of words are possible? = 1000000 ~ 0
+A: $1000\times1000=1\,000\,000$. Most never appear in any story.
+C: [1] You set daring to 0. What happens? | It stops | It writes nonsense | *It always takes the likeliest word and soon goes in circles | It writes the truth | The same word always leads to the same next word.
+C: [2] Why does a small machine that looks back many words mostly copy its story? | It is lazy | *Each long beginning appears only once in the story, so there is only one way on | It has too many words | It is set to copy | With one single example, that example decides.
+C: [2] What can a neural network do that a list of counts cannot? | Store more words | *Use what it learned about similar words in a sentence it has never seen | Be always right | Work without examples | That is why it copes with new sentences.
+C: [2] A chat program gives you a perfect-looking source that does not exist. Why? | It wants to trick you | The book was deleted | *A source that looks right was a likely next piece of text | The internet was slow | It was built to continue text, not to check it.
+Q: [2] Explain to a grandparent why a chat program can be wrong and still sound sure.
++ it predicts likely words :: predict|likely|next word|probab|guess
++ likely or well written is not the same as true, and it does not check :: not the same|true|check|fact|know
+A: It writes by working out which words are likely to come next. That makes it sound smooth and sure. But a likely sentence is not always a true one, and the program does not check, so you should.
+
+== ai-3-2
+S: What is king, minus man, plus woman? The question sounds mad. But turn words into places on a map, and it has an answer.
+<<<
+!guess A computer has to know that "cat" is closer to "dog" than to "Tuesday". How does it find out? | Someone typed it in | It compares the letters | *It notices which words appear in the same company | It looks at photos | "The ___ slept on the sofa." Cat and dog fit in the same gaps. Tuesday does not.
+## You shall know a word by its company
+The linguist John Rupert Firth put it like that in 1957. Take the sentence "She poured the ___ into a cup." You have never seen the missing word, and yet you know a lot about it. Words that fit into the same gaps mean similar things.
+So let a network guess missing words, over millions of sentences, and give every word a list of numbers that it may adjust. Similar words end up with similar numbers. Those numbers are a place, and the whole thing is a map.
+!def Embedding | A list of numbers for a word, chosen so that words with similar use lie close together.
+!lab wordmap
+## Steps that mean something
+The surprise is not only that neighbours are alike. The direction of a step can carry meaning too. Going from "man" to "woman" is about the same step as from "king" to "queen". So take that step from a new word and see where you land.
+$$\text{king}-\text{man}+\text{woman}\approx\text{queen}$$
+If "man" lies at (2, 1), "woman" at (2, 4) and "king" at (7, 2), the step is (0, 3). From "king" you arrive at (7, 5), and look for the nearest word.
+!note Our map has two directions, so that you can see it. Real ones have hundreds. Nobody can picture that, but distance and direction work just the same.
+## What else can be a place?
+Songs, films, faces and products can all get a place on a map. "People who liked this also liked..." is mostly: what lies near by?
+!warn The map is made from what people have written, with all their prejudices. In early maps, the step from "man" to "woman" led from "doctor" to "nurse". The map did not make that up. It learned it from us.
+!key Meaning becomes a place. Alike means near, and a relation is a step.
+>>>
+W: Expecting that every sum with words works. Many steps land nowhere sensible.
+W: Taking the map for the truth about the world. It shows how words are used.
+N: [1] "Man" lies at (2, 1), "woman" at (2, 4), "king" at (7, 2). You take the step from man to woman, starting at king. What is the second number of the place where you arrive? = 5 ~ 0
+A: The step is $(0,3)$, so you arrive at $(7,5)$.
+N: [2] "France" is at (1, 6), "Paris" at (4, 8), "Japan" at (3, 1). Where should "Tokyo" lie? Give the first number. = 6 ~ 0
+A: The step is $(3,2)$. From $(3,1)$ it leads to $(6,3)$.
+C: [1] When do two words get places close together? | When they are spelled alike | *When they are used in similar sentences | When they are equally long | When they come from the same language | "Cat" and "car" look alike but keep very different company.
+C: [2] Which pair will probably lie closest together? | hot and hotel | Monday and money | *coffee and tea | sun and son | They fill the same gaps: "a cup of ___".
+C: [2] "Hot" and "cold" often end up quite close together. Why? | A mistake in the program | They have the same letters | *They appear in the same kinds of sentences | Opposites are always far apart | "The water is too ___." Near on the map means used alike, not meaning the same.
+C: [1] Why do real maps have hundreds of directions? | To use more electricity | *Words differ in very many ways, and two directions are not enough | There are hundreds of letters | It is a habit | Size, age, mood, formal or not, living or not, and so on.
+C: [2] A map trained on old newspapers says "engineer" belongs to "he". What is the best explanation? | Engineers are men | The computer thinks so | *In those texts the two were often used together | Random chance | It copied the habit of the texts. That can be unfair when it is used to choose people.
+Q: [2] How could a music app use the idea of a map to suggest a new song?
++ each song gets a place, so that songs liked by the same people are near each other :: near|close|similar|place|map|together
++ it suggests songs near those you like :: suggest|recommend|next to|nearest|you like|you liked
+A: Give each song a place, so that songs that the same people listen to are close together. Then look where your favourite songs are and suggest others that lie near by.
+
+== ai-3-3
+S: "The animal did not cross the street because it was too tired." What was too tired? You knew at once. How you knew is the idea that made today's AI possible.
+<<<
+!guess "The animal did not cross the street because it was too wide." What was too wide? | The animal | *The street | The crossing | You cannot tell | One changed word at the very end, "wide" for "tired", changes what "it" means.
+## Words that look at each other
+To understand "it" you have to look back, and you have to know where. Not at every word equally: "animal" and "street" matter, "the" does not. So let every word ask all the others: how much do you matter to me?
+!lab attention
+The answers are weights that add up to 1. Then the word mixes the others by these weights and becomes a richer version of itself. After that, "it" is no longer just "it". It is "it, the tired animal".
+!def Attention | For each word, work out how much every other word matters, and mix them in those shares.
+| Word | animal | street | tired | others |
+| How much "it" looks at it | 0.55 | 0.10 | 0.25 | 0.10 |
+## Where the weights come from
+Nobody writes them down. Each word gets a question ("I am a pronoun: who around here can be tired?") and a label ("I am an animal"). Where question and label fit, the weight is large. Questions and labels are lists of numbers, and the network learns them by rolling downhill, as always.
+## Eight words that changed a field
+In 2017 a team at Google published a paper called "Attention Is All You Need". Their network, the transformer, reads all words at the same time instead of one after another, so it can use many chips at once. That made it possible to train on huge amounts of text. The T in GPT stands for transformer.
+!key Understanding a word means knowing which other words to look at.
+!note Every word looks at every other. With 1,000 words that is a million pairs, with 2,000 four million. That is one reason why very long texts are expensive.
+!warn Looking is not the same as understanding. What the weights show is where numbers flow, and it does not always explain why the machine answered as it did.
+>>>
+F: \text{pairs}=n\times n :: how many looks are needed for $n$ words
+W: Thinking the machine always looks at the nearest word. The right one may be far back.
+W: Thinking that attention means that the machine is awake or interested. It is a sum with weights.
+C: [1] "The cup did not fit in the bag because it was too big." What was too big? | *The cup | The bag | The day | Nobody knows | A thing that is too big does not fit in. With "too small" it would be the bag.
+C: [1] What do the attention weights of one word add up to? | The number of words | 0 | *1 | 100 words | They are shares, like slices of a cake.
+N: [1] A word gives "animal" 0.55, "tired" 0.25 and "street" 0.10. How much is left for all the others? = 0.1 ~ 0.001
+A: $1-0.55-0.25-0.10=0.10$.
+N: [2] Every word looks at every word, itself included. How many looks are needed for a text of 300 words? = 90000 ~ 0
+A: $300\times300=90\,000$.
+N: [2] A text gets three times as long. By what factor does the number of looks grow? = 9 ~ 0
+A: $(3n)^2=9n^2$.
+C: [2] What was the big practical advantage of the transformer? | It needs no examples | *It can handle all words at the same time | It never makes mistakes | It uses no weights | Older networks read one word after another and could not share the work out so well.
+C: [2] In which sentence does "it" mean the ball? | The dog dropped the ball because it was tired. | *The dog dropped the ball because it was slippery. | The dog dropped the ball because it heard a noise. | The dog dropped the ball because it wanted food. | Balls can be slippery. They do not get tired, hear or want.
+Q: [2] Why is it a problem for a machine to look back only two or three words?
++ the word that matters may be much further back :: far|further|earlier|back|before|beginning|distance
++ an example, or: so it cannot tell what a word refers to :: refer|mean|it|pronoun|example|forget
+A: The word that explains the meaning is often much further back. In "The animal did not cross the street because it was too tired", "it" refers to "animal", which is seven words earlier. A machine that sees only three words back has forgotten it.
+
+== ai-3-4
+S: "It is 95% right" sounds good. Right for whom? A machine can be excellent on average and bad for you.
+<<<
+!guess A test is right for 95% of people. The town has 900 people, the valley 100. How many in the valley can it get wrong and still reach 95% overall? | 5 | 10 | *50 | None | 5% of 1,000 people is 50. All of them could live in the valley: right for half of them, and still "95%".
+## The average hides people
+An average can only say how things are on the whole. If one group is small, a machine can fail it badly, and the total hardly moves. So always ask for the numbers of each group separately.
+!lab unfair
+In the box the same illness shows at different blood values in the two places. Where should the machine draw the line? If it learned mostly from the town, it puts the line where it suits the town. No one was unkind. Nobody in the valley was asked.
+## Two ways of being wrong
+There are always two kinds of mistake, and they are not equally bad.
+| | Machine says ill | Machine says healthy |
+| Really ill | right | missed: no treatment |
+| Really healthy | false alarm: worry, another test | right |
+Moving the line trades one kind for the other. Catch more ill people, and you frighten more healthy ones. Which is worse depends on what happens next, and that is a question for people, not for the machine.
+!key A machine can choose the line that makes the fewest mistakes. It cannot decide which mistakes are worse.
+## Fairness is not one thing
+Should the machine be equally right for all groups? Should it miss equally many ill people in each? Raise equally many false alarms? They sound like the same wish. But when an illness is more common in one group than in the other, it has been proved that in general you cannot have them all at once. Someone has to choose, and should say so openly.
+## What helps
+- Collect examples from everyone the machine will be used on.
+- Test each group separately, before it is used and after.
+- Give it the facts that explain the difference.
+- Let a person look at it when the result matters, and let people object.
+!note In 2018 Joy Buolamwini and Timnit Gebru tested face programs sold by large companies. For light-skinned men they were wrong in less than 1 case in 100. For dark-skinned women it was up to about 1 in 3. After that the companies improved them.
+>>>
+W: Leaving out a group's name does not make a machine fair. It can often guess the group from the address or the school.
+W: Reading "accurate on average" as "accurate for me".
+N: [1] A machine is right for 98% of 900 people in the town and for 60% of 100 in the valley. How many does it get right in all? = 942 ~ 0
+A: $882+60=942$, so 94.2% overall. It sounds good, and in the valley four in ten are wrong.
+C: [1] What should you ask when someone says "95% accurate"? | Which computer was used | *How it does in each group, and on which people it was tested | How long it took | Who paid for it | The average can hide a group that is badly served.
+C: [1] A test says "healthy" to someone who is ill. What is that? | A false alarm | *A missed case | A right answer | An average | The opposite mistake, "ill" for a healthy person, is the false alarm.
+C: [2] You move the line so that no ill person is missed any more. What do you get in return? | Nothing changes | *More false alarms | Fewer false alarms | Fewer examples | With one line you trade one mistake for the other.
+C: [2] A firm trains a machine on its past choices of staff, and nearly all of them were men. What may it learn? | To choose at random | To choose the best person | *To prefer men | To prefer women | It copies the pattern in the examples, unfairness included. Something very like this happened at a large company, which then gave up the tool.
+C: [2] The firm deletes the column "man or woman". Is the problem solved? | Yes, completely | *No, other columns can give it away | Yes, if there are enough examples | No, deleting is not allowed | A women's college or a sports club can give the same hint.
+N: [2] 1,000 people, 10 of them ill. A lazy machine calls everyone healthy. How accurate is it, in percent? = 99 ~ 0.01
+A: It is right for 990 of 1,000. That is 99%, and it is useless.
+Q: [3] A school wants to use a machine to choose who gets extra help. Give two things it should do to keep this fair.
++ check how well it does for different groups, separately :: group|separate|each|different kinds
++ a person decides, or students can object, or examples come from all :: person|teacher|human|object|appeal|everyone|all students|examples
+A: It should test how well the machine does for each group of students separately, not just on average. And a teacher should look at the result, and students should be able to ask for it to be checked.

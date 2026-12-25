@@ -1,0 +1,69 @@
+{
+ "course": "ow",
+ "part": "ow-a",
+ "files": [
+  "src/ow1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Waves",
+   "lectures": [
+    {
+     "id": "ow-1-1",
+     "code": "1.1",
+     "title": "Waves that stand and waves that run",
+     "blurb": "Strings, sound and what happens at a border",
+     "mins": 50
+    },
+    {
+     "id": "ow-1-2",
+     "code": "1.2",
+     "title": "Waves that fall apart",
+     "blurb": "Phase and group velocity, Doppler and shocks",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Rays",
+   "lectures": [
+    {
+     "id": "ow-2-1",
+     "code": "2.1",
+     "title": "The laziest path",
+     "blurb": "Fermat, lenses and instruments",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Light as a wave",
+   "lectures": [
+    {
+     "id": "ow-3-1",
+     "code": "3.1",
+     "title": "Light plus light makes darkness",
+     "blurb": "Interference and coherence",
+     "mins": 50
+    },
+    {
+     "id": "ow-3-2",
+     "code": "3.2",
+     "title": "The limit of seeing",
+     "blurb": "Diffraction, gratings and resolution",
+     "mins": 50
+    },
+    {
+     "id": "ow-3-3",
+     "code": "3.3",
+     "title": "The direction of light",
+     "blurb": "Polarisation, crystals and lasers",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}
