@@ -1,0 +1,29 @@
+{
+ "course": "ds",
+ "part": "ds-c",
+ "files": [
+  "src/ds3.txt"
+ ],
+ "topics": [
+  {
+   "n": "6",
+   "title": "Points in a plane, and questions asked a million times",
+   "lectures": [
+    {
+     "id": "ds-6-1",
+     "code": "6.1",
+     "title": "The shape of a cloud of points",
+     "blurb": "Orientation, hulls, sweeps and the closest pair",
+     "mins": 60
+    },
+    {
+     "id": "ds-6-2",
+     "code": "6.2",
+     "title": "Answering a million questions",
+     "blurb": "Prefix sums, Fenwick trees, segment trees and k-d trees",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

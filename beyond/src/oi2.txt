@@ -193,3 +193,167 @@ Q: [3] When would you choose blocks of size $\sqrt n$ and not a segment tree?
 + question cannot be put together from two halves :: combine|merge|halves|together|tree not
 + n up to about 10^5, time enough :: 10^5|time|enough|limit|small
 A: If the time is enough, for about 100 000 values and questions, blocks are quicker to write and I make fewer mistakes. Above all they help where the answers for two halves cannot be put together easily, as with the number of different values in a stretch. If answers combine easily and there are a million questions, I take the tree.
+
+== oi-5-1
+S: Half the problems that look hopeless in a contest turn out to be one problem in disguise: pushing as much as possible through a network. Timetables, assignments, project selection, even some puzzles about choosing rows and columns. Learn one algorithm and a way of seeing, and a whole class of tasks becomes routine.
+<<<
+## The one algorithm
+!def Maximum flow | A directed graph with capacities, a source $s$ and a sink $t$. Send as much as possible, never exceeding a capacity, with as much entering each other node as leaves it.
+### Worked example 1: by hand
+$s\to a$ 3, $s\to b$ 2, $a\to b$ 1, $a\to t$ 2, $b\to t$ 3.
+Step 1. Path $s\,a\,t$: 2. Path $s\,b\,t$: 2. Path $s\,a\,b\,t$: 1.
+Step 2. Total $5$. Out of $s$: $3+2=5$, so nothing more can leave: it is best.
+Step 3. The cut $\{s\}$ against the rest has capacity 5. Any cut is an upper bound on any flow, so a flow equal to a cut proves both are best. That is the whole theory in one line.
+!thm Max-flow min-cut | The largest flow equals the smallest total capacity of edges whose removal separates $s$ from $t$.
+### Worked example 2: why the residual graph
+A greedy choice sends 1 along $s\,a\,b\,t$ first and then gets stuck at 2.
+Step 1. Keep a **reverse** edge of capacity equal to what was sent. Later a path may use it, which means "undo part of that".
+Step 2. With reverse edges, greedy can always repair itself, and when no path remains the flow is maximum.
+Step 3. Finding the shortest augmenting path each time (Edmonds–Karp) gives $O(VE^2)$; Dinic's method groups them by level and is $O(V^2E)$, and on unit capacities $O(E\sqrt E)$. For contest sizes Dinic is nearly always enough.
+### Worked example 3: a matching is a flow
+20 students, 20 projects, each student likes some projects. Match as many as possible.
+Step 1. Source to each student, capacity 1; student to each project they like; each project to sink, capacity 1.
+Step 2. The max flow is the largest matching. With unit capacities Dinic runs in $O(E\sqrt V)$, which for $E=400$, $V=40$ is nothing.
+Step 3. König: in a bipartite graph the largest matching equals the smallest set of vertices covering all edges. So "cover every edge with fewest vertices" is the same problem, which is how a problem about rooks on a board or about rows and columns of a grid becomes a matching.
+!fig {"t":"draw","h":235,"e":["disc 60 120 12 ink","text 60 150 ink |s","disc 200 60 12 ink","text 200 36 ink |a","disc 200 180 12 ink","text 200 208 ink |b","disc 340 120 12 ink","text 340 150 ink |t","arrow 72 114 188 66 blue","text 118 76 blue |3","arrow 72 126 188 174 blue","text 118 170 blue |2","arrow 200 72 200 168 gold","text 216 120 gold |1","arrow 212 66 328 114 green","text 286 76 green |2","arrow 212 174 328 126 green","text 286 170 green |3","text 200 222 red |smallest cut: the two edges out of s, total 5"]} | Four nodes. The flow of 5 and the cut of 5 prove each other.
+## Shapes to recognise
+### Worked example 4: project selection
+Projects with profits, each needing some machines with costs. Choose a set to maximise profit minus cost.
+Step 1. Source to each project with its profit, each machine to sink with its cost, project to machine with infinity.
+Step 2. Maximum profit $=$ total profit $-$ minimum cut. The cut either gives up a project's profit or pays for a machine, and infinite edges forbid taking a project without its machines.
+Step 3. Profits 10, 7, 4 with shared machines costing 6 and 5: total 21, cut 11, answer $10$. This pattern, "closure of a graph", wins problems that look nothing like flow.
+### Worked example 5: with costs
+Each edge also has a price per unit. Send $k$ units as cheaply as possible.
+Step 1. Repeatedly send along the **cheapest** path in the residual graph (with potentials to handle negative reverse costs).
+Step 2. Assignment of $n$ workers to $n$ jobs with a cost matrix is this with $k=n$, or the Hungarian algorithm in $O(n^3)$.
+Step 3. For $n=200$: $8\cdot10^6$ steps. Fine. For $n=2000$: $8\cdot10^9$, too slow, so look for structure instead.
+### Worked example 6: lower bounds
+Every edge must carry **at least** some amount as well as at most.
+Step 1. Standard trick: subtract the lower bound from the capacity, and add the forced amount as supply at the head and demand at the tail, with a super-source and super-sink.
+Step 2. A feasible flow exists exactly when the super-source saturates.
+Step 3. Problems about timetables where each slot must be used at least twice are this. Recognising it is worth more than remembering the formula.
+### Worked example 7: when not to use flow
+A problem with $n=10^5$ nodes and a maximum flow possibly of $10^9$.
+Step 1. Augmenting paths may be as many as the flow value: hopeless.
+Step 2. So: is the graph a tree, a line, bipartite with unit capacities, planar? Each has a faster method. Or is the answer really a greedy one with an exchange argument?
+Step 3. The strongest sign that flow is wanted: a small graph, capacities, and a statement about choosing without conflicts. The strongest sign against: enormous constraints.
+### Going deeper: a railway map, classified
+In 1955 Ted Harris, a mathematician at the RAND Corporation, and a retired general, Frank Ross, wrote a report on the Soviet railway system: 44 regions, 105 links, and the question of how much could be moved from the east to Eastern Europe, and where to cut it. They formulated what is now the max-flow problem and found by hand a bottleneck of 163 000 tons, which the report marked on the map as "the bottleneck". The report was classified secret until 1999. In the same year, independently, Lester Ford and Delbert Fulkerson, also at RAND, proved the max-flow min-cut theorem; a Canadian, Peter Elias, and others proved it too. Harris's problem was how to destroy a network; the theorem is now used to build them, to assign residents to hospitals, to match organ donors in chains across a country, and in a thousand contest problems. Fulkerson died at 48. The prize for the best paper in discrete mathematics carries his name, and the first person to win it did so for work on something else entirely.
+!exam If you see capacities, choosing without conflicts, or rows and columns that must not clash, think flow. Then check the constraints before writing a line.
+>>>
+F: \text{max flow}=\text{min cut} :: a flow and a cut of the same size prove each other
+F: \text{largest matching}=\text{smallest vertex cover} :: König, bipartite only
+F: \text{answer}=\sum\text{profits}-\text{min cut} :: project selection
+W: Forgetting the reverse edges. Without them greedy gets stuck.
+W: Using flow when the capacities are huge.
+W: Applying König to a graph that is not bipartite.
+N: [2] Edges out of $s$ with capacities 4, 3, 2: an upper bound on the flow? = 9 ~ 0.036
+N: [2] A cut of capacity 12 and a flow of 12: how much larger could the flow be? = 0 ~ 1e-09
+N: [2] Profits 12, 9, 6; machines cost 7 and 8; min cut 15. The answer? = 12 ~ 0.048
+N: [2] Dinic with unit capacities, $E=5000$: about $E\sqrt E$, in thousands? Give your answer to 3 significant figures. = 353.553 ~ 0.6
+N: [2] Hungarian, $n=150$: $n^3$ in millions? Give your answer to 3 significant figures. = 3.375 ~ 0.006
+N: [2] 30 students and 30 projects, each likes 5: how many edges in the middle? = 150 ~ 0.6
+N: [2] $VE^2$ with $V=100$, $E=1000$: in millions? = 100 ~ 0.4
+N: [2] A matching of 17 in a bipartite graph: the smallest vertex cover? = 17 ~ 0.068
+N: [2] Flow value $10^6$ and one unit per path: how many paths, in thousands? = 1000 ~ 4.0
+C: [1] A cut's capacity is | a lower bound | *an upper bound on any flow | the flow | half | Always.
+C: [2] Reverse edges exist so that the algorithm can | go faster | *undo earlier choices | save memory | avoid cycles | Repair itself.
+C: [2] A bipartite matching is a flow with capacities | infinite | *1 | 0 | varying | On both sides.
+C: [2] König's theorem holds | for all graphs | *for bipartite graphs | for trees only | never | Watch out.
+C: [2] In project selection the answer is total profit minus | the total cost | *the minimum cut | the flow | the matching | Closure.
+C: [2] Infinite capacity edges in that construction mean | nothing | *a project cannot be taken without its machines | speed | an error | They can never be cut.
+C: [2] Flow is the wrong tool when | capacities are small | *the flow value can be enormous | the graph is bipartite | there are costs | Paths may be many.
+X: [2] Upper bound from edges out of $s$ with capacities $a$, $b$, $c$? (in a,b,c) = a+b+c
+X: [2] Answer in project selection with total profit $p$ and min cut $m$? (in m,p) = p-m
+Q: [4] A grid of $n\times n$ cells, some blocked. Place as many rooks as possible so that no two attack each other. Explain as a flow.
++ rows on one side, columns on the other :: row|column|two sides|bipartite
++ an edge for each free cell :: free|cell|edge|allowed
++ each row and column used once: capacity 1 :: once|capacity 1|unit
++ max flow = max rooks; by König also smallest cover :: max flow|matching|König|cover
+A: Put a node for each row on one side and a node for each column on the other. For every free cell draw an edge between its row and its column. A set of rooks with no two attacking each other uses each row at most once and each column at most once, which is exactly a matching. So join the source to every row with capacity 1 and every column to the sink with capacity 1, and the maximum flow is the greatest number of rooks. By König the smallest set of rows and columns covering all free cells has the same size.
+Q: [3] You suspect a problem is max flow, but $n=200\,000$. What do you do?
++ check the value of the flow and the number of edges :: value|edges|size|constraint
++ look for structure: tree, line, intervals, unit capacities, planar :: tree|line|interval|unit|planar|structure
++ consider greedy with an exchange argument, or a different model :: greedy|exchange|different|another
+A: First I check how large the flow value and the number of edges can be, because an algorithm that pushes one unit at a time is hopeless if the answer can be a thousand million. Then I look for structure: a tree, a line, intervals, unit capacities or a planar graph each have far faster methods. If there is none, the intended solution is probably not flow at all, and I look for a greedy rule I can justify by an exchange argument.
+
+
+== oi-5-2
+S: Two people with the same knowledge get very different scores. The difference is not cleverness in the moment; it is a set of habits about what to read, what to try, when to stop, and what to write down. These habits can be listed, and practised, and that is what this lesson does. No new algorithms.
+<<<
+## Before writing anything
+### Worked example 1: read the constraints first
+$n\le 20$; $n\le 2000$; $n\le 2\cdot10^5$; $n\le 10^{18}$.
+Step 1. 20: exponential, $2^n$ or $3^n$ over subsets. 2000: $O(n^2)$. $2\cdot10^5$: $O(n\log n)$. $10^{18}$: a formula, matrix power, or digit counting.
+Step 2. The constraint tells you the shape of the answer before you understand the problem. Read it first, always.
+Step 3. $2^{20}\cdot20=21.0$ million operations: fine. $3^{20}$: $3.49$ thousand million: not fine unless the base is small.
+!fig {"t":"chart","x":[0,20],"y":[0,20],"lx":"log₁₀ of n","ly":"log₁₀ of operations","h":245,"xt":[[2,"2"],[5,"5"],[10,"10"],[18,"18"]],"yt":[[8,"10⁸"],[16,"10¹⁶"]],"c":[{"p":[[0,0],[20,20]],"col":"green","lab":"n","at":16,"dx":14,"dy":10},{"p":[[0,0],[20,40]],"col":"blue","from":0,"to":10,"lab":"n²","at":5,"dx":-20,"dy":-10},{"p":[[0,8],[20,8]],"col":"red","dash":1,"lab":"one second","at":14,"dx":10,"dy":-10}]} | Where a line crosses the dashed one is the largest size that method can handle. Everything above it is a wrong idea, however elegant.
+### Worked example 2: a budget
+Five hours, six problems. How do you spend it?
+Step 1. First 20 minutes: read all six, sort by how easy they look, write one line on each.
+Step 2. Then the easiest, fully, tested, submitted. Never start the hardest first; a solved easy problem is worth the same as a solved hard one in most scoring systems.
+Step 3. Keep a rule: if 45 minutes pass with no progress, write down the current idea and move on. The brain carries on with it in the background, and it is common to see the answer while writing something else.
+### Worked example 3: small cases by hand
+A problem about sequences. You cannot see the pattern.
+Step 1. Compute $n=1,2,3,4,5$ by hand or by a brute force program: 1, 2, 5, 14, 42.
+Step 2. Those are the Catalan numbers. Searching for a short list of small values is a legitimate and powerful technique.
+Step 3. Even where there is no famous sequence, brute force for small $n$ gives you something to check a fast solution against, which is the single most valuable debugging tool there is.
+## While writing
+### Worked example 4: the stress test
+Your solution passes the samples and fails on the judge.
+Step 1. Write a slow but obviously correct version, and a generator of small random inputs.
+Step 2. Loop: generate, run both, compare. Within seconds you have a failing case of size 5, which you can read.
+Step 3. This finds in two minutes what staring at the screen does not find in forty. Nearly every strong competitor does this automatically, and nearly every beginner skips it.
+### Worked example 5: the usual deaths
+Six bugs that cost most points.
+Step 1. Overflow: $n\le10^5$ and values to $10^9$ means a sum to $10^{14}$, which needs 64 bits.
+Step 2. Off by one in binary search; wrong comparator; forgetting to clear global arrays between test cases; recursion too deep; reading input slowly in a language that needs it.
+Step 3. $10^5$ lines read one by one with the wrong stream can take seconds by itself. Know the fast way in your language before the contest, not during it.
+### Worked example 6: the time budget
+2 seconds, and a machine doing roughly $10^8$ to $10^9$ simple operations a second.
+Step 1. $n\log n$ with $n=2\cdot10^5$: $3.52$ million. Comfortable.
+Step 2. $n^2$ with the same $n$: $4\cdot10^{10}$. Hopeless.
+Step 3. $n\sqrt n$ with $n=10^5$: $3\cdot10^7$. Fine. Learn these three numbers and you can reject ideas in seconds instead of coding them for an hour.
+### Worked example 7: partial credit
+A problem with subtasks: $n\le10$ for 20 points, $n\le1000$ for 30, full for 50.
+Step 1. The brute force for 20 points takes four minutes to write.
+Step 2. Take it. Always. Then improve it if time allows, keeping the working version in a separate file.
+Step 3. In olympiad scoring, the sum of several partial solutions usually beats one heroic complete one, and the people who win are the ones who are unembarrassed about collecting the cheap points.
+### Going deeper: what practice actually is
+Everyone who gets good at this does roughly the same thing, and it does not look like talent. They solve problems slightly above their level, which means failing often; the right rate of success is said to be around half. When they fail, they do not read the solution at once: they sit with it, often for days, because the attempt is where the learning happens, and the editorial given too early feels like understanding while teaching nothing. When they finally read it, they implement it themselves from scratch, without looking, which is where most of the value is. They keep a list of techniques they have met, and they revisit old problems. Petr Mitrichev, for years the strongest competitor in the world, has said the main thing is simply the number of problems solved, and that he still writes brute-force checkers. Gennady Korotkevich, who won essentially everything from the age of eleven, was solving problems for several hours a day from primary school; the astonishing thing about him is not a trick anybody else lacks but the accumulated hours. That is not a discouraging fact. It means the thing is learnable, and that the only real question is whether you are willing to spend the evenings.
+!exam Read constraints, estimate operations, take the partial score, stress test. Those four habits are worth more than any one algorithm.
+>>>
+F: n\le20\Rightarrow2^n;\ n\le2000\Rightarrow n^2;\ n\le2\cdot10^5\Rightarrow n\log n :: the constraint names the method
+F: \text{about }10^8\text{ to }10^9\text{ simple operations a second} :: the budget
+W: Starting with the hardest problem.
+W: Reading the editorial before having really tried.
+W: Skipping the brute force that would have found the bug.
+N: [2] $2^{20}$ in millions? Give your answer to 3 significant figures. = 1.04858 ~ 0.006
+N: [2] $n\log_2 n$ for $n=10^6$, in millions? Give your answer to 3 significant figures. = 19.9316 ~ 0.06
+N: [2] $n^2$ for $n=5000$, in millions? = 25 ~ 0.1
+N: [2] $n\sqrt n$ for $n=10^5$, in millions? Give your answer to 3 significant figures. = 31.6228 ~ 0.06
+N: [2] $10^5$ values up to $10^9$: the largest possible sum, in millions of millions? = 100 ~ 0.4
+N: [2] Five hours in minutes? = 300 ~ 1.2
+N: [2] Six problems in 20 minutes: minutes each? Give your answer to 3 significant figures. = 3.33333 ~ 0.006
+N: [2] Subtasks of 20, 30 and 50: how many points for the first two? = 50 ~ 0.2
+N: [2] $3^{15}$ in millions? Give your answer to 3 significant figures. = 14.3489 ~ 0.06
+C: [1] The first thing to read in a problem is | the story | *the constraints | the samples | the title | They name the method.
+C: [2] $n\le20$ suggests | $O(n^2)$ | *something exponential over subsets | $O(n\log n)$ | a formula | $2^{20}$ is small.
+C: [2] A stress test needs | a fast solution only | *a slow correct one and a random generator | the editorial | luck | Compare outputs.
+C: [2] Values to $10^9$ summed $10^5$ times need | 32 bits | *64 bits | floats | nothing | $10^{14}$.
+C: [2] With subtasks one should | ignore the easy ones | *take the partial points first | write the full solution only | guess | They add up.
+C: [2] Being stuck for 45 minutes is a sign to | push harder | *note the idea and move on | give up | reread the samples | The background works.
+C: [2] The most valuable debugging tool is | the debugger | *a brute force to compare against | printing | rereading | Small failing cases.
+X: [2] Operations for $n\log_2 n$ with $n=2^k$? (in k) = k*2^k
+X: [2] How many seconds for $x$ operations at $y$ a second? (in x,y) = x/y
+Q: [4] You have 30 minutes left, one unsolved problem, and your solution fails on test 7 of 40. What do you do?
++ check the easy things first: overflow, limits, clearing state :: overflow|limit|clear|reset|64
++ write a brute force and a generator, find a small failing case :: brute|generator|stress|small case
++ check whether a partial solution scores :: partial|subtask|points|score
++ if hopeless, submit the best scoring version and check the others :: submit|best|save|other problems
+A: First the cheap checks: whether anything can overflow 32 bits, whether the loop limits match the constraints, and whether anything global is left over from an earlier test case. If nothing shows up, I write a slow obviously correct version and a generator of tiny random inputs and compare them until a small failing case appears, which is usually faster than reading my own code. In parallel I check whether a cut-down version scores partial points, and if time runs out I submit the version that scores most and spend the last minutes making sure the problems I had solved are really submitted.
+Q: [3] Why is reading the solution immediately after getting stuck a bad habit?
++ the struggle is where learning happens :: struggle|attempt|think|learn
++ reading feels like understanding but is not :: feels|illusion|understand|passive
++ better: hints, time away, then implement yourself from scratch :: hint|later|sleep|implement|scratch|yourself
+A: Most of the learning happens while trying, because that is when you build the connections between what you know and what the problem needs. Reading a solution gives a strong feeling of understanding that disappears when a similar problem turns up. It is better to leave it for a day, take only a hint if stuck, and once you do read it, write the whole thing yourself without looking at the code.

@@ -167,3 +167,173 @@ Q: [3] Are viruses alive? Give reasons for both sides.
 + for: genes, copies, evolution :: gene|evolution|copies|change
 + depends on the definition :: definition|depends|call
 A: Against it: a virus has no metabolism, does not grow, and outside a cell it is as dead as a grain of salt. For it: it has genes, makes copies of itself with small mistakes and evolves by selection like all living things. It depends on what one calls life. Nature does not owe us a sharp border.
+
+== bi-5-1
+S: On your hand there are more living things than people in Kuala Lumpur. They have been here for more than three and a half thousand million years, we for a third of one million. They make the air, the soil, cheese and plague. And since 1928 we have had a weapon against the bad ones that is getting blunter every year. In this lesson you see why, with a pencil.
+<<<
+## Growing
+!thm Doubling | $N=N_0\,2^{t/T}$. With enough food the bacterium *E. coli* divides every $T=20$ minutes.
+### Worked example 1: a day without limits
+One cell of $10^{-12}$ g. How heavy are they after a day?
+Step 1. 72 doublings: $2^{72}=4.7\cdot10^{21}$.
+Step 2. Times $10^{-12}$ g: $4.7\cdot10^{9}$ g $=4720$ tonnes. After two days more than the Earth.
+Step 3. So it never lasts long. First they get ready (lag), then they double (log), then food runs out or their own dirt stops them (stationary), then they die. Nearly all bacteria on Earth are hungry nearly all the time.
+!fig {"t":"chart","x":[0,24],"y":[0,10.8],"lx":"hours","ly":"cells per ml (powers of ten)","h":245,"xt":[[2,"2"],[8,"8"],[16,"16"]],"yt":[[3,"10³"],[6,"10⁶"],[9,"10⁹"]],"c":[{"p":[[0,3],[1,3.02],[1.7,3.15],[2.4,3.6],[4,5.05],[6,6.85],[7.6,8.3],[8.4,8.8],[9.3,9],[11,9.05],[16,9.05],[18,8.9],[20,8.5],[23,7.7]],"col":"green"}],"pts":[{"x":0.9,"y":3,"col":"dim","lab":"getting ready","dx":2,"dy":18},{"x":5,"y":5.95,"col":"red","lab":"doubling","dx":12,"dy":6},{"x":13,"y":9.05,"col":"blue","lab":"full","dx":10,"dy":20},{"x":21.5,"y":8.1,"col":"gold","lab":"dying","dx":-52,"dy":14}]} | Bacteria in a flask. On this ladder doubling is a straight line, and one can read the doubling time off it.
+### Worked example 2: how many are in the milk?
+Thin it tenfold five times, spread 0.1 ml on a plate: next day 84 spots. How many per ml?
+Step 1. Each spot has grown from one cell. $\frac{84}{0.1\cdot10^{-5}}=8.4\cdot10^7$.
+Step 2. Chance: $\pm\sqrt{84}$: $10.9$%. Below 30 spots the number is too shaky, above 300 they run together.
+Step 3. Under the microscope one counts a hundred times more. In soil only 1% grow on plates at all: of most kinds of bacteria we know nothing but their DNA.
+### Worked example 3: how do you keep food?
+Salmonella at 60 °C: a tenth survives 5 minutes ($D$ value); 7 degrees more: ten times as quick. Soup, a million cells; I want fewer than one in a hundred soups with one alive. How long at 60 °C, at 74 °C?
+Step 1. From $10^6$ to $10^{-2}$: 8 tenfold steps: 40 min.
+Step 2. 14 degrees more: a hundred times as quick: $\frac{40}{100}\cdot60=24$ s.
+Step 3. That is the rule in every kitchen: 74 °C at the core. The fridge at 4 °C does not kill, it only slows: 20 minutes become a day or so.
+## War
+### Worked example 4: resistance is only a matter of numbers
+In $10^8$ divisions one cell by chance becomes proof against a drug. In an infected lung there are $10^{10}$. How many are proof before the first tablet? And with two drugs?
+Step 1. $\frac{10^{10}}{10^8}=100$. The tablet kills all others and gives the hundred the whole lung.
+Step 2. Two at once: $\frac{10^{10}}{10^{16}}=10^{-6}$. Three: never.
+Step 3. For this reason tuberculosis is treated with **four** at once, for months. The drug makes nobody resistant. It chooses.
+### Worked example 5: borrowing instead of finding
+Bacteria hand on rings of DNA (**plasmids**), also between kinds. A plasmid slows its owner by 5%. How long until it is rare again without drug: from 99% to 1%?
+Step 1. The ratio with to without falls by $e^{-0.05}$ per generation (roughly): from 99 to $\frac1{99}$: $\frac{\ln 9801}{0.05}=184$ generations.
+Step 2. In the gut a couple of generations a day: three months. If the price is 0.5%: over two years.
+Step 3. So stopping helps, slowly. About 70% of all antibiotics in the world go to farm animals. In 2019 some 1.27 million people died directly of resistant bacteria.
+## Peace
+### Worked example 6: talking by dripping
+Each cell gives out a signal; at a certain concentration all switch on (**quorum sensing**). In the sea one glowing cell per ml, in the light organ of a small squid $10^{10}$. By what factor does the signal differ?
+Step 1. With the same dripping and loss it goes with the number: $10^{10}$.
+Step 2. So the same bacterium is dark in the sea and shines in the squid. Alone nobody would see it.
+Step 3. The squid (*Euprymna scolopes*) lights its belly with them, so that seen from below it casts no shadow against the moon. Every morning it throws 95% out, and by the evening they have grown again. Germs of disease wait in just this way until there are enough of them before they attack.
+### Worked example 7: are you more bacteria than human?
+70 kg man: $3.0\cdot10^{13}$ cells of his own, of which 84% red blood cells. Bacteria: 0.2 kg, $5\cdot10^{-12}$ g each.
+Step 1. $\frac{200}{5\cdot10^{-12}}=4\cdot10^{13}$.
+Step 2. $\frac{4}{3}=1.33$ to one. The "ten to one" in many books was a guess of 1972, and nobody checked it until 2016.
+Step 3. They break down fibre, make vitamin K, train the defence. Against *Clostridioides difficile*, which spreads after antibiotics, a transplant of someone else's stool cured 81% in a study of 2013 and the best drug 31%. They stopped the study early, since going on would not have been fair.
+### Going deeper: a holiday, a mould, and a bath tub
+On 3 September 1928 Alexander Fleming, in London, came back from holiday to a pile of plates he had not washed. On one there was mould, and round the mould the bacteria had dissolved. "That's funny," he said. He called the juice penicillin, could not get it clean, and wrote a paper which hardly anyone read. Ten years later, in Oxford, Howard Florey and Ernst Chain, a refugee from Berlin, took it up; Norman Heatley, who could build anything out of nothing, grew mould in bedpans, milk churns and bath tubs, and "penicillin girls" harvested it. On 25 May 1940 eight mice got deadly germs, four of them penicillin. Heatley sat with them until half past three in the morning; the four lived. In February 1941 the first patient was Albert Alexander, a policeman, dying, his face full of abscesses. After a day he could eat. After five days there was none left; they had won it back from his urine and given it to him again. He died in March. With that Florey and Heatley flew to America with mould rubbed into their coats, in case the vessel was seized. In Peoria a better mould was found on a rotten melon from the market. On D-Day there was enough for all the wounded. In 1945 Fleming, receiving the Nobel Prize, said that somebody would take too little of it, and teach the germs to stand it, and then a friend would die of them. He had seen it on his plates.
+!exam In a growth question: which phase? Resistance: always say that the change was there **before** the drug, and the drug selects.
+>>>
+F: N=N_0\,2^{t/T} :: as long as there is food
+F: \text{per ml}=\frac{\text{spots}}{\text{volume}\times\text{dilution}} :: counting on plates
+F: N=N_0\,10^{-t/D} :: dying by heat: each $D$ a tenth
+W: "The patient has become resistant." The bacteria, not the person.
+W: Antibiotics against colds and flu: those are viruses.
+W: Thinking that cold kills germs. It lets them wait.
+N: [2] 500 cells, 25 min per doubling. How many after 200 min? = 128000 ~ 510.0
+N: [2] From $10^3$ to $6.4\cdot10^4$ in 3 h. Doubling time in min? = 30 ~ 0.12
+N: [2] 62 spots from 0.1 ml of a $10^{-4}$ dilution. How many million per ml? = 6.2 ~ 0.025
+N: [2] $D=2$ min. How many minutes from $10^5$ to $10^{-3}$? = 16 ~ 0.064
+N: [2] Change once in $10^7$ divisions, $3\cdot10^9$ cells. How many expected? = 300 ~ 1.2
+N: [2] 7 degrees more: ten times as quick. $D=8$ min at 60 °C. In minutes at 67 °C? = 0.8 ~ 0.0032
+N: [2] $\sqrt N$ rule: 225 spots. The error in %? Give your answer to 3 significant figures. = 6.66667 ~ 0.006
+N: [2] A ratio falls by 2% per generation (as $e^{-0.02n}$). Generations until a tenth? Give your answer to 3 significant figures. = 115.129 ~ 0.6
+N: [2] How many doublings from 1 to $10^9$? Give your answer to 3 significant figures. = 29.8974 ~ 0.06
+C: [1] In the log phase on a log scale the curve is | flat | *a straight line | a circle | falling | Its slope is the rate.
+C: [2] Several drugs at once are used since | they taste better | *hardly any cell is proof against all by chance | it is cheaper | they heal each other | Chances multiply.
+C: [2] Resistance often comes from another bacterium through | spores | *plasmids | viruses only | heat | Rings of DNA.
+C: [2] A fridge | kills germs | *slows them | sharpens them | dries them | Heat kills.
+C: [2] Quorum sensing lets bacteria | see | *act together when there are enough | swim | divide | The signal piles up.
+C: [2] Bacteria against own cells in the body: about | 10 to 1 | *1 to 1 | 1 to 100 | 100 to 1 | The old number was a guess.
+C: [2] Why did Albert Alexander die? | It did not work | *there was not enough penicillin | of allergy | of flu | Five days.
+X: [2] Cells after $n$ doublings from $c$? (in c,n) = c*2^n
+X: [2] Minutes needed for $k$ tenfold steps at $d$ minutes each if it is ten times as quick? (in d,k) = k*d/10
+Q: [4] A patient stops taking antibiotics when they feel better. Explain what can happen, in the language of selection.
++ variation exists beforehand by mutation/plasmid :: before|mutation|already|variation
++ drug kills the sensitive first, tougher ones left :: sensitive|kill|left|survive
++ they multiply, without competition :: multiply|grow|compet|room
++ passed on; next time the drug fails :: passed|spread|next|fail
+A: In a large crowd of bacteria some are already a bit harder to kill, by chance changes in the DNA or a plasmid. The drug kills the most sensitive ones first, so the patient feels better while the tougher ones still live. If the drug stops now, they have room and food for themselves and multiply. The infection returns, this time mostly of the tough kind, and they can pass on to other people. How long one must really take it is for the doctor to say; for some illnesses short is enough.
+Q: [3] Why does one plate with 84 spots tell more than one with 8 or with 2000?
++ 8: chance error large, 35% :: chance|error|few|sqrt
++ 2000: run together, cannot be counted, compete :: run together|overlap|count|merge
++ 84: ~11% and separate :: separate|between|enough
+A: With 8 spots chance plays a great part, the error is about a third. With 2000 the spots run into each other and take food from each other, so they cannot be counted. With 84 they lie separately and the chance error is only about a tenth.
+
+
+== bi-5-2
+S: Bring back fourteen wolves, and after some years aspens grow. Take away one starfish, and fifteen kinds disappear. In nature everything hangs together, people say. True, but how? With equations of two lines you can see why there are few tigers, why hare and lynx take turns, and how many fish one may take from the sea without its becoming empty.
+<<<
+## One kind
+!thm Logistic growth | $\frac{dN}{dt}=rN\left(1-\frac NK\right)$. At first as with bacteria, then more slowly; at $N=K$ (capacity) it stands still.
+### Worked example 1: how much may one catch?
+Cod: $K=400\,000$ t, $r=0.3$ a year. What is the largest catch that lasts for ever?
+Step 1. Growth is a parabola in $N$, largest at $N=\frac K2$.
+Step 2. $\frac{rK}4=\frac{0.3\cdot400\,000}{4}=30000$ t a year.
+Step 3. And 31 000 t each year? Then the catch lies above the growth **everywhere**: the stock falls, at first slowly, at last headlong. Whoever takes exactly the maximum balances on a knife's edge. Off Newfoundland the cod was fished like this for years after wrong estimates; in July 1992 it was over, 30 000 people were out of work in a day. The fish have still not fully come back.
+!fig {"t":"chart","x":[0,440],"y":[0,40],"lx":"stock (thousand t)","ly":"thousand t per year","h":245,"xt":[[200,"K/2"],[400,"K"]],"yt":[[20,"20"],[30,"30"]],"c":[{"f":"0.3*x*(1-x/400)","col":"green","from":0,"to":400,"lab":"growth","at":200,"dx":-24,"dy":22},{"p":[[0,20],[430,20]],"col":"blue","dash":1,"lab":"careful catch","at":330,"dx":26,"dy":-10},{"p":[[0,34],[430,34]],"col":"red","dash":1,"lab":"too much","at":330,"dx":24,"dy":-8}],"pts":[{"x":315.5,"y":20,"col":"blue","lab":"stays","dx":-48,"dy":18},{"x":84.5,"y":20,"col":"red","lab":"tips over","dx":10,"dy":18}]} | Where the catch lies under the curve the stock grows, elsewhere it shrinks. At the right point it comes back by itself after a bad year. At the left one it runs away.
+### Worked example 2: how many fish are in the lake?
+Catch 200, mark them, let them go. A week later 150, of these 12 marked.
+Step 1. Share marked: $\frac{12}{150}=\frac{200}{N}$: $N=2500$.
+Step 2. Chance: $\pm\frac{1}{\sqrt{12}}=29\%$.
+Step 3. Marked ones that hide make the number too large, marked ones that like the bait (trap-happy) too small. In the war one estimated German tanks from their serial numbers in a similar way: about 250 a month, the secret service said 1400; after the war the books said 255.
+## Two kinds
+### Worked example 3: hunter and hunted
+!thm Lotka–Volterra | Prey $\dot x=x(a-by)$, hunter $\dot y=y(-c+dx)$. Rest at $x^*=\frac cd$, $y^*=\frac ab$.
+Hares: $a=0.5$, $b=0.02$; lynx: $c=0.4$, $d=0.001$ (per year). Where is the rest, how long is the cycle?
+Step 1. $x^*=400$ hares, $y^*=25$ lynx.
+Step 2. Near it: a circle with $\omega=\sqrt{ac}$: $T=\frac{2\pi}{\sqrt{0.2}}=14.0$ years.
+Step 3. Odd: how many hares there are is decided by the **lynx** (c, d), and the other way round. If one shoots both kinds a little, the hares increase! That is what happened with insect poison: it killed ladybirds too, and there were more pests than before. Vito Volterra found it for the fish of the Adriatic: in the war there was less fishing, and there were more sharks.
+### Worked example 4: who wins?
+Two kinds of barnacle on one rock. $\alpha=1.3$ (how much a B hurts an A in units of A), $\beta=0.6$, both with $K=1000$. Who stays?
+Step 1. Can A grow in a rock full of B? $1000-1.3\cdot1000<0$: no. B in one full of A? $1000-600>0$: yes.
+Step 2. So B wins everywhere. Both stay only if both $\alpha<1$ and $\beta<1$: if each gets in its own way more than in the other's.
+Step 3. Hence: kinds that live side by side do something differently: other food, other hour, other branch (**niche**). Joseph Connell removed the stronger barnacle by hand in Scotland in the 1950s: the weaker one then grew further down as well. It could. It was not let.
+## All together
+### Worked example 5: why there are few tigers
+Of what a step eats about a tenth is passed on. Forest: 20 000 kJ per m² a year. A tiger needs 40 000 kJ a day. How much forest, if it eats deer, and deer 2% of the leaves' yield?
+Step 1. To deer: $20\,000\cdot0.02\cdot0.1=40$ kJ/m² as flesh; the tiger can catch say a tenth of these: 4.
+Step 2. $\frac{40\,000\cdot365}{4}=3.65\cdot10^6$ m² $=3.65$ km². In truth it needs 20 to 100, since the deer are thinly spread.
+Step 3. For this reason there are no hunters of tigers. And a forest of 1000 km² feeds perhaps 30, too few to last for long: cousins mate with cousins. That is why **corridors** between forests matter so much.
+### Worked example 6: the larger, the more
+!thm Species and area | $S=cA^{z}$, with $z\approx0.25$.
+How many kinds are lost if 90% of a forest goes?
+Step 1. $0.1^{0.25}=0.562$: 56% stay.
+Step 2. So 44% die out, though not at once: it takes decades (**extinction debt**).
+Step 3. The other way round one can see it on islands: ten times the area, twice the kinds. In 1969 Daniel Simberloff and Edward Wilson had small mangrove islands off Florida wrapped in tents and all insects killed: within a year each had about as many kinds as before, but others.
+### Worked example 7: the starfish
+On a rock in Washington State Robert Paine, from 1963, threw every starfish into the sea by hand. Before that 15 kinds. How can fewer hunters lead to fewer kinds?
+Step 1. The starfish eats most of all mussels, and these are the strongest in the fight for room.
+Step 2. Without it they covered the rock: after some years 8 kinds, at last nearly one.
+Step 3. He called it the **keystone**: small in weight, great in effect. Sea otters are another: they eat urchins, urchins eat kelp. Where otters were killed for their fur the kelp forests were bare. How much the wolves really changed in Yellowstone (elk had also been shot, bears came back, there was drought) is still being argued about. A nice story is not yet a proof.
+### Going deeper: a hundred years of furs
+In the books of the Hudson's Bay Company in Canada it was written down each year how many furs the trappers had brought. Charles Elton, a young zoologist from Oxford, came upon them in the 1920s, and spent years on the figures. The lynx: 1857 few, 1866 many, 1876 many, 1885, 1895… every ten years, for a whole century, over a whole continent. It is in every textbook as proof of Lotka and Volterra. Only, if one looks closely, now and then the lynx peaks come *before* the hares: as if the hares ate the lynx! Trappers had other things to do, there were wars and illnesses, prices went up and down; furs are not animals. So Charles Krebs and others went to the Yukon in 1986, fenced off squares of forest a kilometre wide, kept out lynx with electricity, gave food in others, in still others both, at down to minus 45 degrees, for a whole cycle. Without hunters: twice as many hares. With food: three times. With both: **eleven** times. So it is neither hunger alone nor hunters alone. Besides, hares that are hunted a lot are so frightened that they have fewer and weaker young, even years later. No equation of two lines had known that. But it had asked the right question.
+!exam Always say what limits growth. In food chains: energy goes along, matter goes round.
+>>>
+F: \frac{dN}{dt}=rN\left(1-\frac NK\right) :: growth with a limit
+F: \text{largest catch}=\frac{rK}{4}\ \text{at}\ \frac K2 :: more is too much at every stock
+F: N=\frac{\text{marked}\cdot\text{caught}}{\text{found again}} :: counting without counting
+F: S=cA^{0.25} :: kinds and area
+W: "The strongest eats all and is then the most." It has least to eat.
+W: Taking the largest possible catch as a safe one.
+W: "Two curves go up and down together, so one drives the other."
+N: [2] $r=0.4$, $K=5000$. Largest lasting catch per year? = 500 ~ 2.0
+N: [2] $r=0.2$, $K=1000$, $N=250$. Growth per year? = 37.5 ~ 0.15
+N: [2] 80 marked, 60 caught, 5 marked among them. How many? = 960 ~ 3.8
+N: [2] $a=0.6$, $b=0.03$. How many hunters at rest? = 20 ~ 0.08
+N: [2] $c=0.3$, $d=0.002$. How much prey at rest? = 150 ~ 0.6
+N: [2] $a=1$, $c=0.25$: length of the cycle in years? Give your answer to 3 significant figures. = 12.5664 ~ 0.06
+N: [2] 50 000 kJ grow in plants, a tenth per step. How many kJ in the third step after them? = 50 ~ 0.2
+N: [2] Half the forest remains, $z=0.25$. Which share of kinds? Give your answer to 3 significant figures. = 0.840896 ~ 0.0006
+N: [2] How many times the area for twice the kinds, $z=0.25$? = 16 ~ 0.064
+C: [1] At $N=K$ the stock | grows fastest | *stays the same | dies | doubles | The bracket is 0.
+C: [2] It grows fastest at | $K$ | *$K/2$ | 0 | $2K$ | The top of the parabola.
+C: [2] Killing hunters and prey alike a little | helps the hunters | *lets the prey increase | changes nothing | kills both | Volterra.
+C: [2] Two kinds can stay side by side if | they are equal | *each limits itself more than the other | one is larger | there is much food | Niches.
+C: [2] There are few large hunters as | they are cruel | *on each step most of the energy is lost | they are slow | of the cold | A tenth is left.
+C: [2] A keystone kind is one that | is largest | *does more than its weight lets one expect | is oldest | is eaten by all | The starfish.
+C: [2] In the Yukon test the hares became most where | only food was given | there were only fences | *both | neither | Eleven times.
+X: [2] Largest lasting catch with rate $r$ and capacity $k$? (in k,r) = r*k/4
+X: [2] Number in the lake: $m$ marked, $c$ caught, $f$ found again? (in c,f,m) = m*c/f
+Q: [4] Fishermen say: "We've taken 30 000 t for ten years and there have always been fish." The scientists want 20 000. Explain using growth and stock.
++ at rK/4 catch=growth only at one stock :: maximum|only|exactly|half
++ one bad year → below K/2, growth smaller, falls quickly :: bad year|below|falls|collapse
++ with 20 000 there are two crossing points; upper is stable :: stable|comes back|return|buffer
++ stock can fall unnoticed as boats find the shoals; estimates uncertain :: uncertain|estimate|unnoticed|find
+A: If 30 000 t is just as much as can grow back at the very best, it balances only at one single stock. After one bad year the stock is smaller, less grows, and with the same catch it goes down faster and faster. With 20 000 t the stock settles higher up and comes back by itself after bad years. Besides, one does not see the fish: boats still find the last shoals and catch well when the sea is nearly empty. And estimates can be wrong. So one needs a margin.
+Q: [3] In one valley wolves were brought back and the trees recovered. Why is this not yet a proof, and what would be better?
++ other things changed too: drought, bears, hunting :: other|drought|bear|weather|same time
++ comparison: valleys without wolves, before/after :: compar|without|control
++ fence, several places :: fence|several|repeat|many
+A: At the same time other things may have changed, for example the rain, the number of bears or the hunting. One valley without a comparison does not show which of them it was. It would be better to look at several valleys with and without wolves, before and after, and to fence off some trees so that no deer can reach them.

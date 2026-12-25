@@ -1,0 +1,29 @@
+{
+ "course": "cx",
+ "part": "cx-c",
+ "files": [
+  "src/cx3.txt"
+ ],
+ "topics": [
+  {
+   "n": "5",
+   "title": "Groups wearing matrices: representations and characters",
+   "lectures": [
+    {
+     "id": "cx-5-1",
+     "code": "5.1",
+     "title": "Turning a group into matrices",
+     "blurb": "Maschke, Schur and why it always splits",
+     "mins": 60
+    },
+    {
+     "id": "cx-5-2",
+     "code": "5.2",
+     "title": "The character table",
+     "blurb": "Sixteen numbers that know what water does",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

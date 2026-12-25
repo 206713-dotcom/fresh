@@ -1,0 +1,189 @@
+== qm-6-1
+S: Ask a classical physicist how a ball gets from your hand to the window and they will name one curve and ignore all the others. Ask the Schrödinger equation and it will quietly grind forward in time without ever mentioning a trajectory. Feynman found a third answer, which is that the ball takes every route there is, including the one through the kitchen, and that these routes nearly all cancel out. It sounds like a joke until you work out how nearly: for a tennis ball the paths more than a millionth of the width of a proton off course wipe each other out completely. The same arithmetic, applied to an electron, explains why it is not a ball at all.
+<<<
+## One number for every path
+!def The sum over paths | The amplitude to go from $a$ at time 0 to $b$ at time $T$ is
+$$K(b,a)=\sum_{\text{all paths}}e^{iS[\text{path}]/\hbar},\qquad S[\text{path}]=\int_0^T L\,dt,$$
+with $L=\frac12m\dot x^2-V(x)$, the same Lagrangian as in classical mechanics. Every path, however silly, contributes an arrow of the same length; only the direction differs.
+!thm Dirac's short step | For a time step $\epsilon$ so short that the path can be taken straight, the amplitude is $\sqrt{\frac m{2\pi i\hbar\epsilon}}\exp\left(\frac i\hbar\left[\frac{m(x_{k+1}-x_k)^2}{2\epsilon}-\epsilon V\right]\right)$. Chaining $N$ such steps and letting $N\to\infty$ is what the sum over paths means.
+!key Classical mechanics says: take the path with stationary $S$. Quantum mechanics says: take them all, each with the phase $S/\hbar$. The first follows from the second whenever $S$ is large compared with $\hbar$.
+### Worked example 1: why a ball has one path
+A tennis ball of 57 g crosses a court at 20 m/s for one second. What is its action in units of $\hbar$?
+Step 1. For free motion $S=\frac12mv^2T=\frac12(0.057)(400)(1)=11.4$ J s.
+Step 2. In units of $\hbar=1.055\cdot10^{-34}$ J s that is $1.08\times10^{35}$.
+Step 3. So a path whose action differs from the best one by one part in $10^{35}$ already has its arrow pointing the other way. Only paths that are utterly indistinguishable survive the cancelling, and we call their average "the" trajectory.
+### Worked example 2: how far may a path stray?
+Take a bead of 1 g over 1 s. By how much can a path differ from the classical one before its phase shifts by a radian?
+Step 1. A detour of size $\delta$ over a time $T$ costs an extra kinetic action of roughly $\frac{m\delta^2}T$.
+Step 2. Set that equal to $\hbar$: $\delta=\sqrt{\frac{\hbar T}m}=3.25\times10^{-16}$ m.
+Step 3. That is $3\cdot10^{-16}$ m, smaller than a nucleus. For an electron over a nanosecond the same formula gives $3.40\times10^{-7}$ m, about ten micrometres, which is why an electron in a microscope has no trajectory worth drawing.
+!fig {"t":"draw","h":235,"e":["disc 60 130 8 ink","disc 420 130 8 ink","curve 60 130 240 46 420 130 dim","curve 60 130 150 66 420 130 dim","curve 60 130 330 60 420 130 dim","curve 60 130 240 206 420 130 dim","curve 60 130 160 196 420 130 dim","line 60 130 420 130 red","text 60 158 ink |start","text 420 158 ink |finish","text 240 112 red |the classical path","text 240 30 dim |and every other path, each with its own phase"]} | Every route from start to finish counts. Near the classical one the phases agree, so those arrows add; elsewhere they point every way and cancel.
+!fig {"t":"chart","x":[-1.6,1.6],"y":[-1.3,1.3],"lx":"how far the path strays","ly":"its arrow","h":245,"xt":[[-1,"-1"],[0,"0"],[1,"1"]],"c":[{"f":"cos(9*x*x)","col":"blue"}]} | The real part of the arrow, path by path. Near the classical path at nought the arrows all point the same way and add; further out they swing round faster and faster and cancel in pairs.
+### Proof
+Why does the stationary path win? Write $x(t)=x_{\text{cl}}(t)+\eta(t)$ with $\eta(0)=\eta(T)=0$. Expanding in $\eta$, the first-order term vanishes, because that is what it means for $x_{\text{cl}}$ to make $S$ stationary. So $S[x]=S[x_{\text{cl}}]+Q[\eta]+\dots$ with $Q$ quadratic, and
+$$K=e^{iS_{\text{cl}}/\hbar}\int\mathcal D\eta\;e^{\frac i{2\hbar}\int\eta\,\hat{M}\eta}.$$
+Everything that depends on the end points has been pulled out into $e^{iS_{\text{cl}}/\hbar}$, and what is left is a number that does not care where the particle started. Away from $x_{\text{cl}}$ the exponent runs through many multiples of $2\pi$ as the path is wiggled, so those contributions cancel in pairs; near it the exponent is almost flat and they add. $\blacksquare$
+## Interference, counted properly
+### Worked example 3: two slits, two paths
+Electrons of 50 eV meet two slits 500 nm apart; the screen is 0.5 m away. How far apart are the fringes?
+Step 1. Only two paths matter, one through each slit. Their actions differ by $p\,\Delta\ell$, so the phase difference is $\frac{p\,\Delta\ell}\hbar=\frac{2\pi\Delta\ell}\lambda$ with $\lambda=\frac hp$.
+Step 2. $\lambda=\frac h{\sqrt{2mE}}=0.173$ nm.
+Step 3. Bright where $\Delta\ell=n\lambda$, so the spacing on the screen is $\frac{\lambda L}d=0.173$ mm. Notice that the usual wave argument never appeared. Two paths, two arrows, one sum.
+### Worked example 4: a magnet the electron never touches
+Send electrons round both sides of a thin coil whose field is entirely inside it. The electrons are in a region with no field at all. Does anything change?
+Step 1. The Lagrangian of a charge in a magnetic field has the term $q\mathbf v\cdot\mathbf A$, so a path round one side picks up the extra phase $\frac q\hbar\int\mathbf A\cdot d\boldsymbol\ell$.
+Step 2. The difference between the two sides is $\frac q\hbar\oint\mathbf A\cdot d\boldsymbol\ell=\frac{q\Phi}\hbar$. The fringes shift by a whole order whenever $\Phi$ changes by $\Phi_0=\frac he=4.14\cdot10^{-15}$ Wb.
+Step 3. A ring of radius 0.5 µm has an area of $7.85\times10^{-13}$ m², so one flux quantum needs only $5.27$ mT. Yakir Aharonov and David Bohm predicted the shift in 1959 and Robert Chambers saw it in Bristol in 1960. The potential $\mathbf A$, which classical physics treats as bookkeeping, turns out to be what the electron actually feels.
+!warn The phase is set by the flux enclosed, not by the field where the electron is. A field that is zero everywhere along both paths still changes the answer.
+## What a quantum path looks like
+### Worked example 5: a path with no speed
+In a time $\Delta t$ how far does a contributing path typically wander?
+Step 1. The paths that survive have $\frac{m\Delta x^2}{\Delta t}\sim\hbar$, so $\Delta x\sim\sqrt{\frac{\hbar\Delta t}m}$.
+Step 2. For an electron and $\Delta t=10^{-18}$ s that is $10.8$ pm, while a classical electron at $10^6$ m/s would move only 1 pm.
+Step 3. Since $\Delta x\propto\sqrt{\Delta t}$, the speed $\frac{\Delta x}{\Delta t}$ grows without limit as the slices get finer. The dominant paths are continuous but nowhere differentiable, like the track of a dust grain in water. They have a fractal dimension of 2, not 1.
+!note In real time the "sum over paths" has never been given a proper measure: the weights $e^{iS/\hbar}$ all have modulus 1, so nothing converges without a trick. In imaginary time it is perfectly respectable, as Mark Kac showed in 1949. In quantum field theory physicists still compute in real time by rotating to imaginary time and back, and whether this is always allowed is not settled.
+### Worked example 6: turn time sideways
+Put $t=-i\tau$. What does the sum over paths become?
+Step 1. $e^{iS/\hbar}$ becomes $e^{-S_E/\hbar}$ with $S_E$ a positive energy: the arrows become ordinary weights, and the sum becomes a well-behaved average over wiggly paths.
+Step 2. Running for the imaginary time $\tau=\frac\hbar{k_BT}$ and joining the ends gives exactly $\operatorname{Tr}e^{-H/k_BT}$, the partition function. One quantum particle at temperature $T$ is one classical ring of beads.
+Step 3. The ring has the size $\Lambda=\frac h{\sqrt{2\pi mk_BT}}$. For helium-4 at 4 K, $\Lambda=0.436$ nm, while the atoms sit about $0.376$ nm apart. The rings overlap, and that is why liquid helium does not behave.
+### Worked example 7: it must give back Schrödinger
+Check that the free propagator $K=\sqrt{\frac m{2\pi i\hbar T}}\,e^{im(x-x_0)^2/2\hbar T}$ is right.
+Step 1. Its phase is $\frac{S_{\text{cl}}}\hbar$, since a free particle covers $x-x_0$ at constant speed and $S_{\text{cl}}=\frac{m(x-x_0)^2}{2T}$.
+Step 2. Differentiate: $i\hbar\frac{\partial K}{\partial T}=-\frac{\hbar^2}{2m}\frac{\partial^2K}{\partial x^2}$ holds, as you can check in three lines.
+Step 3. As $T\to0$ it becomes a delta function at $x_0$. So the sum over paths and the Schrödinger equation are the same theory in different clothes. Which you reach for depends on the problem: paths are clumsy for hydrogen and indispensable for fields.
+### Going deeper: a question in a Princeton tavern
+In 1933 Paul Dirac published a short paper in a Soviet journal, "The Lagrangian in quantum mechanics", in which he noted that the amplitude for a short step in time is **analogous** to $e^{iL\,dt/\hbar}$. He left it there. One evening in 1941, in the Nassau Tavern in Princeton, a visiting physicist named Herbert Jehle mentioned the paper to Richard Feynman, who was then a graduate student stuck on a problem about electrons acting on one another at a distance. The next morning the two of them went to the library, found the paper, and Feynman asked the obvious question that Dirac had not: what exactly does "analogous" mean? At the blackboard he showed that the two sides are proportional, and that chaining many short steps together gives the whole amplitude as a sum over paths. Jehle, so Feynman later told it, copied it all into his notebook. The idea became Feynman's thesis of 1942, under John Wheeler, and then the 1948 paper in Reviews of Modern Physics that most physicists read first. It was slow to catch on; Feynman himself said for years that it gave no new answers, only old ones more easily. Then came quantum field theory, where paths are the only practical way, and lattice calculations of the proton's mass, which are nothing but enormous sums over paths done by computer.
+!exam When a question says "argue from the path integral", say which paths matter, what their phases are, and why the rest cancel. Marks are given for the cancelling argument, not for quoting the formula.
+>>>
+F: K=\sum_{\text{paths}}e^{iS/\hbar},\quad S=\int L\,dt :: every path, one arrow
+F: \delta\sim\sqrt{\frac{\hbar T}m} :: how far a path may stray
+F: \Delta\varphi=\frac q\hbar\oint\mathbf A\cdot d\boldsymbol\ell=\frac{q\Phi}\hbar,\quad \Phi_0=\frac he :: a path round a flux
+F: \Lambda=\frac h{\sqrt{2\pi mk_BT}} :: the size of a particle at temperature T
+W: Thinking the particle really tries each path one after another. The paths are a way of adding amplitudes, not a history.
+W: Using the flux through the path rather than the flux it encloses. In the Aharonov–Bohm ring the field at the electron is zero.
+W: Giving a contributing path a velocity. They are continuous but have no derivative.
+N: [2] A 57 g ball at 20 m/s for 1 s. Its action in J s? = 11.4 ~ 0.046
+N: [2] The same action divided by $\hbar$, in units of $10^{34}$? Give your answer to 3 significant figures. = 10.8098 ~ 0.06
+N: [2] A 50 eV electron. Its de Broglie wavelength in nm? Give your answer to 3 significant figures. = 0.173454 ~ 0.0006
+N: [2] Those electrons, slits 500 nm apart, screen 0.5 m away. Fringe spacing in mm? Give your answer to 3 significant figures. = 0.173454 ~ 0.0006
+N: [1] The flux quantum $\frac he$, in units of $10^{-15}$ Wb? Give your answer to 3 significant figures. = 4.13608 ~ 0.006
+N: [2] A ring of radius 0.5 µm. Field for one flux quantum, in mT? Give your answer to 3 significant figures. = 5.26622 ~ 0.006
+N: [2] An electron over $10^{-18}$ s. Typical wander of a path, in pm? Give your answer to 3 significant figures. = 10.7599 ~ 0.06
+N: [2] Helium-4 at 4 K. Thermal de Broglie wavelength in nm? Give your answer to 3 significant figures. = 0.436269 ~ 0.0006
+N: [3] A 1 g bead over 1 s. How far may a path stray, in units of $10^{-16}$ m? Give your answer to 3 significant figures. = 3.24746 ~ 0.006
+C: [1] In the sum over paths each path contributes an arrow whose | length is $S$ divided by $\hbar$ | *angle is $\frac S\hbar$ | length is $\frac1S$ | angle is $S$ | All the arrows are the same length.
+C: [2] The classical path wins because near it the action is | smallest in every case without exception | *stationary, so the phases agree | zero | imaginary | Stationary, not always least.
+C: [2] Making $\hbar$ smaller makes the surviving bundle of paths | wider by a lot | unchanged in width | *narrower | disappear | The straying goes as the square root of $\hbar$.
+C: [2] In the Aharonov–Bohm effect the electrons pass through a region where the magnetic field is | strong and uniform | tilted | *zero | reversed | Only the enclosed flux matters.
+C: [2] A path that contributes to the sum is | smooth and differentiable everywhere | *continuous but not differentiable | a straight line | a circle | Its wander goes as the square root of the time.
+C: [2] Rotating to imaginary time turns the weights into | larger phases than before | nothing at all | *positive numbers | negative numbers | Then the sum behaves like an average.
+C: [2] A quantum particle at temperature $T$, in imaginary time, looks like a classical | point | hot gas of many atoms | *closed loop | crystal | The ends are joined because of the trace.
+X: [2] A free particle of mass $m$ going a distance $d$ in a time $t$. Its classical action? (in d,m,t) = m*d^2/(2*t)
+X: [1] How much flux gives a phase of $2\pi$ for a charge $q$, with Planck's constant $h$? (in h,q) = h/q
+Q: [4] Explain, using the sum over paths, why a cricket ball has a trajectory and an electron in an atom does not.
++ every path carries the phase $S/\hbar$ :: phase|S/|action
++ paths whose actions differ by more than $\hbar$ cancel :: cancel|differ|more than|wipe
++ for a ball $S$ is about $10^{35}\hbar$, so only one bundle survives :: huge|10^{3|large|vast|enormous
++ for an electron $S$ is a few $\hbar$, so wide bundles survive and interfere :: electron|few|comparable|same order|interfere
+A: Every route from start to finish carries an arrow of the same length whose angle is the action of that route divided by $\hbar$. Routes whose actions differ by much more than $\hbar$ point in all directions and cancel. For a cricket ball the action is of the order of $10^{35}\hbar$, so only paths that are indistinguishable from the classical one survive, and we see a trajectory. For an electron bound in an atom the action over one orbit is a few $\hbar$, so widely different paths all contribute and interfere, and no single path means anything.
+Q: [3] The Aharonov–Bohm shift is often called proof that the vector potential is real. Set out the argument, and the honest doubt.
++ electrons travel where E and B are zero :: zero|no field|outside
++ yet the fringes move with the enclosed flux :: flux|fringes|shift|move
++ what is gauge-invariant is the loop integral, not A itself :: gauge|loop|integral|invariant|enclosed
+A: The electrons go round a coil through a region where both fields vanish, so on a field-only account nothing should happen; yet the fringes shift as the flux inside the coil is changed. That shows the fields at the particle are not the whole story. But the shift depends on $\oint\mathbf A\cdot d\boldsymbol\ell$, which is the enclosed flux and is gauge-invariant, while $\mathbf A$ at any single point is not. So what is real is the phase round a closed loop, which is a slightly more modest claim.
+
+
+== qm-6-2
+S: In 1935 Einstein, Podolsky and Rosen argued that quantum mechanics must be an incomplete account of something deeper, and for thirty years that was treated as a matter of taste. Then a quiet Irishman at CERN did an afternoon's algebra and turned it into an experiment. If the world is made of things that have properties before you look, and no influence travels faster than light, then a certain combination of four correlations can never exceed 2. Quantum mechanics says 2.828, and in a laboratory the number comes out at 2.8. The 2022 Nobel Prize went to three people for closing the last ways out.
+<<<
+## What a deeper story would have to obey
+!def Local realism | Each pair carries some set of instructions $\lambda$, fixed when the pair was made. The outcome at one side is $A(a,\lambda)=\pm1$, depending on the local setting $a$ and on $\lambda$ but **not** on the distant setting $b$; likewise $B(b,\lambda)$. The measured correlation is $E(a,b)=\int A(a,\lambda)B(b,\lambda)\,p(\lambda)\,d\lambda$.
+!thm CHSH (Clauser, Horne, Shimony and Holt, 1969) | For any such theory, with two settings on each side,
+$$|S|=|E(a,b)-E(a,b')+E(a',b)+E(a',b')|\le2.$$
+### Proof
+Fix $\lambda$ and write $A=A(a,\lambda)$, $A'=A(a',\lambda)$, $B$, $B'$, each $\pm1$. Then
+$$AB-AB'+A'B+A'B'=A(B-B')+A'(B+B').$$
+Either $B=B'$, and the first bracket is 0 while the second is $\pm2$; or $B=-B'$, and the second is 0 while the first is $\pm2$. Either way the whole thing is $\pm2$. Averaging over $\lambda$ with any weights cannot push an average of numbers of size 2 above 2. $\blacksquare$
+!warn The settings must be chosen independently of $\lambda$. If the choice could depend on the pair, the proof fails, and that is exactly the gap that the freedom-of-choice tests try to narrow.
+!key Nothing quantum went into that proof. It uses only: outcomes exist, they are $\pm1$, and each depends on its own setting. Any experiment that gets more than 2 has ruled out every theory of that kind, present and future.
+### Worked example 1: what quantum mechanics says instead
+Two spins in the singlet state $\frac{|\!\uparrow\downarrow\rangle-|\!\downarrow\uparrow\rangle}{\sqrt2}$, measured along directions at an angle $\theta$.
+Step 1. Measuring the first along $\mathbf a$ leaves the second pointing exactly against $\mathbf a$.
+Step 2. A spin known to be down along $\mathbf a$ gives up along $\mathbf b$ with the chance $\cos^2\frac{\pi-\theta}2=\sin^2\frac\theta2$. So $E=-\cos\theta$.
+Step 3. At $\theta=60°$, $E=-0.5$; at $90°$ the two are uncorrelated; at $0$ they are perfectly opposite. The curve $-\cos\theta$ bends where the best local story can only go straight.
+!fig {"t":"chart","x":[0,180],"y":[-1.15,1.15],"lx":"angle","ly":"correlation","h":250,"xt":[[45,"45"],[90,"90"],[135,"135"]],"yt":[[-1,"-1"],[1,"1"]],"c":[{"f":"-cos(x*pi/180)","col":"blue","lab":"quantum","at":55,"dx":-4,"dy":26},{"f":"-1+x/90","col":"red","dash":1,"lab":"the best local story","at":150,"dx":-40,"dy":32}]} | Both agree at nought, ninety and a hundred and eighty degrees. In between they do not, and the gap is what the experiments measure.
+### Worked example 2: the best four angles
+Choose $a=0°$, $a'=90°$, $b=45°$, $b'=135°$. What is $S$?
+Step 1. Each of the four pairs of directions is 45° apart, except $(a,b')$ which is 135°.
+Step 2. $E(a,b)=E(a',b)=E(a',b')=-\cos45°=-0.707$ and $E(a,b')=-\cos135°=0.707$.
+Step 3. $S=-0.707-0.707-0.707-0.707=-2.83$, so $|S|=2.83$. Boris Tsirelson proved in 1980 that quantum mechanics can never do better than $2\sqrt2$, even though the algebra allows 4.
+!fig {"t":"draw","h":235,"e":["box 50 96 76 50 blue |a or a'","box 354 96 76 50 red |b or b'","disc 240 121 9 gold","arrow 228 121 132 121 dim","arrow 252 121 348 121 dim","text 240 152 gold |a pair, made together","text 88 176 blue |+1 or -1","text 392 176 red |+1 or -1","text 240 46 ink |the two settings are chosen far apart,","text 240 68 ink |too late for a signal to pass between them"]} | The shape of every test. Two settings chosen freely and far apart, two outcomes of plus or minus one, and four correlations added up.
+## Counting instead of calculating
+### Worked example 3: Mermin's version, with no algebra at all
+Photon pairs are made so that when both analysers are set the same way the two always agree. Each analyser can be set to 0°, 60° or 120°, at random and independently. Quantum mechanics gives agreement with the chance $\cos^2\Delta$.
+Step 1. The settings differ by 60° or by 120°, and $\cos^2 60°=\cos^2120°=0.25$.
+Step 2. Now suppose each pair carries instructions: a colour for each of the three settings, the same on both sides, since equal settings always agree. With two colours and three slots, at least two slots must share a colour. Among the six ordered pairs of different settings, at least two therefore agree, so agreement must happen at least $\frac26=0.333$ of the time.
+Step 3. One quarter is less than one third. No list of instructions can be written down that does what the photons do, and this argument needs no trigonometry beyond one cosine.
+### Worked example 4: how much mess can it stand?
+Real sources are imperfect: $E=-V\cos\theta$ with a visibility $V<1$. How good must $V$ be?
+Step 1. At the best angles $|S|=2\sqrt2\,V$.
+Step 2. This beats 2 when $V>\frac1{\sqrt2}=0.707$.
+Step 3. About 71%. That is generous, and it is why the result is robust: you do not need a perfect apparatus, only a decent one. Modern sources reach 99%.
+### Worked example 5: the detectors that miss
+Photon detectors catch only a fraction $\eta$ of what arrives. If you throw away the runs where a detector stayed silent, what have you assumed?
+Step 1. You have assumed that the ones you missed behaved like the ones you caught. A cunning local theory can arrange that they do not, and fake any value up to 4.
+Step 2. Counting every run honestly, a maximally entangled pair needs $\eta>2(\sqrt2-1)=0.828$.
+Step 3. Philippe Eberhard showed in 1993 that a deliberately **lopsided** entangled state does better, needing only $\frac23=0.667$. That surprising fact is what made the loophole-free photon experiments of 2015 possible, since detectors of 75% were by then available and detectors of 83% were not.
+### Worked example 6: three particles, one run
+Take $\frac{|000\rangle+|111\rangle}{\sqrt2}$ and measure $\sigma_x$ or $\sigma_y$ on each.
+Step 1. Quantum mechanics gives, with certainty, $x_1y_2y_3=y_1x_2y_3=y_1y_2x_3=-1$ and $x_1x_2x_3=+1$.
+Step 2. If each particle really carried values $x_i,y_i=\pm1$, multiply the first three: every $y$ appears twice, so the product is $x_1x_2x_3=(-1)^3=-1$.
+Step 3. But the fourth measurement gives $+1$. Here there is no inequality and no statistics: a single perfect run contradicts the instruction-set picture. Greenberger, Horne and Zeilinger found this in 1989.
+## What the laboratories settled
+### Worked example 7: closing the last doors
+Three ways out had to be shut, and shutting them all at once was the hard part.
+Step 1. **Locality**: choose the settings so late that no signal at light speed could carry the news. Alain Aspect switched settings while the photons were in flight in 1982; Gregor Weihs did it with truly random, spacelike-separated choices in 1998.
+Step 2. **Detection**: count every run. Done with trapped ions in 2001, but with the two ions a few micrometres apart, so the locality door was wide open.
+Step 3. **Both at once**: in 2015 a group in Delft entangled two electrons in diamonds 1.3 km apart, using entanglement swapping so that every attempt counted, and got a violation from 245 runs. Two photon experiments the same year did it with millions of runs. Each of the three had its own weakness, and together they leave very little room.
+!note Two honest gaps remain. First, you can still save local realism by supposing that the settings were never freely chosen, that the whole experiment including the random number generators was arranged in advance; nothing can ever rule that out, and most physicists refuse it as a rule of method rather than as a result. Second, nobody knows why nature stops at $2\sqrt2$. Sandu Popescu and Daniel Rohrlich showed in 1994 that a hypothetical device reaching 4 would still forbid faster-than-light signalling, so no-signalling alone does not explain the bound. Several principles have been proposed. None is agreed.
+### Going deeper: the man who did it in his spare time
+John Stewart Bell was born in Belfast in 1928 into a family with no money for long schooling. He left school at sixteen and took a job as a technician in the physics department at Queen's University, where the staff lent him books and let him sit in on lectures, and he eventually took a degree there. He went on to the atomic energy establishment at Harwell and then, from 1960, to CERN, where his paid work was the design of particle accelerators. The foundations of quantum mechanics were a private interest, pursued on leave in the United States in 1963 and 1964. The famous paper appeared in a journal called Physics Physique Fizika, which had just been founded, paid its authors, and folded after four years; almost nobody read it. Bell himself expected the experiments to agree with quantum mechanics, and said so; what interested him was that the question could be asked at all. John Clauser, then a young astronomer who had read the paper, built the first test with Stuart Freedman at Berkeley in 1972 and found the violation. Aspect in Orsay sharpened it in the early 1980s, Anton Zeilinger's group in Vienna and elsewhere pushed it further, and the three of them shared the Nobel Prize in 2022. Bell had died of a stroke in 1990, aged 62.
+!exam A CHSH question is marked on the proof of the bound, the four correlations with their signs, and a clear statement of what is assumed. Say "local" and "realistic" and say what each one means.
+>>>
+F: |E(a,b)-E(a,b')+E(a',b)+E(a',b')|\le2 :: the CHSH bound for any local theory
+F: E(\theta)=-\cos\theta :: the singlet's correlation
+F: |S|_{\max}=2\sqrt2 :: what quantum mechanics manages
+F: P(\text{agree})=\cos^2\Delta :: for the correlated photon pair
+W: Saying the violation lets you signal faster than light. Each side alone sees pure noise.
+W: Mixing up realism and determinism. What is assumed is that the outcome is fixed by local things, not that the world is clockwork.
+W: Throwing away the runs where a detector was silent, and then claiming a loophole-free result.
+N: [1] The singlet's correlation at 60 degrees, in size? = 0.5 ~ 0.002
+N: [2] The largest $|S|$ quantum mechanics allows? Give your answer to 3 significant figures. = 2.82843 ~ 0.006
+N: [2] The visibility a source needs to beat the bound at the best angles? Give your answer to 3 significant figures. = 0.707107 ~ 0.0006
+N: [2] The detector efficiency a maximally entangled pair needs? Give your answer to 3 significant figures. = 0.828427 ~ 0.0006
+N: [2] Mermin's three settings: the quantum chance that the two agree? = 0.25 ~ 0.001
+N: [3] A singlet with analysers 30 degrees apart. Chance that both read up? Give your answer to 3 significant figures. = 0.0334936 ~ 6e-05
+N: [3] $S$ if the four angles are stepped by 20 degrees instead of 22.5? Give your answer to 3 significant figures. = 2.31908 ~ 0.006
+N: [2] $2\sqrt2$ as a fraction of the algebraic maximum 4? Give your answer to 3 significant figures. = 0.707107 ~ 0.0006
+N: [2] A run gives $S=2.40$ with an uncertainty of 0.02. How many standard deviations above 2? = 20 ~ 0.08
+C: [1] The CHSH bound of 2 follows from | the uncertainty principle applied to both of the two sides | *outcomes existing and depending only on the near setting | Schrödinger's equation | the speed of light being finite | No quantum mechanics is used.
+C: [2] For the singlet state the correlation at 90 degrees is | $-1$ | $+1$ | *0 | $-\frac12$ | The cosine of a right angle.
+C: [2] A violation of the CHSH inequality lets you | send messages faster than light between the two wings | copy a state | *rule out all local hidden-variable theories | measure both spin axes | Each side alone sees random results.
+C: [2] Mermin's three-setting argument gives one quarter against a local bound of | one half | one tenth | *one third | three quarters | Two of three slots must share a colour.
+C: [2] Throwing away the runs where no photon was detected opens the | locality door | freedom-of-choice door | *detection loophole | memory loophole | The sample may not be fair.
+C: [2] The Delft experiment of 2015 used electrons in diamonds separated by | one metre | ten metres | *1.3 km | a hundred kilometres | Far enough for the choices to be spacelike.
+C: [2] That nature stops at $2\sqrt2$ rather than at 4 is | forced by no-signalling alone | a measurement error | *not yet explained | forbidden by relativity | Popescu and Rohrlich showed 4 would not signal either.
+X: [2] The singlet's correlation at an angle $a$ in radians. (in a) = -cos(a)
+X: [1] The CHSH value at the best angles for a source of visibility $v$. (in v) = 2*sqrt(2)*v
+Q: [4] A friend says Bell's theorem shows that quantum mechanics is non-local. Give a careful reply.
++ what is ruled out is the conjunction of locality and pre-existing outcomes :: both|conjunction|together|and|pair of assumptions
++ you may drop either one, not necessarily locality :: drop|either|choose|give up
++ no signal can be sent, so relativity is not broken :: signal|relativity|message|noise
++ there are also local-looking readings such as many worlds :: many worlds|Everett|interpretation|relational
+A: The theorem rules out the two assumptions taken together: that outcomes are fixed by something each particle carries, and that neither side depends on the distant setting. The experiments show that at least one of these must go, but they do not say which. Dropping the first keeps locality. Nothing can be signalled with the correlations, since each side alone sees random results, so relativity is untouched. Some readings of quantum mechanics, such as Everett's, keep locality altogether by giving up the idea of a single outcome.
+Q: [3] Why was it so important to close the detection loophole and the locality loophole in the same experiment?
++ each loophole alone allows a local model to fake the data :: fake|model|explain|alone|each
++ an experiment that closes one leaves the other free :: one|other|still open|free
++ only closing both at once rules out every local hidden-variable account :: both|same time|at once|together
+A: A local hidden-variable theory can reproduce any correlations if the detectors are allowed to be unfair, and a different one can do it if a signal has time to pass between the two sides. An experiment that closes one loophole can still be matched by a theory that exploits the other, so neither result alone is conclusive. Only when every run is counted and the two choices are made too far apart and too late for any signal is every local hidden-variable account excluded.

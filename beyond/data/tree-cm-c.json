@@ -1,0 +1,29 @@
+{
+ "course": "cm",
+ "part": "cm-c",
+ "files": [
+  "src/cm3.txt"
+ ],
+ "topics": [
+  {
+   "n": "5",
+   "title": "Least action, and what never changes",
+   "lectures": [
+    {
+     "id": "cm-5-1",
+     "code": "5.1",
+     "title": "The quickest way down",
+     "blurb": "Calculus of variations: cycloids, chains and soap films",
+     "mins": 60
+    },
+    {
+     "id": "cm-5-2",
+     "code": "5.2",
+     "title": "Symmetry pays",
+     "blurb": "Noether, scaling, and the hidden symmetry of Kepler",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+== ec-6-1
+S: A penalty kick lasts about four tenths of a second. The ball crosses the line faster than a keeper can see where it went, so the keeper must move first and guess. If a kicker always went to the same corner, every keeper in the league would know it by Tuesday. So the kicker must be unpredictable, and there is exactly one right amount of unpredictable. Economists have gone through thousands of real penalties and found that professionals hit that number closely, which is more than most of them manage in a laboratory.
+<<<
+## Best replies
+A market has prices. A game has people, and each one is working out what the others are working out.
+!def Game | A list of players, the choices open to each, and for every combination of choices a payoff to every player. The payoff is everything the player cares about, money and pride and fairness together.
+!def Dominance | A choice is **strictly dominated** if some other choice pays more against every single thing the others might do. Nobody who is thinking should ever use one.
+!def Nash equilibrium | A list of choices, one for each player, such that nobody gains by changing his own alone. Everyone is giving a best reply to what the others are in fact doing.
+### Worked example 1: two petrol stations
+Two stations on the same road each pick a high or a low price. Both high: 50 profit each. Both low: 30 each. One low and one high: 70 to the cheap one, 10 to the dear one. What happens?
+Step 1. If the other is high, low pays 70 against 50. If the other is low, low pays 30 against 10. Low dominates, for both.
+Step 2. So both go low and take 30. The only equilibrium.
+Step 3. Together they could have had 100 instead of 60. Nobody is being stupid: each is doing the best he can against what the other is doing. That gap, 40 of profit that falls through the floor, is the whole reason cartels want to exist and the whole reason they break.
+!key An equilibrium is not what is best for the group. It is only a place where no one person can improve his own lot by moving alone.
+### Worked example 2: guess two thirds of the average
+Everyone in a room writes a number from 0 to 100. Whoever is nearest two thirds of the average wins. What should you write?
+Step 1. The average cannot be above 100, so two thirds of it cannot be above 66.7. No number above that is worth writing.
+Step 2. If nobody writes above 66.7, the average cannot be above that, so nothing above 44.4 is worth writing. Keep going: after six rounds the ceiling is 8.78, and after 11.4 rounds it is below 1. The only equilibrium is everybody writing 0.
+Step 3. Real rooms do not get there. Rosemarie Nagel ran this in 1995 and found averages in the thirties, which is about one round of thinking past a random guess. When the *Financial Times* ran it as a competition in 1997 the winning entry was 13. Equilibrium tells you where the thinking ends. It does not tell you how far people actually think, and that is a separate science.
+!note How many rounds deep people go is usually one, two or three. Anyone who plays zero in a room of beginners loses. Being right about the maths and wrong about the people is still being wrong.
+## Mixing
+Some games have no equilibrium at all in plain choices. Whatever you settle on, the other would want to move, and then so would you.
+!thm Nash, 1950 | Every game with finitely many players and finitely many choices has at least one equilibrium, once players are allowed to choose at random with fixed probabilities.
+!thm Indifference | In such an equilibrium, every choice a player uses with positive probability must pay him exactly the same against the others' mixture.
+### Proof
+Suppose player $i$ mixes over choices $A$ and $B$, and $A$ pays more than $B$ against the others' mixture. His payoff is the weighted average of what his choices pay. Shift all the weight from $B$ to $A$: the average rises strictly, because one of the terms being averaged was lower than the other and it has gone. So he has a profitable move on his own, and the list was not an equilibrium. Hence every choice carrying weight pays the same, and the ones left out pay no more. $\blacksquare$
+!warn Read the consequence slowly. Your own probabilities are fixed by the **other** player's payoffs, since it is the other who must be left indifferent. Your payoffs fix the other's mixture, not your own.
+### Worked example 3: the penalty
+A kicker's natural side is his right. Chance of scoring: he goes left and the keeper dives left, 0.60; left against a dive right, 0.95; right against a dive left, 0.90; right against a dive right, 0.70. How often should each go left?
+Step 1. Let the kicker go left with probability $p$. The keeper diving left concedes $0.60p+0.90(1-p)$, diving right $0.95p+0.70(1-p)$. The kicker wants these equal, or the keeper would simply pick the smaller one: $p=0.364$.
+Step 2. Now the keeper. He dives left with probability $q$ chosen to leave the kicker indifferent: $0.95-0.35q=0.70+0.20q$, so $q=0.455$.
+Step 3. The value of the game is $0.791$: about four penalties in five are scored, which is what the record books say. Note that the kicker goes to his weaker side only 36.4 times in a hundred, and the keeper, knowing it, still dives that way 45.5 times in a hundred. Ignacio Palacios-Huerta went through some fourteen hundred real penalties in 2003 and could not reject the theory.
+!fig {"t":"chart","x":[0,1],"y":[0.6,1],"lx":"how often the kicker goes left","ly":"chance of scoring","h":245,"xt":[[0.364,"0.364"],[0.8,"0.8"]],"yt":[[0.7,"0.70"],[0.79,"0.79"],[0.9,"0.90"]],"c":[{"f":"0.9-0.3*x","col":"blue","lab":"keeper dives left","at":0.55,"dx":0,"dy":30},{"f":"0.7+0.25*x","col":"red","lab":"keeper dives right","at":0.9,"dx":-30,"dy":-18}],"pts":[{"x":0.364,"y":0.791,"col":"gold"}]} | The keeper will always pick whichever line is lower. The kicker's best is the highest point of the lower line, and that is where they cross.
+### Worked example 4: the tax inspector
+Evading tax gains 100. An audit costs the office 30 and recovers the 100. The punishment is a prison term, which costs the evader the equivalent of 400 and brings the office nothing. How much evasion, how much auditing?
+Step 1. The office is indifferent when auditing breaks even: a share $s$ evading gives $100s-30$, so $s=0.3$.
+Step 2. The taxpayer is indifferent when $100(1-a)-400a=0$ for an audit rate $a$: $a=0.2$.
+Step 3. Now raise the punishment to 900. The audit rate falls to $0.1$, and the share evading is still 0.3, because it was never the punishment that set it. Harsher sentences bought the inspectors a quieter life, not an honest country. To cut evasion you must change the **office's** sums: cheaper audits, or a bigger recovery.
+!note This is not a trick of the model. Whenever one side's behaviour is pinned by the other's incentives, your lever has to be on the other side.
+## When there is more than one
+### Worked example 5: hunting, and where to meet
+Two hunters: together they take a stag, worth 4 each. Alone, a hunter who goes for the stag gets nothing; a hare is worth 3 whoever else does what.
+Step 1. Both stag and both hare are equilibria. Stag is better for everyone, so why is it not obvious?
+Step 2. Stag pays $4p$ if the other hunts stag with probability $p$, hare pays 3. Stag is worth it only if $p\ge0.75$. You need to be three quarters sure of your partner.
+Step 3. So trust is not a nice feeling here, it is a probability threshold. Thomas Schelling asked people where they would meet a stranger in New York with no time or place agreed; most answered the information booth at Grand Central Station at noon. Nothing in the payoffs picks that spot. Shared history does, and economics has no theory of it. Which equilibrium happens is, honestly, still open.
+### Worked example 6: two vans on a beach
+A beach one kilometre long, customers spread evenly, two ice cream vans. Each customer walks to the nearer van. Where do the vans end up?
+Step 1. Say they stand at 300 m and 700 m. Each gets half. Now van A creeps to 690 m: the dividing line is at 695 m, so A takes 695 m of beach and B takes 305.
+Step 2. Every such move pays, until both stand in the middle. That is the only equilibrium.
+Step 3. Customers walk an average of 250 m. Had the vans sat at 250 m and 750 m, the average walk would be 125 m, and both vans would still have had half the trade. Competition made them identical and made everyone walk twice as far. The same arithmetic is why two parties chasing the same median voter end up saying the same things.
+!fig {"t":"draw","h":220,"e":["box 40 70 400 26 blue","line 40 125 440 125 dim","disc 160 83 10 gold","disc 320 83 10 gold","disc 236 83 9 red","disc 244 83 9 red","text 160 60 ink |300 m","text 320 60 ink |700 m","text 240 60 red |both end here","text 40 145 dim |0","text 440 145 dim |1 km","text 240 175 ink |Each van wants the bigger side, so each edges inwards.","text 240 200 dim |In the middle neither can gain, and every customer walks further."]} | Two vans on a straight beach. The arrows of self interest all point to the middle.
+### Worked example 7: who calls the ambulance
+Someone collapses. Acting costs you 1 in trouble and time; the rescue is worth 10 to each bystander, whoever does it. Nobody wants to be the one. With $n$ bystanders, how often does nobody act?
+Step 1. Each acts with probability $p$. Acting pays $10-1$. Not acting pays 10 unless nobody else acts, so $9=10\big(1-(1-p)^{n-1}\big)$, giving $(1-p)^{n-1}=\tfrac1{10}$.
+Step 2. With $n=10$: $p=0.226$. The chance nobody at all acts is $(1-p)^{n}=0.0774$.
+Step 3. With two bystanders it is only $0.01$. Ten people are seven times more likely to leave a person lying there than two are. Psychologists call it the bystander effect and explain it by diffused responsibility. The equilibrium needs no psychology at all: it falls out of everyone being sensible. Both stories are probably true, and nobody has cleanly separated them.
+### Going deeper: twenty-seven pages
+John Nash arrived at Princeton in 1948 with a one-line reference from his teacher at Carnegie: this man is a mathematical genius. He was twenty. John von Neumann and Oskar Morgenstern had published *Theory of Games and Economic Behavior* in 1944, and it handled two players whose interests were exactly opposed; outside that case it had little to say. Nash's doctoral thesis, finished in 1950 when he was twenty-one, was under thirty pages long and had two items in its bibliography. It defined the equilibrium that now carries his name and proved, with a fixed point theorem, that every finite game has one. Von Neumann, on being shown it, is reported to have brushed it aside as an easy corollary. In the same year Merrill Flood and Melvin Dresher, at the RAND Corporation in California, ran an experiment on two colleagues who kept cooperating when the equilibrium said they should not. Albert Tucker, Nash's supervisor, needed a way to explain the game to psychologists at Stanford, and invented the story of two prisoners held in separate cells. The name stuck to a payoff matrix for the next seventy-five years. Nash's work in economics took up about a year of his life. Schizophrenia took nearly thirty. He shared the Nobel Prize in 1994 with Reinhard Selten and John Harsanyi, and died in a taxi on the New Jersey Turnpike in 2015, coming home from Oslo with the Abel Prize.
+!exam Write the matrix. Strike out dominated choices. Look for pure equilibria by checking each cell both ways. If there are none, mix, and remember to use the *other* player's payoffs for your own probabilities.
+>>>
+F: s_i^*\in\arg\max_{s_i}u_i(s_i,s_{-i}^*) :: a Nash equilibrium is a list of mutual best replies
+F: u_i(A,\sigma_{-i})=u_i(B,\sigma_{-i}) :: every choice you actually use must pay the same
+F: (1-p)^{\,n-1}=\frac cb :: how often each bystander acts
+F: x_1^*=x_2^*=\text{the median} :: two rivals pile up in the middle
+W: "There is always the equilibrium." Most games have several, and which one happens is not settled by the payoffs.
+W: Treating a mixed strategy as confusion. It is a measured amount of surprise, and the number comes from the other side's payoffs.
+W: Reading the matrix as money. If a player minds being cheated, that has to be inside the numbers before you solve anything.
+N: [2] Scoring chances 0.60, 0.95, 0.90, 0.70 as in the lecture. How often does the kicker go left? Give your answer to 3 significant figures. = 0.363636 ~ 0.0006
+N: [2] The same game. How often does the keeper dive left? Give your answer to 3 significant figures. = 0.454545 ~ 0.0006
+N: [2] The same game. What share of penalties is scored? Give your answer to 3 significant figures. = 0.790909 ~ 0.0006
+N: [2] Guess two thirds of the average, from 0 to 100. What is the ceiling after six rounds of reasoning? Give your answer to 3 significant figures. = 8.77915 ~ 0.006
+N: [2] An audit costs 30 and recovers 100, the punishment costs the office nothing. What share of taxpayers evade? = 0.3 ~ 0.0012
+N: [2] The same, with a punishment worth 400 to the evader. What share of returns is audited? = 0.2 ~ 0.0008
+N: [2] The same with the punishment raised to 900. What share is audited now? = 0.1 ~ 0.0004
+N: [2] Stag pays 4 if both hunt it, a hare pays 3 whatever. How sure of your partner must you be? = 0.75 ~ 0.003
+N: [2] Ten bystanders, acting costs 1, the rescue is worth 10. What is the chance nobody acts? Give your answer to 3 significant figures. = 0.0774264 ~ 6e-05
+C: [1] A strictly dominated choice is one that | it loses more often than it wins over a long run | *pays less whatever the others do | is unfair | costs money | Never worth using.
+C: [2] A Nash equilibrium guarantees that | the group as a whole does as well as it possibly could | *no single player gains by moving alone | the price is fair | nobody loses | Only one player moves at a time.
+C: [2] Your own mixing probabilities are set by | your payoffs | *the other player's payoffs | whoever is keeping the score | chance | You must leave the other indifferent.
+C: [2] Doubling the prison term for tax evasion, in this model, | halves evasion | *leaves evasion where it was and cuts auditing | raises evasion and raises the auditing along with it | changes nothing at all | It is the office's sums that set evasion.
+C: [2] Two ice cream vans on a beach end up | at the quarter points | *both in the middle | at the ends | spread evenly | Each edges towards the bigger side.
+C: [2] The chance that nobody helps, as the crowd grows, | falls to zero | *rises | stays put | is always one half | Each person leans on the rest.
+C: [2] In a game with several equilibria, theory alone | picks out the one that is best for everybody | *does not say which happens | forbids the worst | makes them equal | History and custom decide.
+X: [2] Scoring chances $a$ (both left), $b$ (kick left, dive right), $c$ (kick right, dive left), $d$ (both right). How often does the kicker go left? (in a,b,c,d) = (d-c)/(a-b-c+d)
+X: [2] A rescue worth $b$, acting costs $c$, $n$ bystanders. Chance that nobody acts? (in b,c,n) = (c/b)^(n/(n-1))
+Q: [4] A friend says: "If both petrol stations would just keep prices high, they would both be richer. So they are being irrational." Answer him.
++ each is giving a best reply to the other :: best reply|rational|given|each
++ low price pays more whatever the other does :: dominat|whatever|either way|both cases
++ the good outcome is not an equilibrium: each would undercut :: undercut|cheat|unstable|tempt
++ to reach it you need something outside the one-off game :: contract|repeat|law|outside|again
+A: Neither is being irrational. For each station the low price pays more whatever the other does, so it is a dominant choice, and both playing it is the equilibrium. Both high is better for the pair, but it is not stable: given that the other is high, each would gain by undercutting, so the arrangement falls apart the moment either thinks about his own profit. Getting the better outcome needs something outside this one encounter, such as a binding contract, a long relationship, or in the case of customers a law against the two of them agreeing at all.
+Q: [3] Why must a good penalty taker sometimes shoot to his weaker side, and what fixes how often?
++ a pattern would be read and defended :: pattern|predict|read|always
++ he must leave the keeper indifferent between dives :: indifferent|equal|same for the keeper
++ the frequency comes from the keeper's chances, not his own taste :: keeper|other|their payoff|not his own
+A: If he always chose his strong side, keepers would dive there every time and the strong side would stop being strong. So he has to be unpredictable, but only by a measured amount: he shoots weak side just often enough that the keeper gains nothing by favouring either dive. That number is worked out from the keeper's chances of saving each kind of shot, not from how comfortable the kicker feels, which is why the right mixture can feel wrong to the player.
+
+
+== ec-6-2
+S: In the winter of 1914 the trenches of the Western Front grew strangely polite. Artillery fired at the same hour each evening, at the same patch of empty mud, so that everyone could be elsewhere. Rations came up unmolested. Staff officers were furious and eventually broke it up by ordering raids, which made the sides strangers to one another again. Nobody had signed anything. Two sets of men who would have shot each other on a single meeting found, when the meetings went on day after day, that there was a better way, and the arithmetic of why is the subject of this lecture.
+<<<
+## Who moves first
+!def Extensive form | A game drawn as a tree: who chooses, in what order, knowing what. The same payoffs in a different order are a different game.
+!def Subgame perfect equilibrium | An equilibrium that is still an equilibrium in every part of the tree, including the parts that never get reached. Found by working backwards from the end.
+### Worked example 1: a threat nobody believes
+A shop has a town to itself and earns 100. A rival may enter. If it does, the shop can fight a price war, costing both 10, or share the town for 40 each.
+Step 1. Work backwards. If entry happens, the shop compares fighting at $-10$ with sharing at 40. It shares.
+Step 2. The rival, seeing that, enters: 40 beats 0.
+Step 3. "Stay out, or I fight" is a Nash equilibrium of the whole game, since if the rival truly stays out the shop's plan is never tested. It is not subgame perfect. Reinhard Selten added that condition in 1965 precisely to throw out threats that the threatener would not want to carry out.
+!fig {"t":"draw","h":235,"e":["disc 150 34 8 ink","disc 265 112 8 ink","line 150 34 70 112 dim","line 150 34 265 112 dim","line 265 112 200 186 dim","line 265 112 350 186 dim","text 95 68 blue |stay out","text 225 68 blue |enter","text 206 150 red |fight","text 330 150 green |share","text 70 134 ink |0, 100","text 200 208 red |-10, -10","text 350 208 green |40, 40","text 150 16 dim |rival","text 300 108 dim |shop"]} | The tree of entry. Work from the leaves back: the shop would share, so the rival enters, so the threat is empty.
+### Worked example 2: tying your own hands
+Before the rival decides, the shop can spend 30 on extra capacity it does not need today. With it, a price war costs the shop only a little and hurts the rival badly: fighting now pays the shop 50 and the rival $-20$; sharing pays the shop 20.
+Step 1. The 30 is spent and gone, so it does not enter the later comparison. After entry the shop compares 50 with 20 and fights.
+Step 2. The rival works that out and stays out. The shop earns $100-30=70$.
+Step 3. Without the plant it earned 40. Spending 30 to throw away an option made it 30 better off. Throwing away options is worthless in a one-player problem and can be the whole game when somebody is watching. Cortés is said to have run his ships aground on the Mexican coast in 1519; the point was not to inspire his own men but to inform them.
+!key A promise or a threat is worth only what it costs you to break it.
+## The shadow of the future
+!thm Grim trigger | Let cooperation pay $c$ a period, cheating pay $g$ once and then $p$ for ever, with $g>c>p$. If each period is worth $\delta$ times the last, cooperation can be held together exactly when $\delta\ge\frac{g-c}{g-p}$.
+### Proof
+Keeping to the deal for ever is worth $\frac c{1-\delta}$. Cheating once and being punished for ever is worth $g+\frac{p\delta}{1-\delta}$. Cooperation survives when the first is at least the second. Multiply through by $1-\delta$: $c\ge g(1-\delta)+p\delta$, that is $c\ge g-\delta(g-p)$, so $\delta(g-p)\ge g-c$ and $\delta\ge\frac{g-c}{g-p}$. Since $g>p$ the division is safe and the direction of the inequality is kept. $\blacksquare$
+### Worked example 3: how patient must a cartel be?
+Two firms each earn 10 a year by keeping to a quota, 15 in the year they break it, and 6 a year once the war starts. How patient must they be?
+Step 1. $\delta\ge\frac{15-10}{15-6}=0.556$.
+Step 2. A discount factor of $\delta=\frac1{1+r}$ means an interest rate of at most $r=0.8$, that is 80 per cent a year. Comfortable.
+Step 3. But $\delta$ is not only interest. It also carries the chance of there being a next time at all. If the firms meet again with probability 0.556 or less, no amount of goodwill helps. This is why cartels prefer stable industries, why they hate newcomers, and why competition authorities make deals easier to confess to than to keep.
+!note The same sum explains the trenches. Two units facing each other for months have a $\delta$ near one. The staff broke the truce by rotating units and ordering raids, which is to say by cutting $\delta$ until cooperation stopped paying.
+### Worked example 4: the last town
+A chain has shops in twenty towns, and an entrant may appear in each in turn. Fighting is costly. What does backward induction say?
+Step 1. In town twenty there is no future, so the chain shares. The entrant there enters.
+Step 2. In town nineteen, fighting cannot buy a reputation, since everyone already knows what happens in town twenty. So the chain shares there too. The argument unravels all the way to town one.
+Step 3. Selten called this the chain store paradox in 1978, because no sensible chain behaves so. In 1982 David Kreps, Paul Milgrom, John Roberts and Robert Wilson showed the cure: let there be a small chance, say 5 per cent, that the chain is simply the fighting kind. A soft chain then fights to be mistaken for it. After ten fights in a row, Bayes puts the chance that it really is the tough kind at 0.982. A grain of doubt about your character is worth more than any announcement.
+!fig {"t":"chart","x":[0,1],"y":[0,16],"lx":"discount factor","ly":"value per period","h":245,"xt":[[0.556,"5/9"]],"yt":[[6,"6"],[10,"10"],[15,"15"]],"c":[{"f":"10","col":"green","lab":"keep the deal","at":0.25,"dy":-14},{"f":"15-9*x","col":"red","lab":"cheat, then be punished","at":0.6,"dx":10,"dy":22}],"pts":[{"x":0.556,"y":10,"col":"gold"}]} | Cheating is worth most when tomorrow counts for little. The lines cross at the patience the deal needs.
+### Worked example 5: four lines of code
+Robert Axelrod invited people to send in programs to play the repeated prisoner's dilemma, 200 rounds a match, scoring 3 each for cooperating, 1 each for not, and 5 against 0 when one cheats alone. What won?
+Step 1. The winner was tit for tat: cooperate first, then copy whatever the other did last. It was the shortest entry, from the psychologist Anatol Rapoport.
+Step 2. Against a player who always cheats it scores 0 then 1 for the rest: 199. The cheat scores 204. Tit for tat never beats anyone head to head.
+Step 3. It won because its matches with other decent programs ended 600 all round, while the clever predators ruined each other down near 200. Winning the tournament is not winning your matches. Axelrod ran it again with 62 entries from six countries, with everyone told the first result, and tit for tat won again.
+!warn Tit for tat is not a law of nature. Put in a small chance of a misheard move and two copies of it fall into endless revenge. Forgiveness has to be built in on purpose.
+## Splitting what is left
+### Worked example 6: taking turns to offer
+Two people split a pie. One offers, the other accepts or counters, and every round of delay shrinks what is on the table by a factor $\delta$. Who gets what?
+Step 1. Whoever offers can keep everything above what the other could get by refusing, and by symmetry that gives the proposer $\frac1{1+\delta}$.
+Step 2. With $\delta=0.9$ the proposer takes 0.526. With offers a minute apart, $\delta$ is nearly 1 and the split is nearly even.
+Step 3. Now let one side be the impatient one, $\delta_1=0.8$ against $\delta_2=0.9$. The impatient one, offering first, gets only $\frac{1-\delta_2}{1-\delta_1\delta_2}=0.357$. Ariel Rubinstein proved in 1982 that this is the unique subgame perfect outcome. Bargaining power is not loudness. It is who can afford to wait.
+### Worked example 7: what fairness costs
+Two sides split 100. If they fail to agree, one can walk away with 20 and the other with 40. What is a reasonable split?
+Step 1. Only $100-20-40=40$ is really being argued over.
+Step 2. Nash's bargaining solution splits the surplus equally: 40 to the first and 60 to the second.
+Step 3. Real people do not stop there. In the ultimatum game one person proposes a split of a sum and the other can accept or destroy the lot. Backward induction says offer the smallest coin. Since Werner Güth and his colleagues first ran it in 1982, offers have clustered near 40 per cent, and mean offers are refused often enough to make meanness expensive. Nobody has a settled account of why: fairness, anger, and reputation outside the laboratory are all candidates, and the experiments cannot yet tell them apart.
+### Going deeper: a tournament by post
+In 1979 Robert Axelrod, a political scientist at Michigan, wrote to game theorists, economists, psychologists, mathematicians and sociologists asking them to post him a program that would play the repeated prisoner's dilemma. Fourteen arrived. He ran a round robin, each program against every other, against a copy of itself and against a random player, 200 moves a time. Some entries were long and devious. The winner, tit for tat, was the simplest thing submitted: cooperate, then do what was done to you. Anatol Rapoport, who sent it, was a psychologist who had spent the Cold War arguing against the idea that deterrence could be modelled as a single shot. Axelrod published the results, invited a second round, and received 62 entries from six countries, by people who had read exactly why tit for tat had won and had set out to beat it. It won again. Axelrod drew four properties from it: be nice, be provokable, forgive quickly, be clear enough to be understood. His 1984 book *The Evolution of Cooperation* went on to apply them to the 1914 trench truces, to territorial fish and to antitrust. The honest footnote came later. In a noisy world tit for tat is fragile, and in a 2004 tournament the prize went to a team from Southampton who entered sixty programs that recognised one another by an opening handshake and then threw themselves away to feed a chosen champion. The lesson of the sequel is that cooperation is a solved problem only when you have fixed who is allowed to play.
+!exam Draw the tree, solve the last move first, and write at each node what the player would actually do. Then say whether any threat you have used would still be chosen if it came to it.
+>>>
+F: \delta\ge\frac{g-c}{g-p} :: when cooperation survives repetition
+F: \frac c{1-\delta} :: the value of keeping to a deal for ever
+F: \frac1{1+\delta} :: the first mover's share in alternating offers
+F: \frac{1-\delta_2}{1-\delta_1\delta_2} :: the same when the two sides differ in patience
+W: "Our threat is written down, so it is credible." Only the payoff at the moment of truth decides.
+W: Applying backward induction to a game that has no last round. The unravelling needs an end to start from.
+W: Treating a sunk cost as a mistake. Money already spent can change what others expect of you, which is the one thing it can still buy.
+N: [2] Cooperating pays 10 a period, cheating 15 then 6 for ever. What discount factor is needed? Give your answer to 3 significant figures. = 0.555556 ~ 0.0006
+N: [2] The same deal. What is the highest interest rate per period that still holds it? = 0.8 ~ 0.0032
+N: [2] Cooperating pays 12, cheating 20 then 8 for ever. What discount factor is needed? Give your answer to 3 significant figures. = 0.666667 ~ 0.0006
+N: [2] A 5 per cent chance the chain is tough; a soft one fights half the time. After ten fights, what is the chance it is tough? Give your answer to 3 significant figures. = 0.981783 ~ 0.0006
+N: [2] Two tit-for-tat players, 200 rounds, 3 each for cooperating. What does each score? = 600 ~ 2.4
+N: [2] Tit for tat against a player who always cheats, 200 rounds, payoffs 5, 3, 1, 0. What does tit for tat score? = 199 ~ 0.8
+N: [2] And what does the cheat score? = 204 ~ 0.82
+N: [2] Alternating offers with a discount of 0.9 a round. What share does the first mover get? Give your answer to 3 significant figures. = 0.526316 ~ 0.0006
+N: [2] A pie of 100 with outside options 20 and 40. What does the stronger side get, splitting the surplus evenly? = 60 ~ 0.24
+C: [1] Backward induction means solving | the first move first | *the last move first | all at once | by trial | Then work up the tree.
+C: [2] A threat is credible when | it is announced loudly | *carrying it out is the best reply at that moment | it has been written down and signed in front of witnesses | it is legal | Otherwise nobody should believe it.
+C: [2] Spending money on capacity you do not need can pay because it | lowers costs | *changes what the rival expects you to do | impresses the people who lend the firm money | avoids tax | It makes fighting the better reply.
+C: [2] Cooperation in a repeated game needs | friendship | *a high enough chance of meeting again | a written contract that some court will enforce | equal firms | The future must weigh enough.
+C: [2] A prisoner's dilemma repeated a known 20 times unravels because | people are selfish | *the last round has no future, and that spreads backwards | the payoffs change as the firms come to know each other better | of discounting | Induction from the end.
+C: [2] In Axelrod's tournament tit for tat | beat every opponent | *won overall while never beating anyone head to head | cheated first and then apologised in every single match | came last | It scored well with decent programs.
+C: [2] In alternating offers, bargaining power comes from | shouting | *being able to wait | moving first | the size of the pie | The patient side gets more.
+X: [2] Cooperation pays $c$ a period, cheating $g$ once then $p$ for ever. The smallest discount factor that holds the deal? (in c,g,p) = (g-c)/(g-p)
+X: [2] Alternating offers, discount $d$ a round, a pie of size $s$. What does the first mover get? (in d,s) = s/(1+d)
+Q: [4] Two neighbouring countries could both gain by cutting their armies, and both keep them. Explain with the tools of this lecture, and say what would actually help.
++ one-off game is a prisoner's dilemma: arming dominates :: dominat|prisoner|best reply|whatever
++ repetition can hold cooperation if the future weighs enough :: repeat|future|again|discount|delta
++ so: long horizons, quick detection, credible response :: detect|verify|inspect|respond|punish
++ commitment devices, treaties that cost something to break :: treaty|commit|cost|binding|hands
+A: Taken once, this is a prisoner's dilemma: whatever the other does, arming is the better reply, so both arm and both end up worse off. Repetition changes it, because a country that breaks a disarmament deal loses the quiet of every future year, and the deal holds when the future weighs enough against one year's advantage. That tells you what helps: inspections, so cheating is seen quickly; a response that the other side believes would really be carried out; and above all a long expected relationship. Treaties work when breaking them costs something real, which is why they tie themselves to trade and to things neither side wants to lose.
+Q: [3] Why can a small doubt about your character be worth more than a public announcement?
++ announcements cost nothing, so they carry no information :: cheap|costless|talk|no information
++ a small prior on a tough type makes fighting pay for a soft one :: prior|small chance|tough|mimic|imitate
++ actions update belief; a record builds reputation :: Bayes|update|record|reputation|evidence
+A: Saying that you will fight costs nothing, so a soft player would say it too, and the words carry no information. If instead others think there is even a small chance you are the kind who fights whatever it costs, then fighting becomes worth it for a soft player as well, because it keeps the doubt alive. Each fight makes the doubt stronger, since the tough kind always fights and the soft kind only sometimes, so a record does what an announcement cannot.

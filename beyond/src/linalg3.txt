@@ -1,0 +1,186 @@
+== la-8-1
+S: Set the damper on a door closer to exactly the right stiffness and the door shuts as fast as it possibly can without slamming. Work out the motion and something odd appears: the answer is not a sum of two exponentials but $(c_1+c_2t)\mathrm{e}^{-\omega t}$, with a lonely $t$ in front. Nothing in the equation had a $t$ in it. That $t$ is the fingerprint of a matrix with too few eigenvectors, and it shows up again in resonance, in population models with a repeated growth rate, and in the error of a numerical method that is on the edge of stability. This lecture is about what to do when diagonalisation fails.
+<<<
+## Counting the eigenvectors
+A matrix is diagonalisable when it has enough independent eigenvectors to make a basis. When it does not, nothing can be done about it: no cleverness will produce eigenvectors that are not there. The best possible answer is to get as close to diagonal as the matrix allows.
+!def Generalised eigenvector | A non-zero vector $\mathbf v$ with $(A-\lambda I)^m\mathbf v=\mathbf 0$ for some $m\ge1$. The ordinary eigenvectors are the case $m=1$. Write $d_k=\dim\operatorname{Nul}(A-\lambda I)^k$; the numbers $d_1\le d_2\le\cdots$ climb and then stop, and where they stop is the algebraic multiplicity of $\lambda$.
+### Worked example 1: differentiation is the simplest hard case
+Let $D$ be differentiation on polynomials of degree at most 3, in the basis $1,\ x,\ \tfrac{x^2}2,\ \tfrac{x^3}6$. Find its eigenvalues and eigenvectors.
+Step 1. $D(1)=0$, $D(x)=1$, $D(\tfrac{x^2}2)=x$, $D(\tfrac{x^3}6)=\tfrac{x^2}2$. So the matrix has ones on the superdiagonal and zeros elsewhere.
+Step 2. It is triangular with zeros on the diagonal, so the only eigenvalue is 0, with algebraic multiplicity 4. The eigenvectors solve $Dp=0$, so $p$ is constant: the eigenspace is one-dimensional.
+Step 3. The nullities are $d_1=1$, $d_2=2$, $d_3=3$, $d_4=4$: each extra power of $D$ catches one more degree. The four basis vectors form a single chain, each sent by $D$ to the one before. There is no way to diagonalise differentiation, and there is nothing wrong with differentiation.
+!def Jordan chain | Vectors $\mathbf v_1,\dots,\mathbf v_m$ with $(A-\lambda I)\mathbf v_1=\mathbf 0$ and $(A-\lambda I)\mathbf v_j=\mathbf v_{j-1}$ for $j\ge2$. On this chain $A$ acts as the Jordan block $J_m(\lambda)$: $\lambda$ down the diagonal and 1 just above it.
+!fig {"t":"draw","h":165,"e":["box 25 55 110 46 blue","box 170 55 110 46 blue","box 315 55 110 46 blue","arrow 140 78 168 78 ink","arrow 285 78 313 78 ink","arrow 430 78 458 78 ink","text 80 84 ink |v3","text 225 84 ink |v2","text 370 84 ink |v1","text 468 84 dim |0","text 154 120 red |A-2I","text 299 120 red |A-2I","text 240 30 dim |a chain of length three"]} | A chain of generalised eigenvectors. Each arrow is multiplication by A minus lambda times the identity, and only the last vector in the line is a true eigenvector.
+### Proof: the vectors of a chain are independent
+Suppose $c_1\mathbf v_1+\cdots+c_m\mathbf v_m=\mathbf 0$. Write $N=A-\lambda I$, so $N\mathbf v_j=\mathbf v_{j-1}$ and $N\mathbf v_1=\mathbf 0$; hence $N^{m-1}\mathbf v_m=\mathbf v_1$ and $N^{m-1}\mathbf v_j=\mathbf 0$ for every $j<m$. Apply $N^{m-1}$ to the relation: everything dies except $c_m\mathbf v_1=\mathbf 0$, and $\mathbf v_1\ne\mathbf 0$, so $c_m=0$. Now apply $N^{m-2}$ to what is left, and the same argument gives $c_{m-1}=0$. Repeating, every coefficient is zero. $\blacksquare$
+!thm Jordan form | Over the complex numbers, every square matrix is similar to a block diagonal matrix $J$ whose blocks are Jordan blocks: $A=PJP^{-1}$, where the columns of $P$ are the chains laid end to end. $J$ is unique up to the order of its blocks.
+## Finding the chains
+### Worked example 2: a three by three that refuses
+Let $A=\begin{pmatrix}3&1&0\\-1&1&0\\0&0&2\end{pmatrix}$. Find its Jordan form and a matrix $P$.
+Step 1. $\det(A-\lambda I)=\big((3-\lambda)(1-\lambda)+1\big)(2-\lambda)=(\lambda-2)^2(2-\lambda)$, so $\lambda=2$ three times.
+Step 2. $A-2I=\begin{pmatrix}1&1&0\\-1&-1&0\\0&0&0\end{pmatrix}$ has rank 1, so $d_1=2$: two eigenvectors, hence two blocks, of sizes 2 and 1. Also $(A-2I)^2=O$, so $d_2=3$ and no block is bigger than 2.
+Step 3. Take $\mathbf v_2=(1,0,0)$, which is not in the null space. Then $\mathbf v_1=(A-2I)\mathbf v_2=(1,-1,0)$, an eigenvector, and $(0,0,1)$ is a second independent eigenvector. With $P=\begin{pmatrix}1&1&0\\-1&0&0\\0&0&1\end{pmatrix}$ we get $J=\begin{pmatrix}2&1&0\\0&2&0\\0&0&2\end{pmatrix}$. Check $AP=PJ$ column by column: the second column says $A\mathbf v_2=\mathbf v_1+2\mathbf v_2$, which is exactly the chain relation.
+!warn Build the chain downwards, not upwards. Pick the top vector first, then multiply by $A-\lambda I$ to get the rest. If you start from a random eigenvector, the equation $(A-\lambda I)\mathbf w=\mathbf v$ will usually have no solution.
+## Reading the block sizes off the ranks
+!key Let $d_k=\dim\operatorname{Nul}(A-\lambda I)^k$. Then the number of blocks of size at least $k$ is $d_k-d_{k-1}$ (with $d_0=0$). So the ranks of the powers of $A-\lambda I$ determine the whole picture, without finding a single vector.
+### Worked example 3: six by six, from ranks alone
+A $6\times6$ matrix has the single eigenvalue 3, and $\operatorname{rank}(A-3I)=4$, $\operatorname{rank}(A-3I)^2=2$, $\operatorname{rank}(A-3I)^3=1$, $\operatorname{rank}(A-3I)^4=0$. Find the Jordan form.
+Step 1. Nullities: $d_1=2$, $d_2=4$, $d_3=5$, $d_4=6$.
+Step 2. Blocks of size at least 1: $d_1-d_0=2$. At least 2: $d_2-d_1=2$. At least 3: $d_3-d_2=1$. At least 4: $d_4-d_3=1$. At least 5: none, since $d_5=d_4$.
+Step 3. So there are two blocks; one of them has size at least 4 but not 5, so it is $4$, and the other has size at least 2 but not 3, so it is 2. Check: $4+2=6$. The form is $J_4(3)\oplus J_2(3)$.
+### Worked example 4: same characteristic polynomial, different matrix
+Both $B$ and $C$ are $4\times4$ with $\lambda=0$ four times, and $\operatorname{rank}B=\operatorname{rank}C=2$. Must they be similar?
+Step 1. $d_1=2$ for both, so both have two blocks, and the sizes add to 4: either $2+2$ or $3+1$.
+Step 2. Tell them apart with the next power. For $2+2$, $B^2=O$, so $\operatorname{rank}B^2=0$. For $3+1$, $\operatorname{rank}C^2=1$.
+Step 3. So no. The characteristic polynomial and the rank are not enough; you need the ranks of the powers. This is why the Jordan form matters at all: it is the complete answer to when two matrices are the same map in different coordinates.
+## The minimal polynomial
+!def Minimal polynomial | The monic polynomial $m$ of least degree with $m(A)=O$. It is $\prod_i(\lambda-\lambda_i)^{s_i}$, where $s_i$ is the size of the largest block for $\lambda_i$. It divides the characteristic polynomial, and both have the same roots.
+!note A matrix is diagonalisable exactly when its minimal polynomial has no repeated root. That is often the quickest test there is: for a projection $P^2=P$ gives $m\mid\lambda^2-\lambda$, so $P$ is diagonalisable without any computation at all.
+### Worked example 5: three matrices, one test
+Which of these are diagonalisable: $A$ from Worked example 2; a matrix with $A^3=A$; a $5\times5$ with $\lambda=7$ only and $\operatorname{rank}(A-7I)=1$?
+Step 1. For the first, the largest block is 2, so $m(\lambda)=(\lambda-2)^2$: a repeated root, not diagonalisable.
+Step 2. For the second, $m$ divides $\lambda^3-\lambda=\lambda(\lambda-1)(\lambda+1)$, which has three distinct roots, so yes.
+Step 3. For the third, $d_1=5-1=4$, so there are 4 blocks summing to 5: sizes $2,1,1,1$. The largest is 2, so $m(\lambda)=(\lambda-7)^2$ and it is not diagonalisable, though it misses by as little as a matrix can.
+### Worked example 6: how many shapes are there?
+Count the possible Jordan forms with characteristic polynomial $(\lambda-1)^4(\lambda-2)^2$, and then for a $7\times7$ matrix with one eigenvalue.
+Step 1. The blocks for $\lambda=1$ are a way of writing 4 as a sum of positive whole numbers, order ignored: $4$, $3+1$, $2+2$, $2+1+1$, $1+1+1+1$. That is $p(4)=5$.
+Step 2. For $\lambda=2$ there are $p(2)=2$ ways. The choices are independent: $5\times2=10$ matrices up to similarity.
+Step 3. For a $7\times7$ with a single eigenvalue the answer is $p(7)=15$. The partition numbers grow fast: $p(20)=627$ and $p(100)$ is over 190 million. So "how many different $100\times100$ matrices with one eigenvalue" has a startlingly large answer.
+### Worked example 7: a repeated root in a sequence
+A sequence obeys $a_{k+1}=4a_k-4a_{k-1}$, with $a_0=1$ and $a_1=6$. Find $a_5$.
+Step 1. The companion matrix is $\begin{pmatrix}4&-4\\1&0\end{pmatrix}$, with $\lambda^2-4\lambda+4=(\lambda-2)^2$: the eigenvalue 2 twice, and $A-2I=\begin{pmatrix}2&-4\\1&-2\end{pmatrix}$ has rank 1, so one eigenvector only. One block of size 2.
+Step 2. A $2\times2$ block gives solutions $(c_1+c_2k)2^k$. From $a_0=1$: $c_1=1$. From $a_1=6$: $(1+c_2)2=6$, so $c_2=2$.
+Step 3. $a_k=(1+2k)2^k$, so $a_5=11\cdot32=352$. Check by running the rule forwards: $1,6,20,56,144,352$. The $k$ in front is the same $k$ that will appear as a $t$ in the next lecture.
+### Going deeper: a thesis nobody could read
+Camille Jordan published the normal form in 1870, in his *Traite des substitutions*, a book about groups of permutations and about matrices over the integers modulo a prime rather than over the complex numbers. The complex version that bears his name was in some ways already known: Karl Weierstrass had given an equivalent classification of pairs of quadratic forms in 1868, and his language of elementary divisors was the one most of Europe used for the next fifty years. The two results were close enough that priority has been argued over ever since. Jordan himself is better remembered by students for a theorem he proved in 1887, that a closed curve in the plane without self-crossings has an inside and an outside. It sounds obvious, which is why generations of mathematicians have poked at it: the first fully rigorous proof is usually credited to Oswald Veblen in 1905, and a machine-checked proof was completed in 2005, running to tens of thousands of lines. Jordan taught at the Ecole Polytechnique and the College de France, edited the *Journal de mathematiques pures et appliquees* for over thirty years, and lost three of his six sons in the First World War.
+!exam Work in this order: characteristic polynomial, then for each eigenvalue the ranks of the powers of $A-\lambda I$, then the block sizes, then the chains if you actually need $P$. Many questions stop at the block sizes, and finding $P$ is the longest part by far.
+>>>
+F: (A-\lambda I)\mathbf v_j=\mathbf v_{j-1} :: the chain relation, one step down
+F: A=PJP^{-1} :: the Jordan form, with the chains as the columns of P
+F: \text{blocks of size}\ge k:\ d_k-d_{k-1} :: block sizes read off from the nullities
+F: m(\lambda)=\prod_i(\lambda-\lambda_i)^{s_i} :: minimal polynomial, each exponent the largest block size
+W: Taking a repeated eigenvalue as proof that diagonalisation fails. Count the eigenvectors instead.
+W: Building a chain from the bottom. Solve for the top vector first, then multiply down.
+W: Reading the block sizes from $d_1$ alone. Sizes $2+2$ and $3+1$ both give $d_1=2$.
+N: [2] A $5\times5$ matrix has one eigenvalue, with a three-dimensional eigenspace. How many Jordan blocks? = 3 ~ 0.012
+N: [2] One eigenvalue, $d_1=3$, $d_2=5$, $d_3=6$. How many blocks have size at least 2? = 2 ~ 0.008
+N: [2] $a_{k+1}=6a_k-9a_{k-1}$, $a_0=1$, $a_1=9$. Find $a_4$. = 729 ~ 2.9
+N: [2] How many Jordan forms are there for a $7\times7$ matrix with a single eigenvalue? = 15 ~ 0.06
+N: [2] How many Jordan forms have characteristic polynomial $(\lambda-1)^4(\lambda-2)^2$? = 10 ~ 0.04
+N: [2] A $6\times6$ matrix has one eigenvalue and blocks of sizes 3, 2 and 1. What is the degree of its minimal polynomial? = 3 ~ 0.012
+N: [2] A $4\times4$ matrix has eigenvalue 2 with blocks of sizes 3 and 1. Find the rank of $A-2I$. = 2 ~ 0.008
+N: [2] A $4\times4$ matrix has the single eigenvalue 5. Find its determinant. = 625 ~ 2.5
+N: [2] A $5\times5$ matrix has one eigenvalue, $-3$. Find its trace. = -15 ~ 0.06
+C: [1] A repeated eigenvalue means the matrix | *may or may not be diagonalisable | is never diagonalisable | is always diagonalisable over the complex numbers | is singular | You must count the independent eigenvectors.
+C: [2] The number of Jordan blocks for $\lambda$ equals | its algebraic multiplicity, counted with repeats | *the dimension of its eigenspace | the rank of $A-\lambda I$ | the size of the matrix | Each block contributes exactly one eigenvector.
+C: [2] If $(A-\lambda I)^2=O$ but $A\ne\lambda I$, the largest block has size | 1 | *2 | 3 | any size at all | The minimal polynomial is $(\lambda-\lambda_0)^2$.
+C: [2] Two matrices are similar exactly when they have the same | characteristic polynomial | rank and trace together | *Jordan form | eigenvalues | Everything else can agree while they differ.
+C: [2] A matrix with $A^2=A$ is | never diagonalisable | *always diagonalisable | diagonalisable only if invertible | only ever the identity | Its minimal polynomial divides $\lambda^2-\lambda$.
+C: [2] The columns of $P$ in $A=PJP^{-1}$ are | all eigenvectors of $A$ | rows of $A$ | *chains of generalised eigenvectors | any basis you like, as long as it is independent | Only the first of each chain is an eigenvector.
+C: [2] The minimal polynomial and the characteristic polynomial always share their | degree | coefficients | *roots | leading behaviour on large matrices | Only the exponents can differ.
+X: [2] A single Jordan block of size 3 with eigenvalue $l$. Give the top right entry of its $k$th power. (in k,l) = k*(k-1)/2*l^(k-2)
+X: [2] A chain has $(A-lI)\mathbf v_2=\mathbf v_1$ and $(A-lI)\mathbf v_1=\mathbf 0$. Give the coefficient of $\mathbf v_1$ in $A^k\mathbf v_2$. (in k,l) = k*l^(k-1)
+Q: [4] A $5\times5$ matrix has the single eigenvalue 4, and the ranks of $A-4I$ and $(A-4I)^2$ are 3 and 1. Find the Jordan form, with reasons.
++ nullities are 2 and 4 :: nullit|d_1 = 2|d1 = 2|null space|2 and 4
++ two blocks, since the eigenspace has dimension 2 :: two blocks|2 blocks|eigenspace
++ blocks of size at least 2: 4 minus 2, so both have size at least 2 :: at least 2|both|d_2 - d_1|4 - 2
++ sizes are 3 and 2 :: 3 and 2|three and two|J_3|2+3
+A: The nullities are $d_1=5-3=2$ and $d_2=5-1=4$, and since the algebraic multiplicity is 5 we also know $d_3=5$. The number of blocks is $d_1=2$, so there are two blocks. The number of blocks of size at least 2 is $d_2-d_1=2$, so both blocks are at least 2, and the number of size at least 3 is $d_3-d_2=1$. So one block has size 3 and the other 2, giving $J_3(4)\oplus J_2(4)$, and the minimal polynomial is $(\lambda-4)^3$.
+Q: [3] Explain why a matrix whose minimal polynomial has no repeated root must be diagonalisable.
++ the exponent in the minimal polynomial is the largest block size :: largest block|biggest block|exponent|size
++ no repeated root means every exponent is 1, so every block has size 1 :: exponent 1|size 1|every block|all blocks
++ a matrix whose blocks are all one by one is diagonal :: diagonal|1 by 1|one by one|diagonalisable
+A: For each eigenvalue, the power of $(\lambda-\lambda_i)$ in the minimal polynomial is the size of the largest Jordan block belonging to that eigenvalue. If no root is repeated then every one of those exponents is 1, so for every eigenvalue the largest block has size 1, which means all the blocks have size 1. A Jordan form made only of one by one blocks is a diagonal matrix, so $A=PDP^{-1}$.
+
+
+== la-8-2
+S: Push a child's swing at exactly its own rhythm and the swing does not settle at some comfortable size: it grows, and it grows in a straight line, one more handspan every push. Push at any other rhythm and it wobbles between limits for ever. The difference between those two behaviours is one eigenvalue colliding with another, and the straight-line growth is a Jordan block doing its work. The same algebra tells you that a system guaranteed to die away can first grow nearly thirtyfold on the way, and that no computer will ever hand you a Jordan form.
+<<<
+## A block to the power of k
+!thm The power of a block | Write $J=\lambda I+N$, where $N$ has ones on the superdiagonal. Then $N$ and $\lambda I$ commute and $N^m=O$ for a block of size $m$, so $$J^k=\sum_{j=0}^{m-1}\binom kj\lambda^{k-j}N^j.$$ The sum stops after $m$ terms however large $k$ is.
+### Proof: why the sum stops
+Since $\lambda I$ commutes with everything, the binomial theorem holds for $(\lambda I+N)^k$ as it does for numbers. Multiplying by $N$ moves every entry of a matrix one place up and to the right, so $N^j$ has ones on the $j$th superdiagonal and $N^m=O$ for a block of size $m$. Every term with $j\ge m$ is therefore zero, and only the first $m$ survive. $\blacksquare$
+!key The entry $j$ places above the diagonal of $J^k$ is $\binom kj\lambda^{k-j}$, a polynomial in $k$ of degree $j$ times $\lambda^k$. So a block of size $m$ makes things grow like $k^{m-1}|\lambda|^k$, not just $|\lambda|^k$.
+### Worked example 1: a block of size three, shrinking
+$J=J_3(\tfrac12)$. Compare the diagonal and the top right entry of $J^{20}$.
+Step 1. Diagonal: $0.5^{20}$, which is $9.54\times10^{-7}$.
+Step 2. Top right: $\binom{20}2(0.5)^{18}=190\times0.5^{18}=7.25\times10^{-4}$.
+Step 3. The top right entry is $190\times4=760$ times the diagonal one. Both go to zero, as they must when $|\lambda|<1$, but the off-diagonal entries dominate the behaviour for a long time, and someone watching only the diagonal would badly misjudge the matrix.
+### Worked example 2: a system that decays, after growing thirtyfold
+$J=J_3(0.9)$. Does $J^k\to O$? And how large does it get first?
+Step 1. Yes: $|\lambda|=0.9<1$, and $k^2(0.9)^k\to0$ because an exponential beats any polynomial.
+Step 2. The largest entry is $f(k)=\binom k2(0.9)^{k-2}=\tfrac{k(k-1)}2(0.9)^{k-2}$. Setting the derivative of $\ln f$ to zero: $\frac{2k-1}{k(k-1)}+\ln0.9=0$, which gives $k\approx19.5$.
+Step 3. At $k=19$, $f=171\times0.9^{17}=28.5$. So a system certain to die away first grows by a factor of nearly 30. In engineering this is called transient growth, and it is why "all eigenvalues inside the unit circle" is a promise about the far future and not about tomorrow.
+!fig {"t":"chart","x":[0,60],"y":[0,32],"lx":"step k","ly":"size of the top right entry","h":245,"xt":[[0,"0"],[20,"20"],[40,"40"],[60,"60"]],"yt":[[1,"1"],[10,"10"],[20,"20"],[28,"28"]],"c":[{"p":[[0,0],[2,1],[4,4.86],[6,9.84],[8,14.88],[10,19.37],[12,23.01],[14,25.7],[16,27.45],[18,28.35],[20,28.52],[22,28.08],[24,27.18],[26,25.92],[28,24.42],[30,22.77],[32,21.03],[34,19.26],[36,17.52],[38,15.84],[40,14.23],[42,12.73],[44,11.33],[46,10.04],[48,8.86],[50,7.79],[52,6.83],[54,5.97],[56,5.21],[58,4.53],[60,3.93]],"col":"red","lab":"with a block","at":30,"dx":14,"dy":-12},{"p":[[0,1],[60,1]],"col":"dim","dash":1}]} | Everything here shrinks in the end, yet on the way the entry climbs to nearly thirty times where it started. The dashed line marks one.
+## The exponential of a block
+!def Matrix exponential | $\mathrm{e}^{At}=\sum_{k\ge0}\frac{(At)^k}{k!}$, the solution operator of $\mathbf x'=A\mathbf x$: the solution with $\mathbf x(0)=\mathbf x_0$ is $\mathbf x(t)=\mathrm{e}^{At}\mathbf x_0$.
+!thm Exponential of a block | $\mathrm{e}^{Jt}=\mathrm{e}^{\lambda t}\left(I+tN+\frac{t^2}{2!}N^2+\cdots+\frac{t^{m-1}}{(m-1)!}N^{m-1}\right)$, again a finite sum. A block of size $m$ gives solutions $\mathrm{e}^{\lambda t}$ times polynomials in $t$ of degree up to $m-1$.
+### Worked example 3: where critical damping comes from
+A door closer obeys $x''+2\omega x'+\omega^2x=0$ with $\omega=4$ per second. Starting from rest at the closed position with $x'(0)=1$ m per second, find the furthest the door swings.
+Step 1. As a system, $A=\begin{pmatrix}0&1\\-16&-8\end{pmatrix}$, whose characteristic polynomial is $\lambda^2+8\lambda+16=(\lambda+4)^2$: a double root, and $A+4I\ne O$, so one block of size 2.
+Step 2. The solutions are $(c_1+c_2t)\mathrm{e}^{-4t}$. With $x(0)=0$ we get $c_1=0$, and $x'(0)=c_2=1$, so $x=t\mathrm{e}^{-4t}$.
+Step 3. $x'=(1-4t)\mathrm{e}^{-4t}=0$ at $t=0.25$ s, where $x=0.25\mathrm{e}^{-1}=0.0920$ m. Nine centimetres, then back. Tune the damper slightly weaker and you get a genuine overshoot and a slam; slightly stronger and the door crawls.
+### Worked example 4: resonance is a repeated eigenvalue
+An undamped mass is pushed at exactly its own frequency: $x''+\omega^2x=F\cos\omega t$ with $F=0.1$ m per second squared and $\omega=2\pi(2)=12.57$ per second. Find the amplitude after one minute.
+Step 1. Write the forcing itself as a little system with eigenvalues $\pm\mathrm i\omega$. Joined to the oscillator, which has the same pair, the combined matrix has each eigenvalue twice with only one eigenvector: blocks of size 2.
+Step 2. A block of size 2 gives a factor of $t$, so the response is $x=\frac{F}{2\omega}t\sin\omega t$.
+Step 3. At $t=60$ s the amplitude is $\frac{0.1(60)}{2(12.57)}=0.239$ m. Twenty-four centimetres from a push of a tenth of a metre per second squared, and it would go on growing without limit. Every real system saves itself with a little damping, which splits the eigenvalues apart again.
+## Stability, and its one exception
+!key For $\mathbf x'=A\mathbf x$: all solutions tend to $\mathbf 0$ exactly when every eigenvalue has $\operatorname{Re}\lambda<0$, whatever the blocks are, because $\mathrm{e}^{\lambda t}$ beats any polynomial. Solutions stay bounded when $\operatorname{Re}\lambda\le0$ and, in addition, every eigenvalue with $\operatorname{Re}\lambda=0$ has blocks of size 1 only. For powers $A^k$, replace these by $|\lambda|<1$ and $|\lambda|\le1$.
+### Worked example 5: three systems on the edge
+Decide what happens for eigenvalues (a) $-2$ with a block of size 3; (b) $0$ simple, with everything else negative; (c) $\pm\mathrm i$ with blocks of size 2.
+Step 1. (a) Dies away. The worst term is $t^2\mathrm{e}^{-2t}$, which peaks at $t=1$ with value $\mathrm e^{-2}=0.135$ and then falls.
+Step 2. (b) Bounded. The zero eigenvalue has size-1 blocks, so its contribution is a constant: the system drifts to a steady value that depends on where it started.
+Step 3. (c) Unbounded. The terms are $t\cos t$ and $t\sin t$: oscillation with an envelope growing like $t$. That is resonance again. The three cases look alike on paper and behave completely differently.
+### Worked example 6: why no computer finds a Jordan form
+Take $J_2(2)$ and change the bottom left entry from 0 to $\varepsilon$. What happens to the eigenvalues?
+Step 1. $\det\begin{pmatrix}2-\lambda&1\\\varepsilon&2-\lambda\end{pmatrix}=(2-\lambda)^2-\varepsilon=0$, so $\lambda=2\pm\sqrt\varepsilon$.
+Step 2. With $\varepsilon=10^{-10}$ the eigenvalues are $2\pm10^{-5}$: distinct, so the matrix is diagonalisable, and the Jordan form has jumped from one block of size 2 to two blocks of size 1. For a block of size $n$ the shift is $\varepsilon^{1/n}$: with $n=10$ and $\varepsilon=10^{-16}$, the size of a rounding error, the eigenvalues move by $0.0251$.
+Step 3. Two and a half per cent, from a change in the fifteenth decimal place. So the Jordan form is not something a floating-point computation can decide. Software uses the Schur form instead, $A=QTQ^{*}$ with $Q$ unitary and $T$ upper triangular, which always exists and barely moves when the matrix does.
+### Worked example 7: solving a system with a chain
+Solve $\mathbf x'=A\mathbf x$ for the matrix of the last lecture, $A=\begin{pmatrix}3&1&0\\-1&1&0\\0&0&2\end{pmatrix}$, with $\mathbf x(0)=(1,0,0)$, and find the first component at $t=1$.
+Step 1. We found the chain $\mathbf v_1=(1,-1,0)$, $\mathbf v_2=(1,0,0)$, with $\lambda=2$.
+Step 2. For a chain, $\mathrm{e}^{At}\mathbf v_2=\mathrm{e}^{2t}(\mathbf v_2+t\mathbf v_1)$, since $(A-2I)\mathbf v_2=\mathbf v_1$ and $(A-2I)^2\mathbf v_2=\mathbf 0$. The start is exactly $\mathbf v_2$, so $\mathbf x(t)=\mathrm{e}^{2t}(1+t,\,-t,\,0)$.
+Step 3. At $t=1$ the first component is $2\mathrm e^2=14.8$. Notice the second component is negative and growing: the chain mixes the directions as it goes, which a diagonalisable matrix never does.
+!warn $\mathrm{e}^{A+B}=\mathrm{e}^A\mathrm{e}^B$ only when $AB=BA$. That is exactly why splitting $J$ into $\lambda I+N$ works: those two do commute.
+!note There is one honest limit to all this. The Jordan form is a perfect answer to a question about exact matrices, and almost no matrix that comes from measurement is exact. Two eigenvalues that agree to six decimal places are, in practice, neither equal nor usefully distinct, and no theorem tells you which to treat them as. The working rule is to look at how large the near-block makes the transient, which is a question about the Schur form, not the Jordan form.
+### Going deeper: a bridge, a swing and the word resonance
+In November 1940 the Tacoma Narrows bridge in Washington State twisted itself apart in a wind of about 68 kilometres an hour, four months after it opened, and the film of it is shown in physics classes all over the world, usually with the word resonance attached. That label is wrong, and the correction is itself instructive. A resonance needs a forcing at a fixed frequency matching a natural one; the wind that day was steady, not periodic at the bridge's frequency. What happened was aeroelastic flutter: the twisting of the deck changed the airflow, which fed more energy into the twisting, a feedback in which the structure's own motion did the forcing. In the language of this lecture, the wind speed shifted the eigenvalues of the coupled deck and air system until a pair crossed into the right half plane. Robert Scanlan, who spent much of his career on bridge aerodynamics, wrote in 1991 with John Vellozzi about how persistently the wrong explanation was repeated in textbooks. The bridge was rebuilt in 1950 with an open stiffening truss, and it still stands. The useful lesson is that eigenvalues are not fixed properties of a structure: they move as conditions move, and the dangerous moment is when two of them meet.
+!exam When a question says "the matrix is not diagonalisable", expect a factor of $t$ or of $k$ in the answer, and expect the number of them to be one less than the block size. Writing $A=\lambda I+N$ and expanding is almost always faster than finding $P$.
+>>>
+F: J^k=\sum_{j=0}^{m-1}\binom kj\lambda^{k-j}N^j :: the power of a block, a finite sum
+F: \mathrm{e}^{Jt}=\mathrm{e}^{\lambda t}\sum_{j=0}^{m-1}\frac{t^j}{j!}N^j :: the exponential of a block
+F: \mathbf x(t)=\mathrm{e}^{\lambda t}(\mathbf v_2+t\mathbf v_1) :: the solution along a chain of length two
+F: \lambda\mapsto\lambda\pm\varepsilon^{1/n} :: how far a rounding error moves the eigenvalues of a block
+W: Deciding stability from the size of the entries rather than from the eigenvalues and the block sizes.
+W: Using $\mathrm{e}^{A}\mathrm{e}^{B}$ for $\mathrm{e}^{A+B}$ when the two matrices do not commute.
+W: Reading "all eigenvalues inside the unit circle" as "nothing ever grows". The transient can be large.
+N: [2] A block $J_3(2)$. Find the top right entry of $J^6$. = 240 ~ 0.96
+N: [2] A block $J_2(0.8)$. Find the off-diagonal entry of $J^{10}$. Give your answer to 3 significant figures. = 1.34218 ~ 0.006
+N: [2] Critically damped with $x=t\mathrm{e}^{-4t}$ metres. Find the largest value of $x$. Give your answer to 3 significant figures. = 0.0919699 ~ 6e-05
+N: [2] Resonance: amplitude $\frac{Ft}{2\omega}$ with $F=0.2$, $\omega=10$, $t=50$ s. Give it in metres. = 0.5 ~ 0.002
+N: [2] A Jordan block of size 6 with $\lambda=0$, perturbed by $10^{-12}$. By how much do the eigenvalues move? = 0.01 ~ 4e-05
+N: [2] A block $J_2(0.9)$. Find the largest the off-diagonal entry of $J^k$ ever gets. Give your answer to 3 significant figures. = 3.8742 ~ 0.006
+N: [2] For $\mathbf x(t)=\mathrm{e}^{2t}(1+t,-t,0)$, give the first component at $t=1$. Give your answer to 3 significant figures. = 14.7781 ~ 0.06
+N: [2] A block $J_4(1)$. Find the top right entry of $J^{10}$. = 120 ~ 0.48
+N: [2] A block $J_2(-0.5)$. Find the off-diagonal entry of $\mathrm{e}^{Jt}$ at $t=4$. Give your answer to 3 significant figures. = 0.541341 ~ 0.0006
+C: [1] A Jordan block of size $m$ makes $A^k$ grow like | $|\lambda|^k$ and nothing more | *$k^{m-1}|\lambda|^k$ | $m^k$ | $k!$ | Each superdiagonal adds one power of $k$.
+C: [2] $\mathbf x'=A\mathbf x$ has all solutions tending to zero exactly when | all of the eigenvalues are real and strictly negative | *every eigenvalue has negative real part | the blocks all have size 1 | the trace is negative | The exponential beats any polynomial.
+C: [2] Eigenvalues $\pm\mathrm i$ with blocks of size 2 give solutions that are | constant | *growing like $t$ | decaying | growing like $\mathrm{e}^t$ | That is resonance.
+C: [2] The series for $\mathrm{e}^{Jt}$ of a block of size 3 | never stops | *stops after three terms | stops after one term | does not converge for large $t$ | $N^3=O$.
+C: [2] Perturbing a $10\times10$ Jordan block by $10^{-16}$ moves its eigenvalues by about | $10^{-16}$ | $10^{-8}$ | *$0.025$ | nothing measurable at all | The shift goes like the tenth root.
+C: [2] $\mathrm{e}^{A+B}=\mathrm{e}^A\mathrm{e}^B$ holds | always | never | *when $AB=BA$ | only for diagonal matrices | The binomial expansion needs commuting.
+C: [2] Numerical software computes, instead of the Jordan form, the | inverse | determinant | *Schur form | row echelon form | It is unitary and stable.
+X: [2] A $2\times2$ Jordan block with eigenvalue $l$. Give the off-diagonal entry of its exponential at time $t$. (in l,t) = t*exp(l*t)
+X: [2] For $t>0$, give the largest value of $t\exp(-wt)$, where $w>0$. (in w) = 1/(w*exp(1))
+Q: [4] A matrix has all its eigenvalues strictly inside the unit circle, yet an engineer measures the state growing for the first twenty steps. Explain how both can be true, and what sets the size of the growth.
++ eigenvalues inside the circle guarantee only the long run :: long run|eventually|limit|far future|in the end
++ a Jordan block or a near-block gives factors like k times lambda to the k :: block|k lambda|polynomial|k^|transient
++ such a term rises before the exponential takes over :: rises|peaks|first grows|before|then falls
++ the block size and how close lambda is to 1 set the peak :: size|close to 1|how close|larger block|magnitude
+A: Having every eigenvalue inside the unit circle promises only that $A^k\to O$ in the long run; it says nothing about the first few steps. If the matrix has a Jordan block, or is close to one, the entries of $A^k$ carry terms like $\binom k2\lambda^{k-2}$, which rise before the factor $\lambda^k$ pulls them down. The peak can be large: for a block of size 3 with $\lambda=0.9$ it is nearly 30, reached around step 19. The size of the peak grows with the block size and as the eigenvalue gets closer to the unit circle.
+Q: [3] Why does critical damping produce a solution with a factor of $t$, when neither the equation nor the initial conditions contain one?
++ the characteristic equation has a double root :: double root|repeated root|equal roots
++ the matrix then has one eigenvector only, so a block of size 2 :: one eigenvector|block of size 2|not diagonalis
++ the exponential of such a block carries a term t N :: tN|t times|exponential|series
+A: At critical damping the characteristic equation $\lambda^2+2\omega\lambda+\omega^2=0$ has the double root $-\omega$. The companion matrix then has only one independent eigenvector, so its Jordan form is a single block of size 2 rather than a diagonal matrix. The exponential of such a block is $\mathrm{e}^{-\omega t}(I+tN)$, and that $tN$ is where the factor of $t$ comes from. It is the algebra of the matrix, not anything in the data.

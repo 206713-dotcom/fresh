@@ -1,0 +1,29 @@
+{
+ "course": "sa",
+ "part": "sa-c",
+ "files": [
+  "src/sa3.txt"
+ ],
+ "topics": [
+  {
+   "n": "6",
+   "title": "Data that break the rules",
+   "lectures": [
+    {
+     "id": "sa-6-1",
+     "code": "6.1",
+     "title": "Shuffle the labels",
+     "blurb": "Permutation tests, ranks and estimators that do not panic",
+     "mins": 60
+    },
+    {
+     "id": "sa-6-2",
+     "code": "6.2",
+     "title": "Half the story",
+     "blurb": "Censored data, survival curves and the answers nobody gave",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

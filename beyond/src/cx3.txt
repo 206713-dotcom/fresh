@@ -1,0 +1,190 @@
+== cx-5-1
+S: The Monster group has about $8\times10^{53}$ elements. Nobody will ever write down its multiplication table, and if they did, nobody could read it. Yet the group is thoroughly understood, because it is the symmetry group of a shape in 196883 dimensions and because almost everything anyone knows about it is stored in a square of 194 by 194 numbers. Dressing a group in matrices is how abstract groups became computable, and the dressing was invented in a few months of 1896 by a man trying to factorise a determinant. Here is how it is done, and why it always works.
+<<<
+## A group that does something
+A group on its own is a list of rules about doing one thing after another. Linear algebra, by contrast, is a subject where everything can be computed. A representation is a bridge: it lets the group act on a vector space, so that composing group elements becomes multiplying matrices.
+!def Representation | A homomorphism $\rho:G\to GL(V)$, where $V$ is a complex vector space. That is, $\rho(gh)=\rho(g)\rho(h)$ for all $g,h$, and $\rho(1)=I$. The dimension of $V$ is the degree of the representation.
+Three representations exist for every finite group. The trivial one sends every element to the number 1. The regular one takes $V$ with a basis vector $v_g$ for each group element and sets $\rho(g)v_h=v_{gh}$; its degree is $|G|$. And if $G$ permutes a set of $n$ things, the permutation representation sends $g$ to the matrix with a 1 in each position where $g$ sends one basis vector to another.
+### Worked example 1: the triangle, written out
+Write the symmetry group of an equilateral triangle as two-by-two matrices.
+Step 1. Rotation by $120^\circ$ about the centre is $r=\begin{pmatrix}-1/2&-\sqrt3/2\\\sqrt3/2&-1/2\end{pmatrix}$, and reflection in the $x$ axis is $s=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
+Step 2. Check: $r^3=I$, $s^2=I$, and $srs=r^{-1}$, which are exactly the relations of the group. So this really is a homomorphism, and the six matrices $I,r,r^2,s,rs,r^2s$ are all different, so it is faithful.
+Step 3. The traces are $2$ for the identity, 0 for each of the three reflections, and $-1$ for each of the two rotations. Three numbers, one for each kind of element. Taking the classes in that order from now on, the list is $(2,0,-1)$.
+### Worked example 2: counting things that stay put
+The same group permutes the three vertices. Write the three-by-three permutation matrices and take their traces.
+Step 1. A permutation matrix has a 1 on the diagonal exactly where a vertex is left alone, and zeros elsewhere on the diagonal. So its trace is the number of fixed points.
+Step 2. The identity fixes 3 vertices, a reflection fixes 1 (the vertex it passes through), and a rotation fixes 0.
+Step 3. So the trace list is $(3,1,0)$, in the same order of classes as before. Compare it with the list from example 1, which was $(2,0,-1)$, and with the trivial representation's $(1,1,1)$. Notice that $(3,1,0)=(1,1,1)+(2,0,-1)$. That addition is not a coincidence, and the rest of the lecture explains it.
+## Breaking a representation apart
+!def Subrepresentation | A subspace $W\subseteq V$ with $\rho(g)W\subseteq W$ for every $g$. A representation with no such subspace except $0$ and $V$ is irreducible.
+In example 2 the vector $(1,1,1)$ is fixed by every permutation, so it spans a one-dimensional subrepresentation. The plane $x+y+z=0$ is also carried to itself. The three-dimensional representation has split into a line and a plane.
+!fig {"t":"draw","h":300,"e":["box 150 55 200 200 dim |","box 160 65 80 80 blue |2 by 2","box 240 145 100 100 green |3 by 3","text 290 100 dim |0","text 200 200 dim |0","text 250 280 ink |one matrix, two worlds that never mix"]} | A representation in block form. Every element of the group has this same shape, so the two blocks are representations in their own right.
+### Proof
+Claim (Maschke, 1899): every representation of a finite group over the complex numbers that has a subrepresentation $W$ also has an invariant complement, so it is the direct sum of two smaller representations.
+Start with any inner product $\langle\cdot,\cdot\rangle_0$ on $V$, and average it over the group:
+$$\langle u,v\rangle=\frac1{|G|}\sum_{g\in G}\langle\rho(g)u,\rho(g)v\rangle_0 .$$
+The sum is finite because $G$ is finite, and it is still an inner product, since each term is one and the sum of inner products is an inner product. Replacing $u$ and $v$ by $\rho(h)u$ and $\rho(h)v$ just permutes the terms of the sum, so $\langle\rho(h)u,\rho(h)v\rangle=\langle u,v\rangle$: every $\rho(h)$ is now unitary.
+Take $W^\perp$ with respect to this new product. If $w\in W$ and $u\in W^\perp$ then $\langle w,\rho(g)u\rangle=\langle\rho(g)^{-1}w,u\rangle=0$, because $\rho(g)^{-1}w$ is still in $W$. So $\rho(g)u\in W^\perp$, and $W^\perp$ is invariant. Then $V=W\oplus W^\perp$ as representations, and repeating the argument on each piece, which has strictly smaller dimension, must stop. $\blacksquare$
+!warn Finiteness is used twice over, and the result fails without it. Over a field whose characteristic divides $|G|$ the averaging has a zero in the denominator, and representations really do refuse to split. That subject, modular representation theory, is where most of the open problems live.
+### Why it is true: Schur's lemma
+If $\rho$ is irreducible and a matrix $A$ commutes with every $\rho(g)$, then $A$ is a multiple of the identity. Reason: over the complex numbers $A$ has an eigenvalue $\lambda$, and the eigenspace $\ker(A-\lambda I)$ is carried to itself by every $\rho(g)$, since $A$ and $\rho(g)$ commute. It is not zero. So by irreducibility it is the whole space, which means $A=\lambda I$.
+### Worked example 3: abelian groups have nothing but lines
+Show that every irreducible complex representation of an abelian group has degree 1.
+Step 1. Fix $h\in G$. Since the group is abelian, $\rho(h)$ commutes with every $\rho(g)$.
+Step 2. By Schur's lemma $\rho(h)$ is a scalar. That holds for every $h$, so every operator in the picture is a scalar.
+Step 3. Then every subspace at all is invariant, and irreducibility forces the dimension to be 1. So the cyclic group of order 12 has exactly 12 irreducible representations, one for each twelfth root of unity, and no more.
+## One number per class
+Carrying matrices about is still heavy, and a change of basis changes every entry. The trace does not change, so take it and throw the rest away.
+!def Character | $\chi_\rho(g)=\mathrm{tr}\,\rho(g)$. It satisfies $\chi(1)=\deg\rho$, and $\chi(hgh^{-1})=\chi(g)$, because conjugate matrices have the same trace. So a character is constant on each conjugacy class.
+!key A character is a short list: one complex number for each conjugacy class. For the triangle group that is three numbers, against 36 entries in the multiplication table.
+### Worked example 4: how much does the trace throw away?
+Does the character remember the representation?
+Step 1. It cannot remember the basis, which is the point. Two representations that differ by a change of basis are called equivalent and have the same character.
+Step 2. It does remember whether two representations are equivalent, which is far from obvious and will be proved in the next lecture from the orthogonality relations.
+Step 3. It does not remember the group. The dihedral group of order 8 and the quaternion group of order 8 are not isomorphic, yet their character tables agree entry for entry. So the character is a very sharp tool with one specific blind spot.
+### Worked example 5: the regular representation sees everything
+Find the character of the regular representation, and what it forces.
+Step 1. $\rho(g)$ sends the basis vector $v_h$ to $v_{gh}$, which equals $v_h$ only when $g=1$. So $\chi_{\text{reg}}(1)=|G|$ and $\chi_{\text{reg}}(g)=0$ for every other $g$.
+Step 2. The next lecture will show that an irreducible $\rho_i$ of degree $d_i$ appears in the regular representation exactly $d_i$ times.
+Step 3. Counting dimensions then gives $\sum_i d_i^2=|G|$, the single most useful equation in the subject. It also shows there are only finitely many irreducibles, and each has degree at most $\sqrt{|G|}$.
+### Worked example 6: filling in degrees from almost nothing
+A group of order 8 has five conjugacy classes. Find the degrees of its irreducible representations.
+Step 1. There are five irreducibles, one per class, with $d_1^2+\dots+d_5^2=8$. Each $d_i$ divides $|G|$, and $d_1=1$ always (the trivial one).
+Step 2. Five positive squares summing to 8: the only option is $1+1+1+1+4$, so the degrees are 1, 1, 1, 1 and 2.
+Step 3. Both groups of order 8 that are not abelian have five classes, and both get this answer. Try the same trick on a group of order 60 with five classes: $1+9+9+16+25=60$ works, and that is the simple group $A_5$.
+### Worked example 7: a reality check on the cube
+The rotation group of the cube has 24 elements and 5 conjugacy classes. Four of its irreducible degrees are 1, 1, 2 and 3. Find the fifth, and say what the obvious three-dimensional representation is.
+Step 1. $\sum d_i^2=24$, so the fifth degree is $\sqrt{24-1-1-4-9}=3$.
+Step 2. The group acts on ordinary space by rotation matrices, which gives a three-dimensional representation at once. Its character is $1+2\cos\theta$ for a rotation through $\theta$.
+Step 3. For the identity that is 3, for a quarter turn 1, for a half turn -1, for a third of a turn 4.44\times10^{-16}. The list $(3,1,-1,0,-1)$ over the five classes is one of the two degree-three characters. The other is got by multiplying it by the sign of the permutation of the diagonals.
+!exam Set a problem out in this order. How many conjugacy classes, so how many irreducibles. What do their degrees have to be. Then build the character of whatever representation you were handed, and only then start decomposing.
+### Going deeper: a determinant Dedekind could not factorise
+Take a finite group $G$ and give each element a variable $x_g$. Build the $|G|$ by $|G|$ matrix whose entry in row $g$ and column $h$ is $x_{gh^{-1}}$, and take its determinant. Richard Dedekind had played with this object, which he called the group determinant, since the 1880s. For abelian groups he could factorise it completely into linear factors, and the factors were exactly the one-dimensional characters that Gauss and Dirichlet had used for number theory. For non-abelian groups it stubbornly refused: pieces appeared that were irreducible polynomials of degree 2 or 3, and he could not say where they came from. In April 1896 Dedekind described the problem in a letter to Ferdinand Georg Frobenius in Berlin. Frobenius worked at it through the spring and summer, writing back repeatedly, and by the end of the year had published the answer in three papers. The irreducible factor of degree $d$ corresponds to an irreducible representation of degree $d$, and it appears raised to the power $d$. To get there he had invented group characters, proved their orthogonality, and shown that the degrees divide the order of the group, all before anyone had written down a matrix representation as such. Representations came a few years later, from Frobenius and Issai Schur, as the natural objects behind the characters. The subject was built backwards, and it worked.
+>>>
+F: \rho(gh)=\rho(g)\rho(h) :: what makes a map a representation
+F: \chi_\rho(g)=\mathrm{tr}\,\rho(g) :: the character, one number per class
+F: \sum_i d_i^2=|G| :: the degrees of the irreducibles, squared, add to the order
+F: \chi_{\text{reg}}(1)=|G|,\ \chi_{\text{reg}}(g)=0 :: the regular character
+W: Thinking a representation must be faithful. The trivial one is a representation and tells you nothing, which is sometimes useful.
+W: Expecting the character to pin down the group. Two different groups of order 8 share a table.
+W: Using Maschke's theorem over a field whose characteristic divides the order of the group. The averaging step dies there.
+N: [2] The degrees of the irreducibles of the triangle group are 1, 1 and 2. What is the order of the group? = 6 ~ 0.024
+N: [2] A group of order 8 with five classes: the degree of the one that is not 1? = 2 ~ 0.008
+N: [2] How many irreducible complex representations has the cyclic group of order 12? = 12 ~ 0.048
+N: [2] How many conjugacy classes has $S_5$, one for each partition of 5? = 7 ~ 0.028
+N: [2] The standard character of $S_3$ is $(2,0,-1)$ on classes of sizes 1, 3, 2. Work out $\frac1{|G|}\sum|\chi|^2$. = 1 ~ 0.004
+N: [2] $A_5$ has degrees 1, 3, 3, 4, 5. Its order? = 60 ~ 0.24
+N: [2] The rotation group of the cube has degrees 1, 1, 2, 3 and one more. Which? = 3 ~ 0.012
+N: [2] The character $1+2\cos\theta$ of the rotation representation of the cube, at a quarter turn? = 1 ~ 0.004
+N: [2] The permutation character of $S_4$ on 4 letters is $(4,2,0,1,0)$ on classes of sizes 1, 6, 3, 8, 6. Its average? = 1 ~ 0.004
+C: [1] A representation of $G$ on $V$ is | any map from $G$ to $V$ | a subgroup of invertible matrices of some kind | *a homomorphism from $G$ to $GL(V)$ | a basis for $V$ | Products must go to products.
+C: [2] The trace of a permutation matrix counts | the permuted letters in total | *the letters left alone | the transpositions needed | the cycles | Ones sit on the diagonal only where nothing moved.
+C: [2] Maschke's theorem fails when | the group is non-abelian | the representation space is over the complex numbers | *the characteristic of the field divides the order | the degree is large | The averaging step needs that division.
+C: [2] Schur's lemma says a matrix commuting with an irreducible representation must be | zero | invertible but otherwise free | *a scalar | diagonal in some basis | Its eigenspaces are invariant.
+C: [2] Every irreducible complex representation of an abelian group has degree | equal to the order | *one | two | the number of generators | Everything in sight is a scalar.
+C: [2] The regular representation of a group of order $n$ has degree | one | the number of classes | *$n$ | $n^2$ | One basis vector for each element.
+C: [2] From $\sum d_i^2=|G|$ it follows that each degree is at most | the number of classes | half the order of the group, rounded down | *the square root of the order | the order itself | One square cannot beat the whole sum.
+X: [2] A character is $d$ on the identity and $c$ on each of $m$ other elements, zero elsewhere, in a group of order $g$. Its norm squared? (in c,d,g,m) = (d^2+m*c^2)/g
+X: [2] A representation of degree $d$ holds $a$ copies of the trivial one and $b$ copies of one of degree $c$. What degree is left? (in a,b,c,d) = d-a-b*c
+Q: [4] Explain why every complex representation of a finite group is a direct sum of irreducible ones.
++ a representation that is not irreducible has an invariant subspace W :: invariant|subspace|subrepresentation
++ average an inner product over the group to make every operator unitary :: average|inner product|unitary|sum over
++ the orthogonal complement of W is then invariant as well :: complement|orthogonal|perpendicular
++ the two pieces are smaller, so repeating must stop :: smaller|induct|repeat|stop|dimension
+A: If the representation is not already irreducible it has an invariant subspace $W$ that is neither zero nor everything. Take any inner product on the space and average it over all the group elements; the average is still an inner product, and now every operator in the representation is unitary with respect to it. The orthogonal complement of $W$ in this new product is then invariant too, so the space splits as a direct sum of two representations. Both pieces have strictly smaller dimension, so repeating the argument must stop after finitely many steps, leaving a direct sum of irreducibles.
+Q: [3] Why can the symmetry group of a square not have an irreducible representation of degree 3?
++ the degrees satisfy the sum of squares equal to the order, here 8 :: sum of squares|8|order
++ a degree of 3 would contribute 9, already more than 8 :: 9|more than|exceed|too big
++ in fact the degrees are 1, 1, 1, 1 and 2 :: 1, 1, 1, 1|four|2
+A: The squares of the degrees of the irreducible representations add up to the order of the group, which here is 8. A representation of degree 3 would contribute 9 to that sum on its own, which is already more than 8, and the trivial representation must also contribute 1. So no degree can exceed 2. Since the group has five conjugacy classes it has five irreducibles, and the only way to write 8 as five squares is 1, 1, 1, 1 and 4, giving degrees 1, 1, 1, 1 and 2.
+
+
+== cx-5-2
+S: Water vibrates in exactly three ways, at 1595, 3657 and 3756 reciprocal centimetres, and all three absorb infrared light, which is most of why this planet is warm. Getting those three modes out of Newton's laws means writing down a nine by nine matrix of force constants and diagonalising it. Getting the number three, and which modes can absorb light at all, needs a square of sixteen numbers that depends on nothing but the shape of the molecule. The same square tells you that a certain family of water's electronic states can never be reached by light, whatever the energy. We are going to build that square and then use it.
+<<<
+## Characters are orthogonal
+!thm First orthogonality relation | For irreducible characters of a finite group, $\dfrac1{|G|}\sum_{g\in G}\chi_i(g)\overline{\chi_j(g)}=\delta_{ij}$. Written over classes, with $|C|$ the size of class $C$, this is $\dfrac1{|G|}\sum_C|C|\,\chi_i(C)\overline{\chi_j(C)}=\delta_{ij}$.
+This single statement does most of the work. It says the irreducible characters are an orthonormal set of vectors in the space of class functions, and since the number of classes is the dimension of that space, there are exactly as many irreducible characters as conjugacy classes.
+!key Decomposition is now a dot product. If $\chi=\sum_in_i\chi_i$ then $n_i=\frac1{|G|}\sum_C|C|\,\chi(C)\overline{\chi_i(C)}$, and $\frac1{|G|}\sum_C|C|\,|\chi(C)|^2=\sum_in_i^2$, which equals 1 exactly when $\chi$ is irreducible.
+### Worked example 1: is it irreducible?
+The triangle group $S_3$ has classes of sizes 1, 3 and 2. Test the character $(2,0,-1)$.
+Step 1. $\frac16\left(1\cdot2^2+3\cdot0^2+2\cdot(-1)^2\right)=1$.
+Step 2. A value of 1 means the sum of squares of the multiplicities is 1, so exactly one irreducible appears, once. It is irreducible.
+Step 3. Try the permutation character $(3,1,0)$ instead: $\frac16(9+3+0)=2$. A sum of squares equal to 2 means two different irreducibles, once each, which matches the splitting we found in the last lecture.
+### Worked example 2: build the table of $S_3$
+Find all irreducible characters of $S_3$ with nothing but counting.
+Step 1. Three classes, so three irreducibles, with $d_1^2+d_2^2+d_3^2=6$. The only solution with $d_1=1$ is 1, 1, 2.
+Step 2. The two of degree 1 are the trivial character $(1,1,1)$ and the sign character $(1,-1,1)$, since a one-dimensional representation is a homomorphism to the non-zero complex numbers and must kill the commutator subgroup.
+Step 3. The last one has $\chi(e)=2$, and column orthogonality against the identity column gives $1\cdot1+1\cdot(-1)+2\chi((1\,2))=0$, so $\chi((1\,2))=0$, and similarly $\chi((1\,2\,3))=-1$.
+!fig {"t":"cells","cw":110,"rows":[{"lab":"class","v":["e","(1 2)","(1 2 3)"]},{"lab":"how many","v":["1","3","2"]},{"lab":"trivial","v":["1","1","1"]},{"lab":"sign","v":["1","-1","1"]},{"lab":"standard","v":["2","0","-1"]}]} | The whole character table of the triangle group. Six rows of six products in the multiplication table have become nine numbers.
+!thm Second orthogonality relation | Down the columns: $\sum_i\chi_i(C)\overline{\chi_i(C')}=\delta_{CC'}\,|G|/|C|$. The quantity $|G|/|C|$ is the number of elements that commute with any one member of the class.
+### Worked example 3: pull a character apart
+A representation of $S_3$ has character $(5,1,2)$ on the classes of sizes 1, 3, 2. What is in it?
+Step 1. Trivial: $\frac16(1\cdot5\cdot1+3\cdot1\cdot1+2\cdot2\cdot1)=2$.
+Step 2. Sign: $\frac16(5-3+4)=1$. Standard: $\frac16(1\cdot5\cdot2+0-2\cdot2)=1$.
+Step 3. Check the degrees: $2\cdot1+1\cdot1+1\cdot2=5$, which is the 5 we started with. And $\frac16(25+3+8)=6$, which is $2^2+1^2+1^2$, as it must be.
+### Worked example 4: fill in a missing entry
+A group of order 12 has four classes, of sizes 1, 3, 4 and 4, and three characters of degree 1 together with one of degree $d$. Find $d$ and its value on the class of size 3.
+Step 1. $3\cdot1+d^2=12$, so $d=3$.
+Step 2. The three degree-1 characters take the value 1 on the class of size 3 in the alternating group $A_4$, since that class is inside the commutator subgroup. Column orthogonality with the identity column gives $1+1+1+3\chi=0$.
+Step 3. So $\chi=-1$ on that class. The whole table of $A_4$ comes out this way, with cube roots of unity on the two classes of size 4.
+## What the table is for
+!def Product of characters | If $V$ and $W$ are representations then so is $V\otimes W$, and $\chi_{V\otimes W}(g)=\chi_V(g)\chi_W(g)$. The number of times the trivial representation sits inside $V\otimes W\otimes U$ is $\frac1{|G|}\sum_g\chi_V\chi_W\chi_U$.
+!key An integral over a symmetric region is zero unless the thing being integrated contains the trivial representation. That one line is the whole theory of selection rules in spectroscopy.
+### Worked example 5: a transition that cannot happen
+Water has the symmetry group $C_{2v}$: the identity, a half turn about the axis through the oxygen, and the two mirror planes. Its four characters all have degree 1: $A_1=(1,1,1,1)$, $A_2=(1,1,-1,-1)$, $B_1=(1,-1,1,-1)$, $B_2=(1,-1,-1,1)$. Can light take the ground state, which is $A_1$, to a state of symmetry $A_2$?
+Step 1. Light couples through the dipole operator, whose three components $x,y,z$ have symmetries $B_1$, $B_2$ and $A_1$. The transition is allowed only if $A_1\otimes(\text{one of these})\otimes A_2$ contains $A_1$.
+Step 2. Multiplying entry by entry, $A_1\otimes B_1\otimes A_2=B_2$, $A_1\otimes B_2\otimes A_2=B_1$, $A_1\otimes A_1\otimes A_2=A_2$. None of them is $A_1$, so the overlap integral is zero by symmetry in all three cases.
+Step 3. So an $A_2$ state of water is dark to one-photon absorption from the ground state, at any wavelength and any intensity. The number of multiplications needed was 12, and nothing about the forces inside the molecule was used.
+### Worked example 6: the three motions of water
+Find how many vibrations water has and what their symmetries are.
+Step 1. The $3\times3=9$ Cartesian displacements carry a representation whose character is the number of atoms left in place times a factor per atom: 3 for the identity, $-1$ for the half turn, $1$ for a mirror. Oxygen alone stays put under the half turn and under the plane perpendicular to the molecule; all three atoms lie in the molecular plane. So the character is $(9,-1,3,1)$.
+Step 2. Decompose: $n(A_1)=\frac14(9-1+3+1)=3$, $n(A_2)=\frac14(9-1-3-1)=1$, $n(B_1)=\frac14(9+1+3-1)=3$, $n(B_2)=\frac14(9+1-3+1)=2$. They add to 9.
+Step 3. Three of these are translations, which carry the symmetries of $x,y,z$, namely $B_1,B_2,A_1$, and three are rotations, carrying $A_2,B_2,B_1$. Taking them out leaves $2A_1+B_1$: 3 vibrations, two symmetric and one not, which is exactly the symmetric stretch at 3657, the bend at 1595 and the antisymmetric stretch at 3756 reciprocal centimetres. All three contain $x$, $y$ or $z$ in a product with $A_1$, so all three absorb infrared light.
+!warn Books differ on which mirror plane is called $\sigma_v(xz)$, so the antisymmetric stretch of water is labelled $B_1$ in some and $B_2$ in others. The physics is the same; only the naming of the axes moved.
+### Worked example 7: two groups, one table
+The dihedral group of order 8 and the quaternion group of order 8 have identical character tables. What can and cannot be read off?
+Step 1. Both have 5 classes and degrees 1, 1, 1, 1, 2, and every entry of the two tables agrees. Yet one has 5 elements of order 2 and the other has 1.
+Step 2. What the table does give: the order, the class sizes, the degrees, the centre (the classes of size 1), every normal subgroup (an intersection of kernels of characters), and whether the group is abelian or soluble.
+Step 3. What it does not give: the group. A character table is a shadow, and two different solids can cast it. This is the honest limit of the method, and it has been known since the 1890s.
+!note Here is something nobody knows. Over the complex numbers the degrees of the irreducible representations of the symmetric group $S_n$ are given by a clean formula in terms of Young diagrams. Over a field of characteristic $p$ they are not. The decomposition numbers of $S_n$ modulo $p$ have been an open problem since the 1940s, and no general formula is known even for $p=2$.
+### Going deeper: a coincidence that turned out not to be one
+In 1978 John McKay, working on the Monster group, noticed something he thought was probably nothing. The smallest dimension in which the Monster can act faithfully, the degree of its smallest non-trivial irreducible representation, is 196883. The modular function $j$, an object from a completely different part of mathematics concerned with lattices in the complex plane, has an expansion whose first interesting coefficient is 196884. He wrote to John Thompson pointing out that $196884=196883+1$. Thompson checked the next coefficients and found they too were small sums of the Monster's representation degrees. John Conway and Simon Norton worked through the pattern and published it in 1979 under the title Monstrous Moonshine, a name chosen because the whole thing looked like a distillery product. They conjectured that to each element of the Monster belongs a particular modular function, and gave the list. In 1992 Richard Borcherds proved the conjecture, using a vertex operator algebra built by Igor Frenkel, James Lepowsky and Arne Meurman, and in 1998 he received a Fields Medal for it. The proof runs through string theory on a 24-dimensional torus. A table of 194 by 194 numbers, which is nothing but a list of traces, had been quietly pointing at it since the Monster's character table was first computed.
+!exam Decomposition questions come out in four steps every time. Write the character of the thing you are given, class by class. Take its inner product with each row of the table. Check the degrees add up. Then interpret.
+>>>
+F: \frac1{|G|}\sum_C|C|\chi_i(C)\overline{\chi_j(C)}=\delta_{ij} :: rows of the table are orthonormal
+F: n_i=\frac1{|G|}\sum_C|C|\chi(C)\overline{\chi_i(C)} :: how many times an irreducible appears
+F: \sum_i\chi_i(C)\overline{\chi_i(C')}=\delta_{CC'}|G|/|C| :: columns are orthogonal too
+F: \chi_{V\otimes W}=\chi_V\chi_W :: characters multiply when representations are tensored
+W: Forgetting the class sizes in the sum. The inner product runs over elements, not over rows of the table.
+W: Reading an entry of a character table as a matrix entry. It is a trace, and only its class matters.
+W: Treating a zero in the table as meaning the representation is trivial there. A zero trace is a strong statement about cancellation, nothing more.
+N: [2] The standard character of $S_3$ is $(2,0,-1)$ on classes of sizes 1, 3, 2. Its norm squared? = 1 ~ 0.004
+N: [2] And for the permutation character $(3,1,0)$ of the same group? = 2 ~ 0.008
+N: [2] A character of $S_3$ is $(5,1,2)$. How many copies of the trivial one? = 2 ~ 0.008
+N: [2] How many copies of the standard one? = 1 ~ 0.004
+N: [2] A group of order 12 with four classes and three characters of degree 1: the fourth degree? = 3 ~ 0.012
+N: [2] How many Cartesian displacement coordinates has a water molecule? = 9 ~ 0.036
+N: [2] Of those, how many transform as $A_1$ in $C_{2v}$? = 3 ~ 0.012
+N: [2] How many vibrations has benzene, with 12 atoms and a non-linear shape? = 30 ~ 0.12
+N: [2] How many has carbon dioxide, with 3 atoms in a line? = 4 ~ 0.016
+C: [1] The number of irreducible characters of a finite group equals | the order | the number of generators in a minimal set | *the number of conjugacy classes | the largest degree | They span the class functions.
+C: [2] A character $\chi$ is irreducible exactly when its norm squared is | zero | equal to its degree | *one | the order of the group | The multiplicities are whole numbers.
+C: [2] In the inner product of two characters, each class must be weighted by | the degree of the character | *the size of the class | the order of the group | nothing at all | The sum really runs over elements.
+C: [2] Column orthogonality applied to a class $C$ against itself gives | the size of the class, times the degree | *the order of the centraliser | the order of the group | the number of classes | That is the order divided by the class size.
+C: [2] An integral of a product of functions over a symmetric arrangement vanishes unless the product contains | the regular representation | the largest irreducible there is | *the trivial representation | a faithful piece | Only invariants survive averaging.
+C: [2] A non-linear molecule of $N$ atoms has how many vibrations | $3N$ | $3N-3$ | *$3N-6$ | $3N-5$ | Three translations and three rotations go.
+C: [2] Two non-isomorphic groups with identical character tables show that the table determines | nothing useful at all | the order but not the sizes of the classes | *the group only up to a real ambiguity | the group completely | The groups of order 8 are the standard example.
+X: [2] A representation of degree $n$ holds $k$ one-dimensional pieces and the rest in copies of one of degree $d$. How many copies? (in d,k,n) = (n-k)/d
+X: [2] A group has $k$ characters of degree 1 and $m$ of degree $d$, and no others. Its order? (in d,k,m) = k+m*d^2
+Q: [4] A molecule is given to you as a shape with a symmetry group. Describe how the character table tells you the symmetries of its normal modes of vibration.
++ build the reducible character of the 3N displacements by counting unmoved atoms :: unmoved|fixed|atoms|stay put|3N
++ decompose it with the orthogonality formula, class by class :: decompose|orthogonal|inner product|multiplic
++ take out the three translations and three rotations, which carry known symmetries :: translation|rotation|take out|subtract
++ what remains are the vibrations, and the ones containing x, y or z absorb light :: remain|vibration|infrared|absorb|allowed
+A: First build the character of the representation carried by the $3N$ Cartesian displacements: for each class, count the atoms left in place by a typical element and multiply by the standard contribution per atom for that kind of operation. Then decompose that character against each row of the table with the orthogonality formula, weighting each class by its size, to get a whole number of copies of each irreducible. Three of those copies are the translations, which transform like $x$, $y$ and $z$, and three are the rotations, so take them out. What remains are the $3N-6$ vibrations, and a mode absorbs infrared light exactly when its symmetry is one of those carried by $x$, $y$ or $z$.
+Q: [3] Explain why the number of irreducible characters of a finite group is the number of its conjugacy classes.
++ characters are constant on classes, so they live in the space of class functions :: class function|constant on|conjugate
++ that space has dimension equal to the number of classes :: dimension|number of classes|basis
++ the irreducible characters are orthonormal in it, and they span it :: orthonormal|orthogonal|span|basis
+A: A character is a trace, and conjugate matrices have equal traces, so a character takes the same value on every element of a conjugacy class. It is therefore a class function. The class functions form a vector space with one basis vector for each class, so its dimension is the number of classes. The orthogonality relation says the irreducible characters are orthonormal in this space, so they are linearly independent, and a further argument shows they span it. An orthonormal basis has exactly as many members as the dimension, which gives the result.

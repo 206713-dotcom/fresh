@@ -1,0 +1,29 @@
+{
+ "course": "aa",
+ "part": "aa-c",
+ "files": [
+  "src/aa3.txt"
+ ],
+ "topics": [
+  {
+   "n": "6",
+   "title": "Modules, and one theorem that explains two",
+   "lectures": [
+    {
+     "id": "aa-6-1",
+     "code": "6.1",
+     "title": "Scalars that cannot be divided",
+     "blurb": "Modules, principal ideal domains and the Smith normal form",
+     "mins": 60
+    },
+    {
+     "id": "aa-6-2",
+     "code": "6.2",
+     "title": "One theorem, two answers",
+     "blurb": "Abelian groups and Jordan blocks fall out of the same proof",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

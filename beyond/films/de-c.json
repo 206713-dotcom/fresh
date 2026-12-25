@@ -1,0 +1,413 @@
+{
+ "part": "de-c",
+ "films": [
+  {
+   "lecture": "de-5-1",
+   "title": "Calculus turned into algebra",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Calculus turned into algebra",
+     "sub": "The Laplace transform",
+     "items": [
+      {
+       "t": "spring",
+       "m": 1,
+       "c": 0.6,
+       "k": 9,
+       "x0": 1,
+       "T": 12,
+       "plot": 1,
+       "max": 1.15,
+       "env": 1,
+       "w": 380,
+       "hh": 200,
+       "cx": 740,
+       "cy": 290,
+       "go": 1,
+       "dur": 10
+      }
+     ],
+     "say": "A circuit is switched on, and the current climbs to where it will stay. To ask that question you need calculus. To answer it you need three lines of school algebra, as long as you are willing to leave time behind and work somewhere else for a while."
+    },
+    {
+     "kind": "equation",
+     "h": "Weigh it, and add it up",
+     "lines": [
+      "F(s)=\\int_0^\\infty \\mathrm e^{-st}f(t)\\,\\mathrm dt",
+      "\\mathcal L\\{1\\}=\\dfrac1s,\\qquad\\mathcal L\\{\\mathrm e^{at}\\}=\\dfrac1{s-a}"
+     ],
+     "say": "Here is the machine. Take your function of time, multiply it by a weight that dies away, and add the whole thing up. Out comes a function of a new variable. Nothing is lost on the way: two continuous functions with the same transform are the same function."
+    },
+    {
+     "kind": "equation",
+     "h": "A derivative costs a factor of s",
+     "lines": [
+      "\\mathcal L\\{f'\\}=sF(s)-f(0)",
+      "\\mathcal L\\{f''\\}=s^2F(s)-sf(0)-f'(0)"
+     ],
+     "say": "And this is the whole trick. Integrate by parts once, and a derivative turns into a multiplication, with the value at the start left behind. So the equation becomes ordinary algebra, and the initial conditions walk in by themselves. There is nowhere for them to hide."
+    },
+    {
+     "k": "q",
+     "q": "Transforming $y'$ gives",
+     "qn": "What do you get when you transform the first derivative of y?",
+     "o": [
+      "$sY$",
+      "$sY-y(0)$",
+      "$Y/s$"
+     ],
+     "c": 1,
+     "a": "$sY-y(0)$",
+     "w": [
+      "Integration by parts leaves the start value behind",
+      "So no constants are fitted at the end"
+     ],
+     "an": "s times capital Y, minus the value of y at the start. That start value is the gift of integrating by parts, and it is why you never have to find a general solution and then fit constants to it afterwards."
+    },
+    {
+     "kind": "steps",
+     "h": "Four steps, every time",
+     "steps": [
+      "Transform both sides",
+      "Solve for $Y(s)$",
+      "Split into standard shapes",
+      "Read it back into $t$"
+     ],
+     "say": "So here is the routine, and it never changes. Transform. Solve for capital Y, which is now only algebra. Split what you get into shapes you recognise. Then read it back into time. Marks go missing between the third step and the fourth, so learn the short list of shapes."
+    },
+    {
+     "kind": "equation",
+     "h": "Cover up, and read it back",
+     "lines": [
+      "sY-5+3Y=\\dfrac6s",
+      "Y=\\dfrac{5s+6}{s(s+3)}=\\dfrac2s+\\dfrac3{s+3}",
+      "y=2+3\\mathrm e^{-3t}"
+     ],
+     "say": "Take a tank that drains while it fills, starting full. Transform, and one fraction falls out. Cover up the bracket you want and put s at its root, which gives two and three. The piece at the origin is where the tank ends up, and the other one is the part that dies away."
+    },
+    {
+     "kind": "graph",
+     "h": "The poles decide the shape",
+     "fn": "3*exp(-2*x)-2*exp(-3*x); exp(-2*x)*(cos(3*x)+0.6667*sin(3*x))",
+     "x": [
+      0,
+      3
+     ],
+     "y": [
+      -0.35,
+      1.15
+     ],
+     "label": "two real poles, a complex pair",
+     "say": "Now the same equation twice, with the poles moved. Two real poles, and the answer creeps quietly back. A complex pair, and it overshoots and rings. In both cases the envelope comes from the real part and the ringing from the part up and down. The poles are the answer."
+    },
+    {
+     "k": "q",
+     "q": "Poles at $-2\\pm3\\mathrm i$: what does the answer look like?",
+     "qn": "A pair of poles sits two to the left of the axis and three up and down. What does the answer look like?",
+     "o": [
+      "A ringing inside $\\mathrm e^{-2t}$",
+      "A ringing inside $\\mathrm e^{-3t}$",
+      "A ringing that never dies"
+     ],
+     "c": 0,
+     "a": "A ringing inside $\\mathrm e^{-2t}$",
+     "w": [
+      "Real part: the envelope",
+      "Imaginary part: the rhythm",
+      "$(s+2)^2+9$"
+     ],
+     "an": "A ringing at three radians a second, inside an envelope that dies like e to the minus two t. The real part says how fast it fades, and the part up and down says how fast it rings. So never go hunting for complex factors. Complete the square instead."
+    },
+    {
+     "kind": "la",
+     "h": "Critical damping",
+     "side": [
+      "$Y=\\dfrac1{(s+2)^2}$",
+      "$y=t\\,\\mathrm e^{-2t}$",
+      "Largest at $t=\\tfrac12$"
+     ],
+     "items": [
+      {
+       "t": "spring",
+       "m": 1,
+       "c": 4,
+       "k": 4,
+       "x0": 0,
+       "v0": 1,
+       "T": 5,
+       "plot": 1,
+       "max": 0.26,
+       "w": 500,
+       "hh": 260,
+       "cx": 300,
+       "cy": 300,
+       "go": 1.5,
+       "dur": 7
+      }
+     ],
+     "sat": [
+      1,
+      3,
+      4
+     ],
+     "say": "What if the two poles sit on top of each other? Partial fractions give you nothing, and the answer is t times an exponential. Watch the mass. It swings out once and comes straight back, with no overshoot at all. That is critical damping, and a door closer and a meter needle are both set near it."
+    },
+    {
+     "kind": "equation",
+     "h": "The end, read near the origin",
+     "lines": [
+      "\\lim_{t\\to\\infty}f(t)=\\lim_{s\\to0}sF(s)",
+      "V(s)=\\dfrac5{s(RCs+1)}\\;\\Rightarrow\\;V\\to5"
+     ],
+     "say": "Sometimes you only want to know where a thing ends up. Multiply the transform by s, let s go to nought, and read the answer off. The capacitor ends at the supply voltage, as it must. But check the poles first: something that rings for ever has no final value to find."
+    },
+    {
+     "kind": "compare",
+     "h": "Not this. This.",
+     "left": {
+      "title": "Force the factors apart",
+      "items": [
+       "$(s+2-3\\mathrm i)(s+2+3\\mathrm i)$",
+       "Complex arithmetic all the way",
+       "Lost"
+      ]
+     },
+     "right": {
+      "title": "Complete the square",
+      "items": [
+       "$(s+2)^2+9$",
+       "$s+4=(s+2)+2$",
+       "$\\mathrm e^{-2t}\\left(\\cos3t+\\tfrac23\\sin3t\\right)$"
+      ]
+     },
+     "say": "Here is the mistake that costs the most time. A quadratic with complex roots gets forced apart into complex factors, and the working turns to mud. The answer is real, so keep it real. Complete the square, split the top to match a cosine and a sine, and shift s by two."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "A derivative is $s$, plus the start value",
+      "Transform, solve, split, read back",
+      "Real pole: decay. A pair: ringing",
+      "Complete the square, never factorise"
+     ],
+     "say": "So the transform buys you algebra, and the price is that you must recognise fractions. Transform, solve, split, read it back. And once you have the answer, look at the poles before anything else. They tell you whether the thing settles, rings or runs away."
+    }
+   ]
+  },
+  {
+   "lecture": "de-5-2",
+   "title": "One fraction for a whole machine",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "One fraction for a whole machine",
+     "sub": "Impulses, delays and transfer functions",
+     "items": [
+      {
+       "t": "spring",
+       "m": 2,
+       "c": 0,
+       "k": 50,
+       "x0": 0,
+       "v0": 1.5,
+       "T": 6,
+       "plot": 1,
+       "max": 0.4,
+       "w": 380,
+       "hh": 200,
+       "cx": 740,
+       "cy": 290,
+       "go": 1,
+       "dur": 9
+      }
+     ],
+     "say": "Hit a tuning fork once and it rings for a long time, on the strength of a blow that lasted a thousandth of a second. In the transform that blow is the simplest thing there is. Divide by the fork, and you have its whole character in a single fraction."
+    },
+    {
+     "kind": "equation",
+     "h": "A delay in time, a factor in s",
+     "lines": [
+      "\\mathcal L\\{u(t-a)f(t-a)\\}=\\mathrm e^{-as}F(s)",
+      "\\mathcal L\\{\\delta(t-a)\\}=\\mathrm e^{-as}"
+     ],
+     "say": "First, switching things on late. A signal that starts at time a picks up an exponential factor, and nothing else changes at all. Watch the argument, though. The rule wants the whole signal slid along, not the old one switched on late. If you have the second, rewrite it first."
+    },
+    {
+     "kind": "graph",
+     "h": "Nothing, and then a charge",
+     "fn": "5*(1-exp(-(x-2)))*(1+sign(x-2))/2",
+     "x": [
+      0,
+      6
+     ],
+     "y": [
+      0,
+      5.4
+     ],
+     "label": "a tank switched on two seconds late",
+     "say": "Here is a tank driven by a supply that is switched on two seconds late. Before that, nothing happens, and the transform knew it without being told. After it, the old curve, slid along. One exponential factor carries the whole of that waiting."
+    },
+    {
+     "k": "q",
+     "q": "A delay of $a$ in time appears in the transform as",
+     "qn": "How does a delay in time show up in the transform?",
+     "o": [
+      "$F(s-a)$",
+      "$\\mathrm e^{-as}F(s)$",
+      "$aF(as)$"
+     ],
+     "c": 1,
+     "a": "$\\mathrm e^{-as}F(s)$",
+     "w": [
+      "A shift in $s$ is multiplying by an exponential in $t$",
+      "A shift in $t$ is multiplying by an exponential in $s$"
+     ],
+     "an": "An exponential factor in front of the transform. The other one, a shift in s, is the rule for multiplying by an exponential in time. The two rules are mirror images, and they are the easiest pair in the subject to swap by mistake."
+    },
+    {
+     "kind": "equation",
+     "h": "A kick is a jump in speed",
+     "lines": [
+      "2x''+50x=3\\delta(t)",
+      "X=\\tfrac3{10}\\cdot\\dfrac5{s^2+25}",
+      "x=\\tfrac3{10}\\sin5t"
+     ],
+     "say": "A hammer delivers its blow in no time at all. The transform of a kick is one, so the working is three lines. Check it by mechanics: the blow gives the mass its momentum, so it gives it a speed, and a free swing at that speed has exactly that amplitude. A kick and an initial speed are the same thing."
+    },
+    {
+     "kind": "graph",
+     "h": "It follows, but never catches up",
+     "fn": "x-1+exp(-x); x",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      4
+     ],
+     "label": "what comes out, the ramp itself",
+     "say": "Now cut any input into kicks, and add up what each kick does. That is convolution, and in the transform it is simply multiplication. Feed a tank with a steadily rising supply, and look: it follows the ramp, one time constant behind, for ever. It keeps up, and it never catches up."
+    },
+    {
+     "k": "q",
+     "q": "Multiplying two transforms corresponds in time to",
+     "qn": "What does multiplying two transforms together mean back in time?",
+     "o": [
+      "Multiplying the two functions",
+      "Convolution",
+      "Adding them"
+     ],
+     "c": 1,
+     "a": "Convolution",
+     "w": [
+      "Cut the input into kicks",
+      "Each kick rings on as $h$",
+      "$y=\\int_0^t h(t-\\tau)f(\\tau)\\,\\mathrm d\\tau$"
+     ],
+     "an": "Convolution, which is the sliding integral. Each slice of the input is a little kick, and each kick sets the machine ringing in the same way, only later and smaller. Add them up and you have the output. In the transform all of that is one product."
+    },
+    {
+     "kind": "graph",
+     "h": "How sharp is a resonance?",
+     "fn": "1/sqrt((100-x^2)^2+0.04*x^2)",
+     "x": [
+      0,
+      20
+     ],
+     "y": [
+      0,
+      0.56
+     ],
+     "label": "gain against driving frequency",
+     "say": "Put s on the axis of pure oscillation and the fraction becomes the gain at that frequency. Here is a lightly damped mass. Away from ten radians a second the answer is tiny. At ten it is fifty times larger, for a push of exactly the same size. The whole peak is a fifth of a unit wide."
+    },
+    {
+     "kind": "la",
+     "h": "Pushing in the right rhythm",
+     "side": [
+      "Push slowly: $\\dfrac1k=0.01$",
+      "At resonance: $\\dfrac1{c\\omega_0}=0.5$",
+      "$Q=\\dfrac{m\\omega_0}c=50$"
+     ],
+     "items": [
+      {
+       "t": "spring",
+       "m": 1,
+       "c": 0.2,
+       "k": 100,
+       "F": 0.6,
+       "w0": 10,
+       "x0": 0,
+       "T": 30,
+       "plot": 1,
+       "max": 0.4,
+       "w": 500,
+       "hh": 250,
+       "cx": 300,
+       "cy": 300,
+       "go": 1.5,
+       "dur": 9
+      }
+     ],
+     "sat": [
+      1,
+      2,
+      4
+     ],
+     "say": "Watch the same mass being pushed in time with itself. Every push adds a little, and the swing grows until friction takes away as much as you put in. Push slowly instead and only the spring answers, with a tiny steady deflection. A wine glass has a sharpness near a thousand, which is why it must be sung to almost exactly in tune."
+    },
+    {
+     "k": "q",
+     "q": "The gain of $\\dfrac1{ms^2+cs+k}$ at zero frequency is",
+     "qn": "What is the gain of a mass on a spring when you push it very slowly?",
+     "o": [
+      "$1/m$",
+      "$1/k$",
+      "$1/c$"
+     ],
+     "c": 1,
+     "a": "$1/k$",
+     "w": [
+      "Put $s=0$",
+      "Nothing is moving, so neither mass nor damping answers"
+     ],
+     "an": "One over the stiffness. Push slowly enough and nothing is accelerating and nothing is moving, so neither the mass nor the damping has anything to say. The spring alone holds the force, and that is the gain you get."
+    },
+    {
+     "kind": "equation",
+     "h": "How much gain is too much?",
+     "lines": [
+      "s^3+3s^2+2s+K=0",
+      "s=\\mathrm i\\omega:\\quad\\omega=\\sqrt2,\\;K=6",
+      "\\text{stable for }0<K<6"
+     ],
+     "say": "Now put the machine in a loop and turn the gain up. A system is steady exactly when every pole lies to the left of the axis, so find the moment a pair of poles reaches it. Put s on the axis, separate the two parts, and you get the frequency and the gain together. Above that, it shakes."
+    },
+    {
+     "kind": "equation",
+     "h": "Dead time cannot be cured",
+     "lines": [
+      "\\tfrac\\pi2+\\omega T=\\pi",
+      "\\omega=\\tfrac\\pi{20}\\;\\text{per minute}",
+      "\\text{period}=40\\ \\text{minutes}=4T"
+     ],
+     "say": "A thermostat reads the room ten minutes late. The delay takes nothing off the gain; it only adds lag, and the lag grows with frequency. Where the total lag reaches half a cycle, the correction arrives exactly when it does most harm, and the room hunts with a period of four times the dead time."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "A kick transforms to $1$",
+      "$Y=G(s)F(s)$, so products are convolutions",
+      "$|G(\\mathrm i\\omega)|$ is the gain, $\\arg G$ the lag",
+      "Poles to the left, or it shakes"
+     ],
+     "say": "So one fraction carries the lot. Kick the machine and you get its character straight out. Put the axis of oscillation in and you get the gain and the lag at every frequency. And look at the poles, because they decide whether the loop you build round it will hold or shake itself apart."
+    }
+   ]
+  }
+ ]
+}

@@ -175,3 +175,173 @@ Q: [3] What is the difference between "for each lock there is a key" and "there 
 + second: one key that opens all :: one|same|master|all
 + in a game my move may depend on the answer :: depend|answer|order|move
 A: The first says that each lock has a key, perhaps its own. The second, read as "one key for all", is much stronger: a master key. In a game the order is what matters. If I may move after my enemy, my move can depend on his, one for each. If I must move first, one move has to be good against everything he does.
+
+== tc-5-1
+S: Alice has a file of a thousand million letters in Kuala Lumpur, Bob one in Reykjavik. Are they the same? The line costs a fortune. Must she read hers out in full? Yes, if no mistake is allowed, and that can be proved. With one in a thousand million allowed: thirty letters. In between lies one of the few places in computer science where we really can prove that something can **not** be done.
+<<<
+## The game
+!def Communication complexity | Alice has $x$, Bob has $y$ ($n$ bits each). They want $f(x,y)$. Only the bits sent are counted. Thinking is free.
+### Worked example 1: an easy one and a hard one
+How many bits for "is the number of ones in both together even"? And for "are they equal"?
+Step 1. Even: Alice sends one bit (even or odd), Bob answers with one: 2.
+Step 2. Equal: she may send all: $n+1$ bits. Can it be done with fewer?
+Step 3. Write it as a table: rows $x$, columns $y$. A conversation with $c$ bits cuts the table into at most $2^c$ **rectangles**, each with one answer: for if $(x,y)$ and $(x',y')$ sound the same, so do $(x,y')$ and $(x',y)$.
+!fig {"t":"draw","h":235,"e":["box 120 40 160 160 ink","box 120 40 40 40 green","box 160 80 40 40 green","box 200 120 40 40 green","box 240 160 40 40 green","line 160 40 160 200 dim","line 200 40 200 200 dim","line 240 40 240 200 dim","line 120 80 280 80 dim","line 120 120 280 120 dim","line 120 160 280 160 dim","text 140 66 green |yes","text 180 106 green |yes","text 220 146 green |yes","text 260 186 green |yes","text 140 28 dim |00","text 180 28 dim |01","text 220 28 dim |10","text 260 28 dim |11","text 98 66 dim |00","text 98 106 dim |01","text 98 146 dim |10","text 98 186 dim |11","text 200 224 blue |Bob","text 60 126 blue |Alice","text 380 96 red |no two yes","text 380 120 red |fit into one","text 380 144 red |rectangle"]} | Equality for 2 bits. A rectangle with two of the green squares would also hold two white ones: a wrong answer.
+### Worked example 2: the proof
+!thm Fooling set | If there are $k$ pairs with the same answer, no two of which can lie in one rectangle, at least $\log_2 k$ bits are needed.
+### Proof
+For equality take the pairs $(x,x)$: $2^n$ of them, all "yes". If $(x,x)$ and $(y,y)$ sounded the same, so would $(x,y)$; the answer would be "yes" there too, although $x\ne y$. So each needs a conversation of its own: at least $2^n$ different ones, thus at least $n$ bits. $\blacksquare$
+Step 1. For a file of $8\cdot10^9$ bits: $8\cdot10^9$ bits, and no trick on Earth helps.
+Step 2. Notice: this is true for every way of talking, also for ways nobody has thought of. For running times nobody can do this.
+## With dice
+### Worked example 3: thirty letters
+Alice reads her file as a number, $x<2^n$. She chooses a prime $p$ at random among the first $t$ and sends $p$ and $x\bmod p$. When is Bob fooled?
+Step 1. Only if $p$ divides $x-y$. This has at most $n$ different prime factors (each is $\ge2$).
+Step 2. With $t=n\cdot10^{9}$: mistake $\le10^{-9}$. Primes up to there have about $\log_2(n\cdot10^9)+6$ bits: for $n=8\cdot10^9$: $\log_2(8\cdot10^{18})=62.8$, so 63 bits are enough.
+Step 3. Two numbers of 63 bits: $126$ bits, 16 letters, instead of a thousand million. Chance makes it exponentially cheaper. (For running time nobody knows whether chance helps at all.)
+### Worked example 4: a common coin
+If both can see the same random numbers: for a random string $r$ each sends the parity of $x\cdot r$. How likely is it that different ones give the same bit?
+Step 1. Where they differ, a random half of the places is counted: exactly $\frac12$.
+Step 2. After 20 rounds: $2^{-20}=0.954$ in a million. 20 bits, **no matter how long** the files are.
+Step 3. That is why hashes work, and why your cloud can find out with a few bytes that nothing has changed.
+### Worked example 5: a date
+Alice and Bob have calendars with $n$ days. Is there a day when both are free (**disjointness**)? Does chance help here?
+Step 1. One may send $n$ bits. A clever way with dice? In 1992 it was proved: no. In essence one needs all of them, even with dice.
+Step 2. Why does it matter? From this one gets that very many other things don't work either.
+Step 3. For example: a program with little memory reads a stream and wants to know the most frequent item. If it could do so with $m$ bits: Alice runs it over her days, sends Bob its **memory** ($m$ bits), he goes on over his. If a day comes twice, both have it. So $m\gtrsim n$. Little memory cannot do it. Proved.
+### Worked example 6: a chip
+On a chip of area $A$ a calculation runs in $T$ steps, with input coming in all over it. Cut the chip across the middle: at most $\sqrt A$ wires are cut. The halves must exchange $c$ bits. What follows?
+Step 1. In $T$ steps at most $T\sqrt A\ge c$ bits go across: $AT^2\ge c^2$.
+Step 2. For multiplying two $n$-bit numbers $c$ is about $\frac n{8}$ at least. $n=64$, $T=1$: $A\ge64$ wire widths squared; twice as many bits: four times.
+Step 3. So for all time there is no small **and** quick multiplier. Clark Thompson, 1979. What is written with pencil here holds for every factory.
+### Worked example 7: three with numbers on their foreheads
+Everyone sees the numbers of the others but not their own. Is $x+y+z=2^n$? How many bits?
+Step 1. Two people would need all of it. Here, in 1983 Chandra, Furst and Lipton found: only about $\sqrt{n}$ are needed.
+Step 2. The reason lies in a set of numbers without three equally spaced ones (Behrend 1946): pure number theory.
+Step 3. For very many people on whose foreheads things are written nobody can prove much. If one could do so for $\log^3 n$ people, a whole class of circuits would be known to be weak. The difficulty of what we don't know has an address.
+### Going deeper: a question from the seventies
+Andrew Yao, born in Shanghai, had done a doctorate in physics at Harvard when his wife Frances, herself a computer scientist, told him about algorithms. He started again and did a second doctorate. In 1979 he put a question in four pages: how much must two people say to each other? Nobody had asked it like this; people had counted steps, never words. Out of it grew a tool which has since turned up in chips, streams, data structures, in the theory of games and proofs. In 1988 came a jewel: Mauricio Karchmer and Avi Wigderson showed that the depth of a **circuit** is exactly equal to the number of bits in a certain conversation: Alice has an input with answer yes, Bob one with answer no; they are to find a place where they differ. So whoever listens to two people talking knows how deep a chip must be. With it they proved in four pages that connection in a graph needs a certain depth in monotone circuits. In 2000 Yao received the Turing Award; in 2004 he went back to Beijing and founded a class for students which people there simply call "the Yao class". The question has remained the simplest in all of computer science. You could put it to a child: how much do you have to tell me?
+!exam To show that much must be said: find many inputs with the same answer which may not be mixed. To show that little is enough: throw dice.
+>>>
+F: c\ge\log_2(\text{number of rectangles}) :: a conversation cuts up the table
+F: \Pr[\text{fooled}]=2^{-k} :: $k$ random parities
+F: AT^2\ge c^2 :: chip area and time
+W: Counting thinking time. Here only bits on the line count.
+W: "Hash equal, so the file is surely equal." Very probably.
+W: Believing that dice always help. For disjointness they don't.
+N: [2] Equality of strings of 1000 bits without mistakes: how many bits must at least be sent? = 1000 ~ 4.0
+N: [2] 10 random parities. Chance of being fooled, in %? Give your answer to 3 significant figures. = 0.0976562 ~ 6e-05
+N: [2] How many rounds for less than one in a million? = 20 ~ 0.08
+N: [2] A conversation of 5 bits: into how many rectangles at most? = 32 ~ 0.13
+N: [2] 91 has how many different prime factors? = 2 ~ 0.008
+N: [2] $x=1000$, $y=916$: how many primes $p$ fool Bob (they divide $84$)? = 3 ~ 0.012
+N: [2] A fooling set with 4096 pairs. At least how many bits? = 12 ~ 0.048
+N: [2] $AT^2\ge c^2$, $c=100$, $T=5$. Smallest $A$? = 400 ~ 1.6
+N: [2] A TB is $8\cdot10^{12}$ bits. $\log_2$ of this? Give your answer to 3 significant figures. = 42.8631 ~ 0.06
+C: [1] What is counted? | steps | memory | *bits sent | errors | Thinking is free.
+C: [2] A set of pairs that sound the same is always a | circle | *rectangle | line | triangle | Rows times columns.
+C: [2] Equality with dice needs | $n$ bits | *very few bits | $n^2$ | none | Fingerprints.
+C: [2] Disjointness with dice needs | 1 bit | *about $n$ bits | $\log n$ | none | Proved in 1992.
+C: [2] From this it follows for streams that the commonest item | is easy | *needs much memory in general | does not exist | is random | Memory is the message.
+C: [2] The proof for equality is so strong as it | is short | *holds for all ways of talking at all | uses dice | is new | Even unknown ones.
+C: [2] Depth of circuits equals | their size | *bits in a certain conversation | their speed | heat | Karchmer and Wigderson.
+X: [2] Chance of being fooled after $k$ random parities? (in k) = 2^(-k)
+X: [2] Smallest area for $c$ bits across in $t$ steps? (in c,t) = c^2/t^2
+Q: [4] Two servers have a list of a million names each and want to know whether they are the same. Give a way with few bits, and say how sure it is.
++ hash/random parity, common random numbers :: hash|fingerprint|parit|random
++ compare k bits, error 2^-k :: 2^|error|wrong|probab
++ e.g. 64 bits: 1 in 10^19 :: 64|40|bits|tiny
++ if different: halve the list and compare halves to find where :: half|halv|tree|where
+A: Both agree on a random hash function and work out a fingerprint of their list, of 64 bits for example. One sends it, the other compares. If the lists are the same, the fingerprints are the same for certain. If they differ, they agree by chance only with probability $2^{-64}$, about one in $10^{19}$. If they differ, they do the same with the first and second halves and so find the place after some 20 rounds.
+Q: [3] Why can one prove here what one cannot prove for running time?
++ only messages counted, each conversation is a rectangle: simple structure :: rectangle|structure|simple|only
++ count rectangles :: count|number|many
++ for programs nobody knows such a structure; they can do anything with bits :: program|any|no structure|unknown
+A: Here only the messages are counted, and each conversation cuts the table into rectangles, whatever the two think up. One need only count how many are needed. A program on the other hand can do all sorts of things with its bits, and nobody has found a similarly simple structure which all fast programs must have.
+
+
+== tc-5-2
+S: A child sees five dogs, and recognises the sixth. How can one know anything about something one has never seen? For David Hume that was a riddle without an answer. In 1984 a computer scientist gave one with numbers in it: how many examples are enough, for which errors, how surely. It is the theorem behind every machine that learns, and it says too when it can go wrong.
+<<<
+## Probably approximately correct
+!def PAC | From $m$ random examples the learner makes a rule $h$. With probability at least $1-\delta$ it is to be wrong on new cases from the **same source** in at most a share $\varepsilon$.
+### Worked example 1: the theorem
+!thm Finitely many rules | If $h$ fits all $m$ examples and comes from a set of $|H|$ rules, then it is enough that $m\ge\frac1\varepsilon\left(\ln|H|+\ln\frac1\delta\right)$.
+### Proof
+A bad rule (wrong in more than $\varepsilon$) fits one example with probability at most $1-\varepsilon$, all $m$ with at most $(1-\varepsilon)^m\le e^{-\varepsilon m}$. That one of the at most $|H|$ bad ones does so has probability at most $|H|e^{-\varepsilon m}$. Make this $\le\delta$ and solve for $m$. $\blacksquare$
+Step 1. A million rules, $\varepsilon=5\%$, $\delta=1\%$: $m\ge20(13.8+4.6)=368$ examples.
+Step 2. A thousand million times as many rules: only 414 more. The number of rules comes in through the **logarithm**: that is, through the length of its description in bits.
+Step 3. Hume's question answered? Only in part: "from the same source" has been smuggled in. If the world changes tomorrow, the theorem says nothing.
+### Worked example 2: Occam with numbers
+Rules that can be written down in $b$ bits: $|H|\le2^{b+1}$. A rule with 100 bits and one with 10 000 both fit 2000 examples. What can be promised with $\delta=1\%$?
+Step 1. $\varepsilon=\frac{101\ln2+4.6}{2000}=3.73$%.
+Step 2. $\frac{10\,001\ln2+4.6}{2000}=3.5$: more than 100%: no promise at all.
+Step 3. Short explanations are not better because the world is simple, but because there are few of them: that a short one fits by chance is a miracle, that some long one fits is not.
+### Worked example 3: learn an interval
+Which temperatures does a seed like? The truth is an interval $[a,b]$. Take the smallest interval round all seeds that came up. How wrong is it?
+Step 1. It is too small at both ends. A strip with share $\frac\varepsilon2$ at one end stays without example with probability $(1-\frac\varepsilon2)^m$.
+Step 2. Both: $2e^{-\varepsilon m/2}\le\delta$: $m\ge\frac2\varepsilon\ln\frac2\delta$; for 5% and 1%: $212$.
+Step 3. There are infinitely many intervals, and yet it works. So it is not the number that matters. What is it?
+## How rich is a class?
+!def VC dimension | The largest number of points which the class can **shatter**: whatever yes and no you give to them, some rule does just that.
+### Worked example 4: count
+Intervals on the line; half planes; rectangles with upright sides?
+Step 1. Intervals: 2 points: yes (none, left, right, both). 3: yes-no-yes doesn't work. $d=2$.
+Step 2. Half planes: 3 points in a triangle: all 8 work. 4: never (two diagonals against each other, or one inside). $d=3$; in $k$ dimensions $k+1$.
+Step 3. Rectangles: 4 points as a cross: yes. 5: take the outermost ones left, right, top, bottom: the fifth is inside whether it wants to be or not. $d=4$.
+!fig {"t":"draw","h":225,"e":["disc 60 60 7 green","disc 110 60 7 red","disc 85 105 7 red","line 40 95 100 30 blue","text 85 140 ink |three points:","text 85 162 ink |every split works","disc 220 50 7 green","disc 300 50 7 red","disc 220 110 7 red","disc 300 110 7 green","line 220 50 300 110 green dash","line 300 50 220 110 red dash","text 260 140 ink |four points: no line","text 260 162 ink |splits the diagonals","disc 410 35 7 green","disc 370 75 7 green","disc 450 75 7 green","disc 410 115 7 green","disc 412 77 7 red","path 366 31 454 31 454 119 366 119 366 31 blue","text 410 140 ink |five: the middle","text 410 162 ink |one is always in","text 240 205 dim |shatter: get every pattern of green and red"]} | Lines can shatter three points, never four. Rectangles four, never five.
+### Worked example 5: what $d$ gives you
+!thm Sauer | On $m$ points a class with VC dimension $d$ makes at most $\sum_{i\le d}\binom mi$ patterns: beyond $d$ it no longer grows like $2^m$ but only like $m^d$.
+Half planes on 10 points: how many patterns at most?
+Step 1. $1+10+45+120=176$ of 1024.
+Step 2. So one puts $\ln m^d$ in place of $\ln|H|$: enough are about $\frac1\varepsilon\left(d\ln\frac1\varepsilon+\ln\frac1\delta\right)$ examples. $d$ is the true size of the class.
+Step 3. Infinite $d$: not learnable. A single wave $\text{sign}(\sin\omega x)$ with **one** number $\omega$ has $d=\infty$: it can fit anything. So it is not the count of parameters, either.
+### Worked example 6: no free lunch
+A world of 1000 cases, each yes or no by coin. The learner sees 500. How good is it on the others?
+Step 1. $\frac12$ wrong, whatever it does: averaged over all worlds every learner is equally bad.
+Step 2. So whoever learns must **assume** something beforehand: near things are alike, short is better, a cat stays a cat when moved.
+Step 3. "Without prejudice" nothing can be learnt. The art lies in having the right prejudices, and in knowing which they are.
+### Worked example 7: the riddle of the large networks
+A network has 60 million numbers, 1.2 million pictures. In 2017 people gave the pictures **random** names: it learnt them all by heart, error 0. What follows?
+Step 1. So its VC dimension lies above a million: the theorem promises nothing.
+Step 2. And yet, with true names, it recognises new pictures. Of all the rules that fit, the way of learning seems to find simple ones.
+Step 3. Why? That is an open question, one of the largest there are now. First pieces: small steps like flat valleys; weights stay small; the world is simpler than all possible worlds.
+### Going deeper: the man who asked what a child does
+Leslie Valiant, born in Budapest, grown up in the north of England, had already become famous for having shown that **counting** is harder than finding. Around 1983, at Harvard, he asked himself what "learning" was, if one took it seriously as a calculation. "A Theory of the Learnable" appeared in 1984 and is eight pages long. In it stood a word that was not there before, "probably approximately", and a demand which the statisticians had not made: the learning must also be **quick**. At the same time, on the other side of the wall, there was a piece of work that nobody in the West knew properly: Vladimir Vapnik and Alexey Chervonenkis in Moscow had found in 1968 to 1971 when frequencies come close to probabilities for a whole class at once. Vapnik was not allowed to teach. In 1990, 54 years old, he emigrated to New Jersey, and there they noticed that both had been building the same bridge from two banks. The question of Hume's, why the sun will rise tomorrow, has thereby not been solved. But one knows now what the price is: examples in proportion to the richness of what one is ready to believe. Whoever holds everything to be possible never learns anything.
+!exam Three things decide: how many examples, how rich the class, and whether the new cases come from the same source. The third is the one that is forgotten.
+>>>
+F: m\ge\frac1\varepsilon\left(\ln|H|+\ln\frac1\delta\right) :: examples enough if a rule fits all
+F: \#\text{patterns}\le\sum_{i=0}^{d}\binom mi :: Sauer: poor classes stay poor
+F: d(\text{half planes in }k\text{ dimensions})=k+1 :: VC dimension
+W: "It gets all the examples right, so it is right."
+W: Mixing up $\varepsilon$ (how wrong) and $\delta$ (how often the learning itself fails).
+W: "The VC dimension is the number of parameters." Often, not always.
+N: [2] $|H|=1000$, $\varepsilon=0.1$, $\delta=0.05$. How many examples? (round up) = 100 ~ 0.4
+N: [2] $|H|=2^{20}$, $\varepsilon=0.01$, $\delta=0.01$: $m$? Give your answer to 3 significant figures. = 1846.81 ~ 6.0
+N: [2] A rule wrong in 10% of cases. Chance of fitting 30 examples, in %? Give your answer to 3 significant figures. = 4.23912 ~ 0.006
+N: [2] How many patterns are there on 5 points altogether? = 32 ~ 0.13
+N: [2] Intervals ($d=2$) on 6 points: at most how many patterns ($1+6+15$)? = 22 ~ 0.088
+N: [2] VC dimension of half spaces in 9 dimensions? = 10 ~ 0.04
+N: [2] Of 10 points, how many patterns do rays $x\ge a$ make? = 11 ~ 0.044
+N: [2] Rules of at most 9 bits, none empty: $2^1+\dots+2^9$. How many? Give your answer to 3 significant figures. = 1022.0 ~ 6.0
+N: [2] A learner sees 800 of 1000 coin worlds' cases by heart. Expected number wrong of all 1000? = 100 ~ 0.4
+C: [1] In PAC $\varepsilon$ is | the number of examples | *the error allowed | the chance of failing | the class | $\delta$ is the other.
+C: [2] Twice as many rules need | twice as many examples | *only a few more | the same | half | $\ln|H|$.
+C: [2] Short explanations are more to be trusted since | the world is simple | *there are few of them | they are pretty | they are old | Chance fits.
+C: [2] VC dimension 3 means | no 3 points | *some 3 points can get every pattern, no 4 can | all 3 | three rules | Shatter.
+C: [2] Without any assumption | one learns best | *nothing can be learnt | one learns slowly | one needs a GPU | No free lunch.
+C: [2] The theorem no longer holds when | there are few rules | *new cases come from another source | $\delta$ is small | examples are random | The world changed.
+C: [2] That networks can learn random names shows that | they are broken | *the class alone does not explain why they work | pictures are bad | they do not learn | An open question.
+X: [2] Chance that a rule wrong in the share $p$ fits $m$ examples? (in m,p) = (1-p)^m
+X: [2] Patterns of intervals on $m$ points (with none)? (in m) = 1+m*(m+1)/2
+Q: [4] A program for skin cancer is right on all 500 pictures of a hospital in Sweden. What may one conclude, and what not?
++ if rule class small: error small on similar pictures :: similar|small|same source|class
++ if a huge class: may be learnt by heart :: heart|memor|huge|rich
++ tested on pictures not used in learning? :: test|new|held|not used
++ other skin, camera, country: other source :: other|skin|camera|country
+A: If the 500 were used in learning and the program is very rich, it may just have learnt them by heart. It must be tested on pictures it has never seen. If it is good there too, one may expect few mistakes on pictures from the same source, that is this hospital, this camera, this kind of patients. About darker skin or other cameras it says nothing: there the condition "same source" does not hold.
+Q: [3] What did Valiant's answer add to Hume's question, and what did it leave open?
++ number of examples, error, probability: a price :: how many|number|price|examples
++ need a limited class :: class|limit|assum|rich
++ open: why the future comes from the same source :: same|future|source|change
+A: He gave numbers: with so many examples a rule from a limited class is, with such a probability, wrong at most this often. So one can say what learning costs, and that one must limit oneself. It leaves open why tomorrow's cases should come from the same source as yesterday's. That is assumed, and this was Hume's question.

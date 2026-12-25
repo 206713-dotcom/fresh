@@ -169,3 +169,168 @@ Q: [3] Why does a rod held at both ends feel stress when it gets warm, although 
 + supports do not let it :: support|fixed|hold
 + so it is pressed together compared with its free length :: press|compress|shorter|force
 A: The warm rod wants to be longer. The supports do not move, so they hold it at its old length. Compared with the length it would like to have, it is pressed together, and that needs a force. If only one end were fixed, it would grow and feel no stress.
+
+== se-5-1
+S: An eggshell is 0.35 mm thick, and you cannot crush the egg in your hand. A sheet of paper cannot carry a pencil; fold it into a fan and it carries a book. A roof over a stadium weighs less than the air below it. Nothing here is stronger stuff. It is only **shape**. With shape one can save ninety-nine parts of the material in a hundred, and sometimes that is what makes it fall down as well.
+<<<
+## Pull, push, never bend
+!key A bar in bending uses only its skin, and lets the middle idle. Under pure pull or push **all** of it works. So: find the shape in which nothing bends.
+### Worked example 1: the hanging bridge
+Main span $L=1280$ m, sag $f=140$ m, load 330 kN per metre for both cables (Golden Gate, about). Pull in the middle and at the tower?
+!thm Cable with an even load | It hangs as a **parabola**. $H=\frac{wL^2}{8f}$, at the tower $T=\sqrt{H^2+\left(\frac{wL}2\right)^2}$.
+Step 1. $H=\frac{330\cdot1280^2}{8\cdot140}=483$ MN.
+Step 2. $V=\frac{330\cdot1280}{2}=211$ MN; $T=527$ MN for both, 263 for each.
+Step 3. Each cable has 27 572 wires of 5 mm: 0.54 m² of steel: 490 MPa. Fine. Flatter would look even lighter, but $H\propto\frac1f$: half the sag, twice the pull.
+### Worked example 2: turn it over
+What shape has an arch in which only pressure acts?
+Step 1. Hooke, 1675: "As hangs the flexible line, so but inverted will stand the rigid arch."
+Step 2. Under its own weight a chain hangs as $y=a\cosh\frac xa$. The Gateway Arch in St Louis is such a line, a little thickened below.
+Step 3. Gaudí hung strings with little bags of shot for years, took a photo, and turned it round: a church. A stone arch does not have to follow the line exactly. It stands as long as the line fits **somewhere inside** the stone. That is why cathedrals are still standing that nobody ever calculated.
+### Worked example 3: soap and stadiums
+!thm Membrane (Laplace, 1806) | Pressure difference $p$, tension $N$ (per metre): $p=\frac{N_1}{R_1}+\frac{N_2}{R_2}$. Ball: $N=\frac{pR}2$. Tube: round $pR$, along $\frac{pR}2$.
+An air-filled dome, $R=100$ m, 300 Pa over the air. Tension in the cloth?
+Step 1. $N=\frac{300\cdot100}2=15$ kN/m. A strip a metre wide carries a car and a half.
+Step 2. 300 Pa: the pressure of 3 cm of water, you hardly notice it going in. Cloth 1 mm thick has 15 MPa: easy.
+Step 3. Tents have no air: they need $p=0$, so $\frac{N_1}{R_1}=-\frac{N_2}{R_2}$: curved up one way, down the other, a saddle. Frei Otto dipped wires in soap to find such shapes, and in 1972 they stood over the Olympic park in Munich.
+### Worked example 4: an egg, and a dome of concrete
+Sphere of concrete with $R=30$ m, $t=8$ cm, own weight 2500 kg/m³. Stress at the top?
+Step 1. $N=\frac{\rho gtR}2$, $\sigma=\frac Nt=\frac{\rho gR}2=\frac{2500\cdot9.81\cdot30}2=0.368$ MPa.
+Step 2. Concrete stands 30. **The thickness has cancelled.** An egg would have $\frac Rt=60$; this dome: 375.
+Step 3. Below about 52° from the top the rings are pulled: there the dome wants to burst, and stone cannot hold that. The Pantheon has cracks there; Brunelleschi laid chains round his dome in Florence. An orange skin pressed flat tears in the same places.
+!fig {"t":"draw","h":230,"e":["arc 240 190 150 0 180 blue","line 90 190 390 190 dim","dash 240 190 358 98 dim","dash 240 190 122 98 dim","arrow 200 40 226 40 blue","arrow 280 40 254 40 blue","arrow 112 146 86 138 red","arrow 368 146 394 138 red","text 240 66 blue |rings pressed","text 52 128 red |pulled","text 430 128 red |pulled","text 262 146 ink |52°","text 240 214 dim |a half ball under its own weight"]} | Above 52° the rings press together, below they are torn apart. That is where old domes have their cracks.
+### Worked example 5: thin things buckle
+A shell under pressure could take $\sigma=0.6\,E\frac tR$ before it buckles. Can it?
+Step 1. Can: steel, 0.1 mm thick, $R=33$ mm: $0.6\cdot2.1\cdot10^{11}\cdot0.003=382$ MPa: more than steel stands at all.
+Step 2. In a test it gives way at 20% to 60% of the reckoned load, each one differently. A dent of one wall thickness is enough: the shell flips over there.
+Step 3. Rockets are designed with a "knock-down factor" of 0.2 to 0.65. Stand on an empty can: it holds. Let a friend touch it on the side with two fingers: flat. Carry the lesson with you: what is perfectly light is also touchy.
+### Worked example 6: fold it
+Paper 0.1 mm thick, folded to a zigzag 10 mm high. How much stiffer?
+Step 1. Flat: $I=\frac{bt^3}{12}$. Folded: about $\frac{b\,t\,h^2}{12}\cdot$ (a little more, for the slanted length).
+Step 2. Ratio $\left(\frac ht\right)^2=10000$.
+Step 3. Corrugated iron, egg boxes, leaves of palms, the wing of a fly. And the solar panel of a satellite which unfolds with one pull was thought out by an astrophysicist who loves paper folding, Koryo Miura.
+### Going deeper: a roof in Nîmes, and one in Hartford
+In the night of 18 January 1978 it snowed in Hartford, Connecticut. At 4:15 in the morning, six hours after five thousand people had gone home from a basketball game, the roof of the arena fell in, 1400 tonnes, within seconds. It had been one of the first roofs designed by computer: a clever space frame, half a million dollars cheaper. The computer had been right about the bars. But it had been told that the top bars were held in the middle by braces, and on the building the braces were fastened a little to one side. So the bars could bend out, at a load nine-tenths smaller than reckoned. During building one had seen that the roof sagged twice as much as calculated. A worker who asked was told that reality often differs from theory. People of the town sent in photos. The next day somebody put the true joints into the program: it said the roof would fall down. Since then students have learned: a computer answers the question that one has asked. Félix Candela, who built shells of concrete as thin as 4 cm in Mexico, thin as an egg, which still stand after sixty years and several earthquakes, reckoned everything by hand on two pages. He said he chose the shapes such that he could.
+!exam First ask: does it bend? If yes: could another shape carry the same with pull or push? If all is thin: check buckling, with a generous knock-down.
+>>>
+F: H=\frac{wL^2}{8f} :: the pull in a hanging cable
+F: p=\frac{N_1}{R_1}+\frac{N_2}{R_2} :: skin under pressure
+F: \sigma=\frac{\rho gR}2 :: top of a dome, whatever its thickness
+F: \sigma\approx0.6\,E\,\frac tR :: when a perfect shell buckles
+W: "Thicker domes have less stress." Under their own weight not: load and section grow together.
+W: Trusting the buckling load of a perfect shell.
+W: "Cables hang as a parabola." With an even load along the road. Under its own weight: cosh.
+N: [2] $w=20$ kN/m, $L=200$ m, $f=20$ m. $H$ in MN? = 5 ~ 0.02
+N: [2] And the greatest pull there, in MN? Give your answer to 3 significant figures. = 5.38516 ~ 0.006
+N: [2] A balloon, $R=5$ m, $p=200$ Pa. Tension in N/m? = 500 ~ 2.0
+N: [2] A pipe, $R=0.5$ m, 2 MPa, wall 10 mm. Stress round it in MPa? = 100 ~ 0.4
+N: [2] And along it? = 50 ~ 0.2
+N: [2] A dome with $R=20$ m, 2400 kg/m³. Stress at the top in MPa? Give your answer to 3 significant figures. = 0.23544 ~ 0.0006
+N: [2] $E=70$ GPa, $\frac tR=\frac1{500}$, knock-down 0.3. Buckling stress in MPa? = 25.2 ~ 0.1
+N: [2] Sheet of 1 mm folded 30 mm high. How many times stiffer, roughly? = 900 ~ 3.6
+N: [2] Half the sag. By what factor does $H$ grow? = 2 ~ 0.008
+C: [1] A bar that is only pulled uses | its skin | *all of its section | its middle | nothing | So one saves material.
+C: [2] A chain turned over gives an arch with only | pull | *pressure | bending | twist | Hooke.
+C: [2] In a boiler (tube) the seam along its length is loaded | half as much as | *twice as much as the seam round it | equally | not at all | pR against pR/2.
+C: [2] A tent without air must be curved | like a ball | *like a saddle | not at all | like a tube | Up one way, down the other.
+C: [2] In a dome the lower rings are | pressed | *pulled | without load | bent | There it cracks.
+C: [2] A thin can fails far below theory since | steel is bad | *tiny dents set off buckling | it is full | theory is false | The knock-down factor.
+C: [2] In Hartford the computer was wrong as | it miscalculated | *it was given joints that were not built so | there was no snow | it was old | It answers what is asked.
+X: [2] Sag needed for load $w$, span $l$ and pull $h$? (in h,l,w) = w*l^2/(8*h)
+X: [2] Wall thickness of a ball with pressure $p$, radius $r$ and allowed stress $s$? (in p,r,s) = p*r/(2*s)
+Q: [4] Why can a dome of concrete be a hundred times thinner than a flat roof of the same span?
++ flat roof bends: only the skins work :: bend|skin|middle
++ dome carries by pressure along the surface, whole thickness :: pressure|compress|whole|membrane
++ stress in the dome independent of thickness and small :: independent|small|cancel
++ limits: buckling, rings pulled, need of support ring :: buckl|ring|support|dent
+A: A flat roof bends. In bending only the upper and lower skins work, the middle idles, and the moment grows with the square of the span. In the dome the load runs as pressure along the surface and every part of the thickness helps. The stress is only about half of density times g times radius, a fraction of what concrete stands. The limit is buckling, and at the foot one needs a ring to hold the thrust.
+Q: [3] An empty can carries you, but folds as soon as someone taps it. Explain.
++ thin shell carries by pure pressure :: pressure|compress|shell
++ dent: wall bends/locally flips, shape lost :: dent|flip|local|shape
++ thin wall nearly no bending stiffness, collapse spreads :: bend|stiff|spread
+A: As long as the wall is perfectly round it is only pressed, and steel can take that easily. A tap makes a dent. There the wall is no longer straight in line with the load, so it has to bend, and for bending so thin a sheet has hardly any stiffness. It gives way at once, the neighbour has to take the load, and the fold runs round the can.
+
+
+== se-5-2
+S: Every house stands on something that is not made by anyone. Sand, clay, peat: a heap of grains with water in between. It can be as hard as rock and in the next moment behave like soup. The tower of Pisa was lucky: it stands since the builders kept running out of money. If they had gone on building it would have fallen down in 1178. What did they not know? One sentence, which was written only in 1925.
+<<<
+## Who carries: grain or water?
+!thm Terzaghi (1925) | Total stress = grain stress + water pressure: $\sigma=\sigma'+u$. Strength and settlement depend only on the **effective** stress $\sigma'$.
+### Worked example 1: ten metres down
+Soil 20 kN/m³, water table 2 m below the ground. $\sigma,u,\sigma'$ at 10 m?
+Step 1. $\sigma=20\cdot10=200$ kPa. $u=9.81\cdot8=78.5$ kPa.
+Step 2. $\sigma'=122$ kPa.
+Step 3. If one pumps the water down by 5 m: $u=29.4$, $\sigma'=171$: the grains carry 40% more, and the ground sinks, though nobody has put anything on it. Mexico City has gone down by more than ten metres so; Jakarta sinks by up to 10 cm a year.
+### Worked example 2: a sandcastle
+!thm Coulomb | Soil slides when $\tau=c+\sigma'\tan\varphi$. $\varphi$: friction angle (sand 30° to 40°), $c$: cohesion (clay).
+Dry sand has $c=0$. How steep can a heap be? And why can one build castles with damp sand?
+Step 1. On a slope $\frac\tau{\sigma'}=\tan\theta$: it slides at $\theta=\varphi$. 34°, no matter how large, on Earth as on the Moon.
+Step 2. Damp: little bridges of water between grains pull them together: $u$ is **negative**, $-5$ kPa: $\sigma'=+5$, $\tau=5\tan34°=3.37$ kPa of extra strength.
+Step 3. A wall of height $\approx\frac{4\cdot3.4}{16}\cdot1.9=1.6$ m can stand. Flood it: the bridges are gone, $u>0$: porridge. The best mixture: one bucket of water to some twenty of sand (or anything from 1 to 10%).
+### Worked example 3: when the ground becomes liquid
+An earthquake shakes loose wet sand. What happens?
+Step 1. The grains want to pack closer. But the water cannot get away in a second: it takes the load. $u$ rises.
+Step 2. If $u=\sigma$ then $\sigma'=0$, $\tau=0$: the grains swim. The ground is a liquid of density 2.
+Step 3. Houses tip over in one piece, empty tanks and coffins come up. Niigata 1964: blocks of flats lay on their backs, and people climbed down the outside walls. Upward flow does the same without any earthquake: at the slope $i=\frac{\gamma'}{\gamma_w}\approx1$ sand boils: quicksand.
+!fig {"t":"draw","h":220,"e":["disc 60 60 15 gold","disc 90 60 15 gold","disc 120 60 15 gold","disc 60 90 15 gold","disc 90 90 15 gold","disc 120 90 15 gold","disc 60 120 15 gold","disc 90 120 15 gold","disc 120 120 15 gold","disc 220 52 13 gold","disc 256 60 13 gold","disc 292 50 13 gold","disc 224 92 13 gold","disc 262 98 13 gold","disc 298 88 13 gold","disc 220 130 13 gold","disc 258 134 13 gold","disc 296 126 13 gold","disc 376 82 15 gold","disc 406 82 15 gold","disc 436 82 15 gold","disc 391 108 15 gold","disc 421 108 15 gold","disc 451 108 15 gold","disc 376 134 15 gold","disc 406 134 15 gold","disc 436 134 15 gold","arrow 142 90 192 90 red","arrow 318 90 350 90 t","text 90 166 ink |loose, touching","text 258 166 red |shaken: they swim","text 410 166 t |packed closer","text 410 190 t |the ground has sunk"]} | Shaken, the grains let go of each other, and for a minute the water carries all.
+## How much may one put on it?
+### Worked example 4: a wall on sand
+A strip 1.5 m wide, 1 m deep, soil 18 kN/m³, $\varphi=30°$, $c=0$. How much holds the ground?
+!thm Bearing capacity (Terzaghi) | $q_u=c\,N_c+\gamma d\,N_q+\frac12\gamma B\,N_\gamma$. For 30°: $N_c=30$, $N_q=18$, $N_\gamma=15$ (about). For soft clay ($\varphi=0$): $N_c=5.14$, $N_q=1$, $N_\gamma=0$.
+Step 1. $18\cdot1\cdot18=324$, $\frac12\cdot18\cdot1.5\cdot15=203$.
+Step 2. $q_u=526$ kPa. With a safety of 3: 176 kPa. A house of three floors presses with some 100.
+Step 3. The **depth** gives most: the soil beside must be pushed up before it gives way. If you dig a trench beside a foundation you take just this away: so a finished block of flats in Shanghai fell over in 2009, in one piece, hardly a pane broken.
+### Worked example 5: how much does it sink, and when?
+Clay, 6 m thick, drained above and below. Load +50 kPa. $m_v=0.4\cdot10^{-3}$ per kPa, $c_v=1.5$ m² a year. Settlement? Time for 90%?
+Step 1. $s=m_v\,\Delta\sigma'\,H=0.4\cdot10^{-3}\cdot50\cdot6=12$ cm.
+Step 2. But first the water must get out, and clay lets it through a million times more slowly than sand. $t_{90}=0.848\,\frac{d^2}{c_v}$ with the way $d=3$ m: $5.09$ years.
+Step 3. Time $\propto d^2$: it is diffusion. So one sticks drains of cardboard into the ground every metre and a half: way 0.8 m instead of 3: 14 times quicker; and heaps up sand beforehand as a load. Kansai airport near Osaka stands on an island in the sea: over 13 m sunk so far, foretold 8. Below the first clay lay a second one.
+### Worked example 6: Pisa
+14 500 tonnes on a round foot of 19.6 m. Pressure? Why does it stand?
+Step 1. $\frac{14\,500\cdot9.81}{\frac\pi4\cdot19.6^2}=471$ kPa.
+Step 2. Soft clay with $c_u=50$ kPa takes $5.14\cdot50\cdot1.2=310$ and even that is generous; the edge has nearly 900. It should have fallen at once.
+Step 3. They began in 1173 and stopped at the third floor, for war. For a hundred years. Meanwhile the water went out of the clay, $\sigma'$ rose, it became firmer. In 1272 they went on, stopped again 1278, finished about 1370. Two wars saved it. In 1990 it leaned by 5.5°, and in the computer model it fell at 5.44°.
+### Worked example 7: hold back a slope
+A wall 5 m high holds back dry sand, $\gamma=18$, $\varphi=30°$. What force pushes on each metre?
+Step 1. $K_a=\frac{1-\sin\varphi}{1+\sin\varphi}=\frac13$. $\sigma_h=K_a\gamma z$: a triangle.
+Step 2. $F=\frac12K_a\gamma h^2=\frac12\cdot\frac13\cdot18\cdot25=75$ kN, at a third of the height.
+Step 3. If the drain is blocked and water stands behind it: water $\frac12\cdot9.81\cdot25=123$, sand (lighter in water) 34: together 157. Twice as much. Most garden walls fall down after rain, and it was not the earth. So: holes in the wall.
+### Going deeper: the man who dug under a tower
+In 1989 a church tower in Pavia fell without warning and killed four people. After that Italy closed Pisa's tower, and called a commission, the seventeenth. Its members were professors of soil, of stone and of art, and they argued for ten years. 900 tonnes of lead were laid on the high side: it helped by a hair, and was ugly. So it was to be replaced by anchors; for these one had to freeze the ground at the foot. In September 1995, in one night, the tower moved as much as otherwise in a year. In haste more lead was brought. After that John Burland of Imperial College in London said what one Italian engineer had already proposed in 1962: not to press on the low side, but to take away a little earth under the **high** one. With thin drills laid at a slant they fetched out soil, some tens of litres a day, 38 cubic metres in all, always one eye on a pendulum in the tower. He slept badly; every evening he got the numbers by fax. By 2001 the top had come back by 44 cm. It leans now as it did in about 1838. One could have put it quite straight. Nobody wanted that. In the following years it moved a little further back by itself, and it is said to be good for two hundred years at least. The most famous foundation in the world is still wrong, and stands.
+!exam Always start with $\sigma$, $u$, $\sigma'$. Then: quickly loaded (water carries, clay weak) or slowly (grains carry)?
+>>>
+F: \sigma'=\sigma-u :: what the grains carry, and all that counts
+F: \tau=c+\sigma'\tan\varphi :: when soil slides
+F: q_u=cN_c+\gamma dN_q+\tfrac12\gamma BN_\gamma :: what the ground bears
+F: t_{90}=0.848\,\frac{d^2}{c_v} :: how long the settling lasts
+W: Using the total stress for sand below the water table.
+W: "It has stood for a year, now it stands." Clay takes decades.
+W: Building retaining walls without drains.
+N: [2] 19 kN/m³, water at the surface, 5 m deep. $\sigma'$ in kPa? Give your answer to 3 significant figures. = 45.95 ~ 0.06
+N: [2] $\sigma'=80$ kPa, $c=0$, $\varphi=35°$. Strength in kPa? Give your answer to 3 significant figures. = 56.0166 ~ 0.06
+N: [2] $K_a$ for $\varphi=36.87°$ ($\sin=0.6$)? = 0.25 ~ 0.001
+N: [2] $K_a=0.3$, $\gamma=20$, $h=4$ m. Force per metre in kN? = 48 ~ 0.19
+N: [2] Soft clay $c_u=40$ kPa, strip at the surface. $q_u$ in kPa? Give your answer to 3 significant figures. = 205.6 ~ 0.6
+N: [2] $m_v=0.3\cdot10^{-3}$ per kPa, +40 kPa, 5 m thick. Settlement in cm? = 6 ~ 0.024
+N: [2] $c_v=2$ m²/year, way 4 m. $t_{90}$ in years? Give your answer to 3 significant figures. = 6.784 ~ 0.006
+N: [2] Drained on one side instead of both: how many times longer does it take? = 4 ~ 0.016
+N: [2] $\gamma_{\text{sat}}=20$. At what hydraulic slope does the sand boil? Give your answer to 3 significant figures. = 1.03874 ~ 0.006
+C: [1] The strength of sand comes from | glue | *friction between grains | the water | its colour | Hence the angle.
+C: [2] If the water pressure rises, sand becomes | stronger | *weaker | heavier | the same | Less effective stress.
+C: [2] Liquefaction needs | dry sand | *loose, wet sand and shaking | rock | clay | The water cannot escape in time.
+C: [2] Clay settles slowly because | it is heavy | *water only gets out slowly | it is warm | it is hard | Diffusion with d².
+C: [2] Deeper foundations carry more since | it is warmer there | *the soil beside weighs down on them | there is no water | concrete likes it | It has to be lifted first.
+C: [2] Pisa's tower was saved by | its marble | *pauses in building, in which the clay became firmer | its lean | luck with earthquakes | Water needs time.
+C: [2] Most retaining walls fail through | frost | *water behind them | thin paint | wind | So drains.
+X: [2] Force on a wall with $k=K_a$, unit weight $g$, height $h$? (in g,h,k) = k*g*h^2/2
+X: [2] $K_a$ with $s=\sin\varphi$? (in s) = (1-s)/(1+s)
+Q: [4] A city pumps up drinking water from the ground, and houses crack. Explain with the effective stress.
++ total stress unchanged :: total|same|unchanged
++ water pressure falls :: water pressure|falls|u |less
++ grain stress rises, soil compressed, sinks :: effective|grain|rises|compress|sink
++ unevenly, so cracks; clay slowly, not reversible :: uneven|crack|clay|slow
+A: The weight of the soil, the total stress, stays the same. When the water table sinks the water pressure falls, and so the grains have to carry more: the effective stress rises. The soil is pressed together and the ground sinks. As the layers of clay are not equally thick everywhere it sinks unevenly, and that tears the houses. In clay this goes on for decades, and even if the water comes back most of it stays.
+Q: [3] Why can one walk on wet sand at the edge of the sea with dry feet, and why does the sand look dry around the foot?
++ dense sand must loosen to shear :: loosen|expand|dilat|spread
++ pores larger, sucks in water :: pore|suck|water|drawn
++ suction raises effective stress, firm :: suction|firm|strong|effective
+A: The sand is packed tightly by the waves. If it is to give way under the foot the grains have to climb over each other, so the packing becomes looser. The pores get larger and suck in the water from the surface: it looks dry for a moment. The suction presses the grains together, the effective stress rises, and the sand is hard. If one stands still the water flows in, and one sinks a little.

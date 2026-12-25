@@ -1,0 +1,29 @@
+{
+ "course": "oi",
+ "part": "oi-c",
+ "files": [
+  "src/oi3.txt"
+ ],
+ "topics": [
+  {
+   "n": "6",
+   "title": "Numbers, and how many ways there are",
+   "lectures": [
+    {
+     "id": "oi-6-1",
+     "code": "6.1",
+     "title": "Every prime below ten million",
+     "blurb": "Sieves, Euclid and remainders",
+     "mins": 60
+    },
+    {
+     "id": "oi-6-2",
+     "code": "6.2",
+     "title": "How many ways, modulo a prime",
+     "blurb": "Binomials, taking away and putting back",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

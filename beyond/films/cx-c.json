@@ -1,0 +1,384 @@
+{
+ "part": "cx-c",
+ "films": [
+  {
+   "lecture": "cx-5-1",
+   "title": "Dressing a group in matrices",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Dressing a group in matrices",
+     "sub": "Maschke, Schur, and why it always splits",
+     "items": [
+      {
+       "t": "shape",
+       "w": 300,
+       "hh": 300,
+       "cx": 745,
+       "cy": 300,
+       "n": 3,
+       "seq": [
+        { "r": 0 },
+        { "r": 1, "at": 2 },
+        { "s": 1, "at": 4 }
+       ]
+      }
+     ],
+     "say": "The Monster group has far more elements than there are atoms in a thousand Earths. Nobody will ever write out its times table. And yet it is thoroughly understood, because nearly everything we know about it sits in one square of numbers. Here's the trick that makes that possible."
+    },
+    {
+     "kind": "la",
+     "h": "Every move becomes a matrix",
+     "side": [
+      "$\\rho(gh)=\\rho(g)\\rho(h)$",
+      "One move after another: multiply",
+      "Six moves, six matrices"
+     ],
+     "items": [
+      {
+       "t": "shape",
+       "w": 380,
+       "hh": 360,
+       "cx": 290,
+       "cy": 295,
+       "n": 3,
+       "axes": 1,
+       "seq": [
+        { "r": 1, "at": 1, "lab": "turn" },
+        { "s": 0, "at": 3, "lab": "flip" },
+        { "r": 1, "at": 5, "lab": "turn" }
+       ]
+      }
+     ],
+     "sat": [1, 2, 5],
+     "say": "Take the cardboard triangle again. A turn by a third of the way round is a two by two matrix. So is each flip. And here's the point of it. Doing one move and then another is exactly multiplying the two matrices. The rules have become linear algebra, where everything can be worked out."
+    },
+    {
+     "k": "q",
+     "q": "A group shuffles three corners. What does the trace of the shuffling matrix count?",
+     "qn": "A group shuffles three corners. What does the trace of the shuffling matrix count?",
+     "o": [
+      "The corners in total",
+      "The corners left alone",
+      "The swaps you need"
+     ],
+     "c": 1,
+     "a": "The corners left alone",
+     "w": [
+      "A $1$ sits on the diagonal only where nothing moved",
+      "Identity $3$, flip $1$, turn $0$"
+     ],
+     "an": "The corners left alone. A one only sits on the diagonal where something went to itself, so the trace is the number of fixed points. Doing nothing fixes all three. A flip fixes the corner it passes through, so one. A turn fixes none at all."
+    },
+    {
+     "kind": "la",
+     "h": "Count what stays still",
+     "side": [
+      "Nothing moved: $3$",
+      "One corner stays: $1$",
+      "A turn: $0$"
+     ],
+     "items": [
+      {
+       "t": "strands",
+       "w": 420,
+       "hh": 320,
+       "cx": 290,
+       "cy": 300,
+       "p": [0, 2, 1],
+       "cross": 1
+      }
+     ],
+     "sat": [2, 3, 4],
+     "say": "Here's one of the flips, drawn as strands. The first corner goes straight down, and the other two cross over. So one thing stayed where it was, and the trace is one. Do that for all six moves and a long list of matrices becomes a very short list of numbers."
+    },
+    {
+     "kind": "equation",
+     "h": "One number for each kind of move",
+     "lines": [
+      "\\chi_\\rho(g)=\\operatorname{tr}\\rho(g)",
+      "\\chi(hgh^{-1})=\\chi(g)"
+     ],
+     "say": "That short list has a name. The character. Just the trace of each matrix, and everything else thrown away. Why the trace? Because changing basis changes every single entry, but never the trace. And conjugate elements share a trace too, so one number does for a whole class at once."
+    },
+    {
+     "k": "q",
+     "q": "If the group is commutative, how big can its irreducible representations be?",
+     "qn": "If the group is commutative, how big can its irreducible representations be?",
+     "o": [
+      "As big as the group itself",
+      "Just one by one",
+      "Two by two at most"
+     ],
+     "c": 1,
+     "a": "Just one by one",
+     "w": [
+      "Schur: anything commuting with all of them is a scalar",
+      "A scalar carries every subspace to itself"
+     ],
+     "an": "One by one. Everything commutes, so by Schur's lemma every matrix in sight is just a number times the identity. Then every subspace at all is carried to itself, and being irreducible leaves no room. A commutative group is nothing but a list of roots of unity."
+    },
+    {
+     "kind": "la",
+     "h": "Six by six, down to three numbers",
+     "side": [
+      "Turns in one block, flips in the other",
+      "Conjugates share their trace",
+      "Three classes, three numbers"
+     ],
+     "items": [
+      {
+       "t": "table",
+       "w": 390,
+       "hh": 390,
+       "cx": 290,
+       "cy": 300,
+       "g": "D3",
+       "sub": [0, 1, 2]
+      }
+     ],
+     "sat": [1, 3, 4],
+     "say": "This is the whole times table of the triangle group. Thirty six products. The three turns keep together and the three flips keep together, and inside each block every element has the same character. So all those entries come down to three numbers."
+    },
+    {
+     "kind": "equation",
+     "h": "It always splits, and the sizes fit",
+     "lines": [
+      "V=W\\oplus W^{\\perp}",
+      "\\sum_i d_i^2=|G|"
+     ],
+     "say": "Two theorems do the heavy lifting. Maschke says that if one piece is carried to itself then so is the piece at right angles to it, so a representation always breaks into the smallest ones. And the sizes of those smallest ones, squared, add up to the size of the group. That is a brutally strong condition."
+    },
+    {
+     "k": "q",
+     "q": "A group of order $8$ has five classes. What are the degrees of its irreducibles?",
+     "qn": "A group of eight elements has five classes. What sizes are its smallest representations?",
+     "o": [
+      "One, one, one, one and two",
+      "One, one, one, two and three",
+      "One, two, two and three"
+     ],
+     "c": 0,
+     "a": "One, one, one, one and two",
+     "w": [
+      "Five classes mean five irreducibles",
+      "$1+1+1+1+4=8$ is the only way"
+     ],
+     "an": "One, one, one, one and two. Five classes mean five smallest pieces, and their squares have to add to eight. There is only one way to do that with five positive squares. You have just settled most of the representation theory of two different groups without meeting either of them."
+    },
+    {
+     "kind": "equation",
+     "h": "Each piece appears as often as its size",
+     "lines": [
+      "\\chi_{\\text{reg}}(1)=|G|,\\quad \\chi_{\\text{reg}}(g)=0",
+      "1^2+1^2+2^2=6"
+     ],
+     "say": "Where does that identity come from? Let the group act on itself. Nothing is left in place except by doing nothing, so the character is the size of the group at the identity and nought everywhere else. Each smallest piece turns up in there as often as its own size, and counting dimensions gives the rule."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "A representation turns elements into matrices",
+      "The character is just the trace",
+      "It is constant on each class",
+      "Maschke: everything splits",
+      "$\\sum_i d_i^2=|G|$ pins down the sizes"
+     ],
+     "say": "So a representation lets a group act, and then the trace throws the basis away. What is left is one number for each class. Everything splits into smallest pieces, and the squares of their sizes add to the size of the group. Next time we lay those numbers out in a table."
+    }
+   ]
+  },
+  {
+   "lecture": "cx-5-2",
+   "title": "The character table",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "The character table",
+     "sub": "Sixteen numbers that know what water does",
+     "items": [
+      {
+       "t": "table",
+       "w": 310,
+       "hh": 310,
+       "cx": 745,
+       "cy": 300,
+       "g": "D3"
+      }
+     ],
+     "say": "Water vibrates in exactly three ways, and all three drink up infrared light, which is most of the reason this planet is warm. Getting the three frequencies needs a nine by nine matrix of forces. Getting the number three needs nothing but the shape of the molecule, and sixteen numbers."
+    },
+    {
+     "kind": "equation",
+     "h": "The rows are at right angles",
+     "lines": [
+      "\\frac1{|G|}\\sum_C|C|\\,\\chi_i(C)\\overline{\\chi_j(C)}=\\delta_{ij}"
+     ],
+     "say": "One statement does almost all the work. Take two characters, multiply them class by class, weight each class by how big it is, and average. Two different characters give nought. A character with itself gives one. They are perpendicular unit vectors, and suddenly the whole subject is geometry."
+    },
+    {
+     "k": "q",
+     "q": "You average $|\\chi|^2$ over the group and get $1$. What does that tell you?",
+     "qn": "You average the size of a character squared over the group, and get one. What does that mean?",
+     "o": [
+      "It is irreducible",
+      "It is the trivial one",
+      "It came from a permutation"
+     ],
+     "c": 0,
+     "a": "It is irreducible",
+     "w": [
+      "The average is $\\sum_i n_i^2$, the multiplicities squared",
+      "Whole numbers squaring to $1$: one piece, once"
+     ],
+     "an": "It is irreducible. That average comes out as the sum of the squares of how many times each piece appears. The only way whole numbers can square and add to one is a single piece appearing once. Get two instead, and you have two different pieces, once each."
+    },
+    {
+     "kind": "la",
+     "h": "Three kinds of move, three columns",
+     "side": [
+      "Doing nothing",
+      "Two turns",
+      "Three flips"
+     ],
+     "items": [
+      {
+       "t": "shape",
+       "w": 380,
+       "hh": 360,
+       "cx": 290,
+       "cy": 295,
+       "n": 3,
+       "axes": 1,
+       "seq": [
+        { "r": 1, "at": 2, "lab": "turn" },
+        { "s": 0, "at": 4, "lab": "flip" }
+       ]
+      }
+     ],
+     "sat": [1, 2, 3],
+     "say": "The columns of the table are not the elements. They are the classes. For the triangle there are three of them: doing nothing, the two turns, and the three flips. Count the classes and you have counted the rows as well, because the number of irreducible characters always equals the number of classes."
+    },
+    {
+     "kind": "equation",
+     "h": "The whole table of the triangle",
+     "lines": [
+      "\\begin{array}{c|ccc} & e & \\text{flip} & \\text{turn}\\\\ \\hline \\text{trivial} & 1 & 1 & 1\\\\ \\text{sign} & 1 & -1 & 1\\\\ \\text{standard} & 2 & 0 & -1\\end{array}"
+     ],
+     "say": "And you can build it with nothing but counting. Three classes, so three characters, of sizes one, one and two. The trivial one is all ones. The sign one is minus one on a flip. And the last row follows because the columns are perpendicular too. Nine numbers, and we never multiplied a matrix."
+    },
+    {
+     "k": "q",
+     "q": "Shuffling three corners has character $(3,1,0)$. What does it break into?",
+     "qn": "Shuffling three corners has the character three, one, nought. What does it break into?",
+     "o": [
+      "The trivial one and the standard one",
+      "Three copies of the trivial one",
+      "The sign one and the standard one"
+     ],
+     "c": 0,
+     "a": "The trivial one and the standard one",
+     "w": [
+      "$\\frac16(9+3+0)=2$: two pieces, once each",
+      "$(3,1,0)=(1,1,1)+(2,0,-1)$"
+     ],
+     "an": "The trivial one plus the standard one. The average of its square is two, so two pieces, once each. And you can see it in the picture. The direction where all three corners move together is held fixed by everything, and the plane where they add to nothing is what is left over."
+    },
+    {
+     "kind": "la",
+     "h": "The three motions of water",
+     "side": [
+      "Two symmetric, one not",
+      "A bend and two stretches",
+      "All three absorb infrared"
+     ],
+     "items": [
+      {
+       "t": "bars",
+       "x": 60,
+       "y": 180,
+       "w": 460,
+       "h": 240,
+       "vs": [
+        [0, 0, 0],
+        [1595, 3657, 3756]
+       ],
+       "wait": 1.4,
+       "per": 2.4,
+       "labs": [
+        "bend",
+        "stretch",
+        "stretch"
+       ],
+       "cols": ["gold", "lime", "blue"],
+       "max": 4200,
+       "dp": 0
+      }
+     ],
+     "sat": [2, 3, 4],
+     "say": "Now use it. Nine coordinates, because three atoms each move in three directions. Decompose that character, take out three translations and three rotations, and three vibrations are left. That is where those three frequencies come from, and each of them goes with a direction, so each of them absorbs light."
+    },
+    {
+     "k": "q",
+     "q": "How many vibrations has a bent molecule of $N$ atoms?",
+     "qn": "A molecule that is not a straight line has how many ways of vibrating?",
+     "o": [
+      "Three times the number of atoms",
+      "Three times the number of atoms, less six",
+      "Three times the number of atoms, less five"
+     ],
+     "c": 1,
+     "a": "$3N-6$",
+     "w": [
+      "Three translations and three rotations go",
+      "A straight molecule has only two rotations"
+     ],
+     "an": "Three times the number of atoms, minus six. Every atom moves in three directions, which is where the first part comes from. Then three of those combinations just shift the whole molecule and three just turn it, so six of them go. A straight molecule has only two rotations, so it keeps one more."
+    },
+    {
+     "kind": "equation",
+     "h": "Why some colours cannot be absorbed",
+     "lines": [
+      "\\chi_{V\\otimes W}=\\chi_V\\chi_W",
+      "A_1\\otimes B_1\\otimes A_2=B_2\\neq A_1"
+     ],
+     "say": "Characters multiply when you put representations together. And an integral over a symmetric shape is nought unless what you are integrating holds the fully symmetric piece. So multiply three rows entry by entry and look for it. If it is not there, the jump simply cannot happen, at any wavelength at all."
+    },
+    {
+     "kind": "la",
+     "h": "A shadow two solids can cast",
+     "side": [
+      "Order eight, five classes",
+      "The same table, twice",
+      "Not the same group"
+     ],
+     "items": [
+      {
+       "t": "table",
+       "w": 390,
+       "hh": 390,
+       "cx": 290,
+       "cy": 300,
+       "g": "D4"
+      }
+     ],
+     "sat": [1, 3, 4],
+     "say": "Here is the honest limit of the method. The symmetries of a square and the quaternions both have eight elements, and their tables agree entry for entry. One of them has five elements that undo themselves, the other has one. So the table gives you the order, the classes and the sizes, but not the group."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "A row per irreducible, a column per class",
+      "Rows are orthogonal, and so are columns",
+      "Decomposing is a dot product",
+      "Weight each class by its size",
+      "A symmetric integral dies without $A_1$"
+     ],
+     "say": "So the table is square. A row for each smallest piece, a column for each class. Rows are perpendicular, columns are too, and pulling a character apart is just a dot product. Do remember to weight each class by its size. And a symmetric integral dies unless it holds the trivial piece."
+    }
+   ]
+  }
+ ]
+}

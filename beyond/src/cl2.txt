@@ -164,3 +164,172 @@ Q: [3] Why does a solar plant of 1 GW not replace an atomic plant of 1 GW?
 + average about 11 to 25% :: average|11|share|percent
 + needs stores or others for the night :: night|store|winter
 A: One gigawatt is what the solar plant gives at best, at noon under a clear sky. On average it gives about 0.11 GW in Britain and 0.25 in a desert, while the atomic plant gives about 0.85 nearly all the time. So one needs about eight times as many modules in Britain, and stores or other plants for the nights and the winter.
+
+== cl-5-1
+S: Nobody stood with a thermometer in the forest where Antarctica is today. And yet we know roughly how warm it was there: some twelve degrees, averaged over the year. In mud, in shells, in tree rings, in the wax of leaves it has all been written down, in a script made of atoms that differ by two neutrons. You can learn it in an hour. And then you can read why every hundred thousand years ice hundreds of metres thick lay on Berlin and Chicago.
+<<<
+## A thermometer of oxygen
+!def δ¹⁸O | Of a thousand oxygen atoms two are heavy (¹⁸O). $\delta^{18}\text O=\left(\frac{(^{18}\text O/^{16}\text O)_{\text{sample}}}{(^{18}\text O/^{16}\text O)_{\text{standard}}}-1\right)\cdot1000$, in per mille (‰).
+### Worked example 1: two reasons for one number
+In a shell from the sea bed δ is 1.7‰ higher in the ice age than today. How much colder was the water?
+Step 1. Colder water puts more ¹⁸O into shells: $+0.22$‰ per degree less. All by cold: $\frac{1.7}{0.22}=7.73$ degrees!
+Step 2. But light water evaporates more easily, snows down and stays lying on land as ice: the **sea** became heavier by 1.0‰.
+Step 3. What is left: $\frac{0.7}{0.22}=3.18$ degrees. Cesare Emiliani took it all for temperature in 1955, Nick Shackleton showed in 1967 that most of it is ice. He measured it in water from the pores of the mud. So a shell in the Pacific counts the ice of Canada.
+### Worked example 2: snow as a thermometer
+!thm Rayleigh distillation | Rain takes the heavy molecules first. What is left in the cloud, share $f$ of the vapour: $\frac{R}{R_0}=f^{\,\alpha-1}$, $\alpha\approx1.010$.
+A cloud on its way to Greenland has lost 90% of its water. δ of the rest?
+Step 1. $0.1^{0.010}=0.977$: $-22.8$‰ against the beginning.
+Step 2. The colder it is up there, the more has fallen out on the way: snow today changes by 0.67‰ per degree.
+Step 3. In Greenland's ice the ice age is 8‰ lighter: 12 degrees, corrected by a direct reading in the bore hole even 20. (The rock and ice below have not forgotten the cold yet. Heat is slow.)
+### Worked example 3: how old is the mud?
+In mud from the sea floor the Earth's magnetic field turns round at 15.6 m: 780 000 years ago. How fast does it gather? What time does 1 cm cover?
+Step 1. $\frac{15.6}{780}=2$ cm per thousand years.
+Step 2. 1 cm: 500 years. And worms stir up the top 10 cm: 5000 years are blurred.
+Step 3. So there everything short is lost. Trees give the single year, corals the month, ice the year for 50 000 years back, mud the great sweep of 60 million. No archive can do all.
+## The pacemaker
+### Worked example 4: three beats
+Milutin Milanković worked out by hand for thirty years: the axis tilts from 22.1° to 24.5° and back in 41 000 years, it wobbles like a top in 23 000 and 19 000, the orbit stretches in 100 000. How much does it do?
+Step 1. Averaged over the year and the globe: hardly anything (0.1%).
+Step 2. In **summer at 65° north**: from 430 to 550 W/m²: a quarter. Cool summers: last winter's snow stays. Next year it is still there, shines, cools…
+Step 3. In 1976 Hays, Imbrie and Shackleton did a Fourier transform on the δ¹⁸O of 450 000 years: peaks at 100, 43, 24 and 19 thousand years. Case closed. Almost.
+!fig {"t":"chart","x":[0,420],"y":[0,2.9],"lx":"thousand years ago","ly":"warmth","h":245,"xt":[[100,"100"],[200,"200"],[300,"300"],[400,"400"]],"c":[{"p":[[0,2.4],[10,2.35],[14,1.4],[20,0.4],[30,0.65],[45,0.85],[60,0.75],[75,1.05],[85,1.4],[100,1.5],[112,1.7],[125,2.5],[132,1.6],[140,0.4],[155,0.65],[170,0.75],[185,0.8],[195,1.7],[215,1.85],[225,1.2],[240,2.1],[250,0.6],[270,0.5],[285,1.1],[300,1.1],[318,1.5],[330,2.4],[340,0.5],[355,0.8],[375,1.2],[395,1.8],[410,2.4],[420,2.1]],"col":"red"}]} | Ice from Antarctica, drawn roughly: slowly down into the cold, quickly out of it, every hundred thousand years. A saw.
+### Worked example 5: not alone
+From ice age to today it became about 5 °C warmer. The ice sheets shining less: 3.2 W/m². CO₂ and methane from 190 to 280 ppm: 2.3. Dust: 1. How sensitive is the climate?
+Step 1. Together 6.5 W/m². $\frac{5}{6.5}=0.769$ °C per W/m².
+Step 2. Doubling CO₂: 3.7 W/m²: $2.85$ °C.
+Step 3. Without greenhouse gases the numbers do not fit. The orbit gives the beat, ice and CO₂ make it loud. "But CO₂ came after the warmth!" In Antarctica partly, by some hundreds of years: it was an amplifier, not the trigger. Today it is the trigger.
+### Worked example 6: a warm world
+56 million years ago (PETM): within some 5000 years 3000 to 7000 thousand million tonnes of carbon came into air and sea. +5 to 6 °C. How fast compared with today (10 a year)?
+Step 1. $\frac{5000}{5000}=1$ a year.
+Step 2. We are ten times as fast.
+Step 3. How is it known? Carbon from living things is light in ¹³C: δ¹³C falls by 3‰ all over the world. In the mud, a red layer: the lime had dissolved, so sour was the deep sea. It took 150 000 years until weathering had taken it all away again. There were no ice sheets, and no cities by the sea.
+### Worked example 7: a tree counts
+A ring width correlates with summer temperature with $r=0.6$. How much does a tree tell? And 25 trees?
+Step 1. $r^2=0.36$ of the ups and downs.
+Step 2. Noise averages out. With $N$ trees: signal share $\frac{N\,r^2}{N\,r^2+1-r^2}=\frac{9}{9+0.64}=0.934$.
+Step 3. Overlapping old beams one gets back 12 600 years, without a gap. In the rings one found the year 1258 with its cold summers after a gigantic eruption (Samalas on Lombok), and 774: a leap in ¹⁴C, in one year, all over the world, from a storm on the Sun of a size that would switch off our power today.
+### Going deeper: a professor in prison
+Milutin Milanković, an engineer who had built bridges, decided over a glass of wine with a poet that he wanted to grasp the whole universe. In the summer of 1914 the Austrians arrested the Serb just after his wedding. The heavy iron door fell shut. "I sat on the bed and looked round. I took in my hand luggage my printed works, looked over them, took my faithful ink pen and began to write and count." When he looked up after midnight, he had to think where he was. "The little room seemed like a night's lodging on my journey through the universe." A friend got him to Budapest, into the library of the Academy, for four years. There he worked out how much sunlight each latitude on Earth, Mars and Venus gets. For it he reckoned a hundred days from morning to night on one curve of 600 000 years. In 1941, on the very day when the last pages lay at the printer's in Belgrade, bombs fell on the city; the sheets were lost, only in one place a set of clean ones survived. He died in 1958, when most people thought his theory disproved: the first radiocarbon dates seemed not to fit. Eighteen years later it stood in *Science*, title: "Pacemaker of the Ice Ages". Under all this mud from the deepest places of the Indian Ocean it had been written all the time.
+!exam With every proxy: what does it measure **as well**? How old, how blurred? Two independent ones that say the same are worth more than one exact one.
+>>>
+F: \frac R{R_0}=f^{\,\alpha-1} :: what is left in the cloud becomes lighter
+F: \Delta T=\lambda\,\Delta F :: from past warming to sensitivity
+F: \text{age}=\frac{\text{depth}}{\text{rate}} :: if it gathered evenly
+W: "CO₂ came later, so it does nothing." An amplifier can come later.
+W: "It was warm in earlier times too, so all is well." How quickly, and who lived there?
+W: Reading δ¹⁸O of shells as temperature only.
+N: [2] Sample 0.0020152, standard 0.0020052. δ in ‰? Give your answer to 3 significant figures. = 4.98703 ~ 0.006
+N: [2] $+1.2$‰, of these 0.76 from ice, 0.22 per degree. How many degrees colder? = 2 ~ 0.008
+N: [2] $f=0.3$, $\alpha=1.010$. δ in ‰ against the beginning? Give your answer to 3 significant figures. = -11.9675 ~ 0.06
+N: [2] 24 m of mud in 1.2 million years. cm per thousand years? = 2 ~ 0.008
+N: [2] Snow 0.67‰ per degree, the difference is 4‰. Degrees? Give your answer to 3 significant figures. = 5.97015 ~ 0.006
+N: [2] 6 °C for 7.5 W/m². Warming for 3.7 W/m²? = 2.96 ~ 0.012
+N: [2] Period of 41 000 years: how many beats in a million years? Give your answer to 3 significant figures. = 24.3902 ~ 0.06
+N: [2] $r=0.5$, 12 trees. Share of the signal? = 0.8 ~ 0.0032
+N: [2] 40 t of CO₂ hold how many t of carbon (12 of 44)? Give your answer to 3 significant figures. = 10.9091 ~ 0.06
+C: [1] In ice ages the sea is, in ¹⁸O, | lighter | *heavier | the same | empty of it | The light one lies on land as ice.
+C: [2] Snow in the cold is light in ¹⁸O since | ice is light | *the heavy one has rained out on the way | it is old | of the salt | Rayleigh.
+C: [2] Ice ages begin when at 65° N the | winters are cold | *summers are cool | years are long | nights are dark | Snow must survive the summer.
+C: [2] The orbit alone changes the sunlight of the whole Earth in a year | strongly | *hardly at all | by a third | by half | It is about where and when.
+C: [2] CO₂ in the ice ages was | without effect | *an amplifier | the only cause | constant | Beat and loudness.
+C: [2] The PETM had its carbon from something once alive, as one sees from | the colour | *the fall in ¹³C | shells | trees | Light carbon.
+C: [2] Mud from the deep sea cannot show | ice ages | *single years | warm times | the magnetic field | Worms.
+X: [2] Sensitivity to a doubling: warming $t$ for $f$ W/m², doubling gives $d$? (in d,f,t) = t*d/f
+X: [2] Age at the depth $z$ if the depth $a$ is $b$ years old? (in a,b,z) = z*b/a
+Q: [4] How do we know how warm it was 20 000 years ago? Name two archives, and how each could mislead.
++ ice: δ18O/δD of snow, but where the snow came from changes :: ice|snow|isotop
++ shells: δ18O or Mg/Ca, mixed with ice volume :: shell|foram|mud|ice volume
++ others: pollen, tree line, bore hole, noble gases :: pollen|bore|tree|coral
++ agreeing independent ones :: agree|independent|together|compare
+A: Ice in Greenland: the snow of cold times holds less heavy oxygen. It can mislead if the snow then fell in another season or came from elsewhere; so one checks it with the temperature in the bore hole. Shells in the mud of the sea: in cold water they take up more heavy oxygen. But the number also contains how much ice lay on land, which one has to subtract. If several independent archives give about the same, it is trusted.
+Q: [3] Why was summer in the north, and not winter, decisive for the ice ages?
++ in winter it's cold enough anyway :: winter|anyway|enough
++ ice grows if snow does not melt in summer :: melt|summer|stay
++ north has land for ice at 65°, feedback by brightness :: land|bright|albedo|reflect
+A: In winter it is always cold enough for snow at 65° north. It is decisive if it survives the summer. If the summer is cool some is left over each year, and it grows to ice. In the north at this latitude there is land on which it can lie, in the south only sea. And white ground throws the light back, so that it stays colder still.
+
+
+== cl-5-2
+S: For a hundred years it went like this: people switch on lamps, and somewhere somebody throws in more coal. Now it is turned round. The wind blows when it wants, the Sun goes home in the evening, and every second exactly as much must go in as goes out. Is that possible? How many batteries does it take? How much copper? Let us not have an opinion about it. Let us work it out.
+<<<
+## What comes, and when
+### Worked example 1: what does a megawatt give?
+!def Capacity factor | $CF=\frac{\text{energy in a year}}{\text{power on the label}\times8760\ \text h}$. Sun 10% (Hamburg) to 25% (Sahara), wind 25% to 50% (at sea), nuclear 90%.
+A country needs 60 GW on average. How much sun at 12%?
+Step 1. $\frac{60}{0.12}=500$ GW on the label.
+Step 2. At noon in June they give 400: seven times too much. In a December night 0.
+Step 3. So the question is never "how much a year" alone but **when**. Whoever compares prices per kWh compares strawberries in June with strawberries in January.
+### Worked example 2: mix it
+In our country sun gives in winter 40% of its mean, in summer 160%; wind in winter 130%, summer 70%. Which mix is even over the year?
+Step 1. Share of sun $s$: winter $0.4s+1.3(1-s)$, summer $1.6s+0.7(1-s)$.
+Step 2. Equal: $1.3-0.9s=0.7+0.9s$: $s=0.333$.
+Step 3. One third sun, two thirds wind: both sides 1.0. In Malaysia it is different: the Sun is as strong all the year, there is hardly any wind, but there are rain, dams and nights. There is no one answer for all.
+### Worked example 3: many winds
+A wind park swings about its mean by ±60%. Ten parks, far apart. And if their winds are correlated with $\rho=0.2$?
+Step 1. Independent: $\frac{60}{\sqrt{10}}=19.0$%.
+Step 2. With $\rho$: $60\sqrt{\frac{1+9\cdot0.2}{10}}=31.7$%.
+Step 3. With however many it does not go below $60\sqrt{0.2}=27\%$. Weather systems are 1000 km wide: only cables that are longer help against them. That is why Morocco, Norway and Germany talk to each other.
+## Storing
+### Worked example 4: for a night, for a winter
+60 GW, 14 h of night; or two weeks without wind and sun. Batteries at 100 dollars per kWh?
+Step 1. Night: $60\cdot14=840$ GWh: 84 thousand million. Used 365 times a year, for 15 years: $\frac{100}{365\cdot15}=1.83$ cents per kWh. Cheap!
+Step 2. Two weeks: $60\cdot336=20.2$ TWh: 2000 thousand million. Used once a year: $\frac{100}{15}=6.7$ dollars per kWh. Madness.
+Step 3. Batteries are for **days**. For weeks one needs a store in which the tank costs nothing: dams, salt caves full of hydrogen, or a few old gas power stations that run two weeks a year.
+!fig {"t":"chart","x":[0,24],"y":[0,100],"lx":"hour of the day","ly":"GW","h":245,"xt":[[6,"6"],[12,"12"],[18,"18"]],"c":[{"p":[[0,48],[3,44],[6,50],[8,62],[12,66],[15,64],[18,72],[20,74],[22,60],[24,49]],"col":"blue","lab":"needed","at":20,"dx":6,"dy":-10},{"p":[[5.5,0],[7,10],[9,45],[11,76],[12.5,84],[14,78],[16,50],[18,14],[19.5,0]],"col":"gold","lab":"sun","at":13,"dx":4,"dy":-8},{"p":[[0,48],[3,44],[6,48],[7,46],[8,34],[9,18],[10.3,0]],"col":"red","dash":1},{"p":[[14.9,0],[16,14],[18,58],[19,73],[20,74],[22,60],[24,49]],"col":"red","dash":1,"lab":"the rest","at":19,"dx":8,"dy":52}]} | What is left when the Sun has done its part. At noon too much, and then in three hours up by 70 GW. People call it the duck.
+### Worked example 5: a loop through hydrogen
+Current → hydrogen (70%) → current (55%). And a pumped-storage lake (80%), a battery (90%). For heating a house: hydrogen boiler or heat pump (3.5)?
+Step 1. Hydrogen and back: $0.7\cdot0.55=0.385$: of ten kWh six are gone.
+Step 2. Heat: hydrogen: $0.7\cdot0.95=0.67$ kWh from 1; heat pump: 3.5. $\frac{3.5}{0.67}=5.26$ times.
+Step 3. So hydrogen where nothing else works: steel, fertiliser, ships, the cold dark week. Not for the kitchen.
+## Holding the beat
+### Worked example 6: who holds the 50 hertz?
+At a fault 3 GW fall away. Old turbines had 200 GW s of energy in their rotating mass; new ones none. How fast does the frequency fall?
+Step 1. $\frac{df}{dt}=-\frac{\Delta P\,f}{2E}=\frac{3\cdot50}{2\cdot200}=0.375$ Hz per second.
+Step 2. Under 49 Hz the first districts are switched off: after 2.7 s.
+Step 3. Batteries jump in within 0.1 s, quicker than any turbine. In South Australia one has done so since 2017, after the whole state had been dark in a storm. It needs other rules, and somebody must pay for being ready. The physics is not the trouble.
+### Worked example 7: learn by doing
+!thm Wright (1936) | With each doubling of all ever built the price falls by a fixed share. Solar modules: 20% to 25%. $p=p_0\,2^{-bn}$.
+From 1976 to 2023: from 0.0003 to 1600 GW. 24% per doubling. By what factor cheaper?
+Step 1. Doublings: $\log_2\frac{1600}{0.0003}=22.3$.
+Step 2. $0.76^{22.3}=0.0022$: $461$ times cheaper.
+Step 3. Truly: from 100 dollars per watt to 0.15 (measured in today's money): 600 times. No one planned it, no single invention did it. Nuclear power stations became **dearer** as more were built: each one different, on site. What is made in a factory by the million gets cheaper.
+### Going deeper: a satellite, a calculator and a law
+On 25 April 1954 a small Ferris wheel turned on a table in New Jersey, driven by a lamp and a strip of silicon: Daryl Chapin, Calvin Fuller and Gerald Pearson of Bell Labs had made a solar cell of 6%. The New York Times wrote of "the beginning of a new era". A house would have needed cells for a million and a half dollars. So it went into space: in 1958 a satellite, Vanguard 1, weighing no more than a bag and a half of sugar, flew with six small cells. The navy had had its doubts about them. After 20 days the batteries were empty; the cells sent for six years. It is still up there, the oldest thing that people have in the sky. Then came pocket calculators, lighthouses, oil platforms (which bought the first cells on Earth!). Then in 2000 Hermann Scheer, a stubborn member of parliament, and a few others got a law through in Germany: whoever feeds in sunlight gets a fixed price for 20 years. Economists shook their heads: sun, there of all places. The Germans paid a great deal, some 200 thousand million euros; Chinese factories grew up to serve them; the price fell by a factor of ten. Today a farmer in Pakistan or a school in Kenya buys panels at a price which a rainy country paid for. It is perhaps the largest gift ever made by accident.
+!exam For each source: how much, **when**, how sure? For each store: how often is it used in a year? Then divide the cost by it.
+>>>
+F: E=P\cdot CF\cdot8760\ \text h :: from the label to the year
+F: \sigma_N=\sigma\sqrt{\frac{1+(N-1)\rho}N} :: how much many parks even each other out
+F: \text{cost per kWh}=\frac{\text{price}}{\text{number of cycles}} :: what storing costs
+F: p=p_0(1-L)^{\log_2(X/X_0)} :: learning: a fixed share per doubling
+W: Taking GW for GWh. Power is how wide the pipe is, energy how full the tank.
+W: "Wind blows somewhere always." In a high over Europe hardly anywhere.
+W: Planning batteries for the winter.
+N: [2] 3 MW, $CF=0.35$. GWh a year? Give your answer to 3 significant figures. = 9.198 ~ 0.006
+N: [2] A house uses 4000 kWh a year, $CF=0.14$. How many kW of panels? Give your answer to 3 significant figures. = 3.26158 ~ 0.006
+N: [2] 16 independent parks with ±40%. The sum in ±%? = 10 ~ 0.04
+N: [2] Battery 120 dollars per kWh, 6000 cycles. Cents per kWh? = 2 ~ 0.008
+N: [2] 10 GW for 6 hours: how many GWh? = 60 ~ 0.24
+N: [2] Lake 300 m up, 10 million m³. How many GWh (without losses)? Give your answer to 3 significant figures. = 8.175 ~ 0.006
+N: [2] 20% cheaper per doubling. What is left of the price after 5 doublings? Give your answer to 3 significant figures. = 0.32768 ~ 0.0006
+N: [2] 2 GW fall away, 100 GW s in motion, 50 Hz. Fall in Hz per s? = 0.5 ~ 0.002
+N: [2] Sun gives 0.5 of its mean in winter and 1.5 in summer, wind 1.2 and 0.8. Which share of sun makes both halves equal? Give your answer to 3 significant figures. = 0.285714 ~ 0.0006
+C: [1] The capacity factor says | how new a plant is | *how much it gives against always at full power | its price | its size | In a year.
+C: [2] Batteries pay for | the winter | *day and night | a dark fortnight | nothing | Cycles.
+C: [2] Joining far-off wind parks helps as | wires are cheap | *their weather is not the same | wind is warm | they are larger | The lower ρ, the better.
+C: [2] From current to hydrogen and back there is left about | 90% | 70% | *40% | 5% | 0.7 times 0.55.
+C: [2] After sunset the other plants must | stop | *start up very quickly | stay | cool | The neck of the duck.
+C: [2] The rotating mass of turbines | makes current from nothing | *buys time in the first seconds | stores for days | is useless | Then batteries.
+C: [2] Solar cells became cheap mostly by | one invention | *making ever more of them | cheaper sand | the weather | Learning by doing.
+X: [2] Cost per kWh with price $p$ per kWh of store, $n$ uses a year, $y$ years? (in n,p,y) = p/(n*y)
+X: [2] Price after $n$ doublings with the share $l$ less each time, from $p$? (in l,n,p) = p*(1-l)^n
+Q: [4] "The Sun doesn't shine at night, so solar power is useless." Answer fairly.
++ true: zero at night, much less in winter :: night|winter|true|less
++ batteries for the night cheap by now :: batter|store|few cents
++ mix with wind, water, cables :: wind|water|cable|mix
++ rest: weeks of lull need something else; costs :: weeks|lull|gas|hydrogen|backup
+A: It is true that nothing comes at night and in the north only little in winter. For the night there are batteries; if used every day they cost some cents per kWh. Against the winter it helps to mix in wind, which is stronger then, and water, and to connect countries. There remain a few dark, still weeks. For them one needs dams, hydrogen, or gas plants that run seldom. That costs something. So it is not useless, but it does not do it all alone.
+Q: [3] Why can electricity cost less than nothing on a sunny Sunday, and what would be sensible to do then?
++ more fed in than used; must balance at each moment :: balance|more|than used|surplus
++ some plants cannot or will not stop quickly :: stop|nuclear|coal|subsid|fixed
++ charge cars, heat water, pump, fill batteries :: charge|heat|pump|car|store
+A: On a sunny Sunday little is needed and much is fed in, but in and out must be equal at every moment. Some plants cannot be switched off quickly, others get a fixed price and go on. So whoever takes current gets money. It would be sensible to charge cars, heat water, cool cold stores and fill batteries and lakes just then, and for this people would have to see the price.

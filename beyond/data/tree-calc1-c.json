@@ -1,0 +1,29 @@
+{
+ "course": "calc1",
+ "part": "calc1-c",
+ "files": [
+  "src/calc13.txt"
+ ],
+ "topics": [
+  {
+   "n": "7",
+   "title": "The real numbers behind the calculus",
+   "lectures": [
+    {
+     "id": "c1-7-1",
+     "code": "7.1",
+     "title": "Completeness: the axiom that makes limits land",
+     "blurb": "Suprema, infima and the sequences they create",
+     "mins": 60
+    },
+    {
+     "id": "c1-7-2",
+     "code": "7.2",
+     "title": "Compactness at work: extreme values and uniform continuity",
+     "blurb": "Why a closed, bounded interval changes everything",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

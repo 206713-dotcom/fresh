@@ -174,3 +174,174 @@ Q: [3] A company pays its video app for each minute watched. What may a learning
 + it does what is rewarded, not what is meant :: reward|meant
 + change: ask if people are glad later, limit time, and so on :: ask|later|glad|satisf|limit|quality
 A: The machine will show whatever keeps people watching longest, which can be shocking, extreme or endless things, even if they regret it later. It does what is rewarded. A better reward would ask people the next day if the time was well spent, or count only videos they say they value, and it should be watched for new tricks.
+
+== ml-5-1
+S: Take a photo of a cat and strew a little sand on it. And again. After a thousand times there is only sand. Now film it and play the film backwards: a cat comes out of the sand. This is no joke, it is how today's picture machines work. They have learned one thing only: to take away a little sand. How can it be that this suffices to paint an astronaut on a horse?
+<<<
+## Three ways to invent
+!def Generative model | Learns the distribution $p(x)$ of the data, so that one can draw **new** $x$ from it. A classifier learns $p(\text{cat}\mid x)$, which is much easier.
+### Worked example 1: the simplest inventor
+Letters by pairs: after "q" comes "u" 98%, after "u" come "i" 40%, "e" 30%, others 30%. How likely is "qui"?
+Step 1. $p(q)\cdot0.98\cdot0.4$. After a "q": $0.392$.
+Step 2. Draw letter by letter: it makes up words that nobody wrote and that look right. Claude Shannon did it by hand with a book in 1948.
+Step 3. A language model is the same with thousands of words before it instead of one letter. All of $p(x)$ is cut into $\prod p(x_i\mid x_{<i})$: one at a time.
+### Worked example 2: a narrow door
+!def Autoencoder | Encoder: 784 pixels → 2 numbers. Decoder: 2 numbers → 784 pixels. Trained so that the picture comes out again.
+Digits of 28 × 28. How strongly is it pressed? Can one invent with it?
+Step 1. $\frac{784}2=392$ times. What gets through the door must be the essence: slant, thickness, which digit.
+Step 2. Draw 2 numbers at random and decode: often rubbish, for between the clouds of the known digits lies no man's land.
+Step 3. **VAE**: let the encoder give a cloud (mean, spread) instead of a point, and pull all clouds to the standard normal with the penalty $\frac12\left(\mu^2+\sigma^2-1-\ln\sigma^2\right)$. For $\mu=1,\sigma=0.5$: $0.818$. Then the map has no holes: walk from a 3 to an 8 and all in between looks like a digit.
+### Worked example 3: the forger and the detective
+GAN (Goodfellow, 2014): $G$ makes pictures, $D$ says how likely each is real. $D$ wants $\ln D(x)+\ln(1-D(G(z)))$ large, $G$ small. Where does it end?
+Step 1. For fixed $G$ the best detective is $D=\frac{p_{\text{real}}}{p_{\text{real}}+p_G}$.
+Step 2. If the forger is perfect: $D=\frac12$ everywhere; value $2\ln\frac12=-1.39$.
+Step 3. Lovely and hard to train: if the detective is too good the forger learns nothing. If the forger finds **one** face that always passes he draws only that one (*mode collapse*). So since about 2021 another way has been used.
+## Sand away
+!thm Diffusion | Forwards: $x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\;\varepsilon$ with $\bar\alpha_t=\prod(1-\beta_s)$. Train a net to guess the noise from $x_t$: loss $|\varepsilon-\varepsilon_\theta(x_t,t)|^2$. Backwards: begin with pure noise, take away a little of what the net guesses, again and again.
+### Worked example 4: how long until all is sand?
+$\beta=0.01$ at every step. After how many steps has the picture only 1% of the variance?
+Step 1. $0.99^t=0.01$.
+Step 2. $t=\frac{\ln0.01}{\ln0.99}=458$.
+Step 3. In one go: for training one needs no chain, but draws $t$ at random and mixes picture and noise **once**. That is why it is quick, and as simple as any other guessing task: no opponent, no collapse.
+### Worked example 5: in one dimension, exactly
+All data lie at $+1$ or $-1$, half each. Seen: $x=0.6$, with $x=a\,x_0+s\varepsilon$, $a=0.8$, $s=0.6$. What is the best guess of $x_0$?
+Step 1. Odds for $+1$: $\frac{e^{-(0.6-0.8)^2/0.72}}{e^{-(0.6+0.8)^2/0.72}}=e^{2ax/s^2}=e^{2.67}$.
+Step 2. Mean: $\tanh\frac{ax}{s^2}=\tanh1.333=0.870$.
+Step 3. So the noise is guessed as $\frac{0.6-0.8\cdot0.870}{0.6}=-0.16$. With much noise ($a$ small) the guess is near 0, the mean of all: grey mush. The less there is, the more the point has to decide for one side. So a picture grows: first the rough light and dark, then a face, at last the hairs.
+!fig {"t":"chart","x":[-2.2,2.4],"y":[-1.25,1.3],"lx":"x seen","ly":"best guess","h":240,"yt":[[1,"+1"],[-1,"-1"]],"c":[{"f":"tanh(0.8*x/0.36)","col":"red","lab":"little sand","at":1.2,"dx":0,"dy":-10},{"f":"tanh(0.3*x/0.91)","col":"blue","lab":"much sand","at":1.5,"dx":0,"dy":20}],"pts":[{"x":0.6,"y":0.87,"col":"gold","lab":"0.87","dx":-38,"dy":-6}]} | How to clean one number. Much sand: careful, near the mean. Little sand: decide.
+### Worked example 6: "an astronaut on a horse"
+How does the sentence get in? And what does "guidance 7.5" mean?
+Step 1. Train with captions: $\varepsilon_\theta(x,t,c)$; in one of ten cases leave the caption out.
+Step 2. When painting work out both and exaggerate the difference: $\varepsilon=\varepsilon_{\text{without}}+w\,(\varepsilon_{\text{with}}-\varepsilon_{\text{without}})$. With 2.0, 2.4 and $w=7.5$: $5$.
+Step 3. $w=1$: varied, but the horse may be missing. $w=7.5$: horse for certain, but all pictures become alike and glaring. Truth against variety: one knob.
+### Worked example 7: does it copy?
+A net has $10^9$ numbers of 2 bytes, trained on $2\cdot10^9$ pictures. How many bytes for each?
+Step 1. $\frac{2\cdot10^9}{2\cdot10^9}=1$ byte a picture. It cannot store them all.
+Step 2. But single ones it can: researchers got about a hundred training pictures out again almost unchanged (2023), chiefly those which stood in the data many times.
+Step 3. So both sentences "it only copies" and "it never copies" are false. Whose style it is, who is paid, and who was asked: this is not settled by a formula. Courts are at it.
+### Going deeper: an idea from the coffee cup
+In 2015 Jascha Sohl-Dickstein at Stanford was thinking about a drop of ink in water. It spreads until all is evenly grey. Physics says: each tiny step of this can be run backwards, and the backward step is, if small enough, as simple as the forward one, a small Gaussian push. Only nobody knows in which **direction** to push. What if one had a net learn that? With his colleagues he wrote "Deep Unsupervised Learning using Nonequilibrium Thermodynamics". The pictures were tiny and blurred, and for five years hardly anyone cared: the forgers had better ones. Yang Song, then a doctoral student in the same place, came to the same from another side: he learned the slope of $\ln p$, and climbed up it. In 2020 Jonathan Ho and others found the simple loss that stands above, and suddenly it was as good as the best. Two years later millions typed sentences into a box. The mathematics of the drop, by the way, is that of Einstein and Langevin, of 1905 and 1908. And the equation that tells one how to run a diffusion backwards had been in a paper by Brian Anderson in 1982, where no one who made pictures ever looked.
+!exam Say first what is learned: the next letter, the way through a narrow door, a forger, or the noise. Then how a new sample is drawn.
+>>>
+F: p(x)=\prod_ip(x_i\mid x_{<i}) :: one after the other
+F: x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\;\varepsilon :: picture and noise mixed in one go
+F: \varepsilon_{\text{without}}+w(\varepsilon_{\text{with}}-\varepsilon_{\text{without}}) :: guidance: exaggerate the caption
+W: "It searches for a picture on the internet." It computes one, from noise.
+W: "What looks real is true." It learns what is **likely**, not what is so.
+W: "It cannot remember any training picture." What it saw often, it can.
+N: [2] $\beta=0.02$ a step. What share of the variance is still picture after 100 steps? Give your answer to 3 significant figures. = 0.13262 ~ 0.0006
+N: [2] $\bar\alpha=0.64$. The factor before the noise? = 0.6 ~ 0.0024
+N: [2] $x_0=2$, $\varepsilon=-1$, $\bar\alpha=0.64$. $x_t$? = 1 ~ 0.004
+N: [2] $x_t=1$, guessed noise 0.5, $\bar\alpha=0.36$. Guess for $x_0$? = 1 ~ 0.004
+N: [2] $p_{\text{real}}=0.3$, $p_G=0.1$ at one place. The best detective's answer? = 0.75 ~ 0.003
+N: [2] VAE penalty for $\mu=2$, $\sigma=1$? = 2 ~ 0.008
+N: [2] Without 1.0, with 1.2, $w=5$. Result? = 2 ~ 0.008
+N: [2] An autoencoder presses 12 288 numbers into 192. How many times fewer? = 64 ~ 0.26
+N: [2] A word of 5 letters, each guessed with chance 0.5. Chance of the whole, in per cent? Give your answer to 3 significant figures. = 3.125 ~ 0.006
+C: [1] A generative model learns | labels | *how the data are distributed | to delete | the internet by heart | So that it can draw new ones.
+C: [2] In diffusion the net is trained to | draw cats | *guess the noise added | find edges | rate pictures | And then one takes it away.
+C: [2] When the forger is perfect the detective says | 1 | *1/2 | 0 | nothing | He can only guess.
+C: [2] Mode collapse means that the generator | stops | *makes only a few kinds of picture | forgets the noise | copies all | One trick that works.
+C: [2] A higher guidance gives pictures that are | more varied | *closer to the text but more alike | smaller | true | The knob w.
+C: [2] With much noise the best guess is near | a sharp picture | *the mean of all data | zero noise | the last picture | It doesn't want to decide yet.
+C: [2] The narrow middle of an autoencoder forces it to | be quick | *keep what matters | add noise | copy | Few numbers get through.
+X: [2] Best detective for densities $r$ (real) and $g$ (forged)? (in g,r) = r/(r+g)
+X: [2] $x_t=a\,x_0+s\,\varepsilon$. Solve for $x_0$ with noise $n$. (in a,n,s,x) = (x-s*n)/a
+Q: [4] Why is it easier to take away noise in 1000 small steps than to make a picture out of noise in one?
++ one step: many pictures possible, mean of all: mush :: mean|average|mush|blur|many
++ small step has a simple answer, nearly Gaussian :: small|simple|gaussian|easy
++ decisions one after another, coarse to fine :: coarse|rough|decide|fine|gradual
++ each step corrects the mistakes of the last :: correct|error|again|look
+A: From pure noise every picture is possible. A net that has to answer at once gives the mean of all pictures, which is grey mush. If only a little is to be taken away the answer is nearly certain and simple. So the picture decides itself bit by bit: first light and dark, then shapes, then details, and each time the net looks anew at what is there and can put right what went wrong before.
+Q: [3] A student hands in a photo made by an AI as evidence that something happened. What is wrong with that, in the terms of this lesson?
++ draws from learned distribution, likely not true :: likely|plausible|distribution|not true
++ no link to an event :: event|never happened|no link|not record
++ say so / source / check :: source|label|say|check
+A: The model draws a picture that is likely according to its training data; it does not record anything. The scene need never have happened, and details are made up. So it can illustrate an idea if one says how it was made, but it proves nothing. For evidence one needs a source that can be checked.
+
+
+== ml-5-2
+S: A program at a hospital sorts out who gets extra care. It is right on average, nobody has told it anything about skin colour, and yet of two people who are equally ill it picks the white one. How can that be? The answer is one word in the data: cost. This lesson is about three questions which a good test score does not answer: What does it try out? Whom does it hurt? Why did it say that?
+<<<
+## Try or use?
+!def Bandit | $K$ levers, each with its own unknown mean pay-out. **Explore** (try) or **exploit** (take the best so far)? *Regret*: what one lost compared with somebody who knew.
+### Worked example 1: two headlines
+A clicked 10% of the time, B 12%, unknown. 10 000 readers. An ordinary test with 5000 each: regret? With 1000 each and then the better one?
+Step 1. 5000 readers saw A: $5000\cdot0.02=100$ clicks lost.
+Step 2. With 1000 each: 20 lost, then usually B. But with 1000 each the difference has the spread $\sqrt{\frac{0.09+0.1056}{1000}}=0.014$: in about 8% of cases A looks better, which costs $8000\cdot0.02=160$ more.
+Step 3. On average $20+0.076\cdot160=32.2$. Better, but one can do better still by never quite stopping.
+!thm UCB | Take the lever with the largest $\bar x_i+\sqrt{\frac{2\ln t}{n_i}}$: mean plus benefit of the doubt. Regret grows only like $\ln t$.
+### Worked example 2: hope for the unknown
+$t=1000$. A: mean 0.5 from 900 tries. B: 0.4 from 100. Which one?
+Step 1. $2\ln1000=13.8$. A: $0.5+\sqrt{\frac{13.8}{900}}=0.624$.
+Step 2. B: $0.4+\sqrt{\frac{13.8}{100}}=0.772$.
+Step 3. B! Not since it is better, but since it **could** be. Tried and bad: its bonus melts. "Optimism in the face of uncertainty" is good advice outside mathematics too.
+### Worked example 3: trials on people
+Two treatments. Is it right to give half of the patients the one that looks worse?
+Step 1. Thompson (1933): give each with the probability that it is the better one, as known so far.
+Step 2. A: 6 of 10 healed, B: 3 of 10. Then the chance that A is better is about 90%, so 9 of the next 10 get A.
+Step 3. Fewer suffer in the trial. But it proves less exactly, and if patients differ over time it deceives. In 2020 an adaptive trial with common arms was run on Covid patients; the UK's RECOVERY trial, simple and huge, found within 100 days that a cheap steroid saves lives. There is no one answer.
+## Whom does it hurt?
+### Worked example 4: right on average
+1000 people, 900 of group X, 100 of Y. The model is right for 95% of X and 60% of Y. Overall?
+Step 1. $\frac{855+60}{1000}=91.5$%: looks fine.
+Step 2. For Y it is hardly better than a coin.
+Step 3. In 2018 Joy Buolamwini and Timnit Gebru tested three systems on faces: light-skinned men, wrong in at most 0.8% of cases, dark-skinned women up to 34.7%. The makers had tested on faces of which most were light and male. Always look at each group **on its own**.
+### Worked example 5: fair in which sense?
+Two groups. In X 50% will repay, in Y 20%. A score sorts people with equal quality: it recognises 80% of good ones and rejects 80% of bad ones in **both**. Is a "yes" worth the same?
+Step 1. X: yes to $0.5\cdot0.8+0.5\cdot0.2=0.5$; of these good $\frac{0.4}{0.5}=80\%$.
+Step 2. Y: yes to $0.16+0.16=0.32$; good $\frac{0.16}{0.32}=50$%.
+Step 3. Same error rates, but a "yes" is worth 80% here and 50% there. One can make the second equal, and then the first is broken.
+!thm Impossible (Kleinberg and others, Chouldechova, 2016) | If the shares differ and the forecast is not perfect, then "a yes is worth the same" and "the same error rates" cannot both hold.
+Which of the two one wants is not a question of mathematics. But that one must **choose** is a theorem.
+!fig {"t":"draw","h":220,"e":["box 30 30 80 80 blue","box 110 30 80 80 dim","box 30 110 80 40 dim","text 70 66 blue |good, yes","text 150 66 dim |bad, no","text 110 172 blue |X: yes is right in 80%","box 270 30 40 80 red","box 310 30 130 80 dim","box 270 110 40 40 gold","text 290 134 gold |yes","text 290 66 red |yes","text 376 66 dim |bad, no","text 350 172 red |Y: yes is right in 50%","line 230 20 230 180 dim","text 240 204 t |same error rates, but fewer good ones in Y"]} | Equal error rates in both groups. As there are fewer good ones in Y, half of its yeses are false alarms.
+### Worked example 6: the word cost
+The hospital's program forecast next year's **cost** for each patient, as a stand-in for illness. What went wrong?
+Step 1. In the USA less money is spent on black patients who are equally ill: worse access, less trust.
+Step 2. So the forecast of the cost was correct, and as a forecast of **illness** it was wrong. Obermeyer and others (2019): at the same score black patients had about 26% more chronic illnesses.
+Step 3. With a different target, active illnesses instead of dollars, the share of black patients among those helped rose from 18% to 47%. The algorithm stayed. "We didn't use skin colour" was no protection. The question is always: what is the target, really?
+## Why did it say that?
+### Worked example 7: share it out fairly
+A flat: base price 300. With a balcony alone 340, with a lift alone 320, with both 380. How much is due to each?
+Step 1. Order balcony, then lift: 40, then 40. Order lift, then balcony: 20, then 60.
+Step 2. Mean: balcony $\frac{40+60}2=50$, lift $\frac{40+20}2=30$. Together 80 ✓.
+Step 3. These are **Shapley values** (Lloyd Shapley, 1953; from the theory of games), the only way of sharing which is fair in four simple senses. For 30 features there are $2^{30}$ groups: one estimates. And careful: they explain the **model**, not the world.
+### Going deeper: the wolf in the snow
+In 2016 Marco Ribeiro and his colleagues trained a net to tell huskies from wolves, and trained it badly on purpose: all the wolves stood in snow. Then they showed students of machine learning ten pictures with the machine's answers; two were wrong, a husky in snow and a wolf without. Do you trust it? Ten of twenty-seven said yes. Then they showed what the net had looked at: they had greyed out everything that did not matter. Only snow was left. Now three were left who trusted it. This is no toy story. A net that was to find pneumonia in X-ray pictures had learned to recognise the hospital: some use a little metal letter on the shoulder, and in one there were more ill people. Another told malignant spots on the skin by the ruler beside them, since doctors lay a ruler where they are worried. In the lab all had fine test scores, for the test came from the same heap. Each time the machine had done exactly what was asked: the least effort to be right **here**. A horse called Clever Hans did sums before all Berlin in 1904. He had learned to watch the questioner's face.
+!exam Three questions for each system: What exactly is the target? How good is it for **each** group? What would it do with data from elsewhere?
+>>>
+F: \bar x_i+\sqrt{\frac{2\ln t}{n_i}} :: UCB: mean plus the benefit of the doubt
+F: \text{PPV}=\frac{p\cdot\text{TPR}}{p\cdot\text{TPR}+(1-p)\cdot\text{FPR}} :: what a yes is worth depends on the share p
+F: \varphi_i=\text{mean over all orders of what }i\text{ adds} :: Shapley value
+W: "We didn't give it the group, so it is fair." Postcode, first name and school give it away.
+W: Quoting only the overall accuracy.
+W: Taking an explanation of the model for a cause in the world.
+N: [2] $t=100$, mean 0.3 from 10 tries. UCB value? Give your answer to 3 significant figures. = 1.25971 ~ 0.006
+N: [2] Two levers 0.5 and 0.6. How much is lost on average in 1000 tries if one pulls at random? = 50 ~ 0.2
+N: [2] 800 with 90% right, 200 with 65%. Overall in per cent? = 85 ~ 0.34
+N: [2] Share 10%, TPR 0.9, FPR 0.1. How many per cent of the yeses are right? = 50 ~ 0.2
+N: [2] The same with a share of 50%? = 90 ~ 0.36
+N: [2] Alone A gives 10, B 20, both 50, none 0. Shapley value of A? = 20 ~ 0.08
+N: [2] And that of B? = 30 ~ 0.12
+N: [2] How many groups of features are there with 10 features? Give your answer to 3 significant figures. = 1024.0 ~ 6.0
+N: [2] Of 27 people 10 trusted the machine, afterwards 3. By how many per cent did the trust fall? = 70 ~ 0.28
+C: [1] To explore means | take the best | *try what one does not know well | stop | sort | And exploit is to use.
+C: [2] UCB chooses a lever that has rarely been pulled since | it is better | *it could be better | it is cheap | chance wants it | The bonus.
+C: [2] A model with 95% accuracy can | never be unfair | *be very bad for a small group | be right for all | be random | Look at each group.
+C: [2] If the shares differ one cannot have at once | two groups | *equal error rates and equal value of a yes | a threshold | data | A theorem.
+C: [2] In the hospital the mistake lay in | the net | *the target: cost instead of illness | too little data | the computer | What does one really want?
+C: [2] Shapley values average over | all people | *all orders in which features join | all errors | all models | Fair shares.
+C: [2] The husky net looked at | ears | *snow | eyes | tails | The least effort.
+X: [2] UCB bonus with $L=\ln t$ and $n$ tries? (in L,n) = (2*L/n)^(1/2)
+X: [2] A alone gives $a$, B alone $b$, both $c$, none 0. Shapley value of A? (in a,b,c) = (a+c-b)/2
+Q: [4] A school wants to use a program to forecast who will drop out. Which three questions do you ask, and why?
++ target/label: what is measured :: target|label|measure|stand-in
++ accuracy per group, kinds of error :: group|each|errors|false
++ data from where, does it hold here :: other school|data|here|test|new
++ what happens with the result: help or punish, who can object :: help|punish|object|human|decide
+A: First: what exactly does it forecast? Absences, for example, are not the same as giving up, and may only show who has a long way or cares for somebody at home. Second: how often is it wrong for each group, and in which direction? Being overlooked and being labelled wrongly are different harms. Third: was it tested at our school, or learned elsewhere, perhaps from things which do not hold here? And I would ask what happens with a "yes": help is something other than a mark in the file, and a person must be able to object.
+Q: [3] Explain why leaving out the feature "gender" does not guarantee that the result is the same for all genders.
++ other features correlated :: correlat|proxy|other features|first name|hobby
++ past decisions in the data are biased :: past|history|label|biased
++ check results per group, needs the feature :: check|test|per group|measure
+A: Other features carry the information: first name, hobbies, breaks in a career, the school. The model can work it out from them without being told. If the examples it learned from were unfair decisions it learns to repeat them. And to notice this at all, one has to know the gender when testing, and compare the results group by group.

@@ -171,3 +171,174 @@ Q: [3] Why can a small coil give you a strong electric shock when its circuit to
 + the current stops very quickly :: quick|fast|sudden
 + so the voltage is very large :: large|high|volts
 A: The voltage of a coil is $L\frac{dI}{dt}$. When the circuit is opened, the current has to stop almost at once, so its rate of change is enormous. The coil answers with a voltage of hundreds or thousands of volts, enough for a spark or a shock. In a car this trick lights the fuel.
+
+== el-5-1
+S: In a school circuit the current is the same everywhere at once. That is a lie, only a small one. A signal runs along a wire at two thirds of the speed of light: 20 cm in a nanosecond. Your computer beats three times in a nanosecond. So at one end of the wire it is already morning while the other still sleeps. Then waves run up and down in the wire, get thrown back at the end, and a thing as harmless as a plug can shoot a computer dead.
+<<<
+## How long is long?
+!key If the wire is longer than about a tenth of the wavelength (or of the way that the signal runs while it rises) it has to be treated as a **line**.
+### Worked example 1: is it a line?
+Speed $2\cdot10^8$ m/s. A mains cable of 50 m at 50 Hz; a 10 cm trace with 1 GHz. Which?
+Step 1. 50 Hz: $\lambda=4000$ km. 50 m is nothing: a wire.
+Step 2. 1 GHz: $\lambda=20$ cm: 10 cm is half of it. A line!
+Step 3. And an overhead line of 1500 km across China, where the wave runs almost at the speed of light, is a quarter: there it counts for 50 Hz as well. It is never the length alone.
+!thm Telegraph equations (Heaviside) | With inductance $L'$ and capacitance $C'$ per metre: waves with $v=\frac1{\sqrt{L'C'}}$ and the fixed ratio $\frac UI=Z_0=\sqrt{\frac{L'}{C'}}$, the **characteristic impedance**.
+### Worked example 2: what does 50 Ω on the cable mean?
+Coax: $L'=250$ nH/m, $C'=100$ pF/m. $Z_0$, $v$? Measure it with an ohmmeter: endless. Why?
+Step 1. $Z_0=\sqrt{\frac{250\cdot10^{-9}}{100\cdot10^{-12}}}=50$ Ω.
+Step 2. $v=\frac1{\sqrt{2.5\cdot10^{-17}}}=2\cdot10^8$ m/s.
+Step 3. For the first nanoseconds the source sees 50 Ω: it charges one piece of cable after another. It cannot know what is at the end. The ohmmeter waits too long. Nothing in the cable becomes warm: the energy travels.
+## Echo
+!thm Reflection | At the end with $Z_L$ there comes back the share $\Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}$.
+### Worked example 3: three ends
+50 Ω cable: open, short-circuited, 75 Ω. What comes back?
+Step 1. Open: $\Gamma=1$: the wave comes back upright, at the end stands **double** voltage. Shorted: $-1$: upside down.
+Step 2. 75: $\frac{25}{125}=0.2$; in power $\Gamma^2=4\%$.
+Step 3. $Z_L=Z_0$: nothing comes back. The end looks like an endless cable. So each aerial socket has 75 Ω, each network cable 100 Ω.
+### Worked example 4: a step on its way
+A source of 2 V with 50 Ω inside, 1 m of cable (5 ns), at the end an open input. What does one see at both ends?
+Step 1. At the start: divider $50:50$: 1 V runs off. The start shows 1 V.
+Step 2. 5 ns: at the end $1+1=2$ V. The receiver sees at once the full step. The echo runs back.
+Step 3. 10 ns: back at the source, swallowed by its 50 Ω: now 2 V there as well. With a source of 10 Ω instead: 1.67 V go off, 3.33 V at the end (!), then $\Gamma=-\frac{40}{60}$: 1.1 V, and so on: it **rings**. For a chip that stands 2.5 V this is the end. One small resistor of 40 Ω at the source cures it.
+!fig {"t":"chart","x":[0,46],"y":[0,3.9],"lx":"time in ns","ly":"volts at the end","h":245,"xt":[[5,"5"],[15,"15"],[25,"25"],[35,"35"]],"yt":[[2,"2"]],"c":[{"p":[[0,0],[5,0],[5.01,3.33],[15,3.33],[15.01,1.11],[25,1.11],[25.01,2.59],[35,2.59],[35.01,1.6],[45,1.6]],"col":"red","lab":"10 Ω source: rings","at":20,"dx":-26,"dy":-84},{"p":[[0,0],[5,0],[5.01,2],[45,2]],"col":"blue","lab":"50 Ω: clean","at":44,"dx":-28,"dy":-12}]} | The same step into the same cable. The echo decides.
+### Worked example 5: where is the cable broken?
+You send in a pulse, after 860 ns comes an echo, upright. What is wrong where?
+Step 1. There and back: $\frac{2\cdot10^8\cdot860\cdot10^{-9}}2=86$ m.
+Step 2. Upright: open: torn. Upside down: squashed, short circuit.
+Step 3. For cables under a street that is a bucket of money saved: dig one hole instead of fifty. In 1858 one had only a voltmeter for the cable on the bed of the Atlantic, and one wrong idea.
+### Worked example 6: a quarter wave does magic
+75 Ω aerial on a 300 Ω line at 100 MHz. Without resistors, without echo?
+Step 1. A piece of line of length $\frac\lambda4$ with $Z_1$ turns the load $Z_L$ into $\frac{Z_1^2}{Z_L}$.
+Step 2. $Z_1=\sqrt{75\cdot300}=150$ Ω. Length: at $2\cdot10^8$ m/s: $\frac24=0.5$ m.
+Step 3. The echo from its front and from its back come back half a wave apart and cancel. This is precisely the **coating on your glasses**: $n_1=\sqrt{n_{\text{air}}n_{\text{glass}}}$, a quarter wave thick. All waves have only one theory.
+### Worked example 7: the long wire at sea
+A cable without enough inductance: $R'$ and $C'$ only. How long does a dot take over 3000 km?
+Step 1. Then it is no wave but **diffusion**: $t\approx\frac{R'C'l^2}2$ or so. $R'=2$ mΩ/m, $C'=0.2$ nF/m: $\frac{2\cdot10^{-3}\cdot2\cdot10^{-10}\cdot9\cdot10^{12}}2=1.8$ s.
+Step 2. Twice as long: four times as slow. So some words a minute.
+Step 3. Heaviside (1887): make $L'$ larger until $\frac{R'}{L'}=\frac{G'}{C'}$, then the shape stays. Coils every two kilometres brought telephones right across America. He had left school at sixteen and was partly deaf. The chief of the telegraphs, Preece, thought him mad.
+### Going deeper: the voltage of Doctor Whitehouse
+In August 1858 the first cable lay between Ireland and Newfoundland, 3000 km, after four tries. Queen Victoria sent President Buchanan 98 words. They took sixteen hours. In New York there were fireworks; the town hall nearly burned down. The electrician of the company was a surgeon, Wildman Whitehouse. He believed electricity goes through a pipe like water, and that one must press harder. William Thomson, professor in Glasgow, had shown that it is like heat in a rod: more push does not help at all, only thicker copper and a finer instrument; he had built one, a tiny mirror on a thread, which could see a thousandth of a milliampere. Whitehouse laughed at him, took his own induction coils, and put 2000 volts on the cable. After three weeks it was dead. In the inquiry it came out that he had used Thomson's mirror in secret and pretended that his own machine had written it. In 1866 a second cable was laid, by the Great Eastern, the largest ship in the world, following Thomson's rules: eight words a minute instead of one in ten. Thomson became rich, and later Lord Kelvin. Each of us today sends more bits when opening one picture than the first cable did in its life.
+!exam First compare length with wavelength. Then $\Gamma$ at each end. Draw the way of the step back and forth, add up what arrives.
+>>>
+F: Z_0=\sqrt{\frac{L'}{C'}} :: voltage to current in a running wave
+F: v=\frac1{\sqrt{L'C'}} :: speed on the line
+F: \Gamma=\frac{Z_L-Z_0}{Z_L+Z_0} :: what comes back
+F: Z_1=\sqrt{Z_0Z_L} :: a quarter wave that hides the step
+W: Measuring 50 Ω with an ohmmeter. It is no resistor.
+W: "A higher voltage makes it quicker." Diffusion does not care for the size.
+W: Joining three cables simply in a star: echo at each joint.
+N: [2] $L'=360$ nH/m, $C'=100$ pF/m. $Z_0$ in Ω? = 60 ~ 0.24
+N: [2] $v=2\cdot10^8$ m/s, 400 MHz. Wavelength in cm? = 50 ~ 0.2
+N: [2] $Z_0=50$, $Z_L=150$. $\Gamma$? = 0.5 ~ 0.002
+N: [2] How many per cent of the power comes back there? = 25 ~ 0.1
+N: [2] $\Gamma$ for 25 Ω at a 75 Ω line? = -0.5 ~ 0.002
+N: [2] Echo after 1.2 µs with $2\cdot10^8$ m/s. Distance in m? = 120 ~ 0.48
+N: [2] Quarter-wave piece between 50 Ω and 200 Ω: $Z_1$ in Ω? = 100 ~ 0.4
+N: [2] Two 50 Ω cables side by side at the end of one of 50 Ω. $\Gamma$? Give your answer to 3 significant figures. = -0.333333 ~ 0.0006
+N: [2] A diffusion cable three times as long. By what factor slower? = 9 ~ 0.036
+C: [1] At an open end the voltage is | zero | *double | half | negative | The echo adds itself.
+C: [2] No echo comes back if the load is | zero | endless | *equal to Z₀ | very large | It looks like an endless cable.
+C: [2] 50 Ω on a cable means | its resistance | *the ratio of voltage to current in a wave on it | the plug | the loss | No heat.
+C: [2] At a short circuit the voltage pulse comes back | upright | *upside down | not at all | doubled | Gamma = −1.
+C: [2] A wire must be treated as a line if it is | thick | *not short against the wavelength | made of copper | warm | About a tenth.
+C: [2] Coated glasses and quarter-wave lines both work by | absorbing | *two echoes that cancel | polarising | colour | Half a wave apart.
+C: [2] Whitehouse's mistake was | too little current | *pressing harder where only a better cable helps | too thick copper | too slow Morse | It diffuses.
+X: [2] $\Gamma$ of a load $r$ on a line $z$? (in r,z) = (r-z)/(r+z)
+X: [2] Voltage at the end when a wave of 1 V comes to the load $r$ on the line $z$? (in r,z) = 2*r/(r+z)
+Q: [4] A fast signal rings at the input of a chip. Explain why, and give two cures.
++ line, end open reflects, voltage doubles :: reflect|echo|open|double
++ source low impedance reflects again, back and forth :: source|again|back and forth
++ series resistor at source :: series|resistor|source
++ or terminate at end with Z0, or shorter trace, slower edge :: terminat|end|shorter|slower
+A: The trace is a line. At the chip, nearly an open end, the wave is thrown back and the voltage doubles. The echo runs to the source, which has less resistance than the line, and is thrown back there with the opposite sign. So the voltage swings up and down around its end value. Cure one: a resistor in series at the source, so that source and resistor together are $Z_0$ and swallow the echo. Cure two: a resistor $Z_0$ at the end. A shorter trace or a slower edge helps as well.
+Q: [3] Why does a light go on "at once" although the current has to come through 20 m of cable, and why does no ringing trouble you there?
++ wave at 2/3 c: 0.1 µs :: speed|100 ns|0.1|fast
++ electrons themselves slow, need not travel :: electrons|slow|drift
++ echoes die within microseconds, much shorter than a period/eye :: echo|die|period|50 Hz|quick
+A: Not the electrons travel but the wave in the field, at about 200 000 km/s: 20 m take a tenth of a microsecond. The echoes at lamp and switch run to and fro as well, but after a few microseconds they have died away. Against the 20 ms of one mains period or the slowness of the eye that is nothing, so here the wire is just a wire.
+
+
+== el-5-2
+S: Take a broomstick on your palm. You watch, and move your hand. That is a controller. Every tram, every pancreas, each drone and the pupil of your eye does it. The rule sounds simple: too low, more; too high, less. But if you do it too late or too strongly it swings, further and further. You know it from the shower. In 1986 that took a power station apart.
+<<<
+## Look, compare, act
+!def Loop | Wanted $r$, measured $y$, error $e=r-y$. The controller $C$ makes $u$ from it, the plant $P$ makes $y$. $\frac yr=\frac{CP}{1+CP}$; a disturbance is made smaller by $\frac1{1+CP}$.
+### Worked example 1: a car on a hill
+Cruise control: 1% of gas gives 2 km/h; a hill costs 10 km/h. Wanted 100. Controller: $K=5$% of gas for each km/h of error. How fast on the hill?
+Step 1. $y=2\cdot5\,(r'-y)-10$ about the flat setting: the deviation is $y=-\frac{10}{1+10}$.
+Step 2. $=-0.909$ km/h instead of $-10$.
+Step 3. Eleven times better, without having measured the hill. But a remainder stays: with no error it would give no gas. More $K$: smaller remainder. As much as you like?
+### Worked example 2: too much of a good thing
+The tap answers 5 s late. Each 5 s you correct by $K$ times the error. For which $K$ does it calm down?
+Step 1. Error after each round: $e_{n+1}=(1-K)\,e_n$.
+Step 2. $K=1$: gone after one round. $K=1.5$: $-0.5,\ 0.25$: swings, dies. $K=2$: for ever. $K=2.5$: $-1.5,\ 2.25,…$: scald, freeze, scald.
+Step 3. Calm only for $0<K<2$. The **delay** sets the limit: if it is longer than what the thing itself needs, all strength is harmful. So astronauts on the Moon cannot be steered from Earth (2.6 s), and pandemics are so hard to rein in (two weeks).
+!thm Nyquist's rule, short | Go round the loop once. If at the frequency where everything has been delayed by 180° the gain is $\ge1$, it swings by itself: "less" has become "more". Gain margin = how much more would be allowed.
+!fig {"t":"chart","x":[0,9.6],"y":[-1.7,2.2],"lx":"rounds","ly":"error","h":240,"xt":[[2,"2"],[4,"4"],[6,"6"],[8,"8"]],"c":[{"p":[[0,1],[1,0.5],[2,0.25],[3,0.125],[4,0.06],[5,0.03],[6,0.015],[8,0]],"col":"blue","lab":"K = 0.5","at":0.4,"dx":0,"dy":-22},{"p":[[0,1],[1,-0.7],[2,0.49],[3,-0.343],[4,0.24],[5,-0.168],[6,0.118],[7,-0.08],[8,0.058]],"col":"gold","lab":"K = 1.7","at":8,"dx":-10,"dy":-16},{"p":[[0,1],[1,-1.1],[2,1.21],[3,-1.33],[4,1.46],[5,-1.6],[6,1.77]],"col":"red","lab":"K = 2.1","at":6,"dx":10,"dy":-4}]} | The same tap, three tempers. Timid, nervous, disastrous.
+## Three letters
+!def PID | $u=K_pe+K_i\int e\,dt+K_d\,\dot e$: **P**: what is now, **I**: what has gathered, **D**: what is coming.
+### Worked example 3: what each is for
+A drone hangs at 9 m instead of 10. Only P. Then I, then D: what for?
+Step 1. P alone: to hold its weight it needs some thrust, so some error: it stays at 9 m.
+Step 2. I adds up the metre, second after second, and raises the thrust until the error is **zero**. Only then does it stop. But it comes late: it overshoots.
+Step 3. D sees that it rises quickly, and brakes **before** it is there. But D takes noise for movement: a trembling sensor makes a trembling motor. More than nine of ten controllers in industry are PI or PID.
+### Worked example 4: damping by rule
+A motor turns an arm: $\ddot\theta=u$, $u=-K_p\theta-K_d\dot\theta$. Wanted: 2 rad/s, damping $\zeta=0.7$.
+Step 1. $\ddot\theta+K_d\dot\theta+K_p\theta=0$, compared with $\ddot\theta+2\zeta\omega\dot\theta+\omega^2\theta=0$.
+Step 2. $K_p=4$, $K_d=2\cdot0.7\cdot2=2.8$.
+Step 3. Overshoot $e^{-\pi\zeta/\sqrt{1-\zeta^2}}=4.60$%. Without $K_d$ it swings for ever. One can choose the behaviour like a suit, as long as the motor is strong enough.
+### Worked example 5: the stick on the hand
+$\ddot\theta=\frac gl\theta$: falls over. With your hand: $u=-K\theta$. What does it take? Which stick is easier?
+Step 1. $K>\frac gl$, and some damping.
+Step 2. It falls with the time $\sqrt{\frac lg}$: broom 1.2 m: $0.350$ s, pencil 0.15 m: 0.12 s.
+Step 3. Your reaction time: 0.2 s. The broom works, the pencil doesn't, however much you practise. A rocket is such a stick, standing on its flame; so were the two-wheeled Segway and a fighter plane that is unstable on purpose since it then turns quicker. If the computer fails for a second, it is over.
+### Worked example 6: the forgotten wall
+Your I part goes on adding while the valve is already fully open. What happens?
+Step 1. 100 s with an error of 5: 500 stored, although nothing more was to be had.
+Step 2. When the goal is reached the I part is still full: the valve stays open until it has been emptied with errors of the other sign. Huge overshoot. *Windup*.
+Step 3. Cure: stop adding when the valve is at its end. One line of code. Without it aircraft have been lost. The Swedish Gripen crashed in 1989 and 1993 (both pilots lived): the rudder was already moving as fast as it could, the pilot pulled more, all came too late.
+### Worked example 7: sugar in the blood
+After a meal the sugar goes from 5 to 8 mmol/l and in two hours back to 5. Which letters does the pancreas know?
+Step 1. At once a push of insulin, larger the **faster** the sugar rises: D (and P).
+Step 2. Then a slow, growing part: I. So the sugar is at 5 again, and not at 5.5, though one eats every day.
+Step 3. Insulin under the skin comes 60 minutes late: with this delay P must be small, or one gets too low at night. So an artificial pancreas asks "How much are you going to eat?" That is **feed-forward**: act on what is coming before the error is there. Your heart does it too, at "On your marks".
+### Going deeper: the night of Chernobyl
+On 26 April 1986, at 1:23 a.m., in block 4 an experiment was running that had been put off by ten hours. The reactor had been held at too little power. It had a property that its operators had not been told of clearly: if water in it turned to steam it became **stronger**, not weaker. Positive feedback. More power, more steam, more power. Up to then the control rods had held this in check, a person and a machine with a delay of some seconds; but almost all had been pulled out. And as they went in at the push of the red button the tips of graphite came first, and for a moment they pushed upwards as well. In four seconds the power was a hundred times what the reactor was built for. Each loop in this story can be drawn on a sheet of paper: gain, delay, sign. Harold Black had found out in 1927, on the Hudson ferry, on his way to work, how good it is to feed the output back with a **minus**; he wrote it on a page of the New York Times. The patent office took nine years, as they could not believe that one makes an amplifier better by throwing away its gain. Gunter Stein, an engineer who built controllers for unstable aircraft, gave a lecture in 1989 whose title everybody in the field knows: "Respect the Unstable". One must be able to say what happens when the controller fails.
+!exam Find the sign of the loop, the gain and the delay. Then: does something stay (needs I)? Does it swing (less P, more D, less delay)?
+>>>
+F: \frac yr=\frac{CP}{1+CP} :: how well it follows
+F: \frac1{1+CP} :: what is left of a disturbance
+F: u=K_pe+K_i\int e\,dt+K_d\,\dot e :: now, past, future
+F: \text{overshoot}=e^{-\pi\zeta/\sqrt{1-\zeta^2}} :: depends on the damping only
+W: "More gain is always better." Until the delay turns it round.
+W: Expecting that P alone removes the error. Something remains.
+W: Using D on a noisy sensor without smoothing.
+N: [2] $CP=19$. A disturbance of 10 °C becomes how many °C? = 0.5 ~ 0.002
+N: [2] $CP=4$, wanted 100. What comes out? = 80 ~ 0.32
+N: [2] $K=1.4$ in the delayed tap. Error after 3 rounds, beginning with 10? = -0.64 ~ 0.0026
+N: [2] $\ddot\theta=u$: wanted $\omega=5$, $\zeta=1$. $K_d$? = 10 ~ 0.04
+N: [2] Overshoot for $\zeta=0.5$ in per cent? Give your answer to 3 significant figures. = 16.3034 ~ 0.06
+N: [2] $K_p=2$, $K_i=0.5$, error constantly 3. $u$ after 4 s? = 12 ~ 0.048
+N: [2] Time of falling $\sqrt{l/g}$ for a stick of 2.45 m, in s? Give your answer to 3 significant figures. = 0.499745 ~ 0.0006
+N: [2] $\ddot\theta+3\dot\theta+9\theta=0$. Damping $\zeta$? = 0.5 ~ 0.002
+N: [2] The gain where the phase is 180° is 0.4. How many times more gain is allowed? = 2.5 ~ 0.01
+C: [1] Negative feedback means: too high leads to | more | *less | nothing | the same | It works against it.
+C: [2] A delay in the loop makes it | more exact | *more likely to swing | quicker | cheaper | "Less" comes when "more" would be needed.
+C: [2] The I part serves to | brake | *remove the last error | smooth noise | save power | It adds until e is zero.
+C: [2] The D part serves to | *brake before it overshoots | find the error | make it stronger | save memory | It looks ahead.
+C: [2] A short stick is harder to balance since it | is light | *falls faster than you react | is thin | slips | 0.12 s against 0.2 s.
+C: [2] Windup comes from | too much D | *adding up while the valve is at its limit | a loose wire | too little I | Stop adding.
+C: [2] Feed-forward acts on | the past error | *what is about to come | the average | nothing | Before there is an error.
+X: [2] Remaining error for the wish 1 and the loop gain $k$? (in k) = 1/(1+k)
+X: [2] Damping $\zeta$ of $\ddot x+d\dot x+k\,x=0$? (in d,k) = d/(2*k^(1/2))
+Q: [4] Your shower runs hot, cold, hot. Explain with gain and delay, and say what you should do.
++ water in pipe: delay of several seconds :: delay|late|pipe|seconds
++ you turn on although correction is on its way :: too much|already|on its way|keep turning
++ comes too late, wrong sign: swings :: swing|overshoot|opposite
++ turn less, wait :: less|small|wait|slowly
+A: The water needs some seconds from the tap to the head. It is too cold, I turn it up, nothing happens, I turn further. When the hot water comes I have turned much too far. So my correction is too strong for this delay and always comes when already the opposite would be right. I should turn only a little, wait until I feel what it does, and then turn again: small gain. Or a tap nearer to the head: less delay.
+Q: [3] Why does each microphone sometimes howl when it stands before its own loudspeaker?
++ loop: sound - mic - amp - speaker - mic :: loop|round|again
++ at a frequency in phase with gain > 1 :: gain|1|phase|in step
++ grows until amplifier at limit; turn down or move away :: turn down|move|away|limit
+A: The sound goes from the loudspeaker into the microphone, is amplified, and comes out again: a loop. For some frequency the echo arrives exactly in step. If it comes back louder than it was, a gain above 1, it grows with each round, up to the limit of the amplifier: it howls with this one tone. One turns it down, moves further away or takes just this frequency out.

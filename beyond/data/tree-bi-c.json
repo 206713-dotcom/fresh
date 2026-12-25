@@ -1,0 +1,29 @@
+{
+ "course": "bi",
+ "part": "bi-c",
+ "files": [
+  "src/bi3.txt"
+ ],
+ "topics": [
+  {
+   "n": "6",
+   "title": "Making a body out of one cell",
+   "lectures": [
+    {
+     "id": "bi-6-1",
+     "code": "6.1",
+     "title": "Gradients, flags and stripes",
+     "blurb": "How a cell finds out where it is",
+     "mins": 60
+    },
+    {
+     "id": "bi-6-2",
+     "code": "6.2",
+     "title": "Going back: stem cells and the way uphill",
+     "blurb": "Waddington's valleys, and how to climb out of one",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

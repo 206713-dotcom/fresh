@@ -171,3 +171,172 @@ Q: [3] A friend says: "If matter and antimatter are exact mirror images, there s
 + we exist, so there was a small excess :: excess|more matter|small
 + so the mirror is not exact, CP is broken :: CP|not exact|broken
 A: The friend is right about the consequence. With exact mirror laws equal amounts would have been made and destroyed, and only light would be left. But we are here, so there must have been a tiny excess of matter, about one in a thousand million. So the laws cannot be exact mirror images. CP is broken, and we have seen it, but the known effect is too small. The full reason is still not known.
+
+== pn-5-1
+S: In a litre of sea water there is enough heavy hydrogen for the energy of three hundred litres of petrol. It asks for one thing only: a hundred and fifty million degrees. No vessel holds that. So people build bottles out of magnetic field, or press a grain of ice with the largest laser in the world until it burns for a tenth of a thousand-millionth of a second. For seventy years it has been "thirty years away". Since December 2022 it is a little less so.
+<<<
+## Which fire?
+### Worked example 1: the best fuel
+$\text D+\text T\to{}^4\text{He}+n$. Masses: 2.014102, 3.016049, 4.002602, 1.008665 u. Energy? Who gets how much?
+Step 1. $\Delta m=0.018884$ u, times 931.494: $17.6$ MeV.
+Step 2. Both fly apart with the same momentum, so the energy goes as $\frac1m$: neutron $\frac45$: 14.1 MeV, helium $\frac15$: 3.5 MeV.
+Step 3. The helium is charged and stays in the bottle: it heats. The neutron flies out: it carries the energy to the wall, and wears it down too.
+### Worked example 2: how hot?
+The nuclei repel each other: at 3.5 fm the hill is 400 keV. Does one need that?
+Step 1. $T=\frac{4\cdot10^5}{8.6\cdot10^{-5}}=4.6\cdot10^9$ K. The centre of the Sun has a 300th part of it.
+Step 2. **Tunnelling** and the fast ones in the crowd: at 14 keV it is already at its best for a given pressure. $\frac{14\,000}{8.617\cdot10^{-5}}=162$ million kelvin.
+Step 3. Ten times hotter than the centre of the Sun. For the Sun has time and weight: it gives per kilogram less heat than you do. A power station would have to be a million times quicker.
+!thm Lawson (1955) | Helium heating beats the losses if $n\,T\,\tau_E\gtrsim3\cdot10^{21}\ \text{keV}\,\text s\,/\text m^3$: dense enough, hot enough, **and** well enough insulated. $\tau_E$ is the time after which the heat has leaked out.
+### Worked example 3: two ways to the same number
+Magnets: $n=10^{20}$/m³, $T=14$ keV. Laser: $n=10^{32}$, $T=10$ keV. How long must each hold?
+Step 1. $\tau_E=\frac{3\cdot10^{21}}{10^{20}\cdot14}=2.14$ s.
+Step 2. $\frac{3\cdot10^{21}}{10^{32}\cdot10}=3\cdot10^{-12}$ s: 3 picoseconds. Nothing holds it but its own inertia.
+Step 3. $10^{20}$ is thinner than air by a factor of 250 000; pressure: some 5 atmospheres. A hundred million degrees, and yet a cubic metre of it holds no more heat than two litres of boiling water. If something goes wrong it touches the wall and is out. It cannot run away.
+## The bottle
+### Worked example 4: held on a string
+A deuteron with 14 keV in a field of 5 T. How large are its circles?
+Step 1. $v=\sqrt{\frac{2E}m}=\sqrt{\frac{2\cdot14\cdot10^3\cdot1.6\cdot10^{-19}}{3.34\cdot10^{-27}}}=1.16\cdot10^6$ m/s.
+Step 2. $r=\frac{mv}{qB}=\frac{3.34\cdot10^{-27}\cdot1.16\cdot10^6}{1.6\cdot10^{-19}\cdot5}=4.84$ mm.
+Step 3. Across the field it is held, along it free. So bend the field into a ring. But then it is stronger inside, and up and down drift apart. Cure: **twist** it, so that each particle is now above, now below. In the tokamak a current of millions of amperes in the plasma does this; in the stellarator bent coils that look as if they had melted.
+!fig {"t":"draw","h":220,"e":["ring 240 110 96 blue","ring 240 110 40 t","path 144 110 160 66 196 72 210 60 240 50 262 24 300 40 300 72 330 84 332 116 304 128 306 160 270 168 246 200 212 178 176 176 170 140 144 110 red","text 240 114 t |coil","text 400 60 red |field line","text 400 80 red |winds round","text 74 60 blue |plasma ring","text 74 80 blue |seen from above"]} | A twisted field in a ring. Whoever follows it is now inside, now outside, and the drift cancels.
+### Worked example 5: bigger is better
+Why is ITER so large?
+Step 1. Heat leaks out by whirls: $\tau_E\propto\frac{a^2}{D}$ for the radius $a$.
+Step 2. Also with the field: about $B^2$ and more. Double the field can replace double the size.
+Step 3. ITER: $a=2$ m, 5.3 T, 23 000 tonnes, planned: 500 MW out for 50 MW in, $Q=10$. New superconductors stand 20 T at the coil (2021), so some want to build it 40 times smaller. JET in England holds the record of energy: 69 MJ in 5 s from 0.2 mg of fuel (2023). At the end of that year it was closed, after forty years.
+### Worked example 6: 5 December 2022
+In California 192 laser beams put 2.05 MJ onto a little gold can. In it a ball of 2 mm. Out came 3.15 MJ. Is that the breakthrough?
+Step 1. $Q=\frac{3.15}{2.05}=1.54$: for the first time more came out than light went in. So yes.
+Step 2. The lasers drew about 300 MJ from the socket: $\frac{3.15}{300}=1\%$. So no.
+Step 3. A power station would need $Q\approx100$, ten shots a second instead of one a day, and a little ball for 20 cents, not 100 000 dollars. Proven is: it burns. By itself.
+### Worked example 7: where does the tritium come from?
+Tritium has a half life of 12.3 years; there are some 25 kg of it in all the world. A station of 1 GW electric needs 150 kg a year. Hopeless?
+Step 1. Let the neutron do it: $n+{}^6\text{Li}\to\text T+{}^4\text{He}+4.8$ MeV. One neutron gives one tritium, and it needs one.
+Step 2. Some neutrons get lost. So a layer of beryllium or lead, which makes two out of one. More than 1.05 are needed. No one has yet tried it on a large scale.
+Step 3. What is left: no carbon dioxide, no waste for a hundred thousand years, but steel that shines for a hundred. And a bill that nobody knows. Is it in time for the climate? Hardly for the first half of the century. For the second perhaps.
+### Going deeper: thermometers through the Iron Curtain
+In 1951 the Argentine president Perón announced that a man on an island in a lake had tamed fusion. It was a fraud. But Lyman Spitzer in Princeton read it in the newspaper before a skiing holiday, thought on the ski lift about how one might **really** do it, and invented the stellarator. In Moscow at the same time a young soldier on Sakhalin, Oleg Lavrentiev, had written to Stalin with an idea for a bottle. The letter came to Andrei Sakharov, and he and Igor Tamm made the tokamak out of it. Both sides kept it secret, and both got stuck. In 1958 they showed each other everything in Geneva: the same machines, the same troubles. In 1968 the Russians said that they had ten million degrees. Nobody believed them. Then Lev Artsimovich did something that was unheard of in the cold war: he invited the British to come and measure it themselves. Five men from Culham flew to Moscow with five tonnes of laser and boxes, and lived there for months. In August 1969 they rang up: it is true. Within a year all over the world laboratories rebuilt their machines as tokamaks. The largest is being built today in the south of France, by thirty-three countries that otherwise hardly agree on anything.
+!exam Three numbers: density, temperature, time. Say for each way which one is large and which small. And ask with every $Q$: energy over **which** input?
+>>>
+F: nT\tau_E\gtrsim3\cdot10^{21} :: keV s per cubic metre: when it burns by itself
+F: r=\frac{mv}{qB} :: circles in the bottle
+F: Q=\frac{\text{fusion power}}{\text{heating power}} :: what comes out for what goes in
+F: \frac{E_n}{E_{\text{He}}}=\frac{m_{\text{He}}}{m_n}=4 :: the light one takes the most
+W: "A fusion reactor can explode." There is fuel for a few seconds, and a touch puts it out.
+W: "Fusion makes no radioactivity." Tritium and the walls; far less, and for a far shorter time.
+W: Confusing $Q$ of the plasma with that of the power station.
+N: [2] $\text D+\text D\to{}^3\text{He}+n+3.27$ MeV. What does the neutron get, in MeV? Give your answer to 3 significant figures. = 2.4525 ~ 0.006
+N: [2] $n=2\cdot10^{20}$, $T=15$ keV. Needed $\tau_E$ in s? = 1 ~ 0.004
+N: [2] $T=10$ keV in million kelvin? Give your answer to 3 significant figures. = 116.05 ~ 0.6
+N: [2] The radius of the circle of an electron ($9.11\cdot10^{-31}$ kg) with $7\cdot10^7$ m/s in 5 T, in µm (not relativistic)? Give your answer to 3 significant figures. = 79.613 ~ 0.06
+N: [2] $Q=10$ with 50 MW of heating. How many MW come out as neutrons? = 400 ~ 1.6
+N: [2] How much of 10 kg of tritium is there after 24.6 years, in kg? = 2.5 ~ 0.01
+N: [2] 17.6 MeV for 5 u. How many TJ per kg? Give your answer to 3 significant figures. = 339.599 ~ 0.6
+N: [2] Fuel per day for 2 GW of heat, in g? Give your answer to 3 significant figures. = 508.836 ~ 0.6
+N: [2] $a$ from 1 to 2 m, $D$ the same. By what factor does $\tau_E$ grow? = 4 ~ 0.016
+C: [1] D + T gives | two protons | *helium and a neutron | tritium | lithium | 17.6 MeV.
+C: [2] Most of the energy is carried off by | the helium | *the neutron | gamma rays | electrons | It is the lighter one.
+C: [2] The Sun can do with 15 million kelvin because | it is brighter | *it is huge and in no hurry | it has other atoms | it has a wall | A human gives more heat per kilogram.
+C: [2] A magnetic field holds a charged particle | along the field | *across the field | everywhere | not at all | Along it, it runs free.
+C: [2] In laser fusion the fuel is held together by | magnets | a can | *its own inertia | glue | For some picoseconds.
+C: [2] In 2022 the energy out was larger than | that from the socket | *that of the laser light on the target | that of a power station | all others together | Q = 1.5.
+C: [2] Tritium is to be made from | sea water | *lithium and the neutrons | helium | uranium | In the wall.
+X: [2] Share of the energy for the lighter of two fragments with masses $a$ (light) and $b$? (in a,b) = b/(a+b)
+X: [2] Needed time for density $n$, temperature $t$ and the number $L$ of Lawson? (in L,n,t) = L/(n*t)
+Q: [4] Why is fusion so much harder than fission, and why do people nevertheless try?
++ nuclei repel, need 100 million K :: repel|charge|hot|temperature
++ must be held without a wall :: hold|wall|confine|magnet
++ fission: neutrons not repelled, at room temperature :: neutron|fission|room
++ fuel plenty, no long waste, no runaway, no CO2 :: fuel|waste|runaway|carbon|sea
+A: In fission a neutron does it; it has no charge and gets in at room temperature. In fusion two positive nuclei must come together. They repel each other, so one needs over a hundred million kelvin, and at that no wall can hold the fuel; one needs magnets or a very quick squeeze. People try nevertheless as the fuel lies in water and lithium, no carbon dioxide is made, it cannot run away, and the waste has to be kept for a hundred years, not a hundred thousand.
+Q: [3] A newspaper writes: "Fusion gives more energy than it uses!" Which question do you ask?
++ which input: laser light or socket :: laser|light|socket|electric|input
++ 2 MJ of light needed 300 MJ :: 300|wall|1%|hundred
++ how often, at what price :: once|per day|price|repeat
+A: More than what? In 2022 about 3 MJ came out for 2 MJ of laser light. But the lasers needed some 300 MJ of electricity, so in all only a hundredth came back. And it was one shot, not ten a second. It proves that the fuel can burn, which is great, but it is not yet a power station.
+
+
+== pn-5-2
+S: In 1948 the best physicists of America sat in an inn in Pennsylvania and filled pages with formulas. Then a young man of twenty-nine drew matchstick figures on the board: straight lines, wavy lines, points. Nobody understood it. Two years later everybody drew them. Each picture is a story: an electron here, a photon there. And each is an instruction for working out a number, with more digits right than anywhere else in science.
+<<<
+## The pieces
+!def Diagram | **Outer lines**: what goes in and out. **Inner lines**: what no one sees (virtual). **Points**: here something happens; each brings a factor $\sqrt\alpha$ in the electric case, $\alpha=\frac1{137}$. All pictures with the same outside are **added**, then squared.
+!key At each point energy, momentum and charge are kept. Arrow against time: antiparticle.
+### Worked example 1: count the price
+$e^-+\mu^-\to e^-+\mu^-$: the simplest picture has two points. How strongly do pictures with two more count?
+Step 1. Amplitude: $\sqrt\alpha^2=\alpha$. Probability: $\alpha^2$.
+Step 2. Two more points: another factor $\alpha=\frac1{137}$ (and mostly $\frac1\pi$ with it).
+Step 3. So each round adds two digits. That is why it works. With the strong force $\alpha_s\approx1$ at the distance of a proton: each picture counts as much as the last. There the pictures are of no use, and one needs a supercomputer.
+!fig {"t":"draw","h":230,"e":["line 60 30 130 110 blue","line 130 110 60 190 blue","line 360 30 290 110 red","line 290 110 360 190 red","path 130 110 140 100 150 110 160 120 170 110 180 100 190 110 200 120 210 110 220 100 230 110 240 120 250 110 260 100 270 110 280 120 290 110 gold","disc 130 110 5 ink","disc 290 110 5 ink","text 44 34 blue |e","text 44 196 blue |e","text 376 34 red |μ","text 376 196 red |μ","text 210 90 gold |photon","text 104 114 ink |√α","text 312 114 ink |√α","text 210 206 dim |time goes up"]} | The simplest story of two charges that repel. Two points, so α, and squared α².
+### Worked example 2: how far does a virtual particle get?
+What passes is not on its mass: it has borrowed energy. For how long?
+Step 1. $\Delta E\sim mc^2$, $\Delta t\sim\frac{\hbar}{mc^2}$, so the range is $\frac{\hbar}{mc}=\frac{197\ \text{MeV fm}}{mc^2}$.
+Step 2. Pion, 140 MeV: $1.41$ fm. W, 80.4 GeV: $2.45\cdot10^{-3}$ fm.
+Step 3. Photon: no mass, endless range. In 1935 Hideki Yukawa turned this round: from the range of the nuclear force, 1.4 fm, he foretold a particle of about 200 electron masses... found in 1947.
+!thm The inner line | brings the factor $\frac1{q^2-m^2}$ ($c=\hbar=1$), with $q$ its momentum. If $q$ is just right, $q^2=m^2$, it becomes huge: a **resonance**.
+### Worked example 3: why is the weak force weak?
+The coupling of the W is not small: $\alpha_W=\frac1{30}$, more than electricity's. And yet a neutron takes 15 minutes. Why?
+Step 1. The inner line: $\frac1{q^2-M_W^2}$ with $q\approx1$ MeV and $M_W=80\,400$ MeV: $\frac1{M_W^2}$.
+Step 2. For a photon with the same $q$: $\frac1{q^2}$. Ratio $\left(\frac{1}{80\,400}\right)^2=1.55\cdot10^{-10}$; in the probability the square of it.
+Step 3. So it is not weak, it is **heavy**. At 100 GeV both are about equally strong. From 1933 on Fermi had put a single point there with a number $G_F$. It was the far view of a line that is too short to be seen.
+### Worked example 4: count colours
+$e^+e^-\to$ quarks against $e^+e^-\to\mu^+\mu^-$. Same picture, other charges. Ratio at 3 GeV (u, d, s) and at 10 GeV?
+Step 1. Probability $\propto$ charge²: $\frac49+\frac19+\frac19=\frac23$. Measured: 2. So three times each: three colours.
+Step 2. Add c and b: $3\left(\frac49+\frac19+\frac19+\frac49+\frac19\right)=3.67$.
+Step 3. Measured: a little more, by the factor $1+\frac{\alpha_s}\pi$: one more picture, with a gluon. From a staircase one counts the quarks and their colours, and from the little bit above how strong the glue is.
+## Loops
+### Worked example 5: the most exact number
+The magnet of the electron: Dirac $g=2$. First loop: $\frac{g-2}2=\frac\alpha{2\pi}$. Next?
+Step 1. $\frac\alpha{2\pi}=0.00116141$. Measured: $0.00115965$.
+Step 2. Second round, 7 pictures: $-0.3285\left(\frac\alpha\pi\right)^2=-1.77\cdot10^{-6}$. Sum: 0.00115964.
+Step 3. Third round 72 pictures, fourth 891, fifth 12 672. Toichiro Kinoshita calculated on it for a lifetime. Experiment (2023) and theory agree in twelve digits. That is as if one knew the distance from here to the Moon to less than a hair's breadth.
+### Worked example 6: endless
+In the loop one must add up all momenta. The integral $\int\frac{d^4k}{k^4}$ is infinite. And now?
+Step 1. Cut off at a large $\Lambda$: $\ln\frac\Lambda m$.
+Step 2. Nobody has ever measured the "bare" charge without its cloud. Write everything with the **measured** one: $\Lambda$ drops out of all results. That is renormalisation. Feynman called it "a shell game" even when it had won him the prize.
+Step 3. Since Kenneth Wilson (1971) one understands: that what happens far down at tiny distances shows up here only in a few numbers. And a remainder remains: charges depend on how near one looks. $\alpha=\frac1{137}$ from afar, at 91 GeV $\frac1{128}$: $7.10$% more. The cloud of pairs hides a part.
+### Worked example 7: seeing what is too heavy
+In 1994 the top quark had not been found. Yet one knew: about 170 GeV. How?
+Step 1. In the loops of the Z and the W all particles go round, even those that no machine can make. The top moves the W's mass by $\propto\frac{m_t^2}{M_W^2}$.
+Step 2. W and Z were measured to a thousandth. From this: $m_t=170\pm20$ GeV.
+Step 3. Found in 1995: $174$. In the same way one narrowed down the Higgs before 2012. And so one looks today for the unknown: not only at higher energies, but in the twelfth digit. The magnet of the muon was long thought to be off; since 2025 theory with better computers has moved towards the experiment. So goes it, too.
+### Going deeper: a night bus through Nebraska
+In spring 1948 there were two ways to calculate with light and electrons. Julian Schwinger's: strict, brilliant, hundreds of lines; at the inn in Pocono he spoke for nearly a whole day. After him Richard Feynman drew his lines. Bohr stood up and said he obviously didn't know quantum mechanics. Feynman went home, sad. And from Japan came a parcel: Sin-Itiro Tomonaga had found the same as Schwinger in 1943, in the war, between bombed houses, alone. Three ways, which looked as though they had nothing to do with each other. That summer a student from England, Freeman Dyson, drove with Feynman in his car from Cleveland to Albuquerque, four days long, listened to him, and then sat for five weeks at Schwinger's lectures. Early in September he took the Greyhound bus back east. "As we were droning across Nebraska on the third day something suddenly happened." In his head the pictures and the formulas fell into one another: they are **the same**, and one can write down exact rules by which each picture becomes an integral. He had no pencil out, and it was too dark to read. In 1965 Feynman, Schwinger and Tomonaga got the prize. Three is the limit. Dyson never even took a doctor's degree. Asked if it annoyed him he said it is better to be asked why one did not get it than why one did.
+!exam Draw first what goes in and out. Then the fewest points that do it. Check the charge at **each** point. Then count: probability $\propto\alpha^{\text{number of points}}$.
+>>>
+F: \text{range}\approx\frac{\hbar c}{mc^2}=\frac{197\ \text{MeV fm}}{mc^2} :: how far a virtual particle gets
+F: \frac{1}{q^2-m^2} :: the factor of an inner line
+F: R=3\sum_qQ_q^2 :: quarks against muons, counts colours
+F: \frac{g-2}2\approx\frac\alpha{2\pi} :: the first loop
+W: "That is how the particles fly." It is a term in a sum, not a photo.
+W: Squaring each picture and then adding. First add, then square: they interfere.
+W: "Weak force: small coupling." Heavy carrier.
+N: [2] Range for a carrier of 500 MeV, in fm? Give your answer to 3 significant figures. = 0.3946 ~ 0.0006
+N: [2] A picture for the amplitude has 4 points. What power of $\alpha$ is in the probability? = 4 ~ 0.016
+N: [2] $R$ for u, d, s, c? Give your answer to 3 significant figures. = 3.33333 ~ 0.006
+N: [2] With 91.2 GeV for the Z: range in $10^{-3}$ fm? Give your answer to 3 significant figures. = 2.16338 ~ 0.006
+N: [2] $\frac{1}{q^2-m^2}$ for $q^2=25$, $m=3$ GeV, in GeV$^{-2}$? = 0.0625 ~ 0.00025
+N: [2] $\alpha_s=0.3$. By how many per cent does $1+\frac{\alpha_s}\pi$ raise $R$? Give your answer to 3 significant figures. = 9.5493 ~ 0.006
+N: [2] $\left(\frac\alpha\pi\right)^2$ in units of $10^{-6}$? Give your answer to 3 significant figures. = 5.39549 ~ 0.006
+N: [2] The force has a range of 2 fm. Mass of the carrier in MeV? Give your answer to 3 significant figures. = 98.65 ~ 0.06
+N: [2] $e^+e^-\to\mu^+\mu^-$: how many points has the simplest picture? = 2 ~ 0.008
+C: [1] A wavy line between two electrons is | an electron | *a photon | a proton | a neutrino | The carrier of the electric force.
+C: [2] Each point in a picture of electrons and photons brings | α² | *the root of α | 137 | 1 | So a picture with two has α.
+C: [2] Pictures with the same outside are | chosen between | *added, then squared | squared, then added | averaged | They interfere.
+C: [2] The weak force has a short range since the W is | charged | *heavy | small | fast | 80 GeV.
+C: [2] That R is 2 and not 2/3 shows | six quarks | *three colours | that quarks are free | an error | Each counts three times.
+C: [2] Renormalisation means | to forget infinities | *to write all with measured masses and charges | to measure again | to round | Then the infinities drop out.
+C: [2] The top quark's mass was known in advance from | a guess | *loops in the W and Z | the Sun | the proton | It goes round there unseen.
+X: [2] Range of a carrier of mass $m$, with $h=\hbar c$? (in h,m) = h/m
+X: [2] Factor of an inner line with $q^2=s$ and mass $m$? (in m,s) = 1/(s-m^2)
+Q: [4] A neutron decays: $n\to p+e^-+\bar\nu$. Draw it in words with quarks, and check the charge at each point.
++ d turns into u, emits W minus :: d|u|W
++ charge -1/3 = 2/3 - 1 :: -1/3|2/3|-1
++ W minus becomes electron and antineutrino :: electron|antineutrino
++ other two quarks (u, d) look on :: other|spectator|look on|stay
+A: The neutron is udd. One d quark turns into a u and gives off a W⁻. Charge: $-\frac13=\frac23-1$ ✓. The W⁻ is virtual and only gets $2\cdot10^{-3}$ fm; then it becomes an electron and an antineutrino: $-1=-1+0$ ✓. The other two quarks, u and d, look on. So udd has become uud, a proton.
+Q: [3] Why can one calculate the electron to twelve digits, but the proton only to about 1%?
++ alpha = 1/137, each round smaller :: 137|small|each round|series
++ alpha_s near 1: series no help :: strong|1|large|alpha_s
++ proton needs lattice on supercomputer :: lattice|supercomputer|computer
+A: For the electron each further round of pictures is smaller by about α/π, a few hundred times. A few rounds suffice for twelve digits. In the proton the strong force acts, whose coupling at this distance is about 1: pictures with a hundred gluons count as much as those with one. So the series is of no use, and one has to put space and time on a lattice and calculate it on supercomputers, with an error of a per cent or so.

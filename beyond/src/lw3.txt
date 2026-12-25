@@ -1,0 +1,187 @@
+== lw-6-1
+S: In 1726 a trustee held a lease of the market at Romford for a small boy. The landlord refused to renew it for a child, so the trustee took the new lease for himself. He had done nothing dishonest and the boy had lost nothing. The Lord Chancellor made him hand it over all the same, and said that if trustees could do this whenever a landlord said no, few trusts would ever be renewed. Almost everything you will ever own that matters, your pension above all, is held by somebody in that position. This is the law that watches them.
+<<<
+## Two systems in one room
+!def Equity | The body of rules that the Lord Chancellor's court built up beside the common law from the fifteenth century, to soften it. It works on the **conscience** of a particular person: not "you broke the rule" but "you may not, in conscience, keep this".
+!key The common law asks who has the title. Equity asks who should have the benefit. Since the Earl of Oxford's Case in 1615, where the two conflict, equity wins.
+!def Trust | One person (the **trustee**) holds property, which the law says is hers, under a duty to hold it for others (the **beneficiaries**), who have the benefit of it. The **settlor** is whoever set it up.
+!fig {"t":"draw","h":220,"e":["ring 240 58 34 gold","box 20 130 150 52 blue","box 310 130 150 52 green","arrow 214 80 118 126 blue","arrow 266 80 362 126 green","text 240 64 gold |the fund","text 95 152 blue |trustee","text 95 172 dim |holds the title","text 385 152 green |beneficiaries","text 385 172 dim |have the benefit","text 240 205 dim |one thing, two kinds of owner"]} | A trust splits ownership in two. The trustee can sell it and sign for it; the gain is never hers.
+!note A trust is not a contract. The beneficiary usually gave nothing and often never agreed to anything. A baby can be a beneficiary. That is why the duty has to come from somewhere other than a promise.
+### Worked example 1: who owns the flat?
+A flat costs 300 000 pounds. Anna puts in a deposit of 60 000, the mortgage is in Ben's name alone and they pay it half and half. They split up. What does equity say?
+Step 1. If the flat is in Ben's sole name, Anna must prove a trust. Money paid towards the price raises a **resulting trust**: $\frac{60\,000}{300\,000}=0.2$, a fifth, before anything else is counted.
+Step 2. If the house is in **joint** names, English law starts from the opposite place: equal shares, unless the way they lived shows otherwise (Stack v Dowden, 2007; Jones v Kernott, 2011).
+Step 3. So the same two people, the same money, and a different answer depending on one line on a form. Hundreds of thousands of couples sign that form without reading it.
+### Worked example 2: three things must be certain
+!thm The three certainties (Knight v Knight, 1840) | A trust needs certainty of **words** (did she mean to impose a duty, not express a wish?), of **subject matter** (which property?) and of **objects** (who benefits?).
+"I leave the bulk of my estate to my brother, trusting he will see my nieces right." Why does nothing happen?
+Step 1. Words: "trusting he will" is a hope, not a duty. On its own, he takes it outright.
+Step 2. Subject matter: what is "the bulk"? Half and one pound? Of 400 000 pounds, nobody can say which part is held.
+Step 3. Objects: "my nieces" is at least a class one can list. Two failures out of three are enough. Compare: "50 of my 500 shares in Acme plc to you" works, because shares are all alike (Hunter v Moss, 1994), while "50 of the 500 bottles in my cellar" fails until somebody goes and picks them out.
+## The strictest duty in private law
+!def Fiduciary | Someone who must act in another's interest, not his own: trustee, agent, solicitor, company director, partner. Two rules follow, and they are rules, not standards: **no conflict** and **no profit** from the position.
+### Worked example 3: honest, useful, and still liable
+In Boardman v Phipps (1967) a solicitor to a trust used what he learnt as its agent, bought shares in a struggling company with his own money, turned it round and made everybody rich, trust included. Take his purchase as 8000 pounds and the sale as 29 000, with an allowance of 3500 for his work.
+Step 1. His profit: $29\,000-8000=21$ thousand.
+Step 2. He must account for it: the profit is held on trust for the beneficiaries. The court allowed him a generous payment for his skill and trouble, here 3500, so what goes back is $21\,000-3500=17.5$ thousand.
+Step 3. The House of Lords split three to two. The majority said the rule must have no exceptions, or honest-looking excuses will be found every time. The minority said the trust had suffered nothing and had been offered the chance. Both are right, which is the whole difficulty.
+!warn "He acted honestly and the trust gained, so there is nothing to answer for." Not in equity. Good faith is no defence to a profit made out of the position.
+## Following the money
+!def Tracing | Not a remedy but an exercise: identifying which asset now **stands in the place of** the trust's money, so that a claim can be made against the asset itself.
+### Worked example 4: one account, two owners
+A trustee has 20 000 of his own in an account. He pays in 40 000 of trust money, then takes out 30 000 and buys a car. The rest of the account is lost. Who owns the car?
+Step 1. By the old rule in Clayton's Case (Devaynes v Noble, 1816), money leaves an account in the order it went in: first his 20 000, then 10 000 of the trust's. The trust owns $10$ thousand of the car and the rest of its money has gone.
+Step 2. By the proportionate rule the courts now prefer, every withdrawal carries both: the trust's share is $\frac{40}{60}$ of each pound, so $\frac{40}{60}\cdot30\,000=20$ thousand of the car.
+Step 3. And if the car is now worth more, the trust takes the **gain** too: in Foskett v McKeown (2001) trust money had paid some of the premiums on a life policy, and the beneficiaries got that share of the whole payout, not their money back with interest. Proprietary claims beat the trustee's own creditors; a claim for a debt does not.
+### Worked example 5: money with a string on it
+A lender advances 500 000 pounds to a company on terms that it may be used only to pay a dividend. The dividend is never paid and the company collapses; unsecured creditors are told to expect 6.2 pence in the pound.
+Step 1. As an ordinary lender he would get $500\,000\cdot0.062=31$ thousand pounds.
+Step 2. On a Quistclose trust (Barclays Bank v Quistclose Investments, 1970) the money was never the company's to spend on anything else, so when the purpose failed it was held for him: he takes all 500 000.
+Step 3. One sentence in a letter is worth $469$ thousand pounds here. This is why lawyers care about wording that looks like fuss.
+## What trusts are for
+### Worked example 6: giving it away, with the taxpayer's help
+Charitable trusts need a purpose on the statutory list and must be for the **public benefit**; in return they are enforced by the Charity Commission and taxed lightly. A basic-rate taxpayer gives 200 pounds under Gift Aid.
+Step 1. The gift is treated as the 80 per cent that was left after basic-rate tax of 20 per cent, so the charity reclaims the rest: $\frac{200}{1-0.2}=250$ pounds.
+Step 2. A 40 per cent taxpayer then claims the difference between the rates on the grossed-up gift: $250\cdot(0.40-0.20)=50$ pounds back.
+Step 3. So the charity gets 250 and the gift has cost the donor $150$. Here is the honest difficulty nobody has solved: a rich donor's choice of cause is subsidised by everybody, and whether a school charging fees, or a religion, delivers public benefit has been litigated for two centuries without a stable answer.
+### Worked example 7: the beneficiaries can simply stop it
+!thm Saunders v Vautier (1841) | If every beneficiary is of age and of sound mind, and between them they are entitled to the whole fund, they may together require the trustees to hand it over, whatever the settlor wanted.
+A fund of 50 000 is to be paid to a sole beneficiary at 30. She is 21. What is her interest worth now, if money earns 5 per cent?
+Step 1. If the trust held firm, waiting nine years: $\frac{50\,000}{1.05^{9}}=32200$ pounds today.
+Step 2. But she is of age and solely entitled, so she can collapse the trust today and take 50 000.
+Step 3. Which is why settlors who really want to delay add other beneficiaries, so that no one group is entitled to the whole. The dead hand loses, in the end, to the living.
+### Going deeper: the court of conscience
+For four hundred years England ran two court systems that did not agree. Petitions to the King asking for mercy against a harsh legal rule were passed to the Chancellor, often a bishop; by the fifteenth century this had hardened into the Court of Chancery, with its own rules, its own language and no jury. In 1615, in the Earl of Oxford's Case, Lord Chancellor Ellesmere stopped a common-law judgment, and Chief Justice Sir Edward Coke said he had no business doing it. James I, advised by his Attorney General Francis Bacon, decided for the Chancellor: where the two conflict, equity prevails. It has been so ever since. The cost was delay. John Selden, who died in 1654, mocked equity as varying with the length of the Chancellor's foot: one Chancellor's foot is long, another's short, so what is the standard? By the nineteenth century the joke was no longer funny. Charles Dickens, who had worked as a court reporter, opened *Bleak House* in 1852 in the fog round Chancery and built it round Jarndyce v Jarndyce, a case about a will that drags on until the costs eat the whole estate. The Judicature Acts of 1873 and 1875 put an end to the separate courts: one judge now applies both bodies of rules. The rules themselves did not merge. A trust, an injunction and tracing are still equity, still discretionary, still about conscience, and still the part of English law the rest of the world borrowed most.
+!exam Set out trust problems in this order: is there a valid trust (the three certainties, and is it constituted)? What duty was broken? What remedy follows: a personal account, or a proprietary claim by tracing? Say which, and why it matters that the trustee may be bankrupt.
+>>>
+F: \text{share}=\frac{\text{contribution}}{\text{price}} :: a resulting trust follows the money in
+F: \frac{\text{trust money in}}{\text{all money in}} :: the proportionate share of a mixed fund
+F: \text{charity receives}=\frac{g}{1-b} :: Gift Aid grosses a gift up at the basic rate
+F: V_0=\frac{V}{(1+r)^n} :: what an interest payable later is worth now
+W: "The trustee owns it, so it is hers." She has the title; the benefit was never hers.
+W: Thinking the beneficiary must prove a loss. For a profit made out of the position there need be no loss at all.
+W: Treating a trust like a contract. Nobody bargained, and a beneficiary who is three years old still has rights.
+N: [2] A deposit of 75 000 towards a price of 250 000. The resulting share, as a percentage? = 30 ~ 0.12
+N: [2] Trust money 40 000 and the trustee's own 20 000 in one account; he spends 30 000. Under first in, first out, how many pounds of it are the trust's? = 10000 ~ 40.0
+N: [2] The same facts, by the proportionate rule. How many pounds? = 20000 ~ 80.0
+N: [2] A gift of 400 pounds under Gift Aid at a basic rate of 20 per cent. What does the charity receive, in pounds? = 500 ~ 2.0
+N: [2] And a 45 per cent taxpayer claims back the difference on that grossed-up gift. How many pounds? = 125 ~ 0.5
+N: [2] Bought for 8000, sold for 29 000, allowance 3500. How many pounds must be accounted for? = 17500 ~ 70.0
+N: [2] 500 000 lent; unsecured creditors get 6.2 pence in the pound. How many pounds without a trust? = 31000 ~ 120.0
+N: [2] A fund of 50 000 payable in 9 years, money earning 5 per cent a year. Its value now, in pounds? Give your answer to 3 significant figures. = 32230.4 ~ 60.0
+N: [2] A trustee charges 0.75 per cent a year on a fund of 2 000 000. How many pounds in one year? = 15000 ~ 60.0
+C: [1] A trustee holds | the benefit and the use | *the legal title | nothing at all | the tax bill | The benefit belongs to the beneficiary.
+C: [2] "The bulk of my estate" fails for want of certainty of | the people meant | *subject matter | the words | a signature | Nobody can say which part.
+C: [2] A fiduciary who profits honestly, leaving the trust better off, | keeps it as a reward | *must account for it | is fined | pays tax | No profit from the position.
+C: [2] Taking money out in the order it went in is the rule in | the Chancellor's own court | *Clayton's Case | the Wills Act | Foskett | Devaynes v Noble, 1816.
+C: [2] Beneficiaries all of age and together entitled to the whole fund may | sue the settlor | *end the trust | change the tax | do nothing | The fund is theirs already.
+C: [2] Money lent for one purpose only, which fails, is | the company's to keep for ever | *held on trust for the lender | a plain gift | an ordinary debt | It never joined the general pot.
+C: [2] Where equity and the common law conflict, equity | waits its turn | *prevails | is ignored | loses | Settled in 1615.
+X: [2] A sum $s$ due in $n$ years, money earning $r$ a year. What is it worth now? (in n,r,s) = s/(1+r)^n
+X: [2] Trust money $t$ and the trustee's own $w$ are mixed. What share of a thing bought from the account is the trust's? (in t,w) = t/(t+w)
+Q: [4] A trustee of your family's fund invests it in his brother-in-law's company. The fund doubles. You are unhappy. What can you argue, and what would you get?
++ conflict of interest: he must not be on both sides :: conflict|both sides|interest|loyal
++ no profit rule: any gain to him out of the position is held for the fund :: profit|account|gain|held for
++ good faith and a gain are no defence :: honest|good faith|no defence|still
++ remedy: account for his profit, or trace into what the money bought :: account|trace|proprietary|remedy
+A: The first argument is conflict: a trustee may not put himself in a position where his duty to us and his own interest pull in different directions, and a family company does exactly that. The second is profit: anything he gains out of being our trustee, a fee, a share, a favour, he holds for us. It is no answer that he was honest or that the fund did well, because equity keeps the rule absolute so that excuses are never weighed. What we would get is an account of his profit, and if his gain is still identifiable we can trace into the asset itself, which matters if he is bankrupt.
+Q: [3] Why does a proprietary claim by tracing matter so much more than a claim for the money?
++ a personal claim is worthless if the trustee is bankrupt :: bankrupt|insolven|worthless|nothing
++ a proprietary claim takes the asset ahead of ordinary creditors :: ahead|priority|creditors|asset
++ it also takes any rise in value :: rise|gain|increase|profit|value
+A: A claim to be paid is only as good as the person who must pay, and a trustee who has lost trust money is often bankrupt, so the beneficiaries would stand in the queue with everybody else. A proprietary claim says that the thing bought with the money is theirs, so it is taken out of the estate before the ordinary creditors are paid at all. It also carries the increase: if the money bought shares that trebled, the beneficiaries take the shares, not the original sum with interest.
+
+
+== lw-6-2
+S: In 1836 a woman in London was shut out of the house where her three sons were, and the law of England gave her no way back in: they were their father's. Her name was Caroline Norton, and what she did about it is at the end of this lesson. Today the first question an English court asks about a child is not whose he is but what is best for him. The second half of this lesson is about the other end of life, where the arithmetic is sharper than most people expect: in England a surviving husband or wife does not simply inherit everything, and a friend who signs a will as a witness loses whatever that will gave her. Both halves turn on one idea, that the family is where law is least willing to leave things to the bargain people struck.
+<<<
+## What a wedding does
+!def Marriage and civil partnership | A status, not a contract: it is entered in a prescribed form and can only be ended by a court. It changes tax, next of kin, pensions, immigration, inheritance, and, above all, what a court may order when it ends.
+!warn There is no such thing as common law marriage in England. Two people who live together for thirty years have, as such, no claim on each other's property, no right to maintenance and nothing on intestacy. Surveys keep finding that about half the population believes the opposite.
+### Worked example 1: the same couple, two sets of rules
+Sam and Jo have been together 25 years, never married; the house and savings of 800 000 pounds are in Sam's name. Sam dies without a will, leaving two adult children.
+Step 1. Married: Jo takes the personal chattels, a fixed statutory legacy of 322 000 pounds, and half of what is left: $322\,000+\frac{800\,000-322\,000}{2}=5.61\times10^{5}$ pounds.
+Step 2. Unmarried: Jo takes nothing under the intestacy rules. The children take the whole 800 000, that is $4\times10^{5}$ each.
+Step 3. Jo's only route is a claim under the Inheritance (Provision for Family and Dependants) Act 1975, as a cohabitant of at least two years, for what she reasonably needs for her maintenance. She must sue her partner's children to get it, within six months.
+### Worked example 2: dividing it up on divorce
+A marriage of twenty years ends. Assets: 1 200 000 pounds, of which 400 000 came to one spouse as an inheritance and was kept separate.
+Step 1. Needs come first, especially housing for the children. If needs can be met from the rest, the court shares the **matrimonial** property, what the parties built together, equally: $\frac{1\,200\,000-400\,000}{2}=4\times10^{5}$ pounds each.
+Step 2. So one leaves with 400 000 and the other with 800 000. Since White v White (2000) the homemaker's contribution counts as much as the earner's, which is why the figures look like this and did not before.
+Step 3. If needs cannot be met, the inherited money is drawn on too. There is no formula, and that is deliberate; it is also why two judges can differ by a hundred thousand pounds on the same facts, and why most couples settle.
+### Worked example 3: the arithmetic of a child
+!key The Children Act 1989 makes the child's welfare the court's **paramount** consideration: not the first among several things, the thing. Parents have responsibility, not rights.
+Money, unlike welfare, is done by formula. A parent's gross income is 700 pounds a week; two children; they stay with him 60 nights a year.
+Step 1. The basic rate for two children is 16 per cent of gross weekly income in this band: $700\cdot0.16=112$ pounds a week.
+Step 2. Between 52 and 103 nights a year a seventh comes off: $112\cdot\frac{6}{7}=96$ pounds.
+Step 3. Over a year that is $96\cdot52=4990$ pounds. Notice what the formula has done to the night of the 52nd stay: one extra night there changes the yearly figure by sixteen pounds a week. Any rule with a cliff edge in it gets argued about at the edge.
+## What happens to what you own
+!def A valid will (Wills Act 1837, section 9) | In writing; signed by the testator; in the presence of two witnesses present at the same time; who each then sign. Section 15: a witness, or a witness's spouse, loses any gift the will makes to them, though the will itself stands.
+### Worked example 4: the friendly neighbour
+A will leaves 90 000 pounds to a neighbour, 30 000 to a charity and the rest, 180 000, to a nephew. The neighbour signed as one of the two witnesses.
+Step 1. The will is valid: two witnesses signed.
+Step 2. The neighbour's gift is void under section 15. She gets nothing.
+Step 3. The 90 000 falls into residue, so the nephew takes $180\,000+90\,000=2.70\times10^{5}$ pounds. The rule is three hundred years old and still catches people every year, because the people in the room are, naturally, the people you trust.
+### Worked example 5: what the state writes for you
+Intestacy, England and Wales, spouse and children. Estate 800 000 pounds after debts.
+Step 1. Spouse: chattels, 322 000, and half the residue, as in example 1: 561 000.
+Step 2. The other half is split between the children: $\frac{800\,000-322\,000}{4}=1.20\times10^{5}$ pounds each.
+Step 3. With no children, the spouse takes everything. With no spouse, it runs down a fixed ladder: children, parents, siblings, grandparents, uncles and aunts, and then the Crown. Nothing goes to a partner, a stepchild or a friend. Roughly half of adults in Britain have no will.
+## The tax at the end
+!def Inheritance tax | On death, 40 per cent of the estate above the nil-rate band of 325 000 pounds, plus a residence band of up to 175 000 where a home passes to children or grandchildren. Anything left to a spouse or to charity is exempt, and unused bands pass to the surviving spouse.
+!fig {"t":"chart","x":[0,1200],"y":[0,300],"lx":"estate, thousands of pounds","ly":"tax, thousands","h":245,"xt":[[325,"325"],[500,"500"],[1000,"1000"]],"yt":[[100,"100"],[200,"200"]],"c":[{"f":"0","col":"blue","from":0,"to":500,"lab":"nothing to pay","at":230,"dx":0,"dy":-16},{"f":"0.4*(x-500)","col":"red","from":500,"to":1200,"lab":"two fifths of the rest","at":700,"dx":-50,"dy":-34}]} | One person with a house passing to children. The tax does not creep up; it starts at a line and then rises at a steady two fifths.
+### Worked example 6: a house and two bands
+An estate of 900 000 pounds, including a home left to the children.
+Step 1. Bands: $325\,000+175\,000=5\times10^{5}$ pounds free.
+Step 2. Taxable: $900\,000-500\,000=4\times10^{5}$, and the tax is $400\,000\cdot0.4=1.60\times10^{5}$ pounds.
+Step 3. Now take a married couple who leave everything first to each other. The survivor has both sets of bands, so a million passes free and the same family pays nothing. Two identical estates, two very different bills, decided by paperwork. Taper rules claw the residence band back above two million, at a pound for every two.
+### Proof
+A charity rate: if at least a tenth of the taxable estate goes to charity, the rate on the rest falls from 40 per cent to 36.
+**Claim.** Anyone already leaving more than one twenty-fifth of the taxable estate to charity should raise the gift to a tenth: the family receives at least as much.
+Let the taxable estate be $E$ and the gift $cE$, with $0\le c<1$. The family receives what is left after the gift and the tax:
+$$H(c)=E(1-c)(1-r),\qquad r=\begin{cases}0.40,&c<0.1\\ 0.36,&c\ge0.1\end{cases}$$
+At the threshold, $H(0.1)=E\cdot0.9\cdot0.64=0.576E$. Below it, $H(c)=0.6E(1-c)$, which is decreasing in $c$. So for $c<0.1$ we have $H(c)\le H(0.1)$ exactly when $0.6(1-c)\le0.576$, that is when $1-c\le0.96$, that is when $c\ge0.04=0.04$. For any such $c$, moving the gift up to a tenth leaves the family no worse off and the charity better off by $E(0.1-c)$. $\blacksquare$
+!note The claim says nothing about whether 0.04 is a sensible place to give from. It says that between a twenty-fifth and a tenth there is a stretch where everyone, family and charity, can be made better off, and the Treasury pays for it. Tax rules with a step in them always have such a stretch.
+### Worked example 7: can you cut out your own child?
+Step 1. England: yes, in principle. Freedom of testation is the starting point, qualified by the 1975 Act, under which a child, spouse or dependant may ask a court for reasonable provision. For an adult child that is maintenance only, and the claim often fails.
+Step 2. France: no. The *réserve héréditaire* reserves a fixed share for the children. With three or more children the reserve is three quarters: on an estate of 600 000 that is $600\,000\cdot0.75=4.50\times10^{5}$, or $1.50\times10^{5}$ each, and only $1.50\times10^{5}$ is yours to leave as you like.
+Step 3. Scotland has legal rights over moveable property; most of the United States follows England; Islamic law sets fixed shares in the Qur'an. Here is what nobody can tell you: whether forced shares hold families together or lock them into quarrels for a generation. The evidence is thin, because you cannot run the experiment.
+### Going deeper: the woman who changed the law she could not use
+Caroline Norton, born in 1808, a granddaughter of the playwright Richard Brinsley Sheridan, married George Norton in 1827. The marriage went badly. In 1836 he brought an action against the Prime Minister, Lord Melbourne, alleging adultery with her; the jury threw it out within minutes. She was ruined by the publicity and, worse, he kept their three sons and she had no right even to see them. In English law a married woman had no separate legal person: she could not own property, could not sue, could not make a will, and her earnings, including the money she made by writing, were her husband's. So she wrote. Her pamphlet on the natural claim of a mother to the custody of her infant children went to members of Parliament, and in 1839 Thomas Talfourd's Custody of Infants Act let a mother of good character petition for custody of children under seven. It was little, and it was the first crack. In 1842 her youngest son William died after a fall from a horse; she arrived too late. She kept writing, including an open letter to the Queen in 1855 on the divorce bill then before Parliament, and her arguments run through the Matrimonial Causes Act 1857 and the Married Women's Property Acts of 1870 and 1882. She did not get the benefit of any of it. She also never argued for equality between the sexes, only that a mother and a wife should not be legally invisible, which tells you how far there was to go.
+!exam Family questions are answered in a fixed order: status first (married, civil partners, cohabiting?), then the child's welfare, then needs, then sharing, then tax. Say which rules are **discretionary** and which are **formulaic**, and never assume the English answer is the usual one.
+>>>
+F: \text{spouse}=322\,000+\tfrac12(E-322\,000) :: intestacy with children
+F: \text{tax}=0.4\,(E-B) :: inheritance tax above the bands
+F: \text{basic rate}=0.16\,w\cdot\tfrac{6}{7} :: two children, with 52 to 103 nights of care
+F: \text{reserve}=\tfrac34 E :: the French share for three children or more
+W: "We have lived together for years, so I am as good as married." In England you are not, for any purpose that matters.
+W: Confusing the inheritance tax bands with the estate. The 40 per cent bites only on what is above them.
+W: Asking a beneficiary to witness your will. The will survives; the gift does not.
+N: [2] Estate 800 000, statutory legacy 322 000, spouse and children. What does the spouse take, in pounds? = 561000 ~ 2200.0
+N: [2] And each of two children? Give your answer to 3 significant figures. = 119500.0 ~ 600.0
+N: [2] Assets 1 000 000 of which 300 000 is inherited and kept out. An equal share of the rest, in pounds? = 350000 ~ 1400.0
+N: [2] Gross weekly income 600 pounds, two children, no shared care. The weekly figure, in pounds? = 96 ~ 0.38
+N: [2] The same, with 60 nights a year of care. In pounds a week? Give your answer to 3 significant figures. = 82.2857 ~ 0.06
+N: [2] Nil-rate band 325 000, residence band 175 000, estate 1 100 000. The tax, in pounds? = 240000 ~ 960.0
+N: [2] A married couple leave all to each other; on the second death both sets of bands apply. How many pounds pass free of tax? = 1000000 ~ 4000.0
+N: [2] Taxable estate 500 000, a tenth to charity at the lower rate. What does the family get, in pounds? = 288000 ~ 1200.0
+N: [2] France, estate 900 000, two children, reserve two thirds. What is free to leave as you like, in pounds? = 300000 ~ 1200.0
+C: [1] A couple who live together for fifteen years and never marry are | married in the eyes of the law | *not married at all | married for tax | half married | There is no common law marriage in England.
+C: [2] The first question a court asks about a child is | which parent has the better house | *what is best for the child | who pays | who asked first | Welfare is paramount.
+C: [2] A friend who witnesses your will and is left 90 000 pounds | takes it in full as written | *loses the gift | shares it | gets half | Section 15 of the Wills Act.
+C: [2] On intestacy a spouse with children takes chattels, a fixed legacy and | the whole of the rest | *half the rest | nothing more | a third | The children take the other half.
+C: [2] Inheritance tax at two fifths is charged | after the very first pound | *above the bands | on everything | on gifts only | The nil-rate bands come off first.
+C: [2] France reserves a share for children; England | does exactly the same for every child | *lets you choose, with claims | forbids wills | taxes it harder | Freedom of testation, with a safety net.
+C: [2] Child maintenance under the formula falls when the child | goes to a private school | *stays more nights | is older | moves away | Shared care comes off in bands.
+X: [2] An estate $a$, bands $b$ free, rate $r$. What is the tax? (in a,b,r) = r*(a-b)
+X: [2] A reserved share, fraction $f$ of an estate $a$, split between $k$ children. What does one child get? (in a,f,k) = a*f/k
+Q: [4] Two friends own a flat together, one having paid the whole deposit, and they have no written agreement. They fall out. How should a court approach it, and what would you have told them to do?
++ joint names start from equal shares, sole name must be proved :: joint|sole|equal|names
++ a resulting trust follows the money put in :: deposit|contribut|resulting|paid in
++ what they said and did can show a different common intention :: intention|conduct|said|agreed
++ a declaration of trust in writing settles it :: declaration|writing|deed|agreement|document
+A: The first question is whose name is on the title. In joint names the starting point is equal beneficial shares, and whoever wants a different answer must show it. In one name alone the other must prove a trust, and the obvious route is the deposit, because money put towards the price raises a resulting trust in that proportion. Against that a court will look at what they said and how they ran their money, since a common intention can change the shares either way. What they should have done takes one page: a declaration of trust in writing, signed, saying who owns what share, which would have ended the argument before it started.
+Q: [3] Why does England let a court decide how to divide property on divorce, instead of using a formula as it does for child maintenance?
++ cases differ too much: length, children, health, earning power :: differ|length|children|health|earning
++ discretion lets needs be met, especially housing :: needs|housing|meet|flexib
++ the price is uncertainty, cost and settling in the shadow of it :: uncertain|cost|settle|unpredict
+A: Marriages differ in ways money alone cannot capture: how long they lasted, who gave up a career, who is ill, who the children live with and what houses cost where they live. A formula that fitted one of these would be cruel in the next, so Parliament left the court a wide discretion with needs, sharing and compensation as its guides. The price is that nobody can say in advance what a judge will order, so advice is expensive and most couples settle somewhere in the middle of a range, which is a formula of a rougher kind.

@@ -174,3 +174,172 @@ Q: [3] Show that the sphere cannot be squashed into the plane without folding, t
 + $x\ne-x$ on the sphere :: -x|opposite|different
 + so two different points have the same image :: same
 A: By Borsuk–Ulam there is a point $x$ with $f(x)=f(-x)$. On the sphere $x$ and $-x$ are different points. So two different points go to the same place. That is why every flat map of the whole Earth must tear or overlap somewhere.
+
+== to-5-1
+S: An ant lives on a surface and cannot leave it. It has never seen the surface from outside. Can it find out whether it lives on a plane, on a ball or on a saddle? Yes: with a ruler, a protractor and a big triangle. You do the same when you fold a slice of pizza so that the tip does not droop. And at the end stands a sum that ties bending, which can be anything at all, to the number of holes, which nobody can change.
+<<<
+## Bend and curve
+!def Gaussian curvature | At a point there is a direction in which the surface bends most and one in which it bends least; they stand at right angles. $K=k_1k_2$ with $k=\frac1r$, the sign telling to which side. Ball: $\frac1{R^2}$. Cylinder: $\frac1r\cdot0=0$. Saddle: negative.
+!thm Theorema egregium (Gauss, 1827) | $K$ can be found from inside, by measuring lengths **on** the surface alone. So it does not change when one bends without stretching.
+### Worked example 1: the pizza
+Why does the slice stop drooping if you fold it lengthwise?
+Step 1. The flat slice has $K=0$. Dough hardly stretches. So $K$ stays 0.
+Step 2. If it bends across, $k_1\neq0$, then $k_2$ along the slice **must** be 0.
+Step 3. So it stays straight to the tip. Corrugated iron, tape measures and blades of grass do the same.
+### Worked example 2: no map is true
+Can one lay a piece of the globe flat without stretching it?
+Step 1. Globe: $K=\frac1{R^2}$ with $R=6371$ km. Plane: 0.
+Step 2. If one could, then $K$ would stay the same. It does not. So **no** map keeps all lengths, no matter how clever it is.
+Step 3. How large is the error? A circle on the ball with radius $r$ has the circumference $2\pi R\sin\frac rR$. For $r=1000$ km: $6260$ km instead of $6280$: 0.4% are missing. In a town one never notices it, on an atlas always.
+## Triangles that know
+!thm Gauss–Bonnet, small | For a triangle of shortest lines: $\;\alpha+\beta+\gamma-\pi=\int K\,dA$.
+### Worked example 3: a triangle on the globe
+From the North Pole down to the equator, a quarter of the way along it, back up. Angles? Area?
+Step 1. Three right angles: $270°$. Too much by $\frac\pi2$.
+Step 2. $\frac{A}{R^2}=\frac\pi2$: $A=\frac\pi2R^2$, one eighth of the ball ($4\pi R^2$) ✓.
+Step 3. A triangle with sides of 100 km has some 4330 km²: excess $\frac{4330}{6371^2}$ rad $=22.0$ seconds of arc. Surveyors of the nineteenth century had to take this into account.
+!fig {"t":"draw","h":220,"e":["ring 90 105 66 blue","curve 90 39 46 70 52 118 red","curve 90 39 134 70 128 118 red","curve 52 118 90 142 128 118 red","text 90 194 blue |K > 0: more than 180°","line 190 145 290 145 red","line 190 145 240 58 red","line 290 145 240 58 red","text 240 194 ink |K = 0: just 180°","curve 340 145 390 122 440 145 red","curve 340 145 386 122 390 58 red","curve 440 145 394 122 390 58 red","text 390 194 gold |K < 0: less"]} | Three worlds, three triangles. The ant only has to add three angles.
+### Worked example 4: carry an arrow round
+Hold a spear so that it always points the same way as you walk along the triangle of example 3. When you are back it has turned. By how much?
+Step 1. At the pole it points down towards your path. Down to the equator: it points on, south. Along the equator: always south. Back up: always south, that is backwards.
+Step 2. At the pole: it lies along the second path, 90° away from where it was.
+Step 3. Turned by $\int K\,dA=\frac\pi2$. So one can feel curvature without triangles. In Einstein's theory it is just this turning, of arrows in spacetime, which we call gravity. A gyroscope in orbit round the Earth measured it: 6.6 seconds of arc a year.
+## All together
+!thm Gauss–Bonnet, large | For a closed surface: $\;\int K\,dA=2\pi\chi$, with Euler's number $\chi=2-2g$ for $g$ holes.
+### Worked example 5: check it with a ball and a ring
+Step 1. Ball: $\frac1{R^2}\cdot4\pi R^2=4\pi=2\pi\cdot2$ ✓. The size falls out.
+Step 2. Ring: 0. Outside it curves like a ball, inside like a saddle, and both must cancel exactly: $+4\pi$ and $-4\pi$.
+Step 3. Now dent the ball. New hollows, new saddles, everything changes. But the sum stays $4\pi$, however much one hammers. Only when one **drills** does it jump, by $-4\pi$.
+### Worked example 6: corners count too
+On a cube all faces are flat. Where is the $4\pi$?
+Step 1. At each corner three right angles meet: $270°$. Missing from $360°$: $90°=\frac\pi2$.
+Step 2. 8 corners: $8\cdot\frac\pi2=4\pi$ ✓. Descartes knew this around 1630.
+Step 3. A football of 12 pentagons and 20 hexagons: at each of 60 corners $360-108-120-120=12°$. $60\cdot12°=720°=4\pi$ ✓. Whoever makes a paper hat with a cone out of a disc has put all the curvature into one point.
+### Going deeper: the lecture that was too good
+On 10 June 1854 Bernhard Riemann, twenty-seven, poor and shy, had to give a trial lecture in Göttingen so as to be allowed to teach. He had offered three subjects. Usually one takes the first. Gauss, seventy-seven and ill, picked the third, for which Riemann had prepared hardly anything: "On the hypotheses which lie at the bases of geometry". He worked at it for weeks and nearly broke down. Then he stood in front of professors most of whom were no mathematicians, and explained almost without formulas that space can have as many dimensions as you like, that it can be curved, from inside and without anything around it, and that we must **measure** which geometry the world has. At very small distances, he said, it might be quite different. Perhaps what bends it are the forces that bind matter. Weber told later how Gauss walked home and spoke with an excitement that was rare in him. Hardly anyone else had understood it. It was printed when Riemann was already dead, at thirty-nine, of tuberculosis. In 1912 Einstein begged his friend: "Grossmann, you must help me, or else I'll go crazy." Grossmann looked in the library. It was all there.
+!exam To find $K$: two radii at right angles, with signs. For sums over a whole surface **do not integrate**: count holes.
+>>>
+F: K=k_1k_2 :: curvature from the two extreme bendings
+F: \alpha+\beta+\gamma-\pi=\int K\,dA :: what a triangle has too much or too little
+F: \int K\,dA=2\pi\chi :: over a closed surface it counts holes
+F: \sum(2\pi-\text{angles at the corner})=2\pi\chi :: the same for solids with edges
+W: "A cylinder is curved." It is bent, but $K=0$: an ant on it finds nothing amiss with small triangles.
+W: "If the angles add up to 180° in one triangle, the world is flat." Only there. One has to try it everywhere.
+W: "Curved" needs no outside into which it is curved.
+N: [2] $K$ of a ball with $R=2$ m, in 1/m²? = 0.25 ~ 0.001
+N: [2] At a saddle the radii are 2 and 5, on opposite sides. $K$? = -0.1 ~ 0.0004
+N: [2] A triangle on a ball with $R=1$ has the angles 100°, 90° and 80°. Its area? Give your answer to 3 significant figures. = 1.5708 ~ 0.006
+N: [2] $\int K\,dA$ for a surface with 3 holes, divided by $\pi$? = -8 ~ 0.032
+N: [2] How many degrees are missing at a corner of a regular tetrahedron? = 180 ~ 0.72
+N: [2] At a corner of an icosahedron (5 triangles)? = 60 ~ 0.24
+N: [2] How many corners must a solid have if 30° are missing at each (no holes)? = 24 ~ 0.096
+N: [2] A cone is made from a disc with a sector of 120° cut out. How many degrees does an arrow turn when carried round the tip? = 120 ~ 0.48
+N: [2] On a ball with $R=6371$ km: what does the area of a triangle measure whose excess is 1°, in 1000 km²? Give your answer to 3 significant figures. = 708.423 ~ 0.6
+C: [1] Gaussian curvature of a cylinder is | 1/r | *0 | negative | 1/r² | One direction is straight.
+C: [2] A sheet of paper cannot be laid smoothly on a ball because | paper is stiff | *bending does not change K | balls are round | it is too small | 0 is not 1/R².
+C: [2] In a triangle on a saddle the angles add up to | 180° | more | *less than 180° | 360° | K below zero.
+C: [2] If one dents a ball the integral of $K$ | grows | falls | *stays the same | vanishes | It counts holes only.
+C: [2] A folded slice of pizza stays stiff because | the crust holds it | *bent one way it cannot bend the other way as well | it is cold | cheese sticks | K must stay 0.
+C: [2] On a cube the curvature sits | in the faces | in the edges | *in the corners | nowhere | An edge can be unfolded flat.
+C: [2] An ant can find the curvature by | looking from outside | *adding angles or comparing the circumference and radius of circles | weighing | nothing | From inside.
+X: [2] A surface with $g$ holes. $\int K\,dA$? (in g) = 2*pi*(2-2*g)
+X: [2] Circumference of a circle with radius $r$ (measured on the surface) on a ball of radius $R$? (in r,R) = 2*pi*R*sin(r/R)
+Q: [4] Explain why every flat map of the Earth is false somewhere.
++ flat K=0, sphere K=1/R^2 :: 0|1/R|curvature
++ theorema egregium: K from lengths, unchanged if lengths are kept :: lengths|egregium|inside|stretch
++ so lengths cannot all be kept :: cannot|impossible|not all
++ example: Greenland, areas or angles :: Greenland|area|angle|Mercator
+A: The plane has the curvature 0, the globe $\frac1{R^2}$. Gauss showed that the curvature can be worked out from lengths within the surface. A map that keeps all lengths would thus have to have the same curvature as the globe, and it has not. So each map stretches somewhere. One can choose what stays right: Mercator keeps angles, but makes Greenland as large as Africa.
+Q: [3] Check $\sum(\text{missing angles})=720°$ for an octahedron.
++ 6 corners, 4 triangles each :: 6|4|corners
++ 360-240=120 :: 120|240
++ 6*120=720 :: 720
+A: At each corner four equilateral triangles meet, that is $4\cdot60°=240°$. So $120°$ are missing. The octahedron has 6 corners, and $6\cdot120°=720°$, as it must be for a surface without holes.
+
+
+== to-5-2
+S: An island in the sea. Count its peaks, its lakes with their deepest points, and its passes. Whatever the island looks like: peaks − passes + pits = 1. Every time, on every island on Earth, without an exception. James Clerk Maxwell wrote this down in 1870 in a paper "On hills and dales". Behind it lies an idea that carries from hiking maps to the shape of space in many dimensions: a height tells you the shape.
+<<<
+## Three kinds of level place
+!def Critical points | Where $\nabla h=0$. With the second derivatives $D=h_{xx}h_{yy}-h_{xy}^2$: $D>0$, $h_{xx}<0$: **peak**. $D>0$, $h_{xx}>0$: **pit**. $D<0$: **pass** (saddle). The **index** is the number of directions downhill: pit 0, pass 1, peak 2.
+### Worked example 1: read a landscape
+$h=x^3-3x+y^2$. Where is it level, and what is there?
+Step 1. $3x^2-3=0$, $2y=0$: $(1,0)$ and $(-1,0)$.
+Step 2. $h_{xx}=6x$, $h_{yy}=2$, $h_{xy}=0$: $D=12x$.
+Step 3. $(1,0)$: $D=12$, $h_{xx}=6>0$: pit, height −2. $(-1,0)$: $D=-12$: pass, height 2. Water poured into the pit runs out over the pass when it is 4 deep.
+## The flood
+### Worked example 2: let the water rise
+Take an island (or the whole Earth as a ball) and let the sea rise from the deepest point. What happens to the flooded part?
+Step 1. At a pit: a new pool. Euler's number $\chi$ of the flooded part: $+1$.
+Step 2. At a pass: two arms of water meet, so a strip is added: $-1$ (either two pools become one, or a ring closes around land). At a peak: the last hole is filled by a disc: $+1$.
+Step 3. When all is under water: pits − passes + peaks $=\chi$. For the whole ball: **2**. Island: take the sea as one more pit: $1$ is left for the rest.
+!thm Morse | For every height function on a closed surface with only such level points: $\;\#\text{pits}-\#\text{passes}+\#\text{peaks}=\chi=2-2g$.
+!fig {"t":"draw","h":260,"e":["ring 110 130 100 blue","ring 110 130 26 blue","disc 110 30 5 red","disc 110 104 5 gold","disc 110 156 5 gold","disc 110 230 5 t","text 140 18 red |peak","text 248 104 gold |pass","text 248 156 gold |pass","text 138 244 t |pit","dash 116 104 226 104 dim","dash 116 156 226 156 dim","text 360 60 ink |standing ring:","text 360 90 t |1 pit","text 360 116 gold |− 2 passes","text 360 142 red |+ 1 peak","line 310 158 410 158 ink","text 360 178 ink |= 0, one hole"]} | A ring standing upright. Going up by water you meet four level places, and their count already knows the hole.
+### Worked example 3: a mountain with three peaks
+An island has 3 peaks and no lake. How many passes at least?
+Step 1. peaks − passes + pits = 1: $3-s+0=1$.
+Step 2. $s=2$. Exactly two, not "at least".
+Step 3. With 3 peaks and 2 lakes: 4 passes. A walker who has found all peaks and lakes on the map can calculate how many passes there are before he sees them.
+### Worked example 4: how many level places are needed?
+On a ring (torus): how few critical points can a height have?
+Step 1. For each dimension one needs at least as many as there are holes of this dimension: $\#\text{index }k\ge b_k$. Ring: $b=(1,2,1)$.
+Step 2. So at least 4. The standing ring has 4 ✓. A surface with $g$ holes: $2+2g$.
+Step 3. Turned round: if there is a height function with only **two** level points, then the surface is a ball (Reeb). In 1956 Milnor found in this way a seven-dimensional thing that is a ball by its shape, but on which one cannot calculate as on the usual one: the first *exotic sphere*.
+## Arrows
+!def Index of a zero | A field of arrows with an isolated zero: go round it once and count how many times the arrow turns. Source, sink, whirl: $+1$. Saddle: $-1$.
+!thm Poincaré–Hopf | On a closed surface the indices of all zeros add up to $\chi$, for **every** field.
+### Worked example 5: the wind and the passes
+Show how Morse's sum comes from this.
+Step 1. Take as arrows the way downhill, $-\nabla h$. Zeros: just the level points.
+Step 2. Peak: source, $+1$. Pit: sink, $+1$. Pass: $-1$.
+Step 3. Sum $=\chi$ ✓. And for wind on a ball: 2. So there is always a place without wind. On the ring one can comb everything flat: all arrows once round. (Fusion reactors are therefore rings and not balls: field lines that never meet a wall.)
+### Worked example 6: an index by hand
+$F=(x^2-y^2,\;2xy)$. Which index has the zero at 0?
+Step 1. As a complex number: $z^2$.
+Step 2. On the circle $z=e^{it}$: $F=e^{2it}$. While one goes round once the arrow turns **twice**. Index 2.
+Step 3. So a ball can have a wind with a **single** calm place. The field of an electric dipole seen from very near looks like this. And $(x,-y)=\bar z$: $e^{-it}$: index $-1$, a pass ✓.
+### Worked example 7: fingertips
+The lines of a fingerprint have no arrowheads: after half a turn a line looks the same. What indices are there?
+Step 1. A **loop**: round it the line turns by 180° forwards: $+\frac12$. A **delta** (triangle): $-\frac12$.
+Step 2. On a fingertip lines come in from the joint across and go round the tip in an arch: along the edge the direction turns so that the sum is fixed. For whole hands: loops − deltas is the same in all people with five fingers.
+Step 3. Lionel Penrose found this in the 1960s: on a hand, deltas = loops + number of fingers − 1 (a whorl counts as two loops). A policeman can check it with ink. Topology is on your hand.
+### Going deeper: a lieutenant with a bad leg
+Marston Morse had seen in 1925 that heights know shapes. Nobody took it much further. Raoul Bott was an engineer from Hungary, by way of Slovakia and Canada, who came to Princeton in 1949 to write about electrical networks. He heard Morse talk and went over to mathematics. In 1957 he applied the idea to something with infinitely many dimensions: all the paths on a group of turns, with length as the height. The level points are the shortest lines. From counting them came something that nobody had believed: the shapes of the groups of turns repeat, in high dimensions, with the **period 8**, for ever. Stephen Smale took Morse's mountains in 1960, on the beach at Rio, and proved Poincaré's conjecture in all dimensions from five upwards: he cut every shape into handles and took them off again, one by one. Asked later by a government office why he had worked at the seaside with public money, he said that his best work had been done on the beaches of Rio. It was true. In 2003 Perelman closed the last gap, dimension three, with another landscape again: he let space itself flow downhill.
+!exam Critical points: gradient zero, then $D$. At the end always test with peaks − passes + pits. If it is not right, you have missed one.
+>>>
+F: \#\text{pits}-\#\text{passes}+\#\text{peaks}=\chi :: on a closed surface
+F: \text{peaks}-\text{passes}+\text{pits}=1 :: on an island (without the sea)
+F: \sum\text{index}=\chi :: Poincaré and Hopf, for every field of arrows
+F: D=h_{xx}h_{yy}-h_{xy}^2 :: above 0 peak or pit, below 0 pass
+W: $D=0$ says nothing. $x^4+y^4$ has a pit there, $x^3$ none.
+W: "Index 2 = two directions uphill." No: **downhill**. A peak has index 2.
+W: Forgetting the sea. For an island 1, for the whole ball 2.
+N: [2] An island has 5 peaks and 2 lakes. How many passes? = 6 ~ 0.024
+N: [2] On the whole Earth (as a ball) there are 100 peaks and 40 pits. How many passes? = 138 ~ 0.55
+N: [2] $h=x^2+4xy+y^2$. $D$ at zero? = -12 ~ 0.048
+N: [2] $h=x^3-12x+y^2$: height of the pit? = -16 ~ 0.064
+N: [2] A surface with 2 holes: at least how many level places? = 6 ~ 0.024
+N: [2] A wind on a ball has two whirls and one saddle. What is the sum of the indices of the remaining zeros? = 1 ~ 0.004
+N: [2] Index of the zero of $z^3$? = 3 ~ 0.012
+N: [2] A hand has 5 fingers and 4 loops in all. How many deltas? = 8 ~ 0.032
+N: [2] $h=\cos x+\cos y$ on the ring (both from 0 to 2π). How many passes? = 2 ~ 0.008
+C: [1] At a pass one goes downhill in | no direction | *one pair of opposite directions | all directions | three directions | Index 1.
+C: [2] When the rising water reaches a pass, Euler's number of the flooded part | rises by 1 | *falls by 1 | stays | doubles | A strip is added.
+C: [2] A height with exactly two level points exists only on | rings | *balls | planes | all | Reeb's theorem.
+C: [2] On a ring there can be a wind without a calm place because | it is smaller | *its Euler number is 0 | wind is weak | it has a hole for air | The indices can be none at all.
+C: [2] The index of a whirl is | −1 | 0 | *+1 | 2 | The arrow turns once with you.
+C: [2] Each new peak on an island without new lakes needs | nothing | *a new pass | a new pit | a new river | The sum stays 1.
+C: [2] Half indices are possible for fingerprints because | skin is soft | *lines have no direction | they are small | there are ten fingers | After 180° a line looks the same.
+X: [2] An island with $p$ peaks and $s$ passes. How many pits (lakes)? (in p,s) = 1-p+s
+X: [2] The least number of level points on a surface with $g$ holes? (in g) = 2+2*g
+Q: [4] Explain with rising water why pits − passes + peaks = 2 on a ball.
++ pit: new pool +1 :: pool|pit|+1|new
++ pass: joins two parts by a strip, -1 :: strip|join|-1|meet
++ peak: a disc fills the last hole, +1 :: disc|fill|hole|peak
++ at the end whole ball flooded, chi=2 :: whole|ball|2|end
+A: I look at Euler's number of the part under water. When the water comes to a pit a new pool arises, a disc, +1. At a pass two arms of water meet, which adds a strip, −1. At a peak the last dry spot goes under, which adds a disc over a hole, +1. Between level points the shape does not change. At the end the whole ball is flooded, and its Euler number is 2. So pits − passes + peaks = 2.
+Q: [3] Find and classify the level points of $h=x^4-2x^2+y^2$ and check them with the island formula (turned upside down).
++ (0,0), (1,0), (-1,0) :: (0,0)|(1,0)|1
++ pits at ±1, pass at 0 :: pit|pass|saddle
++ 2-1=1 ✓ :: 1|2-1|check
+A: $h_x=4x^3-4x=0$ gives $x=0,\pm1$, and $h_y=2y=0$. $D=(12x^2-4)\cdot2$. At $x=\pm1$: $D=16>0$, $h_{xx}>0$: two pits of height −1. At 0: $D=-8$: a pass. The surface rises to all sides, so upside down it is an island with two peaks and a pass: $2-1=1$ ✓.

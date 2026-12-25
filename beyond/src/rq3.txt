@@ -1,0 +1,185 @@
+== rq-5-1
+S: In 1912 Vesto Slipher pointed a telescope at the Andromeda nebula and measured how fast it was coming towards us: about 300 kilometres a second. By 1917 he had twenty-five of these nebulae, and twenty-one of them were going away instead. Light from the most distant galaxies now known arrives stretched by a factor of about fifteen: it left as ultraviolet and arrives as infrared. Nothing in that light is behaving oddly. Space itself grew while the light was on its way, and the wave was stretched along with it. From that one idea we are going to get the age of the universe, how much matter it holds, and why the whole sky glows at 2.725 degrees above absolute zero.
+<<<
+## Light that has been stretched
+!def Redshift | $z=\dfrac{\lambda_{\text{obs}}-\lambda_{\text{emit}}}{\lambda_{\text{emit}}}$. A spectral line that you can make on a bench arrives longer, and $z$ says by what fraction.
+Hydrogen, calcium and sodium make the same lines in a distant galaxy as in a laboratory. The pattern is unmistakable. It is simply in the wrong place, and always towards the red, except for a few near neighbours.
+### Worked example 1: a line in the wrong place
+A galaxy shows the hydrogen line that sits at 486.1 nm on the bench. It arrives at 500.0 nm. How far away is it?
+Step 1. $z=\frac{500.0-486.1}{486.1}=0.0286$.
+Step 2. While $z$ is small the speed is $v\approx cz=8570$ km s⁻¹.
+Step 3. Hubble's law $v=H_0d$ with the round value $H_0=70$ km s⁻¹ per Mpc gives $d=122$ Mpc. One megaparsec is $3.086\times10^{19}$ km, or 3.26 million light years, so that galaxy is about 400 million light years off.
+!fig {"t":"chart","x":[0,400],"y":[0,30000],"lx":"distance (Mpc)","ly":"speed (km/s)","h":245,"xt":[[100,"100"],[200,"200"],[300,"300"],[400,"400"]],"yt":[[10000,"10000"],[20000,"20000"]],"c":[{"f":"70*x","col":"red","lab":"70 km/s per Mpc","at":300,"dx":-98,"dy":-20}],"pts":[{"x":50,"y":3800,"col":"blue"},{"x":90,"y":5900,"col":"blue"},{"x":130,"y":9600,"col":"blue"},{"x":170,"y":11300,"col":"blue"},{"x":210,"y":15600,"col":"blue"},{"x":250,"y":16900,"col":"blue"},{"x":290,"y":21200,"col":"blue"},{"x":330,"y":22400,"col":"blue"},{"x":360,"y":26100,"col":"blue"},{"x":390,"y":26800,"col":"blue"}]} | Speed against distance for a set of galaxies. The scatter is real, because galaxies also fall towards their neighbours, but the slope is the same everywhere.
+!warn $v=cz$ is a small-$z$ approximation. Past about $z=0.1$ it is wrong, and past $z=1$ it is badly wrong. A galaxy at $z=15$ is not moving at fifteen times the speed of light.
+### Worked example 2: how old, roughly?
+If every galaxy had always run at the speed it has now, each one left us a time $d/v=1/H_0$ ago, the same time for all of them.
+Step 1. $H_0=70$ km s⁻¹ per Mpc is $\frac{70}{3.086\times10^{19}}=2.27\times10^{-18}$ s⁻¹.
+Step 2. $\frac1{H_0}=4.41\times10^{17}$ s, and with a year of $3.156\times10^7$ s that is $14.0$ thousand million years.
+Step 3. Hubble's own slope in 1929 was about 500 km s⁻¹ per Mpc, which gives $1.96$ thousand million years. The rocks under his feet were twice that age. The fault lay in the distances: in 1952 Walter Baade showed that there are two kinds of Cepheid variable star with different brightnesses, the yardstick was wrong, and the universe doubled in size overnight.
+!exam Whenever a cosmological number looks absurd, suspect the distance ladder before you suspect the physics. Nearly every crisis in this subject has been a calibration error.
+## Space that grows, not galaxies that fly
+!def Scale factor | A number $a(t)$, set to 1 today, that multiplies every distance between things that are not held together by their own gravity. Two galaxies at distance $d$ today were at $a\,d$ when $a$ was smaller.
+!thm Stretching | Light keeps the same number of wave crests, so its wavelength is carried along by $a$: $1+z=\dfrac{a(\text{now})}{a(\text{then})}$. A redshift is a measurement of how much the universe has grown since the light set out.
+### Worked example 3: why everybody is at the centre
+Put galaxies on a grid with neighbours 10 Mpc apart, and let $a$ double.
+Step 1. Neighbours are now 20 Mpc apart, next-but-one 40 Mpc, and so on. Every gap doubled.
+Step 2. If the doubling took a time $T$, a neighbour moved away at $\frac{10}{T}$ Mpc per unit time and the next-but-one at $\frac{20}{T}$. Speed is proportional to distance, which is exactly Hubble's law.
+Step 3. Now stand on any other galaxy and do it again. The same law, the same constant. There is no galaxy that the others run from, and nothing has to be at an edge. A rising loaf of raisin bread does the same thing, except that the loaf has a crust and this has none.
+!key Galaxies are not moving through space. The distances between them are growing. That is why the expansion can carry very distant things apart faster than light without breaking any rule.
+!fig {"t":"draw","h":235,"e":["disc 69 94 4 dim","disc 93 94 4 dim","disc 117 94 4 dim","disc 141 94 4 dim","disc 69 118 4 dim","disc 93 118 4 gold","disc 117 118 4 dim","disc 141 118 4 dim","disc 69 142 4 dim","disc 93 142 4 dim","disc 117 142 4 dim","disc 141 142 4 dim","disc 69 166 4 dim","disc 93 166 4 dim","disc 117 166 4 dim","disc 141 166 4 dim","disc 258 58 4 dim","disc 306 58 4 dim","disc 354 58 4 dim","disc 402 58 4 dim","disc 258 106 4 dim","disc 306 106 4 gold","disc 354 106 4 dim","disc 402 106 4 dim","disc 258 154 4 dim","disc 306 154 4 dim","disc 354 154 4 dim","disc 402 154 4 dim","disc 258 202 4 dim","disc 306 202 4 dim","disc 354 202 4 dim","disc 402 202 4 dim","line 93 118 117 118 red","line 306 106 354 106 red","arrow 172 130 206 130 ink","text 105 76 dim |then","text 330 40 dim |now"]} | The same patch of universe, earlier and later. Nothing has moved sideways; every gap has grown by the same factor, and the red gap has doubled like all the rest.
+## The equation that runs the whole thing
+!thm Friedmann equation | For a universe that looks the same everywhere and in every direction, $$\left(\frac{\dot a}{a}\right)^2=\frac{8\pi G\rho}{3}-\frac{kc^2}{a^2}.$$ Here $\rho$ is the mean density and $k$ a constant that fixes the geometry: $k>0$ closed, $k=0$ flat, $k<0$ open.
+### Proof: Newton would have got there too
+Draw a sphere of radius $r$ round us, small enough that gravity is weak and Newton is good enough. Take a galaxy of mass $m$ sitting on its surface. By the shell theorem the matter outside the sphere pulls on it in all directions and cancels, so only the mass inside counts: $M=\frac43\pi r^3\rho$.
+Its energy is conserved:
+$$\frac12m\dot r^2-\frac{GMm}{r}=U.$$
+Write $r=a(t)x$, where $x$ labels the galaxy and never changes, so $\dot r=\dot a\,x$. Substituting $M=\frac43\pi a^3x^3\rho$ gives
+$$\frac12m\dot a^2x^2-\frac{4\pi G\rho}{3}ma^2x^2=U.$$
+Divide through by $\frac12ma^2x^2$:
+$$\left(\frac{\dot a}{a}\right)^2=\frac{8\pi G\rho}{3}+\frac{2U}{mx^2a^2}.$$
+The last term falls off as $a^{-2}$, and $U$ does not depend on time, so writing $\frac{2U}{mx^2}=-kc^2$ gives the Friedmann equation. $\blacksquare$
+!note General relativity gives the same equation, which is a piece of luck, not a coincidence: the shell theorem survives in Einstein's theory as Birkhoff's theorem. What Newton cannot give you is the meaning of $k$ as the curvature of space, nor the term that pressure adds, which we shall need in the next lecture.
+### Worked example 4: how much stuff makes space flat?
+Step 1. Flat means $k=0$, so $\rho_c=\frac{3H_0^2}{8\pi G}$.
+Step 2. Take $H_0=67.4$ km s⁻¹ per Mpc, which is $2.18\times10^{-18}$ s⁻¹. Then $\rho_c=8.53\times10^{-27}$ kg m⁻³.
+Step 3. A hydrogen atom has mass $1.673\times10^{-27}$ kg, so that is $5.10$ atoms in a cubic metre. The best vacuum ever pumped in a laboratory still holds something like $10^8$ molecules per cubic metre, a hundred million times denser than the universe on average.
+### Worked example 5: three futures, and an embarrassment
+Step 1. If $\rho>\rho_c$ the right-hand side reaches zero at some $a$: the expansion stops and runs backwards.
+Step 2. If $\rho=\rho_c$ exactly, and all of it is ordinary matter, then $\rho\propto a^{-3}$ and the equation solves to $a\propto t^{2/3}$. Differentiating, $H=\frac23\frac1t$, so the age is $t_0=\frac2{3H_0}=9.67$ thousand million years.
+Step 3. The oldest star clusters in our own galaxy are dated by their stars at 12 to 13 thousand million years. A universe younger than the things in it is not an option. Through the 1990s this was a real and open scandal.
+### Worked example 6: the sum that fixes it
+Suppose a part of the density does not thin out at all as space grows. Call its share $\Omega_\Lambda$ and matter's share $\Omega_m$, with $\Omega_m+\Omega_\Lambda=1$ for a flat universe.
+Step 1. Then $H^2=H_0^2\left(\Omega_m a^{-3}+\Omega_\Lambda\right)$.
+Step 2. Separating and integrating $\frac{da}{a}=H\,dt$ gives $t_0=\dfrac{2}{3H_0\sqrt{\Omega_\Lambda}}\operatorname{arsinh}\sqrt{\dfrac{\Omega_\Lambda}{\Omega_m}}$.
+Step 3. With $\Omega_m=0.315$ and $\Omega_\Lambda=0.685$ the factor in front of $\frac1{H_0}$ is $0.951$, and the age comes out at $13.8$ thousand million years. Comfortably older than the oldest stars. What that extra ingredient is, is the business of the next lecture.
+### Worked example 7: the glow that is left over
+Run the film backwards. Smaller $a$ means denser and hotter, and radiation cools as $T\propto\frac1a$.
+Step 1. Above about 3000 K hydrogen is ionised, free electrons scatter light, and the universe is a fog. Below it the electrons are caught, the fog clears, and the light flies free and has been flying ever since.
+Step 2. Space has grown by about 1100 since, so that light should now be at $\frac{3000}{1101}=2.72$ K. It is measured at 2.725 K. Wien's law puts its peak at $\frac{2.898\times10^{-3}}{2.725}=1.06$ mm, in the microwaves.
+Step 3. A black body at 2.725 K holds $16\pi\zeta(3)\left(\frac{kT}{hc}\right)^3=410$ photons per cubic centimetre. In the four litres or so taken up by your head there are about $1.64$ million of them at every instant, and they outnumber the protons in the universe by about 1.6 thousand million to one.
+!warn Measurements of $H_0$ do not agree. The microwave background, read through this model, gives about 67 km s⁻¹ per Mpc; Cepheids and supernovae in nearby galaxies give about 73. The gap is far larger than either side's error bars, and after twenty years of checking, nobody knows whether it is a mistake in a measurement or a hole in the model.
+### Going deeper: the paragraphs that went missing
+Georges Lemaître was a Belgian priest who had fought in the First World War as an artillery officer and then learned relativity at Cambridge and Harvard. In 1927 he published a paper in the Annales de la Société Scientifique de Bruxelles that contained almost everything in this lecture: an expanding solution of Einstein's equations, the proportionality between a galaxy's distance and its speed, and a value of the constant of about 625 km s⁻¹ per Mpc, worked out from Slipher's redshifts and Hubble's distances. Almost nobody read it. Two years later Hubble published his own relation from 46 galaxies, in English, from the biggest telescope in the world, and the result carried his name for ninety years.
+In 1931 the Royal Astronomical Society had Lemaître's paper translated into English. The paragraphs with the expansion rate were missing from the translation. For decades this was taken as evidence of some tidying up by astronomers who wished the credit to stay in California. In 2011 Mario Livio found Lemaître's own letter to the editor in the Society's archives: he had cut the paragraphs himself, because by 1931 better distances existed and he thought his old number not worth reprinting. He was far more interested in where the backwards extrapolation led, and in 1931 he proposed it: a beginning, from what he called a primeval atom. In 2018 the International Astronomical Union voted to call it the Hubble-Lemaître law.
+>>>
+F: 1+z=\dfrac{\lambda_{\text{obs}}}{\lambda_{\text{emit}}}=\dfrac{a_0}{a} :: redshift measures how much space has grown
+F: v=H_0d :: Hubble's law, for nearby galaxies
+F: \left(\dfrac{\dot a}{a}\right)^2=\dfrac{8\pi G\rho}{3}-\dfrac{kc^2}{a^2} :: Friedmann
+F: \rho_c=\dfrac{3H_0^2}{8\pi G} :: the density that makes space flat
+W: Thinking galaxies fly out through space. The distances between them grow.
+W: Reading $cz$ as a speed at large $z$. It is only the first term.
+W: Looking for the centre or the edge of the expansion. There is neither.
+N: [2] A line made at 486.1 nm arrives at 500.0 nm. Find $z$. Give your answer to 3 significant figures. = 0.0285949 ~ 6e-05
+N: [2] Turn that redshift into a speed in km s⁻¹, using $v=cz$. Give your answer to 3 significant figures. = 8572.55 ~ 6.0
+N: [2] With $H_0=70$ km s⁻¹ per Mpc, how far away is it in Mpc? Give your answer to 3 significant figures. = 122.465 ~ 0.6
+N: [2] Find $1/H_0$ in thousand million years for $H_0=70$ km s⁻¹ per Mpc. Use 1 Mpc = $3.086\times10^{19}$ km and 1 year = $3.156\times10^7$ s. Give your answer to 3 significant figures. = 13.9689 ~ 0.06
+N: [2] And for Hubble's 1929 value of 500 km s⁻¹ per Mpc? Give your answer to 3 significant figures. = 1.95564 ~ 0.006
+N: [2] The microwave background left at 3000 K and space has grown by 1101 since. What temperature is it now, in K? Give your answer to 3 significant figures. = 2.7248 ~ 0.006
+N: [2] Wien's constant is $2.898\times10^{-3}$ m K. Find the peak wavelength of a 2.725 K black body in mm. Give your answer to 3 significant figures. = 1.06349 ~ 0.006
+N: [3] Find the critical density for $H_0=67.4$ km s⁻¹ per Mpc in hydrogen atoms per cubic metre. Use 1 Mpc = $3.086\times10^{19}$ km, $G=6.674\times10^{-11}$ and a hydrogen mass of $1.673\times10^{-27}$ kg. Give your answer to 3 significant figures. = 5.0995 ~ 0.006
+N: [3] With $\Omega_m=0.315$, $\Omega_\Lambda=0.685$ and $H_0=67.4$, find the age in thousand million years from $t_0=\frac2{3H_0\sqrt{\Omega_\Lambda}}\operatorname{arsinh}\sqrt{\Omega_\Lambda/\Omega_m}$. Give your answer to 3 significant figures. = 13.7966 ~ 0.06
+C: [1] A distant galaxy's light arrives stretched because | the galaxy burns a different fuel from ours | *space grew while the light was crossing it | our telescopes are too cold | the light grew tired on the way | The wave is carried along by the space it crosses.
+C: [2] A Hubble constant of 70 km s⁻¹ per Mpc corresponds to a time of about | 7 thousand million years | *14 thousand million years | 140 thousand million years | half a thousand million years | One over H nought.
+C: [2] The critical density is about | 5 kg per cubic metre | *5 hydrogen atoms per cubic metre | 5 tonnes per cubic metre | about the same as the air in this room | It is a staggeringly good vacuum.
+C: [2] With no dark energy and a density above critical, the expansion would | go on for ever | *stop and turn round | speed up | never have begun in the first place | Gravity wins.
+C: [2] In the microwave background we are looking at the moment when | the first stars lit | *atoms formed and light flew free | the universe began | hydrogen started burning in the first galaxies | Before that, free electrons made a fog.
+C: [2] That light has cooled since because | photons grow old | *space stretched their wavelengths | it expanded into a vacuum and cooled like a gas | it lost energy hitting dust | Temperature goes as one over the scale factor.
+C: [2] A galaxy twice as far away recedes twice as fast because | it is twice as old | *every gap grows by the same factor | its light takes twice as long | gravity out there is twice as weak as here | That is what a scale factor does.
+X: [2] A line of wavelength $w$ arrives at wavelength $v$. Find the redshift. (in v,w) = v/w-1
+X: [2] Write the critical density $\frac{3H^2}{8\pi G}$ with $g$ for $G$ and $h$ for $H$. (in g,h) = 3*h^2/(8*pi*g)
+Q: [4] Explain why the expansion has no centre, and why the more distant galaxies recede faster.
++ every distance grows by the same factor :: same factor|scale factor|every distance|all distances
++ this gives speed proportional to distance :: proportional|Hubble|v=Hd|linear
++ the picture is the same from any galaxy :: any observer|every galaxy|no centre|same picture
++ galaxies are not moving through space :: not moving through|through space|space itself|not flying
+A: Expansion means that every distance is multiplied by the same scale factor as time goes on. If a gap of 10 units doubles in some time, a gap of 20 units doubles in the same time, so it opened twice as fast. That makes the speed proportional to distance, which is Hubble's law. Do the same reckoning standing on any other galaxy and you get the same law with the same constant, so the picture is the same from every galaxy and there is no centre. The galaxies are not flying through space; space between them is growing, and they are carried.
+Q: [3] Why was a Hubble constant of 500 km s⁻¹ per Mpc a crisis in 1929, and what was actually wrong?
++ one over it is about 2 thousand million years :: 2 thousand million|two thousand million|1/H|age
++ the Earth and its rocks are older than that :: Earth|rocks|4.5|older
++ distances were too small: two kinds of Cepheid, Baade 1952 :: Cepheid|Baade|distance|too small
+A: One over that constant is about 2 thousand million years, which would be the age of the universe if the expansion had always run at its present rate. But rocks on the Earth were already being dated at well over 3 thousand million years, and no theory survives a universe younger than its contents. The fault was in the distance ladder, not the redshifts: the distances were far too small. In 1952 Baade showed there are two kinds of Cepheid variable of different brightness, the calibration was corrected, and the constant fell by a factor of about seven.
+
+
+== rq-5-2
+S: Add up every star, every cloud of gas and every speck of dust in the Milky Way, put the total into Newton's law, and the Sun at 8 kiloparsecs from the centre should be going round at about 220 kilometres a second. It is. Now go out to 50 kiloparsecs, where there is almost nothing left to see. The orbital speed should have dropped below 90. It has not dropped at all. Either Newton fails out there, or five sixths of our galaxy is something that gives no light. And when you add up everything, light-giving or not, you still find that it is only a third of what the geometry of space demands.
+<<<
+## Mass that gives no light
+### Worked example 1: stars that go too fast
+Step 1. For a circular orbit, $\frac{v^2}{r}=\frac{GM(<r)}{r^2}$, so the mass inside is $M(<r)=\frac{v^2r}{G}$.
+Step 2. The Sun sits at $r=8$ kpc, that is $8\times3.086\times10^{19}$ m, and goes round at 220 km s⁻¹. That gives $M=9.00\times10^{10}$ solar masses, which is roughly what the stars and gas we can see come to.
+Step 3. Out at 50 kpc the gas clouds and satellite streams still go round at about 200 km s⁻¹. If all the mass were already inside 8 kpc, Kepler would give $220\sqrt{\frac8{50}}=88$ km s⁻¹. Instead the mass inside 50 kpc is $46.5\times10^{10}$ solar masses, five times more, in a region where the starlight has already faded away.
+!fig {"t":"chart","x":[0,50],"y":[0,260],"lx":"distance from the centre (kpc)","ly":"speed (km/s)","h":245,"xt":[[10,"10"],[20,"20"],[30,"30"],[40,"40"],[50,"50"]],"yt":[[100,"100"],[200,"200"]],"c":[{"p":[[0.5,120],[1,170],[2,205],[3,218],[5,220],[8,220],[12,226],[16,222],[20,216],[26,212],[32,208],[40,204],[50,200]],"col":"red","lab":"measured","at":36,"dx":-12,"dy":-18},{"f":"220*sqrt(8/x)","from":8,"to":50,"col":"blue","dash":1,"lab":"stars only","at":26,"dx":0,"dy":24}]} | How fast things go round a spiral galaxy. Beyond the bright disc the measured speed stays flat instead of dropping, so the mass keeps on growing where the light has stopped.
+### Worked example 2: a cluster weighed twice
+Step 1. A swarm of galaxies held together by its own gravity obeys the virial theorem, which gives the estimate $M\approx\frac{3\sigma^2R}{G}$, where $\sigma$ is the spread of their speeds along the line of sight.
+Step 2. For the Coma cluster, $\sigma\approx1000$ km s⁻¹ and $R\approx1.5$ Mpc. That is $M\approx10.5\times10^{14}$ solar masses.
+Step 3. The light of its galaxies, converted at the rate an old stellar population gives, comes to something like $10^{13}$ solar masses of stars, and the hot gas that glows in X-rays to a few times that. Together, perhaps a tenth of the total. Fritz Zwicky did this sum in 1933, called the rest dunkle Materie, and was quietly ignored for forty years.
+!key Three completely separate measurements, orbits in galaxies, motions and gas in clusters, and the bending of light by clusters, all give the same answer: about five or six times more mass than the matter we can see.
+## Energy that pushes
+!thm Acceleration equation | $$\frac{\ddot a}{a}=-\frac{4\pi G}{3}\left(\rho+\frac{3p}{c^2}\right).$$ In general relativity pressure gravitates as well as density. Ordinary matter has $p$ near zero and radiation has $p=\frac13\rho c^2$, so both slow the expansion; anything with $p<-\frac13\rho c^2$ speeds it up.
+### Worked example 3: supernovae that are too faint
+Step 1. A type Ia supernova is a white dwarf detonating, and after a correction for how quickly it fades they all reach very nearly the same peak brightness. That makes it a standard candle: brightness falls as $\frac1{d^2}$, so faintness measures distance.
+Step 2. In 1998 two teams found that supernovae near $z=0.5$ came in about 0.25 magnitudes fainter than a decelerating universe predicted. That is a brightness ratio of $10^{0.25/2.5}=1.26$, so a distance ratio of $1.12$: they were about 12 per cent further off than they should have been.
+Step 3. Pressure gravitates in general relativity, and the acceleration equation is $\frac{\ddot a}{a}=-\frac{4\pi G}{3}\left(\rho+\frac{3p}{c^2}\right)$. Something with $p=-\rho c^2$ turns that into $+\frac{8\pi G\rho}{3}$, which is positive: the expansion speeds up. With $\Omega_m=0.315$ and $\Omega_\Lambda=0.685$ the deceleration parameter is $q_0=\frac{\Omega_m}{2}-\Omega_\Lambda=-0.528$, and a negative $q_0$ means acceleration.
+!def Dark energy | Whatever has a density that does not thin out as space grows, and therefore a pressure equal to minus its energy density. A cosmological constant is the simplest version, and so far it fits everything.
+### Worked example 4: an apple in a cubic kilometre
+Step 1. $\rho_\Lambda=0.685\,\rho_c=5.84\times10^{-27}$ kg m⁻³.
+Step 2. As an energy density that is $\rho_\Lambda c^2=5.25\times10^{-10}$ J m⁻³.
+Step 3. In a whole cubic kilometre that comes to $0.525$ J, about what you get by dropping an apple half a metre. That almost nothing, spread evenly through everything, is 69 per cent of the universe and is currently pulling it apart. Quantum field theory's most obvious estimate of the same quantity is too big by a factor of order $10^{120}$, and nobody can mend it.
+!fig {"t":"draw","h":200,"e":["box 30 60 288 50 blue","box 318 60 111 50 red","box 429 60 21 50 gold","line 440 114 452 150 gold","text 174 136 blue |dark energy 68.5%","text 360 136 red |dark matter 26.5%","text 392 178 gold |everything else 4.9%"]} | The budget today. Everything ever seen through any telescope, every star, every atom, is the thin strip on the right, and most of that strip is thin gas between the galaxies rather than stars.
+## The first three minutes
+### Worked example 5: a quarter of all matter is helium
+Step 1. Above about $10^{10}$ K, weak reactions with neutrinos turn neutrons into protons and back freely, and the ratio follows the mass difference: $\frac np=\exp\left(-\frac{\Delta mc^2}{kT}\right)$ with $\Delta mc^2=1.293$ MeV. Those reactions become too slow to keep up at about $kT=0.8$ MeV, where the ratio freezes at $0.199$, roughly one neutron per five protons.
+Step 2. Nothing is built for another four minutes, because every deuterium nucleus that forms is smashed again by the sea of photons. Meanwhile free neutrons decay with a mean life of 879 s. By about $t=250$ s, when deuterium at last survives, the ratio has fallen by $\exp\left(-\frac{250}{879}\right)=0.752$, to $0.149$, about one in seven.
+Step 3. Then essentially every surviving neutron is swept into a helium-4 nucleus, two neutrons with two protons. With $\frac np=r$ the helium mass fraction is $Y=\frac{2r}{1+r}=0.260$. The measured value in gas that stars have barely touched is 0.245. Two lines of arithmetic about the fourth minute of time, and they land within a few per cent of what a telescope sees.
+!note The same calculation fixes how much deuterium is left over, and deuterium is extremely sensitive to the number of protons and neutrons per photon. That is how we know ordinary matter is only about 5 per cent of the total: there is not enough of it to be the dark matter, however dark you make it.
+### Worked example 6: ten thousand skies that agree
+Step 1. Away from our own galaxy and after removing the Earth's motion, the microwave sky has the same temperature in every direction to about one part in $10^5$.
+Step 2. At the moment that light was set free, no signal could have crossed more than the distance light had travelled since the beginning. In today's units that is $\frac{2c}{H_0\sqrt{\Omega_m}\sqrt{1+z}}=478$ Mpc, while the surface itself is about 13 900 Mpc away. The angle is $\frac{478}{13900}$ radians, which is $1.97$ degrees.
+Step 3. The whole sky holds $4\pi$ steradians, which is $41300$ square degrees, so a sky tiled in patches 2 degrees across holds about 13 000 of them. Thirteen thousand regions that could never have exchanged so much as a photon, all at the same temperature to five decimal places. Nothing in the model makes them agree. They just do.
+### Worked example 7: flat beyond all reason
+Step 1. Rearranging Friedmann, $\Omega-1=\frac{kc^2}{a^2H^2}$. In the radiation era $a\propto t^{1/2}$, so $aH\propto a^{-1}$ and $|\Omega-1|\propto a^2$. Flatness is unstable: any departure from 1 grows.
+Step 2. Today $|\Omega-1|$ is measured to be below about 0.005. Run that back to the Planck time, when $a$ was around $2\times10^{-32}$ of its present value, and $|\Omega-1|$ then must have been smaller than $10^{-60}$.
+Step 3. Suppose that very early on some field drove $a$ to grow exponentially for a while. Then $aH$ grows instead of shrinking, $\Omega$ is pushed towards 1 instead of away, and the whole of what we see today started inside one tiny patch that had plenty of time to come to the same temperature.
+Step 4. How tiny? The region we can see has a radius of about 46 thousand million light years, or $4.35\times10^{26}$ m. At the end of inflation, when the temperature was around $10^{27}$ K, the scale factor was $2.725\times10^{-27}$, so that whole region was a ball of radius $1.19$ m. Stretching by $\mathrm{e}^{60}\approx10^{26}$ does the job, which is where the usual figure of sixty e-foldings comes from.
+!warn Inflation is not a theory of the beginning. It is a proposed episode after the beginning, and it says nothing about what started it, what came before, or why there was anything to inflate.
+!exam Separate the evidence from the model. Flat rotation curves and cluster masses are measurements; cold dark matter is the model that fits them. Faint supernovae are a measurement; a cosmological constant is the simplest thing that fits.
+### Going deeper: the curve nobody wanted to believe
+Fritz Zwicky weighed the Coma cluster in 1933 and found most of its mass missing, and almost nothing happened for four decades. The case was reopened by Vera Rubin and Kent Ford, who had built an unusually sensitive image-tube spectrograph. In 1970 they published the rotation curve of the Andromeda galaxy, measured point by point out into its faint outskirts, and the curve refused to fall. Through the 1970s they did it for dozens of spirals, and every one of them was flat. By then the result was too repeatable to ignore. Rubin had been the first woman permitted to observe at Palomar, in 1965, at an observatory that had not thought to provide a lavatory for her. She died on 25 December 2016 without a Nobel Prize.
+The other half of the budget has its own awkward history. Einstein put a constant term into his equations in 1917 to hold the universe still, and abandoned it once the expansion was found; George Gamow later wrote that Einstein had called it his greatest blunder, though whether he said any such thing is not certain. It came back in 1998, when Saul Perlmutter's Supernova Cosmology Project and the High-z team of Brian Schmidt and Adam Riess independently found distant supernovae too faint. The three shared the Nobel Prize in 2011. We can measure the constant to three figures. We have no idea what it is.
+>>>
+F: M(<r)=\dfrac{v^2r}{G} :: the mass inside a circular orbit
+F: \dfrac{\ddot a}{a}=-\dfrac{4\pi G}{3}\left(\rho+\dfrac{3p}{c^2}\right) :: pressure gravitates too
+F: Y=\dfrac{2r}{1+r} :: helium mass fraction from the neutron-to-proton ratio
+F: \Omega-1=\dfrac{kc^2}{a^2H^2} :: why flatness does not stay by itself
+W: "Dark matter is just cold gas and dead stars." Deuterium and helium say there are far too few protons for that.
+W: Calling dark energy a force. It is a pressure, and the odd thing about it is that it is negative.
+W: Treating inflation as an explanation of the beginning. It is an episode, not an origin.
+N: [2] The Sun is at 8 kpc and goes round at 220 km s⁻¹. Find the mass inside, in units of $10^{10}$ solar masses. Use 1 kpc = $3.086\times10^{19}$ m, $G=6.674\times10^{-11}$, 1 solar mass = $1.989\times10^{30}$ kg. Give your answer to 3 significant figures. = 9.0014 ~ 0.006
+N: [2] If all that mass were inside 8 kpc, what speed in km s⁻¹ would Kepler give at 50 kpc? = 88 ~ 0.35
+N: [2] The speed at 50 kpc is really 200 km s⁻¹. Find the mass inside, in units of $10^{10}$ solar masses. Give your answer to 3 significant figures. = 46.4949 ~ 0.06
+N: [3] Coma has $\sigma=1000$ km s⁻¹ and $R=1.5$ Mpc. Using $M=\frac{3\sigma^2R}{G}$, find its mass in units of $10^{14}$ solar masses. Take 1 Mpc = $3.086\times10^{22}$ m. Give your answer to 3 significant figures. = 10.4613 ~ 0.06
+N: [2] Find $\Omega_\Lambda-\frac{\Omega_m}{2}$ for $\Omega_m=0.315$ and $\Omega_\Lambda=0.685$. Give your answer to 3 significant figures. = 0.5275 ~ 0.0006
+N: [3] The dark energy density is $0.685\rho_c$ with $H_0=67.4$ km s⁻¹ per Mpc. Find its energy per cubic kilometre in joules, with $c=2.998\times10^8$ m s⁻¹. Give your answer to 3 significant figures. = 0.525263 ~ 0.0006
+N: [2] Find the frozen ratio $\exp\left(-\frac{1.293}{0.8}\right)$ of neutrons to protons. Give your answer to 3 significant figures. = 0.198642 ~ 0.0006
+N: [3] After decay for 250 s with a mean life of 879 s, find the helium mass fraction $\frac{2r}{1+r}$. Give your answer to 3 significant figures. = 0.260067 ~ 0.0006
+N: [3] Find $\frac{2c}{H_0\sqrt{\Omega_m}\sqrt{1+z}}$ in Mpc for $c=299\,792$ km s⁻¹, $H_0=67.4$, $\Omega_m=0.315$ and $z=1100$. Give your answer to 3 significant figures. = 477.685 ~ 0.6
+C: [1] Flat rotation curves tell us that | the stars are heavier than we thought | *mass goes on out past the stars | Newton fails at low acceleration | telescopes are missing faint stars at the edge | The speed stays up where the light has gone.
+C: [2] Zwicky's 1933 measurement of Coma compared | two telescopes | *motion with light | colours with distances | the number of galaxies with their ages | Speeds give mass, brightness gives stars.
+C: [2] Type Ia supernovae are useful because | they are the brightest | *their peak brightness is known | they never fade away | they go off in every galaxy about once a century | A standard candle measures distance.
+C: [2] Dark energy accelerates the expansion because | it is extremely dense | *its pressure is negative | it pushes matter with a new force | it is lighter than ordinary matter | Pressure gravitates, and this pressure has the wrong sign.
+C: [2] Of all the matter made in the first minutes, helium is about | 2 per cent by mass | *25 per cent by mass | 75 per cent by mass | the same as all the carbon ever made | Two neutrons per seven protons.
+C: [2] The horizon problem is that patches of sky | look different | *match although they never met | are too small to measure | have been in contact since the start | No signal could have crossed between them.
+C: [2] Inflation leaves space flat because | it adds extra mass | *it stretches any curve out of sight | it is a kind of pressure | it happened before space could curve at all | Blow up a balloon and the surface looks flat.
+X: [2] A star at radius $r$ moves at speed $v$. Find the mass inside, writing $g$ for $G$. (in g,r,v) = v^2*r/g
+X: [2] The neutron-to-proton ratio is $r$. Find the helium-4 mass fraction. (in r) = 2*r/(1+r)
+Q: [4] Give two independent pieces of evidence for dark matter, and one reason why it cannot simply be ordinary matter that happens to be dark.
++ rotation curves of spirals stay flat far out :: rotation|flat|curve|spiral
++ clusters: galaxy speeds, X-ray gas or lensing :: cluster|Coma|lensing|X-ray|virial
++ the light elements fix how many protons and neutrons there are :: nucleosynthesis|deuterium|helium|baryon|proton
++ so dark ordinary matter would spoil that fit :: too few|not enough|spoil|five per cent|5 per cent
+A: First, the rotation curves of spiral galaxies stay flat well beyond the bright disc, so the mass keeps growing where the starlight has stopped. Second, the galaxies in a cluster such as Coma move far too fast for the mass that shines, and the cluster's lensing of background galaxies and its X-ray gas agree with that. These are independent methods on different scales. It cannot be ordinary matter that is merely dark, because the helium and deuterium left from nucleosynthesis depend sharply on how many protons and neutrons there were, and they allow only about 5 per cent of the critical density. Adding enough dark ordinary matter would spoil that fit, which is the best-tested calculation in the subject.
+Q: [3] What two problems does inflation solve, and what does it leave unexplained?
++ horizon: patches match although they could never have met :: horizon|match|never met|same temperature
++ flatness: it drives omega towards 1 instead of away :: flat|omega|curvature|towards 1
++ it says nothing about the beginning itself :: before|beginning|start|nothing about|unknown
+A: It solves the horizon problem: the microwave sky has the same temperature in regions that, in the ordinary expansion, could never have met, and a burst of exponential growth puts them all inside one small patch that had time to come to equilibrium. It solves the flatness problem too: in the ordinary expansion any departure of omega from 1 grows, so the universe must have begun absurdly flat, whereas exponential growth drives omega towards 1 whatever it started at. What it leaves unexplained is the beginning itself. Inflation is an episode that happens to a universe that already exists, and nothing in it says what started it or what came before.

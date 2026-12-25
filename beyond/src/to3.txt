@@ -1,0 +1,190 @@
+== to-6-1
+S: Stand at the foot of a spiral staircase and look up the well. Every floor sits over the same patch of ground, and the only way to tell which floor you are on is to remember how often you have gone round. That memory is the whole of this lecture. Lay one space over another so that every small patch below carries a neat stack of copies above it, and questions about loops turn into questions about subgroups. By the end you will see why a belt comes untwisted after two full turns and not after one.
+<<<
+## A space laid over a space
+!def Covering map | A continuous surjection $p:\tilde X\to X$ such that every point of $X$ has an open neighbourhood $U$ whose preimage is a disjoint union of open sets, each carried by $p$ onto $U$ homeomorphically. Those sets are the **sheets** over $U$, and $p^{-1}(x)$ is the **fibre** over $x$.
+!note Locally, a cover looks exactly like the space below. All the information is in how the sheets are joined up when you walk around.
+!fig {"t":"draw","h":300,"e":["curve 70 255 160 299 250 255 ink","curve 250 255 160 211 70 255 ink","curve 70 225 160 269 250 201 blue","curve 250 201 160 133 70 177 blue","curve 70 177 160 221 250 153 blue","curve 250 153 160 85 70 129 blue","curve 70 129 160 173 250 105 blue","curve 250 105 160 37 70 81 blue","dash 160 145 160 277 dim","disc 160 277 6 t","disc 160 241 6 t","disc 160 193 6 t","disc 160 145 6 t","arrow 300 120 300 235 dim","text 316 178 dim |p","text 392 105 blue |the line,","text 392 126 blue |wound up","text 392 255 t |the circle"]} | Three turns of the staircase, drawn over its own floor plan. It really goes on for ever in both directions. Over one point of the circle sits one dot on each floor: that stack is the fibre.
+The model is the line over the circle: $p(t)=(\cos2\pi t,\sin2\pi t)$. Over any half of the circle lie infinitely many separate intervals, one for each whole number, and each is carried onto that half exactly. The other model is $z\mapsto z^n$ on the circle of complex numbers of size 1, which has $n$ sheets.
+## Lifting
+!thm Path lifting | Let $p:\tilde X\to X$ be a cover, $\gamma$ a path in $X$ starting at $x$, and $\tilde x$ a point of the fibre over $x$. Then there is exactly one path $\tilde\gamma$ in $\tilde X$ with $p\tilde\gamma=\gamma$ and $\tilde\gamma(0)=\tilde x$. The same holds for a homotopy of paths, and the lifted homotopy keeps the ends fixed.
+!key Walk below, and your position above is decided for you. That one sentence does all the work in this lecture.
+### Worked example 1: the covers of the circle
+List them, and say which subgroup each one is.
+Step 1. For each $n\ge1$ the map $z\mapsto z^n$ is a cover with $n$ sheets. A loop upstairs goes round once; downstairs it goes round $n$ times. So the loops that lift to loops are exactly the multiples of $n$: the subgroup $n\mathbb Z$ of $\pi_1=\mathbb Z$.
+Step 2. The line over the circle has infinitely many sheets, and only the constant loop lifts to a loop: the subgroup $\{0\}$.
+Step 3. Those are all the connected covers, because those are all the subgroups of $\mathbb Z$. A cover with 7 sheets exists and is unique, and there is no cover with, say, two and a half.
+### Worked example 2: reading a winding number off the staircase
+A loop in the circle lifts to a path on the line from floor 0 to floor $n$. Why is $n$ unchanged by deformation, and what happens when you compose?
+Step 1. Deform the loop. The homotopy lifts, the far end moves continuously, and it must stay in the fibre over the base point, which is the set of whole numbers. A continuous path in the whole numbers is constant.
+Step 2. So $n$ is a homotopy invariant: it is the degree, and it gives the isomorphism $\pi_1(\text{circle})\cong\mathbb Z$.
+Step 3. Compose $z\mapsto z^4$ with $z\mapsto z^3$: one turn below becomes 3 and then $12$. Degrees multiply, as the staircase makes obvious.
+!thm Sheets and index | For a connected cover with $p(\tilde x)=x$, the subgroup $H=p_*\pi_1(\tilde X,\tilde x)$ sits in $G=\pi_1(X,x)$, and the number of sheets is the index $[G:H]$.
+### Proof
+Send the coset $gH$ to the point reached by lifting a loop in the class $g$, starting at $\tilde x$, and taking its far end. This is well defined: if $g'=gh$ with $h$ in $H$, run the loop for $h$ first; it lifts to a loop, so it returns to $\tilde x$ and the rest of the journey is unchanged. It is onto, because $\tilde X$ is path connected, so any point of the fibre is the end of some lifted path, and that path drops to a loop below. It is one to one: if two loops land on the same point, the first followed by the second reversed lifts to a loop, so it lies in $H$ and the cosets agree. So the fibre and the set of cosets have the same size. $\blacksquare$
+## The dictionary
+!thm The classification | For a reasonable connected space $X$ the connected covers, up to isomorphism, correspond exactly to the subgroups of $\pi_1(X)$, with conjugate subgroups giving isomorphic covers. The subgroup $\{e\}$ gives the **universal cover** $\tilde X$, which is simply connected and lies over every other cover. If $H$ is normal, the cover is **regular**, and its deck transformations, the symmetries of $\tilde X$ over $X$, form the group $G/H$. In particular the deck group of the universal cover is $\pi_1(X)$ itself.
+!fig {"t":"cells","cw":90,"rows":[{"lab":"in the group","v":["subgroup","index n","normal","trivial"]},{"lab":"in the picture","v":["a cover","n sheets","deck group","universal"]}]} | The dictionary. Every statement about covers can be read as a statement about subgroups, and the other way round.
+!key A group is a space with its own shadow. The fundamental group is exactly the symmetry group of the universal cover.
+### Worked example 3: the figure eight and free groups
+$\pi_1$ of two circles joined at a point is the free group $F_2$ on $a$ and $b$. What are its double covers?
+Step 1. Subgroups of index 2 are kernels of maps onto $\mathbb Z/2$, and there are $2^2-1=3$ such maps, since $a$ and $b$ each go to 0 or 1 and not both to 0.
+Step 2. So there are 3 connected double covers. In the one where $a\mapsto1,b\mapsto0$, the cover is two vertices joined by two $a$-edges, with a $b$-loop at each.
+Step 3. Count: each cover is a graph with 2 vertices and 4 edges, so its Euler characteristic is $2-4=-2$, which is $2\times(1-2)$. A connected graph with $V$ vertices and $E$ edges has free $\pi_1$ of rank $E-V+1=3$. That is Nielsen and Schreier's theorem in a picture: a subgroup of index $n$ in a free group of rank $k$ is free of rank $n(k-1)+1$. For $n=3,k=2$ it is $4$.
+!warn A subgroup of a free group has larger rank than the group, not smaller. Index 5 in $F_3$ gives rank $11$. Subgroups of infinite groups are not small.
+### Worked example 4: Euler characteristic multiplies
+If $\tilde X\to X$ has $n$ sheets then $\chi(\tilde X)=n\,\chi(X)$. Use it.
+Step 1. Triangulate $X$ so finely that each piece sits inside an evenly covered patch. Every vertex, edge and face then has exactly $n$ copies above, so every count is multiplied by $n$.
+Step 2. A surface of genus $g$ has $\chi=2-2g$. A 3-sheeted cover of the genus 2 surface has $\chi=3\times(-2)=-6$, so its genus is $4$.
+Step 3. In general the genus of an $n$-sheeted cover is $n(g-1)+1$. For $g=3$ and $n=7$ that is $15$. Note what is impossible: the only closed surfaces the torus can cover are the torus and the Klein bottle, since a cover has $n$ times the characteristic of the base and only those two have characteristic zero.
+### Worked example 5: two-sheeted covers you have met
+The sphere covers the projective plane, and the torus covers the Klein bottle.
+Step 1. Glue each pair of opposite points of the sphere together: the result is $\mathbb{RP}^2$ and the map is 2 to 1. Check: $\chi(S^2)=2=2\times1$, and $\chi(\mathbb{RP}^2)=1$.
+Step 2. The deck group is $\{\text{identity},\text{antipodal map}\}\cong\mathbb Z/2$, which is therefore $\pi_1(\mathbb{RP}^2)$. That is why a loop on the projective plane may be stuck while twice that loop is free.
+Step 3. The Klein bottle is a square with one pair of sides glued with a flip. Two squares side by side undo the flip, and that double square is a torus. Both have $\chi=0$, as they must.
+## Turning things round twice
+### Worked example 6: the belt and the plate
+The space of rotations of three-dimensional space is $\mathbb{RP}^3$, and it has a double cover. What does that mean to a hand holding a plate?
+Step 1. Describe a rotation by the arrow along its axis with length the angle, at most $\pi$. That fills a ball of radius $\pi$, with each pair of opposite points on the boundary naming the same rotation. A ball with opposite boundary points glued is $\mathbb{RP}^3$.
+Step 2. A full turn is a path from the centre out to the boundary, jumping to the far side, and back to the centre. It is a loop that cannot be shrunk. Two full turns give a loop that can, because the two boundary jumps can be slid together and cancelled. So $\pi_1(SO(3))\cong\mathbb Z/2$.
+Step 3. The double cover is the group of unit quaternions, a 3-sphere, and the map sends $q$ and $-q$ to the same rotation. Hold a plate on your palm, turn it through $360$ degrees and your arm is twisted; carry on in the same direction to $720$ and the arm comes free. Electrons do the same: a spin one-half state changes sign after one turn and only returns after two.
+### Worked example 7: the universal cover of the figure eight is a tree
+What lies over two circles joined at a point, with no loops at all?
+Step 1. Above the shared point lies one vertex for each word in $a,b$ with no cancellation, and from each vertex four edges leave, labelled $a,a^{-1},b,b^{-1}$.
+Step 2. The result is the 4-valent tree, infinite, with no loop anywhere: simply connected, as a universal cover must be. The deck group acts by multiplying words on the left, freely, and it is $F_2$.
+Step 3. So a free group is exactly a group that acts freely on a tree, and this is how one proves Nielsen and Schreier in one line: a subgroup also acts freely on that tree, and the quotient is a graph, so the subgroup is free. Here is an honest gap. In 1941 J. H. C. Whitehead asked whether every connected subcomplex of an aspherical two-dimensional complex, one whose universal cover can be pulled to a point, is itself aspherical. Nobody has answered it.
+!exam Say which space, which base point and which subgroup. Most slips come from forgetting that the subgroup depends on the chosen point above, and that moving that point conjugates it.
+### Going deeper: from many-valued functions to spinning plates
+Covering spaces began as an embarrassment about square roots. A function such as $\sqrt z$ or $\log z$ gives two values, or infinitely many, once you walk round the origin, and nineteenth century analysts had no clean way to speak of it. In his thesis of 1851 Bernhard Riemann answered by changing the space: build a surface of several sheets over the plane, joined along cuts, so that the function becomes honest and single-valued up there. Henri Poincaré, in his papers on analysis situs from 1895, gave the idea a group: the fundamental group, and with it the universal cover over which every many-valued thing becomes single-valued. The deepest result of this kind came in 1907, when Paul Koebe and Poincaré independently proved the uniformisation theorem: the universal cover of any Riemann surface is one of exactly three spaces, the sphere, the plane or the disc. One sentence, and the whole of two-dimensional geometry falls into three cases. The algebraic half followed later: Jakob Nielsen proved in 1921 that finitely generated subgroups of free groups are free, and Otto Schreier removed the finiteness in 1927, with the argument that a graph and its covers make obvious. Paul Dirac, lecturing in Cambridge in the 1930s, is remembered for showing the same mathematics with a pair of scissors and a belt, to explain why an electron needs two turns to come home.
+>>>
+F: \text{sheets}=[\pi_1(X):H] :: how many floors, as an index
+F: \chi(\tilde X)=n\,\chi(X) :: Euler characteristic multiplies
+F: \text{rank}=n(k-1)+1 :: Nielsen and Schreier, index n in a free group of rank k
+F: \pi_1(X)\cong\text{deck group of }\tilde X :: the group is the symmetry of its universal cover
+W: Thinking a cover has a smaller fundamental group in every sense. It has a subgroup, which may well need more generators.
+W: Forgetting that the subgroup moves to a conjugate when the point above is changed.
+W: Expecting a connected $n$-sheeted cover to exist for every $n$. The projective plane has only one besides itself.
+N: [1] How many sheets has the cover $z\mapsto z^7$ of the circle? = 7 ~ 0.028
+N: [2] The degree of $z\mapsto z^4$ followed by $z\mapsto z^3$. = 12 ~ 0.048
+N: [2] The genus of a 3-sheeted cover of a surface of genus 2. = 4 ~ 0.016
+N: [2] The genus of a 7-sheeted cover of a surface of genus 3. = 15 ~ 0.06
+N: [2] The Euler characteristic of a 5-sheeted cover of a space with $\chi=-3$. = -15 ~ 0.06
+N: [2] The rank of a subgroup of index 3 in the free group of rank 2. = 4 ~ 0.016
+N: [2] The rank of a subgroup of index 5 in the free group of rank 3. = 11 ~ 0.044
+N: [2] How many connected double covers has the figure eight? = 3 ~ 0.012
+N: [2] A connected cover of the figure eight has 12 edges. How many vertices? = 6 ~ 0.024
+C: [1] In a cover, the preimage of a small patch is | one copy of it | *a stack of separate copies | a single point of the space below | a knot | That is the definition.
+C: [2] A path below, with a starting point chosen above, lifts | in many ways | *in exactly one way | never | only if it is a loop | Unique path lifting.
+C: [2] The number of sheets of a connected cover equals | the order of the group | *the index of the subgroup | the number of generators of the group | the Euler characteristic | Cosets match the fibre.
+C: [2] The universal cover belongs to the subgroup | of index 2 | the whole group | *$\{e\}$ | of even loops | Nothing lifts to a loop except the constant one.
+C: [2] The deck group of the universal cover is | trivial | $\mathbb Z$ always | *$\pi_1(X)$ | the symmetric group | Loops become symmetries upstairs.
+C: [2] A subgroup of index 4 in the free group of rank 2 is free of rank | three | four | *five | eight | Four times one, plus one.
+C: [2] A belt comes untwisted after | a quarter turn | one full turn | *two full turns | no number of turns | $\pi_1(SO(3))$ has two elements.
+X: [2] The genus of an $n$-sheeted cover of a surface of genus $g$? (in g,n) = n*(g-1)+1
+X: [2] The Euler characteristic of an $n$-sheeted cover of a space with characteristic $c$? (in c,n) = c*n
+Q: [4] Prove that the number of sheets of a connected cover equals the index of the subgroup $H=p_*\pi_1(\tilde X)$.
++ lift a loop from the chosen point above and take its end :: lift|end|path
++ this does not depend on which loop in the class, or on H :: well defined|coset|independent
++ it is onto because the cover is path connected :: onto|surject|connected
++ it is one to one, since a loop upstairs lies in H :: one to one|injective|same coset
+A: Choose a point $\tilde x$ above the base point. Send a coset $gH$ to the end of the lift of a loop representing $g$, started at $\tilde x$. Changing the representative multiplies by an element of $H$, which lifts to a loop and so does not move the end, and homotopies lift keeping ends fixed: the map is well defined. Every point of the fibre is the end of some lifted path, and that path projects to a loop, so the map is onto. If two loops end at the same point, one followed by the other reversed lifts to a loop, so it lies in $H$ and the cosets agree: the map is one to one. So the fibre is in bijection with the cosets, and the number of sheets is the index.
+Q: [3] Explain, using the double cover of the rotation group, why a belt with two full twists can be untwisted without turning its ends.
++ a rotation is a point of RP^3, a turn is a loop in it :: rotation|RP|loop|path
++ one full turn is a loop that cannot be shrunk; the group is Z/2 :: cannot|not trivial|Z/2|order 2
++ two turns give the trivial class, so the belt can be slid flat :: two|twice|trivial|shrink
+A: The rotations form $\mathbb{RP}^3$, a ball with opposite boundary points glued, and a twist in the belt records a path in that space. One full turn is a path that leaves the ball and comes back in on the far side, and it cannot be shrunk to a point: $\pi_1(SO(3))\cong\mathbb Z/2$. Two full turns give a path that crosses the boundary twice, and those two crossings can be slid together and cancelled. The deformation of the path is exactly the motion that slides the twists out of the belt, with the ends held.
+
+
+== to-6-2
+S: A loop on a sphere can always be slid off to one side and pulled in, so loops see nothing there. For thirty years people assumed that higher spheres would be as polite, and that a sphere of three dimensions could not be wrapped interestingly on an ordinary one. In 1931 Heinz Hopf wrote down a map from the three-sphere onto the two-sphere that cannot be undone, and whose fibres are circles, any two of them hooked exactly once. There turn out to be as many ways of wrapping, up to deformation, as there are whole numbers. Below the diagonal these groups all vanish, on it they are the whole numbers, and above it there is a mess into which the best people of ninety years have made only partial inroads.
+<<<
+## Loops of higher dimension
+!def Homotopy group | $\pi_n(X,x_0)$ is the set of maps from the $n$-sphere to $X$ sending a chosen point to $x_0$, where two maps count as the same if one can be deformed to the other. Adding is done by squashing two spheres onto one, side by side. For $n=1$ this is the fundamental group.
+!thm Abelian above one | For $n\ge2$ the group $\pi_n(X)$ is abelian.
+### Proof
+Think of the $n$-sphere as a cube with its whole boundary sent to $x_0$. For $n\ge2$ there are at least two directions, so there are two ways to add: side by side along the first coordinate, or one above the other along the second. Each is a group operation, and each respects the other, because a square of four maps can be read either way round. Now the Eckmann and Hilton argument: from $(f\ast g)\cdot(h\ast k)=(f\cdot h)\ast(g\cdot k)$, putting the constant map in two of the four places gives first that the two operations agree, and then that both are commutative. In pictures: with two directions you have room to slide one lump round the other, which in one direction you have not. $\blacksquare$
+!thm Degree | $\pi_n(S^n)\cong\mathbb Z$ for every $n\ge1$, and the invariant is the degree: take a point whose preimage is a finite set of points at which the map is a local homeomorphism, and count them with a sign for whether orientation is kept.
+!thm Nothing below the diagonal | $\pi_k(S^n)=0$ for $k<n$.
+### Worked example 1: count the preimages
+Find the degree of $z\mapsto z^3$ on the sphere of complex numbers with a point at infinity.
+Step 1. Pick the value 1. Its preimages are the three cube roots of unity, and near each the map is a local homeomorphism keeping orientation.
+Step 2. Count with signs: $1+1+1=3$. Any other value gives the same answer, which is what makes the degree well defined.
+Step 3. For $z\mapsto\bar z$ there is one preimage and orientation is reversed, so the degree is $-1$. A map of degree 0 need not be constant, but it can always be deformed to one.
+### Worked example 2: why a small sphere cannot catch a large one
+Show that a map from $S^k$ to $S^n$ with $k<n$ can be pulled to a point.
+Step 1. Deform the map a little so that it is smooth. By Sard's theorem the image of a smooth map from a $k$-dimensional thing has measure zero in an $n$-dimensional one, so it misses some point $q$.
+Step 2. The sphere minus one point is homeomorphic to ordinary $n$-dimensional space, which can be pulled to a point.
+Step 3. So the whole map can be pulled in, and $\pi_k(S^n)=0$ for $k<n$. The honest content is that wrapping needs room, and a thing of $k$ dimensions cannot cover one of $n$ dimensions when $k<n$. Above the diagonal that argument has nothing to say, and that is where the trouble begins.
+## The map that should not exist
+!def The Hopf map | Write a point of $S^3$ as a pair of complex numbers $(z,w)$ with $|z|^2+|w|^2=1$. Put $\displaystyle h(z,w)=\left(2z\bar w,\ |z|^2-|w|^2\right)\in\mathbb C\times\mathbb R=\mathbb R^3$.
+### Worked example 3: check it, then look at its fibres
+Step 1. The size: $|2z\bar w|^2+(|z|^2-|w|^2)^2=4|z|^2|w|^2+(|z|^2-|w|^2)^2=(|z|^2+|w|^2)^2=1$. So the image lies on the unit sphere, and it is onto.
+Step 2. Which pairs give the same value? Exactly $(z,w)$ and $(\lambda z,\lambda w)$ with $|\lambda|=1$. So every fibre is a circle, and $S^3$ is filled by circles with the two-sphere as the set of them.
+Step 3. The fibre over the north pole $(0,0,1)$ needs $|z|^2-|w|^2=1$, so $w=0$: the circle of pairs $(\lambda,0)$. Over the south pole, $z=0$. Project from a point on neither: one circle becomes a straight line, the other a circle round it. They are hooked once and cannot be pulled apart, and the same is true of every pair of fibres.
+!fig {"t":"draw","h":250,"e":["arc 170 140 60 51 391 blue","arc 260 140 60 231 571 red","text 150 62 blue |one fibre","text 300 222 red |another fibre","text 240 28 dim |two circles that cannot be pulled apart"]} | Two fibres of the Hopf map, drawn after flattening the three-sphere into ordinary space. Every pair of fibres looks like this, hooked exactly once.
+!note A fibre bundle is not a cover: the fibres here are circles, not stacks of separate points.
+!thm The fibration | $h$ is a fibre bundle with fibre the circle, so there is a long exact sequence $\displaystyle \dots\to\pi_n(S^1)\to\pi_n(S^3)\to\pi_n(S^2)\to\pi_{n-1}(S^1)\to\dots$
+### Worked example 4: the shock, in three lines
+Compute $\pi_2(S^2)$ and $\pi_3(S^2)$ from the sequence.
+Step 1. The line $\pi_2(S^3)\to\pi_2(S^2)\to\pi_1(S^1)\to\pi_1(S^3)$ reads $0\to\pi_2(S^2)\to\mathbb Z\to0$, so $\pi_2(S^2)\cong\mathbb Z$.
+Step 2. For $n\ge3$ the circle contributes nothing, since $\pi_n(S^1)=0$: the line $0\to\pi_n(S^3)\to\pi_n(S^2)\to0$ gives $\pi_n(S^2)\cong\pi_n(S^3)$.
+Step 3. With $n=3$ and $\pi_3(S^3)\cong\mathbb Z$ by degree, we get $\pi_3(S^2)\cong\mathbb Z$, generated by $h$. So the number of essentially different ways of wrapping a three-sphere on a two-sphere is infinite, and the thing that counts them is the linking number of two fibres, called the **Hopf invariant**.
+!key Homology sees none of this. The homology of the two-sphere in dimension 3 is zero, so no counting of holes could ever have found the Hopf map. Homotopy is strictly finer, and strictly harder.
+### Worked example 5: how the invariant changes under composing
+Let $H(f)$ be the Hopf invariant of $f:S^3\to S^2$.
+Step 1. Put a map $g:S^3\to S^3$ of degree $d$ in front of $h$. Each fibre preimage is covered $d$ times, so $H(h\circ g)=d$. For $d=5$ that is $5$.
+Step 2. Put a map $f:S^2\to S^2$ of degree $d$ after $h$. Now both of the two preimage circles are multiplied, and linking numbers count both, so $H(f\circ h)=d^2$. For $d=4$ that is $16$.
+Step 3. So the image of post-composition is the set of squares, and in particular the identity cannot be written as $f\circ h$ with $d>1$. Little facts like this are the only grip anyone has above the diagonal.
+## Above the diagonal
+!fig {"t":"cells","cw":58,"rows":[{"lab":"","v":["k=1","k=2","k=3","k=4","k=5","k=6"]},{"lab":"S^1","v":["Z","0","0","0","0","0"]},{"lab":"S^2","v":["0","Z","Z","Z/2","Z/2","Z/12"],"hot":[2]},{"lab":"S^3","v":["0","0","Z","Z/2","Z/2","Z/12"]},{"lab":"S^4","v":["0","0","0","Z","Z/2","Z/2"]}]} | The groups of maps from a k-sphere to an n-sphere. Nothing below the diagonal, whole numbers on it, and above it something no one can predict. The marked box is where the Hopf map lives.
+!thm Freudenthal (1937) | $\pi_{n+k}(S^n)$ does not depend on $n$ once $n\ge k+2$. These common values are the **stable** groups, and the first of them are $\mathbb Z$, $\mathbb Z/2$, $\mathbb Z/2$, $\mathbb Z/24$, 0, 0, $\mathbb Z/2$, $\mathbb Z/240$.
+### Worked example 6: read the table
+Step 1. Along each diagonal the entries settle down. $\pi_{n+1}(S^n)$ is $\mathbb Z/2$ for all $n\ge3$, with $2$ elements; the row for $S^2$ has $\mathbb Z$ there instead, because $n=2$ is below the stable range.
+Step 2. $\pi_{n+3}(S^n)$ settles at $\mathbb Z/24$, with $24$ elements, and $\pi_6(S^3)$ is still the unstable $\mathbb Z/12$, with $12$ elements.
+Step 3. The eighth stable group has $240$ elements. Where do 24 and 240 come from? They are the denominators of $\frac{B_2}4=\frac1{24}$ and $\frac{B_4}8=-\frac1{240}$, built from Bernoulli numbers, of all things, by a theorem of Adams on the image of the $J$ homomorphism.
+!thm Adams (1960) | A map $S^{2n-1}\to S^n$ of Hopf invariant one exists only for $n=1,2,4$ and 8. The four cases are the four real division algebras, and $S^{n-1}$ can be combed, that is made parallelisable, only for $n=1,2,4,8$ as well.
+### Worked example 7: a qubit is a Hopf fibration
+Step 1. The state of a single quantum bit is a pair of complex numbers $(z,w)$ with $|z|^2+|w|^2=1$: a point of $S^3$.
+Step 2. Multiplying the whole state by a phase $\lambda$ of size 1 changes nothing that can be measured. So the physical states are the fibres, and they form $S^2$: the Bloch sphere that every textbook draws.
+Step 3. Check the usual coordinates: with $z=\cos\frac\theta2$ and $w=\mathrm{e}^{\mathrm i\varphi}\sin\frac\theta2$, the last coordinate of $h$ is $\cos^2\frac\theta2-\sin^2\frac\theta2=\cos\theta$, which is exactly the height on the Bloch sphere. The physicists drew the base of the Hopf fibration for sixty years without needing to say so.
+!warn Do not expect $\pi_k(S^n)$ to be zero when $k>n$. That is the one guess everybody makes, and the Hopf map kills it.
+!exam Say which group, with both numbers, and say whether you are in the stable range. Most errors are a confusion of $\pi_k(S^n)$ with the homology, which is zero for all $k>n$.
+### Going deeper: ninety years of an unanswered question
+Heinz Hopf published his map in 1931, in a paper on mapping the three-dimensional sphere onto the spherical surface. It was a genuine shock: the tool of the day, homology, says that the two-sphere has nothing at all in dimension three, so by every measure then available the map had to be undoable, and it was not. Witold Hurewicz defined the groups $\pi_n$ in a series of notes in 1935 and 1936 and proved their basic properties, including that they are abelian. Hans Freudenthal found the stable range in 1937. Then matters stuck, until Jean-Pierre Serre, in his thesis of 1951, brought the spectral sequence of a fibration to bear and computed a great many of the groups at a stroke; he was given the Fields Medal in 1954 at the age of 27, still the youngest ever. Frank Adams settled the Hopf invariant one problem in 1960, and with it the question of which spheres can be combed and which dimensions carry a division algebra: one, two, four and eight, and no others. And here is the honest end. There is no formula for $\pi_k(S^n)$, no algorithm that a person would call satisfying, and the groups have been worked out only into the low hundreds, with heavy machinery and heavier computation. The question Hopf opened about wrapping one sphere on another is, in general, still open.
+>>>
+F: \pi_n(S^n)\cong\mathbb Z :: the degree counts the wrapping
+F: \pi_k(S^n)=0\ (k<n) :: nothing below the diagonal
+F: \pi_n(S^3)\cong\pi_n(S^2)\ (n\ge3) :: from the Hopf fibration
+F: H(f\circ h)=d^2,\quad H(h\circ g)=d :: how the Hopf invariant changes
+W: Taking $\pi_k(S^n)=0$ for $k>n$ because the homology is. Homotopy is finer.
+W: Forgetting the base point. Without it the groups are only defined up to the action of $\pi_1$.
+W: Reading the Hopf map as a cover. Its fibres are circles, not stacks of points, so nothing lifts uniquely.
+N: [1] The degree of $z\mapsto z^9$ on the sphere. = 9 ~ 0.036
+N: [2] The Hopf invariant of the Hopf map itself. = 1 ~ 0.004
+N: [2] The Hopf invariant of $h$ after a map of $S^3$ of degree 5. = 5 ~ 0.02
+N: [2] The Hopf invariant of $h$ followed by a map of $S^2$ of degree 4. = 16 ~ 0.064
+N: [2] How many elements has $\pi_4(S^3)$? = 2 ~ 0.008
+N: [2] How many elements has $\pi_6(S^3)$? = 12 ~ 0.048
+N: [2] How many elements has the eighth stable group, $\pi_{n+7}(S^n)$? = 240 ~ 0.96
+N: [2] The sum of the dimensions in which a division algebra over the reals exists. = 15 ~ 0.06
+N: [2] How many of $\pi_1(S^5),\dots,\pi_4(S^5)$ are zero? = 4 ~ 0.016
+C: [1] $\pi_n(X)$ for $n\ge2$ is always | free | finite | *abelian | trivial for large $n$ | Two directions give room to slide.
+C: [2] $\pi_k(S^n)$ for $k<n$ is | $\mathbb Z$ | $\mathbb Z/2$ | *zero | unknown | A smooth map of low dimension misses a point.
+C: [2] The fibres of the Hopf map are | points | *circles | two-spheres | lines | A phase of size one is a circle.
+C: [2] Two different fibres of the Hopf map are | unlinked | the same circle | *linked once | linked twice | That linking is the Hopf invariant.
+C: [2] $\pi_3(S^2)$ is | zero | $\mathbb Z/2$ | *$\mathbb Z$ | $\mathbb Z/12$ | The exact sequence gives $\pi_3(S^3)$.
+C: [2] The homology of $S^2$ in dimension 3 is zero, which shows | $\pi_3(S^2)=0$ | *that homology is coarser than homotopy | that the Hopf map is a covering of the sphere | nothing is linked | Homology missed the Hopf map entirely.
+C: [2] Maps of Hopf invariant one exist in the dimensions | all of them | *1, 2, 4 and 8 | only 2 | all the even ones | Adams, and the division algebras.
+X: [2] The Hopf invariant of $f\circ k$, where $k$ has invariant $h$ and $f$ has degree $d$? (in d,h) = h*d^2
+X: [1] The degree of the composite of two maps of the sphere, of degrees $a$ and $b$? (in a,b) = a*b
+Q: [4] Why is $\pi_n(X)$ abelian for $n\ge2$, while $\pi_1(X)$ need not be?
++ an n-sphere is a cube with its boundary collapsed :: cube|square|box|coordinate
++ for n at least 2 there are two directions in which to add :: two|directions|second coordinate
++ the two additions agree and each lets the lumps slide past :: agree|same|slide|interchange
++ with one direction there is no room, as the figure eight shows :: one direction|no room|figure eight|free group
+A: Represent a class by a map of the $n$-cube that sends the whole boundary to the base point. For $n\ge2$ there are at least two coordinate directions, so there are two ways of putting two maps together, and a square of four maps can be read either way, so the two operations satisfy the interchange law. Eckmann and Hilton's argument then shows that the two agree and that both are commutative; in pictures, one lump can be slid round the other because there is a free direction. For $n=1$ there is only one direction and no room to slide, and indeed the figure eight has a free, very non-abelian group.
+Q: [3] Use the Hopf fibration to show that $\pi_3(S^2)\cong\mathbb Z$.
++ the fibration gives a long exact sequence with the circle :: exact sequence|fibration|circle
++ pi_3 and pi_2 of the circle vanish :: pi_3(S^1)|zero|vanish|0
++ so pi_3(S^3) maps isomorphically, and it is Z by degree :: isomorph|degree|Z|three-sphere
+A: The Hopf map is a fibre bundle with fibre the circle, so there is a long exact sequence $\pi_3(S^1)\to\pi_3(S^3)\to\pi_3(S^2)\to\pi_2(S^1)$. The circle has a contractible universal cover, so $\pi_3(S^1)$ and $\pi_2(S^1)$ are both zero. An exact sequence with zeros at both ends makes the middle map an isomorphism, so $\pi_3(S^2)\cong\pi_3(S^3)$, and the latter is $\mathbb Z$ by the degree. The generator is the Hopf map itself.

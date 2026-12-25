@@ -1,0 +1,340 @@
+{
+ "part": "calc1-c",
+ "films": [
+  {
+   "lecture": "c1-7-1",
+   "title": "A hole where the answer should be",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Completeness",
+     "sub": "The axiom that makes limits land",
+     "say": "Ask a calculator for the square root of two and it fires back a dozen digits. But ask where that number actually lives, and the fractions let you down. There's a gap in them, exactly where the answer should be. One short line of mathematics fills that gap, and nearly every theorem you know leans on it."
+    },
+    {
+     "kind": "graph",
+     "h": "No fraction sits here",
+     "fn": "x^2",
+     "x": [
+      1,
+      2
+     ],
+     "y": [
+      0.8,
+      4.2
+     ],
+     "show": [
+      "point 1.4142136"
+     ],
+     "label": "y = x^2",
+     "say": "Here's the squaring curve, and here's the height two. Something crosses there. But among the fractions there is no smallest one whose square is at least two. You can creep up on the crossing point for ever and never stand on it. The curve crosses; the fractions don't."
+    },
+    {
+     "kind": "equation",
+     "h": "Average and divide",
+     "lines": [
+      "x_{n+1}=\\tfrac12\\left(x_n+\\frac{2}{x_n}\\right),\\qquad x_1=1",
+      "1,\\ \\tfrac32,\\ \\tfrac{17}{12},\\ \\tfrac{577}{408},\\ \\tfrac{665857}{470832}",
+      "\\left(\\tfrac{577}{408}\\right)^2-2=6.01\\times10^{-6}"
+     ],
+     "say": "The Babylonians had a recipe. Guess, then average your guess with two over your guess. Four steps from one, and you have twelve correct digits. Look closely, though. Every single number it makes is a ratio of whole numbers. The recipe is heading somewhere, and that somewhere is not a fraction."
+    },
+    {
+     "kind": "list",
+     "h": "Upper bound and supremum",
+     "items": [
+      "An upper bound: $x\\le M$ for every $x\\in S$",
+      "$\\sup S$: the least upper bound of all",
+      "$\\inf S$: the greatest lower bound",
+      "$\\sup\\{1-\\tfrac1n\\}=1$, and $1\\notin S$"
+     ],
+     "say": "So we need words. An upper bound is any ceiling the set stays under. The supremum is the lowest ceiling of all. Here's what students trip over: the supremum needn't belong to the set. Look at the last line. The lowest ceiling is one, and the set never reaches it."
+    },
+    {
+     "kind": "series",
+     "h": "It climbs, and never arrives",
+     "term": "1-1/n",
+     "n": 24,
+     "show": "terms",
+     "say": "Watch the terms climb. A half, two thirds, three quarters, and on. Each one is bigger than the last, and every one of them stays under one. So they are squeezed between climbing and a ceiling. Your eye says they have to settle somewhere. Proving that they do is another matter."
+    },
+    {
+     "kind": "equation",
+     "h": "The axiom, in one line",
+     "lines": [
+      "\\text{Every non-empty }S\\subseteq\\mathbb{R}\\text{ bounded above has }\\sup S\\in\\mathbb{R}",
+      "\\text{In }\\mathbb{Q}\\text{ it is false: }\\{q>0:q^2<2\\}\\text{ has no least rational bound}"
+     ],
+     "say": "And here it is. Every non-empty set of reals with a ceiling has a lowest ceiling, and that lowest ceiling is itself a real number. That's the whole statement. It is also the whole difference between the fractions and the real line, because the second line says the same thing for fractions, and it is false."
+    },
+    {
+     "kind": "compare",
+     "h": "Crowded is not the same as full",
+     "left": {
+      "title": "The rationals",
+      "items": [
+       "Dense: one between any two",
+       "No least bound for $\\{q^2<2\\}$",
+       "A limit can fall through"
+      ]
+     },
+     "right": {
+      "title": "The reals",
+      "items": [
+       "Dense, and complete",
+       "Every bounded set has a $\\sup$",
+       "A limit always lands"
+      ]
+     },
+     "say": "Careful here. Being crowded is not the same as being full. Between any two fractions there is another one, so they are packed as tightly as you like, and they are still riddled with holes. The real line is packed tightly and has nowhere left to fall through. That second property is the one calculus needs."
+    },
+    {
+     "kind": "series",
+     "h": "Climbing under a ceiling",
+     "term": "2*cos(pi/(3*2^(n-1)))",
+     "n": 10,
+     "show": "terms",
+     "say": "Try a recursion. Start at one, and each time take the square root of two plus the last term. Every term beats the one before, and none of them reaches two. Climbing and bounded, so a limit exists. Only now may you put that limit into the recursion, and out comes two."
+    },
+    {
+     "kind": "steps",
+     "h": "Why it has to settle",
+     "steps": [
+      "$S=\\{x_n\\}$ is non-empty and bounded above",
+      "Completeness: $L=\\sup S$ exists",
+      "$L-\\varepsilon$ is no bound, so some $x_N>L-\\varepsilon$",
+      "Increasing: $L-\\varepsilon<x_N\\le x_n\\le L$ for $n\\ge N$",
+      "So $|x_n-L|<\\varepsilon$, which is $x_n\\to L$"
+     ],
+     "say": "Here's the proof, and it is short. Collect the terms into a set. Completeness hands you its lowest ceiling. Drop a hair below that ceiling and you are no longer above the set, so some term is up there, and every later term is too. That is exactly the definition of the limit."
+    },
+    {
+     "k": "q",
+     "q": "$S=\\{2-\\tfrac3n:n\\ge1\\}$. Give $\\sup S$ and $\\inf S$.",
+     "qn": "Give the supremum and the infimum of the set of two minus three over n, for n at least one.",
+     "a": "$\\sup S=2$, $\\inf S=-1$",
+     "m": 2,
+     "w": [
+      "$2-\\tfrac3n$ increases towards $2$, never reaching it",
+      "$n=1$ gives $-1$, which is attained"
+     ],
+     "an": "The supremum is two, and the set never reaches it. The infimum is minus one, and that one is attained, at the very first term."
+    },
+    {
+     "kind": "equation",
+     "h": "Existence first, algebra second",
+     "lines": [
+      "x_{n+1}=2x_n,\\qquad x_1=1",
+      "L=2L\\implies L=0",
+      "x_n=2^{\\,n-1}\\to\\infty"
+     ],
+     "say": "And now the warning. Doubling from one obeys the same trick. Put the limit into both sides and it tells you the limit is nought. But the terms run off to infinity. The algebra never checks whether there was a limit at all. You have to, and you have to do it first."
+    },
+    {
+     "kind": "series",
+     "h": "How the number e is made",
+     "term": "(1+1/n)^n",
+     "n": 40,
+     "show": "terms",
+     "say": "One more. Take one plus one over n, all to the power n. The binomial theorem shows that it climbs, and that it stays under three. So it settles, and completeness says so before anybody knows what the answer is. We then give that answer a name, and the name is e."
+    },
+    {
+     "kind": "steps",
+     "h": "What to remember",
+     "steps": [
+      "$\\sup$ is the least upper bound; $\\max$ means it is attained",
+      "Bounded above $\\Rightarrow\\ \\sup$ exists: that is the axiom",
+      "Increasing and bounded $\\Rightarrow$ convergent",
+      "Show a limit exists, and only then compute it",
+      "Some $a\\in S$ beats $\\sup S-\\varepsilon$, for every $\\varepsilon>0$"
+     ],
+     "say": "Keep three things. Say supremum unless you know the set reaches it. Increasing and bounded means convergent, and completeness is the reason it does. And never take the limit in a recursion before you have shown that a limit is there to take."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-7-2",
+   "title": "Why a closed interval changes everything",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Closed and bounded",
+     "sub": "Where a maximum is guaranteed",
+     "say": "A continuous function on a decent interval has a highest point. That sounds too obvious to discuss, so let's break it. Take one endpoint away and the highest point vanishes. Nothing strange happened to the function. What changed was the interval, and two words put it right."
+    },
+    {
+     "kind": "graph",
+     "h": "A highest point, worth a quarter",
+     "fn": "x*(1-x)",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      0,
+      0.3
+     ],
+     "show": [
+      "point 0.5"
+     ],
+     "label": "y = x(1 - x)",
+     "say": "Here is an arch on the closed interval from nought to one. It rises, turns over, and comes back down. The top sits in the middle and is worth exactly a quarter. Both ends belong to the interval, so there is a genuine largest value, and a smallest one at the ends."
+    },
+    {
+     "kind": "graph",
+     "h": "Take one endpoint away",
+     "fn": "x",
+     "x": [
+      0,
+      1.2
+     ],
+     "y": [
+      0,
+      1.3
+     ],
+     "show": [
+      "asymptote y=1"
+     ],
+     "label": "y = x",
+     "say": "Now the simplest function there is, on the interval that leaves out its right hand end. It climbs towards one and never arrives. The lowest ceiling is one, and no point of the interval delivers it. A supremum, but no maximum, from a function nobody could call strange."
+    },
+    {
+     "kind": "graph",
+     "h": "Continuous, and above every level",
+     "fn": "1/x",
+     "x": [
+      0.08,
+      1.05
+     ],
+     "y": [
+      0,
+      13
+     ],
+     "label": "y = 1/x",
+     "say": "It gets worse. One over x is continuous at every point of the interval that leaves out nought. Name any height you like, and the graph is above it somewhere. So continuity on its own gives you no ceiling at all. Leaving out a single point cost you that much."
+    },
+    {
+     "kind": "equation",
+     "h": "Two theorems, three words",
+     "lines": [
+      "f\\ \\text{continuous on }[a,b]\\implies f\\ \\text{is bounded there}",
+      "\\exists\\,p,q\\in[a,b]:\\ f(p)\\le f(x)\\le f(q)\\quad\\text{for all }x\\in[a,b]"
+     ],
+     "say": "Put the endpoints back and both problems disappear. A continuous function on a closed, bounded interval is bounded, and it really does attain a largest and a smallest value. Continuous, closed, bounded. Drop any one of the three and a counterexample turns up straight away."
+    },
+    {
+     "kind": "steps",
+     "h": "Why the top is reached",
+     "steps": [
+      "$L=\\sup f$ exists, by completeness",
+      "Pick $x_n$ with $f(x_n)>L-\\tfrac1n$",
+      "Bounded: some $x_{n_k}\\to q$",
+      "Closed: that limit $q$ lies in $[a,b]$",
+      "Continuity: $f(x_{n_k})\\to f(q)$, and also $\\to L$",
+      "Limits are unique, so $f(q)=L$"
+     ],
+     "say": "The proof shows where each word earns its keep. Chase the lowest ceiling with a sequence of points. Bounded means part of that sequence settles. Closed means it settles inside the interval. Continuity carries the values along with it, and the top value is reached at that very point."
+    },
+    {
+     "kind": "graph",
+     "h": "A finite search",
+     "fn": "x^3-3*x",
+     "x": [
+      -2,
+      3
+     ],
+     "y": [
+      -3,
+      19
+     ],
+     "show": [
+      "point -1",
+      "point 1",
+      "point 3"
+     ],
+     "label": "y = x^3 - 3x",
+     "say": "That is what lets you be lazy, in the good way. The theorem promises a largest value, so you only have to test the flat points and the two ends. Here they give minus two, two, minus two, and eighteen. The largest is eighteen, and you never had to search the rest."
+    },
+    {
+     "kind": "compare",
+     "h": "Each word earns its place",
+     "left": {
+      "title": "All three words",
+      "items": [
+       "$x(1-x)$ on $[0,1]$",
+       "Maximum $\\tfrac14$ at $x=\\tfrac12$",
+       "Minimum $0$ at both ends"
+      ]
+     },
+     "right": {
+      "title": "Drop one",
+      "items": [
+       "$x$ on $[0,1)$: not closed",
+       "$1/x$ on $(0,1]$: not closed",
+       "$x$ on $[0,\\infty)$: not bounded"
+      ]
+     },
+     "say": "Line them up. With all three words you get a maximum. Lose closed and the top leaks out of the open end. Lose bounded and the function runs away. Lose continuity and a jump can step straight over the ceiling. Each of these examples removes exactly one word."
+    },
+    {
+     "kind": "equation",
+     "h": "One delta for the whole set",
+     "lines": [
+      "\\text{Continuous: }\\forall\\varepsilon\\ \\forall x\\ \\exists\\delta(\\varepsilon,x)",
+      "\\text{Uniformly continuous: }\\forall\\varepsilon\\ \\exists\\delta\\ \\forall x,y",
+      "|x-y|<\\delta\\implies|f(x)-f(y)|<\\varepsilon"
+     ],
+     "say": "Closed and bounded buys you something else as well. Ordinary continuity lets the delta depend on where you are standing. Uniform continuity insists that one delta works everywhere at once. Heine and Cantor proved that on a closed bounded interval you get the stronger version free."
+    },
+    {
+     "k": "q",
+     "q": "Give a $\\delta$ that works everywhere for $f(x)=x^2$ on $[0,10]$ when $\\varepsilon=0.01$.",
+     "qn": "Give a delta that works everywhere for x squared on the interval from nought to ten, when epsilon is one hundredth.",
+     "a": "$\\delta=5\\times10^{-4}$",
+     "m": 2,
+     "w": [
+      "$|x^2-y^2|=|x-y|\\,|x+y|\\le20|x-y|$",
+      "$\\delta=\\varepsilon/20=5\\times10^{-4}$"
+     ],
+     "an": "Five ten thousandths. The difference of two squares factorises, the sum of the two numbers is at most twenty, so you divide epsilon by twenty."
+    },
+    {
+     "kind": "equation",
+     "h": "Close inputs, far apart outputs",
+     "lines": [
+      "x=n,\\qquad y=n+\\tfrac1n,\\qquad |x-y|=\\tfrac1n\\to0",
+      "|f(x)-f(y)|=2+\\tfrac1{n^2}\\ge2"
+     ],
+     "say": "On the whole line that same function fails. Take a point at n and another one a distance one over n away. The inputs get as close as you please; the outputs stay at least two apart. So no single delta can serve. Continuous everywhere, uniformly continuous only on bounded pieces."
+    },
+    {
+     "kind": "graph",
+     "h": "Steep, and still uniform",
+     "fn": "sqrt(x)",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      2.2
+     ],
+     "label": "y = √x",
+     "say": "And here is the twist. The square root is as steep as you like near nought, and it is uniformly continuous on the whole of its domain. Delta equal to epsilon squared works at every pair of points. Steepness is not the obstruction. Differences that keep growing far out are."
+    },
+    {
+     "kind": "list",
+     "h": "What to remember",
+     "items": [
+      "Continuous on $[a,b]$: bounded, and the bounds are attained",
+      "Closed and bounded are conditions on the interval",
+      "On $[a,b]$ continuity becomes uniform continuity",
+      "A Lipschitz bound $K$ gives $\\delta=\\varepsilon/K$",
+      "Name the set, or uniform continuity says nothing"
+     ],
+     "say": "Three keepers. Quote continuity and a closed bounded interval before you go hunting for a maximum. On such an interval continuity upgrades itself to the uniform kind. And never say uniformly continuous without saying on what set, because the set is half of the statement."
+    }
+   ]
+  }
+ ]
+}

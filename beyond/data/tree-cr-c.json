@@ -1,0 +1,29 @@
+{
+ "course": "cr",
+ "part": "cr-c",
+ "files": [
+  "src/cr3.txt"
+ ],
+ "topics": [
+  {
+   "n": "6",
+   "title": "Leaks without a break",
+   "lectures": [
+    {
+     "id": "cr-6-1",
+     "code": "6.1",
+     "title": "Secrets that leak sideways",
+     "blurb": "Timing, cache and power",
+     "mins": 60
+    },
+    {
+     "id": "cr-6-2",
+     "code": "6.2",
+     "title": "The shape of the traffic",
+     "blurb": "What is left when everything is encrypted",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

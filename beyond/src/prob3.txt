@@ -1,0 +1,205 @@
+== pr-5-1
+S: Put a knight in the corner of a chessboard and let it jump at random, each legal move as likely as any other. It does come back to that corner, and the average wait is exactly 168 moves, a number you can get in two lines with no computer and no simulation. The same two lines tell you how often it rains in the long run, how a jar of gas forgets which half it started in, and why a search engine can rank a page it has never read. All of it rests on one rule: the next step may look at where you are, and at nothing else.
+<<<
+## One rule, and what it buys
+!def Markov chain | A sequence of states $X_0,X_1,X_2,\dots$ for which $P(X_{n+1}=j\mid X_n=i,\ X_{n-1},\dots,X_0)=p_{ij}$. Once you know the present, the past tells you nothing more.
+The numbers $p_{ij}$ are the **transition probabilities**. Collect them in a square array $P$, one row for each state you could be in, one column for each state you could go to. Every row adds to 1, because you must go somewhere.
+!key The present state is a complete summary of the past, as far as the future is concerned.
+!note Whether a process is Markov depends on what you call the state. The height of a bouncing ball is not Markov; the pair (height, speed) is. If a chain seems to remember, enlarge the state until it does not.
+!warn Markov does not mean independent. Tomorrow's weather depends very much on today's. It just does not depend on last Tuesday's, once today is known.
+## The matrix does the bookkeeping
+Write the distribution at time $n$ as a **row** vector $\pi^{(n)}$, one number per state. Then
+$$\pi^{(n+1)}_j=\sum_i\pi^{(n)}_ip_{ij},\qquad\text{that is}\qquad\pi^{(n+1)}=\pi^{(n)}P.$$
+So $\pi^{(n)}=\pi^{(0)}P^n$. All the probability theory has turned into one matrix power.
+!thm Chapman and Kolmogorov | $P(X_{m+n}=j\mid X_0=i)=\sum_k p^{(m)}_{ik}p^{(n)}_{kj}$, which is only the statement $P^{m+n}=P^mP^n$. To get somewhere in $m+n$ steps you must be somewhere after $m$.
+### Worked example 1: two kinds of day
+A dry day is followed by a wet one with chance 0.2; a wet day is followed by a dry one with chance 0.4. Today is dry. What is the chance of a wet day the day after tomorrow, and three days from now?
+Step 1. $P=\begin{pmatrix}0.8&0.2\\0.4&0.6\end{pmatrix}$ with the states in the order (dry, wet). Row one says what follows a dry day.
+Step 2. Two steps: $p^{(2)}_{\text{dry},\text{wet}}=0.8\cdot0.2+0.2\cdot0.6=0.28$. Either it stays dry and then turns, or it turns and then stays.
+Step 3. Three steps: multiply once more, $0.72\cdot0.2+0.28\cdot0.6=0.312$. The numbers are creeping towards something near a third, and they never quite get there. That limit is the point of the next section.
+!fig {"t":"draw","h":200,"e":["ring 140 110 36 blue","ring 340 110 36 red","arrow 178 94 302 94 ink","arrow 302 126 178 126 ink","arc 140 110 52 45 135 dim","arc 340 110 52 45 135 dim","text 140 116 blue |Dry","text 340 116 red |Wet","text 240 82 ink |0.2","text 240 148 ink |0.4","text 140 46 dim |0.8","text 340 46 dim |0.6"]} | The whole chain on one page: two states, four numbers, each row adding to one. Everything else in this lecture is read off a picture like this.
+## Where it settles
+!def Stationary distribution | A row vector $\pi$ with $\pi_i\ge0$, $\sum_i\pi_i=1$ and $\pi P=\pi$. Start there and you stay there for ever, although the chain itself never stops moving.
+### Worked example 2: solve the weather
+Find $\pi$ for the chain above, and for the general two-state chain that leaves the first state with chance $a$ and the second with chance $b$.
+Step 1. Write $\pi=(1-u,u)$ with $u$ the chance of being wet. Stationarity needs $u=(1-u)a+u(1-b)$.
+Step 2. Tidy: $u=a+u(1-a-b)$, so $u(a+b)=a$ and $u=\frac a{a+b}$. The chain sits in each state in proportion to how eagerly the other one pushes into it.
+Step 3. Here $a=0.2$, $b=0.4$: $u=\frac{0.2}{0.6}=0.333$. In the long run it rains on a third of all days, whatever the weather was on the day the records began.
+### Proof
+Let $u_n=P(X_n=\text{second state})$ and $u_\infty=\frac a{a+b}$. From the step above, $u_{n+1}=a+u_n(1-a-b)$, and $u_\infty$ satisfies the same relation with no index. Subtract: $u_{n+1}-u_\infty=(1-a-b)(u_n-u_\infty)$, so $u_n-u_\infty=(1-a-b)^n(u_0-u_\infty)$. If $0<a+b<2$ then $|1-a-b|<1$, so the difference is multiplied by a fixed factor smaller than one at every step and goes to zero, whatever $u_0$ was. $\blacksquare$
+!key The memory of the starting point does not fade away slowly and then stop. It is multiplied by the same factor every step, so it dies off geometrically. That factor is the second eigenvalue of $P$; the first is always 1.
+### Worked example 3: three states by hand
+A customer buys brand A, B or C each week, with $P=\begin{pmatrix}0.5&0.3&0.2\\0.2&0.6&0.2\\0.3&0.3&0.4\end{pmatrix}$. What share does each brand hold in the end?
+Step 1. Write out $\pi P=\pi$ as three equations and throw one away, since they are not independent. Keep $0.5\pi_A+0.2\pi_B+0.3\pi_C=\pi_A$ and $0.3\pi_A+0.6\pi_B+0.3\pi_C=\pi_B$.
+Step 2. The first says $0.5\pi_A=0.2\pi_B+0.3\pi_C$ and the second says $0.3\pi_A+0.3\pi_C=0.4\pi_B$. Add the normalising equation $\pi_A+\pi_B+\pi_C=1$ and solve: $\pi=\left(\frac9{28},\frac{12}{28},\frac7{28}\right)$.
+Step 3. As decimals, $0.321$, $0.429$ and $0.25$. Brand B wins, although it is not the most loyal row: it is the easiest to arrive at.
+!exam Two checks before you believe any answer. Do the rows of $P$ add to 1? Does $\pi$ add to 1? Nearly every slip in this subject is a column used where a row was meant.
+## Walks on a graph
+Many chains are simply this: stand on a vertex of a graph, pick one of its edges at random, walk along it.
+!thm Detailed balance | If a distribution $\pi$ satisfies $\pi_ip_{ij}=\pi_jp_{ji}$ for every pair of states, then $\pi$ is stationary. The traffic along each edge is the same in both directions.
+### Why it is true: add up the balance
+Sum $\pi_ip_{ij}=\pi_jp_{ji}$ over all $i$. The left side is $(\pi P)_j$. The right side is $\pi_j\sum_ip_{ji}=\pi_j$, since row $j$ adds to 1. So $(\pi P)_j=\pi_j$ for every $j$.
+!key For a walk on a graph, try $\pi_i\propto d_i$, the number of edges at the vertex. Then $\pi_ip_{ij}=d_i\cdot\frac1{d_i}=1$ for every edge, and the balance holds by inspection.
+### Worked example 4: the knight comes home
+A knight walks at random on an empty chessboard. How often is it in a corner, and how long does it take to return there?
+Step 1. Count the moves available from each square. Adding over all 64 squares gives 336, which is twice the number of edges, since each edge is counted from both ends.
+Step 2. A corner has 2 moves, so $\pi_{\text{corner}}=\frac2{336}=0.00595$. A central square has 8, so $\pi=\frac8{336}=0.0238$, four times as much.
+Step 3. The expected time to come back to a state is $\frac1{\pi_i}$ (we prove this in the next lecture). Corner: $168$ moves. Centre: $42$. The knight is not shy of the corner, only slow to find the two squares that lead into it.
+### Worked example 5: a jar of gas
+Put $N$ numbered balls in two boxes. At each tick pick a number from 1 to $N$ at random and move that ball to the other box. This is Ehrenfest's model of gas crossing a hole. Where does it settle?
+Step 1. Guess $\pi_k\propto\binom Nk$, the number of ways of choosing which $k$ balls are on the left. Check detailed balance: $\binom Nk\cdot\frac{N-k}N=\binom N{k+1}\cdot\frac{k+1}N$, which is true because $\binom Nk(N-k)=\binom N{k+1}(k+1)$.
+Step 2. So $\pi_k=\binom Nk/2^N$: the stationary law is just a fair coin for each ball. The expected return time to "all on the left" is $2^N$.
+Step 3. For $N=100$ that is about $1.27\times10^{30}$ ticks. At one tick a nanosecond, $4.02\times10^{13}$ years. The gas does go back into one half of the jar. It is not forbidden; it is only hopeless.
+!note This is the honest answer to the old objection that the second law of thermodynamics cannot follow from reversible mechanics. It does not follow absolutely. It follows for any length of time anybody will ever wait.
+## When it does not settle
+### Worked example 6: a chain that keeps swinging
+A token walks round a square, moving to a neighbouring corner at each step. Start at corner 1. What is $P(X_n=1)$?
+Step 1. Colour the corners alternately. Every step changes the colour, so after an even number of steps the token is on the starting colour and after an odd number it is not.
+Step 2. So $P(X_n=1)$ is 0, then something, then 0, then something, for ever. It never converges, although $\pi=(0.25,0.25,0.25,0.25)$ is perfectly stationary.
+Step 3. The cure is laziness: with chance $\frac12$ stay still, otherwise step. Then the period is broken, and $P^n$ does settle, to $0.25$ for each corner. The time averages were right all along; only the snapshots swung.
+!warn Convergence of $P^n$ needs two things: you can get from anywhere to anywhere (irreducible) and there is no hidden rhythm (aperiodic). The long-run **share of time** in each state needs only the first.
+## Counting letters
+### Worked example 7: the test that started it all
+Markov wrote out the first 20 000 letters of a poem and marked each one vowel or consonant. A vowel is followed by a vowel with chance about 0.128, a consonant by a vowel with chance about 0.663. What share of letters is vowels?
+Step 1. In the two-state language above, the chance of leaving the vowel state is $a=1-0.128=0.872$, and the chance of coming back to it from the consonant state is $b=0.663$.
+Step 2. Stationary share of vowels: $\frac{0.663}{0.872+0.663}=0.432$.
+Step 3. He had counted 8638 vowels in his 20 000 letters, which is $0.432$. The chain reproduces the count it was built from, which is the least a model can do, and the point was elsewhere: the letters are plainly not independent, and yet their averages behave.
+### Going deeper: a quarrel about free will
+Andrei Markov (1856 to 1922) worked in St Petersburg, a pupil of Chebyshev and a difficult man, who in 1902 protested publicly when the Academy annulled the election of Maxim Gorky. His chains were born in an argument. Pavel Nekrasov, a mathematician from Moscow with strong religious convictions, had claimed that the law of large numbers holds only for independent trials, so the steadiness of social statistics, such as the yearly number of marriages, proved that human choices were independent, and therefore free. Markov thought the mathematics simply wrong, and the way to show it was to build dependent variables that obey the law of large numbers anyway. He did that in 1906. Then, in 1913, he wanted an example from outside mathematics and took the first 20 000 letters of Pushkin's Eugene Onegin, writing them out in columns and counting vowels and consonants by hand. The counts gave him his transition probabilities, and the averages settled exactly as his theorems said they must. He never looked for another application, and for forty years almost nobody did. Chains became a tool only when machines could iterate them: in physics at Los Alamos after 1945, in information theory with Shannon in 1948, and, much later, in the ranking of web pages. A quarrel about free will, settled with a poem, now decides what you see when you search.
+!note Here is what we do not know. For a walk on the colourings of a graph, the chain is proved to mix quickly when the number of colours is at least about 1.8 times the largest degree; it is believed to mix quickly down to two more than the degree. Nobody has closed that gap, and for many simple-looking chains we cannot say how long "a while" is.
+>>>
+F: \pi^{(n)}=\pi^{(0)}P^n :: n steps are one matrix power
+F: \pi P=\pi :: the stationary distribution
+F: \pi_i p_{ij}=\pi_j p_{ji} :: detailed balance, easiest to check
+F: \pi_i=\frac{d_i}{\sum_j d_j} :: a random walk on a graph sits in proportion to degree
+W: Multiplying a column vector on the right of $P$. Distributions are rows here.
+W: Thinking a stationary chain has stopped. It moves as much as ever; only the distribution stands still.
+W: Expecting $P^n$ to settle for a chain with a period, such as a walk on a square.
+N: [2] A dry day turns wet with chance 0.3, a wet day turns dry with chance 0.5. Long-run share of wet days? = 0.375 ~ 0.0015
+N: [2] Same chain: chance that a dry day is followed two days later by a dry day? = 0.64 ~ 0.0026
+N: [2] A walk on a graph whose degrees add to 48, at a vertex of degree 3. Stationary probability? = 0.0625 ~ 0.00025
+N: [2] The same vertex: expected number of steps to come back to it? = 16 ~ 0.064
+N: [2] Ehrenfest with 6 balls: expected ticks until all six are on the left again? = 64 ~ 0.26
+N: [2] Vowel follows vowel with chance 0.128, vowel follows consonant with 0.663. Share of vowels? Give your answer to 3 significant figures. = 0.431922 ~ 0.0006
+N: [2] Each step multiplies the gap to $\pi$ by 0.5. Steps until the gap is under 1% of its start? Give your answer to 3 significant figures. = 6.64386 ~ 0.006
+N: [2] $\pi\propto(9,12,7)$. Probability of the middle state? Give your answer to 3 significant figures. = 0.428571 ~ 0.0006
+N: [2] Second eigenvalue 0.8. By what factor has the gap shrunk after 10 steps? Give your answer to 3 significant figures. = 0.107374 ~ 0.0006
+C: [1] In a Markov chain the next state may depend on | the whole of the past | *the present state | nothing at all | the first state only | That is the one rule.
+C: [2] Each row of a transition matrix adds to | zero | *one | the number of states | anything | You must go somewhere.
+C: [2] A stationary distribution satisfies | $\pi=P$ | *$\pi P=\pi$ | $P\pi=\pi$ and nothing besides | $\pi P=0$ | Distributions are row vectors.
+C: [2] For a random walk on a graph the stationary chance of a vertex goes with its | colour | *degree | distance from the start | name | Detailed balance, in one line.
+C: [2] A knight on an empty board returns to a corner on average after | 8 moves | *168 moves | 336 moves exactly | never | Twice the edges over the degree.
+C: [2] A walk on a square does not converge because the chain is | not stationary | *periodic | reducible | infinite | Colours alternate.
+C: [2] The starting point is forgotten | at a steady rate of one unit per step | *by a fixed factor each step | all at once | never | Geometric decay.
+X: [2] Stationary chance of the first state, which it leaves with chance $a$, when the second returns with chance $b$? (in a,b) = b/(a+b)
+X: [2] Stationary chance of a vertex of degree $d$ on a graph whose degrees add to $s$? (in d,s) = d/s
+Q: [4] A token walks at random along the edges of a graph. Show that the stationary distribution is proportional to the degrees, and say what could still go wrong.
++ from a vertex of degree d each edge is taken with chance 1/d :: 1/d|each of its edges|\frac1{d_i}
++ detailed balance: both sides of an edge give the same number :: detailed balance|both directions|same traffic
++ summing detailed balance over i gives pi P = pi :: sum|add up|stationary
++ it may be periodic or disconnected, so shares of time still work but snapshots may not :: period|bipartite|disconnect|not converge
+A: From a vertex of degree $d_i$ each of its edges is taken with chance $\frac1{d_i}$, so $\pi_ip_{ij}=d_i\cdot\frac1{d_i}=1$ for every edge, and the same holds the other way round. That is detailed balance, and adding it over all $i$ gives $\pi P=\pi$, so the degrees, divided by their total, are stationary. Two things can still go wrong. If the graph is not connected the chain never leaves the part it started in. If the graph is bipartite the walk is periodic, so the snapshots swing for ever, even though the long-run share of time in each vertex is still correct.
+Q: [3] Why does the weather chain forget its starting day, and how fast?
++ the gap to pi is multiplied by the same factor each step :: factor|multipl|each step|geometric
++ that factor is 1 - a - b, less than one in size :: 1-a-b|second eigenvalue|less than one
++ so the gap falls geometrically and the starting day is forgotten :: geometr|exponential|forget|dies
+A: Writing $u_n$ for the chance of rain on day $n$, one step gives $u_{n+1}-u_\infty=(1-a-b)(u_n-u_\infty)$, where $u_\infty$ is the stationary chance. So the gap is multiplied by the same number at every step. That number is the second eigenvalue of the matrix, and as long as its size is less than one the gap falls geometrically. With $a+b=0.6$ the factor is 0.4, so after five days about one per cent of the starting information is left.
+
+
+== pr-5-2
+S: Toss a coin until you see heads, tails, heads in a row. On average it takes ten tosses. Now toss until you see heads, tails, tails. Both patterns have the same chance of turning up in any three given tosses, one in eight, and yet the second takes only eight tosses on average. Patterns that can overlap themselves make you wait longer. The same piece of arithmetic that explains this tells you how many riffle shuffles a pack of cards needs, and how a search engine ranks a page.
+<<<
+## Looking one step ahead
+Everything in this lecture comes from one move: condition on the first step, and use the Markov property to say that what follows is the same problem again.
+!thm Hitting times | Let $k_i$ be the expected number of steps to reach a target set, starting from $i$. Then $k_i=0$ for $i$ in the target and $k_i=1+\sum_jp_{ij}k_j$ otherwise. These equations have exactly one bounded solution when the target can be reached from everywhere.
+!key One step is taken for certain, which is the 1. After it you are at $j$ with chance $p_{ij}$, and the problem starts again from there.
+### Worked example 1: a fly on a cube
+A fly walks along the edges of a cube, choosing one of the three edges at each corner. How many steps to reach the corner opposite the one it started at?
+Step 1. Group the corners by distance from the target: $d=3$ (start), 2, 1, 0. The walk only ever changes the distance by one, so these four groups are themselves a chain.
+Step 2. From the start all three edges lead to $d=2$. From $d=2$, one of three edges goes back, two go on. From $d=1$, two go back, one arrives. So $k_3=1+k_2$, $k_2=1+\frac13k_3+\frac23k_1$, $k_1=1+\frac23k_2$.
+Step 3. Substituting, $k_2=2+\frac79k_2$, so $k_2=9$, $k_1=7$ and $k_3=10$. Ten steps to cross a cube with only three edges a corner.
+!fig {"t":"draw","h":235,"e":["path 110 70 250 70 250 190 110 190 110 70 dim","path 180 30 320 30 320 150 180 150 180 30 dim","line 110 70 180 30 dim","line 250 70 320 30 dim","line 250 190 320 150 dim","line 110 190 180 150 dim","disc 110 190 8 green","disc 320 30 8 red","text 110 212 green |start","text 392 34 red |opposite"]} | Three edges at every corner, and the far corner is only three steps away. The random fly still needs ten steps on average.
+## Patterns in coin tosses
+### Worked example 2: two patterns, the same chance, different waits
+How many tosses on average until heads, tails, heads appears? And until heads, tails, tails?
+Step 1. Keep as the state the longest end of what you have tossed so far that is also a start of the pattern: nothing, H, or HT. Call the waits from these $E_0$, $E_1$ and $E_2$.
+Step 2. For HTH: $E_0=1+\frac12E_0+\frac12E_1$, $E_1=1+\frac12E_1+\frac12E_2$, and $E_2=1+\frac12\cdot0+\frac12E_0$, because after HT a head finishes and a tail leaves you with nothing, T being no part of the start of HTH. Working back, $E_2=6$, $E_1=8$, $E_0=10$.
+Step 3. For HTT only the last line changes: a head after HT leaves you at H, one letter in rather than none, so $E_2=1+\frac12E_1$. Now $E_2=4$, $E_1=6$, $E_0=8$. The difference is self-overlap. HTH begins again inside its own end, which makes its appearances cluster together, and things that come in clusters have longer gaps between the clusters.
+!warn Equal chance in a fixed window of three tosses does not mean an equal wait, and it does not decide a race either. Heads, heads, tails beats heads, tails, tails two times in three, and tails, heads, heads beats heads, heads, heads seven times in eight. Whichever pattern you pick, somebody can pick a better one.
+## Returning
+!thm Return times | For an irreducible chain with stationary $\pi$, the expected time to come back to state $i$, starting from $i$, is $\frac1{\pi_i}$.
+### Why it is true: count the visits
+Over $n$ steps the chain spends about $n\pi_i$ steps in state $i$, so the gaps between consecutive visits number about $n\pi_i$ and fill up $n$ steps between them. The average gap is therefore about $\frac n{n\pi_i}=\frac1{\pi_i}$. Making this exact is the ergodic theorem for Markov chains.
+### Worked example 3: back to the corner
+Finish the knight. And a fair die, rolled until a six comes up.
+Step 1. The knight's corner had $\pi=\frac2{336}$, so the return time is $168$ moves, as promised.
+Step 2. For the die, think of a chain whose state is the last roll. Every state has $\pi=\frac16$, so the return time is $6$, which is the answer you already knew for a geometric wait.
+Step 3. The agreement is worth noticing: a rare state is visited rarely, and "rarely" means exactly one visit per $\frac1\pi$ steps, however tangled the chain is on the way.
+## Chains that end
+!def Absorbing state | A state with $p_{ii}=1$. Once there, the chain stays. Questions become: which absorbing state, and how long until one of them?
+### Worked example 4: deuce
+At deuce a player wins each point with chance $p=0.6$. Chance of winning the game, and how many points it lasts?
+Step 1. From deuce, two points decide it unless they are split. Winning both has chance $p^2$, losing both $(1-p)^2$, splitting $2p(1-p)$, which returns to deuce.
+Step 2. So the chance of winning is $w=\frac{p^2}{p^2+(1-p)^2}=\frac{0.36}{0.52}=0.692$. A small edge per point becomes a bigger edge per game.
+Step 3. Length: $L=2+2p(1-p)L$, so $L=\frac2{1-2p(1-p)}=\frac2{0.52}=3.85$ points. Equal players would need $\frac2{0.5}=4$.
+!exam Set up first-step equations in words before you write symbols: "one step, then the same problem from wherever I land". Most marks are lost by forgetting the plain 1.
+## How long until it forgets
+The gap between $P^n$ and $\pi$ shrinks like $|\lambda_2|^n$, where $\lambda_2$ is the second largest eigenvalue in size. The number of steps needed is about $\frac{\ln(1/\varepsilon)}{\ln(1/|\lambda_2|)}$.
+### Worked example 5: shuffles
+A chain has $|\lambda_2|=0.4$. How many steps until the gap is below 1%? And how many riffle shuffles does a pack of 52 cards need?
+Step 1. $0.4^n<0.01$ needs $n>\frac{\ln0.01}{\ln0.4}=5.03$, so 6 steps.
+Step 2. Shuffling is a chain on the $52!$ orders of the pack. Bayer and Diaconis worked out the distance to a shuffled pack exactly in 1992: about 0.92 after five shuffles, 0.33 after seven, 0.10 after ten.
+Step 3. So the pack is not gradually mixed. It is almost perfectly ordered, and then within two shuffles almost perfectly mixed. That sudden fall is called a cutoff, and it is why the usual advice is seven.
+!fig {"t":"chart","x":[0,11],"y":[0,1.05],"lx":"riffle shuffles","ly":"distance from mixed","h":240,"xt":[[2,"2"],[5,"5"],[7,"7"],[10,"10"]],"yt":[[0.5,"0.5"],[1,"1"]],"c":[{"p":[[1,1],[2,1],[3,1],[4,1],[5,0.924],[6,0.614],[7,0.334],[8,0.167],[9,0.085],[10,0.043],[11,0.021]],"col":"red","lab":"a real pack","at":9,"dx":10,"dy":-28}]} | Nothing happens, and then everything happens. The fall between five and eight shuffles is the cutoff.
+## Ranking and sampling
+### Worked example 6: four pages
+Page 1 links to 2 and 3, page 2 links to 3, page 3 links to 1, page 4 links to 3 and is linked to by nobody. A surfer follows a link with chance 0.85 and otherwise jumps to a page chosen uniformly. Rank them.
+Step 1. The jump makes the chain irreducible and aperiodic, so a unique $\pi$ exists. This is the whole reason for the 0.85.
+Step 2. Iterate from the uniform start. After one round the shares are 0.25, 0.144, 0.569, 0.0375; after three, 0.291, 0.259, 0.413, 0.0375. The numbers settle at $0.373$, $0.196$, $0.394$ and $0.0375$.
+Step 3. Page 4 gets $\frac{0.15}4=0.0375$ and nothing more, because no link points at it. Page 3 wins, not for the number of links but for their quality: it is the only thing page 1 and page 2 agree on.
+### Worked example 7: building a chain to order
+You want to draw samples in proportion to given weights $w=(1,3,6)$ but can only compare two weights at a time. Build a chain whose stationary distribution is what you want.
+Step 1. Propose a move to one of the other two states, each with chance $\frac12$. Accept it with chance $\min\left(1,\frac{w_j}{w_i}\right)$; otherwise stay.
+Step 2. Check detailed balance: $w_i\cdot\frac12\min\left(1,\frac{w_j}{w_i}\right)=\frac12\min(w_i,w_j)$, which is the same with $i$ and $j$ swapped. So $\pi\propto w$, that is $0.1$, $0.3$ and $0.6$.
+Step 3. Only ratios of weights appear, so you never need the total, which in real uses runs over more states than there are atoms. This is the Metropolis method, and it is how physics, statistics and image models all draw their samples.
+!note The second eigenvalue here is $0.167$, so this little chain is mixed after a handful of steps. In real uses the eigenvalue is the whole difficulty: the method is always correct in the limit and the limit may be a very long way off.
+### Going deeper: a chain built on purpose
+In the spring of 1953 five people at Los Alamos put their names to a short paper in the Journal of Chemical Physics: Nicholas Metropolis, Arianna Rosenbluth, Marshall Rosenbluth, Augusta Teller and Edward Teller. They wanted the average energy of a liquid of hard discs. Averaging over all arrangements was hopeless, since the number of arrangements is astronomical and almost all of them have the discs on top of one another and so contribute nothing. Their idea was to stop sampling arrangements and start walking among them: move one disc a little, accept the move if the energy falls, and accept it with chance $e^{-\Delta E/kT}$ if the energy rises. That rule makes the walk settle at exactly the Boltzmann distribution, so the averages come out right while the walk spends its time only where the probability is. Arianna Rosenbluth, who had a doctorate in physics from Harvard, wrote the program for the MANIAC machine, and Marshall Rosenbluth said long afterwards that the physics and the method had come from the two Rosenbluths and the two Tellers. In 1970 the statistician W. Keith Hastings, in Toronto, showed the rule worked for any target distribution, not only Boltzmann's. The method sat quietly for twenty years more and then took over statistics in the 1990s, when computers became cheap enough for everyone to run a chain.
+!note Here is what we do not know. Chains that interest people, such as shuffles and physical models, often show a cutoff: nothing, nothing, then suddenly mixed. There is no theorem saying when this must happen. Sensible-looking conditions have been proposed and then shown to be false by counterexamples, so each family is still settled by hand.
+>>>
+F: k_i=1+\sum_j p_{ij}k_j :: one step, then start again
+F: \mathbb E[\text{return to }i]=\frac1{\pi_i} :: rare states are visited rarely, exactly
+F: w=\frac{p^2}{p^2+(1-p)^2} :: winning from deuce
+F: n\approx\frac{\ln(1/\varepsilon)}{\ln(1/|\lambda_2|)} :: steps needed to forget the start
+W: Leaving out the plain 1 in the first-step equation. One step is always taken.
+W: Sending a failed pattern back to the beginning. Waiting for heads, tails, tails, a head after HT leaves you at H, not at nothing.
+W: Reading a slow chain as a wrong one. The Metropolis method is always right in the limit; the limit may be far off.
+N: [2] A fly on a cube: expected steps from one corner to the opposite one? = 10 ~ 0.04
+N: [2] Expected tosses of a fair coin until heads, tails, tails appears? = 8 ~ 0.032
+N: [2] Expected tosses of a fair coin until two heads in a row? = 6 ~ 0.024
+N: [2] Each point won with chance 0.6. Chance of winning the game from deuce? Give your answer to 3 significant figures. = 0.692308 ~ 0.0006
+N: [2] The same game: expected number of points played from deuce? Give your answer to 3 significant figures. = 3.84615 ~ 0.006
+N: [2] A state has stationary probability 0.04. Expected time to return to it? = 25 ~ 0.1
+N: [2] Twenty pages, damping 0.85, a page with no links pointing at it. Its rank? = 0.0075 ~ 3e-05
+N: [2] Second eigenvalue 0.4. Steps until the gap is under 1%? Give your answer to 3 significant figures. = 5.02588 ~ 0.006
+N: [2] A Metropolis move from weight 6 to weight 2. Chance it is accepted? Give your answer to 3 significant figures. = 0.333333 ~ 0.0006
+C: [1] A first-step equation for a hitting time always begins with | 0 | *1 | $\pi_i$ | $p_{ij}$ | The step you take now.
+C: [2] Heads, tails, heads takes longer than heads, tails, tails because it | needs a rarer run of tosses | *can overlap itself | has more heads | starts with H | Near misses are wasted.
+C: [2] The expected time to return to a state equals | $\pi_i$ | *$1/\pi_i$ | $1-\pi_i$ | the number of states | Visits are evenly spread in the long run.
+C: [2] An absorbing state has | $\pi_i=0$ | *$p_{ii}=1$ | no incoming edges | even period | You never leave.
+C: [2] A pack of cards is mixed after about | two shuffles | *seven shuffles | fifty shuffles or more | never | The distance falls sharply there.
+C: [2] PageRank's jumping term is there to | stand for a reader who gets bored and types in a new address | *make the chain irreducible and aperiodic | speed up the sum | rank new pages | Without it there may be no unique limit.
+C: [2] The Metropolis rule needs the target distribution | exactly, including its total over every state | *only up to a constant factor | not at all | to be uniform | Only ratios appear.
+X: [2] Chance of winning a game from deuce when each point is won with chance $p$? (in p) = p^2/(p^2+(1-p)^2)
+X: [2] Expected number of points played from deuce when each point is won with chance $p$? (in p) = 2/(1-2*p*(1-p))
+Q: [4] A fly walks on a cube. Set up and solve the equations for the expected number of steps from one corner to the opposite corner, and say why the four distance classes may be used as states.
++ group corners by distance to the target; the step changes distance by one :: distance|group|lump|class
++ from distance 2 one edge of three goes back, two go on :: 1/3|one edge of three|goes back
++ equations k3 = 1 + k2, k2 = 1 + k3/3 + 2k1/3, k1 = 1 + 2k2/3 :: k_3=1+k_2|first-step|substituting
++ solving gives ten steps :: ten|10
+A: Group the corners by their distance from the target, 3, 2, 1 and 0. Every edge changes that distance by exactly one, and from a corner at a given distance the shares going nearer and further are the same for all corners at that distance, so the distance is itself a Markov chain. The first-step equations are $k_3=1+k_2$, then $k_2=1+\frac13k_3+\frac23k_1$ since one edge of three goes back, and $k_1=1+\frac23k_2$. Substituting gives $k_2=2+\frac79k_2$, so $k_2=9$, $k_1=7$ and $k_3=10$. The fly needs ten steps on average to cross three edges.
+Q: [3] Why does PageRank add a chance of jumping to a page picked at random, instead of simply following links?
++ a page or group with no way out would absorb all the probability :: dead end|trapped|absorb|no links leading out
++ the chain must be irreducible and aperiodic for a unique limit :: irreducible|aperiodic|unique|connect
++ the jump also gives unlinked pages a small floor value :: floor|small share|unlinked|(1-d)/n
+A: Following links alone, the walk can reach a page or a group of pages with no links leading out, and all the probability ends up trapped there, so the ranking says nothing about the rest of the web. Adding a chance of jumping anywhere makes the chain irreducible and aperiodic, so there is exactly one stationary distribution and the iteration converges to it from any start. It also gives every page, even one nobody links to, a small share of its own, which is the damping constant subtracted from one and divided by the number of pages.
