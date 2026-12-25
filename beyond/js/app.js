@@ -136,12 +136,12 @@
 
   /* ---------- small pieces ---------- */
   function crumbs(list) { return `<nav class="crumbs" aria-label="Breadcrumb"><a href="#start">Beyond</a>${list.map(p => `<span>${p[0] ? `<a href="${p[0]}">${esc(p[1])}</a>` : esc(p[1])}</span>`).join('')}</nav>`; }
-  const tagsOf = L => `${window.BVL && BVL.has(L.id) ? '<span class="dot-film">Video</span>' : window.Films && Films.has(L.id) ? '<span class="dot-film">Video</span>' : ''}${window.Labs && Labs.kinds(L).length ? '<span class="dot-lab">Diagram</span>' : ''}`;
+  const tagsOf = L => `${window.Cine && Cine.has(L.id) ? '<span class="dot-film">3D film</span>' : window.BVL && BVL.has(L.id) ? '<span class="dot-film">Video</span>' : window.Films && Films.has(L.id) ? '<span class="dot-film">Video</span>' : ''}${window.Labs && Labs.kinds(L).length ? '<span class="dot-lab">Diagram</span>' : ''}`;
   const unit = S => S.track === 'discover' ? 'lesson' : 'lecture';
   const lectRow = l => `<li><a href="#${l.id}" class="${done.has(l.id) ? 'is-done' : ''}${l.missing ? ' is-soon' : ''}"><span class="tick">${TICK}</span><b>${esc(l.code)}</b><span>${esc(l.title)}</span><i>${l.missing ? 'being written' : tagsOf(l) || `${l.mins || ''}${l.mins ? ' min' : ''}`}</i></a></li>`;
 
   // lectures with a video, a film or a longer video lesson
-  const videosOf = list => list.filter(L => window.BVL && BVL.has(L.id) || window.Films && Films.has(L.id)).length;
+  const videosOf = list => list.filter(L => window.Cine && Cine.has(L.id) || window.BVL && BVL.has(L.id) || window.Films && Films.has(L.id)).length;
   /* ---------- the parts of the sky and their courses ---------- */
   const LEVEL = { discover: 'Start here', university: 'University', olympiad: 'Olympiad' };   // how hard: the course's track
   const LEVEL_SAYS = { discover: 'Short lessons for anyone. No maths needed to begin.', university: 'First-year university work: definitions, proofs and problems.', olympiad: 'Competition problems that reward patience.' };
@@ -422,7 +422,7 @@
     if (!rec) { $('#firstLook').innerHTML = `<span class="lbl">Being written</span>This lecture is still being written. It will appear here as soon as it is ready. <a href="#${S.hash}">Back to the course map</a>.`; return; }
     CUR = { L, rec }; window.dispatchEvent(new Event('gc-view'));
     const isDone = done.has(L.id), kinds = window.Labs ? Labs.kinds(L) : [], films = window.Films ? Films.of(L.id) : [];
-    $('#lTags').innerHTML = `${plural(L.ns, 'section')} · ${plural(L.q, 'question')}${L.wx ? ' · ' + plural(L.wx, 'worked example') : ''}${window.BVL && BVL.has(L.id) ? ' · <span class="dot-film">Video</span>' : films.length ? ' · <span class="dot-film">Video</span>' : ''}${kinds.length ? ' · <span class="dot-lab">Diagram</span>' : ''}`;
+    $('#lTags').innerHTML = `${plural(L.ns, 'section')} · ${plural(L.q, 'question')}${L.wx ? ' · ' + plural(L.wx, 'worked example') : ''}${window.Cine && Cine.has(L.id) ? ' · <span class="dot-film">3D film</span>' : window.BVL && BVL.has(L.id) ? ' · <span class="dot-film">Video</span>' : films.length ? ' · <span class="dot-film">Video</span>' : ''}${kinds.length ? ' · <span class="dot-lab">Diagram</span>' : ''}`;
     $('#firstLook').innerHTML = `<span class="lbl">First look</span>${inline(rec.s)}`;
     const toc = L.secs.map((x, i) => `<a href="#${L.id}" data-sec="${i + 1}"><i>${i + 1}</i><span>${inline(x)}</span></a>`).join('') + `<a href="#${L.id}" data-jump="formulas" class="toc-x">${rec.f.length ? 'Formulas and watch-outs' : 'Watch out'}</a><a href="#${L.id}" data-jump="questions" class="toc-x">Questions (${L.q})</a>`;
     $('#tocBox').innerHTML = `<h4>In this lecture</h4>${toc}<div class="toc-tools"><button type="button" class="chip" data-act="folds" aria-pressed="false">Open all proofs</button><button type="button" class="chip" data-act="print">Print</button></div>`;
@@ -432,7 +432,7 @@
     const atEnd = window.PLAY_AT && PLAY_AT[L.id] || [];   // diagrams that belong to the whole lecture come after the notes; the notes place the others
     $('#lectBody').innerHTML = `
       <div class="lect-actions">${nProof ? '<button type="button" class="chip" data-act="folds" aria-pressed="false">Open all proofs</button>' : ''}${L.wx ? `<button type="button" class="chip" data-act="wexall" aria-pressed="${wexOpen()}">Show all working</button>` : ''}<span id="resumeAt"></span></div>
-      ${window.BVL && BVL.has(L.id) ? '<div class="vl-embed" data-vl></div>' : ''}${films.map((f, i) => `<div class="film-host" data-film="${i}"></div>`).join('')}
+      ${window.Cine && Cine.has(L.id) ? '<div data-cine></div>' : ''}${window.BVL && BVL.has(L.id) ? '<div class="vl-embed" data-vl></div>' : ''}${films.map((f, i) => `<div class="film-host" data-film="${i}"></div>`).join('')}
       ${rec.b.some(b => b[0] === 'guess') || !(window.BGUESS && BGUESS[L.id]) ? '' : guessHtml(BGUESS[L.id])}
       <div class="notes" id="notes">${blocks(rec.b)}</div>
       ${kinds.filter(kd => !rec.b.some(b => b[0] === 'lab' && b[1].split(/\s+/)[0] === kd)).length || atEnd.length ? `<section class="block" id="labs"><h2>See it move</h2><p class="sub">Change one thing at a time and watch what happens.</p>${atEnd.concat(kinds).map(kd => `<div class="lab-host" data-lab="${kd}"></div>`).join('')}</section>` : ''}
@@ -442,6 +442,7 @@
       <div class="done-row"><p>${isDone ? 'You have finished this lecture.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
       <nav class="lect-nav" aria-label="Lectures">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${esc(prev.code)} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${esc(next.code)} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of ${esc(S.label)}</small><b>Back to the course map</b></a>`}</nav>`;
     $$('[data-film]', view).forEach(el => cleanups.push(Films.mount(el, films[+el.dataset.film])));
+    $$('[data-cine]', view).forEach(el => cleanups.push(Cine.mount(el, L.id)));
     $$('[data-vl]', view).forEach(el => cleanups.push(BVL.embed(el, L.id)));
     $$('.lab-host', view).forEach(el => cleanups.push(Labs.mount(el, el.dataset.lab, { arg: el.dataset.arg, L })));
     if (window.LA) $$('.la-fig', view).forEach(el => cleanups.push(LA.figure(el)));
@@ -515,7 +516,9 @@
     document.title = 'Videos · Fresh Beyond';
     const all = Films.all().filter(f => BY[f.lecture]), pick = h.split('/')[1], cur = all.find(f => f.lecture === pick) || null;
     const of = S => all.filter(f => BY[f.lecture].stage === S), Ss = IDX.stages.filter(S => of(S).length), S = cur ? BY[cur.lecture].stage : Ss.find(x => x.hash === pick) || Ss.find(x => x === (BY[store.get('bx.last', '')] || {}).stage) || Ss.find(x => x.hash === 'calc1') || Ss[0], Ts = S ? S.topics.map(T => [T, of(S).filter(f => BY[f.lecture].topic === T)]).filter(x => x[1].length) : [];
+    const threeD = window.Cine ? Object.keys(Cine.list).map(k => BY[k]).filter(Boolean) : [];
     view.innerHTML = `<div class="page films-page">${crumbs([['', 'Videos']])}<header class="page-head"><h1>Videos</h1><p>${all.length ? `${plural(all.length, 'short lesson')}, narrated and drawn as you watch. Each one also sits inside its lecture.` : 'The films are being made. They will appear here as soon as they are ready.'}</p></header>
+      ${threeD.length && !cur ? `<section class="cine-row" aria-label="3D films"><h2>3D films</h2><p>One long shot through a world drawn as you watch. Drag to look round.</p><div>${threeD.map(L => `<a class="cine-card" href="#${L.id}"><img src="img/cine-${L.id}.jpg?v=1" alt="" width="960" height="540" loading="lazy"><span><small>${esc(L.stage.label)}</small><b>${esc(Cine.list[L.id])}</b></span></a>`).join('')}</div></section>` : ''}
       <div id="filmStage">${cur ? '<div class="film-host"></div>' : ''}</div>
 </div>${S ? `<div class="leaf" data-sec="${S.sec}"><div class="leaf-in leaf-side">${window.Study ? Study.chooser('films', S, x => Ss.includes(x)) : ''}<div class="leaf-main"><h2>${esc(S.label)}</h2>${window.BVL && S.all.some(l => BVL.has(l.id)) ? `<p><a class="chip" href="#videos">Long lessons for this course, over ten minutes each ${ARROW}</a></p>` : ''}${Ts.map(([T, fs]) => `<section class="film-sec"><h3>${esc(T.n)} ${esc(T.title)}</h3><div class="film-list">${fs.map(f => { const L = BY[f.lecture]; return `<a class="film-card${cur === f ? ' is-on' : ''}${done.has(L.id) ? ' is-done' : ''}" href="#films/${L.id}">${ico(ICON.film)}<span><small>${esc(L.code)}</small><b>${esc(f.title)}</b></span></a>`; }).join('')}</div></section>`).join('')}</div></div></div>` : ''}`;
     if (cur) { const host = $('#filmStage .film-host'); cleanups.push(Films.mount(host, cur)); const L = BY[cur.lecture]; host.insertAdjacentHTML('afterend', `<p class="film-from">From the lecture <a href="#${L.id}">${esc(L.stage.label)} ${esc(L.code)} · ${esc(L.title)}</a></p>`); }
