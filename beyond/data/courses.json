@@ -365,6 +365,32 @@
       "films": false
     },
     {
+      "id": "ra",
+      "track": "university",
+      "title": "Real Analysis",
+      "short": "Analysis",
+      "parts": [
+        "ra-a"
+      ],
+      "sub": "Calculus with nothing taken on trust: why limits, areas and derivatives work, and the strange functions that show why you must ask.",
+      "level": "Year 1–2 · maths",
+      "section": "maths",
+      "films": false
+    },
+    {
+      "id": "ml",
+      "track": "university",
+      "title": "Machine Learning",
+      "short": "Machine learning",
+      "parts": [
+        "ml-a"
+      ],
+      "sub": "How a computer learns from examples, worked by hand: lines, trees, networks and hidden directions, and how not to fool yourself.",
+      "level": "Year 2 · computer science",
+      "section": "computing",
+      "films": false
+    },
+    {
       "id": "ofm",
       "track": "olympiad",
       "title": "Physics Olympiad: OFM",
