@@ -1,0 +1,173 @@
+# Fresh Beyond, Particle and Nuclear Physics, part two.
+
+== pn-4-1
+S: The iron in your blood was in the heart of a star that no longer exists. The gold in a ring is older than the Sun, and it was probably made in a few seconds when two dead stars hit each other. Fred Hoyle once told nuclear physicists that carbon must have a special energy level, at 7.65 MeV, because otherwise he would not be there to ask. They measured. It was there.
+<<<
+## Two hills and a tunnel
+Two nuclei repel each other. In the Sun the average energy, $kT\approx1.3$ keV, is a thousand times too small to climb the hill. They get through by the tunnel effect, and only the fastest few try.
+!def Gamow peak | The rate of fusion is the product of two things: the share of fast nuclei, $e^{-E/kT}$, which falls with $E$, and the chance to tunnel, $e^{-\sqrt{E_G/E}}$, which grows. The product has a narrow peak at $E_0=\left(\dfrac{kT\sqrt{E_G}}2\right)^{2/3}$, with $E_G=2m_rc^2(\pi\alpha Z_1Z_2)^2$.
+### Proof
+The exponent $-\frac E{kT}-\sqrt{\frac{E_G}E}$ is largest where its derivative is zero: $-\frac1{kT}+\frac12\sqrt{E_G}\,E^{-3/2}=0$. So $E^{3/2}=\frac{kT\sqrt{E_G}}2$. $\blacksquare$
+### Worked example 1: which protons burn in the Sun?
+For two protons $E_G=493$ keV. $kT=1.35$ keV. Find $E_0$.
+Step 1. $\frac{1.35\cdot\sqrt{493}}2=\frac{1.35\cdot22.2}2=15.0$.
+Step 2. $E_0=15.0^{2/3}=6.08$ keV.
+Step 3. So 4.5 times the average energy. For carbon and a proton $E_G$ is 67 times larger and $E_0$ four times: such fires need a hotter star, and their rate climbs with $T^{17}$ or so.
+!fig {"t":"chart","x":[0,20],"y":[0,1.15],"lx":"energy in keV","ly":"","c":[{"f":"exp(-x/1.35)","col":"blue","lab":"how many are so fast","at":0.3,"dx":84,"dy":-14},{"f":"exp(-sqrt(493/x))*22","from":0.6,"col":"gold","lab":"who gets through","at":17,"dx":-32,"dy":-18},{"f":"exp(-x/1.35-sqrt(493/x)+13.5)*0.8","from":0.6,"col":"red","lab":"who really burns","at":8,"dx":76,"dy":-14}]} | Two curves, each hopeless on its own side, and their product (not to scale). All sunlight comes from the small red hill.
+## Up to iron
+!key Hydrogen → helium at $1.5\cdot10^7$ K. Helium → carbon and oxygen at $10^8$ K. Then carbon, neon, oxygen, and silicon → iron at $3\cdot10^9$ K. Each fire is hotter and shorter: in a star of 25 suns hydrogen lasts 7 million years, silicon about a day.
+### Worked example 2: the gap at 8
+Two helium nuclei make ⁸Be, which falls apart after $10^{-16}$ s. How can helium ever get to carbon?
+Step 1. At any moment a few ⁸Be exist. At a density of $10^8$ kg/m³ a third helium hits one of them now and then.
+Step 2. Masses: $3\cdot4.002602-12=0.007806$ u: $E=0.007806\cdot931.5=7.27$ MeV.
+Step 3. That would still be far too rare. But carbon has a level at 7.65 MeV, a bit above these 7.27 MeV, and the hot helium has just the missing 0.38. A **resonance** makes it $10^7$ times faster. Hoyle said it in 1953 and Willy Fowler's group found it.
+!warn Beyond iron and nickel fusion costs energy. A star with an iron heart has no more fuel.
+## Beyond iron: neutrons
+A neutron has no charge and meets no hill. A nucleus catches one after another. When it has too many, one becomes a proton (beta decay) and the element moves one place up.
+!def Slow and rapid | **s-process**: in old red giants. A capture every few years, so each unstable nucleus has time to decay. It ends at lead. **r-process**: about a hundred captures in a second, far out among nuclei that nobody has seen, and then a rain of decays. It makes gold, platinum, uranium.
+### Worked example 3: slow or rapid?
+A nucleus has $\sigma=10^{-29}$ m² for slow neutrons with $v=2.4\cdot10^6$ m/s. How often does it catch one with $n=10^{14}$ per m³ (red giant), and with $10^{30}$ per m³ (neutron stars that collide)?
+Step 1. Rate $=n\sigma v=10^{14}\cdot10^{-29}\cdot2.4\cdot10^6=2.4\cdot10^{-9}$ per second: once in $\frac1{2.4\cdot10^{-9}}$ s $=13.2$ years.
+Step 2. Second case: $2.4\cdot10^7$ per second.
+Step 3. Beta decays take from some milliseconds to years. In the first case they win, in the second the neutrons do.
+### Worked example 4: how old is the gold?
+Uranium-235 (704 million years) and uranium-238 (4468 million years) come from the r-process, with a ratio of about 1.3 to 1 at birth. Today it is 0.00725. If all had been made at once, when was that?
+Step 1. Ratio $=1.3\,e^{-(\lambda_{235}-\lambda_{238})t}$, with $\lambda=\frac{\ln2}{T}$: $\lambda_{235}=0.985$, $\lambda_{238}=0.155$ per $10^9$ years.
+Step 2. $t=\frac{\ln(1.3/0.00725)}{0.830}=6.26$ thousand million years.
+Step 3. Older than the Sun (4.6). In truth it was made bit by bit, in many events, over the life of the galaxy.
+### Worked example 5: gold from one crash
+In the crash of 2017 about 0.05 solar masses of heavy material flew out, with perhaps 0.01% of it gold by this rough guess. How many Earth masses ($6\cdot10^{24}$ kg) is that?
+Step 1. $0.05\cdot2\cdot10^{30}=10^{29}$ kg.
+Step 2. Times $10^{-4}$: $10^{25}$ kg.
+Step 3. $\frac{10^{25}}{6\cdot10^{24}}\approx1.7$ Earth masses. All gold that people have ever dug up is a cube with a side of 22 m.
+### Worked example 6: who made you?
+In your body (70 kg) are 7 kg of hydrogen atoms, 45 kg oxygen, 13 kg carbon, 4 g iron and some micrograms of gold. Say where each comes from.
+Step 1. Hydrogen: the first minutes after the Big Bang. About 60% of your atoms are 13.8 thousand million years old.
+Step 2. Oxygen: heavy stars that exploded. Carbon: half from these, half from the winds of dying suns.
+Step 3. Iron: mostly from white dwarfs that blew up. Gold: from crashes of neutron stars, and perhaps rare explosions. You are a team effort.
+### Going deeper: the paper of the four
+In 1957 Margaret and Geoffrey Burbidge, William Fowler and Fred Hoyle put it all together in one paper of more than a hundred pages. It begins with two lines of Shakespeare: one says that the stars govern us, the other that they do not. Margaret Burbidge had measured the elements in the stars herself. As a woman she was not allowed to use the great telescope on Mount Wilson, so her husband applied for the time and she worked at it as his "assistant", in the cold dome, and slept in a hut without heating. In one old star people had even found technetium, an element without any stable form, whose half-life is 200 000 to 4 million years, far shorter than the star is old. It could only have been made there, in that star, just now. Fowler got the Nobel Prize in 1983. Many thought it should have been shared.
+!exam For an energy in a fusion, use the masses of the atoms and 931.5 MeV per u. Do not round the masses before you subtract.
+>>>
+F: E_0=\left(\frac{kT\sqrt{E_G}}2\right)^{2/3} :: energy at which fusion mostly happens
+F: \text{rate}=n\sigma v :: captures per second and nucleus
+F: E=\Delta m\cdot931.5\text{ MeV/u} :: mass difference to energy
+W: "Stars make all elements by fusion." Only up to iron and nickel. Heavier ones need neutrons.
+W: "All elements come from the Big Bang." It made hydrogen, helium and a trace of lithium.
+W: Mixing up *slow* and *rapid*: it is compared with the beta decay, not with a clock.
+N: [2] Four H atoms (1.007825 u) make one ⁴He (4.002602 u). Find the energy in MeV. Give your answer to 3 significant figures. = 26.7322 ~ 0.06
+N: [2] $kT=2.7$ keV and $E_G=493$ keV. Find $E_0$ in keV. Give your answer to 3 significant figures. = 9.6495 ~ 0.006
+N: [2] ¹²C + ⁴He → ¹⁶O (15.994915 u). Find the energy in MeV. Give your answer to 3 significant figures. = 7.16044 ~ 0.006
+N: [2] $n=10^{15}$ m⁻³, $\sigma=5\cdot10^{-29}$ m², $v=2\cdot10^6$ m/s. How many days between two captures? Give your answer to 3 significant figures. = 115.741 ~ 0.6
+N: [2] $E_G\propto(Z_1Z_2)^2m_r$. By which factor is $E_G$ larger for two helium nuclei ($m_r=2$ u) than for two protons ($\frac12$ u)? = 64 ~ 0.26
+N: [2] Technetium-98 has a half-life of 4.2 million years. What share is left after 21 million years, in percent? Give your answer to 3 significant figures. = 3.125 ~ 0.006
+N: [2] How many neutrons must ⁵⁶Fe catch at least to become ¹⁹⁷Au (beta decays do not change the mass number)? = 141 ~ 0.56
+N: [2] How many of them must turn into protons (Fe 26, Au 79)? = 53 ~ 0.21
+N: [2] $kT$ in keV at $10^8$ K ($k=8.617\cdot10^{-8}$ keV/K)? Give your answer to 3 significant figures. = 8.617 ~ 0.006
+C: [1] Beyond iron, elements are made mainly by | fusion | *catching neutrons | cooling | light | Neutrons see no electric hill.
+C: [2] Why does silicon burn so quickly? | it is light | *little energy per reaction, and the star loses huge amounts as neutrinos | it is cold | there is much of it | A last short fire.
+C: [2] Gold is mostly made by | the s-process | *the r-process | the Big Bang | cosmic rays | A flood of neutrons.
+C: [2] Hoyle's level in carbon was important, because | it is stable | *a resonance makes the reaction millions of times faster | it glows | it is the lowest | The energies fit.
+C: [2] Technetium in a star shows that | the star is very young | *elements are made in stars right now | iron decays | the star is cold | It decays far faster than stars age.
+C: [2] Hydrogen in your body is | from the Sun | *from the Big Bang | from supernovae | made in the Earth | It has never been in a fire.
+C: [2] The s-process stops at lead, because | the star ends | *heavier nuclei decay quickly by alpha back to lead | lead is a metal | neutrons run out | It goes round in a small loop.
+X: [2] $E_0\propto T^{2/3}$. By which factor does $E_0$ change if $T$ becomes $k$ times as large? (in k) = k^(2/3)
+X: [2] A nucleus with mass number $a$ catches $n$ neutrons and has two beta decays. What is the new mass number? (in a,n) = a+n
+Q: [4] Trace the history of the iron in your blood and of the gold in a ring back to their sources.
++ iron: last fire of heavy stars or exploding white dwarfs :: star|supernova|white dwarf|explo
++ fusion goes up to iron :: fusion
++ gold: rapid capture of neutrons :: neutron
++ in crashes of neutron stars; then into the cloud that became the Sun and Earth :: neutron star|crash|collid|cloud|merg
+A: Iron is the end of fusion. It was made in the last fire of heavy stars and in white dwarfs that exploded, and was blown into space. Gold is heavier than iron, so fusion cannot make it. Nuclei caught about a hundred neutrons within a second, most likely when two neutron stars crashed. The dust from all these events mixed into the cloud from which the Sun, the Earth and at last you were formed.
+Q: [3] Why does a heavy star collapse suddenly, after millions of years of quiet life?
++ each fire needs higher temperature and lasts shorter :: fire|fuel|short
++ iron gives no energy when it fuses :: iron
++ no heat, no pressure against gravity :: pressure|gravity|support|hold
+A: As long as fusion gives heat, the pressure holds the star against gravity. Each new fuel burns hotter and faster. At the end the core is iron, and iron gives no energy, neither by fusion nor by splitting. The heat runs out, the pressure is no longer enough, and the core falls together in less than a second.
+
+
+== pn-4-2
+S: Look at a watch in a mirror. The hands run backwards, but a watchmaker could build exactly such a watch, and it would work. Everybody was sure: the laws of nature do not care about left and right. In the winter of 1956 Chien-Shiung Wu gave up a voyage home to China to test it. She put cobalt atoms in a magnetic field at a hundredth of a degree above zero. The electrons came out mostly on one side. Nature is not the same in the mirror.
+<<<
+## Three mirrors
+!def Parity P | Everything seen in a mirror (more exactly: $\mathbf r\to-\mathbf r$). Positions and velocities change sign. A **turning** (spin, magnetic field) does not.
+!def Charge conjugation C | Each particle becomes its antiparticle.
+!def Time reversal T | The film runs backwards. Velocities and spins change sign.
+### Worked example 1: what the mirror does to Wu's cobalt
+The nuclear spins point up. More electrons fly **down** than up. Why does this break P?
+Step 1. Under $\mathbf r\to-\mathbf r$ the spin stays up (it is $\mathbf r\times\mathbf p$: both change sign, the product does not).
+Step 2. The electrons that flew down now fly up.
+Step 3. So in the mirrored world more would fly up, along the spin. That world does not exist. If P were a law, both sides would have to be equally frequent.
+!fig {"t":"draw","h":245,"e":["ring 110 110 30 gold","arrow 110 110 110 40 ink","text 128 48 ink |spin","arrow 104 144 92 196 blue","arrow 116 144 128 196 blue","arrow 110 144 110 200 blue","text 58 180 blue |electrons","text 110 226 t |what happens","dash 240 20 240 210 dim","ring 370 110 30 gold","arrow 370 110 370 40 ink","text 388 60 ink |spin","arrow 362 76 346 26 red","arrow 354 82 326 40 red","arrow 378 76 394 26 red","text 300 90 red |electrons","text 370 226 t |never happens"]} | The mirror world has the spin the same way and the electrons on the other side. Nobody has ever seen it.
+!key The weak force acts only on **left-handed** particles (spin against the motion) and right-handed antiparticles. It breaks P as strongly as possible. The other three forces keep it.
+### Worked example 2: a pion that waits for the heavy one
+A pion at rest (spin 0) decays into a muon and a neutrino, or an electron and a neutrino. There is more energy for the electron. Still the muon wins 8000 to 1. Why?
+Step 1. The neutrino is left-handed. Total spin 0 means the other particle, flying back to back, must have its spin the opposite way: the charged one (an antiparticle for $\pi^+$) comes out left-handed too.
+Step 2. But the weak force wants antiparticles **right**-handed. Only a slow, heavy particle can be "a bit of both". The amplitude is $\propto$ mass.
+Step 3. So the ratio is about $\frac{m_e^2}{m_\mu^2}\left(\frac{m_\pi^2-m_e^2}{m_\pi^2-m_\mu^2}\right)^2=\left(\frac{0.511}{105.7}\right)^2\cdot5.5=1.28\cdot10^{-4}$. Measured: 1.23. A triumph.
+## Antimatter
+!thm Dirac | Each particle has an antiparticle with the same mass and lifetime and the opposite charge. When both meet, they become light: $E=2mc^2$.
+### Worked example 3: a gram of nothing
+How much energy is in half a gram of antimatter that meets half a gram of matter? What would it cost at CERN, which makes about $10^{7}$ antiprotons a minute?
+Step 1. $E=10^{-3}\cdot9\cdot10^{16}=9\cdot10^{13}$ J: 21 kilotons, a bomb like that of Nagasaki.
+Step 2. Half a gram is $\frac{5\cdot10^{-4}}{1.67\cdot10^{-27}}=3\cdot10^{23}$ antiprotons.
+Step 3. $\frac{3\cdot10^{23}}{10^7}=3\cdot10^{16}$ minutes: $57.0$ thousand million years. Nobody will build this bomb.
+### Worked example 4: does it fall up?
+In 2023 a team at CERN let about a hundred antihydrogen atoms go, out of a magnetic bottle standing upright. For normal gravity they expected about 80% at the bottom opening, since the atoms still jump about a bit. They saw about that many. What does it rule out?
+Step 1. If antimatter fell up, 80% should leave at the top.
+Step 2. Without any gravity: half and half.
+Step 3. So antimatter falls down, with $0.75\pm0.29$ of $g$ in the first run. No surprise, but now we know it from looking.
+## Why is there anything?
+In the first moments matter and antimatter were made in equal amounts, and nearly all of it became light again. For each pair that vanished there are today about $1.6\cdot10^9$ photons for each proton. So for a thousand million antiprotons there were a thousand million **and one** protons.
+!thm Sakharov's three conditions | An excess of matter can only grow if (1) the number of baryons can change, (2) C and CP are broken, (3) the universe is out of balance for a moment.
+### Proof
+(1) Without it the difference stays 0 for ever. (2) If C or CP were exact, each process that makes a quark would have a mirror process, equally fast, that makes an antiquark. (3) In perfect balance, each reaction runs as often backwards as forwards, and equal masses mean equal numbers. $\blacksquare$
+### Worked example 5: the small crack in CP
+C and P together, CP, was thought to be the true mirror. The long-lived neutral kaon $K_L$ should then never decay into two pions. In 1964 James Cronin and Val Fitch looked at 22 700 decays and found 45 of them. What share, and what does it mean?
+Step 1. $\frac{45}{22\,700}=0.00198$: one in 500.
+Step 2. CP is broken, but only a little.
+Step 3. So we can tell a far-away being what we call "matter" without sending a sample: "In the decay of your long-lived kaon into $\pi^\mp e^\pm\nu$, the more frequent electron is what we call the **anti**-electron." Only then should you shake hands.
+### Worked example 6: why three families?
+Kobayashi and Maskawa showed in 1973: a number that breaks CP needs at least three families of quarks. A mixing table for $n$ families has $\frac{(n-1)(n-2)}2$ such phases. Check $n=2,3,4$.
+Step 1. $n=2$: 0. No CP violation is possible.
+Step 2. $n=3$: 1. Exactly one. $n=4$: 3.
+Step 3. When they wrote it only three quarks were known. The bottom quark came in 1977, the top in 1995, and in 2001 two machines saw CP breaking in B mesons just as large as foretold. But it is still about a thousand million times too weak to explain why we exist. Something is missing.
+### Going deeper: the one mirror that must hold
+C, P and T are broken, each of them, and in pairs. But all three at once, CPT, must be exact in every theory that respects relativity and locality. It says that a film of antiparticles, seen in a mirror and run backwards, shows a world that is allowed. From this it follows that a particle and its antiparticle have exactly the same mass. For the proton and the antiproton the charge per mass was found equal to 16 parts in a million millions, by keeping one antiproton in a trap for more than a year. For the kaon it holds to about one part in $10^{18}$. If anybody finds a crack here, not only a model falls, but the ground under all models. That is why people keep looking.
+!exam Under P: $\mathbf r,\mathbf v,\mathbf p,\mathbf E$ change sign, $\mathbf L$, spin, $\mathbf B$ do not. Under T: $\mathbf v,\mathbf p,\mathbf L$, spin, $\mathbf B$ change, $\mathbf r,\mathbf E$ do not.
+>>>
+F: \mathbf L=\mathbf r\times\mathbf p\ \xrightarrow{P}\ \mathbf L :: turning looks the same under P
+F: E=2mc^2 :: a pair becomes light
+F: \text{phases}=\frac{(n-1)(n-2)}2 :: CP needs three families
+W: "Antimatter has negative mass." It has the same positive mass.
+W: Turning the spin round in the mirror $\mathbf r\to-\mathbf r$. It stays.
+W: "CP violation explains why matter exists." It is needed, but the known one is far too weak.
+N: [2] An electron and a positron at rest become two photons. Energy of each in MeV? = 0.511 ~ 0.002
+N: [2] A proton and an antiproton at rest (938.3 MeV each) become 5 pions on average. How much energy has each, in MeV? Give your answer to 3 significant figures. = 375.32 ~ 0.6
+N: [2] How much energy have 2 μg of antimatter that meet 2 μg of matter, in MJ? ($c=3\cdot10^8$) = 360 ~ 1.4
+N: [2] How many CP phases are possible with 5 families? = 6 ~ 0.024
+N: [2] $m_\pi=139.6$, $m_\mu=105.7$ MeV. The muon from a pion at rest has $p=\frac{m_\pi^2-m_\mu^2}{2m_\pi}$. Find $pc$ in MeV. Give your answer to 3 significant figures. = 29.7839 ~ 0.06
+N: [2] 60% of the electrons go down and 40% up. What is the asymmetry $\frac{N_d-N_u}{N_d+N_u}$? = 0.2 ~ 0.0008
+N: [2] At the start $10^9+1$ protons met $10^9$ antiprotons, two photons for each pair. How many photons for each proton left, in thousand millions? = 2 ~ 0.008
+N: [2] What is the least energy in the centre to make a proton and an antiproton in addition to two protons, in units of $m_pc^2$? = 4 ~ 0.016
+N: [2] $g_{\text{anti}}=0.75\pm0.29$. How many standard errors is that from 1? Give your answer to 3 significant figures. = 0.862069 ~ 0.0006
+C: [1] Which force breaks the mirror? | gravity | the electric force | the strong force | *the weak force | Wu's cobalt.
+C: [2] Under P a magnetic field | changes sign | *stays | becomes electric | vanishes | It comes from turning currents.
+C: [2] An antihydrogen atom would send out light with | negative colours | *the same colours as hydrogen | only red | no lines | CPT. Checked at CERN to 12 digits.
+C: [2] Neutrinos that take part in weak decays are | right-handed | *left-handed | both alike | without spin | Always.
+C: [2] CP violation needs three families, because | of energy | *with two, every phase can be removed by a new choice of names | two are too light | of the number of colours | $\frac{(n-1)(n-2)}2=0$ for $n=2$.
+C: [2] In the first moment there was a bit more matter: about | twice as much | 1% more | *one in a thousand million more | none | The photons tell it.
+C: [2] CPT says that | time runs backwards | *a particle and its antiparticle have the same mass | parity holds | neutrinos have no mass | Checked to many digits.
+X: [2] How many CP phases have $n$ families? (in n) = (n-1)*(n-2)/2
+X: [2] A particle with rest energy $M$ (at rest) decays into two equal particles with rest energy $m$. What is $pc$ of each? (in M,m) = sqrt(M^2/4-m^2)
+Q: [4] Describe Wu's experiment and explain why it proves that the laws of nature are not the same in the mirror.
++ cobalt nuclei with spins lined up, very cold, in a magnetic field :: cobalt|spin|cold|field
++ electrons from the beta decay come out mostly against the spin :: electron|against|opposite|one side
++ in the mirror the spin stays and the direction of the electrons turns :: mirror|spin stays|turns
++ so the mirrored process does not happen :: not happen|never|different|not exist
+A: Cobalt-60 nuclei were cooled to a hundredth of a kelvin in a magnetic field, so that their spins pointed the same way. The electrons of their beta decay came out more often against the spin than along it. In the mirror ($\mathbf r\to-\mathbf r$) the spin keeps its direction, but the electrons fly the other way. So the mirrored experiment would show more electrons along the spin. This is never seen, so the weak force tells left from right.
+Q: [3] A friend says: "If matter and antimatter are exact mirror images, there should be nothing in the universe but light." Is this right, and what do we conclude?
++ equal amounts would vanish into light :: vanish|annihil|light
++ we exist, so there was a small excess :: excess|more matter|small
++ so the mirror is not exact, CP is broken :: CP|not exact|broken
+A: The friend is right about the consequence. With exact mirror laws equal amounts would have been made and destroyed, and only light would be left. But we are here, so there must have been a tiny excess of matter, about one in a thousand million. So the laws cannot be exact mirror images. CP is broken, and we have seen it, but the known effect is too small. The full reason is still not known.

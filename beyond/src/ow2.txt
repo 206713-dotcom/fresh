@@ -1,0 +1,172 @@
+# Fresh Beyond, Optics and Waves, part two.
+
+== ow-4-1
+S: Cut a photo in half and you have half of the picture. Cut a hologram in half and each half still shows the whole scene, only a bit less sharp, as if through a smaller window. A photo stores how bright the light was. A hologram stores the light itself. To understand it we must look at a place where nobody ever looks: the point where a lens brings parallel light together.
+<<<
+## What a microscope really does
+Light falls on an object with a fine pattern. The pattern bends it into several beams, like a grating: each beam belongs to one spacing in the object.
+!thm A lens sorts by direction | All light that leaves the object in the direction $\theta$ meets in one point of the focal plane, at the distance $x=f\tan\theta\approx f\theta$ from the axis. So the pattern in the focal plane is the **Fourier transform** of the object: spacing $d$ makes a spot at $x=\dfrac{f\lambda}d$.
+### Proof
+Parallel rays with the direction $\theta$ meet in the focal plane at $f\tan\theta$. A pattern with the spacing $d$ sends light to $d\sin\theta=\lambda$. For small angles $x=f\theta=\frac{f\lambda}d$. A general object is a sum of such patterns, and each makes its own pair of spots, as bright as its share. $\blacksquare$
+### Worked example 1: where are the spots?
+A grid with 50 lines per mm is lit by a green laser (532 nm). Behind it is a lens with $f=200$ mm. How far apart are the spots?
+Step 1. $d=\frac1{50}$ mm $=20$ μm.
+Step 2. $x=\frac{0.2\cdot532\cdot10^{-9}}{2\cdot10^{-5}}=5.32$ mm.
+Step 3. Fine patterns make spots far out, coarse ones near the axis. In the middle is the plain average brightness.
+!fig {"t":"draw","h":230,"e":["line 50 50 50 180 ink","text 50 206 t |object","curve 172 30 194 115 172 200 dim","curve 172 30 150 115 172 200 dim","text 172 222 t |lens","dash 255 40 255 190 dim","text 262 212 t |spots","line 430 50 430 180 ink","text 430 206 t |picture","line 50 115 430 115 gold","line 50 115 172 60 red","line 172 60 430 115 red","line 50 95 172 40 red","line 172 40 430 157 red","line 50 115 172 170 blue","line 172 170 430 115 blue","disc 255 115 4 gold","disc 255 78 4 red","disc 255 152 4 blue","disc 50 95 3 ink","disc 50 115 3 ink"]} | Rays with the same direction meet in one spot, wherever they come from (red). Then all come together again as a picture. What is stopped at a spot is missing in the picture.
+!thm Abbe's limit | A microscope can show a spacing $d$ only if at least one bent beam enters the lens. With an opening angle $\alpha$ on each side and a liquid of index $n$: $d_{\min}=\dfrac{\lambda}{2n\sin\alpha}$ (with light that comes in at an angle).
+### Worked example 2: the best that light can do
+Find $d_{\min}$ for $\lambda=500$ nm, oil with $n=1.52$, $\alpha=68°$.
+Step 1. $n\sin\alpha=1.52\cdot0.927=1.41$.
+Step 2. $d_{\min}=\frac{500}{2.82}=177$ nm.
+Step 3. A bacterium (1000 nm) is fine, a virus (100 nm) is not. For viruses use electrons, with waves a hundred thousand times shorter.
+### Worked example 3: wipe out a fence
+A photo shows a lion behind a fence of thin upright bars with even spacing. How can you remove the fence with a lens and a piece of black tape?
+Step 1. Put the slide in laser light and look at the focal plane. An even fence makes a row of sharp spots **sideways**.
+Step 2. The lion is spread over all places. Cover the row of spots with small black dots.
+Step 3. After the second half of the way the picture comes back: the lion, without a fence. Phones do the same with numbers and never touch a lens.
+### Worked example 4: see what is clear as glass
+A living cell absorbs nothing. It only delays the light by a phase $\varphi=0.1$. So the picture is evenly bright: $|e^{i\varphi}|^2=1$. How did Frits Zernike make it visible?
+Step 1. $e^{i\varphi}\approx1+i\varphi$. The 1 is the straight light, which meets in one spot. The rest is spread.
+Step 2. Put a small plate in the spot that turns it by a quarter wave: $1\to i$. Then the wave is $i+i\varphi=i(1+\varphi)$.
+Step 3. Brightness: $(1+\varphi)^2\approx1+2\varphi=1.2$. A phase has become 20% more light. For the first time people could watch living cells divide without killing them with dye. Nobel Prize 1953.
+## Holograms
+!def Hologram | A film records where the light from the object ($O$) and a clean beam ($R$) add up: $|R+O|^2=|R|^2+|O|^2+R^*O+RO^*$. When the film is lit with $R$ again, the third part becomes $|R|^2O$: the **wave of the object** itself, with all its directions.
+### Proof
+The film lets through a share that depends on the recorded brightness. Lit by $R$, the light behind it is $R\,(|R|^2+|O|^2)+|R|^2O+R^2O^*$. The middle term is $O$ times a constant number, since the clean beam is equally bright everywhere. An eye behind the film cannot tell it from light that comes from the object. $\blacksquare$
+### Worked example 5: how fine must the film be?
+The two beams meet at 30° with $\lambda=633$ nm. How far apart are the lines?
+Step 1. Two plane waves with the angle $\theta$ make lines with the spacing $\frac\lambda{2\sin(\theta/2)}$.
+Step 2. $\frac{633}{2\sin15°}=1220$ nm.
+Step 3. That is 800 lines per mm. Nothing may move by even a tenth of this during the exposure, not even by a loud voice. And the light must keep its rhythm over the whole depth of the scene: only a laser does. Dennis Gabor had the idea in 1947, thirteen years before the first laser.
+### Worked example 6: why each piece shows everything
+Take a piece of 1 cm from a hologram of 10 cm. What is lost?
+Step 1. Light from each point of the object reached each place on the film. So each piece has news of every point.
+Step 2. The piece is a smaller window: fewer directions to look from.
+Step 3. Sharpness: a smaller opening bends more, so details ten times coarser. Nothing is missing, all is a bit softer.
+### Going deeper: a photo of what is behind the corner
+If light is a sum of waves, then a camera need not have a lens. Record the pattern and let a computer do the second half. So telescopes on several continents were joined into one with the size of the Earth. In 2019 they showed the shadow of a black hole in the galaxy M87, a ring of $\frac{40}{1\,000\,000}$ of a second of arc. That is like seeing an orange on the Moon. Each telescope had measured only a few points of the Fourier transform. Teams worked separately, so as not to infect each other with hopes, and all got the same ring. The thing they looked at was never in any camera as a picture.
+!exam If a question asks what happens when part of the focal plane is covered: middle covered, only edges stay visible; outside covered, the picture gets blurred.
+>>>
+F: x=\frac{f\lambda}d :: spot in the focal plane for the spacing d
+F: d_{\min}=\frac\lambda{2n\sin\alpha} :: Abbe
+F: |R+O|^2=|R|^2+|O|^2+R^*O+RO^* :: hologram: the third part holds the object
+W: Thinking that a better lens grinder could beat Abbe's limit. It comes from the wave, not from the glass.
+W: Mixing up focal plane and picture plane. In the first you see spacings, in the second places.
+W: Saying that a hologram is a 3D photo made of many pictures. It stores one light wave.
+N: [2] $\lambda=600$ nm, $f=0.5$ m, spacing 15 μm. How far from the axis is the first spot, in mm? = 20 ~ 0.08
+N: [2] A spot lies at 4 mm for $f=0.25$ m and $\lambda=500$ nm. What is the spacing in μm? Give your answer to 3 significant figures. = 31.25 ~ 0.06
+N: [2] $\lambda=400$ nm, $n\sin\alpha=0.8$. Find Abbe's limit in nm. = 250 ~ 1.0
+N: [2] For a chip $\lambda=13.5$ nm and $n\sin\alpha=0.33$. Find $\frac{\lambda}{2n\sin\alpha}$ in nm. Give your answer to 3 significant figures. = 20.4545 ~ 0.06
+N: [2] $\varphi=0.05$. By how many percent is the cell brighter in Zernike's microscope (first order)? = 10 ~ 0.04
+N: [2] Two beams with 532 nm meet at 60°. How far apart are the lines, in nm? = 532 ~ 2.1
+N: [2] How large does an orange of 8 cm on the Moon (384 000 km) look, in millionths of a second of arc? (1 rad = 206 265 seconds) Give your answer to 3 significant figures. = 42.9719 ~ 0.06
+N: [2] The angle of resolution of a telescope as large as the Earth (12 700 km) at 1.3 mm: find $\frac\lambda D$ in millionths of a second of arc. Give your answer to 3 significant figures. = 21.1137 ~ 0.06
+N: [2] A piece of a hologram has $\frac14$ of the width. By which factor are the finest details larger? = 4 ~ 0.016
+C: [1] In the focal plane of a lens fine details of the object are found | in the middle | *far from the axis | nowhere | at one side only | $x=\frac{f\lambda}d$.
+C: [2] You cover all but the central spot. The picture shows | only edges | the whole object | *an even brightness | nothing | The average is all that is left.
+C: [2] Oil between glass and lens helps because | it cleans | *the wave in it is shorter | it is yellow | it cools | $n$ stands below.
+C: [2] A normal photo loses | the brightness | the colour | *the phase | the size | Film sees only $|E|^2$.
+C: [2] Without the clean beam $R$ the film would record | the hologram | *only $|O|^2$, without directions | nothing | $R$ | The mixed terms are missing.
+C: [2] An electron microscope shows more because | electrons are small balls | *electron waves are far shorter | it is larger | it is dark | $\lambda=\frac hp$.
+C: [2] To take the fine grain out of a photo you cover | the middle | *the outside of the focal plane | one side | nothing | Grain is made of small spacings.
+X: [2] Spot for the spacing $d$ with focal length $f$ and wavelength $L$. (in f,L,d) = f*L/d
+X: [2] Exact brightness $|i+i\varphi|^2$ in Zernike's microscope. (in p) = (1+p)^2
+Q: [4] Explain why each half of a hologram still shows the whole object, but each half of a photo only half.
++ in a photo each point of the object goes to one point of the film :: one point|one place|each point
++ in a hologram light from each point reaches the whole film :: whole|everywhere|all
++ so each piece holds news of every point :: every|piece|all points
++ a smaller piece is a smaller window: less sharp, fewer directions :: sharp|window|direction
+A: In a camera the lens sends the light from one point of the object to one point of the film. Half of the film is half of the points. For a hologram there is no lens: light from each point of the object spreads over the whole film and leaves its trace everywhere. So each piece knows every point. A smaller piece only shows it from fewer directions and less sharply.
+Q: [3] Why could Ernst Abbe say for certain that nobody would ever see an atom in an ordinary light microscope?
++ smallest spacing is about half a wavelength :: half|\lambda|wavelength
++ about 200 nm :: 200|nm
++ atoms are about 0.1–0.3 nm, a thousand times smaller :: 0.1|0.2|0.3|thousand|smaller
+A: The finest spacing that light can carry through a lens is about half of its wavelength, so about 200 nm. Atoms are about 0.2 nm in size, a thousand times smaller. No better glass can help, because the limit lies in the light itself. One needs shorter waves, or other tricks, such as a needle or electrons.
+
+
+== ow-4-2
+S: Clap once in a cathedral and it answers for eight seconds. A Bach fugue sounds divine there and a speech is mud. In 1895 a young lecturer at Harvard was asked why nobody could understand a word in the new hall. Wallace Sabine carried seat cushions from the theatre across the street, night after night, blew an organ pipe, and listened with a stopwatch until it was silent. In the morning he had to bring the cushions back.
+<<<
+## How loud, how high
+!def Decibel | $L=10\log_{10}\dfrac I{I_0}$ with $I_0=10^{-12}$ W/m². Ten times the intensity is $+10$ dB, twice is $+3$ dB.
+### Worked example 1: a class full of voices
+One student speaks with 60 dB at your ear. How loud are 30 who all speak at once? How many are needed for 80 dB?
+Step 1. Intensities add: $30I$. $10\log_{10}30=14.8$ dB more: 74.8 dB.
+Step 2. $+20$ dB is a factor 100: a hundred students.
+Step 3. To the ear $+10$ dB sounds only about **twice** as loud. That is why it is so hard to feel danger: at a concert with 105 dB the power is 10 000 times that of a loud talk at 65.
+!warn Damage depends on intensity × time. 85 dB is allowed for 8 hours a day at work. Each $+3$ dB halves the time: 100 dB only 15 minutes.
+!def Ear | The inner ear is a coiled tube with a band that is stiff at the entrance and soft at the end. Each place swings best at one frequency. So the ear is a machine for Fourier transforms, with 3500 inner hair cells. They do not grow again.
+## Rooms
+!def Reverberation time | $T_{60}$ is the time in which the sound falls by 60 dB, to a millionth.
+!thm Sabine | $T_{60}=0.161\,\dfrac VA$ with the volume $V$ in m³ and $A=\sum\alpha_iS_i$, each surface times the share of sound it swallows.
+### Proof
+In a room full of sound with energy density $w$, sound runs in all directions and hits each m² of wall with the intensity $\frac{cw}4$. So $V\dot w=-\frac{cA}4w$, and $w=w_0e^{-\frac{cA}{4V}t}$. For a millionth: $\frac{cA}{4V}T=6\ln10=13.8$. With $c=343$ m/s: $T=\frac{55.3}{343}\frac VA=0.161\frac VA$. $\blacksquare$
+### Worked example 2: save a classroom
+A room $10\times7\times3$ m has hard walls and a hard floor ($\alpha=0.03$). 25 students swallow $0.5$ m² each. How long does it ring? How much changes if the ceiling is covered with $\alpha=0.7$?
+Step 1. $V=210$ m³. Surfaces: $2\cdot70+2\cdot51=242$ m². $A=7.26+12.5=19.8$. $T=1.71$ s.
+Step 2. For speech 0.6 s is good. New: ceiling $70\cdot0.7=49$ in place of 2.1: $A=66.7$. $T=0.507$ s.
+Step 3. Suddenly everybody is quieter too: nobody has to shout over the echo of the others.
+!fig {"t":"chart","x":[0,2.2],"y":[0,66],"lx":"time in s","ly":"dB above silence","c":[{"p":[[0,60],[1.71,0]],"col":"red","lab":"bare room: 1.7 s","at":1.1,"dx":60,"dy":-10},{"p":[[0,60],[0.51,0]],"col":"blue","lab":"soft: 0.5 s","at":0.3,"dx":-22,"dy":62}]} | In decibels the sound falls along a straight line. The steeper, the clearer the words.
+### Worked example 3: the organ pipe
+How long is an open pipe for 16 Hz, the lowest tone of large organs? And a pipe closed at one end?
+Step 1. Open: $f=\frac c{2l}$, $l=\frac{343}{32}=10.7$ m.
+Step 2. Closed: $f=\frac c{4l}$: half as long, $5.36$ m. It has only the odd overtones and sounds hollow, like a clarinet.
+Step 3. When it gets warmer the air in the pipes gets faster and all pipes go sharp, about 3 cents per degree. The strings of a violin go flat. So an orchestra must tune again when the hall is warm.
+## Seeing with sound
+!thm Echo | A pulse that comes back after the time $t$ was reflected at the depth $d=\frac{ct}2$. At a border between two media with $Z=\varrho c$ the share $\left(\dfrac{Z_1-Z_2}{Z_1+Z_2}\right)^2$ of the energy returns.
+### Worked example 4: a first photo
+Ultrasound at 5 MHz in the body ($c=1540$ m/s). How fine are the details? How long does a pulse take to 12 cm and back? How many pictures of 128 lines a second are possible?
+Step 1. $\lambda=\frac{1540}{5\cdot10^6}=0.31$ mm. Finer than that is not possible.
+Step 2. $t=\frac{0.24}{1540}=156$ μs.
+Step 3. 128 lines take 20 ms: 50 pictures a second. Enough to see a heart beat.
+### Worked example 5: how fast does the blood flow?
+The probe sends 4 MHz at 60° to an artery. The echo is higher by 1.56 kHz. Find the speed.
+Step 1. The shift happens twice (moving ear, then moving source): $\Delta f=2f\frac vc\cos\theta$.
+Step 2. $v=\frac{1560\cdot1540}{2\cdot4\cdot10^6\cdot0.5}=0.601$ m/s.
+Step 3. The shift lies in the range we can hear. So the doctor simply sends it to a loudspeaker: whoosh, whoosh.
+### Worked example 6: a bat and a moth
+A bat calls with 50 kHz every 0.1 s. How small may a moth be, and from how far can it be found before the next call?
+Step 1. $\lambda=\frac{343}{50\,000}=6.9$ mm. Things much smaller than that hardly reflect: a moth of 1 cm is fine.
+Step 2. Echo before the next call: $d=\frac{343\cdot0.1}2=17$ m. In truth the echo of a moth is too weak beyond some metres.
+Step 3. When it gets close the bat calls up to 200 times a second. Some moths hear it and drop like stones. Others click back and spoil the picture.
+### Going deeper: why an octave sounds the same
+Pluck a string: it sounds with $f,2f,3f,4f,\dots$ Two tones sound well together when many of their overtones meet. For $2:1$ all of the higher ones meet, for $3:2$ every second one. A piano cannot be right for all keys: twelve steps of $\frac32$ give 129.7, seven octaves give 128. So the small error is shared out among all fifths, each is $2^{7/12}=1.4983$. We have become used to it. But is it nature or habit? The Tsimané in the forest of Bolivia, who hardly ever hear western music, find chords that hurt our ears as pleasant as the smooth ones. They also do not hear an octave as "the same tone". Physics makes the overtones. What we love, we learn.
+!exam Never add decibels. Turn them into intensities, add these, turn back.
+>>>
+F: L=10\log_{10}\frac I{I_0} :: level in dB
+F: T_{60}=0.161\frac VA :: Sabine, metres and seconds
+F: d=\frac{ct}2 :: echo
+F: \Delta f=2f\frac vc\cos\theta :: Doppler echo
+W: 60 dB + 60 dB = 120 dB. It is 63 dB.
+W: Forgetting the way back in an echo.
+W: Mixing up insulation (sound does not pass the wall) and absorption (sound does not come back). Foam on a wall does not stop your neighbour's music.
+N: [2] A machine makes 80 dB. How loud are four of them, in dB? Give your answer to 3 significant figures. = 86.0206 ~ 0.06
+N: [2] Which intensity has 90 dB, in mW/m²? = 1 ~ 0.004
+N: [2] $V=5000$ m³, $A=400$ m². Find the reverberation time in s. Give your answer to 3 significant figures. = 2.0125 ~ 0.006
+N: [2] A church has 12 000 m³ and rings for 6 s. What is $A$ in m²? = 322 ~ 1.3
+N: [2] How long is a pipe closed at one end for 110 Hz, in m ($c=343$)? Give your answer to 3 significant figures. = 0.779545 ~ 0.0006
+N: [2] An echo in the body comes back after 65 μs ($c=1540$ m/s). How deep, in cm? Give your answer to 3 significant figures. = 5.005 ~ 0.006
+N: [2] Air $Z=415$, water $Z=1.48\cdot10^6$. What share of the sound energy enters the water from air, in percent? Give your answer to 3 significant figures. = 0.112099 ~ 0.0006
+N: [2] 85 dB are allowed for 8 h. How many minutes are allowed for 94 dB (halve for each 3 dB)? = 60 ~ 0.24
+N: [2] $f=5$ MHz, $v=0.5$ m/s, $\theta=0$, $c=1540$ m/s. Find the shift in kHz. Give your answer to 3 significant figures. = 3.24675 ~ 0.006
+C: [1] Twice the intensity is | +2 dB | *+3 dB | +6 dB | +10 dB | $10\log_{10}2=3.01$.
+C: [2] A full hall rings shorter than an empty one, because | people are warm | *clothes and bodies swallow sound | the volume is smaller | people talk | $A$ grows.
+C: [2] Gel is needed for ultrasound because | it cools | *air would send nearly all of it back | it conducts current | it is sterile | $Z$ of air is 4000 times smaller.
+C: [2] A clarinet (closed at one end) has mainly | even overtones | *odd overtones | no overtones | only one tone | It sounds $f,3f,5f$ and so on.
+C: [2] Higher ultrasound frequency gives | deeper pictures | *finer pictures, but not so deep | slower pictures | louder pictures | Short waves are swallowed faster.
+C: [2] High tones are lost first with age, because | they are louder | *the hair cells at the entrance of the inner ear work for every sound that comes in | high tones are rare | the ear grows | They sit at the stiff front end.
+C: [2] A pure fifth is $\frac32$. On the piano it is | exactly that | *a tiny bit smaller | much larger | $\frac43$ | 1.4983.
+X: [2] $n$ equal sources, each with the level $L$. What is the total level? Write log for the natural logarithm. (in L,n) = L+10*log(n)/log(10)
+X: [2] The absorption area of a room is doubled and the volume tripled. By which factor $k$ changes $T_{60}$, times $T$? (in T) = 1.5*T
+Q: [4] A band wants to stop the noise that the neighbours hear and glues egg cartons to the walls. Explain why this helps little and what would help.
++ soft stuff swallows echo inside the room :: echo|absor|inside|swallow
++ but sound still goes through thin light material :: through|light|thin
++ needed: heavy walls :: heavy|mass|thick
++ or two layers with air between, no gaps :: gap|double|two|air|seal
+A: Egg cartons are light. At best they swallow some echo inside the room, so the band sounds drier. The sound that goes through the wall hardly gets less. To stop it one needs mass: heavy walls and doors, better two separate heavy layers with an air gap, and no cracks, since sound slips through each gap.
+Q: [3] Why can an ultrasound picture not see the lungs well, but the liver very well?
++ lungs are full of air :: air
++ $Z$ of air is very different: nearly everything is reflected :: reflect|Z|back
++ liver is soft tissue with small differences :: small|similar|tissue|liver
+A: The lungs are full of air. At the border from tissue to air $Z$ changes by a factor of thousands, so nearly all of the sound is thrown back at once and nothing from behind can be seen. In the liver $Z$ changes only a little from place to place: each border sends back a small echo and lets the rest go on.

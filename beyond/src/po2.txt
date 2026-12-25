@@ -1,0 +1,167 @@
+# Fresh Beyond, Politics, part two.
+
+== po-4-1
+S: In Uganda the state sent money for books and chalk to every primary school. In the 1990s researchers asked the schools what had come. Out of a hundred shillings: about thirteen. Nobody had noticed, for in the capital the books were in order. Then the newspapers printed each month how much had been sent to which district, and the schools hung it on the door. Some years later more than eighty arrived. The laws were the same all the time. So this lesson is about what is between a law and a book in your hand.
+<<<
+## Those who do the work
+!def Bureaucracy | (Max Weber.) Offices with fixed duties, written rules, files, trained people who are chosen by examination and not by their uncle. Boring, and one of the greatest inventions there are: you get your passport without knowing anybody.
+!def Principal and agent | Someone (the **principal**) lets another (the **agent**) act for him. The agent knows more, and wants something else. Voters and parliament, parliament and minister, minister and office: a chain of such pairs.
+### Worked example 1: what gets lost along the chain
+Suppose at each link 85% of what was meant gets through. From the voter to the counter there are five links. How much arrives?
+Step 1. $0.85^5=0.444$.
+Step 2. With three links: $0.614$. Fewer steps help more than sterner words.
+Step 3. Or raise each link to 95%: $0.774$. How? By rules, inspection, reports from below, and by people who think as you do. Each of them costs something: the more rules, the slower.
+### Worked example 2: what is measured gets done
+A government pays hospitals by the share of patients seen within four hours. What happens?
+Step 1. Waiting falls. That was wanted.
+Step 2. Many are seen at 3 hours 55. Some wait outside in the ambulance, for the clock starts at the door. All this has been observed in England.
+Step 3. **Goodhart's law**: when a measure becomes a target, it ceases to be a good measure. So measure several things, change them, and ask those who know: the patients.
+## Few against many
+!thm Olson's logic (1965) | A small group for whom much is at stake gets organised. A large one for whom little is at stake each does not: everyone waits for the others. So the few often win, against the interest of the whole.
+### Worked example 3: sugar
+A tariff raises the price of sugar. 10 000 growers gain £500 million a year together; 60 million buyers lose £600 million. Why does it stay?
+Step 1. Each grower: $50000$ pounds. He knows it, pays for a lobby, goes to the minister.
+Step 2. Each buyer: £10 a year. Did you know it? Would you march for it?
+Step 3. The country loses 100 million on balance, and yet it stays. Who changes such a thing? Newspapers, a party looking for a theme, or a trade treaty that packs a hundred such cases into **one** big vote, in which the exporters fight on the other side.
+!note Lobbying is not bribery. Telling a minister what a law would do to your trade is a right, and often useful. The question is who else is in the room, and whether anybody can read afterwards who was there.
+## When the envelope comes
+!thm Klitgaard's formula | Corruption = **monopoly** + **discretion** − **accountability**. Whoever alone decides, by their own judgment, without anybody looking, will be tempted.
+### Worked example 4: does it pay?
+An official is offered 2000. If caught he loses his post, worth 60 000 to him. From which chance of being caught does he refuse?
+Step 1. He refuses if $p\cdot60\,000>2000(1-p)$, about $p>0.0323$.
+Step 2. So a small chance would do, **if** the post is worth something. If the wage is so low that the post is worth 5000: $p>0.286$.
+Step 3. So decent wages, but only **together with** inspection. Wages alone make honest men richer and dishonest ones too.
+!fig {"t":"chart","x":[0,62],"y":[0,1.08],"lx":"worth of the post (1000)","ly":"chance needed","h":240,"xt":[[10,"10"],[20,"20"],[40,"40"],[60,"60"]],"yt":[[0.5,"0.5"],[1,"1"]],"c":[{"f":"2/(2+x)","col":"red","from":0.05,"to":62}],"pts":[{"x":5,"y":0.286,"col":"gold","lab":"poor wage","dx":12,"dy":-8},{"x":60,"y":0.032,"col":"blue","lab":"good wage","dx":-40,"dy":-14}]} | How likely must it be to get caught so that a bribe of 2000 does not pay? The more there is to lose, the less inspection is needed.
+### Worked example 5: digging up roads
+Indonesia, around 2003: Benjamin Olken let some 600 villages build a road each, with money from the state. To a part of them, chosen by lot, he announced: **every** project will be audited (usually 4%). Afterwards engineers drilled holes in all the roads and calculated what must have been put in. What came out?
+Step 1. Without the announcement some 28% was missing between the bills and the road.
+Step 2. With it 8 percentage points less: about a **third** of the loss, $\frac8{28}=0.286$.
+Step 3. More meetings of the villagers, the other idea he tested, changed little on average. But: under audits more relatives got jobs on the site. It looks for another way out, like water.
+### Worked example 6: parking in New York
+Until 2002 diplomats at the United Nations did not have to pay parking fines. So all had the same rule: none. What did they do?
+Step 1. Raymond Fisman and Edward Miguel counted: between 1997 and 2002 more than 150 000 unpaid tickets. The diplomats of some countries had none at all, those of others more than a hundred each a year.
+Step 2. It went closely with how corrupt their home countries were held to be. So habit travels in the suitcase.
+Step 3. In 2002 the city was allowed to take away the number plates. Unpaid tickets fell by almost 98%. So the rule matters **too**, and quickly. Culture or rules? The same experiment says: both.
+### Going deeper: Hong Kong, 1974
+In Hong Kong around 1970 you paid the ambulance man before he took your mother, the fireman before he turned on the water ("no money, no water"), and the nurse for the glass of tea. In 1973 a police chief superintendent, Peter Godber, could not explain where more than four million dollars came from. He walked through the airport with his police pass and flew to England. Thousands marched in the streets: "Fight corruption, arrest Godber!" The governor saw that a police that polices itself catches nobody. In 1974 he founded an independent commission, the ICAC, which reported to him alone. It had three arms: **investigate**, **prevent** (it goes through the offices and asks: where does one person decide alone here?), and **teach** (it even had television series made). In 1975 Godber was brought back and got four years. In 1977 policemen stormed the commission's offices in anger; the governor gave way a little: old small sins were forgiven, from now on none. In a few years a city in which everyone paid became one of the cleanest on earth. Many countries have copied it. Most copies did not work. What is easy to copy is the name on the door. What is hard to copy is that nobody can ring up to have a case dropped.
+!exam For any failure of a state ask: who is the principal, who the agent, what does the agent know, what does he want, who looks?
+>>>
+F: q^n :: what gets through n links
+F: \text{corruption}=M+D-A :: monopoly, discretion, accountability (a rule of thumb, not arithmetic)
+F: p>\frac{b}{b+W} :: chance of being caught at which a bribe b no longer pays against a post worth W
+W: "Officials are lazy." First ask what they are paid, measured and punished for.
+W: "More rules, less corruption." Each stamp is also a new place at which one can hold out a hand.
+W: "The majority gets what it wants." Not if it costs each only ten pounds.
+N: [2] Four links, 90% each. How much arrives, in %? Give your answer to 3 significant figures. = 65.61 ~ 0.06
+N: [2] How much must each of 4 links let through so that 81% arrives, in %? Give your answer to 3 significant figures. = 94.8683 ~ 0.06
+N: [2] A subsidy brings 200 firms £80 million. How much each, in £1000? = 400 ~ 1.6
+N: [2] 40 million taxpayers pay it. How much each, in £? = 2 ~ 0.008
+N: [2] Bribe 1000, post worth 9000. From which chance of being caught does he refuse? = 0.1 ~ 0.0004
+N: [2] Of 100 shillings 13 arrived, later 80. How many times as much? Give your answer to 3 significant figures. = 6.15385 ~ 0.006
+N: [2] An audit costs 500 and saves on average 8% of a project of 9000. What is left, per project? = 220 ~ 0.88
+N: [2] 150 000 tickets in 5 years and 1700 diplomats. How many each a year on average? Give your answer to 3 significant figures. = 17.6471 ~ 0.06
+N: [2] They fall by 98% from 30 000. How many remain? = 600 ~ 2.4
+C: [1] In the pair of voter and member of parliament the voter is | agent | *principal | judge | official | The voter gives the task.
+C: [2] The few often win against the many because | they are cleverer | *much is at stake for each of them, and they organise | there are more of them | the law wants it | Olson.
+C: [2] Goodhart's law warns against | measuring at all | *making a measure the target | hospitals | statistics | It is then played.
+C: [2] In Uganda more money arrived above all because | schools were rebuilt | *everyone could read what should have come | the fines rose | the money was doubled | Those concerned could now ask.
+C: [2] Olken's roads show that | nothing helps | *an announced audit reduces losses | meetings help most | villagers are thieves | About a third less missing.
+C: [2] The New York parking tickets show | only culture counts | *both culture and rules count | only rules count | nothing | First by country, then 98% less.
+C: [2] The most important thing about the ICAC was | its name | *its independence from the police | high fines | television | Nobody could make a case go away.
+X: [2] $n$ links with the share $q$ each. What arrives? (in q,n) = q^n
+X: [2] Bribe $b$, post worth $W$. From which chance of being caught does it not pay? (in b,W) = b/(b+W)
+Q: [4] Money for school meals does not arrive. Propose three measures and give for each the reason and a weakness.
++ publish what was sent :: publish|newspaper|public|door|website
++ audits announced at random or for all :: audit|inspect|check
++ fewer links, pay schools directly :: direct|links|steps|fewer
++ weakness named :: weak|but|cost|avoid|hide
+A: First, publish what each school is sent, on the internet and on its door, so that parents can ask; but this helps only where parents can read it and dare to ask. Second, announce audits with real consequences; but inspectors cost money and can be bribed themselves. Third, pay the schools directly instead of over three offices, as each link loses something; but then the head teacher alone decides, so she must show her bills.
+Q: [3] Why does a harmful tariff survive in a democracy?
++ gains concentrated, organise :: concentrat|few|each|much|organis|organiz
++ losses spread, small :: spread|small|many|little
++ people do not know or wait for others :: know|notice|wait|free rid
+A: The gain falls to a few who each win a great deal: they know it, found an association and go to the minister. The loss is larger but spread over millions, a few pounds each. Hardly anybody notices it, and those who do wait for others to do something. So parliament hears only one side.
+
+
+== po-4-2
+S: In Athens one would have laughed at our elections: choosing the rich and those who talk well, that is what the nobles do! Those who govern were drawn by **lot**. A stone slab with slits, a tube with black and white dice, and tomorrow the cobbler sits on the council. It sounds mad. In 2016 Ireland did something like it with ninety-nine people, on the most bitter question that the country had. It is worth calculating when a random handful is wiser than a parliament, and when it is not.
+<<<
+## The arithmetic of many heads
+!thm Condorcet's jury theorem (1785) | $n$ people (odd), each right with the chance $p$, independently; the majority decides. If $p>\frac12$, the majority gets the better the more there are, up to certainty. If $p<\frac12$, the worse.
+### Worked example 1: three heads
+Each is right with 60%. How often is the majority of three?
+Step 1. All three: $0.6^3=0.216$. Exactly two: $3\cdot0.6^2\cdot0.4=0.432$.
+Step 2. Together $0.648$. Better than each alone.
+Step 3. With 11 it is 75%, with 101 already 98%. From people who are little better than a coin comes near certainty.
+!fig {"t":"chart","x":[0,80],"y":[0,1.08],"lx":"people voting","ly":"majority right","h":240,"xt":[[25,"25"],[50,"50"],[75,"75"]],"yt":[[0.5,"0.5"],[1,"1"]],"c":[{"p":[[1,0.6],[3,0.648],[5,0.683],[9,0.733],[11,0.753],[25,0.846],[51,0.926],[75,0.96]],"col":"blue"},{"p":[[1,0.4],[3,0.352],[5,0.317],[9,0.267],[11,0.247],[25,0.154],[51,0.074],[75,0.04]],"col":"red"},{"p":[[0,0.5],[75,0.5]],"col":"dim","dash":1}],"pts":[{"x":51,"y":0.926,"col":"blue","lab":"each 60% right","dx":-40,"dy":26},{"x":51,"y":0.074,"col":"red","lab":"each 40% right","dx":-40,"dy":-22}]} | The same sum, two fates. Many heads make strong whatever is in them: a little knowledge, or a shared mistake.
+### Worked example 2: when it breaks
+101 people, all of whom read the same newspaper. With 60% it is right today, and all follow it. How often is the majority right?
+Step 1. They are not independent: they are one voice, 101 times.
+Step 2. So 60%, not 98%.
+Step 3. So a country with one newspaper has, for all its millions of voters, the wisdom of an editor. Free press, quarrel, secret ballots are not only a matter of rights. They are what makes the **theorem** work.
+### Worked example 3: the ox
+1906, a country fair in Plymouth: guess the weight of an ox, dressed. Francis Galton, who thought little of the people, collected 787 tickets. What did he find?
+Step 1. True: 1198 pounds. The middle guess: 1207. The average: 1197.
+Step 2. $\frac{1}{1198}$: less than 0.1% off. Hardly any single person was as good.
+Step 3. Scott Page's identity: (mistake of the crowd)² = (average mistake²) − (spread of the guesses). So **difference** is worth as much as skill. Example: true 10; guesses 6 and 16. The crowd: 11, mistake² 1. Average mistake²: $\frac{16+36}2=26$. Spread about 11: 25. $26-25=1$ ✓.
+!warn If one lets people see the guesses of the others, the spread falls faster than the mistake, and they feel surer. A crowd that listens to itself gets more certain, not more clever.
+## From the lot to the law
+### Worked example 4: everybody's turn
+Athens: a council of 500, new every year, nobody more than twice in a life, only citizens over 30. Say there were 20 000 of these, and that a citizen lives 30 more years. How many seats are there for each?
+Step 1. In 30 years $500\cdot30=15\,000$ seats.
+Step 2. If nobody served twice, $\frac{15\,000}{20\,000}=0.75$ of all would serve once in their lives.
+Step 3. "To rule and be ruled in turn", Aristotle called this. One must not forget who was not in the pot: women, slaves, foreigners. That was the great majority.
+### Worked example 5: who gets into the room?
+99 out of 3.5 million adults. How far can chance go wrong?
+Step 1. Share of women 51%: the spread is $\sqrt{\frac{0.51\cdot0.49}{99}}=0.0502$, so between 41% and 61% in 95 of 100 draws.
+Step 2. So one draws in **layers**: sex, age, region, and so on, each in its right share.
+Step 3. The remaining problem: of a hundred invited perhaps five say yes, and these like politics more than the rest. Pay for their time, a crèche and a train ticket help. They do not solve it wholly.
+### Worked example 6: Ireland
+For thirty-five years no party had dared to touch the ban on abortion in the constitution. What did the government do?
+Step 1. 2016: a **citizens' assembly**, 99 by lot and a judge in the chair. Five weekends on this theme: doctors, lawyers, women who told their stories, from both sides. Round tables with someone who sees to it that all get a word.
+Step 2. 64% recommended allowing it without restriction as to reasons. All the papers said: far too radical for the country.
+Step 3. 2018, a referendum: 66.4% yes to lifting the ban. The ninety-nine had been closer to the country than those who live by knowing it. Whatever one thinks of the question itself: it was decided **after** calm talk. But the assembly only advises. In other countries (France 2020, on the climate) much of the advice stayed in the drawer.
+### Worked example 7: talk makes extreme
+A group in which everybody leans the same way talks for an hour. On a scale from −5 to 5 the mean before was 2.0. Afterwards?
+Step 1. In many experiments: further out, say 3.0. **Group polarisation**: one hears more reasons for one's own side, and wants to be a good member.
+Step 2. In a mixed group with a chairperson, good papers and experts from both sides: views move closer and knowledge grows. (James Fishkin has done more than a hundred of these.)
+Step 3. So it is not "talking" that helps. It is **with whom**, and by what rules. Compare this with your telephone.
+### Going deeper: the day that Socrates was in the chair
+In 406 BC the Athenians won a great sea battle at Arginusae. But a storm came up, and the admirals did not pick up the shipwrecked: perhaps thousands drowned. In the people's assembly rage boiled. Someone moved: condemn all eight admirals to death, by **one** vote, together, without a proper trial. That was against the law. Those who had to put motions to the vote were a committee of fifty drawn by lot, and its chairman for a day was, it is told, a stonemason's son of sixty-three: Socrates. It was the only time in his life that he held a public office. The crowd shouted that it was monstrous if the people were not allowed to do what they wanted. The other members gave way out of fear. Socrates said he would do nothing against the law. The next day someone else had the lot. The six who had come home were executed. Soon after, says Xenophon, the Athenians were sorry, and wanted to punish those who had misled them. Too late. The story holds both halves of this lesson: a crowd can run mad, and an ordinary man whom chance puts in a chair can be the only one who stays seated.
+!exam Name the three conditions for wise crowds: each a bit better than chance, independent, different. Then test the example against each.
+>>>
+F: P_3=p^3+3p^2(1-p) :: majority of three
+F: (\bar x-t)^2=\overline{(x_i-t)^2}-\overline{(x_i-\bar x)^2} :: the crowd's mistake = average mistake minus spread
+F: \sigma=\sqrt{\frac{p(1-p)}n} :: how far a lot can stray
+W: "The majority is right." Only if most know a little and think for themselves.
+W: "By lot" does not mean "representative" if only those who like it say yes.
+W: Using the theorem for questions of taste. There is no "right" for which $p$ could be a chance.
+N: [2] Majority of three, each 70% right. In %? = 78.4 ~ 0.31
+N: [2] Majority of three, each 40% right. In %? = 35.2 ~ 0.14
+N: [2] The chance that five people with 60% are all right, in %? Give your answer to 3 significant figures. = 7.776 ~ 0.006
+N: [2] Guesses 90, 100, 125; true 100. By how much is the average off? = 5 ~ 0.02
+N: [2] Average of the squared mistakes 50, spread 41. The crowd's mistake (not squared)? = 3 ~ 0.012
+N: [2] Council of 200, changes yearly, 10 000 citizens, each serves at most once. In how many years has everybody served? = 50 ~ 0.2
+N: [2] 100 drawn by lot, 10% of the people are farmers. Standard deviation of the number of farmers? = 3 ~ 0.012
+N: [2] How likely is it that among 10 drawn by lot there is no farmer, in %? Give your answer to 3 significant figures. = 34.8678 ~ 0.06
+N: [2] 5% of those invited say yes. How many letters for 99 members? = 1980 ~ 7.9
+C: [1] The Athenians found elections | democratic | *rather a thing for nobles | too dear | unknown | The lot was the democratic way.
+C: [2] If each is right with 45%, a larger group makes the majority | better | *worse | equally good | always right | Condorcet cuts both ways.
+C: [2] 101 people who all copy from one are as good as | 101 | *one | 50 | none | Independence is missing.
+C: [2] In Page's identity the crowd gets better through | agreement | *variety at the same skill | size alone | a leader | Spread is subtracted.
+C: [2] Drawing in layers serves to | save money | *hit the shares of sex, age and region | choose experts | keep it secret | Chance need not do it all.
+C: [2] A group of like-minded people who talk becomes on average | more moderate | *more extreme | unchanged | silent | Group polarisation.
+C: [2] Citizens' assemblies usually | make laws | *advise, and others decide | judge | elect the president | Parliament or a referendum has the last word.
+X: [2] Three people, each right with $p$. How often is the majority right? (in p) = p^3+3*p^2*(1-p)
+X: [2] Shares: a group makes up $q$ of the people. $n$ are drawn. How likely is it that none of it is among them? (in q,n) = (1-q)^n
+Q: [4] Should a part of parliament be drawn by lot? Give two reasons for, two against, and your judgment.
++ for: like the people, all walks of life :: represent|like the people|all|different|walks
++ for: no campaign money, no re-election :: money|campaign|re-elect|party|lobby
++ against: no experience, officials lead them :: experience|expert|know|officials
++ against: nobody can vote them out :: vote out|accountab|responsib|legitim|chosen
+A: For it speaks that such a chamber would look like the country, with cleaners and nurses and not half of it lawyers, and that its members need no money for campaigns and do not think of the next election. Against it speaks that they would have little experience and might be led by officials and lobbyists, and that nobody chose them or can vote them out. I would use the lot for a second chamber that examines laws but cannot stop them for good. So one has fresh eyes, and the last word stays with those who can be voted out.
+Q: [3] Under what conditions is a crowd wiser than an expert, and when not?
++ independent :: independent|own|copy
++ different knowledge, mistakes cancel :: differen|cancel|variety|spread
++ better than chance, not a common error :: chance|better than|common|same mistake|bias
+A: If many people each know a little, judge by themselves and err in different directions, then the mistakes cancel out, as with the weight of the ox. It does not work if all copy from each other or read the same source, for then there are only as many opinions as sources. And it goes wrong if most share the same error, for then the majority makes just this error certain. For questions that need special knowledge, such as how thick a bridge must be, one should ask the expert.

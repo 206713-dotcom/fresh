@@ -1,0 +1,168 @@
+# Fresh Beyond, Organic Chemistry, part two.
+
+== oc-4-1
+S: A chess player does not think "what can I move?" but "where do I want to be, and what must come just before?". Chemists did not think like this until about 1960. They tried things and hoped. Then Elias Corey said: start with the molecule you want and take it apart on paper, one bond at a time, until you reach something you can buy.
+<<<
+## Take it apart on paper
+!def Retrosynthesis | Reading reactions backwards. The arrow is a double one, ⇒, and means "can be made from". A cut through a bond gives two pieces, one that gives electrons and one that takes them.
+!def Synthon | The ideal piece of such a cut, such as CH₃⁻ or CH₃CO⁺. What you take from the shelf in its place, such as CH₃MgBr or CH₃COCl, is its real stand-in.
+!key Where to cut? Next to a functional group. In the middle of the molecule rather than at its edge. Where you know a good reaction.
+### Worked example 1: one alcohol, two ways
+Plan 2-phenylpropan-2-ol, C₆H₅–C(CH₃)₂–OH.
+Step 1. An alcohol with three carbons at its C–OH: think of a Grignard and a C=O.
+Step 2. Cut at the ring: C₆H₅MgBr + acetone, (CH₃)₂C=O. Cut at a methyl: CH₃MgBr + acetophenone, C₆H₅COCH₃.
+Step 3. Both work. Take the one whose parts are cheap and pure. A plan is a choice, not a single truth.
+!fig {"t":"draw","h":220,"e":["box 160 14 160 40 t","text 240 34 ink |the alcohol","arrow 200 58 120 104 gold","arrow 280 58 360 104 gold","text 120 78 gold |cut 1","text 362 78 gold |cut 2","box 20 108 190 40 blue","text 115 128 ink |ring–MgBr + acetone","box 270 108 194 40 blue","text 367 128 ink |CH₃MgBr + ring–CO–CH₃","text 115 170 dim |both on the shelf","text 367 170 dim |both on the shelf","text 240 204 t |read upwards, it is the recipe"]} | A tree of plans. Each branch ends where the shop begins.
+### Worked example 2: an ester you can smell
+Isoamyl acetate smells of bananas: CH₃CO–O–CH₂CH₂CH(CH₃)₂. Take it apart.
+Step 1. Cut the C–O bond next to C=O: acid part CH₃CO⁺, alcohol part ⁻O–CH₂CH₂CH(CH₃)₂.
+Step 2. Real ones: acetic acid and 3-methylbutan-1-ol.
+Step 3. Equilibrium with $K\approx4$: with equal amounts $\frac{x^2}{(1-x)^2}=4$, $x=\frac23$. Take three times as much acid: $\frac{x^2}{(1-x)(3-x)}=4$ gives $x=0.903$. The cheap one goes in excess.
+## The yield eats everything
+!thm Yields multiply | In a chain of steps with the yields $y_1,y_2,\dots$ one gets $y_1y_2\cdots$ in the end.
+### Worked example 3: in a line or as a tree?
+Six pieces are to be joined, each joining gives 80%. Compare one after another with two halves that are made apart and then joined.
+Step 1. In a line: 5 joinings one after another for the first piece: $0.8^5=0.328$.
+Step 2. As a tree: each half of 3 pieces needs 2, then 1 more: the longest way has 3: $0.8^3=0.51$.
+Step 3. That is more than half again as much, and the two halves can be made at the same time by two people. So cut in the middle. With 50 steps of 90% only 0.5% is left: 200 g at the start for 1 g.
+## Hide what must not react
+!def Protecting group | A cap on a group that would disturb. Put it on, do the work, take it off. Each costs two steps, so the best plan needs none.
+### Worked example 4: the wrong end is quicker
+You have O=CH–CH₂CH₂–COOCH₃ and want to change only the **ester** into CH₂OH. LiAlH₄ attacks aldehydes first. What to do?
+Step 1. Turn the aldehyde into an acetal with ethane-1,2-diol and acid. An acetal does not care about LiAlH₄ or bases.
+Step 2. LiAlH₄: the ester becomes CH₂OH.
+Step 3. Water and acid: the aldehyde is back. If you want the **other** end changed, it is easier: NaBH₄ takes the aldehyde and leaves the ester alone.
+## Only one hand
+### Worked example 5: a hundred to nothing
+A drug has 3 stereocentres. How many forms are there? What does it mean if each centre is made by chance?
+Step 1. $2^3=8$. One of them is wanted: 12.5% of the product. The rest is waste, or worse.
+Step 2. A **chiral catalyst** holds the molecule in a pocket with a left or right shape. Say each centre is made with 99 : 1.
+Step 3. $0.99^3=97.0$% are right. For such catalysts Knowles, Noyori and Sharpless got the Nobel Prize in 2001, and List and MacMillan in 2021 for small organic ones without any metal.
+### Worked example 6: how much is thrown away?
+In a synthesis 100 kg of a product come with 2500 kg of solvents, salts and water. Find the **E factor** (kg of waste per kg of product). Compare atom economy: C₂H₄ + H₂O → C₂H₅OH and C₂H₅Br + NaOH → C₂H₅OH + NaBr.
+Step 1. $E=25$. Petrol: 0.1. Drugs: 25 to 100.
+Step 2. First way: all atoms stay: 100%.
+Step 3. Second: $\frac{46}{46+103}=30.9$%. So even with a yield of 100% two thirds of the mass are salt. A good plan counts atoms too.
+### Going deeper: a red bark and a hundred chemists
+In 1962 a botanist cut bark from a Pacific yew in the state of Washington. In it was a substance that stopped cancer cells from dividing: taxol. One tree, a hundred years old, gave less than what one patient needs. In 1994 two groups, those of Robert Holton and K. C. Nicolaou, had built it from scratch within days of each other: 11 stereocentres, four rings, some 40 steps. It was a triumph, and useless for the hospital, for the yield was far too small. The solution was a plan of another kind: the **needles** of the common European yew hold a molecule that is nearly taxol, and they grow again. Four steps in the laboratory do the rest. Later one let cells of the tree grow in tanks. The best place to cut a molecule may lie in a hedge.
+!exam Write the steps backwards with ⇒, then forwards with reagents over each arrow. Check each step for **other** groups that the reagent would attack.
+>>>
+F: Y=y_1y_2\cdots y_n :: yields multiply
+F: E=\frac{\text{kg of waste}}{\text{kg of product}} :: E factor
+F: \text{atom economy}=\frac{M_{\text{wanted}}}{\sum M_{\text{all products}}} :: which share of the atoms stays
+W: Planning a Grignard with an OH, NH or COOH in the same molecule. It is destroyed at once.
+W: Adding the losses of the steps. They multiply.
+W: "The shortest plan is always best." Poison, price and purification count as well.
+N: [2] Four steps with 90, 80, 75 and 60%. Find the whole yield in %. = 32.4 ~ 0.13
+N: [2] Ten steps with 85% each. How much is left, in %? Give your answer to 3 significant figures. = 19.6874 ~ 0.06
+N: [2] Eight pieces as a tree: how many joinings are on the longest way? = 3 ~ 0.012
+N: [2] How many stereoisomers has a molecule with 5 stereocentres, at most? = 32 ~ 0.13
+N: [2] 98% selectivity at each of 4 centres. How many percent have all four right? Give your answer to 3 significant figures. = 92.2368 ~ 0.06
+N: [2] 20 kg of product and 900 kg of waste. Find the E factor. = 45 ~ 0.18
+N: [2] Atom economy of CH₃COOH (60) + C₂H₅OH (46) → ester (88) + H₂O (18), in %? Give your answer to 3 significant figures. = 83.0189 ~ 0.06
+N: [2] $K=4$, equal amounts. What percent of the acid becomes ester? Give your answer to 3 significant figures. = 66.6667 ~ 0.06
+N: [2] One needs 5 g in the end after steps with 50% in all. The molar mass doubles from start to end. How many grams at the start? = 5 ~ 0.02
+C: [1] The arrow ⇒ means | reacts to | *can be made from | is equal to | boils | Read backwards.
+C: [2] Which reagent changes the aldehyde and leaves the ester? | LiAlH₄ | *NaBH₄ | CH₃MgBr in excess | none | The milder one.
+C: [2] A cut in the middle is good, because | it looks nice | *both halves can be made apart, and fewer steps lie in a row | it needs no reagents | the middle is weak | Yields multiply along the longest way.
+C: [2] An acetal protects against | acid and water | *bases and Grignard reagents | everything | heat only | Acid with water takes it off.
+C: [2] A Grignard reagent with an OH in the same molecule | reacts at the C=O first | *takes the H of the OH and is gone | does nothing | gives an ether | An acid–base reaction is the fastest.
+C: [2] Atom economy of 100% is typical of | substitutions | *additions | eliminations | hydrolyses | Nothing leaves.
+C: [2] Taxol for patients came mostly from | total synthesis | *a precursor in yew needles and a few steps | old bark for ever | bacteria | A half-synthesis.
+X: [2] $n$ steps, each with the yield $y$. What is left? (in y,n) = y^n
+X: [2] A tree with $2^k$ pieces, each joining with the yield $y$. What is left of the longest way? (in y,k) = y^k
+Q: [4] Plan 1-phenylethanol, C₆H₅–CH(OH)–CH₃, by a Grignard in two ways, and say one thing that you must keep away.
++ C₆H₅MgBr + ethanal :: phenylmagnesium|C₆H₅MgBr|ethanal|acetaldehyde|CH₃CHO
++ CH₃MgBr + benzaldehyde :: CH₃MgBr|methylmagnesium|benzaldehyde|C₆H₅CHO
++ then dilute acid :: acid|H₃O|water after
++ no water or alcohol before that :: dry|no water|moisture
+A: Cut at the ring: phenylmagnesium bromide and ethanal. Or cut at the methyl group: methylmagnesium bromide and benzaldehyde. In both cases dilute acid is added at the end to turn the alkoxide into the alcohol. Until then all must be dry, for water or alcohol gives its hydrogen to the Grignard reagent and destroys it.
+Q: [3] A plan has 20 steps in a row with 90% each. Another has the same steps as a tree with at most 8 in a row. Compare them.
++ line: $0.9^{20}=12\%$ :: 12|0.9^{20}|0.9^20
++ tree: $0.9^8=43\%$ :: 43|0.9^8
++ less material at the start, and work side by side :: less|material|parallel|same time
+A: In a row $0.9^{20}$ is about 12%, in the tree $0.9^8$ is about 43% of the first materials of the longest branch. So one needs only a third or so as much of them. In addition several people can work on the branches at the same time, and a failure late in one branch does not ruin everything.
+
+
+== oc-4-2
+S: Nylon, silk, a plastic bag, wood, hair and the shell of a crab have one thing in common: the same small piece, hung on again and again, ten thousand times. In 1920 Hermann Staudinger said that there are such giant molecules. Colleagues told him to purify his stuff properly, then it would turn out small. He was right, and got the Nobel Prize 33 years later.
+<<<
+## Two ways to make a chain
+!def Chain growth | A radical (or ion) opens a double bond, and the new end opens the next one: $n\,$CH₂=CHX → –(CH₂–CHX)–. Few chains, each finished within a second. Polyethene, PVC, polystyrene, Teflon.
+!def Step growth | Molecules with **two** groups each join anywhere, mostly with loss of water: polyesters, nylon. All grow slowly together.
+!thm Carothers | In step growth with equal numbers of both groups, when the share $p$ of the groups has reacted, the chains have on average $\overline n=\dfrac1{1-p}$ pieces.
+### Proof
+At the start there are $N$ molecules. Each bond that forms makes one molecule fewer. After $pN$ bonds $N(1-p)$ are left. Average: $\frac N{N(1-p)}$. $\blacksquare$
+### Worked example 1: 95% is not good enough
+Which $\overline n$ does one get for 95%, 99%, 99.5%? A fibre needs about 150.
+Step 1. 20, 100, 200.
+Step 2. For 150: $p=1-\frac1{150}=99.3$%. In any other field a yield of 95% would be splendid. Here it is glue.
+Step 3. So everything must be very pure, exactly 1 : 1, and the water has to be driven out. With 1% too much of one kind: $\overline n$ at best $\frac{1+r}{1-r}$ with $r=0.99$: 199.
+!fig {"t":"chart","x":[0,1],"y":[0,60],"lx":"share p that has reacted","ly":"pieces in a chain","xt":[[0,"0"],[0.5,"0.5"],[0.9,"0.9"],[1,"1"]],"yt":[[10,"10"],[30,"30"],[50,"50"]],"c":[{"f":"1/(1-x)","to":0.983,"col":"red","lab":"step growth","at":0.94,"dx":-52,"dy":-14},{"p":[[0.02,48],[0.98,48]],"col":"blue","dash":1,"lab":"chain growth: long from the start","at":0.4,"dx":0,"dy":-12}]} | In step growth nothing much happens until the last few percent. Then the chains shoot up.
+### Worked example 2: nylon on a stick
+A layer of a diamine in water, below it a diacid chloride in a solvent. Pull at the skin between them, and an endless thread comes out. What reacts? How long is one piece in nylon-6,6?
+Step 1. –NH₂ + Cl–CO– → –NH–CO– + HCl: an **amide**.
+Step 2. The names count carbons: 6 in the diamine, 6 in the diacid. Mass of one repeat: $226$ g/mol.
+Step 3. A chain of 12 000 g/mol has $\frac{12\,000}{226}=53.1$ repeats. The N–H of one chain holds the C=O of the next by a hydrogen bond, every few atoms: so it is strong. Silk does the same.
+## What decides how it feels?
+!key **Long** and **straight** chains lie side by side: stiff and strong. **Branches** keep them apart: soft. **Cross-links** tie them into a net: it does not melt. **Bulky** groups stop the turning: hard like glass.
+### Worked example 3: one gas, two plastics
+Ethene gives a carrier bag that rustles (HDPE, 0.96 g/cm³) or a soft foil (LDPE, 0.92). Why? And what did Ziegler find?
+Step 1. Hot radicals at 2000 bar turn round and bite into their own chain: branches. Soft.
+Step 2. In 1953 Karl Ziegler found a mixture with titanium that does it at room pressure, in a jar for preserving fruit. The chains are straight.
+Step 3. Giulio Natta put propene in: all CH₃ groups on the **same** side. Such chains wind to spirals that fit together: it melts only at 165 °C. With the groups at random it is a sticky mass. The same formula, only the order is different.
+### Worked example 4: how rubber remembers
+Natural rubber flows in the sun and breaks in the cold. In 1839 Charles Goodyear dropped some with sulfur on a hot stove. What happened?
+Step 1. Sulfur bridges join the chains, about one for every hundred pieces: a net.
+Step 2. If you pull, the tangled chains get straight: less disorder. If you let go they tangle again. It is not energy that pulls it back but **entropy**.
+Step 3. So a stretched rubber band gets **shorter** when it is warmed, while a wire gets longer. Try it with a hair-dryer and a weight. More sulfur: 30% gives the hard black of old telephones.
+## The chains of life
+### Worked example 5: why wood is not a potato
+Starch and cellulose are both chains of glucose, C₆H₁₀O₅ in each piece. One is food, the other a tree. Where is the difference?
+Step 1. In starch the bond points down (α), in cellulose sideways (β). A single OH at one carbon.
+Step 2. α: the chain bends to a spiral, water gets in, enzymes cut it. β: each piece is turned by half a turn, the chain is straight, and lies in bundles held by hydrogen bonds.
+Step 3. We have the enzyme for α only. Cows do not have it for β either, but bacteria in their stomach do. The commonest plastic of the Earth is not made by us: about $10^{11}$ tonnes of cellulose grow each year.
+### Worked example 6: a protein in a machine
+Bruce Merrifield hung the first amino acid on a plastic ball, so that after each step all the rest could be washed away. Each amino acid needs 2 reactions of 99.5%. How much is right after 50 of them?
+Step 1. 100 reactions: $0.995^{100}=60.6$%.
+Step 2. With 95% each: 0.6%. That is why one uses each reagent in large excess: it can be washed off.
+Step 3. What took years before 1963 took days: a small protein of 124 pieces in 1969, by a machine that he had built in his cellar. Insulin of 51 pieces needs bacteria all the same: they do it with 99.99%.
+### Going deeper: the end of a bag
+A polyethene bag is used for a quarter of an hour, and lasts for centuries, since no enzyme knows a C–C chain without anything to hold on to. Esters are another matter: water can cut them. In 2016 Japanese researchers found in the dirt outside a bottle recycling plant a bacterium that **eats** PET bottles. It had made the enzyme for it in the seventy years since PET exists, probably from one that cuts the wax of leaves. By changing a few pieces, others have made it quicker: now a tonne of bottles falls apart into its two starting materials within a day, at 72 °C, and new clear bottles are made from them. For polyethene there is nothing nearly as good so far. A chemist of the future will ask before the first step: how does it come apart again? That is retrosynthesis, too.
+!exam To find the monomer: chain only of C → look for the C=C (two atoms per piece). Ester or amide in the chain → cut there and give back H and OH.
+>>>
+F: \overline n=\frac1{1-p} :: average length in step growth
+F: \overline n_{\max}=\frac{1+r}{1-r} :: if one kind is short, ratio r < 1
+F: M=n\cdot M_{\text{repeat}} :: mass of a chain
+W: "Polyethene contains double bonds." They are used up when the chain grows.
+W: "Plastics are all alike." A net does not melt, a branched chain is soft, a straight one is stiff.
+W: Forgetting the water that leaves when an ester or amide forms.
+N: [2] $p=0.98$. Find the average number of pieces. = 50 ~ 0.2
+N: [2] Which $p$ in % gives 400? Give your answer to 3 significant figures. = 99.75 ~ 0.06
+N: [2] $r=0.98$. How many pieces at most? = 99 ~ 0.4
+N: [2] Polyethene (28 g/mol per piece) with 420 000 g/mol. How many pieces? = 15000 ~ 60.0
+N: [2] How long is this chain stretched out, in μm (0.254 nm per piece)? = 3.81 ~ 0.015
+N: [2] Glucose has 180 g/mol. What is the mass of one piece in starch, in g/mol? = 162 ~ 0.65
+N: [2] A protein is made in 30 steps of 99%. How much is right, in %? Give your answer to 3 significant figures. = 73.97 ~ 0.06
+N: [2] How many different chains of 4 pieces can be made from 20 amino acids? = 160000 ~ 640.0
+N: [2] PET has 192 g/mol per repeat. How many grams of terephthalic acid (166) does 1 kg of PET give back? Give your answer to 3 significant figures. = 864.583 ~ 0.6
+C: [1] The monomer of –(CH₂–CHCl)– is | CH₃CH₂Cl | *CH₂=CHCl | CHCl=CHCl | CH₄ | PVC.
+C: [2] Kevlar is stronger than nylon, because its chains | are longer only | *are stiff with rings and lie side by side with hydrogen bonds | have branches | are cross-linked with sulfur | Flat and straight.
+C: [2] A plastic that chars but does not melt is | a straight chain | *a net with cross-links | branched | very pure | Bakelite.
+C: [2] In chain growth half way through one has | many middle-sized pieces | *long chains and untouched monomer | only dimers | a net | Few chains, each done quickly.
+C: [2] Humans cannot digest cellulose, since | it is poison | *our enzymes fit only the α bond | it contains no energy | it is too hard to bite | One bond points another way.
+C: [2] Adding a bit of a molecule with only **one** group in step growth | makes longer chains | *stops the chains and limits their length | does nothing | makes a net | A cap on the end.
+C: [2] And one with **three** groups? | stops it | *ties the chains to a net | makes oil | does nothing | Glue that sets.
+X: [2] Share $p$ has reacted. What share of all molecules is left? (in p) = 1-p
+X: [2] Each of $n$ steps is right with $y$. How many percent are right at the end? (in y,n) = 100*y^n
+Q: [4] Explain why nylon is made only from very pure materials in exactly equal amounts, although for most reactions this does not matter.
++ $\overline n=\frac1{1-p}$: long chains only near 100% :: long|99|near|\frac1
++ one kind too much: all ends are of the same kind and stop :: ends|excess|same|stop
++ impurities with one group cap the ends :: impurit|cap|one group
++ short chains make no strong fibre :: weak|short|strong|fibre
+A: The chains get long only when nearly all groups have reacted: with 95% they have 20 pieces, with 99.5% 200. If there is too much of one kind, in the end all chains have the same groups at both ends and nothing can react any more. An impurity with only one group closes an end for ever. Short chains slip past each other, so there is no strong fibre.
+Q: [3] Why does a rubber band get shorter when it is heated while stretched by a weight?
++ stretching puts the chains in order :: order|straight
++ warm: more motion, disorder counts more ($TS$) :: entropy|disorder|motion
++ so they pull together more strongly :: pull|short|contract
+A: In the stretched band the chains are drawn out straight, which is an ordered state. They want to be tangled, for there are many more ways to be so. This pull comes from entropy and is proportional to the temperature. If the band is heated, it pulls more strongly and lifts the weight a little.

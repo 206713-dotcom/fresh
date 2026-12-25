@@ -1,0 +1,29 @@
+{
+ "course": "oi",
+ "part": "oi-b",
+ "files": [
+  "src/oi2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "Shapes, words and square roots",
+   "lectures": [
+    {
+     "id": "oi-4-1",
+     "code": "4.1",
+     "title": "Points without decimals",
+     "blurb": "Cross products, hulls and sweep lines",
+     "mins": 55
+    },
+    {
+     "id": "oi-4-2",
+     "code": "4.2",
+     "title": "Every piece of a word",
+     "blurb": "Tries, suffix arrays, blocks and lines",
+     "mins": 55
+    }
+   ]
+  }
+ ]
+}

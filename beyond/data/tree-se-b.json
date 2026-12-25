@@ -1,0 +1,29 @@
+{
+ "course": "se",
+ "part": "se-b",
+ "files": [
+  "src/se2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "Shaking, and letting a computer do it",
+   "lectures": [
+    {
+     "id": "se-4-1",
+     "code": "4.1",
+     "title": "When buildings dance",
+     "blurb": "Vibration, footbridges and earthquakes",
+     "mins": 50
+    },
+    {
+     "id": "se-4-2",
+     "code": "4.2",
+     "title": "A bridge in little pieces",
+     "blurb": "Finite elements: how computers calculate everything",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}

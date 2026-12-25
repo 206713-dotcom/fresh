@@ -1,0 +1,169 @@
+# Fresh Beyond, Astrophysics, part two.
+
+== as-4-1
+S: On a moon of Jupiter it is $-150$ °C, and still more than 400 volcanoes are burning there. No sunlight feeds them. Saturn has rings, and the Earth has none. Our Moon always shows the same face, and it is leaving us, by about the speed at which your fingernails grow. One small force explains all of this: gravity that is a little stronger on one side than on the other.
+<<<
+## Tides
+!thm Tidal acceleration | A body with mass $M$ at the distance $d$ pulls at the near side of a ball with radius $r$ more strongly than at its middle, by $\Delta a\approx\dfrac{2GMr}{d^3}$. The far side is pulled less by the same amount. So the ball is stretched in both directions.
+### Proof
+$\frac{GM}{(d-r)^2}-\frac{GM}{d^2}\approx\frac{GM}{d^2}\left(1+\frac{2r}d\right)-\frac{GM}{d^2}=\frac{2GMr}{d^3}$ for $r\ll d$. $\blacksquare$
+### Worked example 1: Moon against Sun
+Whose tides on Earth are stronger? Moon: $7.35\cdot10^{22}$ kg at $3.84\cdot10^8$ m. Sun: $1.99\cdot10^{30}$ kg at $1.496\cdot10^{11}$ m.
+Step 1. Compare $\frac M{d^3}$. Moon: $\frac{7.35\cdot10^{22}}{5.66\cdot10^{25}}=0.00130$. Sun: $5.94\times10^{-4}$.
+Step 2. Quotient 2.2: the Moon wins, although the Sun pulls 180 times as strongly. It is the **cube** of the distance that decides.
+Step 3. At new and full moon both work together (1 + 0.46), at half moon against each other (1 − 0.46): the highest tides are about 2.7 times the lowest.
+!key $\frac M{d^3}$ is the density times (angular size)³. Moon and Sun look equally large in the sky, so the tides compare their densities: 3.3 to 1.4.
+!thm Roche's limit | A moon that is held together only by its own gravity is torn apart inside $d=2.44\,R\left(\dfrac{\varrho_{\text{planet}}}{\varrho_{\text{moon}}}\right)^{1/3}$.
+### Proof
+(Rough, for a stiff ball.) A stone on its surface stays if $\frac{Gm}{r^2}>\frac{2GMr}{d^3}$. With $M=\frac{4\pi}3\varrho_pR^3$ and $m=\frac{4\pi}3\varrho_mr^3$: $d>R\left(\frac{2\varrho_p}{\varrho_m}\right)^{1/3}=1.26\,R\,(\dots)^{1/3}$. A soft moon is drawn out long, which makes it worse: 2.44 in place of 1.26. $\blacksquare$
+### Worked example 2: whose rings?
+Saturn: $R=60\,300$ km, density 690 kg/m³. Ice: 917. Find the limit and compare with the rings, which end at 137 000 km.
+Step 1. $\left(\frac{690}{917}\right)^{1/3}=0.910$.
+Step 2. $2.44\cdot60\,300\cdot0.910=1.34\times10^{5}$ km.
+Step 3. The bright rings lie just inside. No moon can form there, and an old one that came too close is spread out now. The rings are as wide as from the Earth to two thirds of the way to the Moon, and in most places only about ten metres thick.
+### Worked example 3: a moon that is kneaded
+Io's orbit round Jupiter is slightly long, so its distance changes by 0.4% each way in 42 hours. Why is Io hot?
+Step 1. The tidal stretch is $\propto\frac1{d^3}$: it changes by $3\cdot0.4\%=1.2\%$ each way. The solid ground goes up and down by up to 100 metres.
+Step 2. Bend a wire to and fro and it gets warm. So does Io. The heat, $10^{14}$ W, comes from the energy of the orbit.
+Step 3. The orbit should have become round long ago. But the moons Europa and Ganymede, which go round once for every 2 and 4 turns of Io, pull at it always at the same places. A good place to look for life may be the ocean under Europa's ice, warmed in the same way.
+### Worked example 4: the Moon leaves
+The tide hills on Earth are carried a bit ahead of the Moon by the turning Earth, and they pull it forward. The Moon goes 3.8 cm further out each year. Where was it 100 million years ago, and how long was the day?
+Step 1. $0.038\cdot10^8=3.8\cdot10^6$ m: 1% closer.
+Step 2. The day grows by about 1.8 ms in a century: $10^6$ centuries give 1800 s, half an hour. A day had 23.5 hours, a year 373 days.
+Step 3. Corals from 400 million years ago show about 400 fine rings per year, one for each day. They had counted.
+## Birth in a disc
+!key A cloud that falls together keeps its angular momentum. It cannot fall inwards in the plane, but it can along the axis: it becomes a **disc**. In the middle a star, in the disc dust, grains, stones, planets. So all planets run the same way round in nearly one plane.
+### Worked example 5: where is it cold enough for ice?
+Dust at the distance $d$ from the young Sun has $T\approx280\text{ K}\cdot\sqrt{\frac{1\text{ AU}}d}$. In the vacuum ice is stable below 170 K. Where does it begin?
+Step 1. $\sqrt{\frac1d}=\frac{170}{280}$, so $d=\left(\frac{280}{170}\right)^2=2.71$ AU.
+Step 2. Inside: only stone and metal, which are rare: small, dense planets. Outside: ice as well, much more material: cores of ten Earth masses, which can hold hydrogen. Jupiter sits at 5.2 AU.
+Step 3. Then the first planet of another sun was found in 1995: a giant at 0.05 AU! It cannot have been born there. Planets wander.
+!fig {"t":"chart","x":[0.3,8],"y":[0,520],"lx":"distance in AU","ly":"temperature in K","c":[{"f":"280/sqrt(x)","col":"red"},{"p":[[0.3,170],[8,170]],"col":"blue","dash":1,"lab":"ice below this line","at":6,"dx":0,"dy":-34},{"p":[[2.71,0],[2.71,170]],"col":"dim","dash":1}],"pts":[{"x":1,"y":280,"lab":"Earth","dx":12,"dy":-8},{"x":5.2,"y":122.8,"lab":"Jupiter","dx":4,"dy":22}]} | The snow line. On the warm side stones, on the cold side giants.
+### Worked example 6: from dust to a planet, the hard metre
+A stone of 1 m in the disc feels a head wind of 50 m/s, because the gas is carried a bit by its pressure and runs slower. Why is that dangerous?
+Step 1. Dust swims with the gas, large rocks do not care. Stones of about a metre are braked most.
+Step 2. They fall into the star within about 100 years.
+Step 3. So the step from pebbles to kilometres must be quick. The best idea today: pebbles gather in dense swarms, like cyclists behind each other, until a whole swarm falls together by its own gravity. In 2019 a spacecraft flew past Arrokoth, two soft balls that touch gently, just as this idea says.
+### Going deeper: how to make a moon by accident
+The Moon is odd. It has nearly no iron, its rock is like the Earth's down to the third decimal, and it is far too large for a planet like ours. The best story is a crash. About 4.5 thousand million years ago a body as large as Mars, now called Theia, struck the young Earth at an angle. Its iron sank into ours. The rest flew up as glowing vapour and became a ring, and in perhaps less than a hundred years the ring became the Moon, fifteen times closer than today. It filled the sky and pulled tides of molten rock. Is it true? The likeness of the rocks is almost too good, since Theia should have been a bit different. So people still argue. But the Moon keeps our axis steady, and so our seasons. Without that accident perhaps nobody would be here to argue.
+!exam For tides always use the difference in gravity, $\propto\frac M{d^3}$, never the force $\propto\frac M{d^2}$.
+>>>
+F: \Delta a=\frac{2GMr}{d^3} :: tidal acceleration
+F: d_R=2.44\,R\left(\frac{\varrho_p}{\varrho_m}\right)^{1/3} :: Roche, soft moon
+F: T\approx280\text{ K}\cdot\sqrt{\frac{1\text{ AU}}d} :: temperature in the disc of a Sun
+W: "The tide on the far side comes from centrifugal force of the Earth's own turning." It comes from the weaker pull there.
+W: Thinking that astronauts are torn apart inside Roche's limit. They are held together by chemistry, not by gravity.
+W: "The Moon does not turn, since we always see one side." It turns once in each orbit.
+N: [2] The Moon at half its distance: by which factor would its tides be stronger? = 8 ~ 0.032
+N: [2] Find the tidal acceleration of the Moon on Earth ($r=6.37\cdot10^6$ m) in units of $10^{-6}$ m/s². Give your answer to 3 significant figures. = 1.1037 ~ 0.006
+N: [2] Roche's limit for a soft moon with half the density of its planet, in planet radii. Give your answer to 3 significant figures. = 3.07421 ~ 0.006
+N: [2] Mars ($R=3390$ km, density 3930) and Phobos (1860) at 9380 km. Find Roche's limit in km. Give your answer to 3 significant figures. = 10614.1 ~ 60.0
+N: [2] How warm is dust at 4 AU in this model, in K? = 140 ~ 0.56
+N: [2] The Moon goes out 3.8 cm a year. How many km in 10 million years? = 380 ~ 1.5
+N: [2] A moon's distance changes by 2% each way. By how many percent does the tidal stretch change each way (first order)? = 6 ~ 0.024
+N: [3] A star radiates 16 times as much as the Sun ($T\propto L^{1/4}$). Where is its snow line in AU, if the Sun's is at 2.7? = 10.8 ~ 0.043
+N: [2] Near a black hole with 10 solar masses, at 1000 km: how large is the difference in pull over 1 m of your body ($\frac{2GMr}{d^3}$ with $r=1$ m), in m/s²? Give your answer to 3 significant figures. = 2654.92 ~ 6.0
+C: [1] Tides are strongest at | half moon | *new and full moon | full moon only | winter | Sun and Moon pull along one line.
+C: [2] Why are there two tides a day? | there are two moons | *the Earth is stretched on both sides | the Moon turns twice | the wind | Near side pulled more, far side less.
+C: [2] Rings are found close to planets because | they are light | *moons cannot form or survive there | it is warm | of the magnetic field | Roche.
+C: [2] The energy of Io's volcanoes comes from | sunlight | radioactive rock mainly | *its orbit, by tides | Jupiter's heat | Bent to and fro.
+C: [2] All planets go round in the same direction because | the Sun pulls them round | *the disc they came from was turning | of chance | of the tides | Angular momentum stays.
+C: [2] Giants are born outside the snow line because there | it is dark | *ice gives much more solid material | gravity is stronger | the Sun is weak | Large cores can hold gas.
+C: [2] Months and days get longer because | the Earth cools | *tides carry angular momentum from the Earth to the Moon | the Moon is heavy | of meteors | The Moon goes out, the Earth slows.
+X: [2] By which factor do tides change if the mass is $m$ times and the distance $k$ times as large? (in m,k) = m/k^3
+X: [2] Snow line in AU for a dust temperature $T=280/\sqrt d$ and ice below $s$ kelvin. (in s) = (280/s)^2
+Q: [4] Explain why the Sun pulls the Earth far more strongly than the Moon does, but the Moon makes the larger tides.
++ tides come from the difference between near and far side :: difference|near|far
++ the difference goes like $\frac M{d^3}$ :: d^3|cube|third power
++ the Moon is 390 times closer :: close|distance|near
++ so the cube beats the mass of the Sun :: cube|outweigh|beats|more
+A: A tide is made by the difference between the pull at the near side and at the middle of the Earth. The pull goes like $\frac M{d^2}$, its difference like $\frac M{d^3}$. The Sun has 27 million times the mass of the Moon, but it is 390 times further away, and $390^3$ is 59 million. So the Moon wins by about 2.2.
+Q: [3] Why is it likely that a planet very close to its star always shows it the same face?
++ strong tides in the planet, $\frac1{d^3}$ :: tide|strong
++ friction in the tide hills slows the turning :: friction|brake|slow
++ until one turn takes as long as one orbit :: same|orbit|equal|one turn
+A: Close to the star the tides are very strong. As long as the planet turns faster than it goes round, the hills run through its rock and air, and friction slows it down. This ends only when one turn takes as long as one orbit, so that the hills stand still. Then one side has day for ever. Our Moon did the same with the Earth.
+
+
+== as-4-2
+S: On 23 February 1987 at 7:35, two dozen flashes lit up in tanks of water deep under Japan and America. Nobody noticed. A few hours later the light of an exploding star in a neighbouring galaxy arrived. The flashes were neutrinos from its heart, and they had left before the light could get out. For all of history we had known the sky only from its light. Now it has begun to speak in other ways.
+<<<
+## Neutrinos
+!key Neutrinos hardly touch anything. So they come straight from places where light is trapped. But a detector must be huge and patient.
+### Worked example 1: ten seconds in 1987
+A collapsing star sends out $3\cdot10^{46}$ J in neutrinos with about 15 MeV each. The star was 168 000 light years away ($1.6\cdot10^{21}$ m). How many went through each cm² of the Earth? How many reacted in 2000 t of water?
+Step 1. Number: $\frac{3\cdot10^{46}}{2.4\cdot10^{-12}}=1.25\cdot10^{58}$, of all six kinds.
+Step 2. Divide by $4\pi d^2=3.2\cdot10^{43}$ m²: $3.9\cdot10^{14}$ per m², $4\cdot10^{10}$ per cm². Through you went about $10^{14}$.
+Step 3. Only one kind in six reacts well with the protons, with $\sigma\approx2\cdot10^{-45}$ m². 2000 t of water have $1.3\cdot10^{32}$ free protons: $\frac{3.9\cdot10^{14}}6\cdot2\cdot10^{-45}\cdot1.3\cdot10^{32}=16.9$. In Japan they saw about a dozen. That is a good match for a thing that nobody had ever seen.
+### Worked example 2: a cube of ice
+At the South Pole more than 5000 lamps in reverse, light sensors, hang in 1 km³ of ice. They look for single neutrinos with energies a thousand times larger than at CERN. Why ice, and why so much?
+Step 1. A neutrino that hits a nucleus makes a muon. It runs through the ice faster than light does **in ice**, and makes a blue shock wave, as a jet makes a bang.
+Step 2. The angle: $\cos\theta=\frac1n=\frac1{1.31}$, $\theta=40.2$°. From the times at which the sensors see it, one gets the direction.
+Step 3. Even at these energies only a few in a hundred thousand react in the cube. In 2017 one came from the direction of a galaxy whose black hole shoots a beam at us, 4 thousand million light years away.
+## Gravitational waves
+!def Gravitational wave | Moving masses send out ripples of space itself. A ring of free stones is stretched one way and squeezed the other, by turns. The **strain** is $h=\dfrac{\Delta L}L$.
+### Worked example 3: how much is $10^{-21}$?
+The first wave had $h\approx10^{-21}$. By how much did an arm of 4 km change?
+Step 1. $\Delta L=10^{-21}\cdot4000=4\cdot10^{-18}$ m.
+Step 2. A proton is about $1.7\cdot10^{-15}$ m wide: 400 times more.
+Step 3. How can one measure this with mirrors made of atoms? Laser light goes to and fro in each arm some 300 times, and there are about $10^{20}$ photons a second. The beam averages over the whole surface, and the number of photons averages out the noise.
+!def Chirp mass | Two masses circle each other, lose energy and come closer. The frequency climbs: $\dot f=\dfrac{96}5\pi^{8/3}\left(\dfrac{G\mathcal M}{c^3}\right)^{5/3}f^{11/3}$, with $\mathcal M=\dfrac{(m_1m_2)^{3/5}}{(m_1+m_2)^{1/5}}$. Measure $f$ and $\dot f$ and you know the masses.
+!fig {"t":"chart","x":[0,0.98],"y":[-2.6,2.6],"lx":"","ly":"strain","c":[{"f":"0.55*(1-x)^(-0.25)*cos(42*(1-x)^0.625)","from":0,"to":0.975,"col":"blue"}]} | The sound of two black holes, in the last moments: faster and stronger until it breaks off. Played on a loudspeaker it is a short chirp.
+### Worked example 4: the first two
+14 September 2015: two black holes with about 36 and 29 solar masses. Find $\mathcal M$, and the energy sent out if the final hole has 62.
+Step 1. $\mathcal M=\frac{(1044)^{0.6}}{65^{0.2}}=28.1$ solar masses.
+Step 2. $36+29-62=3$ solar masses are missing: $E=3\cdot1.99\cdot10^{30}\cdot9\cdot10^{16}=5.36\times10^{47}$ J.
+Step 3. Most of it in a fifth of a second. For that moment it was brighter than all the stars in the visible universe together, and it was completely dark.
+### Worked example 5: how far away were they?
+Near the end the orbit has about twice the size of the holes. A rough rule: $h\approx\frac{R_s}{d}\cdot0.1$ with $R_s=\frac{2GM}{c^2}$ for the total mass 65. Find $d$ for $h=10^{-21}$ (at the source it is a bit weaker after turning the detector).
+Step 1. $R_s=2.95$ km $\cdot65=192$ km.
+Step 2. $d=\frac{0.1\cdot1.92\cdot10^5}{10^{-21}}=1.9\cdot10^{25}$ m.
+Step 3. That is $2\cdot10^9$ light years. The exact result is 1.4. When the wave set out, there were only single cells on Earth.
+### Worked example 6: one event, two messengers
+17 August 2017: a chirp of 100 seconds from two neutron stars, 130 million light years away. 1.7 seconds after its end a flash of gamma rays arrived. What does this say about the speed of gravity?
+Step 1. Way: $130\cdot10^6\cdot3.15\cdot10^7$ s $=4.1\cdot10^{15}$ light seconds.
+Step 2. If they left together, the speeds differ by at most $\frac{1.7}{4.1\cdot10^{15}}=4.15\times10^{-16}$ of $c$.
+Step 3. Dozens of theories of gravity died that afternoon. Seventy telescopes turned to the place and saw a glow that was red with fresh heavy elements: several Earth masses of gold.
+## Cosmic rays
+Protons and nuclei rain from all directions. The strongest one, seen in 1991, had $3\cdot10^{20}$ eV: one single proton, or nucleus, with the energy of a well-thrown tennis ball. People named it after what they said when they saw it: the "Oh-My-God" particle.
+!warn Charged particles are bent by magnetic fields in space, so they do not point back to where they came from. Neutrinos, light and gravitational waves do.
+### Going deeper: the hum of the whole universe
+Pulsars are clocks. If a very long gravitational wave rolls through the galaxy, some of them seem to tick a bit early and others a bit late, and how this depends on the angle between them was worked out in 1983. Teams on four continents watched some hundred pulsars for up to 25 years. In 2023 they reported a sign of the pattern: a slow hum with waves that are light years long. The likely singers are pairs of black holes with thousands of millions of solar masses, all over the universe, circling each other in the middle of galaxies that have merged. Each turn takes years. We have used dead stars as a detector the size of the Milky Way.
+!exam For each messenger say three things: where it is made, what it can pass through, and if it points back to its source.
+>>>
+F: h=\frac{\Delta L}L :: strain
+F: \mathcal M=\frac{(m_1m_2)^{3/5}}{(m_1+m_2)^{1/5}} :: chirp mass
+F: \cos\theta=\frac1{n\beta} :: angle of the blue light in water or ice
+F: N=\Phi\,\sigma\,N_{\text{targets}} :: how many react
+W: "Nothing is faster than light", used for ice. Faster than light **in ice** is allowed.
+W: Mixing up gravitational waves with gravity waves on water.
+W: Thinking that sound from space was recorded. The loudspeaker plays the strain at its own frequency.
+N: [2] $h=5\cdot10^{-22}$ on an arm of 3 km. Find $\Delta L$ in units of $10^{-18}$ m. = 1.5 ~ 0.006
+N: [2] Two neutron stars with 1.4 solar masses each. Find the chirp mass. Give your answer to 3 significant figures. = 1.21877 ~ 0.006
+N: [2] In water $n=1.33$. Find the angle of the blue light for a very fast muon, in degrees. Give your answer to 3 significant figures. = 41.2465 ~ 0.06
+N: [2] How fast must an electron be at least to shine in water, as a share of $c$? Give your answer to 3 significant figures. = 0.75188 ~ 0.0006
+N: [2] $10^{15}$ neutrinos per m², $\sigma=10^{-45}$ m², $10^{33}$ targets. How many react? = 1000 ~ 4.0
+N: [2] $3\cdot10^{20}$ eV in joules? Give your answer to 3 significant figures. = 48.06 ~ 0.06
+N: [2] Two sources are equal, but one is 3 times as far away. By which factor is its strain smaller? = 3 ~ 0.012
+N: [2] An orbit takes 0.02 s. The wave has twice the frequency of the orbit. What is it, in Hz? = 100 ~ 0.4
+N: [2] $\dot f\propto f^{11/3}$. By which factor does $\dot f$ grow when $f$ doubles? Give your answer to 3 significant figures. = 12.6992 ~ 0.06
+C: [1] The neutrinos of 1987 came before the light, because | they are faster than light | *they left the star at once, and light was trapped inside for hours | the light went a longer way | of the telescope | The shock had to reach the surface first.
+C: [2] A chirp gets higher because | the holes grow | *they come closer and circle faster | space cools | the detector warms up | They lose energy.
+C: [2] The strain falls with distance like | *$\frac1d$ | $\frac1{d^2}$ | $\frac1{d^3}$ | it does not fall | We measure the amplitude, not the energy.
+C: [2] Why are there two or three detectors far apart? | to save money | *to find the direction and to rule out a lorry passing by | for summer and winter | one is always broken | The wave arrives at slightly different times.
+C: [2] A cosmic proton does not show its source, because | it is too fast | *magnetic fields bend its path | it is too heavy | it decays | Only neutral messengers go straight.
+C: [2] A detector for neutrinos is built deep underground, because | it is cool there | *rock keeps out the rain of other particles | neutrinos come from below only | ground is cheap | The Earth is a filter that only neutrinos pass.
+C: [2] Two black holes merge without any light, because | they are too far away | *there is no matter around that could shine | light is too slow | they are cold stars | Dark and still the loudest event.
+X: [2] Chirp mass of two equal masses $m$. (in m) = m/2^(1/5)
+X: [2] Smallest speed for blue light in a medium with index $n$, as a share of $c$. (in n) = 1/n
+Q: [4] What could one learn from the neutron star event of 2017 that light alone or the waves alone would not have told?
++ waves gave the masses and the distance :: mass|distance
++ light showed the place and the galaxy :: place|galaxy|where
++ both together: gravity is as fast as light :: speed|fast|same time
++ the glow showed heavy elements such as gold :: gold|heavy element
+A: The waves told the masses of the two stars and how far away they were, but only roughly where. Light showed the exact place and the galaxy. Together: both signals came within 1.7 s after 130 million years, so gravity runs as fast as light. The colours of the glow showed fresh heavy elements, so such crashes make gold. And distance and redshift together gave a new way to measure how fast the universe grows.
+Q: [3] Why do we need a detector of a cubic kilometre for neutrinos, when a phone camera is enough for light?
++ neutrinos react extremely rarely :: rare|hardly|seldom|small cross
++ nearly all fly through :: through|pass
++ many targets make up for it :: many|more|targets|volume
+A: A photon is caught by the first atoms it meets. A neutrino flies through the whole Earth and in nearly all cases nothing happens. The only cure for such a small chance is a huge number of targets, so one takes a cubic kilometre of ice, and waits for years.

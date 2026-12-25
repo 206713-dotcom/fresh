@@ -1,0 +1,170 @@
+# Fresh Beyond, Physical Chemistry, part two.
+
+== pc-4-1
+S: Salt on an icy road melts it at −10 °C. Yet salt is not warm. Pasta water with salt boils a bit hotter. A cucumber in salt gives up its water, and a red blood cell in pure water bursts. Four riddles with one answer: a molecule in a mixture has less wish to leave.
+<<<
+## The chemical potential
+!def Chemical potential | $\mu$ is the free energy that one more mole of a substance brings along. Substances move from high to low $\mu$, as heat moves from hot to cold. In an ideal mixture $\mu=\mu^\circ+RT\ln x$, where $x$ is the share of the molecules.
+!key Since $x<1$, the logarithm is negative: mixed is always lower than pure. This part comes from disorder alone. It does not matter **what** is dissolved, only how many pieces.
+!thm Raoult | Over an ideal mixture each substance has the vapour pressure $p_i=x_ip_i^\circ$.
+### Worked example 1: what is in the steam?
+A mixture has 40% benzene and 60% toluene (in moles). At 80 °C the pure pressures are 101 kPa and 39 kPa. What is the total pressure, and what is in the vapour?
+Step 1. Benzene: $0.4\cdot101=40.4$. Toluene: $0.6\cdot39=23.4$. Together 63.8 kPa.
+Step 2. Share in the vapour: $\frac{40.4}{63.8}=0.633$.
+Step 3. From 40% to 63% in a single step. Cool this vapour down, let it boil again: 82%. In a column of 40 m this happens 30 times, one floor above the other. Every litre of petrol went through one.
+!fig {"t":"chart","x":[0,1],"y":[78,114],"lx":"share of benzene","ly":"boiling point in °C","xt":[[0,"0"],[0.4,"0.4"],[0.62,"0.62"],[0.8,"0.8"],[1,"1"]],"yt":[[80,"80"],[95,"95"],[110,"110"]],"c":[{"p":[[0,110.6],[0.1,106.1],[0.2,102.1],[0.3,98.6],[0.4,95.2],[0.5,92.1],[0.6,89.4],[0.7,86.8],[0.8,84.4],[0.9,82.3],[1,80.1]],"col":"blue","lab":"liquid","at":0.16,"dx":-16,"dy":18},{"p":[[0,110.6],[0.21,106.1],[0.37,102.1],[0.51,98.6],[0.62,95.2],[0.71,92.1],[0.79,89.4],[0.86,86.8],[0.91,84.4],[0.96,82.3],[1,80.1]],"col":"red","lab":"vapour","at":0.5,"dx":26,"dy":-14},{"p":[[0.4,78],[0.4,95.2],[0.62,95.2],[0.62,89]],"col":"gold","dash":1}]} | Boil a mixture with 40%: its vapour has 62%. Go down to the liquid curve, boil again, and so on: a staircase to pure benzene.
+### Worked example 2: why vodka stops at 96%
+Ethanol and water are not ideal. At 95.6% (by mass) the liquid and its vapour have the **same** composition. What does it mean?
+Step 1. The two curves touch. The staircase has no more steps.
+Step 2. No column, however high, gives more than 95.6% at normal pressure. Such a mixture is called an **azeotrope**.
+Step 3. To get further one takes sieves with pores of 0.3 nm: water fits in, ethanol does not.
+## Four effects of numbers
+!thm Colligative | For dilute solutions with $b$ moles of particles per kg of water: freezing point down by $1.86\,b$ kelvin, boiling point up by $0.51\,b$ kelvin, and an osmotic pressure $\Pi=cRT$.
+### Proof
+Osmosis: the pure water outside has $\mu^\circ$, inside $\mu^\circ+RT\ln x$. A pressure $\Pi$ inside raises it by $V_m\Pi$. Balance: $V_m\Pi=-RT\ln(1-x_s)\approx RTx_s$. As $\frac{x_s}{V_m}\approx c$: $\Pi=cRT$. $\blacksquare$
+### Worked example 3: salt on the road
+How much salt (58.5 g/mol, two ions) does 1 kg of water need to freeze only at −10 °C?
+Step 1. $b=\frac{10}{1.86}=5.38$ mol of particles: 2.69 mol of salt.
+Step 2. $2.69\cdot58.5=157$ g.
+Step 3. At −21 °C the water is full of salt, and more does not help: below that, salt is useless. Why does ice melt with salt at all? The salty water has a lower $\mu$ than the ice, and molecules go down.
+### Worked example 4: drinking the sea
+Sea water has about 1.1 mol of ions per litre. What pressure is needed to press fresh water out of it through a skin? How much energy per m³?
+Step 1. $\Pi=1100\cdot8.314\cdot298=2.73$ MPa: as under 280 m of water.
+Step 2. Energy per m³: at least $\Pi\cdot1\ \text m^3=2.7$ MJ $=0.76$ kWh, for the first drops.
+Step 3. As the rest gets saltier, more. Good plants need about 3 kWh. To boil it away would cost 630 kWh. More than a hundred million people drink from such plants.
+### Worked example 5: a molecule on the scales
+1.0 g of a protein in 100 mL of water at 25 °C has an osmotic pressure of 360 Pa. What is its molar mass?
+Step 1. $c=\frac{360}{8.314\cdot298}=0.145$ mol/m³.
+Step 2. There are 10 kg of it in a m³: $M=\frac{10}{0.145}=68.8$ kg/mol.
+Step 3. So about 69 000 g/mol: haemoglobin or albumin. Its freezing point would fall by only 0.0003 K, which nobody could measure. 360 Pa is a column of 3.7 cm: a ruler is enough.
+### Worked example 6: a drip in hospital
+Blood freezes at −0.56 °C. How much salt must be in a drip, so that blood cells neither burst nor shrink?
+Step 1. $b=\frac{0.56}{1.86}=0.30$ mol of particles per kg.
+Step 2. With salt: 0.15 mol, $8.78$ g per litre: the 0.9% that is on every bag.
+Step 3. In pure water a cell would have $\Pi=0.3\cdot1000\cdot8.314\cdot310=770$ kPa against it, more than in a lorry's tyre. It bursts in a moment.
+### Going deeper: the fish that does not freeze and the frog that does
+Some fish in the Antarctic live in water of −1.9 °C, although their blood should freeze at −1. They do not simply have more salt. They carry proteins that settle on every tiny crystal of ice and cover it, so that it cannot grow. A few grams do what would need a hundred times as much sugar. Some frogs do it the other way: the wood frog of Alaska lets itself freeze. Its liver floods the cells with sugar, so that they stay liquid inside, while two thirds of the water in its body turns to ice. The heart stops. For months it is a stone. In spring it thaws from the inside out, and hops away. People who want to freeze organs for transplants have been studying it for thirty years.
+!exam Count particles, not molecules: NaCl gives 2, CaCl₂ gives 3, sugar 1. In $\Pi=cRT$ take $c$ in mol per **m³** to get pascal.
+>>>
+F: \mu=\mu^\circ+RT\ln x :: in a mixture the wish to leave is lower
+F: p_i=x_ip_i^\circ :: Raoult's law
+F: \Pi=cRT :: osmotic pressure
+F: \Delta T_f=1.86\,b,\quad\Delta T_b=0.51\,b :: for water
+W: Forgetting that salts fall apart into ions.
+W: "Salt warms the ice." It melts it and even makes it colder.
+W: Mixing up the share in the liquid with the share in the vapour.
+N: [2] 30% A ($p^\circ=80$ kPa), 70% B (20 kPa). Find the total pressure in kPa. = 38 ~ 0.15
+N: [2] What is the share of A in that vapour? Give your answer to 3 significant figures. = 0.631579 ~ 0.0006
+N: [2] 90 g of sugar (180 g/mol) in 1 kg of water. At which temperature does it freeze, in °C? = -0.93 ~ 0.0037
+N: [2] How many grams of CaCl₂ (111 g/mol) keep 1 kg of water liquid down to −5 °C? Give your answer to 3 significant figures. = 99.4624 ~ 0.06
+N: [2] 10 g of salt in 1 kg of water: by how many kelvin does the boiling point rise? Give your answer to 3 significant figures. = 0.174359 ~ 0.0006
+N: [2] $\Pi$ of 0.10 mol/L sugar at 20 °C, in kPa? Give your answer to 3 significant figures. = 243.6 ~ 0.6
+N: [2] 5.0 g of a polymer in 1 L give 250 Pa at 298 K. Find $M$ in kg/mol. Give your answer to 3 significant figures. = 49.5514 ~ 0.06
+N: [2] A liquid with 40% of A gives a vapour with 60% of A. What is $\frac{p_A^\circ}{p_B^\circ}$? = 2.25 ~ 0.009
+N: [2] How much is $RT\ln x$ for $x=0.5$ at 298 K, in kJ/mol? Give your answer to 3 significant figures. = -1.71732 ~ 0.006
+C: [1] A dried plum in water swells, because | sugar pulls by hand | *water moves to where its $\mu$ is lower | it is warm | skin grows | Osmosis.
+C: [2] Which 1 mol/kg solution freezes at the lowest temperature? | sugar | salt | *CaCl₂ | alcohol | Three particles each.
+C: [2] An azeotrope | cannot boil | *has a vapour with the same composition | is a pure substance | is a solid | No step any more.
+C: [2] Sea water that freezes gives ice that is | as salty | *almost pure | saltier | sweet | Salt does not fit into the crystal.
+C: [2] To find the mass of a large molecule osmosis is better than freezing, since | it is colder | *the pressure is easy to measure even for few particles | it needs no water | it is exact | Some hundred pascals, but $10^{-4}$ K.
+C: [2] Ice and salt mixed get as cold as −21 °C, because | salt is cold | *melting takes heat out of the mixture | air cools it | salt burns | So ice cream was made.
+C: [2] In a distilling column the top is | hotter | *cooler, with more of the substance that boils easily | as warm as the bottom | empty | Each floor is one step.
+X: [2] Total pressure over a mixture with the share $x$ of A (the rest is B). The pure pressures are $a$ and $b$. (in x,a,b) = x*a+(1-x)*b
+X: [2] Share of A in the vapour. (in x,a,b) = x*a/(x*a+(1-x)*b)
+Q: [4] Explain with the chemical potential why salt melts ice and why it raises the boiling point.
++ dissolved salt lowers $\mu$ of the liquid water :: lower|mu|potential
++ ice and steam are pure, their $\mu$ does not change :: ice|steam|vapour|pure
++ at 0 °C ice now has the higher $\mu$: it melts :: melt|higher
++ at 100 °C liquid is now lower than steam: must be hotter to boil :: hotter|boil|steam
+A: Salt dissolves only in the liquid. It lowers the chemical potential of the liquid water, while ice and steam stay pure and keep theirs. At 0 °C the ice is now higher than the liquid, so it melts, until it is colder. At 100 °C the liquid is now lower than the steam, so it does not boil until it is hotter. The liquid wins on both sides.
+Q: [3] Why must a drip in a hospital not be pure water?
++ cells contain about 0.3 mol/L of particles :: particles|salt|inside
++ water flows in by osmosis :: osmos|flow|into
++ the cells burst :: burst|swell
+A: The inside of a blood cell has about 0.3 moles of dissolved particles in each litre. If pure water is around it, water flows in by osmosis, because its chemical potential inside is lower. The skin of the cell cannot stand the pressure, and it swells and bursts. A drip with 0.9% salt has just as many particles as the cell.
+
+
+== pc-4-2
+S: How do we know that there is water on a planet that nobody has visited? How does a machine in hospital look into your knee without a cut? How do police know that a white powder is not sugar? In each case somebody shines waves on molecules and listens to what comes back. Each molecule has its own tune.
+<<<
+## Four ladders
+!key Light with the frequency $f$ carries $E=hf=\dfrac{hc}\lambda$ per photon. It is only swallowed if it fits a step of the molecule. **Radio** waves turn nuclei in a magnet. **Microwaves** turn molecules. **Infrared** makes them vibrate. **Visible and UV** light lifts electrons.
+### Worked example 1: what does the photon carry?
+Find the energy per mole for blue light (450 nm) and for infrared with 10 μm. Compare with a bond of 350 kJ/mol.
+Step 1. $N_Ahc=0.1196$ J·m/mol. Blue: $\frac{0.1196}{450\cdot10^{-9}}=266$ kJ/mol.
+Step 2. Infrared: 12 kJ/mol.
+Step 3. Below 342 nm light can break such a bond: that is why UV fades curtains and burns skin and radio waves do not.
+!thm Beer and Lambert | The absorbance $A=\lg\dfrac{I_0}I=\varepsilon cl$ grows in proportion to the concentration $c$ and the length $l$.
+### Proof
+Each thin slice swallows the same share: $\frac{dI}{dl}=-kcI$. So $I=I_0e^{-kcl}$, and $\varepsilon=\frac k{\ln10}$. $\blacksquare$
+### Worked example 2: how much is in it?
+A tube of 1.0 cm with NADH, a carrier of electrons in every cell ($\varepsilon=6200$ L/(mol·cm) at 340 nm), lets 25% of the light through. What is $c$?
+Step 1. $A=\lg4=0.602$.
+Step 2. $c=\frac{0.602}{6200}=97.1$ μmol/L.
+Step 3. A drop is enough. Half of all blood tests end in this way: an enzyme makes or eats a dye, and a light measures it.
+## Vibrations
+!thm Two balls on a spring | $f=\dfrac1{2\pi}\sqrt{\dfrac k{m_r}}$, with the reduced mass $m_r=\dfrac{m_1m_2}{m_1+m_2}$. The steps of the ladder are all equal: $hf$.
+### Worked example 3: heavy hydrogen
+The O–H bond swallows light at 3600 cm⁻¹ (waves per centimetre). Where does O–D do it, with deuterium?
+Step 1. $m_r$: O–H: $\frac{16\cdot1}{17}=0.941$. O–D: $\frac{16\cdot2}{18}=1.778$.
+Step 2. The spring is the same: $3600\sqrt{\frac{0.941}{1.778}}=2620$ cm⁻¹.
+Step 3. In the same way a chemist finds a group: C=O near 1700, C–H near 2900, C≡N near 2250. A table of ten lines, and an unknown bottle gets a name.
+### Worked example 4: why CO₂ warms and nitrogen does not
+A vibration can swallow light only if it changes the dipole of the molecule. Check N₂, O₂, H₂O, CO₂.
+Step 1. N₂ and O₂: two equal ends, no dipole, and none when it swings. They are transparent to heat rays: 99% of the air.
+Step 2. CO₂ at rest has no dipole, being straight and even. But when it bends (667 cm⁻¹, 15 μm) it gets one, and when it swings lopsidedly too.
+Step 3. 15 μm lies just where the warm Earth shines most brightly. Three molecules in ten thousand decide the climate.
+## Magnets: the best tool of all
+!thm NMR | A proton in a magnetic field $B$ has two states with the gap $hf$, $f=42.58$ MHz per tesla. The electrons round it shield it a little, so its $f$ tells **where in the molecule** it sits.
+!def Shift | $\delta=\dfrac{f-f_{\text{ref}}}{f_0}\cdot10^6$, in parts per million. CH₃ next to C: 1. CH₂ next to O: 3.6. On a benzene ring: 7. Acid: 11.
+### Worked example 5: read ethanol
+CH₃–CH₂–OH has three signals: at 1.2 (area 3), 3.7 (area 2) and 2.6 (area 1). The first is split into 3 lines, the second into 4. Why?
+Step 1. Area = number of protons: CH₃, CH₂, OH.
+Step 2. Each neighbour can point up or down. $n$ equal neighbours give $n+1$ lines: two neighbours 3, three neighbours 4.
+Step 3. The heights of the lines are Pascal's triangle: 1:2:1 and 1:3:3:1. So you see who sits next to whom. A pity: OH protons jump from one molecule to the next all the time, so they are not split.
+!fig {"t":"draw","h":206,"e":["line 20 150 460 150 ink","line 96 150 96 128 blue","line 104 150 104 84 blue","line 112 150 112 84 blue","line 120 150 120 128 blue","text 108 68 blue |CH₂ : four lines","line 230 150 230 112 gold","text 230 96 gold |OH","line 370 150 370 92 red","line 378 150 378 34 red","line 386 150 386 92 red","text 340 26 red |CH₃","text 416 60 red |three","text 416 76 red |lines","text 108 170 t |3.7","text 230 170 t |2.6","text 378 170 t |1.2","text 240 192 ink |shift in ppm"]} | The tune of alcohol. Areas 2, 1 and 3 count the protons, and the lines count the neighbours.
+### Worked example 6: look into a knee
+In a scanner with $B=1.5$ T the field is made stronger from head to foot by 20 mT per metre. How does the machine know where a signal comes from?
+Step 1. At the centre $f=42.58\cdot1.5=63.87$ MHz.
+Step 2. 1 mm further on $B$ is greater by 20 μT: $f$ greater by $42.58\cdot20=852$ Hz.
+Step 3. So the pitch tells the place. Do this in three directions, and you have a picture. It shows water, and water in a torn band rings longer than in a healthy one. No harmful rays: only radio.
+### Going deeper: light that comes back all at once
+A molecule that is lifted falls down again by itself, some nanoseconds later, and sends a photon in any direction. Einstein found in 1917 that a photon passing by can also **make** it fall, and then a second photon flies along with the first, in step. If more molecules are up than down, one photon becomes two, four, eight. This is a laser. For long nobody saw how more could be up than down, since in balance the lower steps are always fuller. The trick is a third step where molecules get stuck. In May 1960 Theodore Maiman lit a small rod of ruby with a flash lamp bought from a photo catalogue. It worked. A leading journal turned his paper down. An assistant of his is said to have called it "a solution looking for a problem". Today it reads discs, cuts steel, mends eyes and carries nearly every word of the internet.
+!exam $A=1$ means 10% gets through, $A=2$ means 1%. Never put percent into Beer's law.
+>>>
+F: E=\frac{0.1196\text{ J m/mol}}\lambda :: energy of a mole of photons
+F: A=\lg\frac{I_0}I=\varepsilon cl :: Beer and Lambert
+F: f=\frac1{2\pi}\sqrt{\frac k{m_r}} :: vibration of a bond
+F: f=42.58\text{ MHz}\cdot B\text{ (in T)} :: protons in a magnet
+W: "A strong enough red lamp breaks bonds." Each photon must have the energy. More photons do not help.
+W: Taking the mass of the molecule in place of the reduced mass.
+W: Counting a proton's own group as neighbours.
+N: [2] Energy of a mole of photons with 600 nm, in kJ? Give your answer to 3 significant figures. = 199.383 ~ 0.6
+N: [2] $A=1.5$. What percent of the light gets through? Give your answer to 3 significant figures. = 3.16228 ~ 0.006
+N: [2] $\varepsilon=15\,000$, $l=1$ cm, $A=0.45$. Find $c$ in μmol/L. = 30 ~ 0.12
+N: [2] C–H lies at 2950 cm⁻¹. Where is C–D? (masses 12, 1, 2) Give your answer to 3 significant figures. = 2164.71 ~ 6.0
+N: [2] At which wavelength in μm does 1700 cm⁻¹ lie? Give your answer to 3 significant figures. = 5.88235 ~ 0.006
+N: [2] At which frequency in MHz do protons ring in 9.4 T? Give your answer to 3 significant figures. = 400.252 ~ 0.6
+N: [2] In a 400 MHz machine a proton rings 1480 Hz above the reference. Find $\delta$. = 3.7 ~ 0.015
+N: [2] In how many lines is the signal of the middle CH in CH₃–CHCl–CH₃ split? = 7 ~ 0.028
+N: [2] A gradient of 40 mT/m. How many Hz lie between two points 0.5 mm apart? Give your answer to 3 significant figures. = 851.6 ~ 0.6
+C: [1] A microwave oven works by | breaking bonds | *turning water molecules | lifting electrons | shaking nuclei | They rub against their neighbours.
+C: [2] Which gas is no greenhouse gas? | CH₄ | H₂O | *O₂ | CO₂ | No dipole when it swings.
+C: [2] Twice the concentration and half the length. The absorbance | doubles | *stays | halves | is four times | $cl$ is the same.
+C: [2] A carrot is orange because it | sends out orange | *swallows blue | is warm | swallows orange | The rest comes back.
+C: [2] A signal with area 9 in a small molecule is often | a ring | *C(CH₃)₃ | nine OH | CH₂ groups | Nine equal protons.
+C: [2] A stronger bond with the same atoms swings | slower | *faster | as fast | not at all | $k$ is larger.
+C: [2] A laser needs | a hot gas | *more molecules up than down | red light | a mirror only | Otherwise more is swallowed than made.
+X: [2] Absorbance $A$ of a solution. Which share of the light gets through? (in A) = 10^(-A)
+X: [2] Reduced mass of a molecule of two equal atoms with the mass $m$. (in m) = m/2
+Q: [4] A bottle contains either ethanol (CH₃CH₂OH) or dimethyl ether (CH₃OCH₃). Say how infrared and NMR tell them apart.
++ infrared: O–H band at about 3300 to 3600 only in ethanol :: O–H|OH|3600|3300|band
++ NMR of ethanol: three signals :: three|3
++ with areas 3:2:1 and split lines :: area|split|3:2:1
++ ether: only one signal, not split, all six protons alike :: one|single|six
+A: In the infrared only ethanol has a broad band of O–H near 3300 to 3600 cm⁻¹. In NMR ethanol gives three signals with the areas 3:2:1, of which the first is split into three and the second into four lines. In the ether all six protons are alike and have no neighbours on the next atom but oxygen, so there is one single line.
+Q: [3] Why does a sun cream protect you although it lets visible light through?
++ its molecules have a step that fits UV :: UV|fit|step
++ they swallow it and turn it into heat :: heat|swallow|absorb
++ visible photons are too small for this step :: visible|too small|not fit|less energy
+A: The molecules of the cream have electron steps of just the size of UV photons, so they swallow them, and give the energy away as a little heat. Photons of visible light carry less energy. They do not fit any step and pass through, so the cream looks clear.

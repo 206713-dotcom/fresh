@@ -1,0 +1,176 @@
+# Fresh Beyond, Topology, part two.
+
+== to-4-1
+S: Lay a map of your town on the floor of your room. Exactly one point of the paper lies right on top of the place it shows. Not about one. Exactly one, wherever you put the map. The reason is so general that it also finds square roots, solves equations of motion and draws ferns.
+<<<
+## What a distance must do
+!def Metric space | A set $X$ with a distance $d(x,y)\ge0$ such that (1) $d(x,y)=0$ only for $x=y$, (2) $d(x,y)=d(y,x)$, (3) $d(x,z)\le d(x,y)+d(y,z)$, the **triangle inequality**: a detour is never shorter.
+Nothing says that the points are places. They may be words, pictures or functions.
+### Worked example 1: three ways to cross a town
+Find the distance from $(0,0)$ to $(3,4)$ in three metrics.
+Step 1. As the crow flies: $\sqrt{9+16}=5$.
+Step 2. By taxi along the streets: $3+4=7$.
+Step 3. As a chess king walks, with diagonal steps: $\max(3,4)=4$.
+!fig {"t":"draw","h":230,"e":["path 90 30 160 100 90 170 20 100 90 30 blue","line 10 100 170 100 dim","line 90 20 90 180 dim","text 90 212 blue |taxi","ring 240 100 70 red","line 160 100 320 100 dim","line 240 20 240 180 dim","text 240 212 red |crow","box 320 30 140 140 gold","line 310 100 470 100 dim","line 390 20 390 180 dim","text 390 212 gold |king"]} | All points with distance 1 from the middle. In a new metric a circle can have corners.
+### Worked example 2: how far from SALT to MELT?
+The **edit distance** is the least number of letters to change, add or delete.
+Step 1. SALT to MALT to MELT: 2 steps.
+Step 2. One step is not enough, because two places differ.
+Step 3. Triangle inequality: from A to C through B is one way of many, so the shortest is at most as long. It is a real metric. Spelling checkers and biologists who compare DNA use it all day.
+### Worked example 3: the distance between two functions
+Let $d(f,g)$ be the largest gap $|f(x)-g(x)|$ on $[0,1]$. Find $d$ for $f=x$ and $g=x^2$.
+Step 1. The gap is $x-x^2$. Its derivative $1-2x$ is 0 at $x=\frac12$.
+Step 2. $d=\frac12-\frac14=\frac14$.
+Step 3. Now a whole curve is one **point** in a space of curves, and "$f_n$ comes close to $f$" has a clear meaning: uniform convergence.
+## No holes at the end of the road
+!def Cauchy and complete | A sequence is a **Cauchy sequence** if its points come as close to each other as you like. A space is **complete** if each Cauchy sequence has its limit inside the space.
+$\mathbb Q$ is not complete: $1,\,1.4,\,1.41,\,1.414,\dots$ runs towards a hole. $\mathbb R$ is complete, and so are the closed intervals and the continuous functions on $[0,1]$ with the metric of example 3.
+!def Contraction | A map $f:X\to X$ is a **contraction** if there is a number $q<1$ with $d(f(x),f(y))\le q\,d(x,y)$ for all $x,y$. It pulls everything together by at least the same factor.
+!thm Banach's fixed point theorem | In a complete space each contraction has exactly one fixed point $x^*=f(x^*)$. Start anywhere and repeat $f$: you arrive there. After $n$ steps the error is at most $\dfrac{q^n}{1-q}\,d(x_0,x_1)$.
+### Proof
+(1) Steps shrink: $d(x_n,x_{n+1})\le q^n\,d(x_0,x_1)$. (2) For $m>n$ the triangle inequality gives $d(x_n,x_m)\le(q^n+q^{n+1}+\dots)\,d(x_0,x_1)=\frac{q^n}{1-q}d(x_0,x_1)$, which goes to 0. So the sequence is Cauchy, and since $X$ is complete it has a limit $x^*$. (3) $f$ is continuous, so $f(x^*)=\lim f(x_n)=\lim x_{n+1}=x^*$. (4) If $y$ is fixed too, $d(x^*,y)=d(f(x^*),f(y))\le q\,d(x^*,y)$, so the distance is 0. $\blacksquare$
+### Worked example 4: press cos again and again
+Type any number into a calculator (in radians) and keep pressing cos. What happens?
+Step 1. After one press we are in $[-1,1]$, after two in $[0.54,1]$. There $|\cos'x|=|\sin x|\le\sin1=0.841$. So cos is a contraction with $q=0.841$.
+Step 2. The presses run to the only solution of $\cos x=x$: $0.739085\dots$
+Step 3. Start: $1,\ 0.540,\ 0.858,\ 0.654,\ 0.793,\ 0.701,\dots$ It jumps from side to side and closes in.
+!fig {"t":"chart","x":[0,1.05],"y":[0,1.1],"lx":"x","ly":"y","c":[{"f":"cos(x)","col":"blue","lab":"cos x","at":0.2,"dy":-12},{"f":"x","col":"dim","lab":"y = x","at":0.28,"dx":24,"dy":10},{"p":[[1,0],[1,0.5403],[0.5403,0.5403],[0.5403,0.8576],[0.8576,0.8576],[0.8576,0.6543],[0.6543,0.6543],[0.6543,0.7935],[0.7935,0.7935],[0.7935,0.7014],[0.7014,0.7014],[0.7014,0.764],[0.764,0.764],[0.764,0.7221]],"col":"red"}],"pts":[{"x":0.7391,"y":0.7391,"col":"red"}]} | The cobweb: up to the curve, across to the line, again and again. It winds into the fixed point.
+### Worked example 5: how many steps are enough?
+$f(x)=\frac12\left(x+\frac3x\right)$ finds $\sqrt3$. On $[1.5,2]$ it is a contraction with $q=\frac14$ at most. Start at $x_0=2$. How many steps for an error below $10^{-6}$?
+Step 1. $f'(x)=\frac12\left(1-\frac3{x^2}\right)$. On $[1.5,2]$ this runs from $-0.167$ to $0.125$. So $q=0.167$ will do, even better.
+Step 2. $x_1=1.75$, $d(x_0,x_1)=0.25$. We need $\frac{0.167^n}{0.833}\cdot0.25<10^{-6}$, so $0.167^n<3.3\cdot10^{-6}$ and $n\ge\frac{12.6}{1.79}$: 8 steps are surely enough.
+Step 3. In fact 3 are. The theorem promises, and this method keeps more than the promise, because $f'(\sqrt3)=0$.
+### Worked example 6: the map on the floor
+Why exactly one point?
+Step 1. Let $f$ send each place in town to the place that lies under its picture on the map. The town contains the room, so $f$ maps the town into itself.
+Step 2. The map has the scale $1:10\,000$: distances become 10 000 times smaller. $q=10^{-4}$.
+Step 3. Banach: exactly one place $x$ with $f(x)=x$. It lies under its own picture. Crumple the paper: distances over the ground shrink even more, and the theorem still holds.
+### Going deeper: a fern from four rules
+Now let the "points" be whole pictures. There is a distance between two pictures, due to Hausdorff: how far must you fatten each one until it covers the other? Take a few contractions $f_1,\dots,f_k$ of the plane and let $F$ send a picture $A$ to $f_1(A)\cup\dots\cup f_k(A)$. In the space of pictures $F$ is again a contraction. So there is exactly one picture that is made of small copies of itself, and you reach it from **any** start, from a dot or from a photo of your cat. Three maps that halve distances give the Sierpiński triangle. In the 1980s Michael Barnsley found four maps whose fixed picture looks like a fern, with every leaf a small fern. Four rules, 24 numbers, and out comes a plant.
+!exam Check all three parts before you use Banach: $f$ maps the space into itself, the space is complete, and $q<1$ is one fixed number. $|f'|<1$ alone is not enough on an endless interval.
+>>>
+F: d(x,z)\le d(x,y)+d(y,z) :: triangle inequality
+F: d(f(x),f(y))\le q\,d(x,y),\ q<1 :: contraction
+F: d(x_n,x^*)\le\frac{q^n}{1-q}\,d(x_0,x_1) :: error after n steps
+W: Using $d(f(x),f(y))<d(x,y)$ as if it were a contraction. $f(x)=x+\frac1x$ on $[1,\infty)$ does that and has no fixed point.
+W: Forgetting completeness. $x\mapsto\frac x2$ on $(0,1]$ is a contraction, and its fixed point 0 is missing.
+W: Calling the square of a distance a distance. $d=(x-y)^2$ breaks the triangle inequality: $0,1,2$ gives $4>1+1$.
+N: [1] Find the taxi distance from $(1,2)$ to $(4,-3)$. = 8 ~ 0.032
+N: [1] Find the king distance from $(1,2)$ to $(4,-3)$. = 5 ~ 0.02
+N: [2] Find the edit distance from KITTEN to SITTING. = 3 ~ 0.012
+N: [2] $d(f,g)$ is the largest gap on $[0,1]$. Find $d$ for $f=x$ and $g=x^3$. Give your answer to 3 significant figures. = 0.3849 ~ 0.0006
+N: [2] $f(x)=\frac x3+4$. What is its fixed point? = 6 ~ 0.024
+N: [2] For that $f$ start at $x_0=0$. How large is the exact error after 5 steps? Give your answer to 3 significant figures. = 0.0246914 ~ 6e-05
+N: [2] $q=\frac12$ and $d(x_0,x_1)=1$. How many steps make $\frac{q^n}{1-q}$ smaller than $0.001$? = 11 ~ 0.044
+N: [2] A plan of a room at scale 1:50 lies on its floor, not turned, with the corner of the drawing 2 m from the real corner along one wall. How far from the real corner is the fixed point, in m? Give your answer to 3 significant figures. = 2.04082 ~ 0.006
+N: [2] What is the smallest $q$ for which $f(x)=0.8\sin x$ is a contraction on $\mathbb R$? = 0.8 ~ 0.0032
+C: [1] Which is not a metric on the real numbers? | $|x-y|$ | $3|x-y|$ | *$(x-y)^2$ | $\min(1,|x-y|)$ | The points 0, 1, 2 break the triangle inequality.
+C: [2] A circle in the taxi metric looks like | a circle | *a square on its corner | a cross | a square on its side | All points with $|x|+|y|=r$.
+C: [2] Which space is complete? | $\mathbb Q$ | $(0,1)$ | *$[0,1]$ | $\mathbb R$ without 0 | Closed inside a complete space.
+C: [2] $f(x)=\frac{x}{2}+\frac1x$ on $[1,2]$ has the fixed point | 1 | *$\sqrt2$ | 1.5 | 2 | $\frac x2=\frac1x$.
+C: [2] A contraction with two different fixed points | is common | *cannot exist | needs $q=0$ | needs a circle | Their distance would shrink and stay the same.
+C: [2] Why does the map theorem fail if the map lies in another town? | the scale changes | *$f$ no longer sends the space into itself | the map is flat | the town is not complete | The first condition is broken.
+C: [2] The error bound falls by which factor with each step? | $1-q$ | *$q$ | $q^2$ | $\frac1n$ | $q^{n+1}$ over $q^n$.
+X: [2] $f(x)=qx+b$ with $0<q<1$. What is the fixed point? (in q,b) = b/(1-q)
+X: [2] Find the taxi distance from $(0,0)$ to the point $(a,a)$ divided by the crow distance, for $a>0$. (in a) = sqrt(2)
+Q: [4] Prove that a contraction of a complete space cannot have more than one fixed point, and explain where completeness is needed in Banach's theorem.
++ let x and y be fixed, then $d(x,y)=d(f(x),f(y))$ :: fixed|d(f
++ $\le q\,d(x,y)$ with $q<1$ :: q
++ so the distance is 0 :: 0|zero|same
++ completeness gives the limit of the Cauchy sequence :: Cauchy|limit
+A: If $x$ and $y$ are both fixed, then $d(x,y)=d(f(x),f(y))\le q\,d(x,y)$ with $q<1$, which is only possible for $d(x,y)=0$. This needs no completeness. Completeness is needed for existence: the steps $x_n$ form a Cauchy sequence, and only a complete space promises that it has a limit inside.
+Q: [3] Show that the equation $x=\frac12\sin x+1$ has exactly one real solution.
++ $f$ maps $\mathbb R$ into itself, which is complete :: complete|\mathbb R|real
++ $|f'|=\frac12|\cos x|\le\frac12$ :: frac12|1/2|0.5|half
++ so Banach gives exactly one :: Banach|contraction
+A: Let $f(x)=\frac12\sin x+1$. It maps the complete space $\mathbb R$ into itself, and by the mean value theorem $|f(x)-f(y)|\le\frac12|x-y|$, since $|f'|\le\frac12$. So $f$ is a contraction, and by Banach it has exactly one fixed point.
+
+
+== to-4-2
+S: At this moment there are two places on Earth, exactly opposite each other, with the same temperature and the same air pressure. Nobody has measured it. Nobody needs to. And whatever you put on a sandwich, one straight cut can halve the bread, the cheese and the ham at the same time. Both are the same theorem.
+<<<
+## One dimension: walk and compare
+!thm Intermediate values | If a continuous function on an interval is negative at one end and positive at the other, it is zero somewhere between.
+### Worked example 1: a table that wobbles
+A square table with equal legs stands on uneven ground and wobbles. Show that a turn by less than 90° makes it stand (the ground is not too steep).
+Step 1. Let $g$ be the gap under leg A when B, C, D touch the ground, counted negative if A would have to dig in. Turn the table by the angle $\alpha$, so $g=g(\alpha)$ is continuous.
+Step 2. After a quarter turn each leg stands where its neighbour stood. A gap under one pair of opposite legs has become a "minus" gap.
+Step 3. So $g$ changes its sign, and in between it is 0. All four legs touch. Try it in a café.
+### Worked example 2: twins on the equator
+Show that two opposite places on the equator have the same temperature.
+Step 1. Let $T(\alpha)$ be the temperature at longitude $\alpha$ and $g(\alpha)=T(\alpha)-T(\alpha+180°)$.
+Step 2. $g(\alpha+180°)=T(\alpha+180°)-T(\alpha)=-g(\alpha)$.
+Step 3. So $g$ takes both signs (or is 0 already), and by the theorem it is 0 somewhere.
+## Counting turns
+!def Winding number | Let a closed curve in the plane avoid the point $P$. Stand at $P$ and follow a walker on the curve with your finger. The number of full turns you make (counterclockwise is plus) is the **winding number** $w$. It is a whole number.
+!thm It cannot creep | If the curve is changed continuously and never touches $P$, the winding number stays the same.
+### Proof
+The number of turns depends continuously on the curve, since a tiny change of the curve turns the finger only a tiny bit. A whole number that changes continuously cannot change at all. $\blacksquare$
+!fig {"t":"draw","h":240,"e":["ring 90 105 62 blue","disc 90 105 5 red","text 90 212 t |w = 1","path 338 105 337 120 332 134 325 146 315 157 303 165 290 170 277 173 264 172 252 169 241 163 232 156 225 147 221 137 219 128 219 119 222 110 226 104 231 99 237 96 242 95 247 96 251 98 254 101 254 105 254 109 251 112 247 114 242 115 237 114 231 111 226 106 222 100 219 91 219 82 221 73 225 63 232 54 241 47 252 41 264 38 277 37 290 40 303 45 315 53 325 64 332 76 337 90 338 105 blue","disc 246 105 5 red","text 270 212 t |w = 2","ring 440 60 30 blue","disc 398 130 5 red","text 415 212 t |w = 0"]} | How often does the curve go round the red point? No small push can change the answer.
+### Worked example 3: read it from crossings
+Draw a ray from $P$ to the far outside. Each time the curve crosses it counterclockwise count $+1$, clockwise $-1$. The sum is $w$. A curve crosses the ray at five points: $+,+,-,+,-$. Find $w$.
+Step 1. $1+1-1+1-1=1$.
+Step 2. Another ray may be crossed three or nine times. The sum is always 1.
+!thm Fundamental theorem of algebra | Each polynomial $p(z)=z^n+a_{n-1}z^{n-1}+\dots+a_0$ with $n\ge1$ has a complex zero.
+### Proof
+Let $z$ run round a circle of radius $R$, and follow the curve $p(z)$. For huge $R$ the term $z^n$ rules, and $p(z)$ goes $n$ times round 0. Let $R$ shrink to 0: the curve becomes the single point $a_0$, which goes round 0 zero times (if $a_0=0$ we are done already). $n\ne0$, so the winding number has changed. It can only change if the curve passed through 0 for some $R$. There $p(z)=0$. $\blacksquare$
+### Worked example 4: how many zeros are inside?
+$p(z)=z^5+3z+1$. How many zeros lie in $|z|<1$, and how many in $|z|<2$?
+Step 1. On $|z|=1$: $|3z|=3$ and the rest is at most $1+1=2$. So the curve $p(z)$ is on a lead shorter than its distance to 0 and turns as often as $3z$: once. One zero inside.
+Step 2. On $|z|=2$: $|z^5|=32$ and the rest is at most $6+1=7$. It turns five times: all five zeros.
+Step 3. So one zero has $|z|<1$, and four lie between the circles.
+!key A dog on a lead walks round a tree as often as its owner does, if the lead is always shorter than the owner's distance to the tree. (Rouché's theorem.)
+## Two dimensions: Borsuk and Ulam
+!thm Borsuk–Ulam | If $f$ sends the sphere continuously to the plane, then some two opposite points have $f(x)=f(-x)$.
+### Proof
+Suppose never. Then $g(x)=f(x)-f(-x)$ is never 0 and $g(-x)=-g(x)$. Walk along the equator. On the second half, $g$ repeats the first half with the opposite sign. If the first half turns the finger from $v$ to $-v$, that is a whole number of turns and a half, $k+\frac12$. The second half adds the same. Together $2k+1$ turns: odd, so not 0. Now slide the equator up to the north pole. The curve shrinks to a point, with winding number 0, and never touches 0 on the way. A contradiction. $\blacksquare$
+### Worked example 5: weather twins
+Explain the first sentence of this lecture.
+Step 1. Send each place on Earth to the pair (temperature, pressure). That is a point in the plane.
+Step 2. Both change continuously from place to place.
+Step 3. Borsuk–Ulam: two opposite places have the same pair. A third quantity, such as humidity, cannot be promised.
+!thm Ham sandwich | Any three bodies in space can be halved, all at once, by one flat cut.
+### Worked example 6: two areas and one line
+Prove it one dimension lower: two pancakes on a table, one straight cut.
+Step 1. For each direction $u$ there is a line with that direction that halves the first pancake. (Move the line across: from all to nothing, so half is met on the way.)
+Step 2. Let $g(u)$ be the share of the second pancake to the left of the line minus the share to the right.
+Step 3. Turn by 180°: the same line, but left and right are swapped: $g(-u)=-g(u)$. So $g$ is 0 for some direction. That line halves both.
+### Going deeper: thieves with a necklace
+Two thieves have stolen an open necklace with diamonds and rubies, an even number of each, in a wild order. They want to share fairly and cut as little as possible, since the chain is of gold. With 2 kinds of stones 2 cuts are always enough, with $k$ kinds $k$ cuts, however long the necklace is. The proof has no trick with stones. It puts all ways to make $k$ cuts on a sphere of $k$ dimensions and uses Borsuk–Ulam. László Lovász used the same theorem in 1978 to settle a question about colouring networks that nobody could reach with counting alone. A theorem about the weather had crossed into computer science. Nobody has ever found a quick general way to find the cuts. We know only that they are there.
+!exam For "show that somewhere two things are equal", define the difference $g$, show that it changes sign, and name the theorem. Three lines, full marks.
+>>>
+F: g(-x)=-g(x) :: the trick: compare opposite points
+F: w=\text{(crossings }+)-\text{(crossings }-) :: along any ray from P
+F: |q|<|p|\text{ on the circle}\Rightarrow p\text{ and }p+q\text{ wind equally often} :: dog on a lead
+W: Using winding numbers when the curve passes through the point. Then $w$ has no meaning.
+W: Asking for three equal quantities at opposite points of the Earth. The sphere has two dimensions, so two is the limit.
+W: Thinking that the proof tells you where the points are. It only says that they exist.
+N: [1] A curve crosses a ray with the signs $+,+,+,-,-,+$. Find $w$. = 2 ~ 0.008
+N: [2] How often does $z\mapsto z^4$ wind round 0 when $z$ goes once round the unit circle? = 4 ~ 0.016
+N: [2] How often does $\frac1{z^3}$ wind round 0 for the same walk? = -3 ~ 0.012
+N: [2] How many zeros has $z^6+10z^2+3$ in $|z|<1$? = 2 ~ 0.008
+N: [2] How many zeros of $z^6+10z^2+3$ lie in $|z|<2$? = 6 ~ 0.024
+N: [2] A necklace has 5 kinds of stones, an even number of each. How many cuts are always enough for two thieves? = 5 ~ 0.02
+N: [2] On the equator $T(\alpha)=20+5\sin\alpha+4\cos\alpha$. For which $\alpha$ between 0° and 180° is $T(\alpha)=T(\alpha+180°)$? In degrees. Give your answer to 3 significant figures. = 141.34 ~ 0.6
+N: [2] A curve winds 3 times round $P$. It is reflected in a line through $P$. What is $w$ now? = -3 ~ 0.012
+N: [2] How many of the zeros of $z^4+6z+1$ have $1<|z|<2$? = 3 ~ 0.012
+C: [1] The winding number of a curve that does not enclose $P$ is | 1 | *0 | $-1$ | not defined | The finger swings back and forth.
+C: [2] A curve is moved and its winding number round $P$ changes from 1 to 2. Then the curve | was stretched | *passed through $P$ | became longer | turned its direction | It cannot creep.
+C: [2] Opposite points of the Earth must share | any one quantity only | *two continuous quantities | three quantities | the height above the sea and the time | Sphere to plane.
+C: [2] How many cuts halve three pancakes on one table? | always one | *one may not be enough | none | always three | In the plane one line halves two sets.
+C: [2] A square table on uneven ground can be steadied by | shortening a leg only | *turning it by less than 90° | turning it by 180° at least | luck only | The gap changes sign in a quarter turn.
+C: [2] $g(x)=f(x)-f(-x)$ always has | $g(x)=g(-x)$ | *$g(-x)=-g(x)$ | $g(0)=1$ | $g>0$ | Swap $x$ and $-x$.
+C: [2] In the proof of the fundamental theorem of algebra, a huge circle is used because there | $p(z)=0$ | *$z^n$ is larger than all other terms together | the circle is smooth | $p$ is real | So $p$ winds $n$ times.
+X: [2] How often does $z^a\cdot z^b$ wind round 0 on the unit circle? (in a,b) = a+b
+X: [2] A half walk turns the finger by $k+\frac12$ turns and the second half by the same. How many turns in total? (in k) = 2*k+1
+Q: [4] A hiker walks up a mountain from 8:00 to 16:00 and the next day down the same path from 8:00 to 16:00. Show that at some time of day the hiker was at the same place on both days.
++ let u(t), d(t) be the heights or places :: u|height|place|position|distance
++ the difference is negative at 8:00 and positive at 16:00 :: 8|sign|negative
++ it is continuous :: continuous
++ so it is zero at some time :: zero|0|intermediate|meet
+A: Let $u(t)$ and $d(t)$ be the distances along the path from the bottom at time $t$ on the two days. $g=u-d$ is continuous. At 8:00 $g=0-L<0$, at 16:00 $g=L-0>0$. By the intermediate value theorem $g(t)=0$ for some $t$. (Or: let two hikers walk on the same day. They must meet.)
+Q: [3] Show that the sphere cannot be squashed into the plane without folding, that is, no continuous $f$ from the sphere to the plane sends different points always to different points.
++ Borsuk–Ulam: some $f(x)=f(-x)$ :: Borsuk|f(-x)
++ $x\ne-x$ on the sphere :: -x|opposite|different
++ so two different points have the same image :: same
+A: By Borsuk–Ulam there is a point $x$ with $f(x)=f(-x)$. On the sphere $x$ and $-x$ are different points. So two different points go to the same place. That is why every flat map of the whole Earth must tear or overlap somewhere.

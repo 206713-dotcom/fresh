@@ -1,0 +1,169 @@
+# Fresh Beyond, Molecular Biology, part two.
+
+== bi-4-1
+S: You are frightened. A few millionths of a gram of adrenaline flow through your blood, less than a grain of salt, and within two seconds your heart races and your liver pours out sugar. None of these molecules ever enters a cell. They only ring the bell. What happens behind the door?
+<<<
+## Ringing the bell
+!def Receptor | A protein in the cell's skin which fits just one signal outside and changes its shape inside. The share of receptors that are taken is $\theta=\dfrac c{c+K_d}$.
+### Proof
+Binding: $k_1c(1-\theta)$. Leaving: $k_2\theta$. Equal: $\theta=\frac{k_1c}{k_1c+k_2}=\frac c{c+K_d}$ with $K_d=\frac{k_2}{k_1}$. $\blacksquare$
+### Worked example 1: how much signal?
+A receptor for adrenaline has $K_d=30$ nM. In rest $c=0.3$ nM, in fear 5 nM. How much is taken?
+Step 1. Rest: $\frac{0.3}{30.3}=1\%$. Fear: $\frac5{35}=14.3$%.
+Step 2. With 1500 receptors on a cell: 15 become 214.
+Step 3. Only 14%, but it is enough for full effect, for inside comes an amplifier. The rest are "spare": they make the cell quick and sensitive.
+## The chain letter
+!def Cascade | A receptor wakes some proteins, each of these an enzyme that makes a **second messenger** (such as cAMP), which wakes enzymes that wake enzymes.
+### Worked example 2: a million from one
+One adrenaline: 10 G proteins. Each switches on one enzyme that makes 100 cAMP. 4 cAMP wake one kinase, each kinase 10 others, each of these 10 enzymes, each of which cuts off 100 sugars. How many sugars?
+Step 1. $10\cdot100=1000$ cAMP; $\frac{1000}4=250$ kinases.
+Step 2. $250\cdot10\cdot10=25\,000$ enzymes.
+Step 3. $25\,000\cdot100=2.50\times10^{6}$ sugars from one molecule, within some seconds. And just as important: each step has its own off switch. Coffee in large amounts slows one of these. Cholera jams the first switch on ON, and the gut pours out ten litres of water a day.
+!thm Hill | If $n$ messengers must bind together, the answer is $\dfrac{c^n}{c^n+K^n}$: a **switch** in place of a dimmer.
+### Worked example 3: how steep?
+How many times must $c$ grow to get from 10% to 90%, for $n=1$ and for $n=4$?
+Step 1. 10%: $\left(\frac cK\right)^n=\frac19$. 90%: 9.
+Step 2. Ratio: $81^{1/n}$. $n=1$: 81 times. $n=4$: $3$ times.
+Step 3. So a cell can decide: yes or no. Together with a loop that feeds itself, it gets a memory. That is how a frog's egg knows for ever that it has been fertilised.
+!fig {"t":"chart","x":[0,4],"y":[0,1.12],"lx":"signal","ly":"answer","yt":[[0.5,"½"],[1,"1"]],"xt":[[1,"K"]],"c":[{"f":"x/(x+1)","col":"blue","lab":"n = 1: a dimmer","at":2.6,"dx":28,"dy":20},{"f":"x^4/(x^4+1)","col":"red","lab":"n = 4: a switch","at":1.7,"dx":-22,"dy":-18}],"pts":[{"x":1,"y":0.5,"col":"gold"}]} | Both reach one half at K. But the red one hardly answers before, and nearly fully after.
+## The cycle
+!def Cell cycle | **G1** (grow), **S** (copy the DNA), **G2** (check), **M** (divide). A human cell in a dish: 11 + 8 + 4 + 1 = 24 h.
+!key The clock is a protein named **cyclin**: it is made all the time and destroyed all at once at the end of each round. Tim Hunt saw it in 1982 in the eggs of sea urchins: a band on a film that came and went.
+### Worked example 4: look and count
+In a dish of 1000 cells you see 40 dividing (M) and 330 copying DNA. The cycle takes 24 h. How long are M and S?
+Step 1. The share of cells in a phase is about the share of time it takes.
+Step 2. M: $0.04\cdot24=0.96$ h. S: 7.9 h.
+Step 3. Not quite: in a growing dish there are more young cells than old. The exact number for M is a bit larger, $\frac{\ln1.04}{\ln2}\cdot24=1.36$ h, for it stands at the end of the cycle.
+### Worked example 5: the check before the jump
+In M each of 46 chromosomes must be held by threads from both sides. A cell waits until the last one is. Why must **one** loose chromosome be able to stop everything?
+Step 1. Each loose one sends out a stop signal, a catalyst that makes many copies of a blocker.
+Step 2. If the signal were just added up, one of 92 places would be 1%: easily missed.
+Step 3. With the catalyst even one gives nearly the full stop. If it fails, daughters get 45 and 47. In the egg, which waits up to 45 years for this moment, it fails more often with age: Down's syndrome in 1 of 1500 births at 20, 1 of 100 at 40.
+### Worked example 6: cells that kill themselves
+In a hand of an embryo the skin between the fingers must go. How does a cell die without a mess?
+Step 1. A signal opens the mitochondria. A protein flows out and wakes scissors (**caspases**), each of which wakes more.
+Step 2. In about an hour the cell is cut up and packed in small bags. Neighbours eat them. Nothing leaks, there is no inflammation.
+Step 3. Some 50 to 70 thousand million of your cells do this each day. Too little of it: cancer. Too much: illnesses of the brain. It was found in a worm of 1090 cells, of which always the same 131 die.
+### Going deeper: the immortal cells of Henrietta Lacks
+In 1951 Henrietta Lacks, a mother of five from Virginia, came to a hospital in Baltimore with cancer. Without asking her, a doctor took a piece. Human cells had always died in a dish after some days. Hers doubled every night. She died in October. Her cells never did: they are alive today, some fifty million tonnes have been grown, it is said, and they were used for the vaccine against polio, for chemotherapy, for flights into space. The usual cell stops after about 50 rounds, because the ends of its chromosomes, the **telomeres**, get shorter each time. Cancer cells switch on an enzyme that repairs them. Her family learned of it only in the 1970s, by chance. They could not afford a doctor themselves. It took until 2013 before they got a say about the use of her genes, and until 2023 before a firm settled with them. Rules on asking patients first exist today, also because of her.
+!exam In $\theta=\frac c{c+K_d}$ both must have the same unit. $c=K_d$ is always half.
+>>>
+F: \theta=\frac c{c+K_d} :: share of receptors taken
+F: \frac{c^n}{c^n+K^n} :: Hill: with n > 1 a switch
+F: \frac{c_{90}}{c_{10}}=81^{1/n} :: how much more signal from 10% to 90%
+W: "A hormone does the same in each cell." It depends on what is behind the door.
+W: "Cells divide when they are large enough, and that is all." They ask at every gate.
+W: "Cell death is always bad." Without it you would have webbed hands.
+N: [2] $K_d=4$ nM, $c=12$ nM. What share is taken? = 0.75 ~ 0.003
+N: [2] At which $c$ in nM are 20% taken ($K_d=4$)? = 1 ~ 0.004
+N: [2] $n=2$, $c=3K$. How strong is the answer? = 0.9 ~ 0.0036
+N: [2] $n=2$. How many times more signal from 10% to 90%? = 9 ~ 0.036
+N: [2] A cascade of 5 steps, each 10-fold. How many molecules at the end from one? = 100000 ~ 400.0
+N: [2] 6% of the cells are in M, the cycle takes 20 h. How long is M (simple rule), in h? = 1.2 ~ 0.0048
+N: [2] One cell divides every 24 h. How many cells are there after 10 days? Give your answer to 3 significant figures. = 1024.0 ~ 6.0
+N: [2] Telomeres lose 100 letters per round and may lose 5000. How many rounds? = 50 ~ 0.2
+N: [2] A human cell copies $6.4\cdot10^9$ letters in 8 h with forks of 50 letters a second. How many forks at least must work at the same time? Give your answer to 3 significant figures. = 4444.44 ~ 6.0
+C: [1] Adrenaline acts | inside the nucleus | *on a receptor in the cell's skin | on the DNA | only on nerves | It only rings.
+C: [2] The same adrenaline speeds the heart and slows the gut, because | it changes on the way | *the cells have different machines behind the receptor | the gut is far | of time | Same bell, other house.
+C: [2] A drug that sits in the receptor without effect is | an amplifier | *a blocker | an enzyme | a hormone | Like beta blockers.
+C: [2] Taxol holds the threads of dividing cells fast. It | makes cells grow | *keeps them waiting at the checkpoint until they die | cuts DNA | feeds them | So it works against cancer, and hair falls out.
+C: [2] Cyclin is important because it | gives energy | *rises and is then destroyed at once | is DNA | never changes | The beat of the clock.
+C: [2] A cell that has too much damage in its DNA should | divide quickly | *stop and mend it, or kill itself | fuse with another | leave | The guard is p53.
+C: [2] A step with $n=4$ is good for | measuring exactly | *a clear yes or no | saving energy | slow answers | Steep.
+X: [2] Answer for $c=xK$ with $n$. (in x,n) = x^n/(x^n+1)
+X: [2] A share $s$ of receptors is taken. What is $\frac c{K_d}$? (in s) = s/(1-s)
+Q: [4] Explain how so few molecules of adrenaline can free so much sugar, and how the cell gets calm again.
++ one receptor wakes several proteins; enzymes make many messengers :: many|several|amplif
++ each step multiplies :: multipl|each step|times
++ adrenaline leaves the receptor :: leaves|gone|falls off
++ messengers are destroyed, switches turn off by themselves :: destroy|off|broken down
+A: One molecule on its receptor wakes several proteins, each of these an enzyme which makes a hundred messengers, and these wake enzymes that wake more. Each step multiplies, so in the end one molecule frees millions of sugars. When adrenaline becomes less it falls off the receptor. The proteins switch themselves off after some seconds, an enzyme destroys the messenger, and others take back the changes. So a fright passes in minutes.
+Q: [3] Why does chemotherapy make hair fall out?
++ it hits cells that divide :: divide|cycle
++ hair roots divide very quickly :: hair|quick|fast
++ also gut and blood; it grows again afterwards :: gut|blood|again|grow
+A: Most of these drugs hit cells that are just dividing, not cancer as such. The cells at the root of a hair are among the fastest in the body, so they are hit as well, like those of the gut and the blood. After the treatment the sleeping stem cells begin again, and the hair comes back.
+
+
+== bi-4-2
+S: It does not eat, does not breathe and does not grow. In a jar it can be kept for years like salt. Is it alive? Then it touches the right cell, and in ten hours there are thousands of it. If you laid all the viruses of the oceans in a row, they would reach far beyond our galaxy. And 8% of your own genes were once theirs.
+<<<
+## A minimal parasite
+!def Virus | Genes (DNA or RNA) in a shell of protein, some with a skin stolen from the last cell. It has no machines of its own to make proteins. It is a letter that says: copy me.
+### Worked example 1: why are shells round?
+A small virus has 7500 letters. How many proteins can that make at most, in amino acids? Can one protein be the shell?
+Step 1. $\frac{7500}3=2500$ amino acids: about $2500\cdot110=275$ kDa.
+Step 2. A shell of 30 nm, 4 nm thick, weighs about 6000 kDa. One protein is far too little.
+Step 3. So it must use **many copies of the same** piece. Which body can one build with the most equal pieces? The icosahedron: 60. Watson and Crick saw this in 1956. Larger ones take $60\,T$ pieces, with $T=1,3,4,7,\dots$
+!fig {"t":"draw","h":220,"e":["poly 120 24 196 68 196 156 120 200 44 156 44 68 t","line 120 24 76 90 ink","line 120 24 164 90 ink","line 76 90 164 90 ink","line 44 68 76 90 ink","line 196 68 164 90 ink","line 76 90 120 162 ink","line 164 90 120 162 ink","line 44 156 76 90 ink","line 196 156 164 90 ink","line 44 156 120 162 ink","line 196 156 120 162 ink","line 120 200 120 162 ink","disc 120 24 6 red","disc 76 90 6 red","disc 164 90 6 red","disc 120 162 6 red","disc 44 68 6 red","disc 196 68 6 red","disc 44 156 6 red","disc 196 156 6 red","disc 120 200 6 red","text 340 60 ink |20 triangles","text 340 84 red |12 corners","text 340 108 ink |30 edges","text 340 146 t |3 × 20 = 60 equal places","text 340 170 dim |nature's football"]} | The shape of polio, cold and herpes viruses. Each triangle holds three equal pieces.
+### Worked example 2: how many are they?
+In 1 mL of sea water are 10 million viruses. The oceans have $1.3\cdot10^{21}$ L. How many are there, and how long is the row at 50 nm each?
+Step 1. $1.3\cdot10^{24}$ mL $\cdot10^7\approx10^{31}$, less in the deep: say $4\cdot10^{30}$.
+Step 2. $4\cdot10^{30}\cdot5\cdot10^{-8}=2\cdot10^{23}$ m.
+Step 3. $\frac{2\cdot10^{23}}{9.46\cdot10^{15}}=21.1$ million light years. Nearly all of them eat bacteria (**phages**), and each day they kill about a fifth of those in the sea. That feeds the rest.
+## Numbers of an illness
+!def Growth inside | One infected cell makes $B$ new viruses. Of these some find a new cell. If each cell infects $R_0^{\,w}$ others within the time $\tau$, the number grows like $e^{rt}$ with $r=\frac{\ln R_0^{\,w}}\tau$.
+### Worked example 3: why do you fall ill so suddenly?
+A cold virus: each cell infects 10 others within 12 h. It starts in 10 cells. When are $10^7$ ill?
+Step 1. $10^6$ times more: 6 rounds.
+Step 2. $6\cdot12=72$ h: three days.
+Step 3. After two and a half days it is only a tenth of that, and you feel nothing. At the same time your defence starts. Most of what you **feel**, fever and aching limbs, is not the virus but you.
+### Worked example 4: mistakes as a plan
+HIV copies its 9700 letters with one mistake in 30 000. Each day about $10^{10}$ new ones are made. How often is a certain single change made per day? And three certain ones in the same virus?
+Step 1. One certain change to one certain letter: $\frac1{3\cdot30\,000}\approx10^{-5}$: $10^5$ times each day.
+Step 2. Two at once: $10^{10}\cdot10^{-10}=1$ a day.
+Step 3. Three: $10^{10}\cdot10^{-15}=10^{-5}$ a day: once in 270 years. So a single drug fails in weeks, and three together since 1996 hold for a lifetime. Whoever takes them early lives about as long as others and cannot infect anyone.
+## Teaching the defence
+!def Vaccine | Show the body a harmless piece or a weak form. It makes memory cells. At the next meeting it is ready in days, not in weeks.
+!thm Herd | If one ill person infects $R_0$ others, it dies out when the share $1-\dfrac1{R_0}$ is immune.
+### Proof
+Of the $R_0$ contacts only $R_0(1-p)$ can be infected. Less than one for $p>1-\frac1{R_0}$. $\blacksquare$
+### Worked example 5: a letter that dissolves
+A vaccine of **mRNA** has 30 μg of a message with 4300 letters (330 g/mol each). How many messages are in one dose?
+Step 1. $M=4300\cdot330=1.42\cdot10^6$ g/mol.
+Step 2. $\frac{3\cdot10^{-5}}{1.42\cdot10^6}\cdot6.02\cdot10^{23}=1.27\cdot10^{13}$.
+Step 3. Each is read some thousand times and is gone within days. It never gets into the nucleus, where the DNA is. Two tricks made it work: a swapped letter, so that the cell does not take it for a virus (Karikó and Weissman, Nobel Prize 2023), and a drop of fat as an envelope. It was on paper two days after the genes of the new virus were known.
+### Worked example 6: does it protect?
+In a trial 18 000 got the vaccine and 18 000 salt water. Ill: 8 and 162. Find the protection. How sure is it?
+Step 1. $1-\frac8{162}=95.1$%.
+Step 2. If it did nothing, the 170 would be shared like coin tosses: $85\pm\frac{\sqrt{170}}2=85\pm6.5$.
+Step 3. 8 lies 12 standard errors away. There is no doubt that it works. **How long**, the trial could not say after two months. This is no trick of anybody: one has to wait to know.
+### Going deeper: a cowherd, a boy and the end of an illness
+Smallpox killed about 300 million people in the 20th century alone. In 1796 the country doctor Edward Jenner took matter from a blister of cowpox on the hand of Sarah Nelmes, a milkmaid, and scratched it into the arm of James Phipps, eight years old, the son of his gardener. Later he gave him real smallpox. The boy stayed well. Today no board of ethics would allow it. The word *vaccine* comes from *vacca*, the cow. In 1967 the world health organisation began the last fight. There was not enough vaccine for all, so they went round each new case and vaccinated only a ring of people round it. In October 1977 Ali Maow Maalin, a cook at a hospital in Somalia, was the last to catch it in nature. He lived, and later went from door to door for the vaccine against polio. In 1980 smallpox was declared dead. It is the only illness of mankind that we have wiped out so far. A second, of cattle, followed in 2011.
+!exam $1-\frac1{R_0}$ is the share that must be **immune**. If a vaccine protects only the share $E$, divide by $E$.
+>>>
+F: p>1-\frac1{R_0} :: share immune at which an illness dies out
+F: \text{protection}=1-\frac{\text{ill with}}{\text{ill without}} :: from a trial with equal groups
+F: 60\,T :: number of pieces in the shell
+W: "Antibiotics help against a cold." They hit bacteria. A virus has nothing that they could hit.
+W: "A vaccine with 95% makes 5 of 100 ill." It cuts your own risk to a twentieth.
+W: "mRNA changes the genes." It does not enter the nucleus and falls apart in days.
+N: [2] $R_0=5$. What share must be immune, in %? = 80 ~ 0.32
+N: [2] The vaccine protects 90%. What share must then be vaccinated, in %? Give your answer to 3 significant figures. = 88.8889 ~ 0.06
+N: [2] How many pieces has a shell with $T=7$? = 420 ~ 1.7
+N: [2] Each cell infects 20 others in 8 h. From 1 cell to 8000: how many hours? = 24 ~ 0.096
+N: [2] Trial: 20 ill of 10 000 with the vaccine, 80 of 10 000 without. Find the protection in %. = 75 ~ 0.3
+N: [2] How many people must be vaccinated there to spare one from illness in this time? (not rounded) Give your answer to 3 significant figures. = 166.667 ~ 0.6
+N: [2] A genome has 30 000 letters and gets a mistake in 1 of $10^6$. How many mistakes in 100 copies? = 3 ~ 0.012
+N: [2] $10^9$ viruses per day, a change with the chance $10^{-5}$, two needed at once. How many per day? = 0.1 ~ 0.0004
+N: [2] A virus falls apart outside with a half-life of 6 h. What percent is left after a day? = 6.25 ~ 0.025
+C: [1] A virus needs a cell, because | it is cold | *it cannot make proteins by itself | it needs light | it eats sugar | Only a letter.
+C: [2] Fever during the flu is made by | the virus | *your own defence | the medicine | the weather | It slows many germs down.
+C: [2] A new flu vaccine is needed each year, since | it goes bad | *the virus changes its coat | we forget | people want it | Copying mistakes and mixing.
+C: [2] Three drugs against HIV at once are good, because | it is quicker | *three fitting changes at once hardly ever happen | they add up | one of them is sugar | Multiply.
+C: [2] Smallpox could be wiped out also because | it was mild | *it lives only in people and every case can be seen | it was rare | it is a bacterium | No hiding place.
+C: [2] A shell of equal pieces saves | energy | *genes | time | water | One short gene, used 60 times.
+C: [2] Soap works against the corona virus because | it is hot | *it dissolves the fatty skin | it is a poison | it smells | Without skin it falls apart.
+X: [2] A vaccine protects the share $E$. Which share must be vaccinated at $R$? (in R,E) = (1-1/R)/E
+X: [2] $a$ ill with and $b$ ill without the vaccine, groups of equal size. Protection? (in a,b) = 1-a/b
+Q: [4] Explain how a vaccine also protects a baby that is too young to get it.
++ vaccinated people hardly catch or pass on the virus :: pass on|catch|spread
++ each ill person infects fewer than one other :: fewer|less than one|below
++ the chain breaks off before it reaches the baby :: chain|break|reach
++ this needs a high share, above $1-\frac1{R_0}$ :: share|\frac1|percent|enough
+A: People who are immune hardly pass the virus on. If enough of those around the baby are, a sick person infects fewer than one other on average, and the chain ends before it gets to the baby. For this more than $1-\frac1{R_0}$ of all must be immune, for measles about 95%. So one gets vaccinated for others too.
+Q: [3] Are viruses alive? Give reasons for both sides.
++ against: no metabolism, cannot copy itself alone :: metabol|alone|energy|cannot
++ for: genes, copies, evolution :: gene|evolution|copies|change
++ depends on the definition :: definition|depends|call
+A: Against it: a virus has no metabolism, does not grow, and outside a cell it is as dead as a grain of salt. For it: it has genes, makes copies of itself with small mistakes and evolves by selection like all living things. It depends on what one calls life. Nature does not owe us a sharp border.

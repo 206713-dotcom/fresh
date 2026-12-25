@@ -1,0 +1,184 @@
+# Fresh Beyond, How Computers Work, part two.
+
+== cs-4-1
+S: You write `total = price * 1.2` and press a key. A machine that knows only "add", "load" and "jump" does what you meant. Between the two sits a program that reads yours, understands it, finds your mistakes, throws away half of it and writes a better one. The first people who said that this could be done were told it was impossible.
+<<<
+## Four rooms
+!def Compiler | A program that translates source code into machine code. **Lexer**: letters to words. **Parser**: words to a tree. **Checker**: do the types fit? **Generator**: tree to instructions, made quicker on the way.
+### Worked example 1: from letters to a tree
+Take `a = b + c * 2`. What do the first two rooms make of it?
+Step 1. Lexer: seven words: `a`, `=`, `b`, `+`, `c`, `*`, `2`. Spaces are gone.
+Step 2. Parser: `*` binds more tightly than `+`, so the tree is =( a, +( b, *( c, 2 ) ) ).
+Step 3. Read the tree from the leaves up: first $c\cdot2$, then $+b$, then store. The order of work is now fixed, without any rule about brackets.
+!fig {"t":"tree","v":["=","a","+",null,null,"b","*",null,null,null,null,null,null,"c","2"],"hot":[6]} | The tree of a = b + c * 2. What lies deeper is done first.
+### Worked example 2: how many registers?
+A processor calculates only in **registers**. How many does it need for a tree, if nothing may be put aside?
+Step 1. A leaf needs 1. If both sides of a node need different numbers, take the larger one: do the hard side first and keep its result.
+Step 2. If both need the same number $k$, the node needs $k+1$: one is busy with the first result.
+Step 3. For $(a+b)\cdot(c+d)$: each bracket 2, together 3. For $a+b+c+d$ from the left: 2, however long it is. This rule is from 1970 (Sethi and Ullman).
+## Making it faster
+!key A good compiler does the sums it can do beforehand, puts what never changes in front of the loop, copies small functions to the place where they are called, and drops what nobody uses.
+### Worked example 3: out of the loop
+```
+for i in range(n):
+    y[i] = x[i] * (a * b + 1)
+```
+How many multiplications are saved for $n=10^6$?
+Step 1. As written: 2 for each round: $2\cdot10^6$.
+Step 2. $a\cdot b+1$ is the same each time. Do it once before: $10^6+1$.
+Step 3. Half is saved, and you need not do it by hand. But the compiler may only do so if it can **prove** that nobody changes `a` in the loop. So clear code is often quick code.
+### Worked example 4: why is Python slow?
+A loop that adds $10^8$ numbers takes 5 s in Python and 0.05 s in C. Where does the time go?
+Step 1. Python's **interpreter** reads each step anew: what kind of thing is this? where is its "+"? is it too large? Some 50 to 100 steps for one addition.
+Step 2. Factor: $\frac5{0.05}=100$.
+Step 3. Three ways out: call a library whose loop is in C (NumPy), translate while running (**JIT**: watch which parts are used most and compile those), or live with it. Most programs wait for a disk or a person anyway.
+## Types
+!def Type | A statement about what a value may be: whole number, text, list of dates. Checked before running (C, Java, Rust) or only when it happens (Python).
+### Worked example 5: a unit that was missing
+In 1999 a space probe came too near to Mars and was lost. One program gave a push in pound-seconds, another read it as newton-seconds. By which factor was it wrong? Could a compiler have found it?
+Step 1. 1 pound-force is 4.45 N: so every push was in truth $4.45$ times larger than thought.
+Step 2. For the computer both were just "a number".
+Step 3. If each had been given its own type, `Newton` and `Pound`, the program would never have been compiled. A type is a question that is asked at every place, never tired.
+## Who tidies up?
+!def Heap | The part of memory for things whose life is not known beforehand. Forget to give it back: a **leak**. Give it back too early and use it again: chaos.
+!def Garbage collection | The machine finds by itself what can no longer be reached from any variable, and frees it.
+### Worked example 6: mark and sweep
+Objects A to F. Variables point to A. A→B, B→C, D→E, E→D, F alone. Which are freed? Why is it not enough to count how many point to each?
+Step 1. From A one reaches B and C. Mark these.
+Step 2. Free D, E and F.
+Step 3. Counting: D and E point to each other, so each has 1 and would stay for ever, an island nobody can reach. Python counts first, since it is quick, and looks for such rings from time to time.
+### Worked example 7: the young die first
+Collecting everything takes 200 ms for 1 GB. A film shows a picture every 16 ms. How can one hide the pause?
+Step 1. Most things die young: a text for one line, a number on the way.
+Step 2. So keep a small room of 8 MB for the new ones and tidy up only there: $200\cdot\frac8{1000}=1.6$ ms.
+Step 3. What survives some rounds moves to the large room, which is tidied seldom, and in small pieces beside the running program.
+### Going deeper: the woman who was told it could not be done
+In 1952 Grace Hopper had a program running that put together other programs from pieces. "Nobody would touch it," she said later. "They told me computers could only do arithmetic." In 1957 John Backus's team at IBM finished Fortran after three years. Programmers did not believe that a machine could write code as good as theirs. It came within a fifth or so. A program of 1000 lines shrank to 47. Ken Thompson later gave the strangest thought on this. In his lecture for the Turing Award, printed in 1984, he showed how to put a back door into a compiler so that it puts the back door into **each new version of itself**, while the source code looks perfectly clean. You cannot trust code that you did not wholly make yourself, he said. Today people build the same compiler in two independent ways and compare, bit by bit.
+!exam When you draw the tree of an expression: the operation done **last** is at the top.
+>>>
+F: \text{source}\to\text{words}\to\text{tree}\to\text{checked}\to\text{machine code} :: the rooms of a compiler
+F: r=\max(r_1,r_2)\ \text{or}\ k+1\ \text{if both are }k :: registers needed for a tree
+F: \text{reachable}=\text{alive} :: what a garbage collector keeps
+W: "A compiled program cannot have mistakes any more." Only mistakes of form and type are found.
+W: "A language with garbage collection has no leaks." What you keep in a list for ever is reachable for ever.
+W: Speeding up by hand before measuring. Mostly the slow place is somewhere else.
+N: [2] How many words does a lexer find in `x1 = (y + 10) * y`? = 9 ~ 0.036
+N: [2] How many registers does $((a+b)\cdot(c+d))-((e+f)\cdot(g+h))$ need? = 4 ~ 0.016
+N: [2] How many multiplications are left of $3\cdot10^6$ if two of three per round are moved out of the loop (count those two once)? Give your answer to 3 significant figures. = 1000000.0 ~ 6000.0
+N: [2] A loop takes 80% of the time. It is made 100 times faster. How many times faster is the whole? Give your answer to 3 significant figures. = 4.80769 ~ 0.006
+N: [2] A program loses 4 kB per click. After how many clicks is 1 GB ($10^6$ kB) gone? = 250000 ~ 1000.0
+N: [2] A call costs 2 ns, the work inside 1 ns. How many times faster is it if the call is copied in (no cost for the call)? = 3 ~ 0.012
+N: [2] Of 1000 objects 5% are alive. Copying one costs 50 ns, freeing the rest nothing. How many µs? = 2.5 ~ 0.01
+N: [2] How deep is the tree of $a+b+c+d+e$ read from the left (number of $+$ on the longest way)? = 4 ~ 0.016
+N: [2] A push of 100 pound-seconds is read as newton-seconds. How many newton-seconds were missing? Give your answer to 3 significant figures. = 344.8 ~ 0.6
+C: [1] Which room finds `x = 3 +* 4`? | lexer | *parser | checker | generator | The words are fine, their order is not.
+C: [2] And `"hello" / 2` in Java? | lexer | parser | *checker | none | The form is right, the types do not fit.
+C: [2] A JIT is often quicker after some seconds, because | the computer warms up | *it has seen what is used most and compiled it | memory is full | it skips steps | Watch, then translate.
+C: [2] Counting pointers fails for | long lists | *rings | trees | numbers | They keep each other alive.
+C: [2] The compiler may not move $f(x)$ out of a loop if | $x$ is large | *$f$ prints something or changes data | $f$ is short | the loop is long | It would no longer mean the same.
+C: [2] A tree makes brackets needless, since | it is flat | *the order is in its shape | it has no operators | machines ignore them | Deeper is earlier.
+C: [2] Use after free means that a program | is slow | *reads memory that already belongs to something else | never ends | is out of date | One of the most frequent doors for attackers.
+X: [2] A share $p$ of the time is made $s$ times faster. How many times faster is the whole? (in p,s) = 1/((1-p)+p/s)
+X: [2] A full binary tree has $2^k$ leaves. How many registers does it need? (in k) = k+1
+Q: [4] Describe what a compiler does with the line `area = width * heigth` if the last word is misspelt, room by room.
++ lexer: five words, all fine :: lexer|words|fine
++ parser: a proper tree :: parser|tree|proper
++ checker: name `heigth` is unknown, an error :: check|unknown|not declared|name
++ in Python only when the line is run :: Python|run|later
+A: The lexer finds five words and is content, for heigth is a possible name. The parser builds a proper tree of an assignment with a product. The checker looks the name up in its table, does not find it, and reports an unknown name with the line, before anything runs. In Python this comes only when the line is executed, perhaps weeks later with a customer.
+Q: [3] Why can a language with a garbage collector still run out of memory?
++ it frees only what cannot be reached :: reach
++ lists that only grow keep everything :: list|grow|keep|cache
++ the programmer must let go :: let go|remove|delete|clear
+A: The collector frees only what can no longer be reached. If a program puts each visitor into a list and never removes one, all of them can still be reached through the list, although nobody will ever look at them. The collector cannot know that. So the programmer has to remove them.
+
+
+== cs-4-2
+S: You type a question and in a third of a second a thousand machines have worked for you. During that time one of them probably broke, and you did not notice. In a building as large as ten football fields something fails each hour. How does one build something reliable from unreliable parts? The answer is older than computers: with copies, and with votes.
+<<<
+## Everything breaks
+### Worked example 1: a disk a day
+A data centre has 100 000 disks. Each fails with a chance of 1.5% per year. How many per day? What if there are three copies of each piece?
+Step 1. $\frac{100\,000\cdot0.015}{365}=4.11$ per day.
+Step 2. A broken one is copied again within an hour from the others. To lose data both others must fail in that hour: $\left(\frac{0.015}{8760}\right)^2\approx3\cdot10^{-12}$ for each failure.
+Step 3. 1500 failures a year: once in some $10^8$ years. In truth it is worse, since failures come together: one power cut, one wrong command. So the copies lie in different buildings.
+!thm The slowest decides | If a page needs answers from $n$ machines and each is slow with the chance $p$, the page is slow with the chance $1-(1-p)^n$.
+### Worked example 2: one in a hundred
+Each machine is slow in 1% of cases. A search asks 100 of them. How often is it slow? What helps?
+Step 1. $1-0.99^{100}=63.4$%.
+Step 2. So what is rare for one is normal for all.
+Step 3. Ask a second copy as well if the first has not answered after the time in which 95% do. That costs 5% more work, and now both must be slow: 1 in 10 000 or so. $1-0.9999^{100}=1\%$.
+## Working together
+!def MapReduce | **Map**: each machine turns its piece into pairs (key, value). **Shuffle**: equal keys go to the same machine. **Reduce**: it adds up.
+### Worked example 3: count all words
+1000 machines count the words of 100 TB. Each reads 200 MB per second. How long does it take? One alone?
+Step 1. Each has 100 GB: $\frac{10^{11}}{2\cdot10^8}=500$ s.
+Step 2. Alone: $500\,000$ s, about 6 days.
+Step 3. Then the pairs are sent: (the, 5 000 000), (whale, 3) and so on. If each machine adds up its own words **before** sending, almost nothing has to travel. If one machine dies, its piece is simply done again elsewhere.
+!thm Amdahl's limit | If the share $s$ of the work cannot be split, no number of machines makes it more than $\frac1s$ times faster.
+### Worked example 4: 5%
+5% of a job must be done in a row. How much faster is it with 20 machines, with 1000?
+Step 1. 20: $\frac1{0.05+0.95/20}=10.3$.
+Step 2. 1000: $\frac1{0.05+0.00095}=19.6$. The limit is 20.
+Step 3. So 980 machines more bring only a factor of 2. First shrink the 5%, then buy.
+## Who is right?
+Two copies of your account say 100 and 80. Which one is true?
+!def Quorum | Of $n$ copies write to $w$ and read from $r$. If $w+r>n$, each reading meets at least one copy with the newest value.
+### Proof
+If the readers met none of the $w$, all $r$ would be among the other $n-w$. So $r\le n-w$, against $w+r>n$. $\blacksquare$
+### Worked example 5: five copies
+$n=5$, $w=r=3$. How many machines may fail? What about $w=5,r=1$?
+Step 1. Any 3 of 5 are enough: 2 may fail.
+Step 2. $w=5$, $r=1$: reading is quick and always right, but no writing if even one is broken.
+Step 3. And if the net is cut into parts with 3 and 2? The 3 go on, the 2 must stop. If both went on there would be two truths. **CAP**: when the net is cut, one has to choose between answering always and answering rightly. A bank stops. A shop's basket goes on and sorts it out later.
+!fig {"t":"draw","h":190,"e":["box 192 22 196 76 red","box 52 30 196 60 blue","disc 80 60 20 t","disc 150 60 20 t","disc 220 60 20 t","disc 290 60 20 dim","disc 360 60 20 dim","text 100 116 blue |written to these 3","text 330 126 red |read from these 3","arrow 220 150 220 90 gold","text 220 168 gold |at least one is in both"]} | Five copies, three written, three read. They must overlap.
+### Worked example 6: one leader
+Programs like **Raft** choose a leader by vote. Each machine votes once per term. Why can there never be two leaders in one term?
+Step 1. A leader needs more than half: 3 of 5.
+Step 2. Two leaders would need 6 votes, but there are only 5.
+Step 3. If the votes split (2, 2, 1), nobody wins, and each waits for a **random** time before the next try, so one is mostly first. Again a coin helps.
+## A machine for pictures
+### Worked example 7: a game in 16 milliseconds
+A screen has 3840·2160 points and is drawn 60 times a second. A graphics card does $10^{13}$ steps a second. How many are there for each point?
+Step 1. $3840\cdot2160\cdot60=5.0\cdot10^8$ points per second.
+Step 2. $\frac{10^{13}}{5\cdot10^8}=20100$ steps.
+Step 3. That is plenty, because each point is worked out **by itself**: 4000 small workers side by side that all do the same step on other data. The same is true of the big tables of numbers in machine learning. So a part made for games came to drive the age of artificial intelligence.
+### Going deeper: the clock on the wall
+Two purchases of the last ticket, one in Tokyo and one in Paris: which was first? The clocks of two computers differ by some milliseconds, so one cannot simply compare times. In 1978 Leslie Lamport gave a surprising answer: do not ask for the time, only for cause. Each machine counts its own events. Each message carries the count, and the one who gets it sets his own to more than that. Then a cause always has a smaller number than its effect. He was thinking of Einstein: in relativity too, "at the same time" has no meaning for far places, only "could this have caused that?". Google went the other way in 2012, put atomic clocks and satellite receivers in its data centres, and made the clock honest: it says not "it is 12:00:00.000" but "it is between this and that". Before a purchase is confirmed the machine simply waits until the doubt has passed, a few milliseconds. Admitting what one does not know can be a very practical thing.
+!exam For quorums check two lines: $w+r>n$ (reading sees the newest) and $w>\frac n2$ (two writings cannot happen side by side).
+>>>
+F: 1-(1-p)^n :: chance that at least one of n is slow
+F: \frac1{s+\frac{1-s}n} :: Amdahl: how much faster with n machines
+F: w+r>n :: each reading meets the newest value
+W: "More machines are always faster." The part in a row sets the limit, and talking costs time.
+W: "Three copies in one room are safe." One fire, one loss.
+W: "The cloud is not a place." It is a hall with a fence, much power and much water.
+N: [2] 20 000 disks, 2% fail per year. How many per week? (52 weeks) Give your answer to 3 significant figures. = 7.69231 ~ 0.006
+N: [2] $p=0.5\%$, 200 machines. How many percent of the pages are slow? Give your answer to 3 significant figures. = 63.3042 ~ 0.06
+N: [2] 10% in a row, 30 machines. How many times faster? Give your answer to 3 significant figures. = 7.69231 ~ 0.006
+N: [2] And the limit for any number of machines? = 10 ~ 0.04
+N: [2] $n=7$, $w=4$. How large must $r$ be at least? = 4 ~ 0.016
+N: [2] How many of 7 machines may fail if more than half are needed? = 3 ~ 0.012
+N: [2] 500 machines read 50 TB at 250 MB/s each. How many seconds? = 400 ~ 1.6
+N: [2] A full HD picture has 1920·1080 points. How many million points per second at 120 pictures? Give your answer to 3 significant figures. = 248.832 ~ 0.6
+N: [2] A machine is up 99% of the time. Two independent copies: how many hours a year are both down? (8760 h) = 0.876 ~ 0.0035
+C: [1] Large systems are reliable, because | their parts never fail | *they expect failures and have copies | they are new | someone watches | Built from unreliable parts.
+C: [2] Before the shuffle each machine adds up its own words, in order to | be exact | *send less over the net | save power | sort them | The net is the narrow place.
+C: [2] The net is cut. A bank should | go on in both parts | *stop the smaller part | delete one | flip a coin | Else two truths.
+C: [2] A graphics card is good at | long chains of decisions | *the same step on very many data | reading files | small programs | Side by side.
+C: [2] $n=3$, $w=1$, $r=1$ is quick, but | impossible | *one may read an old value | nothing is stored | needs a leader | $1+1<3$.
+C: [2] Lamport's counters tell | the exact time | *an order in which causes come before effects | who is quicker | the distance | No clock needed.
+C: [2] Four machines instead of three with "more than half" stand | two failures | *one failure, as three do | none | three | Half of four is not more than half, so 3 are needed.
+X: [2] How many of $n$ machines ($n$ odd) may fail if more than half must live? (in n) = (n-1)/2
+X: [2] The share $s$ cannot be split. How much faster with $n$ machines? (in s,n) = 1/(s+(1-s)/n)
+Q: [4] Explain why an answer from 100 machines is often slow although each is slow only once in a hundred times, and name a cure.
++ the page waits for the slowest :: slowest|wait|all
++ chance that all are quick is $0.99^{100}$, about 37% :: 37|0.99|all quick
++ so 63% are slow :: 63|most|two thirds
++ ask a second copy if one is late :: second|copy|again|twice
+A: The page is ready only when the last machine has answered. The chance that all hundred are quick is 0.99 to the power of 100, about 37%, so nearly two thirds of all pages wait for at least one slow machine. A cure is to send the question to a second copy when an answer is late, and take whichever comes first. It is rare that both are slow.
+Q: [3] Why does one take 3, 5 or 7 machines to vote and not 4 or 6?
++ more than half are needed :: half|majority
++ 4 need 3, so stand one failure, like 3 machines :: one failure|same|3
++ the extra one costs and brings nothing; ties are possible :: cost|nothing|tie
+A: A vote needs more than half. With three machines this is two, so one may fail. With four it is three, so again only one may fail. The fourth costs money and one more message each time and brings no safety. An even number can also split into equal halves, so that nobody has a majority.

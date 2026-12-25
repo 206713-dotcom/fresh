@@ -1,0 +1,29 @@
+{
+ "course": "tc",
+ "part": "tc-b",
+ "files": [
+  "src/tc2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "Information and space",
+   "lectures": [
+    {
+     "id": "tc-4-1",
+     "code": "4.1",
+     "title": "How much is in a message?",
+     "blurb": "Entropy, compression and the shortest description",
+     "mins": 50
+    },
+    {
+     "id": "tc-4-2",
+     "code": "4.2",
+     "title": "Memory, and games of two",
+     "blurb": "Space, alternation and what lies above NP",
+     "mins": 45
+    }
+   ]
+  }
+ ]
+}
