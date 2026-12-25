@@ -3,7 +3,7 @@
      Atlas.svg(id, o)       a still drawing of one course (cards, headers), as inline SVG
      Atlas.globe(host, o)   the celestial globe the home page opens on: a canvas the student can spin
    A new course needs a shape in SHAPE (lines through points from -1 to 1, y upwards, in the order of its lectures) and a place
-   on the globe in PLACE [column 0-9, row 0-2]. The globe draws at most 30 frames a second, only while it is on the screen, and
+   in ORDER, beside the others of its section. The globe draws at most 30 frames a second, only while it is on the screen, and
    does not turn by itself for reduced motion. */
 (function () {
   'use strict';
@@ -41,18 +41,39 @@
     gm: [[[-.55, -.9], [.6, -.9], [.45, -.55], [.55, .1], [.35, .62], [-.02, .8], [-.08, 1], [-.28, .72], [-.72, .2], [-.6, -.02], [-.28, .1], [-.05, .08], [-.4, -.55], [-.55, -.9]]],
     ec: [[[-.9, .85], [.9, -.75]], [[-.9, -.75], [.9, .85]], [[-1, .95], [-1, -.92], [1.02, -.92]]],
     ph: [ring(0, .3, .58, 24, -Math.PI * .32, Math.PI * 1.32), [[-.32, -.2], [-.24, -.55], [.24, -.55], [.32, -.2]], [[-.22, -.74], [.22, -.74]], [[-.12, -.94], [.12, -.94]]],
+    aa: [ring(0, 0, .95, 12), ring(0, 0, .95, 12).slice(0, 12).map((q, i, a) => a[i * 5 % 12]).concat([ring(0, 0, .95, 12)[0]])],
+    nt: [[[0, 0], [.22, 0], [.22, .22], [-.22, .22], [-.22, -.22], [.46, -.22], [.46, .46], [-.46, .46], [-.46, -.46], [.7, -.46], [.7, .7], [-.7, .7], [-.7, -.7], [.94, -.7], [.94, .9]]],
+    to: [curve(t => [(Math.sin(t) + 2 * Math.sin(2 * t)) * .34, (Math.cos(t) - 2 * Math.cos(2 * t)) * .34 - .06], 0, TAU, 54)],
+    sa: [[[-1, -.85], [1, -.85]], [[-.9, -.85], [-.9, -.45], [-.54, -.45], [-.54, -.85]], [[-.54, -.45], [-.54, .2], [-.18, .2], [-.18, -.85]], [[-.18, .2], [-.18, .85], [.18, .85], [.18, -.85]], [[.18, .4], [.54, .4], [.54, -.85]], [[.54, -.3], [.9, -.3], [.9, -.85]]],
+    gc: [ring(0, 0, .98, 5), ring(0, 0, .48, 5).map((q, i, a) => a[i * 2 % 5]).concat([[0, .48]]), ...ring(0, 0, 1, 5).slice(0, 5).map(q => [[q[0] * .48, q[1] * .48], [q[0] * .98, q[1] * .98]])],
+    fo: [curve(x => [x, .72 * (Math.sin(x * 6) + Math.sin(x * 18) / 3 + Math.sin(x * 30) / 5)], -1.05, 1.05, 90), [[-1.05, 0], [1.05, 0]]],
+    qm: [curve(t => [.68 * Math.cos(t), .12 + .72 * Math.sin(t)], Math.PI, TAU, 22), [[-.68, .12], [-.68, .62], [-.86, .72]], [[.68, .12], [.68, .62], [.86, .72]], [[0, .98], [0, -.98]]],
+    ow: [curve(t => [.62 * Math.cos(t) - .4, .98 * Math.sin(t)], -.8, .8, 14).concat(curve(t => [-.62 * Math.cos(t) + .46, .98 * Math.sin(t)], .8, -.8, 14)), [[-1.05, .42], [0, .42], [1.02, -.12]], [[-1.05, 0], [1.02, 0]], [[-1.05, -.42], [0, -.42], [1.02, .12]]],
+    as: [curve(t => [(.08 + .135 * t) * Math.cos(t), (.05 + .085 * t) * Math.sin(t)], 0, TAU * 1.05, 34), curve(t => [-(.08 + .135 * t) * Math.cos(t), -(.05 + .085 * t) * Math.sin(t)], 0, TAU * 1.05, 34)],
+    pn: [curve(t => [.5 * t * Math.cos(1.6 * t), .5 * t * Math.sin(1.6 * t)], 0, 2, 18), curve(t => [-.46 * t * Math.cos(1.2 * t), .46 * t * Math.sin(1.2 * t)], 0, 2.1, 18), curve(t => [-.3 * t, -.42 * t + .05 * t * t], 0, 2.6, 10), curve(t => [.42 * t, -.36 * t - .03 * t * t], 0, 2.1, 10), [[0, 0], [.12, .98]]],
+    fl: [curve(t => { const x = .5 + .5 * Math.cos(t), y = (t < Math.PI ? .62 : -.18) * Math.sqrt(x) * (1 - x) * 1.5; return [x * 1.7 - .85, y - .2 * x]; }, 0, TAU, 40), curve(x => [x, .62 * Math.exp(-(x + .3) * (x + .3) * 2) + .2 - .16 * x], -1.05, 1.05, 24), curve(x => [x, -.42 - .16 * x], -1.05, 1.05, 14)],
+    se: [[[-1, -.4], [1, -.4], [.6, .42], [-.6, .42], [-1, -.4]], [[-.6, .42], [-.33, -.4], [0, .42], [.33, -.4], [.6, .42]]],
+    el: [[[-1, .3], [-.62, .3], [-.52, .56], [-.36, .04], [-.2, .56], [-.04, .04], [.1, .3], [1, .3], [1, -.18]], [[.7, -.18], [1.05, -.18]], [[.7, -.36], [1.05, -.36]], [[.88, -.36], [.88, -.8], [-1, -.8], [-1, .3]]],
+    pc: [[[-.24, .95], [.24, .95]], [[-.16, .95], [-.16, .3], [-.78, -.72], [-.66, -.92], [.66, -.92], [.78, -.72], [.16, .3], [.16, .95]], [[-.5, -.28], [.5, -.28]]],
+    ge: [[[0, -.98], [0, -.4]], [[0, -.4], [-.55, .1], [-.85, .92]], [[-.55, .1], [-.38, .92]], [[0, -.4], [.4, 0], [.1, .5], [-.02, .92]], [[.1, .5], [.32, .92]], [[.4, 0], [.72, .4], [.62, .92]], [[.72, .4], [.98, .92]]],
+    ne: [ring(-.5, .3, .22, 12), [[-.62, .5], [-.82, .95]], [[-.72, .32], [-1.05, .42]], [[-.68, .16], [-.95, -.2]], [[-.44, .52], [-.3, .92]], curve(t => [-.32 + 1.05 * t, .18 - .75 * t + .24 * Math.sin(t * 7)], 0, 1, 20), [[.73, -.41], [1.02, -.28]], [[.73, -.41], [.98, -.7]], [[.73, -.41], [.7, -.88]]],
+    hp: [curve(t => [.058 * 16 * Math.pow(Math.sin(t), 3), .06 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) + .08], 0, TAU, 40), [[-.62, .05], [-.25, .05], [-.1, .4], [.08, -.36], [.22, .05], [.62, .05]]],
+    cl: [curve(t => [-.52 + .4 * Math.cos(t), .1 + .36 * Math.sin(t)], 4.5, 1.2, 14).concat(curve(t => [.08 + .46 * Math.cos(t), .4 + .46 * Math.sin(t)], 2.7, .25, 14), curve(t => [.62 + .36 * Math.cos(t), .08 + .34 * Math.sin(t)], 1.5, -1.6, 12), [[-.6, -.25]]), [[-.4, -.45], [-.52, -.85]], [[.05, -.45], [-.07, -.85]], [[.5, -.45], [.38, -.85]]],
+    cs: [[[-.6, -.6], [.6, -.6], [.6, .6], [-.6, .6], [-.6, -.6]], [[-.28, -.28], [.28, -.28], [.28, .28], [-.28, .28], [-.28, -.28]], ...[-.35, 0, .35].flatMap(v => [[[v, .6], [v, .95]], [[v, -.6], [v, -.95]], [[.6, v], [.95, v]], [[-.6, v], [-.95, v]]])],
+    tc: [[[-1.02, .3], [1.02, .3]], [[-1.02, -.2], [1.02, -.2]], ...[-.75, -.25, .25, .75].map(v => [[v, .3], [v, -.2]]), [[0, -.32], [-.24, -.85], [.24, -.85], [0, -.32]]],
+    cr: [ring(-.55, 0, .4, 18, 0, TAU), [[-.15, 0], [1, 0], [1, -.42]], [[.7, 0], [.7, -.32]], ring(-.62, 0, .12, 8)],
+    mc: [ring(0, 0, .82, 14, .35, Math.PI - .35), [[-.95, .5], [-.77, .28], [-.52, .42]], ring(0, 0, .82, 14, Math.PI + .35, TAU - .35), [[.95, -.5], [.77, -.28], [.52, -.42]], [[-.3, -.25], [-.3, .12], [0, .38], [.3, .12], [.3, -.25], [-.3, -.25]]],
+    fi: [[[-1, -.8], [-.62, -.3], [-.35, -.52], [.05, .22], [.32, -.06], [.95, .85]], [[.62, .78], [.95, .85], [.98, .48]], [[-1, -.95], [1, -.95]]],
+    li: [[[-.62, -.95], [-.42, -.42], [-.88, -.32], [-1, 0], [-.95, .55], [-.6, .85], [.6, .85], [.95, .55], [.95, -.05], [.6, -.38], [-.08, -.4], [-.62, -.95]], [[-.5, .42], [.5, .42]], [[-.5, .08], [.2, .08]]],
+    la: [[[0, .95], [0, -.85]], [[-.45, -.85], [.45, -.85]], [[-.78, .62], [0, .75], [.78, .62]], [[-.78, .62], [-1.05, -.05]], [[-.78, .62], [-.5, -.05]], curve(t => [-.775 + .28 * Math.cos(t), -.05 + .26 * Math.sin(t)], Math.PI, TAU, 10), [[.78, .62], [.5, -.05]], [[.78, .62], [1.05, -.05]], curve(t => [.775 + .28 * Math.cos(t), -.05 + .26 * Math.sin(t)], Math.PI, TAU, 10)],
+    po: [[[-1, .3], [0, .92], [1, .3], [-1, .3]], ...[-.72, -.24, .24, .72].map(v => [[v, .3], [v, -.6]]), [[-.95, -.6], [.95, -.6]], [[-1.05, -.85], [1.05, -.85]]],
+    oi: [[[-.42, .9], [-.62, .82], [-.68, .55], [-.68, .2], [-.95, 0], [-.68, -.2], [-.68, -.55], [-.62, -.82], [-.42, -.9]], [[.42, .9], [.62, .82], [.68, .55], [.68, .2], [.95, 0], [.68, -.2], [.68, -.55], [.62, -.82], [.42, -.9]], [[-.3, -.42], [0, .42]], [[0, .42], [.3, -.42]]],
     ofm: [[[-.95, -.8], [.95, -.8]], curve(t => [-.9 + 1.8 * t, -.8 + 6.4 * t * (1 - t)], 0, 1, 28), [[-.9, -.8], [-.35, .55]]],
     'oly-ps': [[[-.98, -.72], [.98, -.72], [.12, .95], [-.98, -.72]], ring(.03, -.19, .52, 26)],
     'oly-proof': [[[-1, -.7], [-1, .42], [-.5, -.05], [0, .85], [.5, -.05], [1, .42], [1, -.7], [-1, -.7]], [[-1, -.42], [1, -.42]]],
   };
-  const PLACE = {
-    calc1: [0, 1], calc2: [1, 1], calc3: [2, 1], linalg: [0, 0], prob: [1, 0], de: [2, 0], cx: [0, 2], ra: [1, 2], pa: [2, 2],
-    cm: [3, 1], em: [3, 0], th: [3, 2], rq: [4, 1], ht: [4, 0],
-    st: [5, 0], ea: [5, 2], oc: [5, 1], bi: [6, 1], br: [6, 2],
-    al: [6, 0], ds: [7, 1], ai: [7, 0], ml: [7, 2],
-    gm: [8, 1], ec: [8, 2], ph: [8, 0],
-    ofm: [9, 1], 'oly-ps': [9, 0], 'oly-proof': [9, 2],
-  };
+  // the order of the courses round the globe, four to a column, so that each part of the sky stays together
+  const ORDER = 'calc1 calc2 linalg calc3 prob de cx ra aa nt to sa gc fo pa cm em th rq qm ow as pn fl se el ht st ea oc bi pc ge ne hp cl br ai al ds ml cs tc cr gm ec mc fi ph li la po oly-proof oly-ps ofm oi'.split(' ');
   const FALLBACK = [ring(0, 0, .8, 8)];
   const shape = id => SHAPE[id] || FALLBACK;
   // n stars spread evenly along the lines of a shape, in order
@@ -94,8 +115,9 @@
     const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); host.prepend(c);
     const g = c.getContext('2d'); if (!g) return { to() { }, stop() { } };
     const sph = (lon, lat) => [Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)];
-    const C = o.courses.filter(x => PLACE[x.id]).map(x => {
-      const [col, row] = PLACE[x.id], lon = (col * 36 + (row === 1 ? 0 : 14)) * D2, lat = [41, 1, -38][row] * D2, sz = [.255, .275, .25][row], m = sph(lon, lat), e = [Math.cos(lon), 0, -Math.sin(lon)], u = [-Math.sin(lat) * Math.sin(lon), Math.cos(lat), -Math.sin(lat) * Math.cos(lon)];
+    const all = o.courses.filter(x => ORDER.includes(x.id)).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id)), step = 360 / Math.ceil(all.length / 4);
+    const C = all.map((x, i) => {
+      const row = i % 4, lon = ((i >> 2) + (row % 2) / 2) * step * D2, lat = [50, 17, -16, -48][row] * D2, sz = Math.min(.25, step * [.0063, .0083, .0083, .0066][row]), m = sph(lon, lat), e = [Math.cos(lon), 0, -Math.sin(lon)], u = [-Math.sin(lat) * Math.sin(lon), Math.cos(lat), -Math.sin(lat) * Math.cos(lon)];
       const put = p => { const v = [0, 1, 2].map(i => m[i] + (e[i] * p[0] + u[i] * p[1]) * sz), l = Math.hypot(...v); return v.map(q => q / l); };
       return { ...x, lon, lat, m, low: put([0, -1.28]), lines: shape(x.id).map(P => P.map(put)), stars: stars(x.id, x.list.length || 7).map(put), rgb: (TINT[x.sec] || TINT.maths)[0], glow: 0 };
     });
@@ -168,5 +190,5 @@
     raf = requestAnimationFrame(loop);
     return { to, stop() { dead = true; cancelAnimationFrame(raf); if (ro) ro.disconnect(); if (io) io.disconnect(); } };
   }
-  window.Atlas = { svg, globe, TINT, has: id => !!(SHAPE[id] && PLACE[id]) };
+  window.Atlas = { svg, globe, TINT, has: id => !!SHAPE[id] && ORDER.includes(id) };
 })();
