@@ -167,3 +167,163 @@ Q: [3] In winter a thermometer on a car and one in the garage next to it show $-
 + metal takes heat away much faster :: faster|conduct|quick
 + so the water freezes at once :: freez|ice
 A: Handle and broom have the same temperature. But metal conducts heat away from the contact very fast, so the thin film of water on the finger cools below 0 °C at once and freezes. Wood takes the heat so slowly that your finger warms the surface, and the water stays liquid.
+
+== th-5-1
+S: Heat an iron nail. At 1043 kelvin, from one degree to the next, it stops sticking to the magnet. No atom has changed. Not one of them knows how warm it is. Each only looks at its neighbours. How can a hundred million million million small habits turn into one sudden decision? The answer is among the most beautiful of the last century: near the edge magnets, boiling water and burning forests all do the **same**, down to the last decimal.
+<<<
+## Energy against number
+!def Ising's model | On a grid stands in each place an arrow, up (+1) or down (−1). Neighbours that agree save energy: $E=-J\sum s_is_j$. That is all.
+### Worked example 1: who wins, order or disorder?
+A line of $N$ arrows, all up. Turn over all beyond one place. What does it cost, what does it bring?
+Step 1. Energy: one pair disagrees now: $+2J$.
+Step 2. Entropy: the break can be in $N$ places: $k\ln N$. Free energy: $\Delta F=2J-kT\ln N$.
+Step 3. For large $N$ always negative. So a **line** never stays in order above $T=0$. Ernst Ising showed this in 1924 and believed that it was the same in all dimensions. That was wrong.
+### Worked example 2: the same in the plane
+Now an island of turned arrows with an edge of length $L$. Cost $2JL$. How many such islands are there?
+Step 1. Going along the edge there are at each step at most 3 ways on: about $3^L$ shapes. Entropy $kL\ln3$.
+Step 2. $\Delta F=L\,(2J-kT\ln3)$. Now both grow with $L$.
+Step 3. So there is a border: below $kT_c\approx\frac{2J}{\ln3}=1.82\,J$ large islands do not pay: order. (Peierls, 1936.) The true value, found by Lars Onsager in 1944 on many pages: $\frac{2}{\ln(1+\sqrt2)}=2.27\,J$. What a good guess!
+## Everybody asks the average
+!thm Mean field | Replace the neighbours by their average $m$: each arrow feels $zJm$ ($z$ neighbours). So $\;m=\tanh\frac{zJm}{kT}$.
+### Worked example 3: solve it with a picture
+When is there an answer other than $m=0$?
+Step 1. The curve $\tanh(x)$ starts with slope 1. The curve in $m$ starts with slope $\frac{zJ}{kT}$. It cuts the line $m$ a second time only if this is **greater than 1**: $kT_c=zJ$.
+Step 2. Just below: $\tanh x\approx x-\frac{x^3}3$ gives $m\approx\sqrt{3\left(1-\frac T{T_c}\right)}$. At 1% below: $0.173$ (more exactly, a hair more).
+Step 3. The order does not jump, but it starts **steeply**: with infinite slope. This is a phase transition of the second kind.
+!fig {"t":"chart","x":[0,1.35],"y":[0,1.12],"lx":"T / Tc","ly":"order m","h":240,"xt":[[0.5,"0.5"],[1,"1"]],"yt":[[1,"1"]],"c":[{"p":[[0.02,1],[0.2,1],[0.3,0.997],[0.4,0.985],[0.5,0.957],[0.6,0.907],[0.7,0.829],[0.8,0.71],[0.85,0.63],[0.9,0.525],[0.95,0.38],[0.98,0.243],[1,0]],"col":"red"},{"p":[[1,0],[1.3,0]],"col":"red"}],"pts":[{"x":1,"y":0,"col":"gold","lab":"here it lets go","dx":-108,"dy":-14}]} | How strongly the nail is a magnet. Near the edge two hundredths of the temperature decide about a quarter of the whole order.
+## At the edge
+### Worked example 4: a hundredth in the exponent
+Write $m\propto(T_c-T)^\beta$. Mean field: $\beta=\frac12$. A measurement on a magnet: 1% below $T_c$: 0.36; 0.1% below: 0.17. What is $\beta$?
+Step 1. $\beta=\frac{\ln(0.36/0.17)}{\ln10}=0.326$.
+Step 2. Not one half, but about one third. In three dimensions one finds $0.326$ again and again, in the plane $\frac18$.
+Step 3. And now the wonder: the difference in density between water and steam near its critical point goes with **the same** 0.326. And so do mixtures of two oils, and certain alloys. **Universality**: only the dimension counts and what kind of thing is being ordered.
+### Worked example 5: why the small things do not matter
+Kenneth Wilson, 1971: look from further away. Put 3 by 3 arrows together in a block and let the majority decide. What becomes of $T$?
+Step 1. Below $T_c$: single mistakes vanish: the picture looks **colder**. Above: order in small patches vanishes: it looks **hotter**.
+Step 2. Exactly at $T_c$: from further away it looks the same. Islands of all sizes, in islands of all sizes.
+Step 3. So one computes how fast one runs away from this point at each step, and gets the exponents. All details that vanish on the way (which atom? which grid?) can play no part. That is why it is the same number for water and for iron.
+### Worked example 6: will the forest burn?
+A tree stands in each square with the chance $p$. Fire jumps to the four neighbours. How dense may the forest be?
+Step 1. As a tree: from each burning square lead 3 new ways; it goes on if $3p>1$, so $p>\frac13$. In truth ways meet again, so it needs more.
+Step 2. Computed: $p_c=0.5927$. At 0.55 a fire burns out nearly always; at 0.63 it nearly always gets through.
+Step 3. So a small part of all trees (firebreaks) saves the whole. The same sum decides whether water gets through coffee, a plastic becomes solid, and a rumour gets round. Whoever only takes averages does not see the edge coming.
+### Going deeper: the milk in the tube
+In 1869 Thomas Andrews in Belfast heated carbonic acid in a closed glass tube, half liquid, half gas. The border between them got fainter, and at 31 °C it was gone: no boiling, no jump, just gone. Just at this point clear matter becomes white like milk. This **critical opalescence** puzzled everyone for forty years. Smoluchowski and Einstein found the reason: at the edge it costs hardly anything to be a little denser here and thinner there. So there are clouds and holes in all sizes, also in the size of light waves, and at these the light is scattered. Einstein's paper of 1910 about it explains in passing why the sky is blue. You can see the milk with your own eyes for a moment: that is what "islands of all sizes" looks like. And Onsager? He wrote the exact formula for the order in the plane on a blackboard at a conference in 1948, without a word on how he had got it. It took until 1952 before C. N. Yang could prove it, in what he called the longest calculation of his career. Onsager had found it, and had not thought it worth mentioning that he could not prove one step.
+!exam Compare energy and entropy: how does each grow with the size of the disturbance? The same way → there is an edge. For exponents: ratios and logarithms.
+>>>
+F: \Delta F=\Delta E-T\,\Delta S :: order saves energy, disorder has more ways
+F: m=\tanh\frac{zJm}{kT},\quad kT_c=zJ :: mean field for a magnet
+F: m\propto(T_c-T)^\beta :: how the order dies at the edge
+W: "At the critical point it boils violently." On the contrary: there the difference between liquid and gas vanishes, and no bubbles arise.
+W: "Mean field is wrong, so useless." It gives the right picture, and nearly the right $T_c$ if there are many neighbours. Only the exponents are wrong.
+W: "Large systems average everything out." Not at the edge: there one flip can be felt all the way across.
+N: [2] In a line of Ising arrows $J=kT$. How long must it be for a break to pay ($\Delta F=0$)? Give your answer to 3 significant figures. = 7.38906 ~ 0.006
+N: [2] Mean field with 6 neighbours: how large is $kT_c/J$? = 6 ~ 0.024
+N: [2] Mean field: $m$ at 3% below $T_c$, by the root formula? = 0.3 ~ 0.0012
+N: [2] $\beta=\frac18$: by what factor does $m$ fall if one gets 256 times nearer to $T_c$? = 2 ~ 0.008
+N: [2] $m$ falls from 0.50 to 0.25 while $T_c-T$ falls from 8 K to 1 K. $\beta$? Give your answer to 3 significant figures. = 0.333333 ~ 0.0006
+N: [2] A forest of 100 by 100 squares with $p=0.5927$: how many trees are that, about? Give your answer to 3 significant figures. = 5927.0 ~ 6.0
+N: [2] In blocks of 3 by 3 arrows each is wrong with 10%. How likely is it that the majority of a block is wrong, in %? Give your answer to 3 significant figures. = 0.089092 ~ 6e-05
+N: [2] Iron: $T_c=1043$ K. How large is $kT_c$, in meV? Give your answer to 3 significant figures. = 89.8887 ~ 0.06
+N: [2] How many arrangements have 20 arrows, in millions? Give your answer to 3 significant figures. = 1.04858 ~ 0.006
+C: [1] In Ising's model neighbours save energy when they | differ | *agree | are up | are down | For J greater than zero.
+C: [2] A line of arrows has no order above zero because | it is too short | *a break costs a fixed amount but can be in very many places | arrows are weak | heat is lost | Entropy wins.
+C: [2] In the plane order is possible because | there is more room | *the cost of an island grows with its edge | arrows are larger | it is colder | Cost and entropy both go with L.
+C: [2] Universality means that | all matter is the same | *very different systems have the same exponents at the critical point | $T_c$ is always the same | all magnets are iron | Not the temperatures, the exponents.
+C: [2] Seen from further away a system just below $T_c$ looks | hotter | *more ordered | the same | empty | Single mistakes vanish.
+C: [2] Critical matter is milky since | it boils | *its density fluctuates at the size of light waves | it is dirty | it freezes | Islands of all sizes.
+C: [2] At $p$ a little below $p_c$ a forest fire | always goes through | *nearly always dies out | never starts | burns half | An edge, not a slope.
+X: [2] Mean field, $z$ neighbours, coupling $J$: at which $kT$ does the order vanish? (in z,J) = z*J
+X: [2] The free energy of an island with the edge $L$ in the plane, with $t=kT$? (in L,J,t) = L*(2*J-t*ln(3))
+Q: [4] Explain why a one-dimensional chain is never ordered but a plane can be.
++ energy of a break in a line fixed 2J :: fixed|2J|constant|same cost
++ number of places grows, entropy k ln N :: places|ln|entropy|many
++ in the plane the cost grows with the edge :: edge|grows|boundary|perimeter
++ so there is a temperature below which order wins :: temperature|below|critical|T_c
+A: In a chain one break costs the fixed energy 2J, however long the chain is, but it can sit in N places, so that the entropy k ln N gets as large as one likes. Breaks therefore always pay. In the plane one has to draw a border around an island, and its cost grows with its length. The entropy of the possible shapes grows with the length as well. Which is larger depends only on the temperature, and so there is a critical temperature below which order remains.
+Q: [3] What is meant by saying that at the critical point the picture looks the same from further away?
++ clusters of all sizes :: all sizes|every size|islands
++ no typical length :: no typical|no scale|no length|scale
++ below more ordered, above more disordered when zooming out :: below|above|zoom|further
+A: At this point there are islands of up arrows in every size, with islands of down arrows in them, and so on. There is no typical size by which one could tell how much one has enlarged the picture. Below the critical temperature a view from further away would look tidier, above it more random; only exactly there it stays the same.
+
+
+== th-5-2
+S: Stretch a rubber band quickly and hold it to your lip: it is warm. Let it go: cool. Hang a weight on it and heat it with a hairdryer. Everything gets longer when it is heated, so the weight sinks? It **rises**. No atom in the rubber is pulled out of its place. The band pulls only because there are more ways to be crumpled than to be straight. This is a force made out of nothing but counting. And the same force keeps you upright, for it fills your cells.
+<<<
+## A rope of random steps
+### Worked example 1: how large is a crumpled chain?
+A rubber molecule: 1000 links of 0.8 nm, each pointing anywhere. How long is it, stretched and at rest?
+Step 1. Stretched: 800 nm.
+Step 2. At rest: a walk with random steps: $\sqrt N\,b=\sqrt{1000}\cdot0.8=25.3$ nm.
+Step 3. So it can get some 30 times longer without any bond being stretched. No metal can do this: steel breaks at one per cent.
+!thm Entropic spring | For ends at the distance $x$ there are fewer ways: $S=S_0-\frac{3kx^2}{2Nb^2}$. The energy does not change, so the force is $\;f=-T\frac{dS}{dx}=\frac{3kT}{Nb^2}\,x$.
+### Worked example 2: the spring that gets stiffer with heat
+What is the spring constant at 300 K? What does the hairdryer do?
+Step 1. $\frac{3kT}{Nb^2}=\frac{3\cdot4.14\cdot10^{-21}}{6.4\cdot10^{-16}}=19.4\cdot10^{-6}$ N/m.
+Step 2. It is proportional to $T$! At 350 K one sixth stiffer. Under the same weight the band gets **shorter**.
+Step 3. Stretch it quickly: fewer ways for the chain, so entropy has to go somewhere: into the shaking. It gets warm. A steel spring does the opposite of all this, since it stores **energy**.
+### Worked example 3: from one chain to the band
+A cubic metre with $n$ chain pieces between the knots has the stiffness $G=nkT$. A soft rubber: $G=0.4$ MPa. How many links lie between two knots?
+Step 1. $n=\frac{4\cdot10^5}{4.14\cdot10^{-21}}=9.66\times10^{25}$ per m³.
+Step 2. Density 920 kg/m³: each piece weighs $\frac{920}{9.66\cdot10^{25}}=9.5\cdot10^{-24}$ kg, or $5740$ g/mol.
+Step 3. One unit of rubber has 68 g/mol: about 84 units between two knots of sulphur. Charles Goodyear found these knots in 1839, when a piece of his mixture fell on a hot stove. The formula $p=nkT$ is that of a gas. In a way rubber **is** a gas, with strings on.
+## Water that wants in
+!thm Osmosis (van 't Hoff) | A wall lets water through but not what is dissolved. There the pressure is higher by $\Pi=cRT$, with $c$ particles in mol/m³. The formula of a gas once more.
+### Worked example 4: your blood and the sea
+Blood: 290 mol/m³ of particles. Sea: 1100. What pressures? What does it take to make drinking water?
+Step 1. Blood at 310 K: $290\cdot8.314\cdot310=7.47\cdot10^5$ Pa: over seven atmospheres! In pure water a red blood cell bursts.
+Step 2. Sea at 290 K: $26.5\cdot10^5$ Pa. Press harder than this and the water runs backwards, out of the salt: **reverse osmosis**.
+Step 3. At least $\Pi V=0.737$ kWh for a cubic metre. Good plants use about 3. Below 0.74 no engineer will ever get, however clever.
+!fig {"t":"draw","h":240,"e":["path 60 60 60 200 230 200 230 100","path 250 100 250 200 420 200 420 60","box 62 120 166 78 blue","box 252 82 166 116 t","dash 240 70 240 210 gold","disc 280 110 4 red","disc 310 150 4 red","disc 345 120 4 red","disc 380 165 4 red","disc 400 105 4 red","disc 300 180 4 red","disc 360 185 4 red","arrow 205 160 275 160 blue","text 145 145 blue |water","text 340 50 red |salt water stands higher","text 150 54 gold |wall for salt","text 240 226 dim |water goes to where it is mixed more"]} | Water goes through the wall to the salt, until the taller column presses it back. Nobody pulls it: there are only more ways for it to be over there.
+### Worked example 5: how does oil keep away from water?
+Shake oil in water: it separates. One thinks: they repel each other. In truth oil and water attract each other a little. What drives them apart?
+Step 1. Around an oily molecule the water molecules cannot point where they like, or they lose a bond. They form an ordered cage: **less entropy**.
+Step 2. If two oily molecules lie side by side they need less cage. The freed water gains entropy: some 0.1 kJ/mol for each Å² of hidden surface.
+Step 3. A protein hides some 5000 Å² when it folds: 500 kJ/mol. Against it stand the lost freedom of the chain and more. What remains is only about 20 to 60. So a fever of a few degrees counts. Every cell wall in you holds by the disorder of water.
+## What does forgetting cost?
+!thm Landauer (1961) | Whoever **erases** one bit has to give off at least the heat $kT\ln2$.
+### Worked example 6: how far off is your computer?
+At 300 K? A chip does $10^{20}$ such steps a second (all gates together) with 100 W.
+Step 1. $kT\ln2=4.14\cdot10^{-21}\cdot0.693=2.87\cdot10^{-21}$ J.
+Step 2. The least: $10^{20}\cdot2.87\cdot10^{-21}=0.287$ W. So today's chips lie by a factor of some 350 above the limit.
+Step 3. Why erasing and not calculating? A bit that is 0 **or** 1 is made to be 0: two states become one. This entropy must go out. Whoever forgets nothing could, in principle, calculate for free. In 2012 a group in Lyon and elsewhere measured it with a single glass bead in two traps of light: slowly done, just this heat and no less.
+### Going deeper: the demon's bill
+In 1867 Maxwell invented a small being at a small door that lets fast molecules to one side and slow ones to the other. So it would get warm here and cold there, without work. For over a hundred years people tried to say exactly why this does not work. Leo Szilard put a single molecule into a box in 1929: if the demon knows in which half it is, he can put a wall in and let it push: work $kT\ln2$, from heat alone. So knowledge is worth something, in joules! Then he thought that **measuring** must cost it. Everybody believed this for fifty years. In 1982 Charles Bennett of IBM showed that one can measure for free. But the demon has to write down what he saw, and one day his notebook is full. To go on he must erase it, and there comes the bill: $kT\ln2$ for each bit, exactly what he won. In 2010 Japanese physicists let a small bead climb a winding staircase of light by looking at it and closing the door behind it each time. They turned information into work, as had been said. The second law had kept its word. It had only kept its accounts in bits all the time.
+!exam Ask: does the **energy** pull here or the **number of ways**? Test: warm it. If the force grows in proportion to $T$, it is entropy.
+>>>
+F: f=\frac{3kT}{Nb^2}\,x :: force of a crumpled chain
+F: \Pi=cRT :: osmotic pressure, c counts all particles
+F: Q\ge kT\ln2 :: heat for each erased bit
+W: Counting salt once. NaCl gives **two** particles, and so twice the pressure.
+W: "Warm rubber gets longer." Under load it gets shorter. Without load it does swell a little, like everything.
+W: "The salt sucks the water." Nobody sucks. There are more ways, and so on average more water goes over than comes back.
+N: [2] A chain of 400 links of 0.5 nm: size at rest in nm? = 10 ~ 0.04
+N: [2] How many times longer can it be when stretched? = 20 ~ 0.08
+N: [2] A band under constant weight is 20 cm longer than unloaded at 300 K. How many cm at 330 K? Give your answer to 3 significant figures. = 18.1818 ~ 0.06
+N: [2] $G=1.0$ MPa at 300 K. How many mol of chain pieces are in a m³? Give your answer to 3 significant figures. = 400.93 ~ 0.6
+N: [2] Osmotic pressure of 100 mol/m³ NaCl at 298 K, in $10^5$ Pa? Give your answer to 3 significant figures. = 4.95514 ~ 0.006
+N: [2] How high could this pressure hold a column of water, in m? Give your answer to 3 significant figures. = 50.5112 ~ 0.06
+N: [2] Sugar water with 5.0·10⁵ Pa at 300 K. How many mol/m³? Give your answer to 3 significant figures. = 200.465 ~ 0.6
+N: [2] Erasing a gigabyte ($8\cdot10^9$ bits) at 300 K: least heat, in $10^{-11}$ J? Give your answer to 3 significant figures. = 2.29678 ~ 0.006
+N: [2] A chip uses 1.0·10⁻¹⁷ J a step. How many times the limit at 300 K is that? Give your answer to 3 significant figures. = 3483.13 ~ 6.0
+C: [1] A rubber band pulls back because | bonds are stretched | *there are more crumpled than straight states | of glue | atoms attract | Force from entropy.
+C: [2] A loaded rubber band is heated. It gets | longer | *shorter | no different | brittle | Stiffness goes with T.
+C: [2] Quickly stretched rubber gets | cooler | *warmer | lighter | no different | The entropy of the chains goes into shaking.
+C: [2] A red blood cell in pure water | shrinks | *takes in water and bursts | stays | dissolves | Seven atmospheres inside.
+C: [2] Oil and water separate mainly because | they repel each other | *water gains freedom when it has less oily surface around it | oil is lighter | of gravity | The hydrophobic effect.
+C: [2] By Landauer it costs heat to | read a bit | *erase a bit | keep a bit | copy it to an empty place | Two states become one.
+C: [2] Maxwell's demon fails in the end because of | friction at the door | *his notebook, which has to be erased | fast molecules | light | The bill is kT ln 2 for each bit.
+X: [2] Spring constant of a chain, with $t=kT$, $N$ links of length $b$? (in t,N,b) = 3*t/(N*b^2)
+X: [2] The least heat for erasing $n$ bits, with $t=kT$? (in n,t) = n*t*ln(2)
+Q: [4] Why does a weight on a rubber band rise when it is heated, but sink on a steel spring?
++ rubber: entropy, crumpled more ways :: entropy|ways|crumpled|disorder
++ force proportional to T :: proportional|T|temperature|stiffer|stronger
++ steel: bonds, energy :: bond|energy|atoms
++ steel gets a little softer and longer with heat :: softer|expand|longer
+A: Rubber consists of long chains that are crumpled up because there are far more crumpled than straight states. The force comes from this entropy and is proportional to the absolute temperature. Heated, the band pulls harder and lifts the weight. In steel the bonds between atoms are stretched, so the force comes from energy. With heat the atoms move a little apart and the bonds get somewhat softer, so the spring becomes longer.
+Q: [3] Why must one not drink sea water when thirsty?
++ sea is saltier than blood, higher osmotic pressure :: salt|osmotic|concentrat|higher
++ water leaves the cells :: out of|leave|cells|draw
++ kidneys need more water to get rid of the salt than was drunk :: kidney|urine|more water|get rid
+A: Sea water contains almost four times as many dissolved particles as blood. If its salt gets into the blood, the osmotic pressure outside the cells rises and water leaves them. The kidneys can make urine only less salty than the sea, so to get rid of the salt they need more water than one has drunk. One is thirstier afterwards than before.

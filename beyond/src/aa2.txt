@@ -173,3 +173,172 @@ Q: [3] Explain why the only groups with $2p$ elements ($p$ an odd prime) are the
 + $b$ of order 2 sends $a$ to $a^k$ with $k^2\equiv1$ :: k^2|squared
 + $k=1$ gives the cyclic group, $k=-1$ the $p$-gon :: cyclic|flip|-1
 A: Let $a$ have order $p$ and $b$ order 2. $\langle a\rangle$ is half of the group, so it is normal and $bab^{-1}=a^k$. Doing it twice gives $k^2\equiv1$ mod $p$, so $k=1$ or $k=-1$. For $k=1$ all commute and $ab$ has order $2p$: cyclic. For $k=-1$ this is the rule for turns and flips of a $p$-gon.
+
+== aa-5-1
+S: A group is an abstract thing. But let each element be a matrix, so that multiplying elements is multiplying matrices, and suddenly you can reckon with it, with traces and right angles. And then a wonder happens: a group with 24 elements lets itself be described wholly by a square table of 25 numbers. Chemists read from such a table which vibrations of a molecule swallow light, and physicists what particles there can be.
+<<<
+## Elements as matrices
+!def Representation | A homomorphism $\rho:G\to GL_n(\mathbb C)$: each $g$ a matrix, $\rho(gh)=\rho(g)\rho(h)$. $n$ is its **dimension**.
+!def Irreducible | No subspace (but 0 and all) is carried into itself by all $\rho(g)$. These are the atoms: every representation of a finite group is a sum of them (Maschke).
+### Worked example 1: the triangle in three ways
+$S_3$, the six moves of a triangle. Find three representations.
+Step 1. **Trivial**: each $g\mapsto1$. **Sign**: turns $\mapsto1$, flips $\mapsto-1$. Dimension 1.
+Step 2. **Plane**: the real $2\times2$ matrices of the turns and flips of the triangle. Is it irreducible? A line carried into itself by a turn of 120° does not exist. Yes.
+Step 3. Swap three coordinates: dimension 3. The vector $(1,1,1)$ stays: a trivial one splits off, and what is left is the plane. $3=1+2$.
+## One number instead of a matrix
+!def Character | $\chi(g)=\operatorname{tr}\rho(g)$. It is the same on a whole conjugacy class, for $\operatorname{tr}(PAP^{-1})=\operatorname{tr}A$. And $\chi(e)$ is the dimension.
+### Worked example 2: the table of $S_3$
+Classes: $e$ (1), flips (3), turns (2). Write the characters.
+Step 1. Trivial: $1,1,1$. Sign: $1,-1,1$.
+Step 2. Plane: $2,0,-1$, for a flip has the eigenvalues $1,-1$, a turn by 120° the trace $2\cos120°=-1$.
+Step 3. Check: $1^2+1^2+2^2=6$, the size of the group. As many rows as classes. Both always hold.
+!fig {"t":"cells","cw":70,"rows":[{"lab":"class","v":["e","3 flips","2 turns"]},{"lab":"trivial","v":["1","1","1"]},{"lab":"sign","v":["1","−1","1"]},{"lab":"plane","v":["2","0","−1"],"hot":[0]}]} | The character table of the triangle's group. The rows stand at right angles if one counts each class as often as it has members.
+!thm Orthogonality | With $\langle\chi,\psi\rangle=\frac1{|G|}\sum_g\chi(g)\overline{\psi(g)}$: for irreducible ones 1 if they are the same, else 0.
+### Worked example 3: take it apart by reckoning
+The swapping of three coordinates has the character $\pi=(3,1,0)$ (count what stays in place). What is in it?
+Step 1. Trivial: $\frac16(3\cdot1+3\cdot1\cdot1+2\cdot0)=1$.
+Step 2. Sign: $\frac16(3-3+0)=0$. Plane: $\frac16(3\cdot2+0+0)=1$.
+Step 3. $\pi=1+\text{plane}$. No basis, no matrix, only three little sums. In the same way: $\langle\chi,\chi\rangle=1$ tests whether something is irreducible.
+### Worked example 4: complete a table
+$S_4$: classes $e$ (1), $(12)$ (6), $(12)(34)$ (3), $(123)$ (8), $(1234)$ (6). How many rows, which dimensions?
+Step 1. Five classes, five rows, squares of the dimensions add up to 24. With trivial and sign: $1+1+a^2+b^2+c^2=24$, so $22=4+9+9$. Dimensions 1, 1, 2, 3, 3.
+Step 2. Swapping four coordinates: $(4,2,0,1,0)$, less the trivial: $\chi_4=(3,1,-1,0,-1)$. Test: $\frac1{24}(9+6+3+0+6)=1$ ✓. Times the sign: $\chi_5=(3,-1,-1,0,1)$.
+Step 3. The last from the columns: with the first column they stand at right angles: $(12)$: $1-1+2x+3-3=0$, $x=0$. $(12)(34)$: $1+1+2x-3-3=0$: $x=2$. $(123)$: $1+1+2x=0$: $x=-1$. So $(2,0,2,-1,0)$.
+## What for?
+### Worked example 5: which vibrations does water have?
+Water: the group of a half turn and two mirrors, four elements. Three atoms, so nine directions. The character of the nine: count atoms that stay, times what the move does with $x,y,z$ (trace): $e$: 9; half turn $C_2$: $1\cdot(-1)$; mirror of the plane of the molecule: $3\cdot1$; other mirror: $1\cdot1$.
+Step 1. $\Gamma=(9,-1,1,3)$ in the order $e,C_2,\sigma,\sigma'$ ($\sigma'$: plane of the molecule). The four irreducible ones: $A_1=(1,1,1,1)$, $A_2=(1,1,-1,-1)$, $B_1=(1,-1,1,-1)$, $B_2=(1,-1,-1,1)$.
+Step 2. $A_1$: $\frac14(9-1+1+3)=3$. $A_2$: $\frac14(9-1-1-3)=1$. $B_1$: $\frac14(9+1+1-3)=2$. $B_2$: $\frac14(9+1-1+3)=3$.
+Step 3. Take away three shifts $(A_1,B_1,B_2)$ and three turns $(A_2,B_1,B_2)$: left $2A_1+B_2$: **three** vibrations, all of which swallow infrared light. This makes water vapour the strongest greenhouse gas. It was read off from a table with ones in it.
+### Worked example 6: a lock for cards
+Shuffle: swap two cards at random, again and again. How often until 52 cards are mixed? Persi Diaconis and Mehrdad Shahshahani, 1981:
+Step 1. One step is an average over all swaps. In each irreducible representation it is just a **number**: $\frac{\chi(\text{swap})}{\chi(e)}$. $k$ steps: its $k$-th power.
+Step 2. The slowest one is the 51-dimensional, "how many cards still lie right": per step the factor $1-\frac2n$.
+Step 3. Hence some $\frac12n\ln n=103$ swaps, and with a sharp edge: before that hardly mixed, afterwards almost perfectly. Groups that nobody can draw, and a pack on the kitchen table.
+### Going deeper: a letter of two sides
+In March 1896 Richard Dedekind wrote to Georg Frobenius in Berlin. He had an odd observation that he could not get on with: if one writes a group's multiplication table as a determinant with letters in it, then for commutative groups it falls apart into linear factors. For others too, but some factors then have a higher degree. Why? Dedekind was sixty-four and told him that he would not pursue it. Frobenius wrote back at once, and then long letter after long letter, sometimes two in a few days. By the end of the year he had the whole theory of characters. He found first the numbers and only later what they mean: the traces of matrices. In 1904 his English colleague William Burnside used them to prove that each group with $p^aq^b$ elements can be taken apart into simple pieces, in little more than a page. For nearly seventy years nobody found a proof **without** characters. In the first edition of his book, in 1897, Burnside had left out matrices on purpose: it would be hard to name a result that is best got by them. In the second, of 1911, he took it all back and gave them half of the book. It is not weakness to change one's mind. It is what the theorem had asked of him.
+!exam Table: as many rows as classes; squares of the first column add up to $|G|$; rows orthogonal **with** the sizes of the classes, columns without.
+>>>
+F: \chi(g)=\operatorname{tr}\rho(g) :: the character, equal on each class
+F: \sum d_i^2=|G| :: dimensions of all irreducible representations
+F: \langle\chi,\psi\rangle=\frac1{|G|}\sum_g\chi(g)\overline{\psi(g)} :: 1 for the same atom, 0 for different ones
+W: Forgetting the sizes of the classes in the inner product.
+W: "Same trace, same matrix." Not for one matrix. But if the traces agree for **all** $g$, then the representations are the same up to a change of basis.
+W: "The product of two characters is irreducible." It is a character, but it usually falls apart.
+N: [2] A group with 8 elements has five irreducible representations, four of dimension 1. What is the dimension of the fifth? = 2 ~ 0.008
+N: [2] How many irreducible representations has a commutative group with 12 elements? = 12 ~ 0.048
+N: [2] Trace of a turn by 60° in the plane? = 1 ~ 0.004
+N: [2] $S_3$: $\langle\chi,\chi\rangle$ for $\chi=(4,0,1)$? = 3 ~ 0.012
+N: [2] $S_3$: how often is the plane contained in $\chi=(6,0,0)$? = 2 ~ 0.008
+N: [2] $S_3$: the plane times the plane has $(4,0,1)$. How often is the trivial one in it? = 1 ~ 0.004
+N: [2] $A_4$ has 12 elements and three representations of dimension 1 and one more. Its dimension? = 3 ~ 0.012
+N: [2] How often is the trivial one in the swapping of the coordinates of $S_4$, $(4,2,0,1,0)$? = 1 ~ 0.004
+N: [2] $\frac12n\ln n$ for 10 cards? Give your answer to 3 significant figures. = 11.5129 ~ 0.06
+C: [1] The character of $e$ gives the | sign | *dimension | order | class | Trace of the unit matrix.
+C: [2] Characters are constant on | subgroups | *conjugacy classes | cosets | all of G | The trace does not see the basis.
+C: [2] A character with $\langle\chi,\chi\rangle=2$ is | irreducible | *the sum of two different irreducible ones | zero | wrong | 1 + 1.
+C: [2] The number of irreducible representations equals the number of | elements | subgroups | *conjugacy classes | generators | The table is a square.
+C: [2] The irreducible representations of a commutative group all have the dimension | *1 | 2 | n | 0 | Each element is its own class.
+C: [2] Permuting coordinates is never irreducible (for n > 1) because | it is large | *the vector (1,…,1) stays fixed | it has zeros | swaps are odd | A trivial one splits off.
+C: [2] The square group and the quaternion group have the same table. So | they are equal | *the table does not tell everything | the table is wrong | both are commutative | Two groups of 8.
+X: [2] A group has $a$ representations of dimension 1 and one more, of dimension $d$. How many elements? (in a,d) = a+d^2
+X: [2] The trace of a turn by the angle $t$ in space? (in t) = 1+2*cos(t)
+Q: [4] Show with characters that the representation of $S_3$ on the plane is irreducible, and explain why the test works.
++ character (2,0,-1) :: 2, 0|(2,0|2,0,-1
++ inner product (4+0+2)/6=1 :: 1|6/6|inner
++ if it were a sum of n_i chi_i, the value is sum n_i^2 :: sum|squares|n_i
++ so 1 means exactly one atom :: only one|exactly one|single
+A: The character is 2 on $e$, 0 on the three flips and −1 on the two turns. So $\langle\chi,\chi\rangle=\frac16(4+3\cdot0+2\cdot1)=1$. If a representation contains the irreducible ones $n_i$ times, then because of orthogonality $\langle\chi,\chi\rangle=\sum n_i^2$. That this is 1 is only possible if a single $n_i$ is 1 and all others are 0. So it is irreducible.
+Q: [3] Why is a character the same for conjugate elements, and why is that useful?
++ tr(PAP^-1)=tr A :: tr|trace|conjugat
++ rho(hgh^-1)=rho(h)rho(g)rho(h)^-1 :: rho|homomorphism|product
++ only one value per class, small table :: one value|per class|small|table
+A: We have $\rho(hgh^{-1})=\rho(h)\rho(g)\rho(h)^{-1}$, and the trace does not change when one conjugates a matrix. So all elements of a class have the same value. One therefore needs only one number for each class, and a group with thousands of elements has a small square table.
+
+
+== aa-5-2
+S: One equation with one unknown gives points. One with two gives a curve. Two with two: where do the curves meet, and in how many places? And what does one do with seven equations in seven unknowns, as they come from every robot arm? For lines there is Gauss. For curves there is something just as mechanical, found by a doctoral student in 1965, who named it after his teacher. In it the oldest question of algebra becomes geometry, and the geometry becomes algebra again.
+<<<
+## Get rid of one unknown
+!thm Resultant | $f$ and $g$ have a common zero exactly if a certain determinant of their coefficients is 0. For $f=ax^2+bx+c$ and $g=dx+e$: $\operatorname{Res}=ae^2-bde+cd^2$. (Put $x=-\frac ed$ into $f$ and multiply by $d^2$.)
+### Worked example 1: circle and hyperbola
+$x^2+y^2=5$, $xy=2$. Where do they meet?
+Step 1. $y=\frac2x$ put in: $x^2+\frac4{x^2}=5$, $x^4-5x^2+4=0$.
+Step 2. $x^2=1$ or 4: $x=\pm1,\pm2$. Four points: $(1,2),(2,1),(-1,-2),(-2,-1)$.
+Step 3. One unknown went, the degree went up to $2\cdot2$. This is no accident.
+!thm Bézout | Curves of degree $m$ and $n$ without a common piece meet in exactly $mn$ points, if one counts (1) complex ones, (2) points at infinity, (3) touching ones several times.
+### Worked example 2: where are the others?
+Two circles have degree 2 and should meet in 4 points. One sees at most two. Where are the rest?
+Step 1. Subtract the equations: the squares go, a **line** remains, and with it only 2 points.
+Step 2. Write with a third coordinate: $x^2+y^2+axz+byz+cz^2=0$. "At infinity" means $z=0$: $x^2+y^2=0$: $(1:i:0)$ and $(1:-i:0)$.
+Step 3. **All** circles go through these two points. $2+2=4$. Bézout's account is always right, one only has to look for the money in the right places.
+!fig {"t":"draw","h":258,"e":["line 30 120 230 120 dim","line 130 20 130 220 dim","ring 130 120 80 blue","path 156 23 160 36 166 48 173 60 182 71 194 80 209 87 227 93 red","path 104 217 100 204 94 192 87 180 78 169 66 160 51 153 33 147 red","disc 166 48.5 5 ink","disc 201.5 84 5 ink","disc 94 191.5 5 ink","disc 58.5 156 5 ink","text 124 236 dim |2 times 2 = 4","ring 330 120 58 blue","ring 395 120 50 red","disc 367.5 75.8 5 ink","disc 367.5 164.2 5 ink","text 362 212 dim |2 seen, 2 at infinity"]} | Left: circle and hyperbola, all four meetings in sight. Right: two circles never show more than two.
+### Worked example 3: count with weights
+$y=x^2$ and $y=0$? $y=x^3$ and $y=3x-2$?
+Step 1. $x^2=0$: one place, but **double**: touching. $2\cdot1=2$ ✓.
+Step 2. $x^3-3x+2=(x-1)^2(x+2)$: double at 1 (tangent), single at −2. $3\cdot1=3$ ✓.
+Step 3. Move the line a hair and the double point becomes two, or two complex ones. A computer near such a place needs twice as many decimals.
+## Gauss for curves
+!def Order and leading term | Decide on an order, say $x$ before $y$: $x^2>xy>x>y^3>y>1$ (as in a dictionary). The first term of a polynomial leads.
+!def Gröbner basis | A set of polynomials with the same common zeros as before, such that dividing by it leaves the remainder 0 for **everything** in the ideal. Found by Buchberger's algorithm.
+### Worked example 4: Buchberger by hand
+$f=x^2-y$, $g=xy-1$. Order: $x$ before $y$.
+Step 1. Make the leading terms cancel: $S=y\cdot f-x\cdot g=-y^2+x$. New: $h=x-y^2$.
+Step 2. Now reduce with $h$: $g=xy-1\to y^3-1$. $f=x^2-y\to y^4-y=y(y^3-1)\to0$.
+Step 3. Basis: $\{x-y^2,\;y^3-1\}$. As with Gauss a **staircase**: the last equation has only $y$. $y=1$: $x=1$. Two more, complex ones. $2\cdot2=4$ by Bézout: the fourth lies at infinity.
+### Worked example 5: a theorem proves itself
+Thales: $A=(-1,0)$, $B=(1,0)$, $C=(x,y)$ with $x^2+y^2=1$. Show that the angle at $C$ is right, by algebra alone.
+Step 1. Claim as a polynomial: $(x+1)(x-1)+y\cdot y=0$.
+Step 2. It is $x^2+y^2-1$: exactly the condition. Remainder 0.
+Step 3. So for hundreds of theorems of school geometry: conditions as polynomials, divide the claim by the Gröbner basis, remainder 0, proved. A machine does it in a blink, without seeing a triangle.
+### Worked example 6: where must the elbow go?
+Two arms of length 2 and 1, the hand is to reach $(2,1)$. The elbow at $(a,b)$.
+Step 1. $a^2+b^2=4$, $(2-a)^2+(1-b)^2=1$. Subtract: $-4a-2b+5=-3$, so $b=4-2a$.
+Step 2. $a^2+16-16a+4a^2=4$: $5a^2-16a+12=0$: $a=2$ or $a=1.2$.
+Step 3. Elbow at $(2,0)$ or at $(1.2,1.6)$: below or above. A robot with six joints has up to **16** such solutions; it was a question for decades and was settled in the 1980s, with resultants.
+## The dictionary
+!thm Hilbert's Nullstellensatz | Over $\mathbb C$: a system $f_1=\dots=f_k=0$ has **no** solution exactly if $1=\sum g_if_i$ for some polynomials $g_i$.
+### Worked example 7: a certificate for "impossible"
+$xy=1$ and $x^2y=0$. Show that there is no solution, so that anybody can check it.
+Step 1. Try: $x\cdot(xy-1)=x^2y-x$. So $x=x^2y-x(xy-1)$ lies in the ideal.
+Step 2. Then $1=xy-(xy-1)=y\left[x^2y-x(xy-1)\right]-(xy-1)$.
+Step 3. $1=y\cdot(x^2y)-(xy+1)(xy-1)$. Multiply out: $x^2y^2-x^2y^2+1$ ✓. If there were a solution, the right side would be 0. "No solution" has become an **equation**. Gröbner bases find it: they come out as $\{1\}$. In this way one shows, too, that a map cannot be coloured with three colours, or that a sudoku has only one solution.
+### Going deeper: the teacher's name
+Bruno Buchberger was a student in Innsbruck. To earn money he wrote programs for one of the first computers there, at night. In 1964 Professor Wolfgang Gröbner gave a problem in his seminar: how does one find a basis of the ring that is left when one divides by an ideal? Buchberger worked at it and in 1965 handed in his dissertation, with the algorithm, a proof that it ends, and a program for a machine with next to no memory. Hardly anybody took notice. He went off into other work. Ten years later people who were building programs for algebra came across it, and wanted to know what this method was called. In 1976 he gave it the name of his teacher. Gröbner was then nearly eighty, and died in 1980. Later it was found that a Japanese, Heisuke Hironaka, had had almost the same idea in 1964, called "standard bases", but without a method for computing them. And in 1913 already N. M. Gjunter had been near it in Russia. Today each larger algebra program has it built in. It has one flaw which is no fault of its own: for bad examples the effort grows as $2^{2^n}$. Equations can be that hard.
+!exam First count with Bézout how many solutions there can be. Then eliminate. At the end put all found points into **both** equations.
+>>>
+F: \#=m\cdot n :: Bézout: complex, with infinity, with multiplicity
+F: S(f,g)=\frac{L}{\text{lt}f}f-\frac{L}{\text{lt}g}g :: make the leading terms cancel (L their least common multiple)
+F: 1=\sum g_if_i :: the certificate that there is no solution
+W: "Two parabolas meet in at most two points." Four: $y=x^2-2$ and $x=y^2-2$.
+W: Losing solutions by dividing by $x$ without asking whether $x=0$.
+W: Squaring brings in false solutions. Test at the end.
+N: [2] In how many points at most do a curve of degree 3 and one of degree 4 meet (no common piece)? = 12 ~ 0.048
+N: [2] $x^2+y^2=25$, $x+y=7$. The larger $x$? = 4 ~ 0.016
+N: [2] $x^2+y^2=10$, $xy=3$. How many real solutions? = 4 ~ 0.016
+N: [2] $y=x^2-2$ and $x=y^2-2$: how many real points? = 4 ~ 0.016
+N: [2] For which $c$ does the line $y=2x+c$ touch the parabola $y=x^2$? = -1 ~ 0.004
+N: [2] $\operatorname{Res}(x^2-3x+2,\;x-5)$? = 12 ~ 0.048
+N: [2] For which $k$ have $x^2+kx+6$ and $x-2$ a common zero? = -5 ~ 0.02
+N: [2] $x-y^2=0$, $y^3-8=0$. The real $x$? = 4 ~ 0.016
+N: [2] Arms of 3 and 4, the hand at a distance 5 from the shoulder. How many degrees is the angle at the elbow? = 90 ~ 0.36
+C: [1] A line and a cubic meet, counted rightly, in | 1 | 2 | *3 | 4 | One times three.
+C: [2] Two circles meet at two further points | on the axes | *at infinity, complex | in the centre | never | Common to all circles.
+C: [2] A double intersection means that the curves | cross twice | *touch there | are equal | are parallel | Same tangent.
+C: [2] In a Gröbner basis with $x$ before $y$ the last equation often contains | all unknowns | *only $y$ | only $x$ | none | A staircase as with Gauss.
+C: [2] If the Gröbner basis is $\{1\}$ then the system | has one solution | *has no solution | is solved by 1 | is linear | Over the complex numbers.
+C: [2] To prove a theorem of geometry by machine one shows that the claim | is true for examples | *leaves the remainder 0 when divided by the conditions | is short | is linear | It lies in the ideal.
+C: [2] Bézout's count fails if the two curves | touch | *have a common piece | are circles | are large | Then there are infinitely many.
+X: [2] For which $c$ does $y=ax+c$ touch $y=x^2$? (in a) = -a^2/4
+X: [2] $\operatorname{Res}(x^2+bx+c,\;x-r)$? (in b,c,r) = r^2+b*r+c
+Q: [4] Solve $x^2+y=3$, $x+y=1$ and check the number with Bézout.
++ y=1-x put in :: 1-x|substitut|put
++ x^2-x-2=0, x=2 or -1 :: 2|-1|x^2
++ points (2,-1), (-1,2) :: (2|-1
++ 2 times 1 = 2 :: Bezout|Bézout|2
+A: From the second equation $y=1-x$. Put in: $x^2+1-x=3$, so $x^2-x-2=0$, $(x-2)(x+1)=0$. That gives $(2,-1)$ and $(-1,2)$. Check: $4-1=3$ and $1+2=3$ ✓. A curve of degree 2 and one of degree 1 meet in $2\cdot1=2$ points by Bézout, so all have been found.
+Q: [3] How does a Gröbner basis help to solve a system, and what is the likeness to Gauss's method?
++ leading terms cancelled step by step :: cancel|leading|eliminat
++ same solutions as before :: same solutions|same zeros|equivalent
++ staircase: last equation one unknown, then back :: one unknown|last|back|stair
+A: As with Gauss one combines two equations each time so that their leading terms cancel, and keeps what is left as a new equation. The set of solutions does not change. In the end one often has a staircase: the last equation contains only one unknown. One solves it and goes back up. For linear equations it is exactly Gauss's method, for a single unknown it is Euclid's algorithm.

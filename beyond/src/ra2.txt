@@ -175,3 +175,170 @@ Q: [3] Explain in your own words why the derivative of a map with two inputs and
 + that makes four rates of change :: four|4
 + the matrix turns a small step into a small change :: step|linear|change
 A: A small step has two parts, and each of the two outputs reacts to each of them. That makes four rates of change. Put in a matrix, they turn the small step $\mathbf h$ into the small change $J\mathbf h$ of the output. A single number could only stretch, but a map can also turn, shear and flip.
+
+== ra-5-1
+S: Throw a dart at the line from 0 to 1. How likely is it to hit a fraction? There are infinitely many of them, and between any two lies another. And yet the answer is: **zero**. Now take away the middle third of the line, then the middle thirds of what is left, and so on for ever. What remains has length zero as well, but as many points as the whole line. To speak about such things one needs a better ruler, and with it comes a better integral.
+<<<
+## Sets that weigh nothing
+!def Measure zero | A set has measure zero if for each $\varepsilon>0$ one can cover it with intervals (as many as there are whole numbers) whose lengths add up to less than $\varepsilon$.
+### Worked example 1: all fractions fit under a blanket of a millimetre
+Show that $\mathbb Q$ has measure zero.
+Step 1. The fractions can be put in a list: $q_1,q_2,q_3,\dots$
+Step 2. Cover $q_n$ with an interval of length $\frac{\varepsilon}{2^n}$.
+Step 3. The sum: $\varepsilon\left(\frac12+\frac14+\dots\right)=\varepsilon$. Any $\varepsilon$ will do. So: everything that can be listed weighs nothing, even if it lies everywhere.
+### Worked example 2: Cantor's dust
+Take the middle third away from $[0,1]$, then from the two pieces, and so on. What is left?
+Step 1. After $n$ steps: $2^n$ pieces of $3^{-n}$: length $\left(\frac23\right)^n$. After 10 steps $0.0173$. Measure zero.
+Step 2. Write numbers with base 3. What was taken away has a digit 1 (and cannot do without). What is left: only 0 and 2: $0.0220\dots$
+Step 3. Read each 2 as 1 in base 2: this hits **every** number from 0 to 1. So the dust has as many points as the whole line. "How many" and "how long" have nothing to do with each other.
+!fig {"t":"draw","h":190,"e":["box 24 20 432 16 t","box 24 56 144 16 t","box 312 56 144 16 t","box 24 92 48 16 t","box 120 92 48 16 t","box 312 92 48 16 t","box 408 92 48 16 t","box 24 128 16 16 t","box 56 128 16 16 t","box 120 128 16 16 t","box 152 128 16 16 t","box 312 128 16 16 t","box 344 128 16 16 t","box 408 128 16 16 t","box 440 128 16 16 t","text 240 64 dim |gone","text 96 100 dim |gone","text 384 100 dim |gone","text 240 170 ink |8 pieces of 1/27: together 0.30"]} | Three steps on the way to the dust. In the end no piece is left, however short, but as many points as before.
+### Worked example 3: a dust that weighs something
+Take away less: at step $n$ from each of the $2^{n-1}$ pieces a middle bit of length $\frac1{4^n}$. What is left?
+Step 1. Taken away: $\sum2^{n-1}\cdot\frac1{4^n}=\frac12\sum\frac1{2^n}=\frac12$.
+Step 2. So measure $\frac12$ remains.
+Step 3. And still it contains no interval, for each piece gets shorter than any length. A set full of holes, everywhere, and half of the line. Pictures in the head deceive here.
+## Lebesgue's idea
+!def Two ways to count money | Riemann takes the coins one after another as they lie and adds. Lebesgue sorts first: how many tens, how many fives? $\int f=\sum(\text{value})\cdot(\text{measure of the set where }f\text{ has it})$, and for general $f\ge0$ the supremum over such step functions below.
+### Worked example 4: the function that Riemann cannot do
+$f(x)=1$ for fractions, 0 else, on $[0,1]$.
+Step 1. Riemann: each upper sum 1, each lower sum 0. No integral.
+Step 2. Lebesgue: value 1 on a set of measure 0, value 0 on a set of measure 1: $1\cdot0+0\cdot1=0$.
+Step 3. For bounded $f$ on $[a,b]$ Riemann's integral exists exactly if the places where $f$ jumps have measure zero. And then both agree. Nothing that you have learned was wrong. It was only narrower.
+## Pushing the limit through
+!thm Dominated convergence | If $f_n\to f$ almost everywhere and there is **one** $g$ with $|f_n|\le g$ and $\int g<\infty$, then $\int f_n\to\int f$.
+### Worked example 5: take the limit inside
+$\lim_{n\to\infty}\int_0^\infty\frac{e^{-x}}{1+\frac xn}\,dx$?
+Step 1. For each $x$: $\frac{e^{-x}}{1+x/n}\to e^{-x}$.
+Step 2. A lid: $\left|\frac{e^{-x}}{1+x/n}\right|\le e^{-x}$, and $\int_0^\infty e^{-x}dx=1<\infty$.
+Step 3. So the limit is $\int e^{-x}=1$. Two lines. With Riemann one would have to cut the tail, show uniform convergence on the rest, and put it together.
+### Worked example 6: when there is no lid
+$f_n=n$ on $\left(0,\frac1n\right)$, else 0. $\int f_n=1$ for all $n$, $f_n(x)\to0$ for each $x$. Where does the theorem break?
+Step 1. The smallest lid: $g(x)=\sup_nf_n(x)$. For $x$ between $\frac1{n+1}$ and $\frac1n$ it is $n$.
+Step 2. $\int g=\sum n\left(\frac1n-\frac1{n+1}\right)=\sum\frac1{n+1}=\infty$.
+Step 3. No lid has a finite integral, and the mass escaped, up through the roof. The condition is not decoration: it says that nothing can escape, neither upwards nor outwards.
+### Going deeper: the set without a length
+Can one give **every** set of the line a length, so that moving does not change it and lengths of separate pieces add up? In 1905 Giuseppe Vitali showed: no. Put $x$ and $y$ in $[0,1)$ into the same class if they differ by a fraction, and choose one from each class. This is the set $V$. Move it by each fraction $q$ (round the circle): the copies do not overlap, and together they give everything. If $V$ had length 0, the whole would be 0; if it had more, infinite. But it is 1. So $V$ has none at all. The trick is "choose one from each class": nobody can say how. One needs an axiom which says that it can be done, the **axiom of choice**. With the same axiom Stefan Banach and Alfred Tarski cut a ball into five pieces in 1924 and put them together again, only turning and moving them, to make **two** balls, each as large as the first. Not a joke: a theorem. The pieces are such dust that "volume" says nothing about them. Some mathematicians wanted to give up the axiom for this. Most kept it, since without it one can no longer prove many everyday theorems. A baker need not worry: a loaf is made of atoms.
+!exam For measure zero: cover number $n$ with $\varepsilon/2^n$. For "limit and integral": name $f$, name the lid $g$, say that $\int g<\infty$. Without a lid no point.
+>>>
+F: \sum_{n=1}^\infty\frac\varepsilon{2^n}=\varepsilon :: endlessly many covers, a tiny total
+F: \left(\tfrac23\right)^n\to0 :: what is left on the way to Cantor's set
+F: |f_n|\le g,\ \int g<\infty\ \Rightarrow\ \lim\int f_n=\int\lim f_n :: dominated convergence
+W: "Measure zero means nearly empty." Cantor's set has as many points as the line.
+W: "Dense means large." The fractions are dense and weigh nothing.
+W: Taking the limit through the integral without a lid: 1 = 0.
+N: [2] What length is left of $[0,1]$ after 4 steps of Cantor? Give your answer to 3 significant figures. = 0.197531 ~ 0.0006
+N: [2] How many pieces are there then? = 16 ~ 0.064
+N: [2] After how many steps is less than 1% left? = 12 ~ 0.048
+N: [2] Cover the $n$-th fraction with length $\frac{0.03}{3^n}$. What do all covers add up to? = 0.015 ~ 6e-05
+N: [2] Take away from each middle a piece of length $\frac1{5^n}$ at step $n$. What measure remains? Give your answer to 3 significant figures. = 0.666667 ~ 0.0006
+N: [2] $\lim_{n\to\infty}\int_0^1\frac{1+nx^2}{1+n}\,dx$? Give your answer to 3 significant figures. = 0.333333 ~ 0.0006
+N: [2] $\lim_{n\to\infty}\int_0^{\infty}\frac{e^{-2x}}{1+x^2/n}\,dx$? = 0.5 ~ 0.002
+N: [2] $f=3$ on the irrational numbers and 7 on the fractions of $[0,2]$. $\int f$? = 6 ~ 0.024
+N: [2] What is $0.0202\dots$ in base 3 (02 repeated for ever), as a decimal? = 0.25 ~ 0.001
+C: [1] The set of all fractions has the measure | infinite | *0 | 1 | none | It can be listed.
+C: [2] Cantor's set is | countable | *of measure zero and as large in number as the line | empty | an interval | Digits 0 and 2 in base 3.
+C: [2] Lebesgue sums by | places | *values | colours | derivatives | Sort the coins first.
+C: [2] The function that is 1 on fractions, else 0, has Lebesgue's integral | 1 | *0 | one half | none | The value 1 sits on measure zero.
+C: [2] A bounded function is Riemann-integrable exactly if | it is continuous | *its jumps have measure zero | it is monotonic | it is positive | Lebesgue's criterion.
+C: [2] In dominated convergence the lid $g$ must | be continuous | *have a finite integral and not depend on $n$ | be 1 | be the limit | One lid for all.
+C: [2] Vitali's set shows that | every set has a length | *not every set can have a length | the line has gaps | fractions are rare | With the axiom of choice.
+X: [2] What is left of $[0,1]$ after $n$ steps, if at each step the middle part of share $a$ is taken from each piece? (in a,n) = (1-a)^n
+X: [2] $\lim_{n\to\infty}\int_0^\infty\frac{e^{-ax}}{1+x/n}\,dx$ for $a>0$? (in a) = 1/a
+Q: [4] Show that every countable set has measure zero.
++ list the elements :: list|x_1|enumerat|countable
++ cover the n-th by length eps/2^n :: 2^n|eps|cover
++ sum is eps :: sum|geometric|adds up|total
++ eps was arbitrary :: arbitrary|any|every eps|small
+A: Let the set be $\{x_1,x_2,x_3,\dots\}$ and let $\varepsilon>0$. I cover $x_n$ with an interval of length $\frac{\varepsilon}{2^{n+1}}$ around it. All elements are then covered, and the lengths add up to $\sum\frac{\varepsilon}{2^{n+1}}=\frac\varepsilon2<\varepsilon$. As $\varepsilon$ was arbitrary, the set has measure zero.
+Q: [3] Give functions $f_n$ on $[0,1]$ that go to 0 at each point while their integrals do not, and say which condition fails.
++ example such as n on (0,1/n) :: 1/n|n on|height
++ integral 1, limit 0 at each point :: integral|1|point
++ no integrable lid :: lid|dominat|bound|g
+A: Take $f_n(x)=n$ for $0<x<\frac1n$ and 0 otherwise. For each fixed $x>0$ we have $f_n(x)=0$ as soon as $n>\frac1x$, and $f_n(0)=0$. So the limit is 0. But each integral is $n\cdot\frac1n=1$. There is no lid $g$ with a finite integral above all $f_n$, so dominated convergence does not apply.
+
+
+== ra-5-2
+S: Is it better to drive half the way at 60 and half at 120, or all of it at 90? Which rectangle with a given edge has the largest area? Why is the average of the squares never less than the square of the average? One picture answers all three: a curve that bends upwards lies **below** its chords. From it fall, like apples from one tree, the most useful inequalities of mathematics. At the end we use the same picture to find out how large 1000! is.
+<<<
+## One picture
+!def Convex | $f(ta+(1-t)b)\le tf(a)+(1-t)f(b)$ for $0\le t\le1$: the chord lies above. If $f''\ge0$ this holds.
+!thm Jensen | For convex $f$ and weights $w_i\ge0$ with sum 1: $\;f\left(\sum w_ix_i\right)\le\sum w_if(x_i)$. In words: $f$ of the average $\le$ average of $f$.
+### Worked example 1: the two journeys
+Half the way at 60, half at 120 km/h. Or all at 90. Which is quicker?
+Step 1. Time per km: $\frac1v$. This is convex for $v>0$.
+Step 2. Jensen: $\frac1{90}\le\frac12\left(\frac1{60}+\frac1{120}\right)=\frac1{80}$.
+Step 3. So even driving wins: the mixed journey averages only 80. And petrol goes about like $v^2$, convex again: $\frac{60^2+120^2}2=9000>8100$. Slower **and** dearer.
+!fig {"t":"chart","x":[0,150],"y":[0,24],"lx":"speed","ly":"seconds for 200 m","h":250,"xt":[[60,"60"],[90,"90"],[120,"120"]],"yt":[[6,"6"],[8,"8"],[12,"12"]],"c":[{"f":"720/x","col":"red","from":32,"to":145},{"p":[[60,12],[120,6]],"col":"blue"}],"pts":[{"x":60,"y":12,"col":"blue"},{"x":120,"y":6,"col":"blue"},{"x":90,"y":9,"col":"blue","lab":"average of the two","dx":12,"dy":-10},{"x":90,"y":8,"col":"red","lab":"even","dx":-42,"dy":12}]} | The chord lies above the curve. The gap between the blue and the red dot is the time that uneven driving costs.
+## The apples
+### Worked example 2: arithmetic and geometric mean
+Show: $\sqrt[n]{x_1\cdots x_n}\le\frac{x_1+\dots+x_n}n$.
+Step 1. $-\ln$ is convex ($\left(-\ln x\right)''=\frac1{x^2}$).
+Step 2. Jensen: $-\ln\frac{\sum x_i}n\le-\frac1n\sum\ln x_i=-\ln\sqrt[n]{x_1\cdots x_n}$. Turn round, take $e$ to the power of it. Done.
+Step 3. Use: of all boxes with $a+b+c=30$ the volume is $abc\le10^3$, with equality only for the cube. No derivative needed.
+### Worked example 3: Cauchy and Schwarz
+$\left(\sum a_ib_i\right)^2\le\sum a_i^2\sum b_i^2$. A proof in two lines?
+Step 1. For each real $t$: $\sum(a_i+tb_i)^2\ge0$. A parabola in $t$ that never goes below zero.
+Step 2. So its discriminant is $\le0$: $4\left(\sum a_ib_i\right)^2-4\sum a_i^2\sum b_i^2\le0$. That is the claim.
+Step 3. Use: $x+2y+2z=9$. How small can $x^2+y^2+z^2$ be? $81\le(1+4+4)(x^2+y^2+z^2)$, so at least $9$, at $(1,2,2)$. It is the distance of a plane from zero, squared.
+### Worked example 4: a sharp estimate from a tangent
+A convex curve lies **above** its tangents. What does this give for $e^x$?
+Step 1. Tangent at 0: $e^x\ge1+x$ for all $x$.
+Step 2. So $\prod(1+a_i)\le e^{\sum a_i}$, for all $a_i\ge-1$.
+Step 3. 23 people have different birthdays: $\prod_{k=1}^{22}\left(1-\frac k{365}\right)\le e^{-\frac{253}{365}}=0.500$. True value: 0.493. From one tangent.
+## A factorial for halves
+!def Gamma | $\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}dt$. By parts: $\Gamma(x+1)=x\,\Gamma(x)$, and $\Gamma(1)=1$. So $\Gamma(n+1)=n!$.
+### Worked example 5: how much is one half factorial?
+$\left(\tfrac12\right)!=\Gamma\left(\tfrac32\right)$?
+Step 1. $\Gamma\left(\frac12\right)=\int_0^\infty t^{-1/2}e^{-t}dt$. With $t=u^2$: $2\int_0^\infty e^{-u^2}du=\sqrt\pi$.
+Step 2. $\Gamma\left(\frac32\right)=\frac12\sqrt\pi=0.886$.
+Step 3. A curve through all factorials could wobble in many ways. Bohr and Mollerup (1922): only **one** has $\Gamma(x+1)=x\Gamma(x)$, $\Gamma(1)=1$ and a **convex logarithm**. The picture from the beginning picks it out.
+### Worked example 6: how large is 1000! ?
+!thm Stirling | $n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n$.
+Step 1. Why? $n!=\int_0^\infty e^{n\ln t-t}dt$. The exponent has its top at $t=n$, value $n\ln n-n$, second derivative $-\frac1n$.
+Step 2. Near the top it is a bell: $e^{n\ln n-n}\int e^{-\frac{(t-n)^2}{2n}}dt=\left(\frac ne\right)^n\sqrt{2\pi n}$. This is Laplace's method: replace each sharp peak by a bell.
+Step 3. $\log_{10}1000!\approx1000\log_{10}\frac{1000}e+\frac12\log_{10}(2000\pi)=2565.7+1.9$. So 2568 digits. The relative error is about $\frac1{12n}$: here less than a ten-thousandth.
+### Worked example 7: fifty-fifty, exactly
+How likely are exactly $n$ heads in $2n$ throws?
+Step 1. $\frac{(2n)!}{n!^2\,4^n}$. Put in Stirling.
+Step 2. $\frac{\sqrt{4\pi n}\left(\frac{2n}e\right)^{2n}}{2\pi n\left(\frac ne\right)^{2n}4^n}=\frac1{\sqrt{\pi n}}$.
+Step 3. 100 throws: $\frac1{\sqrt{50\pi}}=0.0798$; exact 0.0796. So "as expected" happens in only one of twelve cases.
+### Going deeper: the man who wrote inequalities to a friend
+In 1888 Otto Hölder proved that $\sum|a_ib_i|\le\left(\sum|a_i|^p\right)^{1/p}\left(\sum|b_i|^q\right)^{1/q}$ whenever $\frac1p+\frac1q=1$. (An Englishman, Leonard Rogers, had done it a year earlier.) In 1906 Johan Jensen, who was no professor but an engineer at the Copenhagen telephone company and did mathematics in the evening, wrote down the picture behind it all: "It seems to me that the notion of a convex function is just as fundamental as positive or increasing function. If I am not mistaken in this, the notion ought to find its place in elementary expositions of the theory of real functions." He was not mistaken. Today this one picture sits in the insurance that you buy (a sure loss is better than a gamble with the same average, for the use of money is bent downwards), in the entropy of a gas, in the training of every machine that learns. A thing can be fundamental and be found by a man on a telephone exchange, after work.
+!exam Say **which** function is convex, with $f''$, which weights you take, and when equality holds. That is half of the marks.
+>>>
+F: f\left(\sum w_ix_i\right)\le\sum w_if(x_i) :: Jensen, for f bent upwards
+F: \left(\sum a_ib_i\right)^2\le\sum a_i^2\sum b_i^2 :: Cauchy and Schwarz
+F: \Gamma(x+1)=x\Gamma(x),\ \Gamma\left(\tfrac12\right)=\sqrt\pi :: factorials between the whole numbers
+F: n!\sim\sqrt{2\pi n}\left(\tfrac ne\right)^n :: Stirling
+W: Using Jensen the wrong way round. For a function bent **downwards** (root, ln) the sign turns.
+W: "$\Gamma(n)=n!$" It is $(n-1)!$.
+W: "$\sim$" is not "$=$" and not "the difference is small": the **ratio** goes to 1, the difference to infinity.
+N: [2] Half the way at 40, half at 60 km/h. Average speed in km/h? = 48 ~ 0.19
+N: [2] $a+b+c=12$, all positive. The largest $abc$? = 64 ~ 0.26
+N: [2] $3x+4y=10$. The smallest $x^2+y^2$? = 4 ~ 0.016
+N: [2] $x>0$: the smallest value of $x+\frac9x$? = 6 ~ 0.024
+N: [2] $\Gamma(6)$? = 120 ~ 0.48
+N: [2] $\Gamma\left(\frac52\right)$? Give your answer to 3 significant figures. = 1.32934 ~ 0.006
+N: [2] $\int_0^\infty t^3e^{-2t}\,dt$? = 0.375 ~ 0.0015
+N: [2] Stirling for 10!: how many per cent too small? Give your answer to 3 significant figures. = 0.829596 ~ 0.0006
+N: [2] Exactly 200 heads in 400 throws: how likely, in %? Give your answer to 3 significant figures. = 3.98693 ~ 0.006
+C: [1] $f$ is convex if | $f'>0$ | *$f''\ge0$ | $f>0$ | $f''\le0$ | Bent upwards.
+C: [2] For convex $f$ | $f$ of the average is larger | *$f$ of the average is at most the average of $f$ | both are equal | nothing can be said | The chord lies above.
+C: [2] The arithmetic mean is at least the geometric because | squares are positive | *the logarithm is bent downwards | roots are small | of Pythagoras | Jensen with minus ln.
+C: [2] Equality in Cauchy–Schwarz holds if the vectors are | perpendicular | *parallel | of length one | positive | Then the parabola touches zero.
+C: [2] In Laplace's method one replaces the peak by | a rectangle | *a bell curve | a triangle | a line | Second derivative at the top.
+C: [2] The function $\Gamma$ is singled out among all by | being positive | *a convex logarithm | its zeros | its size | Bohr and Mollerup.
+C: [2] $\sqrt x$ is bent downwards. So the average of roots is | larger than the root of the average | *at most the root of the average | equal | negative | The sign turns round.
+X: [2] Half the way with $u$, half with $v$. Average speed? (in u,v) = 2*u*v/(u+v)
+X: [2] $a+b+c=s$, all positive. The largest value of $abc$? (in s) = (s/3)^3
+Q: [4] Prove with Jensen: for positive numbers the average of the squares is at least the square of the average. When does equality hold?
++ f(x)=x^2, f''=2>0, convex :: x^2|convex|f''|second derivative
++ weights 1/n :: 1/n|equal weights|weights
++ write the inequality :: average|sum|le|at most
++ equality only if all are equal (strictly convex) :: equal|same
+A: The function $f(x)=x^2$ has $f''(x)=2>0$, so it is strictly convex. Jensen with the weights $\frac1n$ gives $\left(\frac{x_1+\dots+x_n}n\right)^2\le\frac{x_1^2+\dots+x_n^2}n$, which is the claim. Since $f$ is strictly convex, equality holds only if all $x_i$ are the same. (The difference of the two sides is the variance.)
+Q: [3] Explain in words where the $\sqrt{2\pi n}$ in Stirling's formula comes from.
++ n! as an integral with a sharp peak :: integral|Gamma|peak
++ peak at t=n, height (n/e)^n :: height|top|t=n|maximum
++ width: bell with variance n, area sqrt(2 pi n) :: bell|width|area|Gauss|variance
+A: One writes n! as the integral of $t^ne^{-t}$. This function has a single peak at $t=n$ of height $\left(\frac ne\right)^n$. Near the top it looks like a bell curve with the variance $n$. The area of a bell is its height times $\sqrt{2\pi n}$, so this root is the width of the peak.

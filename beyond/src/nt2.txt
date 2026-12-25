@@ -181,3 +181,172 @@ Q: [3] In a key, both primes were chosen as $p$ and the next prime after $p$. Wh
 + Fermat's way starts at the root of n :: root|sqrt|\sqrt
 + and finds them in very few steps :: few|quick|step
 A: Then $\frac{p+q}2$ is only a tiny bit above $\sqrt n$. Fermat's way tries $x$ from $\sqrt n$ upwards until $x^2-n$ is a square, and finds the factors after very few steps, however many digits the primes have.
+
+== nt-5-1
+S: 6 = 1 + 2 + 3. 28 = 1 + 2 + 4 + 7 + 14. The Greeks called such numbers **perfect**. In 2300 years people have found some fifty more, and nobody knows whether they ever end, or whether an odd one exists. To hunt for them one needs a kind of algebra in which one does not multiply numbers but **functions**, and in it a small function that says only 1, −1 or 0. With it you count necklaces, fractions, and pairs of numbers without a common factor.
+<<<
+## Functions that fall apart
+!def Multiplicative | $f(mn)=f(m)f(n)$ whenever $\gcd(m,n)=1$. Then it is enough to know $f$ on powers of primes.
+!thm Three of them | Number of divisors: $\tau(p^k)=k+1$. Sum of divisors: $\sigma(p^k)=\frac{p^{k+1}-1}{p-1}$. Euler: $\varphi(p^k)=p^k-p^{k-1}$.
+### Worked example 1: 360
+$360=2^3\cdot3^2\cdot5$.
+Step 1. $\tau=4\cdot3\cdot2=24$.
+Step 2. $\sigma=15\cdot13\cdot6=1170$.
+Step 3. $\varphi=4\cdot6\cdot4=96$. Three questions about 360 numbers, answered in one line.
+### Worked example 2: perfect numbers
+$\sigma(n)=2n$. Show that $2^{p-1}(2^p-1)$ is perfect if $2^p-1$ is prime.
+Step 1. $\gcd=1$, so $\sigma=\sigma(2^{p-1})\cdot\sigma(2^p-1)$.
+Step 2. $=(2^p-1)\cdot2^p$, for a prime $q$ has $\sigma(q)=q+1$.
+Step 3. $=2\cdot2^{p-1}(2^p-1)$ ✓. $p=2,3,5,7$: 6, 28, 496, 8128. This stands in Euclid. Two thousand years later Euler proved that every **even** perfect number has this form.
+### Worked example 3: friendly numbers
+220 and 284: show that each is the sum of the proper divisors of the other.
+Step 1. $220=2^2\cdot5\cdot11$: $\sigma=7\cdot6\cdot12=504$. $504-220=284$.
+Step 2. $284=2^2\cdot71$: $\sigma=7\cdot72=504$. $504-284=220$ ✓.
+Step 3. In the Middle Ages people gave each other cakes with these numbers on them. In 1866 a boy of sixteen, B. N. I. Paganini, found 1184 and 1210: the second smallest pair, which Fermat, Descartes and Euler had all overlooked.
+## Multiplying functions
+!def Dirichlet product | $(f*g)(n)=\sum_{d\mid n}f(d)\,g\left(\tfrac nd\right)$. With $1(n)=1$ and $\mathrm{id}(n)=n$: $\tau=1*1$, $\sigma=\mathrm{id}*1$.
+!thm Gauss | $\sum_{d\mid n}\varphi(d)=n$, that is $\varphi*1=\mathrm{id}$.
+### Proof
+Write $\frac1n,\frac2n,\dots,\frac nn$ in lowest terms. The denominators are divisors $d$ of $n$, and each $d$ occurs exactly $\varphi(d)$ times. $\blacksquare$
+!def Möbius | $\mu(n)=(-1)^k$ if $n$ is a product of $k$ **different** primes, 0 if a square of a prime divides it, $\mu(1)=1$.
+!thm Inversion | $\mu*1$ is 1 at $n=1$ and else 0. So $\;g=f*1\iff f=g*\mu$: from sums over divisors back to the function.
+### Worked example 4: how many fractions?
+How many of the numbers 1 to 1000 are not divisible by any square (but 1)?
+Step 1. Take away multiples of 4, of 9, of 25; put back those of 36 …: $\sum\mu(d)\left\lfloor\frac{1000}{d^2}\right\rfloor$.
+Step 2. $1000-250-111-40+27-20+10-8-5+5+4-3-\dots=608$.
+Step 3. For large $n$: share $\sum\frac{\mu(d)}{d^2}=\frac1{\zeta(2)}=\frac6{\pi^2}=0.608$. Möbius is the rule of "take away, put back" in one letter.
+### Worked example 5: necklaces that are not repeats
+12 beads, black or white, in a ring. How many patterns that do **not** repeat within themselves, if turned ones count as the same?
+Step 1. All words of length 12: $2^{12}=\sum_{d\mid12}(\text{words with smallest period }d)$.
+Step 2. Invert: $\sum_{d\mid12}\mu(d)\,2^{12/d}=2^{12}-2^6-2^4+2^2=4096-64-16+4=4020$.
+Step 3. Each ring gives 12 of them: $\frac{4020}{12}=335$. The same formula counts irreducible polynomials of degree 12 over the field with two elements. Nobody would have expected that of a necklace.
+### Worked example 6: how many divisors on average?
+$\frac1N\sum_{n\le N}\tau(n)$ for $N=1\,000\,000$?
+Step 1. Count otherwise: $d$ divides about $\frac Nd$ numbers. So $\sum\tau(n)\approx N\sum\frac1d\approx N\,(\ln N+\gamma)$.
+Step 2. Dirichlet counted lattice points under $xy=N$ with more care: $\ln N+2\gamma-1$.
+Step 3. $13.816+0.154=14.0$. Some have 240, primes have 2, the average is 14. How good this is for large $N$ is an unsolved question to this day.
+!fig {"t":"chart","x":[0,31],"y":[0,8.6],"lx":"n","ly":"number of divisors","h":240,"xt":[[6,"6"],[12,"12"],[24,"24"],[30,"30"]],"yt":[[2,"2"],[4,"4"],[8,"8"]],"c":[{"f":"log(x)+0.1544","col":"red","from":1.2,"to":30.5}],"pts":[{"x":1,"y":1},{"x":2,"y":2,"col":"gold"},{"x":3,"y":2,"col":"gold"},{"x":4,"y":3},{"x":5,"y":2,"col":"gold"},{"x":6,"y":4},{"x":7,"y":2,"col":"gold"},{"x":8,"y":4},{"x":9,"y":3},{"x":10,"y":4},{"x":11,"y":2,"col":"gold"},{"x":12,"y":6},{"x":13,"y":2,"col":"gold"},{"x":14,"y":4},{"x":15,"y":4},{"x":16,"y":5},{"x":17,"y":2,"col":"gold"},{"x":18,"y":6},{"x":19,"y":2,"col":"gold"},{"x":20,"y":6},{"x":21,"y":4},{"x":22,"y":4},{"x":23,"y":2,"col":"gold"},{"x":24,"y":8},{"x":25,"y":3},{"x":26,"y":4},{"x":27,"y":4},{"x":28,"y":6},{"x":29,"y":2,"col":"gold"},{"x":30,"y":8}]} | One jumps about wildly, the average grows as calmly as a logarithm. In gold: the primes, always at two.
+### Going deeper: an hour of silence
+In 1644 the monk Marin Mersenne wrote down for which exponents up to 257 the number $2^p-1$ is prime. The list was partly guessed. For $p=67$ he said: prime. In October 1903 Frank Nelson Cole was to give a lecture in New York, "On the factorisation of large numbers". He went to the board without a word, wrote $2^{67}$, multiplied it out, took away 1: 147 573 952 589 676 412 927. Then he moved to the other board and wrote $193\,707\,721\times761\,838\,257\,287$, and multiplied by hand, digit by digit. The results agreed. He put the chalk down and went back to his place. He had not said one word. The hall, so it is told, stood up and clapped, for the only time in the history of the society. Asked later how long he had needed, he said: "Three years of Sundays." Your telephone does it in a fraction of a second. The largest known prime is again one of Mersenne's, found in 2024 by Luke Durant with rented graphics cards all over the world: $2^{136\,279\,841}-1$, over 41 million digits. And each such prime comes with a perfect number for free.
+!exam Take apart into prime powers first, then formulas. If a sum runs over divisors: is it a Dirichlet product? Then invert with $\mu$.
+>>>
+F: \sigma(p^k)=\frac{p^{k+1}-1}{p-1},\quad\varphi(p^k)=p^k-p^{k-1} :: on powers of primes; multiply the rest
+F: \sum_{d\mid n}\varphi(d)=n :: Gauss
+F: f(n)=\sum_{d\mid n}\mu(d)\,g\left(\tfrac nd\right) :: Möbius: back from the sum over divisors
+W: $\sigma(12)=\sigma(2)\sigma(6)$ is wrong: 2 and 6 are not coprime. It must be $\sigma(4)\sigma(3)$.
+W: $\mu(12)=0$, not 1: the 4 is a square.
+W: "If $p$ is prime then so is $2^p-1$." $2^{11}-1=23\cdot89$.
+N: [2] $\sigma(100)$? = 217 ~ 0.87
+N: [2] $\varphi(1000)$? = 400 ~ 1.6
+N: [2] $\tau(2^5\cdot3^2\cdot7)$? = 36 ~ 0.14
+N: [2] $\mu(30)$? = -1 ~ 0.004
+N: [2] The third perfect number? = 496 ~ 2.0
+N: [2] $\sum_{d\mid60}\varphi(d)$? = 60 ~ 0.24
+N: [2] Rings of 6 beads in two colours that do not repeat within themselves, turned ones the same? = 9 ~ 0.036
+N: [2] $\sum_{d\mid12}\mu(d)\,\frac{12}d$? = 4 ~ 0.016
+N: [2] How many numbers up to 100 are free of squares? = 61 ~ 0.24
+C: [1] $\varphi(p)$ for a prime $p$ is | p | *p − 1 | 1 | p + 1 | All but p itself.
+C: [2] A number is perfect if $\sigma(n)$ is | n | *2n | n + 1 | 3n | The number itself is counted too.
+C: [2] $\mu(n)=0$ means that $n$ | is prime | *is divisible by the square of a prime | is 1 | is odd | No squares allowed.
+C: [2] $1*1$ is | $\sigma$ | *$\tau$ | $\varphi$ | $\mu$ | One for each divisor.
+C: [2] From $g(n)=\sum_{d\mid n}f(d)$ follows | $f=g$ | *$f=g*\mu$ | $f=g*1$ | $f=0$ | Inversion.
+C: [2] The share of numbers without a square factor tends to | 1/2 | *6/π² | 1 | 0 | One over zeta of two.
+C: [2] Even perfect numbers correspond to | twin primes | *primes of the form $2^p-1$ | squares | Fermat primes | Euclid and Euler.
+X: [2] $\sigma(pq)$ for different primes $p,q$? (in p,q) = (p+1)*(q+1)
+X: [2] $\varphi(p^2q)$ for different primes $p,q$? (in p,q) = p*(p-1)*(q-1)
+Q: [4] Prove: if $2^p-1$ is prime then $n=2^{p-1}(2^p-1)$ is perfect.
++ the two factors are coprime, sigma multiplicative :: coprime|multiplicative|gcd
++ sigma(2^{p-1})=2^p-1 :: 2^p-1|geometric
++ sigma(prime)=prime+1=2^p :: +1|2^p|prime
++ product = 2n :: 2n|twice|2 n
+A: $2^{p-1}$ is a power of 2 and $q=2^p-1$ is odd, so they are coprime and $\sigma(n)=\sigma(2^{p-1})\sigma(q)$. The first is $1+2+\dots+2^{p-1}=2^p-1$. As $q$ is prime, the second is $q+1=2^p$. So $\sigma(n)=(2^p-1)2^p=2\cdot2^{p-1}(2^p-1)=2n$, and $n$ is perfect.
+Q: [3] Explain why $\sum_{d\mid n}\varphi(d)=n$ with the fractions $\frac1n,\dots,\frac nn$ for $n=6$.
++ list and cancel :: 1/6|1/3|1/2|cancel|lowest
++ denominators 1,2,3,6 with counts 1,1,2,2 :: 1, 1, 2, 2|1+1+2+2|denominator
++ total 6 :: 6
+A: The six fractions in lowest terms are $\frac16,\frac13,\frac12,\frac23,\frac56,\frac11$. The denominator 6 occurs twice, 3 twice, 2 once and 1 once: just $\varphi(6)=2$, $\varphi(3)=2$, $\varphi(2)=1$, $\varphi(1)=1$. Together these are $2+2+1+1=6$. It works in the same way for each $n$, since a fraction with the denominator $d$ in lowest terms has a numerator coprime to $d$.
+
+
+== nt-5-2
+S: Is 5 a prime? Among the ordinary whole numbers, yes. But allow $i$, and suddenly $5=(2+i)(2-i)$. And 3? It stays whole. In this larger world, whole numbers are the crossings of a grid in the plane, there is division with remainder, there are primes in all directions of the compass. And questions about ordinary numbers that seemed to have nothing to do with it are answered with one glance. Until you allow $\sqrt{-5}$. Then something breaks which nobody had ever thought could break.
+<<<
+## The grid
+!def Gaussian integers | $\mathbb Z[i]=\{a+bi:a,b\in\mathbb Z\}$. **Norm** $N(a+bi)=a^2+b^2$, and $N(zw)=N(z)N(w)$. The units (they divide everything): $1,-1,i,-i$.
+### Worked example 1: divide with a remainder
+$7+3i$ by $2-i$.
+Step 1. $\frac{7+3i}{2-i}=\frac{(7+3i)(2+i)}5=\frac{11+13i}5=2.2+2.6i$.
+Step 2. Nearest grid point: $2+3i$. Remainder: $7+3i-(2-i)(2+3i)=7+3i-(7+4i)=-i$.
+Step 3. $N(-i)=1<5$ ✓. The nearest point is never further than $\frac{\sqrt2}2$ away, so the remainder has at most half the norm. So **Euclid's algorithm** works, and with it, as for ordinary numbers, factorisation is unique.
+### Worked example 2: which primes stay prime?
+2, 3, 5, 7, 11, 13?
+Step 1. If $p=zw$ and neither is a unit, then $N(z)N(w)=p^2$, so $N(z)=p$: $p=a^2+b^2$.
+Step 2. $2=1+1=(1+i)(1-i)$, $5=4+1$, $13=9+4$: fall apart. 3, 7, 11: squares leave 0 or 1 on division by 4, so a sum never leaves 3. They stay.
+Step 3. For $p=4k+1$ it always works: there is an $x$ with $p\mid x^2+1=(x+i)(x-i)$. But $p$ divides neither factor. So $p$ is no prime here. In three lines: Fermat's theorem on sums of two squares.
+!fig {"t":"draw","h":280,"e":["line 60 140 420 140 dim","line 240 14 240 266 dim","disc 262 118 5 gold","disc 218 118 5 gold","disc 262 162 5 gold","disc 218 162 5 gold","disc 284 118 5 blue","disc 262 96 5 blue","disc 196 118 5 blue","disc 218 96 5 blue","disc 284 162 5 blue","disc 262 184 5 blue","disc 196 162 5 blue","disc 218 184 5 blue","disc 306 140 5 red","disc 174 140 5 red","disc 240 74 5 red","disc 240 206 5 red","disc 306 96 5 t","disc 284 74 5 t","disc 174 96 5 t","disc 196 74 5 t","disc 306 184 5 t","disc 284 206 5 t","disc 174 184 5 t","disc 196 206 5 t","disc 328 118 5 blue","disc 262 52 5 blue","disc 152 118 5 blue","disc 218 52 5 blue","disc 328 162 5 blue","disc 262 228 5 blue","disc 152 162 5 blue","disc 218 228 5 blue","text 306 160 red |3","text 314 80 t |3 + 2i","text 366 112 blue |4 + i","text 90 40 dim |primes near zero"]} | Primes in the plane, up to norm 17. Gold: 1 + i. Blue: 2 + i and 4 + i. Green: 3 + 2i. Red: 3 stays prime. Each comes with its mirror pictures.
+### Worked example 3: in how many ways?
+In how many ways is 65 a sum of two squares? And 325?
+Step 1. $65=5\cdot13=(2+i)(2-i)(3+2i)(3-2i)$. Choose one from each pair: $(2+i)(3+2i)=4+7i$, $(2+i)(3-2i)=8-i$.
+Step 2. So $65=16+49=64+1$: two ways.
+Step 3. In general (counting signs and order) $r(n)=4\,(d_1-d_3)$, with $d_1,d_3$ the number of divisors that leave 1 or 3 on division by 4. $325=5^2\cdot13$: six divisors, all leave 1: $r=24$: $1+18^2$, $6^2+17^2$, $10^2+15^2$, eight each.
+### Worked example 4: right triangles for free
+Square $2+i$: $3+4i$. What do you see?
+Step 1. $N(z^2)=N(z)^2$: $3^2+4^2=5^2$.
+Step 2. In general $(m+ni)^2=(m^2-n^2)+2mn\,i$: all of Pythagoras's triples, up to scaling.
+Step 3. $(4+i)^2=15+8i$: 8, 15, 17. A formula thousands of years old is the squaring of a complex number.
+## Another grid, and a cube
+### Worked example 5: a square that is almost a cube
+Fermat claimed: $y^2+2=x^3$ has only the solution $5^2+2=3^3$. Prove it.
+Step 1. In $\mathbb Z[\sqrt{-2}]$: $(y+\sqrt{-2})(y-\sqrt{-2})=x^3$. There, too, there is division with remainder and so unique factors. $y$ is odd (for even $y$ the left side leaves 2 on division by 4, and no cube does that). Then the two factors are coprime.
+Step 2. So each is a cube: $y+\sqrt{-2}=(a+b\sqrt{-2})^3=a(a^2-6b^2)+b(3a^2-2b^2)\sqrt{-2}$.
+Step 3. $1=b(3a^2-2b^2)$: $b=1$, $a=\pm1$. $y=\pm1\cdot(1-6)=\mp5$, $x=a^2+2b^2=3$ ✓. Without the other grid this is very hard.
+## Where it breaks
+### Worked example 6: six, twice
+In $\mathbb Z[\sqrt{-5}]$: $6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$. Is that really two ways?
+Step 1. $N(a+b\sqrt{-5})=a^2+5b^2$. Norms: 4, 9, 6, 6.
+Step 2. If 2 fell apart, a factor would have norm 2; 3: norm 3. But $a^2+5b^2=2$ or 3 has no solution. So all four are irreducible.
+Step 3. And none is a unit times another. Unique factorisation is **false** here. What we took all our lives for obvious is a theorem that needs a proof, and it does not hold everywhere.
+### Worked example 7: Kummer's ideal numbers
+How does one save it?
+Step 1. As though there were hidden numbers behind it: $2=\mathfrak p^2$, $3=\mathfrak q\mathfrak q'$, $1+\sqrt{-5}=\mathfrak p\mathfrak q$, $1-\sqrt{-5}=\mathfrak p\mathfrak q'$. Then both ways are the same: $\mathfrak p^2\mathfrak q\mathfrak q'$.
+Step 2. Dedekind: take as $\mathfrak p$ the **set** of all $2u+(1+\sqrt{-5})v$: an *ideal*. For ideals factorisation is always unique.
+Step 3. How many kinds of such non-numbers there are tells the **class number** $h$. $\mathbb Z[i]$: 1. $\mathbb Z[\sqrt{-5}]$: 2. For $\sqrt{-d}$ it is 1 for only nine $d$: 1, 2, 3, 7, 11, 19, 43, 67, 163. And that is why $n^2-n+41$ gives primes for $n=1$ to 40: $4\cdot41-1=163$.
+### Going deeper: the mistake on the first of March
+On 1 March 1847 Gabriel Lamé stood before the Academy in Paris, very excited: he had proved Fermat's last theorem. One need only take apart $x^n+y^n$ with complex roots of unity, and then the factors must each be an $n$-th power, as with ordinary numbers. He thanked his colleague Liouville for the idea. Liouville rose and asked whether one knew that factorisation is unique for these new numbers. Silence. For weeks Lamé and Cauchy put sealed envelopes with proofs into the Academy's safe, each afraid that the other would be first. On 24 May Liouville read out a letter from Breslau. Ernst Kummer wrote that it was false, from $n=23$ on, and that he had printed this three years before, in a place where nobody had seen it. But it could be saved, by means of "ideal numbers", and so he could prove Fermat for all primes below 100 but three: 37, 59 and 67. It is told that Kummer was so bad at simple sums that he once asked his class in the middle of a calculation what seven times nine was. "61", said one, "69" another. "Gentlemen", he said, "it cannot be both. It must be one or the other."
+!exam First the norm. It turns every question of dividing into a question of ordinary numbers: which norms are possible at all?
+>>>
+F: N(a+bi)=a^2+b^2,\quad N(zw)=N(z)N(w) :: size of a Gaussian integer
+F: p=a^2+b^2\iff p=2\text{ or }p\equiv1\ (4) :: which primes fall apart
+F: r(n)=4\,(d_1-d_3) :: ways to write n as two squares, signs and order counted
+F: 6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5}) :: unique factors are not a law of nature
+W: $2+i$ and $-1+2i$ are not two different primes: the second is $i$ times the first.
+W: "Norm prime, so number prime" is right. The reverse is not: 3 is prime there with the norm 9.
+W: Irreducible and prime are not the same where factorisation is not unique.
+N: [2] $N(5+12i)$? = 169 ~ 0.68
+N: [2] $(3+2i)(2-i)$: the real part? = 8 ~ 0.032
+N: [2] $r(25)$, signs and order counted? = 12 ~ 0.048
+N: [2] How many of 21, 29, 33, 37, 41 are sums of two squares? = 3 ~ 0.012
+N: [2] $(5+2i)^2$ gives a right triangle. Its longest side? = 29 ~ 0.12
+N: [2] $N(4+\sqrt{-5})$ in $\mathbb Z[\sqrt{-5}]$? = 21 ~ 0.084
+N: [2] How many units has $\mathbb Z[i]$? = 4 ~ 0.016
+N: [2] $\gcd(4+7i,\,5)$ in $\mathbb Z[i]$: what is its norm? = 5 ~ 0.02
+N: [2] $n^2-n+41$ at $n=41$ is a square. Of which number? = 41 ~ 0.16
+C: [1] In $\mathbb Z[i]$ the number 5 is | prime | *a product of two primes | a unit | a square | (2+i)(2−i).
+C: [2] A prime 4k+3 in $\mathbb Z[i]$ | falls apart | *stays prime | is a unit | is a square | It is no sum of two squares.
+C: [2] Factorisation in $\mathbb Z[i]$ is unique because | $i$ is small | *one can divide with a smaller remainder | norms are positive | there are four units | Euclid's algorithm.
+C: [2] In $\mathbb Z[\sqrt{-5}]$ the number 2 is | a product | *irreducible, but no prime | a unit | prime | It divides 6 without dividing a factor.
+C: [2] Lamé's proof failed because he | miscalculated | *took unique factorisation for granted | forgot n = 2 | knew no complex numbers | Liouville's question.
+C: [2] Ideals bring back | the order | *unique factorisation | real numbers | division | Dedekind's sets.
+C: [2] Class number 1 means | only one prime | *factorisation of numbers is unique | one unit | no ideals | No hidden numbers are needed.
+X: [2] $N\left((a+bi)^2\right)$? (in a,b) = (a^2+b^2)^2
+X: [2] The real part of $(a+bi)(c+di)$? (in a,b,c,d) = a*c-b*d
+Q: [4] Show that 6 has two really different factorisations in $\mathbb Z[\sqrt{-5}]$.
++ norm a^2+5b^2, values 4, 9, 6, 6 :: 4|9|6|norm
++ no elements of norm 2 or 3 :: norm 2|2 or 3|no solution|impossible
++ so all four irreducible :: irreducible
++ not associated: units only ±1 :: unit|±1|associat
+A: $6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$. The norm $a^2+5b^2$ is multiplicative, and the four numbers have the norms 4, 9, 6 and 6. A proper factor of one of them would have norm 2 or 3. But $a^2+5b^2$ is never 2 or 3. So all four are irreducible. The only units are 1 and −1, and 2 is not $\pm(1\pm\sqrt{-5})$, so the two factorisations are really different.
+Q: [3] Why is a number that leaves 3 on division by 4 never a sum of two squares, and which primes are?
++ squares leave 0 or 1 :: 0 or 1|0 and 1|squares
++ sums 0,1,2 :: 0, 1|2|never 3
++ 2 and all primes 4k+1 :: 4k+1|leave 1|2
+A: An even square leaves 0 on division by 4, an odd one 1. A sum of two squares therefore leaves 0, 1 or 2, never 3. Among the primes 2 = 1 + 1 works, and all primes that leave 1, as Fermat claimed. This is seen from their falling apart as $(a+bi)(a-bi)$ in the Gaussian integers.
