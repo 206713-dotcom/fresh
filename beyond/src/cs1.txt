@@ -1,0 +1,497 @@
+# Fresh Beyond, How Computers Work.
+
+== cs-1-1
+S: On 4 June 1996 a brand-new rocket rose from the jungle of French Guiana. After 37 seconds it turned sideways and blew itself up, with four satellites on board. Nothing was broken. A number had become larger than 32 767, and the box it was put into had only sixteen places.
+<<<
+## Counting with switches
+!def Bit | A switch: 0 or 1. Eight of them are a **byte**. $n$ bits can tell $2^n$ things apart.
+!thm Place value | $1011_2=1\cdot8+0\cdot4+1\cdot2+1\cdot1=11$. Four bits at a time make one hexadecimal digit (0–9, A–F).
+### Worked example 1: a colour
+A web colour is `#1F7A54`. What is it? How many colours are there?
+Step 1. Red `1F` $=16+15=31$, green `7A` $=7\cdot16+10=122$, blue `54` $=84$ (of 255 each).
+Step 2. A dark green. $2^{24}=16.8$ million colours, more than the eye can tell apart.
+## Below zero
+!def Two's complement | With $n$ bits the first place counts as $-2^{n-1}$. So 8 bits reach from $-128$ to $127$. To negate: turn all bits round and add 1.
+!key **Why so?** The same adder then does plus and minus. $-1$ is `11111111`: add 1 and everything carries over to 0. It is a clock that also runs backwards.
+### Worked example 2: a clock that jumps
+A counter with 8 bits stands at 127 and 1 is added. What comes out? And how did the rocket fall?
+Step 1. `01111111` + 1 = `10000000` $=-128$. An **overflow**.
+Step 2. Ariane 5 turned a speed (64-bit fraction) into a 16-bit integer: at most 32 767. The code came from Ariane 4, which was slower. There it always fitted.
+Step 3. The value was not even needed any more after lift-off. The computer gave up; its twin, with the same program, gave up a moment earlier in the same way. A spare does not help against the same mistake.
+### Worked example 3: the end of time
+Many computers count seconds since 1 January 1970 in 32 bits (signed). When does it overflow?
+Step 1. $2^{31}-1=2.147\cdot10^9$ s.
+Step 2. $\frac{2.147\cdot10^9}{365.25\cdot86400}=68.0$ years: 19 January 2038, at 03:14:07 UTC.
+Step 3. Then they will jump back to 1901. With 64 bits it lasts for 292 billion years. Changing it is dull work, and somebody must do it.
+## Fractions
+!def Floating point | Like $6.02\cdot10^{23}$, but in twos: $\pm1.m\cdot2^e$. A 64-bit number: 1 sign, 11 for the exponent, 52 for the digits: about 16 decimal places.
+!thm Rounding | Next to $x$ the numbers lie about $x\cdot2^{-52}$ apart. Most decimal fractions **cannot** be hit: only those with a power of two below the line.
+### Worked example 4: 0.1 + 0.2 is not 0.3
+Why does every language print 0.30000000000000004?
+Step 1. $0.1=0.0001100110011..._2$ goes on for ever, like $\frac13$ in decimals. It must be cut.
+Step 2. Three numbers are rounded, each in its own way; the errors do not cancel.
+Step 3. So never ask `a == b` with fractions; ask whether $|a-b|$ is small. And count money in pence.
+### Worked example 5: a tenth of a second
+In 1991 an American missile defence in Dhahran counted time in tenths of a second, with $0.1$ cut off after 23 binary places: error $9.5\cdot10^{-8}$ s each. It had run for 100 hours. How large was the error? A Scud flies at 1676 m/s.
+Step 1. $3.6\cdot10^6$ ticks $\cdot9.5\cdot10^{-8}=0.343$ s.
+Step 2. $1676\cdot0.34=575$ m. It looked in the wrong place. 28 soldiers died.
+Step 3. The corrected program arrived the next day. Until then the advice had been: restart it now and then. No one had said how often.
+!fig {"t":"draw","h":170,"e":["line 20 100 460 100 ink","line 30 92 30 108 ink","line 45 92 45 108 ink","line 60 92 60 108 ink","line 75 92 75 108 ink","line 90 88 90 112 red","line 120 92 120 108 ink","line 150 92 150 108 ink","line 180 92 180 108 ink","line 210 88 210 112 red","line 270 92 270 108 ink","line 330 92 330 108 ink","line 390 92 390 108 ink","line 450 88 450 112 red","text 90 130 red |1","text 210 130 red |2","text 450 130 red |4","text 240 60 dim |the gaps double with each power of two"]} | Floating-point numbers lie close together near 0 and far apart further out. Here with only two places after the point.
+### Worked example 6: adding too little
+Someone adds 1 to $10^{16}$. What comes out?
+Step 1. The gap at $10^{16}$: $2^{53}=9.007\cdot10^{15}<10^{16}$, so it is 2.
+Step 2. $10^{16}+1$ lies in the middle between two numbers and is rounded back: $10^{16}$.
+Step 3. So add up long lists from the **smallest** to the largest.
+### Going deeper: letters, too
+"A" is 65. That is no law of nature but a committee, America, 1963: ASCII, seven bits, 128 signs. Enough for English. The rest of the world made its own tables; a letter from Prague became a salad of signs in Paris, and the Japanese had a word for it: *mojibake*. In 1987 engineers at Xerox and Apple began a list of **all** letters, Unicode; today it has more than 150 000 signs, from cuneiform to 🙂. But it was to cost 16 bits for each letter, twice as much for English texts, and old programs broke on it. On an evening in September 1992 Ken Thompson and Rob Pike sat in a diner in New Jersey, and Thompson worked it out on a paper place mat: English letters stay **one** byte, just as before. For others the first byte says how many more will come, and every following byte starts with `10`, so that one can never lose one's place. Pike cheered him on. That night they wrote it, and within days a whole operating system ran on it. It is called UTF-8. Nearly 99% of all web pages use it. Nobody noticed. That is the best thing that one can say of a standard.
+!exam On overflow say two things: the **range** of the type and the true value. On fractions: not "the computer calculates wrongly" but "it holds the nearest number that it has".
+>>>
+F: 2^n :: things that n bits tell apart
+F: -2^{n-1}\dots2^{n-1}-1 :: signed whole numbers
+F: x\cdot2^{-52} :: gap next to x (64 bits)
+W: Forgetting that zero is one of the $2^n$.
+W: Asking whether two fractions are **exactly** equal.
+W: "My numbers are small, there will be no overflow." So thought the rocket.
+N: [1] What is $110101_2$? = 53 ~ 0.21
+N: [1] What is `2F` in decimals? = 47 ~ 0.19
+N: [2] What is `11110110` as a signed 8-bit number? = -10 ~ 0.04
+N: [2] How many bits does one need to number 1000 pupils? = 10 ~ 0.04
+N: [2] The largest signed 32-bit number, in billions? Give your answer to 3 significant figures. = 2.14748 ~ 0.006
+N: [2] A photo of 4000 × 3000 points with 3 bytes each. How many MB ($10^6$)? = 36 ~ 0.14
+N: [2] 100 + 60 in signed 8 bits: what comes out? = -96 ~ 0.38
+N: [2] What is $0.1011_2$ in decimals? Give your answer to 3 significant figures. = 0.6875 ~ 0.0006
+N: [2] Sound: 44 100 values a second, 16 bits, two channels. How many MB ($10^6$) a minute? Give your answer to 3 significant figures. = 10.584 ~ 0.06
+C: [1] One more bit gives | one more value | *twice as many values | ten times as many | the same | $2^{n+1}=2\cdot2^n$.
+C: [1] A kilobyte has 1024 bytes in the memory, because | of a mistake | *1024 is a power of two near 1000 | bytes are large | of the metric system | $2^{10}$.
+C: [2] Which of these is held exactly? | 0.1 | 0.3 | *0.375 | 0.7 | $\frac38$.
+C: [2] Negative numbers are not kept as sign and size, since | it is ugly | *there would be two zeros and a second way of adding | it takes more bits | the sign gets lost | Two's complement needs one adder.
+C: [2] A shop adds up prices as floating-point pounds. The danger is | none | *single pennies go missing | overflow | slow sums | Rounding.
+C: [2] Twice the distance from zero makes the gap between floating-point numbers about | the same | half | *twice as large | a thousand times | Relative accuracy is what stays.
+C: [2] In UTF-8 a program can jump into the middle of a text, since | all signs are equally long | *bytes that follow are marked | it reads all from the start | there are blanks | They begin with 10.
+X: [2] A picture of $w$ by $h$ points with $b$ bits each: how many bytes? (in w,h,b) = w*h*b/8
+X: [2] What is the largest unsigned number with $n$ bits? (in n) = 2^n-1
+Q: [4] Explain how one and the same adder can compute $5-3$ with two's complement in 4 bits. Give the bits.
++ −3 as 1101 :: 1101
++ how it is found: turn round 0011, add 1 :: invert|turn|flip|add 1|plus 1
++ 0101 + 1101 = 1 0010 :: 0010|10010
++ the carry falls off, result 2 :: carry|drop|fall|overflow|ignore
+A: 3 is 0011; turned round 1100, plus 1: 1101 is −3 (−8+4+1). The adder does 0101 + 1101 = 10010. There are only four places, the carry falls off, and 0010 = 2 is left. It works because 1101 is also 13 = 16 − 3, and 16 is zero on this clock.
+Q: [3] The spare computer of Ariane 5 failed as well. What does this teach about safety?
++ same program, same input: same failure :: same
++ spares help only against chance faults :: random|chance|hardware|independent
++ one needs different programs or a safe way to go on :: different|check|handle|safe|test
+A: Two copies of the same program make the same mistake at the same moment. Doubling helps against parts that break by chance, not against errors of thought. One needs tests with the real data of the flight, a sensible answer to impossible values, or a second program written independently.
+
+
+== cs-1-2
+S: The machine on which you read this has perhaps twenty billion switches. Each one can do just one thing: let current through or not, depending on a wire. No switch knows what a number is. And yet they add. This lecture builds, from one single kind of part, everything that a computer can do.
+<<<
+## One part is enough
+!def Gates | **NOT** turns round. **AND**: 1 only if both are 1. **OR**: 1 if at least one is. **XOR**: 1 if they differ. **NAND**: not both. NAND takes four transistors.
+!thm NAND can do everything | Every table of 0 and 1 can be built from NAND alone.
+### Proof
+$\bar a=a\text{ NAND }a$. AND is NAND with NOT behind it. $a\text{ OR }b=\bar a\text{ NAND }\bar b$ (De Morgan). And any table can be written with NOT, AND, OR: for each row with a 1 one AND, and an OR over them. $\blacksquare$
+### Worked example 1: XOR from NAND
+Build $a\oplus b$ with four NANDs and check $a=1,b=0$.
+Step 1. $m=a\text{ NAND }b$, $p=a\text{ NAND }m$, $q=b\text{ NAND }m$, out $=p\text{ NAND }q$.
+Step 2. $m=1$; $p=0$; $q=1$; out $=1$. ✓
+Step 3. $a=b=1$: $m=0$, $p=q=1$, out 0. ✓ The Apollo computer that flew to the Moon was made of one single kind of gate as well (NOR), some 5600 of them.
+### Worked example 2: a voting machine
+Three judges; the lamp shines if at least two say yes. Write it down as simply as possible.
+Step 1. Rows with 1: 110, 101, 011, 111.
+Step 2. $ab+ac+bc$ (the row 111 is in it already).
+Step 3. How many different tables with 3 inputs are there? $2^{2^3}=256$.
+## Adding
+!thm Full adder | Three bits in ($a$, $b$, carry $c$): sum $s=a\oplus b\oplus c$, new carry $c'=ab+c(a\oplus b)$.
+!fig {"t":"draw","h":190,"e":["box 350 60 80 60 t |adder","box 240 60 80 60 t |adder","box 130 60 80 60 t |adder","arrow 350 90 322 90 red","arrow 240 90 212 90 red","arrow 130 90 60 90 red","text 80 74 red |carry","arrow 372 24 372 58 ink","arrow 408 24 408 58 ink","arrow 262 24 262 58 ink","arrow 298 24 298 58 ink","arrow 152 24 152 58 ink","arrow 188 24 188 58 ink","text 372 14 ink |a₀","text 408 14 ink |b₀","text 262 14 ink |a₁","text 298 14 ink |b₁","text 152 14 ink |a₂","text 188 14 ink |b₂","arrow 390 120 390 152 blue","arrow 280 120 280 152 blue","arrow 170 120 170 152 blue","text 390 168 blue |s₀","text 280 168 blue |s₁","text 170 168 blue |s₂"]} | Three full adders in a row add three-bit numbers, just as you do on paper: from the right, with carrying.
+### Worked example 3: waiting for the carry
+A gate takes 10 ps, and the carry goes through two gates in each place. How long does a 64-bit sum take? What clock would that allow?
+Step 1. $64\cdot2\cdot10=1280$ ps.
+Step 2. $\frac1{1.28\text{ ns}}=0.781$ GHz. Too slow.
+Step 3. **Look ahead**: work out for blocks beforehand whether they *would* pass on a carry. Then the time grows only with $\log_2 64=6$ stages, not with 64: some 120 ps. More gates, less time.
+## Remembering
+!key Up to now the output hangs only on the input. Lead an output **back** to the input, and there is something new: two NOTs in a ring hold each other fast. It **remembers**. A **flip-flop** takes over its input at the tick of the clock, and holds it until the next.
+### Worked example 4: how fast may the clock tick?
+Between two flip-flops there are 15 gates of 12 ps each; the flip-flops themselves need 40 ps. Find the highest frequency.
+Step 1. $15\cdot12+40=220$ ps.
+Step 2. $\frac1{220\text{ ps}}=4.55$ GHz. The **longest** way sets it. Light gets 6.6 cm far in this time.
+### Worked example 5: why is it not 100 GHz?
+Power: $P=\alpha NCV^2f$. $N=10^{10}$ transistors, $C=0.1$ fF each, $V=0.8$, $f=4$ GHz, 5% of them switch each time. Find $P$. And with ten times the clock, for which the voltage would have to go up to 1.6?
+Step 1. $0.05\cdot10^{10}\cdot10^{-16}\cdot0.64\cdot4\cdot10^9=128$ W.
+Step 2. $\cdot10\cdot4$: 5 kW on a thumbnail. It would melt.
+Step 3. That is why the clock has stood still at 3 to 6 GHz since 2005. Since then one gets more **cores**, not faster ones.
+!def Moore's law | Observation, 1965: the number of transistors on a chip doubles about every two years. 1971: 2300 (Intel 4004).
+### Worked example 6: fifty years of doubling
+What does it give for 2021? Really: 57 billion (Apple M1 Max).
+Step 1. 25 doublings: $2300\cdot2^{25}=77.2$ billion.
+Step 2. Right within a factor of 1.4, after fifty years. No other forecast of this kind has ever held so well, perhaps since a whole industry took it for a timetable.
+### Going deeper: a master's thesis
+In 1937 a student of twenty-one had a holiday job at the telephone company. In the exchange thousands of relays clattered: switches that throw switches. Claude Shannon had taken a course in logic, for the philosophers; there he had met George Boole, a shoemaker's son who had taught himself mathematics and in 1854 wrote down the "Laws of Thought" as algebra with 0 and 1. For eighty years nobody had known what it was good for. Shannon saw: a switch in series is AND, in parallel is OR. So one can **calculate** with circuits: make them simpler with algebra, and prove that they do what they should. And then, almost in passing: a circuit can also **add**. He wrote it up as his master's thesis; perhaps the most important that anyone has ever handed in. Eleven years later the same man invented information theory. In the corridors of Bell Labs he rode a unicycle, by night, juggling. On his desk stood a box with a switch. If you turned it on, the lid opened, a hand came out, turned the switch off, and went back in.
+!exam For a table: write one AND for each row with a 1, then simplify. Check at the end **two** rows, one with 0 and one with 1.
+>>>
+F: \overline{ab}=\bar a+\bar b :: De Morgan
+F: s=a\oplus b\oplus c,\ c'=ab+c(a\oplus b) :: full adder
+F: P=\alpha NCV^2f :: why chips get hot
+F: f=\frac1{t_{longest\ way}} :: the clock
+W: Taking OR for "either ... or". That is XOR.
+W: $\overline{a+b}=\bar a+\bar b$. The sign must turn as well.
+W: "More GHz is faster." What counts is also how much is done in each tick.
+N: [1] How many rows has a table with 5 inputs? = 32 ~ 0.13
+N: [1] $1\oplus1\oplus1$ = ? = 1 ~ 0.004
+N: [2] How many different gates with 2 inputs are there? = 16 ~ 0.064
+N: [2] 20 gates of 8 ps and 40 ps for the flip-flop: the highest clock in GHz? = 5 ~ 0.02
+N: [2] How many full adders are needed to add up two 32-bit numbers (with a carry in)? = 32 ~ 0.13
+N: [2] The voltage falls from 1.2 to 0.9 V, all else stays. Which % of the power is left? Give your answer to 3 significant figures. = 56.25 ~ 0.06
+N: [2] How many transistors after 10 years from 1 billion, doubling every 2 years, in billions? = 32 ~ 0.13
+N: [2] A flip-flop takes 20 transistors. How many millions for 1 MB (2²⁰ bytes)? Give your answer to 3 significant figures. = 167.772 ~ 0.6
+N: [2] DRAM takes 1 transistor per bit. How many billions for 8 GB (2³³ bytes)? Give your answer to 3 significant figures. = 68.7195 ~ 0.06
+C: [1] $a$ AND NOT $a$ is | 1 | $a$ | *0 | unknown | Never both.
+C: [1] A lamp on the stairs with a switch above and one below is a | AND | OR | *XOR | NOT | Each press changes it.
+C: [2] What makes a circuit remember? | many gates | *feedback from the output to the input | a high voltage | gold | A ring.
+C: [2] A computer needs a clock, so that | one knows the time | *all wait until the slowest result is there | it is warm | it can sleep | In step.
+C: [2] In "if (x != 0 and 10/x > 1)" the second part is not even looked at when x = 0. This is | an error | *useful: false AND anything is false | slow | chance | It prevents a division by zero.
+C: [2] Since 2005 the clock hardly rises, because | nobody wants it | *the heat can no longer be carried off | light is too slow only | the sand is running out | The power wall.
+C: [2] DRAM must be refreshed many times a second, because | it is old | *its tiny capacitors leak | of the clock | of viruses | SRAM does not need it.
+X: [2] A path has $n$ gates of $g$ picoseconds and a flip-flop with $h$ picoseconds. Find the highest clock in GHz. (in n,g,h) = 1000/(n*g+h)
+X: [2] How many different truth tables with $n$ inputs are there? (in n) = 2^(2^n)
+Q: [4] Show with De Morgan and a table that OR can be built from NAND gates. How many do you need?
++ NOT a = a NAND a :: NOT|a NAND a|invert
++ a OR b = (NOT a) NAND (NOT b) :: NAND
++ table with four rows agrees :: 00|row|table
++ three gates :: 3|three
+A: $\bar a=a$ NAND $a$, $\bar b=b$ NAND $b$. $\bar a$ NAND $\bar b=\overline{\bar a\bar b}=a+b$. Table: 00: $\bar a=\bar b=1$, NAND 0; 01: 1 and 0, NAND 1; 10: 1; 11: 0 and 0, NAND 1. That is OR. Three gates.
+Q: [3] Why is a carry-lookahead adder faster, and what does it cost?
++ plain adder: carry runs through all places :: ripple|carry|through|each
++ blocks work out beforehand whether they pass on or make a carry :: beforehand|ahead|block|generate|propagate
++ log instead of n; more gates :: log|more gates|area
+A: In the simple adder the last place must wait until the carry has run through all others: time in proportion to $n$. Look-ahead works out at the same time for all blocks whether they make a carry or would pass one on, and puts these together in a tree. This takes about $\log n$ steps, but many more gates and wires.
+
+
+== cs-2-1
+S: A computer does one thing, billions of times a second: fetch the next order, look what it says, do it. The orders are tiny: add these two, jump there. That is all. No order is called "show a film". Out of this poverty comes everything.
+<<<
+## The loop
+!def Stored program (1945) | Program and data lie in the **same** memory, both as numbers. So a program can be loaded, copied, sent, and also written by another program.
+!key **Fetch, decode, execute.** The program counter PC says where the next order is. The processor keeps a few numbers in **registers** (32 of them, say); only with these can it calculate. The rest must be fetched from memory and taken back.
+!fig {"t":"draw","h":220,"e":["box 24 30 250 160 ink |","text 149 48 ink |processor","box 44 66 90 44 t |registers","box 164 66 90 44 gold |ALU","both 134 88 164 88 ink","box 44 130 90 40 blue |PC","box 164 130 90 40 dim |control","box 350 30 106 160 ink |","text 403 48 ink |memory","text 403 84 blue |orders","text 403 134 t |data","both 274 88 350 88 red","text 312 74 red |slow"]} | The narrow road between the two is the "von Neumann bottleneck". Half of all tricks in a processor serve to use it less.
+### Worked example 1: a loop in machine language
+What does this do? `li a0,0` · `li a1,1` · `loop: add a0,a0,a1` · `addi a1,a1,1` · `ble a1,a2,loop` (a2 = 100). How many orders are carried out?
+Step 1. a0 = 0, a1 = 1. Then a0 += a1, a1 += 1, and back as long as a1 ≤ 100.
+Step 2. a0 = $1+2+\dots+100=5050$.
+Step 3. $2+3\cdot100=302$ orders. In Python the same is `sum(range(1,101))`. Somebody has to translate it.
+!thm Iron law | Time $=\text{orders}\times\text{ticks per order (CPI)}\times\text{length of a tick}$.
+### Worked example 2: which one is faster?
+A: 4 GHz, CPI 2.0, $10^9$ orders. B: 3 GHz, CPI 1.0, $1.2\cdot10^9$ orders (another language of orders).
+Step 1. A: $\frac{10^9\cdot2}{4\cdot10^9}=0.50$ s.
+Step 2. B: $\frac{1.2\cdot10^9}{3\cdot10^9}=0.4$ s. B wins with fewer GHz.
+## The assembly line
+!def Pipeline | While one order is being carried out, the next is already being read, like at a laundry: while one load dries, the next is washed. Five stages: up to five times as much gets done. Each single order takes just as long.
+!key **Three stumbling blocks.** *Data*: the next order needs the result that is not there yet (→ pass it straight on). *Jump*: which order comes next is known only later (→ **guess**). *Memory*: a number is far away (→ cache, next lecture).
+### Worked example 3: guessing
+Every fifth order is a jump. A wrong guess costs 15 ticks. Find the CPI (ideal 1) without guessing right ever, with 50%, with 97%.
+Step 1. $1+0.2\cdot15=4$; $1+0.2\cdot0.5\cdot15=2.5$.
+Step 2. $1+0.2\cdot0.03\cdot15=1.09$. Guessing makes it more than three times as fast.
+Step 3. How does it guess? It remembers: "Last time, and the time before, it jumped here." A loop of 100 rounds is guessed wrong only at the end.
+### Worked example 4: sorted is faster
+A program adds up all numbers above 128 from a list with random numbers from 0 to 255. If the list is sorted first, the same loop runs several times as fast. Why?
+Step 1. Random: the jump at "if" is a coin: 50% wrong. $15\cdot0.5=7.5$ ticks lost on average for each number.
+Step 2. Sorted: first always no, then always yes: hardly ever wrong.
+Step 3. It does the same **sums**. What it saves is surprise.
+## Many at once
+!thm Amdahl's law | If the share $p$ can be split among $n$ cores, it gets faster by $S=\frac1{(1-p)+\frac pn}$; never more than $\frac1{1-p}$.
+### Proof
+The time before is 1. The part that cannot be split stays $1-p$, the rest shrinks to $\frac pn$. $\blacksquare$
+### Worked example 5: a thousand cores
+90% can be split. Find $S$ for 8, for 1000 cores.
+Step 1. $\frac1{0.1+0.1125}=4.71$.
+Step 2. $\frac1{0.1009}=9.91$. The last tenth eats it all up.
+Step 3. Nine women do not have a baby in one month. But they can have nine in nine months: larger tasks instead of faster ones. That is what graphics cards live on: thousands of simple cores, each with its own point of the picture.
+!fig {"t":"chart","x":[0,66],"y":[0,22],"h":290,"lx":"cores","ly":"times as fast","xt":[[8,"8"],[32,"32"],[64,"64"]],"yt":[[2,"2"],[10,"10"],[20,"20"]],"c":[{"f":"1/(0.05+0.95/x)","from":1,"col":"red","lab":"95% can be split","at":40,"dx":-24,"dy":-22},{"f":"1/(0.1+0.9/x)","from":1,"col":"blue","lab":"90%","at":50,"dx":8,"dy":-12},{"f":"1/(0.5+0.5/x)","from":1,"col":"t","lab":"50%","at":50,"dx":8,"dy":-12}]} | Amdahl's law. More cores help less and less.
+### Worked example 6: a guess that betrays
+In 2018 it came out that processors, while guessing, also load numbers which the program must not see. A wrong guess is undone. What is **not** undone?
+Step 1. The cache: what was loaded still lies near by.
+Step 2. So the thief lets the secret $k$ choose which of 256 places is loaded, and then measures the time: one place answers in 4 ns and not in 80.
+Step 3. That one is $k$. **Spectre** and **Meltdown** hit nearly all processors of twenty years. No program was wrong. The **speed** talked.
+### Going deeper: Admiral and moth
+Grace Hopper was a professor of mathematics when she joined the navy in 1943, at thirty-seven, seven kilos too light for the rules. They set her before a machine sixteen metres long, the Mark I. One wrote programs in numbers. She found it silly that people should have to talk like machines; it should be the other way round. In 1952 she had a program that **wrote programs**: the first step to a compiler. "Nobody believed that. They told me computers could only do arithmetic." Out of her idea to give orders in English words came COBOL; banks still run on it. On 9 September 1947 the operators found a moth in a relay of the Mark II, stuck it into the logbook with tape and wrote: "First actual case of bug being found." (The word was older; that is why it was funny.) In her talks she handed out pieces of wire, 30 centimetres long: so far does electricity get in a **nanosecond**. She had to retire, was called back, and left the navy as a rear admiral at 79. On the wall of her office hung a clock that ran backwards, so that no one would say: "We have always done it this way."
+!exam Speed questions: always put down the iron law first, then ask which of the **three** factors changes.
+>>>
+F: t=\frac{N\cdot CPI}f :: iron law
+F: S=\frac1{(1-p)+p/n} :: Amdahl
+F: CPI=1+\text{share}\cdot\text{misses}\cdot\text{cost} :: stumbling blocks
+W: Comparing computers by GHz alone.
+W: "A pipeline makes each order faster." It makes **more** per second.
+W: "Twice the cores, twice the speed."
+N: [1] $2\cdot10^9$ orders, CPI 1.5, 3 GHz. Find the time in s. = 1 ~ 0.004
+N: [2] 80% can be split, 4 cores. Find $S$. = 2.5 ~ 0.01
+N: [2] And the limit with any number of cores? = 5 ~ 0.02
+N: [2] Every 6th order jumps, 5% guessed wrong, cost 18 ticks. Find the CPI (ideal 1). = 1.15 ~ 0.0046
+N: [2] 5 stages, 1000 orders without stumbling: how many ticks? Give your answer to 3 significant figures. = 1004.0 ~ 6.0
+N: [2] Without a pipeline (5 ticks each) 5000. How many times faster is it with it? Give your answer to 3 significant figures. = 4.98008 ~ 0.006
+N: [2] $S=10$ with 16 cores. Which share $p$ can be split? = 0.96 ~ 0.0038
+N: [2] How far does light get in one tick at 5 GHz, in cm? = 6 ~ 0.024
+N: [2] 30% of the orders are loads, 4% of these miss, cost 200 ticks. By how much does the CPI rise? = 2.4 ~ 0.0096
+C: [1] The program counter holds | the number of programs | *the address of the next order | the time | the result | Fetch from there.
+C: [1] A compiler | runs a program | *translates it into machine orders | finds all errors | is a chip | Hopper's idea.
+C: [2] A program is data, therefore | it is slow | *a virus can write itself into other programs | it cannot be copied | it needs no memory | The dark side of 1945.
+C: [2] A phone has fast and slow cores, since the slow ones | are cheaper | *need far less energy for small tasks | are spares | are older | $V^2f$.
+C: [2] A loop of 10 rounds that is guessed by "as last time" is guessed wrong | 10 times | *about once or twice each time through | never | 5 times | At the end, and at the next start.
+C: [2] A graphics card is good at neural networks, because these are | clever | *the same sum on very many numbers | small | full of jumps | Matrices.
+C: [2] Two programs on two cores want to add 1 to the same number and sometimes only 1 is added in all. The reason: | overflow | *both read the old value before either has written | rounding | the clock | A race.
+X: [2] $n$ orders, $c$ ticks per order, frequency $f$. Find the time. (in n,c,f) = n*c/f
+X: [2] The share $p$ becomes $k$ times as fast. By which factor does the whole get faster? (in p,k) = 1/(1-p+p/k)
+Q: [4] Follow the order `add x3, x1, x2` through fetch, decode, execute, write back. Then: why does `add x4, x3, x3` directly behind it make trouble in the pipeline?
++ fetch from the address in PC, PC moves on :: fetch|PC|address
++ decode, read x1 and x2; ALU adds :: decode|read|ALU|register
++ write into x3 at the end :: write
++ second order reads x3 before it is written: wait or forward :: before|wait|stall|forward|bypass
+A: The order is fetched from the address in the PC, and the PC moves on. It is decoded, x1 and x2 are read, the ALU adds, and at the end the result is written into x3. In the pipeline the second order already reads x3 when the first is only calculating: it would get the old value. Either it waits, or the result is passed on directly from the exit of the ALU to its entrance.
+Q: [3] Why does a program not become 16 times as fast on 16 cores? Give three reasons.
++ a part must run in sequence (Amdahl) :: Amdahl|sequen|serial|split|part
++ cores must wait for each other / exchange data :: wait|lock|exchange|communicat|synchron
++ they share memory and heat budget :: memory|share|heat|bandwidth
+A: One part can only be done in order; that sets the limit $\frac1{1-p}$. Then the cores have to share out work, wait for one another and exchange data. And they share the road to the memory and the power allowed: with all cores running, the clock goes down.
+
+
+== cs-2-2
+S: If one tick of your processor were a second, a number from the near cache would come after four seconds. One from the main memory: after about five minutes. From an old magnetic disk: after a year and a half. A processor spends its life waiting. Nearly everything clever in it was invented to hide that.
+<<<
+## The pyramid
+!def Locality | Whatever was just used will soon be used again (**time**), and so will its neighbours (**space**). So keep them near.
+!fig {"t":"draw","h":270,"e":["poly 240 20 206 62 274 62 red","poly 204 66 276 66 312 110 168 110 gold","poly 165 114 315 114 351 158 129 158 t","poly 126 162 354 162 390 206 90 206 blue","poly 87 210 393 210 429 254 51 254 dim","text 330 42 red |registers: 0.2 ns","text 392 80 ink |cache L1: 1 ns, 64 KB","text 240 137 ink |cache L3: 10 ns, 32 MB","text 240 185 ink |main memory: 80 ns, 16 GB","text 240 233 ink |SSD: 50 000 ns, 1 TB"]} | Small, fast and dear at the top; large, slow and cheap at the bottom. Typical values.
+!thm Average time | $t=t_{hit}+m\cdot t_{miss}$, with the share $m$ that is not found.
+### Worked example 1: 97% or 99%
+Cache 1 ns, memory 100 ns. Compare hit rates of 97% and 99%.
+Step 1. $1+0.03\cdot100=4$ ns.
+Step 2. $1+0.01\cdot100=2$ ns. Twice as fast for two per cent. Look at the **misses**: they fell to a third.
+### Worked example 2: the same sum, ten times as slow
+A table of $10\,000\times10\,000$ numbers (8 bytes) lies in memory row by row. The cache fetches 64 bytes at a time. Add up all of it (a) along the rows, (b) down the columns. How many misses?
+Step 1. (a) One miss for 8 numbers: $\frac{10^8}8=1.25\cdot10^7$.
+Step 2. (b) Each number lies in another line, 80 KB further on: when one comes back, the line is long gone: $10^8$ misses.
+Step 3. 8 times as many, at 80 ns: $8$ s against 1. Only the order of two loops was swapped. The maths does not see it; the clock does.
+### Worked example 3: where does it lie in the cache?
+A cache of 32 KB with lines of 64 bytes, 8 places for each group ("8-way"). How many groups are there? Split the address up.
+Step 1. $\frac{32\,768}{64\cdot8}=64$ groups.
+Step 2. 6 bits for the place in the line, 6 bits for the group, the rest is the name tag.
+Step 3. So data whose addresses lie 4096 bytes apart compete for the same 8 places. Tables with sides of just a power of two are sometimes strangely slow.
+## The great illusion
+!key **Virtual memory.** Each program believes that it has the whole memory to itself. In truth the addresses are looked up in a table, in **pages** of 4 KB. So programs cannot see one another; the same page can be shared; and what is not needed goes to disk.
+### Worked example 4: when it starts to grind
+Memory 80 ns, a page from the SSD 50 µs, from a magnetic disk 8 ms. How large is the average if every 10 000th access has to go to the disk?
+Step 1. SSD: $80+\frac{50\,000}{10\,000}=85$ ns. Hardly to be felt.
+Step 2. Disk: $80+\frac{8\cdot10^6}{10^4}=880$ ns. Eleven times as slow: the old computer that rattled and did not move any more.
+## Keeping for good
+!def Disks | Magnetic disk: an arm must travel, and the plate turn: 5 to 10 ms, no matter how little you want. SSD: electrons locked up behind glass; no moving parts, but each cell bears only some thousand writings.
+### Worked example 5: half a turn
+A disk turns 7200 times a minute, the arm needs 8 ms on average, and it reads 200 MB/s. How long for 4 KB at a random place, and for 1 GB in one piece?
+Step 1. Half a turn: $\frac12\cdot\frac{60}{7200}=4.17$ ms. Together $12.2$ ms for 4 KB: 0.3 MB/s.
+Step 2. 1 GB: 5 s. Six hundred times faster per byte.
+Step 3. So data banks write things one behind another and sort later.
+### Worked example 6: one disk always dies
+A disk breaks down in a year with 2%. A firm has 1000. How many each year? With RAID 5, four disks with one spare worth of sums (XOR), how does it save a lost one?
+Step 1. 20 a year: one every two and a half weeks. At that size a breakdown is not an accident but the weather.
+Step 2. $p=a\oplus b\oplus c$. If $b$ is lost: $b=a\oplus c\oplus p$.
+Step 3. E.g. $a=1011$, $c=0110$, $p=1000$: $b=1101\oplus1000=0101$. But RAID is no backup: whoever deletes a file deletes it on all disks.
+### Going deeper: a tape in the void
+Voyager 1 was launched in 1977 and is farther away than anything that people have ever made: its signal takes about a whole day to get here. It has 69 kilobytes of memory. In November 2023 it began to send nonsense, always the same pattern. No one could look at it; to each question the answer came after two days. Many of those who had built it were dead; the plans lay on paper. For months a handful of people in Pasadena read forty-year-old listings. Then they had an idea: they sent a "poke", a little push to the program, to make it skip a part. What came back was different from the nonsense, and one engineer saw that in it lay a copy of the **whole** memory. They compared it with an old one and found it: a single chip, 3% of the memory, had died, perhaps hit by a particle, perhaps just old. One cannot repair it. So they cut the code that had lain there into pieces, tucked them into gaps in other places, and mended every jump that led there. On 18 April 2024 they sent it off. On 20 April the answer came: it is well. It is flying on, with a hole in its memory.
+!exam For "why is this program slow?" count the **misses**, not the sums. A miss costs as much as some hundred additions.
+>>>
+F: t=t_{hit}+m\cdot t_{miss} :: average time
+F: \text{groups}=\frac{\text{size}}{\text{line}\cdot\text{ways}} :: cache
+F: b=a\oplus c\oplus p :: a lost disk comes back
+W: Taking 97% for nearly the same as 99%.
+W: "More memory makes every computer faster." Only if it had run out.
+W: "Deleted is gone." Mostly only the entry is deleted.
+N: [1] Hit 2 ns, miss 120 ns more, 5% misses. Find the average in ns. = 8 ~ 0.032
+N: [2] L1 1 ns (10% miss), L2 5 ns more (20% of those miss), memory 100 ns more. Find it in ns. = 3.5 ~ 0.014
+N: [2] Lines of 64 bytes, numbers of 4 bytes, one after the other. Which % are misses? = 6.25 ~ 0.025
+N: [2] Cache 1 MB (2²⁰), lines 64, 16-way. How many groups? Give your answer to 3 significant figures. = 1024.0 ~ 6.0
+N: [2] How many pages of 4 KB (4096) in 16 GB (2³⁴)? Give it in millions. Give your answer to 3 significant figures. = 4.1943 ~ 0.006
+N: [2] A disk with 5400 turns a minute: how long does half a turn take in ms? Give your answer to 3 significant figures. = 5.55556 ~ 0.006
+N: [2] 100 000 small files, each 10 ms on a disk. How many minutes? Give your answer to 3 significant figures. = 16.6667 ~ 0.06
+N: [2] On an SSD with 0.08 ms each, how many seconds? = 8 ~ 0.032
+N: [2] $1100\oplus1010$: write the result as a decimal number. = 6 ~ 0.024
+C: [1] Cache works, because programs | are small | *use the same and neighbouring things again and again | are random | are fast | Locality.
+C: [1] When the power goes off, this is lost: | the SSD | *the main memory | the disk | the program on a DVD | Volatile.
+C: [2] A linked list is slower to walk through than an array of the same length, mainly since | it is longer | *its parts lie scattered in memory | pointers are wrong | it is sorted | Each step a miss.
+C: [2] Two programs both use the address 4096 and do not disturb each other, because of | luck | *virtual memory | the cache | the clock | Each has its own table.
+C: [2] A cache that is full throws out as a rule what | is largest | *has not been used for the longest time | is newest | is smallest | LRU.
+C: [2] An SSD spreads writings evenly over all cells, since each | is slow | *wears out | is large | is secret | Wear levelling.
+C: [2] A good backup is | RAID | a copy on the same disk | *a copy in another place, tested | a screenshot | Fire, theft, mistakes.
+X: [2] Hit time $h$, miss costs $c$ more, share of misses $m$. Find the average. (in h,c,m) = h+m*c
+X: [2] A disk turns $r$ times a minute. How many milliseconds on average until the place comes round? (in r) = 30000/r
+Q: [4] Two programs add up the same table, one by rows, one by columns. One is much slower. Explain with cache lines, and say how you would test your explanation.
++ rows lie one after the other in memory :: row|after|contiguous|neighbour
++ one line of 64 bytes serves 8 numbers :: 64|line|8|eight
++ by columns each access is a miss :: miss|column|jump
++ test: small table that fits into the cache, both equally fast :: small|fit|measure|swap|test
+A: The table lies in memory row by row. Along the rows each miss brings 8 numbers at once. Down the columns every access goes to another line, and before one comes back it has been thrown out: a miss each time. Test: with a table so small that it fits into the cache the difference must vanish. It does.
+Q: [3] Why does virtual memory make a computer safer?
++ each program has its own table of addresses :: own|table|address
++ it cannot even name the memory of others :: cannot|name|reach|other
++ pages have rights (read, write, execute); the system checks :: right|permission|read-only|operating|fault
+A: A program sees only addresses that its own table translates. Memory of others does not appear there at all, so it cannot reach it. Besides, for each page it is laid down whether one may read, write or execute it; if a program does something else, the processor stops it and calls the operating system.
+
+
+== cs-3-1
+S: Your phone has six or eight cores and hundreds of programs running. They all think that they are alone. In between sits something that never shows itself: it takes the processor away from each of them many times a second, and gives it back, so that nobody notices. If it does its work well, you forget that it exists.
+<<<
+## One processor, many programs
+!def Operating system | Shares out the processor, memory, files and devices, and protects programs from each other. Its core (**kernel**) may do everything. Programs may only **ask** (system call).
+!def Process | A running program: its memory, its registers, its open files. A **thread** is a runner within it; several threads share the memory.
+### Worked example 1: the salami trick
+Each process gets 5 ms, a change costs 5 µs. What share is lost? How long until each of 20 processes has had its turn?
+Step 1. $\frac{5}{5005}=0.1\%$.
+Step 2. $20\cdot5=100$ ms: one just begins to notice this. So whoever waits for a key is served first, and the long sums afterwards.
+Step 3. Slices of 0.1 ms? Then $\frac{5}{105}=4.76$% is lost. It is always a trade.
+!thm Shortest first | If all jobs are there from the start, "the shortest first" gives the smallest average waiting time.
+### Proof
+If a longer job $a$ stands directly before a shorter $b$, swap them: $b$ waits $a$ less, $a$ waits $b$ more. As $b<a$, the sum falls. So the best order has no such pair. $\blacksquare$
+### Worked example 2: at the copier
+Jobs of 24, 3 and 3 minutes. Find the average waiting time in this order, and with the shortest first.
+Step 1. $\frac{0+24+27}3=17$.
+Step 2. $\frac{0+3+6}3=3$ min. The same work. (The danger: if short ones keep coming, the long one **starves**. So one lets waiting count as age.)
+## When two want the same thing
+!key **Race.** "Add 1" is three steps: read, add, write. If two threads get mixed up in between, one of them is lost. Remedy: a **lock** (mutex): only one may be inside at a time.
+!fig {"t":"draw","h":230,"e":["text 110 22 t |thread A","text 250 22 blue |thread B","text 400 22 red |in memory","line 30 34 450 34 dim","text 110 56 t |reads 5","text 400 56 red |5","text 250 86 blue |reads 5","text 400 86 red |5","text 110 116 t |adds: 6","text 400 116 red |5","text 110 146 t |writes 6","text 400 146 red |6","text 250 176 blue |adds, writes 6","text 400 176 red |6","text 240 214 ink |Two added one. It should be 7."]} | Time runs downwards. It goes well a million times, and then once it does not.
+### Worked example 3: how many outcomes?
+Two threads carry out 3 steps each. In how many ways can they be mixed? How many of them give the right result?
+Step 1. $\binom63=20$.
+Step 2. Right only if one is quite finished before the other **reads**. If A's writing comes before B's reading, all of A comes before all of B: 1 way, and the other way round 1.
+Step 3. 2 of 20. In real life the slices are long, so it nearly always goes right. That is the worst: tests do not find it.
+### Worked example 4: a machine that killed
+The Therac-25 treated cancer with rays, from 1983 on. If a practised operator corrected an entry within 8 seconds, one part of the program had already read the old value. What happened?
+Step 1. A race: the magnets were still being set, and nobody looked whether the entry had changed.
+Step 2. The beam came at full power, but without the plate that should spread it: about a hundred times the dose. Six accidents, at least three deaths.
+Step 3. Older machines had had a **bolt of metal** against it. It had been left out: the software would do. The screen said "Malfunction 54". The handbook did not say what that is.
+!thm Deadlock | It needs four things at once: only one may use it, one holds and waits, nobody takes away, and they wait **in a circle**. Break one of the four.
+### Worked example 5: the philosophers
+Five philosophers sit round a table; between each two lies one chopstick; each needs two. All take the left one first. What happens? Give a remedy.
+Step 1. All hold one and wait for the right one: for ever.
+Step 2. Number the chopsticks 1 to 5, and all take the **smaller** number first. Then the fifth reaches for 1 and not for 5.
+Step 3. No circle can come about: each waits for a larger number than it holds. This is how one does it in real systems.
+## Files
+### Worked example 6: what is a file?
+A disk is a long row of blocks (4 KB). A file of 1 MB needs 256 blocks, scattered. Who knows where? What happens on deleting? And if the power fails in the middle of writing?
+Step 1. The **inode**: a small record with size, rights and the block numbers. The folder only lists names and the inode number.
+Step 2. Deleting strikes out the entry and marks the blocks as free. The data is still there until something is written over it.
+Step 3. **Journal**: first write down **what** you are about to do, then do it, then tick it off. After a power cut read the journal: finish it or forget it, but never half.
+### Going deeper: a hobby
+"Hello everybody out there using minix," a student of twenty-one in Helsinki wrote on 25 August 1991, "I'm doing a (free) operating system (just a hobby, won't be big and professional like gnu)". Linus Torvalds had wanted to learn how his new computer switches between two tasks: one wrote A, the other B on the screen. AAAABBBB. Out of this grew a terminal, out of the terminal a disk driver, and at some point it was an operating system. (He had by mistake written over the part of the disk with his other one.) He put it on a server, with the source, and said: change it, but give back what you make better. People he had never seen sent him improvements. Richard Stallman had prepared the ground for this for eight years, with tools and with a licence that turns copyright upside down: it **forbids** to forbid. Today Linux runs on every one of the 500 fastest computers in the world, on most servers, in three billion phones, and it flew on Mars in a small helicopter. Some thousand people a year change it. He himself still reads what goes into it. "Won't be big," he had written.
+!exam On races: write out one bad order of steps, line by line, with the value in memory. On deadlocks: name which of the four conditions you break.
+>>>
+F: \bar t=\frac1n\sum\text{waiting} :: shortest first is best
+F: \text{loss}=\frac{\text{change}}{\text{slice}+\text{change}} :: price of switching
+W: Taking "it always worked in the test" for proof that there is no race.
+W: Mixing up program (on disk) and process (running).
+W: Locking more and more. Too many locks: deadlock or standstill.
+N: [1] Jobs of 2, 4, 9 min, the shortest first. Find the average wait in min. Give your answer to 3 significant figures. = 2.66667 ~ 0.006
+N: [2] The same with the longest first (9, 4, 2)? Give your answer to 3 significant figures. = 7.33333 ~ 0.006
+N: [2] Slices of 10 ms, a change costs 10 µs. Which % is lost? Give your answer to 3 significant figures. = 0.0999001 ~ 6e-05
+N: [2] Two threads with 2 steps each: in how many ways can they be mixed? = 6 ~ 0.024
+N: [2] Three threads with 1 step each: how many orders? = 6 ~ 0.024
+N: [2] 1000 threads add 1 with a race; 30 additions get lost. What stands in the memory (from 0)? = 970 ~ 3.9
+N: [2] A file of 10 000 bytes, blocks of 4096. How many bytes are wasted in the last block? Give your answer to 3 significant figures. = 2288.0 ~ 6.0
+N: [2] 12 blocks directly and one block with 1024 more numbers, 4 KB each: how large can a file be, in KB? Give your answer to 3 significant figures. = 4144.0 ~ 6.0
+N: [2] A process waits for the disk 80% of the time. With 4 such processes in memory, which % is the processor busy ($1-0.8^4$)? Give your answer to 3 significant figures. = 59.04 ~ 0.06
+C: [1] The kernel | is a program like any other | *may do things that programs may not | is a chip | is the screen | Privileged.
+C: [1] A browser gives each tab its own process, so that | it looks better | *one that crashes does not pull down the others | it needs less memory | they share all | Protection.
+C: [2] A frozen program does not freeze the computer, since | it stops by itself | *a timer takes the processor away from it | it has no memory | the kernel waits | Preemption.
+C: [2] Two bank transfers lock account A then B, and B then A. The danger is | overflow | *deadlock | a lost file | none | A circle.
+C: [2] A deleted photo can often be brought back, because | of the cloud only | *its blocks have not been written over yet | disks remember for ever | of the cache | Only the entry is gone.
+C: [2] In 1997 a robot on Mars kept restarting. A slow task held a lock that an important one needed, and a middling one kept the slow one from working. The remedy: | a new rover | *the holder of the lock inherits the high priority | more memory | no locks | Priority inheritance, sent by radio.
+C: [2] A program needs a file. It gets it by | driving the disk itself | *asking the kernel with a system call | asking other programs | guessing | Only the kernel touches devices.
+X: [2] Slice $s$, change $c$, $n$ processes. How long until all have had one turn? (in s,c,n) = n*(s+c)
+X: [2] Two threads with $n$ and $m$ steps; use $f=(n+m)!$, $g=n!$, $h=m!$. In how many ways can they be mixed? (in f,g,h) = f/(g*h)
+Q: [4] Two threads each take £10 from an account with £15 ("if balance ≥ 10 then balance −= 10"). Show a bad order and mend it.
++ both read 15 / both checks pass :: both|15|check
++ both take away: −5 or 5, £20 paid out :: −5|-5|20|twice|5
++ lock around check **and** change :: lock|mutex|atomic
++ second one then sees 5 and is refused :: 5|refus|wait|second
+A: A checks 15 ≥ 10, yes. B checks 15 ≥ 10, yes. A pays out and takes away, B pays out and takes away: £20 paid from £15. Mend it: one lock around checking and taking away together. Then B waits, sees 5, and is refused. A lock around the taking away alone would not help.
+Q: [3] Why does an operating system take the processor away from programs instead of trusting them to hand it over?
++ a faulty or greedy program would never give it back :: greedy|never|loop|crash|hang
++ timer interrupt :: timer|interrupt
++ fair, quick answers for all :: fair|respon|all
+A: A program in an endless loop would never hand it over, and everything would stand still (so it was on early home computers). A timer interrupts after some milliseconds and gives control to the kernel, whatever the program does. So all get their share, and a key press is answered at once.
+
+
+== cs-3-2
+S: You press Enter. The question is cut into pieces; each looks for its way by itself, over cables at the bottom of the sea, past twenty machines that belong to strangers. Some pieces get lost. A tenth of a second later the page is there. No one is in charge. That is not a weakness; it was the plan.
+<<<
+## Pieces
+!def Packet | Some 1500 bytes with a sender and an address. Each **router** looks only at the address and passes it on to a neighbour that is nearer. It knows no whole way.
+!thm Time on the way | $t=\frac{\text{distance}}{c'}+\frac{\text{size}}{\text{rate}}+\text{queues}$; in glass $c'\approx2\cdot10^8$ m/s.
+### Worked example 1: London to Sydney
+17 000 km. How long does a question with its answer take at the very least? What does a faster line help?
+Step 1. $\frac{2\cdot1.7\cdot10^7}{2\cdot10^8}=170$ ms. In truth 250, since cables do not run straight.
+Step 2. For a small page: nothing. **Latency** is not bandwidth. A lorry full of disks has an enormous bandwidth, and arrives tomorrow.
+Step 3. So big sites put copies near you (CDN). One cannot beat light, only move closer.
+### Worked example 2: a lorry full of disks
+10 lorries carry 1000 disks of 20 TB each in 24 hours. Find the rate in Gbit/s.
+Step 1. $10\cdot1000\cdot20\cdot10^{12}\cdot8=1.6\cdot10^{18}$ bits.
+Step 2. $\frac{1.6\cdot10^{18}}{86\,400}=18500$ Gbit/s. "Never underestimate the bandwidth of a station wagon full of tapes" (Andrew Tanenbaum).
+## Layers
+!key Each layer uses the one below and does **one** thing: *cable* (bits to the neighbour), *IP* (packets across the world, without a promise), *TCP* (nothing lost, right order), *HTTP* (give me this page), with *TLS* for the secret. So one could change from copper to glass and radio without touching a single web page.
+!fig {"t":"draw","h":240,"e":["box 40 24 120 38 gold |browser","box 40 74 120 38 t |TCP","box 40 124 120 38 blue |IP","box 40 174 120 38 dim |WiFi","box 320 24 120 38 gold |web server","box 320 74 120 38 t |TCP","box 320 124 120 38 blue |IP","box 320 174 120 38 dim |cable","box 200 124 80 38 blue |router","both 160 143 200 143 blue","both 280 143 320 143 blue","dash 160 43 320 43 gold","text 240 32 gold |HTTP","dash 160 93 320 93 t","text 240 82 t |what is missing?"]} | Routers know only the lower layers. All that is clever sits at the ends.
+!thm TCP | Each piece has a number; the receiver confirms. What is not confirmed is sent again. Rate at most $\frac{W}{RTT}$, with $W$ bytes on the way at a time.
+### Worked example 3: a wide pipe, badly filled
+A line of 1 Gbit/s, $RTT$ 100 ms, window 64 KB (65 536 bytes). Find the rate. Which window would be needed?
+Step 1. $\frac{65\,536\cdot8}{0.1}=5.24$ Mbit/s: half a per cent.
+Step 2. $W=10^9\cdot0.1=10^8$ bits $=12.5$ MB. So much lies **in the glass** at any moment.
+### Worked example 4: how to be fair without a boss
+Nobody tells the computers how much they may send. TCP feels its way: each round trip a little more ($+1$), and when a packet is lost, **half**. Two connections share a line for 24: they start with 4 and 16. What becomes of them?
+Step 1. Both $+1$: up to (6,18): full. Halved: (3, 9). The difference has gone from 12 to 6.
+Step 2. (9,15) → (4.5, 7.5): 3. Then 1.5...
+Step 3. Plus keeps the difference, halving halves it: they become equal, without ever having talked. In October 1986, before this was there, the line between two buildings in Berkeley, 400 yards apart, fell from 32 000 bits a second to 40. Van Jacobson then thought this up.
+!fig {"t":"chart","x":[0,48],"y":[0,20],"h":280,"lx":"round trips","ly":"share of the line","xt":[],"yt":[[12,"12"]],"c":[{"p":[[0,16],[2,18],[2,9],[8,15],[8,7.5],[14.75,14.25],[14.75,7.13],[21.9,14.3],[21.9,7.1],[29,14],[29,7],[36,13],[36,6.5],[42,12.5],[42,6.2],[48,12.2]],"col":"red"},{"p":[[0,4],[2,6],[2,3],[8,9],[8,4.5],[14.75,11.25],[14.75,5.6],[21.9,12.8],[21.9,6.4],[29,13.5],[29,6.7],[36,12.8],[36,6.4],[42,12.4],[42,6.2],[48,12.1]],"col":"blue"}]} | Two strangers on one line. After a few saw-teeth they have the same.
+## Finding
+!def DNS | The telephone book: from `gisfresh.me` to a number such as 185.199.108.153. Asked from right to left: who knows `.me`? Who knows `gisfresh`? The answer is remembered.
+### Worked example 5: numbers run out
+IPv4 has 32 bits, IPv6 128. How many addresses are there per head (8.2 billion)? And per square metre of the Earth ($5.1\cdot10^{14}$)?
+Step 1. IPv4: $\frac{4.29\cdot10^9}{8.2\cdot10^9}=0.524$. Since 2011 the last large blocks have been given out. So your whole house shares one number (NAT).
+Step 2. IPv6: $\frac{3.4\cdot10^{38}}{5.1\cdot10^{14}}=6.67\cdot10^{23}$ per square metre. That should do.
+### Worked example 6: when a node says what is not so
+Routers tell each other: "I know a good way to these addresses" (BGP), and one believes the other. On 24 February 2008 Pakistan wanted to block YouTube at home. What went wrong?
+Step 1. The state telecom announced inside the country: YouTube's addresses are with me (and threw everything away).
+Step 2. By mistake the message leaked out to its supplier in Hong Kong, and from there to the world. It was for a **smaller**, more exact block of addresses, and the more exact always wins.
+Step 3. For two hours YouTube was gone almost everywhere. The internet rests on politeness to this day. One is adding signatures now.
+### Going deeper: LO
+In the evening of 29 October 1969, at half past ten, a student in Los Angeles, Charley Kline, typed the letter L. On the telephone he asked his colleague in Stanford, 500 km away: "Did you get the L?" "Got the L." He typed O. "Got the O." He typed G, and the other computer crashed. So the first message of the net was LO. "As in: lo and behold," said Leonard Kleinrock later; one could not have planned it better. Paul Baran in California and Donald Davies in England had each hit upon the idea of packets by themselves, Baran because he was looking for a network that would still talk after a nuclear war. The telephone company told him it was nonsense. Vint Cerf and Bob Kahn thought out in 1973 how different nets can become **one**: the net between the nets does as little as possible and promises nothing. That is why it has room for everything that nobody had thought of then. In 1989 Tim Berners-Lee at CERN wrote a proposal on how one might link up documents. "Vague but exciting," his boss noted on it. He gave the web away for nothing. In 2012, in the opening of the Olympic Games in London, he sat at a computer in the middle of the stadium, and in lights over the stands it said: THIS IS FOR EVERYONE.
+!exam Keep **latency** (ms, distance) and **bandwidth** (Mbit/s, width) apart. And mind: line rates are in **bits**, files in **bytes**: a factor of 8.
+>>>
+F: t=\frac d{c'}+\frac sR :: one packet
+F: R\le\frac W{RTT} :: window
+F: 1\text{ byte}=8\text{ bits} :: always
+W: Mbit/s read as MB/s.
+W: "The cloud" is somewhere up there. It is a hall with someone else's computers.
+W: "IP makes sure that everything arrives." It promises nothing; TCP does it.
+N: [1] 100 MB at 50 Mbit/s: how many seconds? = 16 ~ 0.064
+N: [2] 8000 km of glass there and back: how many ms? = 80 ~ 0.32
+N: [2] 1500 bytes at 10 Mbit/s: how many ms does it take to put them on the line? = 1.2 ~ 0.0048
+N: [2] Window 1 MB ($10^6$ bytes), $RTT$ 40 ms: the highest rate in Mbit/s? = 200 ~ 0.8
+N: [2] A packet gets lost with 1% on each of 10 sections. Which % arrive? Give your answer to 3 significant figures. = 90.4382 ~ 0.06
+N: [2] How often must one send on average until it gets through, at 20% loss? = 1.25 ~ 0.005
+N: [2] A satellite at 36 000 km: up and down, there and back, at $3\cdot10^5$ km/s. How many ms? = 480 ~ 1.9
+N: [2] A page needs 30 files one after another, 50 ms each. How many s? = 1.5 ~ 0.006
+N: [2] The hour of a film at 5 Mbit/s: how many GB ($10^9$ bytes)? = 2.25 ~ 0.009
+C: [1] A router knows | the whole way | *the next step | the content | all users | Like a signpost.
+C: [1] DNS translates | languages | *names into addresses | bits into bytes | radio into light | The telephone book.
+C: [2] In a video call one lost packet is not asked for again, since | it is secret | *it would come too late | it was empty | TCP is broken | UDP: better a crackle.
+C: [2] Online games suffer above all from high | bandwidth | *latency | prices | resolution | The way there and back.
+C: [2] The little lock in the browser says that | the site is honest | *nobody on the way can read along, and it is really this address | it is free of viruses | it is fast | Crooks can have a lock too.
+C: [2] That a web page of 1995 still opens on a phone over 5G is thanks to | luck | *layers that do not know each other's insides | Apple | fast chips | Exchange one, leave the others.
+C: [2] Packets of one message can arrive in the wrong order, because | they are mixed | *each may take another way | clocks differ | they are numbered | TCP sorts them.
+X: [2] Distance $d$ (m) at $c$ (m/s), $s$ bytes at $r$ bits per second. How long until the last bit is there? (in d,c,s,r) = d/c+8*s/r
+X: [2] Each of $n$ sections passes a packet on with the chance $p$. How often must one send on average? (in n,p) = 1/p^n
+Q: [4] You type an address and press Enter. Name what happens, in the right order, until the page is there.
++ DNS: name to address :: DNS|name|address
++ TCP connection (three greetings), TLS :: TCP|connect|handshake|TLS
++ HTTP request, packets go from router to router :: HTTP|request|router|packet
++ answer comes, put in order, browser builds the page, fetches pictures :: answer|response|order|render|picture
+A: The browser asks DNS for the address of the name (if it does not remember it). It opens a TCP connection to that address and agrees on a key with TLS. Then it sends an HTTP request. The packets go from router to router. The server answers; TCP puts the pieces in order and asks again for missing ones. The browser reads the page, fetches pictures and scripts in the same way, and draws it.
+Q: [3] Why was it a good idea that the network itself does as little as possible?
++ the ends do the clever part (end to end) :: end|edge|clever
++ simple routers are fast and robust :: simple|fast|robust|fail
++ new uses need no change of the network :: new|change|web|anyone|permission
+A: The routers only pass packets on; they can be simple, fast and replaced at any time. All that is clever (order, secrecy, films) sits in the computers at the ends. So anyone could invent something new, the web, telephony, games, without asking the owners of the lines and without rebuilding them.
