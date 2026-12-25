@@ -276,6 +276,8 @@ the opening scene, the picture near x = 720.
 The 36 courses added after the Discover ones (ids `aa nt to sa gc fo`, `qm ow as pn fl se el`, `pc ge ne hp cl`, `cs tc cr`,
 `mc fi li lw po oi` and the ones before them) are one source file each, `src/<id>1.txt`, and one tree, `data/tree-<id>-a.json`:
 three topics of two lectures. They have no films of their own yet (`"films": false` in data/courses.json).
+- Topics added later are a second part, so that the first one never changes: `src/<id>2.txt` and `data/tree-<id>-b.json`, with `<id>-b` in the
+  course's `parts`. Topic numbers go on from the first part. Never renumber or rename a lecture that is live: films and saved answers use its id.
 - Each lecture: `S:` a first look, notes with six or seven worked examples in steps, one `### Going deeper` story, `F:` three or
   four formulas, `W:` three watch-outs, then 9 `N:`, 7 `C:`, 2 `X:` and 2 `Q:` questions with a model answer. A `C:` reason ends in a
   full stop, or it is read as a fifth answer.
