@@ -1,0 +1,29 @@
+{
+ "course": "qm",
+ "part": "qm-b",
+ "files": [
+  "src/qm2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "Things that collide, things that are linked",
+   "lectures": [
+    {
+     "id": "qm-4-1",
+     "code": "4.1",
+     "title": "Scattering",
+     "blurb": "How to see what is too small to see",
+     "mins": 55
+    },
+    {
+     "id": "qm-4-2",
+     "code": "4.2",
+     "title": "Entanglement at work",
+     "blurb": "Density matrices, no cloning, teleportation and quantum bits",
+     "mins": 55
+    }
+   ]
+  }
+ ]
+}

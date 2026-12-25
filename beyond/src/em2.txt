@@ -1,0 +1,175 @@
+# Fresh Beyond, Electromagnetism, part two.
+
+== em-3-1
+S: Rub a balloon and hold it to a wall. It sticks. The wall has no charge. Hold a magnet to a paper clip, and the clip is a magnet too, until you take it away. Matter answers a field. It never stays indifferent. How it answers decides if a phone's touch screen feels your finger, if a motor is strong, and why glass bends light.
+<<<
+## Matter gets stretched
+In an insulator no charge can run away. But in each atom the electrons are pulled a tiny bit to one side and the nucleus to the other. Each atom becomes a small dipole.
+!def Polarisation | $\mathbf P$ is the dipole moment per volume. In most materials $\mathbf P=\varepsilon_0\chi\,\mathbf E$. The number $\varepsilon_r=1+\chi$ is the **relative permittivity**.
+### Worked example 1: how far do the electrons move?
+In a field of $10^6$ V/m, how far does the electron cloud of a glass ($\chi=4$, $10^{30}$ electrons per m³ take part) shift?
+Step 1. $P=\varepsilon_0\chi E=8.85\cdot10^{-12}\cdot4\cdot10^6=3.54\cdot10^{-5}$ C/m².
+Step 2. $P=Nqx$ with $N$ electrons per volume: $x=\frac{3.54\cdot10^{-5}}{10^{30}\cdot1.6\cdot10^{-19}}=2.21\times10^{-16}$ m.
+Step 3. That is far less than the size of a nucleus. And still it is this shift that makes a condenser work and a lens bend light.
+!thm The field inside becomes weaker | Fill the space between charged plates (the charges stay) with a material: $E$ falls to $\dfrac{E_0}{\varepsilon_r}$, and the capacitance grows to $\varepsilon_rC_0$.
+### Proof
+The shift leaves bound charge on the surfaces: $\sigma_b=P$, with opposite sign next to each plate. By Gauss $E=\frac{\sigma-\sigma_b}{\varepsilon_0}=E_0-\chi E$. So $E(1+\chi)=E_0$. Voltage $Ed$ falls by the same factor, so $C=\frac QU$ grows by it. $\blacksquare$
+!fig {"t":"draw","h":220,"e":["box 60 30 16 150 red","box 404 30 16 150 blue","text 40 110 red |+","text 440 110 blue |-","box 130 40 220 130 gold","text 146 70 blue |-","text 146 110 blue |-","text 146 150 blue |-","text 334 70 red |+","text 334 110 red |+","text 334 150 red |+","arrow 84 60 124 60 ink","arrow 84 110 124 110 ink","arrow 84 160 124 160 ink","arrow 180 85 210 85 ink","arrow 180 135 210 135 ink","arrow 358 60 398 60 ink","arrow 358 110 398 110 ink","arrow 358 160 398 160 ink","text 250 206 t |bound charges stop some of the field lines"]} | The slab does not conduct. It only leans over a little, and that is enough to weaken the field.
+### Worked example 2: pull the slab in, or push it out?
+A capacitor with 100 pF is charged to 200 V and taken off the battery. Then a plastic slab with $\varepsilon_r=3$ is put in. Find the new voltage and the energy. Is the slab pulled in?
+Step 1. $Q$ stays $2\cdot10^{-8}$ C. $C=300$ pF, $U=66.7$ V.
+Step 2. Energy before: $\frac12CU^2=2.0\cdot10^{-6}$ J. After: $\frac{Q^2}{2C}=0.67\cdot10^{-6}$ J.
+Step 3. The energy has fallen, so the field did work: the slab is **pulled in**. That is also why the balloon pulls at the wall and a comb at paper.
+### Worked example 3: your finger on glass
+A touch screen has a small capacitor of 1 pF at each crossing. A finger near it changes it by 10%. The chip charges it to 3 V. How many electrons does it have to notice?
+Step 1. $\Delta Q=0.1\cdot10^{-12}\cdot3=3\cdot10^{-13}$ C.
+Step 2. Divide by $q$: $1.87\times10^{6}$ electrons.
+Step 3. Two million, a hundred times a second, at some hundred crossings. Easy for a chip, and you feel nothing.
+## Matter gets magnetic
+Electrons go round and spin: small current loops with a magnetic moment. A field can turn them.
+!def Magnetisation | $\mathbf M$ is the magnetic moment per volume. For weak materials $B=\mu_rB_0$ with $\mu_r=1+\chi_m$. **Diamagnets** ($\chi_m\approx-10^{-5}$, water, copper, you) are pushed out weakly, **paramagnets** ($\chi_m\approx+10^{-4}$ and less, aluminium, oxygen) are pulled in weakly. **Ferromagnets** (iron, nickel, cobalt) are a world of their own.
+### Worked example 4: how strong can iron be?
+Each iron atom has a moment of 2.2 Bohr magnetons ($\mu_B=9.27\cdot10^{-24}$ A m²), and there are $8.5\cdot10^{28}$ atoms per m³. What is the largest field that iron itself can add?
+Step 1. All in one direction: $M=2.2\cdot9.27\cdot10^{-24}\cdot8.5\cdot10^{28}=1.73\cdot10^6$ A/m.
+Step 2. $B=\mu_0M=2.18$ T.
+Step 3. That is the ceiling (**saturation**), and the reason why motors stay near 2 T. For the 3 T of a hospital scanner one needs superconducting coils.
+!def Domains and memory | In iron neighbours line up in **domains**. A field moves the walls between them. When the field goes back to 0, some order stays: a permanent magnet. The curve is a loop (**hysteresis**), and its area is the energy lost in each round as heat.
+### Worked example 5: an iron core with a gap
+A ring of iron ($\mu_r=5000$, length 0.5 m) has a gap of 1 mm. The coil has 1000 turns with 1 A. Find $B$ in the gap, and without the gap.
+Step 1. Ampère for $H=\frac B{\mu_0\mu_r}$: $\frac B{\mu_0}\left(\frac{0.5}{5000}+0.001\right)=NI=1000$.
+Step 2. The bracket is $0.0001+0.001=0.0011$. $B=\frac{4\pi\cdot10^{-7}\cdot1000}{0.0011}=1.14$ T.
+Step 3. Without the gap the same formula gives over 12 T: impossible, the iron is saturated long before. One millimetre of air counts as much as 5 m of iron.
+## Borders and mirrors
+!thm At a border | The part of $\mathbf E$ along the border is the same on both sides. The perpendicular part of $\mathbf B$ is the same on both sides.
+### Worked example 6: the charge in the mirror
+A charge $Q=1$ nC hangs 5 cm above a large metal plate. With which force is it pulled?
+Step 1. On the metal the field must be perpendicular to the surface. The field of $Q$ and a second charge $-Q$ at the same distance **behind** the plate does exactly that.
+Step 2. So above the plate the field is the same as if the mirror charge were there.
+Step 3. $F=\frac{Q^2}{4\pi\varepsilon_0(2h)^2}=\frac{8.99\cdot10^9\cdot10^{-18}}{0.01}=8.99\times10^{-7}$ N. It is small. But for an electron near a metal it is this pull that holds it back when it wants to leave.
+### Going deeper: a frog in the air
+Water is weakly diamagnetic, and a frog is mostly water. In 1997 Andre Geim and his team in Nijmegen put a living frog into a field of 16 T, and it floated. Each atom in it had become a very weak magnet against the field. The force on a piece of matter is $\frac{\chi}{\mu_0}B\frac{dB}{dz}$ per volume. For water it carries the weight when $B\frac{dB}{dz}\approx1400\text{ T}^2/$m. The frog was fine and went back to its friends. For this Geim got an Ig Nobel prize, which is given for research that first makes you laugh and then think. In 2010 he got the real one, for graphene. He is the first person to have both.
+!exam Ask first: is the capacitor still joined to the battery ($U$ stays) or not ($Q$ stays)? The energy goes up in one case and down in the other.
+>>>
+F: C=\varepsilon_r\varepsilon_0\frac Ad :: plates with a filling
+F: E=\frac{E_0}{\varepsilon_r} :: field in the filling when the charge stays
+F: B=\frac{\mu_0NI}{l/\mu_r+d} :: ring of length l with a gap d
+F: F=\frac{Q^2}{4\pi\varepsilon_0(2h)^2} :: charge above a metal plate
+W: Thinking that an insulator does nothing in a field. It cannot conduct, but it polarises.
+W: Using $\mu_r=5000$ for iron at any strength. Above about 2 T iron gives nothing more.
+W: Taking $h$ instead of $2h$ for the distance to the mirror charge.
+N: [2] Plates of 1 m² at 0.1 mm distance, filled with plastic $\varepsilon_r=2.5$. Find $C$ in nF. Give your answer to 3 significant figures. = 221.35 ~ 0.6
+N: [2] $E_0=900$ V/m. A slab with $\varepsilon_r=6$ is put in, the charge stays. Find $E$ in the slab in V/m. = 150 ~ 0.6
+N: [2] A capacitor with 50 pF is joined to 10 V all the time. A filling with $\varepsilon_r=4$ is put in. How much charge flows in, in nC? = 1.5 ~ 0.006
+N: [2] How much larger is the energy stored then, as a factor? = 4 ~ 0.016
+N: [2] $\varepsilon_r=81$ for water. By which factor is the force between two ions in water weaker than in empty space? = 81 ~ 0.32
+N: [2] A core of 0.4 m ($\mu_r=4000$) has a gap of 0.9 mm and carries 500 turns with 2 A. Find $B$ in T. Give your answer to 3 significant figures. = 1.25664 ~ 0.006
+N: [2] $M=1.4\cdot10^6$ A/m in cobalt. Which $\mu_0M$ is this, in T? Give your answer to 3 significant figures. = 1.75929 ~ 0.006
+N: [2] A charge of 2 nC hangs 3 cm above a metal plate. Find the pull in μN. Give your answer to 3 significant figures. = 9.98667 ~ 0.006
+N: [2] For a frog $B\frac{dB}{dz}=1400$ T²/m is needed. The field is 16 T there. What gradient, in T/m? = 87.5 ~ 0.35
+C: [1] A comb pulls paper that has no charge, because | paper conducts | *the paper is polarised, and its near side is closer | gravity helps | the comb is magnetic | Pull at the near side beats push at the far side.
+C: [2] The battery stays joined and you put a slab in. Then | $Q$ stays | *$U$ stays and $Q$ grows | both stay | $U$ falls | The battery holds the voltage.
+C: [2] Salt dissolves in water because | water is light | *water weakens the pull between the ions about 80 times | salt melts | water is magnetic | $\varepsilon_r\approx80$.
+C: [2] Copper in a strong field | sticks to the magnet | *is pushed out very weakly | becomes a permanent magnet | melts | It is a diamagnet.
+C: [2] The core of a transformer should have a hysteresis loop that is | wide | *narrow | square | open | Its area is lost as heat in each cycle.
+C: [2] An iron ring has a small air gap. The field is limited mainly by | the iron | *the gap | the wire | the temperature | 1 mm of air counts like metres of iron.
+C: [2] The mirror charge | is really behind the plate | *is a trick that gives the right field in front | has the same sign | lies on the surface | The real charges sit on the surface.
+X: [2] $Q$ stays and a filling $r$ is put in. By which factor does the energy change? (in r) = 1/r
+X: [2] Half of the gap (thickness $\frac d2$) is filled with a slab of permittivity $r$. By which factor does $C$ grow? (in r) = 2*r/(r+1)
+Q: [4] Explain why a charged balloon sticks to a wall that has no charge.
++ the balloon's field shifts charges in the atoms of the wall :: shift|polaris|dipole
++ opposite charge comes closer to the balloon :: opposite|closer|near
++ the pull on the near charge is stronger than the push on the far one :: stronger|near|closer|weaker
++ so there is a net pull, and friction holds it :: net|pull|attract|friction
+A: The field of the balloon shifts the charges in each atom of the wall a little: the opposite charge comes closer to the balloon, the equal one goes further away. The field is stronger nearby, so the pull on the near charge is larger than the push on the far one. What is left is a pull towards the wall, which presses the balloon to it, and friction stops it from sliding down.
+Q: [3] Why does a permanent magnet lose its force when it is heated or hit hard?
++ its order comes from domains :: domain|order|lined up
++ heat or blows shake the moments :: shake|heat|jiggle|disorder
++ they point in all directions and cancel :: cancel|all directions|random
+A: The force comes from many atomic magnets that point in the same direction in large domains. Heat makes them shake, and above a certain temperature (770 °C for iron) the order is gone. A blow can let the walls of the domains jump. Then the domains point in all directions and their fields cancel.
+
+
+== em-3-2
+S: A charge at rest has a field. A charge that moves evenly has a field that moves with it. Now stop it suddenly. Close by, the field knows. Far away it does not know yet and still points to where the charge would have been. Between the two there is a kink, and the kink runs outwards at the speed of light. That kink is light. Every photo you ever took was made by shaken electrons.
+<<<
+## Where light comes from
+!def Radiation field | Of a charge with the acceleration $a$, at the distance $r$ and the angle $\theta$ to $\mathbf a$: $E_{\text{rad}}=\dfrac{q\,a\sin\theta}{4\pi\varepsilon_0c^2r}$. It is perpendicular to the line of sight.
+!key The resting field falls like $\frac1{r^2}$, the radiation field only like $\frac1r$. So far away only the radiation is left. The power through a sphere is $E^2\cdot r^2$, the same at each distance: the energy has left for ever.
+!thm Larmor | A charge with acceleration $a$ (slow against light) radiates the power $P=\dfrac{q^2a^2}{6\pi\varepsilon_0c^3}$.
+### Proof
+Flow of energy: $S=\varepsilon_0cE^2=\frac{q^2a^2\sin^2\theta}{16\pi^2\varepsilon_0c^3r^2}$. Over the sphere: $\int\sin^2\theta\,dA=r^2\cdot2\pi\int_0^\pi\sin^3\theta\,d\theta=\frac{8\pi}3r^2$. The product is $\frac{q^2a^2}{6\pi\varepsilon_0c^3}$. $\blacksquare$
+!fig {"t":"draw","h":240,"e":["disc 150 120 5 red","dash 60 120 420 120 dim","ring 150 120 62 gold","line 150 120 206 94 blue","line 150 120 206 146 blue","line 150 120 150 58 blue","line 150 120 150 182 blue","line 206 94 236 60 red","line 206 146 236 180 red","line 236 60 278 18 blue","line 236 180 278 222 blue","line 150 58 176 34 red","line 150 182 176 206 red","line 176 34 176 14 blue","line 176 206 176 226 blue","disc 176 120 3 dim","text 60 56 gold |news so far","text 360 100 t |outside: still points to","text 360 148 t |where it would have been","text 240 92 red |kink"]} | The charge stopped a moment ago. Inside the circle the field knows it, outside not yet. In between the lines must run sideways.
+### Worked example 1: the end of the atom
+In the simple picture an electron circles a proton at $r=5.3\cdot10^{-11}$ m. Find its acceleration, its power, and roughly how long the atom would live.
+Step 1. $a=\frac{q^2}{4\pi\varepsilon_0mr^2}=9.05\times10^{22}$ m/s².
+Step 2. $P=\frac{q^2a^2}{6\pi\varepsilon_0c^3}=4.67\times10^{-8}$ W.
+Step 3. Its energy, 13.6 eV $=2.2\cdot10^{-18}$ J, would be gone in about $5\cdot10^{-11}$ s (exactly followed on its spiral: $1.6\cdot10^{-11}$ s). All atoms would fall together before you could blink. They do not. This was one of the cracks through which quantum mechanics came in.
+## Antennas
+!def Short dipole antenna | A wire of length $l\ll\lambda$ with the current $I_0\cos\omega t$ radiates on average $P=\dfrac{\pi}{3}\,Z_0\left(\dfrac l\lambda\right)^2I_0^2$ (even current), with $Z_0=\sqrt{\frac{\mu_0}{\varepsilon_0}}=377\ \Omega$. Nothing goes out along the wire, most goes out sideways.
+### Worked example 2: why your charger is not a radio
+A 1 m cable carries 1 A at 50 Hz. How much does it radiate? And at 100 MHz with $l=0.3$ m?
+Step 1. 50 Hz: $\lambda=6\cdot10^6$ m. $P=\frac\pi3\cdot377\cdot\left(1.67\cdot10^{-7}\right)^2=1.10\times10^{-11}$ W. Nothing.
+Step 2. 100 MHz: $\lambda=3$ m, $\frac l\lambda=0.1$: $P=\frac\pi3\cdot377\cdot0.01=3.95$ W.
+Step 3. High frequency is what lets go of the wire. A good antenna has a length of about $\frac\lambda2$: 15 cm for 1 GHz. It fits in a phone.
+### Worked example 3: how strong is the signal at your phone?
+A mast radiates 20 W, bundled 10 times towards you. You are 1 km away. Find the intensity and the electric field.
+Step 1. $S=\frac{10\cdot20}{4\pi\cdot10^6}=1.59\times10^{-5}$ W/m².
+Step 2. $S=\frac{E_0^2}{2Z_0}$, so $E_0=\sqrt{2\cdot377\cdot S}=0.110$ V/m.
+Step 3. Sunlight brings 1000 W/m², sixty million times more. But a phone needs only about $10^{-13}$ W. It listens very well.
+## Scattering
+A light wave shakes the electrons in a molecule. They shine again, in all directions. For slow shaking (below their own frequency) the displacement does not depend on $\omega$, so $a\propto\omega^2$ and $P\propto a^2$:
+!thm Rayleigh | Small particles scatter light with a power $\propto\omega^4\propto\dfrac1{\lambda^4}$.
+### Worked example 4: blue sky, red evening
+How much more strongly is blue light (450 nm) scattered than red (650 nm)? Then why is the evening sun red?
+Step 1. $\left(\frac{650}{450}\right)^4=4.35$.
+Step 2. Look away from the Sun: you see only scattered light, so mostly blue. (Violet is scattered even more, but the Sun sends less of it and our eyes see it badly.)
+Step 3. In the evening light comes through about 40 times more air. The blue has been scattered away, over the heads of other people. What is left is red. Your sunset is made from someone else's blue sky.
+### Worked example 5: polarised sky
+Look at the sky at 90° from the Sun through sunglasses that polarise. Why does it get dark when you turn your head?
+Step 1. Sunlight comes along $x$. It shakes electrons only in the $y$ and $z$ directions.
+Step 2. You look along $y$. The shaking along $y$ sends nothing to you ($\sin\theta=0$). You see only the shaking along $z$.
+Step 3. So the light is polarised along $z$, and a filter can stop it. Bees see this pattern and find their way with it, even if the Sun is behind a cloud.
+### Worked example 6: from braking to X-rays
+Electrons are shot with 60 kV at tungsten. What is the shortest wavelength?
+Step 1. In the best case one electron gives all of its energy to one photon: $qU=\frac{hc}\lambda$.
+Step 2. $\lambda=\frac{6.63\cdot10^{-34}\cdot3\cdot10^8}{1.6\cdot10^{-19}\cdot6\cdot10^4}=20.7$ pm.
+Step 3. Less than the size of an atom, so it can show bones and crystals. Only about 1% of the energy becomes X-rays. The rest heats the metal, which is why the target in the tube spins.
+### Going deeper: a ring that shines
+Near the speed of light Larmor's power gets a factor $\gamma^4$ in a ring, and the light is thrown forward like the beam of a car lamp. For the people who built rings for electrons this was a curse. In the large ring at CERN each electron lost 3% of its energy in every round. Then others noticed that this is the best lamp in the world. Today about 50 rings are run only for their light. It is thousands of millions of times brighter than an X-ray tube. With it people have read scrolls that Vesuvius burned in the year 79, without unrolling them, and seen how the machine works that builds proteins in your cells. The waste of one science became the light of another.
+!exam To find where a dipole does not radiate, look along its axis. If you see the charge moving to and fro sideways, you get light. If it only comes towards you, you get none.
+>>>
+F: E_{\text{rad}}=\frac{q\,a\sin\theta}{4\pi\varepsilon_0c^2r} :: radiation field
+F: P=\frac{q^2a^2}{6\pi\varepsilon_0c^3} :: Larmor
+F: P\propto\frac1{\lambda^4} :: Rayleigh scattering
+F: \lambda_{\min}=\frac{hc}{qU} :: X-ray tube
+W: "A moving charge radiates." Only an **accelerated** one does.
+W: Letting the radiation field fall like $\frac1{r^2}$. The field falls like $\frac1r$, the intensity like $\frac1{r^2}$.
+W: Explaining the blue sky with the reflection of the sea.
+N: [2] An electron has $a=10^{18}$ m/s². Find its power in units of $10^{-18}$ W. Give your answer to 3 significant figures. = 5.70676 ~ 0.006
+N: [1] The acceleration is made three times larger. By which factor does the power grow? = 9 ~ 0.036
+N: [2] At 2 km a radio wave has the field 0.6 V/m. What field has it at 6 km, in V/m? = 0.2 ~ 0.0008
+N: [2] How long is half a wavelength at 2.4 GHz, in cm? Give your answer to 3 significant figures. = 6.24583 ~ 0.006
+N: [2] How many times more strongly is 400 nm scattered than 700 nm? Give your answer to 3 significant figures. = 9.37891 ~ 0.006
+N: [2] $\frac l\lambda=0.05$ and $I_0=2$ A. Find the power of the short antenna in W. Give your answer to 3 significant figures. = 3.94793 ~ 0.006
+N: [2] Find the shortest wavelength of a 100 kV tube in pm. Give your answer to 3 significant figures. = 12.4 ~ 0.06
+N: [2] A lamp sends 100 W equally in all directions. Find $E_0$ at 3 m in V/m. Give your answer to 3 significant figures. = 25.8202 ~ 0.06
+N: [2] A dipole gives the intensity 8 (in some unit) at 90° to its axis. How much at 30°, same distance? = 2 ~ 0.008
+C: [1] A charge that moves on a straight line with constant speed radiates | strongly | weakly | *not at all | only backwards | $a=0$.
+C: [2] Along its own axis a dipole antenna sends | most | half | *nothing | only red light | $\sin0=0$.
+C: [2] An electron on a circle with constant speed | does not radiate | *radiates, because its direction changes | radiates only at the start | gains energy | It is accelerated towards the centre.
+C: [2] Clouds are white because | water is white | *drops are larger than the wavelength and scatter all colours alike | they are cold | they reflect snow | Rayleigh's rule holds only for small particles.
+C: [2] The frequency of an antenna is doubled, length and current stay (still short). The power becomes | 2 | *4 | 8 | 16 times as large | $\left(\frac l\lambda\right)^2$.
+C: [2] Which colour would the sky of a planet have with ten times more air, low above the horizon? | deeper blue | *whitish to reddish | black | green | Blue is scattered away again on the long way.
+C: [2] The heaviest particles are best for a ring with little loss, because at the same energy | they are slower | *$\gamma$ is smaller, and the loss goes like $\gamma^4$ | they have no charge | they turn less | That is why the ring at CERN now uses protons.
+X: [2] $\lambda$ is replaced by $k\lambda$. By which factor does Rayleigh scattering change? (in k) = 1/k^4
+X: [2] A charge $q$ swings with $x=A\cos wt$. What is the average of $a^2$? (in A,w) = A^2*w^4/2
+Q: [4] Explain to a friend why the sky is blue and the Sun looks red in the evening.
++ light shakes electrons in the air and they send it on in all directions :: shake|scatter
++ blue much more than red, $\frac1{\lambda^4}$ :: blue|\lambda^4|shorter
++ from the side we see scattered light: blue :: side|scattered|sky
++ in the evening the way through the air is long and blue is lost :: long|evening|way|path
+A: Sunlight shakes the electrons in the molecules of the air, and these send light out in all directions. It works about four times better for blue than for red. When we look at the sky away from the Sun we see only this scattered light, so it is blue. In the evening sunlight has a very long way through the air. Nearly all of the blue has been scattered out of the beam, and the red arrives.
+Q: [3] Why was the picture of electrons circling like planets impossible for the physics of 1900?
++ circling means acceleration :: accelerat
++ accelerated charges radiate and lose energy :: radiat|energy
++ the electron would fall in after about $10^{-11}$ s :: fall|spiral|collapse
+A: An electron on a circle is always accelerated towards the nucleus. By Larmor's formula an accelerated charge radiates, so it would lose energy, come closer and fall into the nucleus after about $10^{-11}$ s. But atoms are stable, so either the picture or the physics had to go. In the end both changed.

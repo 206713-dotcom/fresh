@@ -1,0 +1,29 @@
+{
+ "course": "th",
+ "part": "th-b",
+ "files": [
+  "src/th2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "Real stuff, hot and cold",
+   "lectures": [
+    {
+     "id": "th-4-1",
+     "code": "4.1",
+     "title": "From gas to liquid",
+     "blurb": "Van der Waals, critical points and the way to almost zero",
+     "mins": 50
+    },
+    {
+     "id": "th-4-2",
+     "code": "4.2",
+     "title": "Heat on the move",
+     "blurb": "Conduction, convection, radiation and how to keep warm",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}
