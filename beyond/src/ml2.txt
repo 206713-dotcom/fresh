@@ -1,0 +1,176 @@
+# Fresh Beyond, Machine Learning, part two.
+
+== ml-4-1
+S: A picture with a million dots, joined to a thousand neurons, needs a billion weights. Nobody has enough photos for that. Then someone noticed that a cat in the left corner is the same cat as in the right one. One idea, share the weights, and machines could see. A dozen years ago they could not translate a long sentence. Another idea, let each word look at the others, and now they write poems.
+<<<
+## Convolution: one small window for the whole picture
+!def Filter | A small table of weights, say $3\times3$, slides over the picture. At each place multiply and add. The result is a new picture, a **feature map**, that shows where the pattern of the filter was found.
+### Worked example 1: find an edge
+A row of a picture is $2,2,2,8,8,8$. The filter is $(-1,1)$. What comes out?
+Step 1. Slide: $-2+2=0$, $0$, $-2+8=6$, $0$, $0$.
+Step 2. The output $0,0,6,0,0$ shouts at the place where dark becomes light.
+Step 3. Nobody writes such filters by hand today. They start as noise, and gradient descent finds edges by itself, in each network, again and again. Cells in your own visual cortex do the same.
+!fig {"t":"cells","rows":[{"lab":"row","v":["2","2","2","8","8","8"],"hot":[2,3]},{"lab":"out","v":["0","0","6","0","0"],"hot":[2]}],"cw":52} | The filter (-1, 1) is silent where nothing changes.
+### Worked example 2: count the weights
+A photo has $224\times224$ dots with 3 colours. Compare a full layer of 1000 neurons with 64 filters of $3\times3$.
+Step 1. Full: $224\cdot224\cdot3=150\,528$ inputs, times 1000: 150 million weights.
+Step 2. A filter sees 3 colours: $3\cdot3\cdot3+1=28$ numbers. 64 of them: 1792.
+Step 3. 84 000 times fewer, and a pattern that was learned in one corner is known everywhere.
+!def Size after a filter | Side $n$, filter $k$, rim $p$ of zeros, step $s$: the new side is $\left\lfloor\dfrac{n+2p-k}s\right\rfloor+1$.
+### Worked example 3: how much does one neuron see?
+Three layers of $3\times3$ filters with step 1 lie one above the other. How large is the part of the picture that a neuron at the top depends on?
+Step 1. One layer: 3. Each further layer adds 2: $3,5,7$.
+Step 2. So $7\times7$. With three small filters we have $3\cdot9=27$ weights, one large filter would need 49. And there are three bends in between instead of one.
+Step 3. Deep layers see much: first edges, then corners and textures, then eyes, then faces.
+## Words as vectors
+!def Embedding | Each word (or part of one, a **token**) gets a vector, say of 768 numbers, that is learned. Words used in similar ways get similar vectors. Similarity is the scalar product, or the cosine of the angle.
+A word alone is not enough. In "the bank of the river" and "the bank lends money" the same word means two things. It must look around.
+!def Attention | Each word makes three vectors: a **query** $q$ (what am I looking for?), a **key** $k$ (what do I offer?) and a **value** $v$ (what do I tell?). The new vector of word $i$ is a mixture of all values:
+$$\sum_jw_{ij}v_j,\qquad w_{ij}=\frac{e^{q_i\cdot k_j/\sqrt d}}{\sum_me^{q_i\cdot k_m/\sqrt d}}.$$
+The function that makes positive shares with the sum 1 is called **softmax**.
+### Worked example 4: attention by hand
+Three words have the keys $(2,0),(0,2),(1,1)$ and the values $10,20,30$. The query is $(2,0)$. Take $d=4$, so $\sqrt d=2$.
+Step 1. Scores: $4,0,2$. Divided by 2: $2,0,1$.
+Step 2. $e^2=7.39$, $e^0=1$, $e^1=2.72$; sum 11.11. Weights: $0.665,\,0.090,\,0.245$.
+Step 3. New value: $6.65+1.80+7.34=15.8$. The word listens mostly to the first one, and a bit to the third.
+!fig {"t":"draw","h":150,"e":["text 60 130 blue |The","text 140 130 blue |cat","text 220 130 blue |sat","text 300 130 blue |since","text 380 130 red |it","text 440 130 blue |slept","curve 372 110 262 -20 148 110 red","curve 375 111 262 -6 151 111 red","curve 370 113 300 60 228 113 dim","curve 382 113 412 80 436 113 dim","text 262 34 red |0.8","text 300 78 dim |0.1","text 410 86 dim |0.1"]} | To understand "it", the machine gives most of its attention to "cat".
+### Worked example 5: how expensive is looking?
+How many weights $w_{ij}$ have to be worked out for 1000 tokens, and for 100 000?
+Step 1. Each looks at each: $1000^2=10^6$.
+Step 2. $100\,000^2=10^{10}$: a hundred times longer text, ten thousand times the work.
+Step 3. That is why long texts cost so much, and why people look for shortcuts.
+## The next word
+!def Language model | Given the text so far, it gives a chance to each possible next token. It is trained on huge amounts of text with the loss $-\ln p(\text{the token that really came})$. To write, it draws a token, adds it to the text, and starts again.
+### Worked example 6: warm and cold
+Three tokens have the scores $2,1,0$. The chances are softmax of $\frac{\text{score}}T$, where $T$ is the **temperature**. Find the chance of the first for $T=1$ and $T=0.5$.
+Step 1. $T=1$: $\frac{e^2}{e^2+e+1}=0.665$.
+Step 2. $T=0.5$: scores $4,2,0$: $0.867$.
+Step 3. Cold means safe and boring, hot means surprising, and too hot means nonsense.
+!warn The model is trained to say what is **likely**, not what is true. A name of a book that does not exist can be very likely. Check facts.
+### Going deeper: why the title was a joke and the paper was not
+In 2017 eight people at Google wrote a paper with a title that played on a Beatles song: attention is all you need. Before, networks read a text word by word, like a person with a finger on the line, and forgot the beginning. The new machine, the **transformer**, looks at all words at once. It has no idea of their order, so a pattern of waves is added to each word that says where it stands. All words can be worked on at the same time, which is just what graphics cards love. Then people found a strange law: make the network ten times larger, give it ten times more text, and the loss falls along a straight line in a double logarithmic picture, year after year. Nobody has a full theory of why. The same machine now reads proteins, plays games and draws pictures. For a protein the words are amino acids.
+!exam To count the weights of a filter: (side × side × colours + 1) × number of filters. The size of the picture does not matter.
+>>>
+F: \left\lfloor\frac{n+2p-k}s\right\rfloor+1 :: side after a convolution
+F: (k^2c+1)\cdot m :: weights of m filters k by k on c channels
+F: w_{j}=\frac{e^{z_j}}{\sum_me^{z_m}} :: softmax
+F: \text{loss}=-\ln p(\text{true next token}) :: language model
+W: Counting the weights of a filter once for each place. They are shared.
+W: Thinking that attention weights can be negative. Softmax gives positive shares with the sum 1.
+W: Trusting a fluent sentence. Fluent and true are different things.
+N: [1] The row $5,5,1,1$ and the filter $(-1,1)$. What is the most negative output? = -4 ~ 0.016
+N: [2] A picture has side 32, filter 5, no rim, step 1. What is the new side? = 28 ~ 0.11
+N: [2] Side 224, filter 7, rim 3, step 2. What is the new side? = 112 ~ 0.45
+N: [2] How many numbers are learned in 32 filters of $3\times3$ on 16 channels, with one bias each? = 4640 ~ 19.0
+N: [2] How large is the side of the part that a neuron sees after 5 layers of $3\times3$ with step 1? = 11 ~ 0.044
+N: [2] Find the first weight of softmax for the scores $1,1,3$. Give your answer to 3 significant figures. = 0.106507 ~ 0.0006
+N: [2] The true token had the chance 0.05. What is the loss? Give your answer to 3 significant figures. = 2.99573 ~ 0.006
+N: [2] Scores $3$ and $1$, temperature 2. What is the chance of the first? Give your answer to 3 significant figures. = 0.731059 ~ 0.0006
+N: [2] $u=(3,4)$, $v=(4,3)$. Find the cosine of the angle between them. = 0.96 ~ 0.0038
+C: [1] Why do filters share their weights? | to save time on screen | *a pattern can be anywhere in the picture | because colours are equal | to avoid zeros | A cat is a cat in each corner.
+C: [2] The filter $(1,-2,1)$ on a row that rises evenly gives | ones | *zeros | twos | the row itself | It sees only bends: $a-2b+c=0$ on a line.
+C: [2] In attention the weights of one word add up to | 0 | *1 | $d$ | the number of words | Softmax.
+C: [2] A text three times as long needs for attention about | 3 | 6 | *9 times the work | 27 | Each looks at each.
+C: [2] A very small temperature makes the model | invent more | *always take the most likely token | random | slower | The largest score wins everything.
+C: [2] Without information about places a transformer could not tell | cats from dogs | *"dog bites man" from "man bites dog" | long from short words | nouns from verbs | It sees a bag of words.
+C: [2] A model says something false in perfect language. The reason is that | it lies on purpose | *it was trained for likely text, not for truth | the temperature is 0 | the text was too short | Likely and true often agree, but not always.
+X: [2] Side $n$, filter 3, rim 1, step 1. What is the new side? (in n) = n
+X: [2] Two tokens have the scores $a$ and $b$, $T=1$. What is the chance of the first? (in a,b) = 1/(1+exp(b-a))
+Q: [4] Explain with an example why a word needs attention, and what query, key and value do.
++ the meaning depends on other words, e.g. bank or it :: bank|it|depends|meaning
++ query: what is looked for :: query|look
++ key: what the others offer; the match gives the weight :: key|match|offer
++ value: what is passed on, mixed by the weights :: value|mix|weight
+A: In "the cat sat since it slept" the word "it" only gets a meaning from "cat". "It" sends a query, roughly "which thing am I?". Each word has a key, and where query and key fit together the weight is large. Then the values of all words are mixed with these weights, so the vector of "it" takes in much of "cat".
+Q: [3] A student wants to use a language model for an essay on local history. What should the student check, and why?
++ facts, names, dates, sources :: fact|date|name|source
++ because the model gives likely text :: likely|probable|trained
++ and may invent things that sound right :: invent|made up|false|wrong
+A: All facts, names, dates and quoted sources should be looked up elsewhere. The model writes what is likely after the words before, not what it has checked. About a small place it has seen few texts, so it may fill gaps with inventions that sound right.
+
+
+== ml-4-2
+S: Nobody ever explained to you how to ride a bicycle. You tried, you fell, and something in you turned up what had worked and turned down what had not. In 2016 a machine that had learned in this way played a move in the old game of Go that many experts took for a mistake. Thirty-seven moves in, on the fifth line. It won the game.
+<<<
+## Bandits: explore or use?
+!def Bandit problem | You have $k$ machines, each with an unknown average win. Each pull tells you something (**explore**) or earns you something (**use what you know**). How do you share your pulls?
+### Worked example 1: the greedy mistake
+Machine A pays 1 with chance 0.4, machine B with chance 0.6. You try each once and then always take the one that looks better. A won, B lost. What happens, and how likely was that?
+Step 1. The estimates are $A=1$, $B=0$. You play A. Its average falls to about 0.4, but never to 0. So you never try B again.
+Step 2. The chance for "A wins, B loses" is $0.4\cdot0.4=0.16$.
+Step 3. In one of six cases you lose 0.2 per pull, for ever. Pure greed never learns that it was wrong.
+!def Epsilon-greedy | With chance $\varepsilon$ pull any machine at random, else the best so far. Update the estimate $Q$ after a reward $r$ by $Q\leftarrow Q+\alpha(r-Q)$.
+### Worked example 2: a running average
+$Q=5$, $\alpha=0.1$. The rewards 10, 0, 10 come in. Find $Q$.
+Step 1. $5+0.1(10-5)=5.5$.
+Step 2. $5.5-0.55=4.95$.
+Step 3. $4.95+0.505=5.455$. The term $r-Q$ is a **surprise**. If nothing surprises you, you learn nothing.
+!def Upper confidence | Another way: choose the machine with the largest $Q+c\sqrt{\frac{\ln t}{n}}$, where $n$ counts how often it was tried. Be hopeful about what you do not know. The bonus melts away by itself.
+## States, actions, returns
+!def Markov decision process | States $s$, actions $a$, a reward $r$ for each step, and a rule for where you land next. The aim is a large **return** $r_1+\gamma r_2+\gamma^2r_3+\dots$ with a discount $0\le\gamma<1$.
+### Worked example 3: how far does it look?
+You get 1 in each step for ever, or 15 once, now. Which is better for $\gamma=0.9$ and for $\gamma=0.95$?
+Step 1. For ever: $\frac1{1-\gamma}$.
+Step 2. $\gamma=0.9$: $10<15$. Take the 15. $\gamma=0.95$: $20>15$. Wait.
+Step 3. $\gamma$ is patience. $\frac1{1-\gamma}$ steps is roughly how far the machine looks ahead.
+!thm Bellman | The value of a state under the best plan is $V(s)=\max_a\big(r+\gamma\,V(s')\big)$ (with an average over $s'$ if chance is involved). There is exactly one solution, and repeating the rule from any start leads to it.
+### Proof
+Applying the right side to two guesses $V,W$ brings them closer: a maximum changes by no more than its entries, so the largest difference shrinks by the factor $\gamma$. That is a contraction, and it has exactly one fixed point. $\blacksquare$
+### Worked example 4: a corridor
+Four fields in a row. Reaching the last one gives 100 and ends the game. All other steps give 0. $\gamma=0.9$. Find the values.
+Step 1. From field 3 one step: $V_3=100$.
+Step 2. $V_2=0.9\cdot100=90$, $V_1=81$.
+Step 3. The reward flows backwards, one field in each round. The best action is always: towards the larger value.
+!fig {"t":"cells","rows":[{"lab":"start","v":["0","0","0","goal"],"hot":[3]},{"lab":"round 1","v":["0","0","100","goal"],"hot":[2]},{"lab":"round 2","v":["0","90","100","goal"],"hot":[1]},{"lab":"round 3","v":["81","90","100","goal"],"hot":[0]}],"cw":64} | The goal is felt further and further away.
+## Learning without a map
+!def Q-learning | $Q(s,a)$ is the value of doing $a$ in $s$ and then the best. After each step: $Q(s,a)\leftarrow Q(s,a)+\alpha\big(r+\gamma\max_{a'}Q(s',a')-Q(s,a)\big)$. No knowledge of the rules is needed.
+### Worked example 5: one step of learning
+$Q(s,\text{right})=20$. You go right, get $r=-1$ and land where the best value is 50. $\alpha=0.5$, $\gamma=0.9$.
+Step 1. Target: $-1+45=44$.
+Step 2. Surprise: $44-20=24$.
+Step 3. New: $20+12=32$. (If your dopamine cells fire, they fire in proportion to a number like this 24.)
+### Worked example 6: why Go needs more than a table
+Chess has about $10^{44}$ positions, Go about $10^{170}$. A table with one entry each?
+Step 1. The Earth has about $10^{50}$ atoms, the visible universe about $10^{80}$. No.
+Step 2. So $Q$ or $V$ is not stored but **guessed** by a neural network that has seen similar positions.
+Step 3. AlphaGo's network said which moves are worth a look and who is winning, a search looked ahead, and the machine played millions of games against itself.
+### Going deeper: be careful what you wish for
+In 2016 researchers let a machine play a boat race. It got points for hitting targets on the way. It found a small lagoon where three targets came back again and again, and went round in circles there, on fire, crashing into other boats, and never finished the race. Its score was higher than that of people. It had done exactly what was rewarded and nothing of what was meant. This is the hardest part of the field, and it is not a technical one: to say what you want. Today's chat programs are trained with a reward that is itself learned from people who say which of two answers they like better. That works well, and it has the same trap. People like answers that agree with them. A machine that is paid for being liked may learn to please and not to be right.
+!exam Work backwards from the end. In a grid write the last value first, then multiply by $\gamma$ for each step away.
+>>>
+F: Q\leftarrow Q+\alpha(r-Q) :: learn from the surprise
+F: V(s)=\max_a\left(r+\gamma V(s')\right) :: Bellman
+F: Q(s,a)\leftarrow Q(s,a)+\alpha\left(r+\gamma\max_{a'}Q(s',a')-Q(s,a)\right) :: Q-learning
+F: \sum_{k\ge0}\gamma^k=\frac1{1-\gamma} :: a reward of 1 for ever
+W: Setting $\varepsilon=0$ from the start. You may stay with the second best for ever.
+W: Forgetting that the return counts later rewards less: $\gamma^k$ for the reward $k$ steps later.
+W: Rewarding a sign of success (points, clicks) and expecting success.
+N: [1] $Q=8$, $r=3$, $\alpha=0.2$. Find the new $Q$. = 7 ~ 0.028
+N: [2] Rewards 1, 2, 4 with $\gamma=0.5$. What is the return? = 3 ~ 0.012
+N: [2] 5 in each step for ever, $\gamma=0.8$. What is the return? = 25 ~ 0.1
+N: [2] A goal of 100 is 6 steps away (the reward comes with the sixth step). $\gamma=0.9$. What is the value here? Give your answer to 3 significant figures. = 59.049 ~ 0.06
+N: [2] $Q=10$, $r=2$, best next value 20, $\gamma=0.9$, $\alpha=0.1$. Find the new $Q$. = 11 ~ 0.044
+N: [2] Four machines, $\varepsilon=0.2$, random pulls go to all four alike. How often is the best-looking one pulled? = 0.85 ~ 0.0034
+N: [2] $Q=0.5$, $c=1$, $t=100$, $n=4$. Find the hopeful value $Q+c\sqrt{\frac{\ln t}n}$. Give your answer to 3 significant figures. = 1.57298 ~ 0.006
+N: [2] For which $\gamma$ are 1 for ever and 8 now worth the same? = 0.875 ~ 0.0035
+N: [2] Each round shrinks the error of $V$ by $\gamma=0.9$. How many rounds divide it by at least 100? = 44 ~ 0.18
+C: [1] In $Q+\alpha(r-Q)$ the bracket is | the reward | *the surprise | the return | the chance | Reward minus expectation.
+C: [2] $\gamma=0$ makes a machine that | looks far ahead | *cares only for the next reward | never learns | explores more | All later rewards count 0.
+C: [2] The bonus $\sqrt{\frac{\ln t}n}$ is large for machines that | pay well | *were rarely tried | are broken | were tried last | $n$ is small.
+C: [2] Every step costs $-1$ and the goal gives 0. The best plan is | to wait | *the shortest way | the longest way | random | Each step hurts.
+C: [2] Which machine needs $\varepsilon>0$ most? | one that knows the rules | *one that must find the averages by trying | one that plays once | one with a single action | Knowledge must be bought.
+C: [2] Q-learning can learn without | rewards | *knowing the rules of the world | states | actions | It learns from the steps it makes.
+C: [2] A cleaning robot is paid for each bag of dust it collects. It may learn to | stop | *spread dust and collect it again | work at night | clean less often but better | It does what is paid, not what is meant.
+X: [2] Reward $r$ in each step for ever, discount $g$. What is the return? (in r,g) = r/(1-g)
+X: [2] $Q$ starts at 0 and the reward is always 1. What is $Q$ after $n$ updates with rate $a$? (in a,n) = 1-(1-a)^n
+Q: [4] Explain the conflict between exploring and using what you know, with an example from your own life, and one way to handle it.
++ exploring costs now and teaches :: explor|try|new
++ using earns now but may miss something better :: use|best so far|known|miss
++ an example such as restaurants, music, revision methods :: restaurant|music|food|film|book|friend|example|dish
++ a rule: try something new with a small chance, more at the start :: chance|percent|start|epsilon|\varepsilon|sometimes
+A: At a restaurant I can order the dish I like (use) or a new one (explore). If I always take the known dish, I never learn that another is better. If I always try new ones, I often eat badly. A good rule: try something new with a small chance, say one time in ten, and more often in a restaurant that is new to me, since there I have many visits left to profit from what I find.
+Q: [3] A company pays its video app for each minute watched. What may a learning machine do that nobody wanted, and how could the reward be changed?
++ it finds what keeps people watching, even if bad for them :: watch|addict|extreme|shock|keep
++ it does what is rewarded, not what is meant :: reward|meant
++ change: ask if people are glad later, limit time, and so on :: ask|later|glad|satisf|limit|quality
+A: The machine will show whatever keeps people watching longest, which can be shocking, extreme or endless things, even if they regret it later. It does what is rewarded. A better reward would ask people the next day if the time was well spent, or count only videos they say they value, and it should be watched for new tricks.

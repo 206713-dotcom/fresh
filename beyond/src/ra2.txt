@@ -1,0 +1,177 @@
+# Fresh Beyond, Real Analysis, part two.
+
+== ra-4-1
+S: $1-\frac12+\frac13-\frac14+\dots=\ln2$. Now add the same numbers in another order, two positive ones, then one negative, and so on. You get $\frac32\ln2$. No mistake has been made. The same numbers, and another sum. Bernhard Riemann showed that by changing the order you can get any number you like. Your birthday, for instance. So who told you that the order of adding does not matter?
+<<<
+## What an endless sum is
+!def Series | $\sum_{k=1}^\infty a_k$ means the limit of the partial sums $s_n=a_1+\dots+a_n$, if there is one. Then the series **converges**.
+!thm A first test | If $\sum a_k$ converges, then $a_k\to0$.
+### Proof
+$a_n=s_n-s_{n-1}\to s-s=0$. $\blacksquare$
+!warn Not the other way round. $1+\frac12+\frac13+\dots$ has $a_k\to0$ and grows without end: $\frac13+\frac14>\frac12$, $\frac15+\dots+\frac18>\frac12$, and so on for ever.
+### Worked example 1: a telescope
+Find $\sum_{k=1}^\infty\frac1{k(k+2)}$.
+Step 1. $\frac1{k(k+2)}=\frac12\left(\frac1k-\frac1{k+2}\right)$.
+Step 2. In $s_n$ nearly all cancels: $s_n=\frac12\left(1+\frac12-\frac1{n+1}-\frac1{n+2}\right)$.
+Step 3. $n\to\infty$: $\frac12\cdot\frac32=\frac34$.
+## Tests
+!thm Compare | If $0\le a_k\le b_k$ and $\sum b_k$ converges, so does $\sum a_k$. If $\sum a_k$ diverges, so does $\sum b_k$.
+### Proof
+The partial sums of $a$ grow and stay below $\sum b_k$. A growing bounded sequence has a limit. The second sentence is the first one read backwards. $\blacksquare$
+!thm Powers | $\sum\frac1{k^p}$ converges exactly for $p>1$.
+### Proof
+Compare with the area under $x^{-p}$. For $p>1$: $\sum_{k=2}^n\frac1{k^p}\le\int_1^n\frac{dx}{x^p}\le\frac1{p-1}$. For $p\le1$ each term is at least $\frac1k$. $\blacksquare$
+!thm Ratio test | If $\left|\frac{a_{k+1}}{a_k}\right|\to q$, the series converges for $q<1$ and diverges for $q>1$. For $q=1$ the test says nothing.
+### Worked example 2: choose the right test
+Decide: (a) $\sum\frac{k}{k^3+1}$, (b) $\sum\frac{2^k}{k!}$, (c) $\sum\frac{k}{2k+1}$.
+Step 1. (a) $\frac k{k^3+1}<\frac1{k^2}$: converges by comparison.
+Step 2. (b) Ratio: $\frac{2^{k+1}}{(k+1)!}\cdot\frac{k!}{2^k}=\frac2{k+1}\to0$: converges.
+Step 3. (c) The terms go to $\frac12$, not to 0: diverges.
+!thm Leibniz | If $b_k$ falls to 0, then $b_1-b_2+b_3-\dots$ converges, and the error after $n$ terms is at most $b_{n+1}$.
+### Proof
+The sums $s_1,s_3,s_5,\dots$ fall and $s_2,s_4,\dots$ rise, since $b_k\ge b_{k+1}$. Each even one lies below each odd one, so both have limits. Their distance $b_{n+1}$ goes to 0: the same limit $s$. And $s$ always lies between two neighbours $s_n,s_{n+1}$. $\blacksquare$
+!fig {"t":"chart","x":[0,10.5],"y":[0,1.1],"lx":"n","ly":"partial sums","c":[{"p":[[1,1],[2,0.5],[3,0.833],[4,0.583],[5,0.783],[6,0.617],[7,0.76],[8,0.635],[9,0.746],[10,0.646]],"col":"blue"},{"p":[[0,0.693],[10.5,0.693]],"col":"red","dash":1}],"pts":[{"x":1,"y":1},{"x":2,"y":0.5},{"x":3,"y":0.833},{"x":4,"y":0.583},{"x":5,"y":0.783},{"x":6,"y":0.617},{"x":7,"y":0.76},{"x":8,"y":0.635},{"x":9,"y":0.746},{"x":10,"y":0.646,"lab":"ln 2 lies in between","dx":-90,"dy":40}]} | Too much, too little, too much. The jumps shrink, so the target is caught.
+### Worked example 3: how many terms for three decimals?
+$\ln2=1-\frac12+\frac13-\dots$ How many terms make the error surely smaller than $0.0005$?
+Step 1. We need $\frac1{n+1}<0.0005$, so $n+1>2000$.
+Step 2. $n=2000$ terms. That is a terrible way to work out $\ln2$.
+Step 3. Better: $\ln2=-\ln(1-\frac12)=\frac12+\frac18+\frac1{24}+\frac1{64}+\dots$, the terms $\frac1{k2^k}$. There 8 terms are enough: the rest is below $\frac1{9\cdot2^9}\cdot2=4.34\times10^{-4}$.
+## Order
+!def Absolute | The series converges **absolutely** if $\sum|a_k|$ converges. If it converges but not absolutely, it is **conditional**.
+!thm Riemann | An absolutely convergent series has the same sum in every order. A conditional series of real numbers can be put in an order with any sum you like.
+### Proof
+(Second part.) The positive terms alone add up to $\infty$, the negative ones to $-\infty$: if only one of them were finite, the series would diverge, if both, it would be absolute. Choose a target $T$. Take positive terms until you are above $T$, then negative ones until you are below, and so on. You never run out. The mistake is at most the last term used, and the terms go to 0. $\blacksquare$
+### Worked example 4: aim at 1
+Order the terms of $1-\frac12+\frac13-\dots$ so that the sum is 1. Give the first eight.
+Step 1. Above 1: $1+\frac13=1.333$. Below: $-\frac12$: $0.833$.
+Step 2. $+\frac15=1.033$. $-\frac14=0.783$.
+Step 3. $+\frac17=0.926$, $+\frac19=1.037$. $-\frac16=0.871$. So: $1,\frac13,-\frac12,\frac15,-\frac14,\frac17,\frac19,-\frac16,\dots$
+### Worked example 5: a power series and its edge
+For which $x$ does $\sum_{k=1}^\infty\frac{x^k}{k\,3^k}$ converge?
+Step 1. Ratio: $\frac{|x|}3\cdot\frac k{k+1}\to\frac{|x|}3$. Converges for $|x|<3$, diverges for $|x|>3$.
+Step 2. Edge $x=3$: $\sum\frac1k$ diverges. $x=-3$: $\sum\frac{(-1)^k}k$ converges by Leibniz.
+Step 3. So $-3\le x<3$. The ratio test never tells you about the edge. You have to look.
+### Going deeper: a tower of books over nothing
+Pile up equal books at the edge of a table, each one pushed out as far as it will go. The top one can hang out by $\frac12$ of its length over the next, that one by $\frac14$ over the third, then $\frac16$, $\frac18$ and so on. In total $\frac12\left(1+\frac12+\frac13+\dots\right)$ lengths, and this series has no limit. So with enough books you can reach across the street, without glue. Four books are enough for the top one to be completely past the edge. But the series is slow. To reach 10 lengths you need about 270 million books. "Infinite" does not mean "soon".
+!exam First look if the terms go to 0. Then: factorials or powers of a number suggest the ratio test, powers of $k$ suggest comparison with $\frac1{k^p}$, changing signs suggest Leibniz.
+>>>
+F: \sum_{k=0}^\infty q^k=\frac1{1-q},\ |q|<1 :: geometric series
+F: \sum\frac1{k^p}\text{ converges}\iff p>1 :: powers
+F: |s-s_n|\le b_{n+1} :: Leibniz: error after n terms
+W: "The terms go to 0, so it converges." The harmonic series is the answer to that.
+W: Using Leibniz without checking that the $b_k$ really **fall**.
+W: Changing the order or putting brackets in a series that is not absolutely convergent.
+N: [2] Find $\sum_{k=1}^\infty\frac1{k(k+1)}$. = 1 ~ 0.004
+N: [2] Find $\sum_{k=1}^\infty\frac1{k(k+3)}$. Give your answer to 3 significant figures. = 0.611111 ~ 0.0006
+N: [1] Find $\sum_{k=0}^\infty\left(\frac25\right)^k$. Give your answer to 3 significant figures. = 1.66667 ~ 0.006
+N: [2] $1-\frac1{4}+\frac1{9}-\frac1{16}+\dots$: how many terms make the error surely at most $0.01$? = 9 ~ 0.036
+N: [2] What is the radius of convergence of $\sum\frac{k\,x^k}{5^k}$? = 5 ~ 0.02
+N: [2] What is the radius of convergence of $\sum\frac{(2k)!}{(k!)^2}x^k$? = 0.25 ~ 0.001
+N: [2] How far, in book lengths, does the top of 4 books reach over the edge? Give your answer to 3 significant figures. = 1.04167 ~ 0.006
+N: [2] $0.272727\dots$ is a geometric series. Write it as a fraction in lowest terms. What is the denominator? = 11 ~ 0.044
+N: [2] Find the sum of the absolute values of $1-\frac13+\frac19-\frac1{27}+\dots$ = 1.5 ~ 0.006
+C: [1] $\sum\frac1{\sqrt k}$ | converges | *diverges | has the sum 2 | alternates | $p=\frac12\le1$.
+C: [2] $\sum\frac{k!}{100^k}$ | converges | *diverges | has the sum $e^{100}$ | cannot be decided | The ratio $\frac{k+1}{100}$ grows without end.
+C: [2] $\sum(-1)^k\frac1{\sqrt k}$ converges | absolutely | *conditionally | not at all | only for even $k$ | Leibniz, but $\sum\frac1{\sqrt k}$ diverges.
+C: [2] The ratio test on $\sum\frac1{k^2}$ gives | convergence | divergence | *nothing | the sum | The limit of the ratio is 1.
+C: [2] If $\sum a_k$ converges absolutely, then $\sum a_k^2$ | may diverge | *converges | is larger | is 1 | From some place on $|a_k|<1$, so $a_k^2\le|a_k|$.
+C: [2] $a_k\ge0$ and all partial sums are below 7. Then $\sum a_k$ | is 7 | *converges to at most 7 | may swing | diverges | Growing and bounded.
+C: [2] $\sum\frac{x^k}{k^2}$ converges for | $-1<x<1$ | $-1\le x<1$ | *$-1\le x\le1$ | all $x$ | At both edges compare with $\sum\frac1{k^2}$.
+X: [2] Find $\sum_{k=1}^\infty x^k$ for $|x|<1$. (in x) = x/(1-x)
+X: [2] Find $\sum_{k=1}^\infty kx^k$ for $|x|<1$. (in x) = x/(1-x)^2
+Q: [4] Prove that $1+\frac12+\frac13+\frac14+\dots$ grows without bound.
++ group the terms: $\frac13+\frac14$, $\frac15+\dots+\frac18$, ... :: group|block|\frac13|1/3
++ each group is at least $\frac12$ :: \frac12|1/2|half
++ there are infinitely many groups :: infinit|endless|for ever|many
+A: Put the terms in groups with 1, 2, 4, 8, … members after the first: $\frac12$; $\frac13+\frac14$; $\frac15+\dots+\frac18$; … In the group that ends with $\frac1{2^m}$ there are $2^{m-1}$ terms, each at least $\frac1{2^m}$, so each group gives at least $\frac12$. There are infinitely many groups, so the sums pass every bound.
+Q: [3] A friend writes $1-1+1-1+\dots=(1-1)+(1-1)+\dots=0$ and then $=1+(-1+1)+(-1+1)+\dots=1$. What went wrong?
++ the terms do not go to 0 :: not go to 0|terms|do not tend
++ partial sums jump between 1 and 0: no limit :: partial|1, 0|limit
++ brackets are only allowed in a convergent series :: bracket
+A: The terms do not go to 0. The partial sums are $1,0,1,0,\dots$ and have no limit, so the series has no value at all. Putting brackets picks out only some of the partial sums. That is allowed only if the series converges.
+
+
+== ra-4-2
+S: On a line you can come to a point from two sides. In the plane you can come from everywhere: straight, on a spiral, along a parabola. A function can behave perfectly on every straight path to a point and still jump there. So in two dimensions the old words must be made sharper. The reward is a theorem that tells you when you can solve equations that nobody can solve.
+<<<
+## Limits from all sides
+!def Limit in the plane | $f(\mathbf x)\to L$ for $\mathbf x\to\mathbf a$ means: for each $\varepsilon>0$ there is $\delta>0$ such that $0<|\mathbf x-\mathbf a|<\delta$ implies $|f(\mathbf x)-L|<\varepsilon$. It has to hold on the whole disc, not only on some paths.
+### Worked example 1: two paths, two values
+Has $f=\frac{xy}{x^2+y^2}$ a limit at the origin?
+Step 1. Along the $x$ axis: $f=0$.
+Step 2. Along $y=x$: $f=\frac{x^2}{2x^2}=\frac12$.
+Step 3. Two answers, so there is no limit.
+### Worked example 2: all lines agree, and still no limit
+$g=\frac{x^2y}{x^4+y^2}$.
+Step 1. On the line $y=mx$: $\frac{mx^3}{x^4+m^2x^2}=\frac{mx}{x^2+m^2}\to0$. On the axes it is 0 too.
+Step 2. On the parabola $y=x^2$: $\frac{x^4}{2x^4}=\frac12$.
+Step 3. No limit. Testing lines can only prove "no", never "yes".
+### Worked example 3: how to prove "yes"
+Show that $h=\frac{x^3}{x^2+y^2}\to0$.
+Step 1. Let $r=\sqrt{x^2+y^2}$. Then $|x|\le r$.
+Step 2. $|h|=\frac{|x|^3}{r^2}\le\frac{r^3}{r^2}=r$.
+Step 3. For $\varepsilon>0$ take $\delta=\varepsilon$. Done, for all paths at once. (Polar coordinates: $h=r\cos^3\varphi$.)
+!fig {"t":"draw","h":240,"e":["line 30 120 210 120 dim","line 120 30 120 210 dim","line 40 200 200 40 blue","line 40 160 200 80 blue","path 56 34 66 54 76 71 86 86 96 98 106 110 113 117 120 120 127 117 134 110 144 98 154 86 164 71 174 54 184 34 red","disc 120 120 5 ink","text 120 230 t |lines say 0, the parabola says 1/2","line 270 120 450 120 dim","line 360 30 360 210 dim","ring 360 120 66 gold","disc 360 120 5 ink","line 360 120 407 74 gold","text 396 104 gold |r","text 360 230 t |a disc catches every path"]} | To deny a limit, find two paths. To prove it, control a whole disc.
+## The derivative is a matrix
+!def Differentiable | $\mathbf f$ is differentiable at $\mathbf a$ if there is a matrix $J$ with $\mathbf f(\mathbf a+\mathbf h)=\mathbf f(\mathbf a)+J\mathbf h+\mathbf r(\mathbf h)$, where $\frac{|\mathbf r(\mathbf h)|}{|\mathbf h|}\to0$. Then $J$ has the partial derivatives as entries: row $i$ for $f_i$, column $j$ for $x_j$.
+!warn Partial derivatives alone are not enough. $f=\frac{xy}{x^2+y^2}$ with $f(0,0)=0$ has both of them at 0 (both 0) and is not even continuous there. If they exist **and are continuous**, all is well.
+### Worked example 4: near a point everything is linear
+$\mathbf f(x,y)=(x^2-y^2,\,2xy)$. Find $J$ at $(2,1)$ and estimate $\mathbf f(2.01,1.02)$.
+Step 1. $J=\begin{pmatrix}2x&-2y\\2y&2x\end{pmatrix}=\begin{pmatrix}4&-2\\2&4\end{pmatrix}$, and $\mathbf f(2,1)=(3,4)$.
+Step 2. $J\begin{pmatrix}0.01\\0.02\end{pmatrix}=\begin{pmatrix}0\\0.1\end{pmatrix}$. Estimate: $(3,\,4.1)$.
+Step 3. Exact: $(4.0401-1.0404,\;4.1004)=(2.9997,\,4.1004)$. The error has the size of $|\mathbf h|^2$.
+!thm Chain rule | $J_{\mathbf g\circ\mathbf f}(\mathbf a)=J_{\mathbf g}(\mathbf f(\mathbf a))\cdot J_{\mathbf f}(\mathbf a)$: one map after another means one matrix times another.
+## When can you go back?
+!thm Inverse function | Let $\mathbf f$ have continuous partial derivatives and $\det J\ne0$ at $\mathbf a$. Then near $\mathbf a$ the map can be undone: it has an inverse, which is differentiable with the matrix $J^{-1}$.
+### Proof
+(The idea.) We want $\mathbf x$ with $\mathbf f(\mathbf x)=\mathbf y$. Write it as a fixed point: $\mathbf x=\mathbf x+J^{-1}(\mathbf y-\mathbf f(\mathbf x))=:\varphi(\mathbf x)$. The derivative of $\varphi$ at $\mathbf a$ is $I-J^{-1}J=0$, so it is small near $\mathbf a$, and $\varphi$ is a contraction. A contraction of a complete space has exactly one fixed point. $\blacksquare$
+### Worked example 5: where can polar coordinates be undone?
+$x=r\cos\varphi$, $y=r\sin\varphi$.
+Step 1. $J=\begin{pmatrix}\cos\varphi&-r\sin\varphi\\\sin\varphi&r\cos\varphi\end{pmatrix}$, $\det J=r$.
+Step 2. For $r\ne0$ it works, near each point.
+Step 3. Only near: $\varphi$ and $\varphi+2\pi$ give the same place. "Locally yes, globally no" is typical.
+!thm Implicit function | If $F(a,b)=0$ and $\frac{\partial F}{\partial y}(a,b)\ne0$, then near $(a,b)$ the equation $F(x,y)=0$ defines $y$ as a function of $x$, with $y'=-\dfrac{F_x}{F_y}$.
+### Worked example 6: a curve nobody can solve for y
+$y^5+y+x=3$ and the point $(1,1)$. Is $y$ a function of $x$ near it? Find its slope and estimate $y$ at $x=1.12$.
+Step 1. $F=y^5+y+x-3$. $F(1,1)=0$. $F_y=5y^4+1=6\ne0$. Yes.
+Step 2. $y'=-\frac{F_x}{F_y}=-\frac16$.
+Step 3. $y(1.12)\approx1-\frac{0.12}6=0.98$. There is no formula for $y$ (fifth degree), but we can compute with it.
+### Going deeper: robots that lock their arms
+A robot's hand is at a place $\mathbf f(\alpha,\beta)$ that depends on the angles of its joints. To move the hand with a velocity $\mathbf v$, the joints must turn with $J^{-1}\mathbf v$. When the arm is stretched out, $\det J=0$: the matrix has no inverse. The hand cannot go further out, and near this position the joints would have to turn enormously fast for a tiny movement. Engineers call it a singularity, and factory robots stop or shake when they come near one. You know it from your own elbow: with a stretched arm you can push a heavy cupboard with little effort, and you cannot make a fine movement along the arm. Your muscles have been working with $\det J=0$ since you could walk.
+!exam To show "no limit": two paths. To show "limit $L$": estimate $|f-L|$ by a power of $r$. Never "prove" a limit with lines.
+>>>
+F: \mathbf f(\mathbf a+\mathbf h)\approx\mathbf f(\mathbf a)+J\mathbf h :: linear near a point
+F: J_{\mathbf g\circ\mathbf f}=J_{\mathbf g}J_{\mathbf f} :: chain rule
+F: y'=-\frac{F_x}{F_y} :: implicit function
+W: Thinking that partial derivatives make a function continuous. They only look along two lines.
+W: Turning the fraction round: $y'=-\frac{F_x}{F_y}$, the $y$ part is below.
+W: Reading $\det J\ne0$ everywhere as "the map has an inverse". $(e^x\cos y,\,e^x\sin y)$ has $\det J=e^{2x}\ne0$ and repeats.
+N: [2] Find the limit of $\frac{x^2y^2}{x^2+y^2}$ at the origin. = 0 ~ 1e-09
+N: [2] $f=\frac{x^2-y^2}{x^2+y^2}$. What value do you get along the line $y=2x$? = -0.6 ~ 0.0024
+N: [2] $\mathbf f=(x^2y,\,x+y^2)$. Find $\det J$ at $(1,2)$. = 15 ~ 0.06
+N: [2] $x^3+y^3=9$. Find $y'$ at $(1,2)$. = -0.25 ~ 0.001
+N: [2] $xe^y+y=2$. Find $y'$ at $(2,0)$. Give your answer to 3 significant figures. = -0.333333 ~ 0.0006
+N: [2] $f(2,3)=5$, $f_x=4$, $f_y=-1$ at that point. Estimate $f(2.1,3.2)$. = 5.2 ~ 0.021
+N: [2] $\mathbf f$ has $\det J=5$ at a point. What is $\det J$ of the inverse at the image point? = 0.2 ~ 0.0008
+N: [2] $x=r\cos\varphi$, $y=r\sin\varphi$. By which factor are small areas stretched at $r=3$? = 3 ~ 0.012
+N: [2] $z=x^2+3y$, $x=\cos t$, $y=\sin t$. Find $\frac{dz}{dt}$ at $t=0$. = 3 ~ 0.012
+C: [1] $f$ has the limit 2 along every straight line to the origin. Then $f$ | has the limit 2 | *may still have no limit | is continuous | is constant | See example 2.
+C: [2] $|f(x,y)|\le5r$ near the origin. Then | $f\to5$ | *$f\to0$ | there is no limit | $f=0$ | Take $\delta=\frac{\varepsilon}5$.
+C: [2] $\frac{x+y}{\sqrt{x^2+y^2}}$ at the origin | goes to 0 | goes to 1 | *has no limit | goes to $\sqrt2$ | Along the axis from right 1, from left $-1$.
+C: [2] $\mathbf f:\mathbb R^3\to\mathbb R^2$. $J$ has | 3 rows and 2 columns | *2 rows and 3 columns | 6 rows | 3 rows and 3 columns | One row for each output.
+C: [2] $x^2+y^2=1$ does not define $y$ near | $(0,1)$ | $(0.6,0.8)$ | *$(1,0)$ | $(0,-1)$ | There $F_y=2y=0$: the circle turns back.
+C: [2] $\det J=0$ at a point means | no inverse can exist | *the theorem is silent there | the map is constant | $J=0$ | $x^3$ on the line has slope 0 at 0 and still an inverse.
+C: [2] First $\mathbf f$ with $J=\begin{pmatrix}2&0\\0&3\end{pmatrix}$, then $\mathbf g$ with $\det J=4$. The determinant of both together is | 10 | *24 | 9 | 7 | $4\cdot6$.
+X: [2] $x^2+xy+y^2=c$. Find $y'$. (in x,y) = -(2*x+y)/(x+2*y)
+X: [2] Find $\det J$ of $\mathbf f=(x^2-y^2,\,2xy)$. (in x,y) = 4*x^2+4*y^2
+Q: [4] Decide with a proof if $f(x,y)=\frac{x^2y}{x^2+y^2}$ can be made continuous at the origin.
++ $x^2\le x^2+y^2$ :: x^2|r^2
++ so $|f|\le|y|$ :: \le|y
++ which goes to 0 :: 0
++ so set $f(0,0)=0$ :: f(0,0)|zero|continuous
+A: Since $x^2\le x^2+y^2$, $|f|=\frac{x^2}{x^2+y^2}|y|\le|y|\le r$. For $\varepsilon>0$ choose $\delta=\varepsilon$: then $|f|<\varepsilon$ on the whole disc. So $f\to0$, and with $f(0,0)=0$ it is continuous.
+Q: [3] Explain in your own words why the derivative of a map with two inputs and two outputs is a matrix and not a number.
++ each output reacts to each input :: each|both
++ that makes four rates of change :: four|4
++ the matrix turns a small step into a small change :: step|linear|change
+A: A small step has two parts, and each of the two outputs reacts to each of them. That makes four rates of change. Put in a matrix, they turn the small step $\mathbf h$ into the small change $J\mathbf h$ of the output. A single number could only stretch, but a map can also turn, shear and flip.
