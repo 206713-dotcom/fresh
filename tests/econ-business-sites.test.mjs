@@ -220,7 +220,11 @@ test('EcBiz Business builds every tool and video itself: nothing from the old wo
     assert.doesNotMatch(s, /Business\.html|video\.html|legacy\.html|#tool\/open=/, `${f} does not point at the old workspace`);
   }
   const html = read('subjects/business/learn/index.html');
-  assert.match(html, /site\/tools\.js/); assert.match(html, /site\/vplayer\.js/);
+  assert.match(html, /site\/tools\.js/);
+  assert.doesNotMatch(html, /site\/vplayer\.js/, 'index.html does not load the video player eagerly');
+  const appJs = read('subjects/business/learn/site/app.js');
+  assert.match(appJs, /site\/vplayer\.js/, 'app.js loads the video player');
+  assert.match(appJs, /h\.startsWith\('video\/'\)\)\s*jobs\.push\(loadVPlayer\(\)/, 'app.js loads the video player for the video route');
   assert.match(read('subjects/business/learn/site/tools.js'), /window\.BizTools = /);
   assert.match(read('subjects/business/learn/site/vplayer.js'), /window\.BizVideo = /);
 });
