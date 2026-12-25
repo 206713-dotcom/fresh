@@ -63,7 +63,7 @@
   // The student can have every example open from the start (bx.wex, in a lecture's own row of buttons).
   const wexOpen = () => store.get('bx.wex', 0) === 1;
   function wexHtml(title, B) {
-    const isQ = b => b[0] === 'eq' || b[0] === 'tb' || b[0] === 'ul' || b[0] === 'ol' || b[0] === 'fig' || b[0] === 'lab'; let k = 1; while (k < B.length && isQ(B[k])) k++;
+    const isQ = b => b[0] === 'eq' || b[0] === 'code' || b[0] === 'tb' || b[0] === 'ul' || b[0] === 'ol' || b[0] === 'fig' || b[0] === 'lab'; let k = 1; while (k < B.length && isQ(B[k])) k++;
     if (k >= B.length) k = 1;
     if (B.length < 2) return `<section class="wex is-all"><h3>${inline(title)}</h3>${blocks(B)}</section>`;
     // a formula, a table or a picture belongs to the line before it, so they open together
@@ -94,6 +94,7 @@
         case 'ul': h += `<ul>${b[1].map(x => `<li>${inline(x)}</li>`).join('')}</ul>`; break;
         case 'ol': h += `<ol>${b[1].map(x => `<li>${inline(x)}</li>`).join('')}</ol>`; break;
         case 'tb': h += table(b[1]); break;
+        case 'code': h += `<pre class="code" tabindex="0"><code>${esc(b[1])}</code></pre>`; break;
         case 'eq': h += `<div class="eq" tabindex="0">${tex(b[1], true)}</div>`; break;
         case 'def': h += `<div class="call def"><span class="lbl">Definition</span><b class="term">${inline(b[1])}</b>${inline(b[2])}</div>`; break;
         case 'thm': h += `<div class="call thm"><span class="lbl">Theorem</span>${b[1] ? `<b class="term">${inline(b[1])}</b>` : ''}${inline(b[2])}</div>`; break;
@@ -409,7 +410,7 @@
     const S = L.stage, T = L.topic, k = S.all.indexOf(L), prev = S.all[k - 1], next = S.all[k + 1]; store.set('bx.last', L.id); CUR = null;
     document.title = `${L.code} ${L.title} · ${S.label} · Fresh Beyond`;
     const side = `<aside class="rail side" aria-label="Lectures in this topic"><div class="rail-box panel"><h4>${esc(S.label)} · Topic ${esc(T.n)}</h4>${T.lectures.map(l => `<a href="#${l.id}" class="${l === L ? 'is-on' : ''}${done.has(l.id) ? ' is-done' : ''}"${l === L ? ' aria-current="page"' : ''}><b>${esc(l.code)}</b><span>${esc(l.title)}</span></a>`).join('')}<h4 class="mt">Go to</h4><a href="#${T.hash}" class="one">Topic ${esc(T.n)} overview</a><a href="#${S.hash}" class="one">${esc(S.label)} course map</a></div></aside>`;
-    view.innerHTML = `<div class="lecture">${side}<article class="sheet" id="sheet">${crumbs([['#' + S.hash, S.label], ['#' + T.hash, `${T.n} ${T.title}`], ['', L.code]])}
+    view.innerHTML = `<div class="lecture">${side}<article class="sheet" id="sheet" data-ink="${S.sec}">${crumbs([['#' + S.hash, S.label], ['#' + T.hash, `${T.n} ${T.title}`], ['', L.code]])}
       <header class="lect-head"><div class="lect-tags"><span class="tag">${esc(S.short || S.label)} ${esc(L.code)}</span>${L.mins ? `<span>${L.mins} min</span>` : ''}<span id="lTags"></span></div><h1>${esc(L.title)}</h1><div class="first-look" id="firstLook"><span class="lbl">First look</span>Loading the lecture…</div><nav class="lsteps" id="lSteps" aria-label="Study steps"></nav></header>
       <div class="lect-strip" id="strip" hidden><button type="button" class="strip-sec" data-act="toc" aria-expanded="false" aria-controls="stripToc"><span class="strip-n" id="stripN">§1</span><span class="strip-t" id="stripT"></span></button><span class="strip-bar" aria-hidden="true"><i id="stripBar"></i></span><span class="strip-pc" id="stripPc">0%</span><button type="button" class="chip strip-q" data-jump="questions">Questions</button><div class="strip-toc" id="stripToc" hidden></div></div>
       <div id="lectBody"></div></article>

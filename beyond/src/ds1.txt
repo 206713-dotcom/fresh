@@ -1,0 +1,519 @@
+# Fresh Beyond, Algorithms and Data Structures.
+
+== ds-1-1
+S: Two programs give the same right answer. One takes a second, the other would take longer than the age of the universe. The difference is not the computer. It is how the number of steps grows when the input grows. Big O is the language for saying so.
+<<<
+## Count, do not time
+Seconds depend on the machine and the day. So we count basic steps (an addition, a comparison, one step into a list) as a function $T(n)$ of the input size $n$. Then we keep only what matters for large $n$.
+!def Big O | $T(n)=O(f(n))$ means: there are constants $c>0$ and $n_0$ with $T(n)\le c\,f(n)$ for every $n\ge n_0$. $\Omega$ is the same with $\ge$, and $\Theta$ means both: the same growth, up to a constant.
+!key Drop constants and all but the largest term: $3n^2+40n+7$ is $\Theta(n^2)$.
+| Growth | Name | $n=1000$ at a billion steps a second |
+| $\log_2n$ | logarithmic | 10 ns |
+| $n$ | linear | 1 µs |
+| $n\log_2n$ | | 10 µs |
+| $n^2$ | quadratic | 1 ms |
+| $n^3$ | cubic | 1 s |
+| $2^n$ | exponential | $10^{284}$ years |
+!fig {"t":"chart","x":[0,20],"y":[0,120],"h":300,"lx":"n","ly":"steps","c":[{"f":"2^x","to":7,"col":"red","lab":"2^n","at":6.3,"dx":26},{"f":"x^2","to":11,"col":"gold","lab":"n^2","at":10.3,"dx":26},{"f":"x*ln(x)/ln(2)","from":1,"col":"blue","lab":"n log n","at":18,"dy":-20,"dx":-14},{"f":"x","col":"t","lab":"n","at":19},{"f":"ln(x)/ln(2)","from":1,"col":"dim","lab":"log n","at":18}]} | Small inputs hide the difference. Every one of these curves leaves the ones below it behind for ever.
+## Counting loops
+### Worked example 1: a pair in a list
+Does a list of $n$ numbers have two that add to a target? Count the steps of this program.
+```
+for i from 0 to n-1
+  for j from i+1 to n-1
+    if a[i] + a[j] = target: return yes
+return no
+```
+Step 1. For $i=0$ the inside runs $n-1$ times, for $i=1$ it runs $n-2$ times, and so on down to 0.
+Step 2. The sum is $(n-1)+(n-2)+\cdots+1=\dfrac{n(n-1)}2$.
+Step 3. $\Theta(n^2)$ in the worst case. In the best case the first pair works: $\Theta(1)$. We normally quote the worst.
+### Worked example 2: a loop that doubles
+How often does the body run? `i = 1; while i < n: i = 2*i`
+Step 1. After $k$ rounds $i=2^k$.
+Step 2. It stops when $2^k\ge n$, so $k=\lceil\log_2n\rceil$.
+Step 3. $\Theta(\log n)$. Whenever something halves or doubles, expect a logarithm.
+### Worked example 3: watch out for the inside
+`for i from 1 to n: j = i; while j > 0: j = j - 3`. How many steps?
+Step 1. The inner loop runs about $\frac i3$ times.
+Step 2. $\sum_{i=1}^n\frac i3\approx\frac{n^2}6=\Theta(n^2)$.
+### Worked example 4: prove a bound
+Show from the definition that $5n^2+20n+100=O(n^2)$.
+Step 1. For $n\ge1$: $20n\le20n^2$ and $100\le100n^2$.
+Step 2. So $5n^2+20n+100\le125n^2$, with $c=125$ and $n_0=1$.
+Step 3. Any constants that work will do. You do not need the best.
+## Searching: a first victory
+To find a name in an unsorted list you may have to look at all $n$. If the list is **sorted**, look at the middle: one look throws away half.
+```
+lo = 0; hi = n-1
+while lo <= hi
+  mid = (lo + hi) div 2
+  if a[mid] = x: return mid
+  if a[mid] < x: lo = mid + 1  else hi = mid - 1
+return not found
+```
+!fig {"t":"cells","rows":[{"lab":"look 1","v":[2,5,8,12,16,23,38,56,72],"hot":[4],"idx":1},{"lab":"look 2","v":[null,null,null,null,null,23,38,56,72],"hot":[6]},{"lab":"look 3","v":[null,null,null,null,null,23],"hot":[5]}]} | Finding 23 among nine sorted numbers takes three looks.
+!thm Binary search | It needs at most $\lfloor\log_2n\rfloor+1$ looks. For a million items that is 20.
+### Proof
+While the loop runs, one fact always holds: if $x$ is in the list, its place is between lo and hi. (This is a **loop invariant**.) It holds at the start, and each step throws away only places where $x$ cannot be, because the list is sorted. So the answer is right. After each look at most half of the places are left, $\lfloor m/2\rfloor$ out of $m$. After $k$ looks at most $n/2^k$ are left, and this is below 1 once $k>\log_2n$. $\blacksquare$
+### Going deeper: a problem that has no program
+There are questions that no program can answer, however slow. Suppose `halts(p)` could tell for every program whether it ever stops. Write a program `trouble` that asks `halts(trouble)`. If the answer is "it stops", it runs for ever. If the answer is "it runs for ever", it stops. Either way `halts` was wrong. So it cannot exist. Alan Turing proved this in 1936, before there was a computer to run it on.
+!exam Say what $n$ is, and whether you mean the worst case. "It is $O(n)$" means nothing without them.
+>>>
+F: T(n)=O(f(n))\iff\exists c,n_0:\ T(n)\le c\,f(n)\ \text{for } n\ge n_0 :: definition
+F: 1+2+\cdots+n=\frac{n(n+1)}2 :: the sum behind most double loops
+F: \log_2n<n<n\log_2n<n^2<2^n<n! :: the usual order for large $n$
+W: Thinking $O(n)$ is always faster than $O(n^2)$. For small $n$ the constants can win.
+W: Multiplying loop lengths that depend on each other without adding them up.
+W: Running binary search on a list that is not sorted.
+N: [1] How many looks does binary search need at most for 1000 sorted items? = 10 ~ 0.04
+N: [1] How many pairs does the double loop in Example 1 test at most for $n=200$? = 19900 ~ 80.0
+N: [2] An $n^2$ program takes 3 s for $n=1000$. How many seconds for $n=5000$? = 75 ~ 0.3
+N: [2] An $n^3$ program takes 2 s for $n=100$. For what $n$ does it take 16 s? = 200 ~ 0.8
+N: [2] A $2^n$ program takes 1 s for $n=30$. How many seconds does it take for $n=40$? Give your answer to 3 significant figures. = 1024.0 ~ 6.0
+N: [2] `i = n; while i > 1: i = i div 3`. How many rounds for $n=729$? = 6 ~ 0.024
+N: [2] Program A takes $100n$ steps, program B takes $2n^2$. For how large an $n$ do they take equally long? = 50 ~ 0.2
+N: [2] `for i from 1 to n: for j from 1 to i: x = x + 1`. How often is `x + 1` worked out for $n=50$? Give your answer to 3 significant figures. = 1275.0 ~ 6.0
+N: [2] How many looks does the binary search in the picture need to find 2? = 3 ~ 0.012
+N: [2] A phone does $10^9$ steps a second. What is the largest $n$ for which an $n^2$ program ends within 9 s, in thousands? Give your answer to 3 significant figures. = 94.8683 ~ 0.06
+C: [1] $7n+3n\log_2n+100$ is | $\Theta(n)$ | *$\Theta(n\log n)$ | $\Theta(n^2)$ | $\Theta(1)$ | The largest term wins.
+C: [1] A computer 1000 times faster lets a $2^n$ program handle an $n$ that is | 1000 times larger | twice as large | *about 10 larger | the same | $2^{10}\approx1000$: you gain ten, not a factor.
+C: [2] Which grows fastest? | $n^{100}$ | $2^n$ | *$n!$ | $n\log n$ | Each new factor of $n!$ is larger than the last.
+C: [2] $\log_2n$ and $\log_{10}n$ | grow at different rates | *differ only by a constant factor | cross again and again | are equal | $\log_2n=\frac{\log_{10}n}{\log_{10}2}$. So we just write $\log n$.
+C: [2] `for i from 1 to n: j = 1; while j < n: j = 2*j` takes | $\Theta(n)$ | *$\Theta(n\log n)$ | $\Theta(n^2)$ | $\Theta(\log n)$ | A logarithm of steps, $n$ times.
+C: [2] "$T(n)=O(n^2)$" is true for | only $T=n^2$ | *$T=5n$ as well | $T=n^3$ | no $T$ | Big O is an upper bound, like $\le$.
+X: [2] Three nested loops run for all $i<j<k$ from 1 to $n$. How often does the body run? (in n) = n*(n-1)*(n-2)/6
+X: [2] Find $1+2+4+\cdots$, the total work of a loop whose steps double from 1 up to $n$ (a power of two). (in n) = 2*n-1
+Q: [4] You can sort first in $\Theta(n\log n)$ steps. Describe how to answer "is there a pair that adds to $t$?" faster than $\Theta(n^2)$, and give the total.
++ sort the list :: sort
++ for each $a_i$ search for $t-a_i$ with binary search (or walk with two fingers from the ends) :: binary search|two pointer|two fingers|both ends|t-a
++ $n$ searches of $\log n$, total $\Theta(n\log n)$ :: n\log n|n log n|n\log_2
+A: Sort the list, $\Theta(n\log n)$. Then for each $a_i$ look for $t-a_i$ with binary search (at another place than $i$): $n$ searches of $\Theta(\log n)$ each. In total $\Theta(n\log n)$. (Two fingers, one at each end, that move inwards do the second part in $\Theta(n)$.)
+Q: [3] Use the definition to show that $n^2$ is **not** $O(n)$.
++ supposes $n^2\le cn$ for all $n\ge n_0$ :: cn|c n|suppose|assume|c\,n
++ divides by $n$: $n\le c$ :: n\le c|n <= c|n≤c|n ≤ c|divide
++ false for $n>c$ :: false|contradict|larger than c|n>c|n > c|cannot
+A: Suppose $n^2\le cn$ for all $n\ge n_0$. Divide by $n$: $n\le c$ for all $n\ge n_0$. But $n$ can be chosen larger than both $c$ and $n_0$, a contradiction.
+
+
+== ds-1-2
+S: The best way to do a big job is often to do two small jobs of the same kind. A program can do that by calling itself. It sounds like cheating, but it is as solid as a proof by induction. It also gives the fastest ways known to sort, multiply and much more.
+<<<
+## A function that calls itself
+!def Recursion | A solution made of a **base case**, which is answered at once, and a **recursive case**, which uses answers to smaller inputs of the same problem.
+To believe a recursive program, do not follow every call. Check two things: the base case is right, and **if** the smaller answers are right, then so is this one. That is induction.
+### Worked example 1: the towers of Hanoi
+Move $n$ discs from peg A to peg C, one at a time, never a larger one on a smaller. How many moves?
+Step 1. The largest disc can move only when the other $n-1$ are all on B. So: move $n-1$ to B, move the largest, move $n-1$ onto it.
+Step 2. $T(n)=2T(n-1)+1$ and $T(1)=1$.
+Step 3. $1,3,7,15,\dots$: guess $T(n)=2^n-1$. Check: $2(2^{n-1}-1)+1=2^n-1$. Right.
+Step 4. No other way is shorter, because Step 1 was forced.
+## Merge sort
+Split the list in two, sort each half (by the same method), then merge the two sorted halves by always taking the smaller front card.
+!fig {"t":"draw","h":250,"e":["box 130 10 220 34 ink |5  2  9  1  7  3  8  4","arrow 190 46 130 72 dim","arrow 290 46 350 72 dim","box 60 74 130 34 ink |5  2  9  1","box 290 74 130 34 ink |7  3  8  4","text 125 126 dim |sorted the same way","text 355 126 dim |sorted the same way","box 60 144 130 34 t |1  2  5  9","box 290 144 130 34 t |3  4  7  8","arrow 130 180 190 206 t","arrow 350 180 290 206 t","box 130 208 220 34 t |1  2  3  4  5  7  8  9"]} | Merging takes one step for each number: compare the two front cards and take the smaller.
+### Worked example 2: how long does it take?
+Find $T(n)$ for merge sort, with $n$ a power of two.
+Step 1. $T(n)=2T(n/2)+n$: two halves, and $n$ steps for merging.
+Step 2. Draw the calls level by level. The top level merges $n$ items. The next has two merges of $n/2$: again $n$ in all. **Every level costs $n$.**
+Step 3. The size halves each time, so there are $\log_2n$ levels.
+Step 4. $T(n)=n\log_2n$ (plus $\Theta(n)$). A million numbers take about 20 million steps. The double loop takes a trillion.
+## A rule for all of them
+!thm Master theorem | Let $T(n)=a\,T(n/b)+\Theta(n^d)$. Compare $d$ with $\log_ba$: if $d>\log_ba$, then $T=\Theta(n^d)$; if $d=\log_ba$, then $T=\Theta(n^d\log n)$; if $d<\log_ba$, then $T=\Theta(n^{\log_ba})$.
+### Proof
+Level $k$ of the tree has $a^k$ problems of size $n/b^k$, and costs $a^k(n/b^k)^d=n^d\left(\frac a{b^d}\right)^k$. This is a geometric sequence with the ratio $r=\frac a{b^d}$. If $r<1$, the top level dominates: $n^d$. If $r=1$, all $\log_bn$ levels cost the same. If $r>1$, the bottom level dominates, and it has $a^{\log_bn}=n^{\log_ba}$ problems. $\blacksquare$
+!key Is the work at the top, at the bottom, or the same all the way down?
+### Worked example 3: use the rule
+Solve (a) $T(n)=T(n/2)+1$, (b) $T(n)=4T(n/2)+n$, (c) $T(n)=2T(n/2)+n^2$.
+Step 1. (a) $\log_21=0=d$: $\Theta(\log n)$. Binary search.
+Step 2. (b) $\log_24=2>1$: $\Theta(n^2)$. The bottom wins.
+Step 3. (c) $\log_22=1<2$: $\Theta(n^2)$. The top wins.
+### Worked example 4: multiplying faster than at school
+To multiply two $n$-digit numbers the school way takes $n^2$ digit products. In 1960 Andrei Kolmogorov thought that nobody could do better. A student of 23, Anatoly Karatsuba, needed a week.
+Step 1. Split: $x=a\cdot10^{m}+b$, $y=c\cdot10^{m}+d$. Then $xy=ac\cdot10^{2m}+(ad+bc)10^m+bd$: four products of half the length, so $4T(n/2)$, still $n^2$.
+Step 2. The trick: $ad+bc=(a+b)(c+d)-ac-bd$. Now **three** products are enough.
+Step 3. $T(n)=3T(n/2)+\Theta(n)=\Theta(n^{\log_23})=\Theta(n^{1.585})$.
+Step 4. Try $47\times63$: $ac=24$, $bd=21$, $(4+7)(6+3)=99$, so the middle is $99-24-21=54$. $2400+540+21=2961$. Right.
+### Going deeper: no sorting by comparing can beat n log n
+A program that sorts by comparing pairs is a tree of yes–no questions. There are $n!$ possible orders, and each must end at its own leaf. A tree of height $h$ has at most $2^h$ leaves, so $2^h\ge n!$ and $h\ge\log_2n!\approx n\log_2n-1.44n$. So merge sort is as good as it gets, up to small terms. That is a rare thing: a proof that no cleverer idea will ever come. (To win you must do something other than compare, such as sorting numbers by their digits.)
+!exam For a recurrence, name $a$, $b$ and $d$ and say which case. For a proof of correctness, say the word induction and give both parts.
+>>>
+F: T(n)=2T(n/2)+n\Rightarrow\Theta(n\log n) :: merge sort
+F: T(n)=aT(n/b)+\Theta(n^d):\ \text{compare } d \text{ with } \log_ba :: master theorem
+F: \log_2n!\approx n\log_2n-1.44n :: the fewest comparisons that can sort
+W: Forgetting the base case, so the calls never end.
+W: Using the master theorem for $T(n)=T(n-1)+n$. There the size goes down by one, not by a factor.
+W: Mixing up $a$ (how many calls) and $b$ (how much smaller).
+N: [1] How many moves do 10 discs need in the towers of Hanoi? Give your answer to 3 significant figures. = 1023.0 ~ 6.0
+N: [2] $T(n)=2T(n/2)+n$ with $T(1)=0$. Find $T(1024)$. Give your answer to 3 significant figures. = 10240.0 ~ 60.0
+N: [2] $T(n)=T(n-1)+n$ with $T(0)=0$. Find $T(100)$. = 5050 ~ 20.0
+N: [2] $T(n)=3T(n/2)$ with $T(1)=1$. Find $T(64)$. = 729 ~ 2.9
+N: [2] At most how many comparisons are needed to merge two sorted lists of 8 items each? = 15 ~ 0.06
+N: [2] At least how many comparisons does any method need in the worst case to sort 5 items, by the $\log_2n!$ argument? = 7 ~ 0.028
+N: [2] $T(n)=8T(n/2)+n^2$ is $\Theta(n^k)$. Find $k$. = 3 ~ 0.012
+N: [2] Strassen multiplies matrices with $T(n)=7T(n/2)+\Theta(n^2)$. That is $\Theta(n^k)$. Find $k$. Give your answer to 3 significant figures. = 2.80735 ~ 0.006
+N: [2] `f(n) = if n < 2 then 1 else f(n-1) + f(n-2)`. How many calls are made in all to work out f(5), counting the first? = 15 ~ 0.06
+N: [2] How many inversions (pairs in the wrong order) does the list 3, 1, 4, 2 have? = 3 ~ 0.012
+C: [1] A recursive function without a base case | returns 0 | *never stops by itself | is faster | is the same as a loop | It keeps calling until the memory for calls is full.
+C: [1] Merge sort's levels each cost | $\log n$ | *$n$ | $n^2$ | 1 | And there are $\log_2n$ of them.
+C: [2] $T(n)=2T(n/2)+1$ is | $\Theta(\log n)$ | *$\Theta(n)$ | $\Theta(n\log n)$ | $\Theta(1)$ | $\log_22=1>0$: the leaves dominate.
+C: [2] $T(n)=T(n/2)+n$ is | $\Theta(\log n)$ | *$\Theta(n)$ | $\Theta(n\log n)$ | $\Theta(n^2)$ | $n+\frac n2+\frac n4+\cdots<2n$.
+C: [2] Quicksort picks a pivot and splits into smaller and larger items. Its worst case is $n^2$, when | all splits are equal | *the pivot is always the smallest or largest | the list is short | the pivot is the median | Then one side has $n-1$ items. A random pivot makes this very unlikely.
+C: [2] What does merge sort need that quicksort (done in place) does not? | comparisons | recursion | *a second list for the merging | a sorted input | $\Theta(n)$ extra memory.
+X: [2] $T(n)=2T(n-1)+3$ with $T(0)=0$. Find $T(n)$. (in n) = 3*2^n - 3
+X: [2] $T(n)=T(n-1)+2n-1$ with $T(0)=0$. Find $T(n)$. (in n) = n^2
+Q: [4] Prove by induction that merge sort sorts correctly, if merging is correct.
++ base case: a list with 0 or 1 items is sorted :: base|one item|1 item|0 or 1|empty
++ assume it is right for all shorter lists :: assume|shorter|smaller|hypothesis
++ both halves come back sorted, and merging makes the whole sorted :: halves|merge|merging
+A: Base case: a list with 0 or 1 items is already sorted. Now take a list with $n\ge2$ items and assume the program is right for all shorter lists. Both halves are shorter than $n$, so they come back sorted. Merging two sorted lists gives one sorted list with all the items. So it is right for $n$, and by induction for every list.
+Q: [3] The function f in the question above is very slow. Explain why, and say how to fix it.
++ it works out the same values again and again :: again|same|repeat
++ the number of calls grows exponentially, like $\phi^n$ :: exponential|1.6|\phi|2^n|doubl
++ keep the answers in a table, or loop upwards :: table|store|remember|memo|loop|save
+A: f(n) calls f(n−1) and f(n−2), and f(n−1) calls f(n−2) again. The same values are worked out again and again, and the number of calls grows like $1.618^n$. Keep every answer in a table the first time (memoisation), or loop from the bottom up. Then each value is worked out once: $\Theta(n)$.
+
+
+== ds-2-1
+S: A program is only as fast as the way it keeps its data. The same phone book can be a list, a pile, a queue or a hash table. The last one finds a name among a million in one step, by a trick so simple that it feels like cheating.
+<<<
+## Two ways to keep a list
+!def Array | Items side by side in memory. Item $i$ is at a known address, so reading it takes $\Theta(1)$. To insert at the front, everything must move: $\Theta(n)$.
+!def Linked list | Each item holds the address of the next one. Inserting after a known item is $\Theta(1)$. Reaching item $i$ means walking: $\Theta(n)$.
+### Worked example 1: a list that grows
+An array has a fixed length. When it is full, copy everything to one **twice** as long. What does it cost to append $n$ items?
+Step 1. Copies happen at the sizes $1,2,4,\dots$ up to at most $n$.
+Step 2. In all, $1+2+4+\cdots<2n$ items are copied.
+Step 3. So $n$ appends cost less than $3n$ steps: on average $\Theta(1)$ each, though a single one can be slow. This is **amortised** cost.
+Step 4. If you added just 10 places each time instead, the copies would add up to $10+20+30+\cdots=\Theta(n^2)$. Doubling is what makes it work.
+## Stacks and queues
+!def Stack | Last in, first out. *Push* puts on top and *pop* takes from the top.
+!def Queue | First in, first out, like a line at a shop.
+### Worked example 2: do the brackets match?
+Test `{ [ ( ) ] ( }` with a stack.
+Step 1. Push every opening bracket. For a closing one, pop, and check that it is the partner.
+Step 2. Push `{`, `[`, `(`. Then `)`: pop `(`. Good. Then `]`: pop `[`. Good. Push `(`. Then `}`: pop `(`. **Not** a partner.
+Step 3. The brackets are wrong, found in one pass. Every program you write is checked like this before it runs.
+## Hash tables
+We want to store pairs (key, value), such as a name and a number, and find them at once. Take an array with $m$ places and a **hash function** $h$ that turns each key into a place from 0 to $m-1$. Put the pair there. To find it, work out $h$ again and look.
+Two keys can get the same place. That is a **collision**. The simplest cure is **chaining**: each place holds a short list.
+### Worked example 3: fill one by hand
+Use $h(k)=k\bmod7$ and chaining for the keys 50, 21, 58, 17, 15, 49. Where do they go?
+Step 1. $50\to1$, $21\to0$, $58\to2$, $17\to3$, $15\to1$, $49\to0$.
+Step 2. Place 0 holds 21, 49. Place 1 holds 50, 15. Places 2 and 3 hold 58 and 17. The others are empty.
+!fig {"t":"cells","rows":[{"lab":"place","v":["0","1","2","3","4","5","6"]},{"lab":"first","v":[21,50,58,17,"","",""],"hot":[0,1,2,3]},{"lab":"then","v":[49,15],"hot":[0,1]}]} | Six keys in seven places, with two collisions.
+Step 3. To find 15: work out place 1, look at 50, then at 15. Two looks.
+!def Load factor | $\alpha=\dfrac nm$, the average number of keys for each place.
+!thm The cost of a lookup | If the hash function spreads the keys evenly at random, a search for a key that is not there looks at $\alpha$ keys on average. Keep $\alpha$ below about 1, by doubling the table when needed, and every operation takes $\Theta(1)$ on average.
+!warn In the worst case all keys land in one place, and it is $\Theta(n)$. Attackers have used this to bring websites down, so real systems choose the hash function at random.
+### Worked example 4: how soon is the first collision?
+A table has 365 places. How many keys until a collision is more likely than not?
+Step 1. This is the birthday problem: no collision with $n$ keys has the probability $\approx e^{-n^2/2m}$.
+Step 2. Set it to $\frac12$: $n\approx\sqrt{2m\ln2}=1.18\sqrt m$.
+Step 3. For $m=365$: $n\approx22.5$. So 23 keys. Collisions are not bad luck. They are normal, and you must plan for them.
+!key Sorted array: find in $\log n$, insert in $n$. Hash table: both in about 1, but it keeps no order.
+### Going deeper: fingerprints
+A **cryptographic** hash such as SHA-256 turns any file into 256 bits, and nobody knows how to find two files with the same bits. By the birthday sum you would need about $2^{128}$ tries, which is out of reach for every computer on Earth together. So websites need not store your password, only the hash of it with some random salt added. Git names every version of a project by a hash, and a blockchain is a linked list where each link is the hash of the block before. Change one letter anywhere, and every link after it breaks.
+!exam When asked to choose a structure, list which operations happen often. The choice follows from that.
+>>>
+F: \alpha=\frac nm :: load factor of a hash table
+F: n\approx1.18\sqrt m :: keys before a collision is likely
+F: 1+2+4+\cdots+2^k=2^{k+1}-1 :: why doubling is cheap
+W: Saying hash tables are always $\Theta(1)$. It is an average, with a good hash function.
+W: Popping from an empty stack. Always test first.
+W: Using a hash table when you need the items in order.
+N: [1] With $h(k)=k\bmod11$, in which place does 100 go? = 1 ~ 0.004
+N: [2] $h(k)=k\bmod7$ with chaining. Keys 3, 10, 24, 5, 12, 17 are put in, in that order. How many keys end up in place 3? = 4 ~ 0.016
+N: [2] How many of those insertions were collisions (the place was not empty)? = 4 ~ 0.016
+N: [1] A table has 200 places and 150 keys. Find the load factor. = 0.75 ~ 0.003
+N: [2] A table has 1 000 000 places. After about how many random keys is a collision more likely than not? Use $1.18\sqrt m$. = 1180 ~ 4.7
+N: [2] A stack starts empty: push 4, push 7, pop, push 2, push 9, pop, pop. What is on top? = 4 ~ 0.016
+N: [2] A queue starts empty: add 4, add 7, take, add 2, add 9, take. What is at the front? = 2 ~ 0.008
+N: [2] A growing array starts with room for 1 and doubles when full. How many items are copied in all while 100 items are appended? = 127 ~ 0.51
+N: [2] Work out `3 4 + 2 * 7 -` with a stack (reverse Polish: an operator takes the top two). = 7 ~ 0.028
+N: [3] With an evenly random hash, 10 keys go into 10 places. How many places stay empty on average? Give your answer to 3 significant figures. = 3.48678 ~ 0.006
+C: [1] Which gives item number $i$ in $\Theta(1)$? | a linked list | *an array | a stack | a queue | The address is worked out directly.
+C: [1] The "Undo" button is best kept in | a queue | *a stack | a hash table | a sorted array | The last change is undone first.
+C: [2] Finding all names between "Lee" and "Lim" is easy with | a hash table | *a sorted array | a stack | a queue | A hash table scatters neighbours.
+C: [2] Which is a bad hash function for student names? | one that uses every letter | *the first letter's number | a random one, fixed at the start | the remainder of a polynomial in the letters | Only 26 places, and unevenly filled.
+C: [2] Appending to a doubling array costs $\Theta(1)$ amortised. This means | every append is fast | *$n$ appends together cost $\Theta(n)$ | on a lucky day it is fast | the array never copies | A guarantee for the total, not for each.
+C: [2] Deleting an item from the middle of an array and closing the gap costs | $\Theta(1)$ | $\Theta(\log n)$ | *$\Theta(n)$ | $\Theta(n^2)$ | Half of the items must move on average.
+X: [2] An evenly random hash puts $n$ keys into $m$ places. Find the average number of pairs of keys that collide. (in n,m) = n*(n-1)/(2*m)
+X: [2] Find the probability that a given place stays empty. (in n,m) = (1-1/m)^n
+Q: [4] Show how to build a queue out of two stacks so that $n$ operations cost $\Theta(n)$ in total.
++ add: push onto stack A :: push|stack A|first stack|in stack
++ take: pop from B; if B is empty, first move all of A over to B :: empty|move|pour|B
++ moving turns the order round, so the oldest is on top :: order|revers|oldest
++ each item moves at most once, so $\Theta(1)$ amortised :: once|amortised|each item|\Theta(n)
+A: To add, push onto stack A. To take, pop from stack B. If B is empty, first pop everything from A and push it onto B. This reverses the order, so the oldest item is on top of B. Every item is pushed twice and popped twice at most, whatever the order of operations, so $n$ operations cost $\Theta(n)$.
+Q: [3] Two lists have $n$ numbers each. Describe a fast way to find the numbers that are in both, and compare it with the double loop.
++ put the first list into a hash table :: hash
++ look up each number of the second :: look up|lookup|check|second
++ $\Theta(n)$ on average, against $\Theta(n^2)$ :: \Theta(n)|O(n)|linear|n^2
+A: Put all numbers of the first list into a hash table: $\Theta(n)$ on average. Then look up every number of the second list in it, $\Theta(1)$ each. In total $\Theta(n)$ on average. The double loop compares every pair, $\Theta(n^2)$. For a million numbers that is seconds against hours.
+
+
+== ds-2-2
+S: A sorted array is quick to search and slow to change. A linked list is the other way round. A tree gives you both. If it stays bushy, then a billion items are never more than about thirty steps away.
+<<<
+## Binary search trees
+!def Binary search tree | Each node has a key and up to two children. Everything in the left part is smaller than the key, everything in the right part is larger.
+To search, start at the top (the **root**) and go left or right. To insert, search, and hang the new key where you fell off.
+### Worked example 1: build one
+Insert 8, 3, 10, 1, 6, 14, 4 into an empty tree. How many steps does it take to find 4?
+!fig {"t":"tree","v":[8,3,10,1,6,null,14,null,null,4],"hot":[0,1,4,9]} | Finding 4: smaller than 8, larger than 3, smaller than 6. Four comparisons.
+Step 1. 8 is the root. 3 goes left, 10 goes right. 1 is left of 3, 6 is right of 3, 14 is right of 10.
+Step 2. 4: left of 8, right of 3, left of 6.
+Step 3. Four looks.
+!thm Walking in order | Visit the left part, then the node, then the right part, and the keys come out sorted.
+### Proof
+Induction on the size. By assumption the left part comes out sorted, and all of it is smaller than the node. The right part comes out sorted, and all of it is larger. Together they are sorted. $\blacksquare$
+## Height is everything
+Every operation costs at most the **height** $h$ (the number of levels). A tree with $h$ levels holds at most $2^h-1$ keys, so $h\ge\log_2(n+1)$.
+### Worked example 2: the bad case
+Insert 1, 2, 3, 4, 5 in this order. What is the height?
+Step 1. Every key goes to the right of the one before. The tree is just a line of height 5.
+Step 2. Searching costs $\Theta(n)$. Sorted input, the commonest kind in real life, is the worst.
+!def Balanced tree | One that repairs itself after each change so that $h=O(\log n)$. An **AVL tree** keeps the heights of the two sides of every node within 1.
+The tool is the **rotation**: lift a child above its parent without breaking the order.
+!fig {"t":"draw","h":190,"e":["line 110 40 60 95 ink","line 110 40 165 95 dim","line 60 95 30 150 dim","line 60 95 95 150 dim","disc 110 40 17 gold |y","disc 60 95 17 t |x","text 165 112 dim |C","text 28 164 dim |A","text 98 164 dim |B","arrow 205 80 270 80 t","text 238 62 t |rotate","line 345 40 395 95 ink","line 345 40 295 95 dim","line 395 95 365 150 dim","line 395 95 430 150 dim","disc 345 40 17 t |x","disc 395 95 17 gold |y","text 292 112 dim |A","text 362 164 dim |B","text 432 164 dim |C"]} | Before and after, the order from left to right is A, x, B, y, C. Only three links change.
+### Worked example 3: rotate
+Insert 1, 2, 3 into an AVL tree.
+Step 1. After 3, node 1 has nothing on the left and height 2 on the right. The difference is 2: too much.
+Step 2. Rotate: 2 goes up, 1 and 3 become its children. Height 2 again.
+Step 3. After each insert at most one node needs repair, with one or two rotations.
+## Heaps: who is next?
+Often you need only the smallest item: the next event, the next patient, the shortest road.
+!def Heap | A tree filled level by level, where every parent is $\le$ its children. The smallest key is at the root. It is kept in an array: the children of place $i$ are at $2i+1$ and $2i+2$.
+- **Insert**: put the key at the end and swap it with its parent while it is smaller. $\Theta(\log n)$.
+- **Take the smallest**: remove the root, move the last key to the top, and swap it with its smaller child while needed. $\Theta(\log n)$.
+### Worked example 4: take the smallest
+The heap is $[2,5,3,9,6,8]$. Take out the smallest.
+Step 1. Remove 2, put the last key, 8, on top: $[8,5,3,9,6]$.
+Step 2. Its children are 5 and 3. Swap with the smaller one: $[3,5,8,9,6]$.
+Step 3. Place 2 has its children at 5 and 6: there are none. Done.
+Put $n$ keys into a heap and take them out one by one, and they come out sorted: **heapsort**, $\Theta(n\log n)$ with no second list.
+!key Search tree: everything in order. Heap: only the smallest, but simpler and faster.
+### Going deeper: how low can a balanced tree be?
+How few keys can an AVL tree of height $h$ have? Take the thinnest: $N(h)=N(h-1)+N(h-2)+1$, with $N(1)=1$, $N(2)=2$. That is $1,2,4,7,12,20,\dots$, always one less than a Fibonacci number. Fibonacci numbers grow like $1.618^h$, so $h\le1.44\log_2n$. Even in its worst shape an AVL tree is at most 44% deeper than a perfect one. A database goes the other way. It gives each node hundreds of children (a **B-tree**), because one look at a disk costs as much as a million steps in memory. Then four looks are enough for a billion records.
+!exam Draw the tree after every single step. Marks are given for each picture.
+>>>
+F: h\ge\log_2(n+1) :: the lowest possible height for $n$ keys
+F: \text{children of } i:\ 2i+1,\ 2i+2;\quad\text{parent}:\ \lfloor(i-1)/2\rfloor :: a heap in an array that starts at 0
+F: h\le1.44\log_2n :: AVL trees
+W: Checking only the children in a search tree. **Everything** in the left part must be smaller.
+W: Thinking that a heap is sorted. Only parents and children are compared.
+W: Swapping with the larger child when taking out the smallest.
+N: [1] At most how many keys fit into a binary tree with 5 levels? = 31 ~ 0.12
+N: [2] Insert 20, 10, 30, 25, 35, 27 into an empty search tree. How many levels does it have? = 4 ~ 0.016
+N: [2] In that tree, how many comparisons does it take to find 27? = 4 ~ 0.016
+N: [1] In a heap array that starts at 0, where is the parent of place 12? = 5 ~ 0.02
+N: [2] Insert 1 into the heap $[2,5,3,9,6,8]$. How many swaps are needed? = 2 ~ 0.008
+N: [2] What is the smallest number of keys in an AVL tree with 5 levels? = 12 ~ 0.048
+N: [2] Keys 1 to 7 go into a search tree. In how many different orders of insertion do you get the perfect tree with 3 levels? = 80 ~ 0.32
+N: [2] How many differently shaped binary search trees hold the keys 1, 2, 3, 4? = 14 ~ 0.056
+N: [2] A B-tree node holds 200 children. How many levels are needed at least to reach $10^9$ leaves? = 4 ~ 0.016
+N: [2] Keys 5, 2, 8, 1 are put one by one into an empty heap (smallest on top). What is the key at place 1 (the second)? = 2 ~ 0.008
+C: [1] In which order do you visit a search tree to get the keys sorted? | node, left, right | *left, node, right | left, right, node | level by level | In-order.
+C: [1] A heap with the smallest on top finds its **largest** key in | $\Theta(1)$ | $\Theta(\log n)$ | *$\Theta(n)$ | $\Theta(n\log n)$ | It is somewhere among the leaves, half of all nodes.
+C: [2] Sorted data is put into a plain search tree. Searching then takes | $\Theta(1)$ | $\Theta(\log n)$ | *$\Theta(n)$ | $\Theta(n^2)$ | The tree is a line.
+C: [2] A rotation | changes the sorted order | *keeps the sorted order and changes the height | removes a key | costs $\Theta(n)$ | Only a few links change.
+C: [2] A hospital always calls the most urgent patient, and new ones keep coming. Use | a queue | a stack | *a heap | a sorted array | Insert and take in $\Theta(\log n)$.
+C: [2] To delete a node with two children from a search tree, you replace it by | its left child | its right child | *the smallest key of its right part | the root | That one is larger than everything on the left and smaller than the rest on the right.
+X: [2] Find the largest number of nodes on level $k$ of a binary tree, the root being level 0. (in k) = 2^k
+X: [2] A tree in which each node has 0 or 2 children has $L$ leaves. How many nodes are there in all? (in L) = 2*L - 1
+Q: [4] Show that turning $n$ keys into a heap from the bottom up costs only $\Theta(n)$, not $\Theta(n\log n)$.
++ sift each node down, starting from the bottom :: sift|down|bottom
++ a node at height $j$ costs at most $j$, and there are about $n/2^{j+1}$ of them :: height|n/2|2^
++ $\sum\frac j{2^{j+1}}$ is bounded (it is 1) :: sum|\sum|bounded|converg|constant
+A: Go through the nodes from the last to the first and let each sink to its place. A node with $j$ levels below it costs at most $j$ swaps, and there are at most about $\frac n{2^{j+1}}$ such nodes. The total is $n\sum_j\frac j{2^{j+1}}$, and this series converges to 1. So the total is $\Theta(n)$. Most nodes are near the bottom and hardly move.
+Q: [3] A friend tests a search tree by checking that each left child is smaller and each right child larger than its parent. Give a tree that passes and is still wrong, and give the right test.
++ example such as 8 with left child 3, whose right child is 9 :: 9|example|right child
++ 9 is in the left part of 8 but larger :: larger|left part|left subtree|bigger
++ right test: pass down a lowest and highest allowed value (or check that in-order is sorted) :: range|limit|in-order|in order|min|sorted|lowest
+A: Take 8 with the left child 3, and give 3 the right child 9. Each child is right for its parent, but 9 is in the left part of 8. Right test: give each node a range. The root may be anything, a left child must also be below its parent's key, a right child above it, and the ranges are passed down. Or walk in order and check that the keys rise.
+
+
+== ds-3-1
+S: Dots joined by lines can be cities and roads, people and friendships, web pages and links, or the positions of a puzzle and its moves. Learn to walk through a graph in a tidy way and you have solved a hundred problems at once.
+<<<
+## Graphs
+!def Graph | A set of **nodes** ($V$ of them) and **edges** ($E$ of them) that join pairs. Edges may have a direction, and a **weight** such as a length.
+Keep it as a list of neighbours for each node: memory $\Theta(V+E)$.
+!thm Handshakes | The degrees of all nodes add up to $2E$, since each edge has two ends.
+## Breadth first: ring by ring
+Start at $s$. Visit all its neighbours, then all of theirs, and so on. A **queue** remembers who is next.
+```
+put s in the queue; dist[s] = 0
+while the queue is not empty
+  take u from the queue
+  for each neighbour v of u with no dist yet
+    dist[v] = dist[u] + 1; add v to the queue
+```
+!thm BFS finds shortest paths | It gives the fewest edges from $s$ to every node, in $\Theta(V+E)$ time.
+### Proof
+Nodes leave the queue in order of their distance: all with distance $d$ come before any with $d+1$, because they were added in that order. A node at true distance $d+1$ has a neighbour at distance $d$, so it is found when the first such neighbour is taken, and gets $d+1$. Each node enters the queue once and each edge is looked at at most twice. $\blacksquare$
+### Worked example 1: a word ladder
+Turn COLD into WARM by changing one letter at a time, always through real words. How would a program find the shortest way?
+Step 1. Nodes: all four-letter words. Edges: pairs that differ in one letter.
+Step 2. BFS from COLD. One shortest way is COLD, CORD, CARD, WARD, WARM: 4 steps.
+Step 3. It cannot be shorter, because all four letters differ.
+## Depth first: follow one thread
+Go as deep as you can, and go back when stuck. Use recursion, or a **stack**. It is the natural way to find loops, to explore a maze and to order tasks.
+### Worked example 2: what to do first?
+Socks before shoes, trousers before shoes, trousers before belt, shirt before tie, tie before jacket, belt before jacket. Find an order.
+Step 1. Draw an arrow from each thing to what must come later. If there is a loop, no order exists.
+Step 2. Take again and again something that no arrow points to, and remove it.
+Step 3. One answer: socks, trousers, shoes, belt, shirt, tie, jacket. This is a **topological order**. It is how a spreadsheet knows which cell to work out first.
+## Dijkstra: roads of different lengths
+Weights are $\ge0$. Keep a best distance so far for each node. Again and again take the node with the **smallest** distance that is not finished yet, mark it finished, and see if going through it shortens the way to its neighbours.
+!fig {"t":"draw","h":230,"e":["line 60 115 180 45 ink","line 60 115 180 185 ink","line 180 45 180 185 ink","line 180 45 320 45 ink","line 180 185 320 185 ink","line 320 45 320 185 ink","line 320 45 430 115 ink","line 320 185 430 115 ink","ring 60 115 19 ink |S","ring 180 45 19 ink |A","ring 180 185 19 t |B","ring 320 45 19 ink |C","ring 320 185 19 t |D","ring 430 115 19 t |T","text 110 66 red |4","text 110 168 red |1","text 196 115 red |2","text 250 30 red |5","text 250 202 red |7","text 336 115 red |1","text 386 66 red |6","text 386 168 red |3"]} | A small map with the length of each road.
+### Worked example 3: run it by hand
+Find the shortest way from S to T on this map.
+| Finished | S | A | B | C | D | T |
+| S | 0 | 4 | 1 | – | – | – |
+| B | 0 | 3 | 1 | – | 8 | – |
+| A | 0 | 3 | 1 | 8 | 8 | – |
+| C | 0 | 3 | 1 | 8 | 8 | 14 |
+| D | 0 | 3 | 1 | 8 | 8 | 11 |
+Step 1. B is nearest (1). Through B, A costs $1+2=3$, better than 4.
+Step 2. A next (3): C costs $3+5=8$. Then C (8): T costs 14, and D through C costs 9, no better than 8.
+Step 3. D (8): T costs $8+3=11$. The shortest way is S, B, D, T with length 11.
+!thm Why it is right | When a node is the nearest unfinished one, its distance can no longer get smaller.
+### Proof
+Any other way to it must leave the finished part through some other unfinished node, which is already at least as far. From there the rest adds a weight that is not negative. So that way is not shorter. $\blacksquare$
+!warn With negative weights this proof breaks, and Dijkstra can give a wrong answer. Then use Bellman–Ford.
+With a heap for "the nearest one" it runs in $\Theta((V+E)\log V)$.
+### Worked example 4: the cheapest network
+Join all six places of the map with wires of the least total length. (A **minimum spanning tree**.)
+Step 1. Kruskal: go through the edges from the shortest to the longest. Take each one unless it closes a loop.
+Step 2. S–B (1), C–D (1), A–B (2), D–T (3). Next is S–A (4): it closes a loop, so skip it. A–C (5): take it.
+Step 3. Five edges join six places. Total $1+1+2+3+5=12$.
+### Going deeper: A star
+Your phone cannot run Dijkstra over a whole continent for every trip. It uses a hint: the straight-line distance $h(v)$ to the goal. **A\*** always takes the node with the smallest $d(v)+h(v)$, so it leans towards the goal and does not search in circles. If the hint never says too much, the answer is still exactly right. Real maps go further and work out shortcuts between big road junctions beforehand. Then a route across Europe takes less than a thousandth of a second.
+!exam For Dijkstra, write the whole table, one row for each finished node. The method gets most of the marks.
+>>>
+F: \sum_v\deg v=2E :: handshakes
+F: \Theta(V+E) :: BFS and DFS
+F: \Theta((V+E)\log V) :: Dijkstra with a heap
+F: V-1 :: number of edges in any spanning tree
+W: Using BFS when the edges have different lengths.
+W: Finishing a node in Dijkstra because it was found first. It must be the **nearest** unfinished one.
+W: Forgetting to mark visited nodes, so the program runs round a loop for ever.
+N: [1] A graph has degrees 3, 3, 2, 2, 2. How many edges does it have? = 6 ~ 0.024
+N: [1] How many edges does a graph with 10 nodes have when every pair is joined? = 45 ~ 0.18
+N: [2] On the map of the lecture, find the shortest distance from S to C. = 8 ~ 0.032
+N: [2] On that map, the road B–D gets shorter, from 7 to 4. Find the new shortest distance from S to T. = 8 ~ 0.032
+N: [2] On that map (as drawn), find the shortest distance from A to T. = 9 ~ 0.036
+N: [2] A grid of streets has 5 by 5 crossings. How many steps does BFS find from one corner to the opposite corner? = 8 ~ 0.032
+N: [2] How many of those shortest ways are there? = 70 ~ 0.28
+N: [2] Edges (a–b 4), (b–c 2), (a–c 3), (c–d 5), (b–d 6). Find the total weight of the minimum spanning tree. = 10 ~ 0.04
+N: [2] A knight stands in the corner of a chessboard. How many squares can it reach in **exactly or fewer than** 2 moves, counting its own square? = 12 ~ 0.048
+N: [2] How many topological orders are there for: a before b, a before c, b before d, c before d? = 2 ~ 0.008
+C: [1] BFS uses | a stack | *a queue | a heap | a hash table only | First found, first served.
+C: [1] A tree with 50 nodes has | 50 edges | *49 edges | 51 edges | 25 edges | Each node but the root has one edge up.
+C: [2] You add 10 to the weight of every edge. The shortest path between two nodes | stays the same path | *may become another path | gets shorter | disappears | Paths with many edges are punished more.
+C: [2] You multiply every weight by 10. The shortest path | *stays the same path | may change | becomes the longest | has negative length | All lengths scale alike.
+C: [2] Friends of friends: to find who is at most 3 friendships away, use | Dijkstra with a heap | *BFS, stopped after three rings | sorting | Kruskal | All edges count the same.
+C: [2] A list of courses with "take this first" rules has a loop. Then | *no order works | there is exactly one order | BFS finds the order | the heaviest edge must go | Every course in the loop waits for another one.
+X: [1] How many edges does a graph have with $n$ nodes, each joined to exactly $d$ others? (in n,d) = n*d/2
+X: [2] How many nodes does BFS meet at distance exactly $k$ from the root in a tree where every node has $b$ children? (in b,k) = b^k
+Q: [4] Give a small graph with one negative edge where Dijkstra's method gives a wrong answer, and explain where the proof fails.
++ an example, such as S–A 2, S–B 3, B–A −2 (directed) :: -|−|example|negative
++ Dijkstra finishes A with 2 :: finish|fixed|marks|2
++ the true distance is 1 through B :: 1|true|through B|shorter
++ the proof used that the rest of the way does not make it shorter :: rest|not negative|non-negative|adds
+A: Take directed edges S→A with 2, S→B with 3 and B→A with −2. Dijkstra finishes A first, with distance 2, and never changes it. But S→B→A costs $3-2=1$. The proof says that any other way leaves through a node that is already at least as far away, and that the rest adds something that is not negative. Here the rest adds −2.
+Q: [3] Explain how BFS can tell whether the nodes of a graph can be coloured with two colours so that no edge joins equal colours.
++ colour by even and odd distance :: even|odd|distance|alternate
++ check every edge :: check|edge
++ an edge inside one ring closes an odd loop, so it is impossible :: odd|loop|cycle|same
+A: Run BFS and colour each node by whether its distance is even or odd. (Do it again for each separate piece.) Then check each edge. If all edges join different colours, it works. If an edge joins two nodes with the same colour, they are at the same distance, and this edge closes a loop of odd length. No odd loop can be coloured with two colours.
+
+
+== ds-3-2
+S: Some problems look as if you must try everything: every route, every way to pack, every way to line up two strings of DNA. Often the many ways are built from the same few small problems. Solve each one once, write it in a table, and a job for centuries takes a moment.
+<<<
+## The idea
+!def Dynamic programming | Works when (1) the best answer is built from best answers to smaller problems (**optimal substructure**), and (2) the same smaller problems turn up again and again (**overlap**). Then fill in a table from the small ones upwards.
+The recipe has four steps:
+- Say in words what one entry of the table means.
+- Find the rule that gives an entry from smaller ones. (Ask: what was the **last** choice?)
+- Write the base cases.
+- Fill the table in an order where everything you need is already there.
+!key The sentence "entry $(i,j)$ is the best …" is the hardest part. Write it down first.
+### Worked example 1: coins
+A country has coins of 1, 4 and 5. What is the smallest number of coins that makes 8? And 12?
+Step 1. Let $c(v)$ be the fewest coins that make the value $v$.
+Step 2. The last coin is 1, 4 or 5: $c(v)=1+\min\{c(v-1),c(v-4),c(v-5)\}$, and $c(0)=0$.
+!fig {"t":"cells","rows":[{"lab":"value","v":[0,1,2,3,4,5,6,7,8,9,10,11,12]},{"lab":"coins","v":[0,1,2,3,1,1,2,3,2,2,2,3,3],"hot":[8,12]}]} | Each entry looks back 1, 4 and 5 places, and adds one.
+Step 3. $c(8)=2$, as $4+4$. $c(12)=3$, as $4+4+4$.
+Step 4. "Always take the largest coin that fits" gives $5+1+1+1$ for 8: four coins. Being **greedy** fails here.
+Time: $\Theta(\text{value}\times\text{number of coins})$. Trying all ways would be exponential.
+### Worked example 2: packing a bag
+A bag holds 7 kg. Things (weight, value): A (3, 4), B (4, 5), C (2, 3), D (5, 8). Each at most once. What is the best value?
+Step 1. Let $K(i,w)$ be the best value from the first $i$ things with room for $w$.
+Step 2. Thing $i$ stays out or goes in: $K(i,w)=\max\{K(i-1,w),\;v_i+K(i-1,w-w_i)\}$.
+| $w$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| A | 0 | 0 | 0 | 4 | 4 | 4 | 4 | 4 |
+| A, B | 0 | 0 | 0 | 4 | 5 | 5 | 5 | 9 |
+| A, B, C | 0 | 0 | 3 | 4 | 5 | 7 | 8 | 9 |
+| A to D | 0 | 0 | 3 | 4 | 5 | 8 | 8 | 11 |
+Step 3. The last entry is 11: $K(3,7)=9$ against $8+K(3,2)=8+3$.
+Step 4. To find **which** things, walk back: 11 came from taking D, then $K(3,2)=3$ came from C. So C and D.
+## Two strings
+### Worked example 3: the longest common subsequence
+Find the longest string that can be got from both BANANA and ATANA by deleting letters.
+Step 1. Let $L(i,j)$ be the length for the first $i$ letters of one and the first $j$ of the other.
+Step 2. If the last letters are equal, use them: $L(i,j)=L(i-1,j-1)+1$. If not, one of them is useless: $L(i,j)=\max\{L(i-1,j),L(i,j-1)\}$.
+| | A | T | A | N | A |
+| B | 0 | 0 | 0 | 0 | 0 |
+| A | 1 | 1 | 1 | 1 | 1 |
+| N | 1 | 1 | 1 | 2 | 2 |
+| A | 1 | 1 | 2 | 2 | 3 |
+| N | 1 | 1 | 2 | 3 | 3 |
+| A | 1 | 1 | 2 | 3 | 4 |
+Step 3. The answer is 4: AANA.
+Step 4. Time $\Theta(mn)$. With small changes this lines up genes, finds what changed between two versions of a file, and corrects your spelling (**edit distance**).
+### Worked example 4: how far apart are two words?
+How many single-letter changes (insert, delete, replace) turn CAT into CUTE?
+Step 1. $D(i,j)$: the fewest changes between the first $i$ and first $j$ letters. $D(i,0)=i$, $D(0,j)=j$.
+Step 2. $D(i,j)=\min\{D(i-1,j)+1,\;D(i,j-1)+1,\;D(i-1,j-1)+[\text{letters differ}]\}$.
+Step 3. Replace A by U, and add E: 2. One change is not enough, because the lengths differ by one and there is also a letter to replace.
+### Going deeper: problems that nobody can do fast
+For the bag, the table has one column for each kilogram. If the weights have 100 digits, that is hopeless. Nobody knows a method for the bag whose time is a power of the **length** of the input. It is one of thousands of **NP-complete** problems, such as the best round trip and many timetables. If one of them has a fast method, then all of them do. Whether there is one is the question **P = NP?**, and a proof either way is worth a million dollars. Most people think the answer is no, and the locks on your bank account depend on something close to it.
+!exam Always give the meaning of an entry, the rule, the base cases and the order. Four sentences, four marks.
+>>>
+F: c(v)=1+\min_k c(v-k) :: fewest coins
+F: K(i,w)=\max\{K(i-1,w),\,v_i+K(i-1,w-w_i)\} :: the bag, each thing once
+F: L(i,j)=\begin{cases}L(i-1,j-1)+1\\\max\{L(i-1,j),L(i,j-1)\}\end{cases} :: longest common subsequence: equal letters, or not
+W: Being greedy without a proof that it works.
+W: Filling the table in an order where an entry you need is still empty.
+W: Forgetting the base cases, or putting 0 where "impossible" is meant.
+N: [2] With coins 1, 4 and 5, what is the smallest number of coins that makes 13? = 3 ~ 0.012
+N: [2] With coins 1, 6 and 10, what is the smallest number of coins that makes 18? = 3 ~ 0.012
+N: [2] How many coins does the greedy method take for that 18? = 4 ~ 0.016
+N: [2] You climb 10 stairs, one or two at a time. In how many ways? = 89 ~ 0.36
+N: [2] Find the length of the longest common subsequence of ABCBD and BDCB. = 3 ~ 0.012
+N: [2] Find the edit distance between SITTING and KITTEN. = 3 ~ 0.012
+N: [2] A bag holds 5 kg. Things (weight, value): (1, 6), (2, 10), (3, 12), each once. Find the best value. = 22 ~ 0.088
+N: [2] On a 4 by 4 grid of squares you go from one corner square to the opposite one, only right or down. In how many ways? = 20 ~ 0.08
+N: [3] A row of coins has the values 8, 1, 2, 9, 3. You may not take two neighbours. Find the largest total. = 17 ~ 0.068
+N: [3] Find the length of the longest rising subsequence of 3, 1, 4, 1, 5, 9, 2, 6. = 4 ~ 0.016
+C: [1] What does dynamic programming save compared with plain recursion? | memory | *solving the same subproblems again | the base case | sorting | It trades memory for time.
+C: [1] The first thing to write down is | the loop | *what a table entry means | the running time | the last entry | Everything else follows from it.
+C: [2] For which coins is the greedy method always best? | 1, 4, 5 | 1, 6, 10 | *1, 5, 10, 25 | 1, 3, 4 | For the others there is an amount where it fails.
+C: [2] The table for two strings of lengths $m$ and $n$ takes time | $\Theta(m+n)$ | *$\Theta(mn)$ | $\Theta(2^{m+n})$ | $\Theta(\log mn)$ | One constant step for each entry.
+C: [2] Why does this idea fail for the **longest** path without repeats in a graph? | paths are too long | *a longest path need not be made of longest paths | there is no base case | graphs have loops only | The two parts may want to use the same node.
+C: [2] The time for the bag is $\Theta(nW)$. This is not called polynomial because | $n$ is large | *$W$ has only $\log W$ digits, so $W$ is exponential in the input length | $W$ can be negative | it uses memory | Three more digits make it a thousand times slower.
+X: [2] You tile a 2 by $n$ board with dominoes. Write the rule for the number of ways: $T(n)=\ldots$ in terms of $a=T(n-1)$ and $b=T(n-2)$. (in a,b) = a + b
+X: [2] A method splits a problem of size $n$ into two of size $n-1$, with no table. How many calls are at depth $k$? (in k) = 2^k
+Q: [4] Houses in a row hold $v_1,\dots,v_n$. You may not visit two neighbours. Give a dynamic programme for the largest total, and its time.
++ $B(i)$: the best total from the first $i$ houses :: best|first i|B(i)|first $i$
++ $B(i)=\max\{B(i-1),v_i+B(i-2)\}$ :: max|i-1|i-2
++ $B(0)=0$, $B(1)=v_1$ :: B(0)|B(1)|base
++ $\Theta(n)$ :: \Theta(n)|O(n)|linear
+A: Let $B(i)$ be the best total from the first $i$ houses. House $i$ is either left out or visited: $B(i)=\max\{B(i-1),\,v_i+B(i-2)\}$. Base cases $B(0)=0$ and $B(1)=v_1$ (or 0 if it is negative). Fill in $i=2,\dots,n$. Each entry takes one step, so the time is $\Theta(n)$.
+Q: [3] Explain the difference between dynamic programming and a greedy method, with an example where they disagree.
++ greedy makes the choice that looks best now and never goes back :: now|never|looks best|at once
++ dynamic programming compares all last choices with a table :: all|compare|table|every
++ example, such as 8 with coins 1, 4, 5 :: 8|coins|example
+A: A greedy method takes what looks best at the moment and never goes back. Dynamic programming compares every possible last choice, using a table of best answers to smaller problems. For the amount 8 with coins 1, 4 and 5, greedy takes 5 and then three 1s, four coins. The table finds $4+4$, two coins. Greedy is faster, but it needs its own proof.

@@ -1,7 +1,7 @@
 /* Fresh Beyond: the star atlas (loaded last). The night sky for finding your way, cream chart paper for reading.
    Each part of the sky keeps one colour, --t, in light on the night pages and in ink on paper (js/atlas.js, TINT). */
-[data-sec="maths"] { --t: #f0c66a; --tp: #855d12; --wash: #f7e9c4; } [data-sec="physics"] { --t: #8cc8ff; --tp: #215f9c; --wash: #dbe9f4; } [data-sec="science"] { --t: #96e2b4; --tp: #1c7350; --wash: #d8eedd; }
-[data-sec="computing"] { --t: #cdb9ff; --tp: #6248a8; --wash: #e6dff5; } [data-sec="society"] { --t: #f9ab90; --tp: #a8482a; --wash: #f8dfd3; } [data-sec="olympiad"] { --t: #e4eeb2; --tp: #566a18; --wash: #e8eec4; }
+[data-sec="maths"], [data-ink="maths"] { --t: #f0c66a; --tp: #855d12; --wash: #f7e9c4; } [data-sec="physics"], [data-ink="physics"] { --t: #8cc8ff; --tp: #215f9c; --wash: #dbe9f4; } [data-sec="science"], [data-ink="science"] { --t: #96e2b4; --tp: #1c7350; --wash: #d8eedd; }
+[data-sec="computing"], [data-ink="computing"] { --t: #cdb9ff; --tp: #6248a8; --wash: #e6dff5; } [data-sec="society"], [data-ink="society"] { --t: #f9ab90; --tp: #a8482a; --wash: #f8dfd3; } [data-sec="olympiad"], [data-ink="olympiad"] { --t: #e4eeb2; --tp: #566a18; --wash: #e8eec4; }
 body::before { background: radial-gradient(90vmax 60vmax at 80% -20%, rgba(70, 130, 104, .34), transparent 65%), radial-gradient(60vmax 50vmax at 0% 100%, rgba(40, 92, 72, .28), transparent 65%); }
 #view { position: relative; }
 .page { padding: 34px 28px 90px; max-width: 1560px; } .page:has(+ .leaf) { padding-bottom: 14px; }
@@ -167,6 +167,9 @@ body::before { background: radial-gradient(90vmax 60vmax at 80% -20%, rgba(70, 1
 @media print { .nav5, .pick, .cbar, .page-head, .sheet-top button, .wex-act, .lsteps { display: none !important; } .wex-s { display: grid !important; } .leaf, .leaf-in, .leaf-side { background: #fff; display: block; padding: 0; } .leaf::before { display: none; } .sh dl > div { padding: 4px 0; break-inside: avoid; } }
 
 /* printed diagrams in the notes (js/sketch.js) */
-.sk-fig { --sk-ink: #16302a; --sk-dim: #5d6f66; --sk-t: var(--t, #1c6b4f); --sk-red: #b8432f; --sk-blue: #2563a8; --sk-gold: #96660a; --sk-green: #2d7a4b; --sk-paper: #fffdf6; --sk-wash: var(--wash, #eef3e2); max-width: 620px; margin: 26px auto; padding: 16px 14px 14px; background: #fffdf6; border: 1px solid rgba(22, 48, 42, .16); border-radius: 6px; }
+.sk-fig { --sk-ink: #16302a; --sk-dim: #5d6f66; --sk-t: var(--tp, #1c6b4f); --sk-red: #b8432f; --sk-blue: #2563a8; --sk-gold: #96660a; --sk-green: #2d7a4b; --sk-paper: #fffdf6; --sk-wash: var(--wash, #eef3e2); box-sizing: border-box; width: 100%; max-width: 620px; margin: 26px auto; padding: 16px 14px 14px; background: #fffdf6; border: 1px solid rgba(22, 48, 42, .16); border-radius: 6px; }
 .sk { display: block; width: 100%; height: auto; font: italic 400 16px "Source Serif 4", Georgia, serif; } .sk .on { fill: #fffdf6; }
 .sk-fig figcaption { margin: 12px 4px 0; font-size: 15px; line-height: 1.5; color: #4a5d54; text-align: center; }
+pre.code { margin: 20px 0; padding: 16px 20px; overflow-x: auto; background: #10261f; color: #eaf1dd; border-radius: 6px; font: 400 14.5px/1.65 ui-monospace, "SF Mono", Menlo, Consolas, monospace; tab-size: 2; } pre.code code { font: inherit; background: none; padding: 0; color: inherit; } .sk text { white-space: pre; }
+/* a lecture wears its subject's colour */
+.sheet .notes h2 > i, .sheet .lsteps i, .sheet .lsteps b.n { color: var(--tp); } .sheet .wex > h3 { background: var(--wash); } .sheet .call.def { border-left-color: var(--tp); } .sheet .call.def .lbl { color: var(--tp); } .sheet .call.def .lbl::before { background: var(--tp); }

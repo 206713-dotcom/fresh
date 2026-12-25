@@ -1,0 +1,69 @@
+{
+ "course": "ec",
+ "part": "ec-a",
+ "files": [
+  "src/ec1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "People and firms",
+   "lectures": [
+    {
+     "id": "ec-1-1",
+     "code": "1.1",
+     "title": "Choosing with a budget",
+     "blurb": "What people buy, and why, with one line and one curve",
+     "mins": 45
+    },
+    {
+     "id": "ec-1-2",
+     "code": "1.2",
+     "title": "Firms and costs",
+     "blurb": "Think at the margin",
+     "mins": 45
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Markets",
+   "lectures": [
+    {
+     "id": "ec-2-1",
+     "code": "2.1",
+     "title": "Supply, demand and surplus",
+     "blurb": "How strangers agree on a price, and what a tax does",
+     "mins": 45
+    },
+    {
+     "id": "ec-2-2",
+     "code": "2.2",
+     "title": "Monopoly and market power",
+     "blurb": "One seller, and what it does with it",
+     "mins": 45
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "When markets fail",
+   "lectures": [
+    {
+     "id": "ec-3-1",
+     "code": "3.1",
+     "title": "Spillovers and public goods",
+     "blurb": "When your choice lands on somebody else",
+     "mins": 45
+    },
+    {
+     "id": "ec-3-2",
+     "code": "3.2",
+     "title": "Risk and hidden information",
+     "blurb": "Insurance, used cars and why a degree is expensive",
+     "mins": 45
+    }
+   ]
+  }
+ ]
+}

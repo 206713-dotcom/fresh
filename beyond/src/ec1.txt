@@ -1,0 +1,479 @@
+# Fresh Beyond, Microeconomics.
+
+== ec-1-1
+S: You have some money and a thousand things to spend it on. Economists think that you behave as if you were climbing a hill until a fence stops you. It sounds odd, but this one picture explains how you shop, how you answer a price rise and how much you would pay to avoid it.
+<<<
+## The fence
+!def Budget line | With income $m$ and prices $p_x$, $p_y$, you can afford every $(x,y)$ with $p_xx+p_yy\le m$. The edge has the slope $-\dfrac{p_x}{p_y}$: the number of $y$ you must give up for one more $x$.
+## The hill
+!def Utility | A function $U(x,y)$ that puts baskets in order: the larger $U$, the more you like it. Only the **order** has a meaning. $2U$ or $\ln U$ describe the same person.
+!def Indifference curve | All baskets with the same $U$. Its slope is $-\text{MRS}$, with the **marginal rate of substitution** $\text{MRS}=\dfrac{\partial U/\partial x}{\partial U/\partial y}$: how many $y$ you would **willingly** give for one more $x$.
+!key At the best point the two rates agree: what you are willing to give up equals what the market makes you give up. $\text{MRS}=\dfrac{p_x}{p_y}$.
+!fig {"t":"chart","x":[0,11],"y":[0,11],"h":320,"lx":"x","ly":"y","fill":[{"f":"10-x","from":0,"to":10,"col":"t"}],"c":[{"f":"10-x","from":0,"to":10,"col":"ink","lab":"budget","at":8.2,"dx":-62,"dy":14},{"f":"25/x","from":2.35,"to":10.6,"col":"t","lab":"best you can reach","at":9.4,"dx":-20,"dy":-12},{"f":"12/x","from":1.15,"to":10.6,"col":"dim","dash":1},{"f":"42/x","from":3.95,"to":10.6,"col":"dim","dash":1,"lab":"out of reach","at":6.4,"dx":50}],"pts":[{"x":5,"y":5,"lab":"MRS = price ratio","dx":-128,"dy":22}]} | The best basket is where an indifference curve just touches the fence.
+### Worked example 1: the best basket
+$U=xy$, income 120, prices $p_x=6$ and $p_y=4$. What do you buy?
+Step 1. $\text{MRS}=\frac yx$. Set it equal to $\frac64$: $y=1.5x$.
+Step 2. Budget: $6x+4(1.5x)=12x=120$.
+Step 3. $x=10$, $y=15$. You spend 60 on each.
+!thm Cobb–Douglas | If $U=x^ay^b$, you spend the fixed share $\dfrac a{a+b}$ of your income on $x$ and $\dfrac b{a+b}$ on $y$, whatever the prices.
+### Proof
+$\text{MRS}=\frac{ay}{bx}=\frac{p_x}{p_y}$ gives $p_yy=\frac bap_xx$. Then $m=p_xx\left(1+\frac ba\right)$, so $p_xx=\frac a{a+b}m$. $\blacksquare$
+### Worked example 2: use the shares
+$U=x^2y$, income 90, $p_x=5$, $p_y=3$.
+Step 1. Share on $x$: $\frac23$, so 60, and $x=12$.
+Step 2. Share on $y$: $\frac13$, so 30, and $y=10$.
+### Worked example 3: when touching does not work
+Tea and coffee are perfect substitutes for you: $U=x+y$. A cup of tea ($x$) costs 2, a coffee ($y$) costs 3. Income 30.
+Step 1. MRS is always 1, and the price ratio is $\frac23$. They are never equal.
+Step 2. For each unit of money, tea gives $\frac12$ and coffee $\frac13$. So spend everything on tea: $x=15$, $y=0$. A **corner solution**.
+## A price goes up: two effects
+When $x$ gets dearer, two things happen. It is dearer **compared with** $y$, so you move to $y$ (the **substitution effect**). And you are poorer, so you buy less of most things (the **income effect**).
+### Worked example 4: split the change
+In Example 1 $p_x$ rises from 6 to 9. Separate the two effects.
+Step 1. New choice: $x=\frac{60}9=6.67$. Total change $-3.33$.
+Step 2. Ask: with just enough money to stay on the **old** curve $xy=150$, what would you buy at the new prices? $\frac yx=\frac94$, so $x^2=\frac{150\cdot4}9$ and $x=8.16$.
+Step 3. Substitution effect: $8.16-10=-1.84$. Income effect: the rest, $-1.50$.
+!def Normal and inferior goods | You buy more of a **normal** good when you get richer, and less of an **inferior** one (such as instant noodles). In theory an inferior good can weigh so much in a poor budget that a price rise makes people buy more of it: a **Giffen good**. A field experiment in China found this for rice among very poor families.
+### Going deeper: the multiplier has a meaning
+With Lagrange's method you maximise $U-\lambda(p_xx+p_yy-m)$. The number $\lambda=\frac{\partial U/\partial x}{p_x}$ is the utility of one more unit of money. All goods you buy must give the same $\lambda$. If the last euro on shoes gave more than the last euro on food, you would move a euro. Real people do not always do this. They keep money in separate boxes in their heads, and feel a loss about twice as strongly as an equal gain. Kahneman won the Nobel Prize for showing how, and economics now has room for both pictures.
+!exam Check for a corner whenever the goods are perfect substitutes, or the solution gives a negative amount.
+>>>
+F: p_xx+p_yy=m :: the budget line
+F: \text{MRS}=\frac{\partial U/\partial x}{\partial U/\partial y}=\frac{p_x}{p_y} :: the best basket (inside the budget line)
+F: p_xx=\frac a{a+b}m :: spending on $x$ when $U=x^ay^b$
+W: Giving a meaning to the size of $U$. "Twice as happy" is not in the theory.
+W: Turning the price ratio upside down.
+W: Forgetting that only the first of the two effects always has a known sign.
+N: [1] Income 100, $p_x=5$. How many $x$ can you buy at most? = 20 ~ 0.08
+N: [2] $U=xy$, income 200, $p_x=10$, $p_y=5$. Find the best $x$. = 10 ~ 0.04
+N: [2] $U=x^3y$, income 80, $p_x=4$, $p_y=2$. Find the best $y$. = 10 ~ 0.04
+N: [2] $U=\sqrt x+y$, $p_x=1$, $p_y=4$, and income is large. Find the best $x$. = 4 ~ 0.016
+N: [2] $U=\min(x,2y)$, $p_x=3$, $p_y=2$, income 40. Find the best $x$. = 10 ~ 0.04
+N: [2] $U=xy$ at $x=4$, $y=12$. Find the MRS. = 3 ~ 0.012
+N: [2] $U=3x+2y$, $p_x=4$, $p_y=3$, income 60. Find the best $x$. = 15 ~ 0.06
+N: [3] $U=xy$, $p_x=p_y=1$, income 20. Then $p_x$ rises to 4. How much **extra** income would keep you just as happy as before? = 20 ~ 0.08
+C: [1] Both prices and your income double. Your best basket | doubles | halves | *does not change | moves to $y$ | The fence is in the same place.
+C: [1] Indifference curves of one person | may cross | *never cross | are always straight | touch the axes | A crossing would put one basket at two levels.
+C: [2] $U=xy$ and $V=x^2y^2+5$ describe | different people | *the same preferences | opposite preferences | preferences that cannot exist | $V$ rises whenever $U$ does.
+C: [2] At your basket MRS $=3$ and $\frac{p_x}{p_y}=2$. You should buy | *more $x$ | more $y$ | the same | nothing | You would give 3 $y$ for an $x$, and the market asks only 2.
+C: [2] You get richer and buy fewer bus tickets. Bus tickets are, for you | a Giffen good | *an inferior good | a normal good | a luxury | Demand falls as income rises.
+C: [2] The substitution effect of a higher price on the amount bought is | always positive | *never positive | zero | of either sign | You move along a curve that bends in.
+C: [2] Left shoes and right shoes are | perfect substitutes | *perfect complements | inferior goods | Giffen goods | One without the other is useless: $U=\min(x,y)$.
+X: [2] $U=xy$. Find the demand for $x$ with income $m$ and price $p$. (in m,p) = m/(2*p)
+X: [2] $U=x^ay^b$. Find the MRS. (in a,b,x,y) = a*y/(b*x)
+X: [2] $U=xy$ with prices $p$, $q$ and income $m$. Find the highest utility that can be reached. (in m,p,q) = m^2/(4*p*q)
+Q: [4] A government can give a poor family €50 in cash or €50 of food vouchers. Use budget lines to say when the two are equally good for the family, and when cash is better.
++ cash moves the whole budget line out :: whole|parallel|outward|shifts
++ vouchers move it too, but leave out baskets with less than €50 of food :: less than|cannot|corner|kink|cut|at least
++ equal if the family would buy at least €50 of food anyway :: anyway|equal|same|would spend
++ if not, cash reaches a higher curve :: higher|better|cash
+A: Cash shifts the whole budget line outwards. Vouchers do the same, except that the family must take at least €50 of food, so a corner of the budget set is missing. If the family would spend €50 or more on food anyway, the best basket is in both sets and the two are equally good. If it would like less food than that, cash lets it reach a higher indifference curve.
+Q: [3] Explain why MRS $=p_x/p_y$ at the best basket, without calculus.
++ if they differ, a small swap makes you better off :: swap|trade|exchange|better off
++ example with numbers or a direction :: give|for one|2|3|more x|more $x$
++ so at the best point no swap helps, and they are equal :: no swap|equal|best|cannot
+A: Suppose you would give up to 3 $y$ for one more $x$ and the market asks only 2. Then swap 2 $y$ for an $x$: it costs less than it is worth to you, and you are better off. If you would give only 1, swap the other way. So as long as the rates differ you can improve. At the best basket no swap helps, so they are equal.
+
+
+== ec-1-2
+S: A firm has one question every day: make one more, or stop? The answer does not depend on the average, or on what has already been paid. It depends on the next one. That is the most useful idea in economics, and people get it wrong every day.
+<<<
+## From inputs to output
+!def Production function | $q=f(L,K)$: the most output from labour $L$ and capital $K$. The **marginal product** of labour is $MP_L=\dfrac{\partial q}{\partial L}$.
+With the kitchen fixed, each new cook adds less than the one before: **diminishing returns**. That is about adding **one** input. If you double **all** inputs and get more than double, there are **increasing returns to scale**.
+### Worked example 1: returns to scale
+Test $q=L^{0.6}K^{0.6}$.
+Step 1. Double both: $(2L)^{0.6}(2K)^{0.6}=2^{1.2}q=2.30q$.
+Step 2. More than double: increasing returns to scale. For $L^aK^b$ all that matters is $a+b$ against 1.
+Step 3. But $MP_L=0.6L^{-0.4}K^{0.6}$ falls as $L$ rises: at the same time labour alone has diminishing returns.
+## Costs
+| Name | Formula | Meaning |
+| fixed cost | $F$ | paid even at $q=0$ |
+| variable cost | $VC(q)$ | grows with output |
+| average cost | $AC=\dfrac{C}{q}$ | cost for each unit |
+| marginal cost | $MC=\dfrac{dC}{dq}$ | cost of the **next** unit |
+!warn A **sunk cost** cannot be got back. It must not count in a decision. The ticket is paid whether you sit through the bad film or not.
+Economists also count what you **give up**. If you work in your own shop, the wage you could earn elsewhere is a cost. This is **opportunity cost**.
+!thm MC meets AC at the bottom | Marginal cost crosses average cost where average cost is smallest.
+### Proof
+$\frac{d}{dq}\frac Cq=\frac{C'q-C}{q^2}=\frac{MC-AC}q$. So AC falls while $MC<AC$, rises while $MC>AC$, and is flat where they are equal. $\blacksquare$ (A new mark below your average pulls your average down.)
+!fig {"t":"chart","x":[0,10],"y":[0,60],"h":300,"lx":"q","ly":"money per unit","c":[{"f":"50/x+2*x","from":0.8,"col":"ink","lab":"AC","at":9.4,"dy":14},{"f":"2*x","col":"dim","dash":1,"lab":"AVC","at":9,"dy":18},{"f":"4*x","col":"t","lab":"MC","at":9.4,"dx":-20},{"f":"28","col":"blue","lab":"price = 28","at":9.2,"dx":-6,"dy":-10}],"pts":[{"x":5,"y":20,"lab":"lowest AC","dy":17,"dx":0},{"x":7,"y":28,"col":"t","lab":"make 7","dy":-14,"dx":-46}]} | $C=50+2q^2$. The marginal cost goes through the lowest point of the average cost.
+## How much to make
+A small firm in a large market cannot change the price $p$. Its profit is $\pi=pq-C(q)$.
+!key Go on as long as the next unit brings in more than it costs. The best $q$ has $p=MC(q)$.
+### Worked example 2: the best output
+$C=50+2q^2$ and $p=28$. Find the best output and the profit.
+Step 1. $MC=4q=28$, so $q=7$.
+Step 2. $\pi=28\times7-50-2\times49=196-148=48$.
+Step 3. If $p=12$: $q=3$ and $\pi=36-50-18=-32$. A loss. Should it stop?
+Step 4. If it stops, it still pays the fixed 50. It loses less by going on. In the **short run**, stay as long as $p\ge$ the lowest average **variable** cost.
+### Worked example 3: the long run
+In the long run nothing is fixed, and other firms can come in. All firms have $C=50+2q^2$. What will the price be?
+Step 1. If firms make a profit, more come, and the price falls. If they lose, some leave.
+Step 2. It settles where profit is zero: $p=$ the lowest AC. $\frac{50}q+2q$ is smallest at $q=5$.
+Step 3. $p=20$. "Zero profit" does not mean that nobody earns anything. All wages and the owner's opportunity cost are already in $C$.
+## The cheapest way to make it
+### Worked example 4: cooks or ovens?
+$q=\sqrt{LK}$. Labour costs $w=4$, capital $r=9$. What is the cheapest way to make $q=12$?
+Step 1. The last euro on each input must give the same output: $\frac{MP_L}w=\frac{MP_K}r$, so $\frac{MP_L}{MP_K}=\frac KL=\frac49$.
+Step 2. $LK=144$ with $K=\frac49L$: $L^2=324$, so $L=18$ and $K=8$.
+Step 3. Cost: $4\times18+9\times8=144$. In general $C(q)=2\sqrt{wr}\,q$.
+### Going deeper: why are there firms at all?
+If markets are so good, why does a company have thousands of people who do what a boss says, and not what a price says? Ronald Coase asked this as a student in the 1930s. His answer: using a market costs something too. You must find a partner, agree a price and write a contract, again and again. A firm grows until arranging one more job inside costs as much as buying it outside. Marginal thinking even draws the edge of a company. When the internet made it cheaper to find and pay strangers, much work moved out again.
+!exam First $p=MC$ to find $q$. Then check that it is worth running at all.
+>>>
+F: MC=\frac{dC}{dq},\quad AC=\frac Cq :: marginal and average cost
+F: p=MC(q) :: best output of a firm that takes the price as given
+F: \frac{MP_L}w=\frac{MP_K}r :: the cheapest mix of inputs
+W: Counting sunk costs in a decision.
+W: Comparing the price with the average cost to choose $q$. Use the marginal cost.
+W: Mixing up diminishing returns (one input) and returns to scale (all inputs).
+N: [1] $C=100+4q+q^2$. Find the marginal cost at $q=6$. = 16 ~ 0.064
+N: [1] For the same cost find the average cost at $q=10$. = 24 ~ 0.096
+N: [2] For the same cost find the output with the lowest average cost. = 10 ~ 0.04
+N: [2] $C=100+4q+q^2$ and $p=30$. Find the best output. = 13 ~ 0.052
+N: [2] Find the profit in that case. = 69 ~ 0.28
+N: [2] For the same cost, below which price does the firm stop in the short run? = 4 ~ 0.016
+N: [2] All firms have $C=100+4q+q^2$. Find the long-run price. = 24 ~ 0.096
+N: [2] $q=\sqrt{LK}$, $w=1$, $r=4$. Find the lowest cost of making $q=10$. = 40 ~ 0.16
+N: [2] $q=L^{0.5}K^{0.5}$ with $K=16$ fixed. Find the marginal product of labour at $L=4$. = 1 ~ 0.004
+N: [3] $q=20\sqrt L$, the product sells at 5 and the wage is 10. How many workers should the firm hire? = 25 ~ 0.1
+C: [1] You have paid €80 for a concert and are now ill. The €80 should | make you go | *not matter for the decision | count half | count as an opportunity cost | It is gone either way.
+C: [1] The average cost is falling. Then the marginal cost is | above it | *below it | equal to it | zero | It pulls the average down.
+C: [2] A firm makes a loss but covers its variable cost. In the short run it should | close at once | *go on | raise the price | double output | It pays off a part of the fixed cost.
+C: [2] $q=L^{0.3}K^{0.5}$ has | increasing returns to scale | constant returns to scale | *decreasing returns to scale | no returns to scale | $0.3+0.5<1$.
+C: [2] A new tax of €1000 a year on every firm, whatever it makes. In the short run each firm's best output | falls | rises | *does not change | becomes zero | It does not touch the marginal cost.
+C: [2] In the long run with free entry, economic profit is zero. The owners | earn nothing | *earn just what they could earn elsewhere | lose money | set the price | Their own time and money are counted as costs.
+C: [2] An empty seat on a plane that is about to leave could be sold for €20. The plane's cost for each seat is €90. Selling is | foolish: below cost | *worth it if the extra passenger costs less than €20 | against the rules of markets | only right if the plane is full | The next passenger costs only a drink and a little fuel.
+X: [2] $C(q)=F+aq^2$. Find the output with the lowest average cost. (in F,a) = sqrt(F/a)
+X: [2] A firm has $C=cq^2$ and takes the price $p$. Find its highest profit. (in p,c) = p^2/(4*c)
+X: [2] $q=\sqrt{LK}$ with $K=k$ fixed. Find the variable cost $wL$ of making $q$. (in w,q,k) = w*q^2/k
+Q: [3] Explain why a firm that takes the price as given chooses $p=MC$ and not the output with the lowest average cost.
++ profit counts the total, not the profit for each unit :: total|profit
++ beyond the lowest AC each extra unit still brings in more than it costs if $p>MC$ :: extra|next|more than it costs|p>MC
++ stop when the next unit costs as much as it brings :: stop|equal|until
+A: The firm wants the largest total profit, not the largest profit for each unit. As long as the next unit sells for more than it costs to make, making it adds to the profit, even if the average cost is rising already. Only when the marginal cost has risen to the price is there nothing more to gain.
+Q: [4] A farmer uses her own field, which she could rent out for €6000 a year. Her books show a profit of €5000. Is she doing well? Use opportunity cost, and say what else you would want to know.
++ the field costs her €6000 that she does not get :: 6000|rent|give up|forgo
++ economic profit is $5000-6000=-1000$ :: -1000|−1000|1000|negative|loss
++ also her own time: what she could earn elsewhere :: time|wage|work|earn elsewhere
++ and whether she likes farming :: likes|enjoy|values|prefer|happy
+A: By using the field she gives up €6000 of rent. So her economic profit is $5000-6000=-€1000$, and she would be €1000 better off renting it out. If the books do not count a wage for her own work, the true loss is larger, by what she could earn elsewhere. On the other side, she may enjoy farming, and that is worth something as well.
+
+
+== ec-2-1
+S: Nobody plans how much bread a city needs, and yet every morning it is there. Prices do the work. In this lecture you find the price of a market, measure how much good it does, and see who really pays a tax. It is not always the one who hands over the money.
+<<<
+## Two curves
+The **demand** curve shows how much people buy at each price. Read upwards, it shows how much the next buyer would pay. The **supply** curve shows how much firms sell at each price. Read upwards, it is the marginal cost.
+!def Equilibrium | The price at which the amount demanded equals the amount supplied. Above it goods are left over and the price falls. Below it there are queues and the price rises.
+### Worked example 1: find it
+Demand $Q=120-2p$, supply $Q=4p-30$.
+Step 1. $120-2p=4p-30$, so $6p=150$ and $p=25$.
+Step 2. $Q=120-50=70$.
+## How much good it does
+!def Surplus | **Consumer surplus** is what buyers would have paid minus what they did pay: the area under demand, above the price. **Producer surplus** is the area above supply, below the price.
+!thm First welfare theorem, small version | With many buyers and sellers, good information and nobody else affected, the market quantity makes the total surplus as large as it can be.
+### Proof
+Up to the equilibrium, each unit is worth more to its buyer (demand) than it costs to make (supply), so trading it adds something. Beyond it, each unit costs more than it is worth. Stopping where the curves cross gives the largest sum. $\blacksquare$
+!fig {"t":"chart","x":[0,130],"y":[0,64],"h":320,"lx":"Q","ly":"price","fill":[{"f":"60-x/2","g":"25","from":0,"to":70,"col":"blue"},{"f":"25","g":"7.5+x/4","from":0,"to":70,"col":"t"}],"c":[{"f":"60-x/2","to":120,"col":"blue","lab":"demand","at":100,"dx":40,"dy":-2},{"f":"7.5+x/4","col":"t","lab":"supply","at":118}],"pts":[{"x":70,"y":25,"drop":1,"lab":"p = 25, Q = 70","dy":-4,"dx":14}],"v":[]} | The two shaded triangles are the gains from trade. The upper one goes to buyers, the lower one to sellers.
+### Worked example 2: measure it
+Find both surpluses in Example 1.
+Step 1. Demand reaches zero at $p=60$: $CS=\frac12(60-25)\times70=1225$.
+Step 2. Supply starts at $p=7.5$: $PS=\frac12(25-7.5)\times70=612.5$.
+## Elasticity
+!def Elasticity | $\varepsilon=\dfrac{dQ}{dp}\cdot\dfrac pQ$: by what percentage the amount changes when the price rises by 1%. Demand is **elastic** if $|\varepsilon|>1$ and **inelastic** if $|\varepsilon|<1$.
+!thm Price and revenue | A higher price raises the revenue $pQ$ exactly when demand is inelastic.
+### Proof
+$\frac{d(pQ)}{dp}=Q+p\frac{dQ}{dp}=Q(1+\varepsilon)$, which is positive when $\varepsilon>-1$. $\blacksquare$
+### Worked example 3: should the museum charge more?
+At €10 a museum has 400 visitors a day. At €11 it has 380. What do you advise?
+Step 1. The price is up by 10%, visits down by 5%. $\varepsilon\approx-0.5$: inelastic.
+Step 2. Revenue goes from 4000 to 4180. A higher price brings in more. (Whether a museum **should** want that is another question.)
+## A tax
+### Worked example 4: who pays?
+In the market of Example 1 the seller must pay a tax of 6 on every unit.
+Step 1. Let buyers pay $b$. Sellers keep $b-6$. Then $120-2b=4(b-6)-30$, so $6b=174$ and $b=29$. Sellers keep 23.
+Step 2. Buyers pay 4 more, sellers get 2 less. So buyers carry $\frac23$ of the tax, although the sellers hand it over.
+Step 3. $Q=120-58=62$. The state gets $6\times62=372$.
+Step 4. The 8 units that are no longer traded are lost to everybody: the **deadweight loss** is $\frac12\times6\times8=24$.
+!key The side that can move away less easily carries more of the tax: $\dfrac{\text{buyers' share}}{\text{sellers' share}}=\dfrac{\text{slope of supply }Q'(p)}{\text{slope of demand }|Q'(p)|}$.
+### Going deeper: the loss grows with the square
+If you double a tax, the price gap doubles **and** the lost quantity doubles. So the deadweight loss is about four times as large. That gives a rule of thumb: many small taxes do less harm than one large one, and it is best to tax things whose amount hardly changes. But those are often food and medicine, and the poor spend more of their money on them. What is best for the total and what is fair pull in different directions. Economics can measure the price of fairness. It cannot tell you whether it is worth paying.
+!exam Always draw the picture and shade the areas, even if nobody asks you to.
+>>>
+F: Q_d(p)=Q_s(p) :: equilibrium
+F: \varepsilon=\frac{dQ}{dp}\cdot\frac pQ :: price elasticity
+F: \frac{d(pQ)}{dp}=Q(1+\varepsilon) :: revenue and elasticity
+F: DWL=\tfrac12\,t\,\Delta Q :: deadweight loss of a tax $t$ (straight lines)
+W: Saying "demand falls" when the price rises. The **amount** demanded falls. Demand itself, the whole curve, has not moved.
+W: Thinking elasticity is the slope. It changes along a straight line.
+W: Believing that the one who hands over a tax is the one who carries it.
+N: [1] Demand $Q=100-p$, supply $Q=3p-20$. Find the equilibrium price. = 30 ~ 0.12
+N: [1] Find the equilibrium quantity in that market. = 70 ~ 0.28
+N: [2] Find the consumer surplus there. = 2450 ~ 9.8
+N: [2] In that market sellers pay a tax of 8 on each unit. What price do buyers pay? = 36 ~ 0.14
+N: [2] How much does the tax bring in? = 512 ~ 2.0
+N: [2] Find the deadweight loss. = 24 ~ 0.096
+N: [2] Demand is $Q=100-2p$. Find the elasticity at $p=20$ (with its sign). Give your answer to 3 significant figures. = -0.666667 ~ 0.0006
+N: [2] For $Q=100-2p$ find the price with the highest revenue. = 25 ~ 0.1
+N: [2] Demand is $Q=50p^{-1.5}$. Find the elasticity. = -1.5 ~ 0.006
+N: [3] For $Q_d=100-p$, $Q_s=3p-20$ the state sets a highest price of 20. How many units short is the market? = 40 ~ 0.16
+C: [1] The price of coffee rises. What happens in the market for tea, its substitute? | supply rises | *demand rises | demand falls | nothing | People switch, so the whole demand curve moves right.
+C: [1] Along a straight demand line the elasticity (its size) | is constant | rises as the price falls | *rises as the price rises | is always 1 | $p$ gets larger and $Q$ smaller.
+C: [2] A bad harvest raises farmers' total income. The demand for their crop must be | elastic | *inelastic | horizontal | rising | A smaller amount brings in more only if the price rises by more, in percent.
+C: [2] A tax on a good with a perfectly vertical supply (such as land) is paid | by buyers | *by sellers | half and half | by nobody | They sell the same amount whatever they get.
+C: [2] A tax is raised from 2 to 6. The deadweight loss is about | 3 times | 6 times | *9 times | the same | It grows with the square.
+C: [2] A highest price set **above** the equilibrium price | causes queues | causes a surplus | *has no effect | lowers the price | The market never gets there.
+X: [2] Demand $Q=a-bp$, supply $Q=cp$. Find the equilibrium price. (in a,b,c) = a/(b+c)
+X: [2] For demand $Q=a-bp$ find the elasticity at $p$. (in a,b,p) = -b*p/(a-b*p)
+Q: [4] A city limits rents to below the market price. Use supply and demand to explain what happens to the number of flats now and after ten years, and who gains and loses.
++ at the lower price more people want flats than there are: a shortage :: shortage|more people|queue|exceed
++ at first supply hardly changes, later owners build and repair less :: later|long run|build|repair|elastic
++ those who have a flat gain :: gain|tenants|already
++ those who cannot find one, and owners, lose :: lose|owners|landlord|cannot find
+A: Below the market price more people want a flat than there are flats, so there is a shortage. At first the number of flats hardly changes, because buildings are there already. Over ten years owners build less, repair less or sell, so supply is more elastic and the shortage grows. Tenants who already have a flat gain. Owners lose, and so do people who move to the city and find nothing.
+Q: [3] Show that a small tax does almost no harm to the total surplus compared with what it brings in.
++ revenue is about $tQ$, in proportion to $t$ :: tQ|t Q|proportion|linear
++ loss is $\frac12t\,\Delta Q$ with $\Delta Q\propto t$, so it goes as $t^2$ :: t^2|square|\Delta Q
++ the ratio goes to zero with $t$ :: zero|ratio|small|tends
+A: The revenue is about $tQ$, in proportion to $t$. The loss is the triangle $\frac12t\,\Delta Q$, and $\Delta Q$ is itself in proportion to $t$, so the loss goes as $t^2$. The loss divided by the revenue is in proportion to $t$, and goes to zero for a small tax.
+
+
+== ec-2-2
+S: A bakery that doubles its price loses its customers to the bakery next door. A firm that is alone has no next door. It can choose its price, and it will choose one that is too high. How high, how much harm that does, and when we should allow it anyway: that is this lecture.
+<<<
+## One seller
+A monopolist faces the whole demand curve $p(q)$. To sell more, it must lower the price for **everyone**.
+!def Marginal revenue | $MR=\dfrac{d(pq)}{dq}=p+q\,p'(q)$. It is below the price, because the old customers now pay less as well.
+!thm The best choice of a monopolist | $MR(q)=MC(q)$. For a straight line $p=a-bq$, $MR=a-2bq$: the same start and twice as steep.
+### Worked example 1: the price of being alone
+Demand $p=100-q$, costs $C=20q+400$. Compare the monopoly with a competitive market.
+Step 1. $MR=100-2q=20$, so $q=40$ and $p=60$.
+Step 2. Profit: $(60-20)\times40-400=1200$.
+Step 3. Competition would push the price to $MC=20$ with $q=80$.
+Step 4. The 40 units that are not made are worth more than they cost. Deadweight loss: $\frac12(60-20)(80-40)=800$.
+!fig {"t":"chart","x":[0,108],"y":[0,108],"h":330,"lx":"q","ly":"price","fill":[{"f":"100-x","g":"20","from":40,"to":80,"col":"red"},{"f":"60","g":"20","from":0,"to":40,"col":"gold"}],"c":[{"f":"100-x","to":100,"col":"blue","lab":"demand","at":60,"dx":34,"dy":-4},{"f":"100-2*x","to":50,"col":"dim","dash":1,"lab":"MR","at":46,"dx":20,"dy":-4},{"f":"20","col":"t","lab":"MC","at":12,"dy":16}],"pts":[{"x":40,"y":60,"drop":1,"lab":"monopoly","dy":-12},{"x":80,"y":20,"lab":"competition","dy":-14,"dx":6}]} | Yellow: what the firm earns above its marginal cost. Red: what nobody gets.
+## How high is the mark-up?
+!thm The Lerner rule | $\dfrac{p-MC}p=\dfrac1{|\varepsilon|}$.
+### Proof
+$MR=p+q\frac{dp}{dq}=p\left(1+\frac1\varepsilon\right)$, since $\varepsilon=\frac{dq}{dp}\frac pq$. Set it equal to $MC$ and rearrange, with $\varepsilon<0$. $\blacksquare$
+!key The fewer choices your customers have, the higher your mark-up. A monopolist always sits where $|\varepsilon|>1$.
+### Worked example 2: read a price tag
+A medicine costs €4 to make. The elasticity of demand is $-1.25$. What will a monopolist charge?
+Step 1. $\frac{p-4}p=\frac1{1.25}=0.8$.
+Step 2. $0.2p=4$, so $p=20$.
+## Different prices for different people
+### Worked example 3: students and adults
+A cinema with $MC=2$ has the demand $p=14-q$ from adults and $p=8-q$ from students (in hundreds). What prices should it set?
+Step 1. Adults: $14-2q=2$, so $q=6$ and $p=8$.
+Step 2. Students: $8-2q=2$, so $q=3$ and $p=5$.
+Step 3. The group with more elastic demand pays less. A student discount is not kindness. It is profit. (It can be good for both: with one price, students might not go at all.)
+## A few sellers: Cournot
+### Worked example 4: two firms
+Two firms with the same $MC=20$ sell the same water, $p=100-(q_1+q_2)$. Each picks its amount, given the other's. What happens?
+Step 1. Firm 1 maximises $(100-q_1-q_2-20)q_1$: $80-2q_1-q_2=0$, so $q_1=\frac{80-q_2}2$.
+Step 2. The same holds for firm 2. By symmetry $q=\frac{80-q}2$, so $q=\frac{80}3$ each.
+Step 3. Total $53.3$ and $p=46.7$: between monopoly (60) and competition (20).
+Step 4. With $n$ firms the total is $\frac n{n+1}\cdot80$. As $n$ grows the price goes to the marginal cost. Competition is the limit of many.
+Together the two could act as one monopoly and earn more. But then each would gain by secretly making a bit more. That is the prisoner's dilemma, and it is why cartels are unstable, and why they are against the law.
+### Going deeper: should we ever want a monopoly?
+Sometimes one firm is cheapest: it would be silly to lay two sets of water pipes. Such a **natural monopoly** is often owned or controlled by the state. If the state sets $p=MC$, the firm cannot cover its fixed cost, so in practice the price is nearer to the average cost. And sometimes we make monopolies on purpose. A patent gives an inventor about twenty years alone. We accept too high a price today to have something to buy at all. How long should it last? Too short, and nobody invents. Too long, and we pay for old ideas. Nobody knows the best number.
+!exam Find $q$ from $MR=MC$, but read the price from the **demand** curve, not from MR.
+>>>
+F: MR=p+q\,p'(q)=MC :: the monopolist's choice
+F: \frac{p-MC}p=\frac1{|\varepsilon|} :: Lerner rule
+F: q_i=\frac{a-c}{(n+1)b} :: Cournot, $n$ equal firms, $p=a-bQ$, $MC=c$
+W: Reading the price from the MR curve.
+W: Thinking a monopolist can charge "any price". Demand still sets the limit.
+W: Counting the monopolist's profit as a loss to society. That part only changes hands. The red triangle is the loss.
+N: [1] $p=50-q$ and $MC=10$. Find the monopoly output. = 20 ~ 0.08
+N: [1] Find the monopoly price. = 30 ~ 0.12
+N: [2] Find the deadweight loss. = 200 ~ 0.8
+N: [2] $p=120-2q$, $C=q^2$. Find the monopoly output. = 20 ~ 0.08
+N: [2] $MC=6$ and $\varepsilon=-3$. Find the monopoly price. = 9 ~ 0.036
+N: [2] A firm sells at 25 with $MC=20$. What elasticity does it think it faces (with its sign)? = -5 ~ 0.02
+N: [2] Two Cournot firms, $p=130-Q$, $MC=10$. Find the price. = 50 ~ 0.2
+N: [2] Four Cournot firms, $p=130-Q$, $MC=10$. Find the price. = 34 ~ 0.14
+N: [3] $p=50-q$, $MC=10$. The state puts a tax of 8 on each unit. By how much does the monopoly price rise? = 4 ~ 0.016
+C: [1] For a monopolist, marginal revenue is | equal to the price | above the price | *below the price | always zero | A lower price also goes to those who would have bought anyway.
+C: [1] A monopolist never chooses a point where demand is | elastic | *inelastic | straight | falling | There a higher price would bring in more and cost less.
+C: [2] A firm that can charge each customer exactly what they would pay makes | *the efficient amount, but keeps all the surplus | the monopoly amount | less than a monopoly | nothing | It sells to everybody who would pay more than $MC$.
+C: [2] A cinema can give student discounts because | students are poor | *students can be told apart and cannot easily resell tickets | it is kind | the law says so | Both conditions are needed.
+C: [2] A cartel of two firms is unstable because | the law forbids it only | *each gains by selling a little more, if the other keeps to the deal | the price is too low | costs rise | A prisoner's dilemma.
+C: [2] A fixed yearly fee for a monopolist | raises its price | lowers its price | *does not change its price | makes it sell more | It does not enter $MR=MC$ (unless the firm closes).
+C: [2] Two firms sell the same thing and compete in **prices**, with equal costs. The price ends up at | the monopoly price | the Cournot price | *the marginal cost | zero | Each undercuts the other until nothing is left (Bertrand).
+X: [2] $p=a-bq$ and $MC=c$. Find the monopoly price. (in a,b,c) = (a+c)/2
+X: [2] Find the monopoly profit in that case (no fixed cost). (in a,b,c) = (a-c)^2/(4*b)
+X: [3] $n$ equal Cournot firms, $p=a-Q$, $MC=c$. Find the price. (in a,c,n) = (a+n*c)/(n+1)
+X: [2] Demand is $q=kp^{-e}$ with $e>1$ and $MC=c$. Find the monopoly price. (in c,e) = c*e/(e-1)
+Q: [4] A drug costs €1 a pill to make and is sold at €30 under a patent. Give the case for and the case against the patent, with the words marginal cost, deadweight loss and fixed cost.
++ price far above marginal cost, so some who would pay more than €1 go without: deadweight loss :: deadweight|go without|above marginal
++ finding the drug is a huge fixed cost :: fixed|research|develop
++ at $p=MC$ nobody could pay it back, so it would not be invented :: not be invented|no one|nobody|cover|recover|incentive
++ a compromise: limited time, or prizes :: limited|time|prize|expire|public
+A: Against: the marginal cost is €1, so everyone who would pay more than that should get it. At €30 many go without, which is a deadweight loss, here also in health. For: finding the drug is a very large fixed cost. If anyone could copy it and the price fell to €1, nobody could earn that back, and fewer drugs would be invented. So the patent ends after some years. Other ways are prizes or public research with a low price from the start.
+Q: [3] Show that marginal revenue for $p=a-bq$ is twice as steep as demand.
++ revenue $pq=aq-bq^2$ :: aq-bq^2|aq - bq^2|revenue|bq^2
++ derivative $a-2bq$ :: a-2bq|a - 2bq|2b
+A: Revenue is $R=pq=aq-bq^2$. Its derivative is $MR=a-2bq$. It starts at the same height $a$, and its slope is $-2b$, twice that of demand.
+
+
+== ec-3-1
+S: Markets do well when a deal touches only the people who make it. But smoke drifts, music carries, and a vaccine protects your neighbour too. Then the price tells a lie. The cure is often surprisingly simple: put the missing cost into the price.
+<<<
+## Externalities
+!def Externality | A cost or a benefit that falls on someone who is not part of the deal. The **social** marginal cost is $SMC=MC+\text{damage to others}$.
+!key A market takes no notice of what falls on others. So there is too much of what harms them and too little of what helps them.
+### Worked example 1: a factory on a river
+Demand is $p=100-q$ and supply $MC=20+q$. Every unit does €20 of damage to fishers downstream. Find the market amount, the best amount and the loss.
+Step 1. Market: $100-q=20+q$, so $q=40$, $p=60$.
+Step 2. Best: $100-q=20+q+20$, so $q=30$.
+Step 3. The 10 extra units cost more than they are worth, the last one by 20. Loss: $\frac12\times10\times20=100$.
+!fig {"t":"chart","x":[0,66],"y":[0,108],"h":320,"lx":"q","ly":"price","fill":[{"f":"40+x","g":"100-x","from":30,"to":40,"col":"red"}],"c":[{"f":"100-x","col":"blue","lab":"demand","at":60,"dy":18},{"f":"20+x","col":"dim","lab":"MC","at":60},{"f":"40+x","col":"t","lab":"social MC","at":55,"dx":-30}],"pts":[{"x":40,"y":60,"lab":"market","dx":-22,"dy":22},{"x":30,"y":70,"lab":"best","dx":-14,"dy":-14}]} | The red triangle is the harm of the last ten units, above what they are worth.
+!thm Pigou's tax | A tax on each unit equal to the damage at the best amount makes the market choose the best amount.
+### Proof
+With the tax $t$ firms supply where $p=MC+t$. If $t$ is the damage of the last unit at the best amount, this is $p=SMC$ exactly there. $\blacksquare$
+### Worked example 2: the right tax
+In Example 1, set the tax and see who pays.
+Step 1. $t=20$. Then $100-q=20+q+20$: $q=30$ and buyers pay 70. Firms keep 50.
+Step 2. The state gets $600$. It could pay the fishers, or lower other taxes.
+Step 3. Note that the best amount of pollution is **not zero**. Zero would mean no factory at all.
+## Bargaining: the Coase theorem
+If the river belongs to the fishers, the factory must pay them. If it belongs to the factory, the fishers can pay it to make less.
+!thm Coase | If rights are clear and bargaining is free, people reach the best amount whoever owns the right. Ownership decides only who pays whom.
+It works for two neighbours. It fails for the climate, where eight billion people would have to sit at one table.
+### Worked example 3: cut it where it is cheap
+Two factories each put out 100 t of smoke. The state wants 100 t less in all. Cutting $x$ tonnes costs A $\;x^2$ and B $\;3x^2$ in total. Compare "50 each" with the cheapest way.
+Step 1. 50 each: $2500+7500=10\,000$.
+Step 2. Cheapest: equal marginal costs, $2x_A=6x_B$ with $x_A+x_B=100$. So $x_A=75$, $x_B=25$.
+Step 3. Cost: $5625+1875=7500$. A quarter is saved, with the same clean air.
+Step 4. Nobody in an office needs to know these costs. A tax of 150 for each tonne, or permits that can be traded, leads both firms there by themselves. That is the idea behind carbon prices.
+## Public goods
+| | others can use it too | one user uses it up |
+| you can keep people out | streaming, a toll road | bread, a phone |
+| you cannot | **public good**: a street lamp, clean air | **common resource**: fish in the sea |
+Nobody can be kept out of a public good, so everyone hopes that others will pay: **free riding**.
+### Worked example 4: how many street lamps?
+Three neighbours value the $n$th lamp at $30-n$, $20-n$ and $16-n$. A lamp costs 48. How many should there be?
+Step 1. A lamp shines for all three at once, so **add** their values: $66-3n$.
+Step 2. $66-3n=48$, so $n=6$.
+Step 3. Alone, nobody would buy even one: the most that anybody would pay is 29.
+### Going deeper: the commons need not be a tragedy
+"What belongs to everyone is looked after by no one." So fish stocks collapse and meadows are grazed bare. For a long time people saw only two cures: private owners or the state. Elinor Ostrom went and looked. Swiss alpine meadows, Japanese forests and Spanish water channels had been shared for centuries without either. She found what they had in common: clear borders, rules made by the users themselves, neighbours who watch, small fines that grow, and cheap ways to settle a quarrel. In 2009 she was the first woman to win the Nobel Prize in economics.
+!exam For private goods add amounts at each price. For public goods add **values** at each amount.
+>>>
+F: SMC=MC+\text{marginal damage} :: social marginal cost
+F: t=\text{marginal damage at the best amount} :: Pigou's tax
+F: MC_1=MC_2=\cdots :: the cheapest way to share out a cut
+F: \sum_iMB_i=MC :: the best amount of a public good
+W: Saying that the best amount of pollution is zero.
+W: Calling everything the state provides a public good. A school can keep people out.
+W: Setting the tax equal to the damage at the **market** amount when the damage grows with $q$.
+N: [1] $MC=10+q$, demand $p=90-q$, damage 20 for each unit. Find the market amount. = 40 ~ 0.16
+N: [1] Find the best amount. = 30 ~ 0.12
+N: [2] Find the deadweight loss of doing nothing. = 100 ~ 0.4
+N: [3] Demand $p=90-q$, $MC=10$, and the damage of the $q$th unit is $q$. Find the best amount. = 40 ~ 0.16
+N: [2] Find the right tax in that case. = 40 ~ 0.16
+N: [2] Cutting $x$ t costs A $x^2$ and B $4x^2$. They must cut 50 t in all, as cheaply as possible. How much does A cut? = 40 ~ 0.16
+N: [2] Which tax on each tonne would bring this about? = 80 ~ 0.32
+N: [2] Two people value the $n$th hour of fireworks at $10-n$ and $8-2n$. An hour costs 6. Find the best number of hours. = 4 ~ 0.016
+N: [2] A vaccination costs €30, is worth €22 to you and gives €15 to others. What is the smallest subsidy that makes you take it, in €? = 8 ~ 0.032
+N: [2] A sea gives $20n-n^2$ tonnes of fish with $n$ boats. A boat costs as much as 4 t. Anyone may fish. How many boats will there be? = 16 ~ 0.064
+N: [2] How many boats would give the largest total gain? = 8 ~ 0.032
+C: [1] A beekeeper's bees help the farmer next door. Without a deal there are | too many bees | *too few bees | the right number | no bees | The benefit to others is not counted.
+C: [1] Which is a public good? | a hospital bed | a bus ride | *a tsunami warning | a school meal | Nobody can be kept out, and it is not used up.
+C: [2] A carbon tax is better than the same cut for every firm because | firms like taxes | *the firms that can cut cheaply cut more | it brings the pollution to zero | it is easier to understand | Marginal costs become equal.
+C: [2] In the Coase theorem, giving the right to the factory and not to the fishers changes | the amount of pollution | *who pays whom | the damage of each unit | nothing at all | The amount is the same if bargaining is free.
+C: [2] Traffic jams are an externality because | roads are free | *each car slows down all the others | drivers waste petrol | cars are dangerous | You count your own delay, not what you add to everybody else's.
+C: [2] Which of these does **not** fix free riding? | a tax that pays for the good | shutting out those who do not pay | *asking everyone what it is worth to them and charging that | a rule that all must pay | People would say less than the truth.
+X: [2] Demand $p=a-q$, $MC=c$, damage $d$ for each unit. Find the deadweight loss of doing nothing. (in a,c,d) = d^2/2
+X: [2] A sea gives $an-n^2$ tonnes with $n$ boats, and each boat costs $c$ tonnes. Find the number of boats that is best for all together. (in a,c) = (a-c)/2
+Q: [4] Explain why free access to a fishing ground leads to too many boats, using average and marginal catch.
++ each boat gets the average catch :: average
++ boats come until the average catch equals the cost, and all gain is gone :: until|equals the cost|zero|no gain
++ but a new boat lowers the catch of the others :: lowers|others|takes from|less for
++ best is where the **marginal** catch equals the cost :: marginal
+A: A boat that comes gets the average catch. So boats keep coming until the average catch just covers the cost, and then nobody gains anything. But each new boat also takes fish that the others would have caught, and its owner does not count that. For everyone together it is best to stop earlier, where the marginal catch, the extra fish in total, equals the cost of a boat.
+Q: [3] A noisy workshop earns €500 a week from a machine that does €300 of harm to the doctor next door. Show that the result is the same whoever has the right, if they can bargain freely.
++ the machine is worth more than the harm, so it should run :: 500|300|more than|should run
++ if the doctor has the right, the workshop pays between 300 and 500 :: pays|between|doctor has
++ if the workshop has the right, the doctor cannot pay enough to stop it :: not enough|at most 300|cannot|only 300
+A: The machine is worth €500 and does €300 of harm, so running it is best. If the doctor has the right to quiet, the workshop pays some amount between €300 and €500, and both gain. If the workshop has the right to make noise, the doctor would pay at most €300 to stop it, which is less than €500, so it runs. Either way it runs. Only the payment differs.
+
+
+== ec-3-2
+S: Why does insurance have an excess? Why does a car lose value the moment it leaves the showroom? Why do people pay for courses they will never use? In all three, one side knows something the other does not. In 1970 a short paper about bad used cars, turned down by three journals, changed economics.
+<<<
+## Risk
+A gamble pays 100 or 0 with even chances. Would you rather have 45 for sure? Most people would.
+!def Expected utility | People judge a gamble by $E[U]=\sum p_iU(w_i)$, where $w_i$ is what they own afterwards. If $U$ bends down ($U''<0$), they are **risk averse**.
+!def Certainty equivalent | The sure amount $CE$ with $U(CE)=E[U]$. The **risk premium** is $E[w]-CE$: what you would pay to be rid of the risk.
+### Worked example 1: what is insurance worth?
+You own 100, and with probability $0.5$ you lose 64. Your $U=\sqrt w$. What is the most you would pay for full insurance?
+Step 1. $E[U]=0.5\sqrt{100}+0.5\sqrt{36}=8$.
+Step 2. $CE=8^2=64$. So you would pay up to $100-64=36$.
+Step 3. The average loss is only 32. The extra 4 is the risk premium. An insurer with thousands of customers has almost no risk, so it can charge 33 or 34, and both sides gain.
+!fig {"t":"chart","x":[0,118],"y":[0,12],"h":300,"lx":"wealth","ly":"utility","c":[{"f":"sqrt(x)","col":"t","lab":"U = √w","at":108,"dy":-14},{"f":"6+(x-36)/16","from":36,"to":100,"col":"dim","dash":1}],"pts":[{"x":36,"y":6,"lab":"loss","dy":16},{"x":100,"y":10,"lab":"no loss","dy":18,"dx":-10},{"x":68,"y":8,"col":"red","lab":"the gamble","dy":16,"dx":4},{"x":64,"y":8,"col":"blue","lab":"","dx":0}],"v":[{"x":64,"y1":8,"lab":""},{"x":68,"y1":8,"lab":""}],"xt":[[36,"36"],[60,"64"],[74,"68"],[100,"100"]]} | On average the gamble leaves you with 68. But it feels only as good as 64 for sure.
+!key If the price is fair (equal to the average loss), a risk-averse person insures fully.
+## Hidden quality: the market for lemons
+### Worked example 2: how a market dies
+Used cars are worth anything from 0 to 1000 to their owners, evenly spread. Buyers would pay $1.4$ times that, but they cannot see the quality. What happens?
+Step 1. At a price $p$ only owners with a car worth less than $p$ sell. So the average car on sale is worth $\frac p2$.
+Step 2. Buyers would pay $1.4\times\frac p2=0.7p$. That is less than $p$, at **every** price.
+Step 3. Nobody buys, although every single car is worth more to a buyer than to its owner. Good cars leave first, and the rest follow.
+!def Adverse selection | The hidden type of the other side works against you: the wrong ones come to the deal. If a health insurer charges the average, the healthy leave, the average gets worse, the price rises and more leave.
+Cures: show the quality (a guarantee, an inspection), or make everyone join, as public health insurance does.
+## Signals
+!def Signal | An action that is cheap for the good type and too dear for the bad type, so that it can be believed.
+### Worked example 3: is a degree only a signal?
+Employers pay €40 000 to people they think are able and €20 000 to others. (Take one year's pay.) A course teaches nothing at all. It costs an able person €10 000 of effort and others €25 000. Who takes it?
+Step 1. Able: a gain of 20 000 for a cost of 10 000. Yes.
+Step 2. Others: 20 000 for 25 000. No.
+Step 3. So the degree does tell the able from the others, though nobody learned anything. Real degrees do both, and economists still argue about the shares.
+## Hidden action
+!def Moral hazard | Once you are covered, you take less care, and the insurer cannot see it. The cure is to leave a part of the risk with you: an **excess**, or a bonus for results.
+### Worked example 4: pay for results?
+A seller works hard or not. Hard work costs them the same as €1000. A big sale happens with probability 0.8 after hard work and 0.4 without. Which bonus makes hard work worth it (for a seller who does not mind risk)?
+Step 1. The bonus $B$ adds $0.8B-0.4B=0.4B$ to the average pay.
+Step 2. $0.4B\ge1000$, so $B\ge2500$.
+Step 3. If the seller is risk averse, a bonus is also a burden, and the firm must pay more on average. Every such contract balances effort against risk.
+### Going deeper: a puzzle about prices
+If the price of a share already contains everything that anybody knows, then nobody can gain by finding things out. But then nobody would bother, and the price would contain nothing. Grossman and Stiglitz showed in 1980 that markets can therefore never be perfectly informed. They must be just wrong enough to pay the people who look. Good science has a favourite kind of sentence, and this is one: it cannot be quite so, because if it were, it would not be.
+!exam Adverse selection is about who you **are** (before the deal). Moral hazard is about what you **do** (after it).
+>>>
+F: E[U]=\sum p_iU(w_i) :: expected utility
+F: U(CE)=E[U] :: certainty equivalent
+F: \text{risk premium}=E[w]-CE :: what a sure thing is worth on top
+W: Working out $U(E[w])$ in place of $E[U(w)]$.
+W: Mixing up adverse selection and moral hazard.
+W: Thinking insurance is a bad deal because you lose on average. You buy less risk.
+N: [1] A gamble pays 200 with probability 0.3 and 50 otherwise. Find its expected value. = 95 ~ 0.38
+N: [2] $U=\sqrt w$. You will own 144 or 16, with even chances. Find the certainty equivalent. = 64 ~ 0.26
+N: [2] Find the risk premium in that case. = 16 ~ 0.064
+N: [2] $U=\sqrt w$, you own 400, and with probability 0.25 you lose 300. What is the most you would pay for full insurance? Give your answer to 3 significant figures. = 93.75 ~ 0.06
+N: [2] $U=\ln w$. You will own 100 or 25 with even chances. Find the certainty equivalent. = 50 ~ 0.2
+N: [2] Cars are worth 0 to 1000 to their owners, evenly spread, and buyers would pay 1500 at most for the best and 1.5 times the owner's value for each. The price is 600. What would buyers pay for the average car on sale? = 450 ~ 1.8
+N: [2] Hard work costs €600 and raises the chance of success from 0.5 to 0.8. Find the smallest bonus that makes it worth it, in €. = 2000 ~ 8.0
+N: [2] An insurer has 60% careful drivers (average loss €200) and 40% wild ones (€900). Which price just covers its costs if all join, in €? = 480 ~ 1.9
+N: [2] Careful drivers would pay at most €300. What is the price that covers the costs in the end, in €? = 900 ~ 3.6
+C: [1] A person with $U=w$ is | risk averse | *risk neutral | risk loving | not rational | Only the average counts for them.
+C: [1] After insuring a phone you handle it less carefully. This is | adverse selection | *moral hazard | signalling | a public good | A hidden action after the deal.
+C: [2] A two-year guarantee on a used car works as a signal because | buyers like paper | it makes the car better | *it would be too dear for a seller of bad cars | the law asks for it | Only a good car makes it cheap.
+C: [2] A gym offers a cheap price to those who sign up for three years. Those who take it are mostly | *people who plan to come often | people who never come | a random mix | people who are ill | (Though many overrate themselves!) They pick the deal that suits what they know about themselves.
+C: [2] Why does an insurer with a million customers hardly mind the risk? | it is rich | *independent risks average out | it has no losses | it is risk loving | The law of large numbers.
+C: [2] That fails for floods because | floods are rare | *everybody is hit at the same time | water is cheap | people take care | The risks are not independent.
+C: [2] With $U=\sqrt w$, a gamble of $+10$ or $-10$ with even chances is | worth taking | *not worth taking | a matter of luck | the same as nothing | Risk averse: the loss weighs more.
+X: [2] $U=\sqrt w$. You will own $a$ or $b$ with even chances. Find the certainty equivalent. (in a,b) = (sqrt(a)+sqrt(b))^2/4
+X: [2] The probability of a loss $L$ is $p$. Find the fair price for insurance that pays back the share $s$ of the loss. (in p,L,s) = p*s*L
+Q: [4] Explain how adverse selection can destroy a voluntary health insurance, and why forcing everyone to join can help even healthy people.
++ price based on the average, the healthiest find it too dear and leave :: healthy|healthiest|leave|average
++ average cost of those left rises, price rises, more leave :: rises|spiral|again|more leave
++ if all must join, the average stays low :: all|everyone|average|low
++ the healthy also gain, because they are risk averse and could fall ill :: risk|could|may fall ill|protect
+A: The insurer cannot see who is healthy, so it charges the average cost. For the healthiest that is too dear, and they leave. Then the average cost of the rest is higher, the price goes up, and the next healthiest leave, and so on, until only the very ill are left. If everyone must join, the average stays low. Healthy people are risk averse and may fall ill as well, so many of them are better off insured at the average price than not insured at all.
+Q: [3] Show that a risk-averse person who is offered insurance at a fair price takes full cover. Use $U''<0$ and two states.
++ at a fair price every level of cover has the same expected wealth :: same expected|same average|expected wealth
++ $U$ bends down, so for the same average, less spread is better :: concave|bend|Jensen|spread
++ full cover has no spread at all :: no spread|no risk|full|certain|sure
+A: At a fair price the insurance costs exactly the average pay-out, so expected wealth is the same for every level of cover. Since $U''<0$, $E[U(w)]\le U(E[w])$, and they are equal only when $w$ is certain. With full cover wealth is the same in both states, so it gives $U(E[w])$, the most that is possible.

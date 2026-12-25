@@ -33,6 +33,7 @@
         if (warn && rows.some(r => r.length !== rows[0].length)) warn.push(id + ': ragged table "' + rows[0].join(' / ').slice(0, 60) + '"');
         B.push(['tb', rows]); continue;
       }
+      if (L.trim() === '```') { const body = []; i++; while (i < lines.length && lines[i].trim() !== '```') { body.push(lines[i].replace(/\s+$/, '')); i++; } i++; B.push(['code', body.join('\n')]); continue; }   // a program or pseudocode, set as it is
       if (/^\$\$.*\$\$\s*$/.test(L.trim())) { B.push(['eq', L.trim().slice(2, -2).trim()]); i++; continue; }
       if (L.trim() === '$$') { const body = []; i++; while (i < lines.length && lines[i].trim() !== '$$') { body.push(lines[i]); i++; } i++; B.push(['eq', body.join('\n').trim()]); continue; }
       if (L.startsWith('!def ')) { const s = L.slice(5), k = s.indexOf('|'); if (k < 0) { if (warn) warn.push(id + ': !def without |'); B.push(['p', s.trim()]); } else B.push(['def', s.slice(0, k).trim(), s.slice(k + 1).trim()]); i++; continue; }
