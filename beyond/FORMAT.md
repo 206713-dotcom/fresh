@@ -308,8 +308,24 @@ in plain words, and at least eight questions; no proofs, worked examples or form
 - They have no films yet. When films/<part>.json exist, take the Discover filter off `Films.load` in js/app.js.
 
 ## 10. 3D films — `beyond/cine/<lecture id>.js`
-One long shot of four to six minutes through a world built in code (three.js), for a lecture whose idea is worth flying through. The format of a scene is at the top of `js/cine.js`, the drawing kit at the top of `js/cine-kit.js`. `st-2-4` (Black holes) and `em-2-4` (How light was found) are the pattern to follow.
-- One idea, one question to try, and one place where the film stops and the student takes a slider. The film does not repeat the notes, and its numbers are the lecture's.
-- `draw(f)` must depend on `f` alone, never on the frame before, so any moment can be opened. What moves is worked out from the physics (bent light, field lines, orbits), not drawn by eye; where a picture is a drawing of a real photograph, the picture says so.
-- Words on the picture stay clear of what they name. Look at 390, 820, 1180 and 1440 wide; `f.phone` is true when the picture is taller than wide.
-- Add the film to `LIST` in `js/cine.js` and raise `V` there, put its picture (960 by 540) in `beyond/img/cine-<id>.jpg`, and run `node --test tests/beyond-cine.test.mjs`. Once its voice is recorded, add the id to `REC`; until then the device's own voice reads it.
+One long shot of two and a half to four minutes through a world built in code (three.js). Linze wants one for every lesson (25 December 2026), likes `st-2-4` (Black holes) and `fo-1-2` (the cat) best, and wants them quick. The format of a scene is at the top of `js/cine.js`, the drawing kit at the top of `js/cine-kit.js`. Read those two films before writing one.
+
+**The idea.** One lesson, one idea, one picture nobody forgets. Ask first: what is the thing in this lesson you could fly round, squeeze, fall into or take apart? Build that. Never a graph on a board, never boxes with words, never floating letters. A real object or place from the student's world (a guitar, a bridge, a city at night, a cell, a coin) is worth more than an abstract surface; where the idea is abstract, give it a machine, a landscape or a crowd. No two films of a course may look alike: a different place, a different main colour, a different way for the camera to move.
+**True.** What moves is worked out from the real rule (forces, waves, probabilities, the algorithm itself), not drawn by eye. Every number is the lesson's own (`src/`), or worked out in the film. A model or a guess is called one. No invented quotes, dates or people, and no real person's face.
+**The words.**
+- 380 to 520 words, 10 to 13 scenes, three words a second. Sentences of 3 to 14 words, contractions, no lists, no formulas read aloud. Numbers as you would say them.
+- The first sentence is the strangest true thing in the lesson, said while something is already moving. No greeting, no "in this video", no "have you ever wondered", no history first.
+- Someone clever telling a friend: "Okay, so…", "Right?", "And that's the weird part." once each at most in a film; jokes are dry and few. Never: "imagine", "let's dive in", "fascinating", "incredible", "it turns out", "not just X, but Y", three things in a row for the rhythm, or a dash in the text.
+- Every sentence either shows something new or is cut. Something on the picture changes at least every four seconds: use `f.at(k)` and `f.p(k)` so it changes on the very word.
+- One question with a wrong answer most people choose (four options, `a` the full text of the right one, `c` its place), then `over2`/`n` for why. One slider that changes the thing itself, about two thirds through. The end is one line to remember, then one short question for the comments, different in every film.
+**The picture.**
+- `draw(f)` must depend on `f` alone, never on the frame before, so any moment can be opened. No `Math.random`: `K.seed(n)` and `K.rnd()`.
+- The camera never stands still, never jerks, and stays outside solid things. The main thing fills at least a third of the picture. Colours: a dark ground, one main colour and one accent; base colours of big lit things darker than you think (glow makes them brighter), `f.post.glow` about .3 for bright scenes.
+- Few words on the picture: at most two at a time, six words each, only what the eye cannot get alone (a name, a number). They stay clear of what they name. `at` counts sentences from 0. `f.phone` is true when the picture is taller than wide.
+- Light enough for an iPad: under 60,000 triangles, 20,000 dots, 300 things in one set; heavy sums once in `make`, not in `draw`.
+**For YouTube** each film has `beyond/cine/post/<id>.json`: `{ "title": under 70 characters, plain and curious, no capitals or emoji, "desc": two to four sentences, "tags": [5 to 10], "short": { "title": …, "cut": [[scene, first sentence, last sentence], …] } }`. `short` is the 25 to 50 seconds that work alone as an upright video, starting on the strongest sentence; scenes are numbered as `say` prints them, and the question and slider scenes are left out.
+**Making one.**
+1. Read the lesson in `src/`. Write the words, then the sets, then `draw` for each scene.
+2. `node scripts/cine.mjs say <id>`, `stills <id> <folder> both` and look at every sheet, wide and phone: is it beautiful, is it right, can a stranger tell what it is? Change it until it is. Then `try <id> <folder>` (every line must say ok) and `poster <id> <scene> <0..1>` for `beyond/img/cine-<id>.jpg`, the most striking moment.
+3. `FILM=<id> node --test tests/beyond-cine.test.mjs`.
+4. `node scripts/cine.mjs list` puts it in `js/cine.js`; raise `V` there and `cine.js?v=` in `index.html`. Once its voice is recorded, add the id to `REC`; until then the device's own voice reads it.

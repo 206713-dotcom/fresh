@@ -9,7 +9,9 @@ for (const id of ids) test(`3D film ${id}`, () => {
   const lessons = fs.readdirSync(new URL('../beyond/data/', import.meta.url)).filter(f => f.startsWith('tree-')).some(f => rd('beyond/data/' + f).includes(`"${id}"`)); assert.ok(lessons, 'its lecture');
   vm.runInContext(rd(`beyond/cine/${id}.js`), ctx, { filename: id });
   const film = Cine.LIB[id], K = CineKit.kit(THREE, null), made = film.make(K), v = Core.prepare(Cine.raw(film, made.scenes)), S = v.scenes;
-  assert.ok(v.dur > 150 && v.dur < 480, `${Math.round(v.dur)} s`); assert.ok(S.some(s => s.k === 'q'), 'a question'); assert.ok(S.some(s => s.play), 'a place where the student takes over');
+  assert.ok(v.dur > 130 && v.dur < 300, `${Math.round(v.dur)} s`); assert.ok(S.some(s => s.k === 'q'), 'a question'); assert.ok(S.some(s => s.play), 'a place where the student takes over');
+  const post = new URL(`../beyond/cine/post/${id}.json`, import.meta.url); assert.ok(fs.existsSync(post), 'its words for YouTube'); const Y = JSON.parse(fs.readFileSync(post, 'utf8')); assert.ok(Y.title && Y.title.length <= 70 && Y.desc && Y.tags.length > 3, 'title, desc and tags');
+  let cut = 0; for (const [i, a, b] of Y.short.cut) { const s = S[i]; assert.ok(s && s.k !== 'q' && !s.play && a <= b && b < s.sen.length, `the short: scene ${i}, sentences ${a} to ${b}`); cut += s.ss[b][1] - s.ss[a][0]; } assert.ok(cut > 20 && cut < 58, `the short lasts ${Math.round(cut)} s`);
   S.forEach((s, i) => {
     const X = K.sets[s.set]; assert.ok(X, `scene ${i}: set ${s.set}`); if (s.k === 'q') { assert.equal(new Set(s.o).size, s.o.length); assert.equal(s.o[s.c].replace(/\W/g, ''), String(s.a).replace(/\W/g, ''), 'the answer is the marked option'); }
     for (const o of (s.phase ? s.over2 : s.over) || []) { assert.ok((o.at || 0) < s.sen.length, `scene ${i}: text at sentence ${o.at} of ${s.sen.length}`); if (o.to != null) assert.ok(o.to <= s.sen.length, `scene ${i}: text to ${o.to}`); }
