@@ -1,0 +1,69 @@
+{
+ "course": "mc",
+ "part": "mc-a",
+ "files": [
+  "src/mc1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "The size of an economy",
+   "lectures": [
+    {
+     "id": "mc-1-1",
+     "code": "1.1",
+     "title": "Adding up a country",
+     "blurb": "GDP, prices and real growth",
+     "mins": 45
+    },
+    {
+     "id": "mc-1-2",
+     "code": "1.2",
+     "title": "Why some countries are rich",
+     "blurb": "Growth, capital and ideas",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Money and jobs",
+   "lectures": [
+    {
+     "id": "mc-2-1",
+     "code": "2.1",
+     "title": "What money is",
+     "blurb": "Banks, inflation and the price of time",
+     "mins": 50
+    },
+    {
+     "id": "mc-2-2",
+     "code": "2.2",
+     "title": "Out of work",
+     "blurb": "Unemployment and the business cycle",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "States and the world",
+   "lectures": [
+    {
+     "id": "mc-3-1",
+     "code": "3.1",
+     "title": "Taxes, debt and crises",
+     "blurb": "What a state can afford",
+     "mins": 45
+    },
+    {
+     "id": "mc-3-2",
+     "code": "3.2",
+     "title": "Trading with the world",
+     "blurb": "Trade, exchange rates and who gains",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}
