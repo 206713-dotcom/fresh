@@ -85,9 +85,8 @@
     if (!picked.length) {
       mine.append(h('div', { class: 'me-setup' },
         h('div', { class: 'me-setup-copy' },
-          h('p', { class: 'me-kicker' }, me && me.done ? 'No subjects picked yet' : 'New here?'),
           h('h2', { class: 'me-title' }, 'Make Fresh yours'),
-          h('p', { class: 'me-lede' }, 'Tell us your year and the subjects you take, and they go at the top of this page. Takes 30 seconds, and stays on this device.')),
+          h('p', { class: 'me-lede' }, 'Pick your subjects and they come first.')),
         h('div', { class: 'me-actions' },
           h('button', { type: 'button', class: 'me-btn me-btn-main', onclick: () => open(me && me.done ? 3 : 1) }, me && me.done ? 'Pick your subjects' : 'Set up Fresh'),
           h('button', { type: 'button', class: 'me-btn me-btn-quiet', onclick: () => tour() }, 'Show me around'))));
@@ -105,7 +104,7 @@
       h('ul', { class: 'me-list' }, picked.map(s =>
         h('li', { class: 'me-tile', 'data-group': s.group, 'data-id': s.id },
           h('a', { href: s.href },
-            h('span', { class: 'me-sym', 'aria-hidden': 'true' }, s.symbol),
+            s.card.querySelector('.thing')?.cloneNode() || h('span', { class: 'me-sym', 'aria-hidden': 'true' }, s.symbol),
             h('span', { class: 'me-name' }, h('b', {}, s.name), h('small', {}, s.code)),
             h('span', { class: 'me-go', 'aria-hidden': 'true' }, '→'))))));
   }
@@ -357,7 +356,7 @@
     open(load() && load().done ? 1 : 0);
   });
   window.FreshMe = { open, tour, get: load };
-  // First visit: open the welcome once the page has settled (not over a link to a section or search)
-  const wantsSetup = /[?&]setup\b|#setup$/.test(location.search + location.hash);
-  if (wantsSetup || (!load() && !location.hash)) setTimeout(() => open(0), wantsSetup ? 0 : 900);
+  // The setup never opens over the page by itself (the opening picture is the welcome): the row above the subjects
+  // offers it, and an address ending ?setup or #setup opens it at once.
+  if (/[?&]setup\b|#setup$/.test(location.search + location.hash)) open(0);
 })();

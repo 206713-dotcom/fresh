@@ -4,7 +4,8 @@
 // It is one short timed move that the scroll only starts: scrolling itself does no work here, and the cube and the
 // mascot stay in their own band between the headline and the Browse button, so they never cover anything.
 // Frames are drawn only while something is still moving; with "reduce motion" the cube stays centered. Decorative only.
-(() => {
+// With WebGL the 3D picture takes the cube's place (home-world.js); this one runs without it, or if it gives up.
+const freshRollOpening = () => {
   const stage = document.querySelector('[data-roll-stage]');
   const cube = stage?.querySelector('.roll-cube');
   const body = stage?.querySelector('.roll-body');
@@ -140,4 +141,6 @@
     opening.addEventListener('pointerleave', () => turnTo(0, 0));
   }
   scheduleMeasure();
-})();
+};
+if (document.documentElement.classList.contains('has-world')) addEventListener('fresh-world-off', freshRollOpening, { once: true });
+else freshRollOpening();

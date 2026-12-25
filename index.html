@@ -23,11 +23,9 @@
 <link rel="stylesheet" href="home.css?v=24">
 <link rel="stylesheet" href="home-opening.css?v=16">
 <link rel="stylesheet" href="home-mascot.css?v=9">
-<link rel="stylesheet" href="home-me.css?v=11">
-<link rel="stylesheet" href="practical/home-band.css?v=1">
-<link rel="stylesheet" href="celestial-atlas/home-band.css?v=1">
-<link rel="stylesheet" href="krillion/home-section.css?v=3">
-<link rel="stylesheet" href="community/home.css?v=3">
+<link rel="stylesheet" href="home-me.css?v=12">
+<link rel="stylesheet" href="home-world.css?v=1">
+<link rel="stylesheet" href="home-links.css?v=1">
 <link rel="preload" href="assets/home/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/home/fonts/bodoni-moda-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fresh-avatar.css?v=9" data-fresh-avatar-css>
@@ -37,14 +35,15 @@
 <script defer src="search.js?v=4"></script>
 <script defer src="home.js?v=16"></script>
 <script defer src="fresh-shop.js?v=10"></script>
-<script defer src="home-festive.js?v=5"></script>
-<script defer src="home-mascot.js?v=12"></script>
-<script defer src="home-opening.js?v=16"></script>
+<script defer src="home-festive.js?v=6"></script>
+<script defer src="home-mascot.js?v=13"></script>
+<script defer src="home-world.js?v=1"></script>
+<script defer src="home-opening.js?v=17"></script>
 <script defer src="fresh-progress.js?v=19"></script>
-<script defer src="home-plan.js?v=3"></script>
-<script defer src="home-me.js?v=5"></script>
-<script defer src="home-flow.js?v=5"></script>
-<script defer src="krillion/home.js?v=2"></script>
+<script defer src="home-plan.js?v=4"></script>
+<script defer src="home-me.js?v=6"></script>
+<script defer src="home-flow.js?v=6"></script>
+<script defer src="krillion/home.js?v=3"></script>
 </head>
 <body class="fresh-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -65,6 +64,8 @@
 </header>
 <main id="main">
 <section class="opening" aria-labelledby="hero-title">
+  <canvas class="world" aria-hidden="true"></canvas>
+  <a class="world-tag" href="#subjects" aria-hidden="true" tabindex="-1"><b></b><i>Open</i></a>
   <div class="wrap">
   <div class="opening-inner">
     <div class="opening-copy">
@@ -81,23 +82,20 @@
         <span class="roll-face roll-face-bottom"><svg viewBox="0 0 64 64"><use href="#roll-logo"/></svg></span>
       </div></div><img class="roll-fallback" src="fresh.svg" width="96" height="96" alt=""></div>
     </div>
-    <a class="browse-link" href="#subjects">Browse subjects <span aria-hidden="true">↓</span></a>
-    <div class="home-points-area">
-      <button class="gisp-button home-points" type="button" data-gis-points-trigger hidden>
-        <span class="home-points-icon" aria-hidden="true">✦</span>
-        <span class="home-points-label">
-          <span>GIS Points</span>
-          <small>View your activity</small>
-        </span>
-        <strong data-gisp-count>0</strong>
-        <span class="home-points-arrow" aria-hidden="true">↗</span>
-      </button>
-      <a class="home-shop" href="shop.html">
-        <span class="home-shop-avatar" data-fresh-avatar="sway" aria-hidden="true"></span>
-        <span class="home-shop-label"><span>Shop</span><small>Avatar, pets &amp; themes</small></span>
-      </a>
-      <a class="home-points-guide" href="points.html">How to earn points</a>
-      <button class="home-lite" type="button" data-fresh-lite aria-pressed="false" hidden>Low graphics mode <b>Off</b></button>
+    <div class="opening-foot">
+      <a class="browse-link" href="#subjects">All subjects <span aria-hidden="true">↓</span></a>
+      <div class="home-points-area">
+        <button class="gisp-button home-points" type="button" data-gis-points-trigger hidden>
+          <span class="home-points-icon" aria-hidden="true">✦</span>
+          <span class="home-points-label"><span>GIS Points</span></span>
+          <strong data-gisp-count>0</strong>
+        </button>
+        <a class="home-shop" href="shop.html">
+          <span class="home-shop-avatar" data-fresh-avatar="sway" aria-hidden="true"></span>
+          <span class="home-shop-label"><span>Shop</span></span>
+        </a>
+        <button class="home-lite" type="button" data-fresh-lite aria-pressed="false" hidden>Low graphics <b>Off</b></button>
+      </div>
     </div>
   </div>
   </div>
@@ -106,10 +104,7 @@
   <div class="wrap">
   <div class="me" id="mine" data-me hidden></div>
   <div class="section-top">
-    <div>
-      <h2 id="directory-title">All subjects</h2>
-      <p class="section-lede">Each subject opens its own study site with lessons, practice and tools. Your progress stays on this device.</p>
-    </div>
+    <h2 id="directory-title">All subjects</h2>
     <span class="count" id="count" aria-live="polite">30 subjects</span>
   </div>
   <div class="filters" hidden>
@@ -122,7 +117,7 @@
   </div>
   <ul class="grid"><li class="card technology" data-group="technology" data-area="sciences" data-aliases="maths|igcse maths|a level maths|further maths|elements|competition maths|vertex maths|olympiad|add maths|additional maths|0606">
   <a href="subjects/mathematics.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">∑</span><span class="code">0580</span></span>
+    <span class="thing" style="--x:0;--y:0" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">∑</span><span class="code">0580</span></span>
     <h3>Mathematics</h3>
     <p>Elements from IGCSE and Add Maths to Further Maths, or Vertex Maths for competitions.</p>
     <span class="card-link">Explore maths <span aria-hidden="true">→</span></span>
@@ -131,7 +126,7 @@
 </li>
 <li class="card humanities" data-group="languages" data-area="languages">
   <a href="subjects/english-language.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">Aa</span><span class="code">0500</span></span>
+    <span class="thing" style="--x:1;--y:0" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">Aa</span><span class="code">0500</span></span>
     <h3>First Language English</h3>
     <p>Read closely and write with purpose.</p>
     <span class="card-link">Open English Studio <span aria-hidden="true">→</span></span>
@@ -140,7 +135,7 @@
 </li>
 <li class="card humanities" data-group="languages" data-area="languages" data-aliases="esl|english as a second language|0510|0511|igcse english|second language english|ielts style">
   <a href="subjects/esl/index.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">✎</span><span class="code">0510 · 0511</span></span>
+    <span class="thing" style="--x:2;--y:0" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">✎</span><span class="code">0510 · 0511</span></span>
     <h3>English as a Second Language</h3>
     <p>Every exercise in the exam, the grammar behind it, a writing desk that checks your slips, and practice papers.</p>
     <span class="card-link">Open ESL <span aria-hidden="true">→</span></span>
@@ -149,7 +144,7 @@
 </li>
 <li class="card humanities" data-group="languages" data-area="languages">
   <a href="english-study-desk/index.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">¶</span><span class="code">0475</span></span>
+    <span class="thing" style="--x:3;--y:0" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">¶</span><span class="code">0475</span></span>
     <h3>Literature in English</h3>
     <p>Explore how writers shape meaning in poetry, prose and drama.</p>
     <span class="card-link">Start revising <span aria-hidden="true">→</span></span>
@@ -158,7 +153,7 @@
 </li>
 <li class="card humanities" data-group="languages" data-area="languages" data-aliases="mandarin|chinese|0547|0523|0509|first language chinese|second language chinese|中文|汉语|xinyu|新语">
   <a href="subjects/mandarin/index.html#enter">
-    <span class="card-top"><span class="symbol" aria-hidden="true">中</span><span class="code">0509 · 0523 · 0547</span></span>
+    <span class="thing" style="--x:4;--y:0" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">中</span><span class="code">0509 · 0523 · 0547</span></span>
     <h3>Chinese</h3>
     <p>First, second or foreign language, Year 9 to IGCSE: read, write, listen and speak for the exam.</p>
     <span class="card-link">Open Xinyu <span aria-hidden="true">→</span></span>
@@ -167,7 +162,7 @@
 </li>
 <li class="card humanities" data-group="languages" data-area="languages" data-aliases="french|francais|français|0520|igcse french|modern languages">
   <a href="subjects/french/index.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">é</span><span class="code">0520</span></span>
+    <span class="thing" style="--x:5;--y:0" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">é</span><span class="code">0520</span></span>
     <h3>French</h3>
     <p>Grammar one small step at a time, words with sound, role plays and all four papers.</p>
     <span class="card-link">Open French <span aria-hidden="true">→</span></span>
@@ -176,7 +171,7 @@
 </li>
 <li class="card humanities" data-group="languages" data-area="languages" data-aliases="spanish|espanol|español|0530|igcse spanish|modern languages">
   <a href="subjects/spanish/index.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">ñ</span><span class="code">0530</span></span>
+    <span class="thing" style="--x:0;--y:1" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">ñ</span><span class="code">0530</span></span>
     <h3>Spanish</h3>
     <p>Grammar one small step at a time, words with sound, role plays and all four papers.</p>
     <span class="card-link">Open Spanish <span aria-hidden="true">→</span></span>
@@ -185,7 +180,7 @@
 </li>
 <li class="card humanities" data-group="languages" data-area="languages" data-aliases="malay|bahasa melayu|bahasa malaysia|bm|0546|igcse malay|malay foreign language">
   <a href="subjects/malay/index.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">Bm</span><span class="code">0546</span></span>
+    <span class="thing" style="--x:1;--y:1" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">Bm</span><span class="code">0546</span></span>
     <h3>Malay</h3>
     <p>Build sentences and words the Malay way, talk about every topic, and practise all four papers.</p>
     <span class="card-link">Open Malay <span aria-hidden="true">→</span></span>
@@ -194,7 +189,7 @@
 </li>
 <li class="card humanities" data-group="languages" data-area="languages" data-short="IELTS Academic" data-aliases="ielts|ielts academic|english test|band score|test room|university english">
   <a href="subjects/ielts/index.html#enter">
-    <span class="card-top"><span class="symbol" aria-hidden="true">9</span><span class="code">IELTS Academic</span></span>
+    <span class="thing" style="--x:2;--y:1" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">9</span><span class="code">IELTS Academic</span></span>
     <h3>IELTS</h3>
     <p>Learn every question type, sit a full practice test, and see what to study next.</p>
     <span class="card-link">Open IELTS <span aria-hidden="true">→</span></span>
@@ -203,7 +198,7 @@
 </li>
 <li class="card science" data-group="science" data-area="sciences" data-aliases="fresh biology|biology workspace|practicals|flashcards">
   <a href="subjects/biology/index.html#enter">
-    <span class="card-top"><span class="symbol" aria-hidden="true">✿</span><span class="code">0610</span></span>
+    <span class="thing" style="--x:3;--y:1" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">✿</span><span class="code">0610</span></span>
     <h3>Biology</h3>
     <p>Study cells, genetics and ecology with lessons, flashcards and interactive practicals.</p>
     <span class="card-link">Open Fresh Biology <span aria-hidden="true">→</span></span>
@@ -212,7 +207,7 @@
 </li>
 <li class="card science" data-group="science" data-area="sciences">
   <a href="subjects/chemistry.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">⚗</span><span class="code">0620</span></span>
+    <span class="thing" style="--x:4;--y:1" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">⚗</span><span class="code">0620</span></span>
     <h3>Chemistry</h3>
     <p>Connect particles, reactions and chemical calculations.</p>
     <span class="card-link">Start revising <span aria-hidden="true">→</span></span>
@@ -221,7 +216,7 @@
 </li>
 <li class="card science" data-group="science" data-area="sciences">
   <a href="subjects/physics.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">⚡</span><span class="code">0625</span></span>
+    <span class="thing" style="--x:5;--y:1" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">⚡</span><span class="code">0625</span></span>
     <h3>Physics</h3>
     <p>Explain motion, energy and electricity with worked examples.</p>
     <span class="card-link">Start revising <span aria-hidden="true">→</span></span>
@@ -230,7 +225,7 @@
 </li>
 <li class="card science" data-group="science" data-area="sciences" data-aliases="coordinated science|co-ordinated sciences|co-ordinated science|double award|combined science|0654">
   <a href="subjects/coordinated-science/index.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">✦</span><span class="code">0654</span></span>
+    <span class="thing" style="--x:0;--y:2" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">✦</span><span class="code">0654</span></span>
     <h3>Coordinated Science</h3>
     <p>Biology, chemistry and physics for the double award, at Core or Extended.</p>
     <span class="card-link">Start revising <span aria-hidden="true">→</span></span>
@@ -239,7 +234,7 @@
 </li>
 <li class="card science" data-group="science" data-area="others" data-aliases="pe|gcse pe|aqa pe|8582|igcse pe|physical education|sport|sports science|fitness">
   <a href="subjects/physical-education.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">PE</span><span class="code">8582</span></span>
+    <span class="thing" style="--x:1;--y:2" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">PE</span><span class="code">8582</span></span>
     <h3>GCSE PE</h3>
     <p>Revise AQA GCSE PE 8582: notes, key terms, quizzes and exam questions with mark schemes for both papers.</p>
     <span class="card-link">Start revising <span aria-hidden="true">→</span></span>
@@ -248,7 +243,7 @@
 </li>
 <li class="card technology" data-group="technology" data-area="technology" data-aliases="cs|computing|igcse computer science|0478|algorithms|pseudocode|binary|logic gates">
   <a href="subjects/igcse-cs/">
-    <span class="card-top"><span class="symbol" aria-hidden="true">‹/›</span><span class="code">0478</span></span>
+    <span class="thing" style="--x:2;--y:2" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">‹/›</span><span class="code">0478</span></span>
     <h3>Computer Science</h3>
     <p>Study every 0478 topic with detailed notes, worked examples, exam questions and interactive tools.</p>
     <span class="card-link">Open Computer Science <span aria-hidden="true">→</span></span>
@@ -257,7 +252,7 @@
 </li>
 <li class="card technology" data-group="technology" data-area="technology" data-aliases="python|pyquest|coding|programming|code lab">
   <a href="subjects/python.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">›_</span><span class="code">Python</span></span>
+    <span class="thing" style="--x:3;--y:2" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">›_</span><span class="code">Python</span></span>
     <h3>Python</h3>
     <p>Learn to code with PyQuest lessons, challenges and a browser-based Code Lab.</p>
     <span class="card-link">Open PyQuest <span aria-hidden="true">→</span></span>
@@ -266,7 +261,7 @@
 </li>
 <li class="card technology" data-group="technology" data-area="technology" data-aliases="dt|design and technology|rm revise|blueprint|resistant materials">
   <a href="subjects/design-and-technology/index.html#enter">
-    <span class="card-top"><span class="symbol" aria-hidden="true">◇</span><span class="code">0445</span></span>
+    <span class="thing" style="--x:4;--y:2" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">◇</span><span class="code">0445</span></span>
     <h3>Design &amp; Technology</h3>
     <p>Blueprint: syllabus-order lessons, answers marked on your device and a virtual workshop. 2027 Resistant Materials and 2028–30 Materials.</p>
     <span class="card-link">Open Blueprint <span aria-hidden="true">→</span></span>
@@ -275,7 +270,7 @@
 </li>
 <li class="card technology" data-group="technology" data-area="technology" data-aliases="design and technology graphics product|dt graphics|design and technology graphics|graphic products|0445 graphics|auto graphics|igcse graphics">
   <a href="subjects/dt-graphics/index.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">&#9998;</span><span class="code">0445</span></span>
+    <span class="thing" style="--x:5;--y:2" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">&#9998;</span><span class="code">0445</span></span>
     <h3>Design and Technology Graphics Product</h3>
     <p>Graphic Products for Design &amp; Technology: Paper 1, Paper 4 and the project, lectures with diagrams and questions, Fusion lessons and a 3D design workshop.</p>
     <span class="card-link">Open Graphics Product <span aria-hidden="true">&rarr;</span></span>
@@ -284,7 +279,7 @@
 </li>
 <li class="card humanities" data-group="humanities" data-area="others">
   <a href="subjects/geography.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">△</span><span class="code">0460</span></span>
+    <span class="thing" style="--x:0;--y:3" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">△</span><span class="code">0460</span></span>
     <h3>Geography</h3>
     <p>Paper 1, Paper 2, Paper 4 and the skills, lesson by lesson with questions marked here, and 64 case studies to choose from, every fact sourced.</p>
     <span class="card-link">Start revising <span aria-hidden="true">→</span></span>
@@ -293,7 +288,7 @@
 </li>
 <li class="card humanities" data-group="humanities" data-area="others">
   <a href="subjects/history.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">⌛</span><span class="code">0470</span></span>
+    <span class="thing" style="--x:1;--y:3" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">⌛</span><span class="code">0470</span></span>
     <h3>History</h3>
     <p>Build arguments about the past and evaluate historical evidence.</p>
     <span class="card-link">Start revising <span aria-hidden="true">→</span></span>
@@ -302,7 +297,7 @@
 </li>
 <li class="card humanities" data-group="humanities" data-area="social" data-aliases="sociology|0495|9699|a level sociology|as sociology|ks3 sociology|key studies">
   <a href="subjects/sociology.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">◎</span><span class="code">0495</span></span>
+    <span class="thing" style="--x:2;--y:3" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">◎</span><span class="code">0495</span></span>
     <h3>Sociology</h3>
     <p>Explore family, education, crime, media and inequality, from KS3 to A Level, with key studies, live models and films.</p>
     <span class="card-link">Open Fresh Sociology <span aria-hidden="true">→</span></span>
@@ -311,7 +306,7 @@
 </li>
 <li class="card humanities" data-group="humanities" data-area="social" data-aliases="psychology|psych|9990|a level psychology|core studies|milgram|research methods|memory">
   <a href="subjects/psychology/index.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">ψ</span><span class="code">9990 AS &amp; A Level</span></span>
+    <span class="thing" style="--x:3;--y:3" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">ψ</span><span class="code">9990 AS &amp; A Level</span></span>
     <h3>Psychology</h3>
     <p>Twelve core studies, research methods and four options, with experiments to run on yourself.</p>
     <span class="card-link">Open Psychology <span aria-hidden="true">→</span></span>
@@ -320,7 +315,7 @@
 </li>
 <li class="card humanities" data-group="humanities" data-area="others" data-aliases="music|0410|igcse music|score room|listening|notation|composing|instruments">
   <a href="subjects/music/index.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">♫</span><span class="code">0410</span></span>
+    <span class="thing" style="--x:4;--y:3" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">♫</span><span class="code">0410</span></span>
     <h3>Music</h3>
     <p>Score Room: read the score, train your ear and practise exam-style listening with recorded instruments.</p>
     <span class="card-link">Open Score Room <span aria-hidden="true">→</span></span>
@@ -329,7 +324,7 @@
 </li>
 <li class="card humanities" data-group="humanities" data-area="others" data-aliases="drama|0411|igcse drama|theatre|acting|devising|stagecraft">
   <a href="subjects/drama/index.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">◐</span><span class="code">0411</span></span>
+    <span class="thing" style="--x:5;--y:3" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">◐</span><span class="code">0411</span></span>
     <h3>Drama</h3>
     <p>Acting, directing, design and devising for the written exam and the coursework, with two original scenes, stage tools and mock papers.</p>
     <span class="card-link">Open Drama <span aria-hidden="true">→</span></span>
@@ -338,7 +333,7 @@
 </li>
 <li class="card humanities" data-group="humanities" data-area="others" data-aliases="art|art and design|0400|igcse art|drawing|painting|sketchbook|printmaking|fine art|coursework">
   <a href="subjects/art/index.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">✿</span><span class="code">0400</span></span>
+    <span class="thing" style="--x:0;--y:4" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">✿</span><span class="code">0400</span></span>
     <h3>Art &amp; Design</h3>
     <p>Learn to look, mix, draw, print and build, then turn a sketchbook into marks.</p>
     <span class="card-link">Open Art &amp; Design <span aria-hidden="true">→</span></span>
@@ -347,7 +342,7 @@
 </li>
 <li class="card humanities" data-group="humanities" data-area="others" data-aliases="photography|photo|camera|0400|igcse photography|art photography|darkroom|editing|portfolio">
   <a href="subjects/photography/index.html">
-    <span class="card-top"><span class="symbol" aria-hidden="true">◉</span><span class="code">0400</span></span>
+    <span class="thing" style="--x:1;--y:4" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">◉</span><span class="code">0400</span></span>
     <h3>Photography</h3>
     <p>Take control of the camera, light and edit, and build a portfolio that earns its marks.</p>
     <span class="card-link">Open Photography <span aria-hidden="true">→</span></span>
@@ -356,7 +351,7 @@
 </li>
 <li class="card business" data-group="business" data-area="social" data-aliases="economics|0455|econs|supply and demand|ecbiz economics">
   <a href="subjects/economics/index.html#enter">
-    <span class="card-top"><span class="symbol" aria-hidden="true">↗</span><span class="code">0455</span></span>
+    <span class="thing" style="--x:2;--y:4" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">↗</span><span class="code">0455</span></span>
     <h3>Economics</h3>
     <p>Lessons, diagrams, live models and films, with exam practice marked by local AI.</p>
     <span class="card-link">Open EcBiz Economics <span aria-hidden="true">→</span></span>
@@ -365,7 +360,7 @@
 </li>
 <li class="card business" data-group="business" data-area="social" data-aliases="business|business studies|0264|0450|ecbiz business">
   <a href="subjects/business/learn/index.html#enter">
-    <span class="card-top"><span class="symbol" aria-hidden="true">◈</span><span class="code">0264</span></span>
+    <span class="thing" style="--x:3;--y:4" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">◈</span><span class="code">0264</span></span>
     <h3>Business</h3>
     <p>Lessons, one-page sheets, live models and videos, with exam practice marked by local AI.</p>
     <span class="card-link">Open EcBiz Business <span aria-hidden="true">→</span></span>
@@ -374,7 +369,7 @@
 </li>
 <li class="card humanities" data-group="test-prep" data-area="sat" data-short="the Digital SAT" data-aliases="sat|digital sat|college board|bluebook|test prep|reading and writing|vocabulary">
   <a href="subjects/sat/">
-    <span class="card-top"><span class="symbol" aria-hidden="true">✓</span><span class="code">Digital SAT</span></span>
+    <span class="thing" style="--x:4;--y:4" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">✓</span><span class="code">Digital SAT</span></span>
     <h3>SAT</h3>
     <p>2,000 checked questions, narrated lessons, adaptive mock exams and games, with the most practice on Reading and Writing.</p>
     <span class="card-link">Start SAT prep <span aria-hidden="true">→</span></span>
@@ -383,125 +378,43 @@
 </li>
 <li class="card humanities" data-group="humanities" data-area="others" data-short="SEL &amp; Wellbeing" data-aliases="sel|mental health|wellbeing|social emotional learning|anxiety|depression|burnout|ocd|ptsd|adhd|coping toolkit|check-in|help">
   <a href="subjects/sel/app/">
-    <span class="card-top"><span class="symbol" aria-hidden="true">♡</span><span class="code">Wellbeing</span></span>
+    <span class="thing" style="--x:5;--y:4" aria-hidden="true"></span><span class="card-top"><span class="symbol" aria-hidden="true">♡</span><span class="code">Wellbeing</span></span>
     <h3>SEL &amp; Wellbeing</h3>
     <p>Guides to feelings and mental health, a coping toolkit, a private check-in and who to talk to at school.</p>
     <span class="card-link">Open MindBridge <span aria-hidden="true">→</span></span>
     <span class="card-tags"><span>Guides</span><span>Coping toolkit</span><span>Check-in</span></span>
   </a>
 </li></ul>
-  <a class="prac-band" href="practical/">
-    <span class="prac-art" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="prac-text">
-      <span class="prac-kick">New · Fresh Practical</span>
-      <span class="prac-title">Do the practicals in a 3D classroom</span>
-      <span class="prac-sub">Walk down the hallway into the Chemistry, Biology or Physics lab, fetch what you need and do the practicals at your own bench. Then try the exam-style questions.</span>
-    </span>
-    <span class="prac-go">Open Practical <span aria-hidden="true">→</span></span>
-  </a>
-  <a class="prac-band" href="celestial-atlas/">
-    <span class="sky-art" aria-hidden="true"><img src="celestial-atlas/assets/worlds/saturn-mini.png" alt="" loading="lazy"><img src="celestial-atlas/assets/worlds/earth-mini.png" alt="" loading="lazy"></span>
-    <span class="prac-text">
-      <span class="prac-kick">New · Celestial Atlas</span>
-      <span class="prac-title">Explore space in 3D</span>
-      <span class="prac-sub">Visit the planets, watch the Sun grow old and fly a rocket to the Moon. Learn has a short lesson and quiz for each part of IGCSE and A Level space physics.</span>
-    </span>
-    <span class="prac-go">Open the atlas <span aria-hidden="true">→</span></span>
-  </a>
   </div>
 </section>
-<section class="cm-home" id="community" aria-labelledby="cm-title">
+<section class="hub" aria-labelledby="hub-title">
   <div class="wrap">
-    <div class="cm">
-      <picture><source media="(max-width: 760px)" srcset="showcase/img/sky-tall.webp"><img src="showcase/img/sky.webp" width="1800" height="1000" alt="" loading="lazy" decoding="async"></picture>
-      <h2 id="cm-title">It’s not all <em>revision.</em></h2>
-      <p>Space worlds, games and 3D labs, all built with AI by students here. See how, then make your own.</p>
-      <div class="cm-go"><a href="showcase/">See the Showcase</a><a href="build-with-ai/">Build with AI</a><a href="jam/">Join the Jam</a><a href="world/">Fly round Fresh World</a></div>
-    </div>
-  </div>
-</section>
-<section class="krill-home" id="krillion" aria-labelledby="krill-title">
-  <canvas class="krill-surf" aria-hidden="true"></canvas>
-  <h2 id="krill-title">Krillion</h2>
-  <div class="wrap">
-    <div class="krill-top">
-      <p class="krill-say">Any right answer counts, but the rarer it is, the deeper you dive. Seven new questions a day in every subject.</p>
-      <a class="krill-go" href="krillion/">Dive in</a>
-    </div>
-    <div class="krill-eg">
-      <p>Name an enzyme.</p>
-      <ol>
-        <li style="--c:#bfe8b2"><canvas data-krill="1" aria-hidden="true"></canvas><b>Amylase</b><span>100 m</span></li>
-        <li style="--c:#8fd488"><canvas data-krill="3" aria-hidden="true"></canvas><b>Pepsin</b><span>350 m</span></li>
-        <li style="--c:#ff8fae"><canvas data-krill="6" aria-hidden="true"></canvas><b>DNA polymerase</b><span>800 m</span></li>
-        <li style="--c:#ffd75e"><canvas data-krill="8" aria-hidden="true"></canvas><b class="krill-hid" role="img" aria-label="One in a Krillion: a secret answer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><span>1,000 m</span></li>
-      </ol>
-    </div>
-  </div>
-  <svg class="krill-bed" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 52C140 18 260 20 400 46s260 34 420 8 260-34 380-2v38H0Z"/></svg>
-</section>
-<section class="fx-about" aria-labelledby="fx-about-title" data-pin>
-  <div class="wrap fx-pin">
-    <h2 class="fx-label" id="fx-about-title">A bit about Fresh</h2>
-    <p class="fx-say" data-fill>Fresh is revision made by GIS students, for GIS students. Every subject gets its own site, with lessons, practice and tools that mark you as you go. No accounts to make, and your progress never leaves your device.
-      <span class="stk stk-d" data-at="5" aria-hidden="true">Students, not a company</span>
-      <span class="stk stk-e stk-lime" data-at="16" aria-hidden="true">Every subject</span>
-      <span class="stk stk-f stk-peach" data-at="30" aria-hidden="true">Private by default</span>
-    </p>
-  </div>
-</section>
-<section class="fx-how" aria-labelledby="fx-how-title">
-  <div class="wrap">
-    <p class="fx-label">How it works</p>
-    <h2 class="fx-big" id="fx-how-title" data-rise>Five things<br>Fresh does</h2>
-    <div class="how-map" data-how>
-      <svg class="how-line how-line-wide" viewBox="0 0 1200 640" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M20 70 C 260 30, 380 120, 560 90 S 900 20, 1080 110 C 1220 180, 1120 300, 940 300 C 700 300, 520 260, 330 330 C 120 410, 130 560, 360 560 C 560 560, 700 470, 860 520 S 1120 610, 1180 600"/></svg>
-      <svg class="how-line how-line-narrow" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 0 C 40 80, -10 150, 14 230 S 40 380, 14 460 S -10 610, 14 690 S 40 840, 14 1000"/></svg>
-      <ol class="how-list">
-        <li class="how-i how-1"><a href="#subjects"><b>Learn</b><span>Lessons, lectures and videos for every topic</span></a></li>
-        <li class="how-i how-2"><a href="#subjects"><b>Practise</b><span>Exam-style questions, marked as you go</span></a></li>
-        <li class="how-i how-3"><a href="planner.html"><b>Plan</b><span>A timetable to your mocks that ticks itself off</span></a></li>
-        <li class="how-i how-4"><a href="points.html"><b>Earn</b><span>GIS Points for revising, spent in the Shop</span></a></li>
-        <li class="how-i how-5"><a href="#mine" data-me-open><b>Make it yours</b><span>Pick your subjects and they come first</span></a></li>
-      </ol>
-    </div>
-  </div>
-</section>
-<section class="fx-keep" id="beyond" aria-labelledby="fx-keep-title" data-keep>
-  <div class="wrap">
-    <h2 class="fx-keep-say" id="fx-keep-title" data-rise>That’s every subject. <span class="fx-hl">Want more?</span></h2>
-    <span class="stk stk-g" aria-hidden="true">Past the syllabus</span>
-    <span class="stk stk-h stk-lime" aria-hidden="true">Clubs too</span>
-    <span class="stk stk-i stk-peach" aria-hidden="true">Totally optional</span>
-    <span class="stk stk-j stk-red xmas-only" aria-hidden="true">Ho ho ho</span>
-    <details class="more">
-      <summary><span>Explore more</span><small>The Showcase, Fresh Jam, Since 1958, Celestial Atlas, Beyond, Extracurricular, Key notes, the Science hub and Practical</small></summary>
-      <ul class="more-list">
-        <li><a href="showcase/"><span class="more-mark" aria-hidden="true">◆</span><span><b>Showcase</b><small>Everything we’ve made with AI, and how</small></span></a></li>
-        <li><a href="build-with-ai/"><span class="more-mark" aria-hidden="true">✎</span><span><b>Build with AI</b><small>Never coded? Nine short quests to your own game or site</small></span></a></li>
-        <li><a href="world/"><span class="more-mark" aria-hidden="true">▲</span><span><b>Fresh World</b><small>Nine islands to play with friends, opening on Roblox soon</small></span></a></li>
-        <li><a href="jam/"><span class="more-mark" aria-hidden="true">▣</span><span><b>Fresh Jam</b><small>Build something in a weekend, then everyone plays it</small></span></a></li>
-        <li><a href="since-1958/"><span class="more-mark" aria-hidden="true">✦</span><span><b>Since 1958: Beyond</b><small>Space history in 3D. Global Nominee and Best Global Connection, Kuala Lumpur</small></span></a></li>
-        <li><a href="celestial-atlas/"><span class="more-mark" aria-hidden="true">☾</span><span><b>Celestial Atlas</b><small>Planets, stars and galaxies in 3D, with IGCSE and A Level space lessons</small></span></a></li>
-        <li><a href="beyond/"><span class="more-mark" aria-hidden="true">∫</span><span><b>Beyond</b><small>University maths and olympiad physics, past the syllabus</small></span></a></li>
-        <li><a href="https://junyi-chai.github.io/fresh-extracurricular/"><span class="more-mark" aria-hidden="true">♞</span><span><b>Extracurricular</b><small>Clubs at your own pace, starting with chess</small></span></a></li>
-        <li><a href="subjects/key-notes/"><span class="more-mark" aria-hidden="true">≡</span><span><b>Key notes</b><small>Every IGCSE subject in short, exam-ready points</small></span></a></li>
-        <li><a href="subjects/science.html"><span class="more-mark" aria-hidden="true">⚗</span><span><b>Science hub</b><small>Biology, chemistry and physics in one place</small></span></a></li>
-        <li><a href="practical/"><span class="more-mark" aria-hidden="true">◉</span><span><b>Practical</b><small>Walk round a 3D classroom and do the IGCSE practicals</small></span></a></li>
-      </ul>
-    </details>
+  <h2 id="hub-title">More on Fresh</h2>
+  <ul class="hub-grid">
+    <li class="hub-big" id="community"><a href="showcase/"><img src="assets/home/more/showcase.webp" alt="" loading="lazy" decoding="async"><span><b>Showcase</b><small>Everything we’ve made with AI, and how</small></span></a></li>
+    <li class="hub-wide krill-home" id="krillion"><a href="krillion/"><canvas class="krill-surf" aria-hidden="true"></canvas><h3 class="krill-name">Krillion</h3><span><small>Seven questions a day. The rarer your answer, the deeper you dive.</small></span></a></li>
+    <li><a href="practical/"><img src="assets/home/more/practical.webp" alt="" loading="lazy" decoding="async"><span><b>Practical</b><small>Do the experiments in a 3D lab</small></span></a></li>
+    <li><a href="celestial-atlas/"><img src="assets/home/more/atlas.webp" alt="" loading="lazy" decoding="async"><span><b>Celestial Atlas</b><small>Planets, stars and rockets in 3D</small></span></a></li>
+    <li id="beyond"><a href="beyond/"><img src="assets/home/more/beyond.webp" alt="" loading="lazy" decoding="async"><span><b>Beyond</b><small>University maths and olympiad physics</small></span></a></li>
+    <li><a href="build-with-ai/"><img src="assets/home/more/build.webp" alt="" loading="lazy" decoding="async"><span><b>Build with AI</b><small>Make your first game or site</small></span></a></li>
+    <li><a href="world/"><img src="assets/home/more/world.webp" alt="" loading="lazy" decoding="async"><span><b>Fresh World</b><small>Nine islands, on Roblox soon</small></span></a></li>
+    <li><a href="jam/"><img src="assets/home/more/jam.webp" alt="" loading="lazy" decoding="async"><span><b>Fresh Jam</b><small>Build something in a weekend</small></span></a></li>
+    <li><a href="since-1958/"><img src="assets/home/more/since.webp" alt="" loading="lazy" decoding="async"><span><b>Since 1958</b><small>Space history in 3D. Global Nominee</small></span></a></li>
+    <li><a href="subjects/key-notes/"><img src="assets/home/more/notes.webp" alt="" loading="lazy" decoding="async"><span><b>Key notes</b><small>Every subject in short points</small></span></a></li>
+    <li><a href="subjects/science.html"><img src="assets/home/more/science.webp" alt="" loading="lazy" decoding="async"><span><b>Science hub</b><small>Biology, chemistry and physics</small></span></a></li>
+    <li><a href="https://junyi-chai.github.io/fresh-extracurricular/"><img src="assets/home/more/clubs.webp" alt="" loading="lazy" decoding="async"><span><b>Extracurricular</b><small>Clubs at your pace, starting with chess</small></span></a></li>
+  </ul>
   </div>
 </section>
 <section class="fx-faq" id="faq" aria-labelledby="fx-faq-title">
   <div class="wrap fx-faq-grid">
     <div class="fx-faq-side">
-      <p class="fx-label">Questions</p>
-      <h2 class="fx-big" id="fx-faq-title" data-rise>Things you<br>might ask</h2>
-      <img class="fx-faq-logo" src="fresh.svg" width="88" height="88" alt="">
+      <h2 class="fx-big" id="fx-faq-title" data-rise>Questions</h2>
+      <p>Fresh is made by GIS students, for GIS students. No accounts, and your progress never leaves your device.</p>
     </div>
     <div class="fx-faq-list">
       <details class="xmas-only"><summary>Should I revise over Christmas?</summary><p>A little, yes. Mocks start soon after the break, so a short session most days beats cramming in January. Rest properly too: your <a href="planner.html">Planner</a> can leave days off.</p></details>
-      <details open><summary>Is Fresh free?</summary><p>Yes. Every subject site on Fresh is free to use, with nothing to sign up for.</p></details>
+      <details><summary>Is Fresh free?</summary><p>Yes. Every subject site on Fresh is free to use, with nothing to sign up for.</p></details>
       <details><summary>Where is my progress saved?</summary><p>In this browser on this device. Nothing is sent to us. Some subjects have <b>Keep your progress</b>, which saves a backup file you can open on another device.</p></details>
       <details><summary>Who makes Fresh?</summary><p>Students at Garden International School. <a href="contacts.html#contact">Meet the team</a>.</p></details>
       <details><summary>Is it an official Cambridge site?</summary><p>No. Fresh is independent and made by students, so check anything important against your teacher and the syllabus.</p></details>
@@ -524,7 +437,7 @@
         <li><a href="dashboard.html">Dashboard</a></li>
         <li><a href="planner.html">Planner / Exams</a></li>
         <li><a href="#mine" data-me-open>Your subjects &amp; tour</a></li>
-        <li><a href="points.html">GIS Points</a></li>
+        <li><a href="points.html">GIS Points: how to earn them</a></li>
         <li><a href="privacy.html">Privacy notice</a></li>
       </ul>
     </nav>
