@@ -368,12 +368,18 @@
      the 639 MB download - if the model is not fully saved, it does nothing. */
   const GGUF_CACHE = 'ecbiz-business-qwen3-gguf-v5';   /* mirrors GGUF_CACHE in ../js/views/ai-marker.js */
   const GGUF_PARTS = 13;                               /* 12 x 48 MiB + the last part */
+  const PRELOAD_RETRY_MS = 4000;
+  const PRELOAD_MAX_ATTEMPTS = 3;
+  let preloadAttempts = 0;
   function savedModelParts() {
     if (typeof caches === 'undefined' || !caches || typeof caches.open !== 'function') return Promise.resolve(0);
-    return caches.has(GGUF_CACHE)
+    const read = () => Promise.resolve().then(() => caches.has(GGUF_CACHE))
       .then(has => has ? caches.open(GGUF_CACHE) : null)
-      .then(c => !c ? 0 : c.keys().then(reqs => reqs.filter(r => /model\.part-\d{2}$/.test(String(r.url))).length))
-      .catch(() => 0);
+      .then(c => !c ? 0 : c.keys().then(reqs => reqs.filter(r => /model\.part-\d{2}$/.test(String(r.url))).length));
+    /* One failed cache read (a busy browser right after the download) must not
+       look like a missing model: try the same has/open/keys pass once more. */
+    return read().catch(() => 0)
+      .then(n => n ? n : new Promise(resolve => setTimeout(resolve, 500)).then(read).catch(() => 0));
   }
   const PRELOAD_FLAG = 'biz.ai_preloaded';   /* sessionStorage: a successful preload happens at most once per browser session */
   const preloadFlag = {
@@ -398,7 +404,7 @@
   }
   let preloading = false;
   function preloadSavedAI() {
-    if (preloading || preloadFlag.get()) return;
+    if (preloading || preloadFlag.get() || preloadAttempts >= PRELOAD_MAX_ATTEMPTS) return;
     if (!onPracticePage() || mockOrTimedOpen()) return;
     if (location.protocol === 'file:') return;
     const conn = navigator.connection || {};
@@ -406,28 +412,33 @@
     if (instantPreferred()) return;       /* the student chose the Instant Examiner on purpose */
     const warm = ai();
     if (warm && typeof warm.isReady === 'function' && warm.isReady()) { preloadFlag.set(); return; }   /* already warm: never touch the model */
-    preloading = true;                    /* at most one attempt per page load: never retry in a loop */
+    preloadAttempts++;
+    preloading = true;                    /* one attempt in flight; cleared on every early exit */
     savedModelParts().then(n => {
-      if (n < GGUF_PARTS) return;         /* not fully saved: never start the 639 MB download here */
-      if (!onPracticePage() || mockOrTimedOpen()) return;
+      if (n < GGUF_PARTS) {               /* not fully saved: never start the 639 MB download here */
+        preloading = false;
+        if (preloadAttempts < PRELOAD_MAX_ATTEMPTS) setTimeout(preloadSavedAI, PRELOAD_RETRY_MS);
+        return;
+      }
+      if (!onPracticePage() || mockOrTimedOpen()) { preloading = false; return; }
       return load().then(() => {
         const A = ai();
-        if (!A || typeof A.load !== 'function' || A.isLoading()) return;
-        if (A.isReady()) { preloadFlag.set(); return; }
+        if (!A || typeof A.load !== 'function' || A.isLoading()) { preloading = false; return; }
+        if (A.isReady()) { preloadFlag.set(); preloading = false; return; }
         const check = typeof A.checkDevice === 'function' ? A.checkDevice() : Promise.resolve(null);
         return check.then(() => {
           const dev = typeof A.device === 'function' ? A.device() : null;
-          if (!onPracticePage() || mockOrTimedOpen()) return;   /* navigated away, or a mock/timed test opened meanwhile */
-          if (A.isLoading()) return;
-          if (A.isReady()) { preloadFlag.set(); return; }
-          if (dev && dev.verdict !== 'ok') return;   /* the engine's own device check declines */
-          if (!savedOnDevice()) return;              /* belt and braces */
+          if (!onPracticePage() || mockOrTimedOpen()) { preloading = false; return; }   /* navigated away, or a mock/timed test opened meanwhile */
+          if (A.isLoading()) { preloading = false; return; }
+          if (A.isReady()) { preloadFlag.set(); preloading = false; return; }
+          if (dev && dev.verdict !== 'ok') { preloading = false; return; }   /* the engine's own device check declines */
+          if (!savedOnDevice()) { preloading = false; return; }              /* belt and braces */
           A.load({ auto: true });
           flagWhenWarm(A);
           try { console.log('[Local AI] preloading the saved model'); } catch (e) { }
         });
       });
-    }).catch(() => { });                  /* a missing marker must never break practice */
+    }).catch(() => { preloading = false; });   /* a missing marker must never break practice */
   }
 
   /* Wait until the page has really finished: the load event, then an idle slot, and never while the tab
