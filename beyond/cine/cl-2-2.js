@@ -121,7 +121,7 @@ Cine.add('cl-2-2', {
         over: [{ at: 0, to: 2, html: tag('4 mm a year<small>and getting faster</small>'), cls: 'num gold', pos: 'tl' }] },
       { set: 'room', mood: 3, say: "So let's lift it by twenty-six centimetres. In a harbour like this one, that's ten cats on the roof. Now make it fifty. Eighty-four. Once in a century's turned into nearly every year.",
         draw(f) { const k = ease(f.u), r = this._r(f); shelf(f, r); wide(f, k, -.36, .26, 8.8, 4.6); f.post.glow = .3; }, _r: f => 26 * f.p(0, 2.4) + 24 * f.p(2, 2.6),
-        over: [{ at: 0, last: 1, fn: q => { const r = 26 * q.p(0, 2.4) + 24 * q.p(2, 2.6); return tag(`+${Math.round(r)} cm<small>${wet(r) === 1 ? '1 cat' : wet(r) + ' cats'} on the roof</small>`); }, cls: 'num gold', pos: 'tl' }, { at: 1, to: 2, html: tag('here, 26 cm higher is ten times as rare'), cls: 'note', pos: 'bl' }] },
+        over: [{ at: 0, last: 1, fn: q => { const r = 26 * q.p(0, 2.4) + 24 * q.p(2, 2.6); return tag(`+${Math.round(r)} cm<small>${wet(r) === 1 ? '1 cat' : wet(r) + ' cats'} on the roof</small>`); }, cls: 'num gold', pos: 'tl' }, { at: 1, to: 2, html: tag('a model harbour: 26 cm higher is ten times as rare'), cls: 'note', pos: 'bl' }] },
       { set: 'room', mood: 3, say: "Your turn. Lift the sea, and count the cats.",
         play: { label: 'The sea is higher by', min: 0, max: 60, value: 26, fmt: v => Math.round(v) + ' cm' },
         draw(f) { const r = f.val == null ? lerp(50, 0, f.p(0, 1.8)) : f.val; shelf(f, r); wide(f, .5 + .12 * Math.sin(f.T * .25), -.3, .3, 9, 4.4); f.post.glow = .3; },

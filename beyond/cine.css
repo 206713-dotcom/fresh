@@ -11,6 +11,7 @@
 .cine-t.big { font: 300 3em/1.08 var(--display); letter-spacing: -.015em; max-width: 14em; text-wrap: balance; } .cine-t.huge { font: 300 5.6em/1 var(--display); letter-spacing: -.025em; }
 .cine-t.num { font: 400 2.5em/1.15 var(--display); font-variant-numeric: tabular-nums; } .cine-t.num small { display: block; font: 400 .4em/1.4 var(--ui); color: #c4d0c6; letter-spacing: .01em; }
 .cine-t.note { font: 400 .95em/1.4 var(--ui); color: #c4d0c6; }
+.cine-t.plate { padding: .16em .5em .2em; border-radius: .35em; background: rgba(14, 16, 22, .66); }
 .cine-t.is-pt { white-space: nowrap; font: 400 1.1em/1.2 var(--body); transform: translate(1em, -50%); } .cine-t.is-pt.up { transform: translate(-50%, -165%); } .cine-t.is-pt.left { transform: translate(calc(-100% - 1em), -50%); } .cine-t.is-pt.mid { transform: translate(-50%, -50%); } .cine-t.is-pt.down { transform: translate(-50%, 70%); }
 .gold { color: #f0c66a; } .blue { color: #7fc4ff; } .rose { color: #ff9d85; } .green { color: #93e8b5; }
 .cine-q { position: absolute; left: 4%; top: 50%; transform: translateY(-50%); width: 45%; max-height: 92%; overflow: auto; padding: 1.3em 1.5em; border-radius: 1em; background: rgba(5, 14, 16, .84); border: 1px solid rgba(240, 244, 232, .16); }
