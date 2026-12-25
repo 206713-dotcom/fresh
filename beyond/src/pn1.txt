@@ -1,0 +1,476 @@
+# Fresh Beyond, Nuclear and Particle Physics.
+
+== pn-1-1
+S: Weigh a helium nucleus. Then weigh its four parts one by one. The parts are heavier. Something has gone missing on the way, less than one per cent, and this missing bit lights the Sun, heats the inside of the Earth and flattened a city. All of it follows from a model you can hold in your hand: a drop of water.
+<<<
+## Size and mass
+!def Names | ${}^A_Z\mathrm X$ has $Z$ protons and $N=A-Z$ neutrons. Its radius is $R=r_0A^{1/3}$ with $r_0=1.2$ fm (1 fm $=10^{-15}$ m). So all nuclei have the **same density**, like drops of one liquid.
+!def Binding energy | $B=\left(Zm_H+Nm_n-M\right)c^2$, with the masses of whole atoms, so that the electrons cancel. $1\text{ u}\cdot c^2=931.5$ MeV.
+### Worked example 1: helium
+$m_H=1.007825$ u, $m_n=1.008665$ u, $M({}^4\mathrm{He})=4.002602$ u.
+Step 1. $2\cdot1.007825+2\cdot1.008665-4.002602=0.030378$ u.
+Step 2. $B=0.030378\cdot931.5=28.3$ MeV, or 7.07 MeV for each particle.
+Step 3. Compare: 13.6 eV hold the electron in hydrogen. A million times less. Chemistry never changes a nucleus, and nuclear power needs a million times less fuel than coal.
+## A formula for all nuclei
+!thm The drop model (Weizsäcker 1935) | $B=a_VA-a_SA^{2/3}-a_C\frac{Z^2}{A^{1/3}}-a_A\frac{(A-2Z)^2}A+\delta$ with $a_V=15.8$, $a_S=18.3$, $a_C=0.714$, $a_A=23.2$ MeV, and $\delta=\pm\frac{12}{\sqrt A}$ (plus if $Z$ and $N$ are both even, minus if both odd, 0 otherwise).
+!key **Read it.** Each particle is held only by its neighbours: $\propto A$. Those on the skin have fewer: $-A^{2/3}$. Protons repel each other: a charged ball has $\frac35\frac{e^2}{4\pi\varepsilon_0}\frac{Z^2}R$. Neutrons and protons fill their own levels, two in each (Pauli), so equal numbers are cheapest. Pairs like to be together.
+### Worked example 2: iron
+Work out $B$ for ${}^{56}_{26}\mathrm{Fe}$.
+Step 1. Volume $884.8$; skin $18.3\cdot56^{2/3}=267.9$.
+Step 2. Charge $0.714\cdot\frac{676}{3.826}=126.2$; unequal numbers $23.2\cdot\frac{16}{56}=6.6$; pairs $+1.6$.
+Step 3. $B=486$ MeV; for each particle 8.67. Measured: 8.79. Five numbers describe two thousand nuclei to about 1%.
+!fig {"t":"chart","x":[0,248],"y":[0,10.8],"h":310,"lx":"number of particles A","ly":"binding energy for each particle, MeV","xt":[[56,"56"],[100,"100"],[200,"200"],[238,"238"]],"yt":[[2,"2"],[4,"4"],[6,"6"],[8,"8"]],"c":[{"f":"15.8-18.3*x^(-1/3)-0.714*(x/(1.98+0.0155*x^(2/3)))^2*x^(-4/3)-23.2*(1-2/(1.98+0.0155*x^(2/3)))^2","from":6,"col":"t"}],"pts":[{"x":2,"y":1.11,"col":"red","lab":"²H"},{"x":4,"y":7.07,"col":"red","lab":"⁴He","dx":8,"dy":-10},{"x":56,"y":8.79,"col":"ink","lab":"⁵⁶Fe","dx":-14,"dy":-16},{"x":235,"y":7.59,"col":"ink","lab":"²³⁵U","dx":-32,"dy":-18}]} | Put light nuclei together, or split heavy ones: both ways lead up to iron.
+### Worked example 3: which one is stable?
+For fixed $A$, which $Z$ has the largest binding energy?
+Step 1. $\frac{\partial B}{\partial Z}=0$: $-\frac{2a_CZ}{A^{1/3}}+\frac{4a_A(A-2Z)}A=0$.
+Step 2. $Z=\frac A{2+\frac{a_C}{2a_A}A^{2/3}}=\frac A{2+0.0154A^{2/3}}$ (the small mass difference of n and p shifts this a little, to 1.98).
+Step 3. $A=16$: 7.6, so oxygen, 8. $A=208$: $82.5$: lead, 82. Heavy nuclei need extra neutrons to thin out the charge.
+### Worked example 4: how much is in uranium?
+When ${}^{235}$U catches a neutron it splits into two parts of about $A=118$. Estimate the energy from the graph: 7.6 MeV per particle before, 8.5 after.
+Step 1. $235\cdot(8.5-7.6)\approx210$ MeV. (Exactly: about 200.)
+Step 2. One kilogram: $\frac{1000}{235}\cdot6.02\cdot10^{23}\cdot200\text{ MeV}=8.2\cdot10^{13}$ J.
+Step 3. That is 2700 tonnes of coal. A bathtub of coal for each grain of sand.
+### Going deeper: the magic numbers
+The drop is good, but it fails in one place. Nuclei with 2, 8, 20, 28, 50, 82 or 126 protons or neutrons are bound more tightly than any drop. "Magic", said Eugene Wigner, not as praise. Maria Goeppert Mayer collected the evidence for years, in Chicago, as a "voluntary" professor without pay, because her husband had a post there. It looked like the closed shells of the noble gases. But no sensible force gave these numbers. One day in 1949 Enrico Fermi was leaving her office, called to the telephone, and asked over his shoulder: "Is there any evidence of spin–orbit coupling?" When he came back ten minutes later she had it. "Yes, of course, and it explains everything." If a particle's spin and its orbit point the same way, it is bound more strongly. She explained it to her daughter with couples waltzing round a hall, who also spin: turning one way is easier than the other. She got the Nobel Prize in 1963, the second woman in physics.
+!exam Use whole-atom masses throughout, and say so. Then electrons cancel, except in $\beta^+$ decay (next lecture).
+>>>
+F: R=1.2\text{ fm}\cdot A^{1/3} :: radius
+F: B=(Zm_H+Nm_n-M)c^2 :: binding energy
+F: 1\text{ u}\,c^2=931.5\text{ MeV} :: mass and energy
+F: Z\approx\frac A{2+0.0154A^{2/3}} :: valley of stability
+W: Forgetting that a **larger** binding energy means a **smaller** mass.
+W: Comparing $B$ in all, where you need $B$ per particle.
+W: Mixing masses of nuclei and of atoms.
+N: [1] Find the radius of ${}^{27}$Al in fm. = 3.6 ~ 0.014
+N: [1] How many times as large as ${}^{27}$Al is ${}^{216}$Po (radius)? = 2 ~ 0.008
+N: [2] Deuterium has 2.014102 u. Find its binding energy in MeV. Give your answer to 3 significant figures. = 2.22441 ~ 0.006
+N: [2] ${}^{12}$C has exactly 12 u. Find $\frac BA$ in MeV. Give your answer to 3 significant figures. = 7.68017 ~ 0.006
+N: [2] Find the density of nuclear matter in $10^{17}$ kg/m³ (1 u $=1.66\cdot10^{-27}$ kg). Give your answer to 3 significant figures. = 2.29412 ~ 0.006
+N: [2] Find the charge term for ${}^{238}_{92}$U in MeV. Give your answer to 3 significant figures. = 975.173 ~ 0.6
+N: [2] Find the most stable $Z$ for $A=100$, not rounded, with $\frac A{1.98+0.0154A^{2/3}}$. Give your answer to 3 significant figures. = 43.2567 ~ 0.06
+N: [2] $2\,{}^2\mathrm H\to{}^4\mathrm{He}$ would set free how many MeV? Give your answer to 3 significant figures. = 23.8481 ~ 0.06
+N: [2] How many MeV does it take to pull one neutron out of ${}^{4}$He? (${}^3$He: 3.016029 u) Give your answer to 3 significant figures. = 20.5786 ~ 0.06
+C: [1] The mass of a nucleus is | equal to its parts | *smaller than that of its parts | larger | not defined | The energy set free has mass.
+C: [1] The surface term is most important for | heavy nuclei | *light nuclei | all alike | uranium | Many particles sit on the skin.
+C: [2] Nuclei with more than about 118 protons hardly exist, because | neutrons run out | *the repulsion of the charges wins | they are too large for atoms | they are magic | $Z^2$.
+C: [2] Which is most probably stable? | odd $Z$, odd $N$ | *even $Z$, even $N$ | either | none | Pairs. There are only 4 stable odd–odd nuclei.
+C: [2] The binding energy for each particle is nearly constant. This shows that nuclear forces | reach far | *act only between neighbours | are electric | are weak | Otherwise it would grow with $A$.
+C: [2] Energy is set free if | $B$ falls | *the products have more $B$ in all | the mass grows | $A$ grows | Up the hill of the graph.
+C: [2] Lead-208 is specially stable, since | it is heavy | *both 82 and 126 are magic | it is grey | it is even | Doubly magic.
+X: [2] A ball of liquid breaks into $n$ equal drops. By which factor does the surface grow? (in n) = n^(1/3)
+X: [2] Find the energy of the charge term gained if a nucleus $(Z,A)$ splits into two halves, as a multiple of $a_C$. (in Z,A) = Z^2/A^(1/3)*(1-2^(-2/3))
+Q: [4] Find $a_C$ from the energy of a charged ball, $\frac35\frac{e^2}{4\pi\varepsilon_0R}Z^2$, with $\frac{e^2}{4\pi\varepsilon_0}=1.44$ MeV fm.
++ $R=1.2A^{1/3}$ fm :: 1.2|A^{1/3}
++ $\frac35\cdot\frac{1.44}{1.2}$ :: 3/5|\frac35|0.6
++ $=0.72$ MeV :: 0.72|.72
++ agrees with 0.714 :: agree|close|0.71|fits
+A: Put in $R=1.2A^{1/3}$ fm: $E=\frac35\cdot\frac{1.44}{1.2}\cdot\frac{Z^2}{A^{1/3}}=0.72\frac{Z^2}{A^{1/3}}$ MeV. The value fitted to all masses is 0.714: the picture of a charged ball is right.
+Q: [3] Why does both splitting uranium and joining hydrogen set energy free?
++ binding per particle has its maximum near iron :: iron|maximum|peak|56
++ light nuclei lose by their surface, heavy by their charge :: surface|charge|repul
++ both ways lead towards the maximum :: towards|up|both|closer
+A: The binding energy per particle is greatest around iron. In light nuclei too many particles sit on the surface; joined together they are bound better. In heavy nuclei the protons repel each other; split up they are bound better. Both ways lead towards the maximum, and the difference is set free.
+
+
+== pn-1-2
+S: A nucleus of uranium has waited four billion years. It has no memory and no plan. In the next second it may break, or it may wait four billion years more. Nobody can say which. And yet a million million of them are the most reliable clock there is: with it we know the age of the Earth, of a cave painting, and of the sheet in which somebody claimed Jesus had lain.
+<<<
+## The law of not knowing
+!thm Decay | Each nucleus has the same chance $\lambda$ per second, whatever its age. So $N=N_0e^{-\lambda t}$, half-life $T=\frac{\ln2}\lambda$, mean life $\tau=\frac1\lambda$. **Activity** $A=\lambda N$ in becquerel (decays per second).
+### Worked example 1: a banana
+A banana has 0.45 g of potassium; 0.0117% of the atoms are ${}^{40}$K, $T=1.25\cdot10^9$ years. Find the activity.
+Step 1. $N=\frac{0.45}{39.1}\cdot6.02\cdot10^{23}\cdot1.17\cdot10^{-4}=8.1\cdot10^{17}$.
+Step 2. $\lambda=\frac{0.693}{1.25\cdot10^9\cdot3.156\cdot10^7}=1.76\cdot10^{-17}$ /s.
+Step 3. $A=14.2$ decays each second. You yourself have about 4400 from potassium, and 3000 more from carbon-14. You are radioactive. So is everyone you love.
+!thm Three ways | $\alpha$: ${}^A_Z\mathrm X\to{}^{A-4}_{Z-2}\mathrm Y+{}^4_2\mathrm{He}$. $\beta^-$: $n\to p+e^-+\bar\nu$. $\beta^+$: $p\to n+e^++\nu$ (only inside nuclei), or capture of an electron. $\gamma$: the nucleus falls to a lower level. **$Q$ value** $=(M_{before}-M_{after})c^2$; for $\beta^+$ with atomic masses take off $2m_ec^2=1.022$ MeV.
+### Worked example 2: radium
+${}^{226}$Ra (226.025410 u) $\to{}^{222}$Rn (222.017578 u) $+\alpha$ (4.002602 u). Find $Q$ and the energy of the alpha.
+Step 1. $\Delta m=0.005230$ u, $Q=4.87$ MeV.
+Step 2. Both fly apart with equal momenta, so energies are shared in the inverse ratio of the masses: $E_\alpha=Q\cdot\frac{222}{226}=4.79$ MeV.
+Step 3. In $\alpha$ decay every alpha has the same energy. In $\beta$ decay the electrons have all energies from 0 to $Q$. For years this looked like a breach of the law of energy. In 1930 Pauli wrote a letter to the "Dear radioactive ladies and gentlemen" and proposed an invisible third particle that takes the rest: the neutrino.
+## Chains and clocks
+!thm A chain | If a long-lived mother feeds a short-lived daughter, after a while both have the **same activity**: $\lambda_1N_1=\lambda_2N_2$.
+### Worked example 3: radon in the cellar
+Uranium in the ground: 3 g in each tonne of rock ($T=4.47\cdot10^9$ y). How many radon atoms ($T=3.82$ days) are there per tonne?
+Step 1. $N_1=\frac3{238}\cdot6.02\cdot10^{23}=7.6\cdot10^{21}$.
+Step 2. $N_2=N_1\frac{T_2}{T_1}=7.6\cdot10^{21}\cdot\frac{3.82}{4.47\cdot10^9\cdot365.25}=1.78\cdot10^{10}$.
+Step 3. A few billion billionths of a gram, but it is a gas, creeps into houses, and is the second most frequent cause of lung cancer.
+### Worked example 4: how old is Ötzi?
+Living things have 226 decays of carbon-14 per second in each kilogram of carbon ($T=5730$ y). In the man from the ice one found 120. When did he die?
+Step 1. $t=\frac T{\ln2}\ln\frac{226}{120}$.
+Step 2. $=8267\cdot0.633=5230$ years: before the pyramids.
+Step 3. Beyond 50 000 years less than 0.3% is left. For rocks other clocks are needed.
+### Worked example 5: how old is the Earth?
+Lead has isotopes that come from uranium, and one, ${}^{204}$Pb, that does not. In all meteorites the points $\left(\frac{{}^{207}\mathrm{Pb}}{{}^{204}\mathrm{Pb}}\text{ against }\frac{{}^{206}\mathrm{Pb}}{{}^{204}\mathrm{Pb}}\right)$ lie on one line of slope 0.61. Which age is this?
+Step 1. New lead: $\Delta{}^{206}\mathrm{Pb}={}^{238}\mathrm U\,(e^{\lambda_8t}-1)$ and likewise for 235, where today $\frac{{}^{238}\mathrm U}{{}^{235}\mathrm U}=137.9$.
+Step 2. Slope $=\frac1{137.9}\cdot\frac{e^{\lambda_5t}-1}{e^{\lambda_8t}-1}$, with $\lambda_5=9.85\cdot10^{-10}$, $\lambda_8=1.55\cdot10^{-10}$ per year.
+Step 3. Try $t=4.55\cdot10^9$: $\frac{e^{4.48}-1}{e^{0.705}-1}=\frac{87.3}{1.025}=85.2$, slope 0.618. $\checkmark$ About 4.55 billion years. Nobody has to know how much lead there was at the start.
+!fig {"t":"chart","x":[0,5.4],"y":[0,1.12],"h":270,"lx":"half-lives","ly":"share","xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"],[5,"5"]],"yt":[[0.5,"½"],[1,"1"]],"c":[{"f":"exp(-0.6931*x)","col":"t","to":5.2,"lab":"mother","at":2.4,"dx":10,"dy":-14},{"f":"1-exp(-0.6931*x)","col":"red","to":5.2,"lab":"daughter (stable)","at":3.4,"dy":18}],"pts":[{"x":1,"y":0.5,"col":"ink"}]} | After each half-life half of the rest is left. The daughters tell how long it has been.
+## What it does to you
+!def Dose | **Gray** (Gy): 1 J taken up per kg. **Sievert** (Sv): gray times a weight for the kind (1 for $\beta$, $\gamma$; 20 for $\alpha$). Natural background: 2 to 3 mSv a year. A chest X-ray 0.1, a CT scan 7, a flight over an ocean 0.05 mSv. 5 Sv at once: deadly for half of all people.
+### Worked example 6: a strange number
+5 Sv of gamma rays, 5 J/kg, kill. How much does this heat your body?
+Step 1. $\Delta T=\frac5{4000}=0.001$ °C. As much as a sip of tea.
+Step 2. So it is not the heat. Each hit has a million electron volts and cuts through molecules, among them DNA. Your cells repair most of it: tens of thousands of breaks in the DNA of each cell every day, even without radiation.
+### Going deeper: the lead in everything
+In 1953 Clair Patterson wanted to measure the age of the Earth with lead, and got nonsense: everything was full of lead, his table, his hair, the air. He built the first clean room of the world, scrubbed the floor with acid on his knees, and got 4.55 billion years. It was the first true number, and it still stands. Then he asked where all this lead came from. He measured old snow and deep sea water: a thousand times more than in nature, and it began in 1923, the year in which lead was first put into petrol. The industry paid other scientists to say it was harmless, tried to have him dismissed, and he lost his contracts. He did not give up for twenty years. From the seventies on lead was taken out of petrol. The lead in children's blood fell by more than 80 per cent. He had set out to find the age of the world, and on the way he had saved it a little.
+!exam In clocks take the ratio first, and write $t=\frac T{\ln2}\ln\frac{N_0}N$. If you know daughters instead: $N_0=N+D$.
+>>>
+F: N=N_0e^{-\lambda t},\quad T=\frac{\ln2}\lambda :: decay
+F: A=\lambda N :: activity
+F: E_\alpha=Q\frac{A-4}A :: what the alpha gets
+F: \lambda_1N_1=\lambda_2N_2 :: balance in a chain
+W: Thinking that after two half-lives everything is gone. A quarter is left.
+W: Using years in $\lambda$ and seconds in $A$.
+W: Forgetting the $2m_e$ in $\beta^+$ decay.
+N: [1] Which share is left after 5 half-lives? Give your answer to 3 significant figures. = 0.03125 ~ 6e-05
+N: [2] $T=8.0$ days (iodine-131). Which share is left after 20 days? Give your answer to 3 significant figures. = 0.176777 ~ 0.0006
+N: [2] 1 µg of ${}^{60}$Co ($T=5.27$ y). Find the activity in MBq. Give your answer to 3 significant figures. = 41.828 ~ 0.06
+N: [2] In a rock there are 3 daughter atoms for each mother atom. How many half-lives old is it? = 2 ~ 0.008
+N: [2] ${}^{210}$Po (209.982874) $\to{}^{206}$Pb (205.974465) $+\alpha$. Find $Q$ in MeV. Give your answer to 3 significant figures. = 5.40919 ~ 0.006
+N: [2] Neutron: $n\to p+e+\bar\nu$. Find the largest energy of the electron in MeV ($m_n-m_H=0.000840$ u). Give your answer to 3 significant figures. = 0.782455 ~ 0.0006
+N: [2] A piece of wood has 80% of the carbon-14 of living wood. Find its age in years. Give your answer to 3 significant figures. = 1844.65 ~ 6.0
+N: [2] The shares of ${}^{235}$U and ${}^{238}$U are 0.72% and 99.28% today. Find the share of 235 (in %) 2.0 billion years ago ($\lambda$ as above). Give your answer to 3 significant figures. = 3.67209 ~ 0.006
+N: [2] 2 mJ of alpha rays are taken up by 0.5 kg of lung. Find the dose in mSv. = 80 ~ 0.32
+C: [1] An old nucleus of uranium compared with a new one | decays sooner | *has the same chance to decay | is more stable | is lighter | No memory.
+C: [1] Which radiation is stopped by a sheet of paper? | gamma | *alpha | beta | neutrinos | But inside the body it does the most harm.
+C: [2] Electrons from $\beta$ decay have all possible energies, because | the nucleus shakes | *a neutrino takes the rest | they are braked | energy is not conserved | Pauli's letter.
+C: [2] In a very old uranium ore each member of the chain has | the same number of atoms | *the same activity | the same mass | the same half-life | As many come as go.
+C: [2] From uranium-238 to lead-206 there are 8 alpha decays and how many $\beta^-$? | 8 | *6 | 10 | 4 | $92-16+6=82$.
+C: [2] Carbon-14 is not used for dinosaurs, since | bones have no carbon | *after 65 million years not one atom is left | it is dangerous | it was not there then | More than 10 000 half-lives.
+C: [2] Two billion years ago natural reactors ran at Oklo in Gabon. This was possible, because | it was hotter | *there was 3.7% uranium-235 then | people built them | there was no water | As in a power station today.
+X: [2] Mother and daughter (stable) are in the ratio $D:N=x$. Find the age in half-lives. (in x) = ln(1+x)/ln(2)
+X: [2] A source with activity $a$ and half-life $T$: how many decays will there ever be? (in a,T) = a*T/ln(2)
+Q: [4] A sample contains two kinds of nuclei with equal numbers and half-lives of 1 h and 3 h. Find the ratio of the activities at the start and after 6 h.
++ $A=\lambda N$: 3 : 1 at the start :: 3
++ after 6 h: $2^{-6}$ and $2^{-2}$ :: 1/64|2^{-6}|1/4|2^{-2}
++ ratio $3\cdot\frac{1/64}{1/4}$ :: 3/16|\frac3{16}|1/16
++ $=\frac3{16}$ :: 3/16|\frac3{16}|0.19
+A: The activity is $\frac{\ln2}TN$, so at the start $3:1$. After 6 h there are $2^{-6}$ and $2^{-2}$ of them left. Ratio $3\cdot\frac{1/64}{1/4}=\frac3{16}$. The lively one is soon the quieter one.
+Q: [3] Why is a substance with a very long half-life often less dangerous than one with a short one, for the same number of atoms?
++ activity $\lambda N$ is small for a long $T$ :: activity|small|lambda|fewer
++ few decays per second, small dose :: dose|per second|few
++ very short: soon gone; worst are years to decades, taken into the body :: gone|years|body|decades
+A: The activity is $\frac{\ln2}TN$: with a long half-life only few atoms decay in each second, so the dose is small. Very short-lived ones radiate fiercely but are soon gone. The worst for people are those with half-lives of days to decades that the body takes up, such as iodine-131, caesium-137 or strontium-90.
+
+
+== pn-2-1
+S: In December 1942 a man pulled a rod of cadmium out of a pile of graphite under a football stand in Chicago, a foot at a time. The counters clicked faster and faster. Fermi looked at his slide rule and smiled. Why did it not explode? Because of a detail in nature so small that you could overlook it: 0.65 per cent of the neutrons come late.
+<<<
+## Hitting nuclei
+!def Cross-section | A nucleus is, for a neutron, a target of area $\sigma$, measured in **barn** $=10^{-28}$ m². With $n$ nuclei per m³ the beam falls as $e^{-n\sigma x}$; the mean free path is $\frac1{n\sigma}$.
+### Worked example 1: slow is better
+For ${}^{235}$U $\sigma_f=585$ barn for slow neutrons (0.025 eV) and 1.2 barn for fast ones (2 MeV). The nucleus itself has a cross-section of only 1.7 barn. How can it be hit 300 times more often than its size?
+Step 1. A neutron is a wave. $\lambda=\frac h{\sqrt{2mE}}=0.18$ nm at 0.025 eV: ten thousand times as large as the nucleus.
+Step 2. A slow neutron stays longer near it: $\sigma\propto\frac1v$.
+Step 3. So a reactor needs a **moderator** to slow down the neutrons: light nuclei, which take a lot of energy in a hit (carbon, water). After $n$ hits on carbon the energy is $E_0e^{-0.158n}$: from 2 MeV to 0.025 eV takes $\frac{18.2}{0.158}=115$ hits.
+## The chain
+!def Multiplication | $k$ is the number of neutrons from each fission that make another fission. $k<1$: it dies. $k=1$: a reactor. $k>1$: it grows like $k^{t/\ell}$, where $\ell$ is the time for one round.
+### Worked example 2: a bomb
+In pure ${}^{235}$U $\ell=10^{-8}$ s and $k=2$ (nearly). How long until 1 kg has split?
+Step 1. 1 kg holds $2.56\cdot10^{24}$ nuclei: $2^n=2.56\cdot10^{24}$, $n=81$ rounds.
+Step 2. $81\cdot10^{-8}$ s: less than a millionth of a second. And in the last four rounds, 40 ns, 94% of the energy is set free.
+### Worked example 3: why reactors can be steered
+In a reactor $\ell=10^{-4}$ s. Someone makes $k=1.001$ by mistake. How fast does the power grow (a) if all neutrons came at once, (b) in truth, where 0.65% of them come from decays, 13 s later on average?
+Step 1. (a) $e^{0.001t/10^{-4}}=e^{10t}$: in one second 22 000 times. No man and no machine could react.
+Step 2. (b) The mean time for a round is $0.9935\cdot10^{-4}+0.0065\cdot13=0.085$ s. $e^{0.001t/0.085}$: 85 s for a factor $e$.
+Step 3. So as long as $k<1.0065$ the late ones set the pace. In Chernobyl in 1986 this border was crossed. The power rose a hundredfold in four seconds.
+### Worked example 4: what a power station needs
+A reactor gives 1 GW of electric power at 33%, 200 MeV per fission. How much uranium-235 does it split in a day, and how much coal would it be (29 MJ/kg, 40%)?
+Step 1. Heat 3.0 GW, $\frac{3.0\cdot10^9}{3.2\cdot10^{-11}}=9.5\cdot10^{19}$ fissions a second.
+Step 2. $\cdot86400\cdot\frac{0.235}{6.02\cdot10^{23}}=3.19$ kg a day.
+Step 3. Coal: $\frac{10^9\cdot86400}{0.4\cdot2.9\cdot10^7}=7400$ tonnes a day, 70 goods wagons and more, and 20 000 tonnes of CO₂.
+Step 4. The price: the split nuclei are too rich in neutrons and decay for a long time. Even after it is switched off the reactor gives 6% of its heat, after a day 0.5%. Whoever cannot cool this has Fukushima.
+## Small suns
+!def Fusion on Earth | ${}^2\mathrm H+{}^3\mathrm H\to{}^4\mathrm{He}\,(3.5\text{ MeV})+n\,(14.1\text{ MeV})$. For each kilogram four times as much as fission. Deuterium is in water, tritium is made from lithium.
+!thm Lawson | The plasma keeps itself hot if $n\,T\,\tau>3\cdot10^{21}$ keV s/m³ ($\tau$: how long it holds its heat), best at $T\approx15$ keV, 170 million degrees.
+### Worked example 5: two ways to do it
+(a) A tokamak with $n=10^{20}$ /m³ at 15 keV: how long must it hold the heat? (b) A pellet, squeezed by lasers to $n=10^{32}$?
+Step 1. (a) $\tau>\frac{3\cdot10^{21}}{15\cdot10^{20}}=2$ s. ITER in France, with 840 m³, is meant to reach 3 to 4 s.
+Step 2. (b) $\tau>2\cdot10^{-12}$ s: it burns before it can fly apart.
+Step 3. On 5 December 2022 in California 2.05 MJ of laser light gave 3.15 MJ of fusion energy: the first time in history more out than in. (The lasers themselves had taken 300 MJ from the socket. There is still a way to go.)
+!fig {"t":"draw","h":250,"e":["arrow 20 125 84 125 ink","text 48 108 ink |n","disc 112 125 24 t |U","arrow 142 125 176 125 dim","ring 216 100 20 t","ring 216 150 20 t","arrow 240 92 300 40 red","arrow 244 125 320 125 red","arrow 240 158 300 210 red","disc 326 28 17 t |U","disc 348 125 17 t |U","disc 326 222 17 t |U","arrow 346 20 392 8 red","arrow 348 30 398 30 red","arrow 368 118 414 104 red","arrow 370 128 418 134 red","arrow 346 216 396 212 red","arrow 344 230 392 242 red","text 436 164 red |and so on","text 216 192 dim |two halves"]} | One neutron in, two or three out. Whether it goes on depends on how many get lost.
+### Going deeper: a walk in the snow
+At Christmas 1938 Lise Meitner, 60 years old, was in a village in Sweden. Half a year before, she had fled from Berlin with ten marks in her purse. A letter came from Otto Hahn, with whom she had worked for thirty years: shooting neutrons at uranium he had found **barium**, which is half as heavy. "Perhaps you can suggest some fantastic explanation." Her nephew Otto Frisch, also a physicist, was visiting. They went for a walk in the snow, he on skis, she on foot. Then they sat down on a tree trunk and began to calculate on scraps of paper. A nucleus is a drop. If it is hit, it can stretch, get a waist, and tear. The two halves repel each other with 200 MeV. Where does this energy come from? She had the formula for masses in her head: the halves are lighter by a fifth of a proton. $E=mc^2$. It was exactly 200. Hahn got the Nobel Prize, alone. When Meitner was asked to help to build the bomb, she said: "I will have nothing to do with a bomb."
+!exam Growth in a chain: number of rounds $\frac t\ell$, factor $k$ to this power; for $k$ near 1: $e^{(k-1)t/\ell}$.
+>>>
+F: I=I_0e^{-n\sigma x} :: beam through matter
+F: N=N_0e^{(k-1)t/\ell} :: chain reaction near $k=1$
+F: nT\tau>3\cdot10^{21}\text{ keV s/m}^3 :: Lawson
+W: "A power station can explode like a bomb." It has 3 to 5% ${}^{235}$U and slow rounds. It can burst from steam, and that is bad enough.
+W: Forgetting that $\sigma$ is for one nucleus and one kind of reaction.
+W: Taking a moderator for a brake. It slows the neutrons, and so **helps** the chain.
+N: [2] Cadmium: $n=4.6\cdot10^{28}$ /m³, $\sigma=2450$ barn. Find the mean free path in µm. Give your answer to 3 significant figures. = 88.7311 ~ 0.06
+N: [2] How thick must it be to let pass only 1%? In µm. Give your answer to 3 significant figures. = 408.622 ~ 0.6
+N: [2] $\sigma=600$ barn at 0.025 eV and $\sigma\propto\frac1v$. Find $\sigma$ at 0.1 eV. = 300 ~ 1.2
+N: [2] $k=1.5$, starting with 1 neutron: how many are there in round 20? Give your answer to 3 significant figures. = 3325.26 ~ 6.0
+N: [2] With late neutrons one round takes 0.085 s; $k=0.998$. In how many seconds does the power fall by the factor $e$? = 42.5 ~ 0.17
+N: [2] D (2.014102) + T (3.016049) → He (4.002602) + n. Find $Q$ in MeV. Give your answer to 3 significant figures. = 17.5903 ~ 0.06
+N: [2] How many MeV does this give for each particle of fuel (5 in all)? Give your answer to 3 significant figures. = 3.51807 ~ 0.006
+N: [2] $n=2\cdot10^{20}$ /m³, $T=10$ keV. Find the $\tau$ needed in s. = 1.5 ~ 0.006
+N: [2] A reactor with 3 GW of heat is switched off. Find the heat after a day (0.5%) in MW. = 15 ~ 0.06
+C: [1] A moderator should consist of | heavy nuclei | *light nuclei that swallow few neutrons | uranium | cadmium | Like a billiard ball that hits one of its own size.
+C: [1] Control rods | slow neutrons down | *swallow neutrons | make neutrons | cool | Cadmium, boron.
+C: [2] There is a critical mass, because | small pieces are cold | *in a small piece too many neutrons escape through the surface | uranium is rare | of gravity | Volume against surface.
+C: [2] Uranium-238 is not split by slow neutrons, but can become | lead | *plutonium-239 | thorium | uranium-235 | After catching one, and two $\beta$ decays.
+C: [2] In fusion 80% of the energy is carried by the neutron. This means | it stays in the plasma | *it flies out and must heat a blanket around it | it is lost for ever | the plasma cools | No charge, so no magnet holds it.
+C: [2] Fusion needs a high temperature, so that the nuclei | glow | *come near enough in spite of their charge | get lighter | lose their neutrons | With some help from tunnelling.
+C: [2] If the cooling water in an ordinary reactor boils away, the chain reaction | runs away | *dies, as the moderator is gone; but the decay heat stays | is not changed | turns round | In Chernobyl the moderator was graphite, so it was otherwise.
+X: [2] A beam passes through 3 mean free paths. Generally: which share has passed after $x$ paths? (in x) = exp(-x)
+X: [2] A neutron hits a nucleus at rest of $A$ times its mass head-on. Which share of its energy does it keep? (in A) = ((A-1)/(A+1))^2
+Q: [4] Show that a ball of radius $R$ loses relatively fewer neutrons the larger it is, and explain how two harmless pieces make a bomb.
++ production $\propto R^3$ :: R^3|volume
++ loss $\propto R^2$ :: R^2|surface
++ ratio $\frac1R$ falls :: 1/R|falls|smaller|\frac1R
++ two pieces below the critical mass together are above it; quickly :: two|together|critical|quick
+A: Neutrons are made in the volume, $\propto R^3$, and lost through the surface, $\propto R^2$. The share lost goes like $\frac1R$. For a small ball $k<1$, above a critical radius $k>1$. If two pieces, each below it, are shot together quickly, the whole is above it and the chain runs off.
+Q: [3] Compare fission and fusion as sources of energy: one advantage and one problem of each.
++ fission works today, little CO2 :: works|today|proven|co2|no carbon
++ but long-lived waste, decay heat, weapons :: waste|decay|weapon|accident
++ fusion: fuel from water, no runaway, little long-lived waste; but not yet a power station :: fuel|water|not yet|difficult|safe
+A: Fission has worked for seventy years, with little CO₂ and small amounts of fuel. Its problems are waste that stays dangerous for a long time, the heat after switching off, and the nearness to weapons. Fusion would have fuel for millions of years, no runaway and hardly any long-lived waste. But so far no machine gives more electricity than it takes.
+
+
+== pn-3-1
+S: In the 1950s physicists found so many "elementary" particles that one of them said the finder of a new one ought to be fined ten thousand dollars. It was a zoo without order. Then Murray Gell-Mann saw a pattern of eight and of ten, with one place empty. He said what would be found there. Two years later it was found, with the right mass.
+<<<
+## The list
+!key **Quarks** (charge $+\frac23$: up, charm, top; $-\frac13$: down, strange, bottom) and **leptons** ($-1$: electron, muon, tau; 0: three neutrinos). For each an antiparticle with the opposite charges. **Forces** are carried by bosons: photon (electric), 8 gluons (strong), $W^\pm$ and $Z$ (weak). And the **Higgs**. That is all.
+!def Hadrons | Quarks are never seen alone. **Baryons** are made of three ($p=uud$, $n=udd$), **mesons** of a quark and an antiquark ($\pi^+=u\bar d$, $K^+=u\bar s$).
+!fig {"t":"draw","h":280,"e":["text 70 24 dim |generation","text 170 24 dim |1","text 270 24 dim |2","text 370 24 dim |3","text 66 62 ink |+⅔","text 66 112 ink |−⅓","text 66 172 ink |−1","text 66 222 ink |0","box 130 42 80 40 t |up","box 230 42 80 40 t |charm","box 330 42 80 40 t |top","box 130 92 80 40 t |down","box 230 92 80 40 t |strange","box 330 92 80 40 t |bottom","box 130 152 80 40 red |electron","box 230 152 80 40 red |muon","box 330 152 80 40 red |tau","box 130 202 80 40 red |neutrino","box 230 202 80 40 red |neutrino","box 330 202 80 40 red |neutrino","text 270 264 dim |heavier and shorter lived →"]} | You consist of the first column only. Nobody knows why there are three.
+## The rules
+!thm What is conserved | **Always:** energy, momentum, angular momentum, charge, baryon number $B$ (each quark $\frac13$), lepton number, separately for each generation (nearly: neutrinos mix). **Not by the weak force:** strangeness and the other kinds of quark.
+### Worked example 1: allowed or not?
+(a) $\pi^-+p\to K^0+\Lambda$. (b) $p\to e^++\pi^0$. (c) $\mu^-\to e^-+\bar\nu_e+\nu_\mu$. (d) $\Lambda\to p+\pi^-$. ($K^0=d\bar s$, $\Lambda=uds$.)
+Step 1. (a) Charge 0 and 0, $B$ 1 and 1, strangeness 0 and $+1-1$. Allowed, by the strong force.
+Step 2. (b) $B$: 1 and 0. Forbidden. People have watched 50 000 tonnes of water in Japan for decades: no proton has decayed. It lives longer than $10^{34}$ years.
+Step 3. (c) Electron number: 0 and $1-1$. Muon number: 1 and 1. Allowed.
+Step 4. (d) Strangeness $-1$ and 0: only weak, so slow: $2.6\cdot10^{-10}$ s. The strong force would need $10^{-23}$ s.
+!key **Read the lifetime.** $10^{-23}$ s: strong. $10^{-16}$ s to $10^{-20}$ s: electromagnetic. Longer than $10^{-13}$ s: weak.
+### Worked example 2: how the strange ones were understood
+In 1950 people wondered: $\Lambda$ is made often (strong), but lives long (weak). Why?
+Step 1. It is always made together with a $K$. So something is conserved: one gets $-1$, the other $+1$.
+Step 2. Alone, a $\Lambda$ has no lighter partner with the same strangeness. It must break the rule, and that only the weak force can do.
+Step 3. Gell-Mann called this quality strangeness. Later one understood: it counts a third kind of quark.
+## Colour
+!thm Why three | The $\Delta^{++}=uuu$ has three equal quarks with the same spin in the same state. Pauli forbids that. So quarks must have one more quality with three values: **colour**. Only colourless things exist free: red+green+blue, or colour+anticolour.
+### Worked example 3: count the colours
+At high energy measure $R=\frac{e^+e^-\to\text{hadrons}}{e^+e^-\to\mu^+\mu^-}$. It is the sum of the squares of the quarks' charges. What do you expect with u, d, s and with u, d, s, c, b?
+Step 1. Without colour: $\frac49+\frac19+\frac19=\frac23$. With three colours: 2.
+Step 2. With c and b: $3\left(\frac49+\frac19+\frac19+\frac49+\frac19\right)=\frac{11}3$.
+Step 3. Measured: about 2 below 3 GeV, and 3.8 above 11 GeV. Three colours, counted.
+!thm Trapped | Between two quarks the energy grows with the distance, about 0.9 GeV per fm: a string. Pull, and it tears, because a new pair is cheaper than a longer string. You get two mesons, never a single quark. At very short distances the force fades: **asymptotic freedom**.
+### Worked example 4: how strong is this string?
+Express 0.9 GeV/fm as a force.
+Step 1. $\frac{0.9\cdot1.6\cdot10^{-10}}{10^{-15}}=1.4\cdot10^5$ N.
+Step 2. The weight of 14 tonnes, between two quarks.
+Step 3. And the mass: up and down weigh only 2 and 5 MeV. A proton, 938 MeV. So 99% of your mass is not the mass of any thing. It is the energy of gluons and of quarks that whirl about.
+### Going deeper: three quarks for Muster Mark
+In 1964 Gell-Mann wrote a paper of two pages. The patterns, he said, would follow if there were three building blocks with charges of thirds. He called them quarks, after a line in James Joyce: "Three quarks for Muster Mark!" He himself hardly believed in them; perhaps they were only a trick of calculation. George Zweig, a young man at CERN, had the same idea at the same time, called them aces and thought them real. His paper was rejected, and he lost a post because of it: a head of department called him a charlatan. Four years later, at Stanford, electrons were shot at protons with 20 GeV. If the proton were a soft ball, they would pass almost straight. Some bounced back at large angles, as Rutherford's alphas once did from gold. There were hard little points inside. Feynman came to visit, looked at the curves, went to his hotel, and the next morning he had understood them.
+!exam Check in this order: charge, baryon number, lepton numbers, energy. Then strangeness: if it changes by 1, the process is weak and slow.
+>>>
+F: p=uud,\;n=udd,\;\pi^+=u\bar d :: the most common ones
+F: Q=\sum q_i,\;B=\frac13(n_q-n_{\bar q}) :: charge and baryon number
+F: R=3\sum q_i^2 :: counting colours
+W: Taking mesons for leptons. The pion is made of quarks.
+W: Forgetting antineutrinos when counting lepton number.
+W: "Quarks have thirds of charge, so there must be free thirds." Never seen.
+N: [1] Find the charge of $uus$. = 1 ~ 0.004
+N: [1] Find the charge of $sss$ (the $\Omega^-$, the empty place). = -1 ~ 0.004
+N: [2] Find the baryon number of $qqqq\bar q$ (a pentaquark). = 1 ~ 0.004
+N: [2] $R$ with u, d, s, c. Give your answer to 3 significant figures. = 3.33333 ~ 0.006
+N: [2] The up quark has 2.2 MeV and down 4.7. Which percentage of the proton's mass (938.3) are its three quarks? Give your answer to 3 significant figures. = 0.969839 ~ 0.0006
+N: [2] $\pi^0\to2\gamma$. Find the energy of each photon in MeV for a pion at rest (135.0 MeV). = 67.5 ~ 0.27
+N: [2] $\Lambda$ (1115.7) $\to p$ (938.3) $+\pi^-$ (139.6). Find $Q$ in MeV. = 37.8 ~ 0.15
+N: [2] Muons live 2.197 µs. Find the width $\Gamma=\frac\hbar\tau$ in $10^{-10}$ eV. Give your answer to 3 significant figures. = 2.9959 ~ 0.006
+N: [2] The $\Delta$ has a width of 117 MeV. Find its lifetime in $10^{-24}$ s. Give your answer to 3 significant figures. = 5.62564 ~ 0.006
+C: [1] Which is no hadron? | proton | pion | *muon | neutron | A lepton.
+C: [1] The antiproton consists of | $uud$ | *$\bar u\bar u\bar d$ | $u\bar u$ | $udd$ | Charge $-1$.
+C: [2] $n\to p+e^-+\nu_e$ is wrong, because | charge fails | *lepton number fails: it must be $\bar\nu_e$ | $B$ fails | energy fails | $0\ne1+1$.
+C: [2] The free proton is stable, because | it is charged | *it is the lightest baryon | quarks are eternal | it is small | There is nothing to decay into.
+C: [2] A particle lives $8\cdot10^{-17}$ s. It decays | strongly | *electromagnetically | weakly | not at all | The neutral pion.
+C: [2] Two quarks pulled apart become | free quarks | *two or more hadrons | photons only | leptons | Jets.
+C: [2] In beta decay of the neutron | an up becomes a down | *a down becomes an up and sends out a $W^-$ | a gluon decays | a quark vanishes | $udd\to uud$.
+X: [2] A particle of mass $M$ at rest decays into two photons. Find the energy of each. (in M,c) = M*c^2/2
+X: [2] A hadron has $a$ up and $b$ down quarks (no others). Find its charge. (in a,b) = (2*a-b)/3
+Q: [4] $K^-+p\to\Omega^-+K^++K^0$. Check it with quarks ($K^-=s\bar u$).
++ left: $s\bar u+uud$ :: uud|s\bar u|left
++ right: $sss+u\bar s+d\bar s$ :: sss|right
++ charge 0 and 0, $B$ 1 and 1 :: charge|0
++ strangeness $-1$ and $-3+2$: conserved, strong :: strange|-1|-3|strong
+A: Left: $s\bar u$ and $uud$. $u$ and $\bar u$ destroy each other; $s,u,d$ remain. Right: $sss,\ u\bar s,\ d\bar s$: two pairs $s\bar s$ have been made, $s,u,d$ remain. Charge 0 on both sides, baryon number 1, strangeness $-1$. So the strong force can do it. In this way the $\Omega^-$ was found in 1964.
+Q: [3] What is the evidence that protons consist of smaller parts?
++ electrons bounce back at large angles :: large angle|bounce|scatter|back
++ point-like, hard centres, as with Rutherford :: point|hard|Rutherford|small
++ patterns of hadrons, magnetic moment, $R$ :: pattern|moment|R|family|jets
+A: If one shoots very fast electrons at protons, some are thrown back at large angles, more than a soft ball could do: there are small hard centres inside. The families of hadrons fit exactly if they are built from quarks with charges $\pm\frac13,\frac23$. And at high energy one sees jets, the traces of quarks that were struck.
+
+
+== pn-3-2
+S: To see something small you need a large machine. Under the fields near Geneva two beams of protons run in opposite directions, 11 000 times a second round a ring of 27 kilometres, colder than space, and in the middle they hit each other. Each proton has the energy of a flying mosquito. Yet for an instant it is as hot as a trillionth of a second after the beginning of the world.
+<<<
+## Energy to make things
+!thm Two reasons | (1) Detail: to see the size $d$ you need $pc\gtrsim\frac{\hbar c}d$, $\hbar c=197$ MeV fm. (2) Mass: new particles need $E=mc^2$ **in the centre of mass**.
+!def Invariant | $s=(E_1+E_2)^2-(\mathbf p_1+\mathbf p_2)^2c^2$ is the same for everybody. $\sqrt s$ is the energy that can become mass.
+### Worked example 1: why two beams?
+Protons of 6800 GeV. Find $\sqrt s$ (a) on a proton at rest, (b) on a second beam.
+Step 1. (a) $s=2m^2c^4+2E\,mc^2\approx2\cdot6800\cdot0.938$: $\sqrt s=113$ GeV.
+Step 2. (b) $\mathbf p$ cancels: $\sqrt s=13\,600$ GeV. A hundred times as much.
+Step 3. If a car hits a parked car, both slide on, and most of the energy stays in the motion. In a head-on crash everything goes into the damage.
+### Worked example 2: the antiproton machine
+In 1955 Berkeley wanted to make antiprotons: $p+p\to p+p+p+\bar p$ on a target at rest. Which energy did it need?
+Step 1. At the threshold all four are at rest in the centre of mass: $\sqrt s=4m$.
+Step 2. $2m^2+2Em=16m^2$: $E=7m$, kinetic energy $6m=5.63$ GeV.
+Step 3. The machine, the Bevatron, was built for 6.2 GeV. Not by chance.
+!thm Rings | A magnet of field $B$ keeps charge $e$ on the radius $r$ if $p[\text{GeV}/c]=0.3\,B[\text{T}]\,r[\text{m}]$. On a bend light charges radiate: loss per turn $\propto\frac{E^4}{m^4r}$.
+### Worked example 3: the ring near Geneva
+$E=6800$ GeV, $B=8.1$ T. Find the radius. Why are there protons in it and not electrons?
+Step 1. $r=\frac{6800}{0.3\cdot8.1}=2800$ m. (Magnets fill two thirds of the ring.)
+Step 2. An electron is 1836 times lighter: it would radiate $1836^4\approx10^{13}$ times as much. No power station could feed that.
+Step 3. Therefore: electrons in straight machines or huge rings, protons for the highest energies.
+## The weak force
+!thm Weak because heavy | Forces carried by a particle of mass $M$ reach only $\frac\hbar{Mc}$. $W$: 80.4 GeV, so $\frac{0.197}{80.4}$ fm $=0.0025$ fm.
+### Worked example 4: how weak?
+Neutrinos of 1 MeV have $\sigma\approx10^{-47}$ m² on a proton. How much lead do they need to be stopped (only protons counted, $n\approx2.7\cdot10^{30}$ /m³)?
+Step 1. $\frac1{n\sigma}=\frac1{2.7\cdot10^{30}\cdot10^{-47}}=3.7\cdot10^{16}$ m.
+Step 2. That is 4 light years of lead: from here to the next star.
+Step 3. In 1956 Reines and Cowan put a tank next to a reactor, with $10^{17}$ neutrinos per second and square metre, and saw three an hour. They sent Pauli a telegram. He had bet a case of champagne that nobody would ever find them. He paid.
+!key **The mirror is broken.** In 1956 Lee and Yang asked whether the weak force looks the same in a mirror. Chien-Shiung Wu cooled cobalt to a hundredth of a degree, lined up its nuclei and counted: the electrons prefer to come out **against** the spin. In a mirror they would come out along it. Nature tells left from right. (Lee and Yang got the Nobel Prize. Wu did not.)
+### Worked example 5: neutrinos change
+Two kinds that mix with angle $\theta$ and have different masses: $P=\sin^22\theta\,\sin^2\left(1.27\,\frac{\Delta m^2[\text{eV}^2]\,L[\text{km}]}{E[\text{GeV}]}\right)$. With $\Delta m^2=2.5\cdot10^{-3}$ and $E=0.6$ GeV, where is the change greatest?
+Step 1. $1.27\cdot\frac{2.5\cdot10^{-3}L}{0.6}=\frac\pi2$.
+Step 2. $L=297$ km.
+Step 3. That is just the distance at which Japan shoots a beam of neutrinos through the ground, from Tokai to Kamioka: 295 km. And muon neutrinos disappear on the way.
+!fig {"t":"chart","x":[0,1250],"y":[0,1.15],"h":260,"lx":"distance in km","ly":"still a muon neutrino","xt":[[295,"295"],[590,"590"],[885,"885"],[1180,"1180"]],"yt":[[0.5,"½"],[1,"1"]],"c":[{"f":"1-sin(1.27*0.0025*x/0.6)^2","col":"t"}]} | They turn into another kind, and back again.
+## The Higgs
+!thm Mass from a field | Everywhere in empty space the Higgs field has the value $v=246$ GeV. Particles that feel it have mass: $m=\frac{y\,v}{\sqrt2}$, with a strength $y$ of their own. A ripple in this field is the Higgs particle, 125 GeV.
+### Worked example 6: a needle
+The LHC makes about 55 pb of Higgs particles (1 pb $=10^{-40}$ m²). In a year it collects 60 fb$^{-1}$. How many are made? In 0.23% of cases it decays into two photons. How many of these?
+Step 1. $55\,000$ fb $\cdot60$ fb$^{-1}=3.3$ million.
+Step 2. $0.0023\cdot3.3\cdot10^6=7600$, and about half of them are caught.
+Step 3. They sit on a mountain of a hundred times as many ordinary pairs of photons. Add up the energies of each pair: there is a small hump at 125 GeV. On 4 July 2012 it was large enough. Peter Higgs, 83, who had predicted it 48 years before, took a handkerchief from his pocket.
+### Going deeper: what we do not know
+The standard model is the most exact theory that people have ever had. It gives the magnetism of the electron right to twelve digits. And it is certainly not the end. It has some twenty numbers that nobody can explain: why is the top quark 340 000 times as heavy as the electron? It says nothing about dark matter, five times as much as everything in the list. It cannot say why there is matter at all and not only light. And gravity does not appear in it. At $\sqrt{\frac{\hbar c^5}G}=1.2\cdot10^{19}$ GeV gravity would be as strong as the other forces; that is a million billion times more than the LHC can do. A machine for it, built like today's, would have to be as big as the galaxy. So we need a better idea, or an accident, or somebody who asks an odd question. In physics that has always been the cheapest way.
+!exam Threshold: write $s$ once in the lab and once in the centre of mass, where all new particles rest. Then set both equal.
+>>>
+F: s=(E_1+E_2)^2-(\mathbf p_1+\mathbf p_2)^2c^2 :: the energy that counts
+F: p=0.3\,B\,r :: GeV/c, tesla, metres
+F: R=\frac\hbar{Mc} :: reach of a force
+F: P=\sin^22\theta\,\sin^2\frac{1.27\,\Delta m^2L}E :: neutrinos change
+W: Taking the beam energy for the energy available on a fixed target.
+W: Adding the lengths of momenta. They are vectors, and in head-on beams they cancel.
+W: "The Higgs gives everything its mass." Only that of the elementary particles. The proton's comes from gluons.
+N: [2] Which $pc$ in GeV is needed to see 0.01 fm? Give your answer to 3 significant figures. = 19.7327 ~ 0.06
+N: [2] Electrons and positrons of 45.6 GeV meet head-on. Find $\sqrt s$ in GeV. = 91.2 ~ 0.36
+N: [2] A proton of 400 GeV hits one at rest. Find $\sqrt s$ in GeV. Give your answer to 3 significant figures. = 27.4295 ~ 0.06
+N: [2] $\gamma+p\to p+\pi^0$: find the lowest energy of the photon in MeV for a proton at rest ($m_\pi=135.0$). Give your answer to 3 significant figures. = 144.712 ~ 0.6
+N: [2] A field of 0.5 T bends a track with $r=2$ m. Find $p$ in GeV/c. = 0.3 ~ 0.0012
+N: [2] Yukawa: a force reaches 1.4 fm. Find the mass of its carrier in MeV. Give your answer to 3 significant figures. = 140.948 ~ 0.6
+N: [2] A muon ($\tau=2.2\ \mu$s, 105.7 MeV) has 10.57 GeV. Find the mean distance it flies in km. Give your answer to 3 significant figures. = 65.9527 ~ 0.06
+N: [2] The top quark has 172.5 GeV. Find its $y$. Give your answer to 3 significant figures. = 0.991674 ~ 0.0006
+N: [2] Two photons of 80 and 60 GeV fly apart at 180°. Find the mass that made them in GeV. Give your answer to 3 significant figures. = 138.564 ~ 0.6
+C: [1] Why must the LHC be so large? | for more protons | *magnets can only bend so strongly | for cooling | it is cheaper | $r=\frac p{0.3B}$.
+C: [1] The weak force is weak at low energy, because | its charge is small | *its carriers are so heavy | neutrinos are light | it is old | At 100 GeV it is as strong as the electric one.
+C: [2] Wu's experiment showed that | energy is lost | *nature distinguishes left and right | cobalt is radioactive | neutrinos have mass | Parity is broken.
+C: [2] That neutrinos change into each other proves that they | are fast | *have (different) masses | are charged | are photons | Without mass no time passes for them.
+C: [2] In a detector missing momentum sideways hints at | an error in any case | *a neutrino or something unknown | a photon | a muon | Before the hit it was zero.
+C: [2] Muons from cosmic rays, made at 15 km, reach the ground though they live 2 µs, since | they are faster than light | *their clocks run slowly for us | the air pushes them | they are stable | Time dilation.
+C: [2] A muon is like an electron, only | without charge | *207 times as heavy | made of quarks | with another charge | "Who ordered that?" asked Rabi.
+X: [2] A beam of energy $E$ hits a target of mass $m$ at rest (both of mass $m$, $c=1$). Find $\sqrt s$. (in E,m) = sqrt(2*m*(E+m))
+X: [2] Two photons of energies $a$ and $b$ fly apart head to tail (180°). Find the mass that made them, $c=1$. (in a,b) = 2*sqrt(a*b)
+Q: [4] Cosmic protons above about $5\cdot10^{19}$ eV should be braked by the background radiation ($\varepsilon\approx10^{-3}$ eV), as they make pions. Estimate the threshold.
++ $s=m_p^2+4E\varepsilon$ (head-on) :: 4E|s=|m_p^2
++ needed $(m_p+m_\pi)^2$ :: (m_p+m|mpi|m_\pi|sum
++ $E=\frac{m_\pi(2m_p+m_\pi)}{4\varepsilon}$ :: 2m_p|/4|4\varepsilon
++ $=\frac{0.135\cdot2.01\cdot10^{18}}{4\cdot10^{-3}}\approx7\cdot10^{19}$ eV :: 6.8|7|10^{19}|10^19
+A: Head-on $s=m_p^2+4E\varepsilon$. For a pion $s=(m_p+m_\pi)^2$ is needed. So $E=\frac{m_\pi(2m_p+m_\pi)}{4\varepsilon}=\frac{0.135\cdot2.01\cdot10^{18}\text{ eV}^2}{4\cdot10^{-3}\text{ eV}}=6.8\cdot10^{19}$ eV. Such protons can only come from our cosmic neighbourhood.
+Q: [3] Why is it said that the LHC looks back to the beginning of the universe?
++ collisions reach energies like those in the first $10^{-12}$ s :: energ|temperature|hot
++ then all these particles existed freely :: particle|existed|free|made
++ one makes them again and studies the laws :: again|study|laws|recreate
+A: In the first instants the universe was so hot that each collision had the energies that the LHC reaches today. Then W, Z, Higgs and top quarks were everywhere. They have long since decayed. In the collisions they are made anew for a moment, and one can find out by which laws the hot early universe developed.
+
+
+== pn-3-3
+S: Nobody has ever seen an electron. What we see is a trail of drops, a click, a spark, a flash in a crystal. From such crumbs people read what happened in a billionth of a billionth of a second. The same crystals and the same formulas look into your body and find a tumour smaller than a pea.
+<<<
+## How particles lose energy
+!thm Charged particles | A charged particle knocks electrons off atoms. Loss per path $-\frac{dE}{dx}\propto\frac{z^2}{v^2}$: slow and highly charged ones lose most. The least, for fast ones: about 2 MeV per g/cm² of any matter.
+!key Consequence: near the **end** of its path a proton loses the most, in a sharp peak (Bragg). Photons are different: they vanish one by one, $I=I_0e^{-\mu x}$. Electrons radiate and make showers.
+### Worked example 1: a muon through you
+A cosmic muon goes through 170 cm of you, from head to foot. How much energy does it leave?
+Step 1. Density 1 g/cm³: 170 g/cm². $170\cdot2=340$ MeV.
+Step 2. It had about 4000 MeV. It flies on into the ground.
+Step 3. Through your hand goes about one every second. You have never noticed.
+!fig {"t":"chart","x":[0,20],"y":[0,1.15],"h":280,"lx":"depth in the body, cm","ly":"dose","xt":[[5,"5"],[10,"10"],[15,"15"]],"c":[{"f":"0.28+0.05*(x/15)^2+0.67*exp(-((x-15)/0.55)^2)","from":0,"to":15,"col":"red","lab":"protons","at":13.2,"dx":-28,"dy":-14},{"f":"exp(-((x-15)/0.35)^2)","from":15,"to":17,"col":"red"},{"f":"(1-0.55*exp(-x/0.7))*exp(-0.047*x)","col":"blue","lab":"X-rays","at":7,"dy":-16}],"fill":[{"f":"1.05","from":14.2,"to":15.6,"col":"t"}],"v":[]} | A tumour at a depth of 15 cm (shaded). Protons stop there; X-rays go on.
+### Worked example 2: a proton against a tumour
+A proton's range in water is roughly $R[\text{cm}]=0.0022\,E^{1.77}$ ($E$ in MeV). Which energy reaches a tumour at 15 cm? How accurately must it be set to hit within 2 mm?
+Step 1. $E=\left(\frac{15}{0.0022}\right)^{1/1.77}=147$ MeV.
+Step 2. $\frac{\Delta R}R=1.77\frac{\Delta E}E$: $\frac{0.2}{15}=1.3\%$, so $\frac{\Delta E}E=0.75\%$, about 1 MeV.
+Step 3. Behind the tumour there is nothing. This saves the healthy parts of children above all.
+## An onion for collisions
+!def Layers | From the inside: a **tracker** in a magnet (curvature gives $p$ and the sign of the charge); a **calorimeter** for electrons and photons; one for hadrons; outside, chambers for **muons**, the only charged ones that get so far. **Neutrinos** show only as missing momentum.
+### Worked example 3: who is who?
+Four traces. (a) A curved track, all energy in the first calorimeter. (b) No track, all in the first calorimeter. (c) A track, energy in the second. (d) A track right through to the outside.
+Step 1. (a) charged, showers at once: electron or positron.
+Step 2. (b) photon. (c) charged hadron, a pion or proton. (d) muon.
+Step 3. No track, energy in the second: a neutron.
+### Worked example 4: rebuild a particle
+Two muons have $(E;p_x,p_y,p_z)=(50.0;30.0,40.0,0)$ and $(48.0;-22.4,-38.4,18.1)$ in GeV. Did a $Z$ make them?
+Step 1. Sum: $E=98.0$; $\mathbf p=(7.6,1.6,18.1)$.
+Step 2. $M=\sqrt{98.0^2-7.6^2-1.6^2-18.1^2}=96.0$ GeV.
+Step 3. The $Z$ has 91.2 with a width of 2.5. This is 96: two widths off. Possible, but one event proves nothing. You need the hump made by many.
+## When is it a discovery?
+!thm Counting | $N$ random events scatter by $\sqrt N$. A signal $S$ over a background $B$ has the significance $\frac S{\sqrt B}$. Particle physics asks for **5 sigma**: a chance of 1 in 3.5 million.
+### Worked example 5: patience
+In a month you expect 100 background events and 10 from the new particle. How long must you measure for 5 sigma?
+Step 1. Now: $\frac{10}{\sqrt{100}}=1$.
+Step 2. After $n$ months: $\frac{10n}{\sqrt{100n}}=\sqrt n$. 5 sigma: 25 months.
+Step 3. To be twice as sure costs four times the time. Why so strict? Whoever looks at a thousand places finds three "3 sigma" by chance. In 2015 two experiments had a hump at 750 GeV. Within half a year 500 papers explained it. Then it vanished.
+## In the hospital
+### Worked example 6: PET
+You are given sugar with fluorine-18 ($T=110$ min), a $\beta^+$ emitter. Each positron meets an electron: two photons of 511 keV fly apart, in opposite directions. How does one find the place?
+Step 1. Two crystals flash within some nanoseconds: it happened on the line between them. Thousands of lines cross where much sugar is burnt: brain, heart, tumour.
+Step 2. If one flash comes 200 ps earlier, the place is off the middle by $\frac{c\,\Delta t}2=3$ cm.
+Step 3. Dose: 400 MBq are given. After 8 hours $2^{-480/110}=4.86\%$ is left (even less, as you also drink and go to the toilet).
+Step 4. Fluorine-18 lives so short that it must be made on the same day, with a small accelerator, often in the cellar of the hospital. Half of all accelerators in the world stand in hospitals.
+### Going deeper: Röntgen's Christmas
+On the evening of 8 November 1895 Wilhelm Röntgen darkened his laboratory in Würzburg and switched on a tube wrapped in black paper. At the other end of the room something glowed: a screen that happened to lie there. He held his hand between, and saw his bones. For seven weeks he told nobody. "If people hear of this," he told his wife, "they will say Röntgen has gone mad." On 22 December he laid her hand on a plate for fifteen minutes. She looked at the picture of her bones, with the ring on it, and said: "I have seen my death." On New Year's Day he sent the pictures to colleagues. Two weeks later doctors in several countries were looking for bullets and broken bones. He took no patent; it should belong to everyone. He got the first Nobel Prize in physics of all, in 1901, and gave the money to his university. The screen had been there by chance. That he **looked** was not.
+!exam For the invariant mass add energies and momenta (as vectors) of **all** products first. Then square. Never add masses.
+>>>
+F: M^2=\left(\sum E\right)^2-\left(\sum\mathbf p\right)^2 :: mass of what decayed ($c=1$)
+F: \frac S{\sqrt B} :: significance
+F: I=I_0e^{-\mu x} :: photons in matter
+F: -\frac{dE}{dx}\propto\frac{z^2}{v^2} :: charged particles in matter
+W: Thinking of 5 sigma as "the particle exists with 99.99997%". It says how rarely chance alone would do this.
+W: Giving photons a range. They have only a mean free path.
+W: Forgetting that both 511 keV photons are needed.
+N: [2] $\mu=0.10$ /cm for tissue. Which share of X-rays gets through 20 cm? Give your answer to 3 significant figures. = 0.135335 ~ 0.0006
+N: [2] Lead has $\mu=1.6$ /cm for these photons. Find the thickness that halves them, in cm. Give your answer to 3 significant figures. = 0.433217 ~ 0.0006
+N: [2] An alpha and a proton have the same speed. How many times as much does the alpha lose per path? = 4 ~ 0.016
+N: [2] Find the energy for a proton range of 8 cm, in MeV. Give your answer to 3 significant figures. = 102.725 ~ 0.6
+N: [2] $S=30$, $B=225$. Find the significance. = 2 ~ 0.008
+N: [2] In a month: $S=4$, $B=16$. How many months for 5 sigma? = 25 ~ 0.1
+N: [2] Two photons, 511 keV each: find the mass that made them in MeV. Give your answer to 3 significant figures. = 1.022 ~ 0.006
+N: [2] In a PET scanner the second flash comes 0.50 ns after the first. How far from the middle, in cm? Give your answer to 3 significant figures. = 7.495 ~ 0.006
+N: [2] Particles with $(E;p_x,p_y)=(5;3,0)$ and $(5;0,3)$ GeV come from one. Find its mass in GeV. Give your answer to 3 significant figures. = 9.05539 ~ 0.006
+C: [1] Which particle reaches the outermost layer? | electron | photon | *muon | proton | It neither showers nor feels the strong force.
+C: [1] A track bends the other way than an electron's. The particle | is lighter | *has positive charge | is faster | is neutral | Magnet.
+C: [2] A straighter track means | less energy | *more momentum | more charge | more mass only | $r=\frac p{0.3B}$.
+C: [2] Protons are better than X-rays for some tumours, because | they are cheaper | *they give off most of their energy at a depth one can choose | they are heavier | they do no harm at all | Bragg peak.
+C: [2] You look at 1000 places in your data and find one with 3 sigma. This is | a discovery | *to be expected by chance | impossible | an error | About 1 in 740 for each place.
+C: [2] In X-ray pictures bones are white, because | they glow | *calcium absorbs more ($\approx Z^3$ or $Z^4$) | they are hard | they are thick | Fewer photons reach the plate.
+C: [2] The world wide web was invented in 1989 | at a bank | *at CERN, so that physicists could share data | by the army | by a telephone company | Tim Berners-Lee.
+X: [2] Signal $s$ and background $b$ per month: find the months needed for 5 sigma. (in s,b) = 25*b/s^2
+X: [2] Two photons with energies $a$, $b$ and the angle $t$ between them: find the mass that made them ($c=1$). (in a,b,t) = sqrt(2*a*b*(1-cos(t)))
+Q: [4] Show that one photon alone can never turn into an electron–positron pair in empty space.
++ photon: $E^2-p^2=0$ :: 0|massless|zero
++ pair: $E^2-p^2\ge(2m)^2$ :: 2m|4m^2|at least
++ invariant mass is conserved :: conserv|same|invariant
++ so a nucleus must take up momentum :: nucleus|momentum|recoil
+A: The invariant $E^2-p^2$ is the same before and after. For a photon it is 0. For a pair it is at least $(2m_e)^2$, as in the frame where they rest together. Contradiction. Near a nucleus, which takes up some momentum, it is possible.
+Q: [3] Give two examples of how particle physics came into everyday life or medicine.
++ X-rays, CT, PET :: x-ray|ct|pet|scan
++ treatment with protons or electrons :: proton|treat|therap|tumour|cancer
++ web, superconducting magnets, sterilising, dating :: web|magnet|steril|smoke|dating
+A: PET scanners use antimatter to find tumours, and accelerators treat them with X-rays, electrons or protons. The magnets of MRI scanners use wires that were developed for accelerators. And the world wide web was invented at CERN, so that physicists in many countries could share their data.
