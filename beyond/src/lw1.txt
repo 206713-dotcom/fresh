@@ -1,0 +1,497 @@
+# Fresh Beyond, Law.
+
+== lw-1-1
+S: On a sign in the park it says: "No vehicles in the park." A child on a scooter? An ambulance? A statue made of a real tank? You have read six words and are already in the middle of what lawyers do all day. The answer is not on the sign. But not every answer is as good as every other.
+<<<
+This course uses mostly the law of **England and Wales**, whose way of thinking has spread to Malaysia, India, Australia, Canada and the United States. It teaches thinking and is not legal advice; laws change, and other countries decide differently.
+## Where law comes from
+!def Sources | **Acts** of Parliament; **regulations** made under them; the **common law**: what judges have decided, case by case, since the 12th century; the **constitution** (in Malaysia or the USA a document above all others; in Britain spread over many).
+!thm Precedent | Similar cases must be decided alike. A court is bound by the **reason** of a decision (*ratio decidendi*) of a higher court, not by its remarks in passing (*obiter dicta*). To get away, one must **distinguish**: show a difference that matters.
+!fig {"t":"draw","h":270,"e":["box 150 14 180 40 red |Supreme Court","box 150 80 180 40 gold |Court of Appeal","box 40 146 170 40 blue |High Court","box 270 146 170 40 blue |Crown Court","box 40 212 170 40 green |County Court","box 270 212 170 40 green |Magistrates","line 240 54 240 80 dim","line 200 120 125 146 dim","line 280 120 355 146 dim","line 125 186 125 212 dim","line 355 186 355 212 dim","text 60 74 dim |binds below","text 90 136 dim |civil","text 398 136 dim |criminal"]} | The courts of England and Wales, simplified. What is decided above binds below.
+### Worked example 1: how far does a snail reach?
+In 1932 the highest court held: a maker of ginger beer in a dark bottle owes care to the drinker who cannot look inside. Three later cases: (a) underpants with a chemical that makes the skin burn; (b) a lift badly repaired; (c) a bottle the drinker had held up to the light and seen the snail in. Does the rule hold?
+Step 1. State the reason of the decision **at the right width**. "Makers of ginger beer" is too narrow, "everyone is liable for everything" too wide. "Who makes something that reaches the user unchecked owes care."
+Step 2. (a) Yes (decided so in 1936, for woollen pants). (b) Yes: repairers too. (c) No: he could check, and did.
+Step 3. This is the craft: how wide is the rule? Both sides argue about it.
+## Reading an Act
+### Worked example 2: vehicles in the park
+Take the literal, the absurd and the purposive reading for: ambulance on a call, bicycle, tank as a monument.
+Step 1. **Literal**: a vehicle carries people. Ambulance: out. Tank: well …
+Step 2. **Golden rule**: not to the point of absurdity: let the ambulance in.
+Step 3. **Purpose**: what is the rule for? Quiet, safety. Bicycle: argue about it. Tank without an engine: harmless.
+Step 4. Two brackets help: "cars, lorries **and other vehicles**": *other* means of the same kind (*ejusdem generis*). And criminal laws are read narrowly: in case of doubt for the accused.
+### Worked example 3: the grandson who could not wait
+New York, 1889. Elmer, 16, poisons his grandfather so that he cannot change his will. By the letter of the law of wills Elmer inherits. Does he?
+Step 1. For: the Act says nothing about murder. Judges must not write laws. He is being punished already.
+Step 2. Against: No Act stands alone. "No one shall profit by his own wrong" lies beneath all law. Parliament would have said so if anyone had asked.
+Step 3. He got nothing (*Riggs v Palmer*). Is law then only what is written down, or also the principles beneath it? The theorists Hart and Dworkin fought about this for thirty years.
+## How one argues
+!key **IRAC.** **I**ssue: what is the question? **R**ule: which one, from where? **A**pplication: fact by fact, both sides. **C**onclusion. 80% of the marks are in A.
+!def Standard of proof | Criminal: "beyond reasonable doubt", so that one is **sure**. Civil: "more likely than not", over 50%. The burden is on the one who claims.
+### Worked example 4: what is a wrong verdict worth?
+Convict if the chance $p$ of guilt is high enough. An innocent person in prison is $k$ times as bad as a guilty one free. From which $p$?
+Step 1. Convicting costs $(1-p)k$, acquitting $p$. Convict if $p>k(1-p)$: $p>\frac k{k+1}$.
+Step 2. Blackstone, 1760s: "better that ten guilty persons escape than that one innocent suffer": $\frac{10}{11}=90.9$%.
+Step 3. Civil: both mistakes are equally bad, $k=1$: 50%. The two standards are one formula.
+### Worked example 5: twelve heads
+Each of 12 jurors is right with 80%, independently. What is the chance that at least 10 are right (the English majority rule)? And what if they talk?
+Step 1. $\sum_{10}^{12}\binom{12}k0.8^k0.2^{12-k}=55.8$%.
+Step 2. That at least 10 are **wrong**: $4.53\times10^{-4}$%: practically never.
+Step 3. They talk, so they are not independent. That can help (someone noticed something) or hurt (the loudest wins).
+### Going deeper: three words in Magna Carta
+In June 1215 a king who had lost his money, his war and his barons put his seal to a peace treaty on a meadow by the Thames. Most of its 63 clauses are about fish weirs, widows and the debts of people long dead. It held for ten weeks; then the pope declared it void. But in the middle there stood: "No free man shall be seized or imprisoned … except by the lawful judgment of his equals or by the law of the land. To no one will we sell, to no one deny or delay right or justice." It was meant for barons. Lawyers did what they do: they read it more **widely**. Four hundred years later Edward Coke held it up to a king who thought himself above the law. In the 18th century it crossed the ocean and got into the American constitution. In 1772 a man named James Somerset stood before Lord Mansfield in London: he had been bought in Virginia, had run away, been caught, and lay in chains on a ship to Jamaica. The judge had tried for months to get the parties to settle. Then he read out: slavery is so odious that nothing can support it but a written law. There is none in England. "The black must be discharged." Nobody could show him the statute; and that was enough.
+!exam First the **strongest** argument of the other side, and then why yours is better all the same. Whoever leaves it out has not seen it, thinks the examiner.
+>>>
+F: p>\frac k{k+1} :: how sure one must be
+F: \text{ratio}\ \text{binds},\ \text{obiter}\ \text{does not} :: precedent
+F: I\to R\to A\to C :: how to write it
+W: "It is unjust, so it is not the law", or the other way round.
+W: Copying out the facts instead of using them.
+W: Stating the rule of a case without its reason.
+N: [1] An innocent one in prison counts as 4 guilty ones free. From which % does one convict? = 80 ~ 0.32
+N: [2] From $p>95\%$ on. What $k$ is behind this? = 19 ~ 0.076
+N: [2] 3 judges, each right with 0.7, majority. Find the chance of a right decision in %. = 78.4 ~ 0.31
+N: [2] 5 judges with 0.7, majority. In %? Give your answer to 3 significant figures. = 83.692 ~ 0.06
+N: [2] 12 jurors, each votes guilty with 90%. Chance that all 12 do, in %? Give your answer to 3 significant figures. = 28.243 ~ 0.06
+N: [2] And if 10 are enough? Give your answer to 3 significant figures. = 88.913 ~ 0.06
+N: [2] A claimant must prove two independent facts, each 70% likely. How likely are both, in %? = 49 ~ 0.2
+N: [2] A claim of £10 000 wins with 60%; the loser pays costs of £4000 in all (both sides). Expected value for the claimant? = 4400 ~ 18.0
+N: [2] From which chance (%) is suing for £10 000 at £4000 costs worth it? Give your answer to 3 significant figures. = 28.5714 ~ 0.06
+C: [1] A decision binds through | its result | *its reason | its date | its remarks | Ratio decidendi.
+C: [1] In a criminal trial must prove | the accused | the judge | *the prosecution | the jury | Burden of proof.
+C: [2] A High Court judge thinks a Supreme Court decision wrong. They must | ignore it | *follow it or show that this case differs | ask Parliament | resign | Distinguish.
+C: [2] "Dogs, cats and other animals": a goldfish? By *ejusdem generis* | clearly yes | *probably not, since pets with fur that walk about are meant | only if large | never | Of the same kind.
+C: [2] Someone was acquitted. This means | he is innocent | *guilt was not proved so that one was sure | the police lied | he must pay | "Not guilty".
+C: [2] After an acquittal in a criminal court the victim sues for damages and wins. This is | impossible | a mistake | *possible: 50% are enough here | double punishment | Two standards.
+C: [2] A law punishes from today what was allowed yesterday, for yesterday. This breaks | precedent | *that nobody is punished without a law at the time | Magna Carta's fish weirs | nothing | One must be able to know it.
+X: [2] An innocent convicted is $k$ times as bad as a guilty one free. From which chance does one convict? (in k) = k/(k+1)
+X: [2] Claim $D$, loser pays costs $C$. From which chance is suing worth it? (in C,D) = C/(C+D)
+Q: [4] "Dogs must be kept on a lead." A blind woman comes with a guide dog in a harness; a boy with a wolf without one; a man carries his dog. Argue each one briefly with word and purpose.
++ purpose: safety of others, control :: safety|purpose|control|protect
++ harness: under control; literally perhaps not a lead :: harness|control|literal
++ wolf: not a dog literally, purpose applies all the more :: wolf|purpose|more
++ carried: under control, purpose met :: carr|control|met
+A: The purpose is that nobody is frightened or bitten: the dog must be under control. Guide dog: the harness is, strictly, not a lead, but it does the same; allowed. Wolf: by the letter it is no dog, but the danger is greater; by the purpose forbidden, though if a **fine** is at stake one reads narrowly. Carried dog: no lead, but fully under control; by the purpose allowed.
+Q: [3] Why should a court follow its earlier decisions even if it now thinks one of them wrong?
++ like cases alike: fairness :: alike|fair|equal|same
++ people have relied on it / foreseeable :: rely|relied|plan|foresee|certain|predict
++ limits power of the judge; Parliament can change it :: judge|parliament|power|arbitrary
+A: Whoever stands in court today is to be treated like the one yesterday. People make contracts and plans according to what the courts have said, and must be able to rely on it. And it binds the judge: not their taste decides but the law. If the rule is really bad, a higher court or Parliament can change it.
+
+
+== lw-1-2
+S: In 1892 a London firm advertised: £100 to anyone who catches the flu in spite of using our Smoke Ball; and to show we mean it, we have put £1000 in the bank. Mrs Carlill sniffed three times a day for two months and got the flu. "Only advertising!" said the firm. On that sentence and its answer hangs everything that you have ever bought.
+<<<
+## When is there a contract?
+!thm Four things | **Offer** + **acceptance** + **consideration** (each gives something) + the **intention** to be bound. No paper is needed: you make several a day.
+### Worked example 1: Mrs Carlill
+The firm says: (a) just talk; (b) one cannot contract with the whole world; (c) she never told us that she accepted; (d) we got nothing for it. Answer.
+Step 1. (a) The £1000 in the bank: it was meant seriously. (b) One can make an **offer** to all; the contract is with whoever does it. (c) With "do this and you get" doing it is enough. (d) She went to the trouble, and they sold more.
+Step 2. She got her £100. She lived to be 96. (*Carlill v Carbolic Smoke Ball Co*, 1893.)
+!def Invitation to treat | Goods in the window, price tags, most advertisements are no offers but invite **you** to make one. The contract is made at the till.
+### Worked example 2: the television for £3.99
+A shop's website shows a £399 television for £3.99. You click "buy". Must they deliver?
+Step 1. The page is an invitation; your click the offer. The mail "we have received your order" is not yet acceptance, if the terms say so.
+Step 2. If they do accept, there is still: a mistake that you **knew** of does not bind.
+Step 3. A shop often sends the thing all the same, because a bad name costs more.
+### Worked example 3: letters crossing
+Mon: A posts an offer. Tue: A posts "I take it back". Wed: B gets the offer and posts "yes". Thu: B gets the withdrawal. Fri: A gets the yes. Contract?
+Step 1. The withdrawal works only when it **arrives** (Thu). Acceptance by post already when it is **posted** (Wed), a rule from 1818.
+Step 2. Contract since Wednesday. For e-mail it is arrival instead.
+Step 3. And if B writes "Yes, but for £50 less"? A **counter-offer**: it kills the first one.
+!def Consideration | It need not be fair, only something: one pound for a house will do. But a promise of a present binds nobody (except as a deed, signed before a witness).
+### Worked example 4: father and son
+"If you wash the car, you get £10." The son washes it. And: "I'll give you £10, just like that." And: someone under 18 buys a computer game, or an engagement ring.
+Step 1. Families are presumed not to want to go to court. Firms the opposite.
+Step 2. Present: does not bind.
+Step 3. Under 18 one is bound by contracts for **necessaries** (food, clothes, training), otherwise hardly. Whoever lends money to a child does so at their own risk.
+## What does it say?
+!def Terms | What was agreed, and what the law adds: goods must be as described, of **satisfactory quality**, fit for purpose. (In Britain since 2015: 30 days money back, then repair or replacement.) Unfair small print does not bind a consumer.
+!def Misrepresentation | A false statement of **fact** that led you into the contract: you can get out. Praise ("the best car in the world") is no fact. As a rule one need not mention faults unasked, but one must not lie or hide them.
+### Worked example 5: too late a sign
+You pay at the hotel desk. In the room hangs a sign: "Not liable for theft". Your coat is stolen. Does the sign count?
+Step 1. The contract was made at the desk. What comes afterwards is not in it (*Olley v Marlborough Court*, 1949).
+Step 2. The harsher a clause is, the more clearly must it be shown. One judge: some would need red ink with a red hand pointing to it.
+## If it is broken
+!thm Damages | One is to be put where one would stand **had the contract been kept**. Only losses that both could foresee (*Hadley v Baxendale*, 1854), and only what one could not have avoided.
+### Worked example 6: the cancelled band
+You hire a band for £800. They cancel. The only other one costs £1100. You have printed posters for £100 (still usable). A film producer would have been in the audience, who might perhaps have made you famous. What do you get?
+Step 1. $1100-800=£300$. The posters are still good: nothing. You save the 800.
+Step 2. The producer: too uncertain, and the band did not know of it.
+Step 3. If you could have had one for £950 but took the dear one: only 150.
+### Worked example 7: is breaking it allowed?
+A sells B a machine for £1000, worth £1200 to B; making it costs A £800. Then C offers A £1700. What is best for all?
+Step 1. A sells to C, pays B $1200-1000=£200$: A has $1700-800-200=£700$ instead of 200, B is as well off as with the machine, C has it.
+Step 2. "Efficient breach". Economists love it. Others say: a promise is a promise, and in Germany B can insist on the machine itself.
+!fig {"t":"draw","h":170,"e":["box 20 30 120 44 blue |B gets £200","box 180 30 120 44 green |A keeps £700","box 340 30 120 44 gold |C has it","box 20 110 120 40 dim |B: +200","box 180 110 120 40 dim |A: +200","text 400 135 dim |C: nothing","text 240 14 t |breaks the contract and pays","text 240 98 red |keeps it"]} | What each has in the end. Nobody is worse off if the damages are right.
+### Going deeper: a ship called Peerless
+In 1864 a merchant in Liverpool bought 125 bales of cotton, "to arrive ex Peerless from Bombay". There were two ships called *Peerless*, both from Bombay; one sailed in October, the other in December. The buyer meant the first, the seller the second. In between the price had fallen. Whose cotton is it? One can turn it over as one likes: both had said the same words, signed the same paper, neither had lied, and they had **not agreed**. The buyer did not have to pay. Generations of law students have turned it over since, for this one little case asks everything: does it count what people think, or what they say? The law's answer is: what a sensible person would have to think that you mean. If in doubt, imagine someone on a bus. English judges even had a name for him: "the man on the Clapham omnibus". (He was joined in the end by a woman.) Only when even this passenger shrugs his shoulders, as with *Peerless*, does the contract vanish into thin air. Since then ships in contracts are given with name, owner and date.
+!exam Go through it in order: offer? withdrawn? accepted, in the same terms? something for something? meant seriously? Then content, breach, damages.
+>>>
+F: \text{offer}+\text{acceptance}+\text{consideration}+\text{intention} :: contract
+F: \text{damages}=\text{as if kept}-\text{as it is} :: expectation
+W: "It was only spoken, so it does not count." It counts; it is only hard to prove.
+W: Taking a price tag for an offer.
+W: Claiming every loss that somehow followed.
+N: [1] A builder for £5000 lets you down; the next costs £6200. Find the damages in £. = 1200 ~ 4.8
+N: [2] You could have had one for £5700 but took the dear one. = 700 ~ 2.8
+N: [2] A seller lets 100 t of wheat at £180 go undelivered; market price that day £215. How many £? = 3500 ~ 14.0
+N: [2] A buyer does not take a car for £9000; the dealer sells it for £8200 and has £150 extra costs. = 950 ~ 3.8
+N: [2] A sells to B for £500, costs £300. C offers £900; to B the thing is worth £650. How much does A gain by breaking, compared with keeping? = 250 ~ 1.0
+N: [2] A chance of 1 in 5 of a prize of £1000 has been lost through the breach. What do courts often give? = 200 ~ 0.8
+N: [2] "£100 for each day late", 23 days late, at most £2000. How much? = 2000 ~ 8.0
+N: [2] Of 40 000 buyers 2% see the wrong price of £4 instead of £400 and all get it. Loss to the shop, in £1000? Give your answer to 3 significant figures. = 316.8 ~ 0.6
+N: [2] Deposit £300 on £3000; the buyer pulls out; the seller's loss is £120. How many £ must be given back if the deposit is a penalty? = 180 ~ 0.72
+C: [1] Goods in a shop window are | an offer | *an invitation | a contract | a gift | Till.
+C: [1] "Yes, but only for £80" is | acceptance | *a new offer | a contract at £80 | nothing | Counter-offer.
+C: [2] You find a dog, bring it back, and then hear of the reward of £50. Strictly you have | a contract | *no claim, since you did not know of the offer | half | a duty to wait | One cannot accept what one does not know.
+C: [2] A firm promises more pay to a worker for what they must do anyway. The classic difficulty is | intention | *consideration | offer | writing | Something for something.
+C: [2] "This car has done 30 000 miles", in truth 130 000. This is | praise | *a false statement of fact | small print | allowed | One can get out.
+C: [2] A pop star refuses to sing. The court | forces them to | *gives money, and may forbid them to sing elsewhere | does nothing | sends them to prison | Nobody is forced to work.
+C: [2] A concert hall burns down before the concert, nobody's fault. The contract | binds: damages | *ends for both sides | is moved | was void from the start | Frustration, *Taylor v Caldwell*.
+X: [2] Price $P$, replacement $R$, avoidable part $a$. Find the damages. (in P,R,a) = R-P-a
+X: [2] A sells to B at $P$, worth $V$ to B, cost $c$. From which offer of C on is breaking worth it for A? (in V) = V
+Q: [4] Mia puts online: "Bike, £120, first come first served." Tom writes: "I'll take it!" An hour later Ali offers £150 and gets it. Has Tom a claim? Argue both sides.
++ advertisement normally invitation to treat :: invitation|advert
++ then Tom's message is the offer, not accepted :: Tom|offer|not accepted
++ against: "first come first served" sounds like a binding offer :: first come|binding|serious|definite|unilateral
++ if a contract: damages = same bike elsewhere − £120 :: damages|difference|replacement|£30
+A: As a rule an advertisement is only an invitation; then Tom has made an offer, Mia never said yes, and may sell to Ali. But "first come first served" sounds as if she wanted to be bound to the first: a definite offer, which Tom accepted. In a similar American case about fur coats the court saw it so. Then Tom gets the difference to a similar bike, perhaps £30. I think Tom has the better case, though it is close.
+Q: [3] Why does the law not give damages for losses that nobody could foresee?
++ he could not reckon with it / price it in :: price|reckon|know|insur
++ risk belongs to the one who knows of it: tell the other :: tell|inform|knows|warn
++ otherwise nobody would dare to make contracts :: nobody|dare|dear|expens|unlimited
+A: Whoever makes a contract weighs what a breach could cost and sets the price by it. For a loss that only the other knows of he cannot do so. If something enormous hangs on it, that party should say so; then one can take more care, ask for more or insure it. Otherwise every small job would carry an unlimited risk.
+
+
+== lw-2-1
+S: On a Sunday in August 1928 May Donoghue's friend buys her a ginger beer in a café in Paisley. The bottle is dark. When the friend pours out the rest, a decomposed snail floats out. She has no contract; her friend paid. The poorest claimant imaginable, against a manufacturer. It becomes the most famous case of the English-speaking world.
+<<<
+## Neighbours
+!thm Negligence | (1) **Duty** of care; (2) **breach**: less care than a sensible person; (3) **causation**: without it, no harm; (4) harm of a kind one could **foresee**.
+!key **The neighbour** (Lord Atkin, 1932). "You must take reasonable care to avoid acts or omissions which you can reasonably foresee would be likely to injure your neighbour. Who, then, in law, is my neighbour? … persons who are so closely and directly affected by my act that I ought reasonably to have them in contemplation."
+### Worked example 1: the drowning child
+You walk past a shallow pond in which a strange child is drowning. You could save it without danger, and go on. Do you have to pay?
+Step 1. In English law: **no**. There is no general duty to help. (In France and Germany it is a crime.)
+Step 2. Unless you are the parent, the lifeguard, the one who pushed it in, or you began and gave up.
+Step 3. Law and morality are two circles that overlap. They are not the same.
+## How much care?
+!thm Hand's formula (1947) | With the chance $P$, the size $L$ of the loss and the burden $B$ of the precaution: careless is whoever leaves out something with $B<PL$.
+### Worked example 2: the barge
+A barge breaks loose with a chance of 2% a year; the loss would be £400 000. A guard costs £6000 a year. Careless without one? And with two guards (another £6000, chance 0.8%)?
+Step 1. First: $0.02\cdot400\,000=8000$; the guard (let it fall to 0.9%) saves $0.011\cdot400\,000=4400$.
+Step 2. $4400<6000$: not careless! Only what the precaution **saves** counts, not the whole $PL$.
+Step 3. The second: 0.1% = £400 for £6000: certainly not. One thinks at the margin.
+!fig {"t":"chart","x":[0,10.5],"y":[0,21],"h":300,"lx":"care (£1000)","ly":"cost (£1000)","xt":[[2,"2"],[4,"4"],[6,"6"],[8,"8"]],"yt":[[5,"5"],[10,"10"],[20,"20"]],"c":[{"f":"x","from":0,"to":10,"col":"blue","lab":"care","at":7.6,"dx":10,"dy":24},{"f":"18*exp(-0.5*x)","from":0,"to":10,"col":"gold","lab":"accidents","at":6.4,"dx":6,"dy":-12},{"f":"x+18*exp(-0.5*x)","from":0,"to":10,"col":"red","lab":"both","at":1.4,"dx":24,"dy":-10}],"pts":[{"x":4.394,"y":6.394,"lab":"best","dx":-4,"dy":-14,"drop":1}]} | More care costs more and saves less and less. Not zero accidents is the goal, but the lowest point of the red curve.
+### Worked example 3: cricket balls
+In about 30 years six balls had flown out of the ground into the quiet road. The seventh hit Miss Stone (*Bolton v Stone*, 1951). Careless? And if a **blind** man falls into a hole in the pavement that sighted people see?
+Step 1. Tiny chance, a high fence already there: no. Reasonable people weigh how large a risk is, said Lord Reid.
+Step 2. Blind man: yes. One must reckon with blind people; in a city there are some.
+Step 3. Beginners are measured by the skill of all: a learner driver must drive like a driver (*Nettleship v Weston*, 1971). A doctor like a doctor.
+## Was it that?
+### Worked example 4: but for
+A night watchman drinks tea with arsenic in it, goes to hospital, is sent away without being looked at, and dies. The doctors say: even at once treated he would have died. Is the hospital liable?
+Step 1. Careless? Yes. **But for** the carelessness would he be alive? No.
+Step 2. Not liable (*Barnett*, 1969).
+### Worked example 5: the lost chance
+A boy falls from a tree. Correctly treated at once he would have had a 25% chance of recovering fully; the hospital overlooks the break. Does he get a quarter of the damages, or nothing?
+Step 1. "More likely than not": 25% < 50%, nothing (*Hotson*, 1987). With 51% he would have got **everything**.
+Step 2. A quarter each time would be fairer on average: 100 such boys, 25 really harmed. All or nothing gives 0.
+Step 3. And several factories, any one of whose asbestos can have been the cause? There the courts made an exception (*Fairchild*, 2002): otherwise all would get away.
+### Worked example 6: who pays how much?
+Damage £50 000; the injured cyclist was without light, 30% to blame himself. The driver was 45, a lorry driver 25. How much does each pay?
+Step 1. The cyclist bears 15 000. Driver $22\,500$, lorry $12\,500$.
+Step 2. If the lorry driver has no money, in English law the car driver pays the whole 35 000, and may try to get it back.
+### Worked example 7: a life in pounds
+Someone of 30 can no longer work: £28 000 a year for 35 years. How much **today**, at a net interest of 0.5%?
+Step 1. $28\,000\cdot\frac{1-1.005^{-35}}{0.005}=£8.97\times10^{5}$. Not $35\cdot28\,000$, because the money earns interest.
+Step 2. At −0.25% (as fixed in England from 2019 to January 2025) it is over a million. A politician moves a decimal point and insurers lose billions in an afternoon.
+### Going deeper: the snail that nobody saw
+Nobody has ever proved that there was a snail. The House of Lords decided on the question: **suppose** it is true, would she have a claim? Three to two. For a hundred years the rule had been that without a contract the maker owes you nothing; one could see no end to it otherwise, said the two. Lord Atkin was a man with eight children from Aberdovey, and it is said that he tried the matter on them at Sunday lunch: who is my neighbour? In the Bible it is a lawyer, of all people, who asks this question, and gets for an answer the story of the Samaritan. That sentence he put into the law, only with a fence round it: not everyone, but whoever I must reckon with. When the case came back to Scotland to find out about the snail, Mr Stevenson, the maker, had died. His heirs paid £200 instead of the 500 claimed. May Donoghue, a shop assistant who had lost three children at birth and lived separated from her husband, had fought through three courts as a *pauper*: she had to swear that she did not own five pounds in the world. Today each car recall, each allergy warning and each seat belt comes in a straight line from her glass. In Paisley there is a bench in her memory.
+!exam Four headings: duty, breach, causation, foreseeable. Mostly **one** of them is the crux. Say so and spend your time there.
+>>>
+F: B<\Delta P\cdot L\Rightarrow\text{careless} :: Hand's formula at the margin
+F: \text{without the mistake}\to\text{no harm?} :: but for
+F: PV=C\,\frac{1-(1+r)^{-n}}r :: earnings lost, today
+W: "Something bad happened, so somebody was careless."
+W: Judging with hindsight. What counts is what one could know then.
+W: Deciding causation before breach has been shown.
+N: [1] Chance 3%, loss £200 000. Find $PL$ in £. = 6000 ~ 24.0
+N: [2] A railing for £900 lowers the chance of an accident of £150 000 from 1% to 0.2%. How many £ does it save on average? = 1200 ~ 4.8
+N: [2] Damages £80 000, 35% own fault. How much does one get? = 52000 ~ 210.0
+N: [2] Two are liable for 60 000 in the ratio 2 : 1. How much does the first pay? = 40000 ~ 160.0
+N: [2] £20 000 a year for 30 years at 1%: today's value in £? Give your answer to 3 significant figures. = 516154.0 ~ 600.0
+N: [2] A screen misses a disease in 40 of 1000. With care it would be 15. How many of 100 000 are harmed by carelessness? = 2500 ~ 10.0
+N: [2] $18e^{-x/2}+x$ is smallest at which $x$? Give your answer to 3 significant figures. = 4.39445 ~ 0.006
+N: [2] Healing chance falls from 60% to 20% through the mistake. By how many percentage points? = 40 ~ 0.16
+N: [2] Damage £30 000. "Proportional" courts with a chance of 40% that it was the defendant: how many £? = 12000 ~ 48.0
+C: [1] Donoghue could not sue the café owner for breach of contract, since | he was poor | *her friend had made the contract | the snail was dead | it was Sunday | No contract with her.
+C: [1] "But for" asks for | guilt | *the cause | the damage | the duty | Without it?
+C: [2] A sensible person's care is that of | the injured | the defendant with all his weaknesses | *an ordinary careful person in this role | an expert | Objective.
+C: [2] A parcel falls on the rails, explodes, and at the other end of the platform a pair of scales falls on Mrs Palsgraf. She lost, since | the train was late | *nobody could foresee harm to **her** | she was careless | it was her parcel | New York, 1928.
+C: [2] An employee knocks someone down while delivering parcels. Also liable is | nobody | *the employer | the recipient | the town | Vicarious liability.
+C: [2] The victim has a skull like an eggshell and dies of a light blow. The one who struck pays | nothing | half | *for everything | for a normal skull | One takes one's victim as one finds them.
+C: [2] You play rugby and break your arm in a fair tackle. You | get damages | *took this risk upon yourself | sue the ball maker | get half | Volenti.
+X: [2] A precaution costs $B$ and lowers the chance of a loss $L$ from $p$ to $q$. From which $L$ on must one take it? (in B,p,q) = B/(p-q)
+X: [2] Loss $D$, own share of the blame $s$. What does one get? (in D,s) = D*(1-s)
+Q: [4] A school lets 14-year-olds use a saw. The guard has been missing for a week; a teacher has told the office. Jo cuts herself; she was looking at her phone. Work through it with the four headings.
++ duty: school to pupils :: duty|school|pupil
++ breach: known, cheap to mend, serious risk :: breach|known|cheap|guard|office
++ causation: with the guard no cut :: guard|but for|without|cause
++ foreseeable; Jo's own share lowers the damages :: foresee|phone|own|share|contributory
+A: Duty: a school must look after its pupils; clear. Breach: the danger was serious and known for a week, a new guard cheap: careless. Causation: with a guard her hand would probably not have reached the blade. It was exactly the harm one had to expect. Jo looked at her phone: she bears a part, perhaps 25%, but not much, as she is only 14 and children are known to be distracted.
+Q: [3] Should somebody who caused a harm without any fault have to pay? Give a reason for and one against, and an example where the law says yes.
++ for: victim even less to blame / he has the gain / insurance :: victim|gain|profit|insur
++ against: could not avoid it / unfair / paralyses :: avoid|unfair|fault|paraly
++ example: products, dangerous animals, employers :: product|animal|tiger|employer|nuclear
+A: For: the victim can help it even less, and whoever profits from something dangerous should bear its risks and can insure them. Against: it seems unjust to make someone pay who did everything right, and it does not make him more careful. The law makes the exception where someone brings a special danger into the world: makers of faulty products, keepers of dangerous animals.
+
+
+== lw-2-2
+S: 1884. Four men in a dinghy, some 1600 miles from the Cape, twenty days, hardly a drop of water. The cabin boy, Richard Parker, seventeen, lies dying. The captain says a prayer and puts a knife to his throat. Four days later the three others are rescued by a ship; they tell everything quite openly. They believe they have done nothing wrong. Were they murderers?
+<<<
+## Two things together
+!thm Crime | *Actus reus* (the act) + *mens rea* (the guilty mind), at the same time, and no defence.
+!def Steps of the mind | **Intention**: wanted it, or knew that it was practically certain. **Recklessness**: saw the risk and took it all the same. **Negligence**: did not see it but should have.
+### Worked example 1: four deaths
+(a) Poison in the tea of an aunt who leaves money. (b) A bomb on a plane to get the insurance on the cargo; one is sorry about the passengers. (c) A street race; a passer-by dies. (d) An anaesthetist does not notice for minutes that the tube has come off.
+Step 1. (a) murder. (b) murder too: practically certain (*Woollin*, 1998).
+Step 2. (c) manslaughter, or causing death by dangerous driving.
+Step 3. (d) manslaughter only if the negligence is **gross** (*Adomako*, 1994, was convicted).
+!fig {"t":"draw","h":205,"e":["box 20 120 100 44 blue |unlucky","box 130 95 100 69 green |careless","box 240 65 100 99 gold |reckless","box 350 30 110 134 red |meant it","text 70 182 dim |no crime","text 180 182 dim |rarely","text 290 182 dim |mostly","text 405 182 dim |always"]} | The same death, four different heads. What is punished is not the harm alone but the mind behind it.
+### Worked example 2: the wrong umbrella
+You take a stranger's umbrella from the stand. (a) You think it is yours. (b) You only want to go to the shop and bring it back. (c) You find £20 in the street. Theft is: dishonestly appropriating what belongs to another with the intention of keeping it from them for good.
+Step 1. (a) No dishonesty, no crime. (b) No intention to keep: no theft. (For cars there is an Act of its own, just because of this gap.)
+Step 2. (c) If you believe that the owner cannot be found by reasonable steps: no. A purse with a name in it: yes.
+### Worked example 3: he missed
+A shoots at a pillow and thinks that B lies there. B is on holiday. Is anything punishable?
+Step 1. Nobody was harmed. But the mind is the same as a murderer's, and only luck prevented it: **attempt**, even at the impossible (1981).
+Step 2. Buying the gun alone is only preparation. "More than merely preparatory" is the border.
+## Excuses and reasons
+!def Defences | **Self-defence**: as much force as seems necessary at the moment. **Duress**: threatened with death, but never for murder. **Insanity**: did not know what he did or that it was wrong (*M'Naghten*, 1843). **Age**: under 10 no one in England is guilty of anything; in Germany under 14.
+### Worked example 4: the dinghy
+Argue for and against Captain Dudley.
+Step 1. For: one died who would have died anyway, three lived; four would have died otherwise. They had families.
+Step 2. Against: who chooses, and by what measure? The weakest, of all people? They could have drawn lots. Another ship might have come the next day; or the one after.
+Step 3. *R v Dudley and Stephens*: guilty of murder. "Necessity" is no defence, or everyone could plead it. Sentence: death. Then the Queen's pardon to **six months**. The law held fast to the rule, and mercy looked at the men.
+## Evidence
+### Worked example 5: one in a million
+Someone matches a trace that fits one person in a million. "So the chance that he is innocent is one in a million!" In a country of 60 million, with no other evidence?
+Step 1. About 60 innocent ones match too. Chance of guilt: about $\frac1{61}=1.64$%.
+Step 2. The **prosecutor's fallacy**: $P(\text{match}|\text{innocent})$ is not $P(\text{innocent}|\text{match})$.
+Step 3. If there is other evidence (100 suspects on an island), it becomes $\frac{1}{1+99\cdot10^{-6}}=99.99\%$. The same trace, another starting point.
+### Worked example 6: Sally Clark
+Two babies of a solicitor died suddenly, 1996 and 1998. An expert: the chance of one cot death is 1 in 8543, so two: 1 in 73 million. What is wrong?
+Step 1. $8543^2=7.3\cdot10^7$ holds only if **independent**. But genes and home are the same: after one the second is much more likely.
+Step 2. And one would have to compare it with the chance of a double **murder**, which is far smaller still. Something very rare has happened in either case.
+Step 3. She was in prison for over three years, was freed in 2003, and died in 2007. The Royal Statistical Society had written to the Lord Chancellor.
+### Worked example 7: what does punishment do?
+A theft brings £500. Chance of being caught 5%, fine £4000. Does it pay? What is better: to double the fine or the chance? What is found in the real world?
+Step 1. $500-0.05\cdot4000=+300$. It pays, for someone who reckons.
+Step 2. On paper both the same: $+100$. In reality **certainty** deters far more than severity: nobody acts who expects to be caught.
+Step 3. Four aims: deter, keep away, make better, give what is deserved. They pull in different directions. Of people released from short prison sentences in England over half are convicted again within a year.
+### Going deeper: the boy's name
+The cabin boy was called Richard Parker. Forty-six years earlier Edgar Allan Poe had published his only novel. In it four shipwrecked men draw lots as to who is to be eaten. It falls on a sailor. His name: Richard Parker. (Yann Martel gave the name to a tiger, for this reason.) At home in Falmouth people were on the side of the sailors; even Parker's own brother, a sailor himself, shook hands with the captain in court. There was a "custom of the sea" for such things. The Home Secretary wanted a clear judgment, and the judges saw to it that they got one. Lord Coleridge knew what he was doing: "We are often compelled to set up standards we cannot reach ourselves, and to lay down rules which we could not ourselves satisfy." One of the three, Brooks, had not agreed to it, though he had eaten too. He was never charged; they needed him as a witness. Dudley emigrated to Sydney, sold tents and tarpaulins, and was the first there to die of the plague in 1900. In every law school of the common-law world he is brought to court again each autumn. Mostly the class is divided.
+!exam Act, mind, both at the same time, defence. And in every evidence question write down the two directions: $P(E\mid I)$ and $P(I\mid E)$.
+>>>
+F: \text{actus reus}+\text{mens rea}-\text{defence} :: crime
+F: \frac{P(G\mid E)}{P(I\mid E)}=\frac{P(E\mid G)}{P(E\mid I)}\cdot\frac{P(G)}{P(I)} :: how evidence counts
+F: g-pF :: what the reckoning thief expects
+W: "I did not know that it was forbidden." No excuse.
+W: Confusing motive with intention. Robin Hood stole.
+W: The prosecutor's fallacy, and its twin: "60 match, so the trace is worth nothing."
+N: [1] A trace fits 1 in 10 000. How many innocent ones in a city of 500 000 match? = 50 ~ 0.2
+N: [2] With no other evidence: chance of guilt in %? Give your answer to 3 significant figures. = 1.96078 ~ 0.006
+N: [2] 20 suspects, all alike, one of them did it. The trace (1 in 1000) fits one of them. Guilt in %? Give your answer to 3 significant figures. = 98.1354 ~ 0.06
+N: [2] Prior odds 1 : 100, likelihood ratio 5000. Find the odds afterwards (to 1). = 50 ~ 0.2
+N: [2] And that as a chance in %? Give your answer to 3 significant figures. = 98.0392 ~ 0.06
+N: [2] A lie detector is right in 90% either way; 5% lie. Someone "fails". How likely is it that they lied, in %? Give your answer to 3 significant figures. = 32.1429 ~ 0.06
+N: [2] Gain £300, fine £2000. From which chance of being caught (in %) does it no longer pay? = 15 ~ 0.06
+N: [2] $8543^2$ in millions? Give your answer to 3 significant figures. = 72.9828 ~ 0.06
+N: [2] A second cot death in the same family has a chance of 1 in 200. Both: 1 in how many (in millions)? Give your answer to 3 significant figures. = 1.7086 ~ 0.006
+C: [1] Mens rea means | the act | *the guilty mind | the proof | the sentence | Mind.
+C: [1] Someone sleepwalking breaks a vase. What is missing is | the damage | *the guilty mind and even an act of the will | the cause | the law | Automatism.
+C: [2] A throws a stone at B, misses and hits C. A is | not guilty | *guilty: the intention moves over to C | guilty of attempt only | careless | Transferred malice.
+C: [2] A burglar runs away; the householder shoots him in the back. Self-defence? | always | *no: the danger was over | yes, in one's home | only with a licence | Necessary at the moment.
+C: [2] DNA 1 in 10 million, but the suspect was abroad on that day, proved. One should | convict | *look for a relative, a mix-up or a mistake in the lab | ignore the alibi | test again and convict | All the evidence together.
+C: [2] To deter one should rather raise | the severity | *the chance of being caught | the publicity | the age | Certainty.
+C: [2] Someone is threatened: "Steal this or I shoot your child." For the theft he has | no defence | *duress | necessity as an owner | insanity | Not for murder, though.
+X: [2] Gain $g$, chance of being caught $p$. From which fine on does it not pay? (in g,p) = g/p
+X: [2] $n$ people could have done it, all alike, one did; a trace fits an innocent person with the chance $q$. Someone matches. How likely guilty? (in n,q) = 1/(1+(n-1)*q)
+Q: [4] Were Dudley and Stephens rightly convicted? Take a position, with the strongest argument against you.
++ clear position :: I|right|wrong|think
++ argument about number/necessity: three lives, he was dying :: three|dying|necess|save
++ argument about right to life / who chooses / slope :: who|choose|weak|right|slope|rule
++ lots, consent, mercy in the sentence :: lot|consent|mercy|pardon|six months
+A: I think: rightly convicted, and rightly pardoned. The strongest objection is that without the deed all four would have died, and that we who sit in the warm find it easy to judge. But the strongest chose the weakest without asking him; if need made this lawful, everyone could decide whose life counts less. Had they drawn lots with everybody's consent, I should be less sure. The rule had to stand; the short sentence did justice to their misery.
+Q: [3] A 1-in-a-million match in a country of 60 million. Explain both the prosecutor's and the defence's mistake.
++ prosecutor: confuses P(match|innocent) with P(innocent|match) :: prosecut|innocent|match|confus
++ about 60 match by chance :: 60|sixty
++ defence: other evidence narrows it down; from 60 million to 60 is a lot :: other evidence|narrow|alibi|worth|60 million
+A: The prosecutor says: a millionth chance of innocence. Wrong: some 60 innocent people in the country match too, so the trace alone gives under 2% for guilt. The defence says: then it is worthless. Also wrong: it has shrunk 60 million to about 60. If only one of these had a motive and was near the place, that is very strong.
+
+
+== lw-3-1
+S: In 1952 the president of the United States took over the steel mills, because there was a war on and a strike threatened. A mill owner went to court. A handful of old people in robes, without soldiers and without money, said: no. And the most powerful man on Earth gave the mills back the same day. Why did he do that?
+<<<
+## Cutting up power
+!thm Separation of powers (Montesquieu, 1748) | Who makes laws, who carries them out and who judges must not be the same. "Power should be a check to power."
+!def Rule of law | Everyone, the government too, stands **under** the law; the laws are known, hold for all, look forward; an independent court decides.
+### Worked example 1: may he do that?
+President Truman, 1952: no law allowed the seizure, Congress had once expressly **rejected** such a power. Use Justice Jackson's three boxes.
+Step 1. (1) Congress has permitted it: strongest. (2) Congress is silent: twilight. (3) Congress is against: weakest.
+Step 2. Box 3: he loses, 6 to 3 (*Youngstown*). Jackson: whoever commands the army does not thereby command the country.
+Step 3. He obeyed, cursing. This is the real mystery of the rule of law: it lives on people **keeping** to it.
+### Worked example 2: who has the last word?
+In the USA (since *Marbury v Madison*, 1803), Germany, India, Malaysia courts can strike down an Act. In Britain they cannot; Parliament is sovereign. What does a British court do if an Act breaks a human right?
+Step 1. It reads the Act, as far as possible, so that it fits.
+Step 2. If that does not work, it **declares** it incompatible. It remains in force; but Parliament has almost always changed it.
+Step 3. For strong courts: majorities can be wrong and minorities need a shield. Against: nobody elected the judges.
+!note India's Supreme Court went furthest in 1973: even with a two-thirds majority Parliament must not change the **basic structure** of the constitution. In Malaysia the Federal Court took up the idea in *Semenyih Jaya* in 2017.
+## Rights and their limits
+!key **Absolute**: no torture, no slavery, ever, not even in war. **Limited**: freedom of speech, privacy, assembly, religion: may be restricted if it passes the test.
+!thm Proportionality | (1) a **legitimate aim**; (2) does the measure help at all (**suitable**)? (3) is there nothing milder (**necessary**)? (4) is the gain worth the harm (**balance**)?
+!fig {"t":"draw","h":120,"e":["box 10 40 90 44 blue |aim?","box 130 40 90 44 blue |helps?","box 250 40 90 44 blue |mildest?","box 370 40 96 44 blue |balance?","arrow 100 62 130 62 t","arrow 220 62 250 62 t","arrow 340 62 370 62 t","text 240 24 dim |four gates, one after the other","text 240 108 red |one no, and the measure falls"]} | The commonest formula of constitutional courts in the world, from Prussian police law to Canada, Israel and South Africa.
+### Worked example 3: sparrows with cannons
+A town forbids **all** demonstrations in the centre for a year because at one of them windows were broken. Test it.
+Step 1. Aim: safety. Legitimate. Suitable: yes.
+Step 2. Necessary: no: conditions, police, a ban for the violent. Falls here.
+Step 3. Balance: the right to demonstrate for all, against a few panes of glass. Falls here too.
+### Worked example 4: a camera on every corner
+Cameras cost 2 million a year and prevent 300 thefts of £600 each and 20 assaults. 200 000 people are filmed each day. How does one weigh this?
+Step 1. Money: $300\cdot600=180\,000$. The assaults: is one worth 91 000? $\frac{2\,000\,000-180\,000}{20}=91000$.
+Step 2. And privacy has no price in this sum; that is no reason to leave it out.
+Step 3. Milder: only at three places, delete after 48 hours, no face recognition. The answer is rarely yes or no, mostly **how**.
+### Worked example 5: may one say that?
+Sort: (a) "The minister is a fool." (b) "The minister took bribes" (untrue). (c) "Burn down the house of X tonight!" (d) A cartoon that insults a religion.
+Step 1. (a) Opinion: protected nearly everywhere in Europe, in many countries not.
+Step 2. (b) False fact: defamation. (c) Call to violence: punishable everywhere.
+Step 3. (d) Here the world divides: the USA protects it, many countries punish it. Mill's yardstick: **harm to others**, and not their anger. But where does harm begin?
+## Do equal rules treat equally?
+### Worked example 6: the height of a policeman
+"At least 1.73 m for all applicants." Men: mean 1.76, σ 0.07; women 1.63, 0.065. Who passes?
+Step 1. Men: $z=\frac{1.73-1.76}{0.07}=-0.43$: 67%. Women: $z=1.54$: 6%.
+Step 2. The rule says nothing about women and all the same keeps out 94% of them: **indirect** discrimination. Allowed only if the job really needs it and nothing milder will do.
+Step 3. American and European courts have struck down rules of this kind. "The law, in its majestic equality, forbids rich and poor alike to sleep under bridges" (Anatole France).
+### Going deeper: a seat, a school, a sentence
+In 1896 the American Supreme Court had to decide about Homer Plessy, who had sat in the wrong railway carriage. "Separate but equal" was allowed, it said, by seven votes to one. That one judge, Harlan, son of slave owners, wrote against it: "Our Constitution is color-blind." He was talking to the future; that is what dissents are for. Fifty years later a lawyer named Thurgood Marshall drove through the South with a typewriter, slept where they would let him, and once only just escaped a lynch mob. He did not attack the sentence head on. First he took universities: a law school for one Black student in a cellar was plainly not **equal**. Case by case he dug the ground away from under it. In 1954 he stood before the court for children like Linda Brown of Topeka, who was not let into the school a few streets away and had to walk across railway tracks to the bus for the other one. With him he had an odd piece of evidence: dolls. Two psychologists had asked Black children which doll was the nice one. The white one. "And which one looks like you?" Some ran out of the room crying. The new Chief Justice, Earl Warren, wanted no dissent, and talked to his colleagues for months, to the last one in hospital. "Separate educational facilities are inherently unequal." Nine to nothing. Three years later soldiers had to walk nine children into a school in Little Rock. And in 1967 Marshall himself sat on that bench.
+!exam With rights: (1) Which right, is it touched at all? (2) Absolute? Then stop. (3) Four gates, one after the other. Do not jump to the balance.
+>>>
+F: \text{aim}\to\text{helps}\to\text{mildest}\to\text{balance} :: proportionality
+F: \text{law}>\text{government} :: rule of law
+W: "I have nothing to hide." The question is who may know what, and what they will do with it tomorrow.
+W: "Freedom of speech: so nobody may contradict me."
+W: Taking "legal" for "right". Apartheid was legal.
+N: [1] A two-thirds majority of 222 seats: how many at least? = 148 ~ 0.59
+N: [2] 9 judges, 5 : 4. How many would have to change their minds to turn it round? = 1 ~ 0.004
+N: [2] A measure costs 3m, saves 12 lives. How many £1000 per life? = 250 ~ 1.0
+N: [2] A rule: 80% of group A pass, 28% of B. Find the ratio B : A. = 0.35 ~ 0.0014
+N: [2] (US rule of thumb: below 0.8 suspicious.) 60 of 100 men, 45 of 90 women hired. Find the ratio of the rates. Give your answer to 3 significant figures. = 0.833333 ~ 0.0006
+N: [2] A face scan errs in 0.1% of innocent people. 200 000 pass. How many false alarms a day? = 200 ~ 0.8
+N: [2] Among them are 10 wanted ones, 9 are found. How many % of alarms are right? Give your answer to 3 significant figures. = 4.30622 ~ 0.006
+N: [2] A law passes 3 chambers, each says yes with 60%, independently. Chance in %? = 21.6 ~ 0.086
+N: [2] A constitution needs 2/3 in both houses and 3/4 of 50 states. How many states? = 38 ~ 0.15
+C: [1] That the government stands under the law is called | democracy | *rule of law | sovereignty | federalism | Everyone.
+C: [1] Which right is absolute? | speech | privacy | *not to be tortured | property | No exception.
+C: [2] A British court finds that an Act breaks human rights. The Act | is void | *stays in force until Parliament changes it | goes to the king | is rewritten by the court | Declaration of incompatibility.
+C: [2] "There was a milder way." Which gate? | aim | suitable | *necessary | balance | The third.
+C: [2] A single dissenting opinion is useful, because | it counts double | *it can persuade a later court | it stops the judgment | the law asks for it | Harlan, 1896.
+C: [2] Judges appointed for life are rather | more popular | *more independent of those who appointed them | younger | cheaper | Nobody can threaten them.
+C: [2] "All pupils must take off head coverings." For a Sikh pupil this is | equal, so fair | *perhaps indirect discrimination | direct discrimination | none of the court's business | Neutral words, unequal effect.
+X: [2] A scan finds wanted people with the chance $s$, gives false alarms with $f$; $w$ wanted and $n$ others pass. What share of the alarms is right? (in f,n,s,w) = s*w/(s*w+f*n)
+X: [2] Of $m$ members a share $q$ must agree in each of 2 houses, each member says yes with chance $p$. How many yes votes on average per house more than needed? (in m,p,q) = m*(p-q)
+Q: [4] A school wants to search all phones once a week to stop bullying. Put it through the four gates.
++ aim legitimate: protection from bullying :: aim|bully|protect|legitimate
++ suitable: partly (deleted, other apps) :: suit|help|partly|delete
++ necessary: milder means: only on suspicion, reporting, lessons :: milder|suspicion|report|necessary
++ balance: private life of all, for little gain; result :: balance|private|privacy|all|fail
+A: Aim: to protect pupils from bullying; legitimate. Suitable: a little, though messages can be deleted. Necessary: no; one could search in a concrete case with a reason, make reporting easy, teach about it. Balance: hundreds of innocent pupils would have their most private things read each week to catch a few. It fails at gate three, and at four at the latest.
+Q: [3] Is it undemocratic if unelected judges can stop a law made by an elected parliament?
++ against courts: not elected, majority should rule :: elected|majority|people
++ for: protects minorities and democracy itself :: minorit|protect|rights|rules of the game
++ own view or middle way (declaration, two-thirds) :: I|both|middle|declar|dialogue
+A: It is a tension. Whoever is elected answers to the people; judges do not. But a majority could abolish the next election or take away a minority's rights, and then there would be no democracy left. So courts guard the rules of the game. I find convincing a middle way like the British or Canadian: the court speaks out loud and clearly, and parliament must decide with open eyes.
+
+
+== lw-3-2
+S: In 2011 a macaque in Indonesia pressed the button of a photographer's camera and took a brilliant picture of itself. It went round the world. Who does it belong to: the photographer, the monkey, nobody? The case went to court. And since then machines have been painting.
+<<<
+## Mine
+!def Property | Not a thing but a bundle of **rights**: to use it, to keep others out, to sell it, to destroy it. One can split them: owner, tenant, the neighbour with a right of way.
+### Worked example 1: the fox
+1805, a beach near New York. Post is hunting a fox with dogs; it is almost done for. There Pierson comes along, kills it and carries it off. Whose fox?
+Step 1. Majority: whoever has it in his power. **Clear**, easy to prove.
+Step 2. Minority: whoever has done the work, or nobody will keep hounds any more.
+Step 3. Pierson got it. The same quarrel returns with oil, space rocks, internet names: clear rule or reward for the effort?
+### Worked example 2: too many cows, too many owners
+A meadow for all feeds 100 cows well. Each of 10 farmers gains £100 by one more cow, which costs all together £300. What does each one do? And what if 50 firms each own a patent on a part of one telephone?
+Step 1. Own share of the damage: £30. Gain 70: he does it. All do. **Tragedy of the commons**: too little property.
+Step 2. If each of 50 wants 5% of the price: 250%. Nobody builds it. **Anticommons**: too much.
+## Ideas
+!def Intellectual property | **Copyright**: the expression, not the idea; arises by itself; 70 years after death. **Patent**: something new and inventive; 20 years; must be published. **Trade mark**: the sign; for ever, as long as it is used. **Secret**: as long as it stays one.
+### Worked example 3: sort it
+A song; a new hinge; the name and logo of a drink; its recipe; $E=mc^2$; the plot "boy meets girl, families are enemies".
+Step 1. Copyright; patent; trade mark; secret (Coca-Cola's since 1886; a patent would have run out long ago).
+Step 2. A law of nature: nobody's. An idea for a plot: nobody's.
+### Worked example 4: why at all, and how long?
+A song earns £1000 a year, for ever the same, 5% interest. How much more does the author get from 95 years of protection than from 28? What does it cost?
+Step 1. 28 years: $1000\cdot14.90=14\,900$. 95 years: $1000\cdot19.81=19800$. For ever: 20 000.
+Step 2. The first 28 years make up 75% of the value of eternity.
+Step 3. For the last bit, all the others wait 67 years longer. In 1998 America lengthened protection for dead authors too. No law in the world gets a dead composer to write another note, said its opponents in court. In vain. On 1 January 2024 the first Mickey Mouse became free.
+!fig {"t":"chart","x":[0,105],"y":[0,22],"h":290,"lx":"years of protection","ly":"worth today, £1000","xt":[[14,"14"],[28,"28"],[70,"70"],[95,"95"]],"yt":[[10,"10"],[15,"15"],[20,"20"]],"c":[{"f":"20*(1-exp(-x*log(1.05)))","from":0,"to":103,"col":"red"},{"f":"20","from":0,"to":103,"col":"dim","dash":1}],"pts":[{"x":28,"y":14.9,"lab":"75%","dx":10,"dy":14,"drop":1},{"x":95,"y":19.81,"lab":"99%","dx":-20,"dy":22}]} | Whoever creates something today gets hardly anything from longer protection. All others pay.
+!def Fair dealing | Quoting, reviewing, parody, teaching: allowed in moderation, with the name of the author. (USA: *fair use*, weighed by purpose, kind, amount, effect on the market.)
+### Worked example 5: the tune
+In 1970 George Harrison brought out *My Sweet Lord*. It sounded like *He's So Fine* of 1963. He swore that he had not copied. Liable?
+Step 1. Copyright protects against copying, not against a coincidence. But he **knew** the song, and the notes agreed.
+Step 2. Judge: he had taken it **without knowing it**. Liable all the same.
+Step 3. How many tunes are there? With 12 notes chosen from 8: $8^{12}=6.9\cdot10^{10}$. In 2020 a lawyer and a programmer had a computer write out every single one of them, and gave them to the public, to show how absurd it is.
+## Machines before the court
+### Worked example 6: the monkey, and the prompt
+Who has the copyright of (a) the monkey's picture; (b) a picture made by an AI on the words "cat on the moon"; (c) one with 600 prompts and hours of work on it?
+Step 1. (a) The author must be human. US court, 2018: monkeys cannot sue.
+Step 2. (b) US Copyright Office: not protected. In Britain an Act of 1988 names whoever made the arrangements; whether that fits is being argued about.
+Step 3. (c) Protected is what the **human** has contributed: choice, arrangement, work on it afterwards. The border is being drawn right now.
+### Worked example 7: the car and the pedestrian
+A driverless car hits someone. Who pays: owner, passenger, maker, programmer? What did Britain decide in 2024?
+Step 1. Negligence of the passenger? They were allowed to read. Hard to prove a mistake in 100 million lines.
+Step 2. Automated Vehicles Act 2024: if the car drives itself, the **firm** behind it answers for how it drives, not the person in the seat. The insurer pays first and gets it back.
+Step 3. Even if it crashes only a tenth as often as humans, each case has a face. One in a million is not nothing, if one drives a trillion miles.
+### Going deeper: the end of the smallest state
+Can the law reach everywhere? In 1967 a former major named Roy Bates occupied an old anti-aircraft platform in the North Sea, two concrete legs with a deck the size of two tennis courts, outside the three-mile limit of the time. He called it Sealand, his wife Princess Joan, and had stamps printed. When he fired warning shots at a navy boat, an English judge found in 1968 that it was no business of his: outside. In 1978 there was a coup by a German and his hired men, who took the prince's son hostage; the prince recaptured the country by helicopter and kept a prisoner of war. A German diplomat had to travel there. Sealand saw in this its recognition. Nobody else did. In 2000 a firm wanted to put computers there with everything that is forbidden elsewhere; the great "haven of data" came to nothing within a few years. In 1996 a poet had proclaimed to the governments of the world: "You have no sovereignty where we gather," meaning the internet. But the cables land somewhere, the servers stand somewhere, and people have bank accounts. Today a rule from Brussels about data protection changes what pops up on a screen in Kuala Lumpur, because no firm wants to do without Europe. Law follows people. It is only sometimes late.
+!exam For something new, look for the **closest** old case, say what is alike and what is not, and ask what the old rule was *for*.
+>>>
+F: 1-(1+r)^{-n} :: share of eternity that n years give
+F: \text{idea}\ne\text{expression} :: copyright
+F: \text{patent}: 20\ \text{years for the secret} :: the bargain
+W: "It was on the internet, so it is free."
+W: "I named the author, so I may copy it." Politeness is no licence.
+W: Confusing copyright, patent and trade mark.
+N: [1] An author died in 1960. In which year does protection end (70 years after, end of the year)? = 2030 ~ 8.1
+N: [2] A patent applied for in 2015: in which year does it end? Give your answer to 3 significant figures. = 2035.0 ~ 6.0
+N: [2] What share (in %) of the value of eternity do 14 years give at 5%? Give your answer to 3 significant figures. = 49.4932 ~ 0.06
+N: [2] And 20 years at 8%? Give your answer to 3 significant figures. = 78.5452 ~ 0.06
+N: [2] 30 patents, each wants 2% of the price. What % goes in all? = 60 ~ 0.24
+N: [2] Melodies of 6 notes out of 8: how many? Give your answer to 3 significant figures. = 262144.0 ~ 600.0
+N: [2] 12 farmers, one more cow brings £90, does £400 damage to all equally. Net gain for the one, in £? Give your answer to 3 significant figures. = 56.6667 ~ 0.06
+N: [2] Humans: one death per 100 million miles. A car fleet with a tenth of this drives 5 billion miles. How many deaths? = 5 ~ 0.02
+N: [2] A drug costs 1 billion to develop, earns 160 million a year. After how many years is it paid for (without interest)? = 6.25 ~ 0.025
+C: [1] Copyright protects | ideas | *the way they are expressed | facts | names | "Boy meets girl" is free.
+C: [1] For a patent one must | keep it secret | *publish how it works | be famous | have sold it | The bargain.
+C: [2] The recipe of a cola is not patented, since | it is not new | *after 20 years all could copy it | food cannot be | it is too simple | Secret.
+C: [2] A fan draws and sells T-shirts with a film hero. Without permission | allowed, since drawn by hand | *an infringement | allowed below 100 | a patent matter | Copyright and trade mark.
+C: [2] "Escalator" and "aspirin" (in the USA) once were trade marks. They were lost because | they ran out | *everyone used them for the thing itself | of a court fee | the firm went broke | Hence "a Google search".
+C: [2] Nobody would write novels if copying were free. A counterexample is | patents | *Shakespeare, or Wikipedia | Disney | the monkey | There are other reasons too.
+C: [2] You buy an e-book. As a rule you may | resell it | *read it, by licence | copy it | lend it to all | Not like paper.
+X: [2] $n$ farmers share the damage $D$ of a cow that brings one of them $g$. His net gain? (in D,g,n) = g-D/n
+X: [2] What share of the value of eternal protection do $n$ years give at the rate $r$? (in n,r) = 1-(1+r)^(-n)
+Q: [4] An AI trained on millions of pictures paints "in the style of" a living painter, who sells less now. Has she a claim? Find the closest old cases and argue both sides.
++ style is an idea, not protected; humans learn from pictures too :: style|idea|learn
++ copies were made in training without permission :: copies|training|permission|copied
++ market harm; fair use factors :: market|sell|fair|harm
++ differences: amount, speed; own conclusion :: scale|million|speed|think|licence|pay
+A: A style is not protected; students have always imitated masters and learnt in museums. The closest old case speaks against her. But in training her pictures were copied, whole and without asking, and the result competes with her: two points that weigh heavily in fair use. A student does not paint a million pictures in a night either. I should let the output go free as long as it does not repeat a particular picture, but ask for payment for the training. The courts are deciding this just now.
+Q: [3] Why does the state give an inventor a monopoly, when monopolies are otherwise harmful?
++ copying is cheap, inventing dear: otherwise nobody would invest :: copy|cheap|invest|cost|develop
++ in return the knowledge is published :: publish|public|disclos|know
++ limited to 20 years :: 20|limited|time|then free
+A: A medicine costs a billion to find and pennies to copy. Without protection the copier would win and nobody would invest. So the inventor alone may sell for a while, dearly. In return they must lay open how it works, so that others can build on it, and after 20 years it belongs to everybody.
