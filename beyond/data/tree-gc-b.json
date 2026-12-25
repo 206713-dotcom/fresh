@@ -1,0 +1,29 @@
+{
+ "course": "gc",
+ "part": "gc-b",
+ "files": [
+  "src/gc2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "Order that cannot be avoided",
+   "lectures": [
+    {
+     "id": "gc-4-1",
+     "code": "4.1",
+     "title": "Without crossing",
+     "blurb": "Planar graphs, and why six guests are always interesting",
+     "mins": 50
+    },
+    {
+     "id": "gc-4-2",
+     "code": "4.2",
+     "title": "A network in a table",
+     "blurb": "Matrices that count walks, trees and importance",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}

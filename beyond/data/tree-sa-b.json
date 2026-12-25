@@ -1,0 +1,29 @@
+{
+ "course": "sa",
+ "part": "sa-b",
+ "files": [
+  "src/sa2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "From patterns to causes",
+   "lectures": [
+    {
+     "id": "sa-4-1",
+     "code": "4.1",
+     "title": "Many causes at once",
+     "blurb": "Multiple regression, logistic curves and too many variables",
+     "mins": 55
+    },
+    {
+     "id": "sa-4-2",
+     "code": "4.2",
+     "title": "Correlation is not the end",
+     "blurb": "Experiments, natural experiments and drawing causes",
+     "mins": 55
+    }
+   ]
+  }
+ ]
+}

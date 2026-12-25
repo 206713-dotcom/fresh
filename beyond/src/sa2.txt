@@ -1,0 +1,182 @@
+# Fresh Beyond, Statistics, part two.
+
+== sa-4-1
+S: Tall people earn more. Is it the height? Tall people are more often men, they are often older than the ones who still grow, and they may have eaten better as children. One line through the dots mixes all of that into one number. What you want is the effect of height when everything else stays the same. There is a way to ask for exactly that, and three ways to fool yourself with it.
+<<<
+## A plane instead of a line
+!def Multiple regression | $\hat y=b_0+b_1x_1+b_2x_2+\dots+b_kx_k$. The numbers $b$ are chosen so that $\sum(y-\hat y)^2$ is as small as possible.
+!key $b_1$ says: compare two cases with the **same** $x_2,\dots,x_k$ that differ by 1 in $x_1$. Then $\hat y$ differs by $b_1$.
+### Worked example 1: read a fitted plane
+For flats: rent (in ringgit) $=300+25\cdot(\text{area in m}^2)-40\cdot(\text{km to the centre})$. Read it.
+Step 1. Two flats at the same distance, one 10 m² larger: 250 more.
+Step 2. Two flats of the same size, one 3 km further out: 120 less.
+Step 3. A flat of 80 m² at 5 km: $300+2000-200=2100$. The 300 is no real flat (0 m² in the centre). It only sets the height of the plane.
+### Worked example 2: the sign that turned round
+In a city, flats further out are also larger. A line with distance alone gives rent $=1700+30\cdot$km. How can rent rise with distance, when the plane says $-40$?
+Step 1. Suppose the area grows with distance: area $=56+2.8\cdot$km on average.
+Step 2. Put this in the plane: $300+25(56+2.8\,\text{km})-40\,\text{km}=1700+(70-40)\,\text{km}$.
+Step 3. So the simple slope is $+30$: the direct effect $-40$ plus $25\cdot2.8=70$ that comes in through the area.
+!thm Left-out variable | If $x_2$ is left out, the simple slope of $x_1$ is $b_1+b_2\cdot c$, where $c$ is the slope of $x_2$ against $x_1$.
+### Proof
+For $k=2$. Replace $x_2$ by its regression line on $x_1$ plus a rest $r$: $x_2=a+cx_1+r$, where $r$ is not correlated with $x_1$. Then $\hat y=(b_0+b_2a)+(b_1+b_2c)x_1+b_2r$. The rest $r$ does not change the best line against $x_1$, so the slope is $b_1+b_2c$. $\blacksquare$
+!fig {"t":"draw","h":200,"e":["box 30 70 110 44 blue","text 85 97 blue |km out","box 190 14 110 44 gold","text 245 41 gold |area","box 350 70 100 44 red","text 400 97 red |rent","arrow 140 92 348 92 ink","text 240 112 ink |-40","arrow 118 68 190 40 gold","text 134 42 gold |+2.8","arrow 300 40 374 68 gold","text 352 42 gold |+25","text 240 168 t |total: -40 + 2.8 times 25 = +30"]} | Two roads from distance to rent. The simple line sees only their sum.
+## How well does it fit?
+!def R squared | $R^2=1-\dfrac{\sum(y-\hat y)^2}{\sum(y-\bar y)^2}$: the share of the spread of $y$ that the plane explains.
+!warn $R^2$ never falls when you add a variable, not even if you add the phase of the Moon. So a higher $R^2$ is no proof of a better model.
+!def Adjusted R squared | $R^2_{\text{adj}}=1-(1-R^2)\dfrac{n-1}{n-k-1}$ charges a price for each variable.
+### Worked example 3: is the third variable worth it?
+$n=30$. With 2 variables $R^2=0.600$, with 3 it is $0.605$.
+Step 1. $1-0.400\cdot\frac{29}{27}=0.570$.
+Step 2. $1-0.395\cdot\frac{29}{26}=0.559$.
+Step 3. It has fallen. The third variable does not earn its place.
+### Worked example 4: is a number different from zero?
+A program prints $b_1=2.4$ with standard error $0.9$ ($n=60$, 3 variables). Give a 95% interval and a verdict.
+Step 1. With 56 degrees of freedom the factor is about 2.0.
+Step 2. $2.4\pm1.8$: from 0.6 to 4.2.
+Step 3. $t=\frac{2.4}{0.9}=2.67>2$: such a value would be rare if the true number were 0. But 4.2 and 0.6 are very different effects. We know the sign better than the size.
+!warn **Twins.** If two variables say nearly the same (length in cm and in inches), the plane can lean on either. Their numbers become huge and shaky, although the prediction stays good.
+## When the answer is yes or no
+A plane can predict 1.3 or $-0.2$ for a chance. That makes no sense. So bend it.
+!def Logistic regression | $p=\dfrac1{1+e^{-(b_0+b_1x_1+\dots)}}$, which is the same as $\ln\dfrac p{1-p}=b_0+b_1x_1+\dots$ The left side is the **log odds**.
+### Worked example 5: hours and passing
+For an exam $\ln\frac p{1-p}=-4+0.5\cdot$hours. Find the chance with 8 hours and with 12. What does one more hour do?
+Step 1. 8 hours: $-4+4=0$, so $p=0.5$.
+Step 2. 12 hours: $+2$, so $p=\frac1{1+e^{-2}}=0.881$.
+Step 3. Each hour adds 0.5 to the log odds, so it multiplies the **odds** by $e^{0.5}=1.65$. In chance that is up to 12 points in the middle and almost nothing at the ends.
+!fig {"t":"chart","x":[0,17],"y":[0,1.08],"lx":"hours","ly":"chance of passing","c":[{"f":"1/(1+exp(4-0.5*x))","col":"blue"},{"p":[[8,0],[8,0.5],[0,0.5]],"col":"dim","dash":1}],"pts":[{"x":8,"y":0.5,"col":"red","lab":"8 h: one half","dx":12,"dy":16},{"x":12,"y":0.881,"col":"red","lab":"12 h: 88%","dx":10,"dy":18}]} | The same hour helps most where the result is open.
+### Worked example 6: twenty useless variables
+A student tests 20 variables that have nothing to do with $y$, each at the 5% level. How likely is at least one "discovery"?
+Step 1. None: $0.95^{20}=0.358$.
+Step 2. At least one: $0.642$. Nearly two in three.
+Step 3. Cure: decide the variables before you look, or test on new data what you found in the old. Bonferroni's simple rule: with 20 tests use the level $\frac{0.05}{20}=0.0025$ for each.
+### Going deeper: more variables than people
+A gene chip measures 20 000 genes in 100 patients. With more variables than patients a plane can fit **anything** perfectly, even pure noise. For a long time statisticians said: impossible. The way out is to charge rent. Ridge regression adds $\lambda\sum b_i^2$ to the sum of squares, the lasso (Robert Tibshirani, 1996) adds $\lambda\sum|b_i|$. The second one has a corner at 0, and because of this corner most $b_i$ become exactly 0. Out of 20 000 genes perhaps 30 are left. $\lambda$ is chosen by testing on patients who were not used. It works when the truth is simple, so that only few causes matter much. That is a hope about nature, not a theorem.
+!exam When you explain $b_1$ in words, always say "with the other variables held fixed". Without these words the sentence is wrong.
+>>>
+F: \text{simple slope}=b_1+b_2c :: when x2 is left out
+F: R^2=1-\frac{\sum(y-\hat y)^2}{\sum(y-\bar y)^2} :: share explained
+F: R^2_{\text{adj}}=1-(1-R^2)\frac{n-1}{n-k-1} :: with a price for each variable
+F: \ln\frac p{1-p}=b_0+b_1x\ \Rightarrow\ \text{odds}\times e^{b_1}\text{ per unit} :: logistic
+W: Comparing $b_1=25$ per m² with $b_2=-40$ per km and saying the second is "stronger". They have different units.
+W: Calling $e^{b}$ a factor for the chance. It is a factor for the odds.
+W: "Controlling for everything." You can only hold fixed what you measured.
+N: [1] $\hat y=12+3x_1-2x_2$. Find $\hat y$ for $x_1=5$, $x_2=4$. = 19 ~ 0.076
+N: [2] $b_1=5$, $b_2=-3$ and the slope of $x_2$ against $x_1$ is 2. What slope does a line with $x_1$ alone give? = -1 ~ 0.004
+N: [2] $\sum(y-\bar y)^2=500$ and $\sum(y-\hat y)^2=120$. Find $R^2$. = 0.76 ~ 0.003
+N: [2] $R^2=0.5$, $n=21$, $k=4$. Find the adjusted $R^2$. = 0.375 ~ 0.0015
+N: [2] $\ln\frac p{1-p}=-3+0.2x$. For which $x$ is $p=0.5$? = 15 ~ 0.06
+N: [2] The same model: find $p$ for $x=20$. Give your answer to 3 significant figures. = 0.731059 ~ 0.0006
+N: [2] $b_1=0.7$ in a logistic model. By which factor do the odds grow when $x_1$ grows by 2? Give your answer to 3 significant figures. = 4.0552 ~ 0.006
+N: [2] The chance is 0.8. What are the odds? = 4 ~ 0.016
+N: [2] 10 useless variables are tested at the 5% level. What is the chance of at least one false discovery? Give your answer to 3 significant figures. = 0.401263 ~ 0.0006
+C: [1] $b_1$ in a multiple regression is the change of $\hat y$ per unit of $x_1$ | in total | *with the other variables fixed | in percent | for the mean only | That is what the plane says.
+C: [2] You add a variable of random numbers. $R^2$ | falls | *stays or rises | becomes 0 | is not defined | The old plane is still allowed.
+C: [2] When does a left-out variable not disturb the slope of $x_1$? | never | *if it is not correlated with $x_1$ | if it is large | if $n$ is large | Then $c=0$.
+C: [2] Two variables are almost copies of each other. Then | the prediction fails | *their single coefficients are uncertain | $R^2=0$ | both are 0 | The plane can lean on either of them.
+C: [2] The odds are 3 to 1 for rain. The chance of rain is | 0.33 | 0.67 | *0.75 | 0.3 | $\frac3{3+1}$.
+C: [2] Why not use a plain plane for a yes/no result? | it is slower | *it can predict chances below 0 or above 1 | it has no slope | it needs more data | A chance must stay between 0 and 1.
+C: [2] The lasso sets many coefficients to 0, because | the data are noisy | *$|b|$ has a corner at 0 | $b^2$ is small | $\lambda=0$ | At a corner a small pull is not enough to move away.
+X: [2] $\ln\frac p{1-p}=a$. Write $p$. (in a) = 1/(1+exp(-a))
+X: [2] $R^2=r$, with $n$ cases and one variable. Write the adjusted $R^2$. (in r,n) = 1-(1-r)*(n-1)/(n-2)
+Q: [4] A newspaper: "Children who sleep with a light on are more often short-sighted later. The light harms the eyes." Name a variable that was left out and explain how it can make the connection.
++ short-sighted parents (or another common cause) :: parent|inherit|gene
++ they leave the light on more often :: light
++ and pass short sight on to the children :: inherit|gene|pass
++ hold it fixed: compare children whose parents are alike :: fixed|compare|same
+A: Short-sighted parents may leave a light on more often, and short sight is partly inherited. Then light and short sight go together without the light doing anything. If we compare only children whose parents see equally well, the slope of the light should shrink to about 0. (Later studies found just that.)
+Q: [3] Explain why a model with the highest $R^2$ on the data it was fitted to is not always the best one.
++ more variables always raise $R^2$ :: more|rise|raise|never falls
++ it fits noise too :: noise|chance|random
++ test on new data or use adjusted $R^2$ :: new data|adjusted|unseen
+A: Each new variable can only raise $R^2$, even if it is random, because the model then follows the noise of these data. On new data the noise is different and the prediction gets worse. So one should compare on unseen data or with a measure that charges for each variable.
+
+
+== sa-4-2
+S: "Correlation is not causation." Everybody can say it. Then how did we find out that smoking kills? Nobody ever drew lots to make people smoke. In 1854 a doctor in London found the cause of cholera with a map and a list of water bills, thirty years before anyone accepted the germ. There are ways from data to causes. They need less mathematics than courage and more thinking than either.
+<<<
+## Two worlds, and we see only one
+!def Causal effect | For each person imagine two outcomes: $Y_1$ with the treatment and $Y_0$ without. The effect is $Y_1-Y_0$. We always see only one of the two. The other is the **counterfactual**.
+So we compare groups. But then
+$$\text{difference of the groups}=\text{effect on the treated}+\text{difference there would have been anyway}.$$
+The last term is the **selection bias**.
+### Worked example 1: do hospitals make people ill?
+Health on a scale from 0 to 10: people who were in hospital last year have 5, the others 8. In truth a stay raises health by 1. Find the bias.
+Step 1. Difference: $5-8=-3$.
+Step 2. $-3=1+\text{bias}$, so the bias is $-4$: without the hospital these people would be at 4.
+Step 3. Hospitals do not make you ill. Ill people go to hospital.
+!thm Lots remove the bias | If chance decides who is treated, both groups are alike on average in **everything**, known or unknown. Then the difference of the means estimates the effect without bias.
+### Proof
+Who gets the treatment does not depend on $Y_0$ or $Y_1$. So $E(Y_0\mid\text{treated})=E(Y_0\mid\text{not treated})$ and the bias, the difference of these two, is 0. $\blacksquare$
+### Worked example 2: a real trial by the numbers
+In 1954 about 200 000 American children got the new polio vaccine and about 200 000 got salt water, by lot. 57 of the first group and 142 of the second fell ill. How good was the vaccine, and can it be luck?
+Step 1. Risk: $\frac{57}{200\,000}$ against $\frac{142}{200\,000}$. The vaccine prevented $1-\frac{57}{142}=0.599$, so 60%.
+Step 2. If it did nothing, each of the 199 cases would fall in either group like a coin. Expected: $99.5\pm\sqrt{199\cdot\frac14}=99.5\pm7.05$.
+Step 3. 57 is $\frac{42.5}{7.05}=6.0$ standard deviations away. Not luck.
+Step 4. Why salt water, and why did nobody know who got what? Because doctors who know may see polio more often in one group. That is a **double blind** trial.
+## Draw what you believe
+!def Causal graph | Draw an arrow from each cause to its effect. Three shapes decide everything: a **fork** $A\leftarrow C\to B$ (common cause), a **chain** $A\to M\to B$ (a middle step), and a **collider** $A\to S\leftarrow B$ (a common effect).
+!fig {"t":"draw","h":210,"e":["ring 80 45 20 gold","text 80 50 gold |C","ring 35 125 20 blue","text 35 130 blue |A","ring 125 125 20 red","text 125 130 red |B","arrow 70 63 46 106 ink","arrow 90 63 114 106 ink","text 80 180 t |fork: hold C fixed","ring 200 85 20 blue","text 200 90 blue |A","ring 262 85 20 gold","text 262 90 gold |M","ring 324 85 20 red","text 324 90 red |B","arrow 221 85 240 85 ink","arrow 283 85 302 85 ink","text 262 180 t |chain: leave M alone","ring 375 45 20 blue","text 375 50 blue |A","ring 455 45 20 red","text 455 50 red |B","ring 415 125 20 gold","text 415 130 gold |S","arrow 384 63 406 106 ink","arrow 446 63 424 106 ink","text 415 180 t |collider: hands off"]} | Three pictures that tell you what to hold fixed and what not to touch.
+!key Hold fixed the common causes. Do **not** hold fixed a middle step (you would cut off the effect) nor a common effect (you would create a false connection).
+### Worked example 3: a connection out of nothing
+At a drama school, talent and good looks have nothing to do with each other: each applicant has each with chance $\frac12$. The school takes everyone with at least one of the two. Among its students, how are they connected?
+Step 1. Four equal types of applicants: both, only talent, only looks, neither. The last is not taken.
+Step 2. Among students without looks: all have talent, 100%.
+Step 3. Among students with looks: half have talent. So looks seem to go with less talent. Nothing in the world made this connection, only the door. That is a collider.
+### Worked example 4: what should we hold fixed?
+Does sport lower blood pressure? Age makes people do less sport and raises the pressure. Sport lowers weight, and less weight lowers the pressure. Both sport and high pressure make people go to the doctor.
+Step 1. Age is a common cause: hold it fixed.
+Step 2. Weight is a middle step: leave it. If you fix it, you remove part of the good that sport does.
+Step 3. "Went to the doctor" is a common effect: do not take only patients from a waiting room.
+## When nature draws the lots
+!def Natural experiment | Something outside, a border, a law, a lottery, decides who is treated, almost as if by chance.
+### Worked example 5: John Snow's water bills
+In south London two companies sold water, in the same streets, to houses side by side. One took it from the dirty Thames, the other from above the city. In seven weeks of 1854 Snow counted: Southwark and Vauxhall, 40 046 houses, 1263 deaths. Lambeth, 26 107 houses, 98 deaths. Compare.
+Step 1. Per 10 000 houses: $\frac{1263}{4.0046}=315$ and $\frac{98}{2.6107}=37.5$.
+Step 2. Quotient: $8.40$ times as many.
+Step 3. Rich and poor, clean and dirty houses had both kinds of water, often by the choice of an owner years ago. Hardly anything else differed. So the water did it.
+!def Difference in differences | Compare the **change** in a treated group with the change in one that was not treated: $(T_2-T_1)-(C_2-C_1)$. It removes everything that stays constant and everything that changes for all, if both groups would have moved in parallel.
+### Worked example 6: does a higher minimum wage cost jobs?
+In 1992 New Jersey raised its minimum wage, its neighbour Pennsylvania did not. Full-time jobs per fast food restaurant: New Jersey from 20.4 to 21.0, Pennsylvania from 23.3 to 21.2.
+Step 1. Changes: $+0.6$ and $-2.1$ (rounded data).
+Step 2. Difference of the differences: $+2.7$ jobs per restaurant.
+Step 3. No loss of jobs was seen, against what the simple textbook says. The study by David Card and Alan Krueger started a debate that still goes on, and it helped to win Card a Nobel Prize in 2021.
+### Going deeper: how smoking was convicted
+In the 1950s Richard Doll and Austin Bradford Hill wrote to British doctors, asked what they smoked, and waited. Heavy smokers died of lung cancer more than twenty times as often as people who never smoked. The great statistician Ronald Fisher, a pipe smoker, objected: perhaps a gene makes people smoke and also gives them cancer, a fork. In 1959 Jerome Cornfield answered with one inequality. If a hidden gene is to explain a risk that is 9 times higher, it must be at least 9 times more common among smokers. No such gene is known or even likely. Add that the risk rises with each cigarette and falls after people stop, and that it is found in all countries, and the escape routes close one after another. This is how one proves a cause without lots: not with one blow, but by making each other story harder to believe.
+!exam If asked "can we conclude that A causes B?", first ask: were the groups made by lot? If not, name one common cause **by name**, and say in which direction it pushes.
+>>>
+F: \text{difference}=\text{effect}+\text{selection bias} :: what a plain comparison gives
+F: (T_2-T_1)-(C_2-C_1) :: difference in differences
+F: \text{prevented share}=1-\frac{\text{risk treated}}{\text{risk control}} :: how good is a vaccine
+W: Holding everything fixed that you can measure. Middle steps and common effects must be left alone.
+W: Mixing up a random **sample** (speaks for the population) with random **assignment** (speaks about causes).
+W: Reading "no lots, so we know nothing". Smoking was convicted without lots.
+N: [2] Two groups differ by 12. The true effect is 5. How large is the selection bias? = 7 ~ 0.028
+N: [2] Of 1000 treated 20 fall ill, of 1000 others 50. What share was prevented? = 0.6 ~ 0.0024
+N: [2] For the same numbers: how many people must be treated to prevent one case? Give your answer to 3 significant figures. = 33.3333 ~ 0.06
+N: [2] Treated group: from 50 to 62. Control group: from 45 to 52. Find the difference in differences. = 5 ~ 0.02
+N: [2] In the drama school example, talent has the chance 0.2 and looks 0.5, independent. What share of all applicants is taken? = 0.6 ~ 0.0024
+N: [3] For these numbers: among the students without looks all have talent. What share of the students with looks has talent? = 0.2 ~ 0.0008
+N: [2] 300 cases fell on two equal groups, 120 on the first. How many standard deviations is that from 150? Give your answer to 3 significant figures. = 3.4641 ~ 0.006
+N: [2] A gene explains away a 6-fold risk only if it is how many times more common among smokers, at least? = 6 ~ 0.024
+N: [2] $Y_0$ of the treated is on average 40, of the others 55. The effect is 10 for everyone. What difference (treated minus others) do we see? = -5 ~ 0.02
+C: [1] What does a random assignment do? | makes groups larger | *makes groups alike on average, in known and unknown things | removes all chance | makes the sample typical | The bias is 0.
+C: [2] Ice cream sales and drowning rise together. Summer is | a middle step | *a common cause | a common effect | an effect | A fork.
+C: [2] A drug lowers blood pressure and so prevents strokes. You hold blood pressure fixed. The drug then seems | stronger | *useless | dangerous | unchanged | You cut off the middle step.
+C: [2] Among famous actors looks and talent are negatively connected. Most likely because | beauty harms talent | *you get famous with one or the other | talent makes ugly | of a common cause | A collider, held fixed by the word "famous".
+C: [2] Difference in differences needs that | both groups start equal | *both would have changed equally without the treatment | the groups have the same size | lots were drawn | Parallel paths.
+C: [2] Why was salt water given to the second group? | it helps a little | *so that nobody knows who got the vaccine | it is cheap | by mistake | Hope and expectations change what is seen.
+C: [2] We see for each patient | both outcomes | *one of the two outcomes | the effect | neither | The other world stays hidden.
+X: [2] Risk $a$ in the treated group and $b$ in the control group. How many people must be treated to prevent one case? (in a,b) = 1/(b-a)
+X: [2] Applicants have talent with chance $t$ and looks with chance $s$, independent; at least one is needed. What share is taken? (in t,s) = 1-(1-t)*(1-s)
+Q: [5] A school offers extra lessons to those who want them. Those who came had 8 marks more in the exam. The head says: "The lessons bring 8 marks." Criticise this and design a better test.
++ those who come may be more eager from the start :: eager|motivat|keen|already|better
++ this is selection bias :: selection|bias|common cause
++ draw lots among those who want to come :: lot|random
++ compare the marks of both groups :: compare|difference
++ or compare the changes from an earlier exam :: change|earlier|before|same exam
+A: Pupils who choose extra lessons may be more eager or have more help at home, and would have done better anyway. So part of the 8 marks can be selection bias. Better: if more pupils want to come than there are places, draw lots. Then compare the average marks of those who got a place with those who did not, in the same exam. If lots are impossible, compare at least how much each group improved since an earlier exam.
+Q: [3] In a hospital, patients with a broken leg have less flu than patients without one. Does a broken leg protect against flu?
++ to be in hospital you need some reason :: hospital|reason
++ hospital is a common effect of both :: common effect|collider|both
++ those without a broken leg must have something else, often flu :: something else|other|without
+A: No. A broken leg and flu are both reasons to be in hospital, so being there is a common effect. A patient without a broken leg must have another reason to be there, and that is often flu. In the whole city there need be no connection at all. Looking only inside the hospital has made one.

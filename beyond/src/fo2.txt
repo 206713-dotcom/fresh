@@ -1,0 +1,176 @@
+# Fresh Beyond, Fourier Analysis, part two.
+
+== fo-4-1
+S: You hit a bell, switch on a lamp, let go of a pendulum. All these things have a beginning, and they fade or grow. Eternal sine waves are bad at beginnings. Pierre-Simon Laplace's machine multiplies by a fading $e^{-st}$ first, and then something wonderful happens: derivatives turn into multiplication, and what happened at the start is packed into the equation by itself.
+<<<
+## The machine
+!def Laplace transform | For a function $f(t)$, $t\ge0$: $\displaystyle F(s)=\int_0^\infty f(t)\,e^{-st}\,dt$, for $s$ large enough. We write $f\to F$.
+### Worked example 1: three by hand
+Find the transforms of $1$, $e^{at}$ and $t$.
+Step 1. $\int_0^\infty e^{-st}dt=\frac1s$ for $s>0$.
+Step 2. $\int_0^\infty e^{at}e^{-st}dt=\frac1{s-a}$ for $s>a$: the same with $s-a$ in place of $s$.
+Step 3. By parts: $\int_0^\infty te^{-st}dt=\left[-\frac{t}{s}e^{-st}\right]_0^\infty+\frac1s\int_0^\infty e^{-st}dt=\frac1{s^2}$.
+!key A small table: $1\to\frac1s$, $t^n\to\frac{n!}{s^{n+1}}$, $e^{at}\to\frac1{s-a}$, $\cos\omega t\to\frac s{s^2+\omega^2}$, $\sin\omega t\to\frac\omega{s^2+\omega^2}$.
+### Proof
+For the last two put $a=i\omega$: $e^{i\omega t}\to\frac1{s-i\omega}=\frac{s+i\omega}{s^2+\omega^2}$. The real part is the cosine, the imaginary part the sine. $\blacksquare$
+!thm The rule that makes it worth it | $f'\to sF(s)-f(0)$ and $f''\to s^2F(s)-sf(0)-f'(0)$.
+### Proof
+By parts: $\int_0^\infty f'e^{-st}dt=\left[fe^{-st}\right]_0^\infty+s\int_0^\infty fe^{-st}dt=-f(0)+sF(s)$. Use it twice for $f''$. $\blacksquare$
+!fig {"t":"draw","h":210,"e":["box 20 24 180 46 blue","text 110 53 blue |equation for f(t)","box 280 24 180 46 gold","text 370 53 gold |algebra for F(s)","box 280 140 180 46 gold","text 370 169 gold |F(s) solved","box 20 140 180 46 red","text 110 169 red |solution f(t)","arrow 204 47 276 47 ink","text 240 36 t |transform","arrow 370 74 370 136 ink","text 416 110 t |easy","arrow 276 163 204 163 ink","text 240 152 t |table","dash 110 74 110 136 dim","text 62 110 dim |hard"]} | The way round is longer and much easier.
+## Solving equations
+### Worked example 2: a first equation
+$f'+2f=6$, $f(0)=1$.
+Step 1. Transform: $sF-1+2F=\frac6s$.
+Step 2. $F=\frac{1+6/s}{s+2}=\frac{s+6}{s(s+2)}=\frac3s-\frac2{s+2}$ (partial fractions: cover up $s$ and put $s=0$: $\frac62=3$; cover up $s+2$, $s=-2$: $\frac4{-2}=-2$).
+Step 3. Read the table backwards: $f(t)=3-2e^{-2t}$. Check: $f(0)=1$.
+### Worked example 3: a swing that is pushed in its own time
+$f''+f=\sin t$, $f(0)=f'(0)=0$.
+Step 1. $(s^2+1)F=\frac1{s^2+1}$, so $F=\frac1{(s^2+1)^2}$.
+Step 2. From $t\cos t\to\frac{s^2-1}{(s^2+1)^2}$ and $\sin t\to\frac{s^2+1}{(s^2+1)^2}$ we get $\sin t-t\cos t\to\frac2{(s^2+1)^2}$.
+Step 3. $f(t)=\frac12(\sin t-t\cos t)$. The factor $t$ grows without end: resonance. In the picture of $s$ it is a **double** pole at $\pm i$.
+!def Poles | The values of $s$ where $F$ becomes infinite. A pole at $s=-a+i\omega$ means a part $e^{-at}$ that swings with $\omega$.
+!key All poles in the left half: everything dies out, the system is **stable**. One pole in the right half: something grows without end.
+### Worked example 4: is it safe?
+A robot arm obeys $f''+(3-k)f'+4f=0$, where $k$ is how strongly its motor reacts. For which $k$ is it stable?
+Step 1. Poles: $s^2+(3-k)s+4=0$. The product of the two is 4, the sum is $k-3$.
+Step 2. Both real parts are negative exactly if the sum is negative: $k<3$.
+Step 3. At $k=3$ the poles are $\pm2i$: it swings for ever. Above, the arm shakes itself to pieces. An engineer sees that without solving anything.
+## Jumps, blows and memory
+!def Late start | Let $u(t-a)$ be 0 before $a$ and 1 after. Then $f(t-a)u(t-a)\to e^{-as}F(s)$. A very short blow with total push 1 at time 0, $\delta(t)$, has the transform 1.
+### Worked example 5: a lamp that is switched on and off
+A capacitor obeys $f'+f=1$ from $t=0$ to 2, then $f'+f=0$, with $f(0)=0$. Find $f(3)$.
+Step 1. The right side is $u(t)-u(t-2)\to\frac{1-e^{-2s}}s$. So $F=(1-e^{-2s})\left(\frac1s-\frac1{s+1}\right)$.
+Step 2. $f(t)=(1-e^{-t})-(1-e^{-(t-2)})u(t-2)$.
+Step 3. $f(3)=(1-e^{-3})-(1-e^{-1})=0.318$.
+!thm Convolution | $\displaystyle\int_0^tg(\tau)h(t-\tau)\,d\tau\to G(s)H(s)$. If $h$ is the answer to one blow, then $f=g*h$ is the answer to **any** push $g$.
+### Worked example 6: one blow tells all
+A shock absorber answers a blow at time 0 with $h(t)=e^{-t}$. How does it answer a push that is 1 from time 0 on?
+Step 1. $f(t)=\int_0^te^{-(t-\tau)}d\tau=1-e^{-t}$.
+Step 2. By the table: $\frac1s\cdot\frac1{s+1}=\frac1s-\frac1{s+1}$. The same.
+Step 3. That is why engineers hit a car body with a hammer and listen, and why a clap in a church is enough to make any song sound as if sung there.
+### Going deeper: the engineer who did not care
+In the 1880s Oliver Heaviside, a telegraph man who had left school at sixteen, solved the equations of cables by treating $\frac d{dt}$ as if it were a number $p$. He divided by it, took its square root, and got the right answers. Mathematicians were horrified. Asked to defend himself, he replied with a question in return: should he refuse his dinner because he does not fully understand digestion? With his methods he found how to build telephone lines that do not blur speech over long distances. Later others showed that his $p$ is Laplace's $s$, and that his tricks were theorems. He also put Maxwell's equations into the four lines that everybody now learns. He died poor, in a house in Devon that he had furnished with blocks of granite.
+!exam Do not forget the starting values. With $f(0)\ne0$ the terms $-f(0)$, $-sf(0)-f'(0)$ carry half of the marks.
+>>>
+F: F(s)=\int_0^\infty f(t)e^{-st}\,dt :: definition
+F: f'\to sF-f(0),\quad f''\to s^2F-sf(0)-f'(0) :: derivatives
+F: e^{at}\to\frac1{s-a},\ \cos\omega t\to\frac s{s^2+\omega^2},\ \sin\omega t\to\frac\omega{s^2+\omega^2} :: table
+F: f(t-a)u(t-a)\to e^{-as}F(s) :: late start
+W: Transforming a product as the product of transforms. That belongs to the convolution.
+W: Reading a pole at $+2$ as a fading $e^{-2t}$. $\frac1{s-2}$ is $e^{2t}$, which grows.
+W: Losing the sign of $f(0)$: it is $sF-f(0)$.
+N: [1] $f(t)=e^{-3t}$. Find $F(2)$. = 0.2 ~ 0.0008
+N: [2] $f(t)=t^3$. Find $F(2)$. = 0.375 ~ 0.0015
+N: [2] $f'+4f=8$, $f(0)=0$. Find $f(0.5)$. Give your answer to 3 significant figures. = 1.72933 ~ 0.006
+N: [2] $F(s)=\frac{5}{(s+1)(s+6)}$. Find $f(1)$. Give your answer to 3 significant figures. = 0.365401 ~ 0.0006
+N: [2] $f''+9f=0$, $f(0)=2$, $f'(0)=0$. Find $f(1)$ (radians). Give your answer to 3 significant figures. = -1.97998 ~ 0.006
+N: [2] $f'+f=\delta(t-1)$, $f(0)=0$. Find $f(3)$. Give your answer to 3 significant figures. = 0.135335 ~ 0.0006
+N: [2] The poles of a system are $-0.5\pm6i$. After what time has the swing fallen to $\frac1e$? = 2 ~ 0.008
+N: [2] $F(s)=\frac{s+4}{s^2+4s+13}$. What is the angular frequency of $f$? = 3 ~ 0.012
+N: [3] $f''+f=\sin t$ with rest at the start. Find $f(2\pi)$. Give your answer to 3 significant figures. = -3.14159 ~ 0.006
+C: [1] $\frac1{s+5}$ belongs to | $e^{5t}$ | *$e^{-5t}$ | $5t$ | $\cos5t$ | $a=-5$.
+C: [2] A system has the poles $-1$, $-3$ and $0.1$. It is | stable | *not stable | at rest | swinging | One pole in the right half is enough.
+C: [2] $f(0)=3$. Then $f'$ has the transform | $sF+3$ | *$sF-3$ | $sF$ | $3sF$ | The rule for the derivative.
+C: [2] $\frac{e^{-2s}}{s}$ is | a fading function | *a step that starts at $t=2$ | a blow at 2 | a line | Late start of the function 1.
+C: [2] $\frac{1}{(s^2+4)^2}$ in a solution tells you | it dies out | *the swing grows with $t$ | nothing swings | it is a blow | A double pole on the imaginary axis.
+C: [2] For large $t$, $F(s)=\frac{6}{s(s+2)}$ gives $f$ close to | 0 | 6 | *3 | 2 | The pole at 0 has the part $\frac62$.
+C: [2] A blow is answered by $h$. The answer to two blows at 0 and at 1 is | $2h(t)$ | *$h(t)+h(t-1)u(t-1)$ | $h(t)^2$ | $h(2t)$ | Add the answers, the second starts late.
+X: [2] Find the transform of $e^{-t}+t$. (in s) = 1/(s+1)+1/s^2
+X: [2] $f'+af=1$, $f(0)=0$. Find $f(t)$. (in a,t) = (1-exp(-a*t))/a
+Q: [5] Solve $f''+3f'+2f=0$ with $f(0)=1$, $f'(0)=0$ by the Laplace transform, and say what happens for large $t$.
++ $s^2F-s+3(sF-1)+2F=0$ :: s^2F|3s
++ $F=\frac{s+3}{(s+1)(s+2)}$ :: s+3
++ $=\frac2{s+1}-\frac1{s+2}$ :: 2/(s+1)|\frac2{s+1}|frac{2}{s+1}|partial
++ $f=2e^{-t}-e^{-2t}$ :: 2e^{-t}|2e^-t
++ it goes to 0 :: 0|dies|zero
+A: $s^2F-s+3(sF-1)+2F=0$, so $F=\frac{s+3}{(s+1)(s+2)}=\frac2{s+1}-\frac1{s+2}$ and $f(t)=2e^{-t}-e^{-2t}$. Check: $f(0)=1$, $f'(0)=-2+2=0$. Both poles are negative, so it dies out to 0.
+Q: [3] Why does an engineer look at the poles of a system and not at a full solution?
++ each pole gives a part $e^{st}$ :: e^|part|term
++ real part negative: dies out, positive: grows :: negative|left|grows|dies
++ so stability can be read without solving :: stab|without
+A: Each pole $s$ of the transform gives a part $e^{st}$ in the solution. Its real part says if this part fades (negative) or grows (positive), and its imaginary part how fast it swings. So one sees at once if the system is stable, whatever the start and the push are.
+
+
+== fo-4-2
+S: Play a tune and take its Fourier transform. You learn exactly which notes were played, and nothing about when. The same notes backwards give the same picture. But music is a score: which note, and at what time. For that we need waves that begin and end. They now store the fingerprints of the FBI and the films in your cinema, and they heard two black holes collide.
+<<<
+## A window on the sound
+!def Short-time transform | Cut out a short piece of the signal with a window, transform it, move the window on. The picture of time (across), frequency (up) and strength (colour) is a **spectrogram**.
+### Worked example 1: the price of a window
+A window lasts 50 ms. How fine can we tell two tones apart? Is that enough for a bass and for a violin?
+Step 1. Two tones can be told apart if their waves differ by about one full swing inside the window: $\Delta f\approx\frac1{0.05}=20$ Hz.
+Step 2. Bass notes near 41 Hz are 2.4 Hz apart: hopeless. We need about 0.4 s.
+Step 3. High notes near 2000 Hz are 119 Hz apart: far more than enough. There a window of 10 ms would do and would show the beat much better.
+Step 4. One window does not suit all. Low tones need long windows, high tones short ones.
+!fig {"t":"draw","h":240,"e":["path 30 30 210 30 210 190 30 190 30 30 ink","line 75 30 75 190 dim","line 120 30 120 190 dim","line 165 30 165 190 dim","line 30 70 210 70 dim","line 30 110 210 110 dim","line 30 150 210 150 dim","text 120 222 t |one window for all","path 270 30 450 30 450 190 270 190 270 30 ink","line 270 110 450 110 blue","line 270 150 450 150 blue","line 270 170 450 170 blue","line 292 30 292 110 blue","line 315 30 315 110 blue","line 337 30 337 110 blue","line 360 30 360 150 blue","line 382 30 382 110 blue","line 405 30 405 110 blue","line 427 30 427 110 blue","line 315 110 315 150 blue","line 405 110 405 150 blue","line 360 150 360 170 blue","text 360 222 t |wavelets","text 14 114 dim |f"]} | Each box has the same area: you cannot beat the uncertainty. But you can choose its shape. Wavelets are narrow in time for high tones and narrow in frequency for low ones.
+## Averages and differences
+!def Haar's wavelet | Let $\psi=1$ on $[0,\frac12)$, $-1$ on $[\frac12,1)$ and 0 elsewhere. All its copies, squeezed by powers of 2 and shifted, $2^{j/2}\psi(2^jt-k)$, are perpendicular to each other and have length 1.
+### Worked example 2: perpendicular, by looking
+Show that $\psi(t)$ and $\psi(2t)$ are perpendicular.
+Step 1. $\psi(2t)$ lives on $[0,\frac12)$, where $\psi(t)=1$ is constant.
+Step 2. $\int\psi(t)\psi(2t)\,dt=1\cdot\int\psi(2t)\,dt=0$, since up and down cancel.
+Step 3. That is the whole secret: a small wavelet always sits where a larger one is constant.
+!key In practice: replace each pair $a,b$ by the average $\frac{a+b}2$ and the half difference $\frac{a-b}2$. Then do the same with the averages.
+### Worked example 3: eight numbers
+Transform $9,7,3,5,6,6,2,2$.
+Step 1. Averages $8,4,6,2$; differences $1,-1,0,0$.
+Step 2. Averages of these: $6,4$; differences $2,2$.
+Step 3. Average $5$; difference $1$. Result: $5\mid1\mid2,2\mid1,-1,0,0$.
+Step 4. Way back: $5\pm1=6,4$. Then $6\pm2=8,4$ and $4\pm2=6,2$. Then $8\pm1$, $4\mp1$, $6,6$, $2,2$. Nothing is lost.
+### Worked example 4: throw away and keep
+Set all differences with size 1 or less at the finest level to 0. What comes back, and what is the largest error?
+Step 1. Keep $5\mid1\mid2,2\mid0,0,0,0$.
+Step 2. Back: $8,8,4,4,6,6,2,2$ against $9,7,3,5,6,6,2,2$.
+Step 3. Largest error 1. Four numbers instead of eight. In a photo, where most neighbours are almost equal, 95% of the differences can go and you hardly see it.
+### Worked example 5: why it is fast
+How many steps does a list of $N$ numbers need? Compare with the fast Fourier transform for $N=10^6$.
+Step 1. First round: $N$ sums and differences. Second: $\frac N2$. Then $\frac N4$, and so on.
+Step 2. Total: $N(1+\frac12+\frac14+\dots)<2N$: two million.
+Step 3. The fast Fourier transform needs about $N\log_2N=20$ million. Wavelets are faster still.
+## Edges
+!warn Fourier hates corners. For a jump the Fourier numbers fall only like $\frac1n$, everywhere. One edge disturbs the whole picture.
+### Worked example 6: one jump, two languages
+A signal of 1024 values is 0 up to some place and 1 after it. How many of its Haar numbers are not 0? How many Fourier numbers?
+Step 1. On each level only the wavelet that sits on the jump sees something. All others see a constant: 0.
+Step 2. $1024=2^{10}$: ten levels, so at most 10, and the average: 11 numbers.
+Step 3. Fourier: in general all 1024. Edges are what pictures are made of. That is why JPEG 2000 and digital cinema use wavelets, and why old JPEGs show dirt around letters.
+### Going deeper: smooth, short and with no formula
+Haar's boxes (1910) have edges themselves, and smooth sounds do not like them. Can a wavelet be smooth, have an end, and still be perpendicular to all its copies? For decades nobody knew one. In 1987 Ingrid Daubechies found them. The simplest is built from four numbers, $\frac{1\pm\sqrt3}8,\frac{3\pm\sqrt3}8$, and its graph is a jagged mountain that no formula describes; you can only compute it, by letting it repeat itself at smaller and smaller size. In September 2015 a tremor of a few thousandths of the width of a proton shook two detectors four kilometres long. One of the programs that saw it first used wavelets, since it had to find something short, with rising pitch, whose form nobody knew before. It was the sound of two black holes becoming one.
+!exam When you explain the difference between Fourier and wavelets, use both words: **frequency** and **time**. Fourier gives the first exactly and loses the second.
+>>>
+F: \Delta f\cdot\Delta t\approx1 :: tones that a window can separate
+F: \frac{a+b}2,\ \frac{a-b}2 :: one Haar step
+F: a=\text{average}+\text{difference},\ b=\text{average}-\text{difference} :: and back
+F: \text{steps}<2N :: fast wavelet transform
+W: Thinking that a better computer could show time and frequency both exactly. It is a law, not a fault.
+W: Mixing up the order: difference is first minus second.
+W: "Differences are zero, so there is no signal." Zero differences mean that it is constant there.
+N: [1] A window lasts 0.2 s. How far apart must two tones be, about, in Hz? = 5 ~ 0.02
+N: [2] Two bass notes, 55 Hz and 58.3 Hz. How long must the window be, in s? Give your answer to 3 significant figures. = 0.30303 ~ 0.0006
+N: [2] One Haar step on the pair $13,5$. What is the half difference? = 4 ~ 0.016
+N: [2] Transform $10,6,4,0$ fully. What is the average that is left at the end? = 5 ~ 0.02
+N: [2] For the same four numbers: what is the difference on the coarse level? = 3 ~ 0.012
+N: [2] The transform is $7\mid2\mid1,-3$. What is the last of the four numbers? = 8 ~ 0.032
+N: [2] How many levels has a list of 4096 numbers? = 12 ~ 0.048
+N: [2] A step function with 65 536 values: at most how many Haar numbers (with the average) are not 0? = 17 ~ 0.068
+N: [2] About how many times more steps than the fast wavelet transform ($2N$) does the fast Fourier transform ($N\log_2N$) need for $N=2^{20}$? = 10 ~ 0.04
+C: [1] The Fourier transform of a tune played backwards has | other frequencies | *the same strengths | no low tones | half the strengths | It does not know when.
+C: [2] A longer window | shows time better | *shows frequency better | shows both better | changes nothing | More swings to compare.
+C: [2] $\int\psi(t)\,dt$ for a wavelet is | 1 | *0 | $\frac12$ | infinite | As much up as down.
+C: [2] For a photo of a clear blue sky most differences are | large | *almost 0 | negative | 1 | Neighbours are nearly equal.
+C: [2] Low tones need | short windows | *long windows | no window | many windows at once | A slow wave needs time to show itself.
+C: [2] An edge in a signal is described with few numbers by | Fourier | *wavelets | both | neither | Only the wavelets at the edge see it.
+C: [2] Haar's transform of four equal numbers $c$ is | $c,c,c,c$ | *$c,0,0,0$ | $4c,0,0,0$ | $0,0,0,c$ | With averages, not sums.
+X: [2] One Haar step on $a,b$. What is $\text{average}^2-\text{difference}^2$? (in a,b) = a*b
+X: [2] The full Haar transform of $a,b,a,b$ has one coarse average. What is it? (in a,b) = (a+b)/2
+Q: [4] Explain why one fixed window is a bad choice for music with a deep bass and fast high notes, and how wavelets solve it.
++ uncertainty: fine frequency needs a long window :: long|frequency
++ short window for exact time :: short|time
++ bass needs long, high notes need short :: bass|low|high
++ wavelets squeeze with the frequency :: squeez|scale|wavelet|shorter
+A: A window can separate tones only if their distance is about $\frac1{\text{length}}$. Bass notes are only a few Hz apart, so they need a long window. But a long window blurs the time of fast high notes, which are far apart in frequency and would be fine with a short one. Wavelets are one shape, stretched for low tones and squeezed for high ones, so each range gets the window it needs.
+Q: [3] Compress $4,4,4,4,4,4,12,12$ with Haar and say how many numbers have to be stored.
++ first level: averages 4,4,4,12 and differences 0 :: 4|0
++ second: averages 4, 8, difference -4 :: 8|-4
++ third: average 6, difference -2 :: 6|-2
+A: Level one: averages $4,4,4,12$, all differences 0. Level two: averages $4,8$, differences $0,-4$. Level three: average 6, difference $-2$. Not zero are only $6$, $-2$ and $-4$: three numbers (with their places) instead of eight.
