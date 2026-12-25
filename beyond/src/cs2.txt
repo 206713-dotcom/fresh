@@ -182,3 +182,170 @@ Q: [3] Why does one take 3, 5 or 7 machines to vote and not 4 or 6?
 + 4 need 3, so stand one failure, like 3 machines :: one failure|same|3
 + the extra one costs and brings nothing; ties are possible :: cost|nothing|tie
 A: A vote needs more than half. With three machines this is two, so one may fail. With four it is three, so again only one may fail. The fourth costs money and one more message each time and brings no safety. An even number can also split into equal halves, so that nobody has a majority.
+
+== cs-5-1
+S: Sixty times a second your computer works out the colour of eight million points. No clever processor could do that. So a different one was built: thousands of slow, simple-minded reckoners all doing the same thing at the same moment. It was meant for games. Then someone noticed that a brain made of numbers is nothing but the same thing again.
+<<<
+## Two ways of being quick
+!def Latency and throughput | Latency: how long **one** thing takes. Throughput: how many are done per second. A sports car or a goods train.
+### Worked example 1: 4K at 60 pictures
+$3840\times2160$ points, 60 pictures a second, 2000 operations for each. How many per second? How many cores of a CPU (16 at a time, 4 GHz)?
+Step 1. $3840\cdot2160\cdot60\cdot2000=0.995$ million million per second (TFLOPS).
+Step 2. One core: $16\cdot2\cdot4\cdot10^9=0.128$: 8 cores flat out, only for this.
+Step 3. A graphics chip: 2500 MHz, 10 000 lanes, 2 each: $50$. And its cores have hardly any cache, guess nothing, turn nothing round: all the room goes into arithmetic.
+### Worked example 2: where does a corner land?
+!thm Projection | A point $(x,y,z)$ before the eye lands on the screen at $\left(\frac{f x}{z},\frac{f y}{z}\right)$. Turning, moving, stretching: one $4\times4$ matrix.
+A lamp post 4 m high, 10 m and 20 m away; $f=1000$ pixels.
+Step 1. $\frac{1000\cdot4}{10}=400$ pixels; 200 pixels.
+Step 2. A matrix times a vector: 16 multiplications, 12 additions. A million corners, 60 pictures: $1.68$ thousand million a second. Next to nothing.
+Step 3. Why four numbers for a point in space? With a 1 at the end even moving becomes a matrix, and all steps can be multiplied together once and for all.
+!fig {"t":"draw","h":215,"e":["disc 60 150 7 ink","text 60 180 ink |eye","line 180 40 180 180 blue","text 180 202 blue |screen","line 280 90 280 150 green","line 420 90 420 150 green","line 40 150 450 150 dim dash","line 60 150 280 90 red dash","line 60 150 420 90 red dash","disc 180 117.3 4 red","disc 180 130 4 red","text 158 98 red |large","text 205 146 red |small","text 280 74 green |near","text 420 74 green |far"]} | Two posts of the same height. The rays of light to the eye cut the screen at different heights: that is all there is to perspective.
+### Worked example 3: is the point in the triangle?
+A(0,0), B(8,0), C(0,6). Is (2,3)? Which colour, if A is red, B green, C blue?
+Step 1. Cross products give the areas: whole 24; opposite A: $24-\frac{8\cdot3}{2}-\frac{6\cdot2}{2}=6$; opposite B: $\frac{6\cdot2}2=6$; opposite C: $12$.
+Step 2. All positive: inside. Shares: A $\frac14$, B $\frac14$, C $\frac12$.
+Step 3. Colour: a quarter red, a quarter green, half blue. For each of the points the same reckoning, no point needs another: made for ten thousand hands. What lies in front? Each pixel remembers its smallest $z$.
+## The wall of memory
+### Worked example 4: hungry
+A chip reckons $5\cdot10^{13}$ a second. Memory gives $10^{12}$ bytes per second, each number 4 bytes. How much must be done with each number for it not to wait?
+Step 1. $2.5\cdot10^{11}$ numbers a second.
+Step 2. $\frac{5\cdot10^{13}}{2.5\cdot10^{11}}=200$ operations per number.
+Step 3. Adding two long lists: one operation for three numbers: the chip idles 99.8% of the time! Multiplying matrices of size $n$: $2n^3$ operations on $3n^2$ numbers: that suits it. It is why learning machines are made of matrices, and the other way round.
+### Worked example 5: if and else
+64 lanes march in step. In a branch 90% go left (10 steps), 10% go right (100 steps). How long does it take?
+Step 1. With 64 lanes there is nearly always one that goes right: $1-0.9^{64}=99.9$%.
+Step 2. So all wait: 110 steps instead of 19 on average.
+Step 3. Hence: no ifs in the inner loop. Better `x*(x>0)`. On a CPU the opposite is often true.
+## The number brain
+### Worked example 6: how big is it, how long does it think?
+A language model with $7\cdot10^{9}$ numbers of 2 bytes. How much memory? For each word all are needed once. How many words per second at $10^{12}$ bytes/s?
+Step 1. $14$ GB.
+Step 2. $\frac{10^{12}}{14\cdot10^9}=71.4$ per second, for one user. It is not the reckoning but the **fetching** that is slow.
+Step 3. With 4 bits per number: 3.5 GB, four times as quick, hardly more stupid. And if one serves 50 people at once, each number fetched is used 50 times. So the machine answers you together with strangers.
+### Worked example 7: a chip for one thing only
+A systolic array, $256\times256$ multipliers, 700 MHz. How many multiplications a second?
+Step 1. $65\,536\cdot0.7\cdot10^9=45.9$ million million.
+Step 2. Numbers flow through the grid like blood ("systole"): each one once fetched is passed on 256 times.
+Step 3. Energy: fetching a number from the memory outside costs several hundred times as much as multiplying it. Whoever wants to save must not reckon less but carry less. Google built it in 2015 as it had worked out that otherwise, if everyone spoke to their telephone for three minutes a day, it would need twice as many data centres.
+### Going deeper: two gaming cards in a bedroom
+In 1999 a firm sold a card for games and called it, for advertisement, a "GPU". It could do triangles and nothing else. Around 2003 researchers began to cheat: they wrote their matrices into pictures, had the card "draw" them, and read the answer out of the colours. Ian Buck, a student at Stanford who had wired 32 cards together to play Quake on eight projectors, made a language out of this trick; in 2007 it was called CUDA. Shareholders asked what it was good for, and for years there was no answer. In Toronto Alex Krizhevsky, a student of Geoffrey Hinton, in 2012 let two gaming cards of 3 GB run for five to six days and nights in his room at his parents' house. They were learning to tell 1000 kinds of things apart in 1.2 million pictures. Ilya Sutskever had talked him into it. In autumn there was a competition: the second best got 26% wrong. They got 15%. Within a year everyone had thrown away what they had been doing for twenty. The network had not been new: Yann LeCun's from 1989 had looked like it. What had been missing was 60 million numbers, a million pictures, and a toy which children had paid for.
+!exam First ask: is it bound by reckoning or by fetching? Operations per byte decide.
+>>>
+F: x'=\frac{fx}z,\quad y'=\frac{fy}z :: far things are small
+F: \text{operations per number}=\frac{\text{arithmetic per s}}{\text{numbers per s}} :: below it, the chip waits
+F: \text{words per s}\le\frac{\text{memory speed}}{\text{size of the model}} :: for one user
+W: "A GPU is quicker than a CPU." For the same thing a million times. For one thing it is slower.
+W: Reckoning in operations only. Carrying costs more.
+W: Interpolating colours on the screen without heeding depth: patterns get bent.
+N: [2] $1920\times1080$, 30 pictures, 500 operations each. How many thousand million a second? Give your answer to 3 significant figures. = 31.104 ~ 0.06
+N: [2] $f=800$, height 3 m, distance 12 m. How many pixels? = 200 ~ 0.8
+N: [2] Corners (0,0), (10,0), (0,4). Area? = 20 ~ 0.08
+N: [2] $2\cdot10^{13}$ operations a second, $8\cdot10^{11}$ bytes a second, 4 bytes per number. Operations per number? = 100 ~ 0.4
+N: [2] $1-0.95^{32}$, chance that at least one lane goes the other way, in %? Give your answer to 3 significant figures. = 80.6289 ~ 0.06
+N: [2] 70 thousand million numbers with 4 bits. GB? = 35 ~ 0.14
+N: [2] 35 GB, $1.4\cdot10^{12}$ bytes a second. Words per second? = 40 ~ 0.16
+N: [2] $128\times128$ multipliers at 1 GHz: how many million million a second? Give your answer to 3 significant figures. = 16.384 ~ 0.06
+N: [2] Matrix times matrix, $n=300$: how many operations per number ($2n^3$ over $3n^2$)? = 200 ~ 0.8
+C: [1] A GPU is built for | latency | *throughput | storing | guessing | A goods train.
+C: [2] Drawing suits it as | pictures are pretty | *each point can be reckoned alone | it is seldom | numbers are whole | No waiting for each other.
+C: [2] In perspective one divides by | $x$ | $y$ | *$z$ | $f$ | The distance.
+C: [2] Lanes marching in step suffer from | adding | *branches | matrices | large pictures | All wait for the slowest.
+C: [2] Adding two long lists on a GPU is limited by | arithmetic | *memory | the clock | the screen | One operation for three numbers.
+C: [2] Several users are served at the same time because | it is polite | *each number fetched is then used often | they ask the same | of the current | Batching.
+C: [2] What costs most energy? | multiplying | *fetching from outside memory | adding | the clock | Several hundred times.
+X: [2] Height on the screen of a thing of height $h$ at distance $d$ with focal length $f$? (in d,f,h) = f*h/d
+X: [2] Words per second with memory speed $v$ and $n$ numbers of $b$ bytes? (in b,n,v) = v/(n*b)
+Q: [4] Why are matrices the ideal food for a GPU? Name three reasons, and one task that does not suit it.
++ each entry independent: parallel :: independent|parallel|same time|each
++ same instruction for all, no branches :: same|branch|step
++ n^3 operations on n^2 numbers, memory not the limit :: n³|n^3|memory|reuse|fetch
++ unsuited: long chain in which each step needs the one before, many ifs :: chain|before|if|branch|list
+A: Each entry of the product can be worked out by itself, so thousands of lanes work at once. All do the same thing, multiply and add, without branches. And with $2n^3$ operations on only $3n^2$ numbers each fetched number is used often, so the memory does not hold it up. What does not suit it is a long chain in which each step needs the last one, or a program full of ifs, such as walking through a linked list.
+Q: [3] A friend says: "My processor has 16 cores, the graphics card 10 000. So everything should run on the card." What do you say?
++ cores are not the same: lanes in step, slow, simple :: lane|simple|step|slow
++ most programs are serial / branches :: serial|one after|branch|Amdahl
++ sending data there costs time :: send|copy|transfer|data
+A: These are not cores of the same kind: ten thousand slow lanes that must march in step, against 16 clever ones that guess and rearrange. Most programs do one thing after another with many branches, and there the lanes would mostly wait. Besides, the data must first be carried over to the card. It pays only for the same reckoning on very many numbers.
+
+
+== cs-5-2
+S: On your telephone the bank and a game somebody wrote in a cellar live side by side. In a data centre your photos lie on the same bar of memory as a stranger's. And yet one cannot read the other. Who sees to that? Not good manners: a table with addresses which the chip looks at a thousand million times a second.
+<<<
+## Everybody has a world of their own
+!def Virtual memory | Every program sees addresses from 0. The chip translates each, page by page (4 KB), into a real place. What is not in its table does not exist for it.
+### Worked example 1: translate
+Pages of 4096 bytes. Page 5 lies in frame 42. Where is address 20 500?
+Step 1. $20\,500=5\cdot4096+20$: page 5, offset 20.
+Step 2. $42\cdot4096+20=172\,052$.
+Step 3. Two programs can both have an address 20 500, in different frames. Neither can even *name* the memory of the other. And the letters of a shared library lie there once for all.
+!fig {"t":"draw","h":240,"e":["text 80 22 blue |program A","text 240 22 ink |real memory","text 400 22 gold |program B","box 35 60 90 34 blue","text 80 82 blue |page 0","box 35 100 90 34 blue","text 80 122 blue |page 1","box 35 140 90 34 blue","text 80 162 blue |page 2","box 355 60 90 34 gold","text 400 82 gold |page 0","box 355 100 90 34 gold","text 400 122 gold |page 1","box 195 60 90 34 ink","box 195 100 90 34 ink","box 195 140 90 34 ink","box 195 180 90 34 ink","arrow 126 77 193 117 blue","arrow 126 117 193 157 blue","arrow 126 157 193 197 blue","arrow 354 77 287 77 gold","arrow 354 117 287 157 gold","text 240 162 green |shared","text 240 230 dim |four frames are enough for five pages"]} | Two worlds on one bar. The third frame both may see, but only for reading.
+### Worked example 2: a table as large as the world?
+48 bits of address, 4 KB pages, 8 bytes per entry. How large would one flat table be?
+Step 1. $2^{36}$ entries $\cdot8$ bytes: $512$ GiB. For each program!
+Step 2. So a tree of four levels with 512 entries each ($9+9+9+9+12=48$): only the branches in use exist.
+Step 3. Then each access costs 4 more. A small memory for translations (**TLB**) remembers 1500 of them: hits 99%. Mean cost with 1 ns, 4 further ns of 100 each at a miss: $1+0.01\cdot400=5$ ns. Pages of 2 MB make it rarer still.
+### Worked example 3: copying without copying
+A program of 2 GB starts a child, an exact copy of itself. Copying at 10 GB/s would take 0.2 s. How does it take 1 ms?
+Step 1. Copy only the table: 500 000 entries of 8 bytes: 4 MB.
+Step 2. Mark all pages "read only". Whoever writes trips an alarm (**page fault**), and only then this one page is copied: **copy on write**.
+Step 3. If the child changes 1%: 20 MB instead of 2 GB. In the same way: "memory that is asked for" is not there until it is touched. Laziness is the greatest talent of an operating system.
+## A machine in the machine
+### Worked example 4: how much does the illusion cost?
+A virtual machine: 1 of 2000 instructions is one that the host must do in its stead (1500 cycles). How much slower?
+Step 1. $1999+1500=3499$ for 2000 cycles: $1.75$ times.
+Step 2. With help from the chip (its own mode, a second table for addresses) only 1 in 200 000: $1.01$.
+Step 3. One computer with 64 cores and 100 customers, each of whom thinks it is theirs. A **container** goes less far: the same kernel, only other names, files and limits: it starts in 0.1 s instead of 10. In return, one hole in the kernel is a hole for all.
+### Worked example 5: whom do I have to trust?
+20 million lines of kernel, one mistake per 2000 lines, one in a hundred of them a way in. How many ways in? And with a kernel of 10 000 lines?
+Step 1. $\frac{2\cdot10^7}{2000\cdot100}=100$.
+Step 2. $\frac{10^4}{2\cdot10^5}=0.05$.
+Step 3. So keep small what everything hangs on. In 2009 **seL4** was finished: 8700 lines of C, with a *proof* of 200 000 lines that they do just what they should. It flies in helicopters. A proof covers what one has written down: not the chip, not the current.
+### Worked example 6: the chain from the very bottom
+How does your telephone know at the start that nobody has changed its system?
+Step 1. In the chip there is, burnt in and unchangeable, a small program with a public key. It checks the signature of the next, this one of the one after: a **chain of trust**.
+Step 2. A single bit changed: the hash is another, the signature does not fit, it stops.
+Step 3. The key for your data depends on your PIN **and** a number that never leaves the chip. Each guess takes 80 ms on purpose; after ten wrong ones it is erased. So with four digits all could be tried in $10^4\cdot0.08=800$ s, but not in ten attempts: 0.1%.
+### Worked example 7: a bit that tips over by itself
+Rows of memory cells are so close that whoever reads a row 100 000 times within 64 ms makes bits in the one next to it tip over (**Rowhammer**, 2014). One access: 50 ns. Is there time?
+Step 1. $100\,000\cdot50\text{ ns}=5$ ms. Easily.
+Step 2. In 2015 Google's people used it to become master of a computer: they tipped a bit in the page table itself. No mistake in any program; the physics was at fault.
+Step 3. Remedy: refresh neighbours, count accesses, memory with correction. Every wall is built on something. Isolation is only as good as the layer below.
+### Going deeper: a lecture about trust
+In 1984 Ken Thompson received the Turing Award for Unix, which he had written fifteen years earlier with Dennis Ritchie, at first in three weeks, while his wife was away with their small son at his parents'. In his speech he said thank you, and then he showed something that has robbed people of sleep ever since. Suppose I change the compiler, he said, so that when it translates the login program it builds in a back door. One would find that in its source. Now I add a second piece: when it translates **itself**, it puts both pieces in again. I translate it once, and then I delete the change from the source. Now it stands nowhere. You can read every line of login and every line of the compiler: all clean. But each new compiler that is made with the old one carries the thing on, for ever. "The moral is obvious. You can't trust code that you did not totally create yourself." He had really built it, once, and tried it out inside the house. In 2009 David Wheeler (another one, not him of the subroutine) wrote a thesis on a way out: translate with two compilers of quite different descent; if what comes out in the end is the same to the last bit, both would have to have been poisoned in the same way. Today thousands of volunteers work at making every program "reproducible". Trust, they say, is good. The same bits are better.
+!exam With isolation always name: what separates, who checks, and on what the checker itself rests.
+>>>
+F: \text{address}=\text{frame}\cdot4096+\text{offset} :: the offset stays the same
+F: \bar t=t_{\text{hit}}+p_{\text{miss}}\cdot t_{\text{miss}} :: mean cost with a small memory
+F: \text{slower}=1+p\,c :: trap with share $p$ and cost $c$
+W: Thinking that asking for memory means having it.
+W: "A container is a small virtual machine." It shares the kernel.
+W: "It is encrypted, so it is safe." Where is the key?
+N: [2] Address 10 000, pages 4096. Which offset? Give your answer to 3 significant figures. = 1808.0 ~ 6.0
+N: [2] Page 3 → frame 7. Real address of 12 300? Give your answer to 3 significant figures. = 28684.0 ~ 60.0
+N: [2] $2^{32}$ bytes in pages of $2^{12}$: entries in thousands of 1024? Give your answer to 3 significant figures. = 1024.0 ~ 6.0
+N: [2] Hit 1 ns, 2% misses of 300 ns more. Mean in ns? = 7 ~ 0.028
+N: [2] 4 GB copied on write, 3% changed. How many MB (1 GB = 1000 MB)? = 120 ~ 0.48
+N: [2] One trap in 5000 instructions, 2000 cycles more. How many times as slow? = 1.4 ~ 0.0056
+N: [2] $5\cdot10^6$ lines, one mistake per 1000, 2% of them dangerous. How many? = 100 ~ 0.4
+N: [2] 6 digits, 80 ms each. Hours for all? Give your answer to 3 significant figures. = 22.2222 ~ 0.06
+N: [2] How many accesses of 50 ns fit into 64 ms, in millions? = 1.28 ~ 0.0051
+C: [1] A program cannot read another one's memory because | it is polite | *its table does not lead there | memory is full | it is too slow | It cannot name it.
+C: [2] The page table is a tree since | trees are quick | *most of the addresses are never used | of sorting | it's older | Empty branches cost nothing.
+C: [2] Copy on write copies a page when | the child starts | it is read | *someone writes to it | it is old | Lazily.
+C: [2] The TLB stores | data | *translations | programs | keys | Page to frame.
+C: [2] Containers against virtual machines are | safer | slower | *lighter, but with a shared kernel | the same | One hole for all.
+C: [2] A proven kernel is safe against | everything | *mistakes in its code, as far as the statement goes | power cuts | Rowhammer | What was written down.
+C: [2] Thompson's back door was | in the source of login | in the source of the compiler | *only in the compiled compiler | in the chip | It hands itself on.
+X: [2] Real address for frame $f$, page size $p$, offset $d$? (in d,f,p) = f*p+d
+X: [2] Slow-down with share $s$ of trapped instructions costing $c$ cycles instead of 1? (in c,s) = 1-s+s*c
+Q: [4] What happens, step by step, when a program touches a page that is not in memory?
++ chip finds no valid entry, raises page fault :: fault|no entry|invalid|trap
++ operating system: is the address allowed? otherwise stop :: allowed|stop|crash|segment
++ fetch from disk or give a fresh zero page; perhaps throw another out :: disk|load|zero|evict|free
++ write the table, repeat the instruction; program notices nothing :: table|again|repeat|notice
+A: The chip finds no valid entry in the table and stops the program with a page fault. The operating system looks whether the address belongs to the program at all; if not, it ends it. If it does, it gives a free frame, throwing another page out if need be, and fills it from the disk or with zeros. Then it writes the entry into the table and lets the same instruction run again. The program has noticed nothing but the time.
+Q: [3] Is it enough to read the whole source code of a program before trusting it?
++ compiler may add something (Thompson) :: compiler|Thompson
++ is the thing running made from this source? reproducible :: same|built|reproduc|binary
++ below: system, chip; one trusts somewhere :: chip|system|hardware|somewhere
+A: No. First, is what runs really made from this source? Then the compiler could add something, as Thompson showed. Below it lie the operating system and the chip, which I have not read either. It helps to build it twice with different tools and compare the bits. But somewhere one always has to trust something, so one keeps this part as small as possible.

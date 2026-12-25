@@ -171,3 +171,175 @@ Q: [3] How can one prove that a tour is at most twice as long as the best tour i
 + the tree is not longer than the best tour :: not longer|less|below|at most
 + the tour made is at most twice the tree :: twice|2|double
 A: You compare both with the cheapest tree, which is easy to find. If you take one edge from the best tour, a tree is left, so the cheapest tree is not longer than the best tour. The tour that you make by walking round the tree is at most twice the tree. So it is at most twice the best, although you never learn how long the best is.
+
+== ds-5-1
+S: You type three letters, and the search box knows what you mean. It has looked through millions of sentences while your finger was still on its way to the fourth. A biologist looks for a piece of twenty letters in three thousand million, and gets the answer before letting go of the key. Nobody reads that quickly. The trick is always the same: prepare the text once, then never read it again.
+<<<
+## A tree of letters
+!def Trie | Each edge is a letter, each way down from the root a beginning of a word. Marked nodes end a word.
+### Worked example 1: finishing what you type
+100 000 words, 8 letters on average. How much work to find "app" in a sorted list, how much in a trie?
+Step 1. Sorted: $\log_2 100\,000=17$ comparisons of words.
+Step 2. Trie: 3 steps, however many words there are. Then everything below this node begins with "app".
+Step 3. For the best five suggestions store them in the node, ready. The price: with 26 pointers of 8 bytes in each of say 300 000 nodes: $62.4$ MB, nearly all of it empty. So one keeps only the edges that exist, or joins chains into one edge.
+!fig {"t":"draw","h":235,"e":["line 240 32 140 82 dim","line 240 32 340 82 dim","line 140 82 90 137 dim","line 140 82 190 137 dim","line 340 82 340 137 dim","line 90 137 60 192 dim","line 90 137 120 192 dim","line 190 137 190 192 dim","line 340 137 340 192 dim","ring 240 32 9 ink","ring 140 82 9 ink","ring 340 82 9 ink","ring 90 137 9 ink","ring 190 137 9 ink","ring 340 137 9 ink","disc 60 192 9 green","disc 120 192 9 green","disc 190 192 9 green","disc 340 192 9 green","text 180 48 red |c","text 300 48 red |d","text 102 105 red |a","text 178 105 red |o","text 354 112 red |o","text 62 162 red |r","text 118 162 red |t","text 203 167 red |w","text 353 167 red |g","text 60 220 green |car","text 120 220 green |cat","text 190 220 green |cow","text 340 220 green |dog"]} | A trie with four words. What car and cat share is stored only once.
+### Worked example 2: a wrong letter
+!def Edit distance | The fewest insertions, deletions and changes that turn one word into the other.
+How far is "recieve" from "receive"? And how does a spelling checker find it without trying all words?
+Step 1. Two changes (i→e, e→i); if swapping neighbours counts as one step, 1.
+Step 2. All words at distance 1 from a word of $n$ letters: $n$ deletions, $n-1$ swaps, $25n$ changes, $26(n+1)$ insertions: $53n+25$; for 7: $396$.
+Step 3. Look each up in a hash table: 396 looks instead of 100 000 comparisons. About 80% of all slips are at distance 1.
+## A fingerprint that rolls
+!thm Rolling hash (Karp–Rabin) | Read the $m$ letters in the window as one number to the base $b$, modulo a prime $p$. When the window moves on: $h'=(h-\text{first}\cdot b^{m-1})\cdot b+\text{new}$.
+### Worked example 3: by hand
+Text 3 1 4 1 5 9, looking for 4 1 5, base 10, $p=13$. $415\bmod13=12$.
+Step 1. $314\bmod13=2$. Next: $(2-3\cdot 9)\cdot10+1$ ($10^2\bmod13=9$): $-249\bmod13=11$, and $141\bmod13=11$ ✓.
+Step 2. Next: $(11-1\cdot9)\cdot10+5=25$, $25\bmod13=12$. Hit!
+Step 3. Compare letters now, for two texts may have the same number: $159\bmod13=3$, but $25$, too, gives 12. With $p\approx10^9$ a false alarm comes once in a thousand million windows. In this way one also finds copied essays, a thousand fingerprints at a time.
+### Worked example 4: when is one hash not enough?
+A million different strings, hashes up to $10^9$. How many pairs fall together by chance?
+Step 1. Pairs: $\frac{10^{12}}2$. Expected: $\frac{5\cdot10^{11}}{10^9}=500$.
+Step 2. With two primes together ($10^{18}$): $5\cdot10^{-7}$.
+Step 3. For each **pair** the chance is tiny, but there are very many pairs. It's the birthday puzzle again. In contests programs fall for this every year.
+## All endings in order
+!def Suffix array | Write down where each ending of the text begins, sorted by alphabet. Every piece of the text is the beginning of an ending; so pieces that are alike stand next to each other.
+### Worked example 5: banana
+Endings: banana 0, anana 1, nana 2, ana 3, na 4, a 5. Sorted?
+Step 1. a(5), ana(3), anana(1), banana(0), na(4), nana(2): the array $5,3,1,0,4,2$.
+Step 2. How often does "an" occur? Search in half: it stands at the front of ana and anana: 2 times.
+Step 3. The longest piece that occurs twice: neighbours with the longest common beginning: ana, anana: "ana", 3 letters. How many different pieces are there? $\frac{6\cdot7}2=21$ less the sums of common beginnings $1+3+0+0+2=6$: $15$.
+### Worked example 6: the genome
+$3.1\cdot10^9$ letters. How many steps for a piece of 20 letters? How much memory?
+Step 1. Halving: $\log_2(3.1\cdot10^9)=31.5$ steps of up to 20 letters.
+Step 2. Array with 4 bytes each: 12.4 GB.
+Step 3. With the **Burrows–Wheeler transform** (the letter in front of each sorted ending: for banana with an end sign, annb\$aa) one gets by with about 1 to 2 GB, and searches from the back with 20 steps altogether. Everybody whose genome is read today is put together by it. It was invented in 1994 in order to pack files.
+### Worked example 7: a search engine
+$10^{10}$ pages, 500 words each. Someone looks for "blue whale heart". What does one store?
+Step 1. The other way round, as in the back of a book: for each **word** the sorted list of pages (**inverted index**).
+Step 2. "blue": $10^9$ pages, "whale": $10^7$, "heart": $10^9$. Begin with the shortest; for each of its pages look it up in the others: $10^7\cdot\log_2 10^9$, that is $3\cdot10^8$ steps, spread over 1000 machines: a third of a millisecond each.
+Step 3. Which page comes first? How rare are the words ($\log\frac{N}{n}$: whale counts $\log_2 1000=10$, blue 3.3), and who links to it? The finding is easy. The order is where the money lies.
+### Going deeper: the trick that travelled
+David Wheeler had written, in 1951, for one of the first computers in the world at Cambridge, a little piece of program that one could call from anywhere and that came back to the right place: the subroutine. Around 1980 he was sitting on an idea about sorting text, told a few people, and did not find it worth publishing. A good ten years later Michael Burrows, once his student, talked him round, and it appeared as Research Report 124 of a computer firm; a journal had not wanted it. The idea is mad: write down all rotations of the text, sort them, keep only the last column. It looks like a heap of rubble: letters all over the place, but like next to like, because before "he " in English there is nearly always a t. So it packs marvellously. And, what no one believes at first: from this column alone one can get the whole text back. In 2000 Paolo Ferragina and Giovanni Manzini noticed that one could even **search** in the rubble without unpacking it. In 2009 two groups used it for genomes. A man who had wanted to squeeze text got to live to see (he died in 2004) only the first half of it. The second half reads the genes of children in hospitals.
+!exam Ask: how often is the text searched? Once: Karp–Rabin or KMP, $O(n)$. Often: prepare it.
+>>>
+F: h'=(h-c_{\text{old}}\,b^{m-1})\,b+c_{\text{new}}\pmod p :: the window rolls on in one step
+F: \text{expected false pairs}=\frac{k^2}{2p} :: birthdays among hashes
+F: \text{different pieces}=\frac{n(n+1)}2-\sum\text{common beginnings} :: from the suffix array
+W: Equal hash, so equal text. First compare.
+W: Forgetting the modulus of a negative number in the rolling hash.
+W: Building a suffix array for one single search.
+N: [2] $271\bmod13$? = 11 ~ 0.044
+N: [2] How many words at distance 1 are looked up for 5 letters ($53n+25$)? = 290 ~ 1.2
+N: [2] $10^5$ strings, $p=10^9$. Expected false pairs? = 5 ~ 0.02
+N: [2] How many pieces (not empty, with repeats) has a word of 8 letters? = 36 ~ 0.14
+N: [2] How many different pieces has "aaaa"? = 4 ~ 0.016
+N: [2] Steps of halving in a suffix array with $2^{20}$ entries? = 20 ~ 0.08
+N: [2] How many nodes does a trie of car, cat, cow, dog have, root included? = 10 ~ 0.04
+N: [2] A word is on 1 of 4096 pages. Its weight $\log_2\frac Nn$? = 12 ~ 0.048
+N: [2] How often does "ab" occur in "abcabdabab"? = 4 ~ 0.016
+C: [1] In a trie the time to find a word depends on | the number of words | *its length | the alphabet's order | the hour | One step per letter.
+C: [2] The rolling hash needs per step | $m$ steps | *always equally few | $n$ | $\log n$ | One letter out, one in.
+C: [2] With two hashes instead of one | it is twice as slow, no more | *false alarms become extremely rare | there are none at all | memory halves | $10^{18}$.
+C: [2] In a suffix array like pieces stand | far apart | *next to each other | at the start | nowhere | It is sorted.
+C: [2] An index of a search engine goes from | page to words | *word to pages | page to page | time to word | As in the back of a book.
+C: [2] With several words one begins with the | longest list | *shortest list | first word | last | Less to look up.
+C: [2] Burrows–Wheeler packs well because | letters vanish | *like letters come together | it is short | it is random | The same follows after.
+X: [2] Number of pieces of a word with $n$ letters, counting repeats? (in n) = n*(n+1)/2
+X: [2] New value (without modulus) from $h$, first letter $f$, power $p$, base $b$, new letter $n$? (in b,f,h,n,p) = (h-f*p)*b+n
+Q: [4] You have to find 1000 pieces of 30 letters each in a text of 10 million letters. Compare three ways.
++ naive: 1000·10^7 (·) = 10^10 comparisons :: naive|10|each|every
++ rolling hash: put the 1000 hashes into a table, one pass, 10^7 :: roll|hash|table|one pass
++ suffix array: build once, then 1000·24·30 :: suffix|sort|halv|binary
++ choice: one go vs further questions :: once|later|again|depends
+A: Searching each piece separately costs about 1000 times 10 million, ten thousand million steps. With a rolling hash I put the 1000 fingerprints into a hash table and slide once over the text: about 10 million steps, with a comparison at each hit. A suffix array costs more to build, but then each piece takes only about 24 steps of halving. For a single go I take the hash, if new pieces keep coming the suffix array.
+Q: [3] Why does "a" get hardly any weight in a search engine, and "narwhal" a lot?
++ a is on nearly all pages: tells nothing :: nearly all|every|nothing
++ log N/n: zero for n≈N :: log|weight|rare
++ rare word cuts down the number :: rare|narrow|few
+A: "a" stands on nearly every page, so it tells nothing about which one is meant, and the logarithm of all pages over pages with the word is nearly 0. "narwhal" is on few pages. Whoever writes it means just these.
+
+
+== ds-5-2
+S: A list that is full moves house: all million things have to be carried. What a disaster. And still every programmer calls adding to a list "free". They are right, and it can be proved, with a piggy bank. This is the art of reckoning what a thing costs **on the whole**, and of building trees that put themselves right while you use them.
+<<<
+## The piggy bank
+!def Amortised cost | The total cost of $n$ operations divided by $n$, in the worst case. Not a mean over luck: a promise.
+### Worked example 1: a list that doubles
+When it is full, it takes twice the room and copies everything. Cost of $n=1000$ additions, beginning with room for 1?
+Step 1. Copies: $1+2+4+\dots+512=1023$. Writes: 1000.
+Step 2. Together 2023: on average about 2 each; always under 3.
+Step 3. Piggy bank: each addition pays 3: one for writing, one for its own later move, one for moving an old one. When it is full the bank holds just enough. And if it grew by 10 places instead of double? $10+20+\dots+990=49\,500$ copies. Quadratic. Doubling is not greed.
+!fig {"t":"chart","x":[0,34],"y":[0,38],"lx":"addition number","ly":"cost","h":240,"xt":[[9,"9"],[17,"17"],[33,"33"]],"yt":[[3,"3"],[17,"17"],[33,"33"]],"c":[{"p":[[0.6,1],[1.7,1],[2,2],[2.3,1],[2.8,1],[3,3],[3.3,1],[4.8,1],[5,5],[5.2,1],[8.8,1],[9,9],[9.2,1],[16.8,1],[17,17],[17.2,1],[32.7,1],[33,33],[33.3,1],[34,1]],"col":"red"},{"p":[[0,3],[34,3]],"col":"green","dash":1,"lab":"what one pays each time","at":20,"dx":-8,"dy":-14}]} | Rare high towers, and between them only small change. Whoever puts aside 3 each time never runs dry.
+### Worked example 2: how far may one empty it?
+When it is less than half full, halve the room. What goes wrong?
+Step 1. Room 8, 8 things. Add one: move into 16. Take one away (8 of 16)… and another: halve. Add…
+Step 2. Back and forth: each time 8 copies. The promise is broken.
+Step 3. Halve only at a **quarter**. Then after each move there lie at least a quarter of the room's worth of cheap operations until the next one. Leave a gap between the two thresholds: every thermostat does it too.
+### Worked example 3: a counter
+A binary counter goes from 0 to $n$. How many bits turn over?
+Step 1. The last one every time, the one before every second time…: $n+\frac n2+\frac n4+\dots<2n$.
+Step 2. For $n=1000$: $1000+500+250+125+62+31+15+7+3+1=1994$.
+Step 3. Though a single step may turn ten bits ($511\to512$). Potential: the number of ones. A long carry eats up the ones that were saved.
+## Trees that keep in shape
+### Worked example 4: how bad can it get?
+Put 1, 2, 3, …, 1000 in order into a plain search tree. How deep, and how deep if perfectly balanced?
+Step 1. Each goes to the right: a chain, 1000 deep. Searching: 500 steps on average.
+Step 2. Balanced: $\lceil\log_2 1001\rceil=10$.
+Step 3. In random order it would be about $2\ln n=14$ on average. But data come sorted, as life would have it.
+!thm Rotation | Two nodes change places, three subtrees are hung round, order from left to right stays. Three pointers.
+### Worked example 5: AVL
+At each node the heights left and right may differ by 1 at most. What is the smallest number of nodes with height $h$?
+Step 1. $N(h)=N(h-1)+N(h-2)+1$: $1,2,4,7,12,20,33,\dots$ (Fibonacci less 1).
+Step 2. So $N(h)$ grows like $1.618^h$: $h\le1.44\log_2 n$. For a million: $28.7$ at most.
+Step 3. After adding, go up and look: too heavy left-left: one rotation to the right; left-right: two. More than that is never needed.
+### Worked example 6: let chance do it
+!def Treap | Each node gets its key and a random number. Ordered by key from left to right, by number from top to bottom.
+Why does this give $O(\log n)$?
+Step 1. The shape is exactly that of a tree into which the keys were put **in the order of the random numbers**: random order, whatever the data.
+Step 2. How often is $j$ above $i$? If it has the largest number of all keys between them: $\frac{1}{|i-j|+1}$. Sum: about $2\ln n$: for $10^6$: $27.6$.
+Step 3. Adding and deleting: rotations until the numbers fit. 30 lines, no cases. In contests everyone's favourite; and there is no input that makes it slow, since the chance is in the program and not in the data.
+### Worked example 7: a tree made for discs
+Reading from a disc takes 0.1 ms, whether 1 byte or 16 KB. $10^9$ entries. Binary or B-tree with 500 children per node?
+Step 1. Binary: 30 readings: 3 ms.
+Step 2. $\log_{500}10^9=3.33$: 4 readings; and the top two layers (500 nodes, 8 MB) stay in memory: 2.
+Step 3. When a node is full it splits, and the middle one goes up; so the tree grows **at the root** and is always equally deep everywhere. Nearly every database in the world, and the files on your telephone, lie in one (invented by Rudolf Bayer and Ed McCreight at Boeing in 1970; they never said what the B is for).
+### Going deeper: two in Moscow, two in New Jersey
+In 1962 Georgy Adelson-Velsky and Evgenii Landis, two mathematicians in Moscow, wrote four pages on "an algorithm for the organisation of information". AVL trees: their initials. Adelson-Velsky was also at work on a chess program (it beat an American one in a match by telegram in 1967). Nine years after that paper, in 1971, Bayer thought up another kind of balance; Leo Guibas and Robert Sedgewick made it in 1978 into red and black, as they said because the new laser printer at Xerox did red best. Then in 1985 Daniel Sleator and Robert Tarjan asked: why balance at all? Their **splay tree** remembers nothing, no height and no colour. Each time something is found it is turned up to the root by rotations, and that's all. A single search may take $n$ steps. But whoever adds up all of them, with a potential of logarithms, finds: $O(\log n)$ on average, guaranteed. More: what you often need lies at the top by itself. And they made a guess: that this simple-minded tree is as good, up to a constant factor, as **every** search tree that could know the whole future. It has stood for forty years. No one has proved it, no one has found a counterexample.
+!exam "Amortised $O(1)$" does not mean "always quick". In a pacemaker one move of a million things may be one too many.
+>>>
+F: \hat c_i=c_i+\Phi_i-\Phi_{i-1} :: what is paid: true cost and the change in the bank
+F: 1+2+4+\dots+2^k=2^{k+1}-1 :: why doubling is cheap
+F: h\le1.44\log_2 n :: AVL: never much deeper than need be
+F: \log_B n :: how often a B-tree reads
+W: Letting a list grow by a fixed number each time.
+W: Mixing up amortised and average. The first is a promise for every input.
+W: Thinking that a search tree is quick by itself.
+N: [2] Copies when a list doubles from room 1 until 100 are in it: $1+2+\dots+64$? = 127 ~ 0.51
+N: [2] A list grows by 100 each time. Copies up to 1000 entries: $100+200+\dots+900$? = 4500 ~ 18.0
+N: [2] A counter from 0 to 16: how many bits turn over in all? = 31 ~ 0.12
+N: [2] Smallest AVL tree with height 6 (series 1, 2, 4, 7, …; height 1 has 1 node)? = 20 ~ 0.08
+N: [2] Height of a perfectly balanced tree with 1023 nodes? = 10 ~ 0.04
+N: [2] B-tree with 100 children: how many levels for $10^8$? = 4 ~ 0.016
+N: [2] $2\ln n$ for $n=1000$? Give your answer to 3 significant figures. = 13.8155 ~ 0.06
+N: [2] In a treap: probability that key 10 lies above key 3 (neighbouring whole numbers)? = 0.125 ~ 0.0005
+N: [2] 30 readings of 0.1 ms: how many ms? = 3 ~ 0.012
+C: [1] Adding to a doubling list costs, amortised, | $O(n)$ | *$O(1)$ | $O(\log n)$ | nothing | Three coins.
+C: [2] Halving the room at half full is bad because | memory is dear | *one can go back and forth at the edge | lists are long | it's forbidden | Leave a gap.
+C: [2] A rotation keeps | the heights | *the order from left to right | the root | the depth | That is why it may be done.
+C: [2] Sorted data into a plain search tree give | a perfect tree | *a chain | a heap | an error | Always to the right.
+C: [2] A treap is safe from bad input since | it sorts first | *the chance lies in the program | it is small | it copies | No one knows the numbers.
+C: [2] Databases use B-trees as | they are pretty | *reading a block is dear and carries a lot | they need no keys | binary ones are wrong | Few readings.
+C: [2] A splay tree | stores heights | *brings what was found to the root | never turns | is always balanced | It remembers nothing.
+X: [2] Copies when a list has doubled $k$ times beginning with 1 ($1+2+\dots$, $k$ terms)? (in k) = 2^k-1
+X: [2] Paid cost with true cost $c$, bank before $a$, after $b$? (in a,b,c) = c+b-a
+Q: [4] Show with a piggy bank that a queue made of two stacks costs $O(1)$ amortised per operation.
++ in: push to stack A; out: from B; if B empty pour A into B :: pour|stack|empty|in|out
++ each element: pushed, moved at most once, taken out :: once|each|at most
++ pay 3 when coming in (or 4) :: pay|3|4|coin
++ so one pour may cost n but is already paid; n operations O(n) :: already|total|n operations
+A: New things go onto stack A. When something is to come out I take it from B; if B is empty I first pour all of A into B, which turns the order round. Each element is put onto A once, taken from A and put onto B once at most, and taken from B once. If it pays 4 coins on coming in, all is paid. A pour may cost n steps, but the coins are lying there. So n operations cost at most 4n, that is a constant per operation.
+Q: [3] For which program would you not take a structure with "amortised $O(1)$", and what instead?
++ real time: brake, music, game frame, pacemaker :: brake|real|game|sound|pacemaker|frame
++ one single operation may take long :: single|once|long|pause
++ move in small steps / fixed size / O(log n) worst case :: small steps|bit by bit|fixed|worst
+A: For a program that must answer in time each time, for example a brake, music or a pacemaker. There a single operation that copies a million things would be too late, even if the average is good. Instead I would set aside a fixed size from the start, or do the move bit by bit, a few things with each operation, or take a structure with a guaranteed worst case.
