@@ -276,7 +276,7 @@
       ? ext(window.BizFeedbackLink.URL, 'Feedback / bug report') : 'the Feedback / bug report link in the header';
     root.innerHTML = '<div class="page">' +
       crumbs('Sources & coverage', root) +
-      pageHead('Cambridge IGCSE Business Studies · 0264 · Independent student project',
+      pageHead('Cambridge IGCSE Business · 0264 · Independent student project',
         'Sources, coverage & provenance',
         'What is official, what is practice, and where each document comes from.') +
       '<div class="call warn"><span class="lbl">Not an official resource</span>' +
@@ -387,14 +387,14 @@
       block('2. Learn the topic', bullets([
         'Lessons: 24 guided reads. Reveal hidden terms gradually with Hint, complete the gap-fill, then rate the question Easy, Moderate or Hard.',
         'Syllabus checklist: triage all 255 syllabus statements, add notes, reveal the mark scheme and launch a practice set from the ones you flagged.',
-        'Glossary: look up any of the 275 terms with syllabus reference, example and exam advice; mark terms as mastered to shrink the list.',
+        'Key terms: look up any of the 275 terms with syllabus reference, example and exam advice; mark terms as mastered to shrink the list.',
         'Flashcards: flip through the glossary terms for quick recall, filter by unit, and mark cards you know.'
       ])) +
       block('3. Practise writing answers', bullets([
         'Paper 1: choose a section and topic, read the case, then answer parts (a)–(d). Check the mark scheme, model answer and AO-highlight viewer, then use Instant marking or the local Qwen 3 0.6B model.',
         'Paper 2: read the unseen case and Appendices 1–3, then answer the 8- and 12-mark pairs. Twelve-mark answers use the official Level bands, not point counting.',
-        'Mocks: sit a timed Paper 1 or Paper 2 paper with no navigation or widgets, then mark yourself against the model answers.',
-        'Compare notes: revision notes in the “on the one hand / on the other hand” shape that evaluation questions reward.'
+        'Mock exams: sit a timed Paper 1 or Paper 2 paper with no navigation or widgets, then mark yourself against the model answers.',
+        'For and against: notes on advantages and disadvantages in the “on the one hand / on the other hand” shape that evaluation questions reward.'
       ])) +
       block('How marking works', bullets([
         'Written answers are marked on this device. The Instant Examiner applies the Cambridge 0264 assessment objectives — AO1 Knowledge, AO2 Application, AO3 Analysis and AO4 Evaluation — and returns a score, feedback and a level where the question uses Level bands.',
@@ -405,9 +405,9 @@
       ])) +
       block('Command words', commandWordHtml()) +
       block('4. Drill and revisit', bullets([
-        'Quick Quiz: filter the 12,000 MCQs by section and sub-topic, pick 3/5/10/20 questions, and reshuffle whenever you like.',
+        'MCQ drill: filter the 12,000 MCQs by section and sub-topic, pick 3/5/10/20 questions, and reshuffle whenever you like. For ten questions on one section, use Quick quiz.',
         'Wrong Only: missed questions go into a review bank. A question leaves it only after a correct answer on two different days.',
-        'Daily Blitz and Weekly Master: the same timed 60-second question for everyone, picked from the UTC date or week, with coin bonuses.',
+        'MCQ challenge: one timed 60-second question, with daily and weekly challenges and unlimited practice rounds.',
         'Mistake review: Boss Battle errors can be reviewed against the mark scheme and pushed into MCQ Wrong Only.',
         'Boss Battle: a game with six bosses, filters, spaced repetition and upgrades.'
       ])) +
@@ -440,11 +440,11 @@
       : '<a href="#info/sources">the Feedback / bug report link on Sources &amp; coverage</a>';
     root.innerHTML = '<div class="page">' +
       crumbs('About', root) +
-      pageHead('Cambridge IGCSE Business Studies · 0264',
+      pageHead('Cambridge IGCSE Business · 0264',
         'About Fresh Business',
         'A free study site for one subject, built to run entirely in your browser.') +
       block('What Fresh is', bullets([
-        'Fresh is a free study site for Cambridge IGCSE. It covers one subject per site, and this site is the Business Studies one.',
+        'Fresh is a free study site for Cambridge IGCSE. It covers one subject per site, and this site is Business.',
         'Everything runs in the browser: lessons, practice, marking and your progress. There is no account, no server of ours and no sync between devices.'
       ])) +
       block('Who made it', '<p><strong>Made by Jayden Tan.</strong></p>' +

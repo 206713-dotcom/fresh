@@ -363,6 +363,11 @@ html.intro body { overflow: hidden; }
 .op-row > svg { flex: none; color: var(--ink-3); }
 .notes h2[data-one-page] { scroll-margin-top: 12px; }
 
+/* Interactive lesson targets: reachable from "In this lesson" (mobile + rail). */
+#lesson-word-drop, #lesson-key-terms, #lesson-check-yourself, #lessonCase, #lesson-command-words { scroll-margin-top: 96px; }
+.lesson-cw { margin: 18px 0 4px; }
+.lesson-cw > summary { font-weight: 600; }
+
 @media (max-width: 620px) {
   .op-index { padding-left: 14px; padding-right: 14px; }
   .op-group > h2 { font-size: 18px; }
