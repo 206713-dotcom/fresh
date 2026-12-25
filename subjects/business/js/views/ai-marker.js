@@ -3585,14 +3585,45 @@
     try { localStorage.setItem(LOADING_FLAG, JSON.stringify({ at: Date.now(), backend: backend })); } catch (e) {}
   }
   function clearLoadingFlag() { try { localStorage.removeItem(LOADING_FLAG); } catch (e) {} }
-  function previousLoadCrashed() {
+  var LOADING_FLAG_STALE_MS = 2 * 60 * 1000;
+  function readLoadingFlag() {
     try {
-      var f = JSON.parse(localStorage.getItem(LOADING_FLAG) || "null");
-      return f && typeof f.at === "number" && Date.now() - f.at < 7 * 864e5 ? f : null;
+      var raw = localStorage.getItem(LOADING_FLAG);
+      if (raw == null || raw === "") return null;
+      var f = null;
+      try { f = JSON.parse(raw); } catch (e) {}
+      if (f && typeof f === "object") return typeof f.at === "number" && isFinite(f.at) ? f : { at: 0 };
+      if (typeof f === "number" && isFinite(f) && f > 0) return { at: f };
+      return { at: 0 };
     } catch (e) { return null; }
+  }
+  /* Clear a flag this page is not actively loading: when it is over 2 minutes old,
+     or when the saved model parts it was loading are not all in Cache Storage. */
+  function sweepStaleLoadingFlag(parts) {
+    var f = readLoadingFlag();
+    if (!f || aiLoading) return false;
+    if (!f.at || Date.now() - f.at > LOADING_FLAG_STALE_MS) {
+      clearLoadingFlag();
+      try { if (typeof console !== "undefined" && console.log) console.log("[Local AI] cleared stale loading flag"); } catch (e) {}
+      return true;
+    }
+    if (parts && parts.total > 0 && parts.parts < parts.total) {
+      clearLoadingFlag();
+      try { if (typeof console !== "undefined" && console.log) console.log("[Local AI] cleared loading flag (saved model parts incomplete)"); } catch (e) {}
+      return true;
+    }
+    return false;
+  }
+  function previousLoadCrashed() {
+    var f = readLoadingFlag();
+    if (!f || aiLoading) return null;
+    return Date.now() - f.at < 7 * 864e5 ? f : null;
   }
   /* a normal navigation or tab close is not a crash */
   try { if (typeof window.addEventListener === "function") window.addEventListener("pagehide", function () { if (aiLoading) clearLoadingFlag(); }); } catch (e) {}
+  /* On script load, drop a leftover flag from a closed/crashed page straight away. */
+  sweepStaleLoadingFlag(null);
+  cachedGgufParts().then(function (parts) { sweepStaleLoadingFlag(parts); })["catch"](function () {});
 
   function cachedGgufParts() {
     if (typeof caches === "undefined" || !caches || typeof caches.open !== "function") return Promise.resolve({ parts: 0, bytes: 0, total: 0 });
@@ -3643,6 +3674,8 @@
     return Promise.all([cacheCheck, gpuCheck, storageCheck, cachedGgufParts()]).then(function (r) {
       facts.cacheStorage = r[0] === "none" ? "none" : !!r[0];
       facts.gpu = r[1]; facts.storage = r[2]; facts.cachedBytes = r[3].bytes; facts.cachedParts = r[3].parts;
+      sweepStaleLoadingFlag(r[3]);
+      facts.crashed = previousLoadCrashed();
       return facts;
     });
   }
