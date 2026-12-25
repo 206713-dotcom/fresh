@@ -160,3 +160,166 @@ Q: [3] Explain the difference between "crimes against humanity" and "genocide".
 + genocide: intent to destroy a group as such :: intent|destroy|group
 + intent is hard to prove :: prove|hard|difficult
 A: Crimes against humanity are grave crimes such as murder or deportation as part of a widespread or systematic attack on civilians, whoever they are. Genocide needs in addition the intention to destroy a national, ethnic, racial or religious group as such, wholly or in part. This intention is hard to prove, and so courts find the first much more often.
+
+== lw-5-1
+S: A company can own things, sign contracts, be sued, and go on existing after everyone who founded it is dead. It cannot be imprisoned, and it has no conscience. It was invented, not discovered, and most of what is good and bad about the modern economy follows from the details of how it was put together in the 1850s and 1860s.
+<<<
+## The two inventions
+!def Separate legal personality | The company is a person in law, distinct from its members. Its debts are its own.
+### Worked example 1: the butcher's case
+A man sold his boot business to a company he owned nearly all of, taking debentures as security. The company failed. Creditors said: he **is** the company.
+Step 1. The House of Lords in 1897, *Salomon v Salomon*, said no. The company was properly formed, so it is a separate person, and he ranks as a secured creditor ahead of the others.
+Step 2. The creditors got nothing. The judges knew that and said the remedy lay with Parliament, not the courts.
+Step 3. Every one-person company in the common-law world rests on this case. So does every structure designed to leave the risk somewhere other than where the profit goes.
+### Worked example 2: limited liability
+You invest 10 000 in shares. The company owes 5 million and fails.
+Step 1. You lose 10 000. Not a penny more.
+Step 2. Without that rule, nobody would buy shares in a business they do not run: the risk would be unbounded.
+Step 3. The price is paid by involuntary creditors: someone injured by the company, or a government owed tax, who never chose to deal with it and cannot limit their own exposure. That asymmetry is the central criticism, and it has no tidy answer.
+!fig {"t":"draw","h":235,"e":["box 160 30 160 40 blue","text 240 52 blue |the company","box 40 120 130 40 green","text 105 142 green |shareholders","box 310 120 130 40 red","text 375 142 red |creditors","arrow 150 125 180 70 green","text 60 100 green |money in","arrow 310 125 300 70 red","text 420 100 red |lending","line 180 180 300 180 dim dash","text 240 204 dim |no direct claim: the wall","arrow 160 175 160 162 dim","arrow 320 175 320 162 dim"]} | Everything passes through the middle box. Creditors have a claim on the company, never on the people behind it, unless a court lifts the veil.
+### Worked example 3: when the wall is breached
+Three cases where courts have ignored the separate person.
+Step 1. Fraud or a device to evade an existing obligation: a man barred from competing set up a company to do it; the court looked through it.
+Step 2. Statute: tax law, competition law and environmental law often treat a group as one.
+Step 3. Otherwise almost never, even when the subsidiary is deliberately left with no money. The English courts in 2013 confirmed the principle is "very narrow". A parent can be liable in its own right for negligence, which is a different route and is now the live one in cases about mines and dams abroad.
+## Who controls it
+### Worked example 4: separation of ownership and control
+A company with a million shareholders, none holding above 1%.
+Step 1. Does any of them read the accounts? The cost is yours, the benefit is shared by a million. **Rational apathy**.
+Step 2. So directors have real power, and the law responds with duties: to act in the company's interests, with care, and to avoid conflicts.
+Step 3. Berle and Means made this argument in 1932. The modern answer, large shareholdings held by pension and index funds, changes the question rather than solving it: those funds hold everything and have little reason to dig into any one firm.
+### Worked example 5: in whose interests?
+Directors must promote "the success of the company for the benefit of its members as a whole", with regard to employees, suppliers, the environment and long-term consequences.
+Step 1. That is the English wording since 2006. It sounds like a balance.
+Step 2. Note the structure: the duty is owed to members; the other things are factors to consider. Nobody else can sue for them.
+Step 3. In 1919 an American court told Henry Ford he could not run his company for his workers rather than his shareholders. Delaware courts today give boards wide discretion as long as they say they are acting for long-term shareholder value, which almost anything can be made to fit.
+### Worked example 6: the money ladder
+A failed company's assets: 1 million. Owed: secured creditors 600 000, tax 100 000, employees 150 000, suppliers 800 000, shareholders 0.
+Step 1. Secured first: 600 000. Preferential (employees, some tax) next: 250 000.
+Step 2. Left for unsecured suppliers: $1\,000\,000-850\,000=1.50\times10^{5}$ of 800 000: $18.8$ pence in the pound.
+Step 3. Shareholders get nothing, which is correct: they take the profits and so should take the first loss. The whole structure of corporate finance is this queue.
+### Worked example 7: a group that is not a group
+A parent in London, a subsidiary in Zambia which causes pollution. Who is sued?
+Step 1. The subsidiary has no money, and the parent is a separate person.
+Step 2. Claimants argue the parent owed its own duty of care, because it set the policies and held itself out as controlling safety.
+Step 3. The UK Supreme Court allowed such claims to proceed in 2019 and 2021. Note what this does: it does not pierce the veil, it finds a duty on the parent directly. Lawyers' distinctions of this kind decide whether 1800 villagers are heard in a court at all.
+### Going deeper: the bubble and the long pause
+In 1720 the South Sea Company's collapse took Parliament's answer with it: the Bubble Act banned forming companies with transferable shares without a royal charter, and stayed on the statute book for over a century. For most of that time British business was partnerships, where every partner was liable for everything, down to the last shirt. Then in 1844 registration became possible without a charter, and in 1855 and 1856 limited liability arrived, fiercely opposed. *The Economist* called it a licence to gamble with other people's money; critics said it would destroy commercial morality, because a man who cannot lose everything will not be careful. They were not simply wrong. What the supporters argued was that the railways, the mills and the mines needed sums no partnership could raise, and that small investors would never risk their homes. Within forty years the limited company was the standard form in Britain and had spread everywhere. The whole modern world, good and bad, follows from a procedural statute that most people have never heard of; it is worth remembering, when a legal technicality looks boring, that this is what they look like.
+!exam Always identify the person: who exactly owes the duty, and to whom exactly is it owed? Most company law questions are answered by getting that right.
+>>>
+F: \text{liability of a shareholder}=\text{amount unpaid on the shares} :: usually nothing further
+F: \text{secured}\to\text{preferential}\to\text{unsecured}\to\text{shareholders} :: the queue on insolvency
+W: Saying a court "pierced the veil" when it actually found the parent directly liable.
+W: Thinking directors owe duties to shareholders individually. They are owed to the company.
+W: Treating limited liability as natural rather than as a statute of the 1850s.
+N: [2] Assets 900 000; secured 500 000, preferential 200 000. Left for unsecured? = 200000 ~ 800.0
+N: [2] That 200 000 against unsecured debts of 500 000: pence in the pound? = 40 ~ 0.16
+N: [2] You hold 2000 shares at 5 each, fully paid. The most you can lose? = 10000 ~ 40.0
+N: [2] A million shareholders, none above 1%: the largest possible holding in %? = 1 ~ 0.004
+N: [2] Debts 5 million, assets 1.2 million: the shortfall in millions? = 3.8 ~ 0.015
+N: [2] 1897 to 2027: how many years has Salomon stood? = 130 ~ 0.52
+N: [2] 1720 Bubble Act to 1825 repeal: how many years? = 105 ~ 0.42
+N: [2] 1800 claimants sharing 15 million: how much each? Give your answer to 3 significant figures. = 8333.33 ~ 6.0
+N: [2] A parent owns 80% of a subsidiary worth 50 million: its share in millions? = 40 ~ 0.16
+C: [1] A registered company is in law | the shareholders | *a separate person | a partnership | a trust | Salomon.
+C: [2] A shareholder's loss is limited to | nothing | *what they paid or agreed to pay for the shares | the company's debts | half | No more.
+C: [2] Those who suffer most from limited liability are | banks | *people injured who never chose to deal with the company | shareholders | directors | They cannot bargain.
+C: [2] Courts lift the veil | often | *very rarely | never | on request | Fraud or evasion.
+C: [2] Directors' duties are owed to | each shareholder | *the company | employees | the public | A single person.
+C: [2] On insolvency shareholders rank | first | *last | with suppliers | with tax | They took the profit.
+C: [2] Rational apathy means a small shareholder | is lazy | *gains too little from monitoring to bother | has no vote | is new | Costs are private.
+X: [2] Pence in the pound with assets $a$ left and debts $d$? (in a,d) = 100*a/d
+X: [2] Left for unsecured with assets $a$, secured $s$, preferential $p$? (in a,p,s) = a-s-p
+Q: [4] Argue both sides of limited liability in two paragraphs.
++ for: pooling capital from strangers, investment in large projects :: capital|strangers|invest|raise|large
++ for: diversification, shares tradeable, no need to monitor :: diversif|trade|monitor|passive
++ against: risk shifted to involuntary creditors, injured people, taxpayers :: involuntary|injured|tax|shift|externality
++ against: encourages risk, groups structured to leave liabilities behind :: risk|group|subsid|empty|structure
+A: Without it nobody would put money into a business run by strangers, because one bad year could take their house. It lets millions of small savers hold shares in many firms at once and sell them freely, which is how railways, factories and anything else needing large sums get built. Against it: the risk does not disappear, it moves to people who never agreed to take it, such as someone injured by the company or the taxpayer left with the clean-up. It also rewards structures where the dangerous work sits in a subsidiary with no money, and the profit flows up to a parent that cannot be touched.
+Q: [3] Why did the creditors lose in Salomon, and was that the right result?
++ company validly formed; separate person; he was a secured creditor :: valid|separate|secured|debenture
++ they could have checked the register and asked for security :: check|register|bargain|security
++ but it enables one-man companies to shift risk; Parliament's job :: one-man|shift|risk|Parliament|statute
+A: The company had been formed exactly as the Act required, so it was a separate person, and the debentures he held made him a secured creditor who ranked ahead of the others. The court's view was that the creditors could have looked at the register, seen what they were dealing with, and asked for security themselves. Against that, it lets one person take the profits and leave the losses with trade creditors, and the judges themselves said that if this was a bad result Parliament should fix it.
+
+
+== lw-5-2
+S: Almost everyone will spend forty years under a contract that gives one side the right to tell the other what to do. The law that governs it is a strange patchwork: pieces of ordinary contract, pieces of criminal law, and a long accumulation of statutes passed after particular disasters. Knowing the shape of it is the most practically useful law anyone can learn.
+<<<
+## Who is an employee
+### Worked example 1: the question that decides everything
+A courier works through an app, uses his own bicycle, can refuse jobs, and can send a substitute.
+Step 1. Employee, worker, or self-employed? Employees get unfair dismissal, redundancy pay and notice. Workers get the minimum wage, holiday and rest breaks. The self-employed get almost nothing.
+Step 2. Courts look at: control, whether there is an obligation to offer and accept work, whether a genuine substitute may be sent, and who bears financial risk.
+Step 3. Labels in the contract do not decide it. In 2021 the UK Supreme Court held Uber drivers were workers, pointing to the fare being set by the firm, the terms being imposed, and the ratings used as a management tool.
+### Worked example 2: the cost of the classification
+20 000 drivers, 2000 hours a year each, holiday pay at 12.07% and a wage shortfall of 1 an hour.
+Step 1. Holiday: $20\,000\cdot2000\cdot0.1207\cdot10=48.3$ million a year at a wage of 10.
+Step 2. Plus the shortfall: 40 million. The classification is not a technicality.
+Step 3. Hence the incentive to structure around it, and the steady stream of cases. Several countries have gone the other way and created a third category by statute, which produces its own border disputes.
+### Worked example 3: substitution
+A contract says the worker may send anyone to do the job. In practice nobody ever has, and the firm must approve them.
+Step 1. Courts ask whether the right is genuine or a device inserted by the firm's lawyers.
+Step 2. An unfettered right to substitute is inconsistent with being an employee; a right subject to approval usually is not.
+Step 3. This is the single most litigated sentence in the modern law of work, and whole business models have turned on it.
+## Dismissal
+### Worked example 4: the five reasons
+An employee of three years is dismissed. What must the employer show?
+Step 1. One of five potentially fair reasons: capability, conduct, redundancy, illegality, or some other substantial reason.
+Step 2. And that it acted reasonably: investigation, a hearing, a chance to answer, an appeal. The test is whether dismissal was within the range of responses a reasonable employer might adopt, not what the tribunal would have done.
+Step 3. Procedure matters enormously: the right reason handled badly is still unfair. Most lost cases are lost on procedure.
+### Worked example 5: how much
+Pay 600 a week, 10 years' service, aged 45, dismissed unfairly, finds work after 6 months at 500.
+Step 1. Basic award: roughly a week's pay per year, capped: about 6000.
+Step 2. Compensatory: lost earnings, $26\cdot600=15\,600$ less what was earned, plus future loss, subject to a cap of about a year's pay.
+Step 3. Duty to mitigate: a refusal of a reasonable job cuts the award. And discrimination claims have **no** cap, which is why they are pleaded whenever the facts allow.
+!fig {"t":"chart","x":[0,10],"y":[0,30],"lx":"years of service","ly":"weeks of pay","h":240,"xt":[[2,"2"],[5,"5"],[8,"8"]],"c":[{"p":[[0,0],[2,0],[10,0]],"col":"dim","dash":1},{"p":[[0,0],[2,2],[5,5],[8,8],[10,10]],"col":"blue","lab":"under 41: one week a year","at":6,"dx":10,"dy":20},{"p":[[0,0],[2,3],[5,7.5],[8,12],[10,15]],"col":"red","lab":"41 and over: one and a half","at":5,"dx":40,"dy":-14}],"pts":[{"x":2,"y":0,"col":"gold","lab":"nothing before two years","dx":86,"dy":-14}]} | Redundancy pay in England, drawn roughly. Before two years, in most cases, nothing at all.
+### Worked example 6: redundancy
+A firm closes one of three shops and dismisses those staff.
+Step 1. A genuine redundancy: the work at that place has ceased. The reason is fair.
+Step 2. But the process must still be fair: a proper pool for selection, objective criteria, consultation, and a search for alternative work. Selecting by who is pregnant or who complained is automatically unfair.
+Step 3. Twenty or more dismissals at one establishment bring a duty to consult collectively for 30 days, 45 for a hundred or more; a firm that skipped it in 2015 paid 90 days' pay per employee as a protective award.
+### Worked example 7: discrimination
+A requirement that all staff work full time; 60% of women and 15% of men cannot comply.
+Step 1. Not direct discrimination, which is treating someone worse because of a characteristic.
+Step 2. **Indirect**: a neutral rule with a disparate effect. Lawful only if a proportionate means of achieving a legitimate aim.
+Step 3. So the employer must show the aim is real and that there was no less harmful way. Cost alone is not enough. This is the structure of most modern equality law, and once you see it you see it everywhere.
+### Going deeper: a fire, and the laws that followed
+On 25 March 1911, in New York, a fire began on the eighth floor of the Triangle Shirtwaist factory, where about 500 people, mostly young immigrant women, made blouses. The doors to the stairwell on the ninth floor were locked, a common practice to stop workers taking breaks or stealing. The fire escape collapsed. The ladders of the fire brigade reached the sixth floor. Sixty-two people jumped. 146 died, the youngest fourteen. Frances Perkins, then a young campaigner, was having tea nearby and ran to watch; she called it afterwards the day the New Deal was born. The owners were tried for manslaughter and acquitted; a civil case paid 75 dollars a life. But the state commission that followed, with Perkins as its investigator, produced thirty-six laws in four years on fire escapes, sprinklers, hours for women and children, and factory inspection. Twenty-two years later Perkins became the first woman in an American cabinet, as Secretary of Labor, on condition that the president back her list: unemployment insurance, old-age insurance, a minimum wage and the end of child labour. She got most of it. Almost all protective employment law anywhere traces back to a disaster and the people who refused to let it be forgotten, which is why the dull parts of it, inspection, record-keeping, the right to refuse, are the parts that keep people alive.
+!exam Identify the status first, then the right, then the procedure. A right that exists only for employees is the commonest trap.
+>>>
+F: \text{employee}\subset\text{worker}\subset\text{everyone working} :: rights narrow as you go in
+F: \text{basic award}\approx\text{weeks per year of service} :: age-weighted
+F: \text{indirect: neutral rule}+\text{disparate effect}+\text{no proportionate justification} :: the three-step test
+W: Relying on the label in the contract.
+W: Forgetting that a fair reason badly handled is still unfair.
+W: Thinking cost alone justifies an indirectly discriminatory rule.
+N: [2] 12.07% holiday pay on 2000 hours at 11 an hour: how much? Give your answer to 3 significant figures. = 2655.4 ~ 6.0
+N: [2] 26 weeks at 600 less 26 at 500: the loss? = 2600 ~ 10.0
+N: [2] 10 years at one and a half weeks of 500: how much? = 7500 ~ 30.0
+N: [2] 90 days' pay at 120 a day for 400 employees, in millions? = 4.32 ~ 0.017
+N: [2] 60% of women and 15% of men: the ratio? = 4 ~ 0.016
+N: [2] 146 died of about 500 working there: what share in %? = 29.2 ~ 0.12
+N: [2] A cap of a year's pay at 650 a week: how much? = 33800 ~ 140.0
+N: [2] 20 000 drivers at 2000 hours and 1 an hour short: in millions? = 40 ~ 0.16
+N: [2] 30 days of consultation for 20 dismissals; 45 for 100. The difference in days? = 15 ~ 0.06
+C: [1] The widest category, with the fewest rights, is | employee | worker | *self-employed | director | Almost nothing.
+C: [2] An unfettered right to send a substitute suggests | employment | *not an employee | a worker | nothing | Personal service.
+C: [2] Unfair dismissal normally needs service of at least | none | one year | *two years | five | In England.
+C: [2] A fair reason with a bad procedure is | fair | *unfair | void | criminal | Process matters.
+C: [2] The tribunal asks whether dismissal was | what it would have done | *within the range of reasonable responses | cheap | popular | Not a rehearing.
+C: [2] Indirect discrimination can be lawful if | the employer is small | *it is a proportionate means to a legitimate aim | nobody complains | it saves money | Cost alone is not enough.
+C: [2] Compensation in discrimination cases is | capped at a year | *uncapped | fixed | nil | Hence the pleading.
+X: [2] Holiday pay at 12.07% on $h$ hours at $w$? (in h,w) = 0.1207*h*w
+X: [2] Lost earnings over $w$ weeks from $a$ to $b$ a week? (in a,b,w) = w*(a-b)
+Q: [4] A delivery firm says its riders are self-employed. What would a tribunal look at?
++ control: who sets pay, routes, standards; ratings as management :: control|set|pay|rating|direct
++ obligation to offer and accept work :: oblig|accept|offer|mutual
++ substitution: genuine or a device :: substitut|replace|genuine|device
++ risk, equipment, ability to build a business, labels not decisive :: risk|equipment|own business|label|reality
+A: It looks at how much the firm controls the work: who sets the fare, the route and the standards, and whether ratings are used to discipline people. It asks whether there is any obligation to offer work and to accept it. It examines the right to send a substitute and whether anybody really can. And it weighs who takes the financial risk and provides the equipment, and whether the rider can build a business of their own. The words in the contract do not settle it; the reality does.
+Q: [3] Why does the law give the strongest protection against dismissal to employees with longer service?
++ reliance, specific skills, harder to replace the job :: reliance|long|skills|harder|older
++ balance against employer flexibility and hiring :: flexib|hiring|employer|cost|balance
++ criticism: leaves new and insecure workers least protected :: new|insecure|least|unfair|gap
+A: Someone who has worked somewhere for years has arranged their life around it, has skills specific to that employer, and usually finds it harder to replace. The counterweight is that employers need to be able to let people go, and strong protection from the first day would make firms slower to hire. The criticism is that this leaves exactly the people in the weakest position, new and short-term workers, with the least protection.

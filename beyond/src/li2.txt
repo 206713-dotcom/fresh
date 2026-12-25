@@ -159,3 +159,165 @@ Q: [3] "Ain't nobody got no time" is said to be illogical. Answer.
 + other languages and old English do the same :: Spanish|Russian|French|Chaucer|other language
 + it has a rule and is understood :: rule|understood|system|regular
 A: In grammar several negatives can simply mark the same denial more than once. Spanish, Russian and the English of Chaucer do so by rule. Nobody misunderstands the sentence as "everybody has time". It belongs to a variety with rules of its own. That one should not write it in an application is a matter of reputation, not of logic.
+
+== li-5-1
+S: A stroke in one place takes away your words but leaves your understanding. A stroke two centimetres away does the opposite: fluent, confident, meaningless speech. From such accidents, and now from machines that watch the brain work, we have built a map of where language lives. It is not the simple map the textbooks drew, and the corrections are the interesting part.
+<<<
+## Two places, and then more
+### Worked example 1: the first evidence
+A patient in Paris, 1861, could say only one syllable, "tan", but understood everything. At the post mortem: damage to the left frontal lobe.
+Step 1. Paul Broca had the first hard evidence that a mental function sits in a place.
+Step 2. Thirteen years later Carl Wernicke found the opposite: damage further back gives fluent speech that means nothing, and poor understanding.
+Step 3. The classical picture: one area for producing, one for understanding, a cable between. It is in every textbook, and it is too simple: Broca's own patients' brains, scanned in 2007, had damage far beyond the named area.
+### Worked example 2: how much is on the left?
+Of right-handers, 96% have language mainly on the left; of left-handers, 70%.
+Step 1. In a population 10% left-handed: $0.9\cdot0.96+0.1\cdot0.70=0.934$.
+Step 2. So about 1 person in 20 is unusual, which matters enormously before brain surgery.
+Step 3. Before an operation they used to put one half of the brain to sleep with a drug in the carotid artery and see whether the patient could still speak (the Wada test). Now a scan usually does it.
+### Worked example 3: the cost of a word
+Reading a word takes about 400 ms from eye to meaning. Where does it go?
+Step 1. 100 ms: letters seen. 200: the word recognised as a word. 250 to 400: meaning, grammar.
+Step 2. There is a brain signal at 400 ms that is larger when a word does not fit the sense ("he spread his bread with socks"), and one at 600 that is larger when the grammar is broken.
+Step 3. So the brain seems to do sense and structure somewhat separately, and in that order, which is an argument, not a settled fact. Thirty years of experiments have made the picture more complicated, not less.
+!fig {"t":"chart","x":[0,900],"y":[-7,5],"lx":"milliseconds after the word","ly":"signal","h":245,"xt":[[200,"200"],[400,"400"],[600,"600"],[800,"800"]],"c":[{"p":[[0,0],[100,1.6],[160,-0.6],[250,0.8],[330,-1],[400,-5.6],[480,-2.4],[600,0.2],[750,0.4],[900,0.2]],"col":"red","lab":"meaning is wrong","at":400,"dx":34,"dy":16},{"p":[[0,0],[100,1.6],[160,-0.6],[250,0.8],[330,0.4],[400,-0.6],[500,1.6],[600,3.6],[700,2.4],[800,0.8],[900,0.3]],"col":"blue","lab":"grammar is wrong","at":600,"dx":30,"dy":-12},{"p":[[0,0],[100,1.5],[160,-0.5],[250,0.6],[400,-0.8],[600,0.2],[900,0.1]],"col":"dim","dash":1,"lab":"ordinary sentence","at":820,"dx":-24,"dy":-14}]} | The same sentence with one word changed. A dip at 400 for nonsense, a rise at 600 for bad grammar. Drawn as these curves usually look, not from one study.
+## Children
+### Worked example 4: the rate
+A child knows 50 words at 18 months and 6000 at six years.
+Step 1. $\frac{5950}{4.5\cdot365}=3.62$ a day, every day, including weekends.
+Step 2. Mostly from hearing a word once or twice in context (**fast mapping**): shown two objects, one named with a new word, children as young as two pick the unfamiliar one.
+Step 3. And they learn the rules nobody states. "Goed" and "foots" are proof: no adult says them, so the child did not copy, it worked out a rule and over-applied it.
+### Worked example 5: how much input?
+Children hear 1000 words an hour in a talkative home, 400 in a quiet one. Over four years, ten waking hours a day?
+Step 1. $600\cdot10\cdot365\cdot4=8.76$ million words of difference.
+Step 2. The famous "30 million word gap" study of 1995 had 42 families. It has been partly replicated and partly not; later work with recorders in thousands of homes finds the gap smaller and the **conversation** more important than the count.
+Step 3. What matters, as far as anyone can tell, is turns taken, not words poured. Talking **with** a child, not at one.
+### Worked example 6: the window
+Deaf children who first meet sign language at 4, at 8, at 15. Who ends up most fluent?
+Step 1. The earlier, the better, and the difference lasts for life, even after fifty years of using the language daily.
+Step 2. The clearest evidence is sad: children raised without any language until adolescence never fully acquire grammar, though they learn thousands of words.
+Step 3. A first language seems to need an early window. Second languages are different: accent is hard after puberty, vocabulary is not, and adults beat children for the first year of learning.
+## Machines
+### Worked example 7: what a machine shows and does not
+A model trained on text predicts the next word. It writes grammatical English without ever hearing a word spoken.
+Step 1. So grammar **can** be extracted from text statistics alone, in that amount of data. That is a real result and it surprised linguists.
+Step 2. But: it has read more words than a child could hear in 100 000 years, and the child hears perhaps 50 million. Whatever the child is doing, it is not this.
+Step 3. So the machine does not settle the old question of how much is built in; it sharpens it. The interesting challenge now is a model trained on a child's amount of input, which is an actual competition people run.
+### Going deeper: the girl who had no words
+In 1970 a social worker in Los Angeles saw a thirteen-year-old who could not speak, weighed 27 kilograms and walked with a strange gait. She had spent nearly her whole life strapped to a chair in a closed room; her father beat her for making sounds. In the papers she is called Genie. Linguists saw at once what she might settle: Eric Lenneberg had argued in 1967 that there is a critical period for a first language, and no ethical experiment could ever test it. Genie learned words quickly, hundreds of them, and could say things like "Applesauce buy store". Grammar never came: no auxiliaries, no questions, no consistent word order. She made real progress for four years and then it stopped. What happened around her is the part people argue about to this day. Her therapist took her into his own home; grant money ran out when the research was judged to have become more about care than about data; her mother sued the researchers; Genie was moved through a series of foster homes, in at least one of which she was punished for speaking and stopped again. She is, as far as anyone knows, still alive, in care, and has not been studied since. The scientific conclusion is weak, because one person who was starved and beaten cannot tell you about normal development. The other conclusion is not weak at all, and is about what scientists do when a person is also a result.
+!exam Name the evidence: lesion, scan, child study or machine. Each kind has a different weakness, and saying which one is what earns the marks.
+>>>
+F: \text{words per day}=\frac{\text{gain}}{\text{days}} :: the rate of learning
+F: \text{N400: meaning},\ \text{P600: grammar} :: two signals, two jobs
+W: Saying "Broca's area produces speech". Lesion sites are larger and vaguer than the names.
+W: Taking a correlation between home talk and later scores as a cause.
+W: Thinking that a machine writing grammatically shows how children learn.
+N: [2] 96% of 90 and 70% of 10: how many of 100 have language on the left? = 93.4 ~ 0.37
+N: [2] From 50 to 6000 words in 4.5 years: words a day? Give your answer to 3 significant figures. = 3.62253 ~ 0.006
+N: [2] 500 words an hour more, 10 hours, 365 days, 3 years: in millions? Give your answer to 3 significant figures. = 5.475 ~ 0.006
+N: [2] A signal at 400 ms: how many per second is that? = 2.5 ~ 0.01
+N: [2] 1 in 20 unusual: what % is that? = 5 ~ 0.02
+N: [2] A child hears 50 million words; a model reads 2 million million. The ratio? = 40000 ~ 160.0
+N: [2] A word every 400 ms: how many in a minute? = 150 ~ 0.6
+N: [2] 42 families, 1300 hours of recording: hours per family? Give your answer to 3 significant figures. = 30.9524 ~ 0.06
+N: [2] 6000 words at six, 60 000 at twenty: how many a day over those 14 years? Give your answer to 3 significant figures. = 10.5675 ~ 0.06
+C: [1] Damage to the left frontal area typically gives | fluent nonsense | *effortful speech with understanding kept | deafness | blindness | Broca.
+C: [2] Fluent speech that means little points to damage | at the front | *further back | in the cerebellum | on the right | Wernicke.
+C: [2] The N400 is larger when | grammar is broken | *the meaning does not fit | the word is long | it is loud | Bread and socks.
+C: [2] "Goed" shows a child has | copied an adult | *worked out a rule | a disorder | a small vocabulary | Over-applied.
+C: [2] For a first language the evidence suggests | no time limit | *an early window | that only input matters | nothing | Late signers, Genie.
+C: [2] What helps a child's language most is | the number of words heard | *turns taken in conversation | television | reading aloud only | With, not at.
+C: [2] A language model writing grammatically shows that | children do it this way | *grammar can be got from statistics given enormous data | grammar is innate | nothing at all | Different amounts.
+X: [2] Words learnt per day from $a$ to $b$ over $y$ years? (in a,b,y) = (b-a)/(365*y)
+X: [2] Share on the left with $r$ right-handers at $p$ and the rest at $q$ (all fractions)? (in p,q,r) = r*p+(1-r)*q
+Q: [4] What kinds of evidence do we have about where language sits in the brain, and what is wrong with each?
++ lesions: natural experiments, but damage is messy and not chosen :: lesion|damage|stroke|messy|not chosen
++ scans: show where blood goes, slow, correlation not necessity :: scan|fMRI|blood|slow|necess
++ electrical signals: fast but poor at saying where :: EEG|signal|fast|where|timing
++ stimulation during surgery: causal, but only in ill patients :: stimulat|surgery|causal|patients
+A: Damage from strokes shows what is necessary, but nobody chose where the damage fell and it rarely respects the areas we have named. Scans show which parts are busier, but they measure blood flow, are slow, and a busy area need not be necessary. Electrical recordings from the scalp are fast enough to follow a sentence but poor at saying where the signal comes from. Stimulating the brain during surgery is the most direct, and it can only be done on people who are already ill.
+Q: [3] Why does a machine that writes fluent English not settle the argument about how much of language is built into children?
++ amount of data: billions vs about 50 million words :: data|amount|billion|million|far more
++ child learns with a body, in conversation, with meaning :: body|conversation|meaning|world|turn
++ existence proof only: shows one way is possible, not the way used :: possible|one way|not proof|how
+A: The machine has read more words than a person could hear in many lifetimes, while a child hears perhaps fifty million, so whatever the child does it is far more efficient. The child also learns in conversation, with a body and a world to point at, while the model sees only text. The result shows that grammar can in principle be squeezed out of statistics, not that this is what a child does.
+
+
+== li-5-2
+S: There are about 7000 languages. One has no words for left and right and uses north and south for everything, including "the ant on your south leg". One makes you mark whether you saw the thing yourself or were told about it, in every sentence, with no option to stay vague. The question that follows is obvious and dangerous: does speaking one of these change how you think?
+<<<
+## Patterns that repeat
+### Worked example 1: orders
+Of the world's languages with a dominant order: SOV about 41%, SVO 35%, VSO 7%, VOS 2%, OVS 1%, OSV under 1%.
+Step 1. Subject first: $41+35=76$%. With VSO: 83%.
+Step 2. Of six possible orders, the three with the subject first cover over 95% of languages with a dominant order.
+Step 3. Why? Perhaps because the subject is usually what the sentence is about, and people put that first. Not a law; Malagasy is VOS and manages perfectly well.
+### Worked example 2: things that go together
+Languages with the verb last tend to put the postposition after the noun, the possessor before the possessed, the subordinate clause before the main one.
+Step 1. Japanese: "Tokyo **ni**" (to Tokyo), verb last. English: "**to** Tokyo", verb in the middle.
+Step 2. The generalisation: the head of a phrase tends to sit consistently on the same side. Greenberg found about 45 such implications in 1963 from 30 languages.
+Step 3. How strong? Later work with 1000 languages found the tendencies real but weaker, and much of the correlation comes from families and neighbours rather than independent choices: 400 languages of one family count once, not 400 times.
+### Worked example 3: counting the evidence properly
+In a sample of 500 languages, 300 have feature X and are nearly all Indo-European or Bantu.
+Step 1. These are not 300 independent facts. They may be two.
+Step 2. So samplers take one language per family, per region, and still worry.
+Step 3. The same problem as counting the same news story from 40 newspapers as 40 sources. It is the single most common mistake in claims about what is universal.
+!fig {"t":"chart","x":[0,6],"y":[0,45],"lx":"word order","ly":"% of languages","h":240,"xt":[[0.5,"SOV"],[1.5,"SVO"],[2.5,"VSO"],[3.5,"VOS"],[4.5,"OVS"],[5.5,"OSV"]],"c":[{"p":[[0.15,0],[0.15,41],[0.85,41],[0.85,0]],"col":"red"},{"p":[[1.15,0],[1.15,35],[1.85,35],[1.85,0]],"col":"red"},{"p":[[2.15,0],[2.15,7],[2.85,7],[2.85,0]],"col":"blue"},{"p":[[3.15,0],[3.15,2],[3.85,2],[3.85,0]],"col":"blue"},{"p":[[4.15,0],[4.15,1],[4.85,1],[4.85,0]],"col":"dim"},{"p":[[5.15,0],[5.15,0.5],[5.85,0.5],[5.85,0]],"col":"dim"}],"pts":[{"x":1,"y":41,"col":"red","lab":"subject first","dx":74,"dy":4}]} | Six possible orders, wildly unequal shares. The three on the right together are under 4%.
+## Does the language shape the thought?
+### Worked example 4: the strong claim and the weak one
+Strong: you cannot think what your language cannot say. Weak: language nudges attention and memory.
+Step 1. The strong version is dead. People coin words, borrow them, and think about things they have no word for; and the famous Eskimo snow-words story was wrong in the first place.
+Step 2. The weak version has real evidence, and it is small, repeatable and specific.
+Step 3. So the question is never "does language determine thought" but "which effect, how large, in which task".
+### Worked example 5: colour
+Russian has two basic words where English has one "blue": *goluboy* (light) and *siniy* (dark).
+Step 1. Russian speakers are faster at telling apart two blues that straddle the boundary, by about 10%, around 100 ms.
+Step 2. The effect vanishes if they do a verbal task at the same time, which suggests the words are being used as a mental shortcut, not that the eyes differ.
+Step 3. Real, small, and not about seeing. That is the shape of nearly every finding in this area.
+### Worked example 6: space
+Guugu Yimithirr, in Queensland, uses compass directions for everything, with no words for left and right.
+Step 1. Its speakers know which way north is at all times, with an accuracy that trained sailors find hard, indoors and in the dark.
+Step 2. Asked to arrange objects "the same way" after turning round, they lay them out in absolute directions; English speakers use left and right.
+Step 3. Is that the language, or living in that place? Probably both, with the language as the thing that makes it compulsory to keep track. The best evidence for a real effect is where the language **forces** an attention: tense, evidentiality, gender of nouns.
+### Worked example 7: money and verbs
+A famous claim: speakers of languages that mark the future grammatically save less.
+Step 1. The correlation is large and across 76 countries.
+Step 2. Then: those languages cluster in families and regions, with shared history and institutions. Reanalysis with family and region taken into account shrank or removed the effect.
+Step 3. This is the typical life cycle of a claim in this field: striking correlation, enormous press, then the statistics of relatedness, then a much smaller claim or none. Learn the cycle and you can predict the next one.
+### Going deeper: a fire inspector and a myth
+Benjamin Lee Whorf worked for the Hartford Fire Insurance Company and studied languages in the evenings; he had a chemical engineering degree and no linguistics training until he began attending Edward Sapir's classes at Yale. His examples from the job are famous: workers smoked near "empty" petrol drums, which were full of vapour, because the word "empty" told them safe. He wrote about Hopi, and claimed it had no words or grammar for time in the European sense. He died of cancer in 1941, 44 years old. In 1983 Ekkehart Malotki published a 677-page book on Hopi time, with hundreds of temporal expressions, and the field turned on Whorf as a cautionary tale for a generation; textbooks said flatly that he was wrong. Then it turned back, partly. Careful experiments from the 1990s on found small, real effects of exactly the kind he had described, though nothing like the sweeping version attributed to him, and scholars reading his actual papers noticed he had been more careful than his reputation. The snow words, by the way, were not his: Franz Boas mentioned four Inuit snow terms in passing in 1911; by the 1980s newspapers had it at two hundred. Inuit languages do have many snow words, in the sense that they build long words by joining pieces, which is how those languages work for everything.
+!exam For any claim that language shapes thought: which language feature, which task, how large the effect, and were related languages counted once?
+>>>
+F: \text{independent cases}\ne\text{number of languages} :: count families, not speakers
+F: \text{head consistency} :: verb-final goes with postpositions
+W: "Language X has no word for Y, so its speakers cannot think Y."
+W: Counting 400 related languages as 400 pieces of evidence.
+W: Treating a 30 ms difference as a different way of seeing the world.
+N: [2] SOV 41% and SVO 35%: together? = 76 ~ 0.3
+N: [2] 7000 languages, 2% are VOS: how many? = 140 ~ 0.56
+N: [2] 500 sampled from 7000: what share in %? Give your answer to 3 significant figures. = 7.14286 ~ 0.006
+N: [2] 45 universals from 30 languages: how many per language? = 1.5 ~ 0.006
+N: [2] 10% faster than 600 ms: how many ms? = 60 ~ 0.24
+N: [2] 76 countries, half with one kind of future marking: how many? = 38 ~ 0.15
+N: [2] A family with 400 languages counted once of 500: what share in %? = 0.2 ~ 0.0008
+N: [2] 7000 languages, 40% have fewer than 10 000 speakers: how many? = 2800 ~ 11.0
+N: [2] Of six orders, three have the subject first. What share of all six is that? = 50 ~ 0.2
+C: [1] The commonest dominant word order is | SVO | *SOV | VSO | OSV | About 41%.
+C: [2] Subject before object is found in | half | *the great majority of languages | a third | none | Over 95%.
+C: [2] Verb-final languages tend to have | prepositions | *postpositions | no adpositions | articles | Heads on one side.
+C: [2] Counting 400 related languages separately | strengthens | *inflates the evidence | is required | is neutral | Not independent.
+C: [2] The strong Whorf claim is | established | *rejected | untested | new | People think past their words.
+C: [2] The Russian blue effect disappears when speakers | are tired | *do a verbal task at the same time | wear glasses | are older | Words as a shortcut.
+C: [2] The best evidence for language shaping thought comes from features that are | rare | *obligatory in the grammar | long | borrowed | Forced attention.
+X: [2] Percentage with $a$% and $b$% together? (in a,b) = a+b
+X: [2] How many of $n$ languages have share $p$ (as a %)? (in n,p) = n*p/100
+Q: [4] A newspaper reports that speakers of a language without future tense save more money. How would you check it?
++ is the correlation real: sample, how many countries :: sample|countries|data|size
++ relatedness: same family and region share history and institutions :: family|region|related|history|institution
++ other causes: income, religion, law, colonial past :: income|religion|law|wealth|colonial
++ within-country comparison of neighbours speaking different languages :: within|same country|neighbour|compare|bilingual
+A: First whether the correlation holds at all and on how many countries. Then whether the languages involved are related or neighbours, since relatives share far more than grammar and would then count as one case rather than many. Then whether something else explains it, such as income, law, religion or colonial history. The strongest test is to compare people inside one country who speak different languages but live under the same institutions.
+Q: [3] Does Guugu Yimithirr show that language changes how people think about space?
++ speakers really do keep absolute directions, measurably :: really|keep track|accurate|evidence
++ confound: landscape, way of life, could be culture not grammar :: landscape|culture|life|confound|not language
++ language makes it obligatory: must track to speak at all :: oblig|forced|must|every sentence
+A: The ability is real and measurable: speakers know which way north is even indoors. But they also live in a place where that way of thinking is practised from childhood, so it could be the culture rather than the grammar. The strongest argument is that the language makes it compulsory, since one cannot say anything about position without knowing the direction, and a habit one must use all day is likely to be trained.

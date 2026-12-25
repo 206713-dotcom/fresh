@@ -165,3 +165,167 @@ Q: [3] Under what conditions is a crowd wiser than an expert, and when not?
 + different knowledge, mistakes cancel :: differen|cancel|variety|spread
 + better than chance, not a common error :: chance|better than|common|same mistake|bias
 A: If many people each know a little, judge by themselves and err in different directions, then the mistakes cancel out, as with the weight of the ox. It does not work if all copy from each other or read the same source, for then there are only as many opinions as sources. And it goes wrong if most share the same error, for then the majority makes just this error certain. For questions that need special knowledge, such as how thick a bridge must be, one should ask the expert.
+
+== po-5-1
+S: A court of a dozen unelected people can tell a parliament of six hundred elected ones that it may not do what it just voted for. Said plainly it sounds absurd, and in about half the democracies on Earth it is how things work. Why would anybody build a system like that, and what stops the judges themselves?
+<<<
+## The bargain
+!def Judicial review | The power of a court to set aside a law or an act of government for conflicting with a constitution.
+### Worked example 1: why tie your own hands
+A majority today writes rules that bind the majority of 2050. Why would it?
+Step 1. Insurance. Whoever writes a constitution expects one day to lose power, and wants protection then.
+Step 2. Hence the pattern: strong courts appear where the drafters were uncertain who would win, weak ones where one group expected to rule for ever.
+Step 3. That is Ran Hirschl's argument, and it fits several cases uncomfortably well, including constitutions written just as a ruling group saw its support slipping.
+### Worked example 2: the counter-majoritarian difficulty
+Nine judges strike down a law passed by 60% of a legislature elected by 30 million people.
+Step 1. The objection: no vote, no accountability, and yet the final word.
+Step 2. The answers: they protect the conditions of democracy itself (votes, speech, minorities); they can be overridden by amendment; they have no army and depend on being obeyed.
+Step 3. Jeremy Waldron's reply: if people disagree in good faith about rights, why should five judges' disagreement beat 300 legislators'? There is no knockdown answer, which is why the argument is two centuries old.
+### Worked example 3: the invention
+*Marbury v Madison*, 1803. A new administration refused to deliver a commission.
+Step 1. Marshall held the appointment valid and the refusal unlawful, then held that the statute giving his own court power to order delivery was unconstitutional.
+Step 2. So he claimed the power of review while declining the power to act, which gave his opponents nothing to disobey.
+Step 3. The Constitution does not mention the power anywhere. It was taken, cleverly, and then not used again to strike down a federal law for 54 years.
+## How a court survives
+### Worked example 4: the thing it does not have
+A court orders a government to release prisoners. The government ignores it.
+Step 1. Then what? Courts have no soldiers and no money. Hamilton called the judiciary "the least dangerous branch".
+Step 2. Their power is entirely a habit of obedience, built over decades, and spendable only so often.
+Step 3. So strategic courts avoid head-on collisions they would lose, decide cases narrowly, and save the big confrontation. Critics call that cowardice; defenders call it the only way the institution lasts.
+!fig {"t":"draw","h":235,"e":["box 150 25 190 40 blue","text 245 47 blue |constitution","box 30 110 140 40 green","text 100 132 green |parliament","box 300 110 150 40 gold","text 375 132 gold |government","box 150 185 190 40 red","text 245 207 red |court","arrow 180 110 200 65 green","arrow 330 110 310 65 gold","arrow 245 185 245 65 red","text 290 100 red |may strike down","arrow 170 195 110 150 red","arrow 330 195 390 150 red","text 36 180 dim |no army","text 410 180 dim |no money"]} | Everything is measured against the box at the top, and the box at the bottom does the measuring with nothing but its reputation.
+### Worked example 5: packing and stripping
+A government unhappy with its court has four tools.
+Step 1. Add judges; lower the retirement age; change what the court may hear; ignore it quietly.
+Step 2. Poland lowered the retirement age of supreme court judges in 2017, which removed about 40% of them at a stroke, and created a new disciplinary chamber; the EU courts ruled against it and fines followed.
+Step 3. The lesson: the formal rules protecting a court are usually thin, and what protects it in practice is whether lawyers, the press and the public will make a fuss. In Israel in 2023 half a million people in the streets made the fuss.
+### Worked example 6: who picks them
+Three systems: elected by the legislature with a supermajority; appointed by the executive; chosen by a commission of judges and lawyers.
+Step 1. A supermajority forces compromise candidates: Germany needs two thirds, so the two large parties must agree.
+Step 2. Executive appointment with simple majority confirmation produces fights and strongly aligned courts.
+Step 3. A judges' commission produces independence and, critics say, a self-perpetuating caste. There is no option without a cost, and most constitutional design is choosing which cost.
+### Worked example 7: when the court is the problem
+A court blocks land reform, or a minimum wage, or civil rights.
+Step 1. American courts struck down labour laws for 40 years before 1937; the Indian Supreme Court blocked land redistribution in the 1950s, leading to repeated amendments.
+Step 2. So judicial review protects whatever the constitution protects, and old constitutions protect old settlements, usually property.
+Step 3. Which is why the honest version of the argument is not "are courts good" but "which rights, written when, interpreted by whom".
+### Going deeper: a basic structure
+In 1973 the Indian Supreme Court decided a case brought by a Hindu monk, Kesavananda Bharati, whose monastery's land had been taken under a Kerala reform act. Thirteen judges sat for 68 days, the longest hearing in the court's history, and the question had grown far beyond the land: could Parliament amend the Constitution without limit? If yes, then every right in it was provisional. The judgment runs to over 700 pages. By seven votes to six they held that Parliament may amend anything, but may not destroy the "basic structure" of the Constitution: a doctrine found nowhere in the text, invented out of necessity. The next day the government appointed as Chief Justice a judge who had been in the minority, passing over three more senior judges, who resigned. Two years later Indira Gandhi declared an emergency, jailed the opposition, and amended the Constitution to put her own election beyond challenge. In 1975 the court struck that amendment down using the doctrine it had invented two years earlier. The basic structure doctrine has since been borrowed in Bangladesh, Pakistan, Kenya, Belize and Colombia. The monk himself lost his case, lived another 47 years, and said he had never understood why anyone remembered his name.
+!exam For any question about courts and democracy, state the objection, the three standard answers, and one case where the court got it wrong.
+>>>
+F: \text{review}=\text{constitution}>\text{statute} :: a hierarchy of rules
+F: \text{court's power}=\text{habit of obedience} :: no army, no money
+W: "Unelected judges" as if that settled it. Say why it might be defensible.
+W: Assuming a strong court is always good for rights.
+W: Treating the power of review as written in every constitution. It often is not.
+N: [2] 9 judges, 5 to 4: what share in %? Give your answer to 3 significant figures. = 55.5556 ~ 0.06
+N: [2] Two thirds of 630 seats: how many? = 420 ~ 1.7
+N: [2] 13 judges, 7 to 6: the majority's share in %? Give your answer to 3 significant figures. = 53.8462 ~ 0.06
+N: [2] Retirement age lowered removing 40% of 83 judges: how many? = 33.2 ~ 0.13
+N: [2] 1803 to 1857 without striking a federal law: how many years? = 54 ~ 0.22
+N: [2] Half a million in a country of 9.5 million: what share in %? Give your answer to 3 significant figures. = 5.26316 ~ 0.006
+N: [2] A hearing of 68 days at 5 days a week: how many weeks? = 13.6 ~ 0.054
+N: [2] 700 pages read at 20 a day: how many days? = 35 ~ 0.14
+N: [2] A court hears 80 of 7000 petitions: what share in %? Give your answer to 3 significant figures. = 1.14286 ~ 0.006
+C: [1] Judicial review means a court may | advise | *set aside laws that conflict with the constitution | write laws | elect | A hierarchy.
+C: [2] The insurance theory says courts are made strong when drafters | expect to rule for ever | *fear losing power | are lawyers | are foreign | Protection later.
+C: [2] The counter-majoritarian difficulty is about | cost | *unelected judges overriding elected ones | delay | language | Accountability.
+C: [2] Marshall in 1803 claimed the power while | ordering the delivery | *declining to order anything | resigning | asking Congress | Nothing to disobey.
+C: [2] A court's real protection is | the army | *public and professional support | its budget | the constitution's words | Thin on paper.
+C: [2] Appointment by two-thirds vote tends to produce | partisans | *compromise candidates | foreigners | nobody | Germany.
+C: [2] Judicial review protects | all good things | *whatever that constitution protects | the poor | the majority | Including old settlements.
+X: [2] Majority share in % with $m$ of $n$ judges? (in m,n) = 100*m/n
+X: [2] How many of $n$ are removed by a rule hitting share $p$ (as a fraction)? (in n,p) = n*p
+Q: [4] Should a court be able to strike down a law passed by an elected parliament? Argue both ways.
++ for: protects rights and minorities, and the rules of the game itself :: rights|minorit|rules|democracy itself
++ for: constitution is higher law; someone must enforce it :: higher|constitution|enforce|binding
++ against: judges unelected, unaccountable, disagree in good faith too :: unelect|account|disagree|who decides
++ against: record is mixed; can entrench old settlements; depends on appointment :: record|mixed|old|property|appoint
+A: In favour: a majority can take away the vote, the press or the rights of a minority, and if nobody can stop it the democratic game itself is unsafe. A constitution is meant to be higher law, which means nothing unless some body enforces it. Against: the judges are not elected and cannot be removed, and on contested questions about rights they are disagreeing in good faith just as the legislators were, so it is unclear why their view should win. And the historical record is mixed, since courts have also blocked labour laws and land reform for decades.
+Q: [3] A government lowers the retirement age of judges, removing many at once. Why is this done this way rather than by sacking them?
++ sacking judges is usually barred; age looks neutral and general :: sack|remove|barred|neutral|general|rule
++ achieves the same, with a legal form :: same|effect|cover|form|legal
++ defences: public protest, professional bodies, international courts, hard to reverse later :: protest|bar|lawyers|international|EU|reverse
+A: Removing judges directly is usually forbidden outright, while a change to the retirement age looks like a general and neutral rule about pensions, so it is harder to call unlawful even though the effect is the same. It also gives the government something it can defend in public. What stands in the way is usually not the text but protest, the legal profession, the press and sometimes international courts, and the fact that whoever comes next can do the same thing back.
+
+
+== po-5-2
+S: Two countries in a dispute can either fight, which destroys things, or agree on a split, which does not. There always exists a split both would prefer to fighting: that is a theorem, not an opinion. So every war is a failure to find it, and asking exactly which kind of failure happened is the most useful thing political science has to say about the subject.
+<<<
+## The puzzle
+!thm The bargaining range | If war costs each side something and the outcome is probabilistically known, there is a set of divisions both prefer to fighting. War is inefficient, always.
+### Worked example 1: the range
+Two states dispute territory worth 100. A wins with probability 0.6. War costs each 10.
+Step 1. A's value from fighting: $60-10=50$. B's: $40-10=30$.
+Step 2. So A accepts anything above 50, B anything that leaves it above 30, meaning A takes at most 70.
+Step 3. Any split between 50 and 70 beats war for both. The range is 20 wide, exactly the total cost of fighting. The more terrible war is, the wider the range of peaceful deals.
+!fig {"t":"draw","h":240,"e":["box 240 100 100 34 green","line 50 117 430 117 dim","disc 240 117 6 blue","disc 340 117 6 red","text 290 92 green |both prefer this","text 160 160 blue |50: below this A fights","text 370 190 red |70: above this B fights","line 240 117 180 150 blue","line 340 117 360 180 red","text 50 145 dim |0","text 425 145 dim |100","text 240 218 ink |the width of the strip is what war costs"]} | Every peace treaty is a point in the green strip. Finding one is not the problem; agreeing which is.
+### Worked example 2: three reasons it fails
+Why would anyone fight if that strip exists?
+Step 1. **Private information with incentive to misrepresent**: each knows its own strength and resolve, and each gains by exaggerating, so talk is not believed.
+Step 2. **Commitment problems**: one side will be stronger next year, so a deal today cannot bind it tomorrow; better to fight now.
+Step 3. **Indivisibility**: some things cannot be split, a holy site, a throne, though usually this can be solved with money or time-sharing if the first two are absent.
+### Worked example 3: signalling
+How can a state prove it is serious without fighting?
+Step 1. Only by doing something a bluffer would not: mobilising at great cost, making a public promise it would be humiliated to break, signing a treaty with penalties.
+Step 2. **Audience costs**: a leader who threatens publicly and backs down loses office, which makes the threat credible precisely because it is dangerous to make.
+Step 3. This is why democracies may be better at making credible threats, and why the mechanism is also a trap: having said it, you must do it.
+## Patterns in the data
+### Worked example 4: the democratic peace
+Between 1816 and now, pairs of democracies have almost never fought full wars.
+Step 1. It is one of the strongest regularities in the field, though the number of democracy pairs before 1945 is small.
+Step 2. Explanations: audience costs, shared norms, trade, alliance against common enemies, or simply that both were rich and allied to the same superpower.
+Step 3. Note the honest version: democracies fight plenty of wars, just not with each other, and they intervene in weaker states frequently.
+### Worked example 5: a power transition
+A rising state will overtake the leader in fifteen years.
+Step 1. The leader's problem: any deal reflects today's strength and will be renegotiated when the balance shifts. A commitment problem.
+Step 2. So the temptation is a preventive war while still ahead.
+Step 3. The "Thucydides trap" claim that this usually ends in war rests on a list of 16 cases chosen afterwards, and the selection has been heavily criticised. The mechanism is real; the statistic is not evidence.
+### Worked example 6: how costly is war now
+A nuclear exchange costs each side essentially everything.
+Step 1. Then the bargaining range is nearly the whole 100, and almost any deal beats fighting.
+Step 2. Which is why the great powers have not fought each other directly since 1945, the longest such gap in modern history.
+Step 3. And why the fighting moves to proxies, to places below the threshold, and to means that are hard to attribute. The violence is not abolished, it changes shape.
+### Worked example 7: civil wars
+Since 1945 most wars have been inside states, and they last far longer.
+Step 1. Why? The commitment problem is at its worst: a rebel group that disarms is at the mercy of the government, and no third party is there to enforce the deal.
+Step 2. Hence peacekeepers work better than their reputation suggests: their job is to be the enforcer that makes disarming survivable. Studies find a substantial reduction in the chance that war restarts.
+Step 3. And hence settlements that share power, or that give the losing side a guaranteed share of seats or of the army, which look unprincipled and are often the only thing that holds.
+### Going deeper: an article and its author
+James Fearon published "Rationalist Explanations for War" in 1995. It is 34 pages, has no data, and is one of the most cited articles in political science. Its move is simple and devastating: take seriously the idea that leaders are rational, and then war becomes a puzzle rather than a given. If both sides know the odds and war is costly, they should agree on the expected outcome and skip the fighting. So any rationalist account of a war must explain what stopped the deal. He then shows that the usual answers in the literature, anarchy, misperception, human aggression, either do not do that work or reduce to one of his three mechanisms. The field reorganised around it. Fearon himself has spent much of the time since working on civil wars, on why some countries have them for decades, and has been notably careful about what the models do not explain: leaders who are not calculating at all, the role of ideology, states where the government has no real control of its own army. His most quoted line in lectures is said to be that the theory tells you where to look, and then you still have to go and look.
+!exam Name which of the three mechanisms is at work, and say what deal would have avoided the war and why it was not available.
+>>>
+F: \text{A fights for }p\cdot V-c_A,\ \text{B for }(1-p)V-c_B :: the two reservation values
+F: \text{width of the range}=c_A+c_B :: costlier war, more room for peace
+F: \text{information},\ \text{commitment},\ \text{indivisibility} :: the three failures
+W: "War happens because states are in anarchy." That is a condition, not a mechanism.
+W: Taking a list of historical cases chosen after the fact as a rate.
+W: Thinking the bargaining model claims leaders are nice. It claims they are calculating.
+N: [2] $V=200$, $p=0.7$, each costs 20. A's reservation value? = 120 ~ 0.48
+N: [2] The same: B's? = 40 ~ 0.16
+N: [2] The width of the bargaining range there? = 40 ~ 0.16
+N: [2] $V=100$, costs 5 and 25: how wide is the range? = 30 ~ 0.12
+N: [2] $p=0.5$, $V=80$, cost 10 each: what does A accept at least? = 30 ~ 0.12
+N: [2] 16 cases of which 12 led to war: what share in %? = 75 ~ 0.3
+N: [2] 1945 to 2027 without a great-power war: how many years? = 82 ~ 0.33
+N: [2] A war costing 8% of GDP for 6 years: the total, in % of one year? = 48 ~ 0.19
+N: [2] Peacekeepers cut the chance of restart from 40% to 25%: the fall in points? = 15 ~ 0.06
+C: [1] The bargaining model says war is | sometimes efficient | *always inefficient compared with a deal | random | impossible | It destroys value.
+C: [2] A leader exaggerating strength is | irrational | *behaving as the incentives suggest | lying pointlessly | rare | Hence talk is cheap.
+C: [2] A commitment problem arises when | both are weak | *the balance of power will shift | there is no army | borders are long | Today's deal will not hold.
+C: [2] Audience costs make a threat credible because | it is loud | *backing down would cost the leader at home | it is written | of the army | Dangerous to make.
+C: [2] The democratic peace means democracies | never fight | *rarely fight each other | are peaceful | are strong | They fight others.
+C: [2] A costlier war makes the range of peaceful deals | narrower | *wider | unchanged | empty | It equals the costs.
+C: [2] Peacekeepers help mainly by | fighting | *being an enforcer so disarming is survivable | giving aid | drawing borders | The commitment problem.
+X: [2] A's reservation value with value $v$, chance $p$, cost $c$? (in c,p,v) = p*v-c
+X: [2] Width of the range with costs $a$ and $b$? (in a,b) = a+b
+Q: [4] Two countries both say they will fight over an island. Explain why a war may happen even though both would prefer a deal.
++ a deal exists because war is costly :: deal|exists|range|costly|both prefer
++ private information about strength and resolve :: private|secret|strength|resolve|know
++ incentive to exaggerate, so talk is not believed :: exagg|bluff|cheap talk|believe
++ commitment: one may grow stronger, so a deal now will not hold :: commit|stronger|later|hold|shift
+A: Because war destroys value, there is always a division of the island that both would rather have than a fight. The trouble is that each side knows its own strength and willingness to suffer, and the other does not, and each gains by claiming to be stronger than it is, so neither believes the other's words. A war can then begin as a way of showing what talking could not. The second problem is that if one side is growing stronger, any deal signed today will be torn up in ten years, and the weaker side may prefer to fight while it still can.
+Q: [3] Why have great powers not fought each other directly since 1945, and why is that not necessarily reassuring?
++ nuclear weapons make the cost enormous: wide bargaining range :: nuclear|cost|range|destruction
++ also trade, alliances, institutions, no territorial disputes between them :: trade|alliance|institution|territor
++ but: proxies, below-threshold conflict, accidents, deterrence can fail once :: proxy|below|accident|once|fail|misjudg
+A: The cost of a war between them would be so enormous that almost any deal is better, which widens the range of agreements both prefer to fighting. Trade, alliances and the absence of direct territorial disputes help too. It is not wholly reassuring because the fighting has moved into proxy wars and actions kept deliberately below the level that would trigger a response, and because deterrence only has to fail once, whether by misjudgement or by accident, for the cost to be paid in full.
