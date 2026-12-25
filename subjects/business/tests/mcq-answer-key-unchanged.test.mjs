@@ -30,10 +30,14 @@ const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 const keyPayload = qs =>
   qs.map(q => `${q.id}\u0000${q.correctOption}\u0000${q.correctAnswer}`).join('\n');
 
+/* Questions were rechapthered across the section banks, so the counts are no
+ * longer 2,000 each; the bank still holds all 12,000 keys. */
+const EXPECTED_PER_SECTION = [2013, 2000, 2010, 2166, 2000, 1811];
+
 test('all 12,000 questions are present across the six banks', () => {
   assert.equal(banks.length, 6, 'six section banks');
   for (let i = 0; i < banks.length; i++) {
-    assert.equal(banks[i].length, 2000, `section ${SECTIONS[i]} has 2,000 questions`);
+    assert.equal(banks[i].length, EXPECTED_PER_SECTION[i], `section ${SECTIONS[i]} has ${EXPECTED_PER_SECTION[i]} questions`);
   }
   assert.equal(questions.length, 12000, '12,000 questions in total');
 });

@@ -8,7 +8,9 @@
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const { esc, md, icon } = window.Sheets;
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
-  const view = $('#view'), bar = $('#bar'), Art = window.BizArt || { pic: () => '', row: () => '', forHash: () => '' }, Rooms = window.BizRooms;
+  const view = $('#view'), bar = $('#bar'), Art = window.BizArt || { pic: () => '', row: () => '', forHash: () => '' };
+  const NO_ROOMS = { band: () => '', lesson: () => '', room: () => '', tile: () => '', forHash: () => '', roomOf: () => '', sign: () => '', SEC: [] };
+  let Rooms = window.BizRooms || NO_ROOMS;
   const DATA = '../data/';
   const done = new Set(store.get('biz.done', []));
   const stats = store.get('biz.stats', { c: 0, cr: 0 });
@@ -157,6 +159,72 @@
   /* ---------- six big ideas, drawn live: a fold on the models page (town.js, loaded when it is opened) ---------- */
   let townJs = null;
   const loadTown = () => townJs || (townJs = window.Town ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'site/town.js?v=mint-10'; s.onload = ok; s.onerror = no; document.head.append(s); }).catch(e => { townJs = null; throw e; }));
+
+  /* ---------- tab-only code: one memoized promise per module, loaded on first use ---------- */
+  const SCRIPTS = {}, STYLES = {};
+  function loadScript(src) {
+    if (SCRIPTS[src]) return SCRIPTS[src];
+    return (SCRIPTS[src] = new Promise((ok, no) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = ok;
+      s.onerror = () => no(new Error('Could not load ' + src));
+      document.head.append(s);
+    }).catch(e => { delete SCRIPTS[src]; throw e; }));
+  }
+  function loadStyle(href) {
+    if (STYLES[href]) return STYLES[href];
+    return (STYLES[href] = new Promise(ok => {
+      const l = document.createElement('link');
+      l.rel = 'stylesheet'; l.href = href;
+      l.onload = ok; l.onerror = ok;
+      document.head.append(l);
+    }));
+  }
+  let roomsJs = null;
+  const loadRooms = () => roomsJs || (roomsJs = window.BizRooms ? Promise.resolve() : loadScript('site/rooms.js?v=1').then(() => { Rooms = window.BizRooms || Rooms; }).catch(e => { roomsJs = null; throw e; }));
+  let hqJs = null;
+  const loadHq = () => hqJs || (hqJs = window.BizHQ ? Promise.resolve() : loadScript('site/hq.js?v=1').catch(e => { hqJs = null; throw e; }));
+  let modelsJs = null;
+  const MODEL_SCRIPTS = [
+    'site/views/added-value-3d.js?v=av3d-1',
+    'site/views/model-businessSize.js?v=3',
+    'site/views/model-sofp.js?v=1',
+    'site/views/model-cycle-levers.js?v=1',
+    'site/views/model-growth-integration.js?v=1',
+    'site/views/model-businessForms.js?v=2',
+    'site/views/model-stakeholders.js?v=2',
+    'site/views/model-recruitment.js?v=2',
+    'site/views/model-organisation.js?v=2',
+    'site/views/model-communication.js?v=2',
+    'site/views/model-motivation.js?v=3',
+    'site/views/model-marketShare.js?v=2',
+    'site/views/model-marketResearch.js?v=2',
+    'site/views/model-marketingMix.js?v=2',
+    'site/views/model-production.js?v=2',
+    'site/views/model-technology.js?v=2',
+    'site/views/model-qualityLocation.js?v=2',
+    'site/views/model-financeSources.js?v=2',
+    'site/views/model-environment.js?v=2',
+    'site/views/model-ethics.js?v=2',
+    'site/views/model-pricingStrategies.js?v=2'
+  ];
+  const loadModels = () => modelsJs || (modelsJs = (window.Models ? Promise.resolve() : loadScript('site/models.js?v=mint-15'))
+    .then(() => Promise.all(MODEL_SCRIPTS.map(loadScript)))
+    .catch(e => { modelsJs = null; throw e; }));
+  let vplayerJs = null;
+  const loadVPlayer = () => vplayerJs || (vplayerJs = Promise.all([
+    loadStyle('site/vplayer.css?v=2'),
+    window.BizVideo ? Promise.resolve() : loadScript('site/vplayer.js?v=biz-40')
+  ]).catch(e => { vplayerJs = null; throw e; }));
+  let bossJs = null;
+  const loadBoss = () => bossJs || (bossJs = window.BizBossCanvas ? Promise.resolve() : loadScript('site/boss-canvas.js?v=biz-13').catch(e => { bossJs = null; throw e; }));
+  let themeJs = null;
+  const loadThemeShop = () => themeJs || (themeJs = window.BizThemeShop ? Promise.resolve() : loadScript('site/theme-shop.js?v=biz-8').catch(e => { themeJs = null; throw e; }));
+  let formulaJs = null;
+  const loadFormulaExercise = () => formulaJs || (formulaJs = window.BizFormulaExercise ? Promise.resolve() : loadScript('site/formula-exercise.js?v=4').catch(e => { formulaJs = null; throw e; }));
+  let extrasJs = null;
+  const loadLessonExtras = () => extrasJs || (extrasJs = window.BizLessonExtras ? Promise.resolve() : loadScript('site/lesson-extras.js?v=biz-G21').catch(e => { extrasJs = null; throw e; }));
   const TOWN_HTML = `<details class="film-strip town-strip"><summary><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i><span><b>Six big ideas, drawn live</b><small>The chain of production, cash flow, break-even, the product life cycle, stakeholders and global trade</small></span></summary><div class="town-in"><div class="seg" id="twChips" role="group" aria-label="Choose an idea to show"></div><div class="town-swipe"><canvas id="town" role="img" aria-label="A live scene showing one business idea at a time"></canvas></div><p id="twKey"></p><p id="twSay"></p><p class="hm-note">The numbers in the scene are made up to show the idea.</p></div></details>`;
   function townWire(root) {
     const d = $('.town-strip', root); let tw = null, gone = false; if (!d) return;
@@ -252,6 +320,7 @@
   }
   function vLesson(L) {
     const T = L.sec, l = L.raw; store.set('biz.last', L.id);
+    const Models = window.Models || { list: () => [], mount: () => { } };
     document.title = `${L.title} · EcBiz Business`;
     const secs = [...l.concepts.map(c => c.lead), L.sheets.length && 'On one page', L.rev.length && 'Key points', L.cmp.length && 'Weigh it up', 'Exam tip', L.syl.length && 'What the syllabus asks'].filter(Boolean);
     const jumps = [
@@ -549,6 +618,11 @@
 
   function vModels() {
     document.title = 'Live models · EcBiz Business';
+    const Models = window.Models;
+    if (!Models || typeof Models.all !== 'function') {
+      view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Live models']])}<p class="def-wait">The live models did not load. Check your connection and try again.</p></div>`;
+      return;
+    }
     const all = Models.all();
     /* Group the chips under the six syllabus sections, using the section names the rest of the site shows. */
     const secOf = m => { const L = (m.lectures || []).map(id => BY[id]).find(Boolean); return L ? L.sec : null; };
@@ -692,16 +766,24 @@
     const card = e.target.closest('.vid[data-vid]'); if (!card) return; e.preventDefault();
     const id = card.dataset.vid, box = document.createElement('div'); box.className = 'vid-frame'; box.dataset.vidFor = id;
     card.hidden = true; card.after(box);
-    if (!window.BizVideo) { box.innerHTML = '<p class="def-wait">The video player did not load. Reload the page to try again.</p>'; return; }
-    let stop = null; const close = () => { if (stop) stop(); stop = null; box.remove(); card.hidden = false; };
-    stop = window.BizVideo.mount(box, id, { onClose: close }); cleanups.push(() => { if (stop) stop(); stop = null; });
-    /* Scroll the player below the sticky header, never under it: the title bar
-       and the close (X) button must stay visible. block:'center' ignored the
-       sticky bar and clipped both on phones. */
-    const sticky = $('#bar');
-    const barH = (sticky && !sticky.hidden ? sticky.getBoundingClientRect().height : 0) || 0;
-    const y = box.getBoundingClientRect().top + window.scrollY - barH - 12;
-    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    box.innerHTML = '<p class="def-wait">Loading the video…</p>';
+    const reveal = () => {
+      /* Scroll the player below the sticky header, never under it: the title bar
+         and the close (X) button must stay visible. block:'center' ignored the
+         sticky bar and clipped both on phones. */
+      const sticky = $('#bar');
+      const barH = (sticky && !sticky.hidden ? sticky.getBoundingClientRect().height : 0) || 0;
+      const y = box.getBoundingClientRect().top + window.scrollY - barH - 12;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    };
+    loadVPlayer().then(() => {
+      if (!box.isConnected) return;
+      if (!window.BizVideo) { box.innerHTML = '<p class="def-wait">The video player did not load. Reload the page to try again.</p>'; return; }
+      box.innerHTML = '';
+      let stop = null; const close = () => { if (stop) stop(); stop = null; box.remove(); card.hidden = false; };
+      stop = window.BizVideo.mount(box, id, { onClose: close }); cleanups.push(() => { if (stop) stop(); stop = null; });
+      reveal();
+    }).catch(() => { if (box.isConnected) box.innerHTML = '<p class="def-wait">The video player did not load. Reload the page to try again.</p>'; });
   });
 
   /* ---------- clicks ---------- */
@@ -756,20 +838,47 @@
   /* ---------- router ---------- */
   /* Old bookmark names with no view of their own: each goes to the real route
      that now holds that content. */
-  const HASH_ALIAS = { videos: 'films', formulas: 'tool/formulas', mocks: 'tool/mocks', boss: 'tool/boss', 'boss-battle': 'tool/boss' };
+  const HASH_ALIAS = { videos: 'films', formulas: 'tool/formulas', mocks: 'tool/mocks', boss: 'tool/boss', 'boss-battle': 'tool/boss', shop: 'tool/themes' };
   const LESSON_ANCHORS = ['lesson-word-drop', 'lesson-key-terms', 'lesson-check-yourself', 'lessonCase', 'lesson-command-words'];
   function replaceHash(h) { try { history.replaceState(null, '', '#' + h); } catch (e) { try { location.hash = h; } catch (e2) { } } }
-  function route() {
+  let routeSeq = 0;
+  /* Tab-only scripts a route needs before it mounts. Rooms draws the pictures
+     on almost every page; the rest load only for the tab that uses them. */
+  function routeLoaders(h) {
+    const jobs = [loadRooms().catch(() => { })];
+    if (h === 'models') jobs.push(loadModels().catch(() => { }));
+    else if (h === 'business' || h === 'start' || h === 'enter' || h === 'games' || !h) jobs.push(loadHq().catch(() => { }));
+    else if (h.startsWith('video/')) jobs.push(loadVPlayer().catch(() => { }));
+    else if (h.startsWith('tool/')) {
+      const name = toolName(h.slice(5)), canon = TOOL_ALIAS[name] || name;
+      if (canon === 'boss') jobs.push(loadBoss().catch(() => { }));
+      if (canon === 'themes') jobs.push(loadThemeShop().catch(() => { }));
+      if (canon === 'formulas') jobs.push(loadFormulaExercise().catch(() => { }));
+      if (canon === 'checklist') jobs.push(loadVPlayer().catch(() => { }));
+    }
+    else if (TOP[h] || BY[h] || /^l\d+-\d+\/on-one-page$/.test(h)) jobs.push(loadModels().catch(() => { }), loadLessonExtras().catch(() => { }));
+    return Promise.all(jobs);
+  }
+  async function route() {
     if (/^#a-level(\/|$)/.test(location.hash)) { FreshNav.page(); return; }   // the A Level pages draw these (../../a-level/embed.js)
     let h = decodeURIComponent(location.hash.slice(1));
     if (HASH_ALIAS[h]) { h = HASH_ALIAS[h]; replaceHash(h); }
     if (LESSON_ANCHORS.includes(h)) {
       const lesson = CUR ? CUR.L : (BY[store.get('biz.last')] || LESSONS[0]);
-      if (!CUR && lesson) { updateNav(lesson.id); vLesson(lesson); }
+      if (!CUR && lesson) {
+        const seq = ++routeSeq;
+        await Promise.all([loadRooms().catch(() => { }), loadModels().catch(() => { }), loadLessonExtras().catch(() => { })]);
+        if (seq !== routeSeq) return;
+        updateNav(lesson.id); vLesson(lesson);
+      }
       jumpToLessonAnchor(h);
       return;
     }
-    Models.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); closeTerm();
+    const seq = ++routeSeq;
+    await routeLoaders(h);
+    if (seq !== routeSeq) return;
+    if (window.Models && typeof window.Models.clear === 'function') window.Models.clear();
+    cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); closeTerm();
     if (h === 'enter') { replaceHash('start'); }
     updateNav(h); FreshNav.page();
     if (!h || h === 'start' || h === 'enter') { vBoard(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
@@ -807,7 +916,11 @@
     else if (TOP[h]) vSection(TOP[h]); else if (BY[h]) vLesson(BY[h]); else if (onePageLesson) vLesson(onePageLesson); else handled = false;
     /* Anything that matches no route lands on the first page with the canonical
        hash in the address bar, never an empty shell. */
-    if (!handled) { replaceHash('start'); updateNav('start'); vBoard(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    if (!handled) {
+      await loadHq().catch(() => { });
+      if (seq !== routeSeq) return;
+      replaceHash('start'); updateNav('start'); vBoard(); window.scrollTo({ top: 0, behavior: 'instant' }); return;
+    }
 
     if (onePageLesson) { scrollToOnePage(); requestAnimationFrame(scrollToOnePage); setTimeout(() => { if (location.hash === '#' + h) scrollToOnePage(); }, 200); return; }
     window.scrollTo({ top: 0, behavior: 'instant' });

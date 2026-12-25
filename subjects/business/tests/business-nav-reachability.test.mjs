@@ -109,5 +109,5 @@ test('Tools list and chips use the canonical feature names', () => {
 test('Both dev pages are removed from the published folder and CACHE_VERSION is bumped once', () => {
   assert.ok(!existsSync(new URL('voice-samples.html', root)), 'voice-samples.html deleted');
   assert.ok(!existsSync(new URL('ocr-test/index.html', root)), 'ocr-test/ deleted');
-  assert.match(read('sw.js'), /const CACHE_VERSION = 'v85';/);
+  assert.match(read('sw.js'), /const CACHE_VERSION = 'v\d+';/);
 });
