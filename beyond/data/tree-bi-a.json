@@ -1,0 +1,69 @@
+{
+ "course": "bi",
+ "part": "bi-a",
+ "files": [
+  "src/bi1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "The machinery",
+   "lectures": [
+    {
+     "id": "bi-1-1",
+     "code": "1.1",
+     "title": "Proteins and enzymes",
+     "blurb": "How a string folds into a machine",
+     "mins": 45
+    },
+    {
+     "id": "bi-1-2",
+     "code": "1.2",
+     "title": "Membranes and signals",
+     "blurb": "A wall two molecules thick, and the electricity across it",
+     "mins": 45
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "The message",
+   "lectures": [
+    {
+     "id": "bi-2-1",
+     "code": "2.1",
+     "title": "From DNA to protein",
+     "blurb": "How a text four letters long builds you",
+     "mins": 45
+    },
+    {
+     "id": "bi-2-2",
+     "code": "2.2",
+     "title": "Reading and writing genes",
+     "blurb": "PCR, sequencing and CRISPR",
+     "mins": 45
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Living together",
+   "lectures": [
+    {
+     "id": "bi-3-1",
+     "code": "3.1",
+     "title": "Energy: respiration and photosynthesis",
+     "blurb": "You run on a turning wheel",
+     "mins": 45
+    },
+    {
+     "id": "bi-3-2",
+     "code": "3.2",
+     "title": "Evolution with numbers",
+     "blurb": "Chance, advantage and time",
+     "mins": 45
+    }
+   ]
+  }
+ ]
+}

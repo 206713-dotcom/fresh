@@ -1,0 +1,69 @@
+{
+ "course": "ph",
+ "part": "ph-a",
+ "files": [
+  "src/ph1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Reasoning",
+   "lectures": [
+    {
+     "id": "ph-1-1",
+     "code": "1.1",
+     "title": "Arguments and truth tables",
+     "blurb": "When does a conclusion really follow?",
+     "mins": 45
+    },
+    {
+     "id": "ph-1-2",
+     "code": "1.2",
+     "title": "All, some and none",
+     "blurb": "The logic that science and mathematics are written in",
+     "mins": 45
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Knowing",
+   "lectures": [
+    {
+     "id": "ph-2-1",
+     "code": "2.1",
+     "title": "What is knowledge?",
+     "blurb": "Belief, luck and the problem of doubt",
+     "mins": 45
+    },
+    {
+     "id": "ph-2-2",
+     "code": "2.2",
+     "title": "Evidence and science",
+     "blurb": "How much should you change your mind?",
+     "mins": 45
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Being and doing",
+   "lectures": [
+    {
+     "id": "ph-3-1",
+     "code": "3.1",
+     "title": "Minds and selves",
+     "blurb": "Is a perfect copy of you still you?",
+     "mins": 45
+    },
+    {
+     "id": "ph-3-2",
+     "code": "3.2",
+     "title": "What should we do?",
+     "blurb": "Three theories, one trolley",
+     "mins": 45
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,510 @@
+# Fresh Beyond, Philosophy and Logic.
+
+== ph-1-1
+S: "If it had rained, the street would be wet. The street is wet. So it rained." It sounds fine, and it is wrong: a street cleaner may have come by. Logic is the study of what follows from what. It does not tell you what is true. It tells you what you are stuck with once you have agreed to something.
+<<<
+## What an argument is
+!def Argument | Some sentences called **premises**, and one, the **conclusion**, that they are meant to support.
+!def Valid and sound | An argument is **valid** if there is no possible way for all the premises to be true and the conclusion false. It is **sound** if it is valid and its premises are in fact true.
+!key Validity is about the **shape**, not about the facts. A valid argument can have a false conclusion, if a premise is false.
+### Worked example 1: valid, sound, or neither?
+(a) All fish can swim. A salmon is a fish. So a salmon can swim. (b) All birds can fly. A penguin is a bird. So a penguin can fly. (c) Some doctors are tall. Ana is a doctor. So Ana is tall.
+Step 1. (a) No way to have the premises true and the conclusion false: valid. If you accept the first premise, it is sound too.
+Step 2. (b) The same shape, so also valid. But the first premise is false: not sound.
+Step 3. (c) Ana could be one of the short doctors: not valid, even if Ana happens to be tall.
+## Putting sentences together
+| Sign | Read | True when |
+| $\neg P$ | not $P$ | $P$ is false |
+| $P\land Q$ | $P$ and $Q$ | both are true |
+| $P\lor Q$ | $P$ or $Q$ (or both) | at least one is true |
+| $P\to Q$ | if $P$ then $Q$ | $P$ is false **or** $Q$ is true |
+| $P\leftrightarrow Q$ | $P$ exactly when $Q$ | both have the same truth value |
+!note The arrow is false in one case only: $P$ true and $Q$ false. Think of a promise: "If it rains, I bring an umbrella." I have broken it only if it rains and I come without one.
+### Worked example 2: test an argument with a table
+Is this valid? "If the battery is flat, the car does not start. The car does not start. So the battery is flat."
+Step 1. Shape: $P\to Q$, $Q$, so $P$.
+Step 2. Look for a row with true premises and a false conclusion.
+| $P$ | $Q$ | $P\to Q$ | premises | conclusion $P$ |
+| T | T | T | both true | T |
+| T | F | F | no | T |
+| F | T | T | **both true** | **F** |
+| F | F | T | no | F |
+Step 3. The third row breaks it. Not valid. This mistake has a name: **affirming the consequent**.
+## Shapes to know by heart
+| Valid | Looks similar, but is not valid |
+| $P\to Q$, $P$, so $Q$ (**modus ponens**) | $P\to Q$, $Q$, so $P$ |
+| $P\to Q$, $\neg Q$, so $\neg P$ (**modus tollens**) | $P\to Q$, $\neg P$, so $\neg Q$ |
+| $P\lor Q$, $\neg P$, so $Q$ | $P\lor Q$, $P$, so $\neg Q$ |
+| $P\to Q$, $Q\to R$, so $P\to R$ | $P\to Q$, $P\to R$, so $Q\to R$ |
+!thm Contrapositive | $P\to Q$ and $\neg Q\to\neg P$ are true in exactly the same cases. $P\to Q$ and its converse $Q\to P$ are not.
+### Proof
+$P\to Q$ is false only when $P$ is true and $Q$ is false. $\neg Q\to\neg P$ is false only when $\neg Q$ is true and $\neg P$ is false, which is the same case. The converse is false when $Q$ is true and $P$ is false, another case. $\blacksquare$
+### Worked example 3: which cards must you turn?
+Each card has a letter on one side and a number on the other. You see **A, K, 4, 7**. The rule says: "If there is a vowel on one side, there is an even number on the other." Which cards must you turn to test it?
+Step 1. The rule is broken only by a vowel with an odd number.
+Step 2. So turn A (is there an odd number?) and 7 (is there a vowel?).
+Step 3. The 4 tells you nothing: whatever is behind it, the rule holds. In Peter Wason's first study in the 1960s, fewer than one person in ten got this right. Put it as "to drink beer you must be 18", and most people do.
+!thm De Morgan | $\neg(P\land Q)$ is the same as $\neg P\lor\neg Q$, and $\neg(P\lor Q)$ is the same as $\neg P\land\neg Q$.
+### Worked example 4: a longer argument
+"If the drug works, the patients get better and the placebo group does not. The placebo group got better. So the drug does not work." Is it valid?
+Step 1. $W\to(B\land\neg C)$ and $C$. Conclusion $\neg W$.
+Step 2. Suppose $W$. Then $\neg C$. But $C$. That cannot be, so $\neg W$. Valid.
+Step 3. Is it sound? The first premise is doubtful: people often get better by themselves. A drug can work and the placebo group can still improve, only less. Good criticism goes for the **premise**, not for the shape.
+### Going deeper: when it explodes
+From $P$ and $\neg P$ together **everything** follows. $P$ gives $P\lor Q$ for any $Q$ you like, and with $\neg P$ that gives $Q$. So one contradiction in a system of rules makes every sentence provable, and the system useless. This is why mathematicians fear contradictions so much. But people hold beliefs that clash all the time, and they do not start to believe everything. Some logicians have built "paraconsistent" logics, in which a contradiction stays where it is and does not burn down the house.
+!exam To show that an argument is **not** valid, one situation is enough: premises true, conclusion false. Describe it.
+>>>
+F: P\to Q\equiv\neg P\lor Q :: what "if … then" means
+F: P\to Q\equiv\neg Q\to\neg P :: contrapositive
+F: \neg(P\land Q)\equiv\neg P\lor\neg Q :: De Morgan
+F: 2^n :: rows in a truth table with $n$ letters
+W: Calling an argument valid because its conclusion is true.
+W: Treating "if" as "if and only if".
+W: Reading "or" as "one but not both". In logic it allows both.
+N: [1] How many rows does a truth table with 5 letters have? = 32 ~ 0.13
+N: [1] In how many of the 4 rows is $P\to Q$ true? = 3 ~ 0.012
+N: [2] In how many of the 8 rows is $(P\land Q)\to R$ true? = 7 ~ 0.028
+N: [2] In how many of the 8 rows is $(P\lor Q)\land R$ true? = 3 ~ 0.012
+N: [3] In how many of the 16 rows is $(P\to Q)\land(R\to S)$ true? = 9 ~ 0.036
+C: [1] An argument is valid when | its conclusion is true | its premises are true | *true premises would force a true conclusion | most people accept it | It is about shape.
+C: [1] A sound argument always has | *a true conclusion | a short proof | false premises | a surprising conclusion | Valid with true premises.
+C: [1] "If I am in Rome, I am in Italy. I am not in Italy." So | I am in Rome | *I am not in Rome | nothing follows | Rome is not in Italy | Modus tollens.
+C: [2] "If you study, you pass. You did not study. So you do not pass." This is | valid | sound | *not valid | a contradiction | You could pass by luck: the rule says nothing about those who do not study.
+C: [2] The contrapositive of "If it is a square, it has four sides" is | if it has four sides, it is a square | if it is not a square, it does not have four sides | *if it does not have four sides, it is not a square | it is a square and has four sides | Swap the two and deny both.
+C: [2] The denial of "She is rich and happy" is | she is poor and sad | *she is not rich or not happy | she is neither rich nor happy | she is rich but not happy | De Morgan.
+C: [2] "You may have soup or salad" at a restaurant usually means | the logician's or | *one, but not both | both | neither | Everyday "or" is often exclusive, and logic's is not.
+C: [2] "If the moon is made of cheese, then $2+2=5$" is, for the arrow of logic, | *true | false | without a truth value | a contradiction | The first part is false, so the promise is never broken.
+C: [3] An argument whose premises contradict each other is | never valid | *always valid, but never sound | always sound | sometimes sound | There is no case with all premises true, so none with a false conclusion.
+C: [2] Adding another premise to a valid argument | can make it invalid | *leaves it valid | makes it sound | makes it stronger or weaker | If there was no counterexample before, there is none among fewer cases.
+C: [2] Which cannot happen in a valid argument? | false premises, true conclusion | false premises, false conclusion | *true premises, false conclusion | true premises, true conclusion | That is just the definition.
+C: [2] "You pass only if you study" means | if you study, you pass | *if you pass, you studied | you pass exactly when you study | if you fail, you did not study | "Only if" points at what is needed, not at what is enough.
+C: [2] $\neg(P\to Q)$ says the same as | $P\to\neg Q$ | $\neg P\to\neg Q$ | *$P\land\neg Q$ | $\neg P\lor Q$ | The promise is broken in just one case.
+Q: [4] "If God existed, there would be no evil. There is evil. So God does not exist." Put this in symbols, say if it is valid, and say where someone who believes in God would attack it.
++ $G\to\neg E$, $E$, so $\neg G$ :: \to|->|if|\neg
++ valid: modus tollens :: valid|modus tollens
++ so they must reject a premise :: premise
++ the first one: evil may be the price of free will, or have a reason we do not see :: free will|reason|first premise|greater good|soul
+A: $G\to\neg E$, $E$, so $\neg G$. It is modus tollens, so it is valid. Someone who rejects the conclusion must therefore reject a premise. Few people deny that there is evil. So most attack the first premise: God might allow evil because free will is worth it, because suffering makes people grow, or for a reason that we cannot see.
+Q: [3] Explain the difference between "valid" and "true" with an example of your own where a valid argument has a false conclusion.
++ validity belongs to arguments, truth to sentences :: argument|sentence|shape|statement
++ an example with a false premise and a valid shape :: all|if|every
++ the conclusion is false :: false
+A: Sentences are true or false. Arguments are valid or not, and that depends only on their shape. Example: all cats can speak French. Tom is a cat. So Tom can speak French. If the premises were true, the conclusion would have to be, so it is valid. But the first premise is false, and so is the conclusion.
+
+
+== ph-1-2
+S: "Everybody loves somebody." Does that mean each person has someone they love, or that there is one lucky person whom all the rest love? English does not say. In 1879 Gottlob Frege wrote a small book with signs that do say. Computers, mathematics and much of modern philosophy grew out of it.
+<<<
+## Two new signs
+!def Quantifiers | $\forall x\,F(x)$: every $x$ is $F$. $\;\exists x\,F(x)$: at least one $x$ is $F$. We always say what the $x$ may be: the **domain**.
+### Worked example 1: into symbols
+Domain: people. $D(x)$: $x$ is a doctor, $R(x)$: $x$ is rich. Write (a) every doctor is rich, (b) some doctor is rich, (c) no doctor is rich.
+Step 1. (a) $\forall x\,(D(x)\to R(x))$. For everybody: **if** a doctor, then rich.
+Step 2. (b) $\exists x\,(D(x)\land R(x))$. Somebody is both.
+Step 3. (c) $\neg\exists x\,(D(x)\land R(x))$, or the same thing: $\forall x\,(D(x)\to\neg R(x))$.
+!warn $\forall$ goes with $\to$, and $\exists$ goes with $\land$. $\forall x\,(D(x)\land R(x))$ would say that everybody is a rich doctor.
+## Order matters
+$\forall x\,\exists y\,L(x,y)$: everyone loves someone, perhaps each a different one. $\exists y\,\forall x\,L(x,y)$: there is one person whom everyone loves. The second gives you the first, but not the other way round.
+### Worked example 2: a small world
+Numbers 1, 2, 3. Is it true that (a) $\forall x\,\exists y\,(x+y=4)$, (b) $\exists y\,\forall x\,(x+y=4)$, (c) $\exists y\,\forall x\,(xy\ge x)$?
+Step 1. (a) $1+3$, $2+2$, $3+1$: true, with a new $y$ each time.
+Step 2. (b) One $y$ for all three? No. False.
+Step 3. (c) $y=1$ works for all: true.
+### A famous slip
+"Everything has a cause. So there is something that caused everything." From $\forall x\,\exists y$ this jumps to $\exists y\,\forall x$. The conclusion may be true or not, but it does not follow. You find the same jump in "every event has a purpose, so there is one purpose of everything".
+## Saying no
+!thm Denying quantifiers | $\neg\forall x\,F(x)$ is the same as $\exists x\,\neg F(x)$. $\;\neg\exists x\,F(x)$ is the same as $\forall x\,\neg F(x)$.
+Push the "not" inwards, and each quantifier flips as it goes by.
+### Worked example 3: deny a long sentence
+What is the denial of "In every school there is a student who has read every book"?
+Step 1. $\forall s\,\exists t\,\forall b\,R(t,b)$, with $t$ a student in $s$.
+Step 2. Flip each one: $\exists s\,\forall t\,\exists b\,\neg R(t,b)$.
+Step 3. There is a school where each student has some book that they have not read. (Not the same book for all!)
+## Proving things
+| To prove | Do this |
+| $\forall x\,F(x)$ | take any $x$, with nothing special about it, and show $F(x)$ |
+| $\exists x\,F(x)$ | find one |
+| that $\forall x\,F(x)$ is false | find one that fails: a **counterexample** |
+| $P\to Q$ | suppose $P$ and reach $Q$ |
+| $P$, by contradiction | suppose $\neg P$ and reach something impossible |
+### Worked example 4: the barber
+In a village a barber shaves exactly those people of the village who do not shave themselves. Show that there is no such barber in the village.
+Step 1. Suppose there is one, $b$. For every $x$: $S(b,x)\leftrightarrow\neg S(x,x)$.
+Step 2. "Every $x$" includes $b$. Put $x=b$: $S(b,b)\leftrightarrow\neg S(b,b)$.
+Step 3. A sentence cannot have the same truth value as its own denial. So there is no such barber.
+### Going deeper: the letter that broke arithmetic
+In 1902 Frege had almost finished his life's work: all of arithmetic, built from pure logic. Then a letter came from the young Bertrand Russell. Think of the set of all sets that do not contain themselves. Does it contain itself? It does if it does not. It is the barber again, but this time it cannot be waved away with "there is no such barber", because Frege's rules said that such a set must exist. Frege answered with great honesty and wrote in his book that its foundation had been shaken. The repair took twenty years. In 1931 Kurt Gödel showed that no repair could ever be complete: any consistent system of rules that is strong enough for ordinary arithmetic leaves some true sentences without a proof. He did it with a sentence that says, in effect, "I cannot be proved".
+!exam To deny a sentence, write it in symbols first, flip, then turn it back into words.
+>>>
+F: \forall x\,(F(x)\to G(x)) :: every $F$ is $G$
+F: \exists x\,(F(x)\land G(x)) :: some $F$ is $G$
+F: \neg\forall x\,F(x)\equiv\exists x\,\neg F(x) :: denying "all"
+F: \neg\exists x\,F(x)\equiv\forall x\,\neg F(x) :: denying "some"
+W: Writing "every $F$ is $G$" with $\land$.
+W: Swapping $\forall$ and $\exists$ as if the order did not matter.
+W: Thinking that the opposite of "all" is "none". Its denial is "not all".
+N: [2] Domain $\{1,2,3,4,5,6\}$. For how many $x$ is "$x$ is even $\to x>3$" true? = 5 ~ 0.02
+N: [2] Domain $\{1,\dots,10\}$. For how many $x$ is $\exists y\,(x=y^2)$ true, with $y$ from the same domain? = 3 ~ 0.012
+N: [3] In a group of three people a sentence $L(x,y)$ is fixed for all 9 pairs. In how many ways can this be done so that $\forall x\,\exists y\,L(x,y)$ is true? = 343 ~ 1.4
+N: [3] And in how many ways so that $\forall x\,\forall y\,(L(x,y)\to L(y,x))$ is true? = 64 ~ 0.26
+C: [1] $\forall x\,F(x)$ is false. Then | nothing is $F$ | *at least one thing is not $F$ | most things are not $F$ | exactly one thing is not $F$ | One failure is enough.
+C: [1] To show that "all swans are white" is false you need | many black swans | *one swan that is not white | a theory of feathers | to see all swans | A counterexample.
+C: [2] "Only members may enter" means | all members may enter | *whoever may enter is a member | no member may enter | some members may enter | $E(x)\to M(x)$.
+C: [2] "All my yachts are blue", said by someone with no yacht, is in logic | false | without meaning | *true | a contradiction | There is no counterexample.
+C: [2] $\exists y\,\forall x\,L(x,y)$ compared with $\forall x\,\exists y\,L(x,y)$ is | weaker | *stronger | the same | its denial | One $y$ for all is also a $y$ for each.
+C: [2] The denial of "Some student failed every test" is | every student passed every test | some student passed every test | *every student passed at least one test | no student failed any test | Flip: $\forall$ student $\exists$ test not failed.
+C: [2] "Every problem has a solution. So there is a solution to every problem." If the last part means one solution for all, the step | is valid | *swaps quantifiers | is a contradiction | uses modus tollens | From $\forall\exists$ to $\exists\forall$.
+C: [2] Which means "exactly one $F$ exists"? | $\exists x\,F(x)$ | $\forall x\,\exists y\,F(y)$ | *$\exists x\,(F(x)\land\forall y\,(F(y)\to y=x))$ | $\neg\exists x\,\neg F(x)$ | There is one, and every $F$ is that one.
+C: [2] Whole numbers $x$, $y$: which one is true? | $\exists y\,\forall x\,(y>x)$ | *$\forall x\,\exists y\,(y>x)$ | $\forall x\,\forall y\,(y>x)$ | $\exists x\,\forall y\,(y>x+1)$ | There is always a larger one, but no largest.
+C: [2] Gödel's theorem of 1931 says that a consistent system strong enough for arithmetic | proves everything | *leaves some true sentences unproved | contains a contradiction | cannot be written down | It is incomplete.
+C: [2] "No news is good news" as $\forall x\,(N(x)\to\neg G(x))$ says | having no news is good | *there is no news that is good | all news is good | some news is bad | The joke is that the saying means the other thing.
+C: [2] To prove "every multiple of 6 is even" you should | test 6, 12 and 18 | *take any multiple $6k$ and write it as $2(3k)$ | find one that is even | suppose that all are odd | Take one with nothing special about it.
+C: [2] "Some cats are not black" is the denial of | no cats are black | some cats are black | *all cats are black | all black things are cats | $\neg\forall x\,(C\to B)$ is $\exists x\,(C\land\neg B)$.
+C: [3] $\exists x\,(D(x)\to R(x))$, people as the domain: when is it true? | only if some doctor is rich | *whenever there is anybody who is not a doctor, or a rich doctor | never | only if all doctors are rich | An arrow with a false first part is true. That is why $\exists$ goes with $\land$.
+Q: [4] Show that a statement can be false in every single case we have checked and still not be proved false, and that one case can be enough to prove a universal statement false. Use quantifiers and give an example of each.
++ $\exists x\,F(x)$ is false only if **all** $x$ fail, so checking some is not enough :: all|every|not enough
++ an example with an endless domain :: number|infinite|endless|planet|digits|prime
++ $\forall x\,F(x)$ is false as soon as one $x$ fails :: one|counterexample
++ example :: swan|2|even|prime|white
+A: To show that $\exists x\,F(x)$ is false, every $x$ must fail. Someone who has looked at a million planets without finding life has not shown that there is none. But $\forall x\,F(x)$ is false as soon as one $x$ fails. "All primes are odd" is finished off by the number 2.
+Q: [3] Someone says: "Everyone has a mother. So there is a mother of everyone." Write both sentences in symbols and explain the mistake with a small example.
++ $\forall x\,\exists y\,M(y,x)$ :: \forall x|for all|each|every
++ $\exists y\,\forall x\,M(y,x)$ :: \exists y|one|there is
++ example: two families :: famil|two|different
+A: The first is $\forall x\,\exists y\,M(y,x)$ and the second $\exists y\,\forall x\,M(y,x)$. The order of the quantifiers has been swapped. Take two children from two families. Each has a mother, but no woman is the mother of both.
+
+
+== ph-2-1
+S: A clock stopped at 8:20 last night. You look at it this morning, at exactly 8:20, and believe that it is 8:20. You are right, and you have a good reason. But do you **know** what time it is? In 1963 a paper of three pages used cases like this to break a definition that many had trusted.
+<<<
+## The old definition
+!def Knowledge as justified true belief | You know that $P$ when (1) $P$ is true, (2) you believe that $P$, and (3) you have a good reason to believe it. The idea is discussed already in Plato's **Theaetetus**, where it is not accepted either.
+Each part is there for a reason. You cannot know what is false. You do not know what you do not even believe. And a lucky guess is not knowledge.
+### Worked example 1: which part is missing?
+(a) Tom is sure his team will win, and it does. He had no reason, only hope. (b) In the year 1000 a scholar with good reasons believed that the sun goes round the earth. (c) Mia has every proof that her brother is lying and cannot make herself believe it. He is lying.
+Step 1. (a) True, believed, no good reason: not knowledge.
+Step 2. (b) Believed with reasons, but false: not knowledge. The scholar **thought** they knew.
+Step 3. (c) True and well supported, but not believed.
+## Gettier: right by luck
+### Worked example 2: a Gettier case
+You see what looks like a sheep in a field and think: "There is a sheep in the field." What you see is a white dog. But behind the hill, out of sight, there is a sheep. Do you know that there is a sheep in the field?
+Step 1. True? Yes. Believed? Yes. A good reason? You saw it, in good light.
+Step 2. All three parts are there. Yet nearly everyone says: this is not knowledge. You are right by luck.
+Step 3. So the three parts together are **not enough**. That was Edmund Gettier's point.
+!key How to make such a case: take a belief with a good reason that is false by bad luck. Then add a piece of good luck that makes it true after all.
+## Repairs
+| Idea | It says | Trouble |
+| no false steps | your reasons must not rest on anything false | the clock: did you **use** a false step? It is hard to say |
+| cause | the fact itself must cause your belief | how do numbers cause anything? |
+| reliability | the belief comes from a method that is usually right | what counts as "the method"? |
+| safety | you could not easily have been wrong | in how many nearby cases? |
+### Worked example 3: test a repair
+A country road is lined with painted fronts that look like barns. You do not know this. By chance you look at the only real barn and think "That is a barn". Test "cause" and "safety" on it.
+Step 1. Cause: the real barn caused your belief. So it **is** knowledge.
+Step 2. Safety: a metre further on you would have been wrong. So it is **not** knowledge.
+Step 3. The two repairs disagree. And people disagree as well about what to say. A test case is only as good as our certainty about it.
+## Can we know anything at all?
+!def The sceptic's argument | (1) If I know that I have hands, I know that I am not a brain in a tank that is only fed the feeling of hands. (2) I do not know that I am not such a brain. (3) So I do not know that I have hands.
+It is modus tollens, so it is valid. If you do not like the conclusion, you must give up a premise.
+### Worked example 4: four ways out
+Say what each of these gives up. Descartes: "I think, so I am." Moore: "Here is one hand, and here is another." The contextualist. The one who denies that knowledge carries over.
+Step 1. Descartes finds one thing no deceiver could fake: that he is thinking. From there he tries to win back the rest.
+Step 2. Moore turns it round. He is more certain of his hands than of premise (2). So he gives up (2). Any argument can be run backwards.
+Step 3. The contextualist: "know" is like "tall". In a philosophy class the bar is so high that (2) is true. In daily life it is lower, and I know that I have hands.
+Step 4. The last one gives up (1): I may know that I have hands without knowing everything that follows from it. (Robert Nozick)
+### Going deeper: Hume and tomorrow's sun
+Will the sun rise tomorrow? It always has. But that is a reason only if the future is like the past. Why believe that? Because, so far, the future has always been like the past … and we have used the very thing we wanted to prove. David Hume saw this **problem of induction** in the 1730s and offered no proof. We simply cannot stop expecting, he said: it is habit, not reason. Bertrand Russell told of a chicken that is fed every morning, and is more and more certain each day, until the morning when its neck is wrung. Nobody has solved the problem to everybody's liking. The next lecture shows what we can do in the meantime.
+!exam In an essay: say what the view is, give the best case against it, give the best answer, then say what you think and **why**. Never just list.
+>>>
+F: \text{knowledge}\overset{?}=\text{true}+\text{believed}+\text{justified} :: the old definition
+F: K(H)\to K(\neg T),\;\neg K(\neg T)\;\Rightarrow\;\neg K(H) :: the sceptic's argument (modus tollens)
+W: Saying "it was knowledge then, but it is false now". What is false was never known, only believed.
+W: Thinking that Gettier showed that nobody knows anything. He showed that a definition was too weak.
+W: Answering the sceptic with "but that is silly". Say which premise is wrong.
+C: [1] In the old definition knowledge needs | truth only | belief and truth | *truth, belief and a good reason | certainty beyond all doubt | All three together.
+C: [1] A lucky guess fails because | it is false | it is not believed | *there is no good reason for it | it is not certain | It can be true and believed.
+C: [1] "I know that $P$, but $P$ is false" is | common | *a contradiction, if knowledge needs truth | true of all science | a Gettier case | Say "I thought I knew".
+C: [2] A Gettier case has | a false belief | *a justified true belief that is right by luck | a belief with no reasons | a true sentence nobody believes | That is why it breaks the definition.
+C: [2] The stopped clock shows that a belief can be | justified but false | *true and justified but not knowledge | known by luck | true without a reason | You looked at a clock that is usually right.
+C: [2] A person has always sorted male and female chicks correctly and cannot say how. Which view calls this knowledge most easily? | one that asks for reasons you can give | *reliability | the sceptic's | none | The method is nearly always right.
+C: [2] Moore's answer to the sceptic is to | prove that there are no tanks | *trust "I have hands" more than the premise | give up logic | change the meaning of "hand" | He runs the argument backwards.
+C: [2] Which cannot be faked by a deceiver, according to Descartes? | that $2+3=5$ | that I have a body | *that I am thinking | that the sun is hot | Even being deceived is thinking.
+C: [2] "Induction works because it has always worked" is | valid and sound | *circular | a contradiction | a Gettier case | It uses induction to defend induction.
+C: [2] If knowledge had to be absolutely certain, then | we would know more | *we would know almost nothing | the sceptic would be wrong | nothing would change | The bar would be out of reach.
+C: [2] For the contextualist, "I know that I have hands" is | always false | always true | *true at home, and perhaps false in a philosophy class | without meaning | The word shifts with the situation, like "tall".
+C: [2] "No false steps" deals best with | the barns | *the dog that looks like a sheep | the sceptic | induction | The false step was "that thing is a sheep".
+C: [2] The barn example is a problem for the idea that | *a belief caused by the fact is knowledge | knowledge must be true | luck can spoil knowledge | we see with our eyes | The barn did cause the belief, and still many say it is not knowledge.
+C: [2] You **believe** a true thing for a bad reason, and there is a good reason that you do not know of. Do you know it? | yes, it is true | *no, your own reason must be good | yes, a good reason exists | it cannot be true | What counts is what your belief rests on.
+C: [2] Russell's chicken shows that | animals cannot think | *a pattern can hold for a long time and then break | farmers are cruel | the past never matters | A warning about induction.
+C: [2] Can one know something false? | yes, if the reasons are good | yes, if everybody agrees | *no, knowing needs truth | only in the past | One can only have thought that one knew it.
+Q: [4] Make up your own Gettier case, different from those in the lecture, and explain why all three parts of the old definition are met.
++ a good reason that is misleading :: reason|because|saw|told|evidence|justified
++ belief that is true :: true
++ true by luck, for another reason :: luck|chance|happen|coincidence
++ so it is not knowledge although all three parts hold :: not know|not knowledge|does not know
+A: Leo sees his friend Sara's red bicycle at the library and thinks "Sara is in the library". She lent the bicycle to her sister, who is there. By chance Sara came as well, on foot. Leo's belief is true, he believes it, and the bicycle is a good reason. But he is right only by luck, since the bicycle has nothing to do with her being there. So he does not know it.
+Q: [4] Which premise of the sceptic's argument would you give up, if any? Give your reason and the best reply against you.
++ names a premise or accepts the conclusion :: premise|first|second|accept|conclusion
++ gives a reason :: because|since|reason
++ gives a reply against :: but|however|sceptic|reply|object
++ answers it or admits the cost :: still|answer|cost|accept|admit
+A: I would give up the second premise. I am more certain that I have hands than I am of any step in a philosophical argument, and it is reasonable to give up what I am less sure of. The sceptic replies that this only shows how I **feel**, and a brain in a tank would feel the same. I accept that I cannot prove it to the sceptic. But being unable to prove something to someone who doubts everything is not the same as not knowing it.
+Q: [3] Explain Hume's problem of induction in your own words, and why "science has worked so far" does not solve it.
++ from past cases to future ones :: past|future
++ needs the idea that the future is like the past :: like the past|resemble|same|uniform
++ "it has worked" uses that idea again: a circle :: circular|circle|again|itself|assume
+A: We go from what has happened to what will happen. That step is good only if the future is like the past. The only reason we have for that is that it has been so up to now. But this is again a step from past to future. So we use the rule to defend the rule, which is a circle. That science has worked is one more fact about the past.
+Q: [3] Is it possible to know something without knowing that you know it? Give an example, and say which view of knowledge fits it.
++ example: a shy student who gives the right answer and thinks it is a guess, or the chicks :: example|student|guess|chick|remember
++ fits reliability: the method is good, whether or not you know it :: reliab|method
++ clashes with the view that you must be able to give your reasons :: reasons|give|explain
+A: A student in an oral exam says "1789" and thinks it is a guess. In fact she learned it well and has forgotten the lesson. Her memory is reliable, so on the reliability view she knows it, without knowing that she does. If knowledge needs reasons that you can give, she does not know it.
+
+
+== ph-2-2
+S: A test for a rare illness is right 99% of the time. Yours is positive. How worried should you be? Much less than most doctors in one famous study thought. There is a rule for changing your mind, found among the papers of a dead minister in 1761. It is the best answer we have to Hume.
+<<<
+## Beliefs come in degrees
+!def Credence | How strongly you believe $H$, as a number $P(H)$ from 0 to 1. If your numbers break the laws of probability, someone can sell you a set of bets that you accept one by one and that together lose for certain. (A **Dutch book**.)
+!thm Bayes' rule | After learning $E$: $\;P(H\mid E)=\dfrac{P(E\mid H)\,P(H)}{P(E)}$.
+!key Odds make it easy. New odds = old odds × how many times more likely the evidence is if $H$ is true than if it is false. $\;\dfrac{P(H\mid E)}{P(\neg H\mid E)}=\dfrac{P(H)}{P(\neg H)}\times\dfrac{P(E\mid H)}{P(E\mid\neg H)}$.
+### Worked example 1: the positive test
+One person in 1000 has the illness. The test finds 99% of the ill, and is wrongly positive for 1% of the healthy. Yours is positive. How likely is it that you are ill?
+Step 1. Take 100 000 people. 100 are ill, and 99 of them test positive.
+Step 2. 99 900 are healthy, and 999 of them test positive.
+Step 3. $\frac{99}{99+999}=0.0902$. About one in eleven.
+Step 4. The evidence is strong: it multiplies the odds by 99. But the start was 1 to 999.
+Forgetting the start is called the **base rate fallacy**.
+!fig {"t":"draw","h":230,"e":["text 240 16 |100 000 people","line 225 28 110 62","line 255 28 370 62","box 40 62 140 40 red |ill: 100","box 300 62 140 40 |healthy: 99 900","line 85 102 60 138","line 135 102 160 138","line 345 102 320 138","line 395 102 420 138","box 14 138 92 40 red |+ : 99","box 116 138 92 40 dim |− : 1","box 272 138 92 40 red |+ : 999","box 374 138 98 40 dim |− : 98 901","text 240 206 red |of 1098 positives, only 99 are ill"]} | Count people, not percentages.
+### Worked example 2: a second test
+You take another, independent test, also positive. And now?
+Step 1. Old odds: $99:999=0.0991$. Multiply by 99: $9.81$.
+Step 2. Probability $\frac{9.81}{10.81}=0.908$.
+Step 3. Evidence adds up fast, **if** the tests are independent. If both are fooled by the same thing, the second one tells you little.
+## What counts as evidence?
+!def Support | $E$ supports $H$ exactly when $P(E\mid H)>P(E\mid\neg H)$. What would be just as likely anyway is no evidence at all.
+### Worked example 3: the fortune teller
+"You sometimes doubt whether you have made the right decision." It fits you perfectly. Is it evidence that she can see into you?
+Step 1. If she can: the probability that it fits is about 1.
+Step 2. If she cannot: it fits nearly everyone, also about 1.
+Step 3. The ratio is 1. No evidence. A good test takes a **risk**: it says something that would probably be false if the theory were.
+## Popper and the line around science
+Karl Popper asked in Vienna, around 1919, what made Einstein different from the astrologers. Einstein said by how much starlight should bend near the sun. If it had not, he would have been wrong. A theory that nothing could speak against, said Popper, is not science.
+!def Falsifiable | A theory is **falsifiable** if some possible observation would count against it.
+It is modus tollens again: $T\to O$, $\neg O$, so $\neg T$. No number of successes proves a theory, but one failure can sink it. Or can it?
+### Worked example 4: Uranus and Mercury
+In the 1840s Uranus did not move as Newton's theory said. Around 1859 it was clear that Mercury did not either. What should have been given up?
+Step 1. What is really tested is Newton's theory **and** a list of the planets **and** the telescopes … $T\land A\to O$. From $\neg O$ follows only $\neg(T\land A)$: something is wrong.
+Step 2. Uranus: they gave up the list, and said there must be one more planet. In 1846 Neptune was found, about where the sums said.
+Step 3. Mercury: they tried the same and even gave the new planet a name, Vulcan. It was never there. This time the theory itself was wrong, and Einstein's explained Mercury in 1915.
+Step 4. Logic alone does not say which one to give up. This is the **Duhem–Quine problem**.
+### Going deeper: does it matter where you start?
+Bayes tells you how to **change** your mind, not where to begin. So is it all just opinion? Partly. But two people who start far apart and see the same evidence come closer and closer, as long as neither starts with a flat 0 or 1. Those two numbers never move, whatever you see. Dennis Lindley called the advice to avoid them **Cromwell's rule**, after a letter of 1650: "I beseech you … think it possible you may be mistaken." It is also, perhaps, the best answer to Hume that we have. It does not prove that the sun will rise. It says how much to bet.
+!exam Always write down $P(E\mid\neg H)$. That is the number people forget.
+>>>
+F: P(H\mid E)=\frac{P(E\mid H)P(H)}{P(E)} :: Bayes' rule
+F: \text{new odds}=\text{old odds}\times\frac{P(E\mid H)}{P(E\mid\neg H)} :: Bayes with odds
+F: T\land A\to O,\;\neg O\Rightarrow\neg T\lor\neg A :: what a failed prediction tells you
+W: Mixing up $P(H\mid E)$ and $P(E\mid H)$. Most positive tests may be wrong, though the test is nearly always right.
+W: Calling something evidence because it fits, without asking how likely it was anyway.
+W: Saying "falsifiable" when you mean "false".
+N: [1] Old odds 1 to 4, and the evidence is 8 times as likely if $H$ is true. Find the new odds as one number. = 2 ~ 0.008
+N: [1] The odds for $H$ are 3 to 1. Find $P(H)$. = 0.75 ~ 0.003
+N: [2] 1% of people have an illness. A test finds 90% of them and is wrongly positive for 9% of the healthy. Find the probability of being ill after a positive test. Give your answer to 3 significant figures. = 0.0917431 ~ 6e-05
+N: [2] You are 20% sure that your friend is in town. You see her coat in the café. If she is in town, the chance of this is 0.5; if not, 0.02. How sure should you be now? Give your answer to 3 significant figures. = 0.862069 ~ 0.0006
+N: [2] A coin is fair or has two heads, each with probability 0.5. It lands heads three times. Find the probability that it has two heads. Give your answer to 3 significant figures. = 0.888889 ~ 0.0006
+N: [3] You are 50% sure that a shop is honest. An honest shop has a bad review with probability 0.1, a dishonest one with 0.6. You see 2 reviews, both good. How sure should you be? Give your answer to 3 significant figures. = 0.835052 ~ 0.0006
+C: [1] The base rate fallacy is to forget | how good the test is | *how common the thing was before the test | the second test | who paid for the test | The old odds.
+C: [1] A theory is falsifiable if | it has been shown false | *something could speak against it | nobody believes it | it is about facts | Popper's line.
+C: [2] $E$ is just as likely whether $H$ is true or not. After seeing $E$ you should | believe $H$ more | believe $H$ less | *not change your mind | give up $H$ | The ratio is 1.
+C: [2] Someone is **certain** that a coin is fair: $P=1$. It lands heads 1000 times in a row. By Bayes' rule they | give up the belief | come to about 0.5 | *stay certain | become more certain | Zero odds against, times anything, is zero.
+C: [2] "All ravens are black" was tested on 500 black ravens. This | proves it | *supports it without proving it | says nothing at all | shows it is not science | The next raven could be white.
+C: [2] "Whatever happens to you, it was meant to happen." This sentence is | false | proved | *not falsifiable | well supported | Nothing could speak against it.
+C: [2] When the orbit of Uranus did not fit, astronomers were right to | drop Newton at once | *look for another planet first | stop observing | call the theory unscientific | An assumption beside the theory was wrong.
+C: [2] A study finds that 80% of successful founders get up early. What do you need to know first? | what time exactly | *how many of the others get up early | how successful they are | who asked them | $P(E\mid\neg H)$.
+C: [2] Two people with different first opinions see much of the same evidence. By Bayes they will | stay apart | swap opinions | *come closer | stop believing anything | Unless one starts at 0 or 1.
+C: [2] A witness who is right 80% of the time says that the taxi was blue. 15% of taxis are blue, the rest green. It was | *more likely green than blue | certainly blue | 80% likely blue | 15% likely blue | $0.12$ against $0.17$: about 41% for blue.
+C: [2] A drug company runs 20 studies of a useless pill, and one of them looks good by chance. It shows only that one. What is wrong? | the study was faked | *one good result in 20 is to be expected anyway, so it is hardly evidence | the pill cannot be tested | one study can never be evidence | $P(E\mid\neg H)$ is large.
+C: [2] Neptune was a success for Newton's theory because | it was a new planet | astronomers were pleased | *without the theory it would have been very unlikely to find a planet just there | the theory had been proved | A risky prediction came true.
+Q: [4] "Astrology must be right: my horoscope fits me so well." Answer with Bayes' rule, and say what test would be fair.
++ ask how likely a fit is if astrology is false :: if it is false|anyway|not true|P(E
++ vague texts fit nearly everyone, so the ratio is about 1 :: everyone|vague|anyone|ratio
++ fair test: give people several horoscopes without names, and see if they pick their own more often than by chance :: without names|pick|choose|blind|random|chance
++ result that would count against it is stated beforehand :: before|against|risk|fail|no better
+A: Fitting well is evidence only if it is more likely when astrology is right than when it is wrong. Horoscopes are vague and fit nearly everyone, so the ratio is about 1 and the fit proves nothing. A fair test: give each person ten horoscopes without names and let them choose their own. If they do no better than one in ten, that counts against astrology, and we have to agree on that beforehand.
+Q: [4] Explain the Duhem–Quine problem, and say why it does not mean that a theory can never be given up.
++ a prediction needs the theory and other assumptions :: assumption|together|and
++ if it fails, logic says only that something is wrong :: something|one of|which
++ so a theory can always be saved :: saved|always|keep
++ but saving it by empty excuses costs support; a good repair makes new predictions that can be tested, as with Neptune :: Neptune|new prediction|excuse|ad hoc|test|cost
+A: To get a prediction we need the theory together with other assumptions, about instruments, say. If the prediction fails, logic tells us only that one of them is wrong, not which. So a theory can always be saved by changing something else. But not every repair is as good as another. "There is another planet" could itself be tested, and Neptune was found. Vulcan was looked for and not found. If a theory needs more and more excuses that predict nothing new, another theory that explains it all without excuses becomes far more probable.
+
+
+== ph-3-1
+S: You step into a machine in London. It scans every atom, takes you apart and builds you again on Mars from new atoms. The person on Mars remembers your breakfast. Is it you? And if the machine forgets to take the first one apart? Questions like this look like games. They decide what we think about death, about brain damage and about machines.
+<<<
+## Mind and body
+| View | What the mind is | Main trouble |
+| **dualism** (Descartes) | something that is not physical | how does it move the arm? |
+| **identity theory** | the brain: pain **is** a state of nerve cells | could an octopus, or a machine, never feel pain? |
+| **functionalism** | what the brain **does**: a role, like a program | is a role enough for a feeling? |
+!def Multiple realisation | The same mental state could exist in different materials, as the same game of chess can be played with wood or on a screen. It speaks for functionalism and against a simple identity theory.
+### Worked example 1: Princess Elisabeth's question
+Descartes said that the mind takes up no space. In 1643 Elisabeth of Bohemia wrote to him. What was her objection?
+Step 1. To move a body, she said, something must push it, and to push it must touch it.
+Step 2. What takes up no space cannot touch.
+Step 3. So how can a decision lift an arm? Descartes' answers did not satisfy her, and have satisfied few people since. Today we would add: energy would have to come from nowhere.
+## What science might leave out
+### Worked example 2: Mary's room
+Mary has lived all her life in a black and white room. She has learned every physical fact about colour and the brain. One day she sees a red tomato. Does she learn something new? Write down the argument and two replies.
+Step 1. She knew all physical facts. She learns something new: what red **looks** like. So not all facts are physical. (Frank Jackson, 1982)
+Step 2. Reply 1: she gains a **skill**, to recognise and imagine red, and not a fact.
+Step 3. Reply 2: she meets an old fact in a new way, as someone may know that Clark Kent flies and be surprised that Superman does.
+Step 4. Jackson himself later changed his mind and gave the argument up.
+### Worked example 3: the Chinese room
+Someone who knows no Chinese sits in a room with a huge rule book. Questions in Chinese come in. They look up the signs and pass out perfect answers. Searle (1980): this person understands nothing, and a computer does no more than that. What is the best reply?
+Step 1. The "system reply": the person does not understand, but the whole system, with the book, does.
+Step 2. Searle: then let them learn the book by heart. Now they **are** the system, and still understand nothing.
+Step 3. The other side: a book that can answer everything would be far beyond any person. Our feeling about the case may just not be worth much. Here philosophers are still divided, and the question is no longer only a game.
+## What makes you the same person?
+!def Two kinds of "same" | **Qualitatively** the same: just alike, as two new coins. **Numerically** the same: one and the same thing. You and your baby photo are not alike, and yet one person.
+| View | You go on as long as … goes on | Test |
+| body | your living body | what if your brain moves to another body? |
+| memory (John Locke) | your memory reaches back | what about dreamless sleep, or lost memories? |
+| no self (Buddhist thinkers, Hume) | there is only a stream of thoughts and feelings, no owner | who, then, is afraid of death? |
+### Worked example 4: the brave officer
+An old general remembers how, as a young officer, he took a flag from the enemy. The officer remembered being beaten as a boy for stealing apples. The general has forgotten the beating. What follows from Locke's view?
+Step 1. General = officer (he remembers). Officer = boy (he remembered). General ≠ boy (he does not remember).
+Step 2. But "is the same as" carries over: if $a=b$ and $b=c$, then $a=c$. A contradiction. (Thomas Reid)
+Step 3. Repair: it is enough that a **chain** of overlapping memories, plans and habits joins them.
+### Going deeper: does it matter?
+Back to the machine, with the mistake: now there are two of you, one in London and one on Mars. Both cannot be you, for they are not each other. It would be odd to say that only one of them is, since nothing favours either. So perhaps you stopped existing? But how can a **success twice over** be as bad as death? Derek Parfit thought that this shows something. Whether it is "really me" is not what matters. What matters is that my memories, plans and loves go on, and they can go on more or less, in one or in two. He wrote that this freed him: the wall between himself and others became thinner, and he cared less about his own death and more about other people.
+!exam With a thought experiment always ask three things: what are we meant to say about it, what follows, and can we trust that first reaction?
+>>>
+F: a=b,\;b=c\Rightarrow a=c :: "the same as" carries over (used against Locke)
+F: \text{all physical facts}+\text{something new}\Rightarrow\text{not all facts are physical} :: Mary's room
+W: Mixing up "exactly alike" and "one and the same".
+W: Saying that dualism is wrong because science has shown everything. Give an argument, such as Elisabeth's.
+W: Treating a thought experiment as a proof. It tests what we think, and that can be wrong.
+C: [1] Dualism says that the mind | is the brain | is a program | *is not physical | does not exist | Descartes' view.
+C: [1] Elisabeth's objection was about | *how a mind without a place can move a body | where God lives | the pain of animals | the soul after death | The problem of interaction.
+C: [1] Two new coins of the same kind are | numerically the same | *qualitatively the same | one coin | not alike | Alike, but two.
+C: [2] A functionalist would say that a robot | can never feel pain | *could be in pain, if the right processes go on in it | has a soul | is always in pain | It is the role that counts, not the material.
+C: [2] Multiple realisation is a problem for | functionalism | dualism | *the idea that pain is one certain state of human nerve cells | logic | Then an octopus could not be in pain.
+C: [2] Mary's room is meant to show that | red does not exist | *there are facts that are not physical | nobody knows red | brains are computers | She knew all the physical ones.
+C: [2] "Mary gains a skill, not a fact" is a reply that | *accepts that something changes, and denies that it is a new fact | denies that she sees red | says that she knew too little | gives up physics | So the last step of the argument is blocked.
+C: [2] The system reply says that understanding is in | the person | the book | *the whole of person, book and rules | nobody | The parts need not understand.
+C: [2] A neuron of yours does not understand English, but you do. This helps | Searle | *the system reply | dualism | Locke | A whole can do what its parts cannot.
+C: [2] Reid's brave officer shows that Locke's memory view | is true | *breaks the rule that sameness carries over | leaves out the body | proves dualism | $a=b$, $b=c$, but $a\ne c$.
+C: [2] On the body view the person on Mars, made of new atoms after the first was taken apart, is | *a copy, not you | you | half you | both | The living body did not go on.
+C: [2] Your body swaps nearly all of its atoms over the years. This shows that sameness of a person is not | sameness of form | *sameness of atoms | sameness of memory | anything at all | Like a river, or a rebuilt ship.
+C: [2] If there are two exact copies of you after the machine, they cannot both be you, because | copies are never perfect | the law forbids it | *they are not the same as each other | Mars is too far | Things equal to the same thing are equal to each other.
+C: [2] Parfit's conclusion is that | teleporting is death | *what matters is that memories and plans go on, not strict identity | the self is a soul | we should not travel | Identity is not what matters.
+C: [2] "I cannot imagine how a brain makes feelings. So it does not." This argument | is valid | is Bayes' rule | *goes from what I can imagine to what is so | is a Gettier case | Many true things were once hard to imagine.
+C: [2] Hume looked inside for his "self" and found | a soul | *only single perceptions, one after another | his brain | nothing at all, not even thoughts | A bundle, with no owner to be seen.
+Q: [4] Could a computer program ever understand a language? Give the best argument on each side, then your own view with a reason.
++ Searle: following rules about signs is not meaning :: rules|signs|symbols|Searle|Chinese room
++ against: the whole system, or function, may be enough; neurons do not understand either :: system|neuron|function|brain
++ own view :: I think|my view|in my|I would
++ with a reason :: because|since|reason|so
+A: Against: a program only handles signs by rules. The person in Searle's room does the same and understands no Chinese, so rules are not enough for meaning. For: no single nerve cell in my head understands English, and yet I do, so understanding can belong to a whole. My view: I think it is possible, because if I take the system apart I will never find the understanding in one piece, in a brain or in a machine. But I would want its words to be tied to the world, by seeing and acting, and not only to other words.
+Q: [4] Use the machine that makes two copies to argue that personal identity cannot simply be "the same memories and character".
++ both have the same memories and character as you :: both|same memories
++ so both would be you :: both would be|would be me|be you
++ but they are two, different from each other :: two|each other|different|not the same
++ identity carries over, so a contradiction; needs something more, such as no rival :: contradiction|carries|transitive|no rival|cannot|only one
+A: After the mistake there is one in London and one on Mars. Both have my memories and character, so on this view both are me. But if the first is me and the second is me, they are the same person as each other. They are not: one can fall ill while the other is well. So the view leads to a contradiction. One must add something, for example that there is only one such follower, or say with Parfit that identity is not what matters.
+Q: [3] Explain the difference between "numerically" and "qualitatively" the same, and say why a birthday photo of you at three needs it.
++ numerically: one thing :: one
++ qualitatively: alike :: alike|similar|properties
++ the child in the photo is unlike you, yet the same person :: photo|child|same person|unlike
+A: Numerically the same means one and the same thing. Qualitatively the same means exactly alike. The child in the photo is not at all like me: smaller, other teeth, other thoughts. Yet there is one person, me, who was three then and is older now. So we are numerically the same and qualitatively different.
+Q: [3] "Every part of the ship has been replaced over the years, plank by plank. Someone collected the old planks and built a ship from them." Which one is the ship of Theseus? Give a reason for each and say what this teaches about persons.
++ the repaired one: it went on without a break :: repaired|continu|gradual|without a break|sailed
++ the rebuilt one: the same planks :: old planks|same planks|material|parts
++ persons: the same choice, going on or matter; perhaps there is no hidden fact :: person|body|cells|memory|no fact|decide
+A: The repaired ship: it has gone on without a break, and small repairs do not make a new ship. The rebuilt one: it is made of the very planks that Theseus sailed. For persons there is the same question. Our cells are replaced and we go on, which speaks for the first idea. It may also be that there is no hidden fact, only our decision how to use the word.
+
+
+== ph-3-2
+S: A runaway tram will kill five people. You can turn it onto another track, where it will kill one. Most people say: turn it. Now you stand on a bridge beside a large man. If you push him, his body stops the tram, and the five live. Most people say: never. Five for one, both times. What is the difference? Ethics tries to find out, and to say it so clearly that we can check ourselves.
+<<<
+## Three big ideas
+| Theory | What makes an act right | Best known name |
+| **consequentialism** | it leads to the best results. In **utilitarianism**: the most well-being for all, each counting the same | Mill |
+| **duty** | it follows a rule that you could want for everyone, and never uses a person merely as a means | Kant |
+| **virtue** | it is what a good person, brave, fair and kind, would do here | Aristotle |
+!def Kant's two tests | (1) Act only on a rule that you can at the same time want to be a law for everyone. (2) Treat people always as ends in themselves, never **merely** as means.
+### Worked example 1: a false promise
+You need money and promise to pay it back, knowing that you cannot. Try all three theories.
+Step 1. Kant, test 1: if everyone made false promises in need, nobody would believe a promise. The rule destroys itself. Wrong. Test 2: the lender would never agree if they knew, so you use them.
+Step 2. Utilitarian: add up. You gain, the lender loses, and trust suffers. Probably wrong, but it **depends**. If nobody ever found out and you gained a lot, it could be right.
+Step 3. Virtue: an honest person would not do it. It would also make you a little more of a liar.
+Step 4. Same answer, three reasons. The theories part ways in the hard cases.
+## The trolley
+### Worked example 2: switch and bridge
+Find a principle that allows turning the tram and forbids pushing the man.
+Step 1. Try "doing harm is worse than letting it happen". It does not fit: in both cases you **do** something.
+Step 2. Try "never use a person as a means". On the bridge you **need** the man's body: without him the plan fails. On the track you do not need the one person: if they jumped off, all the better.
+Step 3. This is the old **doctrine of double effect**: a harm you foresee can sometimes be allowed where the same harm as your means is not.
+Step 4. Test it again: a side track that loops back, so that the tram would hit the five from behind if the one were not there. Now you do need the one. Many people would still turn it. The principle wobbles.
+(Philippa Foot began this in 1967, and Judith Jarvis Thomson added the bridge.)
+!key The method: compare what a theory says with your judgements about cases. Where they clash, change one or the other, until it all fits together. John Rawls called this **reflective equilibrium**.
+## The trouble with adding up
+### Worked example 3: five patients
+A surgeon has five patients who will die without new organs. A healthy visitor would fit all five. What must a utilitarian say, and how might they answer?
+Step 1. Five lives for one. Adding up seems to say: do it.
+Step 2. Nearly everybody is horrified. That counts against the theory.
+Step 3. Answer 1: look further. If people had to fear hospitals, many more would die. Answer 2: do not judge single acts, but **rules**. The rule "surgeons never kill" has the best results.
+Step 4. But what if it stayed secret for sure? Answer 1 is then gone. And answer 2 tells you to keep a rule even when breaking it would be better, which is odd for a theory about results.
+## Fair shares
+### Worked example 4: behind the veil
+You choose the rules for a society without knowing who you will be in it: rich or poor, healthy or ill. In society A half have 100 and half have 10. In B all have 40. Which would you choose?
+Step 1. On average A gives 55 and B 40. Someone who only adds up takes A.
+Step 2. Rawls: from behind this **veil of ignorance** you would be careful, and choose the society whose worst place is best: B.
+Step 3. In his theory inequality is fair only if it helps those who have least. If C gave half 100 and half 45, he would choose C over B.
+Step 4. Robert Nozick objected: fairness is not about the pattern at the end, but about **how** it came about. If everybody freely pays to see a great basketball player, that player gets rich, and nobody was wronged.
+### Going deeper: does any of it have to be true?
+"Torture is wrong." Is that a fact, as "water boils" is a fact? **Realists** say yes: we can be wrong about it and discover it. **Relativists** say that it is true only within a culture. That sounds tolerant. But then nobody could say that a culture was wrong to keep slaves, or that ending slavery was **progress**; and "be tolerant" would itself be valid only here. Others say that moral sentences are not statements at all, but more like "Boo to torture!". Then why do we argue about them, with premises and conclusions? You can be unsure about all of this and still be quite sure about torture. Perhaps that is a hint as to which end one should start from.
+!exam Never write only "it depends". Say **on what**, and what follows in each case.
+>>>
+F: \text{act right}\iff\text{best total well-being} :: utilitarianism
+F: \text{can I want my rule for everyone?} :: Kant's first test
+F: \max\,(\min\text{ share}) :: Rawls: choose the best worst place
+W: Saying Kant forbids using people at all. He forbids using them **merely** as means. You may buy bread from a baker.
+W: Thinking that utilitarians care only about themselves. Everyone counts the same.
+W: Going from "people disagree about it" to "there is no answer". People have disagreed about the shape of the earth.
+N: [2] Society A: 70% have 80 and 30% have 20. Find the average share. = 62 ~ 0.25
+N: [2] Options with shares (90, 10, 50), (40, 35, 45) and (60, 30, 60). What is the smallest share in the option that Rawls' rule picks? = 35 ~ 0.14
+N: [2] A charity saves one life for each €4000. Another gives 1 in 50 chances of saving 1000 lives for €60 000. How many lives does the second save on average for each €4000? Give your answer to 3 significant figures. = 1.33333 ~ 0.006
+C: [1] A utilitarian judges an act by | the motive | the law | *its results for everyone | the character of the person | Total well-being.
+C: [1] Kant's first test asks if | the results are good | *I could want everyone to act on my rule | God allows it | most people do it | Universal law.
+C: [1] For virtue ethics the first question is | what follows from the act? | which rule holds? | *what kind of person should I be? | who will pay? | Character first.
+C: [2] Which is **not** using someone merely as a means? | a false promise | selling a person | *paying a taxi driver who has agreed | tricking a patient into a trial | The driver agrees and has their own aim in it.
+C: [2] On the bridge the man's death is | a side effect | *the means that saves the five | not foreseen | an accident | Without his body the plan fails.
+C: [2] The surgeon example is meant to be a problem for | Kant | Aristotle | *a utilitarian who judges single acts | Rawls | Adding up seems to allow it.
+C: [2] Behind the veil of ignorance you do **not** know | the laws of economics | that people need food | *your own place in society | what fairness is | So you cannot favour yourself.
+C: [2] For Rawls an inequality is fair if | everyone worked hard | *it makes those who have least better off | the average rises | it was always there | The difference principle.
+C: [2] Nozick's basketball player shows that | sport is unfair | *free choices upset any fixed pattern of shares | equality is easy to keep | rich people are better | To keep the pattern you must step in again and again.
+C: [2] "Cultures disagree about right and wrong. So there is no moral truth." This argument | is valid | *needs another premise: that disagreement rules out truth | is sound | is a definition | And that premise is false for other questions.
+C: [2] A relativist has trouble in saying that | customs differ | travel is useful | *ending slavery was moral progress | people argue | Progress needs a standard above both.
+C: [2] A rule utilitarian keeps a promise because | the promise is holy | *the rule of keeping promises has good results | it feels good | this one act has the best results | The rules are judged, not the single act.
+C: [2] Reflective equilibrium means | always trusting your feelings | always trusting a theory | *changing theory and judgements until they fit | taking a vote | Neither side always wins.
+C: [2] Two people agree on all the facts about eating meat and still disagree about whether it is right. This shows that | one of them is lying | *facts alone may not settle a moral question | there is no moral truth | logic does not apply | Hume: from "is" alone no "ought" follows.
+Q: [4] A self-driving car must be programmed: if it cannot avoid an accident, may it put its passenger at risk to save two people on foot? Give the answer of two theories and your own.
++ utilitarian: save the larger number :: utilitarian|most|number|two|total
++ Kant or duty: a person may not simply be weighed up or used; or promise to the passenger :: Kant|duty|means|promise|rule
++ own view with a reason :: I think|my view|because|would
++ an objection or a hard point: nobody would buy it, veil of ignorance :: but|buy|veil|object|however
+A: A utilitarian counts: two lives are more than one, so the car should protect the two. From Kant's side it matters that nobody is used merely as a means, and that the passenger was not deceived: the rule must be one that everyone could know and accept. I would choose from behind the veil: not knowing if I will be the passenger or on foot, I am safer if cars save the larger number. But if nobody buys such a car, more people die in the end in ordinary ones. So the rule must be the same for all makers, and public.
+Q: [4] Is relativism the tolerant view? Explain why it might seem so and give an argument against.
++ seems tolerant: nobody may force their morals on others :: tolerant|force|respect|judge
++ but tolerance is then itself only valid in some cultures :: itself|only here|some cultures|own
++ a culture that is intolerant could not be criticised :: criticise|criticize|intolerant|cannot say|wrong
++ better: be tolerant for a reason, such as respect or that we may be wrong :: reason|respect|may be wrong|humble|real
+A: It seems so because the relativist does not call the morals of others wrong. But if right and wrong exist only within a culture, "be tolerant" is also valid only in cultures that hold it. An intolerant culture that attacks its neighbours could not be criticised. If I want tolerance to be a duty for all, I need a reason that holds for all, such as respect for persons, or the thought that I may be wrong myself.
+Q: [3] Explain why "this is how people naturally behave, so it is right" is a bad argument.
++ premise is about what is, conclusion about what ought to be :: ought|should|is
++ needs a hidden premise: what is natural is right :: hidden|premise|natural is
++ counterexample: illness, cruelty, or glasses :: illness|cruel|violence|glasses|medicine|selfish
+A: The premise says what **is** so, the conclusion what **ought** to be. To get from one to the other you need another premise: whatever is natural is right. That is false. Cruelty and illness are natural, and it is not wrong to wear glasses.
