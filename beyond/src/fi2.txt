@@ -167,3 +167,169 @@ Q: [3] Why can an insurer calm the risk of fire but not that of war?
 + many small ones average out: $\frac\sigma{\sqrt n}$ :: average|sqrt|even out|law of large
 + war hits all at once :: all|once|together
 A: Houses burn independently of each other. Among a million houses the number of fires is nearly the same every year, so one can calculate it. A war hits all houses of a country at the same time. Then more people do not help: the loss per head is as uncertain with a million as with one. So nearly every contract leaves war out.
+
+== fi-5-1
+S: A bank promises everyone their money back today, and lends it out for twenty years. Said like that it sounds like a swindle, and in a sense it is one: it works only as long as not everybody asks at once. Every banking crisis in four hundred years is that one sentence playing out, and the cures we have invented all have a price somebody pays.
+<<<
+## The trick
+!def Maturity transformation | Deposits can be taken out today; loans come back over years. The bank earns the gap, and carries the risk that both happen at once.
+### Worked example 1: where the profit is
+Deposits 1000 at 1%, loans 900 at 5%, 100 in cash. Costs 25. Capital 50.
+Step 1. Income $45$, paid out $10$, costs 25: profit 10.
+Step 2. On capital of 50: $20$% return.
+Step 3. That return comes from being thin. With capital of 200 the same profit is 5%. Hence every banker's wish for less capital, and every regulator's for more, and the whole argument between them in one line.
+### Worked example 2: how little it takes
+Loans 900. Of them 6% go bad and are worth nothing.
+Step 1. Loss 54. Capital was 50.
+Step 2. The bank is insolvent: what it owns is worth less than it owes. Depositors are short 4.
+Step 3. With capital of 150 it would have survived easily. Before 2008 the big banks ran at about 2 to 3% capital against assets. The rules now ask for about three times that, which is still thin compared with any other business.
+!fig {"t":"draw","h":240,"e":["box 60 45 170 130 green","text 145 62 green |loans 900","text 145 100 green |cash 100","box 260 45 170 100 blue","text 345 62 blue |deposits 1000","box 260 150 170 25 red","text 345 164 red |capital 50","text 145 196 dim |what it owns","text 345 196 dim |what it owes","text 240 224 ink |a 6% loss on the loans wipes out the red strip"]} | The whole of the bank's own money is the thin strip at the bottom right. Everything above it belongs to somebody else.
+### Worked example 3: the run
+1000 of deposits, 100 in cash. 15% of depositors ask for their money.
+Step 1. 150 wanted, 100 there. The bank must sell loans, quickly, at perhaps 80 cents.
+Step 2. Selling 62 of loans to raise 50: it loses 12. Now it looks weaker, so more people come.
+Step 3. A run is self-fulfilling: it is rational to join one if you think others will. Which means a healthy bank can fail. In 2007 a British bank, Northern Rock, had queues round the block; it was not insolvent that morning.
+## The cures, and their prices
+### Worked example 4: insurance
+Deposits are guaranteed up to 100 000 by the state.
+Step 1. Nobody small has any reason to run. Runs by ordinary depositors have nearly vanished since 1933.
+Step 2. The price: if your money is safe whatever the bank does, you will not look at what it does. So the state must look instead: rules, inspectors, limits. **Moral hazard** paid for with paperwork.
+Step 3. In 2023 a Californian bank failed in 36 hours, because its depositors were firms with far more than the limit, and they could all move money with a telephone at the same time. The old cure had a hole in it the shape of modern technology.
+### Worked example 5: the lender of last resort
+!thm Bagehot's rule (1873) | In a panic lend freely, to solvent firms, against good collateral, at a penalty rate.
+A bank has good loans worth 900 but nobody will buy them today for more than 600. It needs 150 cash.
+Step 1. The central bank lends 150 against collateral valued at, say, 750 with a haircut.
+Step 2. The bank survives, the central bank is repaid, the panic passes.
+Step 3. The hard part is the word **solvent**. In a crisis nobody knows which banks are merely short of cash and which are actually broke, and the people deciding have hours, not months.
+### Worked example 6: what capital is not
+"The bank must hold 10% capital." Where does that money sit?
+Step 1. Nowhere. Capital is not a pile of cash set aside; it is the share of the assets paid for by the owners rather than by creditors.
+Step 2. A bank with more capital lends **more** safely, not less. The claim that capital rules choke lending is mostly an argument about returns to shareholders.
+Step 3. Admati and Hellwig made this argument in 2013 in a book that annoyed nearly everybody in the industry, which is usually a sign.
+### Worked example 7: shadow banking
+A fund promises investors their money on demand and holds loans to firms. It is not called a bank, and no rules apply.
+Step 1. Same promise, same risk, no insurance, no central bank behind it.
+Step 2. In March 2020 money market funds had exactly this problem within a fortnight, and the central bank ended up behind them too.
+Step 3. So the rule is: whatever does maturity transformation is a bank, whatever it calls itself, and sooner or later it ends up at the same door asking for help.
+### Going deeper: the editor who wrote the rule
+Walter Bagehot ran *The Economist* in the 1860s and 70s; he had married the daughter of the founder and had been a banker in his father's firm in Somerset. In 1866 the great discount house Overend, Gurney and Company failed, owing nineteen million pounds, and a panic followed in which the Bank of England lent out five million in a single day. Bagehot watched, and in 1873 wrote *Lombard Street*, which is still the clearest book on central banking ever written and contains almost no arithmetic. His rule, lend freely at a high rate on good security, was not new; he was describing what the Bank had learned by doing it, badly, several times. What he added was the reason: the Bank held the country's only real reserve and therefore had a duty it had never asked for and kept denying it had. He wrote that the Bank's directors were "a board of merchants" who "do not know the principles on which they act", which did not make him popular. The strange thing is how long it took to be followed. In 1929 to 1933 the American Federal Reserve did the opposite, and a third of the banks in the country failed. Ben Bernanke, who spent his academic life studying that failure, happened to be the man in the chair in 2008, and lent against almost anything that moved. Whether that was Bagehot's rule or a long way past it is still argued; so is whether the alternative would have been worse.
+!exam For any financial institution ask: what does it promise, how quickly, and what does it hold against that promise?
+>>>
+F: \text{return on capital}=\frac{\text{profit}}{\text{capital}} :: thin capital, large returns
+F: \text{insolvent when losses}>\text{capital} :: the strip at the bottom
+F: \text{Bagehot: freely, solvent, good collateral, penalty rate} :: in a panic
+W: Mixing up illiquid (cannot sell today) and insolvent (worth less than owed).
+W: Thinking capital is cash in a vault.
+W: Believing a thing is not a bank because it is not called one.
+N: [2] Profit 12 on capital 80: return in %? = 15 ~ 0.06
+N: [2] Loans 800, 5% go bad, capital 50. How much is missing? = -10 ~ 0.04
+N: [2] Assets 1000, capital 30: capital as a % of assets? = 3 ~ 0.012
+N: [2] The same, but capital 90: the ratio in %? = 9 ~ 0.036
+N: [2] Loans sold at 75 cents to raise 60: how many of loans sold? = 80 ~ 0.32
+N: [2] Deposits 2000, cash 150: what share in %? = 7.5 ~ 0.03
+N: [2] Income 50, paid 12, costs 28: profit? = 10 ~ 0.04
+N: [2] Capital 50 against assets 1000: how many % of assets may go bad? = 5 ~ 0.02
+N: [2] Return 20% on capital 50; capital raised to 200 at the same profit: return in %? = 5 ~ 0.02
+C: [1] A bank earns mainly from | fees only | *the gap between short and long | the state | cash | Maturity transformation.
+C: [2] Thin capital makes returns | smaller | *larger, and failure nearer | the same | safer | Both at once.
+C: [2] Illiquid means | worth nothing | *cannot be sold quickly at a fair price | insured | insolvent | Not the same as broke.
+C: [2] Deposit insurance stops runs but | costs nothing | *means depositors stop watching | makes banks safe | raises rates | Moral hazard.
+C: [2] Bagehot said lend to | everyone | *solvent firms against good collateral | nobody | shareholders | At a penalty rate.
+C: [2] Capital is | cash in a vault | *the share of assets funded by owners | a loan | a tax | Not a pile.
+C: [2] A fund promising money on demand against long loans is | safe | *a bank in all but name | insured | illegal | Same promise.
+X: [2] Return on capital with profit $p$ and capital $c$? (in c,p) = p/c
+X: [2] Share of loans $l$ that may go bad before capital $c$ is gone? (in c,l) = c/l
+Q: [4] A bank is sound but a rumour starts and depositors queue. Explain why they queue even if each believes the bank is fine.
++ first in line get paid in full, cash is limited :: first|queue|order|limited|cash
++ so it is rational to run if you think others will :: others|rational|believe|everyone
++ selling assets quickly loses money, making it true :: sell|fire sale|loss|self-fulfilling
++ cures: insurance, central bank lending, closing the doors :: insur|central bank|lend|suspend
+A: Whoever comes first is paid in full and the cash runs out, so the order in the queue matters. That means even someone who thinks the bank is sound should join if they expect others to join. And they are partly right, because selling loans in a hurry means selling them cheaply, which can turn a sound bank into a broken one. The cures are insuring small deposits, lending against the bank's good assets, and, in the worst case, shutting the doors for a few days.
+Q: [3] Why do bankers argue against higher capital requirements, and what is the economists' answer?
++ higher capital lowers return on equity :: return|equity|shareholder|profit
++ claim: less lending, dearer credit :: lend|credit|dear|choke
++ answer: safer bank is cheaper to fund; cost falls on the taxpayer otherwise :: safer|cheaper|fund|taxpayer|subsidy
+A: More capital means the same profit is spread over more of the owners' money, so the return on equity falls, and bankers are paid on that. They argue that it means less lending and dearer loans. Economists answer that a bank with more capital is safer and so can borrow more cheaply, which offsets much of it, and that the alternative is a hidden guarantee from the taxpayer, who pays when it goes wrong.
+
+
+== fi-5-2
+S: Tulip bulbs, railway shares, houses. Each time people said this one was different, and each time it was, in its details, and not at all in its shape. There is no formula that tells you a bubble is a bubble while you are in it. But there is a list of things that are true nearly every time, and you can learn it in an hour and then spend a lifetime watching people ignore it.
+<<<
+## The shape
+### Worked example 1: the ladder
+!thm Minsky's stages | Displacement, boom, euphoria, profit taking, panic. Something real starts it; credit feeds it; the story outruns the thing.
+Railway shares in Britain, 1840s. Which stage is which?
+Step 1. Displacement: the railway really worked, and early lines paid 10%.
+Step 2. Boom: 272 Acts of Parliament in 1846; a third of the country's investment went into track. Shares could be bought with 10% down.
+Step 3. Panic: the Bank raised rates, the calls on those shares came due, people could not pay. Prices fell by 85% from the peak. And yet the railways got built: by 1855 the network was essentially what Britain has now. Bubbles can leave something behind, which does not make them cheap.
+### Worked example 2: paying with borrowed money
+Shares bought with 10% down. The price falls 15%.
+Step 1. Your 10 is gone and you owe 5 more. A **call** arrives.
+Step 2. To pay it you sell other shares, which pushes those down, which produces more calls elsewhere.
+Step 3. That is why credit turns a fall into a crash. A bubble without borrowing deflates; one built on borrowing explodes. The question to ask is never "is the price high" but "who borrowed to pay it".
+### Worked example 3: the story that cannot be checked
+A share of a firm earning 1 a year costs 20. Then 60. What has to be believed?
+Step 1. At 60 one needs profits to grow at, say, 15% a year for a decade.
+Step 2. Work out how many firms in history have done that: a handful. The market is pricing most of its candidates as if they were all that handful.
+Step 3. This is the only honest test there is: not "is it too high" but "what would have to be true". Then one looks up how often that has happened.
+!fig {"t":"chart","x":[0,12],"y":[0,110],"lx":"months","ly":"price","h":245,"xt":[[3,"3"],[6,"6"],[9,"9"]],"c":[{"p":[[0,20],[2,26],[3.5,34],[5,52],[6,78],[6.6,100],[7,92],[7.4,99],[8,70],[8.6,46],[9.5,32],[10.5,26],[12,24]],"col":"red"}],"pts":[{"x":3.5,"y":34,"col":"blue","lab":"something real","dx":-10,"dy":22},{"x":6.6,"y":100,"col":"gold","lab":"this time is different","dx":-56,"dy":-16},{"x":7.4,"y":99,"col":"dim","lab":"one last try","dx":42,"dy":4},{"x":9.5,"y":32,"col":"green","lab":"back to about where it began","dx":16,"dy":22}]} | The shape, drawn from no particular bubble and recognisable in all of them. The second little peak catches those who bought the dip.
+## Why clever people cannot stop it
+### Worked example 4: betting against it
+A share is clearly worth 20 and trades at 60. You short it. It goes to 90.
+Step 1. You owe the difference now, in cash. Your fund's investors see a loss and ask for their money.
+Step 2. "The market can stay irrational longer than you can stay solvent," said Keynes, who nearly went bankrupt proving it in 1920.
+Step 3. So the people who see it most clearly are precisely the ones who get carried out first. This is why prices can stay wrong: being right is not the same as being able to wait.
+### Worked example 5: whose money
+A manager who matches the market keeps their job. One who stays out and is wrong for two years does not.
+Step 1. Being wrong in company is safe; being wrong alone is fatal.
+Step 2. So fund managers buy what is going up even when they do not believe in it, and say so privately.
+Step 3. In 1999 several famous investors publicly refused to buy technology shares and lost most of their clients. Some were vindicated in 2001, with fewer clients to be vindicated to.
+### Worked example 6: the thing itself is fine
+Houses in Spain, 2007. Were they worth nothing?
+Step 1. No. A house is worth living in. The error was in the price and in who owed what against it.
+Step 2. Price to rent had gone from 15 to 30 years. Either rents must double or prices fall.
+Step 3. Rents did not double. Prices fell 40%, and the banks that had lent against them needed 60 billion euros of public money. The houses are still standing, and some of them are still empty.
+### Worked example 7: a test you can apply
+Four questions for anything that is going up quickly.
+Step 1. Is new money borrowed to buy it? Is the supply fixed? Is there an income it can be checked against? Are new buyers mostly recent arrivals?
+Step 2. Four yeses is a bubble; the timing is still unknown.
+Step 3. And the hardest part: this does not tell you to sell, because it can double again first. It tells you how much you can afford to lose, which is the only question you actually control.
+### Going deeper: the man who had it both ways
+Isaac Newton held shares in the South Sea Company in the spring of 1720. He sold in April and made about 7000 pounds, roughly a hundred times a craftsman's yearly wage. The price kept going up. His friends grew rich. In June and July he bought back, much larger, near the top, and when the thing collapsed in September he lost something like 20 000 pounds, most of his fortune. The story that he said he could calculate the motions of the heavenly bodies but not the madness of people appears first about a century later and is probably invented, which is a pity. What is documented is that his niece's husband wrote that the subject could not be mentioned in his presence for the rest of his life. He was 77, Master of the Mint, the most careful empirical reasoner who had ever lived, and he had the whole of the arithmetic available to him: the company's actual trade with South America was almost nothing, and everyone knew it. The thing one learns from this is not that Newton was foolish. It is that knowing the numbers and watching your friends become rich are two different inputs to the brain, and the second one is older.
+!exam Never argue that a price is too high. Work out what would have to be true, and then ask how often that has been true before.
+>>>
+F: \text{price}=\text{earnings}\times\text{what is believed about growth} :: the second part is the story
+F: \text{a fall of }1/m\text{ wipes out }m\text{ times leverage} :: borrowing turns falls into crashes
+F: \text{price to rent}=\frac{\text{price}}{\text{yearly rent}} :: the check for houses
+W: "It has gone up for five years, so it is safe."
+W: Shorting a bubble without asking how long you can hold.
+W: Thinking that because the technology is real, the price must be.
+N: [2] Bought with 20% down, the price falls 25%. Loss as a % of your money? = 125 ~ 0.5
+N: [2] Price 60, earnings 1.5: the ratio? = 40 ~ 0.16
+N: [2] Price to rent 28, rent 12 000: the price? = 336000 ~ 1300.0
+N: [2] A fall of 85% from 100: what is left? = 15 ~ 0.06
+N: [2] It must rise by what % to get back to 100 from 15? Give your answer to 3 significant figures. = 566.667 ~ 0.6
+N: [2] Profits growing 15% a year for 10 years: by what factor? Give your answer to 3 significant figures. = 4.04556 ~ 0.006
+N: [2] 10% down, price falls 6%: how much of your money is left, in %? = 40 ~ 0.16
+N: [2] Prices fell 40% and rents stayed. Price to rent from 30 to? = 18 ~ 0.072
+N: [2] 272 Acts for 2800 miles: miles per Act? Give your answer to 3 significant figures. = 10.2941 ~ 0.06
+C: [1] What starts a bubble is usually | a lie | *something real | the state | a shortage | Displacement.
+C: [2] What turns a fall into a crash is | news | *borrowed money | fear alone | the weather | Calls and forced selling.
+C: [2] Shorting a bubble is dangerous because | it is illegal | *it can rise further while you must pay now | of taxes | it never falls | Staying solvent.
+C: [2] Fund managers follow the crowd because | they believe it | *being wrong alone costs the job | of rules | of fees | Wrong in company.
+C: [2] Price to rent rising from 15 to 30 means | rents doubled | *prices rose far faster than rents | nothing | a shortage | One of them must move.
+C: [2] A bubble can still leave | nothing | *useful things built | only debt | profits | Railways.
+C: [2] The useful question about a high price is | is it too high | *what would have to be true | who says so | when to sell | Then check history.
+X: [2] Loss as a share of your own money with down payment $d$ and a fall $f$? (in d,f) = f/d
+X: [2] Rise needed to recover from a fall of $f$ (as a fraction)? (in f) = f/(1-f)
+Q: [4] Your friend says a certain share is obviously a bubble and wants to bet everything against it. Advise them.
++ being right about value says nothing about timing :: timing|when|right|value
++ shorting: losses unlimited, margin calls, cost to borrow :: unlimited|margin|call|borrow|cost
++ can stay wrong longer than you can pay :: longer|solvent|wait|hold
++ smaller position, options with known loss, or simply stay out :: small|option|limited|stay out|avoid
+A: Being right about the value tells you nothing about when it will happen, and it can double first. Shorting means the loss has no ceiling, and if it rises you must find cash at once, perhaps at the worst moment, besides paying to borrow the shares. The market can stay wrong longer than they can keep paying. If they want to act on the view, a small position, or options where the most they can lose is known, is sensible, and simply owning none of it is a perfectly good way to be right.
+Q: [3] Two things rise 300% in a year: a currency people buy on credit, and the shares of a firm whose profits also rose 300%. Why treat them differently?
++ the second has an income to check against :: income|profit|earnings|check
++ the first has no anchor, only the next buyer :: anchor|next buyer|nothing|greater fool
++ credit makes falls forced; ask who borrowed :: credit|borrow|forced|leverage
+A: The second can be checked against something: if profits really rose as much, the price per unit of profit has not changed, and one can ask whether the profits will last. The first has nothing to anchor it, so its price depends only on the next buyer paying more. And money borrowed to buy means that a fall forces selling, which makes the fall worse, so one asks first who borrowed to pay for it.
