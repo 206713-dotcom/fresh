@@ -1,0 +1,171 @@
+# Fresh Beyond, Structures and Materials, part two.
+
+== se-4-1
+S: In June 2000 a new footbridge opened in London. On the first day tens of thousands of people crossed it, and it began to swing sideways. The people swayed with it to keep their balance, and so pushed it harder. It was closed two days later. Every structure has notes of its own, like a guitar string. An engineer must know them before the wind, the crowd or the ground plays them.
+<<<
+## One mass, one spring
+!def Natural frequency | A mass $m$ on a structure of the stiffness $k$ (newton per metre) swings with $f=\dfrac1{2\pi}\sqrt{\dfrac km}$.
+!thm From the sag alone | If the structure sags by $\delta$ under its own weight, then $f=\dfrac1{2\pi}\sqrt{\dfrac g\delta}\approx\dfrac{0.5}{\sqrt\delta}$ (δ in metres).
+### Proof
+At rest $k\delta=mg$, so $\frac km=\frac g\delta$. The mass has dropped out. $\blacksquare$
+### Worked example 1: will this footbridge dance?
+A footbridge sags by 12 mm under its own weight. People step about twice a second. Is it safe?
+Step 1. $f=\frac1{2\pi}\sqrt{\frac{9.81}{0.012}}=4.55$ Hz.
+Step 2. Walking gives 1.6 to 2.4 Hz, its double (each step has a second beat) up to 4.8 Hz.
+Step 3. 4.55 Hz is out of reach of the first, but not of the second. For many bridges the rule is: stay above 5 Hz or add dampers. Joggers (2.5 to 3 Hz) need a check as well.
+!def Damping | $\zeta$ is the share of the **critical** damping, at which nothing swings any more. Welded steel: 0.5%. Concrete: 1 to 2%. A building in a strong earthquake: 5%.
+!thm Resonance | If the force has just the natural frequency, the swing grows to $\dfrac1{2\zeta}$ times the sag that the same force would cause at rest. If the force is off by the ratio $r=\frac f{f_0}$: $D=\dfrac1{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$.
+!fig {"t":"chart","x":[0,2.5],"y":[0,8],"lx":"r = frequency of the force / own frequency","ly":"","c":[{"f":"1/sqrt((1-x^2)^2+(0.14*x)^2)","col":"red","lab":"7% damping","at":1.03,"dx":58,"dy":2},{"f":"1/sqrt((1-x^2)^2+(0.4*x)^2)","col":"gold","lab":"20%","at":1.2,"dx":36,"dy":-14},{"f":"1/sqrt((1-x^2)^2+(1.4*x)^2)","col":"blue","lab":"70%","at":0.3,"dx":-6,"dy":-16}]} | Slow forces (left) only bend. Fast ones (right) hardly move the mass at all. In between, damping is all that saves you.
+### Worked example 2: ten people hop
+Ten people hop in time on a gym floor with $k=2\cdot10^7$ N/m, $\zeta=1.5\%$, at just its natural frequency. The part of their force that swings is 8 kN. How far does it move, and how strong is the shaking at 5 Hz?
+Step 1. At rest: $\frac{8000}{2\cdot10^7}=0.4$ mm.
+Step 2. Resonance: $\frac1{2\cdot0.015}=33$ times: 13 mm.
+Step 3. Acceleration: $(2\pi f)^2x=(31.4)^2\cdot0.0133=13.1$ m/s²: more than $g$. Loose things jump. In 2011 a tower of 39 floors in Seoul was shaken for ten minutes. Tests later showed the likely cause: some twenty people in a fitness room on the 12th floor.
+### Worked example 3: the cure for London
+A **tuned mass damper** is a small mass on its own spring, tuned to the same note. It swings against the bridge and takes the energy into an oil pot. The London bridge got about 90 dampers of both kinds. How many people start the trouble?
+Step 1. Each person pushes sideways with a force in step with the bridge's speed: $F=c_pv$, with $c_p\approx300$ N·s/m. That is a **negative** damping.
+Step 2. The bridge has $c=2\zeta m\omega=2\cdot0.007\cdot160\,000\cdot6.3=14100$ N·s/m (for one swing form, with 160 t moving at 1 Hz).
+Step 3. If all stood where the bridge moves most, 47 people would cancel it. In truth they are spread out, and the test showed about 160. Below nothing happens, above it grows suddenly. This is no resonance of steps, but a crowd that is led by the bridge.
+## The ground moves
+In an earthquake nobody pushes the building. The ground runs away under it, and the building's own mass is the load.
+!thm Base shear | The force at the foot is $V=m\,S_a(T)$. $S_a$, the greatest acceleration of a swing with the period $T$ (5% damping), is read from the **response spectrum**.
+!key Rule of thumb: $T\approx0.1$ s per floor.
+### Worked example 4: which house falls?
+Mexico City stands on an old lake bed. In 1985 the soft mud swung with a period of 2 s. Which buildings were hit hardest?
+Step 1. $T=0.1n$: a house of 2 floors: 0.2 s. One of 12: 1.2 s. One of 20: 2 s. One of 40: 4 s.
+Step 2. A building near 2 s swings in step with the mud.
+Step 3. A cracked building gets softer and its period longer, so those of 7 to 15 floors moved **into** the resonance. They fell most often. Small old houses and the tallest tower stood nearly unharmed next to them. A building and its ground must be looked at together.
+### Worked example 5: a house on rubber
+A hospital with 5 floors ($T=0.5$ s, $S_a=0.9g$) is put on rubber bearings that make $T=2.5$ s, where $S_a=0.15g$ for this ground. What is won, and what is the price?
+Step 1. The force falls to a sixth.
+Step 2. The bearings move by $x=\frac{S_a}{\omega^2}=\frac{1.47}{(2.51)^2}=0.233$ m.
+Step 3. So the house needs a gap of 30 cm all round, and pipes that bend. On soft mud with 2 s it would be a mistake. On rock it is splendid.
+### Worked example 6: bend, don't break
+It would cost too much to build each house so strong that nothing happens in the greatest earthquake in 500 years. How do we save lives?
+Step 1. Let steel **yield** at chosen places, at the ends of the beams. A steel bar can stretch by 20% before it breaks, and eats energy all the time, like a paper clip bent to and fro.
+Step 2. Then a quarter of the force, or even less, is enough for the design.
+Step 3. "Strong columns, weak beams": if a beam gives way, one floor sags. If the columns of one floor give way, the house falls on it. The house is ruined afterwards, but everybody walks out.
+### Going deeper: the ball in the tower
+Between the 87th and the 92nd floor of the tower Taipei 101 hangs a golden ball of steel with a mass of 660 tonnes, on steel ropes. Visitors may look at it. It is a tuned mass damper. The tower swings with a period of about 7 seconds. In a typhoon the ball swings behind it by a quarter of a period, always pulling back, and presses on eight great oil dampers. In August 2015, in the wind of typhoon Soudelor, it moved a whole metre. For the earthquake it is not much help, being too slow. It was built so that people on the upper floors do not get seasick. Often what limits a high tower is not whether it stands, but whether people like to work in it.
+!exam First get $f$ or $T$. Then compare with what shakes: steps 2 Hz, wind some seconds, earthquakes 0.1 to 1 s on rock. Only then calculate forces.
+>>>
+F: f=\frac1{2\pi}\sqrt{\frac km}=\frac1{2\pi}\sqrt{\frac g\delta} :: own frequency, also from the sag
+F: D=\frac1{\sqrt{(1-r^2)^2+(2\zeta r)^2}} :: how much a force is enlarged
+F: V=mS_a(T) :: force at the foot in an earthquake
+W: "Stiffer is always safer in an earthquake." On rock a stiff house gets the greatest force.
+W: Forgetting that $\delta$ is in metres.
+W: "The London bridge failed because people walked in step." They fell into step because it moved.
+N: [2] A floor sags by 5 mm under its own weight. Find its frequency in Hz. Give your answer to 3 significant figures. = 7.04968 ~ 0.006
+N: [2] A mass of 2000 kg stands on a frame with $k=8\cdot10^5$ N/m. Find $f$ in Hz. Give your answer to 3 significant figures. = 3.1831 ~ 0.006
+N: [2] $\zeta=2\%$. How many times is a force enlarged at resonance? = 25 ~ 0.1
+N: [2] $r=2$, hardly any damping. Find $D$. Give your answer to 3 significant figures. = 0.333333 ~ 0.0006
+N: [2] $r=0.8$, $\zeta=0.1$. Find $D$. Give your answer to 3 significant figures. = 2.53837 ~ 0.006
+N: [2] A building with 3000 t, $S_a=0.3g$. Find the base shear in MN. Give your answer to 3 significant figures. = 8.829 ~ 0.006
+N: [2] About how many floors has a building with $T=1.5$ s? = 15 ~ 0.06
+N: [2] $S_a=2$ m/s² at $T=2$ s. How far does it move, in cm? Give your answer to 3 significant figures. = 20.2642 ~ 0.06
+N: [2] After each full swing 6% of the height is lost. How many swings until it is halved? (not rounded) Give your answer to 3 significant figures. = 11.2023 ~ 0.06
+C: [1] A heavier roof makes the frequency | higher | *lower | the same | zero | $\sqrt{\frac km}$.
+C: [2] You want a machine not to shake the floor. Its support should be | very stiff | *soft, so that the machine runs far above its own frequency | exactly tuned | heavy only | $r\gg1$ gives small $D$.
+C: [2] A tuned mass damper works, because it | adds weight | *swings behind and pulls against the motion | makes it stiffer | stops the wind | A quarter of a period late.
+C: [2] In the 1985 earthquake in Mexico City, the most damage was in houses with | 1 to 2 floors | *7 to 15 floors | 40 floors | all alike | In step with the mud.
+C: [2] Rubber bearings are bad if | the ground is rock | *the ground itself swings slowly | the house is low | it is cold | They move the house into the resonance.
+C: [2] "Strong columns, weak beams" | saves steel | *makes sure that damage happens where it does not bring the house down | looks good | is for the wind only | Choose where it breaks.
+C: [2] Doubling the damping at resonance makes the swing | twice as large | *half as large | a quarter | the same | $\frac1{2\zeta}$.
+X: [2] Frequency of a structure that sags by $d$. (in g,d) = sqrt(g/d)/(2*pi)
+X: [2] $D$ without damping for $r>1$. (in r) = 1/(r^2-1)
+Q: [4] Explain why the bridge in London began to swing only when more than a certain number of people were on it.
++ people push sideways with each step; when it moves they adapt :: sideways|adapt|sway|step
++ their force is in time with the bridge's speed and adds energy :: energy|speed|push
++ the bridge's damping takes energy away :: damp
++ beyond a number the gain is larger than the loss, so it grows :: more than|number|larger|exceed|grow
+A: Everyone who walks pushes a bit sideways. As soon as the bridge moves, people change their steps to keep their balance, and so push in time with its motion. Each person adds some energy, and the damping of the bridge takes some away. With few people the damping wins and all is calm. Above a certain number the people add more than is lost, and the swing grows by itself.
+Q: [3] Why is a tall building not in greater danger than one with 3 floors in an earthquake on rock?
++ tall: long period :: period|slow
++ earthquake on rock: short periods, strong around 0.1 to 0.5 s :: short|fast|quick
++ the ground moves to and fro before the tall one can follow :: follow|before|small force
+A: A tall building swings slowly, with a period of several seconds. An earthquake on rock shakes mostly with short periods, below half a second. The top stays nearly at rest while the ground moves to and fro, and the force is small for its mass. A house of three floors has a period of about 0.3 s, just where the shaking is strongest.
+
+
+== se-4-2
+S: No formula exists for the stress in a car body, a hip joint or a dam. Still engineers know it before the first one is built. The trick is as old as Archimedes: cut it into pieces so small that each one is easy. Each piece is a spring. A car is two million springs. In this lesson you do by hand what the computer does, with two.
+<<<
+## Everything is a spring
+!def Bar element | A bar with the length $L$, area $A$, modulus $E$ between the nodes 1 and 2 is a spring with $k=\dfrac{EA}L$. With the displacements $u_1,u_2$ the forces on its ends are $\begin{pmatrix}f_1\\f_2\end{pmatrix}=k\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\begin{pmatrix}u_1\\u_2\end{pmatrix}$.
+### Proof
+The bar gets longer by $u_2-u_1$ and pulls with $k(u_2-u_1)$. To hold this, the right end needs $f_2=k(u_2-u_1)$ and the left $f_1=-f_2$. $\blacksquare$
+!key Assembly: add the small tables into a large one, each at the rows and columns of its nodes. Then set the fixed displacements to 0, and solve $\mathbf K\mathbf u=\mathbf f$.
+### Worked example 1: two springs by hand
+A steel rod is fixed at node 1. From 1 to 2: $k_a=300$ N/mm. From 2 to 3 it is thinner: $k_b=100$ N/mm. At node 3 pull 600 N. Find all displacements.
+Step 1. Large table: $\begin{pmatrix}300&-300&0\\-300&400&-100\\0&-100&100\end{pmatrix}$. In the middle $300+100$ meet.
+Step 2. $u_1=0$: cross out its row and column. $400u_2-100u_3=0$ and $-100u_2+100u_3=600$.
+Step 3. Add: $300u_2=600$, so $u_2=2$ mm, $u_3=8$ mm. The support: $f_1=-300\cdot2=-600$ N. Right.
+!fig {"t":"draw","h":170,"e":["line 40 40 40 130 ink","line 28 52 40 40 dim","line 28 78 40 66 dim","line 28 104 40 92 dim","line 28 130 40 118 dim","box 40 68 170 34 t","box 210 76 170 18 blue","disc 40 85 5 ink","disc 210 85 5 ink","disc 380 85 5 ink","text 58 56 ink |1","text 210 56 ink |2","text 380 56 ink |3","text 124 126 t |300 N/mm","text 292 126 blue |100 N/mm","arrow 386 85 446 85 red","text 420 72 red |600 N"]} | Two elements, three nodes. The computer does the same with some million rows.
+### Worked example 2: a problem that statics cannot solve
+A rod ($k_a=300$, $k_b=100$ N/mm) is fixed at **both** ends. In the middle node pull with 600 N. Which support carries what?
+Step 1. Only $u_2$ is free: $(300+100)u_2=600$, so $u_2=1.5$ mm.
+Step 2. Left: $300\cdot1.5=450$ N. Right: $100\cdot1.5=150$ N.
+Step 3. "The stiffer path takes more load." With the balance of forces alone you could never find it. For the computer it makes no difference at all.
+### Worked example 3: heat in the same table
+The rod of example 2 (both ends fixed, no pull) gets 40 K warmer. Left part: $L=1$ m. Free it would grow by $\alpha\Delta TL=12\cdot10^{-6}\cdot40\cdot1000=0.48$ mm, and the right part too. How far does the middle move?
+Step 1. Each part pushes on the middle with $k\cdot0.48$: left $+144$ N, right $-48$ N.
+Step 2. $400u_2=96$: $u_2=0.24$ mm to the right.
+Step 3. Force in the left: $300(0.24-0.48)=-72$ N. In the right: $100(-0.24-0.48)=-72$ N. The same in both, as it must be. The minus sign means pressure.
+## Beams, plates, everything
+In a truss the bars stand at an angle. In a plate the pieces are triangles, in a dam they are bricks. What is inside each is guessed: usually a straight line between the nodes, or a parabola.
+!thm Least energy | Of all shapes that the elements allow, the computer finds the one with the least energy $\Pi=\frac12\mathbf u^T\mathbf K\mathbf u-\mathbf f^T\mathbf u$. The true shape has less energy still. So a model of this kind is always **too stiff**: under given forces it bends less than reality.
+### Proof
+Setting all derivatives of $\Pi$ to 0 gives $\mathbf K\mathbf u=\mathbf f$. At the solution $\Pi=-\frac12\mathbf f^T\mathbf u$. The true shape is the best of **all** shapes, the model's the best of fewer. So $-\frac12\mathbf f^T\mathbf u_{\text{true}}\le-\frac12\mathbf f^T\mathbf u$, that is $\mathbf f^T\mathbf u\le\mathbf f^T\mathbf u_{\text{true}}$. $\blacksquare$
+### Worked example 4: is my mesh fine enough?
+A bracket is calculated with three meshes, each with half the size of the last. Deflection: 1.80, 1.95, 1.9875 mm. What is the true value of the model?
+Step 1. Steps: 0.15 and 0.0375: each a quarter of the last. So the error falls with $h^2$.
+Step 2. The rest: $0.0375\left(\frac14+\frac1{16}+\dots\right)=\frac{0.0375}3=0.0125$.
+Step 3. $2$ mm (Richardson's trick). All from below, as the theorem says. The last mesh is 0.6% off.
+### Worked example 5: the stress that never settles
+At a sharp inner corner the same three meshes give 210, 297 and 420 MPa. What is the true value?
+Step 1. Each time it grows by $\sqrt2$. It will go on for ever.
+Step 2. In a sharp corner the stress of an elastic body **is** infinite. There is no true value.
+Step 3. So round the corner in the model as it is in reality, or use the methods for cracks. The deflections are still fine. A beginner believes the red spot. An expert asks whether it stays when the mesh changes.
+### Worked example 6: how long does it take?
+A model has $N=3\cdot10^6$ unknowns. Solving a full table takes $\frac{N^3}3$ operations. Our computer does $10^{12}$ a second. How long? And why does it take only minutes in truth?
+Step 1. $\frac{2.7\cdot10^{19}}3=9\cdot10^{18}$: $9\cdot10^6$ s, $104$ days.
+Step 2. But each node touches only its neighbours. In a row of three million there are about 80 numbers which are not 0. (**Sparse** table.)
+Step 3. Methods that walk downhill to the least energy need some thousand rounds of $80N=2.4\cdot10^8$: some $10^{12}$ operations. Seconds to minutes.
+### Going deeper: the platform that sank
+On 23 August 1991 the concrete base of the oil platform Sleipner A was let down into a Norwegian fjord for a test. There was a deep rumble. Within minutes it was gone, and when it hit the bottom, instruments felt a small earthquake of magnitude 3. The loss was about 700 million dollars. Nobody was hurt. The walls had been calculated with finite elements, but the mesh at one kind of joint was too coarse and badly shaped. The computer gave a shear force that was 47% too low, and the wall got too little steel. A calculation with a better mesh, made afterwards, said that it should fail at a depth of 62 m. It had failed at 65. The second base was worked out while the computers were still under suspicion, by hand methods too. It stands to this day. The lesson is short: always check a computer by a sum on the back of an envelope.
+!exam Write the large table row by row. Test: each row of $\mathbf K$ (before you fix anything) adds up to 0, since moving all nodes together costs nothing.
+>>>
+F: \mathbf K\mathbf u=\mathbf f :: stiffness table times displacements gives forces
+F: k=\frac{EA}L :: stiffness of a bar
+F: \Pi=\frac12\mathbf u^T\mathbf K\mathbf u-\mathbf f^T\mathbf u :: least at the solution
+W: Solving before you fix the supports. The table then has no inverse: the whole thing could fly away.
+W: "The finer mesh always gives a truer stress." Not at a sharp corner.
+W: Believing colours. A picture from a wrong model looks as beautiful as a right one.
+N: [2] Steel rod: $E=210\,000$ N/mm², $A=100$ mm², $L=2000$ mm. Find $k$ in N/mm. = 10500 ~ 42.0
+N: [2] Two springs in a row, 200 and 300 N/mm, one end fixed. Pull 600 N at the other. How far does it move, in mm? = 5 ~ 0.02
+N: [2] The same two springs, fixed at both ends, 600 N at the middle node. How far does it move, in mm? = 1.2 ~ 0.0048
+N: [2] Which force takes the stiffer one, in N? = 360 ~ 1.4
+N: [2] Three springs of 100 N/mm in a row. What stands in the middle of the diagonal of the large table at node 2, in N/mm? = 200 ~ 0.8
+N: [2] Meshes give 4.0, 4.6, 4.75. What do they tend to? = 4.8 ~ 0.019
+N: [2] The number of unknowns is multiplied by 10. By which factor does the time for a full table grow? = 1000 ~ 4.0
+N: [2] Three springs of 100 N/mm in a row, fixed at both ends (nodes 1 and 4). At node 2 pull 300 N. Find $u_2$ in mm. = 2 ~ 0.008
+N: [2] And $u_3$ in mm? = 1 ~ 0.004
+C: [1] The large table is mostly full of | ones | *zeros | negative numbers | stresses | Each node knows only its neighbours.
+C: [2] A model of finite elements under given forces bends | too much | *too little | exactly right | at random | Fewer shapes are allowed.
+C: [2] The load of a structure with several paths goes mostly | through the shortest | *through the stiffest | equally | through the lightest | As in the second example.
+C: [2] A stress that grows with each finer mesh means | a mistake in the program | *a sharp corner, where theory has no finite value | a strong part | too few loads | Round it.
+C: [2] $\mathbf K$ is symmetric, because | bars are straight | *what node 2 feels when 1 moves equals what 1 feels when 2 moves | steel is even | we choose so | Maxwell found it in 1864.
+C: [2] Before fixing the supports, $\mathbf K$ has no inverse, since | it is too large | *the whole body may move freely without any force | it has zeros | springs are weak | Rigid motion costs nothing.
+C: [2] The error falls to a quarter when the mesh is halved. Two more halvings bring it from 1.6% to | 0.4% | 0.8% | *0.1% | 0% | Sixteen times.
+X: [2] Two springs $a$ and $b$ in a row, one end fixed, pull $F$ at the other. How far does it move? (in F,a,b) = F/a+F/b
+X: [2] Both ends fixed, pull $F$ at the middle node. How far does it move? (in F,a,b) = F/(a+b)
+Q: [4] A student shows you a colourful picture of the stresses in a hook. Name four things you would ask before you believe it.
++ do the forces at the supports add up to the load? :: support|balance|add up|equilibrium
++ what happens with a finer mesh? :: finer|mesh
++ are the supports and loads as in reality? :: support|load|real
++ does a rough sum by hand give a similar number; are the units right? :: hand|rough|envelope|unit|estimate
+A: Do the forces at the supports add up to the load? Does the result stay the same with a mesh of half the size, above all at the red spot? Are the hook's supports and loads modelled as they are in reality? Does a rough calculation by hand, say as a bent beam, give a number of the same size, in the same units?
+Q: [3] Why does a rod held at both ends feel stress when it gets warm, although nobody pushes it?
++ it wants to get longer :: longer|expand|grow
++ supports do not let it :: support|fixed|hold
++ so it is pressed together compared with its free length :: press|compress|shorter|force
+A: The warm rod wants to be longer. The supports do not move, so they hold it at its old length. Compared with the length it would like to have, it is pressed together, and that needs a force. If only one end were fixed, it would grow and feel no stress.
