@@ -204,6 +204,24 @@
       <nav class="lect-nav" aria-label="Sections">${prev ? `<a href="#${prev.hash}"><small>Previous section</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.hash}"><small>Next section</small><b>${esc(next.title)}</b></a>` : '<span></span>'}</nav></div>`;
   }
 
+  function vOnePage() {
+    document.title = 'One-page sheets · EcBiz Business';
+    const groups = SECS.map(T => ({ T, list: T.lessons.filter(L => L.sheets.length) })).filter(g => g.list.length);
+    const count = groups.reduce((n, g) => n + g.list.length, 0);
+    view.innerHTML = `<div class="page op-index">${crumbs([['#business', 'Business'], ['', 'One-page sheets']])}
+      <header class="page-head"><p class="kicker">Revision · ${count} lessons</p><h1>One-page sheets</h1><p>Every lesson's one-page summary lives in its On one page section. Pick a lesson to jump straight to it.</p></header>
+      ${groups.map(({ T, list }) => `<section class="op-group" style="${hue(T)}" aria-labelledby="op-sec-${T.n}"><h2 id="op-sec-${T.n}"><small>Section ${T.n}</small> ${esc(T.title)}</h2><div class="op-list">${list.map(L => `<a class="op-row panel" href="#${L.id}/on-one-page" data-one-page-lesson="${L.id}"><b class="op-num">${esc(L.num)}</b><span class="op-title">${esc(L.title)}</span>${ARROW}</a>`).join('')}</div></section>`).join('')}
+    </div>`;
+  }
+  function scrollToOnePage() {
+    const target = $('.notes h2[data-one-page]', view);
+    if (!target) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    const barH = bar && getComputedStyle(bar).position === 'sticky' ? bar.getBoundingClientRect().height : 0;
+    const fn = document.querySelector('.fn-bar');
+    const fnH = fn && !fn.hidden && getComputedStyle(fn).display !== 'none' ? fn.getBoundingClientRect().height : 0;
+    const y = target.getBoundingClientRect().top + window.scrollY - barH - fnH - 12;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+  }
   let CUR = null, cleanups = [];
   function deckHtml(cards) { return cards.length ? `<div class="mini-deck" data-deck><button type="button" class="fc" data-flip><div class="fc-in"><div class="fc-face fc-front"><span class="fc-meta">Key term</span><b></b></div><div class="fc-face fc-back"><span class="fc-meta">Definition</span><span></span></div></div></button><div class="fc-ctl"><button type="button" class="chip" data-deckmove="-1">← Back</button><span class="fc-count"></span><button type="button" class="chip" data-deckmove="1">Next →</button><button type="button" class="chip" data-deckshuffle>Shuffle</button></div></div>` : ''; }
   function deckWire(root, cards) {
@@ -236,7 +254,7 @@
     const T = L.sec, l = L.raw; store.set('biz.last', L.id);
     document.title = `${L.title} · EcBiz Business`;
     const secs = [...l.concepts.map(c => c.lead), L.sheets.length && 'On one page', L.rev.length && 'Key points', L.cmp.length && 'Weigh it up', 'Exam tip', L.syl.length && 'What the syllabus asks'].filter(Boolean);
-    let n = 0; const H = t => `<h2 id="sec-${++n}" data-secno="${n}"><i>${n}</i><span>${esc(t)}</span></h2>`;
+    let n = 0; const H = t => `<h2 id="sec-${++n}" data-secno="${n}"${t === 'On one page' ? ' data-one-page="1"' : ''}><i>${n}</i><span>${esc(t)}</span></h2>`;
     const isDone = done.has(L.id);
     const figs = Models.list(L.id);
     view.innerHTML = `<div class="lecture biz-lecture" style="${hue(T)}"><aside class="rail side" aria-label="Lessons in this section"><div class="rail-box panel"><h4>Section ${T.n}</h4>${T.lessons.map(x => `<a href="#${x.id}" class="${x === L ? 'is-on' : ''}${done.has(x.id) ? ' is-done' : ''}"><b>${x.num}</b><span>${esc(x.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${T.hash}" style="grid-template-columns:1fr">Section ${T.n} overview</a><a href="#business" style="grid-template-columns:1fr">All sections</a></div></aside>
@@ -694,7 +712,7 @@
     if (h === 'pastpapers') return '';
     const head = h.split('/')[0];
     if (['practice', 'business', 'models', 'films', 'terms', 'flashcards'].includes(head)) return head;
-    return TOP[h] || BY[h] ? 'business' : '';
+    return (h === 'one-page-sheets' || TOP[h] || BY[h] || BY[h.split('/')[0]]) ? 'business' : '';
   }
   function updateNav(h) {
     const target = navTarget(h);
@@ -720,6 +738,7 @@
     if (h === 'enter') { replaceHash('start'); }
     updateNav(h); FreshNav.page();
     if (!h || h === 'start' || h === 'enter') { vBoard(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    const onePageLesson = /^l\d+-\d+\/on-one-page$/.test(h) ? BY[h.slice(0, -12)] : null;
     let handled = true;
     if (h === 'business') vBoard(); else if (h === 'models') vModels(); else if (h === 'films') vFilms(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'diagnostic') { document.title = 'Diagnostic test · EcBiz Business'; const stop = window.BizDiagnostic && window.BizDiagnostic.mount(view); if (typeof stop === 'function') cleanups.push(stop); } else if (h === 'record') vRecord(); else if (h === 'practice') vPractice(1); else if (h === 'practice/p2') vPractice(2); else if (/^practice\/case\/P[12]_[A-Z0-9_]+$/.test(h)) vPractice(+h[15], h.slice(14)); else if (h === 'tools') vTools(); else if (h === 'pastpapers' || h === 'tool/pastpapers') vPastPapers();
     else if (h === 'export' || h === 'sources' || h === 'help' || h.indexOf('info/') === 0) {
@@ -744,11 +763,13 @@
       if (typeof stop === 'function') cleanups.push(stop);
     }
     else if (h.startsWith('tool/')) { const rest = h.slice(5); if (knownTool(toolName(rest))) vTool(rest); else handled = false; }
-    else if (TOP[h]) vSection(TOP[h]); else if (BY[h]) vLesson(BY[h]); else handled = false;
+    else if (h === 'one-page-sheets') vOnePage();
+    else if (TOP[h]) vSection(TOP[h]); else if (BY[h]) vLesson(BY[h]); else if (onePageLesson) vLesson(onePageLesson); else handled = false;
     /* Anything that matches no route lands on the first page with the canonical
        hash in the address bar, never an empty shell. */
     if (!handled) { replaceHash('start'); updateNav('start'); vBoard(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
 
+    if (onePageLesson) { scrollToOnePage(); requestAnimationFrame(scrollToOnePage); setTimeout(() => { if (location.hash === '#' + h) scrollToOnePage(); }, 200); return; }
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
