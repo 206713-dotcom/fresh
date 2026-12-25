@@ -56,9 +56,9 @@
         checklist: 'tool/checklist', practice: 'practice', mocks: 'tool/mocks', films: 'films', progress: 'tool/progress',
         sections: 'business', lessons: 'business', glossary: 'terms', terms: 'terms', videos: 'films', flashcards: 'flashcards',
         quiz: 'quiz', tools: 'tools', models: 'models', record: 'record', review: 'tool/review', marker: 'tool/marker',
-        papers: 'tool/papers', pastpapers: 'pastpapers', boss: 'tool/boss', 'boss-battle': 'tool/boss', focus: 'tool/focus', themes: 'tool/focus',
+        papers: 'tool/papers', pastpapers: 'pastpapers', boss: 'tool/boss', 'boss-battle': 'tool/boss', focus: 'tool/focus', themes: 'tool/themes',
         achievements: 'tool/achievements', drill: 'tool/drill', compare: 'tool/compare', sheets: 'tool/sheets',
-        home: 'start', main: 'start', overview: 'start'
+        home: 'start', main: 'start', overview: 'start', shop: 'tool/themes', mistakes: 'tool/review'
       };
       var h = decodeURIComponent(location.hash.slice(1)), hc = /^checklist\/(\d+)$/.exec(h);
       dest = hc ? 'tool/checklist/' + hc[1] : Object.prototype.hasOwnProperty.call(hmap, h) ? hmap[h] : 'start';
