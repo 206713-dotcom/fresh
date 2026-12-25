@@ -46,7 +46,7 @@ test('org chart: supervisor boxes have a clear gap and the span label is below t
 
 test('phone-width model canvases keep their labels apart', () => {
   const models = read('learn/site/models.js');
-  assert.match(models, /i % 2 \? 40 : 10/, 'cash-flow balances stagger on narrow canvases');
+  assert.match(models, /\(small \? moneyK : money\)/, 'cash-flow balances use compact labels on narrow canvases so they stay apart');
   assert.match(models, /'Cost of\\nsales', 'Gross\\nprofit'/, 'income statement steps wrap to two lines on phones');
   assert.match(models, /\['Intro', 'Growth', 'Maturity', 'Decline'\]/, 'life-cycle stages shorten on phones');
 });

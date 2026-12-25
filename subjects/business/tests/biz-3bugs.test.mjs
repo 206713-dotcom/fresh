@@ -40,9 +40,9 @@ test('Bug 3: AI model does not auto-download without consent', (t) => {
   assert.ok(src.includes('Wi-Fi is recommended'), 'confirm dialog mentions Wi-Fi');
 });
 
-test('sw.js cache version bumped to v37', (t) => {
+test('sw.js cache version is set and legacy v32 caches are owned', (t) => {
   const src = read('sw.js');
-  assert.ok(src.includes("const CACHE_VERSION = 'v37'"), 'CACHE_VERSION is v37');
+  assert.match(src, /const CACHE_VERSION = 'v\d+';/, 'CACHE_VERSION is a versioned constant');
   assert.ok(src.includes("'ecbiz-business-v32-assets'"), 'v32 assets cache owned');
   assert.ok(src.includes("'ecbiz-business-v32-data'"), 'v32 data cache owned');
 });

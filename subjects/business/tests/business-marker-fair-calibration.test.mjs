@@ -103,7 +103,12 @@ test('Harrowfield feedback is consistent: no "what to improve" line contradicts 
     if (a.score >= a.max) assert.ok(!/0\/|capped|missing|lacks/i.test(a.feedback || ''), `${k} full marks but feedback says: ${a.feedback}`);
   }
   if (r.totalScore === r.maxMarks) assert.ok(!r.improvements.some(t => /Rule Cap|Capped to 0|Extend causal|Apply distinct/i.test(t)), 'full marks with a contradictory improvement: ' + r.improvements.join(' | '));
-  assert.ok(r.paragraphAudits.length >= 3 && r.paragraphAudits.every(p => p.k_score && p.app_score && p.an_score), 'each Harrowfield paragraph is credited K + App + An');
+  assert.ok(r.paragraphAudits.length >= 3, 'all Harrowfield paragraphs are audited');
+  const bodyPoints = r.paragraphAudits.filter(p => p.role !== 'conclusion');
+  assert.ok(bodyPoints.length >= 2 && bodyPoints.every(p => p.k_score && p.app_score && p.an_score),
+    'each Harrowfield body paragraph is credited K + App + An');
+  const conclusion = r.paragraphAudits.find(p => p.role === 'conclusion');
+  assert.ok(conclusion && conclusion.eval_score > 0, 'Harrowfield conclusion is credited for evaluation');
 });
 
 test('cheating shapes stay low: keyword stuffing, case copy dressed with "because", copy with token own sentences, generic theory, connective waffle', () => {

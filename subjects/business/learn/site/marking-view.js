@@ -323,8 +323,28 @@
       ? host : host.querySelector('[data-bm-live]');
     if (live) live._bmOpts = opts;
     const source = typeof opts.source === 'string' ? host.querySelector(opts.source) : opts.source;
+    let timer = 0;
     function sourceText() {
       return source && source.value != null ? String(source.value) : undefined;
+    }
+    /* The live preview only needs redrawing when it is visible (panel open)
+       and there is something to highlight (at least one AO switched on). */
+    function shouldRefresh() {
+      if (!live || !live.open) return false;
+      return AO_ORDER.some(function (ao) { return !!state.enabled[ao]; });
+    }
+    function refreshNow() {
+      if (!shouldRefresh()) return;
+      refreshLive(host, sourceText());
+    }
+    function flush() {
+      if (timer) { clearTimeout(timer); timer = 0; }
+      refreshNow();
+    }
+    function schedule() {
+      if (!shouldRefresh()) return;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () { timer = 0; refreshNow(); }, 150);
     }
     function onClick(e) {
       if (!e.target || typeof e.target.closest !== 'function') return;
@@ -337,12 +357,23 @@
       refreshLive(host, sourceText());
       if (typeof opts.onChange === 'function') opts.onChange(getEnabled());
     }
-    function onInput() { refreshLive(host, sourceText()); }
+    function onInput() { schedule(); }
+    function onBlur() { flush(); }
+    function onToggle() { if (live && live.open) flush(); }
     host.addEventListener('click', onClick);
-    if (source && typeof source.addEventListener === 'function') source.addEventListener('input', onInput);
+    if (live && typeof live.addEventListener === 'function') live.addEventListener('toggle', onToggle);
+    if (source && typeof source.addEventListener === 'function') {
+      source.addEventListener('input', onInput);
+      source.addEventListener('blur', onBlur);
+    }
     return function unwire() {
+      if (timer) { clearTimeout(timer); timer = 0; }
       host.removeEventListener('click', onClick);
-      if (source && typeof source.removeEventListener === 'function') source.removeEventListener('input', onInput);
+      if (live && typeof live.removeEventListener === 'function') live.removeEventListener('toggle', onToggle);
+      if (source && typeof source.removeEventListener === 'function') {
+        source.removeEventListener('input', onInput);
+        source.removeEventListener('blur', onBlur);
+      }
     };
   }
 
