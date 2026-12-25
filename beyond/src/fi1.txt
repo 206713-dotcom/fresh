@@ -1,0 +1,501 @@
+# Fresh Beyond, Finance.
+
+== fi-1-1
+S: Would you rather have £100 today or £105 in a year? In this small question sits the whole of finance: every mortgage, every share, every pension, and the fight about the climate. Whoever can answer it properly will never again be talked into a bad loan.
+<<<
+This course explains how money matters are worked out. It is not advice on what to buy.
+## The price of time
+!thm Compound interest | $FV=PV(1+r)^t$. Backwards: $PV=\frac{FV}{(1+r)^t}$. Paid $m$ times a year: $\left(1+\frac rm\right)^{mt}$; without a break $e^{rt}$.
+### Worked example 1: early or late
+Ann puts away £2000 a year from 20 to 29 and then no more. Ben does so from 30 to 59. Both get 7%. Who has more at 60?
+Step 1. Ann at 30 (each payment at the end of the year): $2000\cdot\frac{1.07^{10}-1}{0.07}=27\,633$. Then 30 years: $\cdot7.612=210\,300$.
+Step 2. Ben: $2000\cdot\frac{1.07^{30}-1}{0.07}=188\,900$.
+Step 3. Ann paid 20 000, Ben 60 000, and Ann has more. Time does the work.
+### Worked example 2: "only 2% a month"
+A card asks 2% a month. What is that a year? How long until a debt of £1000 has doubled?
+Step 1. $1.02^{12}-1=26.8$%, not 24.
+Step 2. $\frac{\ln2}{\ln1.02}=35$ months. The same power that made Ann rich, turned round.
+Step 3. So the law demands the **APR**, the true yearly rate. Compare only this.
+## Payments in a row
+!thm Annuity | The same amount $C$ at the end of each of $n$ years is worth today $PV=C\,\frac{1-(1+r)^{-n}}r$. For ever: $\frac Cr$. Growing by $g$ for ever: $\frac C{r-g}$.
+### Proof
+For ever: put $\frac Cr$ in the bank: it yields $C$ each year and never gets less. "For $n$ years" is "for ever from now" minus "for ever from year $n$ on": $\frac Cr-\frac Cr(1+r)^{-n}$. $\blacksquare$
+### Worked example 3: a house
+£200 000 at 4.8% a year (0.4% a month) for 25 years. Find the monthly payment, and what one pays in all. How much of the first payment is interest?
+Step 1. $C=\frac{200\,000\cdot0.004}{1-1.004^{-300}}=1146$.
+Step 2. $1146\cdot300=£343\,800$: nearly the price of the house once more, a good 70%.
+Step 3. First month: $800$ of 1146 are interest. That is why the debt hardly moves at first. £100 more a month: three and a half years less and £23 000 saved.
+!fig {"t":"chart","x":[0,26],"y":[0,215],"h":290,"lx":"years","ly":"still owed, £1000","xt":[[5,"5"],[10,"10"],[20,"20"],[25,"25"]],"yt":[[100,"100"],[200,"200"]],"c":[{"f":"200*exp(12*x*log(1.004))-1.146*(exp(12*x*log(1.004))-1)/0.004","from":0,"to":25,"col":"red"},{"f":"200-8*x","from":0,"to":25,"col":"dim","dash":1}],"pts":[{"x":16.05,"y":100,"lab":"half, after 16 years","dx":8,"dy":-12,"drop":1}]} | The debt bends: in the first years one pays mostly interest. Dashed: if it went in a straight line.
+## Is it worth it?
+!def Net present value | $NPV=-I+\sum\frac{C_t}{(1+r)^t}$. Do it if $NPV>0$, with $r$ = what one would get elsewhere at the same risk.
+### Worked example 4: solar panels
+£6000 today; saves £600 a year for 20 years. Find the NPV at 4% and 8%. At which rate is it zero (IRR)?
+Step 1. 4%: $600\cdot13.59=8154$: $+2154$.
+Step 2. 8%: $600\cdot9.818=5891$: $-109$.
+Step 3. In between: $r=7.75$%. This is the true "return". "Pays for itself in 10 years" says nothing about the 10 years after.
+### Worked example 5: the trap in the percentages
+Project A: 100 → 150 in a year. B: 1000 → 1300. You can do only one; money costs 10%. Which?
+Step 1. IRR: 50% against 30%.
+Step 2. NPV: $36.4$ against $\frac{1300}{1.1}-1000=182$.
+Step 3. B. One cannot eat per cents. (If you can do ten of A, then A.)
+### Worked example 6: a lottery win
+"One million!": paid as £40 000 a year for 25 years, the first today. What is it worth at 5%?
+Step 1. $40\,000\left(1+\frac{1-1.05^{-24}}{0.05}\right)=40\,000\cdot14.80$.
+Step 2. £592 000. A good 40% less than the headline.
+### Going deeper: the shares that paid until 2015
+Clay tablets from Sumer already know interest; the word for it, *mash*, is also that for a calf: whoever lends a herd gets it back with young. Aristotle found that unnatural in money, since coins do not breed; the church forbade it; Dante put the usurers in a ring of hell where fire falls on them. The merchants helped themselves with bills of exchange, and Fibonacci, the man with the rabbits, in his book of 1202 worked out what future payments are worth **today**, as the first in Europe. In 1648 a Dutch water board sold a paper written on goatskin for 1000 guilders to mend a dyke. It pays for ever. In 2015 a man from Yale, to whose library it belongs, came to Utrecht and collected twelve years of interest: 136 euros and 20 cents. For the dyke is still there, and so is the board. In 1751 England put its old debts together into *consols*, with interest for ever. Their owners are what the uncles in novels live on ("four per cents"). A paper that pays £3 for ever is worth at 3% £100; at 6% £50. The last ones were paid back by the state in 2015, two hundred and sixty-four years later.
+!exam Draw a line with the years on it and put each payment in its place before you calculate. Most mistakes are one year out.
+>>>
+F: PV=\frac{FV}{(1+r)^t} :: tomorrow in today's money
+F: PV=C\,\frac{1-(1+r)^{-n}}r :: the same payment n times
+F: PV=\frac C{r-g} :: growing for ever
+F: NPV=-I+\sum\frac{C_t}{(1+r)^t} :: do it if above zero
+W: Adding up payments of different years without discounting.
+W: 2% a month = 24% a year.
+W: Choosing by the highest percentage instead of by the NPV.
+N: [1] £500 at 6% for 10 years. How many £? Give your answer to 3 significant figures. = 895.424 ~ 0.6
+N: [2] What are £1000 in 8 years worth today at 5%, in £? Give your answer to 3 significant figures. = 676.839 ~ 0.6
+N: [2] £50 a year for ever at 4%: value in £? = 1250 ~ 5.0
+N: [2] The first payment £30 in a year, growing by 2%, $r=7\%$: value in £? = 600 ~ 2.4
+N: [2] £3000 a year for 10 years at 6%: value today in £? Give your answer to 3 significant figures. = 22080.3 ~ 60.0
+N: [2] A loan of £10 000 at 1% a month, 24 payments. How many £ each? Give your answer to 3 significant figures. = 470.735 ~ 0.6
+N: [2] 0.9% a month: find the APR in %. Give your answer to 3 significant figures. = 11.351 ~ 0.06
+N: [2] Invest 500, get 300 and 300 in the two years after, $r=8\%$. Find the NPV. Give your answer to 3 significant figures. = 34.9794 ~ 0.06
+N: [2] In how many years does money double at 3.5% (exact)? Give your answer to 3 significant figures. = 20.1488 ~ 0.06
+C: [1] If the rate rises, the value today of a payment tomorrow | rises | *falls | stays | doubles | One divides by more.
+C: [1] £100 a year for ever costs at 5% | £500 | *£2000 | £10 000 | without end | 100/0.05.
+C: [2] In the first years of a mortgage one pays mostly | debt | *interest | fees | tax | The debt is still large.
+C: [2] "0% finance on this sofa!" The interest | is really zero | *is mostly in the price | is paid by the state | comes later | Ask for the price in cash.
+C: [2] The more often interest is added, the more one gets, up to the limit | without end | *$e^{rt}$ | $2^{t}$ | $1+rt$ | Continuous.
+C: [2] What discount rate does one take for a risky project? | that of the savings book | *what equally risky things yield elsewhere | 0 | what one likes | Opportunity cost.
+C: [2] Money already spent on a project counts in the decision whether to go on | fully | half | *not at all | with interest | Sunk cost.
+X: [2] A payment $C$ in a year, then growing by $g$ for ever, rate $r$. Find the value two years **before** the first payment. (in C,r,g) = C/((r-g)*(1+r))
+X: [2] $A$ is put by at the end of each year for $n$ years at rate $r$. How much is there at the end? (in A,n,r) = A*((1+r)^n-1)/r
+Q: [4] A friend can pay £900 now for a laptop or £85 a month for 12 months. Say how you would find out which is better, and what else counts.
++ sum of the payments 1020 is more, but later :: 1020|sum|total
++ find the monthly rate at which both are equal / present value :: present value|discount|rate|equal
++ compare with one's savings or other loan rates :: compare|savings|elsewhere|APR|other loan
++ also: is money needed, risk of not paying :: need|risk|miss|fee|cash
+A: The 12 payments make £1020 in all, but come later. I look for the monthly rate at which their present value is £900: about 2% a month, that is some 27% a year. That is more than I should get on savings, so I pay at once if I have the money. If not, I compare with other loans, and ask what happens if I miss a payment.
+Q: [3] Explain why "for ever" has a finite price.
++ later payments are worth less and less :: less|later|discount
++ the sum converges :: converg|sum|geometric|finite
++ C/r in the bank yields C for ever :: bank|yield|C/r|interest
+A: The farther away a payment, the less it is worth today; £100 in 100 years at 5% is worth 76p. The sum of these ever smaller values is finite. One can also see it directly: whoever puts C/r into the bank gets C each year and never touches the capital.
+
+
+== fi-1-2
+S: "I used to think that if there was reincarnation, I wanted to come back as the president or the pope. But now I would like to come back as the bond market. You can intimidate everybody." So said an adviser of President Clinton. In 2022 the bond market threw out a British prime minister within 45 days. What is this animal?
+<<<
+## A loan that one can sell
+!def Bond | Someone borrows the **face value** (say 100), pays a fixed **coupon** each year, and 100 back at the end. One can sell it on. Its price moves; the coupon does not.
+!thm Price | $P=\sum_{t=1}^n\frac c{(1+y)^t}+\frac{100}{(1+y)^n}$, with the **yield** $y$ = what the market asks now.
+### Worked example 1: why does it fall when rates rise?
+A bond with 3% for 10 years. Find its price at a yield of 3%, 5%, 1%.
+Step 1. 3%: 100.
+Step 2. 5%: $3\cdot7.722+61.39=84.6$.
+Step 3. 1%: $119$.
+Step 4. Nobody buys a paper with 3% at 100 if new ones pay 5. So it gets cheaper until it yields 5 as well.
+!fig {"t":"chart","x":[0,10.5],"y":[0,245],"h":300,"lx":"yield, %","ly":"price","xt":[[3,"3"],[5,"5"],[8,"8"]],"yt":[[50,"50"],[100,"100"],[200,"200"]],"c":[{"f":"3*(1-(1+x/100)^(-30))/(x/100)+100*(1+x/100)^(-30)","from":0.1,"to":10,"col":"red","lab":"30 years","at":0.9,"dx":44,"dy":-8},{"f":"3*(1-(1+x/100)^(-2))/(x/100)+100*(1+x/100)^(-2)","from":0.1,"to":10,"col":"blue","lab":"2 years","at":8,"dx":0,"dy":-12}],"pts":[{"x":3,"y":100,"lab":"","dx":0,"dy":0}]} | Both pay 3%. The long one swings far more. And the curve is bent, which is good for the owner.
+## How sensitive?
+!thm Duration | $D=\frac1P\sum t\cdot PV(C_t)$ is the average time until the money comes. $\frac{\Delta P}P\approx-\frac D{1+y}\Delta y$.
+### Proof
+Differentiate each term: $\frac{d}{dy}(1+y)^{-t}=-t(1+y)^{-t-1}$. Add up and divide by $P$. $\blacksquare$
+### Worked example 2: two bonds
+(a) Zero coupon, 30 years. (b) 3% coupon, 2 years, $y=3\%$. Rates rise by one point. Estimate the losses.
+Step 1. (a) $D=30$: $-\frac{30}{1.03}=-29\%$. Exactly: $\left(\frac{1.03}{1.04}\right)^{30}-1=-25.2$%.
+Step 2. (b) $D=1.97$: $-1.9\%$.
+Step 3. "Safe as a government bond" is right about being **paid**. It is not right about the price in between.
+### Worked example 3: a bank falls over a sum
+Silicon Valley Bank had 120 billion in long bonds with 1.6% and a duration of about 5.6 years; its own capital was 16 billion. In 2022 rates rose by some 2.5 points. What was left?
+Step 1. $120\cdot\frac{5.6\cdot2.5}{100}=16.8$ billion lost.
+Step 2. Its capital was gone, on paper. As long as nobody asked, nobody saw. In March 2023 they asked: 42 billion were withdrawn in one day, by phone.
+Step 3. It had made the oldest mistake: to borrow short and lend long, without a guard.
+## Will they pay?
+!thm Credit | If one gets 100 with the chance $1-p$ and $100R$ with $p$, then the fair price for one year is $\frac{100(1-p+pR)}{1+r}$. The extra yield is about $p(1-R)$.
+### Worked example 4: read the fear off the price
+A one-year paper pays 100 and costs 90; safe rate 3%; in a crash one gets back 40%. How likely does the market think a crash is?
+Step 1. $90\cdot1.03=92.7=100(1-0.6p)$.
+Step 2. $p=12.2$%. (With a reward for the risk in it as well, so rather less.)
+### Worked example 5: out of bad make good?
+100 loans, each fails with 5%, all is lost then. One makes slices: the first 10 losses are borne by slice C, the next by B, A only from the 21st on. How safe is A if the failures are independent? And if in a crisis all fail with 25%?
+Step 1. Expected 5, spread $\sqrt{100\cdot0.05\cdot0.95}=2.18$. For 21 it takes over 7 spreads: practically never. "AAA".
+Step 2. In a crisis: expected 25, spread 4.3: A is hit with about 85%.
+Step 3. Nothing was wrong with the sum. Wrong was the word **independent**: all the houses stood in the same country. This is how 2008 began.
+### Worked example 6: what the curve knows
+One year yields 5%, two years yield 4% a year. What rate does the market expect for the second year?
+Step 1. $1.04^2=1.05(1+f)$: $f=3.01$%.
+Step 2. If long rates lie below short ones, the market expects cuts, and that mostly means: a slump. Before nearly every American recession since 1955 the curve stood on its head. In 2022 as well, and then none came for a long time. A rule is no law.
+### Going deeper: forty-five days
+On 23 September 2022 the new British government announced tax cuts for 45 billion, without saying how it would pay. Within days the yield of 30-year bonds jumped from 3.7 to over 5%. That would have been unpleasant. But there was something that hardly anyone in the government had heard of. Pension funds had insured themselves against **falling** rates with borrowed money. Now they had to pay in cash, at once. To get cash they sold what they had: long bonds. So these fell further, and they had to pay more, and sell more. A spiral. On the Wednesday morning someone from the Bank of England was told that by the afternoon there would be nobody left to buy; a few hours more, and funds would fall in rows. At eleven o'clock the Bank said that it would buy, as much as was needed. The fall stopped within minutes. The bank had promised up to 65 billion; it needed 19. The finance minister had to go after 38 days, the prime minister after 45. A newspaper had set up a camera in front of a lettuce with a wig, to see which would last longer. It was the lettuce. No army, no party and no court had done it. Only lenders who asked: and will we get that back?
+!exam Price and yield are the two ends of a seesaw. Always say which one you mean: "bonds fell" means the **price**.
+>>>
+F: P=\sum\frac c{(1+y)^t}+\frac{100}{(1+y)^n} :: price
+F: \frac{\Delta P}P\approx-\frac D{1+y}\Delta y :: duration
+F: 1+f=\frac{(1+y_2)^2}{1+y_1} :: rate hidden in the curve
+W: "Rates rise, so my old bond yields more." It gets cheaper.
+W: Taking the coupon for the yield.
+W: Multiplying chances as if things were independent.
+N: [1] A zero bond pays 100 in 5 years, yield 4%. Find the price. Give your answer to 3 significant figures. = 82.1927 ~ 0.06
+N: [2] 6% coupon, 3 years, yield 4%. Find the price. Give your answer to 3 significant figures. = 105.55 ~ 0.6
+N: [2] A zero bond for 7 years costs 80. Find the yield in %. Give your answer to 3 significant figures. = 3.23912 ~ 0.006
+N: [2] $D=8,y=4\%$, rates fall by 0.5 points. By about how many % does the price rise? Give your answer to 3 significant figures. = 3.84615 ~ 0.006
+N: [2] Two years, coupon 10, $y=10\%$, price 100. Find the duration in years. Give your answer to 3 significant figures. = 1.90909 ~ 0.006
+N: [2] 4% chance of failure, 50% comes back. What extra yield in % is roughly fair? = 2 ~ 0.008
+N: [2] $y_1=3\%,y_2=4\%$. Find the rate for the second year in %. Give your answer to 3 significant figures. = 5.00971 ~ 0.006
+N: [2] A bond bought at 95 pays 4 and is sold after a year at 98. Find the return in %. Give your answer to 3 significant figures. = 7.36842 ~ 0.006
+N: [2] A share of 2% is expected to fail in each of 5 years. How likely does it survive all, in %? Give your answer to 3 significant figures. = 90.3921 ~ 0.06
+C: [1] When yields rise, bond prices | rise | *fall | stay | swing at random | Seesaw.
+C: [1] A bond trades above 100 if its coupon is | below the yield | *above the yield | equal | zero | One pays for the plus.
+C: [2] The longest duration at the same term has a bond with | a high coupon | *no coupon | a short term | a high yield | All comes at the end.
+C: [2] A state that is trusted pays less interest, since lenders | like it | *ask for less for the risk | must | get tax off | $p(1-R)$.
+C: [2] Rating agencies were paid by those who sold the papers. This is | fair | *a conflict of interest | a law of nature | forbidden everywhere | The referee paid by one team.
+C: [2] Who has to pay £10m in 5 years sleeps best with bonds of a duration of | 1 year | *5 years | 30 years | any | Price and reinvestment then cancel out.
+C: [2] If a firm goes bankrupt, the order is | shareholders first | *lenders before shareholders | all alike | the boss first | So shares yield more on average.
+X: [2] A bond pays $c$ a year for ever, yield $y$. Find the price. (in c,y) = c/y
+X: [2] One-year paper: 100 with chance $1-p$, else nothing, safe rate $r$. Find the fair price. (in p,r) = 100*(1-p)/(1+r)
+Q: [4] Explain to a pupil why old bonds lose value when the central bank raises its rate, with a number.
++ coupon is fixed :: fixed|coupon
++ new bonds pay more :: new|more|higher
++ price falls until the yield is the same :: price|until|yield|same
++ example with numbers :: 100|95|%|e.g.|example
+A: A bond pays, say, £3 a year on £100, fixed. If the rate rises, new ones pay £5. Nobody gives £100 for the old one any more. Its price must fall until £3 a year and the £100 at the end yield 5% as well; for 10 years that is about £85. Whoever keeps it to the end still gets £100. Whoever must sell now has lost 15.
+Q: [3] Why did "independent" matter so much in 2008?
++ slices look safe if failures are independent :: independent|slice|safe|average
++ house prices fell everywhere at once :: same time|everywhere|together|house|correlat
++ then the safe slice is hit as well :: safe|AAA|hit|top
+A: If loans fail independently, there are always about as many failures, and the top slice is practically never touched. But all hung on the same thing: house prices in the whole country. When these fell, very many failed at the same time, and the losses went right up into the slices that had been thought quite safe. They lay in banks all over the world.
+
+
+== fi-2-1
+S: A blindfolded monkey throwing darts at the stock market page would do as well as the experts, wrote a professor in 1973. It was meant as a joke. Then people measured: over fifteen years about nine out of ten professional funds do worse than the plain average of the market. There is a reason for it.
+<<<
+## A slice of the future
+!def Share | A part of a firm: a vote, and a claim to what is left when all others have been paid. One can lose no more than one paid.
+!thm Gordon | If the dividend $D$ (next year) grows by $g$ for ever and one asks for the return $r$: $P=\frac D{r-g}$.
+### Worked example 1: a small word of doubt
+$D=£4$, $r=8\%$. Find $P$ for $g=5\%$ and $g=4\%$. And for $g=6\%$?
+Step 1. $\frac4{0.03}=£133$; $\frac4{0.04}=£100$; $\frac4{0.02}=£200$.
+Step 2. One point less hope, and a quarter is gone, though this year the firm earned exactly as much. That is why prices jump so much on so little news.
+Step 3. Turned round: $r=\frac DP+g$: dividend yield plus growth.
+### Worked example 2: price per profit
+Firm A: price 60, profit 4 per share. B: 60 and 1. Is A cheaper?
+Step 1. P/E: 15 and 60.
+Step 2. If B's profit grows by 40% a year, then after 5 years it is $1.4^5=5.38$, more than A's.
+Step 3. A high P/E means: a lot of hope is paid for already. The question is never "is it a good firm?" but "is it **better than people think**?"
+## Can one beat the market?
+!key **Efficient market** (Fama, 1970). If it were known that a share will rise tomorrow, all would buy today, and it would have risen **today**. So all that is known is in the price already, and only news moves it, which by definition nobody knows. Prices wander at random.
+!fig {"t":"chart","x":[0,40],"y":[82,128],"h":290,"lx":"weeks","ly":"price","xt":[[10,"10"],[20,"20"],[30,"30"]],"yt":[[100,"100"]],"c":[{"p":[[0,100],[1,101.8],[2,100.9],[3,103.1],[4,102],[5,99.6],[6,100.7],[7,98.2],[8,96.9],[9,98.8],[10,101],[11,103.6],[12,102.5],[13,105.2],[14,107.9],[15,106.4],[16,108.8],[17,111.2],[18,109.1],[19,107.6],[20,110.3],[21,112.9],[22,115.4],[23,113.8],[24,111],[25,108.3],[26,110],[27,107.2],[28,105.1],[29,107],[30,109.9],[31,112.4],[32,110.8],[33,113.5],[34,116.6],[35,118.9],[36,117],[37,119.7],[38,117.8],[39,115.1],[40,117.3]],"col":"red"}]} | Up-trend, resistance, double top? This is a made-up coin-tossing curve. Our eyes find patterns everywhere.
+### Worked example 3: ten heads in a row
+1000 fund managers, each beats the market in a year with 50%. How many do so for ten years running by pure chance?
+Step 1. $\frac{1000}{1024}\approx1$.
+Step 2. He will be on the cover of a magazine and write a book about his method.
+Step 3. So never ask "has he been good?" but "how many started?"
+### Worked example 4: the only thing that is certain
+£10 000 for 40 years at 6% before costs. (a) index fund with 0.1%, (b) fund with 1.6%. Find the final sums.
+Step 1. (a) $1.059^{40}=9.90$: £$99000$.
+Step 2. (b) $1.044^{40}=5.60$: £$56000$.
+Step 3. "Only one and a half per cent" ate up more than 40%. Before costs all together earn just the market, so after costs the expensive ones **must** on average earn less (Sharpe, 1991). That is arithmetic, not theory.
+!key **And yet.** If all believed in it, nobody would look any more, and prices would be wrong. There are bubbles: whoever bought in Tokyo in 1989 had to wait for 34 years. Shiller: prices swing far more than the dividends that followed can explain. In 2013 Fama and Shiller got the Nobel Prize **together**. Both are partly right: hard to beat does not mean right.
+## Bubbles
+### Worked example 5: the greater fool
+A tulip bulb costs 1000 guilders, and you know that it is worth 10. When do you buy it all the same?
+Step 1. If you believe that you can sell it tomorrow for 1100, to someone who thinks just the same.
+Step 2. This can go well for long, and it is even sensible, until the last one looks round and there is nobody behind him.
+Step 3. Isaac Newton sold his South Sea shares in 1720 with a good profit. Then his friends got even richer, he went in again near the top, and lost a fortune, some millions of today's pounds. He is said to have said that he could work out the paths of the stars but not the madness of people.
+### Worked example 6: short
+Someone borrows a share, sells it at 20, and hopes to buy it back cheaper. What does he earn at 5? What if it goes to 480?
+Step 1. $+15$. The most possible is $+20$.
+Step 2. $-460$. The loss has **no** limit.
+Step 3. In January 2021 hobby traders in a forum noticed that more GameStop shares had been lent and sold than there were. They bought. The short sellers had to buy back, at any price. From 20 to 483 dollars within weeks. Then back again. The last to come were, as always, the small ones.
+### Going deeper: a bet of a million
+In 2007 Warren Buffett, who has beaten the market for fifty years like nobody else, offered a bet: one million dollars that no five hedge funds, chosen by a professional, would beat a plain index fund over ten years. One man took it on, Ted Seides. He chose five funds of funds, with over 100 single ones in them, run by some of the cleverest people on Earth. In the first year, 2008, the index lost 37%, and the clever ones only 24. Seides was ahead for four years. At the end stood: index +126%, the five funds together +36%. The money went to a charity for girls in Omaha. Buffett reckoned that about 60% of all gains had stayed in the pockets of the managers. "Performance comes, performance goes," he wrote. "Fees never falter." (And Buffett himself? Partly skill, he bought dull and good firms and had borrowed money cheaply from his insurance; partly someone always has to be the one.) In his will it says what his wife is to do with the money: 90% in an index fund.
+!exam Tell apart "the firm is good" and "the share is cheap". The first is in the price.
+>>>
+F: P=\frac D{r-g} :: dividends for ever
+F: r=\frac DP+g :: what one can expect
+F: (1+r-k)^t :: costs count to the power of t
+W: "It has gone up for three years, so it will go up."
+W: "It has fallen by 80%, it cannot fall much more." It can fall by 80% again.
+W: Overlooking costs of 1.5% because they look small.
+N: [1] $D=3,r=9\%,g=4\%$. Find $P$. = 60 ~ 0.24
+N: [2] $P=50,D=2,g=5\%$. What return in % does the market expect? = 9 ~ 0.036
+N: [2] $P=100,D=2,r=8\%$. What growth in % is in the price? = 6 ~ 0.024
+N: [2] A share falls by 50%. By how many % must it rise to be back? = 100 ~ 0.4
+N: [2] +30%, then −30%. What is the change in all, in %? = -9 ~ 0.036
+N: [2] £5000 for 30 years, 7% before, 1% costs a year. How many £ (6%)? Give your answer to 3 significant figures. = 28717.5 ~ 60.0
+N: [2] 4096 funds toss coins. How many have been good for 8 years running? = 16 ~ 0.064
+N: [2] Sold short at 40, bought back at 58, 100 shares. Find the loss. = 1800 ~ 7.2
+N: [2] A firm: 20m shares at £15, debts £100m, cash £40m. What does the whole firm cost (in £m)? = 360 ~ 1.4
+C: [1] A shareholder's loss is at most | without limit | *what they paid | the firm's debt | half | Limited liability.
+C: [1] A firm reports 20% more profit, and the share falls. Probably | the market is mad | *more had been expected | the profit is false | nobody noticed | Only surprise counts.
+C: [2] An index fund buys | the best shares | *a bit of all, by size | shares of banks | what an expert picks | Cheap and dull.
+C: [2] "This method would have earned 40% a year in the past." One should ask first | how it works | *how many others were tried | what it costs | who sells it | Found by searching.
+C: [2] Using what one knows as an employee before it is public is | clever | *a crime | usual | without effect | Insider trading.
+C: [2] Old fund lists look good because | managers are good | *the bad funds have been closed and are missing | of inflation | of costs | Survivorship.
+C: [2] A firm with £3 of assets for each £2 of debt loses a third of its assets. The shares are then worth | a third less | half | *nothing | the same | Debt is a lever.
+X: [2] Dividend $D$ next year, growth $g$, return $r$. Find the price in a year, just after the dividend. (in D,g,r) = D*(1+g)/(r-g)
+X: [2] A price falls by the share $d$. By which share must it rise to be back? (in d) = d/(1-d)
+Q: [4] Explain why it is so hard to beat the market, and why there can be bubbles all the same.
++ what is known is in the price already :: known|price|already|information
++ all together are the market; after costs less :: average|cost|fee|zero|together
++ winners of the past may be chance :: chance|luck|past
++ people follow each other / one buys to sell to a greater fool; betting against it is dangerous :: follow|fool|herd|crowd|bubble|short
+A: What is known all have worked into the price; only news moves it, and that nobody knows. All investors together earn the market, so after costs the average must be worse, and single winners may just have been lucky. But prices can be wrong all the same: many buy because it has risen, hoping for a greater fool. And whoever bets against it can go bankrupt before he is proved right.
+Q: [3] A share price depends more on far-off years than on this one. Show this with Gordon's formula.
++ this year's dividend is a small part (r − g share) :: small|part|%|share
++ the rest comes from growth for ever :: later|future|growth|rest
++ small change in g or r, big change in price :: small change|sensitive|g|r
+A: With $D=4,r=8\%,g=5\%$ the price is 133, of which the first dividend makes up only $\frac{4}{1.08}=3.70$, not 3%. All the rest lies in later years. So the price hangs on $r-g$, a small difference: if $g$ goes from 5 to 4%, the price falls by a quarter.
+
+
+== fi-2-2
+S: An umbrella maker and an ice-cream seller. Each has good and bad years. If you own half of each, you have about the same every year, and yet you have given up nothing of the average. The only free lunch in economics. In 1952 a student of twenty-five wrote down how it is cooked.
+<<<
+## Two are calmer than one
+!def Risk | The spread (standard deviation) $\sigma$ of the yearly return. Shares of single firms: 30 to 40%; the world market 15 to 18%; short government bonds 1%.
+!thm Two assets | With shares $w$ and $1-w$: $\mu=w\mu_1+(1-w)\mu_2$, but $\sigma^2=w^2\sigma_1^2+(1-w)^2\sigma_2^2+2w(1-w)\rho\sigma_1\sigma_2$.
+### Worked example 1: half and half
+Both: 8% on average, $\sigma=20\%$. Find $\sigma$ of the mixture for $\rho=1,\ 0,\ -1$.
+Step 1. $\sigma^2=\frac14\cdot400\cdot2+\frac12\rho\cdot400=200(1+\rho)$.
+Step 2. $20\%$; $14.1$%; $0$.
+Step 3. The return is 8% each time. As soon as $\rho<1$, mixing costs nothing and calms.
+!fig {"t":"chart","x":[0,27],"y":[0,13],"h":310,"lx":"risk σ, %","ly":"return, %","xt":[[10,"10"],[20,"20"]],"yt":[[2,"2"],[5,"5"],[10,"10"]],"c":[{"p":[[10,5],[9.32,5.5],[8.98,6],[9.01,6.5],[9.43,7],[10.17,7.5],[11.18,8],[12.38,8.5],[13.75,9],[15.21,9.5],[16.74,10],[18.36,10.5],[20,11]],"col":"red","lab":"mixtures of two","at":15,"dx":60,"dy":14},{"p":[[0,2],[20,12.82]],"col":"t","lab":"with safe money","at":5,"dx":-14,"dy":-26}],"pts":[{"x":10,"y":5,"lab":"bonds","dx":10,"dy":10,"col":"red"},{"x":0,"y":2,"lab":"","dx":0,"dy":0}]} | The red curve bends to the left: a bit of the riskier one makes the whole **calmer**. The green line touches it at the best mixture.
+### Worked example 2: a bit of risk makes it calmer
+Bonds: 5%, $\sigma=10$. Shares: 11%, $\sigma=20$, $\rho=0$. Which mixture has the smallest risk?
+Step 1. $w=\frac{\sigma_B^2}{\sigma_A^2+\sigma_B^2}=\frac{100}{500}=0.2$ in shares.
+Step 2. $\sigma=\sqrt{0.04\cdot400+0.64\cdot100}=\sqrt{80}=8.94$%, return 6.2%.
+Step 3. **Less** risk and **more** return than bonds alone.
+### Worked example 3: how many shares are enough?
+$n$ shares with $\sigma=30\%$, all pairs with $\rho=0.25$, equal parts. Find $\sigma$ for $n=1,10,30,\infty$.
+Step 1. $\sigma_n^2=\sigma^2\left(\frac{1-\rho}n+\rho\right)$.
+Step 2. 30; $\sqrt{900(0.075+0.25)}=17.1$; $15.7$; $15$%.
+Step 3. After thirty hardly anything is left to gain. What remains is the risk that hits **all**: recession, war. One cannot diversify it away. One is only paid for this one.
+## What risk one is paid for
+!def Beta | $\beta_i=\frac{\text{Cov}(R_i,R_M)}{\sigma_M^2}=\rho_{iM}\frac{\sigma_i}{\sigma_M}$: how much the share moves along when the market moves by 1%.
+!thm CAPM | $E[R_i]=r_f+\beta_i(E[R_M]-r_f)$.
+### Worked example 4: gold mine or supermarket?
+$r_f=3\%$, market 8%, $\sigma_M=16\%$. Gold mine: $\sigma=40\%$, $\rho=0.1$. Machine builder: $\sigma=28\%$, $\rho=0.8$. Find $\beta$ and the return that one should ask for.
+Step 1. $\beta=0.1\cdot\frac{40}{16}=0.25$: $3+1.25=4.25\%$.
+Step 2. $\beta=0.8\cdot\frac{28}{16}=1.4$: $10$%.
+Step 3. The mine swings more wildly and yet must yield **less**: in a mixture its swings vanish. Alone one sees the $\sigma$, in the whole only the $\beta$.
+!def Sharpe ratio | $\frac{\mu-r_f}\sigma$: reward for each unit of risk. Whoever wants more risk does best not to take wilder shares but **more** of the best mixture.
+### Worked example 5: two funds
+Fund X: 14%, $\sigma=25$. Y: 9%, $\sigma=10$. $r_f=3$. Which is better?
+Step 1. $0.44$ and $0.6$.
+Step 2. Y. If you want 14%: put 1.83 times your money into Y (with borrowed money at 3%): risk 18.3 and not 25.
+Step 3. Careful: borrowed money can force you to sell just at the bottom.
+## Fat tails
+### Worked example 6: a day that cannot be
+On 19 October 1987 American shares fell by 20.5% in one day. $\sigma$ of a day: about 1%. How likely with a bell curve? And what follows?
+Step 1. 20 spreads: a chance below $10^{-88}$. The universe is not old enough for it by far.
+Step 2. So it is **not** a bell curve. Large jumps are thousands of times more frequent than it says.
+Step 3. And on such days $\rho$ goes to 1: all fall together. The umbrella is lent out in the sun and taken back in the rain.
+### Worked example 7: how much to bet?
+A game: 60% win double the stake, 40% lose it. You have £100 and may play as often as you like. How much each time?
+Step 1. All: after a few rounds you are broke for certain, though each bet is favourable.
+Step 2. **Kelly**: the share $f=p-q=0.2$: always 20% of what you have. This grows fastest in the long run: $0.6\ln1.2+0.4\ln0.8=2.0\%$ a round.
+Step 3. Twice as much (40%) and it no longer grows at all. A good bet can ruin you if it is too large.
+### Going deeper: when genius failed
+In 1994 the best that there was came together in Greenwich, Connecticut: the most famous bond trader of his time, and with him Robert Merton and Myron Scholes, who in 1997 got the Nobel Prize for option theory. Long-Term Capital Management bet on tiny differences that must vanish in the end: a bond of 30 years against one of 29½. Safe as houses; and so that something came of it, they borrowed 25 dollars for each one of their own. Two years running it earned over 40%. Their models said that a loss of 45 million a day was a bad day. In August 1998 Russia stopped paying. All over the world people wanted only the safest papers; every small difference grew instead of shrinking, in Denmark, in Brazil, in Italy, **all at the same time**. In one day 553 million were gone. Within a few months 4.6 billion. The central bank called fourteen banks into a room so that it did not tear down everybody. The bets, by the way, would have come out right in the end. "The market can remain irrational longer than you can remain solvent," someone had said long before. They were not too stupid. They had reckoned with the bell curve, with independence, and with borrowed money.
+!exam Never judge an investment by its own $\sigma$. Ask: what does it do to the **whole**? For that you need $\rho$ or $\beta$.
+>>>
+F: \sigma^2=w^2\sigma_1^2+(1-w)^2\sigma_2^2+2w(1-w)\rho\sigma_1\sigma_2 :: two in one pot
+F: E[R]=r_f+\beta(E[R_M]-r_f) :: CAPM
+F: \frac{\mu-r_f}\sigma :: Sharpe ratio
+F: f=p-q :: Kelly for an even bet
+W: Averaging the spreads as one averages the returns.
+W: "Thirty bank shares are diversified."
+W: "Risk is always rewarded." Only that which one cannot diversify away.
+N: [1] 60% in A (10%), 40% in B (5%). Find the average return in %. = 8 ~ 0.032
+N: [2] $\sigma_1=30,\sigma_2=40,\rho=0$, half and half. Find $\sigma$ in %. = 25 ~ 0.1
+N: [2] The same with $\rho=0.5$? Give your answer to 3 significant figures. = 30.4138 ~ 0.06
+N: [2] $r_f=2,E[R_M]=7,\beta=1.2$. Find the expected return in %. = 8 ~ 0.032
+N: [2] $\sigma=36,\sigma_M=18,\rho=0.6$. Find $\beta$. = 1.2 ~ 0.0048
+N: [2] $\mu=11,r_f=3,\sigma=16$. Find the Sharpe ratio. = 0.5 ~ 0.002
+N: [2] 100 independent bets each with $\sigma=20\%$, equal parts. Find $\sigma$ of the whole in %. = 2 ~ 0.008
+N: [2] $\sigma_1=\sigma_2=20$ with $\rho=-0.5$, half and half: find $\sigma$ in %. = 10 ~ 0.04
+N: [2] Kelly: 55% chance to double the stake. Which % to bet? = 10 ~ 0.04
+C: [1] Diversifying lowers risk without costing return as long as | all rise | *the things do not all move alike | one is lucky | the market is open | $\rho<1$.
+C: [1] $\beta=0$ means the share | never moves | *does not move along with the market | is worthless | is safe | It can swing wildly by itself.
+C: [2] It is unwise to hold much of one's own employer's shares, since | it is forbidden | *job and savings are lost on the same day | they are bad | of taxes | Enron.
+C: [2] A share with $\sigma=50\%$ but $\beta=0.5$ should on average yield | much more than the market | *less than the market | nothing | the same | Only $\beta$ is paid.
+C: [2] The world market has a smaller $\sigma$ than that of a single country, because | it is larger | *countries do not all move in step | of the time zones | of the dollar | Diversification.
+C: [2] Who needs the money in one year should hold | shares | *short bonds or cash | gold | options | No time to sit out a fall.
+C: [2] A model says "a loss like this once in 10 000 years"; it happened twice in ten. One should | wait | be glad | *change the model | blame chance | Fat tails.
+X: [2] $n$ shares, each with the variance $v$, each pair with covariance $c$, equal parts. Find the variance of the whole. (in n,v,c) = v/n+(1-1/n)*c
+X: [2] Smallest risk of two assets with $\rho=0$, variances $a$ and $b$. Which share goes into the one with $a$? (in a,b) = b/(a+b)
+Q: [4] "This share is riskier, so it must yield more." When is this true, when not?
++ total risk = market risk + own risk :: market|own|specific|total
++ own risk can be diversified away :: diversif|spread|away|mix
++ so it is not paid :: not paid|no reward|not reward
++ only β counts; example with high σ, low β :: beta|β|gold|example
+A: The swings of a share have two parts: those that it shares with the market and those of its own (a fire, a lawsuit). The own part vanishes in a well-mixed portfolio; so nobody has to be paid for it. Only the part shared with all is rewarded, measured by β. A gold mine can swing wildly and yet yield little, because it moves on its own. So the sentence holds for β, not for σ.
+Q: [3] Why does diversification fail just when one needs it most?
++ in crises correlations rise :: correlat|together|all fall|same time
++ all sell at once to get cash :: sell|cash|panic|liquid|forced
++ models from calm times underestimate it :: model|calm|past|underestimate|normal
+A: In quiet times each share follows its own news. In a panic all need cash and sell whatever they have, and so everything falls together: the correlations go towards 1. Models that were fitted to quiet years do not see this coming. Only what is really safe helps then: cash, short government bonds.
+
+
+== fi-3-1
+S: In the year 600 BC, so Aristotle tells us, Thales the philosopher was mocked for his poverty. In winter he read in the stars that the olive harvest would be large, and paid a small sum for the **right** to hire all the oil presses in the summer. The harvest came. He had shown that philosophers can get rich if they like. The world had to wait 2500 years for the formula of what that right was worth.
+<<<
+## Rights
+!def Options | **Call**: the right to buy a share on a day $T$ at the price $K$. Worth then $\max(S-K,0)$. **Put**: the right to sell. Worth $\max(K-S,0)$. The other side **must** if you want.
+!fig {"t":"chart","x":[60,140],"y":[-12,42],"h":290,"lx":"S","ly":"gain","xt":[[80,"80"],[100,"100"],[120,"120"]],"yt":[[20,"20"],[40,"40"]],"c":[{"p":[[60,-8],[100,-8],[140,32]],"col":"red","lab":"call","at":128,"dx":-18,"dy":-12},{"p":[[60,34],[100,-6],[140,-6]],"col":"blue","lab":"put","at":72,"dx":20,"dy":-10}],"pts":[{"x":108,"y":0,"lab":"","dx":0,"dy":0}]} | A call for 8 and a put for 6, both with K = 100; S is the share price on the last day. One can lose only what one paid.
+### Worked example 1: insurance or bet
+You have a share at 100. A put with $K=90$ costs 3. What do you have at the end at 60, 95, 130? What does it cost the other way round, only the call with $K=100$ for 8?
+Step 1. With the put: at least $90-3=87$. At 95: 92; at 130: 127. An insurance with a deductible of 10.
+Step 2. Call alone: at 130 $+22$ on 8: $+275\%$. At 100 or below: $-100\%$.
+Step 3. The same thing is a seat belt or an accelerator. It depends on what you have besides.
+!thm Put–call parity | $C-P=S-Ke^{-rT}$.
+### Proof
+Call plus $Ke^{-rT}$ in cash gives at the end $\max(S,K)$. Put plus the share too. What is equal at the end in **every** case must cost the same today; otherwise there would be money for nothing. $\blacksquare$
+### Worked example 2: no free money
+$S=100,K=100,r=5\%,T=1$, a call costs 10.45. What must the put cost? What does one do if it stands at 7?
+Step 1. $P=10.45-100+95.12=5.57$.
+Step 2. Sell the put at 7, sell the share short at 100, buy the call: in hand 96.55. Put away 95.12 for $K$: 1.43 is left over, without any risk.
+Step 3. Thousands of computers look for this. That is why it is almost never there: **no arbitrage**.
+## What is chance worth?
+### Worked example 3: a world with two doors
+A share at 100 goes up to 120 or down to 90 (interest 0). What is a call with $K=100$ worth?
+Step 1. Copy it: $\Delta$ shares and $B$ cash: $120\Delta+B=20$, $90\Delta+B=0$.
+Step 2. $\Delta=\frac23$, $B=-60$. Cost today: $66.67-60=6.67$.
+Step 3. Nobody asked how **likely** the rise is! Whoever is sure of it and whoever fears a fall must agree on the price, because the copy costs 6.67. This is the idea that was worth a Nobel Prize.
+!thm Risk-neutral chance | One may reckon **as if** the share grew only at the safe rate: $q=\frac{1+r-d}{u-d}$; price $=\frac{q\,C_u+(1-q)\,C_d}{1+r}$.
+### Worked example 4: check
+$u=1.2,d=0.9,r=0$. Find $q$ and $C$. Then with $r=2\%$.
+Step 1. $q=\frac{0.1}{0.3}=\frac13$; $C=\frac{20}3=6.67$ ✓.
+Step 2. $q=\frac{0.12}{0.3}=0.4$; $C=\frac8{1.02}=7.84$.
+## The formula
+!thm Black, Scholes, Merton (1973) | $C=S\,N(d_1)-Ke^{-rT}N(d_2)$, $d_1=\frac{\ln\frac SK+(r+\frac{\sigma^2}2)T}{\sigma\sqrt T}$, $d_2=d_1-\sigma\sqrt T$.
+### Worked example 5: put it to work
+$S=K=100,r=5\%,T=1,\sigma=20\%$. Find $C$. And with $\sigma=40\%$?
+Step 1. $d_1=\frac{0+0.07}{0.2}=0.35$, $d_2=0.15$; $N=0.6368$ and $0.5596$.
+Step 2. $63.68-95.12\cdot0.5596=10.5$.
+Step 3. $\sigma=40\%$: $d_1=0.325$, $d_2=-0.075$: $18.0$. More uncertainty makes a right **more** valuable: falls do not hurt you, rises help.
+Step 4. Everything in it can be read off a screen, except $\sigma$. So one turns it round: from the price one reads the $\sigma$ that the market fears. This is the **VIX**, the fever curve of Wall Street: 15 is quiet, 80 was October 2008 and March 2020.
+### Worked example 6: options where nobody sees them
+What option is hidden in (a) a mortgage that may be paid back at any time; (b) the shares of a firm in debt; (c) a guarantee by the state for banks?
+Step 1. (a) The borrower has a right to refinance when rates fall. It is in the interest rate.
+Step 2. (b) A call on the firm with $K$ = debt: if it is worth less, the owners give it to the lenders and go. So owners of a sick firm like **risk**.
+Step 3. (c) A put, given away for nothing. Heads the bank wins, tails the taxpayer loses. That is why one has to make them hold capital.
+### Going deeper: a formula and a casino
+In 1900 Louis Bachelier in Paris handed in a thesis on the "Theory of Speculation": prices wander like drunkards. He had found Brownian motion, five years before Einstein. His examiner Poincaré thought it good, though the subject was "somewhat remote from those our candidates usually treat". He became a teacher in the provinces, and was forgotten, until a postcard went round among economists in the 1950s: does anybody know this man? In 1973 Fischer Black and Myron Scholes had solved the riddle; their paper had been turned down twice. In the same spring the first exchange for options opened in Chicago, in a former smoking room. Within months Texas Instruments was advertising a calculator with the formula built in. A mathematician had come before them all: Ed Thorp, who in 1962 had shown how one beats blackjack by counting cards. (He went to Las Vegas with a false beard.) By 1967 he had more or less the same formula, told nobody, and traded with it for almost twenty years without a losing year. A strange thing followed: since all used the formula, prices came to fit it, better than before. And since October 1987 they fit it a little **worse** again: options against a crash cost more than it says. The market has learnt something that the formula does not know.
+!exam First draw the value on the last day against $S$. Almost every option question can be read off this picture.
+>>>
+F: C-P=S-Ke^{-rT} :: put–call parity
+F: q=\frac{1+r-d}{u-d} :: chance to reckon with
+F: C=SN(d_1)-Ke^{-rT}N(d_2) :: Black and Scholes
+W: "The share will surely rise, so the call is worth more." The copy costs what it costs.
+W: Forgetting what one paid for the option.
+W: Selling options as "a steady little income". One picks up pennies in front of a steamroller.
+N: [1] A call with $K=50$ and $S=62$ on the last day. Find its value. = 12 ~ 0.048
+N: [2] A put with $K=80$ for 5. At what $S$ does one come out even? = 75 ~ 0.3
+N: [2] $S=50\to60$ or $45$, $r=0$, $K=50$. Find $\Delta$. Give your answer to 3 significant figures. = 0.666667 ~ 0.0006
+N: [2] And the price of the call? Give your answer to 3 significant figures. = 3.33333 ~ 0.006
+N: [2] $u=1.1,d=0.9,r=0.02$. Find $q$. = 0.6 ~ 0.0024
+N: [2] $C=8,S=100,K=100,r=0$. Find $P$. = 8 ~ 0.032
+N: [2] $S=100,K=95,r=0,C=9$. Find $P$. = 4 ~ 0.016
+N: [2] $S=K$, $r=0$, small $\sigma\sqrt T$: $C\approx0.4S\sigma\sqrt T$. Find it for $S=200,\sigma=0.25,T=\frac14$. = 10 ~ 0.04
+N: [2] $\sigma=16\%$ a year. How many % a day (256 trading days)? = 1 ~ 0.004
+C: [1] Whoever **buys** a call can lose at most | without limit | *what the option cost | the share price | $K$ | A right, not a duty.
+C: [1] A farmer who fears falling wheat prices buys | a call | *a put | wheat | nothing | The right to sell.
+C: [2] With more time left an option is as a rule | cheaper | *dearer | the same | worthless | More can happen.
+C: [2] In the formula one does **not** find | the interest | the time | *the expected rise of the share | $\sigma$ | The copy makes it needless.
+C: [2] Someone who has sold a call without owning the share | is safe | *can lose without limit | can lose only the price | has a right | The other side of the bet.
+C: [2] Shares for managers in the form of options lead them to like | calm | *risk | dividends | small firms | $\sigma$ makes them dearer.
+C: [2] A bookmaker and an option trader have in common that they | bet | *want to be covered, whatever comes | are lucky | know the future | They live on the margin.
+X: [2] Share $S$ goes to $S+a$ or $S-b$, $r=0$, $K=S$. Find the price of the call. (in a,b) = a*b/(a+b)
+X: [2] Put–call parity with $r=0$: give the put. (in C,S,K) = C-S+K
+Q: [4] Explain with the two-door world why the price of an option does not depend on how likely the rise is.
++ copy with shares and a loan pays the same in both cases :: copy|replicat|same|both
++ no free money: equal price :: arbitrage|free|equal|same price
++ the copy's cost contains only S, K, u, d, r :: cost|today|S
++ the chance is in S already :: already|share price|chance|probab
+A: With Δ shares and a loan one can build something that pays just what the option pays, whether the share rises or falls. As both give the same in every case, they must cost the same, else one could earn without risk. The cost of the copy hangs on today's share price, the two possible prices and the interest, not on the chances. What the market thinks about these is already in the share price.
+Q: [3] Why does an option get more valuable when uncertainty grows, whereas a share mostly gets cheaper?
++ option: losses are cut off :: cut|limit|zero|floor|only
++ gains grow with the spread :: gain|upside|rise|more
++ share: owner bears both sides and asks for a reward :: both|share|reward|discount|premium
+A: Whoever has the option bears only one side: if the share falls a lot, it is worth zero, no less than after a small fall; if it rises a lot, one gains fully. So wider swings only help. The owner of the share bears both sides, and for more risk asks for a higher return, that is, a lower price.
+
+
+== fi-3-2
+S: £100 are yours. Heads you get 120 more, tails you lose them. Would you play? Most say no. If you may play a hundred times? Of course! In both cases it is the same coin. Between the sums of the last five lectures and what people really do sits a machine that was built for the savannah.
+<<<
+## How we go wrong
+!thm Prospect theory (Kahneman and Tversky, 1979; the numbers 1992) | We feel **changes**, not states. Losses weigh about twice as much as gains ($\lambda\approx2.25$). $v(x)=x^{0.88}$ for gains, $-2.25(-x)^{0.88}$ for losses. And we take small chances for too large.
+!fig {"t":"chart","x":[-105,105],"y":[-140,65],"h":310,"lx":"£","ly":"how it feels","xt":[[-100,"−100"],[100,"100"]],"yt":[],"c":[{"f":"x^0.88","from":0,"to":100,"col":"t"},{"f":"-2.25*(-x)^0.88","from":-100,"to":0,"col":"red"}],"pts":[{"x":100,"y":57.5,"lab":"joy","dx":-34,"dy":-6,"col":"t"},{"x":-100,"y":-129.5,"lab":"pain","dx":14,"dy":4,"col":"red"}]} | The pain of losing £100 is more than twice the joy of winning them.
+### Worked example 1: the coin of the opening
+Win 120 or lose 100. Work out the expected value and the feeling.
+Step 1. $0.5\cdot120-0.5\cdot100=+10$.
+Step 2. $120^{0.88}=67.6$; $2.25\cdot100^{0.88}=129.5$. $0.5(67.6-129.5)=-31.0$: feels bad.
+Step 3. A hundred times: $+1000$ on average with a spread of $110\cdot10=1100$: a loss in 18% of the cases. Whoever looks at each toss suffers; whoever looks once at the end hardly.
+### Worked example 2: how often does one look?
+Shares: 7% a year, $\sigma=16\%$. How likely is a loss if one looks once a year, once a day (256), once in 10 years?
+Step 1. Year: $z=\frac7{16}=0.44$: 33%.
+Step 2. Day: $\frac{7/256}{1}=0.027$: $48.9$%. Ten years: $\frac{70}{50.6}=1.38$: 8%.
+Step 3. Day by day it is a coin: 49 pains against 51 joys, and pain counts double. The same shares! So: look seldom.
+!def Some traps | **Disposition**: sell winners, keep losers ("until I am back at my price"; the share does not know your price). **Overconfidence**: 80% think that they drive better than average. **Herd**. **Mental accounts**: savings at 1% beside a card at 20%. **Recency**: what was yesterday will be tomorrow.
+### Worked example 3: busy hands
+A study of 66 000 households (1991–96): the market earned 17.9% a year; the average household 16.4; the fifth that traded most 11.4. What does the difference cost over 20 years, if it went on like that?
+Step 1. $\left(\frac{1.179}{1.114}\right)^{20}=3.11$: three times as much for doing nothing.
+Step 2. The title of the study: "Trading Is Hazardous to Your Wealth". Men traded 45% more than women. By trading men lost 2.7 points a year, women 1.7.
+## Swindles
+### Worked example 4: Ponzi's arithmetic
+Someone promises 50% in 45 days and pays old ones with the money of new ones. He starts with 100 customers with £100 each. How many new ones does he need after a year if nobody takes money out and then all want it?
+Step 1. $\frac{365}{45}=8.1$ rounds: $1.5^{8.1}=26.8$ times as much: 2700 new ones.
+Step 2. After five years: $1.5^{40.6}=1.4\cdot10^7$: nearly 1.4 billion people.
+Step 3. Mathematics itself rings the bell. Signs: high **and** steady, secret method, "only for friends", hard to get out. Bernard Madoff promised only 10%, always, for decades; 65 billion on paper. An analyst, Harry Markopolos, had worked out in 2000 in a few minutes that this cannot be, wrote to the authority five times, and nobody listened.
+### Worked example 5: the prophet by post
+A mail tells you: "Share X will rise this week." It does. The next is right as well, six weeks running. Then he wants £500 for the seventh. What has he done?
+Step 1. He wrote to 6400 people: to half "up", to half "down". After each week he goes on only with those for whom he was right.
+Step 2. After six weeks: $\frac{6400}{64}=100$ people think him a magician.
+Step 3. You see only **your** mails. Ask with every miracle: who else got one?
+## A plan that needs no willpower
+!key **Six sentences that hold up.** (1) First a cushion for 3 to 6 months, and dear debts away. (2) Start early. (3) Broad, cheap, dull. (4) As much risk as you can sleep with, and only with money that you will not need for ten years. (5) By standing order, so that you do not have to decide. (6) Hardly ever look.
+### Worked example 6: tomorrow is easier
+In a firm people save 3.5% for old age. "Save more!" helps little. Thaler and Benartzi asked: "Would you like to save three points more of each **future** pay rise?" After four rises?
+Step 1. $3.5+4\cdot3=15.5\%$ at most. Measured: 13.6%, since some left.
+Step 2. Nobody ever sees less in their hands than before (no loss), it begins only tomorrow (no pain today), and it goes on by itself (laziness helps).
+Step 3. Where one is enrolled automatically and may leave, some 90% take part; where one must enrol, about half. In Britain this has brought more than ten million people to a pension. Nobody was forced.
+### Going deeper: two friends
+In 1969 Amos Tversky, a paratrooper with a medal and the quickest tongue in Jerusalem, gave a talk in Daniel Kahneman's seminar about how people deal with probabilities quite sensibly. Kahneman, who doubted everything and himself first of all, said he did not believe a word of it. After that they were inseparable for ten years. They sat in a room for hours each day, talked, laughed, and wrote a page together, so that later neither knew who had thought of what; the order of names they tossed for. They made up little questions, put them to themselves first, and then tried to find out why their own answers were wrong. "There is an epidemic. Program A saves 200 of 600. Under program B 400 of 600 die." It is the same thing, and most people choose differently, doctors too. Economists found this rude: people make mistakes, all right, but all **in the same direction**? That was just the point. Fame came between them; people always asked only Amos. When the friendship had broken, he rang up: he had six months to live. They talked almost every day until he died in 1996. Six years later Kahneman, who had never sat in an economics lecture, got the Nobel Prize in economics. He spoke of "we" throughout. Asked whether knowing all this had made him decide better, he used to say: hardly. Only in others he now saw the mistakes more quickly.
+!exam For each trap: name it, say what the cool sum would be, and give a **rule** that takes away the decision in the heat of the moment.
+>>>
+F: v(x)=x^{0.88},\ -2.25(-x)^{0.88} :: how gains and losses feel
+F: 1.5^{365/45} :: a pyramid eats up the world
+W: "I sell as soon as I am back at my price."
+W: "It is different this time."
+W: Knowing the traps and thinking oneself safe from them.
+N: [1] 60% win 50, 40% lose 60. Find the expected value. = 6 ~ 0.024
+N: [2] How does +£200 feel by $x^{0.88}$? Give your answer to 3 significant figures. = 105.903 ~ 0.6
+N: [2] And −£200? (Give the size with minus.) Give your answer to 3 significant figures. = -238.281 ~ 0.6
+N: [2] A swindler starts with 12 800 addresses and is "right" 7 times. How many are left? = 100 ~ 0.4
+N: [2] A pyramid: each brings in 6. How many people are there on the 11th step (top = 1st), in millions? Give your answer to 3 significant figures. = 60.4662 ~ 0.06
+N: [2] £3000 on the savings account at 2%, £3000 on the card at 19%. What does this cost a year, in £? = 510 ~ 2.0
+N: [2] 1000 people take a test for "luck" 5 times (50%). How many have 5 out of 5 on average? Give your answer to 3 significant figures. = 31.25 ~ 0.06
+N: [2] £150 a month for 40 years at 0.5% a month: how many £1000? Give your answer to 3 significant figures. = 298.724 ~ 0.6
+N: [2] How much of this has one paid in oneself, in £1000? = 72 ~ 0.29
+C: [1] We feel a loss of £50 compared with a gain of £50 | as strongly | *about twice as strongly | half as strongly | not at all | Loss aversion.
+C: [1] "20% a year, guaranteed, without risk" is | a good offer | *a sure sign of a swindle | usual for funds | a bond | If it were so, he would borrow himself.
+C: [2] Someone keeps a share only because it stands below their buying price. This is | diversification | *the disposition effect | arbitrage | patience | Would you buy it today?
+C: [2] The ticket is paid, the film is terrible. You | stay, or the money is lost | *go: it is gone either way | sleep | buy popcorn | Sunk cost.
+C: [2] "90% survive" sounds better than "10% die". This is called | herd | *framing | overconfidence | anchoring | The same number.
+C: [2] A shop shows "£200, now £90". The 200 is | the value | *an anchor | the cost | a loss | It pulls your estimate up.
+C: [2] A rule such as "on the 1st of each month £50, whatever happens" helps, since | it earns more each time | *it takes away the decision on days of fear and greed | the price is low on the 1st | banks like it | Odysseus at the mast.
+X: [2] Each brings in $k$ new ones. How many are there on step $n$ (top = step 1)? (in k,n) = k^(n-1)
+X: [2] Win $a$ with chance $p$, lose $b$ otherwise; losses count double. How does the bet feel (without the bend)? (in a,b,p) = p*a-2*(1-p)*b
+Q: [4] Your uncle wants to put all his savings into a coin that has risen tenfold this year. What do you say to him? Use ideas of the whole course.
++ past rise says nothing (recency, herd) :: past|recency|herd|already|yesterday
++ no cash flow to value; who buys after him (greater fool)? :: dividend|earn|value|fool|worth
++ not everything in one: diversify, only what he can lose :: all|divers|eggs|afford|lose
++ cushion, time, costs; swindles; respectful question :: cushion|emergency|time|cost|scam|sleep
+A: I ask first what the money is for and when he needs it. That it has risen tenfold does not tell where it goes; most buy after a rise. It pays nothing by itself, so it is worth just what the next one gives. Even if he is right: never all in one. I should suggest: a cushion first, most of it broad and cheap, and if he wants the thrill, a sum whose loss would only annoy him. And watch out for anybody who urges him to hurry.
+Q: [3] Why does looking less often at one's shares make one happier and often richer?
++ short periods: nearly half are losses; long: few :: half|short|day|coin|often
++ losses hurt twice as much :: twice|double|hurt|aversion
++ whoever suffers sells at the bottom or takes too few shares :: sell|bottom|too little|panic|trade
+A: From day to day a share is nearly a coin toss, so one sees almost as many losses as gains, and losses hurt about twice as much. Over ten years a loss is rare. Whoever looks daily suffers for nothing, sells in fear at the bottom, or never dares to buy. Whoever looks once a year sees the same shares and mostly good news.

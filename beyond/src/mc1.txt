@@ -276,7 +276,7 @@ $1+c+c^2+\dots=\frac1{1-c}$. $\blacksquare$
 $c=0.8$. Find the multiplier; then with $t=0.3$, $m=0.25$.
 Step 1. $\frac1{0.2}=5$.
 Step 2. $\frac1{1-0.56+0.25}=1.45$. In studies 0.5 to 2: high in a slump at zero interest, low in a boom, when the central bank brakes against it.
-!fig {"t":"chart","x":[0,320],"y":[0,320],"h":300,"lx":"income","ly":"spending","xt":[[200,"200"],[250,"250"]],"yt":[[200,"200"],[250,"250"]],"c":[{"f":"x","from":0,"to":310,"col":"dim","dash":1,"lab":"spending = income","at":290,"dx":-86,"dy":-4},{"f":"40+0.8*x","from":0,"col":"blue","lab":"before","at":130,"dx":30,"dy":26},{"f":"50+0.8*x","from":0,"col":"red","lab":"+10 spent by the state","at":70,"dx":-6,"dy":-34}],"pts":[{"x":200,"y":200,"lab":"","dx":0,"dy":0,"drop":1},{"x":250,"y":250,"lab":"","dx":0,"dy":0,"drop":1}]} | Ten more spent, fifty more earned: the multiplier 5 of the simplest model. In real life it is far smaller.
+!fig {"t":"chart","x":[0,320],"y":[0,320],"h":300,"lx":"income","ly":"spending","xt":[[200,"200"],[250,"250"]],"yt":[[200,"200"],[250,"250"]],"c":[{"f":"x","from":0,"to":310,"col":"dim","dash":1,"lab":"spending = income","at":290,"dx":-86,"dy":-4},{"f":"40+0.8*x","from":0,"col":"blue","lab":"before","at":130,"dx":30,"dy":26},{"f":"50+0.8*x","from":0,"col":"red","lab":"+10 by the state","at":70,"dx":-6,"dy":-34}],"pts":[{"x":200,"y":200,"lab":"","dx":0,"dy":0,"drop":1},{"x":250,"y":250,"lab":"","dx":0,"dy":0,"drop":1}]} | Ten more spent, fifty more earned: the multiplier 5 of the simplest model. In real life it is far smaller.
 ### Worked example 4: Okun
 Rule: each point of unemployment above normal costs about 2% of output. Normal 4.5%, now 8%. How much is lost with a GDP of £2700 bn?
 Step 1. $3.5\cdot2=7\%$.
