@@ -23,6 +23,20 @@ test('every card opens a page the browser can run', () => {
     assert.doesNotMatch(readFileSync(file, 'utf8'), /src="[^"]*\.tsx"/, file.pathname + ' is source code: link to its built copy');
   }
 });
+test('every subject has its object, in the opening and on its tile', () => {
+  const things = readFileSync(new URL('home-things.js', root), 'utf8'), order = [...things.slice(things.indexOf('const make = {')).matchAll(/^    '?([a-z][a-z-]*)'?\(k\) \{/gm)].map(m => m[1]);
+  for (const c of cards) {
+    const id = /<h3>([^<]+)/.exec(c)[1].replace(/&amp;/g, 'and').toLowerCase().replace(/[^a-z0-9]+/g, '-'), at = order.indexOf(id), pic = /class="thing" style="--x:(\d);--y:(\d+)"/.exec(c);
+    assert.ok(at >= 0, id + ' needs an object in home-things.js'); assert.ok(pic, id + ' needs its picture on the tile');
+    assert.equal(+pic[1] + 6 * +pic[2], at, id + ' shows another subject\'s picture');
+  }
+  assert.ok(existsSync(new URL('assets/home/things.webp', root)));
+});
+test('everything else on Fresh is one tap away, with its picture', () => {
+  const hub = home.slice(home.indexOf('<ul class="hub-grid">'), home.indexOf('</ul>', home.indexOf('<ul class="hub-grid">')));
+  for (const to of ['showcase/', 'krillion/', 'practical/', 'celestial-atlas/', 'beyond/', 'build-with-ai/', 'world/', 'jam/', 'since-1958/', 'subjects/key-notes/', 'subjects/science.html', 'https://junyi-chai.github.io/fresh-extracurricular/']) assert.ok(hub.includes(`href="${to}"`), to);
+  for (const [, src] of hub.matchAll(/src="([^"]+)"/g)) assert.ok(existsSync(new URL(src, root)), src);
+});
 test('the search, the bands and Krillion are whole, and the tags balance', () => {
   for (const part of ['id="search"', 'id="group-chips"', 'href="practical/"', 'href="celestial-atlas/"', 'id="krillion"', 'class="krill-surf"', 'href="krillion/"']) assert.ok(home.includes(part), part);
   for (const tag of ['section', 'div', 'ul', 'li', 'a']) assert.equal((home.match(new RegExp(`<${tag}[\\s>]`, 'g')) || []).length, (home.match(new RegExp(`</${tag}>`, 'g')) || []).length, `<${tag}> tags`);

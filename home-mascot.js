@@ -118,6 +118,15 @@
       el.style.width = el.style.height = fa.toFixed(1) + 'px';
       if (av) av.style.setProperty('--fa-size', fa.toFixed(1) + 'px');
     }
+    // looking out of the open cube (home-world.js): arms up, cut off at the cube's edge, with a slow bob
+    el.classList.toggle('is-peek', !!R.peek);
+    if (R.peek) {
+      show('t0');
+      const [px, py] = R.along(0);
+      const dip = Math.sin(performance.now() / 620) * size * .035;
+      el.style.transform = `translate3d(${(px + size / 2 - fa / 2).toFixed(1)}px, ${(py + size * .17 - fa * .6 + dip).toFixed(1)}px, 0)`;
+      return;
+    }
     // the picture's top left when it sits on the cube, on the page: where the cube is now, and where it started
     const at = R.along(p);
     const x = R.left + at[0] + size * .5 - fa / 2;

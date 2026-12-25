@@ -1,0 +1,57 @@
+/* Fresh homepage opening, with the 3D picture behind it (home-world.js sets .has-world on <html>; without it the CSS cube
+   of home-opening.css shows). The headline stays on top, the buttons along the foot, and the subjects start just below. */
+.fresh-home .opening { min-height: clamp(560px, calc(100svh - 84px + var(--sheet)), 1100px); }
+.fresh-home .world { display: none; }
+.has-world .fresh-home .world { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; opacity: 0; touch-action: pan-y; cursor: grab; transition: opacity .7s ease; }
+.has-world .fresh-home .world.on { opacity: 1; }
+.has-world .fresh-home .world:active { cursor: grabbing; }
+.has-world .fresh-home .opening > .wrap { pointer-events: none; }
+.has-world .fresh-home .opening-foot { pointer-events: auto; }
+.has-world .fresh-home .roll-stage { display: none; }
+.fresh-home .opening h1 { line-height: 1; text-wrap: initial; }
+.has-world .fresh-home .opening h1 { text-shadow: 0 2px 34px #0c211a99; }
+
+/* one line on wide screens, so the picture gets the room */
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) { .fresh-home .opening > .wrap, .fresh-home .opening-copy { max-width: none; } .fresh-home .opening h1 { font-size: clamp(46px, min(8.1vw, 15.5vh), 160px); white-space: nowrap; } .fresh-home .opening h1 .h-line { display: inline-block; vertical-align: top; } .fresh-home .opening h1 .h-line + .h-line { margin-left: -.1em; } .is-festive .fresh-home .opening-inner { padding-top: 40px; } }
+
+/* the name of the subject in front (or under the mouse), and the way to it */
+.fresh-home .world-tag { position: absolute; left: 0; top: 0; z-index: 1; display: flex; align-items: center; gap: .5rem; min-height: 38px; padding: .35rem .9rem; border-radius: 99px; background: #0e211bd9; color: var(--cream); font-size: .98rem; font-weight: 750; white-space: nowrap; text-decoration: none; opacity: 0; pointer-events: none; transition: opacity .2s ease, background-color .2s ease, color .2s ease; will-change: transform; }
+.fresh-home .world-tag i { display: none; font-style: normal; }
+.fresh-home .world-tag.on { opacity: 1; pointer-events: auto; }
+.fresh-home .world-tag.sure { background: var(--lime); color: var(--deep); }
+.fresh-home .world-tag.sure i { display: inline; font-weight: 600; } .fresh-home .world-tag.sure i::after { content: ' →'; }
+html:not(.has-world) .fresh-home .world-tag { display: none; }
+
+/* the foot: one row, the way down in the middle */
+.fresh-home .opening-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem .8rem; width: 100%; margin-top: auto; padding-top: 12px; }
+.fresh-home .opening-foot .browse-link { display: inline-flex; align-items: center; gap: .8rem; min-height: 54px; padding: .4rem .5rem .4rem 1.5rem; border-radius: 99px; background: var(--forest); color: var(--cream); font-size: 1.12rem; font-weight: 800; text-decoration: none; transition: transform .25s cubic-bezier(.2, 1.5, .4, 1); }
+.fresh-home .opening-foot .browse-link:hover { transform: translateY(-2px); }
+.fresh-home .opening-foot .browse-link span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--lime); color: var(--deep); font-size: 1.3rem; line-height: 1; }
+.fresh-home .opening-foot .home-points-area { flex-wrap: nowrap; gap: .6rem; min-height: 0; margin: 0; padding: 0; border: 0; }
+.fresh-home .opening-foot .home-points { grid-template-columns: auto auto auto; width: auto; min-width: 0; min-height: 50px; padding: .35rem 1rem .35rem .4rem; border-radius: 99px; background: #0e211bd9; box-shadow: none; }
+.fresh-home .opening-foot .home-points-icon { width: 2.1rem; height: 2.1rem; border-radius: 50%; }
+.fresh-home .opening-foot .home-points strong { font-size: 1.1rem; }
+.fresh-home .opening-foot .home-shop { min-height: 50px; border-radius: 99px; background: #0e211bd9; box-shadow: none; }
+.fresh-home .opening-foot .home-shop-avatar { --fa-size: 42px; width: 42px; height: 42px; border-radius: 50%; }
+.fresh-home .opening-foot .home-lite { min-height: 50px; padding: 0 .9rem; border-radius: 99px; background: #0e211bd9; white-space: nowrap; }
+
+/* the mascot looking out of the open cube: only what is above its edge */
+.fresh-home .fresh-mascot.is-peek { clip-path: inset(-20% 0 40% 0); }
+.fresh-home .fresh-mascot.is-peek .fm-in { animation: none; }
+.has-world .fresh-home .fresh-mascot-layer { opacity: 0; }
+.has-world .fresh-home:has(.mascot-out) .fresh-mascot-layer { opacity: 1; }
+
+@media (max-width: 760px) {
+  .fresh-home .opening { min-height: clamp(520px, calc(100svh - 64px + var(--sheet)), 860px); }
+  .has-world .fresh-home .opening h1 { font-size: clamp(44px, 14.4vw, 84px); }
+  .fresh-home .opening-foot { gap: .5rem; }
+  .fresh-home .opening-foot .browse-link { min-height: 50px; }
+  .fresh-home .opening-foot .home-points-area { gap: .4rem; }
+  .fresh-home .opening-foot :is(.home-points, .home-shop, .home-lite) { min-height: 44px; font-size: .9rem; }
+  .fresh-home .opening-foot .home-points { padding: .3rem .7rem .3rem .3rem; gap: .4rem; }
+  .fresh-home .opening-foot .home-points-icon { width: 1.9rem; height: 1.9rem; }
+  .fresh-home .opening-foot .home-shop { padding-right: .7rem; gap: .35rem; } .fresh-home .opening-foot .home-shop-avatar { --fa-size: 36px; width: 36px; height: 36px; }
+  .fresh-home .opening-foot .home-lite { padding: 0 .6rem; gap: .3rem; font-size: .82rem; } .fresh-home .opening-foot .home-points-label > span, .fresh-home .opening-foot .home-shop-label > span { font-size: .86rem; } .fresh-home .home-lite b { min-width: 0; }
+}
+@media (max-width: 380px) { .fresh-home .opening-foot .home-points-label { display: none; } }
+@media (max-width: 440px) { .fresh-home .opening-foot .home-shop-avatar { display: none; } .fresh-home .opening-foot .home-shop { padding-left: .8rem; } }

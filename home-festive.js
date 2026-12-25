@@ -1,8 +1,8 @@
 // Fresh homepage at Christmas (mid-November to Twelfth Night, the same dates as the Shop's Christmas collection):
 // a string of lights hangs under the header, the mascot wears a Santa hat, snow falls over the hero and the footer,
 // and the page below gets its Christmas touches (home-me.css, under .is-festive: a Santa
-// hat on All subjects, baubles on Five things, a red sticker, a Christmas question, snow on the FRESH letters);
-// (home-mascot.js reads the "is-festive" class) and the Shop button says the Christmas collection is in.
+// hat on All subjects, a Christmas question, snow on the FRESH letters);
+// and the hill in the opening picture is under snow (home-mascot.js and home-world.js read the "is-festive" class).
 // Outside those dates this file does nothing. The lights are drawn once and only their opacity changes
 // (home-opening.css); they stop while the opening is off screen and with "reduce motion". Decorative only.
 // To look at it out of season, or to hide it: add ?festive=1 or ?festive=0 to the address.
@@ -24,9 +24,6 @@
 
   opening.prepend(lights);
 
-  const label = document.querySelector('.home-shop-label small');
-  if (label) label.textContent = 'Christmas collection is in';
-
   // Snow: a few flakes over the hero and the footer, CSS only (home-me.css). None for reduce motion or low graphics.
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('is-lite');
   const snow = (host, n) => {
@@ -46,9 +43,6 @@
       new IntersectionObserver(([e]) => box.classList.toggle('is-away', !e.isIntersecting)).observe(host);
     }
   };
-  // The baubles on Five things swing only while they are on the screen
-  const how = document.querySelector('.fx-how');
-  if (how && 'IntersectionObserver' in window) new IntersectionObserver((es) => how.classList.toggle('is-away', !es[es.length - 1].isIntersecting)).observe(how);
   snow(opening, innerWidth < 700 ? 14 : 26);
   snow(document.querySelector('.fresh-home .site-footer'), innerWidth < 700 ? 10 : 18);
 })();

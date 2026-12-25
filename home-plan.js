@@ -13,7 +13,8 @@
 // Subjects, strength and loading the Planner's files are in fresh-progress.js, shared with the Dashboard.
 (() => {
   const mine = document.querySelector('[data-me]');
-  if (!mine) return;
+  const grid = document.querySelector('.fresh-home .grid');
+  if (!mine || !grid) return;
 
   // subjects, strength and the Planner's files come from fresh-progress.js (shared with the Dashboard)
   const P = window.FreshProgress;
@@ -144,7 +145,7 @@
     }
     if (!subs.some(d => d.sid === open)) open = '';
     box = document.createElement('div');
-    box.className = 'sp';
+    box.className = 'me sp';
     box.innerHTML = `${planCard(subs)}
       <div class="sp-str">
         <div class="sp-str-top"><h3 class="sp-h">How strong you are</h3><p class="sp-note">From your ratings and the practice you’ve done. Stays on this device.</p></div>
@@ -152,7 +153,7 @@
           <span class="sp-sub-top"><b>${esc(d.name)}</b><em>${d.score == null ? '–' : d.score + '%'}</em></span>${bar(d.score)}<small>${esc(word(d.score))}</small></button>`).join('')}</div>
         ${open ? topicList(subs.find(d => d.sid === open)) : ''}
       </div>`;
-    mine.append(box);
+    grid.after(box);   // under every subject, so the links come first
     // one reading a day for the Dashboard's strength line
     P.logStrength(Object.fromEntries(subs.map(d => [(P.subjects.find(x => planId(x.id) === d.sid) || {}).id, d.score]).filter(([k]) => k)));
     // the subject tiles above get their strength too
@@ -163,12 +164,12 @@
     });
   }
 
-  mine.addEventListener('click', e => {
+  grid.parentNode.addEventListener('click', e => {
     const tab = e.target.closest('[data-open]');
     if (tab) {
       open = open === tab.dataset.open ? '' : tab.dataset.open;
       draw(last);
-      const b = mine.querySelector(`[data-open="${tab.dataset.open}"]`);
+      const b = grid.parentNode.querySelector(`[data-open="${tab.dataset.open}"]`);
       if (b) b.focus({ preventScroll: true });
       return;
     }
@@ -178,7 +179,7 @@
       setRating(id, r.getAttribute('aria-pressed') === 'true' ? 0 : v);
       const y = r.getBoundingClientRect().top;
       draw(last);
-      const again = mine.querySelector(`[data-rate="${id}"][data-v="${v}"]`);
+      const again = grid.parentNode.querySelector(`[data-rate="${id}"][data-v="${v}"]`);
       if (again) { scrollBy(0, again.getBoundingClientRect().top - y); again.focus({ preventScroll: true }); }
     }
   });

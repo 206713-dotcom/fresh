@@ -1,0 +1,91 @@
+/* Fresh homepage: every link in as little scrolling as possible (asked for by Linze, December 2026), loaded last.
+   The subjects as small tiles with their own objects (assets/home/things.webp, home-things.js), then everything else on
+   Fresh as pictures, a few questions folded shut, and the footer. */
+.fresh-home .directory { padding-block: clamp(1.3rem, 2.6vw, 2rem) clamp(1rem, 2vw, 1.6rem); background: var(--paper); }
+/* set up, or the student's own subjects: one slim row until they have picked */
+.fresh-home .me:has(> .me-setup) { margin-bottom: 1.2rem; padding: .55rem .6rem .55rem 1.3rem; border-radius: 99px; box-shadow: none; }
+.fresh-home .me-setup { flex-wrap: nowrap; gap: .8rem 1.2rem; }
+.fresh-home .me-setup-copy { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .8rem; }
+.fresh-home .directory .me-setup .me-title { font-size: 1.12rem; }
+.fresh-home .me-setup .me-lede { margin: 0; font-size: .95rem; }
+.fresh-home .me-setup .me-actions { flex: none; flex-wrap: nowrap; }
+
+/* the student's own: a slim row of their tiles; their plan and strengths are under all the subjects */
+.fresh-home .me:has(> .me-head) { margin-bottom: 1.2rem; padding: .9rem 1.1rem 1.1rem; box-shadow: none; } .fresh-home .me-head { margin-bottom: .7rem; }
+.fresh-home .me-tile a { padding-block: .3rem; } .fresh-home .me-tile .thing { --s: 52px; width: var(--s); height: var(--s); background: url("assets/home/things.webp") calc(var(--x) * var(--s) * -1) calc(var(--y) * var(--s) * -1) / calc(var(--s) * 6) auto no-repeat; }
+.fresh-home .me.sp { margin: 1.4rem 0 .6rem; padding: 1.1rem; border-top: 1px solid var(--rule); box-shadow: none; }
+.fresh-home .section-top { align-items: center; justify-content: flex-start; gap: .9rem; margin-bottom: .9rem; }
+.fresh-home .directory h2:not(.me-title), .fresh-home .hub h2 { margin: 0; color: var(--ink); font: 400 clamp(2.1rem, 3.6vw, 3.1rem)/1 var(--fx); letter-spacing: 0; text-transform: uppercase; }
+.fresh-home .filters { grid-template-columns: minmax(0, 1fr) minmax(0, 13.5rem); align-items: center; gap: .8rem; margin-bottom: 1rem; }
+.fresh-home .chip { gap: .35rem; padding-inline: .72rem; font-size: .89rem; }
+.fresh-home .dir-search { order: 2; }
+.fresh-home .dir-search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fresh-home .dir-search input { width: 100%; min-height: 46px; border-radius: 99px; padding-inline: 1.1rem; }
+
+.fresh-home .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: auto; gap: .7rem; }
+.fresh-home .card { border: 0; border-radius: 1.25rem; background: linear-gradient(#ffffff80, #ffffff00 70%), var(--tint, #e4eeb2); box-shadow: none; }
+.fresh-home .card::before { display: none; }
+.fresh-home .card::after { background: radial-gradient(closest-side, #ffffff, transparent 70%); }
+.fresh-home .card a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: .1rem; padding: .55rem .5rem .7rem; text-align: center; }
+.fresh-home .card .thing { --s: 88px; flex: none; width: var(--s); height: var(--s); background: url("assets/home/things.webp") calc(var(--x) * var(--s) * -1) calc(var(--y) * var(--s) * -1) / calc(var(--s) * 6) auto no-repeat; transition: transform .35s cubic-bezier(.2, 1.7, .4, 1); }
+.fresh-home .card:hover { border-color: transparent; transform: translateY(-3px); box-shadow: 0 16px 26px -18px #203e3299; }
+.fresh-home .card:hover .thing { transform: translateY(-5px) scale(1.14) rotate(-4deg); }
+.fresh-home .card:nth-child(even):hover .thing { transform: translateY(-5px) scale(1.14) rotate(4deg); }
+.fresh-home .card h3 { font-size: 1rem; font-weight: 780; line-height: 1.18; text-wrap: balance; }
+.fresh-home .card-top { order: 3; justify-content: center; margin: .12rem 0 0; }
+/* the drawn letter is only for a new subject that has no object yet, and for "Your subjects" */
+.fresh-home .thing + .card-top .symbol { display: none; }
+.fresh-home .card .code { max-width: 100%; padding: 0; border: 0; background: none; color: var(--muted); font-size: .8rem; line-height: 1.2; }
+.fresh-home .card :is(p, .card-link) { display: none; }
+.fresh-home .card.is-mine { box-shadow: inset 0 0 0 2.5px var(--accent, var(--moss)); }
+.fresh-home .card.is-mine h3::after { display: none; }
+
+/* everything else */
+.fresh-home .hub { position: relative; z-index: 2; padding: clamp(.6rem, 1.4vw, 1rem) 0 clamp(1.6rem, 3vw, 2.6rem); background: var(--paper); }
+.fresh-home .hub-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 15vw, 205px); gap: .7rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.fresh-home .hub-grid li { position: relative; overflow: hidden; border-radius: 1.25rem; background: var(--brand); isolation: isolate; scroll-margin-top: 100px; }
+.fresh-home .hub-big { grid-column: span 2; grid-row: span 2; } .fresh-home .hub-wide { grid-column: span 2; }
+.fresh-home .hub-grid a { position: absolute; inset: 0; display: flex; align-items: flex-end; color: #fff; text-decoration: none; }
+.fresh-home .hub-grid img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; transition: scale .6s cubic-bezier(.2, .7, .2, 1); }
+.fresh-home .hub-grid li:hover img { scale: 1.06; }
+.fresh-home .hub-grid a > span { width: 100%; padding: 2.6rem 1rem .85rem; background: linear-gradient(#0c1f1900, #0c1f19b8 52%, #0c1f19eb); }
+.fresh-home .hub-grid b { display: block; font-size: 1.16rem; font-weight: 800; line-height: 1.15; letter-spacing: -.015em; }
+.fresh-home .hub-grid small { display: block; margin-top: .2rem; color: #e6eee3; font-size: .9rem; line-height: 1.3; }
+.fresh-home .hub-big b { font: 700 clamp(2rem, 4vw, 3.3rem)/1 "Bodoni Moda", Georgia, serif; letter-spacing: -.035em; color: var(--cream); } .fresh-home .hub-big small { margin-top: .4rem; font-size: 1.05rem; } .fresh-home .hub-big a > span { padding: 4rem 1.4rem 1.2rem; }
+.fresh-home .hub-grid a:focus-visible { outline: 4px solid var(--lime); outline-offset: -5px; }
+/* Krillion's sea (krillion/surface.js, loaded when it comes near) */
+.fresh-home .hub-grid .krill-home { background: linear-gradient(#dfe9ae 60%, #2f8c80 60%, #0b3d47); }
+.krill-home .krill-surf { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.fresh-home .krill-name { position: absolute; left: 0; right: 0; top: 14%; margin: 0; color: var(--brand); font: 400 clamp(3rem, 8vw, 6rem)/1 var(--fx); text-align: center; text-transform: uppercase; } .krill-home.is-on .krill-name { color: transparent; }
+.fresh-home .krill-home a > span { padding-top: 1.2rem; background: linear-gradient(#06242c00, #06242ce0 60%); } .fresh-home .krill-home small { font-size: .98rem; text-align: center; }
+/* they come up one after another */
+.fx-flow .fresh-home .hub-grid li { opacity: 0; translate: 0 26px; transition: opacity .5s ease, translate .7s cubic-bezier(.2, .75, .2, 1); } .fx-flow .fresh-home .hub-grid li.in { opacity: 1; translate: 0 0; }
+
+/* questions: short, and folded shut */
+.fresh-home .fx-faq { padding: clamp(1.4rem, 3vw, 2.4rem) 0 clamp(2.2rem, 4vw, 3.2rem); }
+.fresh-home .fx-faq-grid { grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 1.2rem clamp(1.5rem, 4vw, 3rem); }
+.fresh-home .fx-faq-side { position: static; } .fresh-home .fx-big { font-size: clamp(2.1rem, 3.6vw, 3.1rem); line-height: 1; } .fresh-home .fx-faq-side p { margin: .7rem 0 0; color: var(--muted); line-height: 1.5; }
+.fresh-home .fx-faq-list { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .55rem; } .fresh-home .fx-faq details[open] { flex-basis: 100%; }
+.fresh-home .site-footer { padding-block: 1.2rem calc(4.6rem + env(safe-area-inset-bottom)); }
+.fresh-home .footer-grid { border-top: 0; }
+.fresh-home .footer-mark { display: none; }
+.fresh-home .footer-base { margin-top: 1.4rem; }
+@media (min-width: 700px) { .fresh-home .footer-col:nth-of-type(2) ul { columns: 2; column-gap: 1.2rem; } .fresh-home .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1.7fr) minmax(0, 1fr); } .fresh-home .footer-col li { break-inside: avoid; } }
+
+@media (min-width: 1500px) { .fresh-home .card .thing { --s: 100px; } .fresh-home .card h3 { font-size: 1.08rem; } }
+@media (max-width: 900px) { .fresh-home .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } .fresh-home .card .thing { --s: 76px; } .fresh-home .card h3 { font-size: .95rem; } }
+@media (max-width: 700px) {
+  .fresh-home .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .fresh-home .card { border-radius: 1.05rem; } .fresh-home .card a { padding: .4rem .3rem .6rem; } .fresh-home .card .thing { --s: 68px; } .fresh-home .card h3 { font-size: .88rem; overflow-wrap: break-word; }
+  .fresh-home .card .code { font-size: .74rem; white-space: normal; }
+  .fresh-home .section-top { flex-direction: row; } .fresh-home .filters { grid-template-columns: minmax(0, 1fr); gap: .6rem; } .fresh-home .dir-search { order: 0; }
+  .fresh-home .me:has(> .me-setup) { padding: .8rem 1rem; border-radius: 1.2rem; } .fresh-home .me-setup-copy { display: block; } .fresh-home .me-setup .me-lede { display: none; } .fresh-home .me-setup .me-actions .me-btn-quiet { display: none; }
+  .fresh-home .me-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; } .fresh-home .me-tile a { grid-template-columns: auto minmax(0, 1fr); gap: .3rem; padding: .2rem .4rem; } .fresh-home .me-tile .thing { --s: 44px; } .fresh-home .me-name b { font-size: .88rem; line-height: 1.15; } .fresh-home .me-go { display: none; }
+  .fresh-home .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 128px; gap: .5rem; } .fresh-home .hub-grid a > span { padding: 2rem .75rem .65rem; } .fresh-home .hub-grid b { font-size: 1.02rem; } .fresh-home .hub-grid small { font-size: .8rem; line-height: 1.22; }
+  .fresh-home .hub-big b { font-size: 2.2rem; } .fresh-home .hub-big a > span { padding: 3rem 1rem 1rem; } .fresh-home .hub-big small { font-size: .95rem; }
+  .fresh-home .fx-faq-grid { grid-template-columns: 1fr; }
+  /* Explore repeats the pictures just above it, so phones leave it out */
+  .fresh-home .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 1rem; } .fresh-home .footer-col[aria-labelledby="footer-explore"] { display: none; }
+  .fresh-home .fx-faq details { max-width: 100%; } .fresh-home .footer-brand { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .fresh-home .card .thing, .fresh-home .hub-grid img { transition: none; } }
