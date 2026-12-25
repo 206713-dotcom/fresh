@@ -1,0 +1,494 @@
+# Fresh Beyond, Electronics and Signals.
+
+== el-1-1
+S: Gustav Kirchhoff was a student of twenty-one when he wrote down two sentences. What flows in flows out. And if you walk round a loop and come back, you are at the height at which you began. Every circuit in your phone, with its twenty billion switches, is worked out with these two sentences.
+<<<
+## The two laws
+!def Voltage, current, resistance | Current $I$ (ampere): charge per second. Voltage $V$ (volt): energy per charge, always **between two points**. Ohm: $V=RI$. Power: $P=VI=RI^2=\frac{V^2}R$.
+!thm Kirchhoff (1845) | **Knots:** the currents into a knot add up to zero. **Loops:** the voltages round any loop add up to zero.
+### Proof
+Charge is not made and does not pile up in a knot. And voltage is energy per charge: going round a loop you come back to the same point, so to the same energy. $\blacksquare$
+!key In **series**: same current, $R=R_1+R_2$. In **parallel**: same voltage, $\frac1R=\frac1{R_1}+\frac1{R_2}$, for two: $\frac{R_1R_2}{R_1+R_2}$.
+### Worked example 1: the voltage divider
+A sensor needs 3.3 V from 5 V. Take $R_1=1.7$ kΩ and $R_2=3.3$ kΩ in series. Find the voltage over $R_2$, and what happens if the sensor itself draws like 10 kΩ.
+Step 1. $V=5\cdot\frac{3.3}{5.0}=3.30$ V.
+Step 2. With the load: $\frac{3.3\cdot10}{13.3}=2.481$ kΩ. $V=5\cdot\frac{2.481}{4.181}=2.97$ V.
+Step 3. A divider goes down under load. It is good for signals, bad for feeding things.
+### Worked example 2: a method that never fails
+Two batteries, 12 V with 2 Ω and 9 V with 1 Ω, feed the same knot, and from there 4 Ω go to ground. Find the voltage $V$ of the knot.
+Step 1. Currents into the knot: $\frac{12-V}2+\frac{9-V}1-\frac V4=0$.
+Step 2. $6+9=V\left(\frac12+1+\frac14\right)=1.75V$: $V=8.57$ V.
+Step 3. Currents: 1.71 A, 0.43 A, 2.14 A. ✓ One equation for each knot: this is how computers work out circuits with a million knots, as a system of linear equations.
+## A black box with two wires
+!thm Thévenin | Whatever is inside a box of batteries and resistors: from outside, at two wires, it behaves like **one** voltage $V_0$ in series with **one** resistance $R_0$. $V_0$: the voltage with nothing connected. $R_0$: open voltage divided by short-circuit current.
+### Proof
+All equations are linear. So the voltage at the wires is a straight line in the current: $V=V_0-R_0I$. $\blacksquare$
+!fig {"t":"draw","h":220,"e":["box 24 40 170 140 ink |","line 194 70 236 70 ink","line 194 150 236 150 ink","disc 240 70 4 ink |","disc 240 150 4 ink |","text 109 96 ink |20 batteries,","text 109 120 ink |300 resistors","text 264 110 t 26 |=","ring 312 110 20 blue |V_0","line 312 90 312 70 ink","line 312 130 312 150 ink","line 312 150 456 150 ink","line 312 70 344 70 ink","box 344 58 60 24 red |R_0","line 404 70 456 70 ink","disc 456 70 4 ink |","disc 456 150 4 ink |"]} | However complicated the box, two numbers say all about it.
+### Worked example 3: a tired battery
+A battery shows 1.55 V with nothing connected and 1.30 V when 0.5 A flow. Find $R_0$, and the most current it can give.
+Step 1. $R_0=\frac{0.25}{0.5}=0.50$ Ω.
+Step 2. Short circuit: $\frac{1.55}{0.50}=3.1$ A.
+Step 3. An old battery still shows 1.4 V to a voltmeter. But its $R_0$ has grown, so it fails when it has to work. Test it under load.
+!thm Most power | A source $V_0,R_0$ gives the most power to a load $R=R_0$: $P=\frac{V_0^2}{4R_0}$.
+### Proof
+$P=\frac{V_0^2R}{(R_0+R)^2}$. $\frac{dP}{dR}=0$ gives $R_0+R=2R$. $\blacksquare$ Half of the power is then lost inside. For aerials this is right; for a power station it would be madness.
+### Worked example 4: why high voltage?
+100 MW are to be sent over a line of 5 Ω. Find the loss at 20 kV and at 400 kV.
+Step 1. 20 kV: $I=5000$ A, $RI^2=125$ MW. More than there is!
+Step 2. 400 kV: $I=250$ A, loss 0.31 MW: 0.3%.
+Step 3. Twenty times the voltage, 400 times less loss.
+### Worked example 5: weighing with a bridge
+Four resistors in a square, 5 V across one diagonal. Three are 350.0 Ω. The fourth is a thin wire glued to a steel beam, 350.7 Ω when the beam is bent. Find the voltage across the other diagonal.
+Step 1. Left divider 2.5 V. Right: $5\cdot\frac{350.7}{700.7}=2.50250$ V.
+Step 2. Difference $2.50$ mV.
+Step 3. Measuring 350.7 against 350.0 directly needs a fine meter. A **difference from zero** can be made a thousand times larger. Every kitchen scale works like this.
+### Going deeper: the bill for a mistake
+In 1858 the first cable under the Atlantic was laid: 3200 km of copper, wrapped in tree gum. The Queen sent her greetings to the President: 98 words, sixteen hours. The signals got weaker. The man in charge, Wildman Whitehouse, a surgeon by training, thought that more voltage would help: he put 2000 volts on it. After three weeks it was dead, and with it a fortune. William Thomson, a professor from Glasgow, had said beforehand what happens in such a cable: it is a long chain of resistances and of places that must first be filled with charge. Double the length, and each signal needs four times as long. You do not need more force but a thicker wire and a finer ear. He built that ear, a mirror as light as a grain of rice, turned by a current that a thumb-sized battery could give. In 1866 it worked, eight words a minute. Thomson became Lord Kelvin. And electrical engineering became a science.
+!exam Mark the direction of each current before you begin, any way you like. A minus in the result only means that it flows the other way.
+>>>
+F: \sum I=0,\ \sum V=0 :: knots and loops
+F: V=V_0\frac{R_2}{R_1+R_2} :: voltage divider
+F: V=V_0-R_0I :: Thévenin's box
+F: P_{max}=\frac{V_0^2}{4R_0} :: at $R=R_0$
+W: "Current is used up in a lamp." It is not. Energy is.
+W: Speaking of the voltage **at** a point without saying against what.
+W: Using a divider to feed a motor.
+N: [1] 3 Ω and 6 Ω in parallel: find $R$ in Ω. = 2 ~ 0.008
+N: [1] 12 V across 8 Ω: find the power in W. = 18 ~ 0.072
+N: [2] Ten resistors of 1 kΩ in parallel with one of 100 Ω. Find $R$ in Ω. = 50 ~ 0.2
+N: [2] A battery: 9.0 V open, 8.4 V at 0.3 A. Find $R_0$ in Ω. = 2 ~ 0.008
+N: [2] Which most power can it give to a load, in W? Give your answer to 3 significant figures. = 10.125 ~ 0.06
+N: [2] 5 V, $R_1=2$ kΩ, $R_2=3$ kΩ: find the voltage over $R_2$ in V. = 3 ~ 0.012
+N: [2] And $R_0$ of this divider in kΩ. = 1.2 ~ 0.0048
+N: [2] A knot gets current from 10 V through 5 Ω and from 4 V through 2 Ω; no other path. Find its voltage in V. Give your answer to 3 significant figures. = 5.71429 ~ 0.006
+N: [2] A line loses 8% at 50 kV. How many % does it lose at 200 kV for the same power? = 0.5 ~ 0.002
+C: [1] Birds sit unharmed on a high-voltage line, because | their feet insulate | *there is hardly any voltage between their feet | the current is off | they are light | Voltage is between two points.
+C: [1] Two equal lamps in series on the same battery, compared with one alone: each has | the same power | half | *a quarter | twice | Half the voltage.
+C: [2] A voltmeter should have a resistance that is | small | *very large | equal to the circuit | zero | So it takes hardly any current.
+C: [2] The lights of a car go dim when you start the engine, since | the engine takes the light | *the large current makes a voltage drop at $R_0$ of the battery | the lamps are old | the battery is empty | $V=V_0-R_0I$.
+C: [2] The resistance between two opposite corners of anything made of resistors only | may be negative | *lies between zero and the shortest single path | is always the sum | depends on the battery | More paths can only help.
+C: [2] A long extension cord on a drum must be unrolled, because | of its colour | *it gets warm and cannot cool | the current is lower | it makes a magnet | $RI^2$.
+C: [2] Household devices are connected in parallel, so that | wires are saved | *each gets the full voltage and can be switched alone | the current is the same | it is cheaper | One switch off, the others stay on.
+X: [2] $n$ equal resistors $R$ in series, compared with the same in parallel: find the ratio of the two resistances. (in n) = n^2
+X: [2] A source with $V$ and $r$ feeds a load $R$. Which share of the power reaches the load? (in r,R) = R/(R+r)
+Q: [4] Twelve equal resistors $R$ form the edges of a cube. Find the resistance between two opposite corners.
++ by symmetry the current splits in three, six, three :: symmetr|three|third|I/3
++ along a path: $\frac I3,\frac I6,\frac I3$ :: I/6|\frac I6|sixth
++ $V=RI\left(\frac13+\frac16+\frac13\right)$ :: 1/3|\frac13|sum
++ $\frac56R$ :: 5/6|\frac56|0.83
+A: By symmetry $I$ splits into three equal parts $\frac I3$, each of these into two ($\frac I6$), and then three times $\frac I3$ come together. Along any path: $V=R\left(\frac I3+\frac I6+\frac I3\right)=\frac56RI$. So $\frac56R$.
+Q: [3] Why is maximum power matching good for an aerial but bad for a power station?
++ at $R=R_0$ half is lost inside :: half|50
++ aerial: signal is tiny, only power at the receiver counts :: aerial|antenna|tiny|weak|signal
++ station: efficiency counts, $R\gg R_0$ :: efficien|much larger|loss|cost
+A: At $R=R_0$ only half of the power gets to the load. An aerial gives a tiny signal that costs nothing: one wants as much of it as possible. For a power station the lost half would be burnt coal and melted cables. There one chooses $R\gg R_0$, so that nearly everything arrives.
+
+
+== el-1-2
+S: A resistor knows only the present. A capacitor remembers what has flowed into it. A coil hates any change. Put the two together, and they pass a gift to and fro for ever. That is how the first radio picked one voice out of the whole sky.
+<<<
+## Two new parts
+!def Capacitor and coil | Capacitor: $Q=CV$, so $I=C\frac{dV}{dt}$, energy $\frac12CV^2$. Coil: $V=L\frac{dI}{dt}$, energy $\frac12LI^2$. The voltage of a capacitor and the current in a coil **cannot jump**.
+!thm RC | A capacitor charging through $R$: $V(t)=V_0\left(1-e^{-t/RC}\right)$; discharging: $V_0e^{-t/RC}$. For a coil with $R$: the same with $\tau=\frac LR$.
+### Proof
+Loop: $V_0=RC\frac{dV}{dt}+V$. $\blacksquare$ After $\tau$: 63%, after $5\tau$: 99.3%.
+### Worked example 1: a light that stays on
+A staircase light switches off when the voltage of a capacitor of 100 µF has fallen from 12 V to 4 V. Which $R$ gives 2 minutes?
+Step 1. $4=12e^{-t/RC}$: $t=RC\ln3$.
+Step 2. $R=\frac{120}{10^{-4}\cdot1.0986}=1.09$ MΩ.
+### Worked example 2: a spark
+The ignition coil of an old car, 8 mH, carries 4 A. A contact opens and stops the current within 50 µs. Find the voltage and the energy.
+Step 1. $V=L\frac{\Delta I}{\Delta t}=0.008\cdot\frac4{5\cdot10^{-5}}=640$ V.
+Step 2. A second winding with 60 times the turns: 38 kV. It jumps over the gap of the spark plug.
+Step 3. $\frac12LI^2=64$ mJ. The same thing destroys a transistor that switches off a motor. So one puts a diode across every coil.
+## Swinging currents
+!def Impedance | For $V=\hat Ve^{i\omega t}$: $I=\frac VZ$ with $Z_R=R$, $Z_C=\frac1{i\omega C}$, $Z_L=i\omega L$. All rules for resistors stay true, with complex numbers. $|Z|$ gives the size, the angle the shift.
+!key Slow signals: a capacitor is a **gap**, a coil a **wire**. Fast signals: the other way round.
+!thm Low pass | $R$ then $C$ to ground: $\left|\frac{V_{out}}{V_{in}}\right|=\frac1{\sqrt{1+(\omega RC)^2}}$. At the corner $f_c=\frac1{2\pi RC}$: 0.707, that is $-3$ dB. Above: ten times the frequency, a tenth of the signal.
+### Proof
+Voltage divider: $\frac{\frac1{i\omega C}}{R+\frac1{i\omega C}}=\frac1{1+i\omega RC}$. $\blacksquare$
+### Worked example 3: mains hum and a heart
+The signal of a heart lies below 40 Hz, the hum of the mains at 50 Hz. A single RC low pass has its corner at 40 Hz. How much of the hum gets through? And of a radio signal of 1 MHz?
+Step 1. $\frac1{\sqrt{1+1.25^2}}=0.625$. That is hopeless.
+Step 2. 1 MHz: $\frac{40}{10^6}=0.00004$. Gone.
+Step 3. For neighbours you need something sharper.
+!thm Resonance | $L$ and $C$ swing with $\omega_0=\frac1{\sqrt{LC}}$. In series with $R$ the current is greatest there. **Quality** $Q=\frac{\omega_0L}R$: the width of the peak is $\Delta f=\frac{f_0}Q$, and the voltage at $C$ is $Q$ times the input.
+!fig {"t":"chart","x":[0.5,1.6],"y":[0,1.18],"h":290,"lx":"frequency / f_0","ly":"current","xt":[[0.75,"0.75"],[1,"1"],[1.25,"1.25"]],"c":[{"f":"1/sqrt(1+9*(x-1/x)^2)","col":"blue","lab":"Q = 3","at":1.3,"dx":28,"dy":-14},{"f":"1/sqrt(1+900*(x-1/x)^2)","col":"red","lab":"Q = 30","at":1.05,"dx":-74,"dy":6}]} | The less resistance, the sharper the ear.
+### Worked example 4: tuning in
+A radio has a coil of 200 µH with 8 Ω. Which capacitor picks 1000 kHz, and how wide is the window?
+Step 1. $C=\frac1{\omega_0^2L}=\frac1{(6.283\cdot10^6)^2\cdot2\cdot10^{-4}}=127$ pF.
+Step 2. $Q=\frac{1257}8=157$, $\Delta f=6.4$ kHz. Stations lie 9 kHz apart.
+Step 3. A signal of 1 mV becomes 157 mV at the capacitor: made larger without any battery.
+### Worked example 5: a card without a battery
+Your bus card has a coil of a few turns, 3.0 µH, and swings at 13.56 MHz. Find $C$. How does it answer without being a sender?
+Step 1. $C=\frac1{(8.52\cdot10^7)^2\cdot3\cdot10^{-6}}=46$ pF: it is on the chip.
+Step 2. In the field of the reader resonance builds up a few volts. The chip lives on this.
+Step 3. To speak, it switches a resistor on and off across its coil. The reader feels that its own coil gets a bit heavier and lighter, as you feel somebody at the other end of a rope.
+### Going deeper: the ship that nobody heard
+On the evening of 14 April 1912 the *Titanic* sent out her distress call. The *Californian* was only some twenty miles away. Her only radio operator had switched off and gone to bed minutes before the ship struck. But earlier in the evening something else had happened. He had wanted to warn the *Titanic* of ice. The operator there was busy with greetings from the passengers for a station on land, and the *Californian* was so near that her signal thundered in his ears. "Shut up! I am busy!" he sent back. For the senders of that time worked with sparks. A spark is a blow, and a blow contains all frequencies: everyone hears everyone. A blow on a circuit with a high $Q$ would ring on one note alone. After the disaster it became law that ships must keep a watch day and night, and sparks were step by step forbidden. Since then the sky has been divided into channels, by circuits of a coil and a capacitor.
+!exam Check your answer at $\omega\to0$ and $\omega\to\infty$. Replace each capacitor by a gap and then by a wire, and look whether the formula says the same.
+>>>
+F: V=V_0\left(1-e^{-t/RC}\right) :: charging
+F: f_c=\frac1{2\pi RC} :: corner of a filter
+F: \omega_0=\frac1{\sqrt{LC}} :: resonance
+F: Q=\frac{\omega_0L}R=\frac{f_0}{\Delta f} :: quality
+W: $\omega$ and $f$: $\omega=2\pi f$.
+W: Adding impedances without their angles. 3 Ω and $4i$ Ω give 5 Ω.
+W: Letting the current of a coil jump.
+N: [1] 10 kΩ and 47 µF: find $\tau$ in s. = 0.47 ~ 0.0019
+N: [2] After how many $\tau$ is a capacitor charged to 90%? Give your answer to 3 significant figures. = 2.30259 ~ 0.006
+N: [2] A defibrillator: 100 µF at 2000 V. Find its energy in J. = 200 ~ 0.8
+N: [2] $R=1.6$ kΩ, $C=100$ nF: find the corner frequency in Hz. Give your answer to 3 significant figures. = 994.718 ~ 0.6
+N: [2] $R=30$ Ω in series with a coil with $\omega L=40$ Ω. Find $|Z|$ in Ω. = 50 ~ 0.2
+N: [1] By how many degrees does the current lag behind the voltage there? Give your answer to 3 significant figures. = 53.1301 ~ 0.06
+N: [2] $L=10$ mH, $C=1$ µF: find $f_0$ in Hz. Give your answer to 3 significant figures. = 1591.55 ~ 6.0
+N: [2] $f_0=100$ MHz, $Q=50$: find the width in MHz. = 2 ~ 0.008
+N: [2] A low pass has its corner at 1 kHz. Which share of a voltage of 3 kHz passes? Give your answer to 3 significant figures. = 0.316228 ~ 0.0006
+C: [1] The voltage at a capacitor | can jump | *cannot jump | is always zero | is constant | It would need infinite current.
+C: [1] For direct current, after a long time, a capacitor is like | a wire | *a gap | a battery that never ends | a coil | No more flows.
+C: [2] The energy stored in a swinging circuit | sits in $C$ always | *goes to and fro between $C$ and $L$ | sits in $R$ | is made anew | Like a pendulum.
+C: [2] Loudspeaker boxes send high tones to the small speaker through | a coil | *a capacitor | a long wire | a diode | It blocks slow ones.
+C: [2] A fan motor makes the lights flicker when switched off, since | the lamp is old | *the coil keeps its current going and makes a high voltage | the current was too small | it is cold | $L\frac{dI}{dt}$.
+C: [2] A circuit has $Q=10\,000$ (a quartz crystal). When struck, it rings for about | one swing | ten | *thousands of swings | for ever | So watches keep time.
+C: [2] In your phone's touch screen your finger | presses a switch | *changes a small capacitance | heats the glass | reflects light | About a picofarad.
+X: [2] A capacitor $C$ at the voltage $V$ is joined to an equal empty one. Find the energy that is lost. (in C,V) = C*V^2/4
+X: [2] Find $|Z|$ of $R$, $L$, $C$ in series at $w=\omega$. (in R,L,C,w) = sqrt(R^2+(w*L-1/(w*C))^2)
+Q: [4] Derive the size of $\frac{V_{out}}{V_{in}}$ for a **high** pass ($C$ first, then $R$ to ground), and check it at both ends.
++ divider $\frac{R}{R+\frac1{i\omega C}}$ :: divider|R/(R|\frac{R}{R
++ $=\frac{i\omega RC}{1+i\omega RC}$ :: i\omega RC|iωRC|i w R C|omega RC
++ $\frac{\omega RC}{\sqrt{1+(\omega RC)^2}}$ :: sqrt
++ 0 for slow, 1 for fast :: 0|zero|1
+A: Voltage divider: $\frac{V_{out}}{V_{in}}=\frac R{R+\frac1{i\omega C}}=\frac{i\omega RC}{1+i\omega RC}$. Size $\frac{\omega RC}{\sqrt{1+(\omega RC)^2}}$. $\omega\to0$: 0, the capacitor is a gap. $\omega\to\infty$: 1, it is a wire.
+Q: [3] Why does charging a capacitor from a battery through a resistor always waste half of the energy, whatever $R$ is?
++ battery gives $QV=CV^2$ :: QV|CV^2
++ capacitor stores $\frac12CV^2$ :: half|1/2|\frac12
++ smaller $R$: larger current but shorter, same heat :: shorter|larger|independent|cancel
+A: The battery lifts all the charge $Q=CV$ through the full voltage: $CV^2$. The capacitor stores only $\frac12CV^2$. The rest becomes heat in $R$. With a smaller $R$ the current is larger but lasts shorter: $\int RI^2dt=\frac12CV^2$ always.
+
+
+== el-2-1
+S: In December 1947 two men in New Jersey pressed a piece of gold foil with a paper clip onto a crystal of germanium, and spoke into a microphone. A weak voice went in and a loud one came out, without any glowing tube. Since then people have made more transistors than there are grains of sand on all beaches: more than $10^{22}$.
+<<<
+## A crystal with foreign guests
+!def Semiconductor | In silicon each atom shares its 4 outer electrons with 4 neighbours. An energy **gap** of 1.12 eV separates bound from free electrons. A little phosphorus (5 electrons) gives one free electron each: **n-type**. A little boron (3) leaves a missing place, a **hole**, that wanders like a positive charge: **p-type**.
+### Worked example 1: one in ten million
+Pure silicon has $5\cdot10^{22}$ atoms and only $10^{10}$ free electrons per cm³ at room temperature. One phosphorus atom is added for every $10^7$ silicon atoms. By which factor does it conduct better?
+Step 1. New electrons: $5\cdot10^{15}$ per cm³.
+Step 2. Factor $5\cdot10^5$ (a bit less, since the holes of pure silicon helped too).
+Step 3. One foreign person in the whole of Sweden changes everything. That is why chips are made in the cleanest rooms on Earth.
+!thm Diode | Where p and n touch, electrons fall into holes; a zone without free charge remains, with an inner field. One way the outer voltage opens it, the other way it blocks: $I=I_s\left(e^{V/V_T}-1\right)$, $V_T=\frac{kT}e=25.9$ mV at 300 K.
+!key Each 60 mV more gives ten times the current. So in use every silicon diode has about 0.6 to 0.7 V, whatever the current is.
+### Worked example 2: an LED
+A blue LED needs 3.0 V at 20 mA. The battery has 5.0 V. Which resistor, and what colour of light do 3.0 V suggest at least?
+Step 1. $R=\frac{2.0}{0.020}=100$ Ω.
+Step 2. Each electron gives up to about 3.0 eV as light: $\lambda=\frac{1240}{3.0}=413$ nm; blue at 460 nm needs 2.7 eV.
+Step 3. Without the resistor: 0.1 V too much would give perhaps five times the current. The LED dies in a flash.
+!key Run backwards a diode is a **solar cell**: light lifts electrons over the gap, the inner field parts them, a current flows.
+## The transistor
+!def MOSFET | A gate of metal, separated from the silicon by a film of glass, pulls electrons to the surface by its voltage. Below the **threshold** $V_t$: off. Above: a channel from source to drain. In saturation $I_D=\frac k2(V_{GS}-V_t)^2$. No current flows into the gate.
+!fig {"t":"draw","h":220,"e":["box 60 110 360 80 ink |","poly 80 110 170 110 170 142 80 142 blue","poly 310 110 400 110 400 142 310 142 blue","text 125 126 blue |n","text 355 126 blue |n","text 240 166 ink |p-type silicon","poly 170 94 310 94 310 108 170 108 gold","poly 170 66 310 66 310 92 170 92 ink","text 240 79 ink |gate","text 335 90 gold |glass","line 172 114 308 114 red","text 240 130 red |channel","line 125 110 125 50 ink","line 370 110 370 50 ink","line 240 66 240 34 ink","text 125 36 ink |source","text 370 36 ink |drain","text 240 20 ink |+ here opens it"]} | A field-effect transistor. The voltage on the gate draws the channel, as a magnet draws iron filings.
+### Worked example 3: a small amplifier
+$V_t=1.0$ V, $k=2.0$ mA/V². The drain is joined to 10 V through 4 kΩ, the gate held at 2.0 V. Find the voltage at the drain, and how much it changes when the gate goes up by 10 mV.
+Step 1. $I_D=1.0\cdot1.0^2=1.0$ mA. $V_D=10-4=6.0$ V.
+Step 2. Slope $g_m=k(V_{GS}-V_t)=2.0$ mA/V. $\Delta I=20$ µA, $\Delta V_D=-80$ mV.
+Step 3. The gain is $-g_mR=-8$. A small voltage steers a larger one. It does not make energy: that comes from the 10 V.
+## Switches in pairs
+!key **CMOS**: an n-type transistor to ground and a p-type one to the supply, with their gates joined. If the input is high, the lower one is open; if it is low, the upper one. One of the two always blocks, so at rest **no current** flows. This is a NOT gate, and all chips are made like this.
+!thm What switching costs | Each time a wire with the capacitance $C$ goes up and down, the energy $CV^2$ becomes heat. Power $P=\alpha NCV^2f$, with the share $\alpha$ of gates that switch.
+### Worked example 4: why your phone has no 100 GHz
+A chip: $N=10^{10}$ gates, $C=0.15$ fF each with its wires, $V=0.8$ V, $f=3$ GHz, $\alpha=3\%$. Find the power, and at 5 V.
+Step 1. $0.03\cdot10^{10}\cdot1.5\cdot10^{-16}\cdot0.64\cdot3\cdot10^9=86.4$ W.
+Step 2. At 5 V: 39 times more, 3.4 kW: an oven.
+Step 3. Until 2005 each new generation was smaller, with less voltage, and so faster at the same heat. Then $V$ could not fall any further: below about 0.3 V transistors do not block any more (60 mV for each factor of ten!). Since then clocks have stood still at a few GHz, and we get more cores instead.
+### Going deeper: the traitorous eight
+William Shockley, one of the fathers of the transistor, went home to his mother's valley in California in 1956 and hired the best young people of the country. He was brilliant and unbearable. He put everyone's salary up on the wall and once wanted to send the whole firm to a lie detector, because somebody had cut her thumb. After a year eight of them left together. They signed on ten one-dollar notes, because they had no contract at hand. In their new firm, Fairchild, one of them, Jean Hoerni, had the idea of leaving the glass skin on the silicon, and another, Robert Noyce, of drawing the wires on top of it: a whole circuit in one piece, printed like a newspaper. A third, Gordon Moore, saw in 1965 that the number of parts on a chip was doubling every year, later every two years. He guessed that it might go on for ten years. It has gone on for sixty. From these eight came more than a hundred firms. People began to call the orchards Silicon Valley.
+!exam Diode in a circuit: first suppose it is open with 0.7 V. If the current comes out the right way, it was. If not, it blocks: take it out and calculate again.
+>>>
+F: I=I_s\left(e^{V/V_T}-1\right) :: diode
+F: I_D=\frac k2(V_{GS}-V_t)^2 :: MOSFET in saturation
+F: \text{gain}=-g_mR :: small amplifier
+F: P=\alpha NCV^2f :: heat of a chip
+W: Joining an LED to a battery without a resistor.
+W: "n-type is negative." The crystal is neutral. Only the movable charges are negative.
+W: Thinking that a transistor makes energy.
+N: [1] A red LED, 1.9 V, 15 mA, on 9 V. Find $R$ in Ω. Give your answer to 3 significant figures. = 473.333 ~ 0.6
+N: [2] A diode carries 1 mA at 0.60 V. Find the voltage for 100 mA in V (60 mV a decade). = 0.72 ~ 0.0029
+N: [2] Which longest wavelength in nm can silicon (1.12 eV) turn into current? Give your answer to 3 significant figures. = 1107.14 ~ 6.0
+N: [2] $V_t=0.5$ V, $k=4$ mA/V², $V_{GS}=1.5$ V. Find $I_D$ in mA. = 2 ~ 0.008
+N: [2] Find $g_m$ there in mA/V. = 4 ~ 0.016
+N: [2] And the size of the gain with 5 kΩ. = 20 ~ 0.08
+N: [2] The voltage of a chip is lowered from 1.0 to 0.8 V. By which percentage does its switching power fall? = 36 ~ 0.14
+N: [2] Moore's law: twice every 2 years. By which factor in 20 years? Give your answer to 3 significant figures. = 1024.0 ~ 6.0
+N: [2] A charger's rectifier uses 4 diodes, two in the path at a time, 0.7 V each, 2 A. Find the heat in W. = 2.8 ~ 0.011
+C: [1] A hole is | a gap in the crystal | *a missing electron that moves like a positive charge | a positron | a crack | Like an empty seat in a row.
+C: [1] A diode lets current pass | both ways | *one way | never | only when hot | A valve.
+C: [2] When silicon gets warmer, its resistance | rises as in metals | *falls | stays | becomes zero | More electrons get over the gap.
+C: [2] The gate of a MOSFET draws hardly any current, because | it is small | *it is insulated by a film of glass | it is of gold | the channel blocks | It is a capacitor.
+C: [2] In CMOS power is used mainly | at rest | *while switching | at night | in the glass | And a little by leaks.
+C: [2] Glass has a gap of 9 eV, visible light 1.6 to 3.2 eV. So glass is | black | *clear | a metal | a good conductor | It cannot swallow the light.
+C: [2] Old transistor radios used germanium; silicon won, because | it is prettier | *its glass skin protects and insulates, and it stands more heat | it is rarer | it is faster | And sand is everywhere.
+X: [2] A diode's current grows by the factor $n$. By how much does its voltage rise ($v=V_T$)? (in n,v) = v*ln(n)
+X: [2] A MOSFET with $k$, $V_t=t$ and gate voltage $g$: find $g_m$ from $I_D=\frac k2(g-t)^2$. (in k,g,t) = k*(g-t)
+Q: [4] Explain how a CMOS inverter works and why it uses no current at rest.
++ n transistor to ground, p transistor to the supply, gates joined :: n|p|ground|supply
++ input high: n conducts, output low :: high|low
++ input low: p conducts, output high :: low|high
++ always one blocks, so no path :: one|block|no path|off
+A: An n-type transistor joins the output to ground, a p-type one joins it to the supply; both gates hang on the input. High input: n conducts, p blocks, the output is low. Low input: the reverse, the output is high. One of them always blocks, so there is no path from the supply to ground, and no current flows except while switching.
+Q: [3] Why did computer clocks stop getting faster around 2005?
++ power goes with $CV^2f$ :: CV^2|power|heat
++ the voltage cannot fall further, or transistors leak :: voltage|leak|threshold|60
++ heat per area is at its limit, so more cores :: cool|heat|core|limit
+A: The heat grows with $CV^2f$. For decades $V$ was lowered with each generation. Near 1 V this stopped: with a lower threshold transistors no longer block well, they leak. So a higher $f$ would mean more heat per cm² than can be carried away. Now chips get more cores instead of more GHz.
+
+
+== el-2-2
+S: On the morning of 2 August 1927 Harold Black took the ferry to work across the Hudson. For six years he had tried to build an amplifier that does not distort. In the middle of the river he saw it. Take an amplifier that is far too strong, and give almost all of its strength away. He drew it on his newspaper.
+<<<
+## The trick
+!thm Negative feedback | An amplifier with the gain $A$ subtracts the share $\beta$ of its output from its input: $\frac{V_{out}}{V_{in}}=\frac A{1+A\beta}\approx\frac1\beta$ if $A\beta\gg1$.
+### Proof
+$V_{out}=A(V_{in}-\beta V_{out})$. Solve. $\blacksquare$
+!key $A$ may wander, distort, get hot. It drops out. What counts is only $\beta$, and that is made of two resistors.
+### Worked example 1: how much better?
+$A$ falls from 100 000 to 50 000 as the amplifier ages. $\beta=\frac1{100}$. How much does the whole change?
+Step 1. $\frac{10^5}{1001}=99.90$ and $\frac{5\cdot10^4}{501}=99.8$.
+Step 2. 50% change became 0.1%. The gain is 1000 times smaller, and all faults too.
+!fig {"t":"draw","h":210,"e":["arrow 20 70 78 70 ink","text 44 52 ink |in","ring 94 70 15 t |","text 94 70 t |−","arrow 110 70 178 70 ink","box 180 40 110 60 blue |A = 100 000","arrow 290 70 452 70 ink","text 430 52 ink |out","disc 376 70 4 ink |","line 376 70 376 160 ink","arrow 376 160 292 160 ink","box 180 135 110 50 red |β = 0.01","line 180 160 94 160 ink","arrow 94 160 94 88 ink"]} | The amplifier compares its own output, made smaller, with the input, and corrects itself.
+## The operational amplifier
+!def Op amp | Output $=A(V_+-V_-)$ with $A\sim10^5$ and more; the inputs take no current. With negative feedback two **golden rules**: 1. $V_+=V_-$. 2. No current into the inputs.
+!thm Three circuits | **Inverting:** $V_{in}$ through $R_1$ to $-$, $R_2$ from output to $-$, $+$ to ground: gain $-\frac{R_2}{R_1}$. **Non-inverting:** $1+\frac{R_2}{R_1}$. **Follower:** output joined to $-$: gain 1, takes no current from the source.
+### Proof
+Inverting: $V_-=0$ (rule 1), so $\frac{V_{in}}{R_1}$ flows in, and by rule 2 all of it goes on through $R_2$: $V_{out}=-R_2\frac{V_{in}}{R_1}$. Non-inverting: $V_-=V_{in}=V_{out}\frac{R_1}{R_1+R_2}$. $\blacksquare$
+### Worked example 2: a microphone
+A microphone gives 2 mV with $R_0=1$ kΩ. You need 1 V. Which circuit?
+Step 1. Gain 500. Inverting with $R_1=1$ kΩ would halve the signal: the microphone would have to feed it.
+Step 2. Non-inverting: $R_1=100$ Ω, $R_2=49.9$ kΩ: gain $1+499=500$. The input takes nothing.
+### Worked example 3: an adding machine
+Three voltages come through 10 kΩ, 20 kΩ and 40 kΩ to the $-$ input, with $R_2=10$ kΩ. Find the output for 1, 1 and 0 volts. What is it good for?
+Step 1. Currents add: $V_{out}=-\left(V_1+\frac{V_2}2+\frac{V_3}4\right)=-1.5$ V.
+Step 2. With 1 or 0 volts as binary digits: 110 gives 1.5, 111 gives 1.75. It turns a number into a voltage. That is how sound comes out of a digital player.
+!key With a capacitor instead of $R_2$ the output is $-\frac1{RC}\int V_{in}dt$. Circuits that integrate can solve differential equations: until about 1965 rockets and bridges were computed like that, with voltages.
+## Too much of a good thing
+!key **Delay.** If the correction comes too late, it pushes the wrong way. When the signal is shifted by half a swing on its way round, minus becomes plus. If the loop gain is still 1 there, the thing **howls**. The microphone next to the loudspeaker; the shower whose water comes after five seconds.
+### Worked example 4: the shower
+You turn the tap by $K$ times the error of the temperature, and the water comes one step later. Without delay: $x_{n+1}=x_n-Kx_n$. With a delay of one step: $x_{n+1}=x_n-Kx_{n-1}$. For which $K$ does it settle?
+Step 1. Try $x_n=z^n$: $z^2-z+K=0$, $z=\frac{1\pm\sqrt{1-4K}}2$.
+Step 2. $K<\frac14$: gentle, no swinging. $\frac14<K<1$: $|z|=\sqrt K<1$, it swings and settles. $K>1$: worse and worse.
+Step 3. Without delay $K$ up to 2 is allowed. Late information calls for a gentle hand. Governments and shower takers know this.
+!def PID | The workhorse of all technology: correct in proportion to the error (**P**), to its sum so far (**I**: removes what is left over) and to its rate of change (**D**: brakes in time). It keeps drones level, ovens hot, and ships on course.
+### Worked example 5: what the I is for
+A heater gives power $K\cdot$error, $K=50$ W per degree. The room loses 20 W per degree of difference to outside, 0 °C. It is set to 20 °C. Where does it stay?
+Step 1. $50(20-T)=20T$: $T=14.3$ °C. There must be an error left, or there would be no heat.
+Step 2. The I part grows as long as there is an error, until exactly 400 W flow without one.
+### Going deeper: the governor and the smell of steam
+James Watt had put two heavy balls on a turning rod in 1788. If the steam engine ran too fast, the balls flew outwards and closed the valve. It was the first machine that looked after itself. Then the engines got better, with less friction, and suddenly they began to "hunt": faster, slower, faster, more and more wildly. Nobody understood it. In 1868 James Clerk Maxwell wrote a paper about it, on the side, between his two greatest works. He set up the differential equations and asked where the solutions $e^{\lambda t}$ grow and where they die away. That was the birth of control theory. Friction, it turned out, had been the friend: it had calmed things. When a good thing begins to swing, do not ask who pushes. Ask what comes too late.
+!exam Golden rules only hold with **negative** feedback and as long as the output does not hit the supply voltage. If you get 25 V with a 12 V supply, the answer is 12 V.
+>>>
+F: \frac A{1+A\beta}\approx\frac1\beta :: feedback
+F: -\frac{R_2}{R_1} :: inverting
+F: 1+\frac{R_2}{R_1} :: non-inverting
+F: V_+=V_-,\ I_\pm=0 :: golden rules
+W: Mixing up the + and − input. With + you get a switch, not an amplifier.
+W: Applying $V_+=V_-$ when the output stands at its limit.
+W: "More gain controls better." With delay it swings.
+N: [1] $R_1=2$ kΩ, $R_2=47$ kΩ, inverting. Find the gain. = -23.5 ~ 0.094
+N: [1] The same resistors, non-inverting. = 24.5 ~ 0.098
+N: [2] $A=2000$, $\beta=0.05$. Find the gain with feedback. Give your answer to 3 significant figures. = 19.802 ~ 0.06
+N: [2] Find it if $A$ falls to 1000. Give your answer to 3 significant figures. = 19.6078 ~ 0.06
+N: [2] An adder with $R_2=10$ kΩ, inputs 2 V through 5 kΩ and 1 V through 10 kΩ. Find the output in V. = -5 ~ 0.02
+N: [2] An integrator with 100 kΩ and 1 µF gets 0.5 V for 2 s, starting at 0. Find the output in V. = -10 ~ 0.04
+N: [2] A photodiode gives 3 µA into the − input, $R_2=1$ MΩ. Find the size of the output in V. = 3 ~ 0.012
+N: [2] A heater $K=180$ W/°C, loss 20 W/°C, set to 20 °C, outside 0. Find $T$ in °C. = 18 ~ 0.072
+N: [2] Shower with $K=0.64$: by which factor does the swing shrink in each step? = 0.8 ~ 0.0032
+C: [1] With strong negative feedback the gain depends mainly on | the transistor | *the two resistors | the temperature | the supply | $\frac1\beta$.
+C: [1] A follower has the gain 1. It is good for | nothing | *taking a voltage without loading the source | making it larger | storing | A buffer.
+C: [2] The howl of a loudspeaker near a microphone is | negative feedback | *positive feedback with a loop gain above 1 | noise | resonance of the room only | The sound comes back in step.
+C: [2] If you touch something hot, you pull your hand away. This is | positive feedback | *negative feedback | no feedback | a filter | It lowers the disturbance.
+C: [2] Melting ice makes the Earth darker, so it warms more. This is | negative | *positive feedback | control | delay | It strengthens the change.
+C: [2] The D part of a controller helps, because | it removes the last error | *it sees where things are going | it is digital | it saves energy | It brakes in time.
+C: [2] An op amp with the feedback on the + input is used as | an amplifier | *a switch with two states | an adder | a filter | It snaps to one side: a Schmitt trigger.
+X: [2] Find the gain of a non-inverting amplifier with $a=R_1$, $b=R_2$. (in a,b) = 1+b/a
+X: [2] An amplifier $A$ with feedback $b$. Find the gain exactly. (in A,b) = A/(1+A*b)
+Q: [4] Derive the gain of the inverting amplifier from the two golden rules.
++ $V_-=V_+=0$ :: V_-|virtual|0|ground
++ current $\frac{V_{in}}{R_1}$ :: R_1|current
++ nothing into the input: same current through $R_2$ :: same|no current|R_2
++ $V_{out}=-\frac{R_2}{R_1}V_{in}$ :: -R_2|-\frac{R_2}|minus
+A: The + input is at 0, so by the first rule $V_-=0$ too. Through $R_1$ flows $\frac{V_{in}}{R_1}$. None of it goes into the amplifier, so it flows on through $R_2$. The output lies lower by $R_2\frac{V_{in}}{R_1}$: $V_{out}=-\frac{R_2}{R_1}V_{in}$.
+Q: [3] Why does delay make feedback dangerous?
++ correction acts on an old error :: old|late|past
++ after half a swing the sign has turned :: half|180|sign|wrong
++ with a loop gain of 1 or more it grows :: grow|1|gain|swing
+A: With delay the correction answers to a state that is long past. If the delay is half a swing, it pushes just in the direction in which the system is going anyway: negative feedback has become positive. If the loop gain at this frequency is at least 1, the swing feeds itself and grows.
+
+
+== el-3-1
+S: A light at the stairs that you can switch from above and from below: that is already a logic gate. In 1937 a student of twenty-one noticed that the switches of a telephone exchange obey the same algebra that George Boole had invented for the laws of thought. It has been called the most important master's thesis of the century. His name was Claude Shannon.
+<<<
+## Algebra with two numbers
+!def Gates | AND: $ab$. OR: $a+b$. NOT: $\bar a$. XOR: $a\oplus b$, one if exactly one is one. NAND: $\overline{ab}$.
+!thm De Morgan | $\overline{ab}=\bar a+\bar b$ and $\overline{a+b}=\bar a\,\bar b$. Also $a+ab=a$, $a+\bar ab=a+b$, $a+bc=(a+b)(a+c)$.
+### Proof
+Four cases. "Not both" is the same as "at least one not". $\blacksquare$
+!thm NAND is enough | Every logic function can be built from NAND alone.
+### Proof
+NOT: $\overline{aa}=\bar a$. AND: NAND and then NOT. OR: $\overline{\bar a\,\bar b}=a+b$. And every table is an OR of ANDs: one AND for each line with a 1. $\blacksquare$
+### Worked example 1: two out of three
+Three sensors watch a reactor. Alarm if at least two say yes. Find a simple formula.
+Step 1. From the table: $\bar abc+a\bar bc+ab\bar c+abc$.
+Step 2. Use $abc$ three times (allowed: $x+x=x$): $bc(\bar a+a)+ac(\bar b+b)+ab(\bar c+c)=ab+bc+ca$.
+Step 3. One broken sensor can neither cause a false alarm nor hide a true one. Three gates less in each of a billion copies: that is money.
+## Adding
+!thm Full adder | Sum $s=a\oplus b\oplus c$, carry $c'=ab+bc+ca$.
+!fig {"t":"cells","rows":[{"lab":"carry","v":[1,1,1,0,""],"hot":[0]},{"lab":"a = 11","v":["",1,0,1,1]},{"lab":"b = 6","v":["",0,1,1,0]},{"lab":"sum = 17","v":[1,0,0,0,1],"hot":[0,4]}]} | Adding in twos: 1 + 1 is 0, carry 1. The carry is the "at least two of three" of the alarm.
+### Worked example 2: how long does an adder take?
+A chain of 64 full adders; each needs 10 ps for the carry. How long, and how fast could the clock be?
+Step 1. The carry may have to run through all: 640 ps, 1.6 GHz at most.
+Step 2. Better: for each block work out beforehand whether it **makes** a carry or **passes one on**, and join blocks in pairs, then fours: $\log_264=6$ stages instead of 64.
+Step 3. About 80 ps with somewhat more gates. Speed is bought with area.
+!def Negative numbers | **Two's complement** with $n$ bits: $-x$ is stored as $2^n-x$: flip all bits and add 1. Then the same adder subtracts. 8 bits: from $-128$ to 127.
+### Worked example 3: −5 in eight bits, and a rocket
+Write −5, and add 12.
+Step 1. $5=00000101$; flipped $11111010$; plus 1: $11111011$ (251).
+Step 2. $251+12=263=256+7$. The 256 falls off the edge: 7. ✓
+Step 3. In 1996 the first Ariane 5 squeezed a speed into 16 bits (at most 32 767). It was larger. The computer took the nonsense for a steering angle, and 37 seconds after the start 370 million dollars exploded.
+## Memory
+!key Join two NAND gates in a ring, each one's output to the other's input. The ring has **two** states, and keeps the one it was given. That is a bit: feedback again, this time positive. It is called a **flip-flop** when it takes over its input only at the tick of the clock.
+!def Finite state machine | A state in flip-flops, and logic that works out the next state from state and input at each tick. A lift, a washing machine, and in the end the whole processor.
+### Worked example 4: a counter that divides by 5
+How many flip-flops do you need, and which state follows 4?
+Step 1. $2^2<5\le2^3$: three.
+Step 2. $q_2q_1q_0$: 000, 001, 010, 011, 100, then 000.
+Step 3. Logic: $q_0'=\bar q_2\bar q_0$, $q_1'=q_1\oplus q_0$, $q_2'=q_1q_0$. Test 100: 0, 0, 0 ✓. Test 011: $q_0'=0$, $q_1'=0$, $q_2'=1$ ✓.
+Step 4. Your watch: a quartz swings 32 768 times a second, $2^{15}$. Fifteen flip-flops in a row, each halving: one tick a second.
+!def Other memories | **SRAM**: the ring, six transistors, fast, in the processor. **DRAM**: one tiny capacitor per bit, cheap; it leaks, so it is read and written again some 16 times a second. **Flash**: electrons locked up behind glass, for years without power.
+### Worked example 5: counting electrons
+A DRAM cell has 10 fF at 1.1 V, a flash cell keeps about 100 electrons for each step, 8 steps. How many electrons is a bit?
+Step 1. $\frac{10^{-14}\cdot1.1}{1.6\cdot10^{-19}}=68700$.
+Step 2. Flash: 8 steps are 3 bits, told apart by a hundred electrons each. A photo of 3 MB is 8 million cells, with some 400 electrons on average: 3 billion electrons, $3\cdot10^{-21}$ kg. A full phone does not weigh more than an empty one.
+### Going deeper: the moth and the countess
+Ada Lovelace saw it a century too early. In 1843 she translated an article on Charles Babbage's unfinished machine of brass wheels, and added notes three times as long as the article. In them stands what is often called the first program. And something bolder: the machine, she wrote, might act upon other things besides number, if their relations could be written down; it "might compose elaborate and scientific pieces of music of any degree of complexity". Babbage thought of a better calculator. She thought of a computer. A hundred and four years later, on 9 September 1947, operators of the Mark II at Harvard found out why relay 70 did not close. They stuck the culprit into the logbook with tape: a moth. "First actual case of bug being found." Both the notes and the moth can still be seen.
+!exam Simplify, then **check two lines of the table** with your result. It takes ten seconds and finds nine errors out of ten.
+>>>
+F: \overline{ab}=\bar a+\bar b :: De Morgan
+F: s=a\oplus b\oplus c,\ c'=ab+bc+ca :: full adder
+F: -x\to2^n-x :: two's complement
+F: n\ge\log_2(\text{states}) :: flip-flops needed
+W: Reading $a+b$ as a sum: $1+1=1$ here.
+W: $\overline{ab}=\bar a\bar b$. Wrong: turn AND into OR as well.
+W: Forgetting that $n$ bits run over.
+N: [1] Write the binary number 101101 as a decimal. = 45 ~ 0.18
+N: [1] How many different values do 10 bits have? Give your answer to 3 significant figures. = 1024.0 ~ 6.0
+N: [2] How is −20 stored in 8 bits, read as a number without sign? = 236 ~ 0.94
+N: [2] Which number is 11110000 in two's complement (8 bits)? = -16 ~ 0.064
+N: [1] How many flip-flops does a counter with 60 states need? = 6 ~ 0.024
+N: [2] How many different logic functions of 3 inputs are there? = 256 ~ 1.0
+N: [2] How many lines of the table of $ab+bc+ca$ give 1? = 4 ~ 0.016
+N: [2] A 32-bit counter counts milliseconds. After how many days does it run over? Give your answer to 3 significant figures. = 49.7103 ~ 0.06
+N: [2] 16 GB of DRAM ($2^{37}$ bits), 10 fF at 1.1 V each: find the energy $\frac12CV^2$ to charge all once, in mJ. Give your answer to 3 significant figures. = 0.831506 ~ 0.0006
+C: [1] XOR is 1 if | both are 1 | *exactly one is 1 | both are 0 | at least one is 1 | The two switches on the stairs.
+C: [1] All logic can be built from | AND alone | OR alone | *NAND alone | XOR alone | It contains NOT.
+C: [2] $a+ab$ is | $b$ | *$a$ | $ab$ | 1 | If $a$ is false, all is false.
+C: [2] Chips have a clock, so that | they show the time | *all signals have settled before they are taken over | they save power | they are cooler | Everyone in step.
+C: [2] DRAM must be refreshed, because | it gets hot | *its capacitors leak | it is digital | it is slow | Some 16 times a second.
+C: [2] Hexadecimal is popular, because | 16 is prime | *one digit is exactly four bits | it is shorter than any other | computers use it inside | FF = 11111111.
+C: [2] Three computers fly a plane and vote. The formula for the vote is that of | the sum | *the carry | XOR | NAND | At least two of three.
+X: [2] How many lines does the table of $n$ inputs have? (in n) = 2^n
+X: [2] How many NAND gates with two inputs make an OR of two inputs? As a number times $k$, if a gate costs $k$. (in k) = 3*k
+Q: [4] Build XOR from AND, OR and NOT, and give the number of its ones for three inputs $a\oplus b\oplus c$.
++ $a\bar b+\bar ab$ :: \bar b|not b|a'b|a b'
++ or $(a+b)\overline{ab}$ :: (a+b)|nand|or
++ three inputs: 1 for an odd number of ones :: odd
++ four of eight lines :: 4|four
+A: $a\oplus b=a\bar b+\bar ab=(a+b)\overline{ab}$. For three inputs XOR is 1 if the number of ones is odd: 001, 010, 100, 111. That is four of eight lines.
+Q: [3] Why can two gates in a ring store a bit?
++ each output holds the other :: each|other|hold|feeds
++ two stable states :: two|stable|states
++ positive feedback brings small disturbances back :: positive|feedback|disturb|restore
+A: The output of each gate is the input of the other. If one is 1, it forces the other to 0, and this 0 keeps the first at 1. The mirror state is just as stable. Small disturbances are pushed back by the amplification round the ring. So it stays as it was put, as long as there is power.
+
+
+== el-3-2
+S: The probe *Voyager 1* is more than 24 billion kilometres away. Its sender has 23 watts, like a lamp in a fridge. What arrives at a dish 70 metres wide is less than a billionth of a billionth of a watt. And still we read its letters without a mistake. The formula that says that this is possible, and how fast, was written down in 1948.
+<<<
+## From waves to numbers
+!thm Sampling | A signal without frequencies above $f_m$ is fully given by samples taken at a rate above $2f_m$. If you take fewer, a tone $f$ appears as $|f-nf_s|$: **aliasing**.
+### Worked example 1: CDs and wheels
+A CD takes 44 100 samples a second. A dog whistle of 25 kHz gets in. What do you hear? And why do wheels turn backwards in films?
+Step 1. $|25-44.1|=19.1$ kHz: a tone that was never there. So first a filter, then the samples.
+Step 2. Film: 24 pictures a second. A wheel with 12 spokes that turns 1.9 times a second passes 22.8 spokes: it seems to move with $22.8-24=-1.2$ spokes a second, backwards.
+!def Rounding | With $n$ bits there are $2^n$ steps. The rounding error is like noise: signal to noise $6.02n+1.76$ dB. 16 bits: 98 dB.
+!def Decibel | $10\log_{10}\frac{P_1}{P_2}$, for voltages $20\log_{10}$. +3 dB: twice the power. +10: ten times. +20: a hundred times.
+!fig {"t":"chart","x":[0,1],"y":[-1.35,1.5],"h":270,"ly":"signal","c":[{"f":"0.99*sin(18*pi*x)","to":0.5,"col":"dim"},{"f":"0.99*sin(18*pi*x)","from":0.5,"col":"dim"},{"f":"-sin(2*pi*x)","col":"red","lab":"what the samples say","at":0.72,"dx":0,"dy":-22}],"pts":[{"x":0,"y":0},{"x":0.1,"y":-0.588},{"x":0.2,"y":-0.951},{"x":0.3,"y":-0.951},{"x":0.4,"y":-0.588},{"x":0.5,"y":0},{"x":0.6,"y":0.588},{"x":0.7,"y":0.951},{"x":0.8,"y":0.951},{"x":0.9,"y":0.588},{"x":1,"y":0}]} | Nine swings, ten samples. The points lie just as well on a single slow swing.
+## Noise
+!thm Johnson and Nyquist | Every warm resistor makes noise. The power that it can give is $kTB$, with the bandwidth $B$: at 290 K $4\cdot10^{-21}$ W for each hertz, $-174$ dBm/Hz.
+!key This is the floor of all radio. A phone channel of 20 MHz has $8\cdot10^{-14}$ W of noise. Under this no amplifier helps: it makes signal and noise louder alike.
+!thm Shannon (1948) | Through a channel with bandwidth $B$ and signal to noise ratio $S/N$ one can send at most $C=B\log_2\left(1+\frac SN\right)$ bits a second, with as few errors as one likes. Not one bit more.
+### Worked example 2: Wi-Fi
+$B=80$ MHz, $S/N=30$ dB. Find $C$. What does ten times the power bring, what twice the bandwidth?
+Step 1. $80\cdot10^6\cdot\log_2(1001)=797$ Mbit/s.
+Step 2. 40 dB: 1063. Only a third more.
+Step 3. $B$ doubled (noise doubles as well, so 27 dB): 1435. Bandwidth is worth more than power. That is why states sell it for billions.
+### Worked example 3: Voyager
+$1.6\cdot10^{-19}$ W arrive. The receiver is cooled to 20 K. Which rate is possible at most?
+Step 1. For very large $B$: $C\to\frac S{kT\ln2}$.
+Step 2. $\frac{1.6\cdot10^{-19}}{1.38\cdot10^{-23}\cdot20\cdot0.693}=836$ bit/s.
+Step 3. In truth 160 bit/s: a fifth of what nature allows. Each bit then arrives with $10^{-21}$ J, some 180 photons.
+## Riding on a wave
+!def Modulation | A high carrier wave takes the signal along. **AM**: its height follows the voice. **FM**: its frequency. Digital (**QAM**): height and phase, a point in the plane for each symbol; 64 points carry 6 bits.
+### Worked example 4: AM in one line
+A carrier of 1000 kHz is multiplied with a tone of 5 kHz: $(1+m\cos\omega_mt)\cos\omega_ct$. Which frequencies are in the air?
+Step 1. $\cos a\cos b=\frac12\cos(a+b)+\frac12\cos(a-b)$.
+Step 2. 1000 kHz, and 995 and 1005 kHz. So a station needs a window of twice its highest tone.
+Step 3. The receiver: a diode cuts off one half, an RC low pass smooths away the carrier. The voice remains. People built it from a crystal and a wire in the 1920s, without a battery.
+### Worked example 5: how long is an aerial?
+An aerial works best at a quarter of the wavelength. Find it for AM (1 MHz), FM (100 MHz), Wi-Fi (5 GHz).
+Step 1. $\frac c{4f}$: 75 m, 75 cm, 1.5 cm.
+Step 2. To send your voice (1 kHz) directly you would need 75 km. That is why we need a carrier.
+!thm Distance | Free space: $\frac{P_r}{P_t}=G_tG_r\left(\frac\lambda{4\pi d}\right)^2$.
+### Worked example 6: errors, mended
+A bit gets through wrongly with 1%. Send each bit three times and take a vote. How often is it wrong now? And how much do you pay?
+Step 1. $3\cdot0.01^2\cdot0.99+0.01^3=0.0298$%.
+Step 2. A third of the speed. More copies: fewer errors, ever slower. Everyone thought: no errors, no speed.
+Step 3. Shannon proved that this is wrong. For 1% errors $1-H(0.01)=0.92$ of the speed remains, with as few errors as you like, if you code long blocks cleverly. How, he did not say. It took until 1993, and now each phone does it.
+### Going deeper: the man on the unicycle
+Claude Shannon juggled, rode through the corridors of Bell Labs on a unicycle, and built a mouse that learnt the way through a maze, and a machine whose only task was to switch itself off. In 1948 he asked what nobody had asked properly: what **is** information, if you leave aside what it means? His answer: it is surprise. A message that you could have guessed tells you nothing. He called the unit "bit" and put all of it into one number, $H=-\sum p\log_2p$. For ten years engineers had fought noise with power, money and tricks. He showed that there is a speed limit, that it is the same for smoke signals and laser beams, and that below it errors can be beaten completely. All that has happened since, from the CD to the pictures from the outer planets, is the story of how people crept towards his limit. They are now within a hair of it. The machine that switches itself off still works.
+!exam Decibels: add gains, subtract losses, turn into numbers only at the end. And in Shannon's formula $S/N$ is a **number**, not decibels.
+>>>
+F: f_s>2f_m :: sampling
+F: C=B\log_2\left(1+\frac SN\right) :: Shannon
+F: P_N=kTB :: noise
+F: \frac{P_r}{P_t}=G_tG_r\left(\frac\lambda{4\pi d}\right)^2 :: radio link
+W: Putting 30 dB as 30 into Shannon. It is 1000.
+W: "Sampling at $2f_m$ makes steps in the sound." After the filter the wave is whole again.
+W: Filtering **after** sampling. Then it is too late.
+N: [1] How many dB is a factor of 1000 in power? = 30 ~ 0.12
+N: [1] At which rate in kHz must a signal up to 8 kHz at least be sampled? = 16 ~ 0.064
+N: [2] A tone of 7 kHz is sampled at 10 kHz. Which tone in kHz appears? = 3 ~ 0.012
+N: [2] $B=1$ MHz, $S/N=15$. Find $C$ in Mbit/s. = 4 ~ 0.016
+N: [2] $B=20$ MHz, $S/N=20$ dB. Find $C$ in Mbit/s. Give your answer to 3 significant figures. = 133.164 ~ 0.6
+N: [2] A CD: 44 100 samples, 16 bits, 2 channels. Find the rate in kbit/s. Give your answer to 3 significant figures. = 1411.2 ~ 6.0
+N: [2] How many bits per symbol does QAM with 256 points carry? = 8 ~ 0.032
+N: [2] A signal of 1 W loses 3 dB per 10 m of cable. How much is left after 60 m, in mW (exact dB)? Give your answer to 3 significant figures. = 15.8489 ~ 0.06
+N: [2] A sender of 1 W, 2.4 GHz ($\lambda=12.5$ cm), no aerial gain, 100 m away. Find $P_r$ in nW. Give your answer to 3 significant figures. = 9.89465 ~ 0.006
+C: [1] Making a signal and its noise ten times louder | helps | *changes nothing about what can be read | doubles the rate | removes noise | The ratio counts.
+C: [1] Below Shannon's limit errors can be | not avoided | *made as rare as one likes | ignored | only halved | With clever codes.
+C: [2] A song in mp3 is ten times smaller, because it | is quieter | *leaves out what the ear does not notice | has fewer notes | uses AM | Loud tones hide soft neighbours.
+C: [2] AM radio reaches further at night, since | fewer people listen | *the upper air reflects it back, without the layer of the day that swallows it | it is cooler | the Moon helps | The ionosphere.
+C: [2] Your phone lowers its power when it is near the mast, to | be polite | *save the battery and not drown the others | get a better sound | cool the mast | $S/N$ for all.
+C: [2] The most surprising message has the most | power | *information | noise | bandwidth | $-\log_2p$.
+C: [2] FM sounds cleaner than AM, because | it is newer | *noise changes the height of a wave, and FM does not look at the height | it is stronger | it is digital | And it uses a wider band.
+X: [2] Find $C$ for $B$ and a signal to noise ratio $r$ (a number). Use ln. (in B,r) = B*ln(1+r)/ln(2)
+X: [2] A signal of power $S$ in noise of density $n$ (per hertz): the limit of $C$ for infinite bandwidth. (in S,n) = S/(n*ln(2))
+Q: [4] Show that $C$ stays finite when the bandwidth becomes infinite, with noise $N=nB$.
++ $C=B\log_2\left(1+\frac S{nB}\right)$ :: nB|log
++ $\ln(1+x)\approx x$ :: approx|ln(1+x)|\ln(1+x)|small
++ $B$ cancels :: cancel|B
++ $\frac S{n\ln2}$ :: ln2|ln 2|\ln2
+A: $C=\frac B{\ln2}\ln\left(1+\frac S{nB}\right)$. For large $B$ the fraction is small, $\ln(1+x)\approx x$: $C\to\frac B{\ln2}\cdot\frac S{nB}=\frac S{n\ln2}$. So each bit costs at least $n\ln2=kT\ln2$ of energy.
+Q: [3] Why must there be a filter **before** the samples are taken?
++ tones above half the rate appear as lower ones :: alias|lower|false|above
++ afterwards they cannot be told from real ones :: cannot|same|distinguish|too late
++ so remove them first :: remove|before|first|filter
+A: A tone above half the sampling rate gives exactly the same samples as a lower one. After sampling nobody can tell whether the low tone was real. So everything above half the rate must be taken away before.
