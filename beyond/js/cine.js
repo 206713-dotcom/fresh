@@ -11,8 +11,10 @@
    Words, timing and recordings work as for the other films (js/vl-core.js, js/narration.js, FORMAT.md §3).                       */
 (function () {
   'use strict';
-  const Core = window.BVLCore, V = 'n3', REC = [],   // the films that have a recording
-    LIST = { 'st-2-4': 'Black holes', 'em-2-4': 'How light was found', 'fo-1-2': 'Arrows that draw anything', 'ml-2-1': 'Rolling downhill', 'to-1-2': 'The paper with one side', 'gc-3-1': 'Six handshakes' };
+  const Core = window.BVLCore, V = 'n4', REC = [],   // the films that have a recording
+    LIST = {
+      'em-2-4': "How light was found", 'fl-3-1': "Why planes really fly", 'fo-1-2': "Arrows that draw anything", 'gc-3-1': "Six handshakes", 'ml-2-1': "Rolling downhill", 'st-2-4': "Black holes", 'to-1-2': "The paper with one side"
+    };
   const MEDIA = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? '' : 'https://junyi-chai.github.io/fresh-media/beyond/';
   const STILL = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, LETTERS = 'ABCD';
   const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, ease = k => { k = cl(k); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
@@ -69,15 +71,15 @@
       const wide = 1.5, half = Math.tan(c.f * Math.PI / 360) * Math.max(1, Math.pow(wide / K.aspect, .82)); cam.fov = Math.atan(half) * 360 / Math.PI; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     }
     function shoot(S, t, T, val, prev, to) {
-      let from = null; if (prev && prev.set === S.set && t < (S.flow || 2.4)) { from = endCam.get(prev); if (!from) { from = state(prev, prev.d, T, null); endCam.set(prev, from); } }
-      let c = state(S, t, T, val); if (from) { const k = ease(t / (S.flow || 2.4)); c = { p: from.p.clone().lerp(c.p, k), l: from.l.clone().lerp(c.l, k), f: lerp(from.f, c.f, k), roll: lerp(from.roll, c.roll, k) }; }
+      let from = null; if (prev && prev.set === S.set && t < (S.flow || 1.6)) { from = endCam.get(prev); if (!from) { from = state(prev, prev.d, T, null); endCam.set(prev, from); } }
+      let c = state(S, t, T, val); if (from) { const k = ease(t / (S.flow || 1.6)); c = { p: from.p.clone().lerp(c.p, k), l: from.l.clone().lerp(c.l, k), f: lerp(from.f, c.f, k), roll: lerp(from.roll, c.roll, k) }; }
       camera(c); const X = K.sets[S.set]; if (X.sky) X.sky.position.copy(cam.position);
       if (X.hole) { const U = X.hole.U; U.cam.value.copy(cam.position); U.rot.value.setFromMatrix4(cam.matrixWorld); const h = Math.tan(cam.fov * Math.PI / 360); U.tanF.value.set(h * cam.aspect, h); U.far.value = 20; R.setRenderTarget(HO); R.render(X.hole.scene, flat); P.copy.uniforms.a.value = HO.texture; R.setRenderTarget(to); R.clear(); pass(P.copy, to); R.clearDepth(); R.render(X.scene, cam); }
       else { R.setRenderTarget(to); R.setClearColor(X.scene.background || 0x000000, 1); R.clear(); R.render(X.scene, cam); }
       return S._post;
     }
     function render(list, i, t, T, val) {
-      const S = list[i], prev = list[i - 1], cut = prev && prev.set !== S.set && !STILL, TR = 1.5, k = cut ? cl(t / TR) : 1; let pa = null;
+      const S = list[i], prev = list[i - 1], cut = prev && prev.set !== S.set && !STILL, TR = 1, k = cut ? cl(t / TR) : 1; let pa = null;
       if (cut && k < 1) pa = shoot(prev, prev.d, T, null, null, A);
       const pb = shoot(S, t, T, val, prev, B), po = { glow: pa ? lerp(pa.glow, pb.glow, k) : pb.glow, dim: pa ? lerp(pa.dim, pb.dim, k) : pb.dim };
       P.bright.uniforms.a.value = A.texture; P.bright.uniforms.b.value = B.texture; P.bright.uniforms.k.value = pa ? k : 1; pass(P.bright, g1);
@@ -109,7 +111,7 @@
   /* ---------- the player ---------- */
   const NEED = () => Promise.all([need('../practical/vendor/three.min.js'), need(`js/cine-kit.js?v=${V}`)]);
   // the words of a film without its picture, for the recording's signature: the same text the page reads
-  const raw = (f, scenes) => ({ title: f.title, bare: true, chapters: [{ t: f.title, s: scenes.map(s => s.k === 'q' ? s : Object.assign({}, s, { k: 'cine', n: s.say })) }] });
+  const raw = (f, scenes) => ({ title: f.title, bare: true, wps: 3, chapters: [{ t: f.title, s: scenes.map(s => s.k === 'q' ? s : Object.assign({}, s, { k: 'cine', n: s.say })) }] });
   async function mount(root, id) {
     let gone = false, P = null; root.className = 'film-host cine-host'; root.innerHTML = '<div class="film film-wait" aria-busy="true"></div>'; const stop = () => { gone = true; if (P) P.stop(); };
     (async () => {
@@ -172,7 +174,7 @@
     }
     // stop for "your turn" after the question, or to hand over the slider
     function pauseAt(i) {
-      const s = S[i]; if (stopped === i || T - s.t0 < s.say + .35) return false;
+      const s = S[i]; if (stopped === i || T - s.t0 < Math.min(s.say + .35, s.d - .06)) return false;
       if (s.pause) { stopped = i; set(false); tryEl.hidden = false; draw(); return true; }
       if (s.play) { stopped = handed = i; const p = s.play; val = p.value; set(false); playEl.hidden = false; $('.cine-play label span').textContent = p.label; playIn.setAttribute('aria-label', p.label); playIn.value = Math.round((p.value - p.min) / (p.max - p.min) * 1000); $('.cine-play output').innerHTML = p.fmt(val); hum(); return true; }
       return false;
@@ -188,7 +190,7 @@
       if (au && narr) { if (au.paused && !au.ended) { if (now - kickAt > 700) { kickAt = now; kick(); } } else if (!au.seeking) { const a = au.currentTime; T = Math.abs(a - T) > .25 ? a : Math.min(v.dur, lerp(T + dt * rate, a, .08)); } }   // smooth between the steps of the recording's clock
       else {
         const i = sceneAt(T), s = S[i], end = s.t0 + s.d;
-        if (narr && Vx && Vx.supported && spoken !== i) { spoken = i; speaking = true; spokeAt = now; const my = ++token, done = () => { if (my === token) speaking = false; }; try { Vx.speak(Core.speak(s.n), rate).then(done, done); } catch (e) { speaking = false; } }
+        if (narr && Vx && Vx.supported && spoken !== i) { spoken = i; speaking = true; spokeAt = now; const my = ++token, done = () => { if (my === token) speaking = false; }; try { Vx.speak(Core.speak(s.n), rate * 1.12).then(done, done); } catch (e) { speaking = false; } }
         if (speaking && now - spokeAt > (s.d * 2 / rate + 6) * 1000) speaking = false;
         if (speaking && T + dt * rate >= end - .05) T = end - .05; else T += dt * rate;
       }

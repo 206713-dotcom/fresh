@@ -3,7 +3,7 @@ import test from 'node:test'; import assert from 'node:assert/strict'; import fs
 const rd = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const ctx = { console, setTimeout, performance, location: { hostname: 'localhost' }, localStorage: { getItem: () => null, setItem() { } }, document: { addEventListener() { } } }; ctx.window = ctx.self = ctx; vm.createContext(ctx);
 for (const f of ['practical/vendor/three.min.js', 'beyond/js/vl-core.js', 'beyond/js/cine-kit.js', 'beyond/js/cine.js']) vm.runInContext(rd(f), ctx, { filename: f });
-const { Cine, BVLCore: Core, CineKit, THREE } = ctx, ids = Object.keys(Cine.list);
+const { Cine, BVLCore: Core, CineKit, THREE } = ctx, ids = process.env.FILM ? process.env.FILM.split(",") : Object.keys(Cine.list);   // FILM=qm-2-1 tests one that is not in the list yet
 for (const id of ids) test(`3D film ${id}`, () => {
   assert.ok(fs.existsSync(new URL(`../beyond/img/cine-${id}.jpg`, import.meta.url)), 'its picture for the Videos page');
   const lessons = fs.readdirSync(new URL('../beyond/data/', import.meta.url)).filter(f => f.startsWith('tree-')).some(f => rd('beyond/data/' + f).includes(`"${id}"`)); assert.ok(lessons, 'its lecture');
