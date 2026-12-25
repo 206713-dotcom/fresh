@@ -11,9 +11,9 @@
    Words, timing and recordings work as for the other films (js/vl-core.js, js/narration.js, FORMAT.md §3).                       */
 (function () {
   'use strict';
-  const Core = window.BVLCore, V = 'n4', REC = [],   // the films that have a recording
+  const Core = window.BVLCore, V = 'n5', REC = [],   // the films that have a recording
     LIST = {
-      'em-2-4': "How light was found", 'fl-3-1': "Why planes really fly", 'fo-1-2': "Arrows that draw anything", 'gc-3-1': "Six handshakes", 'ml-2-1': "Rolling downhill", 'st-2-4': "Black holes", 'to-1-2': "The paper with one side"
+      'aa-1-2': "Eight shuffles and nothing happened", 'ai-3-2': "Words are places", 'al-2-3': "The travelling salesman", 'as-3-1': "Everything runs away", 'bi-2-1': "The machine that reads you", 'br-2-2': "A flock with no leader", 'cl-2-1': "Why the wind blows", 'cm-2-2': "Falling and missing", 'cr-2-1': "A lock that anyone can close", 'cs-2-1': "A machine that obeys", 'ds-2-2': "Trees and heaps", 'ea-2-4': "A wave as fast as a plane", 'ec-2-1': "The square that does the sums", 'el-2-1': "The gate", 'em-2-4': "How light was found", 'fi-2-2': "Do not put all your eggs", 'fl-3-1': "Why planes really fly", 'fo-1-2': "Arrows that draw anything", 'gc-3-1': "Six handshakes", 'ge-3-1': "Species and trees", 'gm-2-4': "The road that made it worse", 'hp-1-1': "The pump", 'ht-2-3': "Silence from more sound", 'li-3-1': "A family tree of the world", 'lw-1-2': "A deal is a deal", 'mc-2-1': "What money is", 'ml-2-1': "Rolling downhill", 'ne-1-2': "The spark", 'nt-1-2': "The clock that keeps only the leftovers", 'oc-1-2': "The reflection that smells different", 'oi-3-1': "Maps full of points", 'ow-3-1': "Light plus light makes darkness", 'pa-1-1': "The full hotel", 'pc-3-2': "The road over the pass", 'ph-3-1': "Minds and selves", 'pn-2-1': "Chain reactions and small suns", 'po-1-1': "From votes to seats", 'qm-2-1': "The shapes of atoms", 'ra-1-1': "The gap you can never see", 'sa-2-1': "Could it be chance?", 'se-3-1': "The sharp corner", 'st-2-4': "Black holes", 'tc-2-2': "The question no program answers", 'th-1-2': "The match that un-burns", 'to-1-2': "The paper with one side"
     };
   const MEDIA = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? '' : 'https://junyi-chai.github.io/fresh-media/beyond/';
   const STILL = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, LETTERS = 'ABCD';
@@ -183,7 +183,7 @@
     function hum() { cancelAnimationFrame(wake); const f = n => { if (dead || playing) return; if (handed < 0 && Math.abs(vel[0]) + Math.abs(vel[1]) < .0003 && !drag) { draw(); return; } wake = requestAnimationFrame(f); if (n - lastDraw < 31) return; lastDraw = n; if (handed >= 0) drift += .033; if (!drag) { G.look.yaw += vel[0]; G.look.pitch = cl(G.look.pitch + vel[1], -1.2, 1.2); vel[0] *= .92; vel[1] *= .92; } draw(); }; wake = requestAnimationFrame(f); }
     let drift = 0;
     function tick(now) {
-      if (dead || !playing) return; raf = requestAnimationFrame(tick); if (now - lastDraw < 1000 / 60 - 4) return; const dt = Math.min(.1, (now - last) / 1000); last = lastDraw = now;
+      if (dead || !playing) return; raf = requestAnimationFrame(tick); if (now - lastDraw < 1000 / 60 - 4) return; const dt = Math.min(.1, (now - last) / 1000); last = lastDraw = now; const was = sceneAt(T);
       // a slow device gets fewer pixels, not fewer pictures
       if (++frames > 20) { slow = lerp(slow, dt, .06); if (frames > 70 && slow > .036 && G.quality() > .42) { G.quality(G.quality() * .8); frames = 0; slow = .02; } }
       if (!drag && now - looked > 2200) { G.look.yaw *= .95; G.look.pitch *= .95; G.look.zoom = lerp(G.look.zoom, 1, .05); if (Math.abs(G.look.yaw) < .001) G.look.yaw = 0; if (Math.abs(G.look.pitch) < .001) G.look.pitch = 0; if (Math.abs(G.look.zoom - 1) < .002) G.look.zoom = 1; }
@@ -194,6 +194,7 @@
         if (speaking && now - spokeAt > (s.d * 2 / rate + 6) * 1000) speaking = false;
         if (speaking && T + dt * rate >= end - .05) T = end - .05; else T += dt * rate;
       }
+      { const e = S[was], z = e.t0 + e.d; if ((e.pause || e.play) && stopped !== was && T >= z && T < z + .5) T = z - .02; }   // a slow frame does not jump over the place where the film stops
       if (pauseAt(sceneAt(T))) return;
       if (T >= v.dur - .03) { T = v.dur - .01; set(false); store.set(KEY, 0); draw(); big.hidden = false; big.setAttribute('aria-label', 'Watch again'); return; }
       if (now - saveAt > 3000) { saveAt = now; store.set(KEY, T); } draw();
