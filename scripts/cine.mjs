@@ -47,5 +47,6 @@ else if (cmd === 'stills') {
   } say(o.errs); await o.end();
 } else if (cmd === 'list') {
   const f = path.join(ROOT, 'beyond/js/cine.js'), s = fs.readFileSync(f, 'utf8'), L = {}; for (const x of fs.readdirSync(path.join(ROOT, 'beyond/cine')).filter(x => /^[a-z0-9]+-\d-\d\.js$/.test(x)).sort()) { const id = x.slice(0, -3); if (fs.existsSync(path.join(ROOT, `beyond/img/cine-${id}.jpg`))) L[id] = words(id).film.title; else console.log(id + ' has no picture yet: left out'); }
-  fs.writeFileSync(f, s.replace(/LIST = \{[^}]*\}/, () => `LIST = {\n      ${Object.entries(L).map(([k, t]) => `'${k}': ${JSON.stringify(t)}`).join(', ')}\n    }`)); console.log(Object.keys(L).length + ' films');
+  const rec = path.join(ROOT, 'beyond/audio/cine'), R = fs.existsSync(rec) ? fs.readdirSync(rec).map(x => x.slice(0, -5)).filter(x => L[x]).sort() : [];
+  fs.writeFileSync(f, s.replace(/REC = \[[^\]]*\]/, () => `REC = [${R.map(x => `'${x}'`).join(', ')}]`).replace(/LIST = \{[^}]*\}/, () => `LIST = {\n      ${Object.entries(L).map(([k, t]) => `'${k}': ${JSON.stringify(t)}`).join(', ')}\n    }`)); console.log(Object.keys(L).length + ' films, ' + R.length + ' of them recorded');
 }

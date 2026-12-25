@@ -16,3 +16,14 @@ export function script(id) { vm.runInContext(readFileSync(ROOT + `beyond/vl/${id
 const SHORT = {}; for (const f of readdirSync(ROOT + 'beyond/films').filter(f => f.endsWith('.json'))) for (const x of JSON.parse(readFileSync(ROOT + 'beyond/films/' + f, 'utf8')).films) if (!win.BVL.has(x.lecture)) SHORT[x.lecture] = x;
 export const FILMS = Object.keys(SHORT);
 export function film(id) { if (!SHORT[id]) throw Error('no film for ' + id); return pack(win.Films.lesson(SHORT[id])); }
+// the 3D films (beyond/cine/): read through the page's own player, so a recording's signature is the one the page looks for
+let C3 = null;
+export const CINE = readdirSync(ROOT + 'beyond/cine').filter(f => f.endsWith('.js')).map(f => f.slice(0, -3));
+export function cine(id) {
+  if (!C3) {
+    C3 = { console, setTimeout, performance, location: { hostname: 'localhost' }, localStorage: { getItem: () => null, setItem() { } }, document: { addEventListener() { } } }; C3.window = C3.self = C3; vm.createContext(C3);
+    for (const f of ['practical/vendor/three.min.js', 'beyond/js/vl-core.js', 'beyond/js/cine-kit.js', 'beyond/js/cine.js']) vm.runInContext(readFileSync(ROOT + f, 'utf8'), C3);
+  }
+  vm.runInContext(readFileSync(ROOT + `beyond/cine/${id}.js`, 'utf8'), C3); const f = C3.Cine.LIB[id], K = C3.CineKit.kit(C3.THREE, null), Core = C3.BVLCore, v = Core.prepare(C3.Cine.raw(f, f.make(K).scenes));
+  return { v, cues: Core.cues(v), sig: Core.sig(v) };
+}
