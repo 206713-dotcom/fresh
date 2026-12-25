@@ -1187,12 +1187,26 @@
       return nativeFetch(input, init);
     };
     /* Search / unit selection / navigation: load more chunks on demand, then
-       let app.js redraw. No full-screen loader is used. */
+       let app.js redraw. No full-screen loader is used. Wait until the query
+       has at least two characters and the typing has paused, so the first
+       keystroke never starts fetching the whole bank; the results already
+       loaded still show while the rest arrives. */
+    let findTimer = 0;
     document.addEventListener('input', e => {
       if (!e.target || e.target.id !== 'prFind' || e.__p2redo) return;
+      const value = String(e.target.value || '').trim();
+      if (value.length < 2) return;
       const bank = activeBank();
-      if (!bank || bank.full || bank.loading || !String(e.target.value || '').trim()) return;
-      bank.loadAll().then(() => { status(bank.cfg.paper, ''); redraw(); });
+      if (!bank || bank.full || bank.loading) return;
+      clearTimeout(findTimer);
+      findTimer = setTimeout(() => {
+        findTimer = 0;
+        const b = activeBank();
+        if (!b || b.full || b.loading) return;
+        if (String(e.target.value || '').trim().length < 2) return;
+        b.loadAll().then(() => { status(b.cfg.paper, ''); redraw(); });
+        redraw();
+      }, 250);
     }, true);
     document.addEventListener('click', e => {
       if (!e.target || !e.target.closest) return;
