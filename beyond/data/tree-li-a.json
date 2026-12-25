@@ -1,0 +1,69 @@
+{
+ "course": "li",
+ "part": "li-a",
+ "files": [
+  "src/li1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Sounds and words",
+   "lectures": [
+    {
+     "id": "li-1-1",
+     "code": "1.1",
+     "title": "The sounds you do not know you know",
+     "blurb": "Phonetics and phonology",
+     "mins": 45
+    },
+    {
+     "id": "li-1-2",
+     "code": "1.2",
+     "title": "How words are built",
+     "blurb": "Morphology and the statistics of words",
+     "mins": 45
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Sentences and meaning",
+   "lectures": [
+    {
+     "id": "li-2-1",
+     "code": "2.1",
+     "title": "Infinite use of finite means",
+     "blurb": "Syntax",
+     "mins": 50
+    },
+    {
+     "id": "li-2-2",
+     "code": "2.2",
+     "title": "What is said and what is meant",
+     "blurb": "Semantics and pragmatics",
+     "mins": 45
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Change and people",
+   "lectures": [
+    {
+     "id": "li-3-1",
+     "code": "3.1",
+     "title": "A family tree of the world",
+     "blurb": "Language change and reconstruction",
+     "mins": 45
+    },
+    {
+     "id": "li-3-2",
+     "code": "3.2",
+     "title": "Children, brains and machines",
+     "blurb": "How language is learned, lost and imitated",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}
