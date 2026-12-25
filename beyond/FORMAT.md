@@ -288,3 +288,10 @@ first ones and gives a lecture its picture on the course map. In a lesson, `!lab
 in plain words, and at least eight questions; no proofs, worked examples or formula list needed. Facts that can change carry their date.
 - `!guess Question | wrong | *right | wrong | why`: a puzzle to guess before reading. Older lectures have theirs in js/guess.js.
 - They have no films yet. When films/<part>.json exist, take the Discover filter off `Films.load` in js/app.js.
+
+## 10. 3D films — `beyond/cine/<lecture id>.js`
+One long shot of four to six minutes through a world built in code (three.js), for a lecture whose idea is worth flying through. The format of a scene is at the top of `js/cine.js`, the drawing kit at the top of `js/cine-kit.js`. `st-2-4` (Black holes) and `em-2-4` (How light was found) are the pattern to follow.
+- One idea, one question to try, and one place where the film stops and the student takes a slider. The film does not repeat the notes, and its numbers are the lecture's.
+- `draw(f)` must depend on `f` alone, never on the frame before, so any moment can be opened. What moves is worked out from the physics (bent light, field lines, orbits), not drawn by eye; where a picture is a drawing of a real photograph, the picture says so.
+- Words on the picture stay clear of what they name. Look at 390, 820, 1180 and 1440 wide; `f.phone` is true when the picture is taller than wide.
+- Add the film to `LIST` in `js/cine.js` and raise `V` there, put its picture (960 by 540) in `beyond/img/cine-<id>.jpg`, and run `node --test tests/beyond-cine.test.mjs`. Once its voice is recorded, add the id to `REC`; until then the device's own voice reads it.

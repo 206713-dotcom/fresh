@@ -11,7 +11,8 @@
    Words, timing and recordings work as for the other films (js/vl-core.js, js/narration.js, FORMAT.md §3).                       */
 (function () {
   'use strict';
-  const Core = window.BVLCore, V = 'n1', LIST = { 'st-2-4': 'Black holes', 'em-2-4': 'How light was found' };
+  const Core = window.BVLCore, V = 'n1', REC = [],   // the films that have a recording
+    LIST = { 'st-2-4': 'Black holes', 'em-2-4': 'How light was found' };
   const MEDIA = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? '' : 'https://junyi-chai.github.io/fresh-media/beyond/';
   const STILL = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, LETTERS = 'ABCD';
   const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, ease = k => { k = cl(k); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
@@ -138,7 +139,7 @@
     const kick = () => { if (!au || !playing) return; au.playbackRate = rate; if (au.readyState > 0 && Math.abs(au.currentTime - T) > .3) { try { au.currentTime = T; } catch (e) { } } const p = au.play(); if (p && p.catch) p.catch(e => { if (e && e.name === 'NotAllowedError' && playing) { set(false); big.hidden = false; } }); };
     const hush = () => { token++; speaking = false; spoken = -1; if (Vx) Vx.stop(); if (au) au.pause(); };
     async function rec() {
-      try { const r = await fetch(`audio/films/${id}.json?v=${V}`, { cache: 'no-cache' }); if (r.ok) { const j = await r.json(), h = Core.sig(v); if (j.sig === h && j.d.length === S.length) { Core.timeWith(v, j); G.forget(); au = new Audio(); au.preload = 'metadata'; au.setAttribute('playsinline', ''); au.src = `${MEDIA}audio/films2/${id}.mp3?h=${h}`; au.muted = !narr; au.addEventListener('error', () => { const was = playing; au = null; if (was) { set(false); set(true); } }); } } } catch (e) { }
+      if (REC.includes(id)) try { const r = await fetch(`audio/films/${id}.json?v=${V}`, { cache: 'no-cache' }); if (r.ok) { const j = await r.json(), h = Core.sig(v); if (j.sig === h && j.d.length === S.length) { Core.timeWith(v, j); G.forget(); au = new Audio(); au.preload = 'metadata'; au.setAttribute('playsinline', ''); au.src = `${MEDIA}audio/films2/${id}.mp3?h=${h}`; au.muted = !narr; au.addEventListener('error', () => { const was = playing; au = null; if (was) { set(false); set(true); } }); } } } catch (e) { }
       bar.max = v.dur.toFixed(2); at = -1; draw();
     }
     /* what is written on the picture */

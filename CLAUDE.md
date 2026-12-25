@@ -317,6 +317,7 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 - University and olympiad: maths and physics past the syllabus: Calculus 1 to 3, Linear Algebra, Probability, Differential Equations and Chaos, Relativity and Quantum Physics, Complex Numbers and Symmetry, The Proof Toolkit, Olympiad Problem Solving and Olympiad Physics. The format of lectures, films, pictures and labs is beyond/FORMAT.md; read it first.
 - Every university and olympiad lecture has notes with proofs, worked examples, at least 20 marked questions and its own film. All of it is original: never copy olympiad papers or textbooks. Work out every number answer a second time by a program before publishing.
 - After changing it run `node scripts/check-beyond.mjs` and `node --test tests/beyond*.test.mjs`, raise the file's `?v=` in beyond/index.html, and rebuild Freshly (`node scripts/build-freshly-index.mjs`, `node scripts/build-freshly-packs.mjs`).
+- 3D films (asked for by Linze, 25 December 2026: "insane videos"): beyond/cine/<lecture>.js, drawn by js/cine.js and js/cine-kit.js on three.js; how to write one is section 10 of beyond/FORMAT.md. Run `node --test tests/beyond-cine.test.mjs` after changing one.
 - The Planner does not list it.
 
 ### Since 1958: Beyond
