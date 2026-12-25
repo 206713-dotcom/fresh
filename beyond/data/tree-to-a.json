@@ -1,0 +1,69 @@
+{
+ "course": "to",
+ "part": "to-a",
+ "files": [
+  "src/to1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Shapes made of rubber",
+   "lectures": [
+    {
+     "id": "to-1-1",
+     "code": "1.1",
+     "title": "The bridges and the formula",
+     "blurb": "Euler's number",
+     "mins": 50
+    },
+    {
+     "id": "to-1-2",
+     "code": "1.2",
+     "title": "Surfaces from paper",
+     "blurb": "Möbius, Klein and the full list",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Loops and holes",
+   "lectures": [
+    {
+     "id": "to-2-1",
+     "code": "2.1",
+     "title": "The language of nearness",
+     "blurb": "Open sets, continuity and what stays the same",
+     "mins": 50
+    },
+    {
+     "id": "to-2-2",
+     "code": "2.2",
+     "title": "Loops",
+     "blurb": "The fundamental group",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Knots and holes in data",
+   "lectures": [
+    {
+     "id": "to-3-1",
+     "code": "3.1",
+     "title": "Knots",
+     "blurb": "How to prove that something cannot be untied",
+     "mins": 50
+    },
+    {
+     "id": "to-3-2",
+     "code": "3.2",
+     "title": "Counting holes",
+     "blurb": "Homology, and the shape of data",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,476 @@
+# Fresh Beyond, Topology.
+
+== to-1-1
+S: A cube, a football, a pyramid and a crumpled piece of paper bag have something in common, a number that you cannot change by bending, stretching or squeezing. A ring-shaped cake has another. Euler found it in 1750, and wondered why nobody had noticed it in two thousand years of geometry. They had all been busy measuring.
+<<<
+## Where measuring stops
+In 1736 the people of Königsberg asked: can you walk over all seven bridges, each just once? How long the bridges are does not matter. Neither does the shape of the islands. Only what is joined to what.
+!def Topology | The study of properties that survive **continuous** deformation: stretch, bend and squeeze as you like, but do not tear and do not glue.
+### Worked example 1: seven bridges
+Four pieces of land are joined by bridges; the numbers of bridges at each are $5,3,3,3$. Is the walk possible?
+Step 1. Whenever you pass through a piece of land you use two bridges, one in and one out.
+Step 2. So every piece, except the first and the last, needs an even number. At most two may be odd.
+Step 3. Here all four are odd. Impossible. No trying needed.
+## Vertices, edges, faces
+!def Euler characteristic | Cut a surface into faces (pieces like a disc) by edges and vertices. Then $\chi=V-E+F$.
+!thm Euler's formula | For every way to cut up a sphere, $V-E+F=2$.
+### Proof
+Open one face and flatten the rest onto the plane: a connected drawing whose faces, counting the outside, are as many as before. Remove edges one at a time. If an edge lies on a loop, removing it joins two faces: $E$ and $F$ both fall by 1. When no loop is left, we have a tree, with $F=1$. A tree has $E=V-1$ (take off the leaves one by one: each takes an edge and a vertex with it). So $V-E+F=V-(V-1)+1=2$, and nothing has changed $V-E+F$ on the way. $\blacksquare$
+!fig {"t":"draw","h":230,"e":["poly 40 40 200 40 200 200 40 200 ink","poly 85 85 155 85 155 155 85 155 ink","line 40 40 85 85 ink","line 200 40 155 85 ink","line 200 200 155 155 ink","line 40 200 85 155 ink","text 120 218 dim |a cube, flattened: 8 − 12 + 6 = 2","arrow 222 120 262 120 dim","line 290 40 450 40 t","line 450 40 450 200 t","line 290 40 290 200 t","line 290 40 335 85 t","line 450 40 405 85 t","line 450 200 405 155 t","line 290 200 335 155 t","text 370 218 dim |a tree: 8 − 7 + 1 = 2","disc 290 40 5 t |","disc 450 40 5 t |","disc 290 200 5 t |","disc 450 200 5 t |","disc 335 85 5 t |","disc 405 85 5 t |","disc 335 155 5 t |","disc 405 155 5 t |"]} | Take away edges until no loop is left. $V-E+F$ never changes.
+### Worked example 2: how many pentagons has a football?
+A ball is sewn from pentagons and hexagons, three at each corner. How many pentagons?
+Step 1. Let there be $p$ and $h$. $F=p+h$, $E=\frac{5p+6h}2$, $V=\frac{5p+6h}3$.
+Step 2. $V-E+F=(5p+6h)\left(\frac13-\frac12\right)+p+h=\frac p6$.
+Step 3. $\frac p6=2$: always 12. The hexagons are free (20 on a football). Carbon molecules of this kind, viruses and golf balls all have to obey.
+### Worked example 3: only five perfect solids
+Each face has $n$ sides, and $k$ faces meet at each corner. Which $(n,k)$ are possible?
+Step 1. $nF=2E=kV$. So $\frac{2E}k-E+\frac{2E}n=2$, that is $\frac1k+\frac1n=\frac12+\frac1E>\frac12$.
+Step 2. With $n,k\ge3$: $(3,3),(4,3),(3,4),(5,3),(3,5)$.
+Step 3. Tetrahedron, cube, octahedron, dodecahedron, icosahedron. The Greeks proved this with angles. We did not measure one.
+## Other surfaces
+### Worked example 4: a square cut on the ring
+Make a torus (the surface of a ring) from a square by gluing opposite sides. Find $\chi$.
+Step 1. All four corners become one point: $V=1$.
+Step 2. The four sides become two edges: $E=2$. One face: $F=1$.
+Step 3. $\chi=1-2+1=0$. So a ring is not a ball in disguise, and no amount of kneading will make it one.
+!thm With g holes | A closed surface with $g$ holes (a pretzel) has $\chi=2-2g$.
+### Proof
+To add a handle, cut out two triangles and glue the edges of the holes together. We lose 2 faces, and 3 vertices and 3 edges become one with 3 others. $\chi$ changes by $-3+3-2=-2$. Start with $\chi=2$ for the ball. $\blacksquare$
+### Going deeper: four colours, and seven
+How many colours do you need so that on every map neighbouring countries differ? In the plane or on a ball: four. The first proof, by Appel and Haken in 1976, used a computer for more than a thousand hours to check about 1900 cases, and many mathematicians were unhappy with it. Is it a proof if nobody can read it? On the **torus** the answer is seven, and that was known since 1890, with a proof of a few lines. It uses $\chi=0$: if each country touches at least $k$ others, then $E\ge\frac{kF}2$, and with three countries at each corner $V=\frac{2E}3$. So $0=V-E+F=F-\frac E3\ge F\left(1-\frac k6\right)$, so $k\le6$: some country has at most 6 neighbours, and 7 colours will do. For all pretzels the same argument gives the exact number. Only for the simplest surface, the ball, it gives 5 or 6 and you must fight for the rest. Easy and hard are not where you would look for them.
+!exam For problems with faces: write $2E$ as the sum of all sides of faces, and as the sum of edges at all corners. Then use $V-E+F$.
+>>>
+F: V-E+F=2 :: Euler's formula for the sphere
+F: \chi=2-2g :: closed surface with $g$ holes
+F: 2E=\sum(\text{sides of the faces})=\sum(\text{edges at the vertices}) :: count each edge twice
+W: Using faces that are not like discs. A face with a hole in it spoils $\chi$.
+W: Forgetting the outside face of a drawing in the plane.
+W: Thinking that a cup with one handle is a ball. It is a ring.
+N: [1] A solid has 12 vertices and 30 edges. How many faces? = 20 ~ 0.08
+N: [2] A ball is sewn from squares and hexagons, three at each corner. How many squares? = 6 ~ 0.024
+N: [2] A ball is sewn from triangles only, with $V=100$. How many triangles? = 196 ~ 0.78
+N: [1] Find $\chi$ of a pretzel with 3 holes. = -4 ~ 0.016
+N: [2] A closed surface is cut into 24 vertices, 60 edges and 32 faces. How many holes has it? = 3 ~ 0.012
+N: [2] A tree has 57 vertices. How many edges has it? = 56 ~ 0.22
+N: [2] A connected drawing in the plane has 10 vertices and 17 edges. How many regions, with the outside? = 9 ~ 0.036
+N: [2] 7 lines in the plane, no two parallel, no three through one point. Into how many regions do they cut it? = 29 ~ 0.12
+N: [2] A torus is cut into quadrilaterals, 4 at each corner, with 35 vertices. How many edges? = 70 ~ 0.28
+C: [1] Topologically a cup with a handle is like | a ball | *a ring | a disc | a pretzel with 2 holes | One hole: through the handle.
+C: [1] Which one does **not** survive stretching? | the number of holes | being connected | *the length of an edge | $\chi$ | Lengths belong to geometry.
+C: [2] A walk over every edge just once and **back to the start** needs | at most two odd vertices | *no odd vertex | an even number of edges | a tree | In and out at each, also at the start.
+C: [2] There is no closed walk through all edges of a cube, since | it has 12 edges | *all 8 corners are odd | it has 6 faces | it is not flat | Three edges at each.
+C: [2] Five points in the plane cannot all be joined to each other without crossings, since | 5 is odd | *a flat drawing has at most $3V-6=9$ edges, and we need 10 | the plane has no holes | each point has 4 edges | Each face has at least 3 sides: $3F\le2E$.
+C: [2] On a torus every map can be coloured with | 4 colours | 5 | *7 | 12 | And sometimes 7 are needed.
+C: [2] A soccer ball of hexagons only is | possible | possible with 20 | *impossible | possible for a large ball | $\frac p6=2$ asks for 12 pentagons. With hexagons alone $\chi=0$: a torus.
+X: [2] A ball is sewn from triangles with $V$ vertices. Find the number of triangles, $v=V$. (in v) = 2*v-4
+X: [2] A prism has an $n$-gon at top and bottom. How many edges has it? (in n) = 3*n
+Q: [4] Show that a planar drawing without double edges satisfies $E\le3V-6$ (for $V\ge3$).
++ every face has at least 3 sides: $2E\ge3F$ :: 3F|2E
++ Euler: $F=2-V+E$ :: 2-V+E|V-E+F|Euler
++ $2E\ge6-3V+3E$ :: 6-3V|3E|3V
++ $E\le3V-6$ :: 3V-6|3V - 6
+A: Each face has at least 3 sides and each edge is a side twice, so $2E\ge3F$. By Euler $F=2-V+E$ (if the drawing is not connected, add edges first). So $2E\ge6-3V+3E$, and so $E\le3V-6$.
+Q: [3] Three houses shall each be joined to water, gas and power, without crossings. Show that it cannot be done in the plane.
++ $V=6$, $E=9$, so $F=5$ :: 5|9
++ no triangles, as houses are not joined to houses: each face has at least 4 sides :: 4|no triangle
++ $4F\le2E$ gives $20\le18$ :: 20|18|contradiction
+A: $V=6$ and $E=9$, so Euler asks for $F=5$. Every loop goes from house to supply and back, so its length is even, at least 4. So $4F\le2E$, that is $20\le18$: a contradiction. (On a coffee cup with a handle it can be done!)
+
+
+== to-1-2
+S: Take a strip of paper, twist it by half a turn and glue the ends. Now draw a line along the middle. You come back to the start on the other side, without ever crossing the edge: the paper has only one side. Cut along the line. It does **not** fall into two. Please try it, now. Then we will find out why, and list all surfaces there are.
+<<<
+## Gluing instructions
+!def Polygon with labels | Take a polygon and mark its sides with letters and arrows. Sides with the same letter are glued so that the arrows agree. Going round, we write $a$ if the arrow agrees with our direction and $a^{-1}$ if not.
+!fig {"t":"draw","h":300,"e":["arrow 40 110 40 36 blue |","arrow 120 110 120 36 blue |","arrow 40 30 114 30 red |","arrow 40 116 114 116 red |","text 24 73 blue |a","text 136 73 blue |a","text 80 16 red |b","text 80 132 red |b","text 80 73 ink |torus","arrow 200 110 200 36 blue |","arrow 280 36 280 110 blue |","dash 200 30 280 30 dim","dash 200 116 280 116 dim","text 184 73 blue |a","text 296 73 blue |a","text 240 73 ink |Möbius","arrow 360 110 360 36 blue |","arrow 440 36 440 110 blue |","arrow 360 30 434 30 red |","arrow 360 116 434 116 red |","text 344 73 blue |a","text 456 73 blue |a","text 400 16 red |b","text 400 132 red |b","text 400 73 ink |Klein","arrow 120 250 120 180 blue |","arrow 200 180 200 250 blue |","arrow 120 172 194 172 red |","arrow 200 258 126 258 red |","text 104 215 blue |a","text 216 215 blue |a","text 160 158 red |b","text 160 276 red |b","text 160 208 ink |projective","text 160 228 ink |plane","text 350 200 dim |Sides with the same letter","text 350 222 dim |are glued, arrow to arrow."]} | Four surfaces from a square.
+The **Möbius band** has one side and one edge. The **Klein bottle** has no edge at all and no inside. In our space it must pass through itself. In four dimensions it need not.
+!def Orientable | A surface is **orientable** if you can choose "clockwise" everywhere without contradiction. That fails exactly when it contains a Möbius band.
+### Worked example 1: count after gluing
+Find $\chi$ of the Möbius band, the Klein bottle and the projective plane.
+Step 1. Möbius: corners are glued in pairs, $V=2$. Edges: $a$, top and bottom: $E=3$. $\chi=2-3+1=0$.
+Step 2. Klein: all four corners become one. $V=1,E=2,F=1$: $\chi=0$.
+Step 3. Projective plane: opposite corners are glued, $V=2$, $E=2$, $F=1$: $\chi=1$.
+Step 4. Klein and torus have the **same** $\chi$. They differ in orientation.
+### Worked example 2: the scissors
+Why does the Möbius band stay in one piece when it is cut along the middle?
+Step 1. Before gluing, the cut gives a top half and a bottom half.
+Step 2. The gluing turns the end over: the right end of the top half is glued to the left end of the **bottom** half, and the other way round.
+Step 3. So the halves are joined into one long band, with twice the length. It has two full twists, and it is orientable.
+### Worked example 3: read a word
+A square has the word $a\,a\,b\,b$ (each side agrees with the direction). Which surface?
+Step 1. Corners: follow the gluing. All become one. $\chi=1-2+1=0$.
+Step 2. The pair $aa$ contains a Möbius band, so it is not orientable.
+Step 3. So it is the Klein bottle: two projective planes sewn together. Klein's limerick has it: glue the edges of two Möbius bands, and you get a bottle like his.
+## All of them
+!def Connected sum | Cut a disc out of each of two surfaces and sew the edges together: $S\#T$. Then $\chi(S\#T)=\chi(S)+\chi(T)-2$.
+!thm The classification of surfaces | Every closed, connected surface is one of these: the sphere, a sum of $g$ tori, or a sum of $k$ projective planes. It is fixed by two facts: **orientable or not**, and $\chi$. ($\chi=2-2g$ or $2-k$.)
+### Proof
+(Idea.) Every such surface can be cut into triangles. Glue them back flat, one after the other, until you have one polygon with pairs of sides. Cutting and gluing again you can bring its word to one of the forms $a_1b_1a_1^{-1}b_1^{-1}\cdots$ or $a_1a_1a_2a_2\cdots$, or to $aa^{-1}$ for the sphere. $\blacksquare$
+### Worked example 4: name that surface
+A torus is sewn to a projective plane. Another surface has 40 triangles and is orientable with 14 vertices. Name both.
+Step 1. $\chi=0+1-2=-1$, not orientable: $2-k=-1$, so three projective planes. (So "torus + projective plane" = "three projective planes". A strange sum: you cannot cancel.)
+Step 2. $F=40$, $E=60$, $\chi=14-60+40=-6=2-2g$: a pretzel with 4 holes.
+### Going deeper: what shape is the world?
+Little creatures living on a very large torus would think that they live in a plane. How could they find out? They walk straight on and one day come home from the other side. Or they look through a good telescope and see the back of their own heads. We are in the same position with our three-dimensional space. It may be endless. It may also be finite without having a wall, such as a cube whose opposite faces are glued. Astronomers have searched the oldest light of the sky for matching circles, the pattern that such a space would show. So far they have found none, so if the universe closes up, it does so on a scale not much smaller than what we can see, or larger. Topology alone cannot tell us. But it tells us which shapes are possible, so that we know what to look for.
+!exam To count the corners after gluing: start at one corner, go along a glued side to its partner, and note which corner you reach. Repeat until you are back.
+>>>
+F: \chi(S\#T)=\chi(S)+\chi(T)-2 :: sewing surfaces together
+F: \chi=2-2g\;\text{or}\;2-k :: orientable with $g$ holes; not orientable with $k$ projective planes
+F: aba^{-1}b^{-1}\;\text{torus},\quad abab^{-1}\;\text{Klein bottle},\quad abab\;\text{projective plane} :: words
+W: Counting the corners of the polygon as different after gluing.
+W: Deciding by $\chi$ alone. Torus and Klein bottle both have 0.
+W: Believing that a full twist (two half ones) gives a one-sided band. It has two sides.
+N: [1] Find $\chi$ of the sum of two tori. = -2 ~ 0.008
+N: [2] Find $\chi$ of the sum of 5 projective planes. = -3 ~ 0.012
+N: [2] An octagon with the word $aba^{-1}b^{-1}cdc^{-1}d^{-1}$ is glued. How many different corners are left? = 1 ~ 0.004
+N: [2] How many holes has this surface? = 2 ~ 0.008
+N: [2] An orientable closed surface has 84 triangles and 36 vertices. Find its number of holes. = 4 ~ 0.016
+N: [1] How many edges (border curves) has a Möbius band? = 1 ~ 0.004
+N: [2] A disc with 3 holes cut out: find its $\chi$. = -2 ~ 0.008
+N: [2] How many projective planes make up "Klein bottle # torus"? = 4 ~ 0.016
+N: [2] How many pairs of discs must be cut out of a sphere, and joined by tubes, to get $\chi=-8$? = 5 ~ 0.02
+C: [1] A strip with **two** half twists has | one side | *two sides | no edge | one edge | After two half turns you are on the same side again.
+C: [1] The Klein bottle in our space | is a ring | *must pass through itself | has an edge | has an inside | It fits without crossing only in four dimensions.
+C: [2] The square with the word $abab^{-1}$ is | a torus | *a Klein bottle | a projective plane | a sphere | One pair is glued straight, the other turned over.
+C: [2] Cut a disc out of the projective plane. What is left is | a disc | *a Möbius band | a torus | an ordinary band | $\chi=0$, one edge, not orientable.
+C: [2] Two closed surfaces are the same (by stretching) exactly when they have the same | $\chi$ | area | *$\chi$ and orientability | number of faces | That is the classification.
+C: [2] Which $\chi$ can no **orientable** closed surface have? | 2 | 0 | *$-3$ | $-6$ | $2-2g$ is even.
+C: [2] "Torus # projective plane" is the same as | torus # torus | *three projective planes | Klein bottle | sphere | $\chi=-1$, not orientable.
+X: [2] Find $\chi$ of a sphere with $g$ handles and $b$ discs cut out. (in g,b) = 2-2*g-b
+X: [2] "$g$ tori # one projective plane" equals $k$ projective planes. Find $k$. (in g) = 2*g+1
+Q: [4] Find the surface with the word $abcb^{-1}a^{-1}c$ on a hexagon.
++ $c$ occurs twice in the same direction: not orientable :: not orientable|same direction|Möbius
++ edges 3, face 1 :: 3|E
++ count corners: 2 classes :: V|corner|vert|2
++ $\chi=0$: Klein bottle :: Klein
+A: Number the corners $P_0,\dots,P_5$ so that $a:P_0P_1$, $b:P_1P_2$, $c:P_2P_3$, $b^{-1}:P_3P_4$, $a^{-1}:P_4P_5$, $c:P_5P_0$. Gluing $a$: $P_0=P_5$, $P_1=P_4$. Gluing $b$: $P_1=P_4$, $P_2=P_3$. Gluing $c$: $P_2=P_5$, $P_3=P_0$. So the classes are $\{P_0,P_2,P_3,P_5\}$ and $\{P_1,P_4\}$: $V=2$. $\chi=2-3+1=0$. As $c$ occurs twice in the same direction, it is not orientable: a Klein bottle.
+Q: [3] You cut a Möbius band along a line one third of the way from the edge. What do you get, and why?
++ two pieces, linked :: two|linked|interlock
++ the middle third is a Möbius band :: middle|Möbius
++ the outer thirds join into one long band, twice as long, two sides :: twice|long|outer|two sides
+A: The cut goes round twice before it closes. The middle third is glued to itself, turned over: again a Möbius band of the old length. The top and the bottom third are glued to each other: one band of twice the length, with two sides. The two pieces hang together like links of a chain.
+
+
+== to-2-1
+S: We have said "stretch, but do not tear" quite often. What exactly is a tear? You could say it with distances and epsilons. But topology wants to do without distances. It turns out that you need to know only one thing about a space: which sets are **open**. With this single word you can say what it means to be near, to be connected, and to have an end.
+<<<
+## Open sets
+!def Topology | A family of subsets of $X$, called **open**, such that: $\emptyset$ and $X$ are open; the union of any number of open sets is open; the intersection of **two** (so of finitely many) open sets is open. A set is **closed** if its complement is open.
+On the line, "open" means: around each point there is a small interval that lies in the set too. No point sits on the edge.
+### Worked example 1: open, closed, both, neither
+Judge as subsets of $\mathbb R$: $(0,1)$; $[0,1]$; $[0,1)$; $\mathbb R$; $\{\frac1n\}$.
+Step 1. $(0,1)$ open. $[0,1]$ closed, since the rest $(-\infty,0)\cup(1,\infty)$ is open.
+Step 2. $[0,1)$ neither: at 0 it is not open, and its complement is not open at 1.
+Step 3. $\mathbb R$ both. A set is not a door: it can be open and closed at the same time.
+Step 4. $\{\frac1n\}$ is not closed: each interval round 0 contains points of it, but 0 is not in it. With 0 added it is.
+### Worked example 2: why only finitely many?
+Take $A_n=\left(-\frac1n,\frac1n\right)$. Find the intersection of all of them.
+Step 1. Only 0 lies in all. So the intersection is $\{0\}$.
+Step 2. A single point is not open. So endless intersections must be left out of the rule.
+!def Continuous | $f:X\to Y$ is **continuous** if for every open $U$ in $Y$ the set $f^{-1}(U)$ is open in $X$. A continuous map with a continuous inverse is a **homeomorphism**: the two spaces are topologically the same.
+!thm The old definition is hidden in it | For $\mathbb R$ this is the same as the definition with $\varepsilon$ and $\delta$.
+### Proof
+Given the new one: the interval $(f(a)-\varepsilon,f(a)+\varepsilon)$ is open, so its preimage is open and contains $a$, so also some $(a-\delta,a+\delta)$. That is the old one. Given the old one: let $U$ be open and $a\in f^{-1}(U)$. Round $f(a)$ there is an $\varepsilon$ interval in $U$, and its $\delta$ gives an interval round $a$ in $f^{-1}(U)$. $\blacksquare$
+### Worked example 3: a finite line of any length
+Show that $(-1,1)$ and $\mathbb R$ are homeomorphic. Are $[0,1)$ and the circle?
+Step 1. $f(x)=\tan\frac{\pi x}2$ is continuous, one to one and onto, and $\frac2\pi\arctan y$ goes back. Yes: length means nothing here.
+Step 2. $g(t)=(\cos2\pi t,\sin2\pi t)$ from $[0,1)$ to the circle is continuous and one to one and onto. But the way back is not continuous: near $(1,0)$ it jumps from almost 1 to 0. Going back tears the circle.
+Step 3. And no other map does it either: see the next section.
+## Telling spaces apart
+!def Connected | A space is **connected** if it is not the union of two disjoint, non-empty open sets.
+!thm Preserved | If $f$ is continuous and $X$ connected, then $f(X)$ is connected.
+### Proof
+If $f(X)$ were split into two open parts $U,V$, then $f^{-1}(U)$ and $f^{-1}(V)$ would split $X$. $\blacksquare$ (For $X=[a,b]$ this **is** the intermediate value theorem.)
+### Worked example 4: take away a point
+Show that the line, the circle, the plane and the letter T are four different spaces.
+Step 1. If $X$ and $Y$ are homeomorphic, so are $X$ without a point and $Y$ without its partner.
+Step 2. Take one point from the line: always 2 pieces. From the circle: 1 piece. From the plane: 1 piece.
+Step 3. Circle and plane: take away two points. The circle falls apart, the plane does not.
+Step 4. The T has a point that leaves 3 pieces. None of the others has. So C and I, O and D are the same as letters, but T and I are not.
+!def Compact | A space is **compact** if from every cover by open sets finitely many are enough. In $\mathbb R^n$ this means just: closed and bounded (Heine–Borel).
+### Worked example 5: a cover without a finite part
+Show that $(0,1)$ is not compact.
+Step 1. Cover it by $\left(\frac1n,1\right)$ for $n=2,3,\dots$ Every point is in one of them.
+Step 2. Finitely many have a largest $n=N$, and their union is $\left(\frac1N,1\right)$. The point $\frac1{2N}$ is missing.
+Step 3. $[0,1]$ is compact, and compactness is preserved by continuous maps. So $[0,1]$ and $(0,1)$ are not homeomorphic. That is also why a continuous function on $[0,1]$ has a largest value.
+### Going deeper: a space as thin as dust
+Take $[0,1]$. Remove the open middle third. From each of the two pieces remove the middle third. Go on for ever. What is left? Removed is $\frac13+\frac29+\frac4{27}+\dots=1$: the whole length! And yet as many points are left as there were at the start. They are the numbers that can be written in base 3 with the digits 0 and 2 only, and replacing each 2 by a 1 gives all numbers in base 2. This **Cantor set** is closed, bounded, so compact. Between any two of its points there is a gap, so it is nothing but dust. And no point of it is alone. One can prove that every compact space of dust without lonely points is homeomorphic to it. And every compact metric space at all, a disc, a cube, a sphere, is a continuous image of it. So the thinnest dust can be laid out to cover everything.
+!exam To show that two spaces **are** the same, give the map and its inverse. To show that they are **not**, find a property that homeomorphisms preserve.
+>>>
+F: f^{-1}(U)\text{ open for each open }U :: continuous
+F: \text{homeomorphism}=\text{continuous, with a continuous inverse} :: topologically the same
+F: \text{compact in }\mathbb R^n\iff\text{closed and bounded} :: Heine–Borel
+W: "Not open, so closed." $[0,1)$ is neither.
+W: Checking images instead of **preimages** of open sets. $x^2$ sends the open $(-1,1)$ to $[0,1)$.
+W: Forgetting that the inverse must be continuous too.
+N: [1] In how many pieces does the letter X fall when its middle point is taken away? = 4 ~ 0.016
+N: [2] How many of the letters C, D, E, I, L, O, S, T are homeomorphic to an interval $[0,1]$ (drawn without thickness)? = 4 ~ 0.016
+N: [2] $X=\{1,2,3\}$ with the open sets $\emptyset,\{1\},\{1,2\},X$. How many **closed** sets are there? = 4 ~ 0.016
+N: [2] How many topologies can you put on a set with 2 elements? = 4 ~ 0.016
+N: [2] After 5 steps of Cantor's construction, how many intervals are left? = 32 ~ 0.13
+N: [2] What is their total length? Give your answer to 3 significant figures. = 0.131687 ~ 0.0006
+N: [2] $0.\overline{02}$ in base 3 is a point of the Cantor set. Which number is it? = 0.25 ~ 0.001
+N: [2] $f(x)=x^2$. The preimage of the open set $(1,4)$ consists of how many intervals? = 2 ~ 0.008
+N: [2] How many points must you take from a figure 8 (at least) so that it falls into 3 pieces? = 2 ~ 0.008
+C: [1] The set $\{0\}\cup(1,2)$ in $\mathbb R$ is | open | closed | *neither | both | Not open at 0, not closed at 1.
+C: [1] Which pair is homeomorphic? | $[0,1]$ and $(0,1)$ | circle and line | *the letters O and D | T and I | One loop each.
+C: [2] $f:[0,1]\to\mathbb R$ is continuous. Then $f([0,1])$ is | open | *a closed, bounded interval (or a point) | all of $\mathbb R$ | possibly two pieces | Connected and compact.
+C: [2] The union of infinitely many closed sets | is closed | *need not be closed | is open | is empty | The union of $[\frac1n,1]$ is $(0,1]$.
+C: [2] Which space is **not** connected? | the circle | $\mathbb R^2$ without a point | *$\mathbb R$ without a point | a disc | Two half lines.
+C: [2] $\mathbb R$ and $\mathbb R^2$ are not homeomorphic, because | they have different sizes | *without a point one falls apart, the other does not | one is longer | of the axes | As sets they have equally many points!
+C: [2] $\mathbb Q$, as part of the line, is | connected | *not connected: cut it at $\sqrt2$ | compact | open | $x<\sqrt2$ and $x>\sqrt2$ are both open in $\mathbb Q$.
+X: [2] After $n$ steps of Cantor's construction find the total length that was **removed**. (in n) = 1-(2/3)^n
+X: [2] Find a homeomorphism from $(0,1)$ to $(a,b)$, as a formula in $x$. (in a,b,x) = a+(b-a)*x
+Q: [4] Prove that a sphere without one point is homeomorphic to the plane.
++ project from the missing point (north pole) onto the plane :: project|line from|stereographic|pole
++ each line hits the sphere once more and the plane once: one to one and onto :: once|one to one|onto|exactly one
++ formula or statement of continuity, $(\frac x{1-z},\frac y{1-z})$ :: 1-z|continuous|formula
++ inverse is continuous too :: inverse|back|both
+A: Take the point away at the north pole $N=(0,0,1)$. The line from $N$ through a point $(x,y,z)$ of the sphere hits the plane $z=0$ in $\left(\frac x{1-z},\frac y{1-z}\right)$. This is continuous, since $z\ne1$. Each line through $N$ that is not level hits the sphere in exactly one more point and the plane in exactly one, so the map is one to one and onto. The inverse, $(u,v)\mapsto\frac{(2u,2v,u^2+v^2-1)}{u^2+v^2+1}$, is continuous as well.
+Q: [3] Explain why "$f$ sends open sets to open sets" would be a bad definition of continuity.
++ example of a continuous function that does not: $x^2$ or a constant :: x^2|x²|constant|sin
++ $(-1,1)\to[0,1)$ is not open :: [0,1)|not open|point
++ preimages work :: preimage|f^{-1}|inverse image
+A: Even the harmless $f(x)=x^2$ sends the open interval $(-1,1)$ to $[0,1)$, which is not open, and a constant function sends everything to one point. Both are clearly continuous. The preimage of an open set, on the other hand, is open for just the functions that we want.
+
+
+== to-2-2
+S: Tie a rope round a tree, then take both ends in your hand. You cannot pull it in: the tree is in the way. Round an apple you could. So with a loop you can feel a hole without seeing it. If you count how loops wind, holes turn into algebra, and algebra can prove that somewhere on Earth there is no wind at this moment.
+<<<
+## Pulling loops
+!def Homotopy | Two loops at a point $x_0$ are **homotopic** if one can be deformed into the other continuously, with $x_0$ held fixed.
+!def Fundamental group | The classes of loops at $x_0$, combined by running through one and then the other, form a group $\pi_1(X)$. Identity: the loop that stays at $x_0$. Inverse: the same way backwards. A connected space with $\pi_1(X)=\{e\}$ is **simply connected**.
+!thm The circle | $\pi_1(\text{circle})\cong\mathbb Z$: all that counts is the **winding number**.
+### Proof
+(Idea.) Lay the line $\mathbb R$ over the circle as a spiral staircase, one floor for each turn. A loop on the circle, followed on the staircase from floor 0, ends on some floor $n$. A small deformation changes the end only a little, but floors are whole numbers, so $n$ does not change at all. And loops with the same $n$ can be deformed into each other, on the staircase, in a straight line. $\blacksquare$
+!fig {"t":"draw","h":250,"e":["box 30 30 190 180 dim |","disc 125 120 14 ink |","curve 125 185 40 185 40 120 blue","curve 40 120 40 50 125 50 blue","curve 125 50 210 50 210 120 blue","curl 210 120 210 185 131 185 blue","text 125 218 blue |winds once: cannot shrink","box 260 30 190 180 dim |","disc 320 90 14 ink |","curve 400 190 330 190 340 150 t","curve 340 150 350 110 400 115 t","curl 400 115 450 130 405 188 t","text 355 218 t |winds 0 times: shrinks to a point"]} | The hole is felt only by loops that go round it.
+### Worked example 1: some groups
+Find $\pi_1$ of the disc, the sphere, the plane without a point, and the torus.
+Step 1. Disc: pull every loop straight to $x_0$. Trivial.
+Step 2. Sphere: a loop can be moved so that it misses some point. Without that point the sphere is a plane, and there it can be pulled in. Trivial.
+Step 3. Plane without a point: push all onto a circle. $\mathbb Z$.
+Step 4. Torus = circle × circle: $\pi_1=\mathbb Z\times\mathbb Z$. Count the turns the long way and the short way.
+### Worked example 2: two holes
+What about the plane without **two** points, with $a$ round the first and $b$ round the second?
+Step 1. Go round the first, then round the second, then back round the first, back round the second: $aba^{-1}b^{-1}$. The total winding round each hole is 0.
+Step 2. Still it cannot be pulled in. The group is **free**: no relation between $a$ and $b$ at all.
+Step 3. On the torus the same word **can** be pulled in: it runs round the edge of the square from the last lecture, and the square is there to pull it across. So on the torus $ab=ba$.
+### Worked example 3: hang a picture badly
+Hang a picture on **two** nails so that it falls if you pull out **either** one.
+Step 1. Wind the rope along $aba^{-1}b^{-1}$: clockwise round nail 1, clockwise round nail 2, then back round 1, then back round 2.
+Step 2. Pull out nail 2: $b$ becomes $e$, and what is left is $a\,a^{-1}=e$. It falls. The same for nail 1.
+Step 3. Try it with a string and two pencils. Algebra you can hold.
+## What loops can prove
+!thm Brouwer's fixed point theorem | Every continuous map $f$ of a disc to itself has a point with $f(x)=x$.
+### Proof
+Suppose $f(x)\ne x$ for all $x$. Draw the ray from $f(x)$ through $x$ to the edge, and call the point where it arrives $r(x)$. This $r$ is continuous, and points on the edge stay where they are. Take the loop once round the edge. In the disc it can be pulled to a point. Send the whole pulling through $r$: then the loop is pulled to a point **on the edge circle**, where it has winding number 1. Impossible. $\blacksquare$
+### Worked example 4: a map on the floor
+You drop a map of your town on the floor of your room in that town. Show that one point of the map lies exactly on the place it shows.
+Step 1. Send each place in town to the place in the room where its picture lies: a continuous map of the town into itself.
+Step 2. The town is (like) a disc. So there is a fixed point. Crumple the map first: it still holds.
+!thm The fundamental theorem of algebra | Every polynomial of degree $n\ge1$ has a complex zero.
+### Proof
+Let $p(z)=z^n+\dots$ have no zero. For a radius $r$ watch the loop $p(re^{it})$ round 0. For $r=0$ it is a point: winding number 0. For large $r$ the first term rules, and it winds $n$ times. But as $r$ grows, the loop is deformed continuously and never touches 0, so the number cannot change. So $n=0$. $\blacksquare$
+### Worked example 5: comb a hedgehog
+On a sphere every continuous field of arrows along the surface is zero somewhere. What about the torus? And what about the wind?
+Step 1. Poincaré and Hopf: the zeros of a field, counted with their winding, add up to $\chi$. For a sphere that is 2. So there must be some.
+Step 2. Torus: $\chi=0$. No zeros are needed: comb all the hair along the ring.
+Step 3. So at every moment there is a place on the Earth without horizontal wind, and a hedgehog always has a tuft. The machine that holds hot plasma for fusion is ring-shaped for just this reason.
+### Going deeper: a million dollars, no thank you
+The sphere is the only closed surface on which every loop can be pulled in. In 1904 Henri Poincaré asked if this holds one dimension higher: is every closed three-dimensional space in which all loops shrink a 3-sphere? For a hundred years the best minds proved it wrongly. Strangely, dimensions 5 and more were done in 1961, dimension 4 in 1982. Only 3 was left, the dimension we live in. In 2002 and 2003 Grigori Perelman of St Petersburg put three papers on the internet. He let the space flow, as heat flows from hot to cold, until its bumps were smooth, and showed how to operate where it pinched. It took others three years to check it all. It was right. He was offered the Fields Medal and then a million dollars. He refused both, saying that his part was not greater than that of Richard Hamilton, who had thought of the flow. "I know how to control the universe," a newspaper has him say. "So tell me, why should I run after a million?" Perhaps he never said it.
+!exam For "is this loop trivial?" write it as a word in the generators. In a free group cancel only neighbours such as $aa^{-1}$. In $\mathbb Z\times\mathbb Z$ you may sort first.
+>>>
+F: \pi_1(\text{circle})\cong\mathbb Z :: winding number
+F: \pi_1(X\times Y)\cong\pi_1(X)\times\pi_1(Y) :: product spaces
+F: \sum(\text{indices of the zeros})=\chi :: Poincaré–Hopf
+W: Thinking that zero total winding round each hole means that a loop can be pulled in. $aba^{-1}b^{-1}$.
+W: Saying that the sphere has a hole which loops feel. They do not: all shrink.
+W: Using Brouwer for a ring-shaped region. Turn it: no fixed point.
+N: [1] Find the winding number round 0 of $e^{3it}$, $0\le t\le2\pi$. = 3 ~ 0.012
+N: [2] Find the winding number round 0 of $z^2-4$ as $z$ goes once round the circle $|z|=3$. = 2 ~ 0.008
+N: [2] And round the circle $|z|=1$? = 0 ~ 1e-09
+N: [2] How many zeros (with their multiplicity) has $z^5+3z+1$ inside $|z|=2$, if the loop winds as $z^5$ does? = 5 ~ 0.02
+N: [2] On $|z|=1$ the term $3z$ is the largest. How many zeros has $z^5+3z+1$ inside $|z|<1$? = 1 ~ 0.004
+N: [2] The loop $a^3b^{-2}a^{-1}$ on the torus is $(m,n)$ in $\mathbb Z\times\mathbb Z$. Find $m$. = 2 ~ 0.008
+N: [2] A flow on a sphere has one source and one sink (index 1 each) and some saddles (index $-1$) and centres (index 1). With 3 saddles, how many centres are there? = 3 ~ 0.012
+N: [2] A mountainous island planet has 7 peaks and 4 basins (lowest points). How many passes (saddles) has it? = 9 ~ 0.036
+N: [2] The same question for a planet shaped like a torus. = 11 ~ 0.044
+C: [1] A simply connected space is | the circle | *the sphere | the torus | the plane without a point | All loops shrink.
+C: [1] The inverse of a loop in $\pi_1$ is | another loop round another hole | *the same loop run backwards | the constant loop | none | Forwards and back can be pulled in.
+C: [2] $\pi_1$ of a figure 8 is | $\mathbb Z$ | $\mathbb Z\times\mathbb Z$ | *free with two generators | trivial | The two loops do not commute.
+C: [2] In the free group with $a,b$ the word $ab^{-1}ba^{-1}$ is | $ab$ | *$e$ | $b$ | not to be shortened | Cancel $b^{-1}b$, then $aa^{-1}$.
+C: [2] In three-dimensional space without a **point** each loop | is stuck | *can be pulled in | winds once | is a knot | Go round the point. For space without a **line** it can be stuck.
+C: [2] On the projective plane the loop $a$ cannot be pulled in, but $a^2$ can. So $\pi_1$ is | $\mathbb Z$ | *$\mathbb Z_2$ | trivial | free | This is the trick with the belt: two full turns can be undone.
+C: [2] A cup of coffee is stirred gently (three-dimensional Brouwer). Afterwards | nothing is where it was | *at least one point is where it was | exactly one point is | half of it is | A ball mapped to itself.
+X: [1] $p(z)$ has degree $n$. How often does $p(z)$ wind round 0 on a very large circle? (in n) = n
+X: [2] A closed surface with $g$ holes has $p$ peaks and $b$ basins. How many saddles has it? (in p,b,g) = p+b-2+2*g
+Q: [4] Show that the plane and the plane without a point are not homeomorphic, although both stay connected when a point is taken away.
++ homeomorphic spaces have isomorphic $\pi_1$ :: isomorphic|same group|\pi_1|pi_1|fundamental
++ plane: trivial :: trivial|shrink|pulled
++ plane without a point: $\mathbb Z$ :: \mathbb Z|Z|winding
++ so they differ :: differ|not homeomorphic|different
+A: A homeomorphism carries loops and deformations to loops and deformations, so the fundamental groups would be isomorphic. In the plane every loop can be pulled to a point, so $\pi_1$ is trivial. In the plane without a point the loop round the missing point has winding number 1 and cannot be pulled in: $\pi_1\cong\mathbb Z$. So the spaces are not homeomorphic.
+Q: [3] Explain why a disc cannot be pulled continuously onto its edge with the edge held fixed.
++ loop round the edge shrinks in the disc :: shrink|pulled|disc
++ the map would carry this shrinking to the edge :: carr|image|send|map
++ but on the circle the loop has winding number 1 :: winding|1|circle|cannot
+A: Take the loop once round the edge. In the disc it can be pulled to a point. If there were such a map $r$, we could send the whole deformation through $r$. As $r$ holds the edge fixed, we would get a deformation of the same loop to a point, but now inside the edge circle. There it has winding number 1 and cannot be pulled in: contradiction.
+
+
+== to-3-1
+S: Take a cable, tangle it, join the ends. Can it be untangled without unplugging it? If you manage, fine. But if you fail for an hour, does that prove anything? You need a reason why **nobody** can do it. The first such reason uses three coloured pens. Today the same mathematics helps to understand how your DNA keeps from choking on itself.
+<<<
+## Diagrams and moves
+!def Knot | A closed curve in space without crossing itself. Two knots are **equal** if one can be moved into the other without cutting. The **unknot** is the plain circle.
+We draw a knot as a shadow and mark at each crossing which part goes over.
+!thm Reidemeister (1927) | Two diagrams show the same knot exactly when they can be turned into each other by three moves: (I) make or undo a twist; (II) push one arc over another; (III) push an arc across a crossing.
+So: whatever does not change under these three moves belongs to the **knot**, not to the drawing. Such a thing is called an **invariant**.
+!fig {"t":"draw","h":200,"e":["curve 40 40 40 110 90 110 t","curve 90 110 120 108 118 80 t","curve 118 80 112 56 88 72 t","line 80 80 58 106 t","line 50 116 40 160 t","text 80 182 ink |I: a twist","curve 190 36 250 100 190 164 t","path 246 36 232 56 t","curve 218 76 196 100 218 124 red","path 232 144 246 164 red","path 246 36 232 56 red","text 218 182 ink |II: over and back","line 320 60 440 140 t","line 440 60 392 92 blue","line 368 108 320 140 blue","line 316 124 338 124 red","line 354 124 406 124 red","line 422 124 444 124 red","text 380 182 ink |III: slide past a crossing"]} | The three moves. They are enough for every change of every knot.
+## Three colours
+!def Tricolourable | A diagram can be **3-coloured** if each arc (from one passage below to the next) gets one of three colours, such that at each crossing the three arcs are all equal or all different, and at least two colours are used.
+!thm Colouring is an invariant | If one diagram of a knot can be 3-coloured, then every one can.
+### Proof
+Check the moves. (I) At a twist two of the three arcs are the same, so all are equal: undoing it changes nothing. (II) If the two arcs have colours $a\ne b$, the short piece below gets the third colour; if $a=b$, it gets $a$. Outside nothing changes. (III) A short table of cases: the colours at the outer ends stay the same. $\blacksquare$
+### Worked example 1: the trefoil is knotted
+Step 1. The trefoil has 3 crossings and 3 arcs. Give each its own colour. At each crossing all three meet: fine.
+Step 2. The unknot as a circle has one arc, so one colour only. Not 3-colourable.
+Step 3. So the trefoil is not the unknot. **Proved.** No untying, ever.
+### Worked example 2: colours as numbers
+Write colours as $0,1,2$ mod 3. Show that the rule is "over + over = under + under", $2x\equiv y+z$. Then test the figure eight knot.
+Step 1. $2x-y-z\equiv0$ is the same as $x+y+z\equiv0$ mod 3: all equal or all different. $\checkmark$
+Step 2. Figure eight, arcs $a,b,c,d$: $2a=b+c$, $2b=c+d$ (say), $2c=a+d$, $2d=a+b$. Put $a=0$: $c=-b$, $d=3b$, $2c=d$ gives $-2b=3b$, so $5b=0$.
+Step 3. Mod 3 this means $b=0$: only one colour. Not 3-colourable.
+Step 4. But mod **5** there is a solution: $b=1$. So it can be "5-coloured", and it is no unknot either, nor a trefoil. The number that comes out (3 for the trefoil, 5 for this one) is the **determinant**.
+## Polynomials
+!def Kauffman's bracket | Replace each crossing by its two ways to open it: $\langle\text{crossing}\rangle=A\langle\asymp\rangle+A^{-1}\langle\,)(\,\rangle$. A free circle gives the factor $\delta=-A^2-A^{-2}$, and one circle alone is 1.
+Corrected for twists and with $t=A^{-4}$ this is the **Jones polynomial**, found in 1984 by Vaughan Jones, who was working on something else entirely.
+### Worked example 3: why this δ?
+Show that with $\delta=-A^2-A^{-2}$ the bracket does not change under move II.
+Step 1. Open both crossings: four pictures with factors $A\cdot A^{-1}$, $A^2$, $A^{-2}$, $A^{-1}A$.
+Step 2. One gives the wanted picture $)($ with factor 1. The other three give the picture $\asymp$, with $A^2+A^{-2}+\delta$ (one of them has an extra circle).
+Step 3. This is 0 for just our $\delta$. So the number was not guessed: the move forces it.
+### Worked example 4: left or right?
+The trefoil has the Jones polynomial $V(t)=t+t^3-t^4$ (for one of its two forms). A mirror turns $t$ into $t^{-1}$. What follows?
+Step 1. The mirror image has $t^{-1}+t^{-3}-t^{-4}$. That is another polynomial.
+Step 2. So the trefoil **cannot** be turned into its mirror image. There is a left one and a right one, like shoes.
+Step 3. The figure eight has $t^2-t+1-t^{-1}+t^{-2}$, which is the same both ways. And indeed it can be turned into its mirror image.
+### Going deeper: two metres in a hundredth of a millimetre
+In each of your cells there are about two metres of DNA, in a nucleus a few thousandths of a millimetre wide. When the cell copies it, the two strands must be separated, although they are wound round each other hundreds of millions of times. With bare hands it would be a hopeless tangle. Cells have an enzyme for it, topoisomerase, that does what a topologist forbids: it **cuts** one strand, passes the other through, and seals the cut. By looking at which knots appear when such enzymes act on rings of DNA, biologists found out how they work. Several drugs against cancer and against bacteria block this enzyme: the cell can no longer untie itself, and it dies. In 1867 Lord Kelvin believed that atoms were knots in the ether. It was quite wrong, but it made his friend Tait write the first table of knots. A wrong idea of physics gave us mathematics that a century later explained life.
+!exam For an invariant always say what it **can** and **cannot** show. "Different value" proves "different knots". "Same value" proves nothing.
+>>>
+F: 2x\equiv y+z\pmod n :: colouring rule: twice the upper arc equals the sum of the lower ones
+F: \delta=-A^2-A^{-2} :: value of a free circle in the bracket
+F: V_{\text{mirror}}(t)=V(t^{-1}) :: Jones polynomial of the mirror image
+W: "Both can be 3-coloured, so they are the same knot."
+W: Colouring with one colour only and calling it a colouring.
+W: Calling a tangled picture a knot. It may be the unknot in disguise.
+N: [1] A diagram of a knot (not the plain circle) has 9 crossings. How many arcs has it? = 9 ~ 0.036
+N: [2] How many ways are there to colour the trefoil's 3 arcs by the rule mod 3, counting those with one colour? = 9 ~ 0.036
+N: [2] How many of these use all three colours? = 6 ~ 0.024
+N: [2] $V(t)=t+t^3-t^4$. Find $V(1)$. = 1 ~ 0.004
+N: [2] The determinant of a knot is $|V(-1)|$. Find it for the trefoil. = 3 ~ 0.012
+N: [2] Find the determinant of the figure eight knot from $V=t^2-t+1-t^{-1}+t^{-2}$. = 5 ~ 0.02
+N: [2] The determinant of a sum of two knots is the product. Find it for "trefoil # figure eight". = 15 ~ 0.06
+N: [2] What is $\delta$ at $A=1$? = -2 ~ 0.008
+N: [2] Two rings are linked. At the crossings between them the signs are $+1,+1,+1,-1$. Their linking number is half the sum. Find it. = 1 ~ 0.004
+C: [1] How many crossings has the simplest real knot? | 1 | 2 | *3 | 4 | The trefoil.
+C: [1] The 3-colouring test says no for some knot. Then the knot | is the unknot | *may or may not be the unknot | is a trefoil | cannot be drawn | The figure eight says no too.
+C: [2] In **four** dimensions every knot | gets worse | *can be undone | is a trefoil | is a surface | There is room to lift one strand past the other.
+C: [2] An invariant is something that | is a number | *stays the same under the Reidemeister moves | changes at each crossing | tells all knots apart | It belongs to the knot, not to the drawing.
+C: [2] The determinant of a certain knot is 7. It can be coloured by the rule mod | 3 | 5 | *7 | 2 | A prime $p$ works exactly when it divides the determinant.
+C: [2] The left and the right trefoil | are the same | *are told apart by the Jones polynomial, not by 3-colouring | are told apart by 3-colouring | cannot be told apart | Both can be 3-coloured.
+C: [2] A knot has **unknotting number** 1. That means | it has one crossing | *one change from over to under at some crossing makes it the unknot | it is the unknot | one colour is enough | So it is for the trefoil and the figure eight.
+X: [2] Find $\delta^2$ for a general $A$. (in A) = A^4+2+A^(-4)
+X: [2] $n$ rings lie side by side, not linked. Find the bracket of this picture in terms of $d=\delta$. (in n,d) = d^(n-1)
+Q: [4] Prove that the trefoil cannot be untied, as if to a friend who knows no mathematics.
++ colour the arcs with three colours; rule at each crossing :: colour|rule|three
++ three moves are enough, and none destroys the colouring :: move|Reidemeister|keep|destroy
++ the trefoil can be coloured with three :: trefoil|its three
++ the plain circle can only have one colour :: circle|one colour|unknot
+A: Colour the rope: at every place where one part goes over another, the three pieces that meet must all have the same colour or three different ones. However you move the rope, each change is made of three simple moves, and one can check that a good colouring survives each of them. The trefoil can be coloured with three colours. If it could be untied, the plain ring would inherit a colouring with several colours. But a ring is one single piece and has only one colour. So it cannot be untied.
+Q: [3] Why does a diagram with $n$ crossings (and no free circle) have just $n$ arcs?
++ each arc ends at two passages below :: end|two ends|starts
++ each crossing has two ends of arcs (the lower strand is cut) :: two|cut|under|below
++ so $2\cdot$ arcs $=2n$ :: 2n|equal|n arcs|same
+A: The lower strand is cut at each crossing, so each crossing makes 2 ends of arcs: $2n$ ends in all. Each arc has 2 ends. So there are $\frac{2n}2=n$ arcs.
+
+
+== to-3-2
+S: You have a cloud of points: patients with tumours, readings from a sensor, or the neurons in the brain of a rat. Does the cloud have a shape, a ring, a hole, separate islands? Your eyes cannot see in 50 dimensions. But linear algebra can count holes, and it does not mind the dimension at all.
+<<<
+## Building blocks
+!def Simplicial complex | A space built from points (0), edges (1), filled triangles (2), solid tetrahedra (3) and so on, such that with each block all its sides are there too.
+!def Betti numbers | $\beta_0$: the number of pieces. $\beta_1$: the number of independent loops that are not filled. $\beta_2$: the number of enclosed hollows.
+Circle: $\beta=(1,1)$. Sphere: $(1,0,1)$. Torus: $(1,2,1)$. A figure 8: $(1,2)$.
+### Worked example 1: guess first
+Find the Betti numbers of a football (hollow), a solid ball, and a T-shirt (as a surface).
+Step 1. Football: one piece, all loops shrink, one hollow: $(1,0,1)$.
+Step 2. Solid ball: $(1,0,0)$: like a point.
+Step 3. T-shirt: a sphere with 4 holes (neck, two sleeves, bottom). One piece. Loops round the openings: 4, but one of them is the sum of the others. $\beta_1=3$, $\beta_2=0$. So a T-shirt has three holes!
+## Holes by linear algebra
+!def Boundary map | $\partial$ sends an edge $[a,b]$ to $b-a$, and a triangle $[a,b,c]$ to $[b,c]-[a,c]+[a,b]$. It is a matrix with entries $0,\pm1$.
+!thm The boundary of a boundary is zero | $\partial\partial=0$.
+### Proof
+$\partial\left([b,c]-[a,c]+[a,b]\right)=(c-b)-(c-a)+(b-a)=0$. $\blacksquare$ The edge of a region has no end.
+!key A **cycle** has $\partial=0$. A **boundary** is $\partial$ of something. Each boundary is a cycle. A **hole** is a cycle that is not a boundary. So $\beta_k=\dim\ker\partial_k-\operatorname{rank}\partial_{k+1}$.
+!fig {"t":"draw","h":220,"e":["poly 40 180 130 180 85 100 t","line 130 180 175 100 ink","line 175 100 85 100 ink","text 85 150 t |filled","text 130 122 ink |hole","text 26 190 ink |1","text 142 192 ink |2","text 72 90 ink |3","text 188 92 ink |4","text 350 40 ink |4 points, 5 edges, 1 triangle","text 350 76 dim |rank of ∂_1 is 3","text 350 104 dim |cycles: 5 − 3 = 2","text 350 132 dim |filled: rank of ∂_2 is 1","text 350 168 t |β_0 = 4 − 3 = 1","text 350 194 t |β_1 = 2 − 1 = 1"]} | Two loops, one of them filled in. One hole is left.
+### Worked example 2: work it out
+Check the picture: points 1, 2, 3, 4; edges 12, 13, 23, 24, 34; the triangle 123 filled.
+Step 1. $\partial_1$ is a $4\times5$ matrix. For a graph its rank is $V-(\text{pieces})=4-1=3$.
+Step 2. $\beta_0=V-\operatorname{rank}\partial_1=1$. $\dim\ker\partial_1=5-3=2$.
+Step 3. $\partial_2$ has one column, not 0: rank 1. $\beta_1=2-1=1$: the triangle 234.
+!thm Euler's number again | $\chi=V-E+F-\dots=\beta_0-\beta_1+\beta_2-\dots$
+### Proof
+Let $c_k$ be the number of blocks of dimension $k$ and $r_k=\operatorname{rank}\partial_k$. Then $\beta_k=(c_k-r_k)-r_{k+1}$. In the sum with changing signs each $r_k$ occurs twice with opposite signs and cancels. Only $\sum(-1)^kc_k$ is left. $\blacksquare$ So $\chi$ does not depend on the cutting, because the holes do not.
+### Worked example 3: a check for the torus
+Step 1. $\beta=(1,2,1)$, so $\chi=1-2+1=0$. $\checkmark$
+Step 2. A surface with $g$ holes: $\chi=2-2g=1-\beta_1+1$, so $\beta_1=2g$. A pretzel with 3 holes has 6 independent loops.
+## The shape of a cloud
+Points alone have no holes. So put a ball of radius $\frac r2$ round each, and join points whose distance is at most $r$. Fill each triangle whose sides are all there (the Vietoris–Rips complex). Now let $r$ grow and watch holes being **born** and **die**.
+!def Persistence | A hole that is born at $r=b$ and dies at $r=d$ has the lifetime $d-b$. Long-lived holes are shape, short-lived ones are noise.
+### Worked example 4: four points
+The corners of a square with side 1. When are pieces and loops born, and when do they die?
+Step 1. $r=0$: 4 pieces. At $r=1$ the sides appear: 1 piece, 1 loop. Three pieces have died.
+Step 2. At $r=\sqrt2$ the diagonals come, and all triangles are filled: the loop dies.
+Step 3. The loop lives from 1 to $1.414$.
+Step 4. For 20 points on a circle of radius 1 the loop is born at $2\sin\frac\pi{20}=0.313$ and dies at about $\sqrt3=1.73$: a long life. That is a real circle.
+### Going deeper: a doughnut in the head of a rat
+Rats have **grid cells**: each fires when the animal is at certain places, and these places form a honeycomb over the whole floor. In 2022 a group in Norway recorded about 150 such cells at once, while rats ran about, and also while they slept. At each moment that is one point in 150 dimensions. They took the cloud of all moments and worked out its persistent homology. Two long bars came out in dimension 1 and one in dimension 2: $\beta=(1,2,1)$. The cloud was a **torus**. That is just what a theory had predicted: a map that repeats in two directions is a square with its opposite sides glued. And in sleep, with nothing to see, the torus was still there. So the brain does not draw this shape from the world. It brings it along. The same tool has found a group of breast cancer patients with excellent chances that other methods had missed.
+!exam Always check your Betti numbers with $\chi=\beta_0-\beta_1+\beta_2$. It costs a line and finds most mistakes.
+>>>
+F: \beta_k=\dim\ker\partial_k-\operatorname{rank}\partial_{k+1} :: number of $k$-dimensional holes
+F: \partial\partial=0 :: a boundary has no boundary
+F: \chi=\beta_0-\beta_1+\beta_2-\cdots :: Euler and the holes
+F: \text{lifetime}=d-b :: persistence
+W: Counting every loop. Only independent, unfilled ones count.
+W: "$\beta_1$ is 1 for a torus." Two directions, two loops.
+W: Taking each short bar for a discovery.
+N: [1] Find $\beta_1$ of a figure made of 5 rings joined at one point. = 5 ~ 0.02
+N: [2] A connected graph has 12 points and 18 edges. Find $\beta_1$. = 7 ~ 0.028
+N: [2] A graph has 20 points, 17 edges and 5 pieces. Find $\beta_1$. = 2 ~ 0.008
+N: [2] A pair of trousers (as a surface with 3 openings): find $\beta_1$. = 2 ~ 0.008
+N: [2] Find $\beta_1$ for a closed orientable surface with $\chi=-10$. = 12 ~ 0.048
+N: [2] A complex has 6 points, 12 edges, 8 triangles, and it is a hollow octahedron. Find $\beta_2$. = 1 ~ 0.004
+N: [2] $\partial_1$ has 9 columns and rank 5; $\partial_2$ has rank 2. Find $\beta_1$. = 2 ~ 0.008
+N: [2] The corners of a regular hexagon with side 1: the loop is born at $r=1$ and dies when the triangle of every other corner is filled. At which $r$? Give your answer to 3 significant figures. = 1.73205 ~ 0.006
+N: [2] Points on a line at $0,1,3,7$. At which $r$ do they become one piece? = 4 ~ 0.016
+C: [1] $\beta_0$ counts | points | edges | *pieces | holes | Connected parts.
+C: [1] Which has $\beta=(1,0,1)$? | circle | *sphere | torus | solid ball | One piece, one hollow.
+C: [2] A cycle that is also a boundary | is a hole | *is filled in, so no hole | does not exist | has length 0 | Something spans it.
+C: [2] You drill a tunnel straight through a solid ball. The new $\beta_1$ is | 0 | *1 | 2 | 3 | Like a solid ring.
+C: [2] The Betti numbers of a space with $\chi=1$ and one piece without hollows give $\beta_1=$ | 1 | *0 | 2 | $-1$ | $1=1-\beta_1$.
+C: [2] A cloud of points gives one very long bar in dimension 1 and many short ones. Most likely it lies near | a line | *a ring | a sphere | two islands | One real loop, the rest is noise.
+C: [2] Two islands of data show up as | a long bar in dimension 1 | *two long bars in dimension 0 | no bar | a bar in dimension 2 | Two pieces for a long time.
+X: [2] A connected graph has $v$ points and $n$ edges. Find $\beta_1$. (in v,n) = n-v+1
+X: [2] $n$ points lie evenly on a circle of radius $R$. At which $r$ is the loop born? (in n,R) = 2*R*sin(pi/n)
+Q: [4] Work out $\beta_0$ and $\beta_1$ for the complex with the points 1 to 5, the edges 12, 23, 13, 34, 45, 35 and the filled triangle 345.
++ one piece, rank $\partial_1=4$ :: 4|one piece|connected
++ $\beta_0=1$ :: 1
++ cycles $6-4=2$, filled 1 :: 2|6-4|6 - 4
++ $\beta_1=1$ (triangle 123) :: 1|123
+A: The graph is connected, so $\operatorname{rank}\partial_1=5-1=4$ and $\beta_0=1$. Cycles: $6-4=2$. One triangle is filled: $\operatorname{rank}\partial_2=1$. So $\beta_1=2-1=1$: the empty triangle 123. Check: $\chi=5-6+1=0=1-1$. $\checkmark$
+Q: [3] Explain to a doctor what a long bar in a persistence diagram tells about a cloud of patients, and what it does not.
++ a feature (loop, island) that is there at many scales :: scale|many|long|stable
++ probably real, not noise :: real|noise|not chance
++ it does not say what it means or what causes it :: cause|mean|not say|why|need
+A: It says that the cloud has a certain feature, such as a separate island or a ring, not just at one choice of scale but over a wide range. So it is probably a real shape of the data and not an accident. It does not say what the island means or why these patients form it. For that you must look at who they are, and test it on new patients.

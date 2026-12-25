@@ -1,0 +1,482 @@
+# Fresh Beyond, Fourier Series and Waves.
+
+== fo-1-1
+S: A violin and a flute play the same note, just as loud. Why do they sound different? In 1807 Joseph Fourier, who had been to Egypt with Napoleon, claimed something outrageous: every repeating shape, even one with corners and jumps, is a sum of smooth sine waves. The great Lagrange said it was impossible. Fourier was right, and every phone call, photo and brain scan runs on it.
+<<<
+## The recipe
+!def Fourier series | For $f$ with period $2\pi$: $\;f(x)\sim\frac{a_0}2+\sum_{n=1}^\infty\left(a_n\cos nx+b_n\sin nx\right)$, with $\;a_n=\frac1\pi\int_{-\pi}^\pi f(x)\cos nx\,dx,\quad b_n=\frac1\pi\int_{-\pi}^\pi f(x)\sin nx\,dx$.
+!thm Why the recipe works | Over one period, $\int\sin mx\sin nx\,dx=\int\cos mx\cos nx\,dx=0$ for $m\ne n$, and $=\pi$ for $m=n\ge1$. And $\int\sin mx\cos nx\,dx=0$ always.
+### Proof
+$\sin mx\sin nx=\frac12\left(\cos(m-n)x-\cos(m+n)x\right)$. A cosine with a whole number $\ne0$ of waves in the period has integral 0. For $m=n$ the first one is $\cos0=1$, giving $\frac12\cdot2\pi=\pi$. The others are alike. $\blacksquare$
+So multiply $f$ by $\sin nx$ and integrate: every wave in the sum vanishes, except the one you ask for. The waves are **perpendicular** to each other, like the axes in space, and $b_n$ is a coordinate.
+!key Save work: $f$ **odd** ($f(-x)=-f(x)$): only sines. $f$ **even**: only cosines. $\frac{a_0}2$ is the mean value.
+### Worked example 1: the square wave
+$f=1$ for $0<x<\pi$ and $-1$ for $-\pi<x<0$.
+Step 1. Odd, so $a_n=0$.
+Step 2. $b_n=\frac2\pi\int_0^\pi\sin nx\,dx=\frac2\pi\cdot\frac{1-\cos n\pi}n$.
+Step 3. $\cos n\pi=(-1)^n$: $b_n=\frac4{n\pi}$ for odd $n$, 0 for even $n$.
+Step 4. $f=\frac4\pi\left(\sin x+\frac{\sin3x}3+\frac{\sin5x}5+\dots\right)$.
+!fig {"t":"chart","x":[0,6.5],"y":[-1.4,1.4],"h":290,"xt":[[3.1416,""],[6.2832,""]],"yt":[[1,"1"],[-1,"−1"]],"v":[],"c":[{"f":"1.2732*sin(x)","col":"dim","to":6.2832},{"f":"1.2732*(sin(x)+sin(3*x)/3+sin(5*x)/5)","col":"blue","to":6.2832},{"f":"1.2732*(sin(x)+sin(3*x)/3+sin(5*x)/5+sin(7*x)/7+sin(9*x)/9+sin(11*x)/11+sin(13*x)/13+sin(15*x)/15+sin(17*x)/17+sin(19*x)/19)","col":"t","to":6.2832}],"pts":[{"x":3.1416,"y":0,"lab":"π","dx":8,"dy":-14},{"x":6.2832,"y":0,"lab":"2π","dx":-26,"dy":-14}]} | One, three and ten waves. Smooth curves climb into corners.
+### Worked example 2: the triangle wave
+$f(x)=|x|$ on $[-\pi,\pi]$.
+Step 1. Even: only cosines. $\frac{a_0}2=\frac\pi2$ (the mean).
+Step 2. $a_n=\frac2\pi\int_0^\pi x\cos nx\,dx=\frac2\pi\cdot\frac{\cos n\pi-1}{n^2}$ (by parts).
+Step 3. $=-\frac4{\pi n^2}$ for odd $n$, 0 for even. So $|x|=\frac\pi2-\frac4\pi\left(\cos x+\frac{\cos3x}9+\frac{\cos5x}{25}+\dots\right)$.
+Step 4. The coefficients fall like $\frac1{n^2}$, not $\frac1n$: there is a corner, but no jump. The smoother, the faster.
+## Does it really come back?
+!thm Dirichlet (1829) | If $f$ is piecewise smooth, then its series converges at every $x$: to $f(x)$ where $f$ is continuous, and to the **middle** of the jump where it jumps.
+### Worked example 3: free gifts
+Put $x=\frac\pi2$ into the square wave, and $x=0$ into the triangle.
+Step 1. $1=\frac4\pi\left(1-\frac13+\frac15-\dots\right)$, so $\frac\pi4=1-\frac13+\frac15-\dots$: Leibniz's series.
+Step 2. $0=\frac\pi2-\frac4\pi\left(1+\frac19+\frac1{25}+\dots\right)$, so $1+\frac19+\frac1{25}+\dots=\frac{\pi^2}8$.
+Step 3. All squares: $E=\frac{\pi^2}8+\frac E4$, so $E=\frac{\pi^2}6$. Euler's famous sum, in three lines.
+!thm Parseval | $\frac1\pi\int_{-\pi}^\pi f^2\,dx=\frac{a_0^2}2+\sum_{n\ge1}\left(a_n^2+b_n^2\right)$. It is Pythagoras with infinitely many axes: the energy of the whole is the sum of the energies of the waves.
+### Worked example 4: how much is in the first wave?
+How much of the energy of the square wave lies in $\sin x$ alone?
+Step 1. The whole: $\frac1\pi\int1\,dx=2$.
+Step 2. First wave: $b_1^2=\frac{16}{\pi^2}=1.62$.
+Step 3. $\frac{1.62}2=81\%$. The third wave has a ninth of this: 9%. Together 90%.
+!warn Gibbs. Near a jump the sums always shoot over, by about 9% of the jump. More waves make the bump narrower, but **not** lower. This is not a mistake in the theorem: each fixed point has peace in the end.
+### Going deeper: the colour of a sound
+A string of length $L$ does not swing in one way only. It can swing as a whole, in halves, in thirds: the overtones. Your ear is a Fourier machine: inside the snail-shaped cochlea lies a membrane, 35 mm long, and each place on it answers to its own frequency. What you call the colour of a sound is the list of the $b_n$. A clarinet, a tube closed at one end, has weak even overtones, and so sounds hollow, much like the square wave. A flute is nearly a pure sine. If you send the same strengths with quite different phases, the wave on the screen looks completely different, and your ear hardly notices. It keeps the squares $a_n^2+b_n^2$ and throws nearly everything else away.
+!exam First look: odd or even? Then write the factor $\frac2\pi\int_0^\pi$. And learn by heart: $\cos n\pi=(-1)^n$, $\sin n\pi=0$.
+>>>
+F: a_n=\frac1\pi\int_{-\pi}^\pi f\cos nx\,dx,\;b_n=\frac1\pi\int_{-\pi}^\pi f\sin nx\,dx :: Fourier coefficients
+F: \frac1\pi\int_{-\pi}^\pi f^2\,dx=\frac{a_0^2}2+\sum(a_n^2+b_n^2) :: Parseval
+F: \cos n\pi=(-1)^n :: used in nearly every integral
+W: Taking $a_0$ for the mean. The mean is $\frac{a_0}2$.
+W: Expecting the value of $f$ at a jump. The series gives the middle.
+W: Forgetting the minus sign in $\int\sin nx=-\frac{\cos nx}n$.
+N: [2] Find $b_5$ of the square wave. Give your answer to 3 significant figures. = 0.254648 ~ 0.0006
+N: [2] $f(x)=x$ on $(-\pi,\pi)$. Find $b_1$. = 2 ~ 0.008
+N: [2] The same: find $b_2$. = -1 ~ 0.004
+N: [2] $f(x)=x^2$ on $[-\pi,\pi]$. Find the mean value. Give your answer to 3 significant figures. = 3.28987 ~ 0.006
+N: [2] $f(x)=x^2$: find $a_1$. = -4 ~ 0.016
+N: [1] $f(x)=\sin^2x$. Find $a_2$ (think of $\cos2x$). = -0.5 ~ 0.002
+N: [2] $f=3$ for $0<x<\pi$ and $f=1$ for $-\pi<x<0$. To what does the series converge at $x=0$? = 2 ~ 0.008
+N: [2] The same function: find $b_1$. Give your answer to 3 significant figures. = 1.27324 ~ 0.006
+N: [2] $f(x)=2\sin x+3\cos4x$. Find $\frac1\pi\int_{-\pi}^\pi f^2dx$. = 13 ~ 0.052
+C: [1] $x^3$ on $(-\pi,\pi)$ has | only cosines | *only sines | both | neither | Odd.
+C: [1] The constant $f=7$ has $a_0$ equal to | 7 | *14 | 0 | $7\pi$ | The mean is $\frac{a_0}2$.
+C: [2] The coefficients of a function with jumps fall about like | $\frac1{n^2}$ | *$\frac1n$ | $2^{-n}$ | they do not fall | A corner gives $\frac1{n^2}$.
+C: [2] With more and more terms the overshoot at a jump | disappears | *stays about 9% of the jump, but gets narrower | grows | moves away | Gibbs.
+C: [2] $\int_{-\pi}^\pi\sin3x\cos3x\,dx=$ | $\pi$ | *0 | $\frac\pi2$ | $2\pi$ | Odd function.
+C: [2] A square wave without its first wave has which share of the energy left? | 81% | *19% | 50% | 9% | $1-\frac8{\pi^2}$.
+C: [2] Two instruments play the same note. The difference is in | the period | *the strengths of the overtones | the speed of sound | the mean value | The list of coefficients.
+X: [2] $f(x)=x$ on $(-\pi,\pi)$. Find $b_n$ for even $n$. (in n) = -2/n
+X: [2] Find the coefficient of $\sin nx$, $n$ odd, for a square wave between $-h$ and $h$. (in n,h) = 4*h/(n*pi)
+Q: [4] Find the Fourier series of $f(x)=x$ on $(-\pi,\pi)$, and put in $x=\frac\pi2$.
++ odd: $a_n=0$ :: odd|a_n=0|only sines
++ $b_n=\frac2\pi\int_0^\pi x\sin nx\,dx$ :: 2/pi|by parts|\frac2\pi
++ $=\frac{2(-1)^{n+1}}n$ :: (-1)^{n+1}|(-1)|2/n
++ $\frac\pi2=2\left(1-\frac13+\frac15-\dots\right)$ :: 1/3|\frac13|pi/4
+A: $f$ is odd, so only sines. By parts: $b_n=\frac2\pi\left[-\frac{x\cos nx}n\right]_0^\pi+0=-\frac{2\cos n\pi}n=\frac{2(-1)^{n+1}}n$. So $x=2\left(\sin x-\frac{\sin2x}2+\frac{\sin3x}3-\dots\right)$. At $x=\frac\pi2$ the even terms vanish: $\frac\pi2=2\left(1-\frac13+\frac15-\dots\right)$.
+Q: [3] Explain why $\int f\sin nx\,dx$ picks out one wave from the sum.
++ multiply the series and integrate term by term :: multiply|term
++ all products of different waves have integral 0 :: 0|zero|perpendicular|orthogonal
++ only $b_n\int\sin^2nx=b_n\pi$ is left :: pi|only|left|remain
+A: Write $f$ as the sum and multiply by $\sin nx$. Integrate each term over a period. The product of two different waves always has the integral 0. Only the term with $\sin nx$ itself is left, and it gives $b_n\int\sin^2nx\,dx=\pi b_n$. Divide by $\pi$.
+
+
+== fo-1-2
+S: Take a small arrow that turns round. On its tip put a second arrow that turns twice as fast, on that a third. The end of the last one draws a curve. With enough arrows it draws anything: a heart, a map of Malaysia, your face. The ancient Greeks described the planets like this. They had discovered Fourier series 1700 years too early, and drew the wrong conclusion.
+<<<
+## Two waves in one arrow
+Euler: $e^{i\theta}=\cos\theta+i\sin\theta$, an arrow of length 1 at the angle $\theta$. So $\cos nx=\frac{e^{inx}+e^{-inx}}2$ and $\sin nx=\frac{e^{inx}-e^{-inx}}{2i}$.
+!def Complex Fourier series | $f(x)=\sum_{n=-\infty}^\infty c_ne^{inx}$, with $\;c_n=\frac1{2\pi}\int_{-\pi}^\pi f(x)e^{-inx}\,dx$.
+!key Translation: $c_0=\frac{a_0}2$, $\;c_n=\frac{a_n-ib_n}2$, $\;c_{-n}=\frac{a_n+ib_n}2$. For real $f$: $c_{-n}=\overline{c_n}$. Each $c_n$ holds the strength **and** the phase of a wave. Parseval: $\frac1{2\pi}\int|f|^2=\sum|c_n|^2$.
+### Worked example 1: one integral instead of two
+$f(x)=e^x$ on $(-\pi,\pi)$.
+Step 1. $c_n=\frac1{2\pi}\int_{-\pi}^\pi e^{(1-in)x}dx=\frac1{2\pi}\cdot\frac{e^{(1-in)\pi}-e^{-(1-in)\pi}}{1-in}$.
+Step 2. $e^{\mp in\pi}=(-1)^n$: $\;c_n=\frac{(-1)^n\sinh\pi}{\pi(1-in)}$.
+Step 3. Strength: $|c_n|=\frac{\sinh\pi}{\pi\sqrt{1+n^2}}$. $c_0=\frac{\sinh\pi}\pi=3.68$: the mean. With sines and cosines you would have had to integrate by parts twice, twice.
+!fig {"t":"draw","h":280,"e":["ring 170 150 82 dim","ring 233 98 40 dim","ring 268 117 20 dim","arrow 170 150 233 98 t","arrow 233 98 268 117 blue","arrow 268 117 272 98 red","text 186 116 t |c₁","text 246 122 blue |c₂","text 304 104 red |c₃","text 170 262 ink |each arrow turns at its own speed"]} | Three turning arrows, each on the tip of the last. The red tip draws the curve.
+## Any period
+!thm Period T | With $\omega_0=\frac{2\pi}T$: $\;f(t)=\sum c_ne^{in\omega_0t},\quad c_n=\frac1T\int_0^Tf(t)e^{-in\omega_0t}dt$. The wave $n$ has the frequency $\frac nT$ hertz.
+### Worked example 2: pulses
+A signal is 1 for a time $\tau$ and 0 for the rest of the period $T$. Find the strengths.
+Step 1. Centre it at $t=0$: $c_n=\frac1T\int_{-\tau/2}^{\tau/2}e^{-in\omega_0t}dt=\frac{2\sin(n\omega_0\tau/2)}{Tn\omega_0}=\frac\tau T\cdot\frac{\sin(\pi n\tau/T)}{\pi n\tau/T}$.
+Step 2. The first zero is at $n=\frac T\tau$, the frequency $\frac1\tau$.
+Step 3. $T=1$ ms, $\tau=0.1$ ms: lines at 1, 2, 3, … kHz, and the first gap at 10 kHz.
+!key **Short in time means wide in frequency.** A click contains all tones. A pure tone never ends. You cannot have both.
+## Rules that save integrals
+!thm Shift and differentiate | If $f$ has the coefficients $c_n$, then $f(x-a)$ has $e^{-ina}c_n$, and $f'$ has $in\,c_n$ (if $f$ is continuous and piecewise smooth).
+### Proof
+$\frac1{2\pi}\int f(x-a)e^{-inx}dx$, put $u=x-a$: $e^{-ina}c_n$. For the second integrate by parts: the boundary terms cancel because of the period. $\blacksquare$
+So a shift turns the arrows and leaves the lengths. And calculus has become multiplication.
+### Worked example 3: a filter
+Square wave voltage (amplitude 1 V, 1 kHz) goes into a resistor and a capacitor with $\omega_0RC=1$. What comes out?
+Step 1. For each wave alone: $RC\,y'+y=x$ gives $(1+in\omega_0RC)Y_n=X_n$. So the wave $n$ is weakened by $|H_n|=\frac1{\sqrt{1+n^2}}$.
+Step 2. In: $\frac4\pi=1.273$, $\frac{1.273}3=0.424$, $\frac{1.273}5=0.255$.
+Step 3. Out: $\frac{1.273}{\sqrt2}=0.900$; $\frac{0.424}{\sqrt{10}}=0.134$; $\frac{0.255}{\sqrt{26}}=0.050$.
+Step 4. The higher waves are almost gone: the corners are rounded off. Take the signal apart, treat each wave by itself, put it together again. That is how engineers think.
+### Worked example 4: why the hum of a transformer is an octave higher
+The force in a transformer goes like the square of the current $\cos\omega t$, with 50 Hz.
+Step 1. $\cos^2\omega t=\frac12+\frac12\cos2\omega t$.
+Step 2. New frequencies: 0 and 100 Hz. The hum has 100 Hz.
+Step 3. Squaring, clipping, any bending of the wave makes new frequencies. That is what the distortion pedal of an electric guitar does. A circuit that obeys linear equations never makes a new one.
+### Going deeper: circles upon circles
+Ptolemy, in the second century, described the planets with circles whose centres run on circles: epicycles. It worked well. When the measurements got better, people adjusted the circles. Today "adding epicycles" is an insult for theories that are saved with more and more little wheels. But now you know what is behind it: arrows upon arrows are a Fourier series, and with enough of them **every** closed path can be drawn. That is just the trouble. A theory that could fit any path at all says nothing about why the planets take this one. Kepler needed one ellipse, and Newton one law. A good theory is not one that can explain everything. It is one that forbids nearly everything, and is still right.
+!exam Choose the start of the period so that the function is even or odd. The strengths $|c_n|$ do not depend on it.
+>>>
+F: c_n=\frac1{2\pi}\int_{-\pi}^\pi f(x)e^{-inx}dx :: complex coefficients
+F: f(x-a)\to e^{-ina}c_n,\quad f'\to in\,c_n :: shift and derivative
+F: |c_n|=\frac\tau T\left|\frac{\sin(\pi n\tau/T)}{\pi n\tau/T}\right| :: train of pulses
+W: Forgetting the negative $n$. They hold half the energy.
+W: The wrong sign in the exponent: minus to find $c_n$, plus to build $f$.
+W: Differentiating a series of a function with jumps term by term.
+N: [1] $a_3=6$, $b_3=8$. Find $|c_3|$. = 5 ~ 0.02
+N: [1] A sound has the period 4 ms. Find the frequency of the third wave $n=3$, in Hz. = 750 ~ 3.0
+N: [2] $f(x)=5+4\cos x$. Find $\sum|c_n|^2$. = 33 ~ 0.13
+N: [2] $f(x)=5\cos2x+12\sin2x$. Find $|c_2|$. = 6.5 ~ 0.026
+N: [2] Pulses with $\tau=2\ \mu$s. At which frequency is the first gap, in kHz? = 500 ~ 2.0
+N: [2] $f$ has $c_4=0.5$. Find $|c_4|$ of $f'$. = 2 ~ 0.008
+N: [2] Low-pass filter with $RC=0.1$ ms. Find $|H|$ at 5 kHz. Give your answer to 3 significant figures. = 0.303314 ~ 0.0006
+N: [2] Pulses with $\frac\tau T=\frac14$ and height 1. Find $c_1$. Give your answer to 3 significant figures. = 0.225079 ~ 0.0006
+N: [2] The same pulses: find $\sum|c_n|^2$. = 0.25 ~ 0.001
+C: [1] For a real function, $c_{-2}$ is | $-c_2$ | *the conjugate of $c_2$ | 0 | $2c_2$ | So the two turning arrows add up to something real.
+C: [1] $\cos3x$ has | one $c_n\ne0$ | *$c_3=c_{-3}=\frac12$ | $c_3=1$ | infinitely many | Two arrows turning opposite ways.
+C: [2] You shift a signal in time. What changes? | the strengths | *only the phases | the frequencies | everything | The factor $e^{-ina}$ has length 1.
+C: [2] A shorter pulse has | fewer high frequencies | *a wider spectrum | the same spectrum | only one frequency | First gap at $\frac1\tau$.
+C: [2] Two tones of 440 and 550 Hz go through a circuit with only resistors and capacitors. Out come | 110 and 990 Hz too | *only 440 and 550 Hz | only 440 Hz | all frequencies | Linear.
+C: [2] $\sin^3x$ contains the waves with $n=$ | 3 only | *1 and 3 | 1, 2, 3 | 0 and 2 | $\sin^3x=\frac{3\sin x-\sin3x}4$.
+C: [2] Differentiating a sound makes it | duller | *sharper: high waves are strengthened by $n$ | quieter in every case | longer | $in\,c_n$.
+X: [2] A real wave $a\cos nx+b\sin nx$: find its amplitude. (in a,b) = sqrt(a^2+b^2)
+X: [2] A low-pass filter has $\omega_0RC=k$. By which factor is the wave $n$ weakened? (in n,k) = 1/sqrt(1+n^2*k^2)
+Q: [4] Show that $\frac1{2\pi}\int_{-\pi}^\pi e^{imx}e^{-inx}dx$ is 1 for $m=n$ and 0 otherwise, and explain why the formula for $c_n$ follows.
++ $m=n$: integrand 1 :: 1|m=n
++ else $\left[\frac{e^{i(m-n)x}}{i(m-n)}\right]=0$ because of the period :: period|0|same at both ends
++ multiply $\sum c_me^{imx}$ by $e^{-inx}$ :: multiply
++ only $c_n$ is left :: only|left|remain
+A: For $m=n$ the integrand is 1, and the mean is 1. For $m\ne n$ the antiderivative $\frac{e^{i(m-n)x}}{i(m-n)}$ has the same value at $\pm\pi$, so the integral is 0. Now multiply $f=\sum_mc_me^{imx}$ by $e^{-inx}$ and take the mean: all terms vanish except $m=n$, and $c_n$ is left.
+Q: [3] Why can a radar that sends very short pulses see fine details, but needs a wide band of frequencies?
++ short pulses separate echoes of near objects :: short|separate|echo|apart
++ short pulse means a wide spectrum, about $\frac1\tau$ :: wide|1/|spectrum
++ so fine detail costs bandwidth :: bandwidth|band|cost|need
+A: Two objects near to each other send back echoes at nearly the same time. Only short pulses keep them apart. But a pulse of length $\tau$ contains frequencies over a range of about $\frac1\tau$. So half the pulse length needs double the bandwidth: fine detail always costs bandwidth.
+
+
+== fo-2-1
+S: A clap of the hands, a spoken word, a flash of light: they happen once and never repeat. There is no period. Let the period grow to infinity: the lines of the spectrum move together until they are a smooth curve. Now every signal has a second face. In time it shows **when**; in frequency it shows **what**. The Fourier transform turns the coin.
+<<<
+## Let T go to infinity
+!def Fourier transform | $\hat f(\omega)=\int_{-\infty}^\infty f(t)e^{-i\omega t}dt$, and back: $\;f(t)=\frac1{2\pi}\int_{-\infty}^\infty\hat f(\omega)e^{i\omega t}d\omega$.
+Where it comes from: $c_n=\frac1T\int f e^{-in\omega_0t}dt=\frac1T\hat f(n\omega_0)$. So $f(t)=\sum\frac1T\hat f(n\omega_0)e^{in\omega_0t}=\frac1{2\pi}\sum\hat f(n\omega_0)e^{in\omega_0t}\,\omega_0$. This is a sum of narrow strips of width $\omega_0$. As $T\to\infty$ it becomes the integral.
+### Worked example 1: three to know by heart
+(a) A box: 1 for $|t|<a$. (b) $e^{-at}$ for $t>0$. (c) $e^{-a|t|}$.
+Step 1. (a) $\int_{-a}^ae^{-i\omega t}dt=\frac{2\sin a\omega}\omega$.
+Step 2. (b) $\int_0^\infty e^{-(a+i\omega)t}dt=\frac1{a+i\omega}$.
+Step 3. (c) Add the mirror image: $\frac1{a+i\omega}+\frac1{a-i\omega}=\frac{2a}{a^2+\omega^2}$. The bell shape of every spectral line (Lorentz).
+!thm The Gaussian is its own transform | $f(t)=e^{-t^2/2s^2}$ has $\hat f(\omega)=s\sqrt{2\pi}\,e^{-s^2\omega^2/2}$.
+### Proof
+$f'=-\frac t{s^2}f$. Transform both sides, with the rules below: $i\omega\hat f=-\frac i{s^2}\hat f'$, so $\hat f'=-s^2\omega\hat f$. The solution is $\hat f=\hat f(0)e^{-s^2\omega^2/2}$, and $\hat f(0)=\int f=s\sqrt{2\pi}$. $\blacksquare$
+!fig {"t":"chart","x":[-6,6],"y":[-0.6,2.3],"h":280,"lx":"ω","xt":[[-3.1416,"−π"],[3.1416,"π"]],"yt":[[1,"1"],[2,"2"]],"c":[{"f":"2*sin(x)/x","from":-6,"to":-0.02,"col":"t"},{"f":"2*sin(x)/x","from":0.02,"to":6,"col":"t","lab":"wide box","at":1.2,"dx":44,"dy":-14},{"f":"2*sin(x/2)/x","from":-6,"to":-0.02,"col":"blue"},{"f":"2*sin(x/2)/x","from":0.02,"to":6,"col":"blue","lab":"narrow box","at":4.2,"dx":16,"dy":-16}]} | The spectra of a box from $-1$ to 1 and one from $-\frac12$ to $\frac12$. Half as long, twice as wide.
+## The dictionary
+!key Shift: $f(t-a)\to e^{-i\omega a}\hat f$. Stretch: $f(at)\to\frac1{|a|}\hat f\left(\frac\omega a\right)$. Differentiate: $f'\to i\omega\hat f$. Multiply by $t$: $tf\to i\hat f'$. Modulate: $f(t)e^{i\omega_ct}\to\hat f(\omega-\omega_c)$. Energy: $\int|f|^2dt=\frac1{2\pi}\int|\hat f|^2d\omega$.
+### Worked example 2: how radio works
+You multiply a voice $f(t)$ (up to 4 kHz) by $\cos\omega_ct$ with 1000 kHz. What is on the air?
+Step 1. $\cos\omega_ct=\frac12\left(e^{i\omega_ct}+e^{-i\omega_ct}\right)$: the spectrum is copied to $\pm\omega_c$, each at half height.
+Step 2. So the station uses 996 to 1004 kHz. The next station needs its own 8 kHz.
+Step 3. At home multiply by $\cos\omega_ct$ again: one copy comes back to 0, another lands at 2000 kHz. A filter takes it away. You hear the voice.
+### Worked example 3: an integral that you cannot do
+Find $\int_{-\infty}^\infty\frac{\sin^2\omega}{\omega^2}d\omega$.
+Step 1. The box with $a=1$: $\hat f=\frac{2\sin\omega}\omega$, and $\int|f|^2dt=2$.
+Step 2. Energy: $2=\frac1{2\pi}\int\frac{4\sin^2\omega}{\omega^2}d\omega$.
+Step 3. So the integral is $\pi$.
+## You cannot have both
+!thm The uncertainty relation | Let $\Delta t$ and $\Delta\omega$ be the standard deviations of $|f|^2$ and $|\hat f|^2$. Then $\Delta t\cdot\Delta\omega\ge\frac12$, with equality only for Gaussians.
+### Proof
+(Centred at 0, real $f$, energy $\int f^2=1$.) By parts, $1=\int f^2dt=-2\int tff'dt$. By Cauchy and Schwarz $1\le4\int t^2f^2dt\cdot\int f'^2dt$. By the energy rule $\int f'^2dt=\frac1{2\pi}\int\omega^2|\hat f|^2d\omega$. So $1\le4\,\Delta t^2\Delta\omega^2$. $\blacksquare$
+### Worked example 4: how short can a flash be?
+A laser pulse of green light lasts $\Delta t=5$ fs. Light of $\lambda=530$ nm has $\omega=3.55\cdot10^{15}$ /s. Is it still green?
+Step 1. $\Delta\omega\ge\frac1{2\Delta t}=10^{14}$ /s.
+Step 2. $\frac{\Delta\omega}\omega=2.8\%$, so $\Delta\lambda\approx15$ nm.
+Step 3. Still green. But a pulse of 0.5 fs would need ten times as much: it would be white. No trick helps; it is a theorem.
+### Going deeper: Heisenberg's secret
+In quantum physics a particle has a wave $\psi(x)$, and its momentum is $p=\hbar k$, where $k$ is the frequency in space. So the momentum picture is the Fourier transform of the position picture. Put $\hbar$ into the theorem above and you get $\Delta x\,\Delta p\ge\frac\hbar2$. The famous uncertainty is no clumsiness of our instruments, and it is no mystery of consciousness. It is the same reason why you cannot say at which **instant** a deep organ note has exactly 32 Hz: to have a pitch it must last for a while. A particle does not hide its position and momentum from us. A wave simply does not have both.
+!exam First write down which rule you use ("shift by 3"), then the transform. Test: $\hat f(0)$ must be the area under $f$.
+>>>
+F: \hat f(\omega)=\int f(t)e^{-i\omega t}dt :: Fourier transform
+F: f'\to i\omega\hat f,\quad f(t-a)\to e^{-i\omega a}\hat f :: rules
+F: \Delta t\,\Delta\omega\ge\frac12 :: uncertainty
+F: \int|f|^2dt=\frac1{2\pi}\int|\hat f|^2d\omega :: energy
+W: Losing the factor $2\pi$. Books put it in different places. Look first.
+W: Stretching both the same way. Wider in time is narrower in frequency.
+W: Mixing up $\omega$ and the frequency $\nu=\frac\omega{2\pi}$.
+N: [1] $f=3$ for $0<t<4$, else 0. Find $\hat f(0)$. = 12 ~ 0.048
+N: [2] $f=1$ for $|t|<2$. Find the smallest $\omega>0$ with $\hat f(\omega)=0$. Give your answer to 3 significant figures. = 1.5708 ~ 0.006
+N: [2] $f=e^{-3|t|}$. Find $\hat f(4)$. = 0.24 ~ 0.00096
+N: [2] $f=e^{-3t}$ for $t>0$. Find $|\hat f(4)|$. = 0.2 ~ 0.0008
+N: [2] $f=e^{-t^2/2}$. Find $\hat f(1)$. Give your answer to 3 significant figures. = 1.52035 ~ 0.006
+N: [2] $\int f=5$. Find the transform of $f(t-7)$ at $\omega=0$. = 5 ~ 0.02
+N: [2] $\int f=5$. Find the transform of $f(2t)$ at $\omega=0$. = 2.5 ~ 0.01
+N: [2] A note lasts with $\Delta t=0.1$ s. Find the smallest possible spread of its frequency $\nu$, in Hz. Give your answer to 3 significant figures. = 0.795775 ~ 0.0006
+N: [2] Find $\int_{-\infty}^\infty\frac{4}{(1+\omega^2)^2}d\omega$, using $e^{-|t|}$ and the energy rule. Give your answer to 3 significant figures. = 6.28319 ~ 0.006
+C: [1] $\hat f(0)$ is | $f(0)$ | *the area under $f$ | the largest value of $f$ | always 1 | $e^0=1$.
+C: [1] A signal is played at double speed. Its spectrum | gets narrower | *gets twice as wide | stays | vanishes | All tones go up an octave.
+C: [2] A very short pulse in the middle ($\delta$) has the spectrum | a pulse | *constant, all frequencies equally strong | zero | a Gaussian | A click.
+C: [2] Shifting in **frequency** corresponds in time to | a shift | *multiplying with $e^{i\omega_ct}$ | differentiating | a stretch | That is modulation.
+C: [2] The equation $y''+3y=f$ becomes | $\hat y''+3\hat y=\hat f$ | *$(3-\omega^2)\hat y=\hat f$ | $(3+\omega)\hat y=\hat f$ | $\hat y=3\hat f$ | $(i\omega)^2=-\omega^2$.
+C: [2] The product $\Delta t\,\Delta\omega$ is smallest for | a box | *a Gaussian | a pure sine | $e^{-|t|}$ | Equality in Cauchy–Schwarz.
+C: [2] For even real $f$, $\hat f$ is | imaginary | *real and even | odd | zero | The sine part vanishes.
+X: [2] Find the transform of $e^{-a|t|}$. (in a,w) = 2*a/(a^2+w^2)
+X: [2] $f=1$ for $|t|<a$. Find $\hat f(\omega)$. (in a,w) = 2*sin(a*w)/w
+Q: [4] A triangle: $f(t)=1-|t|$ for $|t|<1$. Find $\hat f$ from $f'$ and the box.
++ $f'=1$ on $(-1,0)$, $-1$ on $(0,1)$ :: -1|derivative|f'
++ transform of $f'$: $\frac{e^{i\omega}+e^{-i\omega}-2}{i\omega}$ :: 2cos|2\cos|e^
++ divide by $i\omega$ :: divide|i\omega|iw
++ $\hat f=\frac{2-2\cos\omega}{\omega^2}=\left(\frac{\sin(\omega/2)}{\omega/2}\right)^2$ :: 2-2|sin|\sin
+A: $f'$ is 1 on $(-1,0)$ and $-1$ on $(0,1)$. Its transform: $\frac{e^{i\omega}-1}{i\omega}-\frac{1-e^{-i\omega}}{i\omega}=\frac{2\cos\omega-2}{i\omega}$. As $f'\to i\omega\hat f$, divide: $\hat f=\frac{2-2\cos\omega}{\omega^2}=\left(\frac{\sin(\omega/2)}{\omega/2}\right)^2$. Test: $\hat f(0)=1$, the area. $\checkmark$
+Q: [3] Why must neighbouring radio stations keep a distance in frequency? Use the modulation rule.
++ voice or music has a spectrum of some width :: width|band|4 kHz|spectrum
++ modulation moves it to around $\omega_c$ :: moves|copied|shift|around
++ too near: spectra overlap, cannot be separated :: overlap|mix|separate
+A: Speech contains frequencies up to some limit $B$. Multiplying by the carrier moves this whole spectrum to around $\omega_c$, from $\omega_c-B$ to $\omega_c+B$. If two carriers are nearer than $2B$, their spectra overlap, and no filter can separate them any more.
+
+
+== fo-2-2
+S: A photo is blurred because the camera shook. Every point has been smeared into the same little line. Can you undo it? Yes, often: the blur is a product in the world of frequencies, so you divide. On the way there you meet the theorem that lets music be a list of numbers, and the piece of code that many call the most important of the twentieth century.
+<<<
+## Convolution
+!def Convolution | $(f*g)(t)=\int_{-\infty}^\infty f(u)\,g(t-u)\,du$. For lists: $(a*b)_n=\sum_ka_kb_{n-k}$.
+Read it so: every value $f(u)$ sets off its own copy of $g$, starting at $u$, and all copies are added. An echo, a blur, the glow of a screen, the sum of two random numbers: all are convolutions.
+!thm The convolution theorem | $\widehat{f*g}=\hat f\cdot\hat g$.
+### Proof
+$\iint f(u)g(t-u)e^{-i\omega t}\,du\,dt$. Put $t=u+v$: $\int f(u)e^{-i\omega u}du\cdot\int g(v)e^{-i\omega v}dv$. $\blacksquare$
+### Worked example 1: lists
+$a=(1,2,3)$, $b=(1,1,1)$. Find $a*b$.
+Step 1. Copies of $b$ at the places 0, 1, 2 with heights 1, 2, 3.
+Step 2. $(1,1,1,0,0)+(0,2,2,2,0)+(0,0,3,3,3)=(1,3,6,5,3)$.
+Step 3. It is the same as multiplying polynomials: $(1+2x+3x^2)(1+x+x^2)$. Or numbers: $321\cdot111$ with the carries left out.
+### Worked example 2: box and box
+$f=g=1$ on $|t|<\frac12$. Find $f*g$.
+Step 1. The value at $t$ is the length on which the two boxes overlap when one is moved by $t$: $1-|t|$ for $|t|<1$.
+Step 2. A triangle. Transforms: $\left(\frac{\sin(\omega/2)}{\omega/2}\right)^2$. $\checkmark$
+Step 3. Once more with a box: a smooth hump of three parabolas. Go on: it approaches a Gaussian. This is the central limit theorem in pictures, for random numbers add up by convolution.
+### Worked example 3: sharpen a photo
+A picture $f$ was blurred by a Gaussian of width $s$: $\hat h=\hat f\,e^{-s^2\omega^2/2}$. Undo it.
+Step 1. $\hat f=\hat h\,e^{s^2\omega^2/2}$. Simple!
+Step 2. But with $s\omega=4$ the factor is $e^8=2981$. Any grain of noise at this frequency is made three thousand times stronger.
+Step 3. So divide only where the signal is stronger than the noise, and give up the rest. When the Hubble telescope had a wrongly ground mirror in 1990, astronomers did just this for three years.
+## Music as numbers
+!thm The sampling theorem (Whittaker, Kotelnikov, Shannon) | If $f$ contains no frequency of $B$ hertz or above, it is completely determined by its values at the times $\frac n{2B}$: $\;f(t)=\sum_nf\left(\frac n{2B}\right)\frac{\sin\pi(2Bt-n)}{\pi(2Bt-n)}$.
+### Proof
+(Idea.) $\hat f$ lives on a finite interval of length $2\cdot2\pi B$. Continue it periodically and write **it** as a Fourier series: its coefficients are, up to a factor, the values $f\left(\frac n{2B}\right)$. So the values give $\hat f$, and $\hat f$ gives $f$. $\blacksquare$
+!def Aliasing | Sample with $f_s$ a tone of $\nu>\frac{f_s}2$, and it looks like the tone $|\nu-f_s|$ (or in general $|\nu-kf_s|$, the one below $\frac{f_s}2$).
+!fig {"t":"chart","x":[0,1.04],"y":[-1.3,1.4],"h":260,"xt":[[0.5,"0.5 ms"],[1,"1 ms"]],"yt":[[1,"1"]],"c":[{"f":"cos(2*3.14159*7*x)","col":"dim","to":1},{"f":"cos(2*3.14159*x)","col":"t","to":1}],"pts":[{"x":0,"y":1,"col":"red"},{"x":0.125,"y":0.7071,"col":"red"},{"x":0.25,"y":0,"col":"red"},{"x":0.375,"y":-0.7071,"col":"red"},{"x":0.5,"y":-1,"col":"red"},{"x":0.625,"y":-0.7071,"col":"red"},{"x":0.75,"y":0,"col":"red"},{"x":0.875,"y":0.7071,"col":"red"},{"x":1,"y":1,"col":"red"}]} | A tone of 7 kHz, sampled at 8 kHz, gives the same points as one of 1 kHz.
+### Worked example 4: the numbers on a CD
+Why 44 100 values per second? And what happens to a tone of 30 kHz that nobody can hear?
+Step 1. People hear up to about 20 kHz. So more than 40 000 values are needed, plus some room for a real filter.
+Step 2. Without a filter the 30 kHz would appear as $|30-44.1|=14.1$ kHz: a whistle that was never there.
+Step 3. So every recorder filters **before** it samples. Afterwards it is too late.
+## The fast transform
+!def DFT | For $N$ numbers: $X_k=\sum_{n=0}^{N-1}x_ne^{-2\pi ikn/N}$. Back: $x_n=\frac1N\sum_kX_ke^{2\pi ikn/N}$.
+### Worked example 5: four numbers
+$x=(1,2,3,4)$. Here $e^{-2\pi i/4}=-i$.
+Step 1. $X_0=10$. $X_1=1-2i-3+4i=-2+2i$.
+Step 2. $X_2=1-2+3-4=-2$. $X_3=-2-2i$.
+Step 3. Energy: $\frac14(100+8+4+8)=30=1+4+9+16$. $\checkmark$
+!thm The FFT (Gauss 1805, Cooley and Tukey 1965) | Split into even and odd places: $X_k=E_k+e^{-2\pi ik/N}O_k$ and $X_{k+N/2}=E_k-e^{-2\pi ik/N}O_k$. So a transform of length $N$ costs two of half the length and $N$ small steps: about $N\log_2N$ instead of $N^2$.
+For $N=2^{20}$, a million: 20 million steps instead of a million million. A second instead of a day.
+### Going deeper: bombs, and a forgotten notebook
+In 1963 the powers were talking about a ban on atomic tests. How can you tell a test underground from an earthquake, from far away? You need the spectra of the records from many stations. Too much for the computers of the time. In a meeting of Kennedy's scientific advisers, Richard Garwin saw John Tukey scribble formulas, asked, and heard: Tukey had a faster way. Garwin saw at once what it was worth and had James Cooley at IBM program it, without telling him what for. It was published in 1965 and has been in every device since: mobile phones, MP3, MRI scanners. Twenty years later historians found it in the papers of Gauss, written in Latin in 1805 to work out the paths of asteroids. He had noted that it saves a lot of tiring work. He never thought it worth publishing.
+!exam Convolution of lists: write the copies under each other, shifted, and add. Check: the sum of the result is the product of the two sums.
+>>>
+F: \widehat{f*g}=\hat f\cdot\hat g :: convolution becomes a product
+F: f_s>2B :: sample more than twice as fast as the highest frequency
+F: X_k=\sum_nx_ne^{-2\pi ikn/N} :: discrete Fourier transform
+F: N\log_2N :: cost of the FFT
+W: $\widehat{fg}=\hat f\hat g$. No: the product belongs to the convolution.
+W: Filtering after sampling. The false tones are already mixed in.
+W: Dividing by a tiny $\hat g$ and wondering about the noise.
+N: [2] $a=(2,1)$, $b=(3,5)$. Find the middle entry of $a*b$. = 13 ~ 0.052
+N: [1] Lists of length 100 and 30 are convolved. How long is the result? = 129 ~ 0.52
+N: [1] The sums of two lists are 6 and 7. Find the sum of the convolution. = 42 ~ 0.17
+N: [1] Telephone speech goes up to 3.4 kHz. Find the smallest sampling rate in kHz. = 6.8 ~ 0.027
+N: [2] A tone of 9 kHz is sampled at 16 kHz. Which tone do you hear, in kHz? = 7 ~ 0.028
+N: [2] $x=(1,0,0,0)$. Find $X_3$. = 1 ~ 0.004
+N: [2] $x=(3,1,3,1)$. Find $X_2$. = 4 ~ 0.016
+N: [2] How many times faster is $N\log_2N$ than $N^2$ for $N=1024$? Give your answer to 3 significant figures. = 102.4 ~ 0.6
+N: [2] $f$ is a box of width 3 and height 1, $g$ a box of width 1 and height 1. Find the largest value of $f*g$. = 1 ~ 0.004
+C: [1] Convolution with a narrow Gaussian makes a picture | sharper | *blurred | darker | larger | Each point is smeared.
+C: [1] In a film the wheels of a car seem to turn backwards. This is | relativity | *aliasing | blur | a trick of the film makers | 24 pictures a second are too few.
+C: [2] Box $*$ box is | a box | *a triangle or a trapezium | a Gaussian | a sine | The length of the overlap.
+C: [2] A signal limited in frequency can | also be limited in time | *not also be limited in time | be sampled at any rate | have no energy | One of the two always goes on for ever.
+C: [2] Multiplying two numbers with a million digits quickly uses | long division | *the FFT, since digits are convolved | sampling | Parseval | Then you carry.
+C: [2] In the DFT of $N$ real numbers, $X_{N-k}$ equals | $X_k$ | *the conjugate of $X_k$ | $-X_k$ | 0 | So half of them are enough.
+C: [2] The sum of two independent random numbers has as its density | the sum of the densities | *their convolution | their product | their mean | All ways to split the total.
+X: [2] Find the 4-point DFT value $X_2$ of $(a,b,c,d)$. (in a,b,c,d) = a-b+c-d
+X: [2] A tone $\nu$ with $\frac s2<\nu<s$ is sampled at the rate $s$. Which tone appears? (in v,s) = s-v
+Q: [4] Show that $e^{-t}*e^{-t}=te^{-t}$ (both only for $t>0$), and check with transforms.
++ $\int_0^te^{-u}e^{-(t-u)}du$ :: 0 to t|int|integral
++ $=te^{-t}$ :: te^{-t}|t e^
++ transform $\frac1{(1+i\omega)^2}$ :: (1+|squared
++ $t f\to i\hat f'$ gives the same :: derivative|same|i\hat|f'
+A: $\int_0^te^{-u}e^{-(t-u)}du=\int_0^te^{-t}du=te^{-t}$. Transforms: $e^{-t}\to\frac1{1+i\omega}$, so the convolution gives $\frac1{(1+i\omega)^2}$. And $tf\to i\hat f'=i\cdot\frac{-i}{(1+i\omega)^2}=\frac1{(1+i\omega)^2}$. Both agree.
+Q: [3] Why must a recorder filter out high tones **before** it samples?
++ tones above half the rate look like lower ones :: look|alias|appear|same
++ the samples are identical :: identical|same points|same values|cannot tell
++ later nobody can separate them :: later|after|separate|too late
+A: A tone above half the sampling rate gives exactly the same values as some lower tone. In the list of numbers the two cannot be told apart. So once sampled, the false tone is mixed with the music, and no filter can find it any more. It must be removed before.
+
+
+== fo-3-1
+S: Fourier did not care about music. He wanted to know how heat spreads through iron, and how deep the summer reaches into the ground. The equation was hard. His idea: if it is easy for a sine, and every shape is made of sines, then it is easy for every shape. This one thought opened up half of physics.
+<<<
+## Heat
+!def The heat equation | $\dfrac{\partial u}{\partial t}=D\dfrac{\partial^2u}{\partial x^2}$. Where the temperature curve is bent like a valley, it rises; where it is a hill, it falls. $D$ is in m²/s.
+### Worked example 1: separate the variables
+A rod from 0 to $L$, both ends held at 0°. Find the simple solutions.
+Step 1. Try $u=X(x)T(t)$: $XT'=DX''T$, so $\frac{T'}{DT}=\frac{X''}X$. The left depends only on $t$, the right only on $x$: both are a constant, $-k^2$.
+Step 2. $X''=-k^2X$ with $X(0)=X(L)=0$: $X=\sin\frac{n\pi x}L$, $n=1,2,3,\dots$
+Step 3. $T=e^{-D(n\pi/L)^2t}$.
+!thm The solution | If $u(x,0)=\sum b_n\sin\frac{n\pi x}L$, then $u(x,t)=\sum b_n\,e^{-D(n\pi/L)^2t}\sin\frac{n\pi x}L$.
+!key Each wave dies by itself, and the wave $n$ dies $n^2$ times as fast. So corners vanish at once, and in the end only one arch is left. Heat forgets details.
+!fig {"t":"chart","x":[0,3.3],"y":[0,1.35],"h":280,"lx":"place in the rod","xt":[[3.1416,"L"]],"yt":[[1,"100°"]],"c":[{"f":"1","to":3.1416,"col":"dim","dash":1},{"f":"1.2732*(sin(x)*exp(-0.02)+sin(3*x)*exp(-0.18)/3+sin(5*x)*exp(-0.5)/5+sin(7*x)*exp(-0.98)/7+sin(9*x)*exp(-1.62)/9+sin(11*x)*exp(-2.42)/11+sin(13*x)*exp(-3.38)/13)","to":3.1416,"col":"red"},{"f":"1.2732*(sin(x)*exp(-0.2)+sin(3*x)*exp(-1.8)/3+sin(5*x)*exp(-5)/5)","to":3.1416,"col":"blue"},{"f":"1.2732*(sin(x)*exp(-1)+sin(3*x)*exp(-9)/3)","to":3.1416,"col":"t"}]} | A hot rod with cold ends, a little later, later, and much later. Soon only one sine is left.
+### Worked example 2: how long does it take?
+An iron rod, $L=20$ cm, $D=2.3\cdot10^{-5}$ m²/s, at 100°, ends in ice. When has the middle cooled to 10°?
+Step 1. $u(x,0)=100=\frac{400}\pi\left(\sin\frac{\pi x}L+\frac13\sin\frac{3\pi x}L+\dots\right)$.
+Step 2. Late: only $n=1$. Rate $D\frac{\pi^2}{L^2}=0.00568$ /s, that is $5.68\cdot10^{-3}$ /s.
+Step 3. $10=127.3\,e^{-0.00568t}$: $t=\frac{\ln12.73}{0.00568}=448$ s, about 7.5 minutes.
+Step 4. Check: the third wave has the factor $e^{-9\cdot2.54}\approx10^{-10}$. Gone indeed.
+### Worked example 3: a wine cellar
+The ground surface has $u=A\cos\omega t$ through the year. How deep does it reach? ($D=5\cdot10^{-7}$ m²/s)
+Step 1. Try $u=\mathrm{Re}\,Ae^{i\omega t-qx}$: $i\omega=Dq^2$, so $q=(1+i)\sqrt{\frac\omega{2D}}$.
+Step 2. $u=Ae^{-x/d}\cos\left(\omega t-\frac xd\right)$ with $d=\sqrt{\frac{2D}\omega}$.
+Step 3. $\omega=\frac{2\pi}{1\text{ year}}=1.99\cdot10^{-7}$ /s: $d=2.24$ m.
+Step 4. At $x=\pi d=7$ m: only $e^{-\pi}=4\%$ is left, and it is **half a year late**. The cellar is warmest in winter. For the change of day and night $d$ is only 12 cm.
+## Strings
+!def The wave equation | $\dfrac{\partial^2y}{\partial t^2}=c^2\dfrac{\partial^2y}{\partial x^2}$, for a string with tension $F$ and mass per metre $\mu$: $c=\sqrt{\frac F\mu}$.
+!thm Two faces | (Bernoulli) With fixed ends: $y=\sum\left(A_n\cos\omega_nt+B_n\sin\omega_nt\right)\sin\frac{n\pi x}L$, $\;\omega_n=\frac{n\pi c}L$. (d'Alembert) Always: $y=f(x-ct)+g(x+ct)$.
+### Proof
+(d'Alembert.) Each function of $x\mp ct$ solves the equation by the chain rule. Conversely, put $p=x-ct$, $q=x+ct$: the equation becomes $\frac{\partial^2y}{\partial p\,\partial q}=0$, whose solutions are $f(p)+g(q)$. $\blacksquare$ They agree: $\sin kx\cos kct=\frac12\left(\sin k(x-ct)+\sin k(x+ct)\right)$. A standing wave is two that run through each other.
+### Worked example 4: plucked in the middle
+A string is pulled up by $h$ in the middle and let go. Which overtones sound?
+Step 1. Triangle: $b_n=\frac{8h}{\pi^2n^2}\sin\frac{n\pi}2$.
+Step 2. $n=1$: $0.811h$. $n=2$: 0. $n=3$: $-0.090h$. All even ones are missing.
+Step 3. Plucked near the end many more sound: that is why a guitar sounds sharp near the bridge and soft over the hole.
+### Worked example 5: a guitar string
+$L=0.65$ m, $\mu=0.40$ g/m, note $E_4=330$ Hz. Find the tension.
+Step 1. $\nu_1=\frac c{2L}$: $c=2\cdot0.65\cdot330=429$ m/s.
+Step 2. $F=\mu c^2=4\cdot10^{-4}\cdot429^2=73.6$ N: the weight of 7.5 kg.
+Step 3. Finger on the twelfth fret: $L$ halves, the frequency doubles: an octave.
+### Going deeper: a mistake about the age of the Earth
+In 1862 William Thomson, later Lord Kelvin, used Fourier's heat equation for the greatest question of his time. The Earth was once molten rock, about 3900°. Today it gets warmer by about 1° for each 27 m of depth. How long must it have cooled? His answer: about 100 million years, perhaps only 20. For Darwin this was a disaster: evolution needs more time. The sum is right, and still the Earth is 4500 million years old. Many books say that Kelvin did not know of radioactivity. That is true, but it is not the main point. His former assistant John Perry found the real mistake in 1895: Kelvin had taken the inside of the Earth to be stiff, so that heat is only conducted. If it **flows**, very slowly, it brings up new heat all the time. Perry was right. Nobody listened. If they had, we might have discovered 70 years earlier that the continents move.
+!exam Four steps: separate, use the ends to find the allowed $n$, write the sum, find $b_n$ from the start. For late times keep only $n=1$ and say why.
+>>>
+F: u=\sum b_ne^{-D(n\pi/L)^2t}\sin\frac{n\pi x}L :: rod with cold ends
+F: \nu_n=\frac n{2L}\sqrt{\frac F\mu} :: string
+F: d=\sqrt{\frac{2D}\omega} :: how deep a temperature wave reaches
+W: Forgetting the square: the wave $n$ dies $n^2$ times as fast.
+W: Taking $+k^2$. Then $X$ is not zero at both ends, or $T$ explodes.
+W: Using only $n=1$ right at the start.
+N: [1] The first wave falls to one half in 90 s. In how many seconds does the third fall to one half? = 10 ~ 0.04
+N: [2] A rod is twice as long. How many times as long does it take to cool? = 4 ~ 0.016
+N: [2] $L=0.1$ m, copper $D=1.1\cdot10^{-4}$ m²/s. In what time (s) does the first wave fall by the factor $e$? Give your answer to 3 significant figures. = 9.21102 ~ 0.006
+N: [2] $u(x,0)=5\sin x+3\sin2x$ on $[0,\pi]$, $D=1$. Find $u\left(\frac\pi2,1\right)$. Give your answer to 3 significant figures. = 1.8394 ~ 0.006
+N: [2] $c=200$ m/s, $L=0.5$ m. Find the frequency of the second overtone ($n=3$), in Hz. = 600 ~ 2.4
+N: [2] By which factor must the tension rise to raise the note by an octave? = 4 ~ 0.016
+N: [2] $D=10^{-6}$ m²/s. How deep, in cm, does the change of day and night reach (to $\frac1e$)? Give your answer to 3 significant figures. = 16.5837 ~ 0.06
+N: [2] $y=\sin(3x-12t)$. Find $c$. = 4 ~ 0.016
+N: [2] A string is pulled up in the middle by 5 mm. Find the amplitude of its first wave in mm. Give your answer to 3 significant figures. = 4.05285 ~ 0.006
+C: [1] In the heat equation a sharp corner | stays | *is rounded off at once | moves with speed $c$ | becomes sharper | High waves die fastest.
+C: [1] The heat equation run backwards in time | is as easy | *blows up small errors without limit | is the wave equation | gives the same | Waves grow by $e^{+n^2\dots}$.
+C: [2] A string plucked at a third of its length lacks the waves $n=$ | 2, 4, 6 | *3, 6, 9 | 1, 2 | none | $\sin\frac{n\pi}3=0$.
+C: [2] A violinist touches a string lightly in the middle. You hear | nothing | *the octave | a lower note | the same note | Only waves with a knot there survive.
+C: [2] At a depth of $\pi d$ the temperature wave is | in step with the surface | *half a period late | a quarter late | as strong as above | The phase $\frac xd=\pi$.
+C: [2] A roast twice as thick needs about | twice the time | *four times the time | the same | eight times | Time goes like $\frac{L^2}D$.
+C: [2] $y=f(x-ct)$ is a shape that | stands | *moves to the right | moves to the left | falls apart | $x-ct$ stays the same if $x$ grows with $ct$.
+X: [2] Find the frequency of the wave $n$ on a string of length $L$ with wave speed $c$. (in n,c,L) = n*c/(2*L)
+X: [2] A rod of length $L$: find the time in which the first wave falls by the factor $e$. (in L,D) = L^2/(pi^2*D)
+Q: [4] A rod of length $\pi$ with $D=1$ has the start $u(x,0)=\sin x+\sin4x$, ends at 0. Find $u(x,t)$, and the time from which the second wave is less than 1% of the first.
++ $u=e^{-t}\sin x+e^{-16t}\sin4x$ :: 16|e^{-t}
++ ratio $e^{-15t}$ :: 15
++ $15t>\ln100$ :: ln|100|4.6
++ $t>0.307$ :: 0.307|0.31|.3
+A: Each wave keeps its shape and dies with $n^2$: $u=e^{-t}\sin x+e^{-16t}\sin4x$. The ratio of the amplitudes is $e^{-15t}<0.01$ for $t>\frac{\ln100}{15}=0.307$.
+Q: [3] Why does a cellar 7 m deep have the same temperature all year round?
++ temperature waves die out with depth, $e^{-x/d}$ :: die|weak|e^{-|exponential
++ for one year $d\approx2$ m :: 2 m|2.2|depth
++ 7 m: only about 4% left; it stays at the mean of the year :: mean|average|4%|few
+A: The change from summer to winter runs into the ground as a wave that loses a factor $e$ every 2 m or so. At 7 m only about 4% is left, so 15° at the surface become about half a degree. What remains is the mean temperature of the year.
+
+
+== fo-3-2
+S: A doctor looks into your head without opening it. A biologist finds the shape of DNA from a photo with a few dark spots. An astronomer takes a picture of a black hole with telescopes that never saw a picture. In all three cases nobody measured the object. They measured its Fourier transform, and turned it back.
+<<<
+## Waves in a plane
+!def Two dimensions | $\hat f(k_x,k_y)=\iint f(x,y)\,e^{-i(k_xx+k_yy)}dx\,dy$. The pair $(k_x,k_y)$ is an arrow: its direction is that of a pattern of stripes, its length is $\frac{2\pi}{\text{distance of the stripes}}$.
+Every picture is a sum of striped patterns, in all directions and widths. Broad stripes carry the large shapes, narrow ones the edges.
+### Worked example 1: how a JPEG saves space
+A photo is cut into blocks of $8\times8$ pixels, and each is written as a sum of 64 cosine patterns. Why does this help?
+Step 1. In a piece of sky nearly all the energy is in the 5 to 10 broadest patterns.
+Step 2. The eye hardly sees weak, fine stripes. Round them coarsely: most become 0.
+Step 3. Say 8 of 64 numbers are left. That is a factor of 8, and by Parseval you know the error: exactly the energy that you threw away.
+Step 4. At sharp edges, such as letters, many fine waves are needed. What is missing shows as ringing next to the edge: Gibbs again.
+## Light does it by itself
+!thm Far field | Light of wavelength $\lambda$ falls on an opening with the shape $f(x)$. Far away, at the angle $\theta$, the amplitude is $\hat f(k)$ with $k=\frac{2\pi}\lambda\sin\theta$.
+### Proof
+Each point $x$ of the opening sends a wave. In the direction $\theta$ its way is shorter by $x\sin\theta$, a phase of $\frac{2\pi}\lambda x\sin\theta=kx$. Add all: $\int f(x)e^{-ikx}dx$. $\blacksquare$ (The sign depends on which way you count $\theta$.)
+### Worked example 2: a slit
+A slit of width $b=0.1$ mm, light of 600 nm, a screen at 2 m. How wide is the bright stripe?
+Step 1. The box transform is 0 first at $k\frac b2=\pi$, so $\sin\theta=\frac\lambda b=0.006$.
+Step 2. On the screen 12 mm on each side: 24 mm wide.
+Step 3. A slit half as wide: 48 mm. Narrow there, wide here: the stretch rule, visible on the wall.
+## Crystals
+!thm Bragg | X-rays reflected from planes at the distance $d$ add up only if $2d\sin\theta=n\lambda$.
+The atoms of a crystal repeat. A repeating thing has a **line** spectrum: sharp spots instead of a smear. The places of the spots tell the size of the cell. Their brightness tells what is inside.
+### Worked example 3: read the photo of DNA
+In 1952 Rosalind Franklin and Raymond Gosling took Photo 51 with $\lambda=0.154$ nm. Layers of spots lie as if from stripes at 3.4 nm; a strong spot at 0.34 nm. What follows?
+Step 1. A big X of spots: the transform of a zigzag, seen from the side of a **helix**.
+Step 2. One turn of the helix is 3.4 nm. The strong spot: flat things are stacked every 0.34 nm.
+Step 3. So 10 steps per turn. The angle for the strong spot: $\sin\theta=\frac{0.154}{0.68}$, $\theta=13.1°$.
+Step 4. The fourth layer is missing: two strands, shifted against each other by $\frac38$ of a turn, cancel it: the phase is $4\cdot\frac38\cdot2\pi=3\pi$.
+## The scanner
+!thm The slice theorem | Take the shadow of $f(x,y)$ in one direction: $P(x)=\int f(x,y)dy$. Its transform is the slice of $\hat f$ through the middle: $\hat P(k)=\hat f(k,0)$.
+### Proof
+$\hat f(k,0)=\iint f(x,y)e^{-ikx}dy\,dx=\int P(x)e^{-ikx}dx$. $\blacksquare$ One line. Turn the machine and you get the next slice. All shadows together fill the plane, and then you transform back. That is a CT scanner.
+!fig {"t":"draw","h":250,"e":["ring 120 130 62 ink","disc 100 115 14 t |","disc 146 146 10 t |","arrow 60 20 60 48 dim","arrow 120 20 120 48 dim","arrow 180 20 180 48 dim","text 120 10 dim |X-rays","path 46 236 58 236 70 224 86 214 100 200 114 214 130 218 146 208 158 218 170 226 182 236 194 236 red","text 226 222 red |shadow","arrow 236 130 290 130 ink","text 262 114 ink |transform","ring 380 130 74 dim","line 306 130 454 130 red","line 328 78 432 182 dim","line 380 56 380 204 dim","line 432 78 328 182 dim","text 374 226 ink |one slice for each shadow"]} | Each shadow of the head gives one line of its transform.
+### Worked example 4: MRI listens to frequencies
+In a magnet of 3 T protons ring at 42.58 MHz per tesla. Add a field that grows by 10 mT per metre. How far apart in frequency are two points 1 mm apart?
+Step 1. Base: $3\cdot42.58=127.7$ MHz.
+Step 2. $10^{-2}\cdot10^{-3}=10^{-5}$ T, so $42.58\cdot10^6\cdot10^{-5}=426$ Hz.
+Step 3. Now each place sings its own note. The scanner hears the whole choir at once, and the Fourier transform tells how loud each place sings. To separate notes 426 Hz apart it must listen for about $\frac1{426}$ s, 2.3 ms.
+### Going deeper: the picture nobody took
+In 2019 the world saw a black hole for the first time: an orange ring in the galaxy M87, 55 million light years away. It appears as small as an orange on the Moon. To see it you would need a telescope as large as the Earth. There is none. So telescopes in Hawaii, Arizona, Mexico, Chile and Spain looked at the same time. Each **pair** of them measures one single value of the two-dimensional Fourier transform of the sky, for the arrow that joins the two. The Earth turns, the arrows turn, and draw curves in the plane. But most of the plane remains empty. How do you fill it? Four teams worked in secret from each other for weeks, so that nobody could copy the hopes of the others. Then they put their pictures side by side: four rings, all with the same diameter. You have learned the mathematics for this in six lectures.
+!exam In diffraction always say what is Fourier transformed into what: narrow slit, wide pattern; fine grating, spots far apart.
+>>>
+F: \sin\theta=\frac\lambda b :: first dark place behind a slit
+F: 2d\sin\theta=n\lambda :: Bragg
+F: \hat P(k)=\hat f(k,0) :: slice theorem
+W: A larger opening gives a **smaller** spot, not a larger one.
+W: In Bragg's law $\theta$ is measured from the plane, not from the perpendicular.
+W: The brightness gives only $|\hat f|^2$. The phase is lost, and must be found in some other way.
+N: [2] Slit 0.2 mm, light 500 nm, screen at 3 m. Find the distance from the middle to the first dark place, in mm. = 7.5 ~ 0.03
+N: [2] X-rays of 0.154 nm on salt with $d=0.282$ nm. Find the first Bragg angle in degrees. Give your answer to 3 significant figures. = 15.8458 ~ 0.06
+N: [2] A mirror telescope of 6.5 m, $\lambda=2\ \mu$m. Estimate the smallest angle $\frac\lambda D$ in $10^{-7}$ rad. Give your answer to 3 significant figures. = 3.07692 ~ 0.006
+N: [2] An array as large as the Earth, 12 700 km, with $\lambda=1.3$ mm. Find $\frac\lambda D$ in $10^{-10}$ rad. Give your answer to 3 significant figures. = 1.02362 ~ 0.006
+N: [2] MRI at 1.5 T. Find the frequency in MHz. Give your answer to 3 significant figures. = 63.87 ~ 0.06
+N: [2] A gradient of 20 mT/m. Find the difference in frequency of two points 2 mm apart, in kHz. Give your answer to 3 significant figures. = 1.7032 ~ 0.006
+N: [2] A disc of radius 3 and height 1. Find the value of its transform at $k=0$. Give your answer to 3 significant figures. = 28.2743 ~ 0.06
+N: [2] A block of 64 numbers has the energy 5000. The patterns thrown away had 50. Find the error in percent of the energy. = 1 ~ 0.004
+N: [2] How many different pairs can 8 telescopes form? = 28 ~ 0.11
+C: [1] In a photo the edges are carried by | the mean | *high spatial frequencies | low ones | the colours | Narrow stripes.
+C: [1] A crystal gives sharp spots, because it | is hard | *repeats regularly | is transparent | is cold | Periodic things have line spectra.
+C: [2] The bands of a grating move closer together if the lines of the grating are | nearer | *further apart | darker | shorter | Reciprocal.
+C: [2] You erase everything in the middle of the 2D transform (long waves). The picture then shows | a blur | *only edges | nothing | the mean colour | A high-pass filter.
+C: [2] A CT scanner takes pictures from many angles, because each gives | a full image | *only one slice of the transform | a different colour | the phase | Together they fill the plane.
+C: [2] Two pictures: swap the phases of their transforms and keep the strengths. You then recognise | the one that gave the strengths | *the one that gave the phases | none | both | Phases say **where** the edges are.
+C: [2] To see finer details with an MRI scanner you need | a softer magnet | *stronger gradients or longer listening | no gradient | fewer waves | $\Delta\nu\approx\frac1T$.
+X: [2] A slit of width $b$, light of wavelength $L$, screen at the distance $D$ (small angles). How wide is the bright central stripe? (in b,L,D) = 2*L*D/b
+X: [2] The first Bragg angle is $t$, the wavelength $L$. Find $d$. (in L,t) = L/(2*sin(t))
+Q: [4] Two narrow slits at $x=\pm\frac a2$. Use the transform to find the pattern behind them.
++ sum of two peaks: $e^{-ika/2}+e^{ika/2}$ :: e^|two peaks|sum
++ $=2\cos\frac{ka}2$ :: 2cos|2\cos|cos
++ intensity $4\cos^2\frac{ka}2$ :: square|cos^2|\cos^2
++ bright for $a\sin\theta=n\lambda$ :: n\lambda|n lambda|whole
+A: The opening is two sharp peaks at $\pm\frac a2$. Its transform is $e^{ika/2}+e^{-ika/2}=2\cos\frac{ka}2$. The brightness is $4\cos^2\frac{ka}2$. It is greatest for $\frac{ka}2=n\pi$; with $k=\frac{2\pi}\lambda\sin\theta$ this means $a\sin\theta=n\lambda$.
+Q: [3] What is the "phase problem" in X-ray pictures of molecules?
++ detectors measure brightness, $|\hat f|^2$ :: brightness|intensity|squared|strength
++ the phase of each wave is lost :: phase|lost
++ without it you cannot transform back; extra tricks are needed :: back|cannot|trick|extra|guess
+A: A film or a chip only measures how bright each spot is, that is $|\hat f|^2$. The phase of the wave is lost. But to transform back one needs both strength and phase, and the phase even matters more for the picture. So one needs extra knowledge: heavy atoms put into the crystal, similar known molecules, or a computer that predicts the shape.

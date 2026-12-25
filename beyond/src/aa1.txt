@@ -1,0 +1,493 @@
+# Fresh Beyond, Abstract Algebra.
+
+== aa-1-1
+S: Turn a square by a quarter, then flip it. Now flip it first and turn it after. You get two different results! So moves can be combined like numbers, but the order may matter. Write down the few rules that such combining always obeys, and you have a group: one idea that covers clocks, crystals, card shuffles and the particles of physics.
+<<<
+## Four rules
+!def Group | A set $G$ with a way to combine two elements, $ab$, such that: (1) $ab$ is in $G$ (**closed**); (2) $(ab)c=a(bc)$ (**associative**); (3) there is an $e$ with $ea=ae=a$ (**identity**); (4) each $a$ has an $a^{-1}$ with $aa^{-1}=a^{-1}a=e$ (**inverse**).
+Nothing says $ab=ba$. If this does hold for all pairs, the group is called **abelian**.
+### Worked example 1: groups or not?
+Test (a) the whole numbers with $+$; (b) the whole numbers with $\times$; (c) $\{1,2,3,4\}$ with multiplication mod 5; (d) $\{1,2,3\}$ with multiplication mod 4.
+Step 1. (a) Yes. Identity 0, inverse of $n$ is $-n$.
+Step 2. (b) No. Identity 1, but 2 has no inverse: $\frac12$ is not whole.
+Step 3. (c) Yes. $2\cdot3=6\equiv1$, so 2 and 3 are inverse to each other; $4\cdot4=16\equiv1$.
+Step 4. (d) No. $2\cdot2=4\equiv0$, which is not in the set.
+!thm Little facts that save work | The identity is unique, each inverse is unique, and $(ab)^{-1}=b^{-1}a^{-1}$.
+### Proof
+If $e$ and $f$ are both identities, $e=ef=f$. If $b$ and $c$ are both inverses of $a$, then $b=b(ac)=(ba)c=c$. And $(ab)(b^{-1}a^{-1})=a(bb^{-1})a^{-1}=e$. $\blacksquare$ (Shoes and socks: put on socks, then shoes. To undo it, take the shoes off **first**.)
+## The square and its eight moves
+Let $r$ be the quarter turn (anticlockwise) and $s$ a flip. All symmetries of the square are $e,r,r^2,r^3,s,rs,r^2s,r^3s$. This group is $D_4$, and three rules describe it: $r^4=e$, $s^2=e$, $sr=r^{-1}s$.
+!fig {"t":"draw","h":210,"e":["poly 40 50 130 50 130 140 40 140 t","text 28 38 ink |A","text 142 38 ink |B","text 142 152 ink |C","text 28 152 ink |D","arrow 160 95 200 95 ink |","text 180 78 ink |r","poly 230 50 320 50 320 140 230 140 t","text 218 38 ink |B","text 332 38 ink |C","text 332 152 ink |D","text 218 152 ink |A","arrow 345 95 385 95 red |","text 365 78 red |s","poly 392 40 478 40 478 150 392 150 t","dash 435 28 435 162 red","text 408 58 ink |C","text 462 58 ink |B","text 408 134 ink |D","text 462 134 ink |A","text 240 192 dim |first turn, then flip left and right"]} | $sr$: turn by a quarter, then flip. Read products from right to left, like functions.
+### Worked example 2: count without a picture
+Simplify $(rs)(r^2s)$ in $D_4$.
+Step 1. Move $s$ past $r^2$: $sr^2=r^{-2}s=r^2s$.
+Step 2. $(rs)(r^2s)=r(sr^2)s=r\,r^2s\,s=r^3$.
+Step 3. Two flips one after the other make a turn. Always.
+## Order
+!def Order | The **order of a group** is the number of its elements. The **order of an element** $a$ is the smallest $n\ge1$ with $a^n=e$.
+### Worked example 3: orders on a clock
+Find the order of 8 in $\mathbb Z_{12}$ (hours, with $+$).
+Step 1. $8,\,16\equiv4,\,12\equiv0$: order 3.
+Step 2. In general the order of $k$ in $\mathbb Z_n$ is $\frac n{\gcd(n,k)}$: here $\frac{12}4=3$.
+!def Cyclic group and subgroup | A group is **cyclic** if the powers of one element give all of it. A **subgroup** is a subset that is itself a group.
+!thm Test for a subgroup | A non-empty $H\subseteq G$ is a subgroup exactly when $ab^{-1}\in H$ for all $a,b\in H$.
+### Proof
+"Only if" is clear. "If": take $a=b$: $e\in H$. Take $a=e$: $b^{-1}\in H$. Then $ab=a(b^{-1})^{-1}\in H$. Associativity comes for free. $\blacksquare$
+### Worked example 4: all subgroups of a clock
+Find all subgroups of $\mathbb Z_{12}$.
+Step 1. Every subgroup of a cyclic group is cyclic, and there is one for each divisor of 12.
+Step 2. Sizes $1,2,3,4,6,12$, made by $0,6,4,3,2,1$.
+Step 3. Six subgroups. For example $\{0,4,8\}$: the hours at which you take a tablet three times a day.
+### Going deeper: seventeen wallpapers
+Every pattern that repeats in two directions has a group: all shifts, turns, mirrors and glides that leave it unchanged. You may think that there is no end to the patterns. To the pictures there is none. But in 1891 Evgraf Fedorov proved that there are only **17** groups. Whether it is a floor in the Alhambra, a wrapping paper or a honeycomb, it is one of the seventeen. In three dimensions there are 230, and each crystal has one of them. That is how a chemist can tell from a few X-ray spots how the atoms must be arranged. And no crystal has five-fold symmetry, because five-fold turns do not fit with repeating. When Dan Shechtman saw ten bright spots in a ring in 1982, he wrote "10 fold???" in his notebook. It was no crystal in the old sense: it never repeats. He got the Nobel Prize for it in 2011.
+!exam Check the four rules in order, and for a set of numbers mod $n$ check "closed" with real care. It is where most examples fail.
+>>>
+F: (ab)^{-1}=b^{-1}a^{-1} :: undo in the opposite order
+F: \operatorname{ord}(k)=\frac n{\gcd(n,k)}\text{ in }\mathbb Z_n :: order of an element on a clock
+F: ab^{-1}\in H\text{ for all }a,b\in H :: test for a subgroup
+F: r^n=s^2=e,\quad sr=r^{-1}s :: the symmetries of a regular $n$-gon, $D_n$
+W: Writing $ab=ba$ out of habit.
+W: Reading products from left to right. $sr$ means first $r$, then $s$.
+W: Mixing up the order of the group with the order of an element.
+N: [1] How many symmetries has a regular hexagon? = 12 ~ 0.048
+N: [2] Find the order of 10 in $\mathbb Z_{24}$. = 12 ~ 0.048
+N: [2] Find the order of 3 in $\{1,2,\dots,6\}$ with multiplication mod 7. = 6 ~ 0.024
+N: [2] Find the inverse of 5 for multiplication mod 13. = 8 ~ 0.032
+N: [2] How many subgroups has $\mathbb Z_{18}$? = 6 ~ 0.024
+N: [2] How many elements of $\mathbb Z_{15}$ generate the whole group? = 8 ~ 0.032
+N: [2] How many elements of order 2 has $D_4$? = 5 ~ 0.02
+N: [2] $a$ has order 20. Find the order of $a^{8}$. = 5 ~ 0.02
+N: [2] How many numbers from 1 to 11 have an inverse for multiplication mod 12? = 4 ~ 0.016
+C: [1] Which one is a group? | the odd numbers with $+$ | *$\{1,-1\}$ with $\times$ | the natural numbers with $+$ | $\mathbb R$ with $\times$ | $(-1)(-1)=1$. In $\mathbb R$ the 0 has no inverse.
+C: [1] $(ab)^{-1}$ equals | $a^{-1}b^{-1}$ | *$b^{-1}a^{-1}$ | $ab$ | $ba$ | Shoes and socks.
+C: [2] In $D_4$, $sr^3$ equals | $r^3s$ | *$rs$ | $s$ | $r^2s$ | $sr^3=r^{-3}s=rs$.
+C: [2] In a group $ab=ac$. Then | nothing follows | *$b=c$ | $a=e$ | $b=c^{-1}$ | Multiply by $a^{-1}$ from the left.
+C: [2] Every element of $G$ satisfies $x^2=e$. Then $G$ | has two elements | *is abelian | is cyclic | does not exist | $ab=(ab)^{-1}=b^{-1}a^{-1}=ba$.
+C: [2] Two flips of a polygon, one after the other, give | a flip | *a turn (or the identity) | always the identity | nothing | The picture is turned over twice.
+C: [2] Which group is **not** cyclic? | $\mathbb Z_7$ | $\{1,i,-1,-i\}$ | *$\{1,3,5,7\}$ with multiplication mod 8 | $\mathbb Z$ | $3^2=5^2=7^2=1$ mod 8, so nothing has order 4.
+X: [1] An element has order $n$, and $\gcd(n,k)=d$. Find the order of its $k$th power. (in n,d) = n/d
+X: [2] How many of the $2n$ symmetries of a regular $n$-gon with **odd** $n$ have order 2? (in n) = n
+Q: [4] Show that $\{1,5,7,11\}$ with multiplication mod 12 is a group. Is it cyclic?
++ closed, for example $5\cdot7=35\equiv11$ :: 35|11|closed|table
++ identity 1, associative :: identity|associat
++ each element is its own inverse: $25,49,121\equiv1$ :: 25|49|121|own inverse|inverse
++ not cyclic, no element of order 4 :: not cyclic|order 2|no element
+A: The products are $5\cdot7\equiv11$, $5\cdot11\equiv7$, $7\cdot11\equiv5$, and $5^2\equiv7^2\equiv11^2\equiv1$ mod 12, so the set is closed. Multiplication is associative, 1 is the identity and each element is its own inverse. So it is a group. All elements except 1 have order 2, so none has order 4: it is not cyclic.
+Q: [3] Prove that if $a$ and $b$ are in a subgroup $H$ and $c$ is not in $H$, then $ac$ is not in $H$.
++ suppose $ac\in H$ :: suppose|assume|if ac
++ then $c=a^{-1}(ac)$ :: a^{-1}|inverse
++ is a product of elements of $H$, contradiction :: contradiction|in H|impossible
+A: Suppose $ac\in H$. As $a\in H$, also $a^{-1}\in H$. So $c=a^{-1}(ac)$ is a product of two elements of $H$ and lies in $H$. That contradicts $c\notin H$.
+
+
+== aa-1-2
+S: Shuffle a deck of 52 cards perfectly: cut it in the middle and let the halves fall one by one, left, right, left, right. Do it again. After eight perfect shuffles the deck is back in its first order. Not nearly. Exactly. Somewhere a rule is hiding that tells us how often a thing must be repeated. Lagrange found it before there was a word for groups.
+<<<
+## Slices
+!def Coset | For a subgroup $H$ of $G$ and $a\in G$ the **left coset** is $aH=\{ah:h\in H\}$: the subgroup, moved over by $a$.
+!thm Lagrange | If $G$ is finite and $H$ is a subgroup, then $|H|$ divides $|G|$. The number of cosets is $\dfrac{|G|}{|H|}$.
+### Proof
+(1) Each coset has $|H|$ elements, since $ah=ah'$ gives $h=h'$. (2) Two cosets are equal or have nothing in common: if $ah=bh'$, then $a=bh'h^{-1}\in bH$, so $aH=bH$. (3) Each $a$ lies in $aH$. So $G$ is cut into slices of equal size without overlap. $\blacksquare$
+!thm Corollaries | The order of each element divides $|G|$. So $a^{|G|}=e$. And a group of prime order is cyclic.
+### Proof
+The powers of $a$ form a subgroup, whose size is the order $n$ of $a$. So $|G|=nk$ and $a^{|G|}=(a^n)^k=e$. If $|G|=p$ is prime and $a\ne e$, then $n>1$ divides $p$, so $n=p$. $\blacksquare$
+### Worked example 1: what is possible?
+$G$ has 20 elements. Can it have a subgroup with 8? What orders can its elements have?
+Step 1. 8 does not divide 20: no subgroup with 8.
+Step 2. The orders divide 20: $1,2,4,5,10,20$.
+Step 3. The theorem says "at most these". It does not say that all of them occur: $\mathbb Z_2\times\mathbb Z_{10}$ has no element of order 20.
+### Worked example 2: Fermat for free
+Find the last digit of $3^{2026}$, and $2^{100}$ mod 101.
+Step 1. The numbers prime to 10, $\{1,3,7,9\}$, form a group of 4. So $3^4\equiv1$ mod 10. $2026=4\cdot506+2$: $3^{2026}\equiv3^2=9$.
+Step 2. 101 is prime, so $\{1,\dots,100\}$ is a group of 100 and $2^{100}\equiv1$. That is Fermat's little theorem, in one line.
+## Permutations
+!def Permutation and cycle | A **permutation** rearranges $1,2,\dots,n$. All of them form $S_n$, with $n!$ elements. The **cycle** $(1\;3\;4)$ sends $1\to3\to4\to1$ and leaves the rest alone.
+!thm Order of a permutation | Write it as cycles without common numbers. Its order is the **least common multiple** of their lengths.
+### Worked example 3: compose and count
+Let $f=(1\;2\;3)$ and $g=(2\;4)$. Find $fg$ (first $g$, then $f$) and its order.
+Step 1. $1\to1\to2$. $2\to4\to4$. $4\to2\to3$. $3\to3\to1$.
+Step 2. $fg=(1\;2\;4\;3)$, order 4.
+Step 3. $gf$: $1\to2\to4$, $4\to4\to2$, $2\to3\to3$, $3\to1\to1$: $(1\;4\;2\;3)$. Another one: the order matters.
+### Worked example 4: the perfect shuffle
+Number the cards $0$ to 51. The perfect (out) shuffle sends card $i$ to place $2i$ mod 51 (and 51 stays). After how many shuffles is all in order?
+Step 1. After $k$ shuffles card $i$ is at $2^ki$. We need $2^k\equiv1$ mod 51.
+Step 2. Powers: $2,4,8,16,32,64\equiv13,26,52\equiv1$. So $k=8$.
+Step 3. Lagrange agrees: there are $\varphi(51)=32$ numbers prime to 51, and 8 divides 32.
+!def Even and odd | Each permutation is a product of swaps. The number of swaps is always even or always odd for the same permutation. The even ones form $A_n$, with $\frac{n!}2$ elements. A cycle of length $m$ is $m-1$ swaps.
+### Worked example 5: the impossible puzzle
+In the 15-puzzle only the tiles 14 and 15 are swapped, and the hole is at the bottom right. Can you slide it back into order?
+Step 1. Each move swaps the hole with a tile: one swap. The hole must come back to its place, so it makes an even number of moves (colour the board like a chess board).
+Step 2. So only **even** permutations can be reached.
+Step 3. One swap is odd. Impossible. In 1880 people were offered money for a solution. It was safe money.
+### Going deeper: counting necklaces
+How many different necklaces can you make from 6 beads in 2 colours, if turns count as the same? The answer is not $\frac{2^6}6$, since that is not even whole. Burnside's lemma says: take the **average number of patterns that a symmetry leaves unchanged**. The six turns leave $2^6,\,2,\,2^2,\,2^3,\,2^2,\,2$ patterns unchanged. The average is $\frac{64+2+4+8+4+2}6=14$. The proof is Lagrange once more: a pattern with much symmetry has few different turned copies, and size of the symmetry times number of copies is always the size of the group. Chemists count molecules in this way: with how many different patterns can you hang two kinds of atoms on a benzene ring? With flips as well there are 13.
+!exam To find an order, first list the divisors of $|G|$ and then test only those powers.
+>>>
+F: |G|=|H|\cdot(\text{number of cosets}) :: Lagrange
+F: a^{|G|}=e :: every element, every finite group
+F: \operatorname{ord}=\operatorname{lcm}(\text{cycle lengths}) :: order of a permutation
+F: \text{number of patterns}=\frac1{|G|}\sum_{g\in G}|\text{patterns fixed by }g| :: Burnside
+W: Using Lagrange backwards: a divisor of $|G|$ need not be the size of a subgroup. $A_4$ has 12 elements and no subgroup of 6.
+W: Taking the lcm of cycles that share numbers. Make them separate first.
+W: Working out $fg$ from left to right. $g$ acts first.
+N: [1] $|G|=84$, $|H|=12$. How many cosets are there? = 7 ~ 0.028
+N: [2] Find the order of the permutation $(1\;2\;3\;4)(5\;6\;7\;8\;9\;10)$. = 12 ~ 0.048
+N: [2] What is the largest order of an element of $S_7$? = 12 ~ 0.048
+N: [2] Find $7^{222}$ mod 11. = 5 ~ 0.02
+N: [2] How many elements has $A_5$? = 60 ~ 0.24
+N: [2] How many different necklaces with 5 beads in 2 colours are there, if turns count as the same? = 8 ~ 0.032
+N: [2] How many perfect out shuffles put a deck of 8 cards back in order? ($2^k\equiv1$ mod 7) = 3 ~ 0.012
+N: [2] How many swaps at least make the cycle $(1\;2\;3\;4\;5\;6)$? = 5 ~ 0.02
+N: [2] How many elements of order 3 has $S_4$? = 8 ~ 0.032
+C: [1] A group of 35 elements can have a subgroup with | 6 | *7 | 10 | 15 | It must divide 35.
+C: [1] A group with 13 elements | may be anything | *is cyclic | is not abelian | has 13 subgroups | Prime order.
+C: [2] $fg$ for $f=(1\;2)$, $g=(2\;3)$ (first $g$) is | $(1\;3\;2)$ | *$(1\;2\;3)$ | $(1\;3)$ | the identity | $1\to1\to2$, $2\to3\to3$, $3\to2\to1$.
+C: [2] A product of two odd permutations is | odd | *even | either | the identity | Odd plus odd number of swaps.
+C: [2] $aH=bH$ exactly when | $a=b$ | $ab\in H$ | *$a^{-1}b\in H$ | $a,b\in H$ | $b=ah$ for some $h$.
+C: [2] $G$ has 9 elements and is not cyclic. Then each element apart from $e$ has order | 9 | *3 | 2 | 1 | It divides 9, is not 1 and not 9.
+C: [2] The perfect shuffle returns after 8 times for 52 cards, because | $2^8=52$ | *$2^8\equiv1$ mod 51 | $52=8\cdot6+4$ | of luck | $256=5\cdot51+1$.
+X: [2] A turn by one bead leaves how many patterns of $n$ beads in $k$ colours unchanged? (in k) = k
+X: [2] How many necklaces with $p$ beads ($p$ prime) in $k$ colours are there up to turns? (in k,p) = (k^p+(p-1)*k)/p
+Q: [4] Use Lagrange to prove Fermat's little theorem: $a^{p-1}\equiv1$ mod $p$ for a prime $p$ that does not divide $a$.
++ $\{1,\dots,p-1\}$ is a group under multiplication mod $p$ :: group
++ it has $p-1$ elements :: p-1
++ the order of $a$ divides $p-1$ :: order|divides|Lagrange
++ so $a^{p-1}=1$ :: a^{p-1}|=1|\equiv1|equiv 1
+A: Since $p$ is prime, each of $1,\dots,p-1$ has an inverse mod $p$, so they form a group with $p-1$ elements. By Lagrange the order $n$ of $a$ divides $p-1$, say $p-1=nk$. So $a^{p-1}=(a^n)^k\equiv1$.
+Q: [3] Why can a Rubik's cube never need more than a certain number of repetitions of one fixed sequence of turns to come back to the start?
++ positions form a finite group :: finite|group
++ the sequence is an element with a finite order :: order|element
++ repeating it that many times gives the identity :: identity|back|start|repeat
+A: All moves together form a finite group. The fixed sequence is one element $g$ of it. Its powers cannot all be different, so $g^n=e$ for some $n$ which divides the size of the group. After $n$ repetitions the cube is as it was. (The largest such order is 1260.)
+
+
+== aa-2-1
+S: Why does it help to add logarithms instead of multiplying? Because the logarithm is a bridge between two groups: products on one side, sums on the other. Such bridges show when two worlds are really the same, and what gets lost when they are not. Then comes the boldest step in algebra: to declare many things equal, and calculate with the heaps.
+<<<
+## Bridges
+!def Homomorphism | A map $\varphi:G\to H$ with $\varphi(ab)=\varphi(a)\varphi(b)$. If it is also one to one and onto, it is an **isomorphism**, and we write $G\cong H$.
+$\ln(xy)=\ln x+\ln y$: positive numbers with $\times$ are isomorphic to all real numbers with $+$. So are $\{1,i,-1,-i\}$ and $\mathbb Z_4$: one group with two names.
+### Worked example 1: same or different?
+Is $\mathbb Z_6\cong S_3$? Is $\mathbb Z_6\cong\mathbb Z_2\times\mathbb Z_3$?
+Step 1. $S_3$ is not abelian, $\mathbb Z_6$ is. An isomorphism carries every property across, so no.
+Step 2. In $\mathbb Z_2\times\mathbb Z_3$ the element $(1,1)$ has order $\operatorname{lcm}(2,3)=6$. So it is cyclic with 6 elements: yes.
+Step 3. $\mathbb Z_2\times\mathbb Z_2\not\cong\mathbb Z_4$: the first has no element of order 4. In general $\mathbb Z_m\times\mathbb Z_n\cong\mathbb Z_{mn}$ exactly when $\gcd(m,n)=1$.
+!def Kernel and image | $\ker\varphi=\{g:\varphi(g)=e\}$: what is crushed to the identity. $\operatorname{im}\varphi$: what is reached.
+!thm One to one | $\varphi$ is one to one exactly when $\ker\varphi=\{e\}$.
+### Proof
+$\varphi(a)=\varphi(b)\iff\varphi(ab^{-1})=e\iff ab^{-1}\in\ker\varphi$. $\blacksquare$
+## Heaps as numbers
+On a clock, 3 o'clock stands for $3,15,27,-9,\dots$ all at once: a coset of $12\mathbb Z$. We add such heaps by adding one member of each. Is the result always the same heap?
+!def Normal subgroup | $N$ is **normal** in $G$ if $gNg^{-1}=N$ for all $g$, that is $gN=Ng$. Then the cosets form a group, the **quotient** $G/N$, with $(aN)(bN)=abN$.
+### Proof
+(Why normal is needed.) Take other members $an$ and $bm$. Then $(an)(bm)=ab(b^{-1}nb)m$. This is in $abN$ for all choices exactly when $b^{-1}nb\in N$. $\blacksquare$
+### Worked example 2: normal or not
+In $S_3$ test $A=\{e,(123),(132)\}$ and $B=\{e,(12)\}$.
+Step 1. $A$ has only 2 cosets: itself and the rest, on the left as on the right. Every subgroup with 2 cosets is normal.
+Step 2. $B$: $(13)(12)(13)=(23)\notin B$. Not normal.
+Step 3. So $S_3/A$ is a group with 2 elements, "even" and "odd". $S_3/B$ makes no sense as a group.
+!thm The first isomorphism theorem | For every homomorphism $\varphi:G\to H$: $\;G/\ker\varphi\cong\operatorname{im}\varphi$.
+### Proof
+Send the coset $g\ker\varphi$ to $\varphi(g)$. By the last proof two elements have the same image exactly when they lie in the same coset. So the map makes sense and is one to one. It is onto the image, and it respects products because $\varphi$ does. $\blacksquare$
+!fig {"t":"draw","h":240,"e":["box 30 30 130 170 t |","line 30 72 160 72 t","line 30 115 160 115 t","line 30 157 160 157 t","text 95 178 t |kernel","text 95 136 t |aK","text 95 93 t |bK","text 95 51 t |cK","ring 380 115 84 blue |","disc 380 178 5 blue |","text 402 178 blue |e","disc 380 136 5 blue |","disc 380 93 5 blue |","disc 380 51 5 blue |","arrow 166 178 368 178 dim","arrow 166 136 368 136 dim","arrow 166 93 368 93 dim","arrow 166 51 368 51 dim","text 95 222 ink |G","text 380 222 ink |image"]} | Each slice of $G$ goes to one point. The slices are the cosets of the kernel.
+### Worked example 3: read off a quotient
+(a) $\det$: invertible matrices $\to$ numbers $\ne0$. (b) $\varphi(x)=e^{2\pi ix}$ from $(\mathbb R,+)$ to the complex numbers. What do kernel, image and theorem say?
+Step 1. (a) $\det(AB)=\det A\det B$. Kernel: matrices with determinant 1, called $SL_n$. So $GL_n/SL_n\cong\mathbb R^{\times}$.
+Step 2. (b) $e^{2\pi i(x+y)}=e^{2\pi ix}e^{2\pi iy}$. Kernel: the whole numbers. Image: the unit circle.
+Step 3. $\mathbb R/\mathbb Z\cong$ circle. Roll up the line, one turn for each unit.
+### Worked example 4: how many homomorphisms?
+How many are there from $\mathbb Z_{12}$ to $\mathbb Z_{8}$?
+Step 1. All is fixed by $a=\varphi(1)$. We need $12a\equiv0$ mod 8.
+Step 2. $4a\equiv0$ mod 8, so $a$ is even: $a=0,2,4,6$.
+Step 3. Four. In general $\gcd(m,n)$.
+### Going deeper: atoms of symmetry
+A group without normal subgroups, apart from itself and $\{e\}$, is called **simple**: you cannot divide it into a smaller heap-group and a rest. Each finite group is built from simple ones, as a number is from primes. So mathematicians set out to list them all. It took about a hundred authors, tens of thousands of pages and most of the twentieth century. The result: the cyclic groups of prime order, the $A_n$ with $n\ge5$, 16 families of matrix groups, and 26 loners that fit nowhere. The largest of these is called the **Monster**. It has about $8\cdot10^{53}$ elements, more than there are atoms in the Earth. The smallest space in which it can act by matrices has 196 883 dimensions. In 1978 John McKay noticed that 196 884 stands in a famous series from quite another part of mathematics. This "moonshine" was proved by Richard Borcherds, with ideas from string theory. Nobody can say that they saw it coming.
+!exam To show that two groups are **not** isomorphic, find a property that one has and the other has not: abelian, number of elements of order 2, cyclic.
+>>>
+F: \varphi(ab)=\varphi(a)\varphi(b) :: homomorphism
+F: G/\ker\varphi\cong\operatorname{im}\varphi :: first isomorphism theorem
+F: gNg^{-1}=N :: normal subgroup
+F: \mathbb Z_m\times\mathbb Z_n\cong\mathbb Z_{mn}\iff\gcd(m,n)=1 :: when two clocks make one
+W: Calling two groups isomorphic because they have the same size.
+W: Forming $G/H$ for a subgroup that is not normal.
+W: Thinking that $gN=Ng$ means $gn=ng$ for each $n$. Only the heaps are equal.
+N: [1] $|G|=60$, $|N|=5$. Find $|G/N|$. = 12 ~ 0.048
+N: [2] $\varphi:G\to H$ is onto, $|G|=48$, $|H|=8$. Find $|\ker\varphi|$. = 6 ~ 0.024
+N: [2] How many homomorphisms are there from $\mathbb Z_{20}$ to $\mathbb Z_{15}$? = 5 ~ 0.02
+N: [2] Find the order of $(2,3)$ in $\mathbb Z_4\times\mathbb Z_{9}$. = 6 ~ 0.024
+N: [2] How many elements of order 2 has $\mathbb Z_2\times\mathbb Z_4$? = 3 ~ 0.012
+N: [2] How many abelian groups with 8 elements are there, up to isomorphism? = 3 ~ 0.012
+N: [2] How many abelian groups with 36 elements are there, up to isomorphism? = 4 ~ 0.016
+N: [2] In $\mathbb Z_{24}/\langle6\rangle$ find the order of the coset of 4. = 3 ~ 0.012
+N: [2] How many isomorphisms from $\mathbb Z_{10}$ to itself are there? = 4 ~ 0.016
+C: [1] The kernel of $\varphi:\mathbb Z\to\mathbb Z_5$, $\varphi(n)=n$ mod 5, is | $\{0\}$ | *the multiples of 5 | $\{0,1,2,3,4\}$ | $\mathbb Z$ | They become 0.
+C: [1] $\varphi(e)$ is always | 0 | *the identity of $H$ | 1 | unknown | $\varphi(e)=\varphi(e)\varphi(e)$.
+C: [2] In an abelian group | no subgroup is normal | *every subgroup is normal | only the largest one is | it depends | $gng^{-1}=n$.
+C: [2] Which pair is isomorphic? | $\mathbb Z_4$, $\mathbb Z_2\times\mathbb Z_2$ | $S_3$, $\mathbb Z_6$ | *$\mathbb Z_{15}$, $\mathbb Z_3\times\mathbb Z_5$ | $D_4$, $\mathbb Z_8$ | 3 and 5 have no common factor.
+C: [2] A homomorphism from a simple group is | onto | *one to one, or sends everything to $e$ | an isomorphism always | impossible | Its kernel is normal.
+C: [2] A homomorphism from $\mathbb Z_7$ to $\mathbb Z_{10}$ | is one to one | *sends everything to 0 | is onto | does not exist | The order of the image divides both 7 and 10.
+C: [2] $G/N$ is abelian exactly when $N$ contains | the whole of $G$ | *all $aba^{-1}b^{-1}$ | all elements of order 2 | nothing but $e$ | Those measure how far $ab$ is from $ba$.
+X: [2] $|G|=n$, $|\ker\varphi|=k$. Find $|\operatorname{im}\varphi|$. (in n,k) = n/k
+X: [2] How many elements $(a,b)$ of $\mathbb Z_p\times\mathbb Z_p$ have order $p$ ($p$ prime)? (in p) = p^2-1
+Q: [4] Show that $\varphi(x)=x^2$ is a homomorphism from the non-zero reals (with $\times$) to itself. Find its kernel and image and say what the theorem gives.
++ $(xy)^2=x^2y^2$ :: x^2y^2|x²y²|(xy)^2
++ kernel $\{1,-1\}$ :: -1
++ image: the positive numbers :: positive
++ $\mathbb R^\times/\{\pm1\}\cong\mathbb R_{>0}$ :: cong|isomorphic|/
+A: $\varphi(xy)=(xy)^2=x^2y^2=\varphi(x)\varphi(y)$. The kernel is $\{1,-1\}$ and the image is all positive numbers. So $\mathbb R^\times/\{\pm1\}\cong\mathbb R_{>0}$: forget the sign, and only the size is left.
+Q: [4] Prove that the kernel of a homomorphism is always a normal subgroup.
++ subgroup: $\varphi(ab^{-1})=e$ :: ab^{-1}|subgroup|closed
++ take $k$ in the kernel, $g$ in $G$ :: gkg|g k g|gng
++ $\varphi(gkg^{-1})=\varphi(g)e\varphi(g)^{-1}$ :: \varphi(g)|phi(g)
++ $=e$ :: =e|= e|identity
+A: If $a,b\in\ker\varphi$, then $\varphi(ab^{-1})=\varphi(a)\varphi(b)^{-1}=e$, so it is a subgroup. For $k\in\ker\varphi$ and any $g$: $\varphi(gkg^{-1})=\varphi(g)\,e\,\varphi(g)^{-1}=e$. So $gkg^{-1}\in\ker\varphi$: it is normal.
+
+
+== aa-3-1
+S: Whole numbers can be added and multiplied. So can polynomials, matrices, and the hours of a clock. Do they all behave like numbers? Not quite. On a 12-hour clock $3\times4=0$. For matrices $AB\ne BA$. And in one harmless-looking number world, 6 splits into primes in two different ways. In the nineteenth century this ruined a "proof" of Fermat's Last Theorem.
+<<<
+## Rings
+!def Ring | A set with $+$ and $\times$ such that it is an abelian group for $+$; multiplication is associative and has a 1; and $a(b+c)=ab+ac$, $(a+b)c=ac+bc$. If $ab=ba$ always, the ring is **commutative**. If besides each $a\ne0$ has an inverse for $\times$ (and $1\ne0$), it is a **field**.
+Fields: $\mathbb Q,\mathbb R,\mathbb C$. Rings but not fields: $\mathbb Z$, $\mathbb Z_{12}$, all polynomials $\mathbb R[x]$, the $2\times2$ matrices.
+!def Zero divisors and units | $a\ne0$ is a **zero divisor** if $ab=0$ for some $b\ne0$. $a$ is a **unit** if it has an inverse. A commutative ring without zero divisors is an **integral domain**.
+!thm When is a clock a field? | $\mathbb Z_n$ is a field exactly when $n$ is prime.
+### Proof
+If $n=ab$ with $1<a,b<n$, then $ab=0$ in $\mathbb Z_n$, and a zero divisor has no inverse. If $n=p$ is prime and $a\not\equiv0$, then $\gcd(a,p)=1$, so $ax+py=1$ for some whole numbers $x,y$. Then $ax\equiv1$. $\blacksquare$
+### Worked example 1: a quadratic with four solutions
+Solve $x^2-5x+6=0$ in $\mathbb Z_{12}$.
+Step 1. $(x-2)(x-3)=0$. In a field one factor must be 0. Here not: we need a product of 0, 12, 24, ...
+Step 2. Try all: $x=2$, $x=3$, $x=6$: $4\cdot3=12$. $x=11$: $9\cdot8=72=6\cdot12$.
+Step 3. Four solutions: $2,3,6,11$. "At most as many zeros as the degree" is a law of integral domains, not of all rings.
+## Dividing polynomials
+!thm Division with remainder | Over a field $F$: for $f,g\in F[x]$, $g\ne0$, there are unique $q,r$ with $f=qg+r$ and $\deg r<\deg g$.
+So polynomials over a field have a Euclidean algorithm and a gcd, and split in only one way into **irreducible** ones, the primes of this world.
+### Worked example 2: Euclid with polynomials
+Find $\gcd(x^3-1,\;x^2-1)$ over $\mathbb Q$.
+Step 1. $x^3-1=x(x^2-1)+(x-1)$.
+Step 2. $x^2-1=(x+1)(x-1)+0$.
+Step 3. The gcd is $x-1$.
+!key A polynomial of degree 2 or 3 over a field splits exactly when it has a zero there. For degree 4 that is not enough: $x^4+2x^2+1=(x^2+1)^2$ has no real zero.
+!thm Eisenstein | Let $f=a_nx^n+\dots+a_0$ have whole coefficients. If a prime $p$ divides all of them except $a_n$, and $p^2$ does not divide $a_0$, then $f$ cannot be split over $\mathbb Q$.
+### Worked example 3: irreducible or not?
+Test over $\mathbb Q$: (a) $x^4-10x+5$; (b) $x^3+x+1$; (c) $x^4+4$.
+Step 1. (a) $p=5$ divides $0,0,-10,5$, not 1, and $25\nmid5$. Irreducible.
+Step 2. (b) A fraction that is a zero would have to be $\pm1$: values 3 and $-1$. None, and the degree is 3. Irreducible.
+Step 3. (c) $x^4+4=(x^2+2)^2-4x^2=(x^2+2x+2)(x^2-2x+2)$. It splits, though it has no real zero.
+## Ideals
+!def Ideal | A subset $I$ of a commutative ring $R$, a group for $+$, that swallows multiplication: $ra\in I$ for all $r\in R$, $a\in I$. Then $R/I$ is a ring: calculate as if everything in $I$ were 0.
+Ideals are for rings what normal subgroups are for groups. $\mathbb Z/12\mathbb Z$ is the clock. The multiples of one element $a$ form the ideal $(a)$.
+!thm A factory for fields | If $f$ is irreducible over the field $F$, then $F[x]/(f)$ is a field, and $f$ has a zero in it.
+### Proof
+Let $g\notin(f)$. As $f$ is irreducible, $\gcd(f,g)=1$, so $uf+vg=1$. In the quotient $f=0$, so $vg=1$: $g$ has an inverse. And the class of $x$ is a zero of $f$, for $f(x)$ is 0 there. $\blacksquare$
+### Worked example 4: build the complex numbers
+What is $\mathbb R[x]/(x^2+1)$?
+Step 1. Every polynomial has the remainder $a+bx$. So the elements are $a+bx$.
+Step 2. $x^2+1=0$, so $x^2=-1$.
+Step 3. $(a+bx)(c+dx)=(ac-bd)+(ad+bc)x$: the complex numbers. Nobody had to "imagine" $i$. We made it.
+### Going deeper: when primes fail
+In $\mathbb Z[\sqrt{-5}]=\{a+b\sqrt{-5}\}$ we have $6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$. Use the norm $N(a+b\sqrt{-5})=a^2+5b^2$, which respects products. The norms of the four factors are $4,9,6,6$. A proper factor would have norm 2 or 3, but $a^2+5b^2$ is never 2 or 3. So none of the four can be split: 6 has **two** different factorisations. In 1847 Gabriel Lamé announced a proof of Fermat's Last Theorem in Paris. It silently used unique factorisation in such a world, and Liouville saw the gap at once. Ernst Kummer rescued much of it with "ideal numbers": the numbers do not split uniquely, but their **ideals** do. That is where the word ideal comes from. Fermat itself had to wait until 1994 for Andrew Wiles.
+!exam For "is $f$ irreducible?" try in this order: zeros (degree 2, 3), Eisenstein, then two quadratics with unknown coefficients.
+>>>
+F: \mathbb Z_n\text{ field}\iff n\text{ prime} :: when a clock is a field
+F: f=qg+r,\quad\deg r<\deg g :: division with remainder
+F: R/I :: calculate as if $I$ were 0
+F: F[x]/(f)\text{ field}\iff f\text{ irreducible} :: a factory for fields
+W: Cancelling in $\mathbb Z_n$ when $n$ is not prime: $2\cdot3\equiv2\cdot9$ mod 12, but $3\not\equiv9$.
+W: "No zeros, so it cannot be split." True only up to degree 3.
+W: Using Eisenstein when $p$ divides the first coefficient.
+N: [1] How many units has $\mathbb Z_{20}$? = 8 ~ 0.032
+N: [2] How many zero divisors (not counting 0) has $\mathbb Z_{12}$? = 7 ~ 0.028
+N: [2] How many solutions has $x^2=1$ in $\mathbb Z_{8}$? = 4 ~ 0.016
+N: [2] Find the inverse of 7 in the field $\mathbb Z_{31}$. = 9 ~ 0.036
+N: [2] Find the remainder of $x^{10}$ on division by $x-2$. Give your answer to 3 significant figures. = 1024.0 ~ 6.0
+N: [2] Find the remainder of $x^{100}+x+1$ on division by $x^2+1$, at $x=5$ (that is, find $r(5)$). = 7 ~ 0.028
+N: [2] In $\mathbb Z_5$ how many zeros has $x^2+1$? = 2 ~ 0.008
+N: [2] $N(a+b\sqrt{-5})=a^2+5b^2$. Find the norm of $(1+\sqrt{-5})(2-\sqrt{-5})$. = 54 ~ 0.22
+N: [2] How many elements has $\mathbb Z_3[x]/(x^2+1)$? = 9 ~ 0.036
+C: [1] Which one is **not** an integral domain? | $\mathbb Z$ | $\mathbb R[x]$ | *$\mathbb Z_{15}$ | $\mathbb Z_{17}$ | $3\cdot5=0$.
+C: [1] The units of $\mathbb R[x]$ are | all polynomials | *the constants except 0 | 1 only | $x$ | Degrees add up, so only degree 0 can give 1.
+C: [2] $x^4+x^2+1$ over $\mathbb Q$ | is irreducible | *splits into $(x^2+x+1)(x^2-x+1)$ | has a rational zero | is a square | $(x^2+1)^2-x^2$.
+C: [2] Eisenstein with $p=3$ works for | $3x^3+6x+3$ | *$x^5+6x^2-12$ | $x^3+9x+9$ | $x^2+3x+2$ | 3 divides 6 and 12, 9 does not divide 12.
+C: [2] Every ideal of $\mathbb Z$ is | a prime | *the multiples of one number | finite | a field | Take the smallest positive element and divide with remainder.
+C: [2] In $\mathbb Z$ the ideal $(12)+(18)$, all sums of a multiple of 12 and one of 18, is | $(30)$ | $(36)$ | *$(6)$ | $(216)$ | The gcd.
+C: [2] $\mathbb R[x]/(x^2-1)$ is not a field, because | $x$ has no inverse | *$(x-1)(x+1)=0$ there | it is too large | $-1$ is missing | Zero divisors. $x^2-1$ splits.
+X: [2] In $\mathbb R[x]/(x^2+1)$ find the real part of $(a+bx)^2$. (in a,b) = a^2-b^2
+X: [2] In $\mathbb Q[x]/(x^2-2)$ write the inverse of $a+x$ as $\frac{a-x}{D}$. Find $D$. (in a) = a^2-2
+Q: [4] Show that $\mathbb Z_2[x]/(x^2+x+1)$ is a field with 4 elements and find the inverse of $x$.
++ no zeros: $0\to1$, $1\to1$ mod 2 :: zero|root|f(0)|f(1)
++ degree 2, so irreducible, so a field :: irreducible
++ elements $0,1,x,x+1$ :: x+1
++ $x(x+1)=x^2+x=1$, so $x^{-1}=x+1$ :: x(x+1)|=1|= 1|inverse
+A: $f(0)=1$ and $f(1)=3\equiv1$, so $f$ has no zero in $\mathbb Z_2$. As its degree is 2, it is irreducible, and the quotient is a field. Its elements are the remainders $0,1,x,x+1$. In it $x^2=-x-1=x+1$, so $x(x+1)=x^2+x=1$ and the inverse of $x$ is $x+1$.
+Q: [3] Prove that a unit is never a zero divisor.
++ let $ua=1$ (or $au=1$) and suppose $ub=0$ :: suppose|let|assume
++ multiply by the inverse :: multipl|inverse
++ $b=0$ :: b=0|b = 0
+A: Let $u$ have the inverse $v$, so $vu=1$, and suppose $ub=0$. Multiply by $v$: $b=(vu)b=v(ub)=0$. So no $b\ne0$ has $ub=0$.
+
+
+== aa-3-2
+S: Every time you scan a QR code with a coffee stain on it, or play music from a scratched disc, a field with 256 elements repairs the damage. Finite fields are small complete number worlds. We can say exactly how many there are, one of each kind, and then use them to correct mistakes.
+<<<
+## Which sizes?
+!thm The size of a finite field | A finite field has $p^n$ elements for a prime $p$. For each such size there is exactly one, up to isomorphism, written $\mathbb F_{p^n}$.
+### Proof
+(Of the size.) Add up ones: $1,\,1+1,\dots$ As the field is finite, some $p\cdot1=0$; take the smallest $p$. If $p=ab$, then $(a\cdot1)(b\cdot1)=0$, so one of them is 0, against the choice of $p$. So $p$ is prime, and $0,1,\dots,p-1$ form a copy of $\mathbb Z_p$. The whole field is a vector space over it, with a basis of $n$ elements: $p^n$ combinations. $\blacksquare$
+So there is no field with 6, 10 or 12 elements. And careful: $\mathbb F_4\ne\mathbb Z_4$, since in $\mathbb Z_4$ we have $2\cdot2=0$.
+### Worked example 1: the field with 8 elements
+Build $\mathbb F_8$ from $x^3+x+1$ over $\mathbb Z_2$, and list the powers of $x$.
+Step 1. No zeros ($1$ at 0, $1$ at 1), degree 3: irreducible. The elements are $a+bx+cx^2$ with $a,b,c\in\{0,1\}$.
+Step 2. $x^3=x+1$ (signs do not matter mod 2).
+Step 3. $x^4=x^2+x$, $x^5=x^3+x^2=x^2+x+1$, $x^6=x^3+x^2+x=x^2+1$, $x^7=x^3+x=1$.
+Step 4. The seven powers are **all** elements except 0. Now you can multiply by adding exponents: $(x^2+x)(x^2+1)=x^4x^6=x^{10}=x^3=x+1$.
+!thm One element makes them all | The non-zero elements of a finite field form a **cyclic** group, with $q-1$ elements. Its generators are called primitive.
+### Worked example 2: a primitive root
+Is 2 primitive mod 11? And mod 7?
+Step 1. Mod 11 the order divides 10. $2^2=4$, $2^5=32\equiv10$. Neither is 1, so the order is 10: primitive.
+Step 2. Mod 7: $2^3=8\equiv1$, order 3: not primitive. But 3 is: $3^2=2$, $3^3=6$.
+!thm The freshman's dream | In a field where $p\cdot1=0$: $(a+b)^p=a^p+b^p$.
+### Proof
+The middle coefficients $\binom pk$ contain the factor $p$ on top and not below. So they are 0. $\blacksquare$ (The mistake that every beginner makes is a theorem here.)
+## Repairing mistakes
+!def Code and distance | A **code** is a set of allowed words. The **distance** of two words is the number of places in which they differ. If the smallest distance is $d$, the code finds $d-1$ errors and repairs $\left\lfloor\frac{d-1}2\right\rfloor$.
+### Proof
+Balls of radius $t=\left\lfloor\frac{d-1}2\right\rfloor$ round the allowed words do not touch, since two of them are at least $d>2t$ apart. A word with at most $t$ errors lies in just one ball: go to its centre. $\blacksquare$
+### Worked example 3: Hamming's seven bits
+Four data bits $d_3,d_5,d_6,d_7$ stand at places 3, 5, 6, 7. Check bits at 1, 2, 4 make the sum of all places **whose binary number contains that bit** even. Send 1011, then repair the received word 0110111.
+Step 1. Data 1,0,1,1 at 3,5,6,7. Place 1 checks 3,5,7: $1+0+1$ even, so 0. Place 2 checks 3,6,7: $1+1+1$ odd, so 1. Place 4 checks 5,6,7: $0+1+1$ even, so 0.
+Step 2. Sent: $0\,1\,1\,0\,0\,1\,1$. Received: $0\,1\,1\,0\,1\,1\,1$.
+Step 3. Check 1 (places 1,3,5,7): $0+1+1+1$ odd: fails. Check 2 (2,3,6,7): $1+1+1+1$ even. Check 4 (4,5,6,7): $0+1+1+1$ odd: fails.
+Step 4. Add the places of the checks that fail: $1+4=5$. Place 5 is wrong. Flip it. Beautiful!
+### Worked example 4: Reed and Solomon's curve
+Hide the message $(2,1)$ in the line $f(x)=2+x$ over $\mathbb Z_7$ and send $f(0),\dots,f(4)$. You receive $2,3,6,5,6$. Repair it.
+Step 1. Sent would be $2,3,4,5,6$. The receiver does not know this. But at most one value is wrong, and a line is fixed by two points.
+Step 2. Through $(0,2)$ and $(1,3)$: slope 1. It fits $f(3)=5$ and $f(4)=6$ too: 4 of 5 values.
+Step 3. Any other line agrees with this one in at most 1 place, so with the received word in at most 2. So the message is $(2,1)$, and $f(2)=4$.
+Step 4. In general: a polynomial of degree less than $k$, sent at $n$ places, survives $\left\lfloor\frac{n-k}2\right\rfloor$ errors. QR codes do this over $\mathbb F_{256}$, for bytes.
+!fig {"t":"chart","x":[-0.4,5],"y":[0,7.4],"h":290,"lx":"x","xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"]],"yt":[[2,"2"],[4,"4"],[6,"6"]],"c":[{"f":"2+x","from":-0.3,"to":4.7,"col":"t"}],"pts":[{"x":0,"y":2},{"x":1,"y":3},{"x":2,"y":6,"col":"red","lab":"damaged","dx":-28,"dy":-16},{"x":3,"y":5},{"x":4,"y":6}]} | Four points agree on a line. The fifth is the mistake.
+### Going deeper: pictures from Mars and from beyond Neptune
+In 1949 Richard Hamming was angry. The computer at Bell Labs ran his programs at the weekend, and when it met a mistake it just stopped. "If the machine can detect an error, why can't it locate it and correct it?" So he made his code. Later the two Voyager probes sent pictures home with a transmitter as strong as the bulb in a fridge, from billions of kilometres away. At the planets beyond Saturn they used a Reed–Solomon code over $\mathbb F_{256}$: 223 bytes of picture and 32 bytes of repair, so that any 16 wrong bytes in a block could be put right. The same idea sits in every CD, and it will read a disc with a scratch of about two millimetres. Pure algebra from 1830, by a Frenchman who died at twenty in a duel, plays your music.
+!exam To multiply in $\mathbb F_{p^n}$ make the table of powers of a primitive element first. Then it is just adding exponents mod $p^n-1$.
+>>>
+F: |\mathbb F|=p^n :: sizes of finite fields
+F: a^{q}=a\text{ for all }a\in\mathbb F_q :: every element is a zero of $x^q-x$
+F: (a+b)^p=a^p+b^p :: in characteristic $p$
+F: t=\left\lfloor\frac{d-1}2\right\rfloor :: errors that a code of distance $d$ repairs
+W: Taking $\mathbb Z_4$ or $\mathbb Z_{8}$ for a field.
+W: Forgetting to replace $x^3$ by its smaller form after each product.
+W: Mixing up finding errors ($d-1$) with repairing them.
+N: [1] How many elements has the largest field with fewer than 30 elements? = 29 ~ 0.12
+N: [2] How many of the numbers $2,3,4,\dots,20$ are sizes of a field? = 12 ~ 0.048
+N: [2] How many primitive elements has $\mathbb F_{16}$? = 8 ~ 0.032
+N: [2] In $\mathbb F_8$ of Worked example 1 write $x^{2}\cdot x^{6}$ as $x^k$ with $0\le k<7$. Find $k$. = 1 ~ 0.004
+N: [2] Find the smallest primitive root mod 7. = 3 ~ 0.012
+N: [2] A code has smallest distance 7. How many errors can it repair? = 3 ~ 0.012
+N: [2] The Hamming check at places 1, 2 and 4 fails, fails and holds. Which place is wrong? = 3 ~ 0.012
+N: [2] A Reed–Solomon code sends 255 bytes, of which 223 are data. How many wrong bytes can it repair? = 16 ~ 0.064
+N: [2] What share of the seven bits of Hamming's code is data? Give your answer to 3 significant figures. = 0.571429 ~ 0.0006
+C: [1] There is no field with | 49 | 64 | *100 | 101 | $100=2^2\cdot5^2$ is no prime power.
+C: [1] In $\mathbb F_9$, $1+1+1$ is | 3 | *0 | 1 | 9 | $p=3$.
+C: [2] In $\mathbb F_4=\{0,1,x,x+1\}$ with $x^2=x+1$, $(x+1)^2$ is | $x^2+1=0$ | *$x$ | $x+1$ | 1 | $x^2+1=x+1+1=x$.
+C: [2] The code that sends each bit three times has $d=3$ and | finds no error | *repairs one error | repairs two errors | repairs none | Majority wins.
+C: [2] Which code words lie at distance 1 from each other in Hamming's code? | many | *none | exactly two | all | The smallest distance is 3.
+C: [2] In $\mathbb Z_p$ the equation $x^2=a$ with $a\ne0$ has | always 2 solutions | always 1 | *0 or 2 solutions ($p$ odd) | up to 4 | Half of the elements are squares.
+C: [2] The product of all non-zero elements of $\mathbb Z_p$, $p$ odd, is | 0 | 1 | *$-1$ | $p$ | Pair each with its inverse. Only $1$ and $-1$ are left (Wilson).
+X: [1] How many non-zero elements has a field of $p^n$ elements? (in p,n) = p^n-1
+X: [2] A polynomial of degree less than $k$ is sent at $n$ places. Two different messages differ in at least how many places? (in n,k) = n-k+1
+Q: [4] Build $\mathbb F_9$: show that $x^2+1$ is irreducible over $\mathbb Z_3$ and find the order of $1+x$.
++ $0,1,2\to1,2,5\equiv2$: no zeros :: 2|no zero|no root
++ $(1+x)^2=1+2x+x^2=2x$ :: 2x
++ $(1+x)^4=4x^2=-4\equiv2$ :: 2|-1
++ $(1+x)^8=1$, order 8 (primitive) :: 8
+A: $x^2+1$ takes the values $1,2,2$ at $0,1,2$ mod 3: no zeros, degree 2, so it is irreducible, and $\mathbb Z_3[x]/(x^2+1)$ is a field with 9 elements. With $x^2=-1$: $(1+x)^2=2x$, $(1+x)^4=4x^2=-4\equiv2=-1$, $(1+x)^8=1$. The order divides 8 and is not 1, 2 or 4, so it is 8: $1+x$ is primitive.
+Q: [3] Explain why a code with smallest distance 4 repairs one error but not two.
++ balls of radius 1 do not touch :: ball|1|nearest
++ two errors can put the word half way between two code words :: half|middle|between|two away|same distance
++ then the nearest is not unique :: unique|unclear|cannot decide|tie|which
+A: After one error the received word is at distance 1 from the true word and at least 3 from all others, so the nearest is right. After two errors it can be exactly in the middle between two code words, at distance 2 from both. Then nobody can tell which one was sent. The error is noticed but cannot be repaired.
+
+
+== aa-3-3
+S: There is a formula for $ax^2+bx+c=0$. There are formulas for degree 3 and 4, found in Italy in the 1500s amid insults and broken promises. For degree 5 people looked for three hundred years. Then two very young people showed that there is none. The proof does not try formulas. It looks at the **symmetry of the solutions**.
+<<<
+## Fields that grow
+!def Extension and degree | If a field $K$ lies inside $L$, then $L$ is a vector space over $K$. Its dimension is the **degree** $[L:K]$.
+$\mathbb Q(\sqrt2)=\{a+b\sqrt2\}$ has degree 2 over $\mathbb Q$. If $\alpha$ is a zero of an irreducible polynomial of degree $n$, then $[\mathbb Q(\alpha):\mathbb Q]=n$.
+!thm Degrees multiply | If $K\subseteq L\subseteq M$, then $[M:K]=[M:L]\,[L:K]$.
+### Worked example 1: a tower
+Find the degree of $\mathbb Q(\sqrt2,\sqrt3)$ and of $\mathbb Q(\sqrt[3]2)$.
+Step 1. $[\mathbb Q(\sqrt2):\mathbb Q]=2$. Is $\sqrt3=a+b\sqrt2$? Squaring gives $3=a^2+2b^2+2ab\sqrt2$, so $ab=0$, and then $3=a^2$ or $3=2b^2$: impossible for fractions. So one more step of degree 2: total 4.
+Step 2. $x^3-2$ is irreducible (Eisenstein, $p=2$): degree 3.
+### Worked example 2: the cube that cannot be doubled
+Show that no construction with ruler and compass gives $\sqrt[3]2$.
+Step 1. Lines and circles have equations of degree 1 and 2. So each new point needs at most a square root of what is there.
+Step 2. So every constructible number lies in a tower of degrees $2\cdot2\cdots2$: its degree over $\mathbb Q$ is a power of 2.
+Step 3. $\sqrt[3]2$ has degree 3. Not a power of 2. Impossible. $\blacksquare$ A Greek riddle of two thousand years, settled in three lines.
+## The symmetry of solutions
+!def Galois group | Let $L$ contain all zeros of $f$ and nothing more than needed (the **splitting field**). $\operatorname{Gal}(f)$ is the group of all maps $\sigma:L\to L$ that respect $+$ and $\times$ and leave every fraction where it is.
+Such a $\sigma$ sends a zero of $f$ to a zero of $f$, because $0=\sigma(f(\alpha))=f(\sigma(\alpha))$. So it only shuffles the zeros. The number of these maps is $[L:\mathbb Q]$.
+### Worked example 3: two groups by hand
+Find the Galois groups of $x^2-2$ and of $(x^2-2)(x^2-3)$.
+Step 1. $x^2-2$: $\sqrt2\to\sqrt2$ or $\sqrt2\to-\sqrt2$. Two maps: $\mathbb Z_2$.
+Step 2. For the second choose signs for $\sqrt2$ and $\sqrt3$ freely: 4 maps, each its own inverse: $\mathbb Z_2\times\mathbb Z_2$.
+Step 3. Not **all** 24 shuffles of the four zeros occur. $\sqrt2$ can never go to $\sqrt3$, since its square is 2.
+!key For $x^3-2$ the zeros are $\sqrt[3]2,\;\omega\sqrt[3]2,\;\omega^2\sqrt[3]2$ with $\omega=e^{2\pi i/3}$. The splitting field has degree $3\cdot2=6$ and the group is $S_3$: every shuffle is allowed.
+!thm The great bridge | The fields between $\mathbb Q$ and $L$ correspond one to one to the subgroups of the Galois group, upside down: large fields to small subgroups.
+!fig {"t":"draw","h":270,"e":["text 120 24 t |ℚ(√2, √3)","text 40 130 t |ℚ(√2)","text 120 130 t |ℚ(√3)","text 200 130 t |ℚ(√6)","text 120 236 t |ℚ","line 104 40 48 114 dim","line 120 40 120 114 dim","line 136 40 192 114 dim","line 48 146 104 220 dim","line 120 146 120 220 dim","line 192 146 136 220 dim","text 360 24 blue |{e}","text 280 130 blue |{e, τ}","text 360 130 blue |{e, σ}","text 440 130 blue |{e, στ}","text 360 236 blue |all four","line 344 40 288 114 dim","line 360 40 360 114 dim","line 376 40 432 114 dim","line 288 146 344 220 dim","line 360 146 360 220 dim","line 432 146 376 220 dim"]} | Left the fields, right the groups that leave them fixed. $\sigma$ changes the sign of $\sqrt2$, $\tau$ that of $\sqrt3$.
+## Why degree 5 has no formula
+!def Solvable by radicals | The zeros can be written with $+,-,\times,\div$ and roots of any degree, starting from fractions.
+Each new root $\sqrt[n]a$ adds, once the $n$th roots of 1 are there, a layer with a **cyclic** group. So a formula with roots means: the Galois group can be taken apart step by step, each time by a normal subgroup, into abelian pieces. Such a group is called **solvable**.
+### Worked example 4: take groups apart
+Show that $S_3$ and $S_4$ are solvable.
+Step 1. $S_3$: $\{e\}\subset A_3\subset S_3$ with quotients $\mathbb Z_3$ and $\mathbb Z_2$.
+Step 2. $S_4$: $\{e\}\subset V\subset A_4\subset S_4$, where $V$ holds $e$ and the three double swaps such as $(12)(34)$. Quotients: $V$ itself (abelian), $\mathbb Z_3$, $\mathbb Z_2$.
+Step 3. So degree 3 and 4 have formulas, and the chain even tells you which roots appear: a square root, a cube root, then square roots.
+!thm Abel, Ruffini, Galois | $A_5$ has no normal subgroup except $\{e\}$ and itself, and it is not abelian. So $S_5$ is not solvable, and there is no formula with roots for the general equation of degree 5.
+### Proof
+A normal subgroup $N$ consists of whole **classes** ($gng^{-1}$ comes along with $n$). The classes of $A_5$ have sizes $1,\,15,\,20,\,12,\,12$. By Lagrange $|N|$ divides 60. A sum of some of these that contains the 1: $16,21,13,25,28,33,36,\dots$ None divides 60, except 1 and 60. $\blacksquare$
+### Worked example 5: one equation without a formula
+Show that $x^5-4x+2=0$ cannot be solved by roots.
+Step 1. Irreducible by Eisenstein with $p=2$. So 5 divides the size of the group, and the group contains a cycle of length 5.
+Step 2. The curve has its turning points at $x=\pm\sqrt[4]{0.8}\approx\pm0.946$, with values about $5.03$ and $-1.03$. So exactly 3 zeros are real and 2 are complex.
+Step 3. Complex conjugation swaps the two and leaves the three: a single swap is in the group.
+Step 4. A 5-cycle and a swap generate all of $S_5$. Not solvable: no formula. The solutions exist, and you can work them out to any number of places. They just have no name in roots.
+### Going deeper: the night before the duel
+Évariste Galois was twenty. He had failed the entrance exam of the École Polytechnique twice, had been in prison for his politics, and his papers had been lost or sent back as not understandable. In the night before 30 May 1832 he wrote a long letter to a friend with his results, corrected a manuscript, and noted in the margin: "I have no time." In the morning he was shot in a duel, about which we know little. He died the next day. Joseph Liouville read the papers fourteen years later and saw what they were. Niels Abel, who first proved that there is no formula for degree 5, had died at 26 of tuberculosis, two days before the letter arrived that offered him a post in Berlin. Between them they turned algebra round: from solving equations to studying structure. Everything in this course began there.
+!exam For "not solvable by roots", show three things: irreducible of degree 5, exactly two zeros that are not real, so the group is $S_5$.
+>>>
+F: [M:K]=[M:L]\,[L:K] :: degrees multiply
+F: |\operatorname{Gal}|=[L:\mathbb Q] :: size of the Galois group of a splitting field
+F: \text{fields}\longleftrightarrow\text{subgroups (upside down)} :: Galois's bridge
+F: \text{formula with roots}\iff\text{solvable group} :: why degree 5 fails
+W: "It cannot be solved." It cannot be solved **by roots**. Solutions exist and can be computed.
+W: "No equation of degree 5 has a formula." Some do: $x^5=2$.
+W: Letting $\sigma$ send a zero to a number that is no zero of the same polynomial.
+N: [1] Find $[\mathbb Q(\sqrt[5]3):\mathbb Q]$. = 5 ~ 0.02
+N: [2] Find $[\mathbb Q(\sqrt2,\sqrt3,\sqrt5):\mathbb Q]$. = 8 ~ 0.032
+N: [2] Find $[\mathbb Q(\sqrt2,\sqrt[3]2):\mathbb Q]$. = 6 ~ 0.024
+N: [2] How many elements has the Galois group of $x^3-2$? = 6 ~ 0.024
+N: [2] How many elements has the Galois group of $x^4-2$? (Adjoin $\sqrt[4]2$ and $i$.) = 8 ~ 0.032
+N: [2] How many 5-cycles are there in $S_5$? = 24 ~ 0.096
+N: [2] How many fields lie between $\mathbb Q$ and $\mathbb Q(\sqrt2,\sqrt3)$, not counting these two? = 3 ~ 0.012
+N: [2] $\alpha=\sqrt2+\sqrt3$ is a zero of $x^4-ax^2+1$. Find $a$. = 10 ~ 0.04
+N: [2] How many real zeros has $x^5-4x+2$? = 3 ~ 0.012
+C: [1] A number of degree 12 over $\mathbb Q$ | can be constructed with ruler and compass | *cannot be constructed | is a fraction | is not a root of any polynomial | 12 is no power of 2.
+C: [1] A Galois map $\sigma$ with $\sigma(\sqrt7)=-\sqrt7$ sends $3+2\sqrt7$ to | $-3-2\sqrt7$ | *$3-2\sqrt7$ | $3+2\sqrt7$ | $-3+2\sqrt7$ | Fractions stay.
+C: [2] A regular 7-gon cannot be constructed, because $\cos\frac{2\pi}7$ has degree | 2 | *3 | 4 | 7 | A zero of $8x^3+4x^2-4x-1$.
+C: [2] Which group is **not** solvable? | $S_4$ | $\mathbb Z_{60}$ | *$A_5$ | $D_{30}$ | It is simple and not abelian.
+C: [2] $x^5-2=0$ | has no formula | *can be solved by roots | has no real solution | has the group $S_5$ | $x=\sqrt[5]2$, times the fifth roots of 1.
+C: [2] A larger field in the tower corresponds to | a larger subgroup | *a smaller subgroup | the same group | no group | Fewer maps leave more numbers fixed.
+C: [2] In 1824 Abel proved that | equations of degree 5 have no solutions | *there is no general formula with roots for degree 5 | every polynomial has a complex zero | $\pi$ is not algebraic | The solutions are there, the formula is not.
+X: [2] $\sqrt a+\sqrt b$ is a zero of $x^4-2(a+b)x^2+D$. Find $D$. (in a,b) = (a-b)^2
+X: [2] How many elements has the Galois group of $x^p-2$ for an odd prime $p$? (The splitting field needs $\sqrt[p]2$ and a $p$th root of 1, of degree $p-1$.) (in p) = p*(p-1)
+Q: [4] Show that an angle of $60°$ cannot be divided into three equal parts with ruler and compass. (Use $\cos3\theta=4\cos^3\theta-3\cos\theta$.)
++ $\theta=20°$: $4c^3-3c=\frac12$, so $8c^3-6c-1=0$ :: 8c^3|8x^3|20|1/2
++ with $u=2c$: $u^3-3u-1=0$, no rational zero ($\pm1$) :: u^3|rational|no zero|\pm1|±1
++ degree 3 so irreducible; $c$ has degree 3 :: degree 3|irreducible
++ 3 is not a power of 2 :: power of 2
+A: Let $c=\cos20°$. Then $4c^3-3c=\cos60°=\frac12$, so $8c^3-6c-1=0$. With $u=2c$: $u^3-3u-1=0$. Its only possible rational zeros are $\pm1$, with values $-3$ and $1$, so it has none. A cubic without a rational zero is irreducible, so $c$ has degree 3 over $\mathbb Q$. Constructible numbers have degree a power of 2. So $\cos20°$, and with it the angle, cannot be constructed.
+Q: [3] Explain in your own words what the symmetry of the solutions has to do with a formula.
++ the Galois group shuffles the zeros without changing equations between them :: shuffl|permut|swap|symmetr
++ each root taken breaks the symmetry a little, in a cyclic (abelian) step :: step|cyclic|abelian|layer|break
++ $S_5$ contains $A_5$, which cannot be broken in such steps :: A_5|S_5|simple|cannot
+A: At the start the equation cannot tell its solutions apart: the Galois group may shuffle them. A formula must single them out. Each root in the formula breaks the symmetry by one simple, abelian step. For degree 2, 3 and 4 the group can be taken down to nothing by such steps. The group $S_5$ contains $A_5$, which has no normal subgroup to take off, so no chain of roots gets through it.

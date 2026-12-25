@@ -1,0 +1,69 @@
+{
+ "course": "nt",
+ "part": "nt-a",
+ "files": [
+  "src/nt1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Divisibility and remainders",
+   "lectures": [
+    {
+     "id": "nt-1-1",
+     "code": "1.1",
+     "title": "The atoms of arithmetic",
+     "blurb": "Euclid, gcd and unique factorisation",
+     "mins": 50
+    },
+    {
+     "id": "nt-1-2",
+     "code": "1.2",
+     "title": "Clocks",
+     "blurb": "Congruences and the Chinese remainder theorem",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Powers",
+   "lectures": [
+    {
+     "id": "nt-2-1",
+     "code": "2.1",
+     "title": "Powers on a clock",
+     "blurb": "Fermat, Euler and a secret everyone may see",
+     "mins": 50
+    },
+    {
+     "id": "nt-2-2",
+     "code": "2.2",
+     "title": "Which numbers are squares?",
+     "blurb": "Quadratic residues and the golden theorem",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Equations and approximations",
+   "lectures": [
+    {
+     "id": "nt-3-1",
+     "code": "3.1",
+     "title": "Whole numbers only",
+     "blurb": "Pythagoras, Pell and Fermat's last theorem",
+     "mins": 50
+    },
+    {
+     "id": "nt-3-2",
+     "code": "3.2",
+     "title": "The best fractions",
+     "blurb": "Continued fractions",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}

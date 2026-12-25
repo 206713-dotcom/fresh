@@ -1,0 +1,483 @@
+# Fresh Beyond, Statistics.
+
+== sa-1-1
+S: A poll asks 1000 people and speaks for 60 million. How can that possibly work? Taste a pot of soup: one spoon is enough, whether the pot is small or huge, as long as it was well stirred. Statistics is the art of the spoon. In this lecture we find out how large it must be, and what "well stirred" means.
+<<<
+## Two worlds
+!def Parameter and statistic | A **parameter** describes the whole population: $\mu,\sigma,p$. It is fixed and unknown. A **statistic** is worked out from the sample: $\bar x,s,\hat p$. It is known and changes from sample to sample.
+!def Sample variance | $s^2=\dfrac1{n-1}\sum(x_i-\bar x)^2$.
+!thm Why n − 1 | $E(s^2)=\sigma^2$: on average $s^2$ is right. With $\frac1n$ it would be too small.
+### Proof
+$\sum(x_i-\mu)^2=\sum(x_i-\bar x)^2+n(\bar x-\mu)^2$. The mean of the left side is $n\sigma^2$, and that of $n(\bar x-\mu)^2$ is $n\cdot\frac{\sigma^2}n=\sigma^2$. So $E\sum(x_i-\bar x)^2=(n-1)\sigma^2$. $\blacksquare$ (The data lie closer to their **own** mean than to the true one.)
+### Worked example 1: a small sample
+Five eggs weigh $58,61,63,60,68$ g. Estimate $\mu$ and $\sigma$.
+Step 1. $\bar x=\frac{310}5=62$.
+Step 2. Deviations $-4,-1,1,-2,6$; squares $16,1,1,4,36$, sum 58.
+Step 3. $s^2=\frac{58}4=14.5$, $s=3.81$ g.
+## The mean of many
+!thm Standard error | $\bar x$ has the mean $\mu$ and the standard deviation $\dfrac\sigma{\sqrt n}$, the **standard error**. For large $n$ it is nearly normal, whatever the population looks like (central limit theorem).
+### Proof
+(Of the first part.) For independent values variances add: $\operatorname{Var}\left(\frac1n\sum x_i\right)=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}n$. $\blacksquare$
+!fig {"t":"chart","x":[40,80],"y":[0,0.215],"h":290,"lx":"g","xt":[[50,"50"],[60,"60"],[70,"70"]],"c":[{"f":"0.0499*exp(-(x-60)^2/128)","col":"dim","lab":"single eggs","at":47,"dy":-22},{"f":"0.0997*exp(-(x-60)^2/32)","col":"blue","lab":"means of 4","at":66,"dx":46,"dy":-12},{"f":"0.1995*exp(-(x-60)^2/8)","col":"t","lab":"means of 16","at":61.6,"dx":62,"dy":-6}]} | Four times the sample, half the spread.
+### Worked example 2: how far off?
+Eggs have $\sigma=8$ g. How likely is it that the mean of 16 is more than 3 g off?
+Step 1. $SE=\frac8{\sqrt{16}}=2$. So 3 g are 1.5 standard errors.
+Step 2. $P(|Z|>1.5)=2(1-0.9332)=0.134$.
+Step 3. To halve the error you need **four** times the sample. To get one more decimal place, a hundred times.
+### Worked example 3: the poll
+1000 people are asked, 38% say yes. How accurate is this?
+Step 1. For a share $\sigma=\sqrt{p(1-p)}$, so $SE=\sqrt{\frac{0.38\cdot0.62}{1000}}=0.0153$.
+Step 2. In 95 of 100 polls the result is within 2 standard errors: $\pm3$ percentage points.
+Step 3. The size of the **country** does not occur anywhere. The soup.
+!key For any share, $SE\le\frac1{2\sqrt n}$, so the margin is about $\frac1{\sqrt n}$: 100 people give $\pm10$ points, 1000 give $\pm3$, 10 000 give $\pm1$.
+## Stirring the soup
+All this holds for a **random** sample: everybody has the same chance, and choices do not depend on each other. If not, you have **bias**, and a larger sample does not help. It only makes you more sure of something false.
+### Worked example 4: spot the bias
+(a) A website asks its readers. (b) You ask in families how many children they have by asking children at school. (c) You ask doctors about the survival of start-ups founded by their friends. What goes wrong?
+Step 1. (a) Only those answer who feel strongly: self-selection.
+Step 2. (b) Families with many children are met more often, and those without never.
+Step 3. (c) You hear of those that still exist: survivorship. In the war engineers wanted to armour planes where the returning ones had holes. Abraham Wald said: put it where they have **none**. Those hit there did not come back.
+### Going deeper: two million answers, all wrong
+In 1936 the magazine *Literary Digest* sent ten million questionnaires for the American presidential election. More than two million came back, the largest poll ever made. It said: Landon will win with 57%. George Gallup asked about 50 000 people and said: Roosevelt. Roosevelt won with 61%, in 46 of 48 states. The magazine had taken its addresses from telephone books and lists of car owners. In 1936, in the middle of the Great Depression, that meant: from the rich. And of these only the angry ones answered. The magazine closed soon after. A sample of two million that is not random is worth less than a thousand well-chosen ones. Think of it when somebody says that they have "big data". The question is never only how much. It is: how did it get in here?
+!exam Say "standard error" for the spread of a mean and "standard deviation" for the spread of single values. Mixing them up costs marks in every exam of the world.
+>>>
+F: s^2=\frac1{n-1}\sum(x_i-\bar x)^2 :: sample variance
+F: SE=\frac\sigma{\sqrt n} :: standard error of a mean
+F: SE=\sqrt{\frac{p(1-p)}n} :: standard error of a share
+W: Taking the spread of single values for the spread of the mean.
+W: Believing that a large sample cures bias.
+W: Dividing by $n$ when you estimate $\sigma$ from a small sample.
+N: [2] Find $s$ for the sample $4,7,7,10$. Give your answer to 3 significant figures. = 2.44949 ~ 0.006
+N: [1] $\sigma=12$, $n=36$. Find the standard error. = 2 ~ 0.008
+N: [2] $\sigma=15$. How large must $n$ be so that $SE=0.5$? = 900 ~ 3.6
+N: [2] Find the standard error of a share for $p=0.2$, $n=400$. = 0.02 ~ 8e-05
+N: [2] $\mu=100$, $\sigma=15$, $n=25$. Find $P(\bar x>106)$. Give your answer to 3 significant figures. = 0.0227501 ~ 6e-05
+N: [2] A poll wants a margin ($2SE$) of 1 percentage point for a share near 50%. How many people? = 10000 ~ 40.0
+N: [2] $\sum x_i=60$, $\sum x_i^2=400$, $n=10$. Find $s^2$. Give your answer to 3 significant figures. = 4.44444 ~ 0.006
+N: [2] The mean of 9 values has $SE=4$. Find $SE$ for the mean of 144 values from the same population. = 1 ~ 0.004
+N: [2] Two independent means have $SE$ 3 and 4. Find the standard error of their difference. = 5 ~ 0.02
+C: [1] The standard error becomes smaller when | the population is smaller | *the sample is larger | $\sigma$ is larger | the mean is larger | $\frac\sigma{\sqrt n}$.
+C: [1] $\bar x$ is | a parameter | *a statistic | always equal to $\mu$ | the median | It changes from sample to sample.
+C: [2] The central limit theorem says that for large $n$ | the data become normal | *the sample mean is nearly normal | $\sigma$ goes to 0 | the population is normal | The data stay as they are.
+C: [2] An online survey has 500 000 answers from volunteers. Compared with 1000 randomly chosen people it is | more reliable | equally reliable | *probably less reliable | exact | Bias does not shrink with $n$.
+C: [2] "Musicians who never went to school: look at these ten stars!" This is | random sampling | *survivorship bias | the central limit theorem | a parameter | You do not see the thousands who failed.
+C: [2] Four times the sample makes the margin of error | a quarter | *half | twice | the same | $\sqrt4$.
+C: [2] A country with 1.4 billion people needs, for the same margin, a sample that is | 20 times that of a small country | *about the same size | proportional | impossible | The size of the population hardly matters.
+X: [2] A share $p$, sample size $n$. Find the variance of $\hat p$. (in p,n) = p*(1-p)/n
+X: [2] How large must $n$ be so that the standard error is $k$, for given $s=\sigma$? (in s,k) = s^2/k^2
+Q: [4] Show that $\sum(x_i-c)^2$ is smallest for $c=\bar x$ and say what this has to do with the $n-1$.
++ $\sum(x_i-c)^2=\sum(x_i-\bar x)^2+n(\bar x-c)^2$ or derivative :: n(|derivative|-2|differentiat
++ smallest at $c=\bar x$ :: \bar x|mean
++ so $\sum(x_i-\bar x)^2\le\sum(x_i-\mu)^2$ :: \mu|true mean|smaller
++ dividing by $n$ would be too small on average; $n-1$ corrects :: n-1|n - 1|too small|correct
+A: $\sum(x_i-c)^2=\sum(x_i-\bar x)^2+n(\bar x-c)^2$, because the mixed term is 0. The last part is smallest, 0, for $c=\bar x$. So the sum round $\bar x$ is never larger than the sum round the true $\mu$. Divided by $n$ it would be too small on average as an estimate of $\sigma^2$. Dividing by $n-1$ corrects this exactly.
+Q: [3] A gym asks its members at the entrance on a Monday morning how often they train a week. Name two reasons why the average will be too high.
++ those who train often are met more often :: often|more likely|frequent
++ members who no longer come are never asked :: no longer|never|absent|not come|stopped
++ people exaggerate / Monday is special :: exaggerat|Monday|morning|proud
+A: Whoever trains five times a week is met at the door more easily than someone who comes once, and members who pay but no longer come are never asked. Besides, people like to exaggerate when asked face to face.
+
+
+== sa-1-2
+S: "The mean is 62 grams." That is almost surely wrong. The true value will be a little different. "Between 57 and 67" is honest. But what do we mean if we add "with 95% confidence"? Most people who use this phrase every day, scientists too, explain it wrongly. You will not.
+<<<
+## Making an interval
+!def Confidence interval | $\bar x\pm z^*\dfrac\sigma{\sqrt n}$, with $z^*=1.645,\,1.96,\,2.576$ for 90%, 95%, 99%.
+!thm What it promises | In 95% of all samples the interval made in this way contains $\mu$.
+### Proof
+$P\left(-1.96<\frac{\bar x-\mu}{\sigma/\sqrt n}<1.96\right)=0.95$. Rearranging the inequality for $\mu$ gives $\bar x-1.96\frac\sigma{\sqrt n}<\mu<\bar x+1.96\frac\sigma{\sqrt n}$. $\blacksquare$
+!fig {"t":"draw","h":270,"e":["line 240 16 240 236 ink","text 240 254 ink |the true μ","line 170 30 262 30 t","disc 216 30 4 t |","line 206 50 298 50 t","disc 252 50 4 t |","line 184 70 276 70 t","disc 230 70 4 t |","line 232 90 324 90 t","disc 278 90 4 t |","line 196 110 288 110 t","disc 242 110 4 t |","line 262 130 354 130 red","disc 308 130 4 red |","text 404 130 red |missed","line 160 150 252 150 t","disc 206 150 4 t |","line 190 170 282 170 t","disc 236 170 4 t |","line 218 190 310 190 t","disc 264 190 4 t |","line 176 210 268 210 t","disc 222 210 4 t |"]} | Ten samples, ten intervals. The true value stands still. The intervals jump about, and now and then one misses.
+!warn It is **not** "the probability that $\mu$ lies in this interval is 95%". $\mu$ does not move. Once the interval is there, it contains $\mu$ or it does not. The 95% belong to the **method**.
+### Worked example 1: σ known
+A machine fills bottles with $\sigma=4$ ml. 25 bottles have a mean of 498.5 ml. Find the 95% interval. Is 500 ml possible?
+Step 1. $SE=\frac45=0.8$. Margin $1.96\cdot0.8=1.57$.
+Step 2. $496.9$ to $500.1$.
+Step 3. 500 lies inside: these data do not contradict it. That is no proof that it is right.
+### Worked example 2: σ unknown
+Mostly you know only $s$. Then use Student's $t$ with $n-1$ **degrees of freedom**. The five eggs had $\bar x=62$, $s=3.81$.
+Step 1. $SE=\frac{3.81}{\sqrt5}=1.70$.
+Step 2. For 4 degrees of freedom $t^*=2.776$, not 1.96: you pay for not knowing $\sigma$.
+Step 3. $62\pm2.776\cdot1.703=62\pm4.73$: from 57.3 to 66.7.
+Step 4. For $n=30$ it is $t^*=2.045$, for 100 it is 1.98. For large $n$ there is no difference.
+!note Student was William Gosset, who tested barley for Guinness in Dublin with small samples. The brewery let nobody publish, so he signed as "a student".
+### Worked example 3: shares and sample size
+A new drug helped 60 of 80 patients. Find the 95% interval. How many patients do you need for $\pm5$ points?
+Step 1. $\hat p=0.75$, $SE=\sqrt{\frac{0.75\cdot0.25}{80}}=0.0484$.
+Step 2. $0.75\pm0.095$: from 66% to 84%.
+Step 3. $1.96\sqrt{\frac{0.1875}n}=0.05$ gives $n=0.1875\left(\frac{1.96}{0.05}\right)^2=288$: 289 patients.
+## Two groups
+!key For a difference of independent means: $(\bar x_1-\bar x_2)\pm z^*\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}$. If 0 lies in it, the data go together with "no difference".
+### Worked example 4: which way home?
+Route A took 32 min on average ($s=6$, 36 trips), route B 29 ($s=8$, 64 trips). Is B faster?
+Step 1. $SE=\sqrt{\frac{36}{36}+\frac{64}{64}}=\sqrt2=1.414$.
+Step 2. $3\pm1.96\cdot1.414=3\pm2.77$: from 0.2 to 5.8 minutes.
+Step 3. Zero is just outside. B is probably faster, but it may be by only a few seconds.
+!warn Do not compare two single intervals and see whether they overlap. They may overlap and the difference still be clear, since errors add up as $\sqrt{a^2+b^2}$ and not as $a+b$.
+### Worked example 5: when nothing happened
+A new bungee rope was used 300 times without an accident. What can you say about the risk?
+Step 1. $\hat p=0$ gives $SE=0$, an interval of width 0. That is nonsense: "risk zero".
+Step 2. Which $p$ would make 300 lucky jumps only just believable (5%)? $(1-p)^{300}=0.05$, so $p\approx\frac{-\ln0.05}{300}=\frac{3.0}{300}$.
+Step 3. The **rule of three**: up to $\frac3n=1\%$. One dead in a hundred is not excluded. Would you jump?
+### Going deeper: the bootstrap
+For a mean there is a formula. But what is the standard error of a median? Or of a correlation, or of the best move of a chess program? In 1979 Bradley Efron had an idea that sounds like cheating. You have only one sample. So take **it** as the population. Draw $n$ values from it **with** putting back, work out the median, and note it. Do this ten thousand times. The spread of these numbers is an estimate of the standard error. No formula, no normal distribution, just computer time. It works because the sample is to the population roughly what the new sample is to the sample. The name comes from the baron who pulled himself out of a swamp by his own bootstraps. It is no magic all the same: if your five eggs are strange, the ten thousand copies are just as strange.
+!exam Write the interval as "estimate ± factor × standard error" and say the three numbers. Then one sentence in words about **this** problem.
+>>>
+F: \bar x\pm z^*\frac\sigma{\sqrt n} :: interval with known $\sigma$
+F: \bar x\pm t^*_{n-1}\frac s{\sqrt n} :: interval with estimated $\sigma$
+F: \hat p\pm z^*\sqrt{\frac{\hat p(1-\hat p)}n} :: interval for a share
+F: p\lesssim\frac3n :: rule of three, if nothing happened in $n$ trials
+W: "95% of the data lie in the interval." No: it is about the mean.
+W: Using 1.96 with five data points and an estimated $\sigma$.
+W: Reading "0 is inside" as proof of no effect.
+N: [2] $\bar x=50$, $\sigma=10$, $n=100$. Find the upper end of the 95% interval. Give your answer to 3 significant figures. = 51.96 ~ 0.06
+N: [2] Find the **width** of a 99% interval for $\sigma=5$, $n=25$. Give your answer to 3 significant figures. = 5.152 ~ 0.006
+N: [2] $\bar x=20$, $s=3$, $n=9$, $t^*=2.306$. Find the lower end of the 95% interval. Give your answer to 3 significant figures. = 17.694 ~ 0.06
+N: [2] 120 of 400 say yes. Find the margin of the 95% interval. Give your answer to 3 significant figures. = 0.0449092 ~ 6e-05
+N: [2] $\sigma=20$. Which $n$ gives a 95% margin of 2? (Round up.) = 385 ~ 1.5
+N: [2] An interval goes from 12.4 to 15.6. Find the margin of error. = 1.6 ~ 0.0064
+N: [2] $\bar x_1-\bar x_2=5$, both standard errors are 1.5. Find the lower end of the 95% interval for the difference. Give your answer to 3 significant figures. = 0.842212 ~ 0.0006
+N: [2] No side effect in 1500 patients. Give the largest risk by the rule of three, in percent. = 0.2 ~ 0.0008
+N: [2] You make 60 independent 95% intervals. How many will miss, on average? = 3 ~ 0.012
+C: [1] A 99% interval compared with a 95% one is | narrower | *wider | the same | shifted | More certainty costs width.
+C: [1] To make the interval half as wide you need a sample | twice as large | *four times as large | half as large | ten times as large | $\sqrt n$.
+C: [2] "95% confidence" means | $\mu$ lies in this interval with probability 0.95 | 95% of the data lie in it | *95% of the intervals made in this way contain $\mu$ | the sample is 95% right | It is a promise of the method.
+C: [2] The factor $t^*$ is larger than $z^*$, because | the data are not normal | *$s$ is only an estimate of $\sigma$ | $n$ is large | the mean is unknown | More doubt, wider interval.
+C: [2] The interval for (new − old) is from $-1$ to $9$ points. The best summary is | no effect | an effect for sure | *an effect is possible, even a large one, but the data do not settle it | the new one is worse | Not proved is not the same as absent.
+C: [2] The bootstrap draws from | the population again | *the sample, with putting back | the sample, without putting back | a normal distribution | Without putting back you would get the same sample.
+C: [2] Two 95% intervals overlap a little. Then the difference of the means | is not significant | is 0 | *may be significant all the same | is negative | Look at the interval for the difference.
+X: [2] Find the margin of a 95% interval with $s=\sigma$ and sample size $n$, using the factor 2. (in s,n) = 2*s/sqrt(n)
+X: [2] An interval goes from $a$ to $b$. The factor used was 2. Find the standard error. (in a,b) = (b-a)/4
+Q: [4] A newspaper writes: "With 95% probability the average salary lies between 2900 and 3100." Correct the sentence and explain.
++ the true mean is fixed, not random :: fixed|does not move|not random|constant
++ the interval is random :: interval|sample
++ 95% of such intervals contain it :: 95|method|such interval
++ corrected sentence :: contain|procedure|repeat
+A: The true average is one fixed number. It lies between 2900 and 3100 or it does not. What changes from sample to sample is the interval. Better: "Our estimate is 2900 to 3100; the method we used catches the true average in 95 of 100 samples."
+Q: [3] A factory tests 10 lamps: mean life 1200 h, $s=100$ h. The boss divides by $\sqrt{10}$ and uses 1.96. What would you change, and in which direction does it change the interval?
++ use $t^*$ with 9 degrees of freedom (2.262) :: t|2.26|9
++ since $\sigma$ is estimated from only 10 values :: estimat|small|unknown
++ the interval becomes wider (about $\pm72$ instead of $\pm62$) :: wider|72|larger
+A: $\sigma$ is not known but estimated from only ten lamps. So one should use Student's $t$ with 9 degrees of freedom, $t^*=2.262$ instead of 1.96. The interval gets wider: $1200\pm72$ h instead of $1200\pm62$ h.
+
+
+== sa-2-1
+S: A lady in Cambridge said that she could taste whether the milk or the tea had been poured in first. The scientists at the table laughed. One of them, Ronald Fisher, said: "Let us test it." Eight cups, four of each kind. She got them all right. What does that prove? The way he thought about it still decides which medicines you may buy.
+<<<
+## The idea
+!def The parts of a test | The **null hypothesis** $H_0$ says "nothing special": no effect, no difference. The **alternative** $H_1$ is what you suspect. The **p-value** is the probability, **if $H_0$ is true**, of a result at least as extreme as the one you saw. If $p$ is below a level $\alpha$ fixed beforehand (often 0.05), you reject $H_0$.
+It is a proof by contradiction, only softer: "if $H_0$ were true, this would be very strange".
+### Worked example 1: the lady tasting tea
+Step 1. $H_0$: she guesses. She knows that 4 of the 8 had milk first and picks 4.
+Step 2. There are $\binom84=70$ ways, only one is all right: $p=\frac1{70}=0.0143$.
+Step 3. Below 0.05: reject $H_0$. With one mistake (3 of 4 right) $p=\frac{1+16}{70}=0.243$: no evidence at all.
+### Worked example 2: a test for a mean
+A machine should fill 500 g, $\sigma=12$. A sample of 36 has $\bar x=495.4$. Test at 5%, both sides.
+Step 1. $H_0:\mu=500$, $H_1:\mu\ne500$.
+Step 2. $z=\frac{495.4-500}{12/6}=-2.3$.
+Step 3. $p=2\,P(Z<-2.3)=0.0214$. Reject: the machine is off.
+Step 4. Same answer from the interval: $495.4\pm3.92$ does not contain 500. A two-sided 5% test and a 95% interval always agree.
+!def One side or two | Test on **one side** only if you decided so **before** seeing the data, and a result on the other side would really mean nothing to you. It halves $p$.
+### Worked example 3: before and after
+Nine runners try a new shoe. The differences (old − new, in seconds) have the mean 1.2 and $s=1.8$. Test on both sides.
+Step 1. Work with the **differences**: each runner is their own control. That takes out how fast each one is.
+Step 2. $t=\frac{1.2}{1.8/3}=2.0$ with 8 degrees of freedom.
+Step 3. Needed at 5%: $2.306$. Not enough. Not "no effect": just not shown.
+## What p is not
+!warn $p$ is **not** the probability that $H_0$ is true. $P(\text{data}\mid H_0)$ and $P(H_0\mid\text{data})$ are different things. Most pregnant people are women. Most women are not pregnant.
+### Worked example 4: a drawer full of ideas
+A lab tests 1000 ideas, of which 100 are really true. Tests have $\alpha=0.05$ and find a true effect in 80% of cases. What share of the "significant" results is wrong?
+Step 1. True and found: $80$. False but "significant": $900\cdot0.05=45$.
+Step 2. $\frac{45}{125}=0.36$. More than a third of the discoveries are false, and nobody has cheated!
+Step 3. The rarer true ideas are, the worse. So a surprising claim needs stronger evidence.
+### Worked example 5: green jelly beans
+You test 20 colours of sweets for an effect on spots, each at 5%. None has any. How likely is at least one "discovery"?
+Step 1. $1-0.95^{20}=0.642$.
+Step 2. With 20 tests a "significant" result is more likely than not. The paper will be called "Green ones cause acne", and the other 19 stay in the drawer.
+Step 3. **Bonferroni:** with $m$ tests use $\frac\alpha m=0.0025$ for each.
+### Going deeper: science checks itself
+In 2015 a group of 270 psychologists repeated 100 published experiments as exactly as they could. In the originals 97% were significant. In the repeats it was 36%, and the effects were half as large. Medicine and economics have found similar things. Not because of cheats, mostly, but because of small samples, many attempts, and journals that print only what is "significant". Trying out analyses until $p<0.05$ has a name: **p-hacking**. The cure is simple and strict. Write down beforehand, in public, what you will measure and how you will test it. Report everything. Give the size of the effect with an interval, not only a star. When the American institute for heart research made this a rule in 2000, the share of large trials with a "success" fell from 57% to 8%. The drugs had not got worse. The method had got honest.
+!exam Five lines: hypotheses, level, test statistic, $p$ (or critical value), conclusion **in words about the problem**. Never write "accept $H_0$". Write "there is not enough evidence".
+>>>
+F: z=\frac{\bar x-\mu_0}{\sigma/\sqrt n} :: test statistic, $\sigma$ known
+F: t=\frac{\bar x-\mu_0}{s/\sqrt n},\quad n-1\text{ degrees of freedom} :: $\sigma$ estimated
+F: P(\text{at least one false alarm})=1-(1-\alpha)^m :: many tests
+W: "$p=0.03$, so $H_0$ is true with 3%."
+W: "$p=0.3$, so there is no effect."
+W: Choosing the side of the test after you have seen the data.
+N: [2] $\mu_0=50$, $\sigma=6$, $n=9$, $\bar x=54$. Find $z$. = 2 ~ 0.008
+N: [2] $z=1.7$. Find the two-sided p-value. Give your answer to 3 significant figures. = 0.0891309 ~ 6e-05
+N: [2] A coin shows 9 heads in 10 tosses. Find the one-sided p-value. Give your answer to 3 significant figures. = 0.0107422 ~ 6e-05
+N: [2] Find the two-sided p-value for the same coin. Give your answer to 3 significant figures. = 0.0214844 ~ 6e-05
+N: [2] $\bar x=10.5$, $\mu_0=10$, $s=1$, $n=16$. Find $t$. = 2 ~ 0.008
+N: [2] 10 independent tests at 5%, all $H_0$ true. Find the probability of at least one false alarm. Give your answer to 3 significant figures. = 0.401263 ~ 0.0006
+N: [2] Which level does Bonferroni ask of each of 8 tests, for 4% in all? = 0.005 ~ 2e-05
+N: [2] 500 ideas, 50 true, tests with $\alpha=0.05$ that find 60% of the true ones. What share of the significant results is false? Give your answer to 3 significant figures. = 0.428571 ~ 0.0006
+N: [2] In a taste test with 3 cups (one is different) someone is right 5 times out of 5 by guessing. Find this probability. Give your answer to 3 significant figures. = 0.00411523 ~ 6e-06
+C: [1] $H_0$ usually says | that the new drug works | *that there is no effect | that $p$ is small | that $\alpha=0.05$ | The dull possibility.
+C: [1] $p=0.001$ means | the effect is large | $H_0$ has probability 0.001 | *such data would be very rare if $H_0$ were true | there are 1000 data | With huge $n$ even a tiny effect gives a small $p$.
+C: [2] With $n=1\,000\,000$ a difference of 0.01% is significant. This means | it is important | *it is probably real, but it may not matter | the test is wrong | $p$ is large | Significant is not the same as relevant.
+C: [2] A 95% interval for a mean is from 3.1 to 4.7. A two-sided 5% test of $\mu=5$ will | not reject | *reject | give $p=0.05$ | be impossible | 5 lies outside.
+C: [2] p-hacking means | stealing data | *trying many analyses and reporting the one that works | using a computer | testing on one side | Among 20 tries one works by chance.
+C: [2] Paired differences are better than two separate groups, because | $n$ is larger | *differences between people drop out | the mean is larger | $t$ needs no table | Less spread, sharper test.
+C: [2] A study finds $p=0.06$, another one $p=0.04$. Their results | contradict each other | *say almost the same | are both wrong | prove the effect | There is no cliff at 0.05.
+X: [2] $m$ independent tests at level $a$, all $H_0$ true. Find the probability of no false alarm. (in a,m) = (1-a)^m
+X: [2] Of all ideas a share $r$ is true. Tests find a share $w$ of the true ones and give false alarms at level $a$. Which share of the positive results is true? (in r,w,a) = r*w/(r*w+(1-r)*a)
+Q: [4] A die shows a six 28 times in 120 throws. Test on one side at 5% whether it gives too many.
++ $H_0:p=\frac16$, expected 20 :: 20|1/6|\frac16
++ $\sigma=\sqrt{120\cdot\frac16\cdot\frac56}=4.08$ :: 4.08|4.1|sqrt
++ $z=\frac{28-20}{4.08}=1.96$ (or 1.84 with correction) :: 1.96|1.84|1.9
++ above 1.645: reject, evidence for too many sixes :: reject|1.645|evidence|too many
+A: $H_0:p=\frac16$, $H_1:p>\frac16$. Expected are 20 sixes, with $\sigma=\sqrt{120\cdot\frac16\cdot\frac56}=4.08$. $z=\frac{8}{4.08}=1.96$ (with the correction of a half 1.84), above 1.645, so $p$ is about 0.03. We reject $H_0$: there is evidence that the die gives too many sixes.
+Q: [3] "Our study showed that the medicine has no side effects: $p=0.4$." What is wrong, and what would you ask?
++ not significant does not mean no effect :: not mean|no evidence|absence|not prove
++ the sample may be too small :: small|sample|power|many patients
++ ask for the interval / number of patients :: interval|how many|size
+A: A large $p$ only says that the data go together with "no side effects". It does not show that there are none. If the study was small, even a serious side effect would often be missed. I would ask how many patients there were, and for the confidence interval of the difference.
+
+
+== sa-2-2
+S: A smoke alarm can fail in two ways: it screams at your toast, or it sleeps through a fire. You can make one mistake rarer, but then the other gets more frequent, unless you buy a better alarm. In statistics a better alarm is a larger sample, and you can work out beforehand how large. Hardly anybody does. That is why so much research is wasted.
+<<<
+## Errors of two kinds
+!def Type I and type II | **Type I:** you reject $H_0$ though it is true (false alarm), with probability $\alpha$. **Type II:** you keep $H_0$ though it is false (missed), with probability $\beta$. The **power** is $1-\beta$: the chance to find an effect that is there.
+!fig {"t":"chart","x":[-4,7],"y":[0,0.46],"h":300,"xt":[[0,"0"],[1.645,"1.645"],[3,"δ"]],"fill":[{"f":"0.3989*exp(-x^2/2)","from":1.645,"to":4,"col":"red"},{"f":"0.3989*exp(-(x-3)^2/2)","from":-0.5,"to":1.645,"col":"blue"}],"c":[{"f":"0.3989*exp(-x^2/2)","col":"red","lab":"H₀ true","at":-1.1,"dx":-34,"dy":-10},{"f":"0.3989*exp(-(x-3)^2/2)","col":"blue","lab":"effect is there","at":4.1,"dx":62,"dy":-10}],"v":[{"x":1.645,"y0":0,"y1":0.42}]} | Right of the line we reject. Red: false alarms $\alpha$. Blue: missed effects $\beta$.
+### Worked example 1: the power of a test
+$H_0:\mu=100$, one side, $\alpha=0.05$, $\sigma=15$, $n=25$. How likely is it to find a true mean of 106?
+Step 1. $SE=3$. We reject when $\bar x>100+1.645\cdot3=104.94$.
+Step 2. If $\mu=106$: $P(\bar x>104.94)=P\left(Z>\frac{104.94-106}3\right)=P(Z>-0.355)$.
+Step 3. Power $=0.639$. The study would miss the effect more than one time in three.
+!thm How large a sample? | To find an effect $\delta$ (one mean, one side) with level $\alpha$ and power $1-\beta$: $\;n=\left(\dfrac{(z_\alpha+z_\beta)\,\sigma}\delta\right)^2$.
+### Proof
+The border of rejection is $z_\alpha$ standard errors above $\mu_0$ and must be $z_\beta$ standard errors below $\mu_0+\delta$. So $\delta=(z_\alpha+z_\beta)\frac\sigma{\sqrt n}$. Solve for $n$. $\blacksquare$
+### Worked example 2: plan it
+How many people do you need for the test above, with power 90%?
+Step 1. $z_\alpha=1.645$, $z_\beta=1.282$, sum 2.927.
+Step 2. $n=\left(\frac{2.927\cdot15}6\right)^2=53.5$: 54 people, not 25.
+Step 3. For half the effect you need four times as many: 215.
+!warn A small study that does find something has probably **overestimated** it. With low power only results that are too large by luck get over the line. That is the "winner's curse".
+## Counting: chi-squared
+!def Chi-squared | For counts: $\chi^2=\sum\dfrac{(O-E)^2}E$, with observed $O$ and expected $E$. Large values speak against $H_0$. Degrees of freedom: (number of groups − 1), or (rows − 1)(columns − 1) for a table. Rule: all $E\ge5$.
+### Worked example 3: Mendel's peas
+Mendel counted 315 round yellow, 108 round green, 101 wrinkled yellow, 32 wrinkled green. His theory says $9:3:3:1$.
+Step 1. Total 556. Expected $312.75,\,104.25,\,104.25,\,34.75$.
+Step 2. $\chi^2=\frac{2.25^2}{312.75}+\frac{3.75^2}{104.25}+\frac{3.25^2}{104.25}+\frac{2.75^2}{34.75}=0.470$.
+Step 3. 3 degrees of freedom: the 5% line is 7.81. No contradiction. Fisher even found: over all his experiments the data fit **too** well. Somebody may have been too kind.
+### Worked example 4: are two things connected?
+200 students: of 80 who sleep enough 60 passed, of 120 who do not 66 passed. Is there a connection?
+Step 1. $H_0$: none. 126 of 200 passed, 63%. Expected: $50.4$ and $75.6$ passed, $29.6$ and $44.4$ failed.
+Step 2. Each difference is $9.6$. $\chi^2=9.6^2\left(\frac1{50.4}+\frac1{75.6}+\frac1{29.6}+\frac1{44.4}\right)=8.24$.
+Step 3. One degree of freedom: 5% line 3.84. Reject: there is a connection. Is sleep the **cause**? The test does not say.
+## Several groups: analysis of variance
+!def F-test | $F=\dfrac{\text{variance between the groups}}{\text{variance within the groups}}$. If all groups have the same mean, $F$ is about 1.
+### Worked example 5: three fertilisers
+Yields: A $4,5,6$; B $7,8,9$; C $5,6,7$. Is there a difference?
+Step 1. Means $5,8,6$, overall $\frac{19}3$. Between: $3\left[(5-6.33)^2+(8-6.33)^2+(6-6.33)^2\right]=14$, with 2 degrees of freedom: $7$.
+Step 2. Within: $2+2+2=6$ with $9-3=6$ degrees: $1$.
+Step 3. $F=7$. The 5% line for $(2,6)$ is 5.14: yes, somewhere there is a difference.
+Step 4. Why not three $t$-tests? Because of the many false alarms from the last lecture.
+### Going deeper: does it cause it?
+A connection between $A$ and $B$ can have five reasons: $A$ causes $B$; $B$ causes $A$; something else causes both; you selected your cases in a way that makes one; or chance. How can you ever know? The best answer is by Fisher too, and it is a coin. Let **chance** decide who gets the drug. Then the two groups are alike in everything: age, courage, income, genes, even in things that nobody has thought of. If they then differ, only the drug is left as the reason. This is why a randomised trial counts for more than a thousand stories. But nobody may toss a coin over who has to smoke. For smoking and cancer one had to argue in another way: more cigarettes, more cancer; first the smoke, then the illness; in every country; and a mechanism in the cells. It took twenty years. Fisher himself, a smoker, paid by the tobacco industry, never believed it.
+!exam For a chi-squared test always write the table of expected values. Row total times column total, divided by the grand total.
+>>>
+F: \text{power}=1-\beta :: chance of finding a real effect
+F: n=\left(\frac{(z_\alpha+z_\beta)\sigma}\delta\right)^2 :: sample size for one mean, one side
+F: \chi^2=\sum\frac{(O-E)^2}E :: counts
+F: E=\frac{\text{row}\times\text{column}}{\text{total}} :: expected count in a table
+W: Putting percentages into $\chi^2$. It needs counts.
+W: "Not significant" from a study with power 20%, and calling it a result.
+W: After a significant $F$, saying **which** groups differ without a further test.
+N: [2] $H_0:\mu=50$ is rejected for $\bar x>52$. $SE=1$. The true mean is 53. Find the power. Give your answer to 3 significant figures. = 0.841345 ~ 0.0006
+N: [2] $\sigma=10$, $\delta=4$, one side, $z_\alpha=1.645$, $z_\beta=0.842$. Find $n$ (round up). = 39 ~ 0.16
+N: [2] A die is thrown 60 times: $8,12,10,14,7,9$. Find $\chi^2$. = 3.4 ~ 0.014
+N: [1] How many degrees of freedom has a table with 4 rows and 3 columns? = 6 ~ 0.024
+N: [2] Row total 40, column total 90, grand total 120. Find the expected count. = 30 ~ 0.12
+N: [2] A coin: 60 heads in 100 tosses. Find $\chi^2$. = 4 ~ 0.016
+N: [2] Find $z$ for the same coin. What is $z^2$? = 4 ~ 0.016
+N: [2] Three groups of 5. Between sum of squares 40, within 60. Find $F$. = 4 ~ 0.016
+N: [2] A test has $\alpha=0.01$ and power 0.9. Of 100 real effects how many are missed on average? = 10 ~ 0.04
+C: [1] A type I error is | a missed effect | *a false alarm | a wrong calculation | a small sample | $H_0$ true, but rejected.
+C: [1] A lower $\alpha$ with the same sample | raises the power | *lowers the power | changes nothing | makes $\sigma$ smaller | A stricter alarm sleeps more.
+C: [2] Which one does **not** raise the power? | a larger sample | a larger true effect | *a larger $\sigma$ | a larger $\alpha$ | More noise hides the effect.
+C: [2] A court says "innocent until proved guilty". To send an innocent person to prison is | a type II error | *a type I error | no error | the power | $H_0$: innocent.
+C: [2] Drug and age are studied. In a randomised trial the ages in the two groups are | equal exactly | *alike, apart from chance | unknown | irrelevant for all purposes | And so is everything else.
+C: [2] $\chi^2=0.02$ with 6 degrees of freedom | proves $H_0$ | is significant | *fits almost too well | is impossible | About 6 is what chance would give.
+C: [2] Children with larger feet read better. The reason is | reading makes feet grow | feet help reading | *age stands behind both | chance | A common cause.
+X: [2] One group of $n$ tosses has $h$ heads. Find $\chi^2$ for a fair coin. (in n,h) = (2*h-n)^2/n
+X: [2] In a table the first cell has row total $a$, column total $b$ and grand total $n$. Find the expected count. (in a,b,n) = a*b/n
+Q: [4] In a trial 30 of 100 patients recover with a placebo and 45 of 100 with a drug. Work out $\chi^2$ and judge (5% line 3.84).
++ expected 37.5 and 62.5 :: 37.5|62.5
++ each difference 7.5 :: 7.5
++ $\chi^2=7.5^2\left(\frac2{37.5}+\frac2{62.5}\right)=4.8$ :: 4.8
++ above 3.84: evidence that the drug helps (if patients were randomised) :: reject|evidence|significant|helps
+A: In all 75 of 200 recover, so one expects 37.5 in each group (and 62.5 who do not). Every difference is 7.5, so $\chi^2=56.25\left(\frac2{37.5}+\frac2{62.5}\right)=3.0+1.8=4.8$. This is above 3.84: we reject "no difference". If the patients were assigned at random, this is evidence that the drug helps.
+Q: [3] A friend wants to test with 10 people whether an app improves memory. She expects a small effect. What do you advise?
++ power will be low :: power|unlikely to find|small sample
++ work out $n$ beforehand :: sample size|calculate|work out|how many
++ otherwise a negative result means nothing and a positive one is exaggerated :: exaggerat|overestimat|means nothing|useless|waste
+A: With ten people the power for a small effect is very low. She will most likely find nothing, and that would not mean anything. If she does find something, it will probably be exaggerated. She should first decide which effect would matter, estimate $\sigma$, work out the sample size for a power of 80 or 90%, and only start if she can get so many people. Random assignment to app or no app is needed too.
+
+
+== sa-3-1
+S: Tall parents have tall children, but on average not quite so tall as themselves. Francis Galton noticed it in 1886 and was worried: is mankind on its way to mediocrity? No. It is a trick of chance that fools teachers, trainers and ministers to this day. Once you have seen it, you will see it everywhere.
+<<<
+## Correlation
+!def Correlation | $r=\dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}$, always between $-1$ and $1$. In standard units (each value as "how many standard deviations above the mean") the regression line is $\hat z_y=r\,z_x$.
+### Proof
+($|r|\le1$.) For every $\lambda$: $0\le\sum\left((y_i-\bar y)-\lambda(x_i-\bar x)\right)^2=S_{yy}-2\lambda S_{xy}+\lambda^2S_{xx}$. Take $\lambda=\frac{S_{xy}}{S_{xx}}$: $S_{yy}-\frac{S_{xy}^2}{S_{xx}}\ge0$, so $r^2\le1$. $\blacksquare$
+!warn $r$ measures only how close to a **line**. Points on a parabola $y=x^2$, evenly on both sides, have $r=0$, though $y$ is fixed completely by $x$. Always draw the picture first.
+### Worked example 1: regression to the mean
+Two tests have a correlation of $0.6$, both with mean 70 and standard deviation 10. Anna had 90 in the first. What do you expect in the second?
+Step 1. She was 2 standard deviations above the mean.
+Step 2. Expect $0.6\cdot2=1.2$: $70+12=82$.
+Step 3. Anna did not get lazy. Her 90 was partly skill, partly a good day. The skill stays, the good day does not.
+Step 4. It works backwards as well: those with 90 in the **second** test had 82 on average in the first. So it cannot be a cause.
+### Worked example 2: the angry trainer
+"When I praise a pilot after a perfect landing, the next is worse. When I shout after a bad one, the next is better. So shouting works!" Explain.
+Step 1. After an extreme landing the next is, on average, nearer to normal. Whatever the trainer does.
+Step 2. So praise seems to harm and shouting seems to help. Both are illusions.
+Step 3. To find out, you need a control group: pilots who hear nothing.
+## How sure is the slope?
+!thm Standard error of the slope | $SE(w)=\dfrac{s}{\sqrt{S_{xx}}}$ with $s^2=\dfrac{\sum r_i^2}{n-2}$. Test $w=0$ with $t=\dfrac w{SE(w)}$ and $n-2$ degrees of freedom.
+### Worked example 3: is there a trend?
+Six points give $w=0.8$, $S_{xx}=17.5$, $\sum r_i^2=5.6$. Is the slope different from 0?
+Step 1. $s^2=\frac{5.6}4=1.4$, $s=1.183$.
+Step 2. $SE=\frac{1.183}{\sqrt{17.5}}=0.283$.
+Step 3. $t=\frac{0.8}{0.283}=2.83$. The 5% line for 4 degrees is 2.776: just significant.
+Step 4. The interval: $0.8\pm2.776\cdot0.283=0.8\pm0.79$. The slope could be tiny or twice as large.
+!key $S_{xx}$ stands below the line. So choose your $x$ values **far apart**: it is the cheapest way to a precise slope.
+## The trap of the third thing
+### Worked example 4: Simpson's paradox
+Two hospitals. Of light cases A saves 95 of 100, B 855 of 950. Of serious cases A saves 630 of 900, B 30 of 50. Which is better?
+Step 1. Light: A 95%, B 90%. Serious: A 70%, B 60%. A is better in **both**.
+Step 2. Together: A $\frac{725}{1000}=72.5\%$, B $\frac{885}{1000}=88.5\%$. B looks better!
+Step 3. A gets the serious cases. The total compares patients, not hospitals.
+Step 4. Where would you go? To A.
+!def Controlling for a variable | In multiple regression $\hat y=b_0+b_1x_1+b_2x_2$ the number $b_1$ says how $y$ changes with $x_1$ **while $x_2$ stays the same**.
+### Worked example 5: size and rooms
+Prices of flats (in thousands): $\hat y=40+3.5\,x_1-8\,x_2$, with area $x_1$ in m² and number of rooms $x_2$. Why is the number of rooms negative?
+Step 1. Alone, more rooms go with a higher price, because such flats are larger.
+Step 2. But $-8$ compares flats of the **same area**. With more rooms these have smaller rooms. People pay less for that.
+Step 3. A coefficient can turn its sign when you add a variable. It answers another question.
+!warn Do not control for everything. If a drug lowers blood pressure and so prevents strokes, and you hold blood pressure fixed, the drug seems useless. You have cut the very road on which it works.
+### Going deeper: four pictures by Mr Anscombe
+In 1973 Francis Anscombe published four small tables with eleven points each. All four have the same mean of $x$ (9), the same mean of $y$ (7.50), the same variances, the same correlation (0.816) and the same regression line $y=3+0.5x$. Every number that a computer usually prints is the same. Then look at the pictures. The first is an ordinary cloud round a line. The second is a clean curve, no line at all. In the third all points lie exactly on a line, except one. In the fourth all have the same $x$ except one, and this single point makes the whole line. In 2017 somebody made a dozen more, one of them in the shape of a dinosaur, all with the same statistics. The message is old and is forgotten every day: numbers summarise, and a summary leaves things out. Look at the data.
+!exam "Interpret the slope" means one sentence with units: "For each extra hour of study the mark is higher by 2.3 points **on average**." No "causes", unless it was an experiment.
+>>>
+F: r=\frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}} :: correlation
+F: \hat z_y=r\,z_x :: regression in standard units
+F: SE(w)=\frac s{\sqrt{S_{xx}}},\quad s^2=\frac{\sum r_i^2}{n-2} :: doubt about the slope
+W: Praising a cure that was given at the worst moment. Things at their worst mostly get better by themselves.
+W: Adding up groups of different make-up (Simpson).
+W: $r=0$, so "not connected". Only: no linear connection.
+N: [2] $S_{xy}=24$, $S_{xx}=16$, $S_{yy}=64$. Find $r$. = 0.75 ~ 0.003
+N: [2] $r=0.5$. Someone is 3 standard deviations above the mean in $x$. How many do you expect in $y$? = 1.5 ~ 0.006
+N: [2] Fathers: mean 176 cm, sons: mean 178 cm, both $\sigma=7$, $r=0.5$. Expect the height of the son of a father of 190 cm. = 185 ~ 0.74
+N: [2] $w=2.4$, $SE=0.8$. Find $t$. = 3 ~ 0.012
+N: [2] $\sum r_i^2=48$, $n=14$, $S_{xx}=100$. Find $SE(w)$. = 0.2 ~ 0.0008
+N: [2] $r=0.9$. Which share of the variation in $y$ goes with $x$? = 0.81 ~ 0.0032
+N: [2] $\hat y=12+3x_1-2x_2$. $x_1$ grows by 4 and $x_2$ by 5. How does $\hat y$ change? = 2 ~ 0.008
+N: [2] Course A admits 80 of 100 men and 18 of 20 women, course B 10 of 50 men and 40 of 160 women. Which share of all women is admitted? Give your answer to 3 significant figures. = 0.322222 ~ 0.0006
+N: [2] And which share of all men? = 0.6 ~ 0.0024
+C: [1] $r=-0.95$ means | hardly any connection | *a strong falling linear connection | $y$ is negative | a wrong calculation | Close to $-1$.
+C: [1] The worst players of a season improve in the next one, on average, mainly because of | shame | *regression to the mean | training | money | Part of being the worst was bad luck.
+C: [2] You change $x$ from metres to centimetres. Then $r$ | is 100 times larger | *stays the same | changes its sign | is 100 times smaller | It has no units. The slope changes.
+C: [2] In Simpson's paradox the totals mislead, because | of rounding | *the groups are mixed in different proportions | the sample is small | $r$ is negative | A third variable sits behind.
+C: [2] To find a slope as precisely as possible with 10 measurements between 0 and 10, take $x$ | all at 5 | evenly spread | *half at 0 and half at 10 | at random | It makes $S_{xx}$ largest. But then you cannot see if it is a line!
+C: [2] A coefficient changes from $+5$ to $-2$ when another variable is added. This shows | an error of the computer | *that the two variables are connected, and the question has changed | that the model is useless | that $r=0$ | Now it holds the other one fixed.
+C: [2] Speed cameras are put where there were most accidents last year. This year there are fewer there. This | proves that they work | proves that they do not | *would partly have happened anyway | is impossible | The place was chosen at its worst moment.
+X: [2] The slope is $w$. Find the slope if $x$ is measured in units that are $k$ times smaller (so the numbers are $k$ times larger). (in w,k) = w/k
+X: [2] The regression of $y$ on $x$ has slope $a$, that of $x$ on $y$ slope $b$. Find $r^2$. (in a,b) = a*b
+Q: [4] Explain with Galton's fathers and sons why the spread of heights does not shrink from generation to generation although the sons of tall fathers are smaller than these on average.
++ sons of tall fathers are nearer to the mean on average :: average|nearer|mean
++ but they spread round that average :: spread|vary|around|variation
++ some sons are taller than their fathers; tall sons come from average fathers too :: taller|average father|medium
++ it works backwards too / total spread stays :: backward|same|total|stays
+A: The sons of very tall fathers are on average nearer to the mean, but round this average they spread widely. Some are even taller. And many very tall sons come from fathers of middle height, because there are so many of these. Seen backwards, the fathers of very tall sons are also nearer to the mean. So the extremes are filled anew in each generation, and the total spread stays the same.
+Q: [3] A minister says: "Schools in the special programme, the 50 worst of last year, improved by 6 points. The programme works." What do you answer?
++ they were chosen as the worst: regression to the mean :: regression|worst|chosen|chance|anyway
++ would have improved anyway :: anyway|without|by itself
++ compare with similar schools without the programme, chosen at random :: compar|control|random|without the programme
+A: The 50 worst schools were partly just unlucky last year, so they would have improved anyway, by regression to the mean. To know whether the programme works one must take, say, the 100 worst schools, choose 50 of them at random for the programme, and compare the two halves.
+
+
+== sa-3-2
+S: You find a coin in the street and toss it three times: heads each time. What is the chance of heads next time? The formula says $\hat p=1$: heads for ever! No sane person believes that. You knew something about coins before. Bayesian statistics lets you say what you knew, and tells you exactly how much three tosses should change your mind.
+<<<
+## Belief as a curve
+!def Prior and posterior | The unknown $p$ gets a **prior** density $f(p)$: what you believe before. After the data: $\;f(p\mid\text{data})\propto f(p)\cdot P(\text{data}\mid p)$. **Posterior is proportional to prior times likelihood.**
+!def Beta distribution | $f(p)\propto p^{a-1}(1-p)^{b-1}$ on $[0,1]$, written $\text{Beta}(a,b)$. Its mean is $\dfrac a{a+b}$. $\text{Beta}(1,1)$ is flat: "no idea".
+!thm Just count | If the prior is $\text{Beta}(a,b)$ and you see $h$ successes and $m$ failures, the posterior is $\text{Beta}(a+h,\,b+m)$.
+### Proof
+$p^{a-1}(1-p)^{b-1}\cdot p^h(1-p)^m=p^{a+h-1}(1-p)^{b+m-1}$. $\blacksquare$ So the prior acts like $a$ successes and $b$ failures that you have seen already.
+### Worked example 1: the coin in the street
+Three heads in a row. Find the posterior mean (a) for a flat prior, (b) for $\text{Beta}(50,50)$.
+Step 1. (a) $\text{Beta}(4,1)$: mean $\frac45$. This is Laplace's rule of succession: $\frac{h+1}{n+2}$.
+Step 2. (b) $\text{Beta}(53,50)$: $\frac{53}{103}=0.515$. You know coins, and three tosses hardly impress you.
+Step 3. With 3000 heads in a row, (b) gives $\frac{3050}{3100}=0.98$. Enough data beat any reasonable prior.
+!fig {"t":"chart","x":[0,1.02],"y":[0,6.2],"h":300,"lx":"p","xt":[[0.5,"0.5"],[1,"1"]],"c":[{"f":"1","to":1,"col":"dim","dash":1,"lab":"before","at":0.12,"dy":-12},{"f":"105*x^4*(1-x)^2","to":1,"col":"blue","lab":"4 of 6","at":0.42,"dx":-28,"dy":-10},{"f":"931395465*x^20*(1-x)^10","to":1,"col":"t","lab":"20 of 30","at":0.72,"dx":46,"dy":-14}]} | A flat belief gets sharper with each observation. (Six tosses, then thirty.)
+### Worked example 2: an interval you may read as you like
+20 of 30 patients recover, flat prior. Find the posterior mean and an interval with 95%.
+Step 1. $\text{Beta}(21,11)$: mean $\frac{21}{32}=0.656$.
+Step 2. Variance $\frac{ab}{(a+b)^2(a+b+1)}=\frac{231}{32^2\cdot33}$, so $\sigma=0.0827$.
+Step 3. About $0.656\pm1.96\cdot0.0827$: from $0.49$ to $0.82$.
+Step 4. Now you **may** say: "with 95% probability $p$ lies in here", given this prior. It is called a **credible interval**.
+## Comparing explanations
+!def Bayes factor | $\dfrac{P(H_1\mid D)}{P(H_0\mid D)}=\dfrac{P(D\mid H_1)}{P(D\mid H_0)}\cdot\dfrac{P(H_1)}{P(H_0)}$: new odds = Bayes factor × old odds.
+### Worked example 3: a trick coin?
+A friend has a coin with two heads and nine normal ones, takes one and tosses 4 heads. Which coin is it?
+Step 1. Old odds for the trick coin: $1:9$.
+Step 2. Bayes factor: $\frac1{(1/2)^4}=16$.
+Step 3. New odds $16:9$, probability $\frac{16}{25}=0.64$. One more head: $32:9$, $0.78$.
+Step 4. One single tail, and it is 0. The factor of the normal coin is then infinitely better.
+### Worked example 4: which button is better?
+Version A of a page: 12 of 100 click. Version B: 18 of 100. How likely is B better (flat priors)?
+Step 1. Posteriors: $\text{Beta}(13,89)$ and $\text{Beta}(19,83)$. Means $0.127$ and $0.186$.
+Step 2. Standard deviations $0.0329$ and $0.0384$. The difference has the mean $0.0588$ and the spread $\sqrt{0.0329^2+0.0384^2}=0.0505$.
+Step 3. $P(B>A)\approx P(Z>-1.16)=0.878$.
+Step 4. That is what the boss wants to know. The p-value (0.23, two-sided) answers another question.
+## Many at once: borrowing strength
+!key If you estimate many similar things (players, schools, hospitals), pull each one towards the common mean, small samples more than large ones. This **shrinkage** makes the total error smaller.
+### Worked example 5: the best hospital
+The mean death rate is 5%, and rates differ between hospitals like $\text{Beta}(10,190)$. Hospital A: 0 deaths in 20. Hospital B: 30 in 1000. Which one looks better?
+Step 1. Raw: A 0%, B 3%. A wins?
+Step 2. A: $\frac{10}{220}=0.0455$. B: $\frac{40}{1200}=0.0333$.
+Step 3. B is better by our best knowledge. A has just not had time for a death. That is why the top **and** the bottom of every ranking are full of tiny places.
+### Going deeper: how to find a submarine
+In May 1968 the American submarine Scorpion disappeared somewhere in the Atlantic. The mathematician John Craven did not ask for the one right theory. He asked experts for all stories they could imagine, and let them bet on each. He put a grid on the map of the sea and gave each square a probability: a prior. Then the ships searched where the chance of **finding** was best. Each square searched in vain did not go to zero, since one can miss a wreck. It went down by Bayes' rule, and all others went up a little. After five months the wreck was found, about 200 metres from the place that the map had held to be the most probable. The same method led in 2011 to the Air France plane that had been lost in the ocean for two years. The divers had passed near it early on, and the beacons had been silent. When the experts allowed for the chance that both beacons were broken, the map pointed to the right place, and a week later it was found.
+!exam For Bayes with two hypotheses use odds. It is one multiplication, and only at the end you turn odds $o$ into the probability $\frac o{1+o}$.
+>>>
+F: \text{posterior}\propto\text{prior}\times\text{likelihood} :: Bayes' rule for a parameter
+F: \text{Beta}(a,b)\to\text{Beta}(a+h,\,b+m) :: count successes and failures
+F: \text{new odds}=\text{Bayes factor}\times\text{old odds} :: comparing two explanations
+W: A prior of exactly 0 or 1. No evidence can ever change it.
+W: Forgetting the prior odds when a rare thing is claimed.
+W: Making the prior after you have seen the data. Then the data count twice.
+N: [2] Flat prior, 7 successes in 8 trials. Find the posterior mean. = 0.8 ~ 0.0032
+N: [2] Prior $\text{Beta}(5,15)$, data 15 of 20. Find the posterior mean. = 0.5 ~ 0.002
+N: [2] Prior odds $1:20$, Bayes factor 60. Find the probability of $H_1$. = 0.75 ~ 0.003
+N: [2] A test is right for 99% of the ill and wrong for 2% of the healthy. Find the Bayes factor of a positive result. = 49.5 ~ 0.2
+N: [2] 1 in 500 is ill. Find the probability of illness after one positive result of this test. Give your answer to 3 significant figures. = 0.0902461 ~ 6e-05
+N: [2] And after a second, independent positive one? Give your answer to 3 significant figures. = 0.830804 ~ 0.0006
+N: [2] The posterior is $\text{Beta}(4,4)$. Find its standard deviation. Give your answer to 3 significant figures. = 0.166667 ~ 0.0006
+N: [2] The Sun has risen on each of 10 days that a chick has seen. By Laplace's rule what is the chance for tomorrow? Give your answer to 3 significant figures. = 0.916667 ~ 0.0006
+N: [2] A square of the sea has probability 0.4. A search there would find the wreck with 75%. It finds nothing. Find the new probability. Give your answer to 3 significant figures. = 0.142857 ~ 0.0006
+C: [1] The prior describes | the data | *what you believe before the data | the result | the p-value | Then the data change it.
+C: [1] $\text{Beta}(2,8)$ as a prior is like having seen | nothing | *2 successes and 8 failures | 10 successes | 8 of 2 | Compared with an empty start.
+C: [2] With more and more data the posteriors of two people with different (reasonable) priors | drift apart | *come together | stay as they are | become flat | The data outweigh the priors.
+C: [2] "95% probability that $p$ lies in the interval" is correct for | every interval | a confidence interval | *a credible interval | no interval | Here $p$ has a distribution.
+C: [2] Someone gives "homeopathy works" the prior 0. Then | one good study convinces him | *nothing can ever convince him | the Bayes factor is 0 | the posterior is 1 | $0\times$ anything $=0$.
+C: [2] A table of the "safest towns" is led by tiny villages, mostly because | life is healthy there | *small samples vary most | the data are false | the mean is larger there | They also fill the bottom of the table.
+C: [2] A search in the most probable square finds nothing. The probability of the other squares | falls | *rises | stays | becomes 0 | The total must stay 1.
+X: [2] Prior $\text{Beta}(a,b)$, data $h$ successes in $n$ trials. Find the posterior mean. (in a,b,h,n) = (a+h)/(a+b+n)
+X: [2] Old probability $p$, Bayes factor $k$. Find the new probability. (in p,k) = k*p/(k*p+1-p)
+Q: [4] Show that the posterior mean for $\text{Beta}(a,b)$ is a weighted mean of the prior mean and the share $\frac hn$. What happens for large $n$?
++ posterior mean $\frac{a+h}{a+b+n}$ :: a+h|a+b+n
++ $=\frac{a+b}{a+b+n}\cdot\frac a{a+b}+\frac n{a+b+n}\cdot\frac hn$ :: weight|\frac n|n/(a+b+n)|+
++ for large $n$ the weight of the prior goes to 0 :: 0|vanish|disappear
++ mean goes to $\frac hn$ :: h/n|\frac hn|data
+A: The posterior mean is $\frac{a+h}{a+b+n}=\frac{a+b}{a+b+n}\cdot\frac a{a+b}+\frac n{a+b+n}\cdot\frac hn$. The weights add up to 1. The prior counts like $a+b$ observations. For large $n$ its weight goes to 0, and the posterior mean goes to the share $\frac hn$ in the data.
+Q: [3] A friend tosses a coin that you have lent him and gets 5 heads in a row. "It is unfair, $p=\frac1{32}$!" Answer as a Bayesian.
++ prior: trick coins are very rare, your coin came from your pocket :: prior|rare|before|pocket
++ Bayes factor at most 32 :: 32|factor
++ odds e.g. $1:10\,000\to32:10\,000$, still very unlikely :: still|unlikely|odds|small
+A: The data are at most 32 times more likely with a two-headed coin than with a fair one. But before the tosses the odds for a trick coin from my own pocket were perhaps 1 to 10 000. Now they are 32 to 10 000, about 0.3%. So it is still almost surely a fair coin and a lucky run.

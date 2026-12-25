@@ -1,0 +1,492 @@
+# Fresh Beyond, Graphs and Counting.
+
+== gc-1-1
+S: Friends on a social network, wires on a chip, atoms in a molecule, matches in a tournament. Take away everything that does not matter and the same picture is left: dots, and lines between some of them. In 1736 it was a game with bridges. Today, a map of dots and lines decides which page you see first when you search.
+<<<
+## The words
+!def Graph | A set $V$ of **vertices** and a set $E$ of **edges**, each joining two different vertices (at most one edge for each pair). The **degree** $d(v)$ is the number of edges at $v$.
+!thm The handshake lemma | $\sum d(v)=2|E|$. So the number of vertices with odd degree is always even.
+### Proof
+Each edge is counted at both of its ends. The total is even, so there cannot be an odd number of odd terms. $\blacksquare$
+### Worked example 1: impossible parties
+(a) At a party of 9 people, can each shake hands with exactly 5 others? (b) Show that at every party two people have equally many friends there.
+Step 1. (a) $9\cdot5=45$ is odd. Impossible.
+Step 2. (b) With $n$ people the numbers of friends are among $0,1,\dots,n-1$: $n$ values for $n$ people.
+Step 3. But 0 and $n-1$ cannot both occur: the one who knows everybody knows the one who knows nobody. So only $n-1$ values are left, and two people share one.
+!def Paths, cycles, connected | A **path** goes from vertex to vertex along edges without repeating a vertex. A **cycle** comes back to its start. A graph is **connected** if there is a path between any two vertices. A **tree** is connected and has no cycle.
+!thm Trees | For a graph with $n$ vertices these are the same: (1) it is a tree; (2) it is connected with $n-1$ edges; (3) between any two vertices there is exactly one path.
+### Proof
+(1)⇒(2): a tree with $n\ge2$ has a vertex of degree 1 (go along a longest path to its end). Take this leaf off; by induction the rest has $n-2$ edges. (2)⇒(1): if there were a cycle, take away one of its edges. It stays connected. Repeat until you have a tree, with $n-1$ edges by the first part. So nothing was taken away. (1)⇔(3): two different paths between the same ends contain a cycle, and a cycle gives two paths. $\blacksquare$
+## The cheapest net
+!thm Kruskal | To join all places at the smallest cost: go through the edges from the cheapest to the dearest and take each one that does not close a cycle.
+### Proof
+Let $T$ be Kruskal's tree and $S$ a cheapest one that shares as many edges with $T$ as possible. If $S\ne T$, let $e$ be the first edge that Kruskal took and $S$ has not. $S+e$ has a cycle, and in it an edge $f$ that is not in $T$. When Kruskal took $e$, $f$ was still possible, so $e$ is not dearer than $f$. Then $S-f+e$ is just as cheap and shares more with $T$: contradiction. $\blacksquare$
+!fig {"t":"draw","h":240,"e":["line 60 60 200 40 t","line 60 60 100 180 dim","line 200 40 240 150 dim","line 100 180 240 150 t","line 60 60 240 150 dim","line 200 40 360 70 t","line 240 150 360 70 t","line 240 150 390 190 dim","line 360 70 390 190 t","text 128 36 t |4","text 66 126 dim |8","text 234 88 dim |7","text 168 180 t |3","text 138 112 dim |9","text 284 42 t |5","text 312 122 t |6","text 318 186 dim |8","text 392 128 t |2","disc 60 60 7 ink |","disc 200 40 7 ink |","disc 100 180 7 ink |","disc 240 150 7 ink |","disc 360 70 7 ink |","disc 390 190 7 ink |","text 40 52 ink |A","text 200 20 ink |B","text 84 198 ink |C","text 240 176 ink |D","text 378 54 ink |E","text 408 204 ink |F"]} | Six villages. Green is the cheapest net.
+### Worked example 2: run Kruskal
+Work it out for the picture.
+Step 1. Order: EF 2, CD 3, AB 4, BE 5, DE 6, BD 7, AC 8, DF 8, AD 9.
+Step 2. Take EF, CD, AB, BE, DE. None closes a cycle. That is 5 edges for 6 vertices: done.
+Step 3. Cost $2+3+4+5+6=20$.
+## Walks through everything
+!key **Euler walk** (every **edge** once): exists in a connected graph exactly when 0 or 2 vertices are odd. **Hamilton cycle** (every **vertex** once): nobody knows a quick test, and most believe that there is none.
+### Worked example 3: two questions that sound alike
+A snow plough must drive along every street. A postman must stop at each of 30 villages and come home. How hard is each?
+Step 1. Plough: count the degrees. If all are even, a round tour without a repeated street exists and is found at once. If some are odd, pair them up by the shortest repeated ways.
+Step 2. Postman: with 30 villages there are $\frac{29!}2\approx4.4\cdot10^{30}$ round tours. Trying all is hopeless.
+Step 3. Edges: easy. Vertices: as hard as anything we know. That is the travelling salesman.
+!thm Dirac's condition | If $n\ge3$ and each vertex has degree at least $\frac n2$, there is a Hamilton cycle.
+### Worked example 4: a round table
+20 diplomats, each hostile to at most 9 others. Can they sit round a table so that nobody sits next to an enemy?
+Step 1. Join those who get along. Each has at least $19-9=10$ friends.
+Step 2. $10\ge\frac{20}2$. By Dirac there is a cycle through all: the seating plan.
+### Going deeper: the surfer who made a fortune
+In 1998 two students at Stanford asked: which of all web pages about a word is the most important? Take the web as a graph, with arrows for the links. Imagine a surfer who clicks on links at random for ever, and now and then, bored, jumps to any page at all. The share of time that they spend on a page is its importance. So a page matters if pages that matter link to it: this sounds like a circle, but it is a system of linear equations, one for each page, with exactly one solution. It is the eigenvector of a matrix with billions of rows, and you find it by letting the surfer walk about fifty steps. They called it PageRank and offered to sell it for a million dollars. Nobody wanted it. So they founded a company of their own. Its name comes from the number $10^{100}$, a googol, misspelt.
+!exam "Show that it is impossible" with degrees: add them up. If the sum is odd, or a degree does not fit, you are done in one line.
+>>>
+F: \sum d(v)=2|E| :: handshake lemma
+F: |E|=|V|-1 :: a tree
+F: |E|\le\frac{n(n-1)}2 :: at most so many edges
+W: Mixing up Euler (edges) and Hamilton (vertices).
+W: "$n-1$ edges, so it is a tree." Only if it is connected.
+W: Forgetting in Kruskal that you must take the next edge even if it is far from the rest.
+N: [1] A graph has 11 vertices of degree 4. How many edges? = 22 ~ 0.088
+N: [1] How many edges has a tree with 200 vertices? = 199 ~ 0.8
+N: [2] A forest (no cycles) has 50 vertices and 6 pieces. How many edges? = 44 ~ 0.18
+N: [2] A tree has 7 leaves of degree 1, and all other vertices have degree 3. How many vertices has it in all? = 12 ~ 0.048
+N: [2] How many edges must you at least remove from the complete graph on 6 vertices to get a tree? = 10 ~ 0.04
+N: [2] In a league each of 14 teams has played 5 games so far. How many games were there? = 35 ~ 0.14
+N: [2] In the picture edge BE is blocked. Find the new cost of the cheapest net. = 22 ~ 0.088
+N: [2] How many different trees can be drawn on 5 labelled vertices? (Cayley: $n^{n-2}$) = 125 ~ 0.5
+N: [2] A connected graph has 10 odd vertices. How many walks, at least, do you need to draw every edge once? = 5 ~ 0.02
+C: [1] Can a graph have the degrees $3,3,2,2,1$? | yes | *no, the sum is odd | only if connected | only a tree | $11$ is odd.
+C: [1] In a tree with an extra edge there is | no cycle | *exactly one cycle | at least two cycles | no path | The new edge and the one path between its ends.
+C: [2] The complete graph on 7 vertices can be drawn in one stroke, because | it has 21 edges | *all degrees are 6 | it is a tree | 7 is odd and prime | Even degrees, connected.
+C: [2] Kruskal's algorithm may | fail for some graphs | *take edges that are not joined to each other at first | close cycles | need all paths | The pieces grow together at the end.
+C: [2] A graph on 20 vertices has 19 edges and a cycle. Then it is | a tree | *not connected | connected | complete | A connected one with 19 edges is a tree.
+C: [2] To find out if there is a Hamilton cycle | count odd vertices | *no quick method is known | use Kruskal | count the edges | It is one of the famous hard problems.
+C: [2] Two people in a room of six: "among any six there are three who all know each other or three who are all strangers" | is false | *is true for every party of six | is true with probability $\frac12$ | needs 10 people | Take one person: 3 of the 5 are of one kind to them. Look at these three.
+X: [2] How many edges has the complete graph on $n$ vertices? (in n) = n*(n-1)/2
+X: [2] How many edges has a forest with $n$ vertices and $k$ pieces? (in n,k) = n-k
+Q: [4] Prove that every tree with at least 2 vertices has at least 2 leaves.
++ sum of degrees $=2(n-1)$ or longest path :: 2(n-1)|2n-2|longest path
++ all degrees at least 1 :: at least 1|connected|\ge1
++ if at most one leaf, the sum is at least $1+2(n-1)$ :: 2(n-1)+1|at least 2|too large|1+2
++ contradiction :: contradiction|impossible|more than
+A: The degrees add up to $2(n-1)$, and each is at least 1, as the tree is connected. If at most one vertex had degree 1, the sum would be at least $1+2(n-1)$, which is too large. So there are at least two leaves. (Or: both ends of a longest path are leaves.)
+Q: [3] A mouse eats its way through a $3\times3\times3$ cube of 27 pieces of cheese, always from one piece to a neighbour sharing a face. It starts in a corner. Can it end in the centre?
++ colour the pieces like a chess board, 14 and 13 :: 14|13|colour|chess|black
++ corners belong to the 14, centre to the 13 :: corner|centre
++ a path of 27 must start and end in the colour with 14, so no :: no|cannot|impossible|start and end
+A: Colour the pieces black and white like a chess board. The 8 corners have the same colour as the centres of the faces, 14 in all, and the centre of the cube is one of the other 13. On its way the mouse changes colour with each step. A path through all 27 must start and end with the colour that has 14. The centre has the other colour, so it is impossible.
+
+
+== gc-1-2
+S: Twelve exams, and some students sit several of them. How many time slots do you need? Ten people, ten jobs, each can do some of them. Can everybody get one that suits? Two everyday questions. One of them can be answered at once with a wonderful theorem about marriages. The other is so hard that a million dollars is offered for a quick method.
+<<<
+## Colouring
+!def Chromatic number | A **colouring** gives neighbours different colours. $\chi(G)$ is the smallest number of colours that will do.
+!thm Two simple bounds | If $G$ contains $k$ vertices that are all joined to each other (a **clique**), $\chi\ge k$. If every degree is at most $\Delta$, then $\chi\le\Delta+1$.
+### Proof
+The clique needs $k$ colours by itself. For the second: colour one vertex after the other with the first colour that none of its neighbours has. At most $\Delta$ colours are forbidden, so one of $\Delta+1$ is free. $\blacksquare$
+### Worked example 1: exams
+Subjects M, P, C, B, E, H. Somebody sits both in: MP, MC, PC, PB, CB, BE, EH, MH. How many slots?
+Step 1. Draw the graph: an edge means "not at the same time".
+Step 2. M, P, C are a triangle: at least 3.
+Step 3. Slot 1: M, B. Slot 2: P, E. Slot 3: C, H. Check the edges BE, EH, MH, CB, PB: all fine. So 3.
+!thm Two colours | $G$ can be coloured with 2 colours (is **bipartite**) exactly when it has no cycle of odd length.
+### Proof
+Round an odd cycle two colours cannot take turns. If there is none, start anywhere, colour by the distance: even black, odd white. If two neighbours had the same colour, the two shortest paths to the start and the edge would make an odd closed walk, which contains an odd cycle. $\blacksquare$
+### Worked example 2: a graph without triangles that needs many colours
+The cycle with 5 vertices has no triangle. How many colours does it need?
+Step 1. Odd: more than 2. Three are enough: 1, 2, 1, 2, 3.
+Step 2. So $\chi$ can be larger than the largest clique. There are even graphs without triangles with $\chi$ as large as you like (Mycielski 1955). You cannot see from any small part why so many colours are needed.
+## Matchings
+!def Matching | A set of edges no two of which share a vertex. It is **perfect** if every vertex is used.
+!thm Hall's marriage theorem (1935) | In a bipartite graph with sides $X$ and $Y$ there is a matching that uses all of $X$ exactly when each set $S\subseteq X$ has together at least $|S|$ neighbours in $Y$.
+### Proof
+"Only if" is clear: $k$ people need $k$ jobs. "If", by induction on $|X|$. **Case 1:** each proper non-empty $S$ has even $|S|+1$ neighbours. Marry any $x$ to any neighbour. Every other $S$ has lost at most one, so the condition still holds for the rest. **Case 2:** some proper $S$ has exactly $|S|$ neighbours $N$. By induction $S$ can be married into $N$. For a set $T$ in the rest: $S\cup T$ has at least $|S|+|T|$ neighbours, so at least $|T|$ outside $N$. So the condition holds for the rest too, and induction finishes. $\blacksquare$
+!fig {"t":"draw","h":250,"e":["line 130 40 330 40 t","line 130 40 330 95 dim","line 130 95 330 40 dim","line 130 95 330 150 t","line 130 150 330 95 t","line 130 150 330 150 dim","line 130 205 330 95 dim","line 130 205 330 205 t","disc 130 40 7 ink |","disc 130 95 7 ink |","disc 130 150 7 ink |","disc 130 205 7 ink |","disc 330 40 7 ink |","disc 330 95 7 ink |","disc 330 150 7 ink |","disc 330 205 7 ink |","text 92 40 ink |Ann","text 92 95 ink |Ben","text 92 150 ink |Cem","text 92 205 ink |Dana","text 376 40 ink |maths","text 376 95 ink |art","text 376 150 ink |music","text 376 205 ink |sport"]} | Who can teach what. The green lines give everybody a job.
+### Worked example 3: a proof that it cannot work
+Five people, five jobs: A can do 1, 2; B 1, 2; C 2; D 1, 3, 4; E 4, 5. Is there a plan?
+Step 1. Look at A, B, C. Together they can do only 1 and 2.
+Step 2. Three people, two jobs: impossible by Hall. The set $\{A,B,C\}$ is a **certificate**: everybody can check it in a second.
+### Worked example 4: cards on a table
+Deal a pack of 52 cards into 13 heaps of 4. Show that you can always take one card from each heap so that all 13 values occur.
+Step 1. Left side: heaps. Right side: values. Join a heap to the values in it.
+Step 2. Take $k$ heaps: $4k$ cards. Each value occurs only 4 times, so these show at least $k$ values.
+Step 3. Hall's condition holds: there is always a choice. It works for every shuffle. Try it with a friend.
+## Stable pairs
+!def Stable matching | Everyone on both sides ranks the other side. A perfect matching is **stable** if there are no two who are not matched with each other and would both rather have each other.
+!thm Gale and Shapley (1962) | A stable matching always exists. **Method:** each free $x$ asks the best $y$ who has not yet refused. Each $y$ keeps the best offer so far and refuses the others. Repeat.
+### Proof
+Nobody asks twice, so it stops, after at most $n^2$ offers. A $y$ who has once had an offer keeps somebody, and offers only get better. So everybody ends matched. Suppose $x$ prefers $y$ to the own partner. Then $x$ has asked $y$ before and was refused or dropped, so $y$ has somebody better. So $x$ and $y$ do not spoil anything. $\blacksquare$
+### Worked example 5: run it
+A: 1, 2, 3. B: 1, 3, 2. C: 1, 2, 3. And 1: B, C, A. 2: C, A, B. 3: A, B, C. The letters ask.
+Step 1. All ask 1. It keeps B and refuses A and C.
+Step 2. A and C ask 2. It keeps C and refuses A.
+Step 3. A asks 3. Result: B1, C2, A3. A got the last choice, and yet it is stable: 1 and 2 have somebody they like better.
+### Going deeper: kidneys
+The theorem about marriages has saved lives. In America new doctors have been assigned to hospitals by such a method since 1952, about 40 000 a year today. In the 2000s Alvin Roth thought of kidneys. Many patients have a relative who would give one, but the blood types do not match. Perhaps another couple has the opposite problem. Then the first donor gives to the second patient, and the second donor to the first. Draw a graph: couples are vertices, possible exchanges are edges, and now you look for a largest matching. With longer cycles and with chains that begin with a stranger who gives to anybody, more than ten thousand people have received a kidney who would otherwise have waited. In 2012 Roth and Shapley got the Nobel Prize in economics. Gale had died four years before. And who asks matters: the method gives each asker the best partner possible in any stable matching, and each one who is asked the worst.
+!exam To prove "at least $k$ colours", show a clique or an odd cycle. To prove "$k$ are enough", show the colouring. You need both.
+>>>
+F: \text{clique size}\le\chi(G)\le\Delta+1 :: bounds for the number of colours
+F: \text{2 colours}\iff\text{no odd cycle} :: bipartite
+F: |N(S)|\ge|S|\text{ for all }S\subseteq X :: Hall's condition
+W: "No triangle, so two colours will do." The cycle with 5.
+W: Checking Hall's condition for single vertices only.
+W: Taking a matching that cannot be enlarged by adding an edge for a largest one.
+N: [1] Find $\chi$ of the cycle with 9 vertices. = 3 ~ 0.012
+N: [1] Find $\chi$ of the complete graph on 8 vertices. = 8 ~ 0.032
+N: [2] A wheel: a cycle of 7 vertices and a hub joined to all of them. Find $\chi$. = 4 ~ 0.016
+N: [2] How many perfect matchings has the complete graph on 6 vertices? = 15 ~ 0.06
+N: [2] How many perfect matchings has the cycle with 10 vertices? = 2 ~ 0.008
+N: [2] How many different ways are there to colour a path of 5 vertices with 3 given colours? = 48 ~ 0.19
+N: [2] How many ways are there to colour a triangle with 5 given colours? = 60 ~ 0.24
+N: [2] How many edges can a bipartite graph on 14 vertices have at most? = 49 ~ 0.2
+N: [2] In the Gale–Shapley method with 6 people on each side, how many offers are made at most? (each asks each at most once) = 36 ~ 0.14
+C: [1] Every tree with at least 2 vertices has $\chi$ equal to | 1 | *2 | 3 | the number of leaves | No cycles at all.
+C: [1] A chess board as a graph (neighbouring squares joined) is | complete | *bipartite | a tree | not connected | Black and white.
+C: [2] You cut two opposite corners off a chess board. Can the 62 squares be covered with 31 dominoes? | yes | *no, 32 squares are of one colour and 30 of the other | only with luck | yes, by Hall | Each domino takes one of each.
+C: [2] In a bipartite graph every vertex has degree 3. Then | there may be no perfect matching | *there is a perfect matching | $\chi=3$ | it is a tree | $k$ vertices send $3k$ edges to at least $k$ others.
+C: [2] In Gale–Shapley it is better to be | asked | *an asker | the last | it makes no difference | Askers get the best that is possible for them.
+C: [2] A Sudoku is a colouring problem with | 9 vertices | *81 vertices and 9 colours | 81 colours | 27 vertices | An edge for each two cells that must differ.
+C: [2] Every planar graph can be coloured with | 3 colours | *4 colours | 5, but not 4 | 7 | The four colour theorem.
+X: [2] In how many ways can you colour a path of $n$ vertices with $k$ given colours? (in n,k) = k*(k-1)^(n-1)
+X: [2] A bipartite graph has all degrees $r$ on both sides and $n$ vertices on each side. How many edges has it? (in n,r) = n*r
+Q: [4] In a tournament day $n$ teams each play $r$ given games ($r\ge1$) against teams of the other league, with $n$ teams in each league. Show that the games can be played in $r$ rounds, with each team playing once in each round.
++ bipartite graph, all degrees $r$ :: bipartite|degree|graph
++ $k$ teams have $rk$ games, going to at least $k$ opponents: Hall holds :: Hall|rk|k r|at least k
++ perfect matching = one round :: perfect matching|round
++ remove it: all degrees $r-1$; repeat :: remove|r-1|repeat|induction
+A: Take teams as vertices and games as edges: a bipartite graph in which all degrees are $r$. Any $k$ teams of one league have $rk$ games. Each opponent takes part in at most $r$ of them, so there are at least $k$ opponents. By Hall there is a perfect matching: the first round. Take it away. Now all degrees are $r-1$, and we repeat until no game is left, after $r$ rounds.
+Q: [3] Explain why Hall's theorem is more useful than a computer that only says "impossible".
++ it gives a set $S$ with too few neighbours :: set|too few|neighbour
++ anybody can check it :: check|verify|see
++ shows what must be changed :: change|repair|train|why|reason
+A: If no plan exists, Hall's theorem says that there is a group with too few possible jobs among them. This group is a proof that everybody can check at once. And it shows where the problem lies: somebody in just this group has to learn something new, or a job must be opened up for them.
+
+
+== gc-2-1
+S: Ten people put their hats in a box and each takes one out blindly. How likely is it that nobody gets their own? With ten thousand people? The answer is nearly the same, about 37%, and the number $e$ jumps out of the hat. Counting is the oldest part of mathematics. The art is not to do it.
+<<<
+## Two views of the same thing
+!key Count one set in two ways, and you have an equation. Match two sets one to one, and they are equally large.
+!thm Pascal, told as a story | $\binom nk=\binom{n-1}{k-1}+\binom{n-1}k$, and $\sum_k\binom nk=2^n$, and $\sum_k\binom nk^2=\binom{2n}n$.
+### Proof
+(1) A team of $k$ from $n$ people contains Anna or not. (2) Each person comes or not. (3) Choose $n$ from $n$ women and $n$ men: $k$ women and $n-k$ men, in $\binom nk\binom n{n-k}=\binom nk^2$ ways. $\blacksquare$ No calculation anywhere.
+### Worked example 1: sweets in a bag
+In how many ways can you choose 10 sweets of 4 kinds, if only the numbers of each kind matter?
+Step 1. Write a choice as stars and bars: $\star\star\star|\star\star||\star\star\star\star\star$ means $3,2,0,5$.
+Step 2. Ten stars and 3 bars: 13 places, choose 3 for the bars.
+Step 3. $\binom{13}3=286$. In general $\binom{n+k-1}{k-1}$ for $x_1+\dots+x_k=n$ with $x_i\ge0$.
+### Worked example 2: walks that stay above
+You go $n$ steps up and $n$ steps down and may never get below the start. In how many ways?
+Step 1. All: $\binom{2n}n$. Subtract the bad ones, which reach $-1$.
+Step 2. Take a bad walk and **mirror** everything after it first reaches $-1$. It then ends at $-2$ instead of 0. This matches the bad walks one to one with all walks that end at $-2$: $\binom{2n}{n+1}$.
+Step 3. $C_n=\binom{2n}n-\binom{2n}{n+1}=\frac1{n+1}\binom{2n}n$: the **Catalan numbers** $1,1,2,5,14,42,\dots$ They also count brackets, binary trees, and ways to cut a polygon into triangles.
+!fig {"t":"chart","x":[0,10.6],"y":[-4.6,2.6],"h":330,"xt":[[10,"10"]],"yt":[[1,"1"],[-1,"−1"],[-2,"−2"]],"c":[{"f":"-1","col":"dim","dash":1,"to":10.2},{"f":"x","from":0,"to":1,"col":"t"},{"f":"2-x","from":1,"to":3,"col":"t"},{"f":"x-4","from":3,"to":6,"col":"t"},{"f":"8-x","from":6,"to":7,"col":"t"},{"f":"x-6","from":7,"to":8,"col":"t"},{"f":"10-x","from":8,"to":10,"col":"t"},{"f":"2-x","from":3,"to":6,"col":"red","dash":1},{"f":"x-10","from":6,"to":7,"col":"red","dash":1},{"f":"4-x","from":7,"to":8,"col":"red","dash":1},{"f":"x-12","from":8,"to":10,"col":"red","dash":1}],"pts":[{"x":3,"y":-1,"col":"red"}]} | From the first touch of $-1$ on, mirror the walk. Now it ends two lower.
+## Too much, too little, too much
+!thm Inclusion and exclusion | $|A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|$, and so on with changing signs.
+### Proof
+A thing that lies in exactly $m\ge1$ of the sets is counted $\binom m1-\binom m2+\binom m3-\dots=1-(1-1)^m=1$ time. $\blacksquare$
+### Worked example 3: nobody gets their own hat
+Step 1. Let $A_i$: person $i$ gets the own hat. For $k$ given people there are $(n-k)!$ ways to share out the rest.
+Step 2. $D_n=n!-\binom n1(n-1)!+\binom n2(n-2)!-\dots=n!\left(1-\frac1{1!}+\frac1{2!}-\dots\pm\frac1{n!}\right)$.
+Step 3. $D_4=24\left(1-1+\frac12-\frac16+\frac1{24}\right)=9$.
+Step 4. The probability $\frac{D_n}{n!}$ goes to $\frac1e=0.368$, and for $n=10$ it agrees to seven places. The number of guests hardly matters.
+### Worked example 4: how many are prime to 60?
+Step 1. Take away the multiples of 2, 3, 5: $30+20+12=62$.
+Step 2. Put back multiples of 6, 10, 15: $10+6+4=20$. Take away those of 30: 2.
+Step 3. $60-62+20-2=16$. This is $\varphi(60)$.
+## Pigeons
+!thm The pigeonhole principle | If more than $kn$ things go into $n$ boxes, some box holds more than $k$.
+### Worked example 5: four quick wins
+(a) In London two people have the same number of hairs. (b) Of any 5 points in a square of side 2, two are at most $\sqrt2$ apart. (c) Of any $n+1$ numbers from $1,\dots,2n$, one divides another.
+Step 1. (a) At most a few hundred thousand hairs, millions of people.
+Step 2. (b) Cut the square into 4 squares of side 1. Two points share one, and its diagonal is $\sqrt2$.
+Step 3. (c) Write each as $2^a\cdot m$ with $m$ odd. There are only $n$ odd numbers below $2n$. So two share the same $m$, and the smaller divides the larger.
+### Going deeper: complete chaos is impossible
+Among six people there are always three who know each other or three who are strangers. For four instead of three you need 18 people. For five, nobody knows: at least 43 and at most 46. Paul Erdős said: suppose aliens land and ask for the number for five, or they will destroy the Earth. Then we should put all our computers and mathematicians to work. But if they ask for **six**, we should attack the aliens. That such a number exists at all is a theorem of Frank Ramsey, from 1930; he died that year, at twenty-six. Its message goes far beyond parties: in every large enough heap of chaos there is some perfect order. Look at enough stars and you will find a cross, a lion, a plough. It says nothing about the stars.
+!exam Before you count, ask: does the order matter? May things repeat? Then test your formula with a case so small that you can list it.
+>>>
+F: \binom{n+k-1}{k-1} :: solutions of $x_1+\dots+x_k=n$, $x_i\ge0$
+F: C_n=\frac1{n+1}\binom{2n}n :: Catalan numbers
+F: D_n=n!\sum_{k=0}^n\frac{(-1)^k}{k!}\approx\frac{n!}e :: nobody gets their own
+W: Counting ordered choices when the order does not matter.
+W: Stopping inclusion and exclusion after two steps.
+W: Using pigeons without saying what the boxes are.
+N: [1] In how many ways can 5 people stand in a queue if Anna must be first? = 24 ~ 0.096
+N: [2] How many solutions has $x+y+z=12$ with whole $x,y,z\ge0$? = 91 ~ 0.36
+N: [2] And with $x,y,z\ge1$? = 55 ~ 0.22
+N: [2] Find $D_5$. = 44 ~ 0.18
+N: [2] How many numbers from 1 to 1000 are divisible by 3 or 5? = 467 ~ 1.9
+N: [2] In how many ways can you cut a hexagon into triangles by diagonals that do not cross? = 14 ~ 0.056
+N: [2] How many different words can you make from the letters of BANANA? = 60 ~ 0.24
+N: [2] How many cards must you draw from a pack (52) to be sure of 3 of the same suit? = 9 ~ 0.036
+N: [2] How many maps from a set of 5 onto a set of 3 are there (every element is reached)? = 150 ~ 0.6
+C: [1] $\binom{10}3=\binom{10}7$, because | they are both 120 by chance | *choosing 3 to go is choosing 7 to stay | $3\cdot7=21$ | 10 is even | A one to one match.
+C: [1] 13 people. Then surely | two were born on the same day | *two were born in the same month | all months occur | two have the same birthday | 12 boxes.
+C: [2] $\sum_kk\binom nk=n2^{n-1}$ counts | subsets | *teams with a captain | pairs | walks | Choose the team, then the captain; or first the captain, then who else comes.
+C: [2] For 100 guests the probability that nobody gets the own hat is about | 0 | 1 | *0.37 | 0.01 | $\frac1e$.
+C: [2] Something lies in 4 of the sets. Inclusion and exclusion counts it | 4 times | *$4-6+4-1=1$ time | 0 times | 15 times | As it should.
+C: [2] In any group of 6 numbers two have a difference divisible by | 6 | *5 | 7 | 4 and 9 | Five remainders, six numbers.
+C: [2] The number of ways to write correct brackets with 3 pairs is | 3 | *5 | 6 | 14 | ((())), (()()), (())(), ()(()), ()()().
+X: [2] How many ways are there to share $n$ equal coins among 3 children (some may get none)? (in n) = (n+1)*(n+2)/2
+X: [2] How many subsets of $\{1,\dots,n\}$ contain 1 and do not contain 2? (in n) = 2^(n-2)
+Q: [4] Prove $\sum_{k}k\binom nk=n2^{n-1}$ by counting in two ways.
++ count teams with a captain chosen from the team :: captain|leader|team
++ team of size $k$: $\binom nk$, captain $k$ ways :: binom|k ways|k
++ or first the captain, $n$ ways :: n ways|first
++ the others come or not: $2^{n-1}$ :: 2^{n-1}|2^(n-1)
+A: Count the teams with a captain that can be made from $n$ people. First way: choose $k$ people, $\binom nk$ ways, then one of them as captain, $k$ ways, and add over all $k$. Second way: choose the captain first, $n$ ways, then each of the other $n-1$ people comes or not, $2^{n-1}$ ways. Both count the same thing.
+Q: [3] In a chess club of 20 members, any two have played at most once. Show that two members have played equally many games.
++ possible numbers $0,\dots,19$ :: 0|19
++ 0 and 19 cannot both occur :: both|cannot
++ 19 values for 20 people :: pigeon|19|two
+A: Each has played between 0 and 19 games. But if someone has played 19, against everyone, nobody has played 0. So at most 19 different numbers occur, for 20 members. By the pigeonhole principle two of them share a number.
+
+
+== gc-2-2
+S: How many ways are there to pay one euro with coins? How many trees with a thousand branchings? Take the whole endless sequence of answers and hang it on a line, as the coefficients of one power series. Then a question about counting becomes a question about algebra, and you can solve it with tools you have known for years.
+<<<
+## The idea
+!def Generating function | For a sequence $a_0,a_1,a_2,\dots$: $\;A(x)=a_0+a_1x+a_2x^2+\dots$ The powers of $x$ are only clothes pegs. We never ask whether it converges.
+Two facts to start with: $\;\dfrac1{1-x}=1+x+x^2+\dots\;$ and $\;\dfrac1{(1-x)^k}=\sum\binom{n+k-1}{k-1}x^n$.
+!key **Multiply** when you combine choices: the coefficient of $x^n$ in $A(x)B(x)$ is $\sum_ka_kb_{n-k}$: all ways to share out $n$ between the two.
+### Worked example 1: coins
+In how many ways can you pay 10 cents with coins of 1, 2 and 5?
+Step 1. Ones: $\frac1{1-x}$. Twos: $1+x^2+x^4+\dots=\frac1{1-x^2}$. Fives: $\frac1{1-x^5}$. We want the coefficient of $x^{10}$ in the product.
+Step 2. Ones and twos for $n$ cents: $\left\lfloor\frac n2\right\rfloor+1$ ways.
+Step 3. Fives 0, 1, 2 leave 10, 5, 0: $6+3+1=10$ ways.
+### Worked example 2: strange dice
+Two ordinary dice give the sum $n$ in as many ways as the coefficient in $(x+x^2+\dots+x^6)^2$. Are there other dice with the same chances?
+Step 1. $x+\dots+x^6=x(1+x)(1+x+x^2)(1-x+x^2)$.
+Step 2. Share the factors out differently: $x(1+x)(1+x+x^2)=x+2x^2+2x^3+x^4$, and $x(1+x)(1+x+x^2)(1-x+x^2)^2=x+x^3+x^4+x^5+x^6+x^8$.
+Step 3. Dice with $1,2,2,3,3,4$ and $1,3,4,5,6,8$. All sums have the usual chances! George Sicherman found them in 1978, and they are the only ones.
+## Recursions
+### Worked example 3: Fibonacci in one line
+$F_0=0,\;F_1=1,\;F_n=F_{n-1}+F_{n-2}$. Find a formula.
+Step 1. Multiply by $x^n$ and add: $F(x)-x=xF(x)+x^2F(x)$, so $F(x)=\frac x{1-x-x^2}$.
+Step 2. $1-x-x^2=(1-\varphi x)(1-\psi x)$ with $\varphi,\psi=\frac{1\pm\sqrt5}2$. Partial fractions: $F(x)=\frac1{\sqrt5}\left(\frac1{1-\varphi x}-\frac1{1-\psi x}\right)$.
+Step 3. Read off: $F_n=\frac{\varphi^n-\psi^n}{\sqrt5}$. Since $|\psi|<1$, $F_n$ is $\frac{\varphi^n}{\sqrt5}$ rounded.
+Step 4. $F_{20}$: $\frac{1.618^{20}}{2.236}=6770$: 6765.
+!thm Linear recursions | For $a_n=pa_{n-1}+qa_{n-2}$ solve $r^2=pr+q$. If $r\ne s$ are the zeros: $a_n=Ar^n+Bs^n$. If they are equal: $a_n=(A+Bn)r^n$.
+### Worked example 4: tiles
+In how many ways can you lay a $2\times n$ path with tiles of $1\times2$ if there are also square $2\times2$ tiles?
+Step 1. Look at the left end: one upright tile leaves $n-1$; two lying ones or one square leave $n-2$: $a_n=a_{n-1}+2a_{n-2}$, $a_0=a_1=1$.
+Step 2. $r^2=r+2$: $r=2,-1$. $a_n=A2^n+B(-1)^n$ with $A+B=1$, $2A-B=1$: $A=\frac23,\;B=\frac13$.
+Step 3. $a_n=\frac{2^{n+1}+(-1)^n}3$. Check: $1,1,3,5,11$. $\checkmark$ $a_{10}=\frac{2048+1}3=683$.
+### Worked example 5: trees
+Let $C(x)$ count binary trees by the number $n$ of nodes. Find the numbers.
+Step 1. A tree is empty, or it is a node with a left and a right tree: $C=1+xC^2$.
+Step 2. A quadratic: $C=\frac{1-\sqrt{1-4x}}{2x}$ (minus, because $C(0)=1$).
+Step 3. Newton's binomial series gives $C_n=\frac1{n+1}\binom{2n}n$: Catalan again. A sentence about trees has turned into a quadratic equation.
+## Partitions
+!thm Euler's surprise | The number of ways to write $n$ as a sum of **odd** numbers equals the number of ways with **different** numbers.
+### Proof
+Different: $\prod_k(1+x^k)$. Odd: $\prod_{k\text{ odd}}\frac1{1-x^k}$. Now $1+x^k=\frac{1-x^{2k}}{1-x^k}$, so $\prod_k(1+x^k)=\frac{(1-x^2)(1-x^4)(1-x^6)\cdots}{(1-x)(1-x^2)(1-x^3)\cdots}$. All even factors cancel. The odd ones are left below the line. $\blacksquare$
+Check $n=5$: odd $5,\;3+1+1,\;1+1+1+1+1$; different $5,\;4+1,\;3+2$. Three each.
+### Going deeper: the man who knew infinity
+The number $p(n)$ of all ways to write $n$ as a sum grows slowly at first: $p(5)=7$, $p(10)=42$. But $p(100)=190\,569\,292$, and $p(200)$ is about four million million. In 1918 Hardy and Ramanujan found a formula for it: $p(n)\approx\frac1{4n\sqrt3}e^{\pi\sqrt{2n/3}}$. How on earth do $\pi$ and $e$ get into adding up whole numbers? Srinivasa Ramanujan had been a clerk in Madras without a degree. In 1913 he sent Hardy a letter with a hundred formulas, without proofs. Hardy looked at them for an evening. Some he knew, some he could prove, and some "defeated me completely; I had never seen anything in the least like them before." They must be true, he said, because nobody would have had the imagination to invent them. Ramanujan also noticed that $p(5n+4)$ is always divisible by 5. Why? People are still finding new reasons.
+!exam Recursion: write the characteristic equation, solve it, find $A,B$ from the first two values, and **test** $n=2$ before you go on.
+>>>
+F: \frac1{(1-x)^k}=\sum_n\binom{n+k-1}{k-1}x^n :: choose with repeats
+F: a_n=pa_{n-1}+qa_{n-2}\;\to\;r^2=pr+q :: characteristic equation
+F: F_n=\frac1{\sqrt5}\left(\varphi^n-\psi^n\right) :: Fibonacci numbers
+W: Adding series when the choices are combined. Combine means multiply.
+W: Forgetting the starting terms when you turn a recursion into an equation for $A(x)$.
+W: Using $Ar^n+Br^n$ for a double zero.
+N: [2] In how many ways can you pay 20 cents with coins of 1, 2 and 5? = 29 ~ 0.12
+N: [2] $a_n=5a_{n-1}-6a_{n-2}$, $a_0=1$, $a_1=4$. Find $a_5$. = 454 ~ 1.8
+N: [2] $a_n=4a_{n-1}-4a_{n-2}$, $a_0=1$, $a_1=6$. Find $a_4$. = 144 ~ 0.58
+N: [2] Find the coefficient of $x^7$ in $\frac1{(1-x)^3}$. = 36 ~ 0.14
+N: [2] Find the coefficient of $x^6$ in $\frac1{1-2x}$. = 64 ~ 0.26
+N: [2] How many partitions has 6? = 11 ~ 0.044
+N: [2] In how many ways can you climb 10 stairs with steps of 1 or 2? = 89 ~ 0.36
+N: [2] How many words of length 8 from A and B contain no two A's next to each other? = 55 ~ 0.22
+N: [2] In how many ways do three dice give the sum 10? = 27 ~ 0.11
+C: [1] $\frac1{1-x^2}$ belongs to the sequence | $1,1,1,1$ | *$1,0,1,0,1$ | $1,2,3,4$ | $0,1,0,1$ | Only even powers.
+C: [1] $\frac x{(1-x)^2}$ belongs to | $1,1,1$ | *$0,1,2,3,4$ | $1,4,9$ | $0,1,3,6$ | $\sum nx^n$.
+C: [2] Multiplying $A(x)$ by $\frac1{1-x}$ gives the sequence of | squares | *partial sums $a_0+\dots+a_n$ | differences | products | All $b_k=1$.
+C: [2] The ratio $\frac{F_{n+1}}{F_n}$ goes to | 1 | 2 | *$\varphi$ | $\sqrt5$ | The term with $\psi$ dies out.
+C: [2] $a_n=2a_{n-1}+1$, $a_0=0$ gives | $2^n$ | *$2^n-1$ | $2n-1$ | $n^2$ | The Tower of Hanoi: $1,3,7,15$.
+C: [2] A sequence with $A(x)=\frac{1}{1-3x}+\frac2{1+x}$ grows like | $2^n$ | *$3^n$ | $n$ | $(-1)^n$ | $a_n=3^n+2(-1)^n$.
+C: [2] $\prod_{k}\frac1{1-x^k}$ counts | subsets | *all partitions of $n$ | primes | trees | How many ones, how many twos, and so on.
+X: [2] Find a formula for the $n$th term of $\frac1{(1-x)^2}$. (in n) = n+1
+X: [2] $a_n=3a_{n-1}-2a_{n-2}$ with $a_0=0$, $a_1=1$. Find $a_n$. (in n) = 2^n-1
+Q: [4] Find the number of ways to share $n$ apples among Anna, Ben and Cleo if Ben wants an even number and Cleo at most one.
++ Anna $\frac1{1-x}$, Ben $\frac1{1-x^2}$, Cleo $1+x$ :: 1+x|1-x^2
++ product $\frac{1+x}{(1-x)(1-x^2)}$ :: product|multiply
++ $=\frac1{(1-x)^2}$ :: (1-x)^2
++ coefficient $n+1$ :: n+1
+A: Anna: $\frac1{1-x}$. Ben: $\frac1{1-x^2}$. Cleo: $1+x$. The product is $\frac{1+x}{(1-x)(1-x)(1+x)}=\frac1{(1-x)^2}$, and the coefficient of $x^n$ is $n+1$. (Indeed Ben and Cleo together can have any number, in just one way.)
+Q: [3] Show that $F_1+F_2+\dots+F_n=F_{n+2}-1$.
++ $F_k=F_{k+2}-F_{k+1}$ :: F_{k+2}|difference|F_k|induction
++ sum collapses :: collaps|telescop|cancel|induction
++ $F_{n+2}-F_2=F_{n+2}-1$ :: F_2|-1
+A: $F_k=F_{k+2}-F_{k+1}$. Add this up for $k=1,\dots,n$: all terms in the middle cancel, and $F_{n+2}-F_2=F_{n+2}-1$ is left.
+
+
+== gc-3-1
+S: How can you prove that something exists without ever showing it, and without knowing how to find it? Toss coins. If a random choice works with a probability larger than zero, then a good choice **must** exist. Paul Erdős made this joke into one of the sharpest tools of mathematics. It also explains why you are six handshakes away from everybody on Earth.
+<<<
+## If chance can do it, it can be done
+!key Two principles. (1) If a random object has the property with probability $>0$, some object has it. (2) If the mean of a random number is $m$, some case gives at least $m$, and some at most $m$.
+!thm Expectation adds up | $E(X_1+\dots+X_n)=E(X_1)+\dots+E(X_n)$, **even if they depend on each other**.
+### Worked example 1: a generous split
+Show that every graph with $m$ edges can have its vertices split into two teams so that at least $\frac m2$ edges run between the teams.
+Step 1. Toss a coin for each vertex.
+Step 2. An edge runs between the teams with probability $\frac12$. So on average $\frac m2$ edges do.
+Step 3. Some split gives at least the average. $\blacksquare$ We have not said which one.
+### Worked example 2: tournaments where nobody is safe
+In a tournament each two of $n$ players play, without draws. Is there one in which for any two players there is a third who has beaten both?
+Step 1. Toss a coin for each game. For a given pair, a third player beats both with probability $\frac14$. That none of the $n-2$ others does: $\left(\frac34\right)^{n-2}$.
+Step 2. The expected number of bad pairs is $\binom n2\left(\frac34\right)^{n-2}$.
+Step 3. For $n=21$: $210\cdot0.75^{19}=0.888$. Below 1! So some tournament has no bad pair.
+Step 4. (In fact 7 players are enough. The method gives existence, not the best.)
+!thm Erdős 1947 | If $\binom nk2^{1-\binom k2}<1$, then there is a party of $n$ people without $k$ mutual friends and without $k$ mutual strangers.
+### Proof
+Toss a coin for each pair. A given group of $k$ is all friends or all strangers with probability $2\cdot2^{-\binom k2}$. There are $\binom nk$ groups, so the expected number of bad ones is below 1, and some party has none. $\blacksquare$ So the Ramsey number is larger than $2^{k/2}$. In more than seventy years nobody has been able to **show** a party nearly as good as the one we just proved to exist.
+## Random networks
+!def G(n, p) | Take $n$ vertices and draw each possible edge with probability $p$, independently. The mean degree is $c=(n-1)p\approx np$.
+!thm The giant | If $c<1$, all pieces are small (about $\ln n$). If $c>1$, one giant piece appears that holds a fixed share $S$ of all vertices, where $S=1-e^{-cS}$.
+### Proof
+(Idea.) Let $u$ be the probability that a vertex is **not** in the giant piece. Then none of its neighbours is. With each of the others it has an edge with probability $\frac cn$: $u=\left(1-\frac cn(1-u)\right)^n\to e^{-c(1-u)}$. Put $S=1-u$. For $c\le1$ only $S=0$ solves it. For $c>1$ there is a second solution. $\blacksquare$
+!fig {"t":"chart","x":[0,4.2],"y":[0,1.12],"h":290,"lx":"mean number of friends c","ly":"share in the giant","xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"]],"yt":[[0.5,"0.5"],[1,"1"]],"c":[{"f":"0","to":1,"col":"t"},{"f":"1-exp(-x*(1-exp(-x*(1-exp(-x*(1-exp(-x*(1-exp(-x*(1-exp(-x*(1-exp(-x*(1-exp(-x*(1-exp(-x*(1-exp(-x*(1-exp(-x*(1-exp(-x*(1-exp(-x*(1-exp(-x*(2*(x-1)/x^2))))))))))))))))))))))))))))","from":1.01,"col":"t"}]} | At one friend each the world suddenly hangs together.
+### Worked example 3: how large is the giant?
+Everybody has 2 friends on average, drawn at random. Which share is in the giant piece?
+Step 1. Solve $S=1-e^{-2S}$ by repeating: start with $0.8$: $0.7981,\;0.7974,\dots$
+Step 2. $S\approx0.797$. With only two friends on average four fifths of all people are connected.
+Step 3. For $c=1.1$ it is only 18%. The change at 1 is as sudden as freezing.
+### Worked example 4: six handshakes
+8 billion people, each knows 100 others (at random). How many steps between two?
+Step 1. After $d$ steps you reach about $100^d$ people.
+Step 2. $100^d=8\cdot10^9$: $d=\frac{\ln(8\cdot10^9)}{\ln100}=4.95$.
+Step 3. Five steps. Real friends are not random: they know each other. But Watts and Strogatz showed in 1998 that a few random long-range friendships are enough to make the world small.
+## Epidemics are giants
+!key If each sick person infects $R_0$ others on average, "an epidemic breaks out" is "a giant piece exists": it needs $R_0>1$. The share that is infected in the end solves the same equation $S=1-e^{-R_0S}$.
+### Worked example 5: how many must be vaccinated?
+$R_0=3$. How many must be immune to stop it?
+Step 1. If a share $v$ is immune, each infects $R_0(1-v)$.
+Step 2. This is below 1 for $v>1-\frac1{R_0}=\frac23$.
+Step 3. For measles $R_0\approx15$: 93%. That is why a small number of people who refuse is enough to bring measles back.
+### Going deeper: "My brain is open"
+Paul Erdős had no home, no job, no money and one half-empty suitcase. For fifty years he travelled from one mathematician to the next, stood at the door and said: "My brain is open." After a few days, a proof or two and too much coffee, he went on. "A mathematician is a machine for turning coffee into theorems." He wrote about 1500 papers with more than 500 people. So mathematicians make a graph: vertices are people, edges are papers together. Your distance to him is your **Erdős number**. Most have less than 8. Einstein has 2. Actors have the same game with Kevin Bacon. Erdős said that God keeps a Book in which all the most beautiful proofs are written down. You need not believe in God, he said, but you should believe in the Book. The proof with coins is surely in it.
+!exam For the probabilistic method write three sentences: what is chosen at random, the expected number of **bad** things, and "it is below 1, so some choice has none".
+>>>
+F: E(X_1+\dots+X_n)=\sum E(X_i) :: always, also without independence
+F: S=1-e^{-cS} :: share of the giant piece
+F: v>1-\frac1{R_0} :: how many must be immune
+W: Multiplying probabilities of events that depend on each other.
+W: "It exists with probability 0.3." It exists. It is found with probability 0.3.
+W: Taking the average for something that happens in every case.
+N: [2] A graph with 37 edges: at least how many edges can you surely put between two teams? = 19 ~ 0.076
+N: [2] 23 people. Find the expected number of pairs with the same birthday. Give your answer to 3 significant figures. = 0.693151 ~ 0.0006
+N: [2] $n$ hats are given back at random. Find the expected number of people who get their own. = 1 ~ 0.004
+N: [2] $G(n,p)$ with $n=501$, $p=0.004$. Find the mean degree. = 2 ~ 0.008
+N: [2] Find the share $S$ for $c=3$, to 2 decimal places at least. Give your answer to 3 significant figures. = 0.9405 ~ 0.0006
+N: [2] $R_0=5$. Which share must be immune? = 0.8 ~ 0.0032
+N: [2] How many steps for 10 million people with 50 random friends each? (Give the number without rounding.) Give your answer to 3 significant figures. = 4.12014 ~ 0.006
+N: [2] You collect 6 different toys, one random toy in each packet. Find the expected number of packets until you have all. = 14.7 ~ 0.059
+N: [2] A random tournament with 4 players: find the expected number of players who win all 3 games. = 0.5 ~ 0.002
+C: [1] If the expected number of bad things is 0.4, then | there are none | *there is a choice without any | there are always some | 40% are bad | Numbers of things are whole.
+C: [1] A giant piece appears in $G(n,p)$ when the mean degree passes | 0 | *1 | 2 | $\ln n$ | On average more than one new contact.
+C: [2] Linearity of expectation needs independence | always | *never | for large $n$ | for coins | That is why it is so strong.
+C: [2] For $G(n,p)$ to be **connected** as a whole, the mean degree must be about | 1 | 2 | *$\ln n$ | $n$ | As long as somebody has no friend at all, it is not connected.
+C: [2] $\binom n32^{-3}\cdot2$ is the expected number of | triangles | *triangles that are all friends or all strangers | edges | pairs | For $n=6$: 5.
+C: [2] A disease has $R_0=2$. In the end, without any measures, about how many are infected? | 50% | *80% | 100% | 20% | $S=1-e^{-2S}$. More than the 50% at which it begins to fall, because it overshoots.
+C: [2] Your friends have more friends than you have, on average, because | you are shy | *people with many friends are in many friend lists | of a mistake | graphs are trees | They are counted more often.
+X: [2] Find the expected number of heads-heads pairs of neighbours in $n$ tosses in a row. (in n) = (n-1)/4
+X: [2] Find the expected number of triangles in $G(n,p)$. (in n,p) = n*(n-1)*(n-2)/6*p^3
+Q: [4] Ten points in the plane. Show that you can cover them with coins of radius 1 that do not overlap. (Coins laid like a honeycomb cover $\frac\pi{2\sqrt3}=0.9069$ of the plane.)
++ lay the honeycomb pattern at random :: random|shift
++ each point is covered with probability $0.9069$ :: 0.9|probability
++ expected number of covered points $9.069$ :: 9.069|9.07|expected|average
++ more than 9, so some position covers all 10 :: more than 9|>9|> 9|all 10|all ten
+A: Lay the honeycomb of coins at a random position. Each point is covered with probability $0.9069$. So the expected number of covered points is $9.069$. As this is more than 9, some position covers more than 9 points, that is all 10. Leave out the coins that cover nothing.
+Q: [3] Explain in simple words why a vaccination also protects people who cannot be vaccinated.
++ each sick person meets fewer who can catch it :: fewer|less|meet|infect
++ if each infects fewer than one, the chain dies out :: less than one|below 1|<1|dies out|stops
++ so the disease does not reach them :: reach|protect|never
+A: If most people around are immune, a sick person infects on average less than one other. Then each chain of infections dies out after a few steps. So the disease hardly ever reaches those who cannot be vaccinated, such as newborn babies: the others stand round them like a wall.
+
+
+== gc-3-2
+S: Water through pipes, data through cables, cars out of a city before a storm. How much can get from here to there? You could send more and more until nothing fits. But how do you know that it is really the most? The answer is one of the loveliest theorems of the twentieth century: the largest flow equals the narrowest bottleneck. Always.
+<<<
+## Flows and cuts
+!def Flow | In a network with arrows, each with a **capacity**, a **flow** from the source $s$ to the sink $t$ gives each arrow a number between 0 and its capacity, such that at every other vertex as much goes in as comes out. Its **value** is what leaves $s$.
+!def Cut | Split the vertices into a side $S$ with $s$ and a side $T$ with $t$. The **capacity of the cut** is the sum of the capacities of all arrows from $S$ to $T$.
+Whatever flows from $s$ to $t$ must cross every cut. So every flow is at most as large as every cut.
+!thm Max-flow min-cut (Ford and Fulkerson 1956) | The largest flow has the same value as the smallest cut.
+### Proof
+Take a largest flow. Let $S$ be all vertices that can still be reached from $s$ along arrows with room to spare, or **backwards** along arrows that carry something (send less there). If $t$ were in $S$, we could push a little more along this path: but the flow was largest. So $t\notin S$. Each arrow out of $S$ is full, and each arrow into $S$ is empty, for otherwise its other end would be in $S$ too. So the flow across is exactly the capacity of this cut. $\blacksquare$
+!fig {"t":"draw","h":300,"e":["arrow 66 135 172 62 t","arrow 66 135 172 208 t","arrow 188 62 292 62 t","arrow 188 208 292 208 t","arrow 180 72 180 198 dim","arrow 188 66 294 200 t","arrow 308 62 414 128 t","arrow 308 208 414 142 t","disc 60 135 9 ink |","disc 180 62 9 ink |","disc 180 208 9 ink |","disc 300 62 9 ink |","disc 300 208 9 ink |","disc 420 135 9 ink |","text 36 135 ink |s","text 444 135 ink |t","text 180 40 ink |A","text 180 232 ink |B","text 300 40 ink |C","text 300 232 ink |D","text 106 86 t |10/10","text 106 188 t |5/8","text 216 46 t |6/6","text 216 226 t |5/5","text 160 135 dim |0/3","text 268 128 t |4/4","text 378 82 t |6/9","text 380 194 t |9/10","dash 246 14 246 256 red","text 246 274 red |cut: 6 + 4 + 5 = 15"]} | Flow and capacity on each arrow. The flow is 15, and the red cut proves that no more is possible.
+### Worked example 1: find the largest flow
+Take the network of the picture, empty at first.
+Step 1. Path $s\,A\,C\,t$: smallest capacity 6. Send 6.
+Step 2. Path $s\,A\,D\,t$: $sA$ has 4 left, $AD$ 4, $Dt$ 10. Send 4.
+Step 3. Path $s\,B\,D\,t$: 8, 5, 6 left: send 5. Total 15.
+Step 4. Can we go on? From $s$ we reach $B$ (3 left), and nothing else: $BD$ is full, and $AB$ points the other way and is empty. So $S=\{s,B\}$, with $sA=10$ and $BD=5$: 15. $\checkmark$ (There are two smallest cuts here.)
+### Worked example 2: undo a bad choice
+$s\to A$ 1, $s\to B$ 1, $A\to B$ 1, $A\to t$ 1, $B\to t$ 1. Someone sent 1 along $s\,A\,B\,t$. Improve it.
+Step 1. No path of free arrows is left: $sA$, $AB$ and $Bt$ are full.
+Step 2. Go $s\to B$ (free), then **backwards** along $A\to B$ (take its unit back), then $A\to t$.
+Step 3. Now $AB$ carries 0, and the flow is 2. Going back along an arrow is an apology. It makes the method safe against every early mistake.
+!key If all capacities are whole numbers, there is a largest flow in whole numbers. That is what makes flows useful for questions about people, jobs and paths.
+## Everything is a flow
+### Worked example 3: jobs
+Turn "who gets which job" into a flow.
+Step 1. Arrows of capacity 1 from $s$ to each person, from each person to each possible job, from each job to $t$.
+Step 2. A whole-number flow is a matching. Largest flow = largest matching.
+Step 3. And the smallest cut is just the set of Hall's theorem that blocks. So Hall's theorem follows from this one.
+### Worked example 4: roads that can fail
+How many roads must be blocked to cut the city $s$ off from $t$? (Menger 1927)
+Step 1. Give every road the capacity 1.
+Step 2. Largest flow = number of ways from $s$ to $t$ that share no road.
+Step 3. So: the smallest number of roads whose loss cuts them off equals the largest number of separate ways. If you can always find 3 separate ways, no 2 accidents can cut you off.
+### Worked example 5: is my team out?
+Before the last games: A has 40 wins and no game left; B 38, C 39, D 38 wins. Left are: B–C 1, C–D 1, B–D 2. Can A still be (at least equal) first?
+Step 1. The others may win at most: B 2, C 1, D 2 more. That is 5 in all.
+Step 2. Games left: 4. Flow: source → games → teams → sink with capacities 2, 1, 2.
+Step 3. B–C to B, C–D to C, B–D: one each. B 2, C 1, D 1. All 4 fit: A can still make it.
+Step 4. With one more game B–C we would need 5: B 2, C 1, D 2: B–C 2 games, C–D 1, B–D 2. B takes at most 2, C 1, D 2. It fits exactly: B–C to B and C, C–D to D, B–D one each. Still possible!
+### Going deeper: a secret report on Soviet railways
+In 1955 T. E. Harris and F. S. Ross wrote a report for the American Air Force. It showed the railway network of the western Soviet Union and Eastern Europe, with 44 vertices and 105 lines, and how many tons a day each could carry. The largest flow was 163 000 tons a day. But the authors were not interested in the flow. They wanted the **cut**: which lines must be bombed, as few as possible, so that nothing gets through? They called it "the bottleneck". Ford and Fulkerson got the problem from them and found the theorem. The report stayed secret until 1999. The same mathematics today separates people from the background in your video calls: each pixel is a vertex, neighbours that look alike are joined by strong pipes, and the outline of your head is the smallest cut.
+!exam Always end with **both**: a flow of value $v$ and a cut of capacity $v$. Together they are a complete proof. The flow alone is only a claim.
+>>>
+F: \max\text{flow}=\min\text{cut} :: Ford and Fulkerson
+F: \text{flow}\le\text{capacity of any cut} :: the easy half
+F: \text{separate ways}=\text{smallest number of roads to block} :: Menger
+W: Adding the capacities of arrows that cross the cut **backwards**. Only those from $S$ to $T$ count.
+W: Stopping when no path of free arrows is left. Look at backward steps too.
+W: Forgetting that what flows in must flow out.
+N: [1] Into a vertex flow 4, 7 and 2. Out on one arrow flow 5, the rest on another. Find it. = 8 ~ 0.032
+N: [2] $s\to A$ 7, $s\to B$ 4, $A\to t$ 5, $B\to t$ 6, $A\to B$ 3. Find the largest flow. = 11 ~ 0.044
+N: [2] The same without the arrow $A\to B$. = 9 ~ 0.036
+N: [2] $s\to A$ 10, $A\to B$ 3, $A\to C$ 4, $B\to t$ 8, $C\to t$ 2. Find the largest flow. = 5 ~ 0.02
+N: [2] The largest flow is 12. A cut has the capacity 15. By how much, at most, can another cut lie below it? = 3 ~ 0.012
+N: [2] How many cuts (choices of $S$) has a network with $s$, $t$ and 5 other vertices? = 32 ~ 0.13
+N: [2] A cube, with $s$ and $t$ at opposite corners, all edges of capacity 1 (both ways). Find the largest flow. = 3 ~ 0.012
+N: [2] 6 people, 6 jobs. The largest flow is 5. By how many is the worst group short of jobs? = 1 ~ 0.004
+N: [2] In the picture $AC$ is widened from 6 to 9. Find the new largest flow. = 15 ~ 0.06
+C: [1] A flow of 20 and a cut of 20 are found. Then | the flow can still grow | *both are best possible | the cut can be smaller | it is chance | No flow exceeds any cut.
+C: [1] Raising the capacity of an arrow that is not full | raises the largest flow | *does not raise the largest flow | lowers it | changes all cuts | It was no bottleneck.
+C: [2] An arrow lies in **every** smallest cut. Making it a little wider | changes nothing | *raises the largest flow | lowers the flow | is impossible | All bottlenecks get wider.
+C: [2] Capacities are whole numbers. Then | every largest flow is in whole numbers | *some largest flow is in whole numbers | flows are primes | there is just one | Other largest flows may use halves.
+C: [2] Going backwards along an arrow means | reversing the pipe | *sending less through it than before | breaking the rules | using more capacity | It takes back an earlier decision.
+C: [2] A network of computers survives any 3 broken lines between $s$ and $t$. So there are at least | 3 | *4 separate ways | 6 | 2 | Menger.
+C: [2] In image cutting two pixels of nearly the same colour get | no pipe | *a wide pipe | a narrow pipe | a colour | So the cut avoids running between them.
+X: [2] $s\to A$ has capacity $a$, $A\to B$ capacity $b$, $B\to t$ capacity $c$, with $b<a$ and $b<c$. Find the largest flow. (in a,b,c) = b
+X: [2] A network has $s$, $t$ and $n$ other vertices. How many cuts are there? (in n) = 2^n
+Q: [4] $s\to A$ 4, $s\to B$ 6, $A\to C$ 5, $B\to C$ 2, $B\to D$ 3, $C\to t$ 5, $D\to t$ 7. Find the largest flow and prove that it is largest.
++ $sACt$ 4, $sBCt$ 1 :: 4|1
++ $sBDt$ 3 :: 3
++ value 8 :: 8
++ cut $C\to t$ and $B\to D$: $5+3=8$ :: cut|5+3|5 + 3
+A: Send 4 along $s\,A\,C\,t$, 1 along $s\,B\,C\,t$ (then $C\to t$ is full) and 3 along $s\,B\,D\,t$. Value 8. The cut $S=\{s,A,B,C\}$ is crossed by $C\to t$ (5) and $B\to D$ (3), capacity 8. No flow can be larger than a cut, so 8 is the largest.
+Q: [3] A city wants to be able to evacuate more people. Money is there to widen one road. How do you choose it with the theorem?
++ find a smallest cut (largest flow) :: cut|bottleneck
++ the road must lie in it, in every smallest cut :: in every|lies in|belongs|bottleneck
++ widening others does not help :: others|not help|useless|nothing
+A: Work out a largest flow and the smallest cuts. Widening a road that is not in a smallest cut does not help at all. The road must belong to **every** smallest cut, for otherwise another bottleneck stays as it is. If there is no such road, one road is not enough, and one has to widen one in each cut.
