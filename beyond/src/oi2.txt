@@ -1,0 +1,195 @@
+# Fresh Beyond, Olympiad Informatics, part two.
+
+== oi-4-1
+S: Geometry problems have a bad name at contests. They look easy on paper, and then the program dies of rounding, of three points on one line, of a vertical slope. Nearly all of that goes away with one little sum of whole numbers, which tells you: left, right or straight on? From it one builds fences around forests, areas of countries, and a broom that sweeps over the plane.
+<<<
+## Left or right?
+!def Cross product | For $O,A,B$: $\;c=(A_x-O_x)(B_y-O_y)-(A_y-O_y)(B_x-O_x)$. $c>0$: $B$ lies **left** of the way from $O$ to $A$. $c<0$: right. $c=0$: on the line. $|c|$ is twice the area of the triangle.
+### Worked example 1: three questions, one sum
+$O(0,0)$, $A(4,2)$. Where are $B(1,3)$, $C(5,1)$, $D(6,3)$?
+Step 1. $B$: $4\cdot3-2\cdot1=10$: left. $C$: $4\cdot1-2\cdot5=-6$: right.
+Step 2. $D$: $4\cdot3-2\cdot6=0$: on the line.
+Step 3. No slope, no division, no decimals. With whole numbers up to $10^9$ the product goes to $8\cdot10^{18}$, just within 64 bits. That is what one has to watch, in C++; Python does not mind.
+### Worked example 2: do two streets cross?
+$P(1,1)Q(6,4)$ and $R(1,5)S(5,0)$.
+```
+def side(o, a, b):
+    c = (a[0]-o[0])*(b[1]-o[1]) - (a[1]-o[1])*(b[0]-o[0])
+    return (c > 0) - (c < 0)
+
+def cross(p, q, r, s):
+    return side(p,q,r) != side(p,q,s) and side(r,s,p) != side(r,s,q)
+```
+Step 1. From $PQ$: $R$: $5\cdot4-3\cdot0=20$, left. $S$: $5\cdot(-1)-3\cdot4=-17$, right. They lie on different sides ✓.
+Step 2. From $RS$: $P$: $4\cdot(-4)-(-5)\cdot0=-16$; $Q$: $4\cdot(-1)-(-5)\cdot5=21$. Different ✓. So they cross.
+Step 3. The special case: all four on one line. Then all sides are 0, and one compares the boxes around them. Whoever forgets it loses the last ten points.
+## Areas out of whole numbers
+!thm Shoelace | Corners in order: $2A=\left|\sum(x_iy_{i+1}-x_{i+1}y_i)\right|$.
+!thm Pick | If the corners lie on grid points: $A=I+\frac B2-1$, with $I$ grid points inside and $B$ on the edge. On an edge from $(0,0)$ to $(a,b)$ lie $\gcd(a,b)$ new ones.
+### Worked example 3: the field
+Corners (0,0), (6,0), (8,3), (4,6), (0,4). Area, and how many trees on grid points inside?
+Step 1. Shoelace: $0+18+36+16+0=70$, so $A=35$.
+Step 2. Edge: $\gcd(6,0)+\gcd(2,3)+\gcd(4,3)+\gcd(4,2)+\gcd(0,4)=6+1+1+2+4=14$.
+Step 3. $I=35-7+1=29$. Coordinates up to a million, and it takes no longer. A counting problem became a sum.
+## The rubber band
+!def Convex hull | Hammer a nail in at each point, put a rubber band round all, let go.
+### Worked example 4: the hull in one walk
+(0,0), (1,3), (2,1), (3,2), (4,4), (5,1), (6,5).
+```
+def hull(p):
+    p = sorted(p); out = []
+    for pts in (p, p[::-1]):
+        h = []
+        for x in pts:
+            while len(h) > 1 and side(h[-2], h[-1], x) <= 0: h.pop()
+            h.append(x)
+        out += h[:-1]
+    return out
+```
+Step 1. Sort by $x$. Walk along the bottom; whoever makes you turn **right** (or go straight) was a mistake: throw the last one out.
+Step 2. Bottom: at (5,1) the points (4,4), (3,2) and (2,1) go one after the other. Left: (0,0), (5,1), (6,5). Top: (6,5), (1,3), (0,0). The point (4,4) lies only just inside: at $x=4$ the band is at 4.2.
+Step 3. Each point is thrown out at most once. So sorting is the most expensive part: $n\log n$.
+!fig {"t":"draw","h":270,"e":["poly 80 230 330 190 380 30 130 110 t","disc 80 230 6 ink","disc 130 110 6 ink","disc 180 190 5 dim","disc 230 150 5 dim","disc 280 70 5 red","disc 330 190 6 ink","disc 380 30 6 ink","text 50 236 ink |0, 0","text 104 98 ink |1, 3","text 300 90 red |4, 4 is just inside","text 366 204 ink |5, 1","text 414 36 ink |6, 5"]} | The rubber band touches four of seven nails. The red one is missed by a hair, and with decimals a program might get it wrong.
+## The broom
+!key **Sweep line**: let a vertical line move from left to right. Something happens only at a few places: sort these **events**, and keep only what the line touches right now.
+### Worked example 5: how many rooms?
+Lessons 1–4, 2–6, 3–5, 5–8, 7–9, 4–7. How many rooms does one need?
+Step 1. Events: +1 at each beginning, −1 at each end. Sorted: 1+, 2+, 3+, 4−, 4+, 5−, 5+, 6−, 7−, 7+, 8−, 9−.
+Step 2. Counter: 1, 2, **3**, 2, 3, 2, 3, 2, 1, 2, 1, 0. Three rooms.
+Step 3. At the same time first the ends, then the beginnings! If instead both ends count as taken, the beginnings go first, and at 4 there are four at once. The whole difficulty of such a problem lies in this one line of the sorting.
+### Worked example 6: the closest pair
+$10^5$ points. All pairs: $5\cdot10^9$. Faster?
+Step 1. Sort by $x$, cut in the middle, solve both halves. $d$: the smaller of the two results.
+Step 2. A pair across the cut must lie in a strip of $d$ to each side. Go through the strip by $y$: for each point only those less than $d$ higher count.
+Step 3. How many can that be? In a rectangle $2d\times d$ at most 8 points fit, since in each half they keep $d$ apart. So a few steps each, together $n\log n$ (or $\log^2$, if one sorts by $y$ each time): a second instead of an hour.
+### Going deeper: five nails and a wedding
+Budapest, the winter of 1932 to 1933. Some students meet on Sundays by a statue in the city park and give each other problems. Most of them are poor, many are Jewish and may hardly study. Esther Klein says: "Five points, no three on a line. Show that four of them always form a convex quadrilateral." Think of the rubber band: if it touches four or five, done. If it touches three, two are inside; the line through them leaves two corners on the **same** side: there it is. George Szekeres was a chemist. He wanted to impress her, and worked on the question that comes next: how many points for a convex $n$-gon? With Paul Erdős he proved that some number is always enough, and they guessed it: $2^{n-2}+1$. For five: 9. For six: 17, which was only proved in 2006, with a computer. For seven nobody knows. Erdős called it the **happy ending problem**, for Esther and George married. They fled to Shanghai, later went to Australia, and taught there into old age. They died on the same day, 28 August 2005, within an hour of each other.
+!exam Whole numbers as long as you can. Compare $d^2$, not $d$. Test: all points on a line, two points equal, a vertical one.
+>>>
+F: c=(A-O)\times(B-O) :: above 0 left, below 0 right, 0 straight
+F: 2A=\left|\sum(x_iy_{i+1}-x_{i+1}y_i)\right| :: area from the corners
+F: A=I+\tfrac B2-1 :: Pick: grid points inside and on the edge
+F: n\log n :: hull, sweep, closest pair: sorting is what costs
+W: Comparing slopes with division. A vertical line kills the program, and 0.1 + 0.2 is not 0.3.
+W: Forgetting which comes first when an end and a beginning coincide.
+W: Overflow: the product of two differences of $10^9$ needs 64 bits.
+N: [2] $O(0,0)$, $A(3,1)$, $B(2,5)$. The cross product? = 13 ~ 0.052
+N: [2] $O(1,1)$, $A(4,3)$, $B(7,2)$. The size of the area of the triangle $OAB$? = 4.5 ~ 0.018
+N: [2] Area of the quadrilateral (0,0), (5,1), (6,5), (1,3)? = 16 ~ 0.064
+N: [2] How many grid points lie on the edge of the triangle (0,0), (6,0), (0,9)? = 18 ~ 0.072
+N: [2] And how many inside it? = 19 ~ 0.076
+N: [2] Lessons 1–3, 2–5, 3–6, 4–7, 5–8 (end before beginning). How many rooms? = 3 ~ 0.012
+N: [2] How many pairs do 2000 points have, in millions? Give your answer to 3 significant figures. = 1.999 ~ 0.006
+N: [2] A square with side 10, corners on grid points, sides along the grid. How many grid points inside? = 81 ~ 0.32
+N: [2] How many points guarantee a convex pentagon, by the formula $2^{n-2}+1$? = 9 ~ 0.036
+C: [1] The cross product is negative. $B$ lies | left | *right | on the line | behind | Seen on the way from O to A.
+C: [2] In walking the hull a point is thrown out if | it is far away | *the way turns right or goes straight there | it is on the left | it is sorted wrongly | The band is not pulled in there.
+C: [2] The hull needs the time $n\log n$ because of | the loop within the loop | *the sorting | the areas | the drawing | Each point is thrown out only once.
+C: [2] In Pick's theorem the corners must | lie on a circle | *lie on grid points | be right angles | be even | Else it does not hold.
+C: [2] With a sweep line one looks only at | every $x$ | *the places where something changes | the middle | the largest | Events.
+C: [2] Two segments cross properly if | they have different slopes | *for each one the ends of the other lie on different sides | the boxes overlap | they are long | Two tests, four cross products.
+C: [2] For the closest pair one compares best | the distances with roots | *the squares of the distances | the sums | the slopes | Whole numbers, same order.
+X: [2] The cross product for $O=(0,0)$, $A=(a,b)$, $B=(c,d)$? (in a,b,c,d) = a*d-b*c
+X: [2] A rectangle $a$ by $b$ on the grid: how many grid points inside? (in a,b) = (a-1)*(b-1)
+Q: [4] Explain how to find the largest number of guests who were in a museum at the same time, from 100 000 pairs (in, out).
++ events +1 at coming, -1 at going :: +1|event|plus|minus
++ sort by time :: sort
++ go through with a counter, note the maximum :: counter|maximum|largest|running
++ say what holds at equal times; time n log n :: same time|equal|tie|log
+A: I make two events of each guest: +1 when they come in, −1 when they leave. I sort all 200 000 by time. Then I go through them once with a counter and remember its largest value. At equal times I have to decide whether someone who leaves still counts; if not, the −1 come first. The sorting costs $n\log n$, the walk $n$, so it takes much less than a second.
+Q: [3] Why does one test "left or right" with the cross product and not with slopes?
++ no division, vertical lines :: divi|vertical|zero
++ whole numbers, exact :: whole|integer|exact|round
++ sign gives the side at once :: sign|side
+A: A slope needs a division, which fails for vertical lines and gives rounded decimals, so that three points on a line may look as if they were not. The cross product of whole numbers stays a whole number and is exact. Its sign says at once on which side the point lies, in all directions, without special cases.
+
+
+== oi-4-2
+S: How many different pieces does the word "banana" contain? Try it: b, ba, ban, … and "an" only once. For a word with a hundred thousand letters there are five billion pieces, far too many to write down. And yet one can count them in a second, by putting just the **endings** in alphabetical order. This lesson is a box of four tools which often make the difference between silver and gold.
+<<<
+## A tree of letters
+!def Trie | Words that begin alike share the way. Each node is a beginning; a mark says "a word ends here". Looking up costs the length of the **word**, no matter how many others there are.
+### Worked example 1: how many nodes?
+car, card, care, cat, do, dog. How large is the trie?
+Step 1. Count the different beginnings: (empty), c, ca, car, card, care, cat, d, do, dog.
+Step 2. 10 nodes instead of 19 letters.
+Step 3. In each node write how many words go through it: then "how many begin with ca?" is one look: 4. That is how your telephone completes words.
+### Worked example 2: the largest XOR
+$10^5$ numbers below $2^{30}$. Which two give the largest XOR?
+Step 1. Write each in binary, as a word of 30 letters 0 and 1. Put them in a trie.
+Step 2. For each number walk down from the top and always take the **opposite** bit if there is one. A one at the front is worth more than all the rest.
+Step 3. $30\cdot10^5=3\cdot10^6$ steps instead of $5\cdot10^9$. Small: 5 = 101, 2 = 010, 6 = 110. For 5: opposite path 010: $5\oplus2=7$ ✓.
+## All endings in order
+!def Suffix array | Sort all endings of a word by the alphabet, and note where they begin. **LCP**: how many letters each has in common with the one before it.
+!fig {"t":"cells","cw":74,"rows":[{"lab":"begins at","v":["5","3","1","0","4","2"],"idx":0},{"lab":"ending","v":["a","ana","anana","banana","na","nana"]},{"lab":"shared","v":["0","1","3","0","0","2"],"hot":[1,2,5]}]} | The six endings of banana in alphabetical order. Neighbours share their beginnings: 1, 3 and 2 letters.
+### Worked example 3: count the pieces
+How many different pieces does "banana" have?
+Step 1. Each piece is the beginning of an ending. The endings have $6+5+4+3+2+1=21$ beginnings.
+Step 2. What it shares with its neighbour above was counted already: $1+3+2=6$.
+Step 3. $21-6=15$. In general $\frac{n(n+1)}2-\sum\text{LCP}$. For "mississippi": $66-13=53$.
+### Worked example 4: the longest that comes twice
+The longest piece that occurs at least twice in "banana"?
+Step 1. Two occurrences are the beginnings of two endings. In the order all with the same beginning stand **side by side**.
+Step 2. So it is the largest LCP: 3, "ana" (they may overlap).
+Step 3. Longest common piece of two texts: put them behind each other with a sign between that occurs nowhere (A#B), and look for the largest LCP of neighbours from **different** texts. That is how one finds copied homework, or the same gene in a mouse.
+!note How does one sort 100 000 endings, each up to 100 000 long? By doubling: first by 1 letter, then by 2, 4, 8, … For $2k$ letters one compares two **ranks**: that of the first $k$ and that of the next $k$. 17 rounds are enough.
+## Blocks of size root n
+!thm Square root decomposition | Cut an array of $n$ into blocks of about $\sqrt n$. A question from $l$ to $r$: whole blocks at once, at the ends singly. At most about $3\sqrt n$ steps, and changing one value costs 1 or $\sqrt n$.
+### Worked example 5: the smallest in a stretch
+1 000 000 values, blocks of 1000. The smallest from place 2 500 to 9 200?
+Step 1. Whole blocks: 3000–3999, …, 8000–8999: 6 looks.
+Step 2. Singly: 2500–2999 (500) and 9000–9200 (201).
+Step 3. $707$ steps instead of 6701. A segment tree needs 40. But the block is written in five lines, and it works for questions for which nobody knows a tree.
+### Worked example 6: Mo's order
+$10^5$ questions, all known beforehand: "how many **different** values from $l$ to $r$?" Moving a window by one place is easy. In which order does one ask?
+Step 1. As they come: the window may jump $10^5$ places each time: $10^{10}$.
+Step 2. Sort by the **block of $l$**, within it by $r$. Then $l$ moves at most $\sqrt n$ for each question: $10^5\cdot316$. And $r$ only goes forward once per block: $316\cdot10^5$.
+Step 3. Together about $6.32\times10^{7}$ steps. Nothing was made cleverer but the **order** of the questions.
+## The lowest line
+!thm Convex hull trick | From many lines $y=mx+b$ the lowest at $x$ is wanted. Only those on the lower edge ever count. Sort by slope, throw out the ones that are never lowest, and find the right one by binary search.
+### Worked example 7: which taxi?
+Tariffs $4x$, $2x+5$, $x+9$, $3x+4$. Which is cheapest when?
+Step 1. $4x=2x+5$: $x=2.5$. $2x+5=x+9$: $x=4$.
+Step 2. Does $3x+4$ ever win? At 2.5 it costs 11.5, the others 10. Never. Out.
+Step 3. So: up to 2.5 km the first, to 4 km the second, then the third. In dynamic programming with $f_i=\min_j(f_j+m_jx_i+\dots)$ each earlier $j$ is such a tariff. From $n^2$ becomes $n\log n$: with $n=10^5$ from ten thousand million to two million.
+!fig {"t":"chart","x":[0,7.4],"y":[0,19],"lx":"km","ly":"price","h":240,"xt":[[2.5,"2.5"],[4,"4"],[6,"6"]],"yt":[[5,"5"],[10,"10"],[15,"15"]],"c":[{"f":"4*x","col":"red","from":0,"to":4.4},{"f":"2*x+5","col":"gold","from":0,"to":6.6},{"f":"x+9","col":"blue","from":0,"to":7},{"f":"3*x+4","col":"dim","from":0,"to":4.7,"dash":1}],"pts":[{"x":2.5,"y":10,"col":"ink"},{"x":4,"y":13,"col":"ink"}]} | The lower edge is made of red, then gold, then blue. The dashed tariff is never the cheapest, so it can go for good.
+### Going deeper: the algorithm of the year 1973
+What is the longest piece that two texts have in common? In 1970 Donald Knuth, who wrote the great books on algorithms, thought that nobody would be able to do this in a time that grows only with the length of the texts. In 1973 Peter Weiner of Yale published a tree of all endings of a word, which one can build in just that time. Knuth's conjecture was dead in one sentence, and he called it "the algorithm of the year 1973". But the tree needs a great deal of memory. In 1989 Udi Manber and Gene Myers thought of throwing away the tree and keeping only the order of the leaves: the suffix array. Myers later went over to biology. The human genome is a text of three thousand million letters that one could only read in shreds of some five hundred at a time. He proposed to shred it all, to read it all, and to let the computer find which shreds overlap. Experts wrote that it was impossible. In 2000 it was done, by the company for which he had written the program, side by side with the public project. Whoever puts "banana" in order has the first piece of it in his hand.
+!exam Match tool and question: beginnings of words → trie; pieces inside a word → suffix array; questions known beforehand → Mo; "minimum of lines" in the recurrence → hull trick.
+>>>
+F: \frac{n(n+1)}2-\sum\text{LCP} :: number of different pieces of a word
+F: \approx3\sqrt n :: steps for one question with blocks
+F: \approx2n\sqrt n :: Mo's order, as many questions as places
+F: x_{12}=\frac{b_2-b_1}{m_1-m_2} :: where two lines cross
+W: "Endings are all beginnings too." Trie of **words**: beginnings. Suffix array: all pieces.
+W: Mo's order when values change in between, or when the answers are wanted at once: does not work.
+W: Slicing out the endings and sorting them in Python: for 100 000 letters that is five thousand million letters of memory.
+N: [2] Trie of tea, ten, to, in, inn: how many nodes, the root included? = 8 ~ 0.032
+N: [2] How many different pieces does "abab" have? = 7 ~ 0.028
+N: [2] A word of 100 letters, sum of the LCP 850. How many different pieces? = 4200 ~ 17.0
+N: [2] What is $9\oplus6$ (XOR)? = 15 ~ 0.06
+N: [2] $n=250\,000$, blocks of 500. At most how many single places does one look at, in two broken blocks? = 998 ~ 4.0
+N: [2] After how many doublings does one compare 65 536 letters, starting from one? = 16 ~ 0.064
+N: [2] $3x+2$ and $x+12$: at which $x$ do they cross? = 5 ~ 0.02
+N: [2] The lowest of $4x$, $2x+5$, $x+9$ at $x=6$? = 15 ~ 0.06
+N: [2] How many palindromes, counted with place, are there in "abacaba"? = 12 ~ 0.048
+C: [1] Looking up a word in a trie takes as long as | the number of words | *the word is long | the alphabet | the tree is wide | One step for each letter.
+C: [2] In the suffix array pieces that are equal stand | anywhere | *at the beginning of neighbours | at the end | only once | Alphabetical order brings them together.
+C: [2] The best size of a block is about | 10 | *$\sqrt n$ | $n/2$ | $\log n$ | Then both parts are equally large.
+C: [2] Mo's trick changes | the data | *the order of the questions | the answers | the memory | All must be known beforehand.
+C: [2] A line can be thrown out in the hull trick if | it is steep | *it is nowhere the lowest | it is negative | it was the last | It will never be needed again.
+C: [2] For the largest XOR one goes in the trie | to the same bit | *to the opposite bit if there is one | always left | at random | Front bits count most.
+C: [2] To find the longest common piece of two texts one | compares all pieces | *joins them with a sign in between and sorts the endings | sorts the letters | counts the letters | Then: neighbours from different texts.
+X: [2] A word of $n$ letters, sum of the LCP $s$. How many different pieces? (in n,s) = n*(n+1)/2-s
+X: [2] Where do $y=ax+b$ and $y=cx+d$ cross? (in a,b,c,d) = (d-b)/(a-c)
+Q: [4] Explain with "banana" why the number of different pieces is $\frac{n(n+1)}2$ minus the sum of the LCP.
++ each piece is beginning of an ending :: beginning|prefix|start
++ endings have 21 beginnings together :: 21|n(n+1)|6+5
++ in sorted order equal ones side by side, shared were counted before :: shared|neighbour|already|before|twice
++ 21-6=15 :: 15|6
+A: Each piece of the word is the beginning of exactly those endings at whose place it stands. The six endings have 6 + 5 + 4 + 3 + 2 + 1 = 21 beginnings. Many occur twice. If one sorts the endings, those with the same beginning stand next to each other, so the beginnings which an ending shares with the one before it were already counted there, and all longer ones are new. The sum of these is 1 + 3 + 2 = 6, so 15 are left.
+Q: [3] When would you choose blocks of size $\sqrt n$ and not a segment tree?
++ simple to write, fewer mistakes :: simple|short|easy|quick to write
++ question cannot be put together from two halves :: combine|merge|halves|together|tree not
++ n up to about 10^5, time enough :: 10^5|time|enough|limit|small
+A: If the time is enough, for about 100 000 values and questions, blocks are quicker to write and I make fewer mistakes. Above all they help where the answers for two halves cannot be put together easily, as with the number of different values in a stretch. If answers combine easily and there are a million questions, I take the tree.
