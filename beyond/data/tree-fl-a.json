@@ -1,0 +1,69 @@
+{
+ "course": "fl",
+ "part": "fl-a",
+ "files": [
+  "src/fl1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "At rest and flowing",
+   "lectures": [
+    {
+     "id": "fl-1-1",
+     "code": "1.1",
+     "title": "Pressure",
+     "blurb": "Why ships float and dams are thick at the bottom",
+     "mins": 45
+    },
+    {
+     "id": "fl-1-2",
+     "code": "1.2",
+     "title": "Faster and lower",
+     "blurb": "Continuity, Bernoulli and momentum",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Sticky flow",
+   "lectures": [
+    {
+     "id": "fl-2-1",
+     "code": "2.1",
+     "title": "Honey and rivers",
+     "blurb": "Viscosity, pipes and Reynolds",
+     "mins": 50
+    },
+    {
+     "id": "fl-2-2",
+     "code": "2.2",
+     "title": "Whirls",
+     "blurb": "Boundary layers, vortices and turbulence",
+     "mins": 45
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Flight",
+   "lectures": [
+    {
+     "id": "fl-3-1",
+     "code": "3.1",
+     "title": "What holds up an aeroplane?",
+     "blurb": "Lift, drag and the wing",
+     "mins": 50
+    },
+    {
+     "id": "fl-3-2",
+     "code": "3.2",
+     "title": "Faster than its own noise",
+     "blurb": "Compressible flow, jets and rockets",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}

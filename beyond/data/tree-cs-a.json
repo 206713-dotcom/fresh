@@ -1,0 +1,69 @@
+{
+ "course": "cs",
+ "part": "cs-a",
+ "files": [
+  "src/cs1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "From switch to sum",
+   "lectures": [
+    {
+     "id": "cs-1-1",
+     "code": "1.1",
+     "title": "Everything is a number",
+     "blurb": "Bits, integers and fractions",
+     "mins": 50
+    },
+    {
+     "id": "cs-1-2",
+     "code": "1.2",
+     "title": "Logic from sand",
+     "blurb": "Gates, adders and memory",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "The machine",
+   "lectures": [
+    {
+     "id": "cs-2-1",
+     "code": "2.1",
+     "title": "A machine that obeys",
+     "blurb": "Processor, instructions and speed",
+     "mins": 50
+    },
+    {
+     "id": "cs-2-2",
+     "code": "2.2",
+     "title": "Near and far",
+     "blurb": "Memory, cache and disk",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "The system",
+   "lectures": [
+    {
+     "id": "cs-3-1",
+     "code": "3.1",
+     "title": "The invisible manager",
+     "blurb": "Processes, files and locks",
+     "mins": 50
+    },
+    {
+     "id": "cs-3-2",
+     "code": "3.2",
+     "title": "Around the world",
+     "blurb": "Networks and the internet",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}

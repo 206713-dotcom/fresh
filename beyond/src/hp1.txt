@@ -1,0 +1,494 @@
+# Fresh Beyond, The Human Body.
+
+== hp-1-1
+S: It is the size of your fist, weighs as much as an apple or two, and will beat about three billion times without a single day off. Each minute it drives all of your blood once round. In the London of 1628 a doctor named William Harvey proved this with a sum that a child can do. Until then, for 1400 years, everyone had believed that the liver makes new blood all the time and the body eats it up.
+<<<
+This course explains how the body works. It is not advice for anyone who is ill: for that there are doctors.
+## Harvey's sum
+!def Cardiac output | $CO=$ stroke volume × heart rate. At rest $70\text{ ml}\cdot70\text{ /min}\approx5$ litres a minute.
+### Worked example 1: the sum that ended a belief
+Harvey took only 15 ml a beat and 72 beats a minute. How much blood does the heart then put out in an hour? What follows?
+Step 1. $15\cdot72\cdot60=64.8$ litres, almost the weight of a grown man.
+Step 2. No liver can make that from food. So the same blood must come back: it goes **round**.
+Step 3. How it gets from the arteries to the veins he could not see. Malpighi saw the capillaries in 1661 through a microscope, four years after Harvey's death.
+!key **Two pumps in one.** The right side sends the blood to the lungs (low pressure, 15 mmHg), the left side round the body (100 mmHg). They stand in series, so both must pump exactly the same, beat after beat. **Frank and Starling**: the more a chamber is filled, the more strongly it squeezes. So they settle by themselves, and even a transplanted heart without nerves can do it.
+!fig {"t":"chart","x":[0,150],"y":[0,140],"h":300,"lx":"ml in the left chamber","ly":"mmHg","xt":[[50,"50"],[120,"120"]],"yt":[[40,"40"],[80,"80"],[120,"120"]],"c":[{"p":[[50,5],[70,4],[90,6],[110,8],[120,10]],"col":"blue","lab":"fills","at":90,"dx":0,"dy":-14},{"p":[[120,10],[120,80]],"col":"t"},{"p":[[120,80],[112,98],[100,113],[88,120],[75,120],[62,112],[50,98]],"col":"red","lab":"pumps out","at":88,"dx":0,"dy":18},{"p":[[50,98],[50,5]],"col":"t"}],"pts":[{"x":120,"y":80,"lab":"valve opens","dx":10,"dy":4},{"x":50,"y":98,"lab":"","dx":0,"dy":0},{"x":120,"y":10,"lab":"","dx":0,"dy":0},{"x":50,"y":5,"lab":"","dx":0,"dy":0}]} | One heartbeat as a loop, run anticlockwise. The area inside is the work.
+### Worked example 2: how strong is the heart?
+Stroke volume 70 ml against a mean of 100 mmHg (13.3 kPa); the right heart needs a sixth of this. Find the work per beat and the power at 70 a minute.
+Step 1. $W=p\Delta V=13\,300\cdot7\cdot10^{-5}=0.93$ J; both sides 1.09 J.
+Step 2. $\frac{1.09\cdot70}{60}=1.27$ W. Not much. But in a day it would lift a small car by 9 metres.
+## Ohm's law for blood
+!thm Pressure and resistance | $\Delta p=CO\cdot R$. Mean pressure $\approx$ lower $+\frac13$(upper − lower). $R\propto\frac1{r^4}$ (Poiseuille), so the small **arterioles** decide.
+### Worked example 3: high blood pressure
+Someone has 150/90. Find the mean pressure and compare the resistance with that at 120/80 (same output). By how much are the arterioles narrower?
+Step 1. $90+20=110$; $80+13=93$ mmHg.
+Step 2. $R$ is $\frac{110}{93.3}=1.18$ times as large.
+Step 3. $r$: $1.18^{-1/4}=0.960$: four per cent narrower. Nobody feels it. That is why it is called the silent killer, and why one measures.
+### Worked example 4: sharing out
+At rest 5 l a minute: brain 0.75, muscles 1.0, gut 1.5, kidneys 1.1, heart 0.25, the rest 0.4. In a race the heart pumps 20 l, and the muscles get 16. By which factor did the resistance of the muscles fall (pressure 93 → 110)?
+Step 1. $R=\frac{\Delta p}Q$: $\frac{93}{1.0}$ → $\frac{110}{16}$.
+Step 2. $13.5$ times: the vessels are twice as wide ($13.5^{1/4}=1.9$).
+Step 3. All others must give up blood, only the brain keeps its share. So do not eat a big meal before a race.
+!thm Fick's principle | $CO=\frac{\text{oxygen used per minute}}{\text{oxygen in the arteries}-\text{in the veins}}$.
+### Worked example 5: measure without looking
+A person uses 250 ml of O₂ a minute. Arteries carry 200 ml per litre of blood, the mixed veins 150. Find $CO$.
+Step 1. $\frac{250}{50}=5.0$ l/min.
+Step 2. In hard work: 4000 ml/min with a difference of 160: $25$ l/min.
+## The beat
+!key The beat makes itself: in the **sinus node** cells whose voltage creeps up until they fire. The wave runs over the atria, waits a tenth of a second at the **AV node** (so that the chambers can fill), and then shoots down the bundle. The ECG shows it from outside: **P** (atria), **QRS** (chambers), **T** (recovery). If the wave runs in circles, the chambers only quiver: **fibrillation**, no pulse. A strong shock stops all cells at once, and the sinus node can take over again.
+### Worked example 6: what to do in the first minutes
+Each minute without help lowers the chance of survival by about 10%, with chest compressions by 3 to 4%. The ambulance comes after 9 minutes. Compare.
+Step 1. Without: $0.9^9=0.387$ of the chance at the start.
+Step 2. With: $0.965^9=0.726$.
+Step 3. Nearly double. Push hard and fast in the middle of the chest, 5 to 6 cm, 100 to 120 a minute, and send someone for the defibrillator. A course takes an afternoon.
+### Going deeper: a tube in his own heart
+In 1929 Werner Forssmann, 24 years old, a young doctor in a small hospital near Berlin, had an idea: one could push a thin tube through a vein in the arm right into the heart. His chief forbade it. Forssmann won over the nurse who had the key to the instruments, by letting her believe that he would try it on **her**. He tied her to the table, cut open his own arm, and pushed the tube in, 65 centimetres. Then he untied her, and they walked down the stairs to the X-ray room, the tube in his heart, to take the picture that proved it. He was thrown out; such tricks belong in a circus, a famous surgeon told him. He gave up the heart and became a urologist. (He also joined the Nazi party. Courage and good judgement are two things.) Two Americans, Cournand and Richards, read his paper and made a method of it, with which one can measure pressures, find narrow places and today open them from the inside. In 1956 a telephone rang in the small town where he worked. He could not believe what they wanted of him, he said: he felt like a village parson who has been told that he is now a bishop.
+!exam In questions on pressure always go by $\Delta p=CO\cdot R$. Ask first which of the three changes, and then what the body does against it.
+>>>
+F: CO=SV\cdot HR :: output of the heart
+F: \Delta p=CO\cdot R :: Ohm for blood
+F: CO=\frac{\dot V_{O_2}}{C_a-C_v} :: Fick
+F: \bar p\approx p_{low}+\frac13(p_{up}-p_{low}) :: mean pressure
+W: "Arteries carry blood rich in oxygen." Those to the lungs do not.
+W: "The heart feeds on the blood in its chambers." It has its own arteries, and they fill mainly while it **rests**.
+W: Taking the plain average of 120 and 80.
+N: [1] 80 ml a beat, 60 beats. Find $CO$ in l/min. = 4.8 ~ 0.019
+N: [2] 135/75: find the mean pressure in mmHg. = 95 ~ 0.38
+N: [2] End of filling 130 ml, after the beat 52 ml. Which % was put out? = 60 ~ 0.24
+N: [2] O₂ use 300 ml/min, arteries 195, veins 145 ml/l. Find $CO$ in l/min. = 6 ~ 0.024
+N: [2] Mean 90 mmHg, $CO=6$ l/min. Find $R$ in mmHg min/l. = 15 ~ 0.06
+N: [2] An artery is narrowed to 70% of its radius. Which % of the flow is left at the same pressure? Give your answer to 3 significant figures. = 24.01 ~ 0.06
+N: [2] How many times does a heart beat in 75 years at 70 a minute, in billions? Give your answer to 3 significant figures. = 2.76129 ~ 0.006
+N: [2] The aorta has 4 cm² and 5 l/min flow. Find the mean speed in cm/s. Give your answer to 3 significant figures. = 20.8333 ~ 0.06
+N: [2] All capillaries together have 3000 cm². Find the speed there in mm/s. Give your answer to 3 significant figures. = 0.277778 ~ 0.0006
+C: [1] The left chamber has a thicker wall, since it | holds more blood | *works against a higher pressure | beats faster | is older | The output is the same.
+C: [1] Blood flows slowest in the | aorta | veins | *capillaries | heart | The largest total area, time for exchange.
+C: [2] If you stand up quickly and feel dizzy, | the heart stops | *blood sinks into the legs and the pressure falls for a moment | the brain is too large | sugar is low | Reflexes mend it in seconds.
+C: [2] Beta blockers lower the pressure, mainly by | widening the veins | *a slower and gentler beat | thinning the blood | more water | $CO$ falls.
+C: [2] Veins in the legs need | a pulse | *valves and muscles that squeeze them | thick walls | their own heart | So walk about on a long flight.
+C: [2] A strong athlete has a resting pulse of 45, because | the heart is weak | *each beat puts out more | they breathe less | they are calm | Same output.
+C: [2] A heart attack is | a stop of the beat | *a blocked artery of the heart muscle | a hole | a cramp of the lung | It may lead to fibrillation.
+X: [2] An arteriole widens by the factor $x$. By which factor does the flow grow? (in x) = x^4
+X: [2] A heart fills with $D$ and puts out the share $f$ at the rate $n$. Find $CO$. (in D,f,n) = D*f*n
+Q: [4] What happens after a loss of one litre of blood? Follow filling, output, pressure, and the answer of the body.
++ less filling, smaller stroke volume (Starling) :: fill|Starling|stroke|preload
++ output and pressure fall :: pressure|output|fall
++ sensors in the neck arteries, faster heart :: baro|faster|rate|adrenal|sensor
++ vessels narrow, kidney keeps water; cold pale skin :: narrow|constrict|pale|kidney
+A: Less blood comes back, the heart is filled less and puts out less per beat. Output and pressure fall. Pressure sensors in the aorta and the neck report it. The heart beats faster, arterioles in skin and gut narrow (pale, cold skin), and the kidneys hold back water and salt. So the brain and heart still get their share for some time.
+Q: [3] Why did Harvey's sum convince where looking alone had not?
++ amount per hour is larger than the body holds :: amount|more than|litre|weight|quantity
++ it cannot be made from food :: made|food|liver
++ so the same blood must circulate :: same|circul|round|return
+A: He counted. Even with a very low estimate the heart puts out in an hour far more than the body contains or could make from food. So it must be the same blood that comes round. A number that is ten times too small and still proves the point leaves no way out.
+
+
+== hp-1-2
+S: Spread flat, the inside of your lungs would cover half a tennis court. It is folded into 480 million bubbles, with a wall a hundred times thinner than a sheet of paper between air and blood. A red blood cell passes in three quarters of a second. One quarter would be enough. The rest is your reserve for running up the stairs.
+<<<
+## Getting air in and out
+!def Volumes | One quiet breath: 500 ml, of which 150 ml stay in the windpipe (**dead space**). All you can breathe out after breathing in fully: 4 to 5 l (vital capacity). What never leaves: 1.2 l.
+### Worked example 1: slow and deep, or quick and shallow?
+6 litres of air a minute: (a) 12 breaths of 500 ml, (b) 30 of 200 ml. How much reaches the bubbles?
+Step 1. (a) $12\cdot350=4.2$ l.
+Step 2. (b) $30\cdot50=1.5$ l. The same work, a third of the use.
+Step 3. That is why a snorkel cannot be a metre long: you would breathe the same air to and fro. (And the water would press your chest shut.)
+!thm Laplace | A bubble with surface tension $\gamma$ needs the pressure $p=\frac{2\gamma}r$ to stay open: small ones more. So small bubbles would empty themselves into large ones, and collapse.
+### Worked example 2: the first breath
+$r=0.1$ mm, $\gamma=0.070$ N/m (water) or 0.025 with **surfactant**. Find the pressures.
+Step 1. Water: 1400 Pa. With surfactant $\frac{0.05}{10^{-4}}=500$ Pa.
+Step 2. This soap is made only from about week 34 on. Children born earlier fought for each breath and often died of it: in 1963 a son of President Kennedy. Today one drips surfactant into the lungs.
+## Into the blood
+!thm Partial pressures | In dry air $p_{O_2}=0.21\,p$. In the lungs water vapour (47 mmHg) and CO₂ come in: $p_{A,O_2}=0.21(p-47)-\frac{p_{CO_2}}{0.8}$.
+!def Haemoglobin | Carries 1.34 ml of O₂ per gram. With 150 g/l: 200 ml of O₂ per litre of blood. Dissolved in the water of the blood: only 3 ml.
+!thm Hill | $S=\frac{p^n}{p^n+p_{50}^n}$, $p_{50}=27$ mmHg, $n\approx2.7$. The four places help one another: once one is taken, the next go more easily.
+!fig {"t":"chart","x":[0,110],"y":[0,1.15],"h":300,"lx":"oxygen pressure, mmHg","ly":"share filled","xt":[[27,"27"],[40,"40"],[100,"100"]],"yt":[[0.5,"0.5"],[0.75,"0.75"],[1,"1"]],"c":[{"f":"x^2.7/(x^2.7+27^2.7)","col":"red"},{"f":"x/(x+3)","col":"blue","lab":"the store in the muscle","at":30,"dx":74,"dy":-20},{"f":"x^2.7/(x^2.7+36^2.7)","col":"dim","dash":1,"lab":"warm and sour muscle","at":46,"dx":96,"dy":34}],"pts":[{"x":100,"y":0.97,"lab":"lungs","dx":-20,"dy":18,"col":"red"},{"x":40,"y":0.74,"lab":"veins","dx":-46,"dy":-6,"col":"red"}]} | The S makes the difference: full in the lungs, and yet ready to give. In a hard-working muscle the curve moves to the right and gives more.
+### Worked example 3: how much is handed over?
+Find $S$ at 100, 40 and 20 mmHg, and what one litre of blood gives away at rest and in a muscle at 20 mmHg.
+Step 1. $S(100)=0.972$; $S(40)=\frac{40^{2.7}}{40^{2.7}+27^{2.7}}=0.743$; $S(20)=0.308$.
+Step 2. Rest: $200\cdot(0.972-0.743)=46$ ml. Muscle: $200\cdot0.664=133$ ml.
+Step 3. If the curve were like that of a single place, it would hold on to nearly everything. The S is the whole trick.
+### Worked example 4: on the roof of the world
+On top of Everest $p=253$ mmHg; climbers breathe their CO₂ down to 13. Find $p_{A,O_2}$, and what it would be with the normal 40.
+Step 1. $0.21\cdot206-\frac{13}{0.8}=43.3-16.3=27.0$ mmHg.
+Step 2. With 40: $43.3-50<0$. Impossible. Only by breathing three times as much as usual can a human stand there at all.
+Step 3. In 1978 Messner and Habeler did it without bottled oxygen. In 2007 doctors took blood from their own thighs at 8400 m: 25 mmHg on average. At sea level one would call an ambulance.
+### Worked example 5: diving
+A free diver breathes fast and deep many times beforehand. Why can it kill?
+Step 1. The need to breathe comes from **CO₂**, not from lack of O₂. Panting lowers CO₂; there is hardly any more oxygen in the blood.
+Step 2. So the alarm comes late. Below, pressure still pushes the oxygen into the blood. On the way **up** it falls to half in the last 10 metres: one faints just under the surface, without a warning.
+Step 3. Never hold your breath in water after panting, and never alone.
+### Worked example 6: carbon dioxide's three ways
+Of the 200 ml of CO₂ a minute 7% travel dissolved, 23% on haemoglobin, 70% as HCO₃⁻. How many litres of CO₂ do you breathe out in a day, and how much carbon is it (24 l/mol)?
+Step 1. $0.2\cdot1440=288$ l, 12 mol.
+Step 2. $12\cdot12=144$ g. This is how you lose weight: fat leaves through the **mouth**, as gas.
+### Going deeper: a race without a winner
+Llamas on the high plains of the Andes have haemoglobin that grips oxygen more tightly. Geese that fly over the Himalaya have it too: a single amino acid does it. People have found several ways. Those of the Andes make more red cells; but thick blood is a burden, and some of them fall ill of it when they grow old. The Tibetans, who have lived up there far longer, do not: their blood is hardly thicker than ours. They breathe more, their vessels are wider, and they carry a variant of a gene, *EPAS1*, that damps the call for more red cells. Nine in ten Tibetans have it, and fewer than one in ten Chinese from the plains: one of the fastest changes ever found in humans. In 2014 one looked where it came from. It was in no other people on Earth. But it was in a finger bone of a girl from a cave in Siberia, a Denisovan, of a human kind that died out long ago. Someone's ancestors met there, once. And because of it people can herd yaks at 4500 metres today.
+!exam Three questions for each lack of oxygen: Is there too little in the **air** (altitude)? Too little carried by the **blood** (anaemia, CO)? Too little **flow** (heart)? The pressure in the arteries is low only in the first.
+>>>
+F: p_{A,O_2}=0.21(p-47)-\frac{p_{CO_2}}{0.8} :: oxygen in the lung
+F: S=\frac{p^n}{p^n+p_{50}^n} :: filling of haemoglobin
+F: p=\frac{2\gamma}r :: bubbles
+F: \text{ml O}_2/\text{l}=1.34\cdot Hb\cdot S :: oxygen in the blood
+W: "On Everest the air has less than 21% oxygen." It has 21% of a third of the pressure.
+W: "The air we breathe out has no oxygen." It still has 16%, enough for mouth to mouth.
+W: Thinking that lack of oxygen makes you gasp. CO₂ does.
+N: [1] 15 breaths of 600 ml, dead space 150 ml. How much air reaches the bubbles, in l/min? = 6.75 ~ 0.027
+N: [2] Sea level ($p=760$), CO₂ 40: find $p_{A,O_2}$ in mmHg. Give your answer to 3 significant figures. = 99.73 ~ 0.06
+N: [2] La Paz, $p=490$, CO₂ 30: find it in mmHg. Give your answer to 3 significant figures. = 55.53 ~ 0.06
+N: [2] Hill: find $S$ at 60 mmHg in %. Give your answer to 3 significant figures. = 89.6225 ~ 0.06
+N: [2] Anaemia, 75 g/l of haemoglobin, $S=0.97$. How many ml of O₂ per litre? Give your answer to 3 significant figures. = 97.485 ~ 0.06
+N: [2] At rest you use 250 ml of O₂ a minute. For how many minutes would the 1000 ml in lungs and blood last? = 4 ~ 0.016
+N: [2] A bubble with $r=0.15$ mm, $\gamma=0.030$: find the pressure in Pa. = 400 ~ 1.6
+N: [2] At which depth in m of sea water is the pressure 3 bar (1 bar for 10 m)? = 20 ~ 0.08
+N: [2] $S=0.5$ needs 27 mmHg. Which pressure gives $S=0.9$ ($n=2.7$)? Give your answer to 3 significant figures. = 60.9238 ~ 0.06
+C: [1] What mainly drives breathing is | lack of O₂ | *CO₂ in the blood | the will | the heart | Measured in the brain stem.
+C: [1] Air streams into the lungs, because | it is pushed | *the chest gets larger and the pressure falls | the lung sucks by itself | blood pulls it | Diaphragm down.
+C: [2] In a warm, sour, hard-working muscle haemoglobin | holds more tightly | *gives more away | breaks | is not needed | The Bohr shift.
+C: [2] The haemoglobin of a baby in the womb grips oxygen | less tightly than the mother's | *more tightly | equally | not at all | So it can take it from her.
+C: [2] A finger clip shows 98% although someone has breathed much CO. This is because | CO is harmless | *CO blood is bright red and looks like oxygen to it | the clip is broken | there is enough oxygen | A dangerous trap.
+C: [2] Smoking destroys the walls between the bubbles (emphysema). What is lost is | air | *surface | haemoglobin | CO₂ | Two thirds gone, and stairs are a mountain.
+C: [2] At great height one gets headaches and vomits, best cure: | drink much | sleep | *go down | run | The brain swells; waiting kills.
+X: [2] Hill's law: give the ratio $\frac S{1-S}$ with $x=\frac p{p_{50}}$. (in x,n) = x^n
+X: [2] Breathing at the rate $f$ with the volume $V$ and dead space $D$: how much air reaches the bubbles? (in f,V,D) = f*(V-D)
+Q: [4] Explain with the S-shaped curve why haemoglobin loads well in the lungs and unloads well in the tissue.
++ flat at the top: full even if the pressure falls to 60–70 :: flat|top|full|plateau
++ steep between 20 and 50 :: steep
++ cooperation of the four places :: cooperat|help|four
++ warm, acid shifts right: gives more :: right|Bohr|acid|warm
+A: At the top the curve is flat: even at 70 instead of 100 mmHg over 90% is filled, so loading is safe. In the tissue, between 20 and 50 mmHg, it is steep: a small fall in pressure sets much free. This comes from the cooperation of the four binding places. In active muscle acid, CO₂ and heat move the curve to the right, and still more is given off.
+Q: [3] Why does a person with severe anaemia have a normal oxygen pressure in the arteries but too little oxygen?
++ pressure is set by the lungs, they are fine :: lung|pressure|dissolved
++ each haemoglobin is full :: full|saturat
++ too few carriers :: few|less haemoglobin|carrier|amount
+A: The pressure depends only on the oxygen dissolved, and this comes into balance with the air in the healthy lungs. Each haemoglobin is filled as usual. But there are too few of them, so a litre carries much less. The heart must pump more.
+
+
+== hp-2-1
+S: Your kidneys clean all your blood plasma sixty times a day. To do this they throw out nearly everything, 180 litres, and then take 99% of it back. This seems mad. It is brilliant. For so the body need not know in advance what is poison: everything goes out, and only what is on the list comes in again.
+<<<
+## Throw out, take back
+!def Nephron | A million in each kidney. **Glomerulus**: a knot of capillaries, a sieve. Then a tube: 65% of water and salt back at once, with all sugar; then a loop deep into the salty core; then fine tuning by hormones.
+!thm Filtration pressure | $p_{net}=p_{blood}-p_{capsule}-\pi$ with the pull $\pi$ of the proteins: $55-15-30=10$ mmHg.
+!thm Clearance | The volume of plasma that is wholly cleaned of a substance per minute: $C=\frac{U\cdot\dot V}P$ (concentration in the urine × urine per minute / concentration in the plasma). For a substance that is filtered and neither taken back nor added, $C=GFR$.
+### Proof
+What is filtered per minute, $P\cdot GFR$, all appears in the urine: $U\dot V$. $\blacksquare$
+### Worked example 1: a kidney test
+Creatinine: plasma 0.010 mg/ml, urine 1.0 mg/ml, 1.2 ml of urine a minute. Find the GFR and the amount filtered in a day.
+Step 1. $\frac{1.0\cdot1.2}{0.010}=120$ ml/min.
+Step 2. $0.120\cdot1440=173$ l/day. You make 1.7 l of urine: 99% comes back.
+### Worked example 2: the danger in the curve
+Each day you make 1.5 g of creatinine; in balance as much must go out: $P=\frac{\text{production}}{GFR}$. The kidneys lose half of their power. What does the blood test show, and what when half of the rest is lost?
+Step 1. $P$ doubles: from 0.9 to 1.8 mg/dl. Many labs only just mark it.
+Step 2. Then 3.6. A hyperbola: the first half goes unnoticed, the last part races up.
+Step 3. That is why people with diabetes or high pressure have it tested before they feel anything.
+!fig {"t":"chart","x":[0,130],"y":[0,9.5],"h":290,"lx":"GFR, ml/min","ly":"creatinine, mg/dl","xt":[[30,"30"],[60,"60"],[120,"120"]],"yt":[[0.9,"0.9"],[1.8,"1.8"],[3.6,"3.6"]],"c":[{"f":"108/x","from":11.5,"to":128,"col":"red"}],"pts":[{"x":120,"y":0.9,"lab":"healthy","dx":-22,"dy":-16,"drop":1},{"x":60,"y":1.8,"lab":"half is lost: no symptoms","dx":8,"dy":-14,"drop":1},{"x":30,"y":3.6,"lab":"three quarters lost","dx":10,"dy":-8,"drop":1}]} | The number in the blood tells little at first. When it climbs, much has gone.
+### Worked example 3: sugar in the urine
+The tubes can take back at most 375 mg of glucose a minute. From which blood sugar on does it spill over (GFR 120 ml/min)?
+Step 1. $P=\frac{375}{120}=3.1$ mg/ml $=310$ mg/dl. In practice from 180 on, since the tubes are not all alike.
+Step 2. Sugar in the tube holds water back: one must drink and pass water all the time. *Diabetes mellitus*: "honey-sweet flowing through". Doctors used to taste it.
+Step 3. New drugs (SGLT2 blockers) shut the way back on purpose. They lower the sugar and protect the kidney and heart.
+## Water
+!thm Osmosis | Water goes to where more particles are dissolved: $\Delta p=RT\,\Delta c$. Blood: 290 mosmol/l. One mosmol/l makes 19 mmHg.
+!key **The loop** makes the core of the kidney salty, up to 1200 mosmol/l, by a counter-current: the rising branch pumps out salt but lets no water through; the falling one gives water away. Thus a small step of 200 is multiplied. **ADH** from the brain then opens water channels (aquaporins) in the last tube, and water flows out into the salty core: little, dark urine. Without ADH: 20 litres a day.
+### Worked example 4: lost at sea
+You can make urine of at most 1200 mosmol/l. Each day 600 mosmol of waste must go out. How much water do you need at least? What happens if you drink a litre of sea water (1000 mosmol/l; urine can hold at most 600 of salt beside the waste)?
+Step 1. $\frac{600}{1200}=0.5$ l a day.
+Step 2. $1000$ mosmol of salt need $\frac{1000}{600}=1.67$ l of urine. For one litre drunk you lose nearly two.
+Step 3. So sailors died of thirst faster if they drank. A kangaroo rat makes urine of 5000, and never drinks at all.
+### Worked example 5: too much of a good thing
+A marathon runner of 60 kg (36 l of water, sodium 140) loses 2 l of sweat with 50 mmol/l and drinks 5 l of pure water. Estimate the new sodium (exchangeable: water × 140).
+Step 1. $36\cdot140-100=4940$ mmol in $39$ l.
+Step 2. $127$ mmol/l. Below 125 the brain swells: headache, fits, death. In the Boston marathon of 2002 13% finished with less than 135.
+Step 3. Drink when you are thirsty. That is what thirst is for.
+## Salt and pressure
+!key If the pressure falls, the kidney gives off **renin**. It makes angiotensin II: vessels narrow, thirst comes, and **aldosterone** makes the kidney keep salt. Water follows salt; volume and pressure rise. ACE inhibitors, found in the poison of a Brazilian viper, cut this chain. Hundreds of millions of people take them.
+### Going deeper: the machine from sausage skins
+In the autumn of 1943, in the occupied Netherlands, a country doctor of thirty-two, Willem Kolff, built an artificial kidney. He could not forget a young farmer's son who had died in his arms, of nothing but 20 grams of urea too much in his blood. He wound 20 metres of sausage skin of cellophane round a drum of slats, let it turn in a tub of salt water, and borrowed an idea from the water pump of an old Ford. The blood ran through the skin; the poison went out into the water, by diffusion alone. Sixteen patients he treated; almost all of them died. The seventeenth, in September 1945, was a woman of 67 in a coma. After eleven hours she opened her eyes and said that she was going to divorce her husband. She had been jailed as a collaborator, and many in the town asked why just **she** should be saved. "A doctor treats the sick", he answered. After the war he gave his machines away to hospitals, for nothing. Today more than three million people live because of them.
+!exam Clearance above the GFR: the substance is also **added** by the tubes. Below: some is **taken back**. Zero: all of it (glucose), or it was never filtered (protein).
+>>>
+F: C=\frac{U\cdot\dot V}P :: clearance
+F: p_{net}=p_{blood}-p_{capsule}-\pi :: filtration
+F: P=\frac{\text{production}}{GFR} :: creatinine in balance
+F: \Delta p=RT\Delta c :: osmosis
+W: "The kidney picks out the poisons." It takes back the good things.
+W: Taking a normal creatinine for a healthy kidney.
+W: Drinking litres of water "to be on the safe side".
+N: [1] $U=60$, $P=0.5$ mg/ml, 1.0 ml/min. Find the clearance in ml/min. = 120 ~ 0.48
+N: [2] Renal blood flow 1100 ml/min, 45% cells. How much plasma in ml/min? = 605 ~ 2.4
+N: [2] Of this 120 are filtered. Which %? Give your answer to 3 significant figures. = 19.8347 ~ 0.06
+N: [2] Plasma glucose 5 mg/ml, GFR 120, at most 375 mg/min back. How much is lost in mg/min? = 225 ~ 0.9
+N: [2] That is how many grams a day? = 324 ~ 1.3
+N: [2] 900 mosmol of waste a day at 600 mosmol/l. How many litres of urine? = 1.5 ~ 0.006
+N: [2] GFR 40 ml/min, at 120 it was 0.9 mg/dl. Find the creatinine in mg/dl. = 2.7 ~ 0.011
+N: [2] Two solutions differ by 10 mosmol/l. Find the pressure in kPa at 37 °C ($RT=2579$ J/mol). Give your answer to 3 significant figures. = 25.79 ~ 0.06
+N: [2] A drug is filtered (GFR 120) and nothing else; it fills 40 l. Find the half-life in h. Give your answer to 3 significant figures. = 3.85082 ~ 0.006
+C: [1] In healthy urine there is no | water | salt | *glucose | urea | All taken back.
+C: [1] ADH makes the urine | *scanty and dark | plentiful | sweet | acid | Alcohol blocks ADH, hence the trips.
+C: [2] Someone with liver damage has too little protein in the blood. The legs swell, because | the heart is strong | *the pull of the protein on the water is missing | the kidney stops | salt is lost | $\pi$ falls.
+C: [2] An infusion of pure water into a vein would | be good | *burst the red cells | raise the salt | do nothing | One uses 0.9% salt.
+C: [2] The kidney also makes | insulin | *EPO, the order for red blood cells | bile | adrenaline | So kidney patients get anaemia.
+C: [2] The loop of a desert mouse is | absent | short | *very long | straight up | More core, more salt.
+C: [2] Drugs that block salt transport in the loop make one | keep water | *lose much water | thirsty for salt only | sleepy | Furosemide.
+X: [2] A substance has the plasma level $P$, filtration rate $G$, and at most $T$ per minute is taken back. How much is in the urine per minute (above the threshold)? (in P,G,T) = P*G-T
+X: [2] Volume $V$, clearance $C$: how long until the level has halved? (in V,C) = V*ln(2)/C
+Q: [4] How does the body answer when you eat a bag of salty crisps? Go from osmolarity to urine and thirst.
++ more salt, blood osmolarity rises :: osmol|salt|rise|concentrat
++ sensors in the brain: thirst and ADH :: thirst|ADH|brain|hypothal
++ aquaporins, water kept, little urine :: aquaporin|kept|less urine|concentrated
++ later salt goes out: less aldosterone, ANP :: aldosteron|ANP|salt out|excret
+A: The salt raises the osmolarity of the blood. Sensors in the hypothalamus feel 1%: you get thirsty, and ADH is released. It opens water channels in the collecting tubes, so little, dark urine is made. The volume of the blood grows a little; so less renin and aldosterone and more ANP are made, and in the next day or two the kidneys put out the extra salt.
+Q: [3] Why does the kidney filter so much, if it takes nearly all of it back?
++ no need to recognise poisons :: recogn|unknown|poison|new
++ everything goes out, only the useful is taken back :: useful|list|back
++ fast control of composition :: control|fast|quick|adjust
+A: So the kidney need not know each harmful substance. Everything small goes out; there are pumps only for what the body wants. Even poisons that nature has never seen are got rid of. And because all plasma passes sixty times a day, the composition of the blood can be corrected within an hour.
+
+
+== hp-2-2
+S: On 11 January 1922 a boy of fourteen lay dying in Toronto. Leonard Thompson weighed 29 kilograms; the only treatment for his illness was to starve him slowly. Then he was given a brown soup from the pancreas of an ox. He got an abscess. Twelve days later a cleaner soup. The sugar in his blood fell to normal in a day. Parents brought their children in comas, and saw them wake up.
+<<<
+## Control loops
+!def Hormone | A messenger in the blood, in tiny amounts: a billionth of a gram per ml. Only cells with the matching receptor hear it. Two kinds: water-soluble (insulin, adrenaline) knock at the membrane and act in seconds to minutes; fat-soluble (cortisol, sex hormones, thyroid) go in and switch genes, in hours.
+!key Nearly all are **negative feedback**: brain → pituitary → gland → hormone, which damps the first two. So one can find the fault: is the hormone **low** and the order from above **high**, then the gland is broken. Both low: the fault sits above.
+### Worked example 1: read the lab sheet
+Thyroid: TSH is the order, T4 the hormone. (a) TSH high, T4 low. (b) TSH near zero, T4 high. (c) both low. What is wrong?
+Step 1. (a) The gland fails: tired, cold, slow.
+Step 2. (b) The gland runs wild by itself (often Graves' disease): thin, hot, fast pulse. The brain is silent, but nobody listens.
+Step 3. (c) The pituitary fails.
+## Sugar
+!def Two opponents | **Insulin** (from β cells): sugar out of the blood into muscle, fat, liver. **Glucagon** (α cells): the liver gives sugar back. The aim: 90 mg/dl, about one teaspoon (4.5 g) in the whole blood.
+!thm A simple model | $\frac{dG}{dt}=\text{meal}-(a+bI)(G-G_0)$: after a meal the extra sugar falls like $e^{-(a+bI)t}$.
+!fig {"t":"chart","x":[0,185],"y":[60,320],"h":300,"lx":"minutes after 75 g of sugar","ly":"mg/dl","xt":[[60,"60"],[120,"120"],[180,"180"]],"yt":[[90,"90"],[140,"140"],[200,"200"]],"c":[{"p":[[0,88],[15,112],[30,135],[45,138],[60,126],[90,106],[120,94],[150,86],[180,84]],"col":"t","lab":"healthy","at":60,"dx":6,"dy":24},{"p":[[0,150],[15,182],[30,218],[60,268],[90,278],[120,264],[150,240],[180,214]],"col":"red","lab":"diabetes","at":90,"dx":0,"dy":-14},{"f":"200","from":100,"to":140,"col":"dim","dash":1}]} | The sugar test. After two hours one looks: above 200 is diabetes, below 140 is normal.
+### Worked example 2: a glass of juice
+Someone has 18 g of glucose dissolved in 18 l (blood and the water between cells): 100 mg/dl. How high would the level rise if 50 g came in at once and stayed? And what happens in truth?
+Step 1. $\frac{68}{180}=378$ mg/dl.
+Step 2. In truth the gut takes an hour, and insulin clears it away as it comes: a peak of 140.
+### Worked example 3: two illnesses, one name
+Type 1: the body's own defence destroys the β cells. Type 2: the cells no longer listen to insulin; at first the pancreas shouts louder, then it tires. Which blood values tell them apart? Why does a type 1 without insulin smell of nail varnish?
+Step 1. Insulin (or its other half, C-peptide): type 1 near zero, type 2 at first **high**.
+Step 2. Without insulin the body thinks that it is starving. It burns fat to ketones, and these are acids: pH below 7.3. One of them is acetone.
+Step 3. Danger to life within days. Drinking much, passing much water, losing weight, tired: a test takes a minute.
+### Worked example 4: sugar that sticks
+Glucose sticks to haemoglobin, slowly and for good. Red cells live for 120 days. HbA1c: mean glucose $=28.7\cdot A-46.7$ mg/dl ($A$ in %). Find the mean for 5.0%, 6.5%, 9.0%. Why is it better than one measurement?
+Step 1. 97, 140, $212$ mg/dl.
+Step 2. It remembers two to three months. One cannot tidy up for the doctor the day before.
+## Heat
+!thm Heat balance | Production $=$ loss: $M=\frac{T_{core}-T_{air}}{R}+E$, with sweat $E$: each gram takes 2.4 kJ along. Per °C the body needs $3.5$ kJ/kg.
+### Worked example 5: a runner in the heat
+70 kg, 1000 W of heat, air as warm as the skin. How much sweat per hour? And how fast would the temperature rise if the sweat could not evaporate?
+Step 1. $\frac{1000\cdot3600}{2400}=1.5$ kg an hour.
+Step 2. $\frac{1000}{70\cdot3500}=0.0041$ °C a second, $14.7$ °C an hour. After 12 minutes 40 °C.
+Step 3. So damp heat is what kills. When a **wet** thermometer shows 35 °C, no healthy person can survive for more than some hours, even naked, in the shade, with a fan. Such hours have already been measured, at the Persian Gulf and in Pakistan. Newer trials with young volunteers put the limit lower still, near 31 °C.
+!key **Fever** is not a failure but an order. White cells report; the hypothalamus sets the aim higher, say to 39.5 °C. **Now** you are "too cold": you shiver and want blankets. When the aim falls again, you sweat. Paracetamol lowers the aim.
+### Worked example 6: why the small one eats all day
+Resting power goes about with $M^{3/4}$: $3.4\,M^{0.75}$ W. Compare per kilogram an elephant (4000 kg), you (70) and a shrew (0.005).
+Step 1. Per kg $3.4M^{-1/4}$: 0.43; 1.18; $12.8$ W/kg.
+Step 2. The shrew must eat its own weight each day; after a few hours without food it is dead.
+Step 3. All mammals have about a billion heartbeats. The shrew uses them up in two years. We have, thanks to medicine and clean water, almost three billion.
+### Going deeper: four men and a dog
+Frederick Banting was a surgeon without patients. One night in 1920 he read an article and noted down an idea, with two spelling mistakes. The great expert in Toronto, John Macleod, thought little of it but gave him a room for the summer, ten dogs and a student, Charles Best (who had won the job by tossing a coin). In the heat under the roof most of the dogs died. Then Marjorie, a dog without a pancreas, lived for weeks on their extract. The chemist James Collip got it clean. They quarrelled so badly that Banting is said to have gone for Collip's throat. In 1923 Banting and Macleod got the Nobel Prize; Banting was furious that Best was left out, and gave him half of his money; Macleod gave half of his to Collip. The patent they sold to the university, for one dollar each. "Insulin does not belong to me," said Banting, "it belongs to the world." A bottle that costs perhaps five dollars to make was sold in the United States a hundred years later for three hundred. People have died because they stretched it.
+!exam In feedback questions draw the loop with + and − first. Then ask what the **healthy** parts will do. They always do the right thing for the false message.
+>>>
+F: \text{brain}\to\text{pituitary}\to\text{gland}\dashv\text{brain} :: the loop
+F: \bar G=28.7A-46.7 :: mean sugar from HbA1c
+F: E=2.4\text{ kJ/g} :: sweat takes heat away
+F: P\approx3.4M^{0.75}\text{ W} :: Kleiber
+W: "Diabetes comes from eating sugar." Type 1 has nothing to do with food.
+W: "With a fever one should warm up/cool down." The aim is set higher; look after water first.
+W: Forgetting that a tired gland may show **high** orders from above.
+N: [1] HbA1c 7.0%: find the mean glucose in mg/dl. Give your answer to 3 significant figures. = 154.2 ~ 0.6
+N: [2] How much glucose in g is in 5 l of blood at 90 mg/dl? = 4.5 ~ 0.018
+N: [2] 600 W of heat go off by sweat alone. How many litres in 2 h? = 1.8 ~ 0.0072
+N: [2] A person of 80 kg: find the resting power in W (Kleiber). Give your answer to 3 significant figures. = 90.9487 ~ 0.06
+N: [2] That is how many kcal a day (1 kcal = 4184 J)? Give your answer to 3 significant figures. = 1878.1 ~ 6.0
+N: [2] 350 kJ of heat stay in a body of 70 kg. By how much does it warm up in °C? Give your answer to 3 significant figures. = 1.42857 ~ 0.006
+N: [2] A hormone has a half-life of 6 min. Which % is left after half an hour? Give your answer to 3 significant figures. = 3.125 ~ 0.006
+N: [2] The extra sugar falls from 80 to 20 mg/dl in 60 min. Find the rate $k$ per hour. Give your answer to 3 significant figures. = 1.38629 ~ 0.006
+N: [2] A shrew: 800 beats a minute. How many years for a billion beats? Give your answer to 3 significant figures. = 2.37661 ~ 0.006
+C: [1] Insulin | raises blood sugar | *lowers blood sugar | makes one hungry only | is a sugar | The only one that does.
+C: [1] In fever the body feels cold at first, because | the skin is warm | *its aim has been set higher | the blood is thin | it is ill | Now it is below the aim.
+C: [2] TSH high, T4 low: the fault is in the | brain | pituitary | *thyroid | blood | Loud orders, no answer.
+C: [2] Whoever takes cortisone for months must not stop suddenly, since | it is a habit | *their own adrenal gland has gone to sleep | it is dear | sugar falls only | Feedback has silenced it.
+C: [2] A diabetic is pale, sweating, confused. Give at once | insulin | *sugar | water | nothing | Too low is the danger of minutes.
+C: [2] Iodine is added to salt, since without it | food rots | *the thyroid grows into a goitre and children stay behind | salt is bitter | bones break | TSH shouts, the gland swells.
+C: [2] Adrenaline makes the heart race, the pupils wide, and the gut stop, all at once, since | it is a poison | *cells with different receptors answer differently | nerves are cut | it is hot | One message, many readers.
+X: [2] Heat $P$ (watt) in a body of mass $m$ with $c$ (J/kg K), no loss. How long to warm up by $d$ degrees? (in P,m,c,d) = m*c*d/P
+X: [2] Metabolism per kilogram goes with $M^{-1/4}$. By which factor does it change when an animal is $k$ times as heavy? (in k) = k^(-1/4)
+Q: [4] Compare type 1 and type 2 diabetes: cause, insulin level at the beginning, treatment.
++ type 1: own defence destroys β cells :: autoimmun|destroy|defence|immune
++ insulin near zero, must be injected :: zero|inject|no insulin|missing
++ type 2: cells do not respond, insulin first high :: resist|respond|listen|high
++ weight, exercise, tablets, later insulin :: exercise|weight|tablet|diet
+A: Type 1: the immune system destroys the β cells, often in children; there is no insulin, and it must be injected for life. Type 2: muscle, liver and fat no longer respond well (resistance); insulin is at first even raised, until the β cells tire. Treatment: movement, less weight, tablets, and later perhaps insulin.
+Q: [3] Why is a wet-bulb temperature of 35 °C deadly, even for a healthy person in the shade?
++ skin is at about 35 °C, no heat flows off :: skin|35|flow
++ sweat does not evaporate in air that is full of water :: evapor|humid|sweat
++ the body makes 100 W and heats up :: heats|produces|100|rises|temperature
+A: The skin has about 35 °C. At a wet-bulb temperature of 35 °C the air can take up no more heat from a wet skin, neither directly nor by evaporation. But the body keeps making at least 100 W. The heat stays inside, and the temperature climbs without end.
+
+
+== hp-3-1
+S: In 1796 an English country doctor scratched some pus from a milkmaid's hand into the arm of his gardener's boy. Six weeks later he tried to give the boy smallpox. It did not take. This would be a crime today. But of the illness that had killed three hundred million people in the twentieth century alone, there has not been a single case since 1978. It is the only human disease that we have wiped off the Earth.
+<<<
+## Three walls
+!def Innate and adaptive | **1. Skin and mucus.** **2. Innate**: at once, always the same, knows only rough patterns (sugar coats, foreign RNA). Eaters (macrophages, neutrophils), fever, swelling. **3. Adaptive**: takes a week, knows exactly **this** enemy, and does not forget it. **B cells** make antibodies against what is outside cells, **killer T cells** kill infected cells, **helper T cells** give the go-ahead.
+### Worked example 1: more locks than genes
+You have only 20 000 genes, but you can make some $10^{11}$ different antibodies. How? The heavy chain is put together from 40 V, 23 D and 6 J pieces, the light one from 40 V and 5 J or 30 V and 4 J.
+Step 1. Heavy: $40\cdot23\cdot6=5520$. Light: $200+120=320$.
+Step 2. Together $1.77$ million.
+Step 3. At the joints letters are added and lost by chance: a factor of some $10^5$ more. The body gambles, in advance, against enemies that do not exist yet. Susumu Tonegawa found this in 1976.
+!thm Clonal selection (Burnet, 1957) | Each B cell carries **one** kind of antibody. The enemy picks out the cells that happen to fit; only these multiply. Those that fit **yourself** have been killed in training. It is evolution, inside you, within days.
+### Worked example 2: why it takes a week
+One in 100 000 B cells fits a new virus: some 10 000 cells. After a day's delay they divide every 12 hours. How many are there after 7 days? And with **memory**: 100 times as many at the start, no delay?
+Step 1. 6 days: 12 divisions: $10^4\cdot4096=4\cdot10^7$.
+Step 2. To reach the same: $10^6\cdot2^n$, $n=5.36$: under 3 days instead of 7. Most people do not even notice the second attack.
+!fig {"t":"chart","x":[0,60],"y":[0,4.6],"h":290,"lx":"days","ly":"antibodies (each step: ten times)","xt":[[0,"1st"],[35,"2nd meeting"]],"yt":[[1,"10"],[2,"100"],[3,"1000"],[4,"10⁴"]],"c":[{"p":[[0,0.05],[5,0.1],[7,0.5],[9,1.2],[12,1.9],[14,2.05],[17,1.95],[22,1.6],[28,1.3],[35,1.15]],"col":"blue"},{"p":[[35,1.15],[36,1.2],[37.5,2.0],[39,3.0],[41,3.8],[43,4.05],[47,4.0],[53,3.8],[60,3.6]],"col":"red"}]} | The first time slow and weak, the second time fast and a hundred times stronger. A vaccine is the first meeting without the illness.
+## Vaccines
+!thm Herd protection | If one sick person infects $R_0$ others on average, an epidemic dies out when the share $1-\frac1{R_0}$ is immune.
+### Proof
+Of $R_0$ contacts only the share $s$ can still be infected: $R=R_0s<1$. $\blacksquare$
+### Worked example 3: measles and polio
+Find the share for measles ($R_0=15$), polio (6) and flu (1.5). How many must be vaccinated against measles if the vaccine works for 97%?
+Step 1. 93%, 83%, 33%.
+Step 2. $\frac{0.933}{0.97}=96.2$%. So a few per cent of doubters are enough to bring measles back. It does not hit them first but babies and people in chemotherapy.
+### Worked example 4: does it work?
+Trial of an mRNA vaccine 2020: 18 200 people in each group; 8 sick among the vaccinated, 162 in the control group. Find the efficacy. How sure is it?
+Step 1. $1-\frac8{162}=95.1$%.
+Step 2. If it did nothing, each case would fall on either side like a coin: 8 or fewer heads in 170 throws: about $10^{-38}$.
+Step 3. The mRNA does not get into the DNA. It is a letter with a building plan for **one** protein of the virus, and falls apart in days.
+### Worked example 5: a germ with many coats
+Flu changes its coat by small mutations each year; HIV within one patient: $10^{10}$ new viruses a day, 10 000 letters, 1 mistake in $3\cdot10^4$ letters. How often does each single mutation arise in a day?
+Step 1. Mistakes per virus: $\frac13$. Of the 30 000 possible single changes each occurs about $\frac{10^{10}}3\cdot\frac1{30\,000}=1.11\times10^{5}$ times a day.
+Step 2. So one drug alone fails within weeks. Three at once: the virus would need three given mutations together, about $10^{-5}$ to the third power: $10^{-15}$. That does not happen.
+Step 3. This sum, made in 1995, turned a death sentence into a pill a day. Whoever takes it well cannot infect anyone any more.
+## Friendly fire
+!def When it errs | **Allergy**: harmless pollen, IgE, histamine. **Autoimmune**: against oneself (type 1 diabetes, multiple sclerosis, rheumatism). **Transplants**: foreign HLA marks. **Weakness**: AIDS kills the helpers, so everything collapses.
+### Worked example 6: finding a donor
+Bone marrow must match in HLA. Each parent gives one whole set. Find the chance that a given brother or sister matches, and that at least one of three does.
+Step 1. $\frac12\cdot\frac12=\frac14$.
+Step 2. $1-0.75^3=0.578$. For the others there are registers with over 40 million strangers. To join costs a swab of the cheek.
+### Going deeper: taking the brakes off
+At the end of the nineteenth century a New York surgeon, William Coley, noticed that a patient's tumour had vanished after a grave infection. He began to inject cancer patients with bacteria on purpose. Sometimes it worked. No one knew why, and radiation was more dependable; he was forgotten. A hundred years later James Allison studied T cells. They have an accelerator, and one also found a second pedal, CTLA-4. Everyone thought that it was a second accelerator. Allison saw that it is the **brake**. Then he had a thought that others had not: what if the T cells have long since recognised the tumour, but stand on the brake? He blocked it with an antibody, in mice. The tumours melted away. For years no firm wanted it: for a hundred years people had failed to turn the immune system on cancer. In Kyoto Tasuku Honjo had meanwhile found another brake, PD-1. Both have become drugs, in 2011 and 2014. Of patients with spread melanoma, who used to live nine months, half are now alive after five years and more. It does not help everyone, and sometimes the unbraked cells attack the body. The idea was simple: do not push harder, let go.
+!exam Say which arm fits which enemy: **outside** cells (most bacteria, poisons): antibodies. **Inside** (viruses, tuberculosis): T cells. Worms: IgE.
+>>>
+F: 1-\frac1{R_0} :: share for herd protection
+F: VE=1-\frac{\text{risk with}}{\text{risk without}} :: efficacy
+F: N=N_02^{t/T} :: growth of a clone
+W: "Antibiotics help against colds." Viruses do not care.
+W: "Many vaccines overload a child." On any day it meets thousands of germs.
+W: "The body makes antibodies to fit the enemy." It had them before. The enemy only picks.
+N: [1] $R_0=4$: which % must be immune? = 75 ~ 0.3
+N: [2] The vaccine works for 90%. Which % must be vaccinated for this? Give your answer to 3 significant figures. = 83.3333 ~ 0.06
+N: [2] 20 cases among 10 000 vaccinated, 125 among 10 000 others. Find the efficacy in %. = 84 ~ 0.34
+N: [2] How many must be vaccinated to prevent one case there? Give your answer to 3 significant figures. = 95.2381 ~ 0.06
+N: [2] A clone doubles every 8 h. By which factor does it grow in 3 days? = 512 ~ 2.0
+N: [2] The effective $R$ with $R_0=12$ and 85% immune? = 1.8 ~ 0.0072
+N: [2] Bacteria double every 30 min. How many hours from 1 to a million? Give your answer to 3 significant figures. = 9.96578 ~ 0.006
+N: [2] An antibody has a half-life of 21 days. Which % is left after 63 days? = 12.5 ~ 0.05
+N: [2] A mother's antibodies protect at above 5 units; the baby starts with 80, half-life 25 days. For how many days? = 100 ~ 0.4
+C: [1] Memory belongs to | the skin | the innate defence | *the adaptive defence | fever | B and T cells.
+C: [1] A vaccine contains | an antibody | *something that looks like the germ | a drug | live cells of a doctor | The first meeting.
+C: [2] A baby gets its first protection from | its own B cells | *the mother's antibodies, through placenta and milk | vaccines at birth only | none | Borrowed for months.
+C: [2] After a snake bite one gives antibodies from horses. This protection | lasts for life | *works at once but fades in weeks | trains the body | is a vaccine | Passive.
+C: [2] Smallpox could be wiped out, among other things because | it was mild | *it lives only in humans and is easy to see | it was rare | of antibiotics | No animals to hide in.
+C: [2] Too much cleanliness in childhood may lead to more | infections | *allergies | cancer | strength | The defence needs training; it is not fully proved.
+C: [2] HIV is so terrible, because it | is very infectious | *destroys the helper cells that direct the defence | kills quickly | is large | Then harmless germs kill.
+X: [2] A vaccine works for the share $w$. Which share must be vaccinated at $R_0=r$? (in w,r) = (1-1/r)/w
+X: [2] A clone starts with $n$ cells and doubles each $T$. After which time are there $m$? (in n,m,T) = T*ln(m/n)/ln(2)
+Q: [4] Explain by clonal selection why the first answer is slow and the second fast.
++ many B/T cells, each with one receptor, made by chance :: each|one receptor|chance|random
++ few fit; they are picked and multiply :: few|pick|select|multipl|divide
++ takes days :: day|week|time
++ memory cells remain: more, faster, better fitting :: memory
+A: The body has billions of B and T cells, each with its own receptor made by chance. At the first meeting only a few fit. These are selected and must divide a dozen times: that takes about a week. Afterwards memory cells remain, a hundred times as many, already improved and easily roused. So at the second meeting enough are there in two to three days.
+Q: [3] Someone says: "I am healthy, my vaccination is my own affair." Answer with $R_0$.
++ each immune person breaks chains :: chain|break|spread
++ below $1-1/R_0$ the disease returns :: 1/R|threshold|share|percent
++ some cannot be vaccinated and depend on others :: baby|babies|cannot|weak|chemother
+A: An infectious disease lives on chains. If fewer than $1-\frac1{R_0}$ are immune (93% for measles), chains can grow. Those then hit are also babies, people in chemotherapy or without a working defence, who cannot be protected themselves. So the decision of one is part of the protection of others.
+
+
+== hp-3-2
+S: George Washington woke up with a sore throat in December 1799. His doctors, good ones, took more than two litres of blood from him within half a day. He was dead by night. They were neither stupid nor cruel. For two thousand years doctors had seen patients get better after bleeding. That is just the point: they had **seen** it.
+<<<
+## Why seeing is not enough
+!key Patients get better by themselves; they come when it is worst (and then it gets better on average); they and the doctor hope. So one needs a **comparison**: two groups that differ in nothing but the treatment. Only **chance** can make such groups. If neither patient nor doctor knows who gets what: **double blind**.
+### Worked example 1: the first fair trial
+In 1747 the ship's doctor James Lind gave twelve sailors with scurvy six different treatments, two each. After six days the two who had been given oranges and lemons were fit for duty. The others were hardly better. How strong is this proof?
+Step 1. If two of the twelve would have got better anyway, the chance that it is just this pair is $\frac1{\binom{12}2}=\frac1{66}$ $=1.52$%.
+Step 2. Small, but well thought out: same illness, same food, same time.
+Step 3. The navy took almost fifty years to act on it. Scurvy had killed more sailors than all battles.
+## Reading results
+!def Measures | Risk in the group with treatment $r_1$, without $r_0$. **Relative reduction** $\frac{r_0-r_1}{r_0}$. **Absolute reduction** $r_0-r_1$. **Number needed to treat** $NNT=\frac1{r_0-r_1}$.
+### Worked example 2: "36% less!"
+A newspaper: "Pill lowers the risk of a heart attack by 36%!" In the study 3.0% had one without and 1.9% with it, in three years. What do you tell your uncle?
+Step 1. Relative: $\frac{1.1}{3.0}=37\%$. True.
+Step 2. Absolute: 1.1 points. $NNT=\frac1{0.011}=90.9$: 91 people take it for three years so that **one** is spared.
+Step 3. For someone at high risk (30% → 19%) the $NNT$ is 9. The same pill, quite another decision. Always ask: 36% **of what**?
+!thm Tests and Bayes | $P(\text{ill}|+)=\frac{s\,p}{s\,p+(1-t)(1-p)}$, with the share $p$ of ill people, sensitivity $s$, specificity $t$.
+!fig {"t":"tree","v":["1000","8","992","7 +","1 −","69 +","923 −"],"h":230,"hot":[3,5]} | Of 1000 women in the screening 76 get a bad letter. On the left the 8 who are ill, on the right the 992 who are healthy. Only seven of the 76 are ill.
+### Worked example 3: a letter after the screening
+Of 1000 women of 50, 8 have breast cancer. The X-ray finds 90% of these and wrongly alarms 7% of the healthy ones. A woman gets a positive result. How likely is it that she is ill?
+Step 1. $8\cdot0.9=7.2$ ill and positive; $992\cdot0.07=69.4$ healthy and positive.
+Step 2. $\frac{7.2}{76.6}=9.39$%.
+Step 3. Gerd Gigerenzer asked 160 gynaecologists: most said 80 to 90%. With whole numbers in place of percentages nearly all got it right. It is not the patients who cannot count. It is the way of telling them.
+### Worked example 4: living longer without living longer
+A cancer kills at 70. (a) Found through symptoms at 67. (b) Found by screening at 60. Compare "five-year survival". What does it prove?
+Step 1. (a) 0%. (b) 100%.
+Step 2. Both die at 70. One has only **known** it for longer (**lead time bias**).
+Step 3. So never compare survival rates of two countries with different screening. Compare **deaths** per 100 000.
+## How big, how sure?
+### Worked example 5: how many patients?
+A drug is to lower the deaths from 10% to 8%. How many per group for 80% power at the 5% level? $n\approx\frac{7.85\,(p_1q_1+p_0q_0)}{(p_0-p_1)^2}$.
+Step 1. $\frac{7.85(0.0736+0.09)}{0.0004}=3210$.
+Step 2. For half the effect four times as many. That is why trials cost hundreds of millions, and why small ones are so often wrong.
+### Worked example 6: all the good news
+Twenty firms test a useless remedy, each at the 5% level. Only the good results are printed. What do doctors read?
+Step 1. $1-0.95^{20}=64\%$: at least one "success", on average one.
+Step 2. If only this one appears: "The study shows...". That is **publication bias**.
+Step 3. So trials must be registered **before** they begin. Of the studies on 12 antidepressants 94% of the published ones looked good. Of all those that had been done: 51%.
+### Worked example 7: a dose
+A drug: 400 mg fill 40 l, half-life 6 h. It is taken every 12 h. How high is the level just after a dose, in the long run? The poisonous level is 20 mg/l.
+Step 1. Each dose adds 10 mg/l. After 12 h a quarter is left.
+Step 2. $\frac{10}{1-\frac14}=13.3$ mg/l. Safe.
+Step 3. If the kidneys fail and the half-life is 24 h: $\frac{10}{1-0.707}=34$ mg/l. The same tablets are now poison. That is why the doctor asks about your kidneys.
+### Going deeper: the woman who said no
+In 1960 a new sleeping pill lay on the desk of Frances Kelsey at the American drug agency. It was her first case. It was sold in 46 countries, was said to be quite harmless, and in Germany one could buy it without a prescription, for mornings when pregnant women feel sick. The firm pressed her: a formality! Kelsey found the reports thin: they read more like praise than like evidence. She asked for data. The firm rang her up, wrote, complained to her superiors, fifty times. She asked again. A letter in a medical journal said that some patients felt numbness in their hands; so she asked: what does it do to an unborn child? Nobody had looked. In the autumn of 1961 a doctor in Hamburg and one in Sydney understood why children were being born without arms. It was thalidomide. Some ten thousand children in the world. In America seventeen. She had discovered nothing. She had only said nineteen months long: that is not enough to go on. The law that all drugs must **prove** that they work is due to her. And the pill? It is used again, for a kind of cancer. With great care.
+!exam Give risks as "x out of 1000" for both groups. Whoever does this can hardly deceive others, or themselves.
+>>>
+F: NNT=\frac1{r_0-r_1} :: number needed to treat
+F: P(\text{ill}|+)=\frac{sp}{sp+(1-t)(1-p)} :: what a positive test means
+F: C_{max}=\frac{D/V}{1-2^{-\tau/T}} :: many doses, just after one
+W: Relative risk without the basis.
+W: "After it, therefore because of it."
+W: Taking the sensitivity for the chance to be ill.
+N: [1] Risk 12% without, 9% with treatment. Find the $NNT$. Give your answer to 3 significant figures. = 33.3333 ~ 0.06
+N: [1] And the relative reduction in %. = 25 ~ 0.1
+N: [2] 1% ill, $s=0.95$, $t=0.95$. Find $P(\text{ill}|+)$ in %. Give your answer to 3 significant figures. = 16.1017 ~ 0.06
+N: [2] A second independent test is positive as well. Find it now in %. Give your answer to 3 significant figures. = 78.4783 ~ 0.06
+N: [2] The chance that at least one of 10 useless remedies "works" at the 5% level, in %? Give your answer to 3 significant figures. = 40.1263 ~ 0.06
+N: [2] 500 mg fill 50 l, half-life 8 h, one dose every 8 h. Find the highest level in the long run in mg/l. = 20 ~ 0.08
+N: [2] And the lowest? = 10 ~ 0.04
+N: [2] A side effect hits 1 in 10 000. In a trial of 3000 people: how likely is it, in %, that it does not show at all? Give your answer to 3 significant figures. = 74.0818 ~ 0.06
+N: [2] How many people must one test to see it at least once with 95%? Give your answer to 3 significant figures. = 29957.3 ~ 60.0
+C: [1] People are put into groups by chance, so that | it is fair | *known and unknown differences even out | it is cheap | nobody knows | The only way for the unknown ones.
+C: [1] A placebo is | a poison | *a pill without a drug | a second drug | a vaccine | For comparison.
+C: [2] A drug lowers the blood pressure but does not make people live longer. The pressure was only | wrong | *a substitute (surrogate) for what matters | high | a side effect | Such drugs have killed.
+C: [2] A test with a very high **sensitivity** is negative. Then the illness is | certain | *nearly ruled out | likely | not judged | It would have found it.
+C: [2] After ten thousand reports of autism "after vaccination" one looks at 650 000 children: the same rate with and without. So | reports lie | *it came after, not because of it | vaccines cause it | the study is too small | Danish study, 2019.
+C: [2] A drug works in the study but hardly in daily life, often because | it goes stale | *patients in the study were younger, healthier and took it reliably | doctors are lazy | of chance only | Who was studied?
+C: [2] One group gets a new knee operation, the other only the cuts in the skin. Both improve alike. So the operation | is harmful | *does no more than the trust in it | heals | must be repeated | Such a trial was done in 2002.
+X: [2] Of $n$ people in each group $a$ are ill with treatment, $b$ without. Find the $NNT$. (in n,a,b) = n/(b-a)
+X: [2] A dose adds $c$ to the level; between two doses the share $q$ is left. Find the highest level in the long run. (in c,q) = c/(1-q)
+Q: [4] Design a trial that tells whether vitamin C shortens colds. Name four things that make it fair.
++ random groups :: random|chance|lot
++ placebo control :: placebo|control|dummy
++ double blind :: blind
++ large enough, endpoint and analysis fixed beforehand :: large|number|before|register|endpoint
+A: Take many people (hundreds, from a sum on power), put them by lot into two groups. One takes vitamin C, the other a placebo that looks and tastes the same. Neither they nor those who judge know who has what. Beforehand one lays down and registers what will be measured (days with symptoms) and how it will be worked out. All are counted, also those who stop.
+Q: [3] Why does a rare illness make even a good test unreliable for screening?
++ few ill, many healthy :: few|many healthy|rare
++ small error rate on many gives many false alarms :: false|alarm|many
++ so most positives are healthy :: most|positive|majority
+A: With 1 ill person in 1000 and 5% false alarms there are about 50 false positives for each true one. The errors among the many healthy outnumber the few real cases. A positive result then means above all: test again, in another way.

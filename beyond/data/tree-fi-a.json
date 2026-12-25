@@ -1,0 +1,69 @@
+{
+ "course": "fi",
+ "part": "fi-a",
+ "files": [
+  "src/fi1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Time and money",
+   "lectures": [
+    {
+     "id": "fi-1-1",
+     "code": "1.1",
+     "title": "What is tomorrow worth?",
+     "blurb": "Interest, present value and loans",
+     "mins": 50
+    },
+    {
+     "id": "fi-1-2",
+     "code": "1.2",
+     "title": "Bonds",
+     "blurb": "Lending to states and firms",
+     "mins": 45
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Risk",
+   "lectures": [
+    {
+     "id": "fi-2-1",
+     "code": "2.1",
+     "title": "Shares",
+     "blurb": "What a firm is worth, and who knows it",
+     "mins": 50
+    },
+    {
+     "id": "fi-2-2",
+     "code": "2.2",
+     "title": "Do not put all your eggs",
+     "blurb": "Portfolios and the price of risk",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Options and people",
+   "lectures": [
+    {
+     "id": "fi-3-1",
+     "code": "3.1",
+     "title": "The right, not the duty",
+     "blurb": "Options and how to price them",
+     "mins": 50
+    },
+    {
+     "id": "fi-3-2",
+     "code": "3.2",
+     "title": "The trader in your head",
+     "blurb": "Behavioural finance and good decisions",
+     "mins": 45
+    }
+   ]
+  }
+ ]
+}

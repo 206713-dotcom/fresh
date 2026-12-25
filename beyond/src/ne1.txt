@@ -1,0 +1,490 @@
+# Fresh Beyond, The Neuron and the Brain.
+
+== ne-1-1
+S: Each of your 86 billion nerve cells is a bag of salt water in salt water, parted from it by a film of fat five millionths of a millimetre thick. Across this film lies a voltage of 70 thousandths of a volt. That sounds tiny. Over so short a way it is a field of 14 million volts per metre, more than makes lightning. You think with it.
+<<<
+## Two forces on one ion
+!def Who is where | In millimol per litre, outside and inside a typical nerve cell: K⁺ 5 and 140, Na⁺ 145 and 12, Cl⁻ 110 and 7, Ca²⁺ 1.5 and 0.0001. Pumps keep it so. Only where the membrane has **channels** can an ion pass.
+!thm Nernst | An ion with charge $z$ is at rest when $E=\frac{RT}{zF}\ln\frac{[\text{out}]}{[\text{in}]}$, at 37 °C: $E=\frac{61.5\text{ mV}}z\log_{10}\frac{[\text{out}]}{[\text{in}]}$.
+### Proof
+Thinning out drives it with $RT\ln\frac{[\text{out}]}{[\text{in}]}$ per mole inwards, the voltage $V$ (inside against outside) outwards with $zFV$. Set equal. $\blacksquare$
+### Worked example 1: four voltages
+Find $E$ for K⁺, Na⁺, Cl⁻ and Ca²⁺.
+Step 1. K⁺: $61.5\log\frac5{140}=-89.0$ mV. Na⁺: $61.5\log\frac{145}{12}=66.6$ mV.
+Step 2. Cl⁻ ($z=-1$): $-61.5\log\frac{110}7=-73.6$ mV.
+Step 3. Ca²⁺: $30.75\log15\,000=128$ mV. Each ion "wants" its own voltage, and pulls the membrane towards it as soon as its channels open.
+!key How few ions it takes: the membrane is a capacitor of 1 µF/cm². For 100 mV it needs $10^{-7}$ C/cm², $10^{-12}$ mol. In a cell 20 µm wide that is **two in 100 000** of its potassium. The concentrations stay as they are; only the voltage jumps.
+### Worked example 2: check it
+A ball of radius 10 µm with 140 mmol/l K⁺. Which share leaves for 100 mV?
+Step 1. Surface $1.26\cdot10^{-5}$ cm², charge $1.26\cdot10^{-12}$ C, $1.3\cdot10^{-17}$ mol.
+Step 2. Content: $4.19\cdot10^{-12}$ l $\cdot\,0.14=5.9\cdot10^{-13}$ mol. Share $2.22\cdot10^{-5}$.
+## Many ions at once
+!thm Goldman, Hodgkin and Katz | With the permeabilities $P$: $V=61.5\log_{10}\frac{P_K[\mathrm K]_o+P_{Na}[\mathrm{Na}]_o+P_{Cl}[\mathrm{Cl}]_i}{P_K[\mathrm K]_i+P_{Na}[\mathrm{Na}]_i+P_{Cl}[\mathrm{Cl}]_o}$ mV.
+!thm The conductance formula | Ohm for each ion: $I_x=g_x(V-E_x)$. At rest $\sum I_x=0$, so $V=\frac{\sum g_xE_x}{\sum g_x}$: the **weighted mean** of the ions' wishes.
+!fig {"t":"draw","h":250,"e":["line 90 20 90 216 ink","line 82 40 98 40 ink","text 60 40 ink |+67","line 82 101 98 101 ink","text 60 101 ink |0","line 82 164 98 164 ink","text 56 164 ink |−70","line 82 182 98 182 ink","text 56 184 ink |−89","text 90 236 dim |mV","dash 98 40 250 40 red","text 318 40 red |where Na⁺ pulls","dash 98 182 250 182 blue","text 316 184 blue |where K⁺ pulls","line 98 164 210 164 t","disc 210 164 7 t |","text 318 160 t |rest: K⁺ is winning","arrow 230 60 230 110 dim","arrow 250 110 250 60 red","text 356 84 red |Na⁺ channels open"]} | The voltage lies between the two, nearer to the ion whose channels are open.
+### Worked example 3: the voltage at rest
+$g_K:g_{Na}:g_{Cl}=1:0.05:0.45$ (Goldman's permeabilities, the same numbers). Find $V$ by Goldman, and what it becomes if $P_{Na}$ grows to 20.
+Step 1. Top: $5+0.05\cdot145+0.45\cdot7=15.4$. Bottom: $140+0.6+49.5=190$.
+Step 2. $V=61.5\log\frac{15.4}{190.1}=-67.1$ mV.
+Step 3. With 20: $\frac{5+2900+3.15}{140+240+49.5}$: $V=51.1$ mV. The inside has become positive. That is a nerve impulse, before you have learnt what it is.
+### Worked example 4: potassium kills
+In the blood K⁺ rises from 4 to 8 mmol/l (kidney failure). By how much does the heart cell's $E_K$ move?
+Step 1. $61.5\log2=18.5$ mV upwards.
+Step 2. The cells come close to firing and then can no longer recover: the heart stops. That is why potassium chloride is locked away in hospitals.
+!key **The pump** throws out 3 Na⁺ and takes in 2 K⁺ for each ATP. It uses up to half of the energy of your brain, and the brain takes 20% of yours, with 2% of your weight: about 20 watts, a dim lamp.
+### Worked example 5: what a pump must lift
+Find the work to push 1 mol of Na⁺ out at −70 mV, and whether one ATP (about 50 kJ/mol) is enough for 3 Na⁺ out and 2 K⁺ in.
+Step 1. Na⁺: against voltage and concentration: $F(0.0666+0.070)=13.2$ kJ/mol.
+Step 2. K⁺ inwards: voltage helps: $F(0.0890-0.070)=1.8$ kJ/mol.
+Step 3. $3\cdot13.2+2\cdot1.8=43$ kJ. It is enough, just. Nature has designed the pump to the limit.
+### Going deeper: the giant in the squid
+How do you put a wire into a nerve cell that is a hundredth of a millimetre wide? In 1936 the zoologist John Z. Young found something in the squid that everyone had taken for a blood vessel: a single nerve fibre, up to a millimetre thick. With it the animal starts all its muscles at once when it flees. Alan Hodgkin and Andrew Huxley, 25 and 21 years old, pushed a thin glass tube with a wire into one in August 1939, in Plymouth, and saw for the first time the full voltage of a living nerve from inside. Three weeks later the war broke out. They worked on radar and night sights, and met again at the squid in 1947. The equations that they then wrote down, worked out by hand on a mechanical calculator, three weeks for one curve, have never needed correction in their core. It was really the squid, Hodgkin is said to have remarked, that ought to have been given the Nobel Prize.
+!exam Always write "inside minus outside". A positive ion flows in if $V<E$. And with calcium remember to divide by 2.
+>>>
+F: E=\frac{61.5\text{ mV}}z\log_{10}\frac{[\text{out}]}{[\text{in}]} :: Nernst, 37 °C
+F: I_x=g_x(V-E_x) :: current of one ion
+F: V=\frac{\sum g_xE_x}{\sum g_x} :: resting voltage
+F: V=61.5\log_{10}\frac{\sum P[\cdot]_o}{\sum P[\cdot]_i} :: Goldman, positive ions
+W: "The pump makes the voltage." Mostly the open K⁺ channels do. The pump keeps the store.
+W: Forgetting that Cl⁻ is turned round in the formula.
+W: Believing that an impulse uses up the ions.
+N: [1] Out 10, in 100 mmol/l, $z=1$. Find $E$ in mV (37 °C). = -61.5 ~ 0.25
+N: [2] Out 2, in 0.0002, $z=2$. Find $E$ in mV. = 123 ~ 0.49
+N: [2] $g_K=4$, $g_{Na}=1$, $E_K=-90$, $E_{Na}=60$ mV. Find $V$ in mV. = -60 ~ 0.24
+N: [2] $g_K=1$, $g_{Na}=9$. Find $V$ now in mV. = 45 ~ 0.18
+N: [2] Find the field in MV/m of 90 mV across 5 nm. = 18 ~ 0.072
+N: [2] $g=2$ nS, $V=-70$, $E=0$ mV. Find the current in pA (with sign). = -140 ~ 0.56
+N: [2] A single channel has 20 pS at 100 mV. How many ions (charge $1.6\cdot10^{-19}$ C) pass per second, in millions? Give your answer to 3 significant figures. = 12.4844 ~ 0.06
+N: [2] A brain of 20 W: how much energy in kJ a day? Give your answer to 3 significant figures. = 1728.0 ~ 6.0
+N: [2] How many grams of sugar are that (17 kJ/g)? Give your answer to 3 significant figures. = 101.647 ~ 0.6
+C: [1] At rest most open channels are for | Na⁺ | *K⁺ | Ca²⁺ | none | So $V$ lies near $E_K$.
+C: [1] The pump moves for each ATP | 1 for 1 | *3 Na⁺ out, 2 K⁺ in | 2 Na⁺ out, 3 K⁺ in | only K⁺ | One charge goes out in the balance.
+C: [2] If you stop all pumps with poison, the voltage | vanishes at once | *falls slowly, over many minutes | rises | does not change ever | The store runs empty.
+C: [2] Outside there is now as much K⁺ as inside. Then $E_K$ is | −89 mV | *0 | +67 | infinite | $\log1=0$.
+C: [2] A channel for potassium lets K⁺ through but not the smaller Na⁺. How? | chance | *its narrow gate replaces the water shell of K⁺ exactly; Na⁺ sits too loosely | Na⁺ is too large | by charge alone | MacKinnon's Nobel Prize.
+C: [2] In a fever of 41 °C the Nernst voltages change by about | 40% | *1% | nothing at all | half | $T$ in kelvin.
+C: [2] Why is the brain so hungry even in sleep? | it grows | *the pumps work day and night | it moves | it is warm | It never rests.
+X: [2] At a membrane with $g$ for K⁺ (at $a$) and $h$ for Na⁺ (at $b$). Find $V$. (in g,a,h,b) = (g*a+h*b)/(g+h)
+X: [2] Find the work per mole to pump an ion of charge 1 out of a cell whose inside is at the voltage $V$ (in volt), with $r=\frac{[out]}{[in]}$. (in F,V,R,T,r) = R*T*ln(r)-F*V
+Q: [4] Show with numbers that the inside becomes positive when many Na⁺ channels open, and why it does not reach $E_{Na}$.
++ mean of the wishes $V=\frac{\sum gE}{\sum g}$ :: mean|average|weighted|sum
++ with $g_{Na}\gg g_K$ near +67 :: 67|near|E_{Na}|sodium
++ K⁺ still pulls down a little :: K|potassium
++ example with numbers, e.g. 20 : 1 gives +59 :: 59|+
+A: $V=\frac{g_KE_K+g_{Na}E_{Na}}{g_K+g_{Na}}$. With $g_{Na}=20g_K$: $\frac{-89+20\cdot66.6}{21}=+59$ mV. As long as K⁺ channels are open too, they pull it down a little from $+67$ mV. Moreover Na⁺ channels soon close by themselves.
+Q: [3] Why can a nerve fire thousands of times even if its pump has been poisoned?
++ each impulse moves only a tiny share of the ions :: tiny|few|small|1/100
++ the concentrations are the store :: store|concentration|battery|gradient
++ the pump only refills :: refill|recharge|slowly
+A: An impulse needs the energy already stored in the unequal concentrations, and moves only about one in 100 000 to one in 1000 of the ions, depending on the thickness of the fibre. The pump is the charger, not the battery. Hodgkin and Keynes showed it: a poisoned squid fibre fires 100 000 times more.
+
+
+== ne-1-2
+S: Touch a hot plate. The message runs to your spine at 15 metres a second, and before you feel anything your hand is gone. It does not fade on the way, not even over a whole giraffe. For it is not a current in a wire. It is a fire that runs along a fuse, only that this fuse lays itself anew after a thousandth of a second.
+<<<
+## All or nothing
+!def Action potential | If the voltage passes a **threshold** of about −55 mV, it shoots up to +40 mV and falls back within a millisecond or two. Always the same height. A stronger stimulus gives **more** impulses, not larger ones.
+!key Four acts. **1.** Na⁺ channels open with the voltage; Na⁺ flows in; the voltage rises; more channels open: positive feedback. **2.** After half a millisecond they plug themselves up. **3.** Slower K⁺ channels open: down again, even below rest. **4.** The plugs come out. In between, for 1 to 2 ms, nothing works (**refractory period**). So the impulse cannot run back.
+!fig {"t":"chart","x":[0,5],"y":[-95,55],"h":300,"lx":"ms","ly":"mV","xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"]],"yt":[[-70,"−70"],[-55,"−55"],[40,"40"]],"c":[{"p":[[0,-70],[0.6,-70],[0.8,-64],[0.95,-58],[1.05,-52],[1.12,-38],[1.2,-5],[1.28,25],[1.36,38],[1.44,38],[1.55,25],[1.7,-5],[1.85,-35],[2,-60],[2.15,-75],[2.35,-82],[2.6,-82],[3,-78],[3.5,-73],[4,-71],[5,-70]],"col":"t"},{"f":"-55","col":"dim","dash":1}],"pts":[{"x":1.2,"y":-5,"lab":"","col":"red"},{"x":1.7,"y":-5,"lab":"K⁺ out","dx":14,"dy":26,"col":"blue"},{"x":1.4,"y":39,"lab":"Na⁺ gates plug up","dx":14,"dy":-4,"col":"red"}]} | One impulse. The dashed line is the threshold: below it nothing happens, above it everything.
+!thm Hodgkin and Huxley (1952) | $C\frac{dV}{dt}=I-\bar g_{Na}m^3h(V-E_{Na})-\bar g_Kn^4(V-E_K)-g_L(V-E_L)$, where $m,h,n$ (each between 0 and 1) follow the voltage: $\frac{dm}{dt}=\frac{m_\infty(V)-m}{\tau_m(V)}$ and so on. $m$ is quick, $h$ and $n$ are slow.
+### Worked example 1: why the fourth power?
+A K⁺ channel has four gates that open independently, each with the probability $n$. At rest $n=0.32$, at $+20$ mV 0.90. By which factor does the K⁺ current open up?
+Step 1. $0.32^4=0.0105$; $0.90^4=0.656$.
+Step 2. Factor $62.6$. In 1952 nobody knew that channels existed. Fifty years later X-rays showed them: four equal parts.
+### Worked example 2: how loud is pain?
+Impulses are all alike. A fibre in the skin fires 10 times a second at a touch and 80 times at a prick. After each impulse it needs 2 ms. What is its highest rate, and how many levels can the brain tell apart in 0.1 s?
+Step 1. $\frac1{0.002}=500$ a second.
+Step 2. In 0.1 s 0 to 50 impulses: 51 levels, under 6 bits. More fibres, finer levels.
+## How fast?
+!thm The cable | Without channels a voltage fades: $V=V_0e^{-x/\lambda}$ with $\lambda=\sqrt{\frac{r_m}{r_i}}=\sqrt{\frac{R_m}{R_i}\cdot\frac d4}$, $\tau=R_mC_m$.
+### Proof
+Along the fibre $\frac{dV}{dx}=-r_iI$, out of it $\frac{dI}{dx}=-\frac V{r_m}$. So $V''=\frac{r_i}{r_m}V$. $\blacksquare$ It is the same equation that Lord Kelvin found for the cable under the Atlantic.
+### Worked example 3: how far does a whisper reach?
+A branch 2 µm thick, $R_m=20\,000$ Ω cm², $R_i=150$ Ω cm. Find $\lambda$, and what is left after 1 mm.
+Step 1. $\lambda=\sqrt{\frac{20\,000}{150}\cdot\frac{2\cdot10^{-4}}4}=0.816$ mm.
+Step 2. $e^{-1/0.816}=0.294$. Enough for a branch, nothing for a leg. So impulses are needed.
+!key **Two ways to be fast.** Thick: $v\propto\sqrt d$ (squid: 0.5 mm, 25 m/s). Or wrapped: fat (**myelin**) round the fibre, with a gap each millimetre. The impulse jumps from gap to gap: $v\propto d$, about 6 m/s for each µm.
+### Worked example 4: what myelin saves
+A fibre of 12 µm with myelin: how fast? How thick would one without myelin have to be ($v=25\sqrt{\frac d{500}}$ m/s, $d$ in µm)?
+Step 1. $6\cdot12=72$ m/s.
+Step 2. $d=500\left(\frac{72}{25}\right)^2=4.15$ mm: 120 000 times the area. With such fibres your optic nerve (a million fibres) would be thicker than you are.
+Step 3. In **multiple sclerosis** the body attacks this fat. The impulses slow down, or stop.
+### Worked example 5: two kinds of pain
+You stub your toe, 1 m from the spine. A$\delta$ fibres run at 15 m/s, C fibres without myelin at 1 m/s. What do you feel when?
+Step 1. 0.07 s: sharp, "ow".
+Step 2. 1 s: dull, burning, long. Try it, if you must.
+Step 3. Rubbing helps: thick touch fibres (60 m/s) arrive first and shut the gate in the spine for the thin ones.
+### Worked example 6: a fish that kills
+The pufferfish's poison plugs Na⁺ channels, just outside. $10$ nmol/l are enough to close half. Which share is still open at 90 nmol/l? What does the victim notice?
+Step 1. $\frac1{1+\frac{90}{10}}=0.10$.
+Step 2. No impulse passes any more: numb lips, then muscles, then breath. The mind stays clear, since the poison does not get into the brain. The dentist's injection does the same, only from inside, for two hours, and in one tooth.
+### Going deeper: Helmholtz and the speed of thought
+The greatest physiologist of his time, Johannes Müller, taught in 1840 that the speed of the nerves could never be measured: surely it was near that of light. Ten years later his pupil Hermann Helmholtz took a frog's leg, a long nerve and a clever clock. He touched the nerve near the muscle, and then farther away. The second twitch came later, by a bit more than a thousandth of a second. He divided: 27 metres a second. A car on the motorway overtakes it! His own father found this hard to believe: he had taken it for granted that will and movement are one. But the numbers stood. We do not live in the present. When you see the ball, it is already elsewhere; the brain works out where. When someone touches your toe and your nose together, you feel both at once, though the news from the toe comes 20 or 30 milliseconds later. Your brain waits for it, and then tells you a story about "now".
+!exam In a question with a poison ask: which channel, which act? Na⁺ blocked: no impulse. K⁺ blocked: a long one. Plug missing (scorpion): it does not stop.
+>>>
+F: V=V_0e^{-x/\lambda} :: a voltage fading along a fibre
+F: \lambda=\sqrt{\frac{R_m}{R_i}\cdot\frac d4} :: length constant
+F: v\propto\sqrt d,\ v\propto d :: without and with myelin
+F: g_K=\bar g_Kn^4 :: Hodgkin and Huxley
+W: "A stronger stimulus gives a larger impulse." More of them.
+W: "The current runs along the nerve." The ions move **across** the membrane.
+W: Mixing up "channels closed" and "plugged up". Only from closed can they open.
+N: [1] A nerve of 0.9 m conducts at 60 m/s. How long in ms? = 15 ~ 0.06
+N: [2] How fast is a fibre with myelin, 8 µm thick (6 m/s per µm), in m/s? = 48 ~ 0.19
+N: [2] After which distance (in $\lambda$) is half of a voltage left? Give your answer to 3 significant figures. = 0.693147 ~ 0.0006
+N: [2] $\lambda=0.5$ mm. How many % are left after 2 mm? Give your answer to 3 significant figures. = 1.83156 ~ 0.006
+N: [2] A fibre is 4 times as thick, no myelin. By which factor is it faster? = 2 ~ 0.008
+N: [2] $m^3h$ with $m=0.8$, $h=0.5$. Find it. = 0.256 ~ 0.001
+N: [2] A poison closes half of the channels at 5 nmol/l. Which % is open at 45 nmol/l? = 10 ~ 0.04
+N: [2] The nerve is stimulated at 3 cm and 9 cm from the muscle; the twitch comes 1.5 ms later. Find the speed in m/s. = 40 ~ 0.16
+N: [2] Refractory period 2.5 ms: find the highest rate in Hz. = 400 ~ 1.6
+C: [1] The rise of an impulse comes from | K⁺ flowing out | *Na⁺ flowing in | Cl⁻ | the pump | Act one.
+C: [1] An impulse does not run back, because | it is tired | *the channels behind it are plugged for a moment | the nerve is a one-way tube | of the myelin | Refractory.
+C: [2] In the gap between two sheaths there are | no channels | *very many Na⁺ channels | pumps only | synapses | There the impulse is made anew.
+C: [2] If you start an impulse in the middle of a fibre, it runs | towards the end only | *both ways | nowhere | towards the cell only | One way only by habit.
+C: [2] Cold fingers feel numb and clumsy, because | blood is thick | *channels open more slowly in the cold | nerves shrink | myelin melts | Chemistry again.
+C: [2] In the equations $h$ falls when the voltage rises. It stands for | the K⁺ gate | *the plug of the Na⁺ channel | the pump | the threshold | $m$ opens, $h$ closes.
+C: [2] A drug holds K⁺ channels shut. The impulse becomes | smaller | *longer | faster | impossible | It cannot come down quickly.
+X: [2] A signal fades with the length $L$. After which way is only a share $s$ left? (in L,s) = -L*ln(s)
+X: [2] $k$ independent gates, each open with the probability $p$: find the probability that the channel is open. (in p,k) = p^k
+Q: [4] Name the four acts of the action potential and what each channel does.
++ Na⁺ channels open, positive feedback, up :: Na|sodium|up|rise
++ Na⁺ channels plug up (inactivate) :: plug|inactiv
++ K⁺ channels open late, down and below rest :: K|potassium|down|undershoot
++ recovery: refractory period :: refract|recover
+A: 1. Above the threshold voltage-gated Na⁺ channels open; Na⁺ flows in, the voltage rises, more open: up to +40 mV. 2. They inactivate after half a millisecond. 3. K⁺ channels, slower, are now open; K⁺ flows out; the voltage falls, for a while below rest. 4. The channels return to "closed, ready". Until then no new impulse is possible.
+Q: [3] Why have vertebrates myelin, and what did the squid do instead?
++ thick fibre: $v\propto\sqrt d$, costs much space :: thick|sqrt|space
++ myelin: jumps, $v\propto d$ :: jump|myelin|salt
++ many fast thin fibres fit into a small nerve, less energy :: thin|small|energy|many
+A: The squid made its fibre thick, up to a millimetre. That is good for one fibre, not for millions. Myelin insulates, so the impulse has to be renewed only at the gaps. A fibre of 10 µm is then as fast as one of several millimetres. It also saves energy, since ions flow only at the gaps.
+
+
+== ne-2-1
+S: On Easter night in 1920 Otto Loewi woke up, scribbled something on a slip of paper and went back to sleep. In the morning he could not read it. The next night at three it came again. This time he got up and went to the laboratory at once. Two frogs' hearts and a little salt water, and by dawn it was proved: nerves speak in **chemistry**.
+<<<
+## From spark to soup
+!def Synapse | A gap of 20 nm. The impulse arrives, Ca²⁺ flows in, small bubbles (**vesicles**) with some 5000 molecules of a **transmitter** each open into the gap. The molecules dock on the other side and open channels there. Then they are broken up or taken back. All this in a millisecond.
+### Worked example 1: is a millisecond enough?
+How long does a molecule need to cross 20 nm by chance motion ($D=3\cdot10^{-10}$ m²/s)? And for 1 mm?
+Step 1. $t=\frac{x^2}{2D}=\frac{4\cdot10^{-16}}{6\cdot10^{-10}}=0.667$ µs.
+Step 2. 1 mm: $(5\cdot10^4)^2$ times longer: 28 minutes. So the gap must be that narrow.
+Step 3. The delay of about 0.5 ms comes from calcium and the bubbles.
+!key **Exciting** synapses (glutamate) open channels for Na⁺ and K⁺, with $E\approx0$ mV: they push up. **Calming** ones (GABA) open Cl⁻ channels, $E\approx-70$: they hold it down. One is never enough: a cell in your cortex listens to some 7000 synapses and **adds up**.
+!fig {"t":"chart","x":[0,60],"y":[-76,-48],"h":290,"lx":"ms","ly":"mV","xt":[[20,"20"],[40,"40"],[60,"60"]],"yt":[[-70,"−70"],[-55,"−55"]],"c":[{"f":"-55","col":"dim","dash":1,"lab":"threshold","at":44,"dx":20,"dy":-12},{"p":[[0,-70],[5,-70],[6,-65],[8,-66],[11,-67.6],[15,-68.8],[20,-69.6],[25,-70]],"col":"blue"},{"p":[[25,-70],[27,-70],[28,-65],[30,-66],[31,-61],[33,-62.8],[34,-58],[36,-60.5],[37,-55],[37.6,-48]],"col":"red"}],"pts":[{"x":6,"y":-65,"lab":"one alone fades","dx":8,"dy":-14,"col":"blue"},{"x":34,"y":-58,"lab":"four in a row","dx":-108,"dy":-10,"col":"red"}]} | Adding up in time. Each touch fades within some 10 ms. Several in a row reach the threshold.
+### Worked example 2: adding up
+Rest −70, threshold −55 mV. One synapse gives 0.5 mV. How many at once? And one after another, 100 a second at the same synapse, if each dies away with $\tau=10$ ms?
+Step 1. 30 (roughly, as long as the sum is small against the distance to 0).
+Step 2. Just after a pulse: $0.5(1+e^{-1}+e^{-2}+\dots)=\frac{0.5}{1-e^{-1}}=0.791$ mV. A single one cannot do it alone.
+### Worked example 3: calm by a short circuit
+A cell: $g_L=10$ nS to −70, excited with $g_e=5$ nS to 0 mV. Then a GABA synapse opens $g_i=15$ nS to −70. Find $V$ before and after.
+Step 1. $\frac{10\cdot(-70)+0}{15}=-46.7$ mV: it fires.
+Step 2. $\frac{25\cdot(-70)}{30}=-58.3$ mV: it is silent.
+Step 3. GABA has not made the voltage more negative than at rest. It has bored a hole through which the excitement drains.
+## In packets
+!thm Quanta (Katz) | The answer of a synapse is made of whole packets. With $n$ places and the probability $p$ for each: binomial, mean $np$. If $p$ is small: Poisson, and the share of failures is $e^{-m}$.
+### Worked example 4: counting what you cannot see
+At a synapse 200 impulses gave 74 failures; a single packet gives 0.4 mV. Find the mean number of packets in two ways, if the mean answer was 0.40 mV.
+Step 1. $m=\ln\frac{200}{74}=0.994$.
+Step 2. $\frac{0.40}{0.4}=1.0$. They agree: so it does come in packets. Bernard Katz found this in 1954, years before one saw the bubbles.
+## Drugs
+!key Every drug that changes the mind does so here. It **copies** a transmitter (morphine, nicotine), **blocks** its dock (caffeine, curare), **holds up** the clearing away (cocaine, antidepressants), or **helps** it (alcohol and Valium with GABA).
+!thm Dose | Share of docks taken: $\theta=\frac{[D]}{[D]+K_d}$. With a competing blocker $B$: $K_d$ is multiplied by $1+\frac{[B]}{K_B}$.
+### Worked example 5: coffee
+Adenosine makes tired; it piles up while you are awake. Caffeine takes its place without doing anything. $K_B=25$ µmol/l; two cups give 25 µmol/l. By how much more adenosine is needed for the same tiredness? Why do you need more and more coffee?
+Step 1. $1+\frac{25}{25}=2$: twice as much.
+Step 2. The brain answers by building more docks. Without coffee all these are free now: headache, sleepy. That is withdrawal in its mildest form.
+Step 3. Half-life 5 hours: of the cup at 5 pm half is still there at 10 pm.
+### Worked example 6: naloxone
+Someone has taken so much heroin that 80% of the opioid docks are taken; breathing stops. Naloxone in the amount $[B]=20K_B$ is given. What share remains?
+Step 1. $\theta=0.8$: $\frac{[D]}{K_d}=4$.
+Step 2. $\frac4{4+21}=0.16$. Breathing comes back within minutes.
+Step 3. Naloxone goes away sooner than the heroin. So always call for help, even if the person wakes up.
+### Going deeper: soup against sparks
+For decades the brain researchers were split into two camps, who called each other "soups" and "sparks". The soups, the pharmacologists, said: chemistry. The sparks, the electricians, said: much too slow! At their head was John Eccles, loud, brilliant and stubborn. The philosopher Karl Popper gave him good advice: do not defend your theory, try as hard as you can to **kill** it. In 1951 Eccles pushed a glass needle finer than a wave of light into a cell in the spine of a cat, and set off a calming synapse. If the spark theory was right, the voltage had to go up. It went down. That same night, it is told, he gave up what he had believed for twenty years, and told everyone so. From then on he was the most eager of the soups, and got the Nobel Prize for it. (The sparks were not quite wrong: some cells are joined by little electrical bridges.) There are many stories of people who proved that they were right. Tell this one too.
+!exam For a question on drugs give three things: **where** it acts, **what** it does there, and what follows for the next cell. "It increases dopamine" alone earns one point.
+>>>
+F: t=\frac{x^2}{2D} :: diffusion
+F: V=\frac{g_LE_L+g_eE_e+g_iE_i}{g_L+g_e+g_i} :: a cell with synapses
+F: P(0)=e^{-m} :: failures, Poisson
+F: \theta=\frac{[D]}{[D]+K_d(1+[B]/K_B)} :: with a blocker
+W: "GABA always makes it more negative." It may only hold it still.
+W: "Dopamine is the happiness substance." It is more about expecting and wanting.
+W: A transmitter does not enter the next cell. It knocks at the door.
+N: [1] $[D]=3K_d$. Which % of the docks is taken? = 75 ~ 0.3
+N: [2] And with a blocker at $[B]=4K_B$? = 37.5 ~ 0.15
+N: [2] How long in µs does a molecule need for 30 nm ($D=3\cdot10^{-10}$)? = 1.5 ~ 0.006
+N: [2] Of 500 impulses 25 failed. Find the mean number of packets. Give your answer to 3 significant figures. = 2.99573 ~ 0.006
+N: [2] $n=5$ places, $p=0.4$. Find the probability in % that nothing is let out. Give your answer to 3 significant figures. = 7.776 ~ 0.006
+N: [2] $g_L=8$ to −70, $g_e=2$ to 0. Find $V$ in mV. = -56 ~ 0.22
+N: [2] Caffeine, 200 mg at 2 pm, half-life 5 h. How many mg are left at midnight? = 50 ~ 0.2
+N: [2] The release goes with the 4th power of calcium. Calcium falls to 80%. Which % is left? Give your answer to 3 significant figures. = 40.96 ~ 0.06
+N: [2] Each synapse gives 1 mV, $\tau=20$ ms, pulses every 10 ms. Find the final height in mV just after a pulse. Give your answer to 3 significant figures. = 2.54149 ~ 0.006
+C: [1] What makes the bubbles open? | Na⁺ | K⁺ | *Ca²⁺ flowing in | the transmitter | The link from spark to soup.
+C: [1] The most important calming transmitter in the brain is | glutamate | *GABA | dopamine | adrenaline | Glutamate excites.
+C: [2] Nerve gas blocks the breaking up of acetylcholine. The muscles | go limp at once | *cramp, since the signal does not end | do not notice | grow | Then breathing fails.
+C: [2] Botox cuts the machine that opens the bubbles. So the muscle | cramps | *goes limp | hurts | grows | No transmitter comes out.
+C: [2] A dose above the point where all docks are taken | works ever more | *adds hardly any effect, only side effects | cures | works faster in all cases | $\theta\to1$.
+C: [2] Parkinson's: cells that make dopamine die. One gives L-dopa and not dopamine, because | it is cheaper | *dopamine does not get from the blood into the brain | it tastes better | it is stronger | The blood–brain barrier.
+C: [2] A synapse on the cell body counts more than one far out on a branch, because | it is larger | *the signal fades on its way | it is older | it is faster only | $e^{-x/\lambda}$.
+X: [2] $n$ places with the probability $p$ each: find the probability that at least one packet comes out. (in n,p) = 1-(1-p)^n
+X: [2] The dose for half effect is $k$. Which dose takes the share $s$ of the docks? (in k,s) = k*s/(1-s)
+Q: [4] Describe in order what happens at a synapse from the arrival of an impulse to the answer of the next cell.
++ Ca²⁺ channels open, Ca²⁺ in :: Ca|calcium
++ vesicles fuse, transmitter into the gap :: vesicle|bubble|release|fuse
++ docks on receptors, channels open :: receptor|dock|bind|channel
++ voltage changes, transmitter removed :: voltage|remov|taken back|broken|potential
+A: The impulse opens voltage-gated Ca²⁺ channels, and Ca²⁺ flows in. It makes vesicles fuse with the membrane, and transmitter pours into the gap. It crosses within microseconds and binds to receptors. These open channels: the voltage of the next cell goes up (Na⁺) or is held down (Cl⁻). The transmitter is broken down or pumped back.
+Q: [3] Why does tolerance to a drug arise, and why is a pause followed by the old dose so dangerous?
++ the brain changes the number of receptors :: receptor|dock|adapt|fewer
++ needs more for the same effect :: more|higher dose
++ after a pause it is back to normal, the old dose is an overdose :: overdose|normal|back|pause
+A: The brain works against the drug, for example with fewer or less sensitive receptors. So more is needed. During a pause this goes back to normal, but the habit of the dose stays. The old dose now hits a brain that is not used to it. Many die like this after prison or treatment.
+
+
+== ne-2-2
+S: In 1953 a surgeon cut out a piece on each side of the brain of a young man of 27, to cure his fits. The fits got better. But from that day on Henry Molaison met everyone for the first time, every day, for 55 years. He read the same magazine again and again with pleasure. By what he had lost, he showed the world what memory is.
+<<<
+## Not one memory but several
+!def Kinds | **Working memory**: seconds, about four things. **Explicit**: facts and events; needs the **hippocampus** to be laid down, later the cortex keeps it. **Implicit**: riding a bicycle, habits, fear; other places (cerebellum, basal ganglia, amygdala).
+### Worked example 1: drawing in a mirror
+H.M. learnt to draw a star while seeing his hand only in a mirror. The errors fell from day to day, say 30, 14, 5. Each day he said that he had never done it before. What does this prove?
+Step 1. He learnt as you do: the skill improved and lasted.
+Step 2. But he had no memory **of learning**. So skill and event are stored in different places, and one can lose one without the other.
+Step 3. One patient, one clean question, and philosophy had an answer that it could not have found by thinking.
+## Fire together, wire together
+!thm Hebb (1949) | If cell A often helps to make cell B fire, the synapse between them grows stronger: $\Delta w=\eta\,x_Ax_B$.
+!key **LTP** (Bliss and Lømo, 1973): a short, fast series of impulses makes a synapse stronger for hours, days, weeks. The detector is the **NMDA receptor**: it lets Ca²⁺ in only if (1) glutamate is there **and** (2) the cell is already excited, so that a Mg²⁺ ion is driven out of its mouth. An AND gate made of one molecule. Ca²⁺ then calls more docks to the surface.
+!fig {"t":"chart","x":[-80,80],"y":[-0.7,1.15],"h":290,"lx":"ms","ly":"change","xt":[[40,"40"]],"c":[{"f":"exp(-x/17)","from":0.1,"col":"t","lab":"first A, then B: stronger","at":22,"dx":76,"dy":-26},{"f":"-0.5*exp(x/34)","to":-0.1,"col":"red","lab":"B before A: weaker","at":-44,"dx":-6,"dy":26}]} | It depends on the order, within hundredths of a second. The synapse asks: could A have been a cause of B?
+### Worked example 2: who comes first?
+A fires at 0 ms, B at 10 ms, 60 times. $\Delta w=0.01e^{-\Delta t/17}$ each time. By how much does it grow? And if B fires 10 ms **earlier** ($-0.005e^{-\Delta t/34}$)?
+Step 1. $60\cdot0.01\cdot e^{-0.588}=0.333$: by a third.
+Step 2. $-0.3\cdot e^{-0.294}=-0.224$.
+Step 3. So a net learns **sequences**: what follows what. A melody, a way home, a sentence.
+### Worked example 3: a net that remembers
+Three cells, $w_{ij}=x_ix_j$ (no self-loops), pattern $x=(1,1,-1)$. One shows it $(1,-1,-1)$. What does it make of this, if each cell takes the sign of $\sum_jw_{ij}x_j$?
+Step 1. $w_{12}=1$, $w_{13}=-1$, $w_{23}=-1$.
+Step 2. One cell after the other. Cell 2: $1\cdot1+(-1)(-1)=2$: becomes $+1$. Now cell 1: $1\cdot1+(-1)(-1)=2$: $+1$. Cell 3: $-1-1=-2$: $-1$.
+Step 3. $(1,1,-1)$: from a part it has restored the whole. A smell, and grandmother's kitchen is there. (John Hopfield, 1982; Nobel Prize in physics 2024. About $0.14N$ patterns fit into $N$ cells.)
+## Learning from surprise
+!thm Rescorla and Wagner (1972) | $\Delta V=\alpha(\lambda-V)$: one learns in proportion to the **error** of one's expectation. After $n$ times: $V=\lambda\left(1-(1-\alpha)^n\right)$.
+### Worked example 4: Pavlov and a blocked bell
+$\alpha=0.3$, $\lambda=1$. How large is the expectation after 5 times? Later a light is always shown with the bell, which is already fully learnt. What does the dog learn about the light?
+Step 1. $1-0.7^5=0.832$.
+Step 2. $\lambda-V=0$: nothing! The light tells it nothing new. This is **blocking**, and no theory of "practice makes perfect" can explain it.
+Step 3. In 1997 Wolfram Schultz found this error in single cells of monkeys. **Dopamine** cells fire at unexpected juice. Once the light announces it, they fire at the **light** and not at the juice. If the juice fails to come, they fall silent at just that moment. The same formula trains computers to play Go.
+### Worked example 5: forget and repeat
+Memory falls like $R=e^{-t/S}$ with $S=2$ days. Each time you recall it, $S$ grows 2.5 times. When is $R=0.8$ reached, the first, second and fourth time?
+Step 1. $t=S\ln1.25=0.223S$: 0.45 days.
+Step 2. Second: $S=5$: 1.1 days. Fourth: $S=31.25$: $6.97$ days.
+Step 3. That is why spaced recall beats cramming. In one study those who tested themselves kept 80% after a week, those who only read again 36%. The highlighter is a comfort, not a method.
+!key **Sleep** is part of learning. At night the hippocampus plays the paths of the day again, twenty times as fast, to the cortex. If you sleep after learning, you know more in the morning than the evening before. Whoever learns through the night writes with ink that does not dry.
+### Going deeper: the thirty sea slugs
+Eric Kandel had fled from Vienna as a boy of nine; "never forget" was for him more than a saying. As a young doctor he wanted to find memory in the brain. His teachers advised the human brain, or at least a cat. He took a sea slug, *Aplysia*: 20 000 nerve cells, some of them so large that one sees them with the naked eye. If you touch its breathing tube, it pulls in its gill. Touch it ten times: it gets bored, and stops. Give it a shock on the tail: it is alert, for minutes; give it five, for weeks. He could point to the synapse in which this sat. For the short memory the synapse is only tuned. For the long one genes are switched on, and new connections **grow**. People had looked down on him: what has a slug to do with Proust? The answer: the molecules are nearly the same. If you still know tomorrow anything of what you read here, then because your brain is by then built differently from today. You cannot learn and stay the same.
+!exam H.M. is worth learning well: what he could **not** do any more (new facts, events), what he still **could** (old memories, skills, conversation), and what follows from each.
+>>>
+F: \Delta w=\eta x_Ax_B :: Hebb
+F: \Delta V=\alpha(\lambda-V) :: learning from error
+F: R=e^{-t/S} :: forgetting
+F: V_n=\lambda\left(1-(1-\alpha)^n\right) :: after $n$ times
+W: "Memory sits in one place."
+W: "We use only 10% of our brain." We use all of it, though not all at once.
+W: Thinking that dopamine reports pleasure. It reports the **difference** from what was expected.
+N: [1] $\alpha=0.5$, $\lambda=1$. Find $V$ after 3 times. = 0.875 ~ 0.0035
+N: [2] $\alpha=0.2$: how many times until $V$ first exceeds 0.9? = 11 ~ 0.044
+N: [2] $S=4$ days: after how many days is 50% left? Give your answer to 3 significant figures. = 2.77259 ~ 0.006
+N: [2] A Hopfield net with 1000 cells: how many patterns fit (0.14)? = 140 ~ 0.56
+N: [2] How many connections has a net of 1000 cells, if each pair is joined once? Give your answer to 3 significant figures. = 499500.0 ~ 600.0
+N: [2] $V=0.8$ and the reward fails to come ($\lambda=0$), $\alpha=0.25$. Find the new $V$. = 0.6 ~ 0.0024
+N: [2] $0.02e^{-\Delta t/20}$: find the change in $10^{-3}$ for $\Delta t=20$ ms. Give your answer to 3 significant figures. = 7.35759 ~ 0.006
+N: [2] $10^{14}$ synapses, 4.7 bits each. How many terabytes ($8\cdot10^{12}$ bits)? Give your answer to 3 significant figures. = 58.75 ~ 0.06
+N: [2] The hippocampus plays a walk of 30 s in 1.5 s. How many times faster? = 20 ~ 0.08
+C: [1] H.M. could no longer | speak | ride a bicycle | *lay down new memories of events | recall his childhood | Without the hippocampus.
+C: [1] A synapse grows stronger if | it rests | *both sides are active together | only one side is | it is cold | Hebb.
+C: [2] The NMDA receptor opens only if | there is glutamate | the cell is excited | *both | Mg²⁺ is there | An AND.
+C: [2] A dog learns bell → food. Then the bell comes often without food. The old memory is | wiped out | *covered by a new one, and may come back | stronger | unchanged in use | So fears return under stress.
+C: [2] Taxi drivers in London had a larger rear hippocampus. To show that learning did it one needs | more drivers | *a comparison before and after the training | bigger scanners | younger drivers | Done in 2011: yes.
+C: [2] Best for the exam in four weeks: | read it all the night before | read it 10 times today | *test yourself today, in 2 days, in a week, in three weeks | underline | Spaced recall.
+C: [2] An owlet with prisms before its eyes learns to hear "shifted". A grown owl hardly does. This is | laziness | *a critical period | blindness | LTP | Early windows close.
+X: [2] $\lambda=1$, $V_0=0$: how many repetitions $n$ until $V=v$ with the rate $a$? (in a,v) = ln(1-v)/ln(1-a)
+X: [2] $R=\exp(-t/S)$. How long may you wait until $R=r$? (in S,r) = -S*ln(r)
+Q: [4] What did the case of H.M. show about memory? Name two things lost, two kept, and the conclusion.
++ lost: new facts, new events :: new|facts|events|people
++ kept: old memories, skills, working memory, intelligence :: old|skill|childhood|working|intelligence
++ there are several kinds of memory :: kinds|types|several|separate|different
++ hippocampus lays down, does not store for ever :: hippocamp
+A: Lost: he could take in no new events and hardly any new facts. Kept: memories of his childhood, his intelligence, working memory for as long as he paid attention, and he learnt new skills. So there are several separate kinds of memory. The hippocampus is needed to lay down explicit memories, but it is not the place where old ones or skills are kept.
+Q: [3] Why is the NMDA receptor called a coincidence detector?
++ needs glutamate from A :: glutamate
++ needs voltage in B so that Mg²⁺ leaves :: Mg|voltage|excited|depolar
++ only then Ca²⁺ and a stronger synapse :: Ca|calcium|stronger
+A: It opens only if two things happen at the same time: glutamate from the first cell, and enough excitement in the second to drive the Mg²⁺ out of its mouth. Only then does Ca²⁺ flow in and strengthen the synapse. This is Hebb's rule built into a molecule.
+
+
+== ne-3-1
+S: Close one eye and look round. There is a hole in what you see, as large as a small orange at arm's length, and you have never noticed. Your eye is sharp only in a spot the size of your thumbnail. The picture is upside down, shaky, and blurred at the edge. What you see is not what your eye delivers. It is what your brain **makes** of it.
+<<<
+## The eye counts light
+!def Receptors | 120 million **rods** (dim light, no colour) and 6 million **cones** in three kinds, with their peaks at 420, 530 and 560 nm. In the **fovea** there are only cones, 200 000 per mm². They turn light into **less** current: in the dark they signal, in the light they fall silent.
+### Worked example 1: the smallest light
+In 1942 Hecht, Shlaer and Pirenne sent flashes of about 100 photons into the eye. A tenth reached the rods, spread over 500 of them. They were seen in 60% of cases. What follows?
+Step 1. Ten photons on 500 rods: the chance that one rod gets two is about $\frac{10\cdot9}{2\cdot500}=9\%$.
+Step 2. So a rod answers to a **single** photon. No camera of that time could do it.
+Step 3. Six or so must come together. Why not one? Because each rod now and then fires by itself from its own warmth. The brain asks for witnesses.
+### Worked example 2: how sharp?
+Cones stand 2.5 µm apart; the eye is 17 mm deep. Which is the smallest pair of points you can part? From how far can you read letters 1 cm high with strokes of 2 mm?
+Step 1. Between two lit cones one dark one: 5 µm. $\frac{5\cdot10^{-6}}{0.017}=2.9\cdot10^{-4}$ rad: one minute of arc.
+Step 2. $\frac{0.002}{2.9\cdot10^{-4}}=6.8$ m. That is the line "1.0" at the optician's.
+Step 3. The wave nature of light at a pupil of 2 to 3 mm gives the same limit. The eye is built just as fine as is worth it.
+## Edges, not light
+!thm Receptive field | A ganglion cell answers to light in the middle and is held down by light round about (or the other way round). Its answer $\approx\sum w_i\cdot L_i$ with the sum of weights near **zero**.
+### Worked example 3: a filter by hand
+Weights $(-1,2,-1)$. Work out the answers along the brightness 2 2 2 2 6 6 6 6.
+Step 1. Inside even areas: $-2+4-2=0$.
+Step 2. Before the edge: $-2+4-6=-4$. After it: $-2+12-6=+4$.
+Step 3. The cell passes on only **changes**. 120 million receptors must go down a nerve of a million fibres. So the eye does not send the picture. It sends the outline.
+!fig {"t":"cells","rows":[{"lab":"light","v":[2,2,2,2,6,6,6,6]},{"lab":"answer","v":["",0,0,-4,4,0,0,""],"hot":[3,4]}]} | Darker just before the edge, brighter just after it: the eye draws a line where there is only a step.
+### Worked example 4: grey is not grey
+Two equal grey squares, 50, one on a ground of 100, one on 10. With the surround weight $-0.5$: $50-0.5\cdot$ ground. What do you see?
+Step 1. $50-50=0$ against $50-5=45$: the second looks far brighter.
+Step 2. This makes sense: coal in the sun sends more light into your eye than snow in the moonlight, and still looks black. What counts is the ratio to the neighbours.
+## In the brain
+!key In the rear of the head sits V1, a map of the world, with the fovea a hundred times enlarged. Hubel and Wiesel found by chance (a crack in a glass slide threw a slanting shadow) that its cells answer to **lines** of one direction. From there it goes on along two roads: **what** (below: shapes, faces) and **where** (above: place, movement, grasping).
+### Worked example 5: how near is it?
+Your eyes are 6.4 cm apart. An object at 50 cm: under which angle do the eyes converge? By how much does the angle change for 1 mm more?
+Step 1. $\frac{0.064}{0.50}=0.128$ rad $=7.3°$.
+Step 2. $\Delta\varphi=\frac{b}{d^2}\Delta d=\frac{0.064\cdot0.001}{0.25}=52.8$ arc seconds. You can see 10: so you thread a needle to a fifth of a millimetre.
+Step 3. At 100 m: a metre makes 1.3". So far away the eyes do not help; then it is size, haze, what hides what.
+!thm Seeing is guessing (Helmholtz) | The brain combines hints by their reliability: $\hat x=\frac{\frac{x_1}{\sigma_1^2}+\frac{x_2}{\sigma_2^2}}{\frac1{\sigma_1^2}+\frac1{\sigma_2^2}}$, and $\frac1{\sigma^2}=\frac1{\sigma_1^2}+\frac1{\sigma_2^2}$.
+### Worked example 6: eye against hand
+You see a block as 55 mm ($\sigma=2$), feel it as 61 mm ($\sigma=4$). What do you believe?
+Step 1. Weights $\frac14:\frac1{16}=4:1$. $\frac{4\cdot55+61}5=56.2$ mm.
+Step 2. $\sigma=\sqrt{\frac1{1/4+1/16}}=1.79$, better than either alone.
+Step 3. In the experiment (Ernst and Banks, 2002) people do just this, without knowing any formula. In fog they trust their hands more. The ventriloquist lives from it: the eye beats the ear about where, so the doll speaks.
+### Going deeper: the man who saw at fifty-two
+Sidney Bradford had been blind from the age of ten months. At 52, in 1958, he got new corneas, and could see. The psychologist Richard Gregory went to him at once: that was the question which Molyneux had put to John Locke in 1688. Would a man born blind who learns to see know a ball from a cube by looking? Bradford at once read the time on a clock on the wall, for he had learnt to feel the hands of a watch. Capital letters he could read, which he knew from raised type; small ones not. But a drawing of a cube was for him a flat pattern. Faces told him nothing. He had crossed busy roads boldly with his stick; now that he saw the cars he was terrified. He found the world drab, and hated flaking paint. He gave up, sat in the evenings without a light, and died two years later. His eyes had been healed in an hour. But seeing is not done by the eyes. It is learnt, in the first years, by looking and grasping and falling down.
+!exam For an illusion always say what the trick is **good for** in normal life. The brain does not fail in an illusion; it applies a good rule in the wrong place.
+>>>
+F: \text{answer}=\sum w_iL_i,\ \sum w_i\approx0 :: receptive field
+F: \varphi\approx\frac bd :: angle between the eyes
+F: \hat x=\frac{x_1/\sigma_1^2+x_2/\sigma_2^2}{1/\sigma_1^2+1/\sigma_2^2} :: joining two hints
+W: "The eye is a camera." It sends edges and changes.
+W: "Left eye, right brain." It is the left **half of what you see**, from both eyes.
+W: Thinking that rods and cones fire more in the light.
+N: [1] 120 million rods and 6 million cones on a million fibres: how many receptors per fibre on average? = 126 ~ 0.5
+N: [2] The Moon appears 0.52° wide. How large is its picture in the eye (17 mm), in µm? Give your answer to 3 significant figures. = 154.287 ~ 0.6
+N: [2] Weights $(-1,2,-1)$ on 5, 5, 9: find the answer. = -4 ~ 0.016
+N: [2] Hints: 10 with $\sigma=1$ and 14 with $\sigma=1$. What is believed? = 12 ~ 0.048
+N: [2] 10 with $\sigma=1$ and 14 with $\sigma=3$: what is believed? = 10.4 ~ 0.042
+N: [2] Find $\sigma$ of the second case. Give your answer to 3 significant figures. = 0.948683 ~ 0.0006
+N: [2] Eyes 6 cm apart, object at 2 m: find the angle in degrees. Give your answer to 3 significant figures. = 1.71887 ~ 0.006
+N: [2] On average 5 photons arrive, and at least 6 are needed. Find the chance to see it in % (Poisson). Give your answer to 3 significant figures. = 38.4039 ~ 0.06
+N: [2] A photon of 500 nm carries $4\cdot10^{-19}$ J. How many times $10^{-17}$ J are 100 photons? = 4 ~ 0.016
+C: [1] At the blind spot there are | only rods | only cones | *no receptors: the nerve leaves there | tears | The brain fills it in.
+C: [1] In dim light you see a faint star best | by staring at it | *by looking a little beside it | with one eye | by blinking | Rods lie outside the fovea.
+C: [2] Stare at red for 30 s, then at white: you see | red | *cyan | black | yellow | The red cones are tired.
+C: [2] A stroke in the right rear of the brain makes one blind | in the right eye | in the left eye | *in the left half of what both eyes see | altogether | The halves cross over.
+C: [2] A person can see and name everything, but no longer recognises faces, not even in the mirror. Damaged is | the eye | *a place in the "what" road | V1 | the ear | Prosopagnosia.
+C: [2] A kitten with one eye covered in its first weeks stays blind in it for life, since | the eye is ill | *the other eye has taken over its place in the cortex | it forgets | light burns | So squinting children need treatment early.
+C: [2] You do not notice that someone in a film has changed clothes. This shows: | bad eyes | *we see in detail only what we attend to | bad film | colour blindness | Change blindness.
+X: [2] Two hints of equal place but with $s$ and $t$ as standard deviations. Find the combined variance. (in s,t) = s^2*t^2/(s^2+t^2)
+X: [2] The distance between the eyes is $b$. An object at $d$ comes nearer by a small $x$. Find the change of the angle (first order). (in b,d,x) = b*x/d^2
+Q: [4] Explain why a white shirt looks white in the evening light as well as at noon, although the light reaching the eye is quite different.
++ the eye compares neighbours, ratios :: ratio|compar|neighbour|surround
++ light falls evenly on all, cancels out :: cancel|all|evenly|illumin
++ colour likewise: the brain takes off the colour of the light :: colour|color|subtract|reddish
++ so it sees the property of the thing :: property|surface|constan
+A: The brain does not judge the amount of light but ratios between neighbouring areas. A weaker or redder light falls on everything alike and cancels out in the ratio. What is left is the property of the surface: the shirt throws back most of all colours. This is called constancy.
+Q: [3] Why does the retina send differences and not brightness?
++ nerve is a bottleneck: 126 to 1 :: bottleneck|fewer|million|nerve
++ neighbours are mostly alike, that is no news :: alike|same|redundan|news
++ edges carry the information about things :: edge|outline|information
+A: There are over a hundred receptors for one fibre in the optic nerve. In a picture neighbouring points are mostly alike, so sending each brightness would be a waste. Differences say where something begins and ends. It is the same trick that image files use.
+
+
+== ne-3-2
+S: No robot can yet do what a child of six does: tie shoelaces, catch a ball, run over stones. You have 600 muscles and a delay of a tenth of a second in every report. If your brain waited for the news from your hand, you could never play the piano. So it does something else. It **predicts**.
+<<<
+## Muscles and reflexes
+!def Motor unit | One nerve cell in the spine with all the muscle fibres that it commands: 10 in the eye, 1000 in the thigh. Weak force: few small units. More: larger ones are added, always in the same order.
+### Worked example 1: the knee jerk
+A tap on the tendon; the leg kicks after 30 ms. The way up and down is 1.0 m in all, at 60 m/s. How much time is left for the synapse and the muscle? Could the brain have been asked?
+Step 1. $\frac{1.0}{60}=17$ ms on the way. 13 ms for one synapse and the muscle.
+Step 2. A decision by the brain takes at least 150 ms. So this goes through the spine alone.
+Step 3. The doctor tests three things with one tap: nerve, spine, muscle.
+### Worked example 2: force and speed
+A muscle obeys Hill's law $(F+a)(v+b)=(F_0+a)b$ with $a=0.25F_0$, $b=0.25v_{max}$. At which speed does it give most power?
+Step 1. In units of $F_0$ and $v_{max}$: $F=\frac{0.3125}{v+0.25}-0.25$.
+Step 2. $P=Fv$, $P'=0$: $\frac{0.3125\cdot0.25}{(v+0.25)^2}=0.25$: $v+0.25=0.559$: $v=0.309$.
+Step 3. $F=0.31$. At a third of the highest speed and a third of the greatest force. That is why bicycles have gears.
+## The brain predicts
+!key With each command the brain sends a **copy** to itself, and works out what should come back. If it does come, it is damped. So you cannot tickle yourself. So the world does not shake when you move your eyes; but it does if you push your eye gently with a finger, since then there is no copy.
+!thm Mixing prediction and report (Kalman) | $\hat x=\hat x_{pred}+K(y-\hat x_{pred})$ with $K=\frac{\sigma_{pred}^2}{\sigma_{pred}^2+\sigma_{sense}^2}$.
+### Worked example 3: catching in the dusk
+You expect the ball at 2.00 m ($\sigma=0.10$); you see it at 2.30 m, by day with $\sigma=0.05$, at dusk with 0.20. Where do you reach?
+Step 1. Day: $K=\frac{0.01}{0.0125}=0.8$: 2.24 m.
+Step 2. Dusk: $K=\frac{0.01}{0.05}=0.2$: 2.06 m. One trusts experience when the eye is weak. That is also how ghosts are made.
+### Worked example 4: the cerebellum learns
+Put on prism glasses that shift everything by 10° to the right. You throw darts 10° wide. The error shrinks by 20% with each throw. How far off is the 10th throw? What happens when you take the glasses off?
+Step 1. $10\cdot0.8^9=1.34$°.
+Step 2. Without glasses: nearly 10° to the **left**. The brain had really learnt anew.
+Step 3. Patients with a damaged **cerebellum** do not get better, and have no error afterwards. It holds four fifths of all nerve cells of the brain, in a tenth of its weight.
+## Choosing
+!thm Drift and bound | Evidence arrives in noise and is added up until it reaches a bound $\pm a$. With the drift $\mu$ and noise 1 per $\sqrt s$: share of right answers $\frac1{1+e^{-2a\mu}}$, mean time $\frac a\mu\tanh(a\mu)$.
+!fig {"t":"chart","x":[0,1.15],"y":[-1.25,1.45],"h":290,"lx":"s","ly":"evidence","xt":[[0.5,"0.5"],[1,"1"]],"yt":[[1,"right"],[-1,"left"]],"c":[{"f":"1","col":"dim","dash":1},{"f":"-1","col":"dim","dash":1},{"p":[[0,0],[0.04,0.12],[0.08,0.02],[0.12,0.2],[0.16,0.16],[0.2,0.38],[0.24,0.3],[0.28,0.52],[0.32,0.6],[0.36,0.5],[0.4,0.78],[0.44,0.86],[0.47,1]],"col":"t"},{"p":[[0,0],[0.06,-0.14],[0.1,0.05],[0.16,-0.1],[0.22,0.16],[0.28,0.02],[0.34,0.24],[0.4,0.12],[0.46,0.3],[0.52,0.2],[0.6,0.42],[0.66,0.3],[0.72,0.58],[0.78,0.5],[0.84,0.76],[0.9,0.7],[0.96,0.92],[1,1]],"col":"blue"},{"p":[[0,0],[0.05,-0.2],[0.1,-0.12],[0.16,-0.36],[0.22,-0.3],[0.28,-0.55],[0.34,-0.46],[0.4,-0.72],[0.46,-0.66],[0.54,-1]],"col":"red"}]} | Three decisions on the same dots. Quick and right, slow and right, and one where chance won.
+### Worked example 5: quick or right?
+$\mu=1.0$. Compare the bounds $a=0.5$ and $a=1.5$.
+Step 1. $a=0.5$: right in $\frac1{1+e^{-1}}=73\%$, time $0.5\tanh0.5=0.231$ s.
+Step 2. $a=1.5$: 95%, time $1.5\tanh1.5=1.36$ s.
+Step 3. In monkeys that judge moving dots one sees cells whose rate climbs just like this until it reaches a fixed height; then the eye moves. A decision is a race that one can watch.
+### Worked example 6: now or later?
+Someone prefers 100 today to 110 in a month, but 110 in 13 months to 100 in 12. Explain it with $V=\frac A{1+kt}$, $k=0.2$ per month.
+Step 1. Today: 100 against $\frac{110}{1.2}=91.7$: at once.
+Step 2. Later: $\frac{100}{3.4}=29.4$ against $\frac{110}{3.6}=30.6$: wait.
+Step 3. When the day comes, they change their mind. So do we all, with every resolution. The cure is as old as Ulysses: tie yourself to the mast today.
+## Who decides?
+### Worked example 7: Libet's clock
+People moved a finger when they liked, and said when they had wanted to. The brain's activity began 550 ms before the movement, the "will" 200 ms before. Is free will an illusion?
+Step 1. The gap: 350 ms. It has been taken for the death of free will.
+Step 2. But: average many noisy curves that end with a movement, and you get a slow rise even if nothing was decided: noise that happens to climb over the bound (Schurger, 2012).
+Step 3. So the experiment shows less than was claimed. And a finger twitch "whenever you like" is hardly what we mean by a free decision. The question is open, and a good one.
+### Going deeper: two minds in one skull
+Some patients with grave epilepsy had the bridge between the halves of the brain cut, 200 million fibres. Afterwards they seemed quite normal. Roger Sperry and Michael Gazzaniga looked more closely. What is shown on the left goes only to the right half, which can hardly speak. "What did you see?" "Nothing." But the left hand picked out the right thing from behind a screen. Then the famous trial: to the left half (which speaks) they showed a chicken's claw, to the right one a snowy landscape. The right hand pointed to a chicken, the left hand to a **shovel**. Asked why, the patient said without a moment's delay: "Oh, that's simple. The claw goes with the chicken, and you need a shovel to clean out the chicken shed." The speaking half had seen no snow. It did not say "I don't know". It invented a reason, and believed it. Gazzaniga calls it the interpreter. It is worth asking how often it is at work in heads that nobody has cut.
+!exam For discounting always work out **both** moments of choice. And for speed and accuracy: a higher bound means slower and better, a stronger drift faster **and** better.
+>>>
+F: \hat x=\hat x_{pred}+K(y-\hat x_{pred}) :: prediction plus report
+F: P=\frac1{1+e^{-2a\mu}} :: right decisions
+F: V=\frac A{1+kt} :: discounting that changes its mind
+F: (F+a)(v+b)=(F_0+a)b :: Hill's muscle
+W: "A reflex goes through the brain."
+W: "Left half logical, right half creative." Both take part in nearly everything.
+W: Taking an activity on a scan for the cause of a behaviour.
+N: [1] A nerve path of 1.4 m at 70 m/s: how many ms? = 20 ~ 0.08
+N: [2] Prediction 5.0 ($\sigma^2=4$), report 8.0 ($\sigma^2=2$). Find $\hat x$. = 7 ~ 0.028
+N: [2] An error of 12 shrinks by 25% each time. How large is it after 4 corrections? Give your answer to 3 significant figures. = 3.79688 ~ 0.006
+N: [2] $a=1$, $\mu=2$. Find the share of right answers in %. Give your answer to 3 significant figures. = 98.2014 ~ 0.06
+N: [2] Find the mean time in s. Give your answer to 3 significant figures. = 0.482014 ~ 0.0006
+N: [2] $k=0.1$ per day: what are 60 pounds in 20 days worth today? = 20 ~ 0.08
+N: [2] From which delay in days on (same $k$) is 60 worth less than 15 today? = 30 ~ 0.12
+N: [2] A motor unit of 500 fibres, a muscle of 250 000. How many nerve cells command it? = 500 ~ 2.0
+N: [2] 86 billion nerve cells, 80% in the cerebellum. How many billions are left for the rest? = 17.2 ~ 0.069
+C: [1] You cannot tickle yourself, because | your skin is thick | *the brain predicts your own touch and damps it | you laugh inside | it is too slow | A copy of the command.
+C: [1] In Parkinson's disease it is hard above all to | see | *start movements | speak languages | feel heat | Dopamine in the basal ganglia.
+C: [2] A stroke in the left motor cortex paralyses | the left side | *the right side | both legs | the face only | The paths cross.
+C: [2] Patients with damage behind the forehead know what is right but choose badly for themselves. They lack | intelligence | language | *the feeling for consequences | sight | Phineas Gage, 1848.
+C: [2] Under time pressure one makes more errors, since one | sees worse | *lowers the bound | has a smaller drift only | forgets | Speed against accuracy.
+C: [2] A dead salmon in a scanner "showed activity" (2009). The lesson: | fish think | *with thousands of tests some come out by chance | scanners are useless | it was alive | Correct for many comparisons.
+C: [2] An amputated hand hurts. A mirror that shows the healthy hand in its place can help, because | mirrors heal | *the brain gets the expected report at last | blood flows better | it distracts only | Prediction and report agree.
+X: [2] Between which delay $t$ and "now" are $A$ later and $B$ at once worth the same ($V=\frac A{1+kt}$)? Find $t$. (in A,B,k) = (A/B-1)/k
+X: [2] $x$: prediction with variance $p$, report $y$ with variance $s$. Find the new variance. (in p,s) = p*s/(p+s)
+Q: [4] How does the brain cope with the delay of its senses when catching a ball? Use the words prediction, copy, error.
++ reports come some 100 ms late :: late|delay|100
++ predicts from a model where ball and hand are :: predict|model
++ copy of the command :: copy
++ error between prediction and report corrects :: error|differ|correct
+A: What the eyes report is about 100 ms old. So the brain works with a model: from the flight so far it predicts the ball, and from a copy of its own command where the hand will be. When the late report comes, it is compared with what was predicted for that moment. The error corrects the prediction, more strongly the more reliable the sense is.
+Q: [3] What do split-brain patients tell us about our reasons for what we do?
++ the speaking half did not know the true cause :: did not know|cause|not seen|unaware
++ it invented a fitting story at once :: invent|story|made up|fitting
++ so what we say about our motives may be made afterwards :: afterwards|later|motive|explan
+A: The half that speaks had not seen why the other had chosen. It still gave a reason at once, and believed it. So the explanations we give for our own actions can be stories made afterwards. That does not mean that they are always wrong; but a feeling of certainty is no proof.

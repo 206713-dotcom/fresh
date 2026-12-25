@@ -1,23 +1,10 @@
-/* EcBiz Business — the 3D lab: a walkable bakery room for lesson 1.1, as a decision exercise.
+/* EcBiz Business — the 3D lab: a walkable bakery room for lesson 1.1, as a pricing decision.
  *
- * A teaching tool, not a game: no score, no timer, no XP, no collectibles, nothing to win. The room
- * (site/models/bakery.glb) is the hook; the job is to spend £1.25 per loaf on bought-in materials
- * to build a £2.50 loaf that earns at least £1.20 of added value. Plain (£0.80) plus the paper bag
- * (£0.20) and Sourdough (£1.05) plus the paper bag (£0.20) both fit and clear the target; Seeded
- * (£0.95) plus the printed box (£0.35) is £1.30 and is refused with its reason, which is the
- * trade-off the exercise wants. The wages card on the shelf (£0.55) is a decoy: it is not a
- * bought-in material, and counting it turns the budget bar red until it is removed. Energy (£0.10)
- * is a running cost: once the oven has been visited the working shows it as "Energy (not deducted)"
- * and it never counts towards bought-in.
- *
- * One working spot: the player stands at the centre of a 4 m x 4 m clear patch, turned 40 degrees
- * left of the old straight-at-the-oven view: ingredients shelf and its wages card on the left, the
- * counter and price board ahead, the oven glow at the right edge. The station reach is 2.2 m and
- * only the station being faced opens, so a station is reached by turning towards it (no walking
- * needed). The guide lists all six choices with prices: always visible on wide screens (docked left
- * under the readout), a bottom sheet from the Choices button under 700 px. Selecting in the guide
- * or in a station panel updates the same state (guide, readout, budget bar, station panel, prompt);
- * both stay in step.
+ * Three stations, three calls: at the ingredients shelf the student buys a recipe and packaging
+ * within a £1.25 bought-in budget; at the bakery counter they set the selling price on a slider;
+ * at the oven they bake. The readout then becomes a result: bought-in, selling price, added value
+ * per loaf and how many loaves sell on a simple downward demand line, with margin and volume side
+ * by side, one plain-words trade-off line and a reset. Budget blocks over-spending with its reason.
  *
  * three.js is pinned to 0.187.0 through the import map in lab/index.html — the same pin and the same
  * loaf.png poster fallback as the lesson's configurator in site/views/added-value-3d.js. If the
@@ -39,141 +26,108 @@
   const budgetBox = $('labBudget'), spentEl = $('labSpent'), leftLbl = $('labLeftLbl'), leftEl = $('labLeft');
   const budgetFill = $('labBudgetFill'), budgetMsg = $('labBudgetMsg');
   const cardBox = $('labCard'), stick = $('labStick'), knob = $('labStickKnob'), pill = $('labPill');
-  const guideBox = $('labGuide'), guideBtn = $('labGuideBtn');
+  const guideBox = $('labGuide'), guideBtn = $('labGuideBtn'), summaryBox = $('labSummary');
 
-  /* The lesson's own numbers (data/lessons.json 1.1): price £2.50, buyer's budget £1.25 per loaf for
-     bought-in materials, target at least £1.20 of added value. Money in whole pence so the working is
-     exact. Energy (£0.10) is a running cost, never bought in, so it is never deducted. */
-  const PRICE = 250, BUDGET = 125, TARGET = 120, WAGES = 55, ENERGY = 10;
+  /* Money is whole pence so the sums are exact. The student buys inputs within £1.25 at the shelf,
+     sets a selling price at the counter, and bakes at the oven. Added value per loaf is selling price
+     minus bought-in materials; energy (£0.10) and wages are running costs, never deducted. */
+  const PRICE_DEFAULT = 250, MIN_PRICE = 120, MAX_PRICE = 360, PRICE_STEP = 5, BUDGET = 125, WAGES = 55, ENERGY = 10;
   const SENTENCE = 'Added value is the selling price minus the cost of bought-in materials and components.';
-  const WAGES_LINE = 'Wages are not a bought-in material. Added value is selling price minus bought-in materials and components only, so wages, rent, energy and advertising are never deducted.';
+  const WAGES_LINE = 'Wages are a running cost, not a bought-in material. Take them off the list so only bought-in inputs use the budget.';
   const OPTIONS = {
     ing: { items: [
-      { id: 'plain', name: 'Plain', cost: 80 },
-      { id: 'seeded', name: 'Seeded', cost: 95 },
-      { id: 'sourdough', name: 'Sourdough', cost: 105 },
+      { id: 'plain', name: 'Plain flour mix', short: 'Plain', cost: 80 },
+      { id: 'seeded', name: 'Seeded flour mix', short: 'Seeded', cost: 95 },
+      { id: 'sourdough', name: 'Sourdough starter mix', short: 'Sourdough', cost: 105 },
     ] },
     pack: { items: [
-      { id: 'bag', name: 'paper bag', cost: 20 },
-      { id: 'box', name: 'printed box', cost: 35 },
-      { id: 'tin', name: 'gift tin', cost: 90 },
+      { id: 'bag', name: 'Paper bag', short: 'paper bag', cost: 20 },
+      { id: 'box', name: 'Printed box', short: 'printed box', cost: 35 },
+      { id: 'tin', name: 'Gift tin', short: 'gift tin', cost: 90 },
     ] },
   };
   const STATIONS = [
-    { id: 'ingredients', solid: 'shelf', title: 'Ingredients shelf', kicker: 'Syllabus 1.1 · Bought-in materials',
-      prompt: 'Ingredients shelf · from £0.80' },
-    { id: 'packaging', solid: 'stack', title: 'Packaging stack', kicker: 'Syllabus 1.1 · Bought-in materials',
-      prompt: 'Packaging stack · from £0.20' },
-    { id: 'energy', solid: 'oven', title: 'The oven', kicker: 'Syllabus 1.1 · Added value',
-      prompt: 'The oven · energy £0.10 (not bought-in)' },
+    { id: 'ingredients', solid: 'shelf', title: 'Ingredients shelf', kicker: 'Step 1 · Buy inputs within budget',
+      prompt: 'Ingredients shelf · buy batch inputs' },
+    { id: 'counter', solid: 'counter', title: 'Bakery counter', kicker: 'Step 2 · Set the selling price',
+      prompt: 'Bakery counter · set your price' },
+    { id: 'oven', solid: 'oven', title: 'The oven', kicker: 'Step 3 · Bake and see the result',
+      prompt: 'The oven · bake this batch' },
   ];
   const GLB = '../site/models/bakery.glb?v=lab-8', POSTER = '../site/models/loaf.png?v=lab-1';
   const ROOM = { hx: 6, hz: 4.5 }, R = 0.3, EYE = 1.6, SPEED = 2.2, REACH = 2.2, FACING = 0.5;
-  /* One working spot: spawn at the centre of the 4 m x 4 m clear patch (x,z in -2..2). The old
-     spawn faced -Z straight at the oven; the yaw is turned 40 degrees left of that, keeping the
-     position, so the first frame is the ingredients shelf and its wages card on the left, the
-     counter and price board ahead and the oven glow at the right edge. The shelf sits 2.00 m to the
-     left, the packaging stack 2.02 m to the right (on the counter) and the oven 2.08 m ahead, so
-     every station is inside the 2.2 m reach from here and opens by turning towards it. The slight
-     downward pitch keeps the floor and the oven base in frame. */
   const SPAWN = { x: 0, z: 0, yaw: 40 * Math.PI / 180, pitch: -10 * Math.PI / 180 };
-  /* The price board face: one 512 px wide canvas, drawn once. One big line, "ALL LOAVES £2.50",
-     larger than the shop name above it, so nothing in the room contradicts the £2.50 price. */
-  const BOARD = { w: 512, h: 176, title: 'HEARTH & GRAIN', price: 'ALL LOAVES £2.50' };
+  const money = p => '£' + (p / 100).toFixed(2);
+  const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+  const BOARD = { w: 512, h: 176, title: 'HEARTH & GRAIN', price: money(PRICE_DEFAULT) };
   const isTouch = () => !!(window.matchMedia && (matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints || 0) > 0));
-  /* Under 700 px the guide is a bottom sheet opened from the Choices button; at 700 px and up it is
-     always visible in the corner. The same CSS breakpoint switches the readout to its bottom bar. */
   const sheetMode = () => !!(window.matchMedia && matchMedia('(max-width: 699.98px)').matches);
   const reduce = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const money = p => '£' + (p / 100).toFixed(2);
-  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-  const cl = (v, a, b) => Math.max(a, Math.min(b, v));
 
-  /* ---------- the decision: one ingredient, one packaging, and the wages decoy ---------- */
+  /* ---------- state: inputs at the shelf, price at the counter, result at the oven ---------- */
   const pick = { ing: null, pack: null };
   let wages = false, energySeen = false, lastChoice = null;
-  let open = null;                       /* the station whose panel is open, or 'decision' */
-  let fb = { refuse: '', oc: '' };       /* the feedback lines shown in the open station panel */
+  let price = PRICE_DEFAULT, result = null;
+  let open = null;                       /* station id: 'ingredients' | 'counter' | 'oven' | null */
+  let fb = { refuse: '' };
+  let sheetOpen = false;
 
   function opt(cat, id) { return OPTIONS[cat].items.find(i => i.id === id) || null; }
   function costOf(cat, id) { const o = opt(cat, id); return o ? o.cost : 0; }
-  function spent() { return costOf('ing', pick.ing) + costOf('pack', pick.pack) + (wages ? WAGES : 0); }
-  function bothDone() { return !!(pick.ing && pick.pack && spent() <= BUDGET); }
+  function boughtIn() { return costOf('ing', pick.ing) + costOf('pack', pick.pack); }
+  function bothInputs() { return !!(pick.ing && pick.pack && boughtIn() <= BUDGET); }
+  /* Downward demand line (illustrative): quantity demanded falls as the selling price rises, from
+     96 loaves at £1.20 to 0 loaves at about £3.34. Linear, simple, and monotonic downward. */
+  function soldAt(pPence) { return Math.max(0, Math.round((15000 - pPence * 45) / 100)); }
+  function pctOf(av, p) { return p > 0 ? Math.round(av / p * 100) : 0; }
 
-  /* The opportunity cost of a choice: what was given up, the next best alternative, with the pounds
-     that make the reason plain, all against the £1.25 budget. At £1.25 Plain + bag (£1.00) and
-     Sourdough + bag (£1.25) are both working answers; Seeded + printed box (£1.30) is refused. */
-  function ocLine(cat, id) {
-    const I = cat === 'ing' ? id : pick.ing;
-    const P = cat === 'pack' ? id : pick.pack;
-    if (cat === 'ing') {
-      if (id === 'sourdough') {
-        if (P === 'bag') return 'You gave up Seeded. With the paper bag it would have been £1.15, £0.10 under budget and £0.10 more added value.';
-        if (P === 'box') return 'You gave up the paper bag. With Sourdough the paper bag would have been £1.25, exactly the budget; the printed box takes it to £1.40.';
-        if (P === 'tin') return 'You gave up the paper bag. With Sourdough the paper bag would have been £1.25, exactly the budget; the gift tin takes it to £1.95.';
-        return 'You gave up Seeded. At £1.05 Sourdough leaves £0.20 for packaging — exactly enough for the paper bag.';
-      }
-      if (id === 'plain') {
-        if (P === 'bag') return 'You gave up Seeded. With the paper bag it would have been £1.15, still within the £1.25 budget.';
-        if (P === 'box') return 'You gave up Seeded. With the printed box it would have been £1.30, over the £1.25 budget.';
-        if (P === 'tin') return 'You gave up Seeded. With the gift tin it would have been £1.85, over the £1.25 budget.';
-        return 'You gave up Seeded. At £0.95 it leaves £0.30 for packaging, so with the paper bag it would have been £1.15.';
-      }
-      if (id === 'seeded') {
-        if (P === 'bag') return 'You gave up Sourdough. With the paper bag it would have been £1.25, exactly the budget.';
-        if (P === 'box') return 'You gave up the paper bag. With Seeded it would have been £1.15, within the £1.25 budget; the printed box takes it to £1.30.';
-        if (P === 'tin') return 'You gave up the paper bag. With Seeded it would have been £1.15, within the £1.25 budget; the gift tin takes it to £1.85.';
-        return 'You gave up Sourdough. At £1.05 it leaves £0.20 for packaging — exactly enough for the paper bag.';
-      }
-    } else {
-      if (id === 'tin') {
-        if (!I) return 'You gave up the printed box. At £0.35 the box would have left £0.90 for ingredients, enough for Plain; the gift tin at £0.90 leaves only £0.35.';
-        return 'You gave up the printed box. At £0.90 the gift tin leaves only £0.35 for ingredients, and Plain alone is £0.80.';
-      }
-      if (id === 'box') {
-        if (!I) return 'You gave up the paper bag. At £0.20 the bag would have left £1.05 for ingredients, enough for Sourdough; the box leaves only £0.90.';
-        if (I === 'plain') return 'You gave up the paper bag. With Plain it would have been £1.00, leaving £0.25 of budget and £0.15 more added value.';
-        if (I === 'seeded') return 'You gave up the paper bag. With Seeded it would have been £1.15, within the £1.25 budget; the printed box takes it to £1.30.';
-        if (I === 'sourdough') return 'You gave up the paper bag. With Sourdough it would have been £1.25, exactly the budget; the printed box takes it to £1.40.';
-      }
-      if (id === 'bag') {
-        if (!I) return 'You gave up the printed box. At £0.35 the box would have left £0.90 for ingredients, enough for Plain only; the bag leaves £1.05, enough for Sourdough.';
-        if (I === 'plain') return 'You gave up the printed box. With Plain it would have been £1.15, still within the £1.25 budget.';
-        if (I === 'seeded') return 'You gave up the printed box. With Seeded it would have been £1.30, over the £1.25 budget.';
-        if (I === 'sourdough') return 'You gave up the printed box. With Sourdough it would have been £1.40, over the £1.25 budget.';
-      }
-    }
-    return '';
+  function summaryHTML() {
+    return `<h2>Last bake result</h2><div class="lab-summary-inner">
+      <div><h3 style="margin:0 0 6px;font-size:14px;font-weight:500">Demand curve at the selling price</h3>${demandSvg(result)}
+        <p style="margin:4px 0 0;font-size:13px">Inputs: ${opt('ing', result.ing).short} + ${opt('pack', result.pack).short.toLowerCase()}. Energy (${money(ENERGY)}) is not deducted.</p></div>
+      <div>${resultBlockHTML(result, `<div class="lab-actions"><button type="button" class="lab-reset" data-reset>Reset</button></div>`, true)}</div></div>`;
   }
 
-  /* ---------- the corner working and the budget bar ---------- */
+  function tradeLine(r) {
+    if (r.av <= 0) return `At ${money(r.price)} the price barely covers (or misses) the ${money(r.bought)} inputs: the margin has collapsed even though ${r.q} loaves sell.`;
+    if (r.q <= 8) return `At ${money(r.price)} each loaf adds ${money(r.av)}, but only ${r.q} loaves sell: the high price drives buyers away.`;
+    return `At ${money(r.price)} ${r.q} loaves sell with ${money(r.av)} added value each — a lower price sells more loaves on a thinner margin, a higher price the reverse.`;
+  }
+
+  /* ---------- readout, budget bar and result blocks ---------- */
   function readout() {
-    const bought = spent(), av = PRICE - bought, pct = Math.round(av / PRICE * 100);
-    const i = opt('ing', pick.ing), p = opt('pack', pick.pack);
-    /* The same numbers in two shapes: the full corner panel on wide screens, and a single-line bar
-       at the bottom of the stage on screens under 700 px (CSS chooses which one is shown). */
-    readBox.setAttribute('aria-label', `Selling price ${money(PRICE)}, bought-in ${money(bought)}, added value ${money(av)}, ${pct}% of price.`
-      + ` Ingredients: ${i ? cap(i.name) : 'not chosen'}. Packaging: ${p ? cap(p.name) : 'not chosen'}.`
-      + (energySeen ? ` Energy ${money(ENERGY)} not deducted.` : '')
-      + (wages ? ` Wages counted ${money(WAGES)} — not bought-in.` : ''));
+    readBox.classList.toggle('has-result', !!result);
+    if (result) {
+      const r = result;
+      const stale = r.price !== price || r.bought !== boughtIn();
+      readBox.setAttribute('aria-label', `Last bake: bought-in ${money(r.bought)}, selling price ${money(r.price)}, added value per loaf ${money(r.av)}, ${r.q} loaves sold on the demand line.`);
+      readBox.innerHTML = `<div class="lab-read-full">
+        <span class="lab-r-row"><span>Bought-in</span><b>${money(r.bought)}</b></span>
+        <span class="lab-r-row"><span>Selling price</span><b>${money(r.price)}</b></span>
+        <div class="lab-pair">
+          <div class="lab-p-cell"><span>Added value / loaf</span><b class="${r.av < 0 ? 'bad' : ''}" data-lab-av>${money(r.av)}</b><small>${pctOf(r.av, r.price)}% margin</small></div>
+          <div class="lab-p-cell"><span>Loaves sold</span><b data-lab-sold>${f0q(r.q)}</b><small>demand line</small></div>
+        </div>
+        ${stale ? '<span class="lab-stale">Settings changed — bake again for a new result.</span>' : ''}
+      </div>
+      <div class="lab-read-bar" aria-hidden="true"><b class="lab-b-av">AV ${money(r.av)}</b><span class="lab-b-pct">· ${r.q} sold</span></div>`;
+      return;
+    }
+    const b = boughtIn(), estAv = price - b;
+    readBox.setAttribute('aria-label', `Draft: selling price ${money(price)}, bought-in ${money(b)}. Bake at the oven to find how many loaves sell.`);
     readBox.innerHTML = `<div class="lab-read-full">
-      <span class="lab-r-row"><span>Selling price</span><b>${money(PRICE)}</b></span>
-      <span class="lab-r-row${wages ? ' lab-r-bad' : ''}"><span>Bought-in</span><b>${money(bought)}</b></span>
-      <span class="lab-r-row lab-r-big"><span>Added value</span><b>${money(av)}</b></span>
-      <span class="lab-r-row"><span>Added value % of price</span><b>${pct}%</b></span>
-      <span class="lab-r-ticks">
-        <span class="${i ? 'on' : ''}">${i ? '✓ Ingredients: ' + cap(i.name) + ' ' + money(i.cost) : '○ Ingredients not chosen'}</span>
-        <span class="${p ? 'on' : ''}">${p ? '✓ Packaging: ' + cap(p.name) + ' ' + money(p.cost) : '○ Packaging not chosen'}</span>
-        ${energySeen ? '<span class="on">✓ Energy (not deducted)</span>' : ''}
-        ${wages ? `<span class="bad">✗ Wages counted ${money(WAGES)} — not bought-in</span>` : ''}
-      </span>
+      <span class="lab-r-row"><span>Selling price</span><b>${money(price)}</b></span>
+      <span class="lab-r-row"><span>Bought-in</span><b>${money(b)}</b></span>
+      <span class="lab-r-row"><span>Draft margin / loaf</span><b>${money(estAv)}</b></span>
+      <span class="lab-r-ticks"><span>Bake at the oven for loaves sold</span></span>
     </div>
-    <div class="lab-read-bar" aria-hidden="true"><span class="lab-b-num">${money(PRICE)}</span><span class="lab-b-op">−</span><span class="lab-b-num${wages ? ' bad' : ''}">${money(bought)}</span><span class="lab-b-op">=</span><b class="lab-b-av">${money(av)}</b><span class="lab-b-pct">${pct}%</span><span class="lab-b-dots"><i class="${i ? 'on' : ''}"></i><i class="${p ? 'on' : ''}"></i><i class="${energySeen ? 'on' : ''}"></i><i class="${wages ? 'bad' : ''}"></i></span></div>`;
+    <div class="lab-read-bar" aria-hidden="true"><span class="lab-b-num">${money(price)}</span><span class="lab-b-op">−</span><span class="lab-b-num">${money(b)}</span><span class="lab-b-op">=</span><b class="lab-b-av">${money(estAv)}</b></div>`;
   }
+  function f0q(q) { return String(q); }
 
   function budgetBar() {
-    const s = spent(), over = s > BUDGET, red = over || wages;
-    budgetBox.classList.toggle('over', red);
+    const s = boughtIn(), over = s > BUDGET;
+    budgetBox.classList.toggle('over', over || wages);
     spentEl.textContent = money(s);
     leftLbl.textContent = over ? 'Over by' : 'Left';
     leftEl.textContent = money(over ? s - BUDGET : BUDGET - s);
@@ -182,39 +136,32 @@
     budgetMsg.innerHTML = wages ? `${WAGES_LINE} <button type="button" data-wages="remove">Remove it</button>` : '';
   }
 
-  /* Keep the open card below the budget bar, whatever height the bar is (it grows when wages are
-     counted), and keep the left-docked guide under the readout as the readout grows a tick line. */
   function syncBar() {
     if (budgetBox.hidden || hud.hidden) return;
     const h = Math.ceil(budgetBox.getBoundingClientRect().height);
     if (h > 0) stage.style.setProperty('--bar-h', h + 'px');
-    if (!readBox.hidden && readBox.getBoundingClientRect().height > 0) {
+    if (!readBox.hidden && readBox.getBoundingClientRect().height > 0 && !sheetMode()) {
       const top = Math.ceil(readBox.getBoundingClientRect().bottom - stage.getBoundingClientRect().top + 8);
       if (top > 0) stage.style.setProperty('--guide-top', top + 'px');
     }
   }
 
-  /* ---------- the guide: every choice with its price, always in step with the station panels ---------- */
-  /* What picking (cat, id) would make bought-in in total: the choice itself, whatever is chosen in
-     the other group, and the wages decoy if it has been counted. Over £1.25 means the row is greyed
-     out in the guide and the station panel refuses it with the same arithmetic. */
+  /* ---------- the guide: every input choice with its price, always in step with the stations ---------- */
   function afford(cat, id) {
     const otherCat = cat === 'ing' ? 'pack' : 'ing';
-    const total = costOf(cat, id) + (pick[otherCat] ? costOf(otherCat, pick[otherCat]) : 0) + (wages ? WAGES : 0);
+    const total = costOf(cat, id) + (pick[otherCat] ? costOf(otherCat, pick[otherCat]) : 0);
     return { total, ok: total <= BUDGET };
   }
   function whyNot(cat, id, total) {
     const otherCat = cat === 'ing' ? 'pack' : 'ing';
     const other = opt(otherCat, pick[otherCat]);
-    const bits = [];
-    if (other) bits.push(cap(other.name) + ' ' + money(other.cost));
-    if (wages) bits.push('wages ' + money(WAGES));
-    if (!bits.length) return money(total) + ' on its own is over the ' + money(BUDGET) + ' budget.';
-    return 'With ' + bits.join(' + ') + ': ' + money(total) + ', over the ' + money(BUDGET) + ' budget.';
+    return other
+      ? `With ${other.short} that is ${money(total)}, over the ${money(BUDGET)} budget.`
+      : money(total) + ' is over the ' + money(BUDGET) + ' budget.';
   }
   function guideHTML() {
-    let h = `<div class="lab-sheet-head"><span>Choices</span><button type="button" class="lab-sheet-close" data-gclose>Close</button></div>
-      <p class="lab-guide-kicker">Choices</p>`;
+    let h = `<div class="lab-sheet-head"><span>Batch choices</span><button type="button" class="lab-sheet-close" data-gclose>Close</button></div>
+      <p class="lab-guide-kicker">Batch inputs · budget ${money(BUDGET)}</p>`;
     for (const [cat, label] of [['ing', 'Ingredients'], ['pack', 'Packaging']]) {
       h += `<div class="lab-guide-group" role="group" aria-label="${label}"><span class="lab-guide-head">${label}</span>`;
       for (const it of OPTIONS[cat].items) {
@@ -222,18 +169,17 @@
         const a = afford(cat, it.id);
         const off = !chosen && !a.ok;
         h += `<button type="button" class="lab-g-row${chosen ? ' sel' : ''}${off ? ' off' : ''}" data-gpick="${cat}:${it.id}" aria-pressed="${chosen}"${off ? ' disabled' : ''}>`
-          + `<span class="lab-g-name">${cap(it.name)}${chosen ? ' <i aria-hidden="true">✓</i>' : ''}</span><b class="lab-g-cost">${money(it.cost)}</b>`
+          + `<span class="lab-g-name">${it.short}${chosen ? ' <i aria-hidden="true">✓</i>' : ''}</span><b class="lab-g-cost">${money(it.cost)}</b>`
           + (off ? `<span class="lab-g-why">${whyNot(cat, it.id, a.total)}</span>` : '')
           + `</button>`;
       }
       h += `</div>`;
     }
-    h += `<div class="lab-guide-oc"${fb.oc ? '' : ' hidden'}><span class="lab-oc-label">Opportunity cost · next best alternative forgone</span><p>${fb.oc || ''}</p></div>`;
+    h += `<p class="lab-card-lead" style="margin:2px 0 0">Counter price: <b data-guide-price>${money(price)}</b><br>Oven: <b>${result ? 'baked — see result' : 'not baked yet'}</b></p>`;
     return h;
   }
   function guide() { guideBox.innerHTML = guideHTML(); }
 
-  let sheetOpen = false;
   function syncGuide() {
     const phone = sheetMode();
     if (!phone) sheetOpen = false;
@@ -241,83 +187,108 @@
     guideBtn.setAttribute('aria-expanded', sheetOpen ? 'true' : 'false');
     guideBtn.hidden = !phone || !!open || sheetOpen || hud.hidden || dead;
   }
-  function openSheet() {
-    if (!sheetMode() || open) return;
-    sheetOpen = true; syncGuide();
-  }
-  function closeSheet() {
-    if (!sheetOpen) return;
-    sheetOpen = false; syncGuide();
-  }
+  function openSheet() { if (!sheetMode() || open) return; sheetOpen = true; syncGuide(); }
+  function closeSheet() { if (!sheetOpen) return; sheetOpen = false; syncGuide(); }
 
+  function resultRowsHTML(r) {
+    return `<span class="lab-w-row"><span>Bought-in (inputs)</span><b>${money(r.bought)}</b></span>
+      <span class="lab-w-row"><span>Selling price</span><b>${money(r.price)}</b></span>`;
+  }
+  function resultBlockHTML(r, actions, noSvg) {
+    const pct = pctOf(r.av, r.price);
+    return `<div class="lab-working" data-lab-result>
+      ${resultRowsHTML(r)}
+      <div class="lab-pair">
+        <div class="lab-p-cell"><span>Added value per loaf</span><b class="${r.av < 0 ? 'bad' : ''}" data-lab-av>${money(r.av)}</b><small>margin: ${pct}% of price</small></div>
+        <div class="lab-p-cell"><span>Loaves sold</span><b data-lab-sold>${r.q}</b><small>on the demand line</small></div>
+      </div>
+      ${noSvg ? '' : demandSvg(r)}
+      <span class="lab-w-row lab-w-total"><span>Added value across loaves sold</span><b class="${r.av * r.q < 0 ? 'bad' : ''}">${money(r.av * r.q)}</b></span>
+    </div>
+    <p class="lab-trade" data-lab-trade>${tradeLine(r)}</p>
+    ${actions || ''}`;
+  }
+  function demandSvg(r) {
+    const x0 = 34, x1 = 336, y0 = 94, y1 = 14, pMin = 120, pMax = 360, qMax = 100;
+    const X = p => x0 + (cl(p, pMin, pMax) - pMin) / (pMax - pMin) * (x1 - x0);
+    const Y = q => y0 - cl(q, 0, qMax) / qMax * (y0 - y1);
+    const choke = 15000 / 45;
+    return `<svg class="lab-demand" viewBox="0 0 360 118" role="img" aria-label="Downward demand line: at ${money(r.price)} customers buy ${r.q} loaves">
+      <line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="currentColor" opacity=".35"/>
+      <line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="currentColor" opacity=".35"/>
+      <line x1="${X(120)}" y1="${Y(soldAt(120))}" x2="${X(choke)}" y2="${Y(0)}" stroke="var(--lab-green)" stroke-width="3" stroke-linecap="round"/>
+      <line x1="${X(r.price)}" y1="${y0}" x2="${X(r.price)}" y2="${Y(r.q)}" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"/>
+      <circle cx="${X(r.price)}" cy="${Y(r.q)}" r="5" fill="${r.av < 0 || r.q === 0 ? 'var(--lab-red)' : 'var(--lab-green)'}"/>
+      <text x="${x0}" y="110" font-size="10.5" fill="currentColor">£1.20</text>
+      <text x="${x1}" y="110" font-size="10.5" text-anchor="end" fill="currentColor">price £3.60</text>
+      <text x="${x0 - 8}" y="${y1 + 4}" font-size="10.5" text-anchor="end" fill="currentColor">loaves</text>
+    </svg>`;
+  }
   function renderAll() {
     readout(); budgetBar(); guide();
-    if (open) cardBox.innerHTML = open === 'decision' ? decisionHTML() : stationHTML(open);
+    if (open) cardBox.innerHTML = stationHTML(STATIONS.find(s => s.id === open) || STATIONS[0]);
+    summaryBox.hidden = !result;
+    summaryBox.innerHTML = result ? summaryHTML() : '';
     syncBar(); syncGuide();
   }
 
-  /* ---------- the station panel ---------- */
+  /* ---------- station panels ---------- */
+  function pickGroup(cat, label) {
+    let h = `<div class="lab-guide-head" style="margin:6px 0 4px">${label}</div><div class="lab-choices" role="group" aria-label="${label}">`;
+    for (const it of OPTIONS[cat].items) {
+      const sel = pick[cat] === it.id;
+      h += `<button type="button" class="lab-choice${sel ? ' sel' : ''}" data-pick="${cat}:${it.id}" aria-pressed="${sel}"${!sel && !afford(cat, it.id).ok ? ' disabled style="opacity:.55;cursor:not-allowed"' : ''}>
+        <span>${it.short}${sel ? ' ✓' : ''}</span><b>${money(it.cost)}</b></button>`;
+    }
+    return h + `</div>`;
+  }
+  function priceControlHTML() {
+    return `<div class="lab-price-ctl">
+      <div class="lab-price-head"><span>Selling price</span><b data-price-val>${money(price)}</b></div>
+      <div class="lab-price-row">
+        <button type="button" class="lab-price-step" data-price-step="-5" aria-label="Lower price by 5p">−</button>
+        <input type="range" id="labPriceRange" data-price-range min="${MIN_PRICE}" max="${MAX_PRICE}" step="${PRICE_STEP}" value="${price}" aria-label="Selling price per loaf">
+        <button type="button" class="lab-price-step" data-price-step="5" aria-label="Raise price by 5p">+</button>
+      </div>
+      <div class="lab-price-scale"><span>£1.20 (low)</span><span>£3.60 (high)</span></div>
+    </div>`;
+  }
   function stationHTML(s) {
     let h = `<p class="lab-card-kicker">${s.kicker}</p><h2>${s.title}</h2>`;
-    if (s.id === 'energy') {
-      h += `<p class="lab-card-cost">£0.10 per loaf</p>
-        <p>Energy is not bought in: it is a running cost, paid out of the added value like wages and rent.</p>
-        <p class="lab-card-sentence">${SENTENCE}</p>
-        <p>Wages, rent, energy and advertising are never deducted when calculating added value — they are paid out of it.</p>
-        <button type="button" class="lab-close" data-close>Close</button>`;
+    if (s.id === 'ingredients') {
+      h += `<p class="lab-card-lead">Choose the ingredient and packaging for the batch. Bought-in cost changes with your recipe and packaging. Spent: <b>${money(boughtIn())}</b> of ${money(BUDGET)}.</p>`;
+      h += pickGroup('ing', 'Ingredient for the batch') + pickGroup('pack', 'Packaging bought in');
+      if (pick.ing || pick.pack) h += `<p style="margin:0 0 6px"><button type="button" class="lab-undo" data-undo="ing">Clear ingredient</button> · <button type="button" class="lab-undo" data-undo="pack">Clear packaging</button></p>`;
+      if (fb.refuse) h += `<p class="lab-refuse" role="alert">${fb.refuse}</p>`;
+      h += `<div class="lab-decoy${wages ? ' counted' : ''}">
+          <div><span class="lab-decoy-title">Baker's wages card</span><span class="lab-decoy-sub">${money(WAGES)} · a bought-in material?</span></div>
+          ${wages ? '<button type="button" class="lab-decoy-btn" data-wages="remove">Remove it</button>' : '<button type="button" class="lab-decoy-btn" data-wages="add">Add to budget</button>'}
+        </div>`;
+      if (wages) h += `<p class="lab-wages-note" role="alert">${WAGES_LINE}</p>`;
+      if (bothInputs()) h += `<button type="button" class="lab-see" data-open-station="counter">Next: set the price at the counter →</button>`;
+      h += `<button type="button" class="lab-close" data-close>Close</button>`;
       return h;
     }
-    const cat = s.id === 'ingredients' ? 'ing' : 'pack';
-    const chosen = pick[cat];
-    const soFar = spent();
-    h += `<p class="lab-card-lead">Choose one ${cat === 'ing' ? 'ingredient' : 'piece of packaging'} for your loaf. You can change it at any time. Bought-in so far: <b>${money(soFar)}</b> of ${money(BUDGET)}.</p>
-      <div class="lab-choices" role="group" aria-label="${s.title}">`;
-    for (const it of OPTIONS[cat].items) {
-      const sel = chosen === it.id;
-      h += `<button type="button" class="lab-choice${sel ? ' sel' : ''}" data-pick="${cat}:${it.id}" aria-pressed="${sel}">
-        <span>${cap(it.name)}${sel ? ' ✓' : ''}</span><b>${money(it.cost)}</b></button>`;
-    }
-    h += `</div>`;
-    if (chosen) h += `<button type="button" class="lab-undo" data-undo="${cat}">Undo this choice</button>`;
-    if (fb.refuse) h += `<p class="lab-refuse" role="alert">${fb.refuse}</p>`;
-    if (fb.oc) h += `<div class="lab-oc"><span class="lab-oc-label"><span class="lab-oc-long">Opportunity cost · the value of the next best alternative forgone</span><span class="lab-oc-short">Opportunity cost · next best alternative forgone</span></span><p>${fb.oc}</p></div>`;
-    if (cat === 'ing') {
-      h += `<div class="lab-decoy${wages ? ' counted' : ''}">
-        <div><span class="lab-decoy-title">Wages card on the shelf</span><span class="lab-decoy-sub">${money(WAGES)} · is it a bought-in material?</span></div>
-        ${wages ? '<button type="button" class="lab-decoy-btn" data-wages="remove">Remove it</button>' : '<button type="button" class="lab-decoy-btn" data-wages="add">Count it</button>'}
+    if (s.id === 'counter') {
+      const estAv = price - boughtIn(), estQ = soldAt(price);
+      h += `<p class="lab-card-lead">Set the selling price for your batch. Bought-in inputs cost <b>${money(boughtIn())}</b>${bothInputs() ? '' : ' (choose an ingredient and packaging at the shelf)'}. Demand falls as price rises.</p>`;
+      h += priceControlHTML();
+      h += `<div class="lab-working">
+        <span class="lab-w-row"><span>Margin per loaf at ${money(price)}</span><b data-price-margin class="${estAv < 0 ? 'bad' : ''}">${money(estAv)}</b></span>
+        <span class="lab-w-row"><span>Loaves that would sell</span><b data-price-sold>${estQ}</b></span>
       </div>`;
-      if (wages) h += `<p class="lab-wages-note" role="alert">${WAGES_LINE}</p>`;
+      if (result) h += `<p class="lab-card-lead">Last bake was at <b>${money(result.price)}</b> (${result.q} loaves sold). Bake again at the oven to apply your new settings.</p>`;
+      h += `<button type="button" class="lab-see" data-open-station="oven">Next: bake at the oven →</button>`;
+      h += `<button type="button" class="lab-close" data-close>Close</button>`;
+      return h;
     }
-    if (bothDone()) h += `<button type="button" class="lab-see" data-decision>See your decision →</button>`;
-    h += `<button type="button" class="lab-close" data-close>Close</button>`;
+    /* The oven: bake, then read the result rather than a sum. Energy is a running cost, not deducted. */
+    h += `<p class="lab-card-lead">Oven energy is ${money(ENERGY)} per loaf — a running cost paid out of added value, never taken off as bought-in.</p>`;
+    h += `<button type="button" class="lab-bake" data-bake${bothInputs() ? '' : ' disabled'}>Bake this batch at ${money(price)}</button>`;
+    if (!bothInputs()) h += `<p class="lab-refuse">Choose an ingredient and packaging within ${money(BUDGET)} at the shelf before baking.</p>`;
+    if (result) h += resultBlockHTML(result, `<div class="lab-actions"><button type="button" class="lab-reset" data-reset>Reset</button><button type="button" class="lab-see" style="margin:0" data-close>Close</button></div>`);
+    else h += `<p class="lab-card-sentence">${SENTENCE}</p>`;
     return h;
-  }
-
-  /* ---------- the decision panel ---------- */
-  function decisionHTML() {
-    const i = opt('ing', pick.ing), p = opt('pack', pick.pack);
-    const bought = i.cost + p.cost, av = PRICE - bought, pct = Math.round(av / PRICE * 100);
-    const clears = av >= TARGET, diff = av - TARGET;
-    const oc = fb.oc || (lastChoice ? ocLine(lastChoice.cat, lastChoice.id) : '');
-    return `<p class="lab-card-kicker">Decision · Syllabus 1.1</p>
-      <h2>Your loaf</h2>
-      <p class="lab-card-lead">You spent <b>${money(bought)}</b> of the ${money(BUDGET)} budget on bought-in materials.</p>
-      <div class="lab-working">
-        <span class="lab-w-row"><span>Selling price</span><b>${money(PRICE)}</b></span>
-        <span class="lab-w-row"><span>Less ingredients (${cap(i.name)})</span><b>− ${money(i.cost)}</b></span>
-        <span class="lab-w-row"><span>Less packaging (${p.name})</span><b>− ${money(p.cost)}</b></span>
-        <span class="lab-w-row lab-w-energy${energySeen ? '' : ' lab-w-skipped'}"><span>${energySeen ? 'Energy (not deducted)' : 'Energy — oven not visited (not deducted)'}</span><b>${energySeen ? money(ENERGY) : '—'}</b></span>
-        <span class="lab-w-row lab-w-total"><span>Bought-in materials</span><b>${money(bought)}</b></span>
-        <span class="lab-w-row lab-w-big"><span>Added value = ${money(PRICE)} − ${money(bought)}</span><b>${money(av)}</b></span>
-        <span class="lab-w-row"><span>Added value % of price = ${money(av)} ÷ ${money(PRICE)}</span><b>${pct}%</b></span>
-        <span class="lab-w-row ${clears ? 'lab-w-pass' : 'lab-w-fail'}"><span>Target: at least ${money(TARGET)}</span><b>${clears ? 'Clears it by ' + money(diff) + ' ✓' : 'Short by ' + money(-diff)}</b></span>
-      </div>
-      ${oc ? `<div class="lab-oc"><span class="lab-oc-label"><span class="lab-oc-long">What you gave up · the value of the next best alternative forgone</span><span class="lab-oc-short">What you gave up · next best alternative forgone</span></span><p>${oc}</p></div>` : ''}
-      <div class="lab-actions">
-        <button type="button" class="lab-reset" data-reset>Reset</button>
-        <a class="lab-decision-back" href="../index.html#l1-1">← Back to lesson 1.1</a>
-      </div>
-      <button type="button" class="lab-close lab-close-quiet" data-close>Close and keep exploring</button>`;
   }
 
   function revealCard() {
@@ -341,85 +312,89 @@
     }, 4000);
   }
 
-  function openCard(s) {
-    open = s; fb = { refuse: '', oc: '' };
-    if (s.id === 'energy') energySeen = true;
-    if (s.id === 'ingredients' && pick.ing) fb.oc = ocLine('ing', pick.ing);
-    if (s.id === 'packaging' && pick.pack) fb.oc = ocLine('pack', pick.pack);
+  function openStation(idOrObj) {
+    const s = typeof idOrObj === 'string' ? STATIONS.find(x => x.id === idOrObj) : idOrObj;
+    if (!s) return;
+    open = s.id; fb = { refuse: '' };
+    if (s.id === 'oven') energySeen = true;
     renderAll(); cardBox.scrollTop = 0; revealCard();
   }
   function closeCard() {
-    open = null; fb = { refuse: '', oc: '' }; cardBox.hidden = true;
-    if (isTouch()) stick.hidden = false; else showPill();   /* desktop: small pill, fades after 4 s */
+    open = null; fb = { refuse: '' }; cardBox.hidden = true;
+    if (isTouch()) stick.hidden = false; else showPill();
     syncGuide();
   }
-  function showDecision() {
-    open = 'decision';
-    if (!fb.oc && lastChoice) fb.oc = ocLine(lastChoice.cat, lastChoice.id);
-    renderAll(); cardBox.scrollTop = 0; revealCard();
-  }
-
   function attempt(cat, id) {
     const nI = cat === 'ing' ? id : pick.ing, nP = cat === 'pack' ? id : pick.pack;
-    const total = costOf('ing', nI) + costOf('pack', nP) + (wages ? WAGES : 0);
-    const oc = ocLine(cat, id);
+    const total = costOf('ing', nI) + costOf('pack', nP);
     if (total > BUDGET) {
-      fb = { refuse: `That takes bought-in to ${money(total)}, over the ${money(BUDGET)} budget. Choose something cheaper or undo another choice.`, oc };
-      renderAll();
-      return;
+      fb = { refuse: `${money(costOf('ing', nI))} + ${money(costOf('pack', nP))} = ${money(total)}, over the ${money(BUDGET)} input budget. Choose a cheaper option.` };
+      renderAll(); return;
     }
     pick[cat] = id; lastChoice = { cat, id };
-    fb = { refuse: '', oc };
-    if (bothDone()) { open = 'decision'; renderAll(); cardBox.scrollTop = 0; revealCard(); return; }
+    fb = { refuse: '' };
     renderAll();
   }
-  function undo(cat) {
-    pick[cat] = null; fb = { refuse: '', oc: '' };
-    /* undoing from the guide while the decision panel is open closes it: the pair is no longer complete */
-    if (open === 'decision') { open = null; cardBox.hidden = true; if (isTouch()) stick.hidden = false; else showPill(); }
-    renderAll();
-  }
-  function setWages(on) {
-    wages = on;
-    if (on) {
-      fb.refuse = '';
-      if (open && open.id === 'ingredients') fb.oc = pick.ing ? ocLine('ing', pick.ing) : '';
-      renderAll();
-      return;
-    }
-    fb.refuse = '';
-    if (bothDone()) {
-      open = 'decision';
-      fb.oc = lastChoice ? ocLine(lastChoice.cat, lastChoice.id) : '';
-      renderAll(); cardBox.scrollTop = 0; revealCard();
+  function undo(cat) { pick[cat] = null; fb = { refuse: '' }; renderAll(); }
+  function setWages(on) { wages = on; renderAll(); }
+
+  function setPrice(p, fromSlider) {
+    price = cl(Math.round(p / PRICE_STEP) * PRICE_STEP, MIN_PRICE, MAX_PRICE);
+    BOARD.price = money(price);
+    if (typeof refreshBoardTexture === 'function') refreshBoardTexture();
+    if (fromSlider) {
+      readout();
+      const gp = guideBox.querySelector('[data-guide-price]'); if (gp) gp.textContent = money(price);
+      const pv = cardBox.querySelector('[data-price-val]'); if (pv) pv.textContent = money(price);
+      const pm = cardBox.querySelector('[data-price-margin]'); if (pm) { pm.textContent = money(price - boughtIn()); pm.classList.toggle('bad', price - boughtIn() < 0); }
+      const ps = cardBox.querySelector('[data-price-sold]'); if (ps) ps.textContent = String(soldAt(price));
+      const ri = cardBox.querySelector('[data-price-range]'); if (ri && +ri.value !== price) ri.value = String(price);
+      syncBar();
       return;
     }
     renderAll();
+  }
+
+  function bake() {
+    if (!bothInputs()) return;
+    const b = boughtIn();
+    result = { ing: pick.ing, pack: pick.pack, bought: b, price, av: price - b, q: soldAt(price) };
+    open = 'oven';
+    renderAll(); cardBox.scrollTop = 0; revealCard();
   }
   function reset() {
     pick.ing = null; pick.pack = null; wages = false; energySeen = false; lastChoice = null;
-    fb = { refuse: '', oc: '' }; open = null; cardBox.hidden = true;
+    price = PRICE_DEFAULT; result = null; BOARD.price = money(price);
+    if (typeof refreshBoardTexture === 'function') refreshBoardTexture();
+    fb = { refuse: '' }; open = null; cardBox.hidden = true;
     player.x = SPAWN.x; player.z = SPAWN.z; player.yaw = SPAWN.yaw; player.pitch = SPAWN.pitch;
     renderAll();
     if (isTouch()) stick.hidden = false; else showPill();
   }
 
   cardBox.addEventListener('click', e => {
+    const stepBtn = e.target.closest('[data-price-step]');
+    if (stepBtn) { setPrice(price + +stepBtn.dataset.priceStep, false); return; }
+    if (e.target.closest('[data-bake]')) { bake(); return; }
+    const openBtn = e.target.closest('[data-open-station]');
+    if (openBtn) { openStation(openBtn.dataset.openStation); return; }
     const pickBtn = e.target.closest('[data-pick]');
-    if (pickBtn) { const [cat, id] = pickBtn.dataset.pick.split(':'); attempt(cat, id); return; }
+    if (pickBtn && !pickBtn.disabled) { const [cat, id] = pickBtn.dataset.pick.split(':'); attempt(cat, id); return; }
     const undoBtn = e.target.closest('[data-undo]');
     if (undoBtn) { undo(undoBtn.dataset.undo); return; }
     const wagesBtn = e.target.closest('[data-wages]');
     if (wagesBtn) { setWages(wagesBtn.dataset.wages === 'add'); return; }
     if (e.target.closest('[data-reset]')) { reset(); return; }
-    if (e.target.closest('[data-decision]')) { showDecision(); return; }
     if (e.target.closest('[data-close]')) closeCard();
   });
+  cardBox.addEventListener('input', e => {
+    if (e.target.matches && e.target.matches('[data-price-range]')) setPrice(+e.target.value, true);
+  });
+  summaryBox.addEventListener('click', e => { if (e.target.closest('[data-reset]')) reset(); });
   budgetBox.addEventListener('click', e => {
     const wagesBtn = e.target.closest('[data-wages]');
     if (wagesBtn) setWages(wagesBtn.dataset.wages === 'add');
   });
-  /* the guide: a row picks that option (or undoes it if already chosen); greyed rows are disabled */
   guideBox.addEventListener('click', e => {
     if (e.target.closest('[data-gclose]')) { closeSheet(); return; }
     const row = e.target.closest('[data-gpick]');
@@ -442,7 +417,7 @@
   function fallback() {
     dead = true; cancelAnimationFrame(raf);
     canvas.hidden = true; loadBox.hidden = true; enterBtn.hidden = true; stick.hidden = true;
-    promptBox.hidden = true; hud.hidden = true; readBox.hidden = true; cardBox.hidden = true; hidePill();
+    promptBox.hidden = true; hud.hidden = true; readBox.hidden = true; cardBox.hidden = true; summaryBox.hidden = true; hidePill();
     sheetOpen = false; guideBox.hidden = true; guideBox.classList.remove('open'); guideBtn.hidden = true;
     poster.src = POSTER; poster.hidden = false;
   }
@@ -462,27 +437,33 @@
     return tex;
   }
 
-  /* The price board face: one 512 px wide canvas texture, drawn once. A lime header with the shop
-     name, then one big line, "ALL LOAVES £2.50", larger than the rest so the board never contradicts
-     the £2.50 selling price the maths uses. Anisotropic filtering keeps it crisp at close range. */
-  function boardTexture() {
-    const c = document.createElement('canvas'); c.width = BOARD.w; c.height = BOARD.h;
-    const g = c.getContext('2d');
-    g.fillStyle = '#1c4632'; g.fillRect(0, 0, c.width, c.height);
-    g.fillStyle = '#c6da90'; g.fillRect(13, 12, c.width - 26, 28);
+  /* The price board face: one 512 px canvas texture, redrawn in place when the counter price changes. */
+  let boardTex = null, boardCtx = null;
+  function drawBoardFace() {
+    if (!boardCtx) return;
+    const g = boardCtx, w = BOARD.w, h = BOARD.h;
+    g.fillStyle = '#1c4632'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#c6da90'; g.fillRect(13, 12, w - 26, 28);
     g.fillStyle = '#173a29'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.font = '600 20px Georgia, "Times New Roman", serif';
-    g.fillText(BOARD.title, c.width / 2, 27);
+    g.fillText(BOARD.title, w / 2, 27);
     g.fillStyle = '#f8f1dd';
+    const label = 'LOAVES ' + BOARD.price;
     let px = 66;
-    for (;;) { g.font = `700 ${px}px Georgia, "Times New Roman", serif`; if (g.measureText(BOARD.price).width <= c.width - 44 || px <= 24) break; px -= 2; }
-    g.fillText(BOARD.price, c.width / 2, 112);
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    tex.minFilter = THREE.LinearMipmapLinearFilter;
-    tex.magFilter = THREE.LinearFilter;
-    return tex;
+    for (;;) { g.font = `700 ${px}px Georgia, "Times New Roman", serif`; if (g.measureText(label).width <= w - 44 || px <= 24) break; px -= 2; }
+    g.fillText(label, w / 2, 112);
+  }
+  function refreshBoardTexture() { drawBoardFace(); if (boardTex) boardTex.needsUpdate = true; }
+  function boardTexture() {
+    if (boardTex) return boardTex;
+    const c = document.createElement('canvas'); c.width = BOARD.w; c.height = BOARD.h;
+    boardCtx = c.getContext('2d'); drawBoardFace();
+    boardTex = new THREE.CanvasTexture(c);
+    boardTex.colorSpace = THREE.SRGBColorSpace;
+    boardTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    boardTex.minFilter = THREE.LinearMipmapLinearFilter;
+    boardTex.magFilter = THREE.LinearFilter;
+    return boardTex;
   }
 
   function buildScene(gltf) {
@@ -688,8 +669,9 @@
   /* The prompt in the room reflects the choice made for that station, whether it came from the
      station panel or from the guide. */
   function promptText(s) {
-    if (s.id === 'ingredients') { const o = opt('ing', pick.ing); if (o) return `Ingredients shelf · ${cap(o.name)} ${money(o.cost)} chosen ✓`; }
-    if (s.id === 'packaging') { const o = opt('pack', pick.pack); if (o) return `Packaging stack · ${cap(o.name)} ${money(o.cost)} chosen ✓`; }
+    if (s.id === 'ingredients') return bothInputs() ? `Ingredients shelf · inputs ${money(boughtIn())} chosen ✓` : 'Ingredients shelf · buy inputs (£1.25 budget)';
+    if (s.id === 'counter') return `Bakery counter · selling price ${money(price)}`;
+    if (s.id === 'oven') return result && result.price === price && result.bought === boughtIn() ? `The oven · baked at ${money(result.price)} (${result.q} sold)` : `The oven · bake at ${money(price)}`;
     return s.prompt;
   }
 
@@ -713,8 +695,13 @@
   /* ---------- input: keyboard, pointer lock, touch drag and thumbstick ---------- */
   addEventListener('keydown', e => {
     const k = e.key.toLowerCase();
+    const tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') {
+      if (k === 'escape') { if (open) closeCard(); else if (document.pointerLockElement === canvas && document.exitPointerLock) document.exitPointerLock(); }
+      return;
+    }
     if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
-    if (k === 'e') { if (open) closeCard(); else if (near) openCard(near); return; }
+    if (k === 'e') { if (open) closeCard(); else if (near) openStation(near); return; }
     if (k === 'escape') { if (sheetOpen) { closeSheet(); return; } if (open) closeCard(); else if (document.pointerLockElement === canvas && document.exitPointerLock) document.exitPointerLock(); return; }
     keys[k] = true;
   });
@@ -723,7 +710,7 @@
   enterBtn.addEventListener('click', requestLock);
   pill.addEventListener('click', requestLock);
   canvas.addEventListener('click', () => { if (!isTouch() && !open) requestLock(); });
-  promptBtn.addEventListener('click', e => { e.preventDefault(); if (near) openCard(near); });
+  promptBtn.addEventListener('click', e => { e.preventDefault(); if (near) openStation(near); });
 
   let look = null;
   canvas.addEventListener('pointerdown', e => {
@@ -773,7 +760,7 @@
     get pos() { return { x: +player.x.toFixed(3), z: +player.z.toFixed(3), yaw: +player.yaw.toFixed(3), pitch: +player.pitch.toFixed(3) }; },
     get fps() { return fps; },
     get near() { return near ? near.id : null; },
-    get open() { return open === 'decision' ? 'decision' : (open ? open.id : null); },
+    get open() { return open; },
     get colliders() { return colliders.length; },
     get boxes() { return colliders.map(b => ({ name: b.name, minX: +b.minX.toFixed(3), maxX: +b.maxX.toFixed(3), minZ: +b.minZ.toFixed(3), maxZ: +b.maxZ.toFixed(3) })); },
     get spawn() { return { x: SPAWN.x, z: SPAWN.z, yaw: +SPAWN.yaw.toFixed(3), pitch: +SPAWN.pitch.toFixed(3) }; },
@@ -793,12 +780,12 @@
     get touch() { return isTouch(); },
     get shadows() { return renderer ? renderer.shadowMap.enabled : null; },
     get pixelRatio() { return renderer ? renderer.getPixelRatio() : null; },
-    get state() { return { ing: pick.ing, pack: pick.pack, wages: wages, spent: spent(), open: this.open, card: cardBox.hidden ? '' : cardBox.innerText }; },
+    get state() { return { ing: pick.ing, pack: pick.pack, price: price, spent: boughtIn(), baked: !!result, sold: result ? result.q : null, result: result ? Object.assign({}, result) : null, wages: wages, open: open, card: cardBox.hidden ? '' : cardBox.innerText }; },
   };
 
   if (window.matchMedia) {
     const mq = matchMedia('(max-width: 699.98px)');
-    if (mq.addEventListener) mq.addEventListener('change', () => { syncGuide(); });
+    if (mq.addEventListener) mq.addEventListener('change', () => { syncGuide(); syncBar(); });
   }
 
   start();

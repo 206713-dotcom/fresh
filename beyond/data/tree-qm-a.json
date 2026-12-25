@@ -1,0 +1,69 @@
+{
+ "course": "qm",
+ "part": "qm-a",
+ "files": [
+  "src/qm1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "The rules",
+   "lectures": [
+    {
+     "id": "qm-1-1",
+     "code": "1.1",
+     "title": "States and questions",
+     "blurb": "Bras, kets and operators",
+     "mins": 55
+    },
+    {
+     "id": "qm-1-2",
+     "code": "1.2",
+     "title": "The ladder",
+     "blurb": "The harmonic oscillator without a single integral",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Turning",
+   "lectures": [
+    {
+     "id": "qm-2-1",
+     "code": "2.1",
+     "title": "Angular momentum and hydrogen",
+     "blurb": "Why atoms look as they do",
+     "mins": 55
+    },
+    {
+     "id": "qm-2-2",
+     "code": "2.2",
+     "title": "Spin",
+     "blurb": "Halves, turns and two together",
+     "mins": 55
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Real systems",
+   "lectures": [
+    {
+     "id": "qm-3-1",
+     "code": "3.1",
+     "title": "Nearly right",
+     "blurb": "Perturbation, variation and tunnels",
+     "mins": 55
+    },
+    {
+     "id": "qm-3-2",
+     "code": "3.2",
+     "title": "All alike",
+     "blurb": "Identical particles, bands and jumps",
+     "mins": 55
+    }
+   ]
+  }
+ ]
+}

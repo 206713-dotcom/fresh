@@ -1,0 +1,503 @@
+# Fresh Beyond, Fluids and Flight.
+
+== fl-1-1
+S: In 1646, so the story goes, Pascal put a thin tube ten metres high into a full barrel, climbed a ladder and poured in a jug of water. The barrel burst. A litre of water had done it. In a fluid it does not matter how **much** stands above you, only how **high**.
+<<<
+## Pressure
+!def Pressure | Force per area, $p=\frac FA$, in pascal (N/m²). In a fluid at rest it pushes equally in all directions and always at right angles to a surface. Air at sea level: 101 kPa.
+!thm Depth | In a fluid of density $\rho$ at rest $\frac{dp}{dz}=-\rho g$ ($z$ upwards). For constant density: $p=p_0+\rho gh$.
+### Proof
+A column of area $A$ and height $dz$ weighs $\rho gA\,dz$. The pressure below must carry it: $p(z)A-p(z+dz)A=\rho gA\,dz$. $\blacksquare$ The shape of the vessel does not appear.
+### Worked example 1: Pascal's barrel
+A tube 10 m high; the lid of the barrel is 0.5 m wide. Find the force on the lid.
+Step 1. $\rho gh=1000\cdot9.81\cdot10=98$ kPa.
+Step 2. Area $\pi\cdot0.25^2=0.196$ m². $F=19.3$ kN: the weight of two tonnes.
+Step 3. The tube holds, at 1 cm² width, one litre.
+### Worked example 2: a press
+A pump piston of 2 cm², a lifting piston of 400 cm². Which force lifts a car of 1500 kg, and how far must you push to raise it by 10 cm?
+Step 1. Same pressure: $F=1500\cdot9.81\cdot\frac2{400}=73.6$ N.
+Step 2. Same volume: $10\cdot200=2000$ cm $=20$ m of pumping.
+Step 3. Force is a gift, energy is not.
+## Forces on walls
+!thm Hydrostatic force | On a flat upright wall of width $b$, with water to the height $H$: $F=\frac12\rho gbH^2$, acting at $\frac H3$ above the bottom.
+### Proof
+$F=\int_0^H\rho gh\,b\,dh=\frac12\rho gbH^2$. Turning effect about the bottom: $\int_0^H\rho gh\,b(H-h)\,dh=\frac16\rho gbH^3=F\cdot\frac H3$. $\blacksquare$
+!fig {"t":"draw","h":240,"e":["line 60 210 420 210 ink","line 260 30 260 210 ink","line 300 30 340 210 ink","line 260 30 300 30 ink","line 60 50 260 50 blue","arrow 236 80 258 80 blue","arrow 214 110 258 110 blue","arrow 192 140 258 140 blue","arrow 170 170 258 170 blue","arrow 148 200 258 200 blue","arrow 150 157 256 157 red","text 118 157 red |F","both 80 52 80 208 dim","text 66 130 ink |H","both 372 158 372 208 dim","text 400 183 ink |H/3","text 372 70 ink |dam"]} | The pressure grows with the depth, so the whole force acts low down.
+### Worked example 3: a dam
+A gravity dam of concrete (2400 kg/m³) is 50 m high, a triangle with base $B$. The water stands to the top. How wide must it be so that it does not tip over (forget water that gets under it)?
+Step 1. For 1 m of width: $F=\frac12\cdot9810\cdot2500=12.3$ MN; turning effect $\frac{50}3F=204$ MN m.
+Step 2. Weight $\frac12\cdot50B\cdot2400\cdot9.81=589B$ kN, upright face to the water: its centre is $\frac23B$ from the outer toe. Effect $392B^2$ kN m.
+Step 3. $B>\sqrt{\frac{204\,000}{392}}=22.8$ m. In general $B=H\sqrt{\frac{\rho_w}{2\rho_c}}$. How **long** the lake behind it is does not matter at all.
+## Floating
+!thm Archimedes | A body in a fluid is pushed up by the weight of the fluid that it displaces.
+### Proof
+Think the body away and put fluid in its place. This fluid is at rest, so the pressure around it carries exactly its weight. The pressure does not know what is inside. $\blacksquare$
+### Worked example 4: the tip of the iceberg
+Ice 917, sea water 1025 kg/m³. Which share is above the water?
+Step 1. Floating: weight = displaced water: $917V=1025V_{under}$.
+Step 2. $\frac{V_{under}}V=0.895$. Above: 10.5%.
+Step 3. When it melts, its water takes exactly $\frac{917}{1025}V$ (nearly: fresh water a bit more). Floating ice hardly raises the sea. Ice that slides in from land does.
+!thm Will it tip over? | A ship at a small tilt comes back if the **metacentre** M lies above its centre of mass G. M lies above the centre B of the displaced water by $BM=\frac I{V}$, where $I$ is the second moment of the water line area. For a box of width $b$: $I=\frac{Lb^3}{12}$.
+### Worked example 5: a raft and a plank on edge
+A box 4 m wide and 2 m high floats half under. Its centre of mass is in the middle. Is it stable? And if it is only 1 m wide?
+Step 1. Draught $d=1$ m. B is 0.5 m above the bottom, G 1 m: $BG=0.5$ m.
+Step 2. $BM=\frac{Lb^3/12}{Lbd}=\frac{b^2}{12d}$: for 4 m 1.33 m $>0.5$. Stable. M is 0.83 m above G.
+Step 3. For 1 m: 0.083 m. It rolls over. That is why ships are wide and carry heavy loads low.
+## Air has a height
+!thm The atmosphere | With $\rho=\frac{Mp}{RT}$ at constant temperature $p=p_0e^{-z/H}$, $H=\frac{RT}{Mg}\approx8$ km.
+### Worked example 6: breakfast on Everest
+At 8849 m with a mean of 250 K: find the pressure, and at what temperature does water boil there?
+Step 1. $H=\frac{8.314\cdot250}{0.029\cdot9.81}=7306$ m. $p=101\,e^{-8849/7306}=30.2$ kPa: 30%.
+Step 2. Water boils when its vapour pressure is equal to this: at about 70 °C. An egg would never get hard.
+Step 3. Each breath brings a third of the oxygen. Most people would faint within minutes.
+### Going deeper: the king's crown
+King Hiero of Syracuse suspected that his goldsmith had mixed silver into a crown. He asked Archimedes to find out without scratching it. Everybody knows how he saw the water rise in his bath, and ran through the streets naked shouting "Eureka!" But Galileo, at the age of twenty-two, did the sum. A crown of 1 kg, with a third of it silver, makes the water in a bowl of 20 cm rise by less than half a millimetre more than pure gold. With the eyes of 2000 years ago, nobody could have been sure of that. So he proposed how a man like Archimedes would really have done it: hang the crown on one end of a balance and pure gold of the same weight on the other, and then lower both into water. If there is silver in it, the crown is larger, the water pushes it up more, and the balance tips. It needs no bath and no shouting. But the story with the bath is better.
+!exam For floating bodies always begin with "weight = weight of displaced fluid". For pressures in tubes go along the fluid step by step: down $+\rho gh$, up $-\rho gh$.
+>>>
+F: p=p_0+\rho gh :: pressure at depth
+F: F=\frac12\rho gbH^2 :: force on a wall
+F: F_A=\rho_{fl}Vg :: buoyancy
+F: BM=\frac IV :: stability of ships
+W: Using the density of the body in buoyancy. It is the density of the **fluid**.
+W: Letting the force on a wall act in the middle. It acts at a third.
+W: Thinking a longer lake pushes harder on the dam.
+N: [1] Find the pressure of the water alone at 30 m in kPa ($\rho=1000$). Give your answer to 3 significant figures. = 294.3 ~ 0.6
+N: [2] A diver goes from the surface to 40 m in sea water (1025). By which factor is the air in the lungs squeezed ($p_0=101.3$ kPa)? Give your answer to 3 significant figures. = 4.97048 ~ 0.006
+N: [2] A sluice gate is 3 m wide and 4 m high, water to the top. Find the force in kN. Give your answer to 3 significant figures. = 235.44 ~ 0.6
+N: [2] Wood floats with 65% under fresh water. Find its density in kg/m³. = 650 ~ 2.6
+N: [2] A balloon of 2500 m³ holds air of 0.95 kg/m³; outside 1.20. What mass can it carry in all, in kg? = 625 ~ 2.5
+N: [2] A stone weighs 5.0 N in air and 3.0 N in water. Find its density in kg/m³. = 2500 ~ 10.0
+N: [2] A blood pressure of 120 mm of mercury (13 600 kg/m³): find it in kPa. Give your answer to 3 significant figures. = 16.0099 ~ 0.06
+N: [2] How high a column of water can the air hold up at most, in m? Give your answer to 3 significant figures. = 10.3287 ~ 0.06
+N: [2] A box 3 m wide with a draught of 1.5 m. Find $BM$ in m. = 0.5 ~ 0.002
+C: [1] A suction pump cannot lift water more than about | 1 m | *10 m | 100 m | without limit | The air pushes, the pump does not pull.
+C: [1] An ice cube melts in a full glass of water. The water | runs over | *stays at the same height | sinks | depends on the size | It displaced its own weight.
+C: [2] You sit in a boat on a pond and throw the anchor overboard. The water level | rises | stays | *falls | depends | In the boat it displaced its weight, on the ground only its volume.
+C: [2] A submarine dives by | pushing down | *letting water into its tanks | getting smaller | going faster | Its mean density rises.
+C: [2] A dam is thick at the bottom, because | water is denser there | *the pressure grows with depth | concrete is heavy | of the fish | $\rho gh$.
+C: [2] Two vessels of different shape have the same base and the same height of water. The force on the base is | larger in the wide one | *the same | larger in the narrow one | zero | Pascal's paradox.
+C: [2] Fish keep their depth with a swim bladder. If one swims deeper, the bladder is squeezed, so it | rises | *sinks further unless it adds gas | stays | bursts | An unstable balance.
+X: [2] A ball of density $a$ is let go under a fluid of density $b$. Find its first acceleration upwards (forget the water it drags along). (in a,b,g) = g*(b-a)/a
+X: [2] A wall of width $b$ has water of height $H$ on one side and $h$ on the other (density $d$). Find the whole force. (in d,g,b,H,h) = d*g*b*(H^2-h^2)/2
+Q: [4] A U-tube holds mercury (13 600). Into one arm 20 cm of water are poured. By how much do the mercury levels differ, and how high is the top of the water above the mercury in the other arm?
++ equal pressure at the same height in the mercury :: equal|same
++ $1000\cdot20=13600\,h$ :: 13600|13.6
++ $h=1.47$ cm :: 1.47|1.5
++ $20-1.47=18.5$ cm :: 18.5
+A: At the height of the border between water and mercury the pressure is the same in both arms. $\rho_w\cdot20=\rho_{Hg}h$, so $h=\frac{20}{13.6}=1.47$ cm. The top of the water stands 20 cm above the border, so $18.5$ cm above the mercury in the other arm.
+Q: [3] Explain why a ship of steel floats and a nail sinks.
++ mean density counts, with the air inside :: mean|average|air|hollow
++ ship displaces water of its own weight before it is full under :: displace|weight
++ nail: displaced water weighs only $\frac18$ :: nail|less|1/8|denser
+A: A nail displaces only its own volume of water, which weighs about an eighth of it. A ship is hollow: with the air inside its mean density is smaller than that of water. It sinks in just so far that the water it pushes aside weighs as much as the ship.
+
+
+== fl-1-2
+S: Hold two sheets of paper side by side and blow between them. They ought to fly apart. They clap together. Fast air pulls. The Swiss Daniel Bernoulli found the rule in 1738, and his father was so jealous that he copied the book and put an earlier date on it.
+<<<
+## Two laws of keeping
+!thm Continuity | For a steady flow of a liquid $A_1v_1=A_2v_2$. The volume per second is $Q=Av$.
+!thm Bernoulli | Along a stream line, without friction, for steady flow of constant density: $p+\frac12\rho v^2+\rho gz=$ const.
+### Proof
+A small piece of volume $V$ goes from 1 to 2. The pressure does the work $p_1V-p_2V$. It goes into motion and height: $\frac12\rho V(v_2^2-v_1^2)+\rho Vg(z_2-z_1)$. Divide by $V$. $\blacksquare$ It is conservation of energy, for each cubic metre.
+!key **Slow: high pressure. Fast: low pressure.** Not because speed "sucks". To get fast, the fluid must have been pushed from behind, from where the pressure is higher.
+### Worked example 1: a hole in a bucket
+Water stands $h=1.2$ m above a small hole. How fast does it come out, and how much through a hole of 1 cm²?
+Step 1. Top: $p_0$, $v\approx0$. Hole: $p_0$, $v$. So $\rho gh=\frac12\rho v^2$, $v=\sqrt{2gh}=4.85$ m/s: as if it had fallen (Torricelli).
+Step 2. $Q=4.85\cdot10^{-4}$ m³/s. In truth the jet narrows to 62%: 0.30 litres a second.
+### Worked example 2: how fast does the tank empty?
+A tank with area $A$, hole $a$. Find the time until it is empty from the height $H$.
+Step 1. $A\frac{dh}{dt}=-a\sqrt{2gh}$.
+Step 2. $\frac{dh}{\sqrt h}=-\frac aA\sqrt{2g}\,dt$: $2\sqrt H=\frac aA\sqrt{2g}\,t$.
+Step 3. $t=\frac Aa\sqrt{\frac{2H}g}$. With $\frac Aa=2000$, $H=1.2$: $16.5$ min. Half of the water takes only 29% of the time.
+### Worked example 3: how fast does an aeroplane fly?
+A tube points forwards into the wind. In it the air stands still. The pressure there is 5.4 kPa above the outside, at $\rho=0.74$ kg/m³. Find the speed.
+Step 1. $p+\frac12\rho v^2=p_s$: $\Delta p=\frac12\rho v^2$.
+Step 2. $v=\sqrt{\frac{2\cdot5400}{0.74}}=121$ m/s $=435$ km/h.
+Step 3. This is Pitot's tube. In 2009 over the Atlantic three of them iced up on one plane. The computers lost the speed, the pilots lost their heads, and 228 people died. Since then they are heated more strongly.
+### Worked example 4: a narrow place
+Water flows through a pipe of 10 cm width with 2 m/s, at 200 kPa. It narrows to 4 cm. Find speed and pressure.
+Step 1. $v_2=2\cdot\left(\frac{10}4\right)^2=12.5$ m/s.
+Step 2. $p_2=200\,000+\frac12\cdot1000\,(4-156.25)=123.9$ kPa.
+Step 3. Would it go to 3 cm? $v=22.2$ m/s, $p=-45$ kPa. Impossible: before that the water boils, cold. The bubbles collapse again with bangs that eat holes into ship propellers: **cavitation**.
+!fig {"t":"draw","h":240,"e":["path 20 60 160 60 220 95 270 95 330 60 460 60 ink","path 20 180 160 180 220 145 270 145 330 180 460 180 ink","line 20 90 160 90 blue","curve 160 90 190 90 220 108 blue","line 220 108 270 108 blue","curve 270 108 300 90 330 90 blue","arrow 330 90 450 90 blue","arrow 20 120 450 120 blue","line 20 150 160 150 blue","curve 160 150 190 150 220 132 blue","line 220 132 270 132 blue","curve 270 132 300 150 330 150 blue","arrow 330 150 450 150 blue","text 90 38 ink |slow, high pressure","text 245 70 red |fast, low","text 400 38 ink |slow again","text 245 214 dim |lines close together mean fast"]} | The same water must get through, so it hurries where it is narrow.
+## Momentum
+!thm Force on a flow | In steady flow the force on the fluid in a region is $\mathbf F=\rho Q(\mathbf v_{out}-\mathbf v_{in})$. The fluid pushes back with $-\mathbf F$.
+### Worked example 5: holding a fire hose
+A hose gives 20 litres a second through a nozzle of 3.0 cm width. How strongly does it push back?
+Step 1. $v=\frac{0.020}{\pi\cdot0.015^2}=28.3$ m/s.
+Step 2. $F=\rho Qv=1000\cdot0.020\cdot28.3=566$ N. It takes two people.
+### Worked example 6: a helicopter
+A helicopter of 1000 kg hovers. Its rotor is 10 m wide. How fast is the air pushed down, and what power does this take at least?
+Step 1. Let the air have $w$ far below; at the rotor it has $\frac w2$ (energy and momentum together demand it).
+Step 2. $mg=\rho A\frac w2w$: $w=\sqrt{\frac{2mg}{\rho A}}=\sqrt{\frac{19620}{1.2\cdot78.5}}=14.4$ m/s.
+Step 3. $P=mg\frac w2=70.8$ kW. $P\propto\frac1{\sqrt A}$: a large slow rotor is cheaper than a small fast jet. That is why a helicopter has such long blades, and why nobody hovers for long with a jet pack.
+### Going deeper: the most you can take from the wind
+A windmill takes energy out of the air. Could it take everything? Then the air would stand still behind it, and no more could come. If it takes nothing, it has nothing. Somewhere in between is the best. Albert Betz worked it out in Göttingen in 1919. Let the wind have $v$ in front and $w$ behind; at the wheel it has the mean. The power is $\frac12\rho A\frac{v+w}2(v^2-w^2)$. Set the derivative to zero: $w=\frac v3$. Then the share is $\frac{16}{27}=59\%$. No wheel, however clever, can ever get more. Good modern ones reach 45 to 50%. And since $P\propto v^3$, twice the wind gives eight times the power: the difference between a hill and a valley is everything.
+!exam Bernoulli holds along one stream line and without friction. After a pump, a turbine or a rough mixing you need an extra term, or the law of momentum.
+>>>
+F: A_1v_1=A_2v_2 :: continuity
+F: p+\frac12\rho v^2+\rho gz=\text{const} :: Bernoulli
+F: v=\sqrt{2gh} :: Torricelli
+F: F=\rho Q\,\Delta v :: force on a flow
+W: Going from widths to speeds without squaring.
+W: Using $\rho gh$ for flowing water where $\frac12\rho v^2$ counts as well.
+W: "The air over a wing must hurry to meet its partner from below." It need not, and it does not.
+N: [1] A river 40 m wide and 2 m deep flows with 0.5 m/s. It narrows to 10 m width at the same depth. Find its speed in m/s. = 2 ~ 0.008
+N: [1] A hose is pinched to half its width. By which factor does the speed grow? = 4 ~ 0.016
+N: [2] Water stands 5 m above a tap. How fast can it come out, in m/s? Give your answer to 3 significant figures. = 9.90454 ~ 0.006
+N: [2] A storm with 50 m/s blows over a roof of 100 m² ($\rho=1.2$). Find the lift in kN by Bernoulli. = 150 ~ 0.6
+N: [2] A Pitot tube shows 1.5 kPa at $\rho=1.2$. Find the speed in m/s. = 50 ~ 0.2
+N: [2] A tank takes 10 min to empty. How long does it take to empty the first half of the water, in min? Give your answer to 3 significant figures. = 2.92893 ~ 0.006
+N: [2] A jet of 5 kg/s with 30 m/s hits a flat wall and runs off sideways. Find the force in N. = 150 ~ 0.6
+N: [2] It hits a cup that turns it right round. Find the force in N. = 300 ~ 1.2
+N: [2] Find the largest power from wind of 10 m/s through a wheel 80 m wide ($\rho=1.2$), in MW. Give your answer to 3 significant figures. = 1.78722 ~ 0.006
+C: [1] A jet of water from a tap gets thinner as it falls, because | it is cohesive | *it gets faster, and $Av$ stays | air squeezes it | it evaporates | Continuity.
+C: [1] Two ships sailing close side by side are | pushed apart | *drawn together | not affected | slowed | Fast water between them, low pressure.
+C: [2] The pressure in a straight horizontal pipe falls along the way. This shows | Bernoulli is wrong | *friction | that the water gets faster | that the pipe narrows | Bernoulli forgets it.
+C: [2] A prairie dog builds one entrance of its burrow on a mound. The wind above it is faster, so | rain stays out only | *air is drawn through the burrow | it is warmer | enemies cannot see it | Bernoulli's air conditioning.
+C: [2] A rocket gets its push | by pushing on the air | *by throwing out mass | from Bernoulli alone | from the ground | It works best in empty space.
+C: [2] If you double the wind speed, the power of a wind turbine grows by the factor | 2 | 4 | *8 | 16 | $v^3$.
+C: [2] A ball hovers in a slanting jet of air, because | it is light | *if it leaves the jet, faster air on one side pulls it back | it spins | gravity is weak | And the jet bends round it.
+X: [2] A pipe of area $A$ narrows to $a$; the pressure falls by $P$. Find the speed $v$ in the wide part ($d$ density). (in A,a,P,d) = sqrt(2*P/(d*((A/a)^2-1)))
+X: [2] A hole is at the depth $h$ in a tank filled to $H$ standing on the ground. How far from the tank does the jet hit the ground? (in H,h) = 2*sqrt(h*(H-h))
+Q: [4] Derive Betz's best ratio: maximise $P=\frac14\rho A(v+w)(v^2-w^2)$ over $w$.
++ derivative $(v^2-w^2)-2w(v+w)=0$ :: derivative|2w|=0
++ divide by $v+w$: $v-w-2w=0$ :: v-w|3w|v=3w
++ $w=\frac v3$ :: v/3|\frac v3|third
++ share $\frac{16}{27}$ :: 16/27|\frac{16}{27}|0.59|59
+A: $\frac d{dw}$: $(v^2-w^2)-2w(v+w)=0$. Divide by $(v+w)$: $v-w-2w=0$, so $w=\frac v3$. Then $P=\frac14\rho A\cdot\frac43v\cdot\frac89v^2=\frac8{27}\rho Av^3$, compared with $\frac12\rho Av^3$: $\frac{16}{27}$.
+Q: [3] Why does a shower curtain blow inwards against your legs?
++ water jets drag air along inside :: drag|air|fast|moving
++ moving air: lower pressure (a whirl) :: lower|pressure|vortex|whirl
++ outside air pushes the curtain in; also warm air rises :: push|outside|warm
+A: The drops drag air along, and a flat whirl of air forms in the shower. In moving air the pressure is lower than outside, where the air is at rest. So the outer air pushes the curtain in. With hot water the rising warm air helps, and cool air flows in from below.
+
+
+== fl-2-1
+S: Stir a cup of coffee and it swirls for a minute. Stir honey, and it stops at once. A bacterium in water lives like you would in tar: it stops within the width of an atom when it stops swimming. Osborne Reynolds found one number that tells you in which of these worlds you are.
+<<<
+## Friction inside
+!def Viscosity | Between two plates at the distance $d$, one of them moved with $v$, the force per area is $\tau=\eta\frac{dv}{dy}$. Water: $\eta=1.0\cdot10^{-3}$ Pa s, air $1.8\cdot10^{-5}$, blood about $3.5\cdot10^{-3}$, honey about 10. At a wall every fluid **sticks**: $v=0$.
+!thm Poiseuille | In a round pipe of radius $R$ and length $L$: $v(r)=\frac{\Delta p}{4\eta L}(R^2-r^2)$, $\;Q=\frac{\pi R^4\Delta p}{8\eta L}$.
+### Proof
+A cylinder of radius $r$ inside moves steadily, so push and friction balance: $\Delta p\,\pi r^2=-\eta\frac{dv}{dr}2\pi rL$. So $\frac{dv}{dr}=-\frac{\Delta p\,r}{2\eta L}$. Integrate with $v(R)=0$. Then $Q=\int_0^Rv\,2\pi r\,dr=\frac{\pi R^4\Delta p}{8\eta L}$. $\blacksquare$
+!key $Q\propto R^4$. A pipe half as wide lets only $\frac1{16}$ through.
+### Worked example 1: a narrowed artery
+Fat narrows a small artery by 20% in width. By how much must the pressure rise to keep the flow? And how much of the flow is left at the same pressure?
+Step 1. $0.8^4=0.41$. At the same pressure 41% is left.
+Step 2. For the same flow: $\frac1{0.41}=2.4$ times the pressure drop.
+Step 3. The body has the same law as its friend: small arteries that open by 19% double the flow ($1.19^4=2.0$). That is how blood is sent to working muscles.
+### Worked example 2: a needle
+A drip gives blood ($\eta=3.5\cdot10^{-3}$) through a needle 4 cm long, with an inner radius of 0.4 mm. The bag hangs 1 m high ($\Delta p\approx10.4$ kPa, minus 1 kPa in the vein). How long does half a litre take?
+Step 1. $Q=\frac{\pi\,(4\cdot10^{-4})^4\cdot9400}{8\cdot3.5\cdot10^{-3}\cdot0.04}=0.675$ cm³/s.
+Step 2. $\frac{500}{0.675}=740$ s: 12 minutes. For an accident one takes needles twice as wide: under a minute.
+## One number
+!def Reynolds number | $Re=\frac{\rho vL}\eta$: inertia against friction. In a pipe ($L$ = width): below about 2300 **laminar**, smooth layers; above 4000 **turbulent**, full of whirls.
+!thm Similarity | Two flows of the same shape with the same $Re$ look the same, whatever the fluid and the size. So one can test a small model.
+### Worked example 3: four swimmers
+Find $Re$ for (a) a bacterium, 2 µm, 30 µm/s; (b) a goldfish, 5 cm, 0.2 m/s; (c) you, 1.8 m, 1 m/s; (d) a whale, 25 m, 8 m/s, all in water.
+Step 1. (a) $6\cdot10^{-5}$. (b) $10^4$. (c) $1.8\cdot10^6$. (d) $2\cdot10^8$.
+Step 2. For the bacterium inertia is nothing. If it stops turning its tail, it glides for less than 0.1 nm.
+Step 3. It cannot swim like a fish: at low $Re$ a movement to and fro, played backwards, takes you back to where you were. So it turns a **screw**.
+### Worked example 4: a model in a tunnel
+A car 4 m long at 30 m/s is tested as a model of 1:4. How fast must the air blow?
+Step 1. Same $Re$: $v\cdot1=30\cdot4$: 120 m/s, more than a third of the speed of sound.
+Step 2. Better: air under pressure of 4 bar, $\rho$ four times as large, and 30 m/s.
+Step 3. Or water: $\frac\eta\rho$ is 15 times smaller than in air: 8 m/s.
+## Falling and rubbing
+!thm Stokes | A ball of radius $r$ with $Re<1$ feels $F=6\pi\eta rv$. Falling: $v=\frac{2r^2g(\rho_b-\rho)}{9\eta}$.
+!def Drag at high Re | $F=\frac12C_D\rho Av^2$. $C_D$: cyclist 0.9, ball 0.47, good car 0.25, falling drop shape 0.04.
+### Worked example 5: fog, rain and you
+Find the falling speed of (a) a fog drop, $r=10\ \mu$m, (b) a raindrop, $r=1$ mm, $C_D=0.5$, (c) you with open arms, 75 kg, $C_DA=0.7$ m².
+Step 1. (a) $\frac{2\cdot10^{-10}\cdot9.81\cdot1000}{9\cdot1.8\cdot10^{-5}}=1.2$ cm/s. Fog floats.
+Step 2. (b) $\frac43\pi r^3\rho_wg=\frac12C_D\rho\pi r^2v^2$: $v=\sqrt{\frac{8r\rho_wg}{3C_D\rho}}=6.60$ m/s. Without the air it would hit you with 200 m/s.
+Step 3. (c) $\sqrt{\frac{2mg}{\rho C_DA}}=41.9$ m/s, 150 km/h. A mouse: about 4 times slower. It lands and walks off.
+!fig {"t":"chart","x":[-1.15,1.15],"y":[0,1.25],"h":270,"lx":"from wall to wall","ly":"speed","xt":[[-1,"wall"],[1,"wall"]],"c":[{"f":"1-x^2","from":-1,"to":1,"col":"t","lab":"laminar","at":0.45,"dx":14,"dy":-8},{"f":"0.62*(1-abs(x))^(1/7)","from":-0.9999,"to":0.9999,"col":"red","lab":"turbulent","at":0,"dx":44,"dy":22}]} | The same volume per second. Laminar flow is a smooth hill; turbulent flow is flat, and steep at the wall.
+### Going deeper: a million dollars for a glass of water
+The equation for all of this is known since 1845. Newton's law for a drop of fluid, with friction: $\rho\left(\frac{\partial\mathbf v}{\partial t}+\mathbf v\cdot\nabla\mathbf v\right)=-\nabla p+\eta\nabla^2\mathbf v+\rho\mathbf g$. It is named after Claude Navier and George Stokes. It describes honey, hurricanes and the milk in your tea. But nobody can prove that its solutions always stay smooth. Could the speed at one point become infinite after a while, in a glass of water? Since the year 2000 there has been a million dollars for the answer. The trouble is the second term, in which $\mathbf v$ carries itself along. It makes big whirls out of nothing, and small whirls out of big ones. Werner Heisenberg wrote his doctoral thesis about it before he turned to quantum physics. It is said that he wanted to ask God two questions: why relativity, and why turbulence? "I really believe He will have an answer to the first."
+!exam Always work out $Re$ first. It decides which formula you may use at all. And check it again with the speed that you have found.
+>>>
+F: Q=\frac{\pi R^4\Delta p}{8\eta L} :: laminar flow in a pipe
+F: Re=\frac{\rho vL}\eta :: Reynolds number
+F: F=6\pi\eta rv :: Stokes, $Re<1$
+F: F=\frac12C_D\rho Av^2 :: drag at high $Re$
+W: Using Poiseuille for a water main. There $Re$ is far above 2300.
+W: $R^4$ with the width instead of the radius. For ratios it is the same, for numbers it is not.
+W: Taking a larger $C_D$ for a larger body. $C_D$ belongs to the shape, $A$ to the size.
+N: [1] A pipe gets 3 times as wide, same pressure, laminar. By which factor does the flow grow? = 81 ~ 0.32
+N: [2] Water, $v=0.1$ m/s, pipe 2 cm wide. Find $Re$. = 2000 ~ 8.0
+N: [2] Find the pressure loss in Pa in this pipe over 10 m ($\eta=10^{-3}$, $\Delta p=\frac{8\eta Lv}{R^2}$). = 80 ~ 0.32
+N: [2] A model ship 1:25 is tested. For equal waves $\frac{v^2}{gL}$ must be the same. The ship runs with 10 m/s. How fast must the model be, in m/s? = 2 ~ 0.008
+N: [2] A grain of sand, $r=0.05$ mm, density 2650, sinks in water. Find $v$ in mm/s. Give your answer to 3 significant figures. = 8.9925 ~ 0.006
+N: [2] A cyclist has $C_DA=0.35$ m² and rides 10 m/s ($\rho=1.2$). Find the drag in N. = 21 ~ 0.084
+N: [1] Find the power for this in W. = 210 ~ 0.84
+N: [2] How much more power is needed for 20% more speed (factor)? Give your answer to 3 significant figures. = 1.728 ~ 0.006
+N: [2] The heart pumps 5 litres a minute against 13.3 kPa. Find its power in W. Give your answer to 3 significant figures. = 1.10833 ~ 0.006
+C: [1] In a pipe the fluid is fastest | at the wall | *in the middle | everywhere alike | at the end | It sticks to the wall.
+C: [1] The same shape, the same $Re$: the flow is | faster | *the same in form | turbulent | without friction | Similarity.
+C: [2] A golf ball has dimples, because they | make it lighter | *make the layer at the surface turbulent, so that the wake gets smaller | look good | make it spin | Half the drag, twice as far.
+C: [2] Smoke from a candle rises straight and then breaks into whirls, since | it cools | *it gets faster and wider, and $Re$ passes a limit | the air is moving | it is heavy | From laminar to turbulent.
+C: [2] An ant can fall from a tower unharmed, because | it is strong | *weight falls with $L^3$, drag with $L^2$ | it can fly | its bones are light | So small ones fall slowly.
+C: [2] Ketchup flows only when shaken: its viscosity | is constant | *falls when it is sheared | grows with shearing | is zero | Not all fluids are like water.
+C: [2] Oil flows badly through pipelines in the cold, since | it freezes at 10° | *its viscosity rises steeply | the pipes shrink | oil gets heavier | For gases it is the other way round.
+X: [2] $n$ equal pipes side by side are replaced by one with the same flow at the same pressure. By which factor must it be wider (laminar)? (in n) = n^(1/4)
+X: [2] A ball falls in a liquid with $v$. Another of the same material has $n$ times the radius. Find its speed (Stokes). (in v,n) = v*n^2
+Q: [4] Derive the falling speed of a small ball in a liquid from Stokes's law, with buoyancy.
++ weight $\frac43\pi r^3\rho_bg$ :: 4/3|\frac43|weight
++ buoyancy $\frac43\pi r^3\rho g$ :: buoyan|\rho g|displaced
++ drag $6\pi\eta rv$ :: 6\pi|6 pi|6pi
++ $v=\frac{2r^2g(\rho_b-\rho)}{9\eta}$ :: 2r^2|2/9|\frac29|9\eta
+A: At constant speed the forces balance: $\frac43\pi r^3\rho_bg=\frac43\pi r^3\rho g+6\pi\eta rv$. So $v=\frac{\frac43r^2(\rho_b-\rho)g}{6\eta}=\frac{2r^2g(\rho_b-\rho)}{9\eta}$. Twice the radius: four times as fast.
+Q: [3] Why can you not simply test a model of a plane in a slow wind tunnel?
++ $Re$ must be the same :: Re|Reynolds
++ smaller size needs faster, denser or colder air :: faster|dens|cold|pressure
++ otherwise the flow separates at another place, the drag is wrong :: different|separat|wrong|laminar
+A: The flow only looks the same if the Reynolds number is the same. A model of 1:10 would need ten times the speed, or air ten times as dense. In a slow tunnel $Re$ is too small: the layer at the surface stays laminar and tears off elsewhere, and the measured drag and lift are wrong.
+
+
+== fl-2-2
+S: In 1904, in a talk of ten minutes, a shy engineer named Ludwig Prandtl explained why the best mathematicians had been wrong about aeroplanes for a hundred and fifty years. They had proved that a body moving through a perfect fluid feels no resistance at all. Everybody who had ever stood in the wind knew better. The mistake lay in a layer as thin as a hair.
+<<<
+## The thin layer
+!key **D'Alembert's paradox (1752):** without friction there is no drag. Air has hardly any friction. So why is there so much drag? Because at the wall the air **sticks**. In a thin **boundary layer** the speed goes from 0 to full, and there friction rules, however small $\eta$ is.
+!thm How thick? | On a flat plate, at the distance $x$ from the front, a laminar layer is $\delta\approx5\frac x{\sqrt{Re_x}}=5\sqrt{\frac{\eta x}{\rho v}}$. It becomes turbulent at $Re_x\approx5\cdot10^5$.
+### Proof
+(Idea.) Friction spreads the news of the wall outwards like heat: in the time $t$ about $\sqrt{\frac\eta\rho t}$ far. The air needs $t=\frac xv$ to get to $x$. $\blacksquare$
+### Worked example 1: a wing
+Air ($\frac\eta\rho=1.5\cdot10^{-5}$ m²/s) flows with 60 m/s over a wing. How thick is the layer after 10 cm, and where does it become turbulent?
+Step 1. $\delta=5\sqrt{\frac{1.5\cdot10^{-5}\cdot0.1}{60}}=0.791$ mm.
+Step 2. $x=\frac{5\cdot10^5\cdot1.5\cdot10^{-5}}{60}=12.5$ cm.
+Step 3. From then on friction is several times larger. A dead fly on the front edge can trip the layer. Keeping wings smooth saves fuel worth millions.
+!thm Separation | Where the pressure **rises** along the flow, the slow air at the wall has too little push. It stops, turns back, and the flow tears off. Behind the body a wide wake of whirls with low pressure pulls it back. So a good shape is round in front and long and pointed **behind**.
+### Worked example 2: a wire and a wing
+A round wire of 1 cm width has $C_D=1.1$, a wing shape 0.05 (both by frontal area). How thick may the wing be to have the same drag as the wire?
+Step 1. Per metre of length drag $\propto C_DD$.
+Step 2. $\frac{1.1\cdot1}{0.05}=22$ cm.
+Step 3. A wire as thick as a finger brakes as much as a wing as thick as a thigh. In 1920 biplanes were full of wires. Taking them away was worth more than any stronger engine.
+## Whirls
+!def Circulation | $\Gamma=\oint\mathbf v\cdot d\mathbf s$, once round. A whirl (**vortex**) with $v=\frac\Gamma{2\pi r}$ has the same $\Gamma$ on every circle.
+!thm Helmholtz and Kelvin | Without friction the circulation round a ring that swims with the fluid never changes. So a vortex cannot end in the fluid: it closes to a ring or ends at a wall. If it is stretched, it turns faster.
+### Worked example 3: a tornado and a bath tub
+A weak whirl of 500 m radius turns with 5 m/s at its edge. It is drawn together to 40 m. Find the speed there and the drop in pressure.
+Step 1. $vr=$ const: $v=\frac{5\cdot500}{40}=62.5$ m/s $=225$ km/h.
+Step 2. $\Delta p\approx\frac12\rho v^2=2.3$ kPa; about as much again inside the core. On a door of 2 m²: 4.7 kN and more.
+Step 3. The bath tub: the turning of the Earth gives $\omega\approx10^{-4}$ /s, far less than the smallest chance current. The tale about the two halves of the Earth is not true for bath tubs. For hurricanes it is.
+### Worked example 4: singing wires
+Behind a round wire whirls leave in turn left and right, with $\nu=0.2\frac vD$. A power line of 2 cm width in a wind of 5 m/s: which tone?
+Step 1. $\nu=0.2\cdot\frac5{0.02}=50$ Hz: a deep hum.
+Step 2. If this hits the natural frequency of a structure, it swings up. Chimneys have a spiral of sheet metal round them: it breaks the whirls up.
+Step 3. (The bridge at Tacoma in 1940 is often explained like this. It was worse: the bridge moved itself, and by its own twisting took energy out of the wind.)
+!fig {"t":"draw","h":220,"e":["arrow 14 60 76 60 blue","arrow 14 110 76 110 blue","arrow 14 160 76 160 blue","disc 116 110 24 t |","arc 200 78 20 20 330 red","arc 262 142 20 200 -120 red","arc 324 78 20 20 330 red","arc 386 142 20 200 -120 red","arc 446 78 18 20 330 red","text 116 156 ink |wire","both 200 196 324 196 dim","text 262 210 ink |one swing"]} | Kármán's street: whirls in turn from above and below.
+## Turbulence
+!key **Kolmogorov (1941):** energy goes in at large whirls, is passed on to smaller and smaller ones without loss, and only in the smallest, of size $\ell_K=\left(\frac{(\eta/\rho)^3}\varepsilon\right)^{1/4}$, becomes heat ($\varepsilon$: power per kg). Richardson put it in verse: "Big whirls have little whirls that feed on their velocity, and little whirls have lesser whirls and so on to viscosity."
+### Worked example 5: stirring tea
+A spoon puts 0.01 W into 0.2 kg of tea. How small are the smallest whirls?
+Step 1. $\varepsilon=0.05$ W/kg, $\frac\eta\rho\approx5\cdot10^{-7}$ m²/s (hot).
+Step 2. $\ell_K=\left(\frac{1.25\cdot10^{-19}}{0.05}\right)^{1/4}=0.0398$ mm, thinner than a hair.
+Step 3. So milk is folded within seconds into threads of a twentieth of a millimetre, and there it can spread by itself. Without stirring it would take a day.
+### Going deeper: why weather forecasts end
+To compute air exactly one would need a grid as fine as the smallest whirls: about a millimetre. The atmosphere has some $10^{28}$ such boxes. The best computers manage $10^{10}$. So all that is smaller than a few kilometres must be guessed by rules. That would do, if errors stayed small. In 1961 Edward Lorenz let a little weather model run on his computer, and to save time he started it again in the middle, with the numbers from the printout, 0.506 instead of 0.506127. He went for a cup of coffee. When he came back, the weather was quite another. An error in the fourth digit had doubled again and again. For the real air errors double in about one to two days. So even with perfect knowledge of all but the smallest whirls, after about two weeks nothing is left of the forecast. No computer will ever change that. The flap of a butterfly's wings is not a poem; it is the energy going up the ladder.
+!exam Drag question? Ask first: friction at the surface, or a wake? Thin bodies along the wind: friction. Blunt bodies: wake. The cure is different.
+>>>
+F: \delta\approx5\sqrt{\frac{\eta x}{\rho v}} :: thickness of the layer
+F: \Gamma=\oint\mathbf v\cdot d\mathbf s=2\pi rv :: circulation
+F: \nu\approx0.2\frac vD :: whirls behind a wire
+W: "Streamlined means pointed in front." It is the tail that matters.
+W: Forgetting that a turbulent layer has more friction but tears off later.
+W: Taking a whirl with $v\propto\frac1r$ for turning like a wheel. A cork in it does not turn about itself.
+N: [2] Water ($\frac\eta\rho=10^{-6}$) flows with 1 m/s along a hull. Find $\delta$ after 9 cm in mm. = 1.5 ~ 0.006
+N: [2] After which distance in cm does this layer become turbulent? = 50 ~ 0.2
+N: [2] A whirl has 3 m/s at $r=20$ m. Find $v$ at 5 m in m/s. = 12 ~ 0.048
+N: [2] Find its circulation in m²/s. Give your answer to 3 significant figures. = 376.991 ~ 0.6
+N: [2] A flagpole 10 cm wide in a wind of 15 m/s: find the frequency of its whirls in Hz. = 30 ~ 0.12
+N: [2] A chimney 4 m wide has its natural frequency at 0.5 Hz. Which wind speed is dangerous, in m/s? = 10 ~ 0.04
+N: [2] A drag of 300 N at 100 km/h. How large is it at 140 km/h, in N? = 588 ~ 2.4
+N: [2] Errors double every 1.5 days. By which factor has one grown after 12 days? = 256 ~ 1.0
+N: [2] $\varepsilon=10^{-3}$ W/kg in air ($\frac\eta\rho=1.5\cdot10^{-5}$). Find $\ell_K$ in mm. Give your answer to 3 significant figures. = 1.3554 ~ 0.006
+C: [1] At the surface of a wing the air has the speed | of the plane relative to the ground | *zero relative to the wing | twice the speed | of sound | It sticks.
+C: [1] Smoke rings hold together for long, because | they are hot | *vortices cannot simply end or vanish | smoke is heavy | air is thin | Circulation is conserved.
+C: [2] The drag of a blunt body comes mainly from | friction | *low pressure in the wake | its weight | sound | It is separation.
+C: [2] Cyclists ride close behind one another, because | it is safer | *in the wake the air already moves with them | they keep warm | of Bernoulli's lift | Saves up to 30 to 40%.
+C: [2] Geese fly in a V, since each uses | the wake's low pressure | *the rising air beside the wing tip of the one in front | the shade | the noise | And they take turns in front.
+C: [2] If a vortex tube is stretched to twice its length, it turns | half as fast | *twice as fast | the same | four times | Volume: the area halves, $\Gamma=2\omega A$ stays.
+C: [2] A turbulent boundary layer can lower the drag of a ball, because it | is thinner | *holds on longer, so the wake is narrower | has no friction | is warmer | The drag crisis; golf balls.
+X: [2] Find the layer thickness on a plate as a multiple of its value at 1 m, at $x$ metres. (in x) = sqrt(x)
+X: [2] A whirl has the speed $v$ at the radius $R$. Find the drop in pressure from far away to $r$ (outside the core, density $d$). (in d,v,R,r) = d*v^2*R^2/(2*r^2)
+Q: [4] Estimate the thickness of the boundary layer by comparing the time of passage with the time for friction to spread.
++ passage $t=\frac xv$ :: x/v|\frac xv
++ friction spreads $\delta\approx\sqrt{\frac{\eta t}\rho}$ :: sqrt|spread|diffus
++ $\delta\approx\sqrt{\frac{\eta x}{\rho v}}$ :: eta x|\eta x
++ $=\frac x{\sqrt{Re}}$ :: Re
+A: The air needs the time $t=\frac xv$ to reach $x$. In this time the braking by the wall spreads outwards like heat, by about $\sqrt{\frac\eta\rho t}$. So $\delta\approx\sqrt{\frac{\eta x}{\rho v}}=\frac x{\sqrt{Re_x}}$. The exact sum gives a factor 5 (to 99% of the speed).
+Q: [3] Why is the rear of a car, or of a lorry, so important for its fuel consumption?
++ flow tears off at a blunt end :: tears|separat|blunt|break
++ wide wake with low pressure pulls back :: wake|low pressure|suck|pull
++ a long tail or flaps make the wake smaller :: tail|smaller|taper|flap
+A: At a blunt rear the air cannot follow the shape. It tears off and leaves a wide wake full of whirls, in which the pressure is low. The high pressure in front and the low one behind brake the car. A tapering tail, or a sharp edge at the right place, keeps the wake small and saves fuel.
+
+
+== fl-3-1
+S: Ask ten people why a plane flies, and nine will tell you a story that is wrong. The air above the wing, they say, has a longer way and must hurry to arrive together with the air below. It does not arrive together. It arrives earlier. The true answer is simpler, and it fits into Newton's third law.
+<<<
+## The truth in two sentences
+!key **A wing pushes air down, so the air pushes the wing up.** And how does the pressure do it? The stream lines bend round the wing. Where air is bent round a curve, the pressure must be lower on the inside: so there is low pressure above and higher pressure below. Both are the same fact, seen twice.
+### Worked example 1: enough air
+A plane of 70 tonnes flies with 230 m/s at a height where $\rho=0.38$. Its wings, 34 m wide, take hold of about a circle of air of that width. How fast must this air be pushed down?
+Step 1. Mass per second: $\rho v\frac\pi4b^2=0.38\cdot230\cdot908=79$ tonnes per second.
+Step 2. $w=\frac{mg}{\dot m}=\frac{687\,000}{79\,400}=8.7$ m/s.
+Step 3. Its own mass in air, each second. The plane flies on a stream of air that it makes itself.
+!def Lift and drag | $L=\frac12\rho v^2SC_L$, $\;D=\frac12\rho v^2SC_D$. $S$ is the area of the wing. $C_L$ depends on the shape and on the **angle of attack** $\alpha$.
+!thm Thin wing | $C_L=2\pi(\alpha+\alpha_0)$, $\alpha$ in radians: about 0.11 per degree. At about 15° the flow tears off: **stall**.
+!fig {"t":"chart","x":[-5,22],"y":[-0.35,1.75],"h":290,"lx":"degrees","ly":"lift coefficient","xt":[[5,"5"],[10,"10"],[15,"15"]],"yt":[[0.5,"0.5"],[1,"1"],[1.5,"1.5"]],"c":[{"f":"0.105*(x+3)","to":11,"col":"t"},{"f":"1.47+0.105*(x-11)-0.0135*(x-11)^2","from":11,"to":15.8,"col":"t"},{"f":"1.663-0.075*(x-15.8)-0.02*(x-15.8)^2","from":15.8,"to":21,"col":"red","lab":"stall","at":18.6,"dx":26,"dy":-6}]} | The angle of attack along the bottom. More angle, more lift, until the air lets go.
+### Worked example 2: how slowly can it land?
+The same plane, $S=122$ m², largest $C_L=1.5$ with a clean wing and 2.8 with flaps out. Find the slowest speed near the ground ($\rho=1.2$) for 60 tonnes.
+Step 1. $v=\sqrt{\frac{2mg}{\rho SC_L}}$.
+Step 2. Clean: $73.2$ m/s. With flaps: $53.6$ m/s $=193$ km/h.
+Step 3. $E\propto v^2$: with flaps it has only half the energy to brake away on the runway.
+!thm Kutta and Joukowski | Lift per metre of wing: $\rho v\Gamma$. Round a wing the air has a circulation. When it starts, a whirl of equal strength and opposite sense stays behind on the runway.
+### Worked example 3: a curving ball
+A football ($R=0.11$ m, 0.43 kg) flies with 25 m/s and turns 8 times a second. The sideways force is about $\frac12C\rho\pi R^2v^2$ with $C\approx\frac{\omega R}v$. By how much does it curve on 20 m?
+Step 1. $\omega R=50.3\cdot0.11=5.5$ m/s, $C=0.22$.
+Step 2. $F=0.5\cdot0.22\cdot1.2\cdot0.038\cdot625=3.1$ N; $a=7.3$ m/s².
+Step 3. $t=0.8$ s: $\frac12at^2=2.3$ m. Enough to go round a wall of players.
+## What flying costs
+!thm Two kinds of drag | $C_D=C_{D0}+\frac{C_L^2}{\pi e\,AR}$ with the aspect ratio $AR=\frac{b^2}S$. The second part, **induced drag**, is the price of lift: at the wing tips air flows from below to above and makes long whirls.
+!key Since $C_L\propto\frac1{v^2}$ in level flight: $D=av^2+\frac b{v^2}$. The least drag is where both parts are equal. Flying slower costs **more** than flying at the best speed.
+### Worked example 4: the best speed
+$C_{D0}=0.020$, $AR=9.5$, $e=0.85$. Find the best $C_L$, and the best ratio $\frac LD$.
+Step 1. $\frac{C_L^2}{\pi\cdot0.85\cdot9.5}=0.020$: $C_L=0.712$.
+Step 2. $C_D=0.040$, $\frac LD=17.8$.
+Step 3. So a plane of 70 tonnes needs a push of only 3.9 tonnes. And if all engines stop at 10 km height, it can still glide 178 km. In 2001 an Airbus with 306 people glided 120 km over the Atlantic at night, without a drop of fuel, and landed on the Azores.
+### Worked example 5: albatross and sparrow
+An albatross has $b=3.3$ m, $S=0.62$ m²; a sparrow $b=0.24$ m, $S=0.0095$ m². Compare their aspect ratios.
+Step 1. Albatross 17.6; sparrow 6.1.
+Step 2. Long narrow wings lose little at the tips: it glides 20 m for each metre of height, and crosses oceans without a beat.
+Step 3. But it can hardly turn, needs a runway, and often falls on its face when landing. The sparrow has to get through hedges.
+### Going deeper: two bicycle makers
+In 1901 Wilbur Wright said to his brother on the train home that people would not fly for a thousand years. Their glider had only a third of the lift that Otto Lilienthal's famous tables promised. Others would have given up. The Wrights, who had a bicycle shop and no university degree, asked whether the **tables** could be wrong. They built a wooden box, 1.8 metres long, with a fan, and in two months tested two hundred little wings, cut from tin and old hacksaw blades. (Lilienthal had been nearly right; an old number for the air had been wrong for 150 years.) They saw that wings must be long and narrow. They understood that a propeller is a wing that turns. And they understood what the others had not: that a plane is not to be stable like a ship, but has to be **steered** all the time, like a bicycle. On 17 December 1903 Orville flew for 12 seconds. The leading paper of their home town did not think it worth a line.
+!exam For level flight always write two equations: $L=mg$ and thrust $=D$. Divide them: thrust $=\frac{mg}{L/D}$.
+>>>
+F: L=\frac12\rho v^2SC_L :: lift
+F: C_L\approx2\pi\alpha :: thin wing, in radians
+F: C_D=C_{D0}+\frac{C_L^2}{\pi e\,AR} :: drag with the price of lift
+F: \frac L{\text{metre}}=\rho v\Gamma :: Kutta and Joukowski
+W: "Equal times over and under the wing." The upper air arrives first.
+W: "A plane cannot fly upside down." It can, with enough angle.
+W: Forgetting that $C_L$ must rise when a plane flies more slowly.
+N: [2] Find $C_L$ of a thin flat wing at 4°. Give your answer to 3 significant figures. = 0.438649 ~ 0.0006
+N: [2] $S=16$ m², $v=50$ m/s, $\rho=1.2$, $C_L=0.5$. Find the lift in kN. = 12 ~ 0.048
+N: [2] A glider has $\frac LD=50$. How far does it glide from 1200 m, in km? = 60 ~ 0.24
+N: [2] A plane of 1000 kg with $\frac LD=10$: which thrust does it need, in N? = 981 ~ 3.9
+N: [2] The slowest speed of a plane is 25 m/s. It flies a turn with 60° bank and so needs twice the lift. Find the slowest speed now in m/s. Give your answer to 3 significant figures. = 35.3553 ~ 0.06
+N: [2] $b=30$ m, $S=100$ m². Find the aspect ratio. = 9 ~ 0.036
+N: [2] $C_L=0.6$, $AR=9$, $e=0.8$. Find the induced part of $C_D$. Give your answer to 3 significant figures. = 0.0159155 ~ 6e-05
+N: [2] At 100 m/s both kinds of drag are 2000 N each. Find the whole drag at 200 m/s in N. = 8500 ~ 34.0
+N: [2] And at 50 m/s, in N? = 8500 ~ 34.0
+C: [1] A wing makes lift mainly by | being light | *turning air downwards | flapping | being hot | Newton's third law.
+C: [1] In a stall | the engine stops | *the flow tears off the upper side | the plane is too fast | the air ends | Lower the nose.
+C: [2] Planes fly at 10 km, because | the view is good | *thin air has less drag at the same lift, and they fly faster | there is no wind | it is warm | And engines work better in the cold.
+C: [2] The turned-up wing tips (winglets) | are for looks | *weaken the whirls at the tips and so the induced drag | steer | keep ice off | As if the wing were longer.
+C: [2] A light plane must keep away from behind a big jet, because of | its noise | *its tip vortices | hot air | its shadow | They last for minutes.
+C: [2] Planes take off against the wind, since | it is quieter | *lift depends on the speed relative to the air | they need cool engines | the wind pushes up | So the runway may be shorter.
+C: [2] A kite, a sail and a propeller | work in quite different ways | *are all wings | need engines | have no drag | They all turn an air stream.
+X: [2] A plane of weight $W$ has the ratio $k=\frac LD$ and speed $v$. Find the power that it needs. (in W,k,v) = W*v/k
+X: [2] $D=a\,v^2+\frac b{v^2}$. Find the least drag. (in a,b) = 2*sqrt(a*b)
+Q: [4] Show that the least drag is reached when zero-lift drag and induced drag are equal.
++ $D=av^2+bv^{-2}$ :: av^2|v^{-2}|b/v^2
++ $D'=2av-2bv^{-3}=0$ :: derivative|2av|=0
++ $av^4=b$ :: v^4
++ then $av^2=\frac b{v^2}$ :: equal|same|=b/v^2
+A: In level flight $C_L\propto\frac1{v^2}$, so $D=av^2+\frac b{v^2}$. $D'=2av-\frac{2b}{v^3}=0$ gives $av^4=b$, that is $av^2=\frac b{v^2}$: both parts are equal.
+Q: [3] Someone says: "The air above has a longer way and must be faster, to meet the air from below." What is wrong with it?
++ nothing forces both to arrive together :: nothing|no reason|need not|together
++ measured: upper air arrives earlier :: earlier|first|measure
++ flat plates and planes upside down fly too; lift comes from turning air down :: upside|flat|down|turn
+A: There is no law that lets two neighbours in the air meet again. Smoke in a wind tunnel shows that the upper air arrives earlier. Also a paper plane with flat wings flies, and a plane upside down. That air is fast above is true, but the reason is that the stream is bent downwards and the pressure above is low.
+
+
+== fl-3-2
+S: In the 1940s pilots who dived too fast found that their planes shook, that the stick froze, and that some did not come back. The papers called it the sound barrier. There is no wall. But there is a speed above which the air no longer gets a warning. Then everything that we know about pipes turns round: to make a flow faster, you must make the pipe **wider**.
+<<<
+## When air is squeezed
+!def Mach number | $M=\frac va$, with the speed of sound $a=\sqrt{\frac{\gamma RT}{M_m}}$ (340 m/s at 15 °C, 295 m/s at $-57$ °C). Below $M=0.3$ air may be treated like water: its density changes by less than 5%.
+!thm Heat at the nose | Where air is brought to rest: $\frac{T_0}T=1+\frac{\gamma-1}2M^2$, for air $1+0.2M^2$; $\quad\frac{p_0}p=\left(\frac{T_0}T\right)^{\gamma/(\gamma-1)}=\left(\frac{T_0}T\right)^{3.5}$.
+### Proof
+Energy per kg: $c_pT+\frac{v^2}2=c_pT_0$. With $c_p=\frac{\gamma R}{(\gamma-1)M_m}$ and $a^2=\frac{\gamma RT}{M_m}$ divide by $c_pT$. The pressure follows from adiabatic squeezing. $\blacksquare$
+### Worked example 1: Concorde and a capsule
+Find the temperature at the nose for (a) Concorde, $M=2.0$ at $-57$ °C (216 K), (b) a capsule from the Moon, 11 km/s at 220 K (by the formula).
+Step 1. (a) $216\cdot1.8=389$ K $=116$ °C. The aluminium allowed no more. In flight it grew by 20 cm.
+Step 2. (b) $M=\frac{11000}{297}=37$: $220\cdot(1+0.2\cdot1370)=60400$ K.
+Step 3. So hot it does not get: before that the air falls apart into atoms and electrons, which takes up energy. "Only" 11 000 K, hotter than the skin of the Sun. The shield lets itself be burnt away on purpose.
+## The pipe that turns round
+!thm Area and speed | $\frac{dA}A=(M^2-1)\frac{dv}v$.
+### Proof
+$\rho vA=$ const: $\frac{d\rho}\rho+\frac{dv}v+\frac{dA}A=0$. Momentum: $dp=-\rho v\,dv$, with $dp=a^2d\rho$: $\frac{d\rho}\rho=-M^2\frac{dv}v$. Put in. $\blacksquare$
+!key $M<1$: narrower is faster. $M>1$: **wider** is faster, since the air thins out more than it speeds up. $M=1$ only at the narrowest place. So a rocket nozzle narrows and then widens (de Laval, 1888, for a milk separator).
+!fig {"t":"draw","h":240,"e":["path 20 40 90 40 160 88 190 94 230 84 330 48 450 24 ink","path 20 200 90 200 160 152 190 146 230 156 330 192 450 216 ink","dash 190 98 190 142 red","text 190 78 red |M = 1","text 72 120 t |M < 1","text 72 142 dim |hot, slow","arrow 124 120 168 120 blue","arrow 210 120 280 120 blue","text 350 108 t |M > 1","text 350 130 dim |cold, fast","arrow 392 120 460 120 blue"]} | A rocket nozzle. In the throat the gas has exactly the speed of sound.
+### Worked example 2: how fast can gas get?
+Gas at 3500 K with $M_m=0.018$ kg/mol (steam from hydrogen and oxygen), $\gamma=1.2$. Find the greatest speed when it expands to nothing.
+Step 1. $v=\sqrt{\frac{2\gamma}{\gamma-1}\frac{RT}{M_m}}=\sqrt{12\cdot\frac{8.314\cdot3500}{0.018}}=4400$ m/s.
+Step 2. Real engines reach 4500 m/s (exhaust with some hydrogen left over: lighter gas is faster).
+Step 3. Hot and light: that is why hydrogen is the best fuel, although it is so awkward.
+## Shocks
+!thm Straight shock | In front $M_1>1$, behind $M_2^2=\frac{1+0.2M_1^2}{1.4M_1^2-0.2}<1$, $\;\frac{p_2}{p_1}=1+\frac{2.8}{2.4}(M_1^2-1)$. The step is thinner than a thousandth of a millimetre.
+### Worked example 3: Mach 2
+Find $M_2$ and the jump in pressure for $M_1=2$.
+Step 1. $M_2^2=\frac{1.8}{5.4}=0.333$: $M_2=0.577$.
+Step 2. $\frac{p_2}{p_1}=1+1.167\cdot3=4.5$.
+Step 3. In a shock order is lost for ever: entropy grows. It is drag that you hear.
+### Worked example 4: why airliners have swept wings
+A plane flies at $M=0.85$. Over the wing the air is faster and would pass $M=1$, with shocks. The wing is swept back by 30°. What does the wing "see"?
+Step 1. Only the part across the wing makes pressure: $0.85\cos30°=0.74$.
+Step 2. The part along the wing slides by without effect.
+Step 3. So the shocks come later. Adolf Busemann proposed this in 1935 at a congress. Everyone was polite, and forgot it.
+## Rockets
+!thm Tsiolkovsky | A rocket with exhaust speed $u$ that goes from mass $m_0$ to $m_1$ gains $\Delta v=u\ln\frac{m_0}{m_1}$.
+### Proof
+Momentum: $m\,dv=-u\,dm$. Integrate. $\blacksquare$
+### Worked example 5: to orbit
+About 9.4 km/s are needed for a low orbit (with losses). $u=3.3$ km/s. The empty tanks and engines are 8% of the fuelled stage. How much payload is possible with one stage, and with two of 4.7 km/s each?
+Step 1. One stage: $\frac{m_1}{m_0}=e^{-9.4/3.3}=0.058$. Empty tanks alone are 0.08: impossible.
+Step 2. Two: each $e^{-4.7/3.3}=0.241$. If the stage (tanks and fuel) has the mass $s$ of the whole, then $0.08s+(1-s)=0.241$: $s=0.825$, payload $0.175$ for each stage.
+Step 3. $0.175^2=3.1\%$. For each kilogram in orbit, 33 kg on the ground. That is why it is worth catching the first stage and using it again.
+### Going deeper: "ad astra"
+Konstantin Tsiolkovsky was a teacher in a small Russian town, nearly deaf from scarlet fever at the age of ten. In 1903, the year of the Wrights' first flight, he published the formula above, with stages, liquid hydrogen and airlocks, at his own cost. Hardly anyone read it. In America Robert Goddard built the first liquid-fuelled rocket in 1926; it rose 12 metres and landed in a cabbage patch. The *New York Times* had made fun of him: a professor who does not know that in empty space there is nothing to push against! He lacked, it said, "the knowledge ladled out daily in high schools". On 17 July 1969, when three men were on their way to the Moon, the newspaper printed a short correction. "Further investigation and experimentation have confirmed the findings of Isaac Newton in the 17th Century ... The Times regrets the error." Goddard had been dead for twenty-four years.
+!exam Mach numbers need the **local** speed of sound, at the temperature there. And in rocket problems first decide what the last mass contains: payload **and** empty tanks.
+>>>
+F: \frac{T_0}T=1+0.2M^2 :: heat at the nose (air)
+F: \frac{dA}A=(M^2-1)\frac{dv}v :: nozzle
+F: \Delta v=u\ln\frac{m_0}{m_1} :: rocket equation
+F: \text{thrust}=\dot m\,u :: push of a rocket
+W: "A rocket pushes itself off the air." It throws mass backwards.
+W: Making a nozzle ever narrower to get above $M=1$. It chokes.
+W: Taking 340 m/s for the speed of sound at 10 km height.
+N: [1] Find the Mach number of 250 m/s at 10 km height ($a=300$ m/s). Give your answer to 3 significant figures. = 0.833333 ~ 0.0006
+N: [2] $M=3$ in air of 220 K. Find the temperature at the nose in K. = 616 ~ 2.5
+N: [2] $M=0.8$: find $\frac{p_0}p$. Give your answer to 3 significant figures. = 1.52434 ~ 0.006
+N: [2] $u=3000$ m/s, $\frac{m_0}{m_1}=10$. Find $\Delta v$ in km/s. Give your answer to 3 significant figures. = 6.90776 ~ 0.006
+N: [2] A probe needs $\Delta v=2$ km/s with $u=3$ km/s. Which percentage of its mass is fuel at the start? Give your answer to 3 significant figures. = 48.6583 ~ 0.06
+N: [2] An engine burns 2600 kg/s with $u=2580$ m/s. Find the thrust in MN. Give your answer to 3 significant figures. = 6.708 ~ 0.006
+N: [2] Find $M_2$ behind a straight shock with $M_1=3$. Give your answer to 3 significant figures. = 0.475191 ~ 0.0006
+N: [2] Find $\frac{p_2}{p_1}$ for $M_1=1.5$. Give your answer to 3 significant figures. = 2.45833 ~ 0.006
+N: [2] An ion engine has $u=30$ km/s. Which ratio $\frac{m_0}{m_1}$ gives 9 km/s? Give your answer to 3 significant figures. = 1.34986 ~ 0.006
+C: [1] In front of a plane at $M>1$ the air | makes way in good time | *gets no warning | is colder | stands still | Signals travel with $a$.
+C: [1] The speed of sound depends on | the pressure alone | *the temperature | the height as such | the loudness | $\sqrt T$.
+C: [2] A pipe narrows, and at the end $M=1$. If you lower the pressure behind it further, the flow | grows | *does not grow | turns round | stops | It is choked: the news cannot run upstream.
+C: [2] Rockets have stages, in order to | look good | *throw away dead mass | steer | cool | The logarithm punishes it.
+C: [2] A bursting tyre feels cold, because | rubber is cold | *the air uses its own heat to push the outside air away | it evaporates | friction | Adiabatic.
+C: [2] Why do capsules have a **blunt** front? | it is cheaper | *the shock stands off, and most of the heat goes into the air | for the view | to fall faster | Harvey Allen's idea, 1951.
+C: [2] Jet engines for airliners push most of the air **past** the core, since | it is quieter only | *much air moved slowly takes less energy than little air fast | the core is hot | it is lighter | $F=\dot mu$, but $P=\frac12\dot mu^2$.
+X: [2] A rocket has two equal stages, each with the mass ratio $r$ and exhaust speed $u$. Find $\Delta v$. (in u,r) = 2*u*ln(r)
+X: [2] Find $\frac{T_0}T$ for a gas with $\gamma=g$ at the Mach number $M$. (in g,M) = 1+(g-1)*M^2/2
+Q: [4] Derive the rocket equation, and find the mass ratio for $\Delta v=u$ and $\Delta v=3u$.
++ momentum is conserved: $m\,dv+u\,dm=0$ :: momentum|m dv|m\,dv
++ integrate: $\Delta v=u\ln\frac{m_0}{m_1}$ :: ln|integr
++ $e=2.7$ :: 2.7|e
++ $e^3=20$ :: 20|e^3
+A: In the short time $dt$ the rocket throws out the mass $-dm$ with $u$ backwards: $m\,dv=-u\,dm$. Integrated: $\Delta v=u\ln\frac{m_0}{m_1}$. For $\Delta v=u$ the ratio is $e=2.7$, for $3u$ it is $e^3=20$. Every further $u$ costs a factor of 2.7.
+Q: [3] Why must a nozzle widen after the throat so that the gas gets faster than sound?
++ above $M=1$ the density falls faster than the speed grows :: density|thin|falls
++ $\rho vA$ constant, so $A$ must grow :: A|area|constant|mass
++ below it is the other way round :: below|other|narrow|subsonic
+A: The same mass must flow through every section: $\rho vA$ is constant. Below the speed of sound the density hardly changes, so a faster flow needs less area. Above it the gas thins out more strongly than it speeds up. So $\rho v$ falls, and $A$ must grow.

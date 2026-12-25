@@ -1,0 +1,478 @@
+# Fresh Beyond, Physical Chemistry.
+
+== pc-1-1
+S: Why does a match burn, but not turn back into a match when you warm the ashes? Two things decide about every reaction in the world, and they often pull in different directions: things like to fall to low energy, and things like to get into a mess. This lecture puts both into one number, and its **sign** tells you what will happen.
+<<<
+## Counting heat
+!def Enthalpy | $\Delta H$ is the heat taken in by a reaction at constant pressure. Negative: heat comes out (**exothermic**). Standard values $\Delta H^\circ$ are for 1 bar and usually 25 °C, per mole of the reaction as written.
+!thm Hess (1840) | $\Delta H$ depends only on beginning and end, not on the way. So $\Delta H^\circ=\sum\Delta_fH^\circ(\text{products})-\sum\Delta_fH^\circ(\text{starting materials})$, with $\Delta_fH^\circ=0$ for elements in their usual form.
+### Proof
+If two ways gave different heat, you could go there by one and back by the other, and win energy from nothing. $\blacksquare$
+### Worked example 1: a gas flame
+$\Delta_fH^\circ$ in kJ/mol: CH₄ −74.8, CO₂ −393.5, liquid H₂O −285.8. Find the heat of burning methane, and how much gas boils a litre of tea from 20 °C.
+Step 1. $\mathrm{CH_4+2O_2\to CO_2+2H_2O}$: $-393.5-571.6+74.8=-890.3$ kJ/mol.
+Step 2. Water: $1000\cdot4.18\cdot80=334$ kJ, so $\frac{334}{890.3}=0.376$ mol, 9 litres of gas.
+Step 3. That is if all heat goes into the pot. On a hob it is about 40%.
+### Worked example 2: a value nobody can measure
+Carbon burnt to CO alone cannot be done cleanly: some CO₂ always forms. Known: C + O₂ → CO₂ −393.5; CO + ½O₂ → CO₂ −283.0. Find C + ½O₂ → CO.
+Step 1. Way 1: straight to CO₂. Way 2: through CO.
+Step 2. $x-283.0=-393.5$: $x=-110.5$ kJ/mol. Hess measures without touching.
+!key **Bond energies:** breaking costs, making pays. $\Delta H\approx\sum$ broken $-\sum$ made. H–H 436, O=O 498, O–H 463, C–H 413, C=O (in CO₂) 805 kJ/mol. A common mistake even in textbooks: "Energy is stored in the bonds of food." No. It is set free when **stronger** bonds are made.
+### Worked example 3: hydrogen in a rocket
+Find $\Delta H$ for $\mathrm{2H_2+O_2\to2H_2O}$ (gas) from bond energies.
+Step 1. Broken: $2\cdot436+498=1370$.
+Step 2. Made: $4\cdot463=1852$. $\Delta H=-482$ kJ, 241 per mole of water.
+Step 3. Per kg of the mixture 13.4 MJ. TNT gives 4.6. It is not the energy that makes an explosive but the speed.
+## The number that decides
+!def Gibbs energy | $\Delta G=\Delta H-T\Delta S$. $\Delta S$: change of entropy, large if gas is made.
+!thm Which way? | At constant $T$ and $p$ a reaction runs by itself only towards lower $G$: $\Delta G<0$. At $\Delta G=0$: equilibrium. $-\Delta G$ is the greatest work that you can get from it.
+### Proof
+The surroundings take the heat $-\Delta H$ and gain the entropy $-\frac{\Delta H}T$. In all $\Delta S-\frac{\Delta H}T=-\frac{\Delta G}T$. By the second law this must be positive. $\blacksquare$
+!fig {"t":"chart","x":[0,1500],"y":[-130,230],"h":290,"lx":"T, K","ly":"ΔG, kJ/mol","xt":[[500,"500"],[1000,"1000"]],"yt":[[-100,"−100"],[100,"100"],[200,"200"]],"c":[{"f":"178-0.1605*x","col":"red","lab":"limestone falls apart","at":420,"dx":60,"dy":-22},{"f":"-92+0.199*x","to":1080,"col":"blue","lab":"ammonia forms","at":170,"dx":26,"dy":28}],"pts":[{"x":1109,"y":0,"lab":"836 °C","dx":4,"dy":-16},{"x":462,"y":0,"lab":"189 °C","dx":-46,"dy":-14}]} | Below zero it goes by itself. Heat helps where entropy grows, and hurts where it falls.
+### Worked example 4: a lime kiln
+$\mathrm{CaCO_3\to CaO+CO_2}$: $\Delta H^\circ=178$ kJ, $\Delta S^\circ=160.5$ J/K. From which temperature does it go at 1 bar?
+Step 1. 25 °C: $178-298\cdot0.1605=130$ kJ. Never: chalk cliffs stand.
+Step 2. $T=\frac{178\,000}{160.5}=1110$ K $=836$ °C.
+Step 3. Each tonne of cement gives off over half a tonne of CO₂, most of it from this very reaction. That is why clean electricity alone does not make clean cement.
+### Worked example 5: cold packs
+Ammonium nitrate dissolves in water: $\Delta H=+25.7$ kJ/mol, $\Delta S=+108.7$ J/K. Why does it go by itself although it needs heat? And how cold does 40 g in 100 g of water get from 25 °C?
+Step 1. $\Delta G=25.7-298\cdot0.1087=-6.69$ kJ. The mess wins.
+Step 2. $\frac{40}{80}\cdot25.7=12.9$ kJ out of 140 g with about 3.4 J/gK: $\Delta T\approx27$ K. Down to −2 °C.
+### Going deeper: fast is not far
+Diamond is unstable. For diamond → graphite $\Delta G^\circ=-2.9$ kJ/mol. By this law every ring ought to turn into pencil lead. And you yourself: paper, wood, fat and people have a hugely negative $\Delta G$ for burning in air. Why don't we go up in flames? Because $\Delta G$ says only **whether** it goes downhill, not how high the hill in front of it is. A diamond would have to break all its bonds first, and for that it needs more time than the universe has. Chemists say: it is unstable, but **inert**. So the whole science has two halves, and they have hardly anything to do with each other. How far? That is energy and entropy, and it is the subject of this topic. How fast? That is hills and roads, and it comes in the last one. Life lives in the gap between them. It is made of things that ought to burn and do not, and it has keys, the enzymes, with which it opens one small door after another.
+!exam $\Delta H$ comes in kJ and $\Delta S$ in J. Divide $\Delta S$ by 1000 before you put them together. This is the most common mistake of the whole chapter.
+>>>
+F: \Delta H^\circ=\sum\Delta_fH^\circ_{prod}-\sum\Delta_fH^\circ_{start} :: Hess
+F: \Delta H\approx\sum_{broken}-\sum_{made} :: bond energies
+F: \Delta G=\Delta H-T\Delta S :: Gibbs
+F: T^*=\frac{\Delta H}{\Delta S} :: where the direction turns
+W: kJ and J mixed up.
+W: "Breaking bonds sets energy free." It costs energy, always.
+W: "$\Delta G<0$, so it goes fast." It says nothing about speed.
+N: [1] $\Delta H=-92$ kJ, $\Delta S=-199$ J/K. Find $\Delta G$ at 298 K in kJ. Give your answer to 3 significant figures. = -32.698 ~ 0.06
+N: [2] Above which temperature in K does this no longer go by itself? Give your answer to 3 significant figures. = 462.312 ~ 0.6
+N: [2] Ice melts: $\Delta H=6.01$ kJ/mol at 273.15 K. Find $\Delta S$ in J/K mol. Give your answer to 3 significant figures. = 22.0026 ~ 0.06
+N: [2] Ethanol burns: $\mathrm{C_2H_5OH+3O_2\to2CO_2+3H_2O}$, $\Delta_fH^\circ$ of ethanol −277.7. Find $\Delta H^\circ$ in kJ/mol. Give your answer to 3 significant figures. = -1366.7 ~ 6.0
+N: [2] How much heat per gram is that ($M=46.07$), in kJ? Give your answer to 3 significant figures. = 29.6657 ~ 0.06
+N: [2] H₂ + Cl₂ → 2HCl, bonds 436, 242, 431. Find $\Delta H$ in kJ. = -184 ~ 0.74
+N: [2] 50 g of water (4.18 J/gK) get warmer by 6.2 K from 0.025 mol of a reaction. Find $\Delta H$ in kJ/mol. Give your answer to 3 significant figures. = -51.832 ~ 0.06
+N: [2] Water boils at 373.15 K with $\Delta H=40.7$ kJ/mol. Find $\Delta S$ in J/K mol. Give your answer to 3 significant figures. = 109.071 ~ 0.6
+N: [2] The greatest work from 1 mol of H₂ in a fuel cell is 237.1 kJ, the heat of burning 285.8. Find the greatest efficiency in %. Give your answer to 3 significant figures. = 82.9601 ~ 0.06
+C: [1] An exothermic reaction | takes in heat | *gives off heat | needs no start | is always fast | $\Delta H<0$.
+C: [1] A reaction with $\Delta H>0$ and $\Delta S<0$ goes by itself | always | when hot | when cold | *never | Both speak against it.
+C: [2] Rubber warms when you stretch it quickly and shrinks when heated, because | it burns | *order grows when it is stretched | it is a gas | bonds break | An entropy spring.
+C: [2] The entropy grows most in | $\mathrm{N_2+3H_2\to2NH_3}$ | freezing | *$\mathrm{2H_2O_2\to2H_2O+O_2}$ | $\mathrm{2CO+O_2\to2CO_2}$ | More gas is made.
+C: [2] Hydrogen is burnt in a rocket. Where does the energy come from? | from the H–H bond | *from the strong O–H bonds that form | from the heat of the engine | from the cold | Made minus broken.
+C: [2] A catalyst changes | $\Delta G$ | $\Delta H$ | *neither of them | both | Only the road.
+C: [2] Living things build order. This is possible, since they | break the second law | *make more disorder outside than order inside | have no entropy | are cold | They give off heat and CO₂.
+X: [2] A reaction has $\Delta H=h$ and $\Delta S=s$. By how much does $\Delta G$ change if the temperature rises from $T$ to $2T$? (in s,T) = -T*s
+X: [2] $n$ moles react and give off $q$ joules each into a mass $m$ of water with $c$. Find the rise in temperature. (in n,q,m,c) = n*q/(m*c)
+Q: [4] Decide with numbers whether $\mathrm{2NO\to N_2+O_2}$ goes by itself at 25 °C ($\Delta_fH^\circ(\mathrm{NO})=91.3$ kJ/mol; $S^\circ$: NO 210.8, N₂ 191.6, O₂ 205.2 J/K mol). Why is there still NO in exhaust gas?
++ $\Delta H=-182.6$ kJ :: 182.6
++ $\Delta S=396.8-421.6=-24.8$ J/K :: 24.8
++ $\Delta G=-175.2$ kJ, goes by itself :: 175
++ but it is very slow; needs a catalyst :: slow|catal|barrier|activation
+A: $\Delta H=-2\cdot91.3=-182.6$ kJ. $\Delta S=191.6+205.2-2\cdot210.8=-24.8$ J/K. $\Delta G=-182.6+298\cdot0.0248=-175.2$ kJ: far on the side of N₂ and O₂. But the barrier is so high that nothing happens at 25 °C. In a car's catalyst rhodium lowers it.
+Q: [3] Why does a cold pack work although nature "likes low energy"?
++ dissolving increases disorder :: disorder|entropy|mess
++ $T\Delta S$ larger than $\Delta H$ :: larger|T\Delta S|outweigh|TΔS|wins
++ heat is taken from the surroundings :: heat|surround|cools|takes
+A: What counts is $\Delta G=\Delta H-T\Delta S$, not $\Delta H$ alone. When the salt dissolves, its ordered ions scatter through the water: $\Delta S$ is large. $T\Delta S$ is larger than the heat needed, so $\Delta G<0$. The heat comes from the water, and it gets cold.
+
+
+== pc-1-2
+S: Half of the nitrogen in your body went through a steel tube at 200 bar and 450 °C. Without the reaction in that tube the Earth could feed about four billion people, not eight. It is a reaction that does not want to: hot, it runs backwards; cold, it does not run. The man who found the way out won a Nobel Prize, and lost everything else.
+<<<
+## Both ways at once
+!def Equilibrium | A reaction does not stop. Forward and back run equally fast, and nothing changes any more. For $a\mathrm A+b\mathrm B\rightleftharpoons c\mathrm C+d\mathrm D$: $K=\frac{[\mathrm C]^c[\mathrm D]^d}{[\mathrm A]^a[\mathrm B]^b}$. The same expression at any moment is called $Q$. Solids and the solvent do not appear.
+!thm K and Gibbs | $\Delta G=\Delta G^\circ+RT\ln Q$, so $\Delta G^\circ=-RT\ln K$. If $Q<K$ it runs forwards, if $Q>K$ backwards.
+### Proof
+For each substance $G$ per mole rises with $RT\ln c$ (entropy of thinning out). Add these up. At equilibrium $\Delta G=0$ and $Q=K$. $\blacksquare$
+!key 5.7 kJ/mol are a factor of 10 in $K$ at 25 °C. So $\Delta G^\circ=-40$ means "completely", $+40$ "practically not", and between −20 and 20 lies the interesting world.
+!fig {"t":"chart","x":[0,1],"y":[0,1.3],"h":270,"lx":"how much has reacted","ly":"G","xt":[[0,"only A"],[1,"only B"]],"c":[{"f":"1.0-0.35*x+0.42*(x*log(x+0.00001)+(1-x)*log(1-x+0.00001))/0.6931","to":1,"col":"t"}],"pts":[{"x":0.64,"y":0.38,"lab":"equilibrium","dx":-44,"dy":20},{"x":0,"y":1.0},{"x":1,"y":0.65}]} | Mixing lowers G. So the lowest point is never quite at an end: a little of everything is always left.
+### Worked example 1: a number for ammonia
+$\mathrm{N_2+3H_2\rightleftharpoons2NH_3}$: $\Delta G^\circ=-32.8$ kJ at 298 K. Find $K$, and at 700 K, where $\Delta G^\circ=+47.4$ kJ.
+Step 1. $K=e^{32800/(8.314\cdot298)}=5.62\times10^{5}$.
+Step 2. 700 K: $K=e^{-47400/5820}=2.90\times10^{-4}$ (in bar⁻²).
+Step 3. The factor is two billion. But at 298 K nothing happens for years.
+## Le Chatelier
+!thm Le Chatelier (1884) | If you disturb an equilibrium, it moves so as to weaken the disturbance. Add a substance: it is used up. Press: it goes to the side with **fewer** gas molecules. Heat: it goes to the side that **takes in** heat.
+!thm van 't Hoff | $\ln\frac{K_2}{K_1}=-\frac{\Delta H^\circ}R\left(\frac1{T_2}-\frac1{T_1}\right)$.
+### Proof
+$\ln K=-\frac{\Delta H^\circ}{RT}+\frac{\Delta S^\circ}R$. Subtract at two temperatures. $\blacksquare$ Only temperature changes $K$. Pressure and amounts change $Q$.
+### Worked example 2: pressing ammonia
+At 700 K with $K=2.9\cdot10^{-4}$ bar⁻², N₂ and H₂ start as 1 : 3. How much of the mixture is ammonia at 1 bar and at 200 bar?
+Step 1. Let $y$ be the share of NH₃: N₂ $\frac{1-y}4$, H₂ $\frac{3(1-y)}4$. $K=\frac{y^2p^2}{\frac{27}{256}(1-y)^4p^4}$.
+Step 2. $\frac y{(1-y)^2}=\sqrt{\frac{27K}{256}}\,p=0.00553\,p$.
+Step 3. 1 bar: $y=0.55\%$. 200 bar: $\frac y{(1-y)^2}=1.106$: $y=40\%$. Bosch's tubes and catalyst, cooling the ammonia out, and sending the rest round again: in the end nearly all reacts.
+### Worked example 3: carbon monoxide
+CO holds on to haemoglobin 230 times as strongly as oxygen: $\frac{[\mathrm{HbCO}]}{[\mathrm{HbO_2}]}=230\,\frac{p_{CO}}{p_{O_2}}$. In a garage 0.1% of the air is CO (21% O₂). Which share of the blood is lost in the end, and what helps?
+Step 1. $230\cdot\frac{0.1}{21}=1.10$; share $\frac{1.10}{2.10}=52.3$%. Deadly.
+Step 2. Pure oxygen: more $p_{O_2}$ pushes the balance back. In a pressure chamber with 3 bar of O₂ half of the CO is out after about 25 minutes instead of five hours.
+Step 3. CO has no smell. A detector costs less than a dinner.
+### Worked example 4: how much is left?
+$\mathrm{A\rightleftharpoons B+C}$ in solution, $K=0.010$ mol/l, start 0.10 mol/l of A. How much falls apart? And at 0.0010 mol/l?
+Step 1. $\frac{x^2}{0.10-x}=0.010$: $x^2+0.010x-0.0010=0$, $x=0.0270$: 27%.
+Step 2. For 0.0010: $x=9.2\cdot10^{-4}$: 92%. **Thinning out** breaks things apart, since there are more pieces on that side.
+### Going deeper: bread and gas
+Fritz Haber got the first drops of ammonia to run out of his machine in Karlsruhe on a July day in 1909. Carl Bosch at BASF made a factory of it: twenty thousand trials to find the catalyst (iron with a little alumina and potash), and tubes that did not burst, since hydrogen creeps into steel and makes it brittle. In 1913 it ran. It gives bread to billions. In the war it gave explosives. Haber himself went to the front and directed the first great gas attack, at Ypres, on 22 April 1915. A few days after he came home his wife Clara, herself a doctor of chemistry, shot herself with his service pistol. The next morning he left for the eastern front. In 1918 he got the Nobel Prize, and many scientists were outraged. In 1933 the Nazis drove him out, for he was a Jew by birth; he died on the way, in a hotel in Basel. A poison against insects, developed in his institute, was later used in the gas chambers. Relatives of his died there. No other life shows so clearly that a reaction runs both ways.
+!exam Set up a table: **start, change, end**. Put the last line into $K$. If $K$ is small compared with the start, neglect $x$ against it, and then check that it was less than 5%.
+>>>
+F: \Delta G^\circ=-RT\ln K :: from energy to equilibrium
+F: \Delta G=\Delta G^\circ+RT\ln Q :: at any moment
+F: \ln\frac{K_2}{K_1}=-\frac{\Delta H^\circ}R\left(\frac1{T_2}-\frac1{T_1}\right) :: van 't Hoff
+F: K=\frac{[\mathrm C]^c[\mathrm D]^d}{[\mathrm A]^a[\mathrm B]^b} :: law of mass action
+W: "At equilibrium there is the same amount on both sides." Only the **speeds** are equal.
+W: "A catalyst moves the equilibrium." It brings it sooner, not elsewhere.
+W: Putting solids or water as a solvent into $K$.
+N: [1] $K$ for A ⇌ B is 4.0. Starting with 1 mol/l of A: how much B is there at the end, in mol/l? = 0.8 ~ 0.0032
+N: [2] $\Delta G^\circ=-17.1$ kJ at 298 K. Find $K$. Give your answer to 3 significant figures. = 994.18 ~ 0.6
+N: [2] $K=2.0\cdot10^{-5}$ at 298 K. Find $\Delta G^\circ$ in kJ/mol. Give your answer to 3 significant figures. = 26.8068 ~ 0.06
+N: [2] $\Delta H^\circ=50$ kJ. By which factor does $K$ grow from 298 to 308 K? Give your answer to 3 significant figures. = 1.92558 ~ 0.006
+N: [2] $K=100$ for A ⇌ B, $\Delta G^\circ=-11.4$ kJ. Now [A] $=0.001$, [B] $=1$. Find $\Delta G$ in kJ at 298 K. Give your answer to 3 significant figures. = 5.70446 ~ 0.006
+N: [2] $\mathrm{H_2+I_2\rightleftharpoons2HI}$, $K=50$, start 1 mol each in 1 l. How many moles of HI at the end? Give your answer to 3 significant figures. = 1.55904 ~ 0.006
+N: [2] $K=1.0\cdot10^{-6}$ for A ⇌ B + C, start 0.10 mol/l. Find [B] in mmol/l (neglect $x$). Give your answer to 3 significant figures. = 0.316228 ~ 0.0006
+N: [2] AgCl: $K=[\mathrm{Ag^+}][\mathrm{Cl^-}]=1.8\cdot10^{-10}$. Find [Ag⁺] in pure water in µmol/l. Give your answer to 3 significant figures. = 13.4164 ~ 0.06
+N: [2] And in salt water with 0.50 mol/l of Cl⁻, in nmol/l. = 0.36 ~ 0.0014
+C: [1] At equilibrium | nothing reacts any more | *forward and back are equally fast | all is used up | $K=1$ | It is a busy balance.
+C: [1] $\mathrm{N_2O_4\rightleftharpoons2NO_2}$ (brown). If you press the mixture together, in the end it | gets no change | *moves towards N₂O₄ | moves towards NO₂ | explodes | Fewer molecules.
+C: [2] You open a bottle of lemonade. It bubbles, because | it gets warm | *CO₂ above it is gone, and the dissolved gas follows | it is shaken | acid is made | Pressure off, balance moves.
+C: [2] Hens pant in summer and lay eggs with thin shells, because they | are tired | *breathe out CO₂, and carbonate in the blood falls | drink less | sweat | Farmers give them soda water.
+C: [2] Argon is pumped into a closed vessel with N₂, H₂ and NH₃ (same volume). The equilibrium | moves to NH₃ | *does not move | moves to N₂ | stops | Its partners keep their pressures.
+C: [2] A reaction gives off heat. At a higher temperature its $K$ | grows | *falls | stays | becomes zero at once | It flees from the heat.
+C: [2] Stalactites grow where water drips, because | lime is heavy | *CO₂ escapes and lime comes out | it freezes | bacteria build | $\mathrm{Ca^{2+}+2HCO_3^-\rightleftharpoons CaCO_3+CO_2+H_2O}$.
+X: [2] A ⇌ B has the constant $K$. Which share of all is B at equilibrium? (in K) = K/(1+K)
+X: [2] A dissociates to B + C with small $K$, start $c$. Find $x$ approximately. (in K,c) = sqrt(K*c)
+Q: [4] Explain the conditions of the Haber process: 450 °C, 200 bar, iron, and taking out the ammonia.
++ exothermic: low temperature would favour it, but too slow: compromise :: slow|comprom|exotherm|rate
++ pressure: four molecules become two :: four|4|fewer|less gas
++ catalyst: faster, same $K$ :: catal|faster
++ taking it out moves it further :: remov|taking|cool|out
+A: The reaction gives off heat, so cold would favour ammonia, but then it is far too slow even with a catalyst. 450 °C is a compromise. Pressure favours the side with fewer molecules (4 to 2). Iron lowers the barrier, without changing $K$. The ammonia is cooled out as a liquid; so $Q$ stays below $K$, and the rest goes round again.
+Q: [3] Show that $\Delta G^\circ=0$ does not mean that nothing happens.
++ $\Delta G^\circ=0$ gives $K=1$ :: K=1|K = 1
++ $\Delta G=RT\ln Q$ decides :: Q|RT
++ pure A turns into half B :: half|50|mix
+A: $\Delta G^\circ=0$ means $K=1$. What drives the reaction is $\Delta G=\Delta G^\circ+RT\ln Q=RT\ln Q$. If you start with A alone, $Q=0$ and $\Delta G$ is very negative: it runs until half (for A ⇌ B) has turned into B.
+
+
+== pc-2-1
+S: Your stomach is a bag of hydrochloric acid that could dissolve a razor blade. Your blood must stay between pH 7.35 and 7.45. A step to 6.9, and you are dead. You eat lemons, run until your legs burn, and it does not move. A chemistry of great cleverness stands behind this, and it can be written down in one line.
+<<<
+## Protons change hands
+!def Brønsted | An **acid** gives a proton H⁺ away, a **base** takes it. $\mathrm{HA+H_2O\rightleftharpoons H_3O^++A^-}$, $K_a=\frac{[\mathrm{H_3O^+}][\mathrm{A^-}]}{[\mathrm{HA}]}$. $\mathrm{pH}=-\log_{10}[\mathrm{H_3O^+}]$, $\mathrm pK_a=-\log_{10}K_a$.
+!thm Water | $[\mathrm{H_3O^+}][\mathrm{OH^-}]=10^{-14}$ at 25 °C. So pH + pOH = 14, and $\mathrm pK_a+\mathrm pK_b=14$ for a pair.
+### Worked example 1: strong and weak
+Find the pH of 0.10 mol/l (a) hydrochloric acid, (b) vinegar acid, p$K_a$ 4.76, (c) ammonia (p$K_a$ of NH₄⁺ 9.25).
+Step 1. (a) all protons free: pH 1.0.
+Step 2. (b) $x=\sqrt{K_ac}=\sqrt{1.74\cdot10^{-5}\cdot0.1}=1.32\cdot10^{-3}$: pH $2.88$. Only 1.3% have let go.
+Step 3. (c) $\mathrm pK_b=4.75$, $[\mathrm{OH^-}]=1.33\cdot10^{-3}$, pH 11.1.
+!thm Weak acid | $\mathrm{pH}\approx\frac12(\mathrm pK_a-\log c)$.
+### Worked example 2: a trap
+What is the pH of $10^{-8}$ mol/l of hydrochloric acid? Not 8: an acid cannot be basic!
+Step 1. Water gives protons too: $h=10^{-8}+\frac{10^{-14}}h$.
+Step 2. $h^2-10^{-8}h-10^{-14}=0$: $h=1.05\cdot10^{-7}$.
+Step 3. pH $=6.98$.
+## Buffers
+!thm Henderson and Hasselbalch | $\mathrm{pH}=\mathrm pK_a+\log_{10}\frac{[\mathrm A^-]}{[\mathrm{HA}]}$.
+### Proof
+Take the logarithm of $K_a$. $\blacksquare$
+!key A mixture of a weak acid and its base is a **buffer**. If acid comes, A⁻ catches it; if base comes, HA gives. Only the **ratio** moves, and the pH only by its logarithm. It works within about one unit of p$K_a$.
+### Worked example 3: one drop
+Into 1 litre goes 0.01 mol of HCl: (a) pure water, (b) a buffer of 0.10 mol acetic acid and 0.10 mol acetate.
+Step 1. (a) from 7 to 2: a hundred thousand times as many protons.
+Step 2. (b) before 4.76. After: $\frac{0.09}{0.11}$: $4.76-0.087=4.67$.
+### Worked example 4: your blood
+$\mathrm{CO_2+H_2O\rightleftharpoons HCO_3^-+H^+}$, p$K_a$ 6.1. Normal: 24 mmol/l of HCO₃⁻, 1.2 mmol/l of CO₂. Find the pH. A runner's muscles pour 4 mmol/l of acid into it. Find the pH (a) in a closed vessel, (b) if the lungs keep CO₂ at 1.2, (c) if they breathe it down to 1.0.
+Step 1. $6.1+\log20=7.40$.
+Step 2. (a) $6.1+\log\frac{20}{5.2}=6.69$. Dead.
+Step 3. (b) $6.1+\log\frac{20}{1.2}=7.32$. (c) $6.1+\log\frac{20}{1.0}=7.40$: normal.
+Step 4. An **open** buffer. That is why you pant after a sprint: not mainly for oxygen, but to blow the acid out.
+!fig {"t":"chart","x":[0,42],"y":[0,14],"h":300,"lx":"ml of NaOH","ly":"pH","xt":[[12.5,"half"],[25,"all"]],"yt":[[4.76,"4.76"],[7,"7"],[12,"12"]],"c":[{"f":"4.76+log(x/(25-x))/2.302585","from":0.45,"to":24.94,"col":"t","lab":"vinegar","at":9,"dx":0,"dy":-20},{"p":[[24.94,7.38],[25,8.73],[25.06,10.1]],"col":"t"},{"f":"14+log(0.1*(x-25)/(25+x))/2.302585","from":25.06,"to":41,"col":"t"},{"f":"-log(0.1*(25-x)/(25+x))/2.302585","to":24.94,"col":"red","lab":"strong acid","at":8,"dx":0,"dy":-12},{"p":[[24.94,3.9],[25,7],[25.06,10.1]],"col":"red"}],"pts":[{"x":12.5,"y":4.76,"lab":"buffer","dx":6,"dy":18}]} | Vinegar and hydrochloric acid, 25 ml of 0.1 mol/l each, and one base. At half way pH = pKa: so it can be read off.
+### Worked example 5: which form gets through?
+Aspirin has p$K_a$ 3.5. Only the form without charge passes through skin and cell walls. Which share is uncharged in the stomach (pH 1.5) and in the blood (7.4)?
+Step 1. $\frac{[\mathrm A^-]}{[\mathrm{HA}]}=10^{-2}$: 99% uncharged.
+Step 2. Blood: $10^{3.9}$: 0.013%. What has got through is caught there.
+Step 3. For an overdose doctors make the urine basic. Then the drug stays charged in it and cannot slip back.
+## The order of sourness
+!key An acid is strong if its base is happy: charge on a large atom (HI > HF), on an electron-greedy one (HF > H₂O), spread by resonance (acetic acid > alcohol), or pulled by neighbours (CF₃COOH p$K_a$ 0.5 against 4.8). p$K_a$: HCl −7, H₃O⁺ 0, lemon 3.1, vinegar 4.8, carbonic 6.1, ammonium 9.3, alcohol 16, methane 50.
+### Going deeper: what a brewery gave to science
+Søren Sørensen ran the laboratory of the Carlsberg brewery in Copenhagen. Beer is made by enzymes, and enzymes are fussy about acid. In 1909 he was tired of writing 0.0000001 mol/l, and proposed to write just the 7. That is the whole invention of the pH, and hardly any other number is used so often. But a logarithm hides things. A pH that goes from 8.2 to 8.1 sounds like nothing. It has happened to the oceans since 1800, because a quarter of our CO₂ went into them. It means 26% more protons. And these grab the carbonate that corals, mussels and tiny snails need for their shells. The oceans are still slightly basic; they are not "acid". But the life in them has not known a change of this speed for many millions of years. A small number behind a point, and a wide sea.
+!exam First ask: what is mainly in the vessel **after** the fast reaction? Strong acid left? Then count it. Weak acid and its base? Henderson. Only the base? It makes the solution basic.
+>>>
+F: \mathrm{pH}=-\log_{10}[\mathrm{H_3O^+}] :: definition
+F: \mathrm{pH}\approx\frac12(\mathrm pK_a-\log c) :: weak acid alone
+F: \mathrm{pH}=\mathrm pK_a+\log\frac{[\mathrm A^-]}{[\mathrm{HA}]} :: buffer
+F: [\mathrm{H_3O^+}][\mathrm{OH^-}]=10^{-14} :: water, 25 °C
+W: "Weak" and "dilute" mean different things.
+W: The end of a titration of vinegar is not at pH 7 but near 8.7.
+W: Turning the fraction in Henderson's formula round. More base, higher pH.
+N: [1] $[\mathrm{H_3O^+}]=2.5\cdot10^{-4}$. Find the pH. Give your answer to 3 significant figures. = 3.60206 ~ 0.006
+N: [1] pH 3 against pH 5: how many times as many protons? = 100 ~ 0.4
+N: [2] 0.010 mol/l NaOH: find the pH. = 12 ~ 0.048
+N: [2] Lactic acid, p$K_a$ 3.86, 0.10 mol/l. Find the pH (short formula). = 2.43 ~ 0.0097
+N: [2] 0.20 mol/l acetate and 0.10 mol/l acetic acid (4.76): find the pH. Give your answer to 3 significant figures. = 5.06103 ~ 0.006
+N: [2] Which ratio of base to acid gives pH 7.4 with phosphate, p$K_a$ 7.2? Give your answer to 3 significant figures. = 1.58489 ~ 0.006
+N: [2] A patient has 12 mmol/l HCO₃⁻ and 1.2 mmol/l CO₂. Find the pH of the blood. = 7.1 ~ 0.028
+N: [2] 20 ml of an acid need 32 ml of 0.125 mol/l NaOH. Find the concentration of the acid in mol/l. = 0.2 ~ 0.0008
+N: [2] Sodium acetate 0.050 mol/l alone (p$K_b$ 9.24): find the pH. Give your answer to 3 significant figures. = 8.72949 ~ 0.006
+C: [1] The stronger the acid, the | larger p$K_a$ | *smaller p$K_a$ | larger the pH | weaker its smell | $-\log$.
+C: [1] A buffer contains | a strong acid | only water | *a weak acid and its base | two salts | One catches, one gives.
+C: [2] Lemon juice on fish takes away the smell, because | it smells stronger | *amines become charged salts, which do not evaporate | it cooks the fish | it dissolves fat | $\mathrm{R_3N+H^+}$.
+C: [2] A person who breathes too fast out of fear gets tingling fingers, because | too much oxygen | *CO₂ falls and the blood gets too basic | too little sugar | cold | Then calcium binds elsewhere.
+C: [2] At pH $=\mathrm pK_a+2$, about how much of the acid still has its proton? | 50% | 10% | *1% | 0 | $10^{-2}$.
+C: [2] HF is weaker than HCl, but dangerous, because | it is hotter | *it slips through the skin uncharged and binds calcium | it burns | it is a gas only | Weak is not harmless.
+C: [2] Neutral water at 60 °C has pH 6.5. It is | acid | *neutral: as many H₃O⁺ as OH⁻ | basic | impure | $K_w$ grows with temperature.
+X: [2] A weak acid $K$, concentration $c$, let go a share $a$. Find $K$ exactly from $a$ and $c$. (in a,c) = a^2*c/(1-a)
+X: [2] Which share of an acid is **without** its proton, when $x=\mathrm{pH}-\mathrm pK_a$? (in x) = 10^x/(1+10^x)
+Q: [4] 25 ml of 0.10 mol/l acetic acid (p$K_a$ 4.76) are titrated with 0.10 mol/l NaOH. Find the pH after 12.5 and after 25 ml.
++ half: pH = p$K_a$ = 4.76 :: 4.76
++ at 25 ml only acetate, 0.050 mol/l :: 0.05|acetate
++ $[\mathrm{OH^-}]=\sqrt{K_bc}=5.4\cdot10^{-6}$ :: 5.4|5.3|sqrt|K_b
++ pH 8.7 :: 8.7
+A: After 12.5 ml half of the acid has become acetate: pH $=\mathrm pK_a=4.76$. After 25 ml there is only acetate, 2.5 mmol in 50 ml, 0.050 mol/l. $K_b=10^{-9.24}$, $[\mathrm{OH^-}]=\sqrt{5.75\cdot10^{-10}\cdot0.050}=5.4\cdot10^{-6}$, pOH 5.27, pH 8.73.
+Q: [3] Why is the system of CO₂ and hydrogen carbonate a good buffer for the blood, although its p$K_a$ of 6.1 lies far from 7.4?
++ CO₂ can be breathed out: open system :: open|breath|lung
++ kidneys control HCO₃⁻ :: kidney
++ so both partners are set, not used up :: control|constant|adjust|used|partner
+A: In a closed vessel it would be poor. But the body is open: the lungs blow off the CO₂ that arises, within minutes, and the kidneys make or excrete hydrogen carbonate, within days. So both partners in the ratio are held in place.
+
+
+== pc-2-2
+S: Push a nail and a copper coin into a lemon, and you have a battery. Many people think that the lemon gives the power. It does not. The nail burns, slowly, without a flame, and its electrons take the long way round through your wire. In 1800 this discovery gave humanity something it had never had: a current that does not stop.
+<<<
+## Electrons take a detour
+!def Redox | **Oxidation**: electrons are given away. **Reduction**: they are taken. In a **galvanic cell** both happen in different places. **Anode**: oxidation (in a battery the minus pole). **Cathode**: reduction.
+!thm Standard potentials | $E^\circ$ for "+ electrons →", measured against hydrogen (0 V): Li⁺ −3.04, Zn²⁺ −0.76, Fe²⁺ −0.44, H⁺ 0.00, Cu²⁺ +0.34, O₂/H₂O +1.23, Cl₂ +1.36, F₂ +2.87. Voltage of a cell: $E^\circ=E^\circ_{cathode}-E^\circ_{anode}$.
+!fig {"t":"draw","h":250,"e":["box 60 110 120 110 blue |","box 300 110 120 110 blue |","poly 106 60 130 60 130 190 106 190 ink","poly 350 60 374 60 374 190 350 190 gold","path 118 60 118 26 222 26 ink","path 258 26 362 26 362 60 ink","ring 240 26 18 t |V","arrow 140 14 200 14 red","text 170 40 red |electrons","path 158 150 158 88 322 88 322 150 dim","text 240 74 dim |salt bridge","text 78 88 ink |Zn","text 402 88 gold |Cu","text 82 236 ink |zinc goes into solution","text 366 236 ink |copper comes out"]} | Daniell's cell. Zinc gives two electrons to copper, but only through the wire.
+### Worked example 1: Daniell
+Find the voltage of Zn | Zn²⁺ || Cu²⁺ | Cu, and the energy from 10 g of zinc (65.4 g/mol).
+Step 1. $0.34-(-0.76)=1.10$ V.
+Step 2. $\frac{10}{65.4}\cdot2\cdot96\,485=29.5$ kC.
+Step 3. $W=QE=32.5$ kJ. If you put zinc straight into the copper solution, the same comes out as heat.
+!thm Volts and Gibbs | $\Delta G=-nFE$, with $F=96\,485$ C/mol. So $\ln K=\frac{nFE^\circ}{RT}$.
+### Proof
+The greatest electrical work is charge times voltage, $nFE$, and it is $-\Delta G$. $\blacksquare$
+!thm Nernst | $E=E^\circ-\frac{RT}{nF}\ln Q$; at 25 °C $E=E^\circ-\frac{0.0592}n\log_{10}Q$.
+### Proof
+Divide $\Delta G=\Delta G^\circ+RT\ln Q$ by $-nF$. $\blacksquare$
+### Worked example 2: why batteries die suddenly
+A Daniell cell begins with 1 mol/l on both sides. Find the voltage when 99% of the copper is used up.
+Step 1. $[\mathrm{Cu^{2+}}]=0.01$, $[\mathrm{Zn^{2+}}]=1.99$. $Q=199$.
+Step 2. $E=1.10-0.0296\cdot2.30=1.03$ V.
+Step 3. Hardly less! The voltage shows nothing for a long time and then falls off a cliff. Your phone has to **count** the charge to know how full it is.
+### Worked example 3: a nerve and a pH meter
+(a) Inside a nerve cell there are 140, outside 5 mmol/l of K⁺. Which voltage does this make at 37 °C? (b) By how much does the voltage of a pH meter change for one unit?
+Step 1. (a) $\frac{RT}F\ln\frac5{140}=26.7\cdot(-3.33)=-89.1$ mV. Your thoughts are a concentration cell.
+Step 2. (b) $n=1$: 59.2 mV. A thin glass skin does the measuring.
+## Backwards: electrolysis
+!thm Faraday | The mass set free is $m=\frac{It}{nF}M$.
+### Worked example 4: aluminium
+$\mathrm{Al^{3+}+3e^-\to Al}$ at 4.2 V. Find the energy for 1 kg, and for a can of 14 g.
+Step 1. $\frac{1000}{26.98}\cdot3\cdot96\,485=1.073\cdot10^7$ C.
+Step 2. $\cdot\,4.2$ V $=45$ MJ $=12.5$ kWh; for a can 0.18 kWh.
+Step 3. Melting old cans takes a twentieth. Around 1855 aluminium was dearer than gold: Napoleon III, it is said, gave it to his best guests, and the others had to eat with gold.
+!key **Rust** is a battery too: at one place iron gives electrons, at another, under a drop of water, oxygen takes them. Salt makes the way easy. A piece of **zinc** on a ship's hull gives its electrons first: it dies so that the ship lives.
+### Worked example 5: a lithium cell
+$\mathrm{LiC_6\to Li^+}$ and $\mathrm{CoO_2}$ with 3.7 V. How much charge can 1 g of carbon hold (LiC₆), in mAh? And why lithium?
+Step 1. $\frac{F}{6\cdot12.01}=1339$ C/g $=372$ mAh/g.
+Step 2. Lithium gives its electron most readily of all metals (−3.04 V) and weighs least: 6.9 g for each mole of electrons. Lead needs 104 g.
+Step 3. Lithium ions slip between the layers of carbon like letters into pigeonholes and out again, a thousand times. Metallic lithium would grow needles, and these pierce the wall: fire.
+### Going deeper: the frog that started it all
+In the 1780s Luigi Galvani, an anatomist in Bologna, hung frogs' legs with copper hooks on an iron railing. They twitched. He was sure that he had found the electricity of life itself, and people began to dream of waking the dead; Mary Shelley had heard of it when she wrote *Frankenstein*. Alessandro Volta did not believe a word. The leg, he said, is only a very fine meter. The electricity comes from the two **metals**. To prove it he left the frog out. He piled up discs of silver and zinc with cloths soaked in salt water between them, and got shocks from it. That was the battery, in 1800. So Volta had won. Yet Galvani had not been wrong either: nerves do work with electricity, as example 3 shows, only nobody could measure it for another half century. Two men argued about the same frog. Out of one half of the truth came the electric age, out of the other the science of the brain.
+!exam Never multiply $E^\circ$ when you multiply an equation. Voltage is energy **per charge**. But $\Delta G=-nFE$ does grow with $n$.
+>>>
+F: E^\circ=E^\circ_{cathode}-E^\circ_{anode} :: voltage of a cell
+F: \Delta G=-nFE :: volts and energy
+F: E=E^\circ-\frac{0.0592}n\log_{10}Q :: Nernst at 25 °C
+F: m=\frac{ItM}{nF} :: Faraday
+W: "The lemon gives the energy." The metal does.
+W: Doubling $E^\circ$ with the equation.
+W: Thinking that electrons swim through the solution. There ions wander.
+N: [1] Find $E^\circ$ of a cell of iron and copper in V. = 0.78 ~ 0.0031
+N: [2] Find $\Delta G^\circ$ for the Daniell cell in kJ. Give your answer to 3 significant figures. = -212.267 ~ 0.6
+N: [2] Find $\log_{10}K$ for it (use 0.0592). Give your answer to 3 significant figures. = 37.1622 ~ 0.06
+N: [2] Two silver electrodes in 1.0 and 0.0010 mol/l Ag⁺: find the voltage in V. Give your answer to 3 significant figures. = 0.1776 ~ 0.0006
+N: [2] 2.0 A flow for an hour through a copper bath. How many g of copper ($M=63.55$) come out? Give your answer to 3 significant figures. = 2.37115 ~ 0.006
+N: [2] A fuel cell H₂ + ½O₂ → H₂O, $\Delta G=-237.1$ kJ, $n=2$. Find the voltage in V. Give your answer to 3 significant figures. = 1.22869 ~ 0.006
+N: [2] A phone battery holds 4000 mAh at 3.8 V. Find its energy in kJ. Give your answer to 3 significant figures. = 54.72 ~ 0.06
+N: [2] How long in minutes must 5.0 A flow to split 9.0 g of water (18.0 g/mol, 2 electrons)? Give your answer to 3 significant figures. = 321.617 ~ 0.6
+N: [2] A hydrogen electrode in pH 7 water: find its potential in V. Give your answer to 3 significant figures. = -0.4144 ~ 0.0006
+C: [1] At the anode there is always | reduction | *oxidation | a plus | a gas | An ox and red cat.
+C: [1] Which metal protects iron by giving itself? | copper | tin | *zinc | silver | More negative $E^\circ$.
+C: [2] A tin can with a scratch rusts faster than plain iron, because | tin is thin | *tin holds electrons better, so the iron gives them | tin is wet | paint is missing | Zinc would do the opposite.
+C: [2] Biting on foil with a filling hurts, since | foil is sharp | *aluminium, amalgam and spit make a cell | it is cold | the tooth moves | Short circuit through the nerve.
+C: [2] What happens in the salt bridge? | electrons flow | *ions wander and keep both sides neutral | copper flows | nothing | Without it the current stops at once.
+C: [2] In an empty Daniell cell | $E^\circ=0$ | *$E=0$ and $Q=K$ | $K=0$ | all zinc is gone | Equilibrium.
+C: [2] In electrolysis of salt water you get chlorine rather than oxygen, although 1.23 < 1.36, because | the table is wrong | *oxygen needs a large extra voltage, it is slow | salt is acid | chlorine is heavier | Overpotential.
+X: [2] The current $I$ flows for the time $t$; ions with charge $z$, molar mass $M$. Find the mass ($F$ given). (in I,t,z,M,F) = I*t*M/(z*F)
+X: [2] A cell with the same metal on both sides, concentrations $a$ (cathode) and $b$, $n$ electrons, $r=\frac{RT}F$. Find $E$. (in a,b,n,r) = r*ln(a/b)/n
+Q: [4] Will copper dissolve in hydrochloric acid? In nitric acid ($E^\circ(\mathrm{NO_3^-/NO})=+0.96$ V)? Decide with potentials.
++ H⁺ to H₂: 0.00, copper 0.34 :: 0.34|0.00
++ $0-0.34<0$: no :: no|negative|-0.34
++ $0.96-0.34=0.62>0$: yes :: 0.62
++ the nitrate, not H⁺, takes the electrons :: nitrate|NO
+A: With hydrochloric acid only H⁺ can take electrons: $E=0.00-0.34=-0.34$ V, so no. In nitric acid nitrate takes them: $E=0.96-0.34=+0.62$ V, so yes, with brown fumes (NO turns to NO₂ in air).
+Q: [3] Why do cars rust faster by the sea, and what does a coat of zinc do even where it is scratched?
++ salt makes the water conduct, the circuit closes easily :: conduct|circuit|ions|salt
++ zinc is more negative, gives electrons first :: electron|negative|first|sacrific
++ the iron stays a cathode :: cathode|protected|not oxid
+A: Rusting is a cell: iron gives electrons here, oxygen takes them there, and ions must wander between. Salt water conducts well, so it goes faster. Zinc has a more negative potential (−0.76 against −0.44 V): it dissolves in place of the iron, which becomes the cathode, even at a scratch.
+
+
+== pc-3-1
+S: Milk turns sour in a day on the table and in a week in the fridge. An egg takes ten minutes at 100 °C and never gets hard at 60 °C. Ten degrees make chemistry about twice as fast, and that holds for milk, for fireflies, for ants on a hot road, and for your watch battery. Why just double?
+<<<
+## Laws of speed
+!def Rate law | $v=-\frac{d[\mathrm A]}{dt}=k[\mathrm A]^m[\mathrm B]^n$. The **orders** $m,n$ must be measured. They need **not** be the numbers in the equation.
+!thm Three laws | **Order 0:** $[\mathrm A]=[\mathrm A]_0-kt$. **Order 1:** $[\mathrm A]=[\mathrm A]_0e^{-kt}$, $t_{1/2}=\frac{\ln2}k$, always the same. **Order 2:** $\frac1{[\mathrm A]}=\frac1{[\mathrm A]_0}+kt$, $t_{1/2}=\frac1{k[\mathrm A]_0}$.
+### Proof
+Order 2: $\int\frac{d[\mathrm A]}{[\mathrm A]^2}=-\int k\,dt$, so $-\frac1{[\mathrm A]}+\frac1{[\mathrm A]_0}=-kt$. $\blacksquare$
+!fig {"t":"chart","x":[0,4.2],"y":[0,1.1],"h":280,"lx":"time","ly":"amount left","xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"]],"yt":[[0.25,"¼"],[0.5,"½"],[1,"1"]],"c":[{"f":"1-0.5*x","to":2,"col":"blue","lab":"order 0","at":1.75,"dx":-34,"dy":10},{"f":"exp(-0.6931*x)","col":"t","lab":"order 1","at":2.6,"dx":-6,"dy":22},{"f":"1/(1+x)","col":"red","lab":"order 2","at":3.2,"dx":0,"dy":-14}]} | All three have lost half after the first unit of time. Then they part.
+### Worked example 1: from a table to a law
+Start rates for A + B: [A] 0.1, [B] 0.1: 2.0; 0.2, 0.1: 8.0; 0.1, 0.3: 6.0 (in $10^{-4}$ mol/l s). Find law and $k$.
+Step 1. A doubled: 4 times, $m=2$. B tripled: 3 times, $n=1$.
+Step 2. $k=\frac{2.0\cdot10^{-4}}{0.01\cdot0.1}=0.2$ l²/mol² s.
+### Worked example 2: a medicine
+A painkiller leaves the blood by order 1 with $t_{1/2}=2.5$ h. After 1 g the level is 12 mg/l; it works above 4 mg/l. When is the next tablet due? What is different with alcohol (order 0, 0.15 g/l per hour)?
+Step 1. $t=\frac{\ln3}{\ln2}\cdot2.5=3.96$ h.
+Step 2. Alcohol: the enzyme is full, so it works at one constant speed. From 1.2 g/l it takes 8 h, and neither coffee nor a shower changes this.
+Step 3. Twice as much of the painkiller: 2.5 h more. Twice as much alcohol: twice the time.
+### Worked example 3: how old is the mummy?
+¹⁴C: half-life 5730 years. A cloth has 67% of the ¹⁴C of living plants.
+Step 1. $t=\frac{5730}{\ln2}\ln\frac1{0.67}=3310$ years.
+## Heat
+!thm Arrhenius (1889) | $k=Ae^{-E_a/RT}$. $E_a$: the **activation energy**, the height of the hill. A plot of $\ln k$ against $\frac1T$ is a straight line with the slope $-\frac{E_a}R$.
+### Proof
+(Idea.) By Boltzmann the share of collisions with at least the energy $E_a$ is $e^{-E_a/RT}$. $A$ counts collisions in the right position. $\blacksquare$
+### Worked example 4: why double?
+$E_a=50$ kJ/mol. By which factor does $k$ grow from 25 to 35 °C? And for 100 kJ/mol?
+Step 1. $\frac{E_a}R\left(\frac1{298}-\frac1{308}\right)=6014\cdot1.09\cdot10^{-4}=0.655$: factor $1.92$.
+Step 2. 100 kJ/mol: 3.7. "Double" is just the rule for hills that we notice. Lower ones are over at once, higher ones never begin.
+Step 3. The share of molecules above the hill: $e^{-20}=2\cdot10^{-9}$. Two in a billion do all the work.
+### Worked example 5: the cook on the mountain
+Egg white hardens with $E_a\approx400$ kJ/mol (a big folded molecule). At 100 °C an egg takes 8 minutes in the water; how much slower does the reaction itself run at 90 °C (3000 m)?
+Step 1. $\frac{400\,000}{8.314}\left(\frac1{363}-\frac1{373}\right)=3.55$.
+Step 2. Factor $34.8$. (The egg must also get warm inside, which takes most of the time, so in truth it is a few minutes more.)
+Step 3. A pressure cooker at 120 °C does it the other way round.
+### Going deeper: the crickets know
+In 1897 an American physicist, Amos Dolbear, published a short paper: "The cricket as a thermometer". The rule, as it is told today: count the chirps in 14 seconds, add 40, and you have the temperature in Fahrenheit. It works, to about a degree. A cricket has no warm blood; its muscles are chemistry, and chemistry goes with the temperature. The Harvard astronomer Harlow Shapley did the same with ants. He sat in the hills beside his telescope in California, in the 1920s, with a stopwatch, and measured how fast they ran past a crack in a wall. Cold: a few millimetres a second; hot: six centimetres. From the pace of the ants he could tell the temperature to a degree. If you draw the logarithm of their speed against $\frac1T$, you get a straight line, with the slope of an ordinary chemical reaction, some 50 kJ/mol. Somewhere in each ant sits one slow step, a single hill, and she runs no faster than molecules get over it.
+!exam Order from data: draw. $[\mathrm A]$ straight: 0. $\ln[\mathrm A]$ straight: 1. $\frac1{[\mathrm A]}$ straight: 2. And for Arrhenius use kelvin and J.
+>>>
+F: [\mathrm A]=[\mathrm A]_0e^{-kt},\ t_{1/2}=\frac{\ln2}k :: first order
+F: \frac1{[\mathrm A]}=\frac1{[\mathrm A]_0}+kt :: second order
+F: k=Ae^{-E_a/RT} :: Arrhenius
+F: \ln\frac{k_2}{k_1}=\frac{E_a}R\left(\frac1{T_1}-\frac1{T_2}\right) :: two temperatures
+W: Reading the orders off the chemical equation.
+W: Putting °C into Arrhenius.
+W: Forgetting that $k$ has different units for different orders.
+N: [1] Order 1, $k=0.020$ per s. Find the half-life in s. Give your answer to 3 significant figures. = 34.6574 ~ 0.06
+N: [2] After how many half-lives is less than 1% left (exact number)? Give your answer to 3 significant figures. = 6.64386 ~ 0.006
+N: [2] Order 2, $k=0.50$ l/mol s, $[\mathrm A]_0=0.20$. Find [A] after 30 s in mol/l. = 0.05 ~ 0.0002
+N: [2] The rate becomes 8 times as large when [A] is doubled. Find the order. = 3 ~ 0.012
+N: [2] $k$ doubles from 300 to 310 K. Find $E_a$ in kJ/mol. Give your answer to 3 significant figures. = 53.5943 ~ 0.06
+N: [2] $E_a=75$ kJ/mol: by which factor is milk slower to sour at 4 °C than at 25 °C? Give your answer to 3 significant figures. = 9.90026 ~ 0.006
+N: [2] A blood level falls from 80 to 20 in 6 h by order 1. Find the half-life in h. = 3 ~ 0.012
+N: [2] $E_a=100$ kJ/mol. Which share of collisions has enough energy at 500 K, in units of $10^{-11}$? Give your answer to 3 significant figures. = 3.57022 ~ 0.006
+N: [2] Order 0: 0.60 mol/l falls by 0.040 mol/l each minute. When is all gone, in min? = 15 ~ 0.06
+C: [1] A half-life that is always the same belongs to order | 0 | *1 | 2 | 3 | Like radioactivity.
+C: [1] The rate goes up with temperature mainly, because | there are more collisions | *many more collisions have enough energy | molecules get larger | $E_a$ falls | 10 K give only 2% more collisions.
+C: [2] A log burns slowly, sawdust in air explodes, because | dust is drier | *far more surface touches the air | dust is hotter | wood is heavy | Flour mills have blown up.
+C: [2] A tablet that slowly lets out its drug aims at order | *0 | 1 | 2 | 3 | The same amount each hour.
+C: [2] The rate does not depend on [B] at all, although B is used up. So B | is a catalyst | *comes in only after the slow step | is not needed | is water | Order zero in B.
+C: [2] On an Arrhenius plot two reactions have lines with different slopes. The steeper one | is always faster | *reacts more strongly to heat | has a smaller $E_a$ | is of order 2 | So temperature can choose the product.
+C: [2] A firefly blinks faster on warm nights, since | it sees better | *its light is made by a chemical reaction | it is afraid | air is thinner | Like the crickets.
+X: [2] Order 1 with $k$: find the time after which only a share $x$ is left. (in k,x) = -ln(x)/k
+X: [2] Order 2: find the time until only a third is left, with $k$ and $a=[\mathrm A]_0$. (in k,a) = 2/(k*a)
+Q: [4] The amounts are 1.00, 0.62, 0.45, 0.35 mol/l at 0, 10, 20, 30 min. Which order is it? Find $k$.
++ test $\ln$: −0.478, −0.799, −1.05: not straight :: ln|log|not straight
++ test $\frac1{[\mathrm A]}$: 1.00, 1.61, 2.22, 2.86 :: 1.61|2.22|2.86
++ steps equal: order 2 :: 2|second
++ $k\approx0.062$ l/mol min :: 0.06
+A: $\frac1{[\mathrm A]}$: 1.00, 1.61, 2.22, 2.86. The steps are 0.61, 0.61, 0.64: a straight line. Order 2, with $k\approx\frac{1.86}{30}=0.062$ l/mol min. (The logarithm falls by 0.48, 0.32, 0.25: not straight.)
+Q: [3] Explain why ten degrees double many rates although molecules then move only 2% faster.
++ only molecules above $E_a$ react :: above|enough|E_a|barrier
++ the share is $e^{-E_a/RT}$, the thin end of the distribution :: share|exponent|tail|e^
++ this thin end grows strongly :: double|grows|strong
+A: Only the few molecules with an energy above $E_a$ react. They are the thin end of the energy distribution, a share of $e^{-E_a/RT}$. With $E_a=50$ kJ/mol the exponent is −20. A change of 3% in it is 0.65, and $e^{0.65}=1.9$.
+
+
+== pc-3-2
+S: On 6 May 1937 the airship *Hindenburg* burnt in half a minute. Hydrogen and oxygen can lie side by side in a jar for a thousand years. One spark, and it is over in milliseconds. And a hole over the South Pole was eaten by a gas that nobody had thought dangerous, because a single atom of it can do the same thing a hundred thousand times.
+<<<
+## One step at a time
+!def Mechanism | Most reactions go in small steps in which one or two particles take part. For such an **elementary** step, and only for it, the orders are the numbers of particles. The **slowest** step sets the pace.
+!thm Steady state | A short-lived in-between $X$ hardly piles up: set $\frac{d[X]}{dt}\approx0$.
+### Worked example 1: ozone falls apart
+$\mathrm{O_3\rightleftharpoons O_2+O}$ (forward $k_1$, back $k_{-1}$), $\mathrm{O+O_3\to2O_2}$ ($k_2$). Find the rate at which O₃ goes.
+Step 1. $[\mathrm O]$: $k_1[\mathrm{O_3}]=k_{-1}[\mathrm{O_2}][\mathrm O]+k_2[\mathrm O][\mathrm{O_3}]$.
+Step 2. $[\mathrm O]=\frac{k_1[\mathrm{O_3}]}{k_{-1}[\mathrm{O_2}]+k_2[\mathrm{O_3}]}$. Rate $2k_2[\mathrm O][\mathrm{O_3}]=\frac{2k_1k_2[\mathrm{O_3}]^2}{k_{-1}[\mathrm{O_2}]+k_2[\mathrm{O_3}]}$.
+Step 3. If there is much O₂: $\propto\frac{[\mathrm{O_3}]^2}{[\mathrm{O_2}]}$. Order −1 in a **product**: more oxygen makes it slower. No single equation would have told you.
+## The pass
+!def Transition state | The highest point on the lowest road from start to end. It lives for about $10^{-13}$ s. $\Delta H=E_a(\text{forward})-E_a(\text{back})$.
+!thm Eyring (1935) | $k=\frac{k_BT}he^{-\Delta G^\ddagger/RT}$. At 25 °C $\frac{k_BT}h=6.2\cdot10^{12}$ per s: the fastest that anything can go over a pass.
+### Worked example 2: heights to remember
+Which $\Delta G^\ddagger$ gives a half-life of (a) one second, (b) one day, (c) a thousand years, at 25 °C?
+Step 1. $\Delta G^\ddagger=RT\ln\frac{6.2\cdot10^{12}\,t_{1/2}}{\ln2}$.
+Step 2. (a) $2.479\cdot29.8=73.9$ kJ/mol. (b) 102. (c) $134$ kJ/mol.
+Step 3. So between "at once" and "never" lie just 60 kJ/mol, the strength of three hydrogen bonds. All of life plays in this narrow band.
+!thm Catalyst | It opens another road with a lower pass, and comes out unchanged. $\Delta G$ and $K$ stay. The way back gets faster by the same factor.
+!fig {"t":"chart","x":[0,10],"y":[0,1.25],"h":280,"lx":"the way","ly":"energy","c":[{"f":"0.5-0.3/(1+exp(-(x-5)*1.5))+0.72*exp(-(x-5)^2/2.4)","col":"red"},{"f":"0.5-0.3/(1+exp(-(x-5)*1.5))+0.27*exp(-(x-3.6)^2/0.9)+0.33*exp(-(x-6.2)^2/0.9)","col":"t","lab":"with a catalyst","at":6.4,"dx":74,"dy":0}],"pts":[{"x":4.8,"y":1.075,"lab":"the pass","dx":12,"dy":-6}]} | A catalyst does not lower the mountain. It shows another way round.
+### Worked example 3: how good are enzymes?
+$\mathrm{H_2O_2}$ falls apart with $E_a=75$ kJ/mol; on platinum 49; with the enzyme catalase about 8. Compare at 37 °C (same $A$).
+Step 1. Platinum: $e^{26\,000/2579}=23900$.
+Step 2. Catalase: $e^{67\,000/2579}=1.9\cdot10^{11}$.
+Step 3. One molecule of catalase takes care of some ten million H₂O₂ each second. Pour the stuff on a cut: it foams.
+### Worked example 4: the hole in the sky
+$\mathrm{Cl+O_3\to ClO+O_2}$, $\mathrm{ClO+O\to Cl+O_2}$. Add up. What has the chlorine done?
+Step 1. Sum: $\mathrm{O_3+O\to2O_2}$. Cl comes out as it went in.
+Step 2. $E_a$: without 17.1, with Cl 2.1 kJ/mol. At 220 K: $e^{15\,000/1829}=3640$ times faster.
+Step 3. One Cl atom destroys about $10^5$ ozone molecules, before it is caught. Rowland and Molina worked this out in 1974 at a desk. Spray cans! They were laughed at. In 1985 the hole was found. In 1987 the states signed the Montreal Protocol, all of them in the end. It is closing. That can be done.
+## Chains and bangs
+!key **Chain reaction:** a radical makes a product and a new radical. $\mathrm{Cl\cdot+H_2\to HCl+H\cdot}$, $\mathrm{H\cdot+Cl_2\to HCl+Cl\cdot}$: one flash of light, a million HCl. **Branching:** one radical makes **two or more**: $\mathrm{H\cdot+O_2\to OH\cdot+O\cdot}$. Then the number doubles again and again.
+!thm When it explodes | Radicals: $\frac{dn}{dt}=(b-g)n$, with the branching rate $b$ and the loss rate $g$. If $b>g$: growth without end.
+### Worked example 5: a millionth of a second counts
+$b-g=2\cdot10^5$ per s. How long until one radical has become $10^{18}$?
+Step 1. $t=\frac{\ln10^{18}}{2\cdot10^5}=207$ µs.
+Step 2. In a thin tube radicals hit the wall and are lost: $g$ is large, nothing happens. That is why a fine wire net stops a flame: Davy's lamp for miners, 1815.
+Step 3. (A second kind of bang: heat that is made faster than it gets away. That is a hay stack that catches fire by itself.)
+### Going deeper: filming a reaction
+How do you see something that lasts for $10^{-13}$ seconds? For a long time everyone was sure that you cannot. In 1949 Norrish and Porter took a flash lamp left over from the war to start a reaction, and a second, weaker flash to look at it a thousandth of a second later. Then the flashes got shorter: a millionth, a billionth. In 1987 Ahmed Zewail, who had grown up in an Egyptian town and had come to California with hardly any English, used laser pulses of some $5\cdot10^{-14}$ s. The first tears the molecule ICN; the second, sent over a detour a few hundredths of a millimetre longer, comes a little later and asks how far apart the pieces are now. Move the mirror, and you have the next picture. He saw a bond breaking. The film has perhaps ten frames and lasts two tenths of a millionth of a millionth of a second. A femtosecond is to a second as a second is to thirty-two million years.
+!exam The rate law can **disprove** a mechanism but never prove one: several can give the same law. Check that the steps add up to the equation, and that the slow step gives the measured orders.
+>>>
+F: \frac{d[X]}{dt}\approx0 :: steady state
+F: k=\frac{k_BT}he^{-\Delta G^\ddagger/RT} :: Eyring
+F: \Delta H=E_{a,\rightarrow}-E_{a,\leftarrow} :: hill from both sides
+F: \frac{dn}{dt}=(b-g)n :: chain with branches
+W: "A catalyst lowers the energy of the products."
+W: Mixing up an in-between (a valley) and a transition state (a pass).
+W: Taking the fast steps **after** the slow one into the rate law.
+N: [1] $E_a=80$ forward, $\Delta H=-50$ kJ. Find $E_a$ for the way back in kJ. = 130 ~ 0.52
+N: [2] A catalyst lowers $E_a$ by 20 kJ/mol at 298 K. By which factor is it faster? Give your answer to 3 significant figures. = 3204.85 ~ 6.0
+N: [2] By how much in kJ/mol must $\Delta G^\ddagger$ fall for a factor of 1000 at 298 K? Give your answer to 3 significant figures. = 17.1145 ~ 0.06
+N: [2] Slow: 2NO₂ → NO₃ + NO, then NO₃ + CO → NO₂ + CO₂. What is the order in CO? = 0 ~ 1e-09
+N: [2] $\Delta G^\ddagger=85$ kJ/mol at 298 K, $\frac{k_BT}h=6.21\cdot10^{12}$. Find $k$ in per s. Give your answer to 3 significant figures. = 0.00782368 ~ 6e-06
+N: [2] $b-g=10^4$ per s. How long in ms until radicals have doubled ten times? Give your answer to 3 significant figures. = 0.693147 ~ 0.0006
+N: [2] A catalyst site turns over 500 times a second. How many moles does 1 µmol of sites convert in an hour? = 1.8 ~ 0.0072
+N: [2] A laser pulse lasts 50 fs. How far does light travel in it, in µm? Give your answer to 3 significant figures. = 14.9896 ~ 0.06
+N: [2] $\mathrm{A\to X}$ with $k_1=0.01$, $\mathrm{X\to B}$ with $k_2=10$ per s. Find $\frac{[X]}{[A]}$ in the steady state. = 0.001 ~ 4e-06
+C: [1] A catalyst | is used up | moves the equilibrium | *opens a road with a lower barrier | makes heat | And comes out again.
+C: [1] The rate of a chain of steps is set by the | first | last | *slowest | hottest | The narrowest door.
+C: [2] An in-between product is | the top of the hill | *a valley between two passes | a catalyst | the end | It can sometimes be caught.
+C: [2] Car catalysts are poisoned by lead, since it | burns | *sits on the places where the reaction goes | is heavy | is acid | So petrol had to become lead-free.
+C: [2] Hydrogen and oxygen with a spark: the spark | gives all the energy | *makes the first radicals | lowers $\Delta G$ | is a catalyst | Then they multiply.
+C: [2] Halons put out fires, because they | cool strongly | *catch radicals and break the chains | are heavy only | contain water | Now banned for the ozone's sake.
+C: [2] Why did the ozone hole open over the Antarctic in **spring**? | there are many spray cans | *ice clouds of the winter freed chlorine, and then the light came back | it is warm | penguins | Surface chemistry on ice.
+X: [2] A chain: loss rate $g$, branching rate $b$, start $n$ radicals. How many after the time $t$? (in n,b,g,t) = n*exp((b-g)*t)
+X: [2] An enzyme lowers the barrier by $d$ (J/mol). Find the factor of speed. (in d,R,T) = exp(d/(R*T))
+Q: [4] For $\mathrm{2NO+O_2\to2NO_2}$ one measures $v=k[\mathrm{NO}]^2[\mathrm{O_2}]$ and that it gets **slower** when heated. Explain this with $\mathrm{2NO\rightleftharpoons N_2O_2}$ (fast, exothermic) and $\mathrm{N_2O_2+O_2\to2NO_2}$ (slow).
++ $[\mathrm{N_2O_2}]=K[\mathrm{NO}]^2$ :: K[|K\,[|equilibrium
++ $v=k_2K[\mathrm{NO}]^2[\mathrm{O_2}]$ :: k_2K|k_2 K|product
++ heat makes $K$ smaller :: K falls|smaller|K decreas|exotherm
++ more strongly than $k_2$ grows :: more|outweigh|stronger|than
+A: The fast first step is in equilibrium: $[\mathrm{N_2O_2}]=K[\mathrm{NO}]^2$. The slow step: $v=k_2K[\mathrm{NO}]^2[\mathrm{O_2}]$, as measured. Since the first step gives off heat, $K$ falls when it is heated, more strongly than $k_2$ grows. So $k=k_2K$ falls.
+Q: [3] Why does a catalyst that speeds up a reaction also speed up its reverse?
++ $K$ is fixed by $\Delta G^\circ$ :: K|\Delta G
++ $K=\frac{k_\rightarrow}{k_\leftarrow}$ :: ratio|k_f|k_\rightarrow|quotient
++ the same pass lies lower from both sides :: pass|barrier|both|same
+A: $K=\frac{k_\rightarrow}{k_\leftarrow}$ depends only on $\Delta G^\circ$, and a catalyst does not change that. So both rates must grow by the same factor. In the picture: the pass is lower, seen from either valley.

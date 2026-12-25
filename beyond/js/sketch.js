@@ -1,7 +1,7 @@
 /* Fresh Beyond: printed diagrams for the lecture notes, drawn as SVG in the ink of the page. In a lecture:
      !fig {"t":"chart", …} | caption
    They stand still and fit any width (drawn 480 wide). Colours: ink, dim, t (the subject's own colour), red, blue, gold, green.
-   chart  { x: [a, b], y: [a, b], lx, ly, h, c: [{ f: "expression in x", col, lab, at: x of the label, dx, dy, from, to, dash }],
+   chart  { x: [a, b], y: [a, b], lx, ly, h, c: [{ f: "expression in x", col, lab, at: x of the label, dx, dy, from, to, dash }] (or p: [[x, y], …] in place of f),
             fill: [{ f, g, from, to, col }], pts: [{ x, y, lab, dx, dy, col, drop: 1 }], v: [{ x, y0, y1, lab, col }], xt: [[v, "label"]], yt: [[v, "label"]] }
    draw   { h, e: ["line x y x y", "arrow x y x y", "both x y x y", "dash x y x y", "box x y w h", "disc x y r", "ring x y r",
             "arc x y r from to" (degrees, anticlockwise from the right), "coil x y x y", "poly x y x y …", "path x y x y …" (open), "curve x y cx cy x y",
@@ -20,6 +20,9 @@
   const stroke = (d, c, w, x = '') => `<path d="${d}" fill="none" stroke="${col(c)}" stroke-width="${w || 1.8}" stroke-linecap="round" stroke-linejoin="round"${x}/>`;
   const head = (x0, y0, x1, y1, c) => { const a = Math.atan2(y1 - y0, x1 - x0), p = (r, t) => `${n1(x1 - r * Math.cos(a + t))} ${n1(y1 - r * Math.sin(a + t))}`; return `<path d="M${n1(x1)} ${n1(y1)}L${p(11, .42)}L${p(8, 0)}L${p(11, -.42)}Z" fill="${col(c)}"/>`; };
 
+  // straight from point to point, for measured curves
+  const through = P => x => { const i = Math.max(1, P.findIndex(p => p[0] >= x)), [a, b] = P[i - 1], [c, d] = P[i]; return b + (d - b) * (x - a) / (c - a || 1); };
+
   function chart(o) {
     const h = o.h || 300, L = o.yt ? 58 : 40, R = 24, T = 18, B = o.xt ? 50 : 36, [xa, xb] = o.x, [ya, yb] = o.y, X = x => L + (x - xa) / (xb - xa) * (W - L - R), Y = y => h - B - (y - ya) / (yb - ya) * (h - T - B), M = root.BMath;
     const fn = s => typeof s === 'function' ? s : M.fn(String(s), ['x']), run = (f, a, b) => Array.from({ length: 121 }, (_, i) => { const x = a + (b - a) * i / 120; return [x, f(x)]; }).filter(p => isFinite(p[1]));
@@ -32,7 +35,7 @@
     if (o.lx) s += text(W - R + 8, y0 === 0 && ya < 0 ? Y(y0) + 16 : h - 9, o.lx, 'ink', { a: 'end' });
     if (o.ly) s += text(X(x0) + 14, T - 6, o.ly, 'ink', { a: 'start' });
     (o.v || []).forEach(q => { s += stroke(`M${n1(X(q.x))} ${n1(Y(q.y0 == null ? ya : q.y0))}V${n1(Y(q.y1 == null ? yb : q.y1))}`, q.col || 'dim', 1.4, ' stroke-dasharray="5 5"'); if (q.lab) s += text(X(q.x), T + 2, q.lab, q.col || 'dim'); });
-    (o.c || []).forEach(q => { const f = fn(q.f), a = q.from == null ? xa : q.from, b = q.to == null ? xb : q.to; let d = '', on = false; run(f, a, b).forEach(p => { const y = Math.max(-2000, Math.min(2000, Y(p[1]))); d += (on ? 'L' : 'M') + n1(X(p[0])) + ' ' + n1(y); on = true; }); s += `<g clip-path="url(#${id})">${stroke(d, q.col || 't', 2.6, q.dash ? ' stroke-dasharray="7 6"' : '')}</g>`; if (q.lab) { const x = q.at == null ? b : q.at; s += text(X(x) + (q.dx || 0), Y(f(x)) + (q.dy == null ? -14 : q.dy), q.lab, q.col || 't', { a: X(x) > W - 70 ? 'end' : 'middle' }); } });
+    (o.c || []).forEach(q => { const P = q.p, f = P ? through(P) : fn(q.f), a = P ? P[0][0] : q.from == null ? xa : q.from, b = P ? P[P.length - 1][0] : q.to == null ? xb : q.to; let d = '', on = false; (P || run(f, a, b)).forEach(p => { const y = Math.max(-2000, Math.min(2000, Y(p[1]))); d += (on ? 'L' : 'M') + n1(X(p[0])) + ' ' + n1(y); on = true; }); s += `<g clip-path="url(#${id})">${stroke(d, q.col || 't', 2.6, q.dash ? ' stroke-dasharray="7 6"' : '')}</g>`; if (q.lab) { const x = q.at == null ? b : q.at; s += text(X(x) + (q.dx || 0), Y(f(x)) + (q.dy == null ? -14 : q.dy), q.lab, q.col || 't', { a: X(x) > W - 70 ? 'end' : 'middle' }); } });
     (o.pts || []).forEach(q => { if (q.drop) s += stroke(`M${n1(X(x0))} ${n1(Y(q.y))}H${n1(X(q.x))}V${n1(Y(y0))}`, 'dim', 1.2, ' stroke-dasharray="4 5"'); s += `<circle cx="${n1(X(q.x))}" cy="${n1(Y(q.y))}" r="5" fill="${col(q.col || 'ink')}"/>`; if (q.lab) s += text(X(q.x) + (q.dx == null ? 10 : q.dx), Y(q.y) + (q.dy == null ? -14 : q.dy), q.lab, q.col || 'ink', { a: 'start' }); });
     return [h, s];
   }

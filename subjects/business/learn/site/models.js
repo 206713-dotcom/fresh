@@ -77,6 +77,143 @@
   function bar(g, x, y0, y1, w, col, a = 1, r = 6) { const top = Math.min(y0, y1), hh = Math.abs(y1 - y0); g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.roundRect ? g.roundRect(x - w / 2, top, w, Math.max(1, hh), r) : g.rect(x - w / 2, top, w, hh); g.fill(); g.restore(); }
   const ease = (o, k, target, dt) => { o[k] += (target - o[k]) * cl(dt * 7); return o[k]; };
 
+  /* ---------- shared case switcher + AO2 rubric answer box (three models only) ---------- */
+  const MC_CSS = `
+.mc-bar { padding: 14px 16px 0; display: grid; gap: 8px; }
+.mc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.mc-label { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.mc-cases { display: flex; flex-wrap: wrap; gap: 6px; }
+.mc-case-btn { min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card, #fff); color: var(--ink); font: 500 13px var(--display, sans-serif); cursor: pointer; }
+.mc-case-btn.is-on { background: var(--fresh, #203e32); border-color: var(--fresh, #203e32); color: var(--tint, #f3f6e9); }
+.mc-illus { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; border: 1px dashed var(--line); color: var(--ink-2); }
+.mc-question { margin: 0; padding: 9px 12px; border-left: 3px solid var(--fresh, #2f7a55); border-radius: 6px; background: rgba(47, 122, 85, .08); color: var(--ink); font-size: 14px; line-height: 1.45; }
+.mc-answer { margin: 4px 16px 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card, #fff); color: var(--ink); display: grid; gap: 8px; font-family: var(--display, sans-serif); }
+.mc-a-label { font-weight: 600; font-size: 14.5px; color: var(--ink); }
+.mc-a-sub { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+.mc-a-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.mc-a-row input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 42px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--card, #fff); color: var(--ink); font: 400 14px var(--body, sans-serif); }
+.mc-a-btn { min-height: 42px; padding: 0 15px; border: 1px solid var(--fresh, #203e32); border-radius: 9px; background: var(--fresh, #203e32); color: var(--tint, #f3f6e9); font: 500 14px var(--display, sans-serif); cursor: pointer; }
+.mc-a-btn:disabled { opacity: .55; cursor: wait; }
+.mc-a-fb { font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.mc-a-fb p { margin: 0 0 6px; } .mc-a-fb ul { margin: 4px 0 6px; padding-left: 20px; }
+.mc-a-model { padding: 10px 12px; border-left: 3px solid var(--fresh, #2f7a55); border-radius: 8px; background: rgba(47, 122, 85, .09); color: var(--ink); font-size: 13.5px; line-height: 1.5; }
+.mc-a-model p { margin: 4px 0 0; }
+.mc-answer [hidden] { display: none !important; }
+html.dark .mc-case-btn:not(.is-on), html[data-theme="midnight"] .mc-case-btn:not(.is-on) { background: var(--card, #16211c); color: var(--ink, #e8f0eb); }
+html.dark .mc-question, html[data-theme="midnight"] .mc-question { background: rgba(111, 195, 148, .13); color: var(--ink); }
+html.dark .mc-a-model, html[data-theme="midnight"] .mc-a-model { background: rgba(111, 195, 148, .12); color: var(--ink); }
+@media (max-width: 480px) { .mc-bar { padding: 12px 12px 0; } .mc-answer { margin: 4px 12px 12px; padding: 11px 12px; } }
+`;
+  const mcEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const CASE_TOOLS = {
+    injectCss() {
+      if (document.getElementById('mc-case-css')) return;
+      const st = document.createElement('style'); st.id = 'mc-case-css'; st.textContent = MC_CSS; document.head.appendChild(st);
+    },
+    topHTML(cases, activeKey) {
+      const btns = Object.keys(cases).map(k => `<button type="button" class="mc-case-btn${k === activeKey ? ' is-on' : ''}" data-mc-case="${k}" aria-pressed="${k === activeKey}">${mcEsc(cases[k].label)}</button>`).join('');
+      return `<div class="mc-bar" data-mc-bar><div class="mc-top"><span class="mc-label">Business case</span><div class="mc-cases" role="group" aria-label="Business case">${btns}</div><span class="mc-illus">All figures illustrative</span></div><p class="mc-question" data-mc-question></p></div>`;
+    },
+    answerHTML() {
+      return `<div class="mc-answer" data-mc-answer>
+        <div class="mc-a-label">Why is the answer different for this business?</div>
+        <p class="mc-a-sub" data-mc-context>One or two sentences, using a figure from this case.</p>
+        <div class="mc-a-row"><input type="text" data-mc-input maxlength="600" aria-label="Why is the answer different for this business?" placeholder="Your explanation for this business…"><button type="button" class="mc-a-btn" data-mc-submit>Submit</button></div>
+        <div class="mc-a-fb" data-mc-feedback role="status" hidden></div>
+        <div class="mc-a-model" data-mc-model hidden><b>Model answer</b><p data-mc-model-text></p></div>
+      </div>`;
+    },
+    syncCaseBar(root, activeKey) {
+      root.querySelectorAll('[data-mc-case]').forEach(b => {
+        const on = b.dataset.mcCase === activeKey;
+        b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    },
+    setQuestion(root, text) { const q = root.querySelector('[data-mc-question]'); if (q) q.textContent = text; },
+    resetAnswer(root) {
+      root._mcToken = (root._mcToken || 0) + 1;
+      const box = root.querySelector('[data-mc-answer]'); if (!box) return;
+      const inp = box.querySelector('[data-mc-input]'); if (inp) inp.value = '';
+      const fb = box.querySelector('[data-mc-feedback]'); if (fb) { fb.hidden = true; fb.innerHTML = ''; }
+      const m = box.querySelector('[data-mc-model]'); if (m) m.hidden = true;
+      const btn = box.querySelector('[data-mc-submit]'); if (btn) btn.disabled = false;
+    },
+    wireCaseBar(root, onSwitch) {
+      const group = root.querySelector('[data-mc-cases]') || root.querySelector('.mc-cases');
+      if (!group) return;
+      group.addEventListener('click', e => {
+        const b = e.target.closest('[data-mc-case]'); if (!b) return;
+        const key = b.dataset.mcCase;
+        CASE_TOOLS.syncCaseBar(root, key);
+        CASE_TOOLS.resetAnswer(root);
+        onSwitch(key);
+      });
+    },
+    wireAnswer(box, getData) {
+      const input = box.querySelector('[data-mc-input]'), btn = box.querySelector('[data-mc-submit]');
+      const fb = box.querySelector('[data-mc-feedback]'), model = box.querySelector('[data-mc-model]'), modelText = box.querySelector('[data-mc-model-text]');
+      const rubricHtml = list => '<ul>' + list.map(r => '<li>' + mcEsc(r) + '</li>').join('') + '</ul>';
+      const showModel = d => { modelText.textContent = d.modelAnswer; model.hidden = false; };
+
+      async function submit() {
+        const text = input.value.trim();
+        if (!text) { fb.hidden = false; fb.innerHTML = '<p>Write a sentence first, then press Submit.</p>'; return; }
+        const d = getData(), root = box.parentElement;
+        const token = (root._mcToken = (root._mcToken || 0) + 1);
+        btn.disabled = true;
+        fb.hidden = false; fb.innerHTML = '<p>Checking the local AI marker…</p>';
+        model.hidden = true;
+        let EC = window.EC || null;
+        try {
+          if (window.BizPractice && typeof window.BizPractice.load === 'function') EC = await window.BizPractice.load();
+        } catch (e) { /* loader failed: fall through to the model-answer fallback */ }
+        if (token !== root._mcToken || !box.isConnected) return;
+        const A = EC && EC.ai;
+        const localReady = !!(A && typeof A.isReady === 'function' && A.isReady() && (!A.getMode || A.getMode() !== 'instant'));
+        if (!localReady) {
+          fb.innerHTML = `<p><b>Local AI is not ready on this device</b> — your answer was not AI-marked. Compare it with the model answer below.</p><p><b>Short rubric:</b></p>${rubricHtml(d.rubric)}`;
+          showModel(d);
+          btn.disabled = false;
+          return;
+        }
+        try {
+          const payload = {
+            answer: text,
+            questionText: d.questionText + '\nShort rubric: ' + d.rubric.join('; '),
+            markValue: 4, questionType: 'paper1_4m',
+            modelAnswer: d.modelAnswer + '\nRubric points: ' + d.rubric.join('; '),
+            markScheme: { points: d.rubric },
+            caseStem: d.caseStem || '',
+            qwen_marking_keys: { valid_app_words: d.keywords || [] },
+          };
+          fb.innerHTML = '<p>Local AI is marking your answer against the short rubric…</p>';
+          const r = await Promise.resolve(EC.autoMark(payload));
+          if (token !== root._mcToken || !box.isConnected) return;
+          if (r && r.isAiEvaluated) {
+            const ao = r.aoBreakdown && r.aoBreakdown.ao2;
+            const notes = String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, '');
+            fb.innerHTML = `<p><b>Marked by the local AI: ${mcEsc(r.totalScore)} / ${mcEsc(r.maxMarks || 4)}</b>${ao && ao.max ? ` · Application (AO2): ${mcEsc(ao.score)} / ${mcEsc(ao.max)}` : ''}</p>`
+              + (notes ? `<p>${mcEsc(notes)}</p>` : '')
+              + `<p style="margin:6px 0 0"><b>Short rubric:</b></p>${rubricHtml(d.rubric)}`;
+            showModel(d);
+          } else {
+            const why = r && r.localAiNote ? ' ' + mcEsc(r.localAiNote) : '';
+            fb.innerHTML = `<p><b>Local AI could not finish marking.</b>${why}</p><p>Here is the model answer and the short rubric so you can compare your answer without waiting.</p>${rubricHtml(d.rubric)}`;
+            showModel(d);
+          }
+        } catch (err) {
+          if (token !== root._mcToken || !box.isConnected) return;
+          fb.innerHTML = `<p><b>Local AI marking is unavailable right now.</b> Here is the model answer and rubric instead.</p>${rubricHtml(d.rubric)}`;
+          showModel(d);
+        } finally {
+          if (box.isConnected) btn.disabled = false;
+        }
+      }
+      btn.addEventListener('click', submit);
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+    },
+  };
+
   /* ---------- 1. added value ---------- */
   M.addedValue = function (root) {
     const body = frame(root, 'Added value', 'Added value = selling price − cost of bought-in materials and components. It is not profit: wages, rent and other costs are still paid out of it.');
@@ -94,16 +231,64 @@
 
   /* ---------- 2. break-even ---------- */
   M.breakEven = function (root) {
-    const body = frame(root, 'Break-even chart', 'Break-even output = fixed costs ÷ (price − variable cost per unit). The margin of safety is how far expected sales are above break-even.');
-    const S = { price: 20, vc: 8, fc: 6000, q: 800 };
-    body.innerHTML = `<div class="fig-split"><canvas></canvas><div class="ctl">${slider('Price per unit', 10, 40, 1, 20, 'price')}${slider('Variable cost per unit', 2, 30, 1, 8, 'vc')}${slider('Fixed costs', 1000, 12000, 500, 6000, 'fc')}${slider('Expected sales (units)', 0, 1500, 50, 800, 'q')}<div class="read"></div></div></div>`;
-    const c = body.querySelector('canvas'), { g, w, h } = cv(c, 340), read = body.querySelector('.read'), sh = { p: 20, v: 8, f: 6000 };
-    const QMAX = 1500, MMAX = 40000;
-    function ui() { out(body, 'price', '£' + S.price); out(body, 'vc', '£' + S.vc); out(body, 'fc', money(S.fc)); out(body, 'q', f0(S.q)); const cu = S.price - S.vc, be = cu > 0 ? S.fc / cu : Infinity, pr = S.price * S.q - (S.fc + S.vc * S.q);
+    const CASES = {
+      bakery: {
+        label: 'Local bakery', biz: 'Hearth & Grain Bakery', otherDesc: 'global electronics manufacturer',
+        state: { price: 20, vc: 8, fc: 6000, q: 800 },
+        ranges: { price: [10, 40, 1], vc: [2, 30, 1], fc: [1000, 12000, 500], q: [0, 1500, 50] },
+        qMax: 1500, mMax: 40000, mTicks: [10000, 20000, 30000, 40000],
+        keywords: ['bakery', 'fixed costs', 'contribution', 'break-even', 'loaves', 'local'],
+        rubric: [
+          'Links the bakery’s smaller fixed-cost base to a lower break-even output than a global manufacturer',
+          'Uses a case figure such as fixed costs, contribution per unit or expected sales volume',
+          'Explains the consequence for how far expected sales sit above break-even (margin of safety)',
+        ],
+        modelAnswer: S => {
+          const cu = S.price - S.vc, be = cu > 0 ? Math.ceil(S.fc / cu) : null;
+          return `Hearth & Grain Bakery is a small local shop with fixed costs of ${money(S.fc)} per month, so its contribution of ${money(cu)} per unit (${money(S.price)} − ${money(S.vc)}) puts break-even at ${be ? f0(be) + ' units' : 'no reachable point because price is below variable cost'}. ${be ? `At expected sales of ${f0(S.q)} units its margin of safety is only ${S.q >= be ? f0(S.q - be) + ' units' : 'negative'} — a small local customer base cannot absorb a big cost shock.` : ''} VoltCore Electronics has factory fixed costs hundreds of times larger, so its break-even volume is in the thousands despite a higher selling price.`;
+        },
+      },
+      electronics: {
+        label: 'Global electronics manufacturer', biz: 'VoltCore Electronics', otherDesc: 'small local bakery',
+        state: { price: 240, vc: 95, fc: 1200000, q: 12000 },
+        ranges: { price: [80, 400, 5], vc: [20, 250, 5], fc: [200000, 3000000, 50000], q: [0, 30000, 500] },
+        qMax: 30000, mMax: 8000000, mTicks: [2000000, 4000000, 6000000, 8000000],
+        keywords: ['electronics', 'manufacturer', 'fixed costs', 'plant', 'factory', 'volume', 'contribution'],
+        rubric: [
+          'Links the manufacturer’s large fixed costs (factories and machinery) to a high break-even volume',
+          'Uses a case figure such as fixed costs, unit contribution or expected sales volume',
+          'Explains why a higher price or contribution per unit does not remove the high fixed-cost break-even barrier',
+        ],
+        modelAnswer: S => {
+          const cu = S.price - S.vc, be = cu > 0 ? Math.ceil(S.fc / cu) : null;
+          return `VoltCore Electronics is a global electronics manufacturer carrying ${money(S.fc)} of fixed costs for factories and production lines. Even though each unit contributes ${money(cu)} (${money(S.price)} price − ${money(S.vc)} variable cost), it must sell ${be ? f0(be) + ' units' : 'an unreachable volume at these figures'} to break even — far above Hearth & Grain Bakery’s roughly 500 units on £6,000 fixed costs. ${S.q >= be && be !== null ? `Expected sales of ${f0(S.q)} give a margin of safety of ${f0(S.q - be)} units, which depends on global demand holding up.` : ''}`;
+        },
+      },
+    };
+    CASE_TOOLS.injectCss();
+    const body = frame(root, 'Break-even chart', 'Break-even output = fixed costs ÷ (price − variable cost per unit). The margin of safety is how far expected sales are above break-even. Case figures are illustrative.');
+    let caseKey = CASES[root.dataset.case] ? root.dataset.case : 'bakery';
+    root.dataset.case = caseKey;
+    root.querySelector('.fig-head').insertAdjacentHTML('afterend', CASE_TOOLS.topHTML(CASES, caseKey));
+    root.insertAdjacentHTML('beforeend', CASE_TOOLS.answerHTML());
+    const rc = CASES[caseKey].ranges;
+    const S = Object.assign({}, CASES[caseKey].state);
+    body.innerHTML = `<div class="fig-split"><canvas></canvas><div class="ctl">${slider('Price per unit', ...rc.price, S.price, 'price')}${slider('Variable cost per unit', ...rc.vc, S.vc, 'vc')}${slider('Fixed costs', ...rc.fc, S.fc, 'fc')}${slider('Expected sales (units)', ...rc.q, S.q, 'q')}<div class="read"></div></div></div>`;
+    const c = body.querySelector('canvas'), { g, w, h } = cv(c, 340), read = body.querySelector('.read'), sh = { p: S.price, v: S.vc, f: S.fc };
+    let lastQ = '';
+    const axisM = m => m >= 1000000 ? (+(m / 1000000).toFixed(1)) + 'm' : (m / 1000) + 'k';
+    function ui() {
+      const cfg = CASES[caseKey];
+      out(body, 'price', '£' + S.price); out(body, 'vc', '£' + S.vc); out(body, 'fc', money(S.fc)); out(body, 'q', f0(S.q));
+      body.querySelectorAll('input[type=range][data-k]').forEach(i => { const k = i.dataset.k; if (+i.value !== S[k]) i.value = S[k]; });
+      CASE_TOOLS.syncCaseBar(root, caseKey);
+      const cu = S.price - S.vc, be = cu > 0 ? S.fc / cu : Infinity, pr = S.price * S.q - (S.fc + S.vc * S.q);
+      lastQ = `Question for ${cfg.biz} (illustrative): ${cu > 0 ? 'break-even is ' + f0(Math.ceil(be)) + ' units at these settings' : 'it never breaks even at this price'} — why is the answer different for this business from a ${cfg.otherDesc}?`;
+      CASE_TOOLS.setQuestion(root, lastQ);
       read.innerHTML = cu <= 0 ? '<span>Break-even output</span><span class="big">Never</span><span>The price does not cover the variable cost of each unit, so every extra sale makes the loss bigger.</span>' : `<span>Break-even output</span><span class="big">${f0(Math.ceil(be))} units</span><span class="eqn">${money(S.fc)} ÷ (£${S.price} − £${S.vc}) = ${f0(Math.ceil(be))}</span><span><b>Contribution per unit:</b> £${cu}</span><span><b>Margin of safety:</b> ${S.q >= be ? f0(S.q - Math.ceil(be)) + ' units' : 'none: expected sales are below break-even'}</span><span><b>${pr >= 0 ? 'Profit' : 'Loss'} at ${f0(S.q)} units:</b> ${money(Math.abs(pr))}</span>`; }
-    const L = loop(c, dt => { const p = ease(sh, 'p', S.price, dt), v = ease(sh, 'v', S.vc, dt), f = ease(sh, 'f', S.fc, dt), P = plot(g, w, h, '', '£', { l: 52, r: 24, t: 22, b: 56 }), y = m => m / MMAX, x = q => q / QMAX, base = P.Y(0), T = placer(g, h);
+    const L = loop(c, dt => { const cfg = CASES[caseKey], QMAX = cfg.qMax, MMAX = cfg.mMax; const p = ease(sh, 'p', S.price, dt), v = ease(sh, 'v', S.vc, dt), f = ease(sh, 'f', S.fc, dt), P = plot(g, w, h, '', '£', { l: 52, r: 24, t: 22, b: 56 }), y = m => m / MMAX, x = q => q / QMAX, base = P.Y(0), T = placer(g, h);
       txt(g, 'Output (units)', P.X(1.03), base + 42, C.ink2, 12, 'right', 600);
-      [10000, 20000, 30000, 40000].forEach(m => txt(g, (m / 1000) + 'k', P.X(0) - 8, P.Y(y(m)), C.ink3, 12, 'right'));
+      cfg.mTicks.forEach(m => txt(g, axisM(m), P.X(0) - 8, P.Y(y(m)), C.ink3, 12, 'right'));
       const tcEnd = Math.min(1, (MMAX - f) / v / QMAX), trEnd = Math.min(1, MMAX / p / QMAX), q = S.q, tr = p * q, tc = f + v * q, be = p > v ? f / (p - v) : Infinity;
       const draw = (x1, y1, x2, y2, ...o) => { T.line(P, x1, y1, x2, y2); ln(g, P, x1, y1, x2, y2, ...o); };
       draw(0, y(f), 1, y(f), C.ink3, 2, [6, 5]); draw(0, y(f), tcEnd, y(f + v * tcEnd * QMAX), C.p); draw(0, 0, trEnd, y(p * trEnd * QMAX), C.g);
@@ -117,7 +302,25 @@
       T.put('Total costs', [[Xc - 4, Yc - 13, 'right'], [Xc - 4, Yc + 18, 'right'], [Xc - 12, Yc, 'right'], [Xc - 4, Yc + 32, 'right'], [Xc + 8, Yc + 8, 'left'], [Xc - 4, Yc - 28, 'right']], C.p);
       T.put('Fixed costs', [[P.X(1), P.Y(y(f)) + 12, 'right'], [P.X(1), P.Y(y(f)) - 12, 'right'], [P.X(0) + 6, P.Y(y(f)) - 12, 'left'], [P.X(0.5), P.Y(y(f)) + 12, 'left']], C.ink3, 12, 600);
       if (q > 0) { const m = P.Y(y((tr + tc) / 2)), X = P.X(x(q)); T.put(tr >= tc ? 'Profit' : 'Loss', [[X + 8, m, 'left'], [X - 8, m, 'right'], [X + 8, m - 14, 'left'], [X - 8, m + 14, 'right'], [X + 8, m + 26, 'left'], [X + 8, m - 30, 'left'], [X - 8, m - 34, 'right'], [X - 8, m + 34, 'right']], tr >= tc ? C.g : C.red); } });
-    wire(body, S, ui, L); ui();
+    wire(body, S, ui, L);
+    CASE_TOOLS.wireCaseBar(root, key => {
+      if (!CASES[key]) return;
+      caseKey = key; root.dataset.case = key;
+      Object.assign(S, CASES[key].state);
+      Object.keys(CASES[key].ranges).forEach(k => { const r = CASES[key].ranges[k], el = body.querySelector(`input[data-k="${k}"]`); if (el) { el.min = r[0]; el.max = r[1]; el.step = r[2]; } });
+      ui(); L.poke();
+    });
+    CASE_TOOLS.wireAnswer(root.querySelector('[data-mc-answer]'), () => {
+      const cfg = CASES[caseKey], cu = S.price - S.vc;
+      return {
+        questionText: lastQ,
+        modelAnswer: cfg.modelAnswer(S),
+        rubric: cfg.rubric,
+        caseStem: `${cfg.biz} (${cfg.label}, illustrative figures): selling price £${S.price}, variable cost per unit £${S.vc}, monthly fixed costs £${S.fc.toLocaleString('en-GB')}, expected sales ${S.q.toLocaleString('en-GB')} units. Contribution per unit is ${cu} and break-even output is ${cu > 0 ? Math.ceil(S.fc / cu) : 'never'}.`,
+        keywords: cfg.keywords,
+      };
+    });
+    ui();
   };
 
   /* ---------- 3. economies and diseconomies of scale ---------- */
@@ -159,20 +362,58 @@
   /* The machine's two settings are read into its label and its pill, never the other way round: change the price,
      the month or the on/off state and ui() rebuilds both from S. */
   M.cashFlow = function (root) {
-    const body = frame(root, 'Cash-flow forecast', 'Closing balance = opening balance + cash in − cash out, and each month’s closing balance is the next month’s opening balance. Giving customers credit delays the cash in, and paying suppliers later holds it back a while longer.');
-    const S = { open: 2000, sales: 6000, credit: 50, coll: 1, mat: 3000, supp: 0, run: 2200, kit: 1, eq: 4000, eqM: 2 };
+    const CASES = {
+      bakery: {
+        label: 'Local bakery', biz: 'Hearth & Grain Bakery', otherDesc: 'global electronics manufacturer',
+        state: { open: 2000, sales: 6000, credit: 50, coll: 1, mat: 3000, supp: 0, run: 2200, kit: 1, eq: 4000, eqM: 2 },
+        ranges: { open: [0, 6000, 250], sales: [2000, 10000, 250], credit: [0, 100, 10], mat: [0, 9000, 250], run: [0, 9000, 100], eq: [0, 40000, 500] },
+        keywords: ['bakery', 'overdraft', 'cash in', 'cash out', 'credit', 'machine'],
+        rubric: [
+          'Links the small opening balance and the timing of the oven/machine payment to the early cash shortfall',
+          'Uses a cash-flow figure from the case (such as monthly sales, materials or the lowest closing balance)',
+          'Explains how credit collection timing affects when cash actually arrives',
+        ],
+        modelAnswer: S => {
+          const R = cfRows(S), low = R.reduce((a, r) => r.close < a.close ? r : a, R[0]);
+          return `Hearth & Grain Bakery starts with only ${money(S.open)} in the bank and buys a ${money(S.eq)} machine in month ${S.eqM}, so its lowest closing balance is ${money(low.close)} in ${low.m}. With ${S.credit}% of its ${money(S.sales)} monthly sales on credit paid after ${S.coll} month${S.coll === 1 ? '' : 's'}, cash arrives slowly from a small local customer base: even modest equipment spending pushes this small shop overdrawn. VoltCore Electronics faces a much larger cash swing from global credit terms and factory-scale equipment.`;
+        },
+      },
+      electronics: {
+        label: 'Global electronics manufacturer', biz: 'VoltCore Electronics', otherDesc: 'small local bakery',
+        state: { open: 500000, sales: 1200000, credit: 70, coll: 2, mat: 650000, supp: 2, run: 320000, kit: 1, eq: 900000, eqM: 3 },
+        ranges: { open: [0, 2000000, 25000], sales: [400000, 3000000, 50000], credit: [0, 100, 10], mat: [0, 2000000, 25000], run: [0, 1200000, 10000], eq: [0, 3000000, 50000] },
+        keywords: ['electronics', 'manufacturer', 'credit', 'overdraft', 'components', 'production'],
+        rubric: [
+          'Links the manufacturer’s heavy credit sales and collection delay (or supplier terms) to delayed cash inflows',
+          'Uses a case figure such as monthly sales, credit share, the machine cost/month or the lowest closing balance',
+          'Explains why a large sales revenue can coexist with a temporary cash-flow shortfall',
+        ],
+        modelAnswer: S => {
+          const R = cfRows(S), low = R.reduce((a, r) => r.close < a.close ? r : a, R[0]);
+          return `VoltCore Electronics sells ${money(S.sales)} a month, but ${S.credit}% is on credit with customers paying after ${S.coll} months, while ${S.supp === 0 ? 'materials are paid straight away' : `materials are paid after ${S.supp} month${S.supp === 1 ? '' : 's'}`} and a ${money(S.eq)} production-line machine is paid in month ${S.eqM}. Cash out leaves before credit cash arrives, so the lowest closing balance hits ${money(low.close)} in ${low.m} — a temporary overdraft need far bigger than Hearth & Grain Bakery’s, even though later months recover strongly.`;
+        },
+      },
+    };
+    CASE_TOOLS.injectCss();
+    const body = frame(root, 'Cash-flow forecast', 'Closing balance = opening balance + cash in − cash out, and each month’s closing balance is the next month’s opening balance. Giving customers credit delays the cash in, and paying suppliers later holds it back a while longer. Case figures are illustrative.');
+    let caseKey = CASES[root.dataset.case] ? root.dataset.case : 'bakery';
+    root.dataset.case = caseKey;
+    root.querySelector('.fig-head').insertAdjacentHTML('afterend', CASE_TOOLS.topHTML(CASES, caseKey));
+    root.insertAdjacentHTML('beforeend', CASE_TOOLS.answerHTML());
+    const initC = CASES[caseKey], r0 = initC.ranges;
+    const S = Object.assign({}, initC.state);
     const machine = () => S.eq > 0 ? `Buy a ${money(S.eq)} machine in month ${S.eqM}` : `Buy the machine in month ${S.eqM}`;
     const FLAG = '<i class="cf-flag" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1 11.6 10.9H.4z" fill="currentColor"/><path d="M6 4.4v2.9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="6" cy="9.1" r=".85" fill="#fff"/></svg></i>';
     const cells = k => CF_LABELS.map((_, i) => `<td data-cell="${k}${i + 1}"></td>`).join('');
     body.innerHTML = `<div class="fig-split"><canvas></canvas><div class="ctl">
-        ${slider('Opening balance', 0, 6000, 250, S.open, 'open')}
-        ${slider('Sales each month', 2000, 10000, 250, S.sales, 'sales')}
-        ${slider('Sales paid on credit', 0, 100, 10, S.credit, 'credit')}
+        ${slider('Opening balance', ...r0.open, S.open, 'open')}
+        ${slider('Sales each month', ...r0.sales, S.sales, 'sales')}
+        ${slider('Sales paid on credit', ...r0.credit, S.credit, 'credit')}
         ${pick('Credit customers pay after', [[1, '1 month'], [2, '2 months'], [3, '3 months']], S.coll, 'coll')}
-        ${slider('Materials each month', 0, 9000, 250, S.mat, 'mat')}
+        ${slider('Materials each month', ...r0.mat, S.mat, 'mat')}
         ${pick('Materials paid for after', [[0, 'Straight away'], [1, '1 month'], [2, '2 months']], S.supp, 'supp')}
-        ${slider('Running costs each month', 0, 9000, 100, S.run, 'run')}
-        ${slider('Machine price', 0, 40000, 500, S.eq, 'eq')}
+        ${slider('Running costs each month', ...r0.run, S.run, 'run')}
+        ${slider('Machine price', ...r0.eq, S.eq, 'eq')}
         ${pick('Machine paid in', [[1, 'M1'], [2, 'M2'], [3, 'M3'], [4, 'M4'], [5, 'M5'], [6, 'M6']], S.eqM, 'eqM')}
         ${seg([[1, machine()], [0, 'No machine']], S.kit, 'kit')}
         <div class="read"></div></div></div>
@@ -191,13 +432,16 @@
       </div>`;
     const c = body.querySelector('canvas'), read = body.querySelector('.read');
     const put = (k, v) => { const el = body.querySelector(`[data-cell="${k}"]`); if (el) el.textContent = v; };
-    /* Beside the chart the control rail is tall (ten controls), so the chart grows to fill its column instead of
-       leaving half the panel empty; stacked on a phone it keeps its own height. */
     const rail = body.querySelector('.ctl');
     const ch = (body.clientWidth || 0) > 700 && rail.offsetTop < c.offsetTop + 60 ? Math.max(340, Math.min(620, rail.offsetHeight - 64)) : 340;
     const { g, w, h } = cv(c, ch);
     const sh = [0, 0, 0, 0, 0, 0], rg = { lo: -10000, hi: 12000 };
-    const MON = CF_LABELS;
+    let lastQ = '';
+    const axisMoney = v => { const neg = v < 0 ? '−' : '', a = Math.abs(v); return a >= 1000000 ? neg + '£' + (+(a / 1000000).toFixed(1)) + 'm' : neg + '£' + (a / 1000) + 'k'; };
+    function syncRanges() {
+      const rs = CASES[caseKey].ranges;
+      Object.keys(rs).forEach(k => { const i = body.querySelector(`input[data-k="${k}"]`), r = rs[k]; if (i && r) { i.min = r[0]; i.max = r[1]; i.step = r[2]; } });
+    }
     function ui() {
       out(body, 'open', money(S.open)); out(body, 'sales', money(S.sales)); out(body, 'credit', S.credit + '%');
       out(body, 'mat', money(S.mat)); out(body, 'run', money(S.run)); out(body, 'eq', money(S.eq));
@@ -209,6 +453,9 @@
       });
       const buy = body.querySelector('[data-seg="kit"] button[data-v="1"]'); if (buy) buy.textContent = machine();
       const R = cfRows(S), low = R.reduce((a, r) => r.close < a.close ? r : a, R[0]);
+      CASE_TOOLS.syncCaseBar(root, caseKey);
+      lastQ = `Question for ${CASES[caseKey].biz} (illustrative): its lowest closing balance is ${money(low.close)} in ${low.m} — why is its cash position different from a ${CASES[caseKey].otherDesc}'s?`;
+      CASE_TOOLS.setQuestion(root, lastQ);
       /* The table reads the same rows the bars do, so the two can never disagree. */
       R.forEach((r, i) => { const m = i + 1;
         put('in' + m, money(r.inflow)); put('out' + m, money(r.outflow)); put('net' + m, money(r.net)); put('op' + m, money(r.open)); put('cl' + m, money(r.close));
@@ -221,13 +468,30 @@
     }
     const L = loop(c, dt => { const R = cfRows(S); g.clearRect(0, 0, w, h);
       /* the scale follows the figures, and the months and the machine have rows of their own under the lowest bar */
-      const top = Math.max(12000, ...R.map(r => r.close * 1.08)), bot = Math.min(-10000, ...R.map(r => r.close * 1.05)), hi = ease(rg, 'hi', top, dt), lo = ease(rg, 'lo', bot, dt), gap = [5000, 10000, 20000, 50000, 100000].find(s => (top - bot) / s < 7) || 100000;
+      const top = Math.max(12000, ...R.map(r => r.close * 1.08)), bot = Math.min(-10000, ...R.map(r => r.close * 1.05)), hi = ease(rg, 'hi', top, dt), lo = ease(rg, 'lo', bot, dt), gap = [5000, 10000, 20000, 50000, 100000, 250000, 500000, 1000000, 2000000].find(s => (top - bot) / s < 7) || 5000000;
       const pad = { l: 56, r: 14, t: 26, b: 64 }, Y = v => pad.t + (hi - v) / (hi - lo) * (h - pad.t - pad.b), cw = (w - pad.l - pad.r) / 6, small = w < 480;
-      for (let v = Math.ceil(bot / gap) * gap; v <= top; v += gap) { g.strokeStyle = v ? C.line : C.ink2; g.lineWidth = v ? 1 : 1.6; g.beginPath(); g.moveTo(pad.l, Y(v)); g.lineTo(w - pad.r, Y(v)); g.stroke(); txt(g, (v < 0 ? '−' : '') + '£' + Math.abs(v / 1000) + 'k', pad.l - 8, Y(v), C.ink3, 12, 'right'); }
+      for (let v = Math.ceil(bot / gap) * gap; v <= top; v += gap) { g.strokeStyle = v ? C.line : C.ink2; g.lineWidth = v ? 1 : 1.6; g.beginPath(); g.moveTo(pad.l, Y(v)); g.lineTo(w - pad.r, Y(v)); g.stroke(); txt(g, axisMoney(v), pad.l - 8, Y(v), C.ink3, 12, 'right'); }
       R.forEach((r, i) => { sh[i] += (r.close - sh[i]) * cl(dt * 7); const x = pad.l + cw * (i + 0.5), v = cl(sh[i], lo, hi); bar(g, x, Y(0), Y(v), cw * 0.5, v < 0 ? C.red : C.g, 0.9, 5); txt(g, r.m, x, h - 28, C.ink2, 12, 'center', 600);
         txtOn(g, (small ? moneyK : money)(Math.round(sh[i] / 10) * 10), x, v < 0 ? Y(v) + 13 : Y(v) - 12, v < 0 ? C.red : C.ink, 12, 'center', 700);
         if (r.equipment > 0) txt(g, 'machine', x, h - 11, C.p, 12, 'center', 700); }); });
-    wire(body, S, ui, L); ui();
+    wire(body, S, ui, L);
+    CASE_TOOLS.wireCaseBar(root, key => {
+      if (!CASES[key]) return;
+      caseKey = key; root.dataset.case = key;
+      Object.keys(S).forEach(k => delete S[k]);
+      Object.assign(S, CASES[key].state);
+      syncRanges();
+      ui(); L.poke();
+    });
+    CASE_TOOLS.wireAnswer(root.querySelector('[data-mc-answer]'), () => ({
+      questionText: lastQ,
+      modelAnswer: CASES[caseKey].modelAnswer(S),
+      rubric: CASES[caseKey].rubric,
+      caseStem: `${CASES[caseKey].biz} (${CASES[caseKey].label}, illustrative figures): monthly sales ${money(S.sales)}, ${S.credit}% on credit paid after ${S.coll} months, materials ${money(S.mat)} paid after ${S.supp} months, running costs ${money(S.run)} a month, machine ${money(S.eq)} in month ${S.eqM} (${S.kit ? 'buying' : 'not buying'}), opening balance ${money(S.open)}. Lowest closing balance ${money(lowCloseNow())}.`,
+      keywords: CASES[caseKey].keywords,
+    }));
+    function lowCloseNow() { const R = cfRows(S); return R.reduce((a, r) => r.close < a.close ? r : a, R[0]).close; }
+    ui();
   };
 
   /* ---------- 5. the income statement ---------- */
@@ -505,6 +769,7 @@
     cashForecastRows: cashRows,
     /* The rule every group's selected pill is built from, exported so a test can pin it. */
     segOn,
+    cases: CASE_TOOLS,
     _map: MAP,
   };
 })();

@@ -469,6 +469,279 @@
       "films": false
     },
     {
+      "id": "qm",
+      "track": "university",
+      "title": "Quantum Mechanics",
+      "short": "Quantum",
+      "parts": [
+        "qm-a"
+      ],
+      "sub": "Waves of chance, worked out properly: wells, tunnels, spin and the hydrogen atom.",
+      "level": "Year 2 · physics",
+      "section": "physics",
+      "films": false
+    },
+    {
+      "id": "ow",
+      "track": "university",
+      "title": "Waves and Optics",
+      "short": "Optics",
+      "parts": [
+        "ow-a"
+      ],
+      "sub": "Standing waves, lenses, thin films, gratings and lasers: how light really behaves.",
+      "level": "Year 1–2 · physics",
+      "section": "physics",
+      "films": false
+    },
+    {
+      "id": "as",
+      "track": "university",
+      "title": "Stars, Galaxies and Cosmology",
+      "short": "Astrophysics",
+      "parts": [
+        "as-a"
+      ],
+      "sub": "Weigh a star, date the universe and find out why a dead star does not fall in.",
+      "level": "Year 2 · physics",
+      "section": "physics",
+      "films": false
+    },
+    {
+      "id": "pn",
+      "track": "university",
+      "title": "Nuclear and Particle Physics",
+      "short": "Particles",
+      "parts": [
+        "pn-a"
+      ],
+      "sub": "What holds a nucleus together, how it breaks, and the few particles that everything is made of.",
+      "level": "Year 2–3 · physics",
+      "section": "physics",
+      "films": false
+    },
+    {
+      "id": "fl",
+      "track": "university",
+      "title": "Fluids and Flight",
+      "short": "Fluids",
+      "parts": [
+        "fl-a"
+      ],
+      "sub": "Pressure, flow and drag: why ships float, why aeroplanes fly and why pipes burst.",
+      "level": "Year 1–2 · engineering",
+      "section": "physics",
+      "films": false
+    },
+    {
+      "id": "se",
+      "track": "university",
+      "title": "Structures and Materials",
+      "short": "Structures",
+      "parts": [
+        "se-a"
+      ],
+      "sub": "Bridges, beams and cracks: find the force in every bar and the load that breaks it.",
+      "level": "Year 1 · engineering",
+      "section": "physics",
+      "films": false
+    },
+    {
+      "id": "el",
+      "track": "university",
+      "title": "Electronics and Signals",
+      "short": "Electronics",
+      "parts": [
+        "el-a"
+      ],
+      "sub": "From a resistor to a radio: filters, transistors, amplifiers and the way sound becomes numbers.",
+      "level": "Year 1 · engineering",
+      "section": "physics",
+      "films": false
+    },
+    {
+      "id": "pc",
+      "track": "university",
+      "title": "Physical Chemistry",
+      "short": "Physical chemistry",
+      "parts": [
+        "pc-a"
+      ],
+      "sub": "Will it react, how far and how fast? Energy, equilibrium, electricity and rates, with the numbers.",
+      "level": "Year 1–2 · chemistry",
+      "section": "science",
+      "films": false
+    },
+    {
+      "id": "ge",
+      "track": "university",
+      "title": "Genetics and Evolution",
+      "short": "Genetics",
+      "parts": [
+        "ge-a"
+      ],
+      "sub": "From a pea plant to a family tree of all life: how traits are passed on, and how they change.",
+      "level": "Year 1 · biology",
+      "section": "science",
+      "films": false
+    },
+    {
+      "id": "ne",
+      "track": "university",
+      "title": "The Neuron and the Brain",
+      "short": "Neuroscience",
+      "parts": [
+        "ne-a"
+      ],
+      "sub": "How a salty membrane makes a signal, and how signals make seeing, moving and remembering.",
+      "level": "Year 1–2 · neuroscience",
+      "section": "science",
+      "films": false
+    },
+    {
+      "id": "hp",
+      "track": "university",
+      "title": "The Human Body",
+      "short": "Physiology",
+      "parts": [
+        "hp-a"
+      ],
+      "sub": "Heart, lungs, kidneys, hormones and defence, explained as a doctor learns them.",
+      "level": "Year 1 · medicine",
+      "section": "science",
+      "films": false
+    },
+    {
+      "id": "cl",
+      "track": "university",
+      "title": "Climate Science",
+      "short": "Climate",
+      "parts": [
+        "cl-a"
+      ],
+      "sub": "The physics of a warm planet: balance, feedbacks, oceans, carbon and what the models say.",
+      "level": "Year 1–2 · Earth science",
+      "section": "science",
+      "films": false
+    },
+    {
+      "id": "cs",
+      "track": "university",
+      "title": "How Computers Work",
+      "short": "Computer systems",
+      "parts": [
+        "cs-a"
+      ],
+      "sub": "From a switch to a running program: bits, logic, processors, memory and the operating system.",
+      "level": "Year 1 · computer science",
+      "section": "computing",
+      "films": false
+    },
+    {
+      "id": "tc",
+      "track": "university",
+      "title": "The Limits of Computing",
+      "short": "Theory of computation",
+      "parts": [
+        "tc-a"
+      ],
+      "sub": "What no computer can ever do, what takes too long, and how anybody can prove such a thing.",
+      "level": "Year 2 · computer science",
+      "section": "computing",
+      "films": false
+    },
+    {
+      "id": "cr",
+      "track": "university",
+      "title": "Codes, Secrets and Security",
+      "short": "Security",
+      "parts": [
+        "cr-a"
+      ],
+      "sub": "How to keep a secret from the whole world, prove who you are, and how systems get broken.",
+      "level": "Year 2 · computer science",
+      "section": "computing",
+      "films": false
+    },
+    {
+      "id": "mc",
+      "track": "university",
+      "title": "Macroeconomics",
+      "short": "Macroeconomics",
+      "parts": [
+        "mc-a"
+      ],
+      "sub": "Growth, prices, jobs, money and crises: how a whole country adds up.",
+      "level": "Year 1 · economics",
+      "section": "society",
+      "films": false
+    },
+    {
+      "id": "fi",
+      "track": "university",
+      "title": "Finance",
+      "short": "Finance",
+      "parts": [
+        "fi-a"
+      ],
+      "sub": "What tomorrow’s money is worth today: loans, bonds, shares, risk and options.",
+      "level": "Year 1–2 · economics and finance",
+      "section": "society",
+      "films": false
+    },
+    {
+      "id": "li",
+      "track": "university",
+      "title": "Linguistics",
+      "short": "Linguistics",
+      "parts": [
+        "li-a"
+      ],
+      "sub": "The hidden rules you follow each time you speak: sounds, words, sentences, meaning and change.",
+      "level": "Year 1 · linguistics",
+      "section": "society",
+      "films": false
+    },
+    {
+      "id": "lw",
+      "track": "university",
+      "title": "Law",
+      "short": "Law",
+      "parts": [
+        "lw-a"
+      ],
+      "sub": "Think like a lawyer: contracts, crimes, accidents and the limits of power, case by case.",
+      "level": "Year 1 · law",
+      "section": "society",
+      "films": false
+    },
+    {
+      "id": "po",
+      "track": "university",
+      "title": "Politics and International Relations",
+      "short": "Politics",
+      "parts": [
+        "po-a"
+      ],
+      "sub": "Who gets power, how votes become seats, why states fight and why they mostly do not.",
+      "level": "Year 1 · politics",
+      "section": "society",
+      "films": false
+    },
+    {
+      "id": "oi",
+      "track": "olympiad",
+      "title": "Informatics Olympiad",
+      "short": "Informatics",
+      "parts": [
+        "oi-a"
+      ],
+      "sub": "How to win at programming contests: ideas, speed, and tricks that turn hours into milliseconds.",
+      "level": "BIO and IOI · competitions",
+      "section": "olympiad",
+      "films": false
+    },
+    {
       "id": "ofm",
       "track": "olympiad",
       "title": "Physics Olympiad: OFM",

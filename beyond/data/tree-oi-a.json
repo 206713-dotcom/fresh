@@ -1,0 +1,69 @@
+{
+ "course": "oi",
+ "part": "oi-a",
+ "files": [
+  "src/oi1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Speed is an idea",
+   "lectures": [
+    {
+     "id": "oi-1-1",
+     "code": "1.1",
+     "title": "Ten to the eighth",
+     "blurb": "Limits, brute force and prefix sums",
+     "mins": 50
+    },
+    {
+     "id": "oi-1-2",
+     "code": "1.2",
+     "title": "Guess the answer, be greedy",
+     "blurb": "Two pointers, binary search on the answer, greedy proofs",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Remember what you know",
+   "lectures": [
+    {
+     "id": "oi-2-1",
+     "code": "2.1",
+     "title": "Never solve it twice",
+     "blurb": "Dynamic programming for contests",
+     "mins": 55
+    },
+    {
+     "id": "oi-2-2",
+     "code": "2.2",
+     "title": "Trees that answer questions",
+     "blurb": "Fenwick, segment trees and union–find",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Networks, words and the contest",
+   "lectures": [
+    {
+     "id": "oi-3-1",
+     "code": "3.1",
+     "title": "Maps full of points",
+     "blurb": "Shortest paths, trees and flows",
+     "mins": 55
+    },
+    {
+     "id": "oi-3-2",
+     "code": "3.2",
+     "title": "Words, numbers, nerves",
+     "blurb": "Strings, modular tricks and how to compete",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}

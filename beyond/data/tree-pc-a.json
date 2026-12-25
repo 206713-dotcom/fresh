@@ -1,0 +1,69 @@
+{
+ "course": "pc",
+ "part": "pc-a",
+ "files": [
+  "src/pc1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "How far does it go?",
+   "lectures": [
+    {
+     "id": "pc-1-1",
+     "code": "1.1",
+     "title": "Heat in, heat out",
+     "blurb": "Enthalpy, Hess and free energy",
+     "mins": 50
+    },
+    {
+     "id": "pc-1-2",
+     "code": "1.2",
+     "title": "The tug of war",
+     "blurb": "Equilibrium and how to move it",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Protons and electrons",
+   "lectures": [
+    {
+     "id": "pc-2-1",
+     "code": "2.1",
+     "title": "Sour",
+     "blurb": "Acids, buffers and your blood",
+     "mins": 50
+    },
+    {
+     "id": "pc-2-2",
+     "code": "2.2",
+     "title": "Lemons, rust and batteries",
+     "blurb": "Electrochemistry",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "How fast does it go?",
+   "lectures": [
+    {
+     "id": "pc-3-1",
+     "code": "3.1",
+     "title": "The speed of change",
+     "blurb": "Rate laws and Arrhenius",
+     "mins": 50
+    },
+    {
+     "id": "pc-3-2",
+     "code": "3.2",
+     "title": "The road over the pass",
+     "blurb": "Mechanisms, catalysts and explosions",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}

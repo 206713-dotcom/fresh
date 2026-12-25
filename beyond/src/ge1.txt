@@ -1,0 +1,495 @@
+# Fresh Beyond, Genetics and Evolution.
+
+== ge-1-1
+S: A monk who had failed his teacher's exam twice planted peas in a monastery garden in Brno, some 28,000 of them, and **counted**. Nobody had thought of counting. When he read out his results in 1865, there were no questions. He had found the laws that everything alive obeys, and it took thirty-five years until anyone noticed.
+<<<
+## Two copies, one passed on
+!def Words | A **gene** sits at a fixed place on a chromosome. Its versions are **alleles**. You have two of each (one from each parent): your **genotype**, such as $Aa$. What one sees is the **phenotype**. $AA$, $aa$: homozygous; $Aa$: heterozygous. $A$ is **dominant** if $Aa$ looks like $AA$.
+!thm Mendel's first law | Each egg and each sperm gets **one** of the two copies, each with probability $\frac12$.
+!thm Mendel's second law | Genes on different chromosomes are dealt out independently of one another.
+!key So a cross is a game with coins. From $Aa\times Aa$: $\frac14AA$, $\frac12Aa$, $\frac14aa$, that is 3 : 1 in what one sees.
+!fig {"t":"draw","h":262,"e":["box 150 60 130 80 t |AA","box 280 60 130 80 t |Aa","box 150 140 130 80 t |Aa","box 280 140 130 80 gold |aa","text 215 42 blue |A","text 345 42 blue |a","text 132 100 red |A","text 132 180 red |a","text 280 18 blue |from the father, Aa","text 62 140 red |from the","text 62 160 red |mother, Aa","text 280 244 ink |three look alike, one does not"]} | Punnett's square: four boxes, each with the chance one quarter.
+### Worked example 1: a hidden illness
+Cystic fibrosis is recessive. Two healthy parents have a sick child. Find the chance that (a) the next child is sick, (b) a healthy child carries the allele, (c) of three more children at least one is sick.
+Step 1. Both parents must be $Aa$. (a) $\frac14$. The coin has no memory.
+Step 2. (b) Among the healthy ones $AA:Aa=1:2$, so $\frac23$.
+Step 3. (c) $1-\left(\frac34\right)^3=0.578$.
+### Worked example 2: many genes at once
+$AaBbCc\times AaBbcc$. Find the share of children that show all three dominant traits, and the share $AABbCc$.
+Step 1. One gene at a time: $\frac34\cdot\frac34\cdot\frac12=\frac9{32}$.
+Step 2. $\frac14\cdot\frac12\cdot\frac12=\frac1{16}$. No square with 64 boxes is needed: multiply.
+### Worked example 3: is it really 3 : 1?
+Mendel had 5474 round and 1850 wrinkled peas. Test this.
+Step 1. Expected of 7324: 5493 and 1831.
+Step 2. $\chi^2=\frac{19^2}{5493}+\frac{19^2}{1831}=0.26$ with 1 degree of freedom. Chance to be this far off: 61%. Fine.
+Step 3. All his experiments together fit **too** well: Ronald Fisher found in 1936 that data this close would come only once in 14,000 times. Did a gardener who knew the answer leave out doubtful peas? They are still arguing.
+## When it looks different
+!def Exceptions that are none | **Incomplete dominance**: red × white snapdragon gives pink, then 1 : 2 : 1. **Codominance**: blood group AB shows both. **Lethal alleles**: 2 : 1. **Epistasis**: one gene covers another, 9 : 3 : 4. **Pleiotropy**: one gene, many effects.
+### Worked example 4: labradors
+$B$ black, $b$ brown; but $ee$ stops the colour from getting into the hair: yellow. $BbEe\times BbEe$. Which colours, in which shares?
+Step 1. $E\_$: $\frac34$; of these black $\frac34$: $\frac9{16}$, brown $\frac3{16}$.
+Step 2. $ee$: $\frac14=\frac4{16}$ yellow, whatever $B$ says. So 9 : 3 : 4.
+Step 3. Two yellow parents have only yellow puppies. Two browns can have yellow ones.
+### Worked example 5: blood groups
+The mother has group A, the child group O. A man has group AB. Can he be the father? And one with B?
+Step 1. O is $ii$: one $i$ from each. The mother is $I^Ai$.
+Step 2. AB has no $i$: no (apart from very rare exceptions). B may be $I^Bi$: possible, not proved.
+Step 3. In 1943 Charlie Chaplin was sued. The blood groups showed that he was not the father. The jury decided that he was: California did not yet accept the test as a proof.
+### Going deeper: the paper that nobody opened
+Gregor Mendel sent out forty copies of his paper. Several of them were found again after his death with their pages uncut: nobody had ever opened them. The great botanist Carl Nägeli did answer him, advised him to try hawkweed instead, and thereby ruined him. For hawkweed makes most of its seeds without any fertilisation, and nothing came out right. Mendel became abbot, fought with the government about taxes, and died in 1884. "My time will come", he is said to have told a friend. In the spring of 1900 three botanists in three countries found his laws anew within a few weeks, looked into the literature, and found that a monk had been there before them. What had he done that others had not? They had looked at whole plants and seen a muddle. He chose seven traits that are plainly one thing or the other, followed each by itself, and wrote numbers down. He had studied physics in Vienna, with Doppler. It shows.
+!exam A disease that jumps over generations and turns up in children of healthy parents: recessive. In every generation, always with a sick parent: probably dominant.
+>>>
+F: P(\text{one allele})=\tfrac12 :: first law
+F: P(A\text{ and }B)=P(A)P(B) :: genes on different chromosomes
+F: \chi^2=\sum\frac{(O-E)^2}E :: does it fit?
+W: "One in four is sick, we have three healthy ones, so the fourth will be."
+W: "Dominant means frequent." Blood group O is recessive and the commonest in many places.
+W: Forgetting that among the **healthy** children of two carriers $\frac23$ are carriers.
+N: [1] $Aa\times aa$: which share of the children is $aa$? = 0.5 ~ 0.002
+N: [2] $AaBb\times AaBb$: find the share of $aabb$. = 0.0625 ~ 0.00025
+N: [2] $AaBbCcDd$ with itself: share with all four dominant traits? Give your answer to 3 significant figures. = 0.316406 ~ 0.0006
+N: [2] Two carriers have 5 children. Find the probability that exactly one is sick. Give your answer to 3 significant figures. = 0.395508 ~ 0.0006
+N: [2] How many different eggs (without crossing over) can a woman make with 23 pairs of chromosomes, in millions? Give your answer to 3 significant figures. = 8.38861 ~ 0.006
+N: [2] 290 purple and 110 white plants, expected 3 : 1. Find $\chi^2$. Give your answer to 3 significant figures. = 1.33333 ~ 0.006
+N: [2] A healthy brother of a patient (recessive) marries a woman who is a carrier. Find the risk for a child. Give your answer to 3 significant figures. = 0.166667 ~ 0.0006
+N: [2] $Aa$ mice cross with each other; $AA$ dies before birth. Which share of those born is $Aa$? Give your answer to 3 significant figures. = 0.666667 ~ 0.0006
+N: [2] How many different genotypes are there for a gene with 4 alleles? = 10 ~ 0.04
+C: [1] A recessive trait shows in | $AA$ | $Aa$ | *$aa$ | all | Both copies needed.
+C: [1] To find out whether a black mouse is $BB$ or $Bb$, cross it with | a black one | *a brown one, $bb$ | itself | a white rat | A test cross.
+C: [2] A pink and a pink snapdragon give | only pink | 3 pink : 1 white | *1 red : 2 pink : 1 white | red only | The alleles do not blend.
+C: [2] A ratio of 2 : 1 among the young suggests | a mistake | *that one kind of homozygote dies | two genes | linkage | Manx cats, for example.
+C: [2] 9 : 7 comes from two genes, when | both are lethal | *both dominant alleles are needed for a colour | they sit side by side | one is codominant | $\frac9{16}$ have both.
+C: [2] Identical twins with the same genes differ in a trait. So | genes do nothing | *something else counts too: surroundings or chance | one is adopted | mutation | No trait is made by genes alone.
+C: [2] Why did Mendel's peas have pure lines? | he bought hybrids | *peas fertilise themselves | they have one chromosome | he painted them | After a few generations nearly all are homozygous.
+X: [2] $Aa$ plants fertilise themselves again and again. Which share is heterozygous after $n$ generations? (in n) = (1/2)^n
+X: [2] Two carriers of a recessive illness have $n$ children. Find the probability that at least one is sick. (in n) = 1-(3/4)^n
+Q: [4] In a cross of two short-tailed cats one gets 40 short-tailed and 21 long-tailed kittens. Explain, and predict short × long.
++ short is dominant, parents $Tt$ :: domin|Tt|heterozyg
++ $TT$ dies: 2 : 1 :: dies|lethal|2:1|2 : 1
++ expected 3 : 1 would be 46 : 15 :: 3|46|45
++ short × long: 1 : 1 :: 1 : 1|1:1|half
+A: Long-tailed kittens from two short-tailed parents: short is dominant and both are $Tt$. The expected 3 : 1 (46 : 15) does not fit, but 2 : 1 does (40.7 : 20.3): $TT$ dies before birth. Short ($Tt$) × long ($tt$) gives 1 : 1.
+Q: [3] Why did Darwin worry about inheritance as a mixing of fluids, and how do genes solve it?
++ mixing halves each new trait, it vanishes :: halve|vanish|disappear|dilut|blend
++ alleles stay whole :: whole|unchanged|particles|discrete
++ hidden ones come back :: come back|return|recessive|later
+A: If the traits of parents mixed like paint, any new variation would be diluted by half in each generation, and selection would have nothing to work on. Genes are passed on whole. In $Aa$ the $a$ is hidden but not damaged, and it can come out again in grandchildren.
+
+
+== ge-1-2
+S: In 1911 a nineteen-year-old student named Alfred Sturtevant took home some data on fruit flies from his professor, Thomas Morgan. He neglected his homework, sat up most of the night, and before morning had drawn the first map of a chromosome. He never saw a gene. He measured how often two traits go separate ways.
+<<<
+## Genes that travel together
+!key Genes on the same chromosome do not obey the second law: they are **linked**. But when eggs and sperm are made, matching chromosomes swap pieces (**crossing over**). The farther apart two genes are, the more often a swap falls between them.
+!def Map distance | **Recombination rate** $r=\frac{\text{new combinations}}{\text{all}}$. 1% is called 1 centimorgan (cM), in humans about a million letters of DNA. $r$ is at most 50%: then they behave like genes on different chromosomes.
+!fig {"t":"draw","h":220,"e":["line 40 40 180 40 blue","line 40 56 180 56 blue","line 40 96 180 96 red","line 40 112 180 112 red","text 60 26 blue |A","text 160 26 blue |B","text 60 128 red |a","text 160 128 red |b","curve 96 56 110 76 124 96 ink","curve 96 96 110 76 124 56 ink","arrow 204 76 254 76 ink","line 290 26 430 26 blue","line 290 72 356 72 blue","line 356 72 430 72 red","line 290 118 356 118 red","line 356 118 430 118 blue","line 290 164 430 164 red","text 450 26 dim |old","text 452 72 t |new","text 452 118 t |new","text 450 164 dim |old","text 240 200 ink |one swap: two of four are new combinations"]} | Crossing over. The nearer A and B, the rarer a swap just between them.
+### Worked example 1: three flies in one map
+Test cross with three genes. Of 1000 young: ABC 390, abc 382, Abc 72, aBC 68, ABc 42, abC 40, AbC 3, aBc 3. Find the order and the distances.
+Step 1. The rarest come from **two** swaps: AbC, aBc. Compared with ABC only B is switched: so **B lies in the middle**.
+Step 2. A–B: all with a swap there: $72+68+6=146$: 14.6 cM. B–C: $42+40+6=88$: 8.8 cM.
+Step 3. Double swaps expected: $0.146\cdot0.088\cdot1000=12.8$; found 6. One swap hinders another close by (**interference** $1-\frac6{12.8}=0.533$).
+!thm Haldane's map function | If swaps fell at random with the mean $d$ (in morgans): $r=\frac12\left(1-e^{-2d}\right)$.
+### Proof
+A new combination needs an odd number of swaps. For Poisson numbers $P(\text{odd})=\frac12(1-e^{-2d})$. $\blacksquare$
+### Worked example 2: how many swaps go unseen?
+Two genes show $r=0.30$. How far apart are they?
+Step 1. $e^{-2d}=0.40$, $d=45.8$ cM. A third of the swaps cancelled each other.
+## X and Y
+!key Women have XX, men XY. A recessive allele on the X always shows in a man, since he has no second one. So **sons** get such illnesses from their **mothers**; a father gives his X only to daughters.
+### Worked example 3: colour blindness
+8% of men are red-green blind (X, recessive). Which share of women is, and which share are carriers?
+Step 1. Men show the allele frequency: $q=0.08$.
+Step 2. Women: $q^2=0.64\%$. Carriers $2pq=14.7\%$.
+Step 3. A carrier and a man with normal sight: half of the sons are colour-blind, no daughter.
+### Worked example 4: a queen's allele
+Queen Victoria was a carrier of haemophilia. Her daughter Alice was a carrier, and so was Alice's daughter Alexandra, the last tsarina. Find the chance (a) that a daughter of Victoria is a carrier, (b) that a granddaughter by a daughter of unknown status is, (c) for this granddaughter, if she already has two healthy sons.
+Step 1. (a) $\frac12$. (b) $\frac14$.
+Step 2. (c) Bayes: carrier and two healthy sons $\frac14\cdot\frac14=\frac1{16}$; no carrier $\frac34$. $\frac{1/16}{1/16+3/4}=0.0769$.
+Step 3. Alexandra's only son Alexei bled. Only Rasputin seemed able to help him, and this gave a wandering preacher power over Russia. One letter in one gene (it was found in the bones in 2009) had its share in the fall of an empire.
+!def Too many, too few | Chromosomes sometimes fail to part. Three of number 21: Down's syndrome, 1 in 1500 births for mothers of 20, 1 in 100 at 40. Only one X: Turner; XXY: Klinefelter. Most others end the pregnancy.
+!key **Mitochondria** have a little DNA of their own, and it comes only from the mother. The Y goes only from father to son. So one can follow the pure line of mothers and the pure line of fathers far back.
+### Worked example 5: finding an illness gene
+In families with a dominant illness, a DNA marker and the illness are passed on together 18 times out of 20. How strongly does this speak for linkage?
+Step 1. With $r=0.1$: chance $0.9^{18}\cdot0.1^2$. Without linkage $0.5^{20}$.
+Step 2. $\log_{10}$ of the ratio (LOD): $18\log1.8+2\log0.2=3.20$.
+Step 3. Above 3 counts as proof (1000 : 1, since one looks at many markers). So one knows **where** the gene lies, long before one knows what it does. That is how the gene for Huntington's was tracked down in the villages by Lake Maracaibo in Venezuela.
+### Going deeper: the cat with two coats
+In each cell of a woman one of the two X is switched off: it is rolled up into a small ball and stays silent for ever, in this cell and all its descendants. Which one, is decided by chance when the embryo is some days old. Otherwise women would have twice as much of all X products as men. You can see it in the street. The gene for orange fur in cats lies on the X. A cat with one orange and one black allele has orange patches, where one X fell asleep, and black ones, where it was the other: a tortoiseshell. Each patch is the family of one cell. So nearly all tortoiseshell cats are female, and the rare tom has XXY. And a **clone** of such a cat does not look like her: the first, in 2001, had the same genes and another coat. Women are such mosaics too. In some women who carry red-green blindness, one sees patches of colour-blind cells in the eye.
+!exam In a test cross the two **most frequent** kinds are the old combinations, the two **rarest** the double swaps. The gene in which these differ lies in the middle.
+>>>
+F: r=\frac{\text{new}}{\text{all}} :: recombination rate
+F: r=\frac12\left(1-e^{-2d}\right) :: Haldane
+F: \text{men }q,\ \text{women }q^2 :: X-linked, recessive
+F: \text{LOD}=\log_{10}\frac{L(r)}{L(1/2)} :: strength of linkage
+W: Adding up only the single swaps and leaving out the double ones.
+W: Giving a son his father's X.
+W: $r=50\%$ does not mean "on different chromosomes". They may just be far apart.
+N: [1] 34 of 400 young show new combinations. Find the distance in cM. = 8.5 ~ 0.034
+N: [2] Genes 20 cM apart, $AB/ab$. Which share of the eggs is $Ab$? = 0.1 ~ 0.0004
+N: [2] And which share of children of $AB/ab\times AB/ab$ is $aabb$? = 0.16 ~ 0.00064
+N: [2] Haldane: $d=50$ cM. Find $r$. Give your answer to 3 significant figures. = 0.31606 ~ 0.0006
+N: [2] 1 in 10 000 boys has haemophilia. Which share of women are carriers, in %? Give your answer to 3 significant figures. = 0.019998 ~ 6e-05
+N: [2] A woman has a haemophiliac brother (mother a carrier). Find the chance that her son has it. = 0.25 ~ 0.001
+N: [2] She has three healthy sons. Find the chance now that she is a carrier. Give your answer to 3 significant figures. = 0.111111 ~ 0.0006
+N: [2] A–B 12 cM, B–C 9 cM, no interference. How many double swaps in 2000 young? = 21.6 ~ 0.086
+N: [2] 10 out of 10 times marker and illness went together. Find the LOD for $r=0$. Give your answer to 3 significant figures. = 3.0103 ~ 0.006
+C: [1] Linked genes | are always inherited together | *are on the same chromosome, near each other | are equal | sit on X | Swaps part them.
+C: [1] A colour-blind woman has a son. He is | normal | *colour-blind | a carrier | impossible to tell | His X comes from her.
+C: [2] Tortoiseshell cats are nearly always female, because | males are shy | *two different X are needed | the colour is dominant | males lose hair | One is asleep in each cell.
+C: [2] The map in cM and the real length in letters do not agree everywhere, since | DNA is elastic | *swaps are more frequent in some places | cells differ | maps are wrong | Hot spots.
+C: [2] The largest measurable $r$ is 50%, because | half of the cells die | *many swaps even out to chance | the chromosome ends | of two sexes | Odd and even become equally likely.
+C: [2] Mitochondrial illness of the father: his children | are all sick | half | *do not get it | only sons | It comes from the egg.
+C: [2] A dominant illness that breaks out only at 45, like Huntington's, does not die out, because | it is rare | *people have children before | it is useful | it jumps | Selection hardly sees it.
+X: [2] A dominant trait on the X with the allele frequency $q$. Which share of women shows it? (in q) = 1-(1-q)^2
+X: [2] A possible carrier (prior chance $\frac12$) has $n$ healthy sons, X-linked. Find the chance that she is a carrier. (in n) = 1/(1+2^n)
+Q: [4] A test cross of $AaBb$ gives 210 AB, 205 ab, 44 Ab, 41 aB. Linked? How far apart? Which alleles sat together in the parent?
++ not 1:1:1:1 (125 each), so linked :: linked|125|not
++ $r=\frac{85}{500}=0.17$ :: 0.17|17|85
++ 17 cM :: 17
++ $AB$ and $ab$ together :: AB|together
+A: Independent genes would give 125 each. The old combinations are the frequent ones, AB and ab: they sat together, $AB/ab$. New: $44+41=85$ of 500: $r=0.17$, so 17 cM.
+Q: [3] Why are X-linked recessive illnesses so much rarer in women, and why do some carriers still show weak signs?
++ needs two copies: $q^2$ instead of $q$ :: two|q^2|both
++ one X is switched off in each cell, by chance :: inactiv|switched off|asleep|silent
++ if by chance mostly the healthy one is silent :: chance|mostly|healthy|uneven
+A: A man shows the allele with one copy ($q$), a woman only with two ($q^2$). But in each of her cells one X is silent. If by chance the healthy X sleeps in most cells of the organ in question, a carrier too has too little of the product.
+
+
+== ge-2-1
+S: In 1908 a biologist asked a mathematician over cricket: if brown eyes are dominant, why isn't everybody brown-eyed by now? The mathematician was G. H. Hardy, who was proud of never having done anything useful. He wrote a letter of one page, half ashamed at how easy it was. It is the law by which we still work out who carries an illness.
+<<<
+## Nothing happens by itself
+!def Allele frequency | $p$ is the share of $A$ among all copies in a population, $q=1-p$ that of $a$.
+!thm Hardy and Weinberg (1908) | In a large population that mates at random, without selection, mutation or migration, $p$ stays the same for ever, and after **one** generation the genotypes are $p^2:2pq:q^2$.
+### Proof
+Drawing two copies at random from the pool: $AA$ $p^2$, $Aa$ $2pq$, $aa$ $q^2$. New share of $A$: $p^2+\frac12\cdot2pq=p(p+q)=p$. $\blacksquare$
+!key It is the "body at rest stays at rest" of biology. If the numbers are different, something is going on.
+### Worked example 1: carriers
+1 in 2500 newborn babies in northern Europe has cystic fibrosis. How many people are carriers? Find the risk for a child of two healthy people from the street.
+Step 1. $q=\sqrt{\frac1{2500}}=0.02$. Carriers $2pq=3.9\%$: one in 25.
+Step 2. Risk: $\left(\frac{2pq}{1-q^2}\right)^2\cdot\frac14=3.84\times10^{-4}$: again about $\frac1{2600}$.
+Step 3. Of all sick alleles only 2% are in sick people. The rest is hidden in healthy ones. That is why the dream of "breeding away" an illness was not only cruel but also bad arithmetic: to get an allele from 1% down to 0.09% it would take a thousand generations.
+### Worked example 2: something is wrong
+In a village: $AA$ 60, $Aa$ 20, $aa$ 20. Test the law.
+Step 1. $p=\frac{140}{200}=0.7$. Expected 49, 42, 9.
+Step 2. $\chi^2=\frac{121}{49}+\frac{484}{42}+\frac{121}9=27.4$, 1 degree of freedom: far above 3.84.
+Step 3. Half of the heterozygotes are missing: people marry within two clans, or among relatives.
+## Selection
+!def Fitness | Mean number of surviving young, relative to the best: $w_{AA},w_{Aa},w_{aa}$.
+!thm Change in one generation | $p'=\frac{p^2w_{AA}+pq\,w_{Aa}}{\bar w}$, $\bar w=p^2w_{AA}+2pqw_{Aa}+q^2w_{aa}$.
+### Worked example 3: the moth and the soot
+Before 1850 dark peppered moths were a rarity in England. In 1848 one was caught in Manchester; by 1895 98% there were dark. Dark is dominant. Suppose light ones survive only 70% as well. How fast does it go, beginning with $p=0.0005$?
+Step 1. While rare, nearly all dark ones are $Aa$: $p$ grows by $\frac1{0.7}=1.43$ each generation. To reach 0.05: $\frac{\ln100}{\ln1.43}=12.9$ generations.
+Step 2. From there to 0.5 about 11 more, then ever more slowly, since the last light alleles hide in dark moths. After 46 generations 98% of the moths are dark.
+Step 3. One generation a year, 1848 to 1895: it fits. With clean air it turned round after 1956. Today light ones are the rule again.
+!fig {"t":"chart","x":[0,60],"y":[0,1.12],"h":290,"lx":"generations","ly":"share of the good allele","xt":[[20,"20"],[40,"40"],[60,"60"]],"yt":[[0.5,"0.5"],[1,"1"]],"c":[{"p":[[0,0.01],[2,0.02],[4,0.039],[6,0.074],[8,0.132],[10,0.215],[12,0.315],[14,0.416],[16,0.508],[18,0.583],[20,0.644],[22,0.692],[24,0.73],[26,0.761],[28,0.787],[32,0.825],[36,0.852],[40,0.872],[44,0.888],[48,0.9],[52,0.91],[56,0.919],[60,0.925]],"col":"t","lab":"dominant","at":14,"dx":-52,"dy":-14},{"p":[[0,0.01],[20,0.0109],[40,0.012],[60,0.0134]],"col":"red","lab":"recessive","at":40,"dx":0,"dy":-14}],"v":[]} | The same advantage. A dominant allele rushes up and then stalls. A recessive one hides and hardly gets started.
+### Worked example 4: against a recessive illness
+All $aa$ die ($w_{aa}=0$). Show that $q_n=\frac{q_0}{1+nq_0}$. How long from 0.02 to 0.01?
+Step 1. $q'=\frac{pq}{1-q^2}=\frac{pq}{(1-q)(1+q)}=\frac q{1+q}$, so $\frac1{q'}=\frac1q+1$.
+Step 2. $\frac1{0.01}-\frac1{0.02}=50$ generations: 1250 years.
+!thm Balance by advantage of the mixed | If $w_{AA}=1-s$, $w_{Aa}=1$, $w_{aa}=1-t$, both alleles stay, at $\hat q=\frac s{s+t}$.
+### Worked example 5: sickle cells
+In parts of Africa with malaria $S$ has a frequency of 12%. $SS$ is (without medicine) nearly deadly, $t\approx1$. How strong is the protection of $AS$?
+Step 1. $0.12=\frac s{s+1}$: $s=0.136$.
+Step 2. So malaria took one in seven of those without the allele.
+Step 3. $q^2=1.4\%$ of the children pay with their lives for the 21% that are protected. Evolution does not aim at health. It counts children.
+### Going deeper: faster than anyone thought
+Darwin believed that selection works too slowly to be watched. He was wrong. On the tiny Galápagos island of Daphne Major Peter and Rosemary Grant caught, measured and ringed nearly every finch, each year from 1973 for forty years. In 1977 it did not rain. The small soft seeds were eaten up, only large hard ones were left, and of 1200 ground finches 180 lived. The survivors had beaks half a millimetre deeper, and so had their children. Evolution had taken place in one year, and they had the numbers for it. In 1983 it rained and rained, small seeds lay about everywhere, and the beaks went back. If you had come only at the beginning and at the end, you would have said: nothing happens here. In a hospital you can see it in weeks. One germ in ten million survives the antibiotic; tomorrow it has the whole bed to itself.
+!exam From an illness (recessive) you know $q^2$, so take the root. From a trait on the X in men you know $q$ itself. And check: $p^2+2pq+q^2=1$.
+>>>
+F: p^2:2pq:q^2 :: Hardy and Weinberg
+F: p'=\frac{p^2w_{AA}+pq\,w_{Aa}}{\bar w} :: selection
+F: q_n=\frac{q_0}{1+nq_0} :: recessive and deadly
+F: \hat q=\frac s{s+t} :: advantage of the mixed
+W: "Dominant alleles become more frequent by themselves." They do not.
+W: "Survival of the strongest." It is the number of surviving children.
+W: "Animals change because they need to." Those who happen to fit have more young.
+N: [1] $p=0.6$: find the share of heterozygotes. = 0.48 ~ 0.0019
+N: [2] 9% of a population show a recessive trait. Find the share of carriers among all. = 0.42 ~ 0.0017
+N: [2] And among those who do **not** show it? Give your answer to 3 significant figures. = 0.461538 ~ 0.0006
+N: [2] Counted: MM 298, MN 489, NN 213. Find $p$ of M. Give your answer to 3 significant figures. = 0.5425 ~ 0.0006
+N: [2] How many MN would you then expect among 1000? Give your answer to 3 significant figures. = 496.387 ~ 0.6
+N: [2] $q=0.5$, $aa$ die. Find $q$ in the next generation. Give your answer to 3 significant figures. = 0.333333 ~ 0.0006
+N: [2] $w_{AA}=1$, $w_{Aa}=1$, $w_{aa}=0.8$, $q=0.5$. Find $q'$. Give your answer to 3 significant figures. = 0.473684 ~ 0.0006
+N: [2] $w_{AA}=0.9$, $w_{Aa}=1$, $w_{aa}=0.7$. At which $q$ does it stay? = 0.25 ~ 0.001
+N: [2] A share of 1 : 1 of resistant germs grows by selection from $10^{-7}$; it doubles in **ratio** each hour. After how many hours is it half? Give your answer to 3 significant figures. = 23.2535 ~ 0.06
+C: [1] Without selection, mutation, migration and chance an allele | dies out | spreads | *keeps its frequency | becomes dominant | Hardy and Weinberg.
+C: [1] In evolution fitness is measured by | strength | age | *surviving young | speed | In this place, at this time.
+C: [2] A harmful recessive allele is hardly removed when rare, because it | is useful | *hides in heterozygotes | mutates back | is on the X | $2pq\gg q^2$.
+C: [2] Too few heterozygotes point to | selection for them | *mating among relatives, or two separate groups mixed | mutation | a large population | Wahlund.
+C: [2] The peacock's tail is a burden. It exists, because | it frightens lions | *females choose it | it was once useful | of drift | Sexual selection.
+C: [2] Why should you finish an antibiotic as prescribed and not take it for a cold? | it is expensive | *each use favours resistant germs | it tastes bad | viruses get stronger | It does nothing to viruses.
+C: [2] If malaria disappears, the sickle allele will | stay at 12% | *slowly become rarer | spread | vanish at once | $s=0$, and then it falls like $\frac1n$.
+X: [2] In a balance with $s$ and $t$: which share of children has the genotype $aa$? (in s,t) = (s/(s+t))^2
+X: [2] $aa$ dies in each generation. After how many generations has $q$ halved from $q_0=x$? (in x) = 1/x
+Q: [4] Mutation makes new sick alleles at the rate $\mu$, selection removes $aa$ (deadly). Show that $q\approx\sqrt\mu$, and test it with $\mu=10^{-6}$. Why does cystic fibrosis (1 : 2500) not fit?
++ loss per generation $\approx q^2$ :: q^2|loss
++ gain $\mu$ :: mu|\mu|gain
++ $q=\sqrt\mu=0.001$, 1 in a million :: 0.001|10^-3|million|10^{-3}
++ CF is 400 times too frequent: carriers must have had an advantage (or chance) :: advantage|drift|chance|protect
+A: From $q'=\frac q{1+q}\approx q-q^2$: the loss is $q^2$, the gain $\mu$ (since $p\approx1$). In balance $q=\sqrt\mu=10^{-3}$ and one child in a million is sick. With 1 : 2500 $q=0.02$. This is far too much: carriers probably had an advantage, perhaps against typhoid or tuberculosis; chance may have helped.
+Q: [3] What is meant by "Hardy and Weinberg is the inertia law of biology"?
++ without forces nothing changes :: without|nothing|constant|unchanged
++ gives an expected value :: expect|compare|predict
++ deviations show that something acts :: deviat|differ|force|selection|mating
+A: Like a body without forces, a population without selection, mutation, migration and chance keeps its state. The law gives the numbers expected in that case. If the counted numbers differ, some force is at work, and the kind of difference shows which.
+
+
+== ge-2-2
+S: On the atoll of Pingelap in the Pacific one in twelve people sees no colours at all. In the rest of the world it is one in 30,000. In 1775 a typhoon left about twenty survivors. One of them, the chief, carried the allele. That is all. No selection, no use, just a storm and a man with many grandchildren.
+<<<
+## Chance
+!thm Drift | In a population of $N$ individuals ($2N$ copies) the frequency changes in each generation by chance, with the variance $\frac{pq}{2N}$. In the end one allele remains. A neutral allele wins with the probability $p$, a new one with $\frac1{2N}$.
+### Proof
+The next generation is $2N$ draws with the chance $p$: binomial variance. In the end all copies descend from **one** of today's, and each has the same chance. $\blacksquare$
+!thm Loss of variety | The share of heterozygotes falls as $H_t=H_0\left(1-\frac1{2N}\right)^t$.
+!fig {"t":"chart","x":[0,40],"y":[0,1.1],"h":280,"lx":"generations","ly":"share of an allele","xt":[[20,"20"],[40,"40"]],"yt":[[0.5,"0.5"],[1,"1"]],"c":[{"p":[[0,0.5],[2,0.4],[4,0.5],[6,0.65],[8,0.6],[10,0.75],[12,0.85],[14,0.8],[16,0.95],[18,1],[40,1]],"col":"red"},{"p":[[0,0.5],[2,0.55],[4,0.4],[6,0.3],[8,0.35],[10,0.2],[12,0.25],[14,0.1],[16,0.05],[17,0],[40,0]],"col":"red"},{"p":[[0,0.5],[2,0.45],[4,0.6],[6,0.5],[8,0.35],[10,0.45],[12,0.6],[14,0.55],[16,0.7],[18,0.6],[20,0.65],[22,0.8],[24,0.75],[26,0.85],[28,0.95],[29,1],[40,1]],"col":"red","lab":"10 animals","at":17,"dx":28,"dy":38},{"p":[[0,0.5],[4,0.505],[8,0.495],[12,0.51],[16,0.515],[20,0.505],[24,0.495],[28,0.49],[32,0.5],[36,0.51],[40,0.505]],"col":"t","lab":"1000 animals","at":34,"dx":0,"dy":18}]} | Pure chance, drawn as an example. Small groups lose their variety, each in its own way.
+### Worked example 1: a bottleneck
+Northern elephant seals were hunted down to about 20 animals around 1890. Today there are more than 200 000. How much variety was lost in one generation, and how much if it lasted ten?
+Step 1. $1-\frac1{40}$: 2.5% in one.
+Step 2. Ten: $0.975^{10}=0.776$: 22% lost. Rare alleles went almost all.
+Step 3. Where drift counts more than selection: $s<\frac1{2N}$. In small groups even harmful alleles win.
+!thm The effective size | Unequal numbers of sexes: $N_e=\frac{4N_mN_f}{N_m+N_f}$. Changing sizes: the **harmonic** mean.
+### Worked example 2: a herd
+50 cows and 1 bull. Find $N_e$. And if a population has 1000, 1000, 10, 1000 members in turn?
+Step 1. $\frac{4\cdot50}{51}=3.92$. The millions of Holstein cows, all from a few bulls, count genetically like fewer than a hundred animals.
+Step 2. $\frac4{0.003+0.1}=38.8$. One bad year leaves its mark for a long time.
+## New letters
+!def Mutation | In humans about $1.2\cdot10^{-8}$ per letter and generation: each child has some 70 new letters, most of them from the father, about one to two more for each year of his age.
+!thm Neutral theory (Kimura) | Neutral changes become fixed at the rate $\mu$, **whatever the size** of the population.
+### Proof
+Per generation $2N\mu$ new ones arise; each wins with $\frac1{2N}$. $\blacksquare$ So DNA ticks like a clock.
+## Many genes
+!key Height, weight, blood pressure: hundreds or thousands of genes, each with a tiny effect, plus surroundings. The sum of many small things is a **normal distribution**. Mendel's peas and Galton's giants obey the same law.
+!def Heritability | $h^2=\frac{V_A}{V_P}$: the share of the **differences within a group** that comes from (additive) differences of genes.
+!thm Breeder's equation | $R=h^2S$: the answer $R$ of the children to the selection $S$ of the parents.
+### Worked example 3: milk
+Cows give 8000 l on average. The best, with 9500 l, are used for breeding; $h^2=0.3$. What do the daughters give?
+Step 1. $S=1500$, $R=450$: 8450 l.
+Step 2. Why not 9500? Much of the difference was good hay and luck. Galton called it "regression to the mean", and the word stuck to a whole branch of statistics.
+### Worked example 4: twins
+The correlation in height is 0.90 for identical and 0.50 for fraternal twins. Estimate $h^2$ (Falconer).
+Step 1. $h^2=2(r_{1}-r_{2})=0.80$.
+Step 2. This does **not** mean "80% of your height is genes". It means: 80% of the differences **between people in this group, now**.
+Step 3. South Koreans grew by about 15 to 20 cm in a century, although height is highly heritable. The genes stayed. Food got better, for all alike.
+!key **Never compare groups by heritability.** Take a sack of mixed seed, sow half in good soil and half in poor. Within each bed all differences are genetic ($h^2=1$). The difference **between** the beds comes only from the soil.
+### Worked example 5: from thousands of letters
+A study compares 700 000 letters in a million people. Which $p$ value is needed for a hit, and why?
+Step 1. Limit 0.05, with a million independent tests: $\frac{0.05}{10^6}=5\cdot10^{-8}$.
+Step 2. For height, 12 000 such places have been found. Together they explain 40% of the differences in Europeans, and only 10 to 20% in others.
+Step 3. That is a warning: such scores measure the group in which they were made.
+### Going deeper: the misuse
+Few sciences have been turned so quickly into a weapon. Francis Galton, Darwin's cousin and the inventor of the correlation, coined the word *eugenics* in 1883. Learned societies, clergymen and professors, of the left and of the right, took it up. In the United States some 60 000 people were sterilised by law, on such grounds as "feeble-mindedness"; in 1927 the Supreme Court found this right, by eight votes to one. The Nazis read these laws with care. At the end stood murder. The errors were known even then: a trait with many genes has no "carrier"; most alleles hide in the healthy; and what "runs in families" may be poverty, for this runs in families as well. If you take two people anywhere on Earth, their DNA agrees in 99.9%. Of the small rest, about 85% is found within any one population, and only some 10% between continents. Two people from neighbouring villages may differ more than an average Swede from an average Nigerian. Whoever tells you otherwise has not done the sums.
+!exam Heritability questions: always name the group and the surroundings. And think of regression: extreme parents have children who are less extreme, on **both** ends.
+>>>
+F: \text{Var}(\Delta p)=\frac{pq}{2N} :: drift
+F: H_t=H_0\left(1-\frac1{2N}\right)^t :: loss of variety
+F: N_e=\frac{4N_mN_f}{N_m+N_f} :: effective size
+F: R=h^2S :: breeder's equation
+W: "Heritable means that it cannot be changed." Glasses help.
+W: Explaining every trait by its use. Many are chance.
+W: Using the arithmetic mean for a changing population.
+N: [1] A new neutral mutation in 500 people: find its chance to win. = 0.001 ~ 4e-06
+N: [2] $N=25$: which share of heterozygotes is left after 50 generations? Give your answer to 3 significant figures. = 0.36417 ~ 0.0006
+N: [2] 10 stags and 90 hinds: find $N_e$. = 36 ~ 0.14
+N: [2] $S=6$ mm, $R=1.5$ mm. Find $h^2$. = 0.25 ~ 0.001
+N: [2] Twins: identical 0.75, fraternal 0.45. Estimate $h^2$. = 0.6 ~ 0.0024
+N: [2] $p=0.5$, $N=50$: find the standard deviation of $p$ after one generation. = 0.05 ~ 0.0002
+N: [2] $6.4\cdot10^9$ letters (both sets), $1.2\cdot10^{-8}$ each. How many new mutations per child? = 76.8 ~ 0.31
+N: [2] Population 200, 50, 200 in three generations. Find $N_e$. = 100 ~ 0.4
+N: [2] After how many generations has $H$ halved for $N=100$ (exact)? Give your answer to 3 significant figures. = 138.283 ~ 0.6
+C: [1] Drift is strongest in | large populations | *small ones | warm regions | plants | $\frac1{2N}$.
+C: [1] An allele that is neither good nor bad | stays rare | *can still win by chance | is removed | becomes dominant | With the chance $p$.
+C: [2] In a country where everyone gets equally good food, the heritability of height | falls | *rises | is zero | stays | The other differences are gone.
+C: [2] Cheetahs accept skin grafts from one another, since | their skin is thin | *they are nearly identical after a bottleneck | they are clones | they are tame | Little variety in the immune genes.
+C: [2] Tall parents have, on average, children who are | taller than they | *tall, but less so | small | average | Regression.
+C: [2] The rate at which neutral letters change in a species depends on | its numbers | *only the mutation rate | its size | the weather | $2N\mu\cdot\frac1{2N}$.
+C: [2] The founders of the Amish of Pennsylvania were a few hundred. Today some rare illnesses are common there, because of | selection | radiation | *the founders' few alleles | food | The founder effect.
+X: [2] A population of $n$ males and $n$ females, all others equal: find $N_e$. (in n) = 2*n
+X: [2] The share of variety left after $t$ generations at the size $N$. (in N,t) = (1-1/(2*N))^t
+Q: [4] Show that neutral mutations are fixed at the rate $\mu$, and say why this makes a clock.
++ new ones per generation $2N\mu$ :: 2N
++ chance to win $\frac1{2N}$ :: 1/(2N)|\frac1{2N}
++ product $\mu$, without $N$ :: product|cancel|independent|mu|\mu
++ so differences grow evenly with time :: clock|time|even|proportional
+A: $2N$ copies give $2N\mu$ new mutations in each generation. Each one wins with the chance $\frac1{2N}$. The rate is $2N\mu\cdot\frac1{2N}=\mu$: population size drops out. So neutral differences between two species pile up evenly, and their number measures the time since they parted.
+Q: [3] The heritability of a test result is 0.6 within each of two groups. What does it say about the cause of a difference **between** the groups?
++ nothing :: nothing|not
++ seeds in two soils :: seed|soil|bed|plant
++ surroundings may differ between the groups :: environment|surround|school|poverty|condition
+A: Nothing at all. Heritability explains differences within a group under its conditions. Think of the same seed in good and in poor soil: within each bed all differences are genetic, and yet the difference between the beds comes only from the soil.
+
+
+== ge-3-1
+S: Which is closer to a cow: a horse or a whale? Which is closer to a mushroom: a daisy or you? The answers (whale; you) could not be seen from outside. They were written in the molecules all the time. In 1837 Darwin had drawn a little tree in a notebook, and above it the two most careful words of the history of science: "I think".
+<<<
+## How one becomes two
+!def Species | Groups that can have fertile young with one another, but not with others (Mayr). It fails for bacteria, for fossils, and at blurred edges.
+!key **Usual way**: a river, a mountain, a sea divides a population. Then drift and selection work on each half alone. After long enough they no longer fit together. In plants also **at one blow**: the chromosomes double, and the new plant can only breed with its like. Wheat arose like this, twice.
+### Worked example 1: a ring of warblers
+Greenish warblers live round the highland of Tibet. Each group mates with its neighbour. In Siberia the two ends of the ring meet, and do not know each other's song. One species or two?
+Step 1. Neighbour by neighbour: one. Compare the ends: two.
+Step 2. The word fails, since nature has no edges here. Normally the bridges in between are dead; here they are still alive.
+## Trees
+!def Reading a tree | The tips are today, the forks are common ancestors. **Closer related** means: the younger common ancestor. The order from top to bottom means nothing: every fork may be turned round. A **clade** is an ancestor with **all** its descendants.
+!fig {"t":"draw","h":270,"e":["line 30 150 80 150 ink","line 80 80 80 212 ink","line 80 212 360 212 ink","line 80 80 150 80 ink","line 150 46 150 118 ink","line 150 118 360 118 ink","line 150 46 230 46 ink","line 230 28 230 68 ink","line 230 28 360 28 ink","line 230 68 360 68 ink","disc 230 46 5 red |","disc 150 80 5 gold |","disc 80 150 5 blue |","text 400 28 ink |crocodile","text 386 68 ink |bird","text 390 118 ink |lizard","text 384 212 ink |you","dash 300 60 300 76 t","text 300 90 t |feathers","text 60 246 dim |long ago","text 330 246 dim |today"]} | A crocodile is closer to a sparrow than to a lizard: their common ancestor (red) is younger.
+### Worked example 2: reptiles do not exist
+Crocodiles, lizards, birds. Is "reptile" (scaly, without birds) a clade?
+Step 1. The common ancestor of crocodile and lizard is also that of the birds.
+Step 2. So a clade with both must contain the birds. "Reptiles" without birds is a group like "all your cousins except the tall ones".
+Step 3. The dinosaurs did not die out. You had one with chips.
+!thm How many trees? | For $n$ species there are $(2n-3)!!=1\cdot3\cdot5\cdots(2n-3)$ rooted trees with forks in two.
+### Proof
+A rooted tree with $n-1$ tips has $2(n-1)-2$ branches, plus the one above the root: $2n-3$ places for the next one. $\blacksquare$
+### Worked example 3: too many
+How many are there for 4, 10 and 20 species?
+Step 1. $1\cdot3\cdot5=15$.
+Step 2. 10: $34\,459\,425$.
+Step 3. 20: $8.2\cdot10^{21}$. Nobody can try them all. One builds step by step, joins the closest pair first, and improves.
+!def Evidence | Only **shared new** traits count (fur, feathers), not old ones that all have (four legs). **Parsimony**: the tree that needs the fewest changes. Better: **likelihood**, with a model of how letters change.
+### Worked example 4: letters
+Four species, one place in the DNA each time: 1: A A G G; 2: C C C T; 3: T A T A; 4: G G A A; 5: C C T T. Which tree does it speak for: (12)(34), (13)(24) or (14)(23)?
+Step 1. Only places with two pairs decide. 1, 4 and 5: (12)(34). 3: (13)(24). 2: nothing.
+Step 2. (12)(34) needs $1+1+2+1+1=6$ changes, (13)(24) $2+1+1+2+2=8$.
+Step 3. Place 3 changed twice by chance: convergence. Bats and birds have wings, and neither has them from the other.
+## The clock
+!thm Jukes and Cantor | If a share $p$ of the letters differs, the true number of changes per place is $d=-\frac34\ln\left(1-\frac43p\right)$: some places changed more than once. Time since the parting: $T=\frac d{2\mu}$.
+### Proof
+Each place forgets its letter at a steady rate; in the end 25% agree by chance. $1-p=\frac14+\frac34e^{-4d/3}$. $\blacksquare$
+### Worked example 5: you and the chimpanzee
+1.23% of single letters differ. A generation is 25 years, $\mu=1.25\cdot10^{-8}$ per letter and generation. When did we part?
+Step 1. $d=0.0124$. Generations: $\frac{0.0124}{2.5\cdot10^{-8}}=4.96\cdot10^5$: 12.4 million years.
+Step 2. Fossils say 6 to 8. Where is the mistake? The ancestors were already different **before** the split: about 4 to 5 million years of old variety must be taken off.
+Step 3. $12.4-4.5=7.9$ million. So a rough sum has to be thought about, not believed.
+### Worked example 6: a virus
+In 2020 the genome of the new coronavirus (30 000 letters) changed at about $8\cdot10^{-4}$ per place and year. Two samples differ in 12 letters. When did their common ancestor live?
+Step 1. Per year and line: 24 letters. Two lines: 48 per year.
+Step 2. $\frac{12}{48}$ year: 3 months.
+Step 3. So one could date the beginning of the epidemic (November to December 2019) without a single patient's name.
+### Going deeper: the third kingdom
+In 1977 Carl Woese in Illinois compared a molecule that every living thing has, a part of the ribosome. For years he had read its fragments by eye from dark spots on X-ray films, one species after the other, thousands of films on a light table. One day a microbe came in that makes methane in the absence of air. It looked like a bacterium under the microscope. Its spots did not fit anything. Woese checked again, then went down the corridor and said to a colleague: "Wolfe, these things aren't even bacteria." There were not two great branches of life but three, and the new one, the archaea, lay nearer to **us**. A Nobel laureate rang up one of the authors and advised him to keep away from this nonsense. Today we think that our own cells began when an archaeon took in a bacterium and did not digest it. It became the mitochondrion. All that you see with your bare eyes, whales, oaks and mushrooms, is a few twigs on one of the branches. Nearly all the tree of life is invisible.
+!exam In a tree look for the **fork** where two tips meet, not at how near the tips stand on the paper.
+>>>
+F: (2n-3)!! :: rooted trees with $n$ species
+F: d=-\frac34\ln\left(1-\frac43p\right) :: Jukes and Cantor
+F: T=\frac d{2\mu} :: time since the split
+W: "We descend from chimpanzees." We share an ancestor with them.
+W: "Higher and lower animals." All tips are equally old.
+W: Counting shared **old** traits as evidence.
+N: [1] How many rooted trees are there for 5 species? = 105 ~ 0.42
+N: [2] $p=0.30$. Find $d$. Give your answer to 3 significant figures. = 0.383119 ~ 0.0006
+N: [2] Two species differ with $d=0.06$, $\mu=10^{-9}$ per year. How many million years ago did they part? = 30 ~ 0.12
+N: [2] Two DNA sequences without any relation: which share of places differs, in %? = 75 ~ 0.3
+N: [2] How many branches (without a root) does an unrooted tree with 10 tips have ($2n-3$)? = 17 ~ 0.068
+N: [2] Of 600 places 48 differ. Find $d$. Give your answer to 3 significant figures. = 0.0845966 ~ 6e-05
+N: [2] A virus: 24 changes per year and line. Two samples from today differ in 6. How many weeks back is the ancestor (52 a year)? = 6.5 ~ 0.026
+N: [2] A plant with $2n=14$ crosses with one with $2n=28$. How many chromosomes has the young one? = 21 ~ 0.084
+N: [2] All its chromosomes double. How many now? = 42 ~ 0.17
+C: [1] The closest living relatives of the whales are | sharks | seals | *hippos | elephants | They are hoofed animals.
+C: [1] A clade contains | similar animals | *an ancestor and all its descendants | only living species | two species | Cut one branch, take all of it.
+C: [2] A mule is infertile, because | it is lazy | *63 chromosomes cannot pair properly | it is a clone | it is too old | Horse 64, donkey 62.
+C: [2] The eye of the squid and ours are | inherited from an ancestor with eyes like that | *similar by convergence | the same | chance | It is even built the other way round, without a blind spot.
+C: [2] To find out who came first, you need in a tree | a photo | *an outgroup that branched off earlier | the longest name | the largest species | It sets the root.
+C: [2] A "living fossil" such as the coelacanth has | no mutations | *an old shape, but DNA that kept changing | old DNA | no relatives | All lines are equally old.
+C: [2] Bacteria can pass genes to neighbours. For their family tree this means | nothing | *different genes tell different trees | it is shorter | no tree at all levels of life can be drawn | A net at the base.
+X: [2] Write the number of rooted trees for $n+1$ species as a multiple of the number $x$ for $n$ species. (in n,x) = x*(2*n-1)
+X: [2] A genome of $L$ letters changes at the rate $u$ per letter and year. Two samples differ in $k$ letters. How many years since the ancestor? (in L,u,k) = k/(2*L*u)
+Q: [4] Derive the Jukes and Cantor formula, starting from $1-p=\frac14+\frac34e^{-4d/3}$, and explain the $\frac14$.
++ after a long time letters agree by chance in one of four :: chance|four|1/4|25
++ $p=\frac34\left(1-e^{-4d/3}\right)$ :: 3/4|\frac34
++ $1-\frac43p=e^{-4d/3}$ :: 4/3|\frac43
++ logarithm: $d=-\frac34\ln\left(1-\frac43p\right)$ :: ln|log
+A: Two sequences that have forgotten everything still agree in one of four places by chance; so agreement falls from 1 to $\frac14$. From $1-p=\frac14+\frac34e^{-4d/3}$: $p=\frac34(1-e^{-4d/3})$, $e^{-4d/3}=1-\frac43p$, $d=-\frac34\ln(1-\frac43p)$.
+Q: [3] Why is "The fish turned into the frog" a bad sentence?
++ today's fish are not ancestors but cousins :: cousin|today|not ancestors|living
++ common ancestor :: common|shared|ancestor
++ fish kept evolving too :: also|too|kept|evolv
+A: No living fish is the ancestor of a frog. Both descend from a common ancestor, which was neither a trout nor a frog. Since then both lines have changed for the same length of time. (Moreover some fish, such as the lungfish, are closer to the frog than to the trout.)
+
+
+== ge-3-2
+S: The first human genome cost about three billion dollars and took thirteen years. Today it costs a few hundred dollars and takes a day. In 2010 it turned out that many readers of this page have Neanderthals among their ancestors. And in 2023 people with sickle cell disease were healed by a single, precise cut in their DNA.
+<<<
+## Reading
+!def Sequencing | Cut many copies into short pieces, read hundreds of millions of them side by side (each a new strand growing, one glowing letter after another), and put the puzzle together by computer.
+!thm How often must one read? | With $N$ pieces of length $L$ from a genome of $G$ letters the **coverage** is $c=\frac{NL}G$. A place is missed with the probability $e^{-c}$.
+### Proof
+The number of pieces over a place is Poisson with the mean $c$. $\blacksquare$
+### Worked example 1: gaps
+Human genome $3.1\cdot10^9$, pieces of 150 letters. How many pieces for $c=30$? Which share is missed at $c=5$? Why 30, if 10 leaves almost no gaps?
+Step 1. $N=\frac{30\cdot3.1\cdot10^9}{150}=6.2\cdot10^8$.
+Step 2. $e^{-5}=0.674$%: 21 million letters.
+Step 3. To tell a mistake in reading (1 in 1000) from a real difference in **one** of your two copies you must see each often. With 30 readings, 15 : 15 looks different from 29 : 1.
+### Worked example 2: a puzzle with sky
+Pieces: ATGGCGT, GCGTGCA, TGCAATG. Put them together. What goes wrong with ATATATAT…?
+Step 1. Overlaps GCGT and TGCA: ATGGCGTGCAATG.
+Step 2. In a repeat longer than a piece you cannot tell how often it goes round. Half of our genome consists of repeats.
+Step 3. That is why the last 8% were read only in 2022, with pieces of 100 000 letters.
+!key The surprise: only about 20 000 genes, no more than a worm. They make up 1.5% of the letters. A further part are switches. How much of the rest does anything is disputed.
+## Digging in the dead
+### Worked example 3: how old can DNA get?
+At 13 °C the bonds in DNA break with a half-life of 521 years. How long, at the same temperature, until hardly any piece has 30 letters left in one (a mean length of 30)? And what about dinosaurs?
+Step 1. The half-life was measured for pieces of 242 letters; for each bond $k=\frac{\ln2}{521\cdot242}=5.50\cdot10^{-6}$ per year.
+Step 2. Mean length $\frac1{kt}=30$: $t=\frac1{30k}\approx6000$ years. In permafrost it is hundreds of times slower: the record is about two million years, from Greenland.
+Step 3. Dinosaurs: 66 million. Jurassic Park is closed.
+### Worked example 4: your Neanderthal
+People outside Africa have about 2% Neanderthal DNA. In which pieces? The mixing took place some 47 000 years ago, about 1700 generations.
+Step 1. In each generation crossing over cuts. After $t$ generations the pieces are about $\frac{100}t$ cM long.
+Step 2. $\frac{100}{1700}=0.059$ cM, about 59 000 letters.
+Step 3. Turned round: from the length of the pieces one gets the **date**. A man who died 40 000 years ago in a cave in Romania had pieces of 50 million letters: only four to six generations before him one of his ancestors was a Neanderthal.
+!thm Everyone's ancestors | You have $2^n$ ancestors $n$ generations back, but only so much DNA. After 10 generations more than half of your 1024 have left you **no** letter at all.
+### Worked example 5: all are kings
+How many places are there in your family tree 30 generations back (800 years), and how many people lived then?
+Step 1. $2^{30}=1.07\cdot10^9$. People about $4\cdot10^8$.
+Step 2. So the same people stand at many places. Nearly everyone in Europe who lived in the year 1000 and has living descendants at all is an ancestor of **all** Europeans of today, Charlemagne as well.
+!fig {"t":"chart","x":[0,16],"y":[0,1700],"h":290,"lx":"generations back","ly":"number","xt":[[5,"5"],[10,"10"],[15,"15"]],"yt":[[500,"500"],[1000,"1000"],[1500,"1500"]],"c":[{"f":"2^x","to":10.7,"col":"red","lab":"ancestors","at":10.2,"dx":-50,"dy":-6},{"f":"2^x*(1-exp(-(22+33*(x-1))*2/2^x))","from":1,"to":16,"col":"t","lab":"who gave you DNA","at":13.5,"dx":0,"dy":-26}]} | You have far more ancestors than ancestors who left you anything.
+## Writing
+!def CRISPR | Bacteria keep pieces of virus DNA as mug shots. A copy (guide RNA, 20 letters) leads the scissors **Cas9** to the matching place, and it cuts. If the cell mends the cut badly, the gene is broken. If you give it a template, it copies that. Doudna and Charpentier, 2012; Nobel Prize 2020.
+### Worked example 6: is twenty letters enough?
+How often does a given sequence of 20 letters (plus GG, which Cas9 demands) turn up by chance in $6.2\cdot10^9$ places (both strands)? And with two letters wrong?
+Step 1. $\frac{6.2\cdot10^9}{4^{22}}=3.52\times10^{-4}$. So as a rule one target only.
+Step 2. Two wrong: $\binom{20}2\cdot3^2=1710$ variants: $0.6$ places. So before each use one must look for neighbours that are almost alike.
+### Worked example 7: healing sickle cells
+A child makes fetal haemoglobin in the womb; after birth the gene BCL11A switches it off. How does one use this?
+Step 1. Take blood stem cells out. Cut the switch of BCL11A in them. Destroy the old marrow, put them back.
+Step 2. The fetal kind is made again, and it does not sickle. Of the first 31 patients who could be followed long enough 29 had no severe crisis for a year.
+Step 3. It costs some two million dollars, and needs months in hospital. Most of the sick live where neither exists.
+### Going deeper: the line
+In November 2018 a Chinese researcher, He Jiankui, announced the birth of twin girls whose DNA he had changed as embryos, to protect them against HIV. The world of science was horrified, and rightly so. There were simple ways to protect these children. The cuts had not turned out as planned; the girls are mosaics. The parents had not been told properly. And what is changed in an embryo is passed on to all descendants, who cannot be asked. He went to prison for three years. The line that nearly all countries draw runs here: to heal a **patient**, yes; to change what is **inherited**, no, or not yet. But the line is thin. Embryos are being tested already, and chosen, for grave illnesses and, in some places, for a score of small letters that is supposed to foretell cleverness, with a gain of perhaps two or three points and a wide error. What may one do because one can? Biology cannot answer this. But without biology no one can answer it well.
+!exam Estimates with $4^n$: a sequence of $n$ letters appears by chance about $\frac{2G}{4^n}$ times. For the human genome one becomes unique from about 17 letters on.
+>>>
+F: c=\frac{NL}G,\ P(\text{missed})=e^{-c} :: coverage
+F: \frac{2G}{4^n} :: chance hits of $n$ letters
+F: \text{length}\approx\frac{100}t\text{ cM} :: pieces after $t$ generations
+W: "One gene for each trait."
+W: "Unread parts are junk." Or "everything has a use". Both claim too much.
+W: Taking a risk score made in one population for another.
+N: [1] $10^6$ pieces of 300 letters, genome of 5 million. Find the coverage. = 60 ~ 0.24
+N: [2] Which coverage leaves only 0.1% unread? Give your answer to 3 significant figures. = 6.90776 ~ 0.006
+N: [2] How often does a given sequence of 10 letters appear in $6.2\cdot10^9$ places? Give your answer to 3 significant figures. = 5912.78 ~ 6.0
+N: [2] How long, in letters, must it be so that you expect less than one (smallest whole number)? = 17 ~ 0.068
+N: [2] Pieces of 5 cM from a mixing: how many generations ago? = 20 ~ 0.08
+N: [2] How many great-great-grandparents ($2^4$) do you have? = 16 ~ 0.064
+N: [2] A place is read 20 times, both copies equally likely. Find the chance in % that a given one of them is seen at most 2 times. Give your answer to 3 significant figures. = 0.0201225 ~ 6e-05
+N: [2] Reading costs 0.1% mistakes per letter. How many in 150 letters on average? = 0.15 ~ 0.0006
+N: [2] A gene codes for 480 amino acids. How many letters does its message need, without the stop? = 1440 ~ 5.8
+C: [1] Humans have about | 1000 | *20 000 | 100 000 | a million genes | Fewer than a grain of rice, which has some 38 000.
+C: [1] In CRISPR the place is found by | the scissors alone | *a guide of RNA | a virus | light | Letters pair up.
+C: [2] Neanderthal DNA is almost missing on our X and near some genes, because | it got lost | *there it was harmful and was removed by selection | it was never there | X is small | Perhaps the sons were infertile.
+C: [2] Africans south of the Sahara have the greatest variety, because | the sun makes mutations | *humanity is oldest there, and the others descend from a small group that left | they are more numerous | they mixed with apes | Bottleneck.
+C: [2] From DNA police can learn | the name | *relatives, through cousins in public databases | the exact age always | the mood | In this way old murders were solved.
+C: [2] In PCR 30 cycles make from one molecule about | 30 | 900 | *a billion | a million million | $2^{30}$.
+C: [2] A cure that changes blood stem cells is | passed on to children | *not passed on | infectious | useless | The germ line is untouched.
+X: [2] At the coverage $c$: which share of places is read **exactly once**? (in c) = c*exp(-c)
+X: [2] In how many generations $t$ does a mixed-in piece have the mean length $x$ (in cM)? (in x) = 100/x
+Q: [4] A bacterium with $4.6\cdot10^6$ letters is read with pieces of 150. How many pieces for $c=40$? How many places remain unread by chance? Why are there gaps all the same?
++ $N=\frac{cG}L=1.2\cdot10^6$ :: 1.2|1.23
++ $e^{-40}G\approx2\cdot10^{-11}$, none :: none|0|e^{-40}|zero
++ repeats longer than the pieces :: repeat
++ long pieces solve it :: long
+A: $N=\frac{40\cdot4.6\cdot10^6}{150}=1.23\cdot10^6$. Unread: $4.6\cdot10^6\cdot e^{-40}\approx2\cdot10^{-11}$, so none. But where a stretch repeats that is longer than 150 letters, the pieces fit in several places and the puzzle stays open. Longer pieces bridge it.
+Q: [3] Why can you have an ancestor from whom you have no DNA at all?
++ DNA is passed on in a limited number of pieces :: pieces|chunks|segments|limited
++ $2^n$ ancestors grow faster than the pieces :: 2^n|double|faster|more ancestors
++ by chance some get nothing :: chance|none|nothing|lost
+A: DNA goes on in big pieces: 23 chromosomes, with some 35 swaps a generation. After $n$ generations it comes in about $22+33n$ pieces from each parent's side, but there are $2^n$ ancestors. After about ten generations there are more ancestors than pieces, and many go away empty-handed.
