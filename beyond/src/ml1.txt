@@ -1,0 +1,497 @@
+# Fresh Beyond, Machine Learning.
+
+== ml-1-1
+S: You have the size and the price of forty flats and want to guess the price of one more. So you draw a line through the cloud. Which line? In 1801 Gauss used his answer to find a lost planet. It is still the first thing to try on any data, and every idea in this course is already in it: a model, a loss, and a way to make the loss small.
+<<<
+## Model, loss, minimum
+!def The three parts | A **model** with adjustable numbers, here $\hat y=wx+b$. A **loss** that says how bad they are, here $L(w,b)=\sum(y_i-wx_i-b)^2$. And a way to **minimise** it.
+The gaps $r_i=y_i-\hat y_i$ are the **residuals**. We square them so that they cannot cancel, and so that the loss is smooth.
+!fig {"t":"chart","x":[0,5],"y":[0,7.6],"h":300,"lx":"x","ly":"y","xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"]],"c":[{"f":"0.5+1.4*x","from":0.2,"to":4.8,"col":"t","lab":"ŷ = 1.4x + 0.5","at":2.6,"dx":-70,"dy":-24}],"v":[{"x":1,"y0":1.9,"y1":2.5,"col":"red"},{"x":2,"y0":2.7,"y1":3.3,"col":"red"},{"x":3,"y0":4.7,"y1":5.3,"col":"red"},{"x":4,"y0":5.6,"y1":6.1,"col":"red"}],"pts":[{"x":1,"y":2.5},{"x":2,"y":2.7},{"x":3,"y":5.3},{"x":4,"y":5.6}]} | The dashed gaps are the residuals. Least squares makes the sum of their squares as small as possible. (The points are moved out a little here so that you can see the gaps.)
+!thm The least squares line | $w=\dfrac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}=\dfrac{S_{xy}}{S_{xx}}$ and $b=\bar y-w\bar x$.
+### Proof
+$\frac{\partial L}{\partial b}=-2\sum(y_i-wx_i-b)=0$ gives $b=\bar y-w\bar x$: the line passes through the mean point. Put it in: $L=\sum\left((y_i-\bar y)-w(x_i-\bar x)\right)^2=S_{yy}-2wS_{xy}+w^2S_{xx}$. This is a parabola in $w$ that opens upwards, with its lowest point at $w=\frac{S_{xy}}{S_{xx}}$. $\blacksquare$
+### Worked example 1: four points by hand
+Fit a line to $(1,2),(2,3),(3,5),(4,6)$.
+Step 1. $\bar x=2.5$, $\bar y=4$.
+Step 2. $S_{xy}=(-1.5)(-2)+(-0.5)(-1)+(0.5)(1)+(1.5)(2)=7$. $S_{xx}=2.25+0.25+0.25+2.25=5$.
+Step 3. $w=\frac75=1.4$, $b=4-1.4\cdot2.5=0.5$.
+Step 4. Predictions $1.9,\,3.3,\,4.7,\,6.1$; residuals $0.1,\,-0.3,\,0.3,\,-0.1$. They add up to 0, as they must. $L=0.2$.
+## How good is the fit?
+!def R squared | $R^2=1-\dfrac{\sum r_i^2}{S_{yy}}$: the share of the variation in $y$ that the line accounts for.
+### Worked example 2: a share
+Find $R^2$ for the four points.
+Step 1. $S_{yy}=4+1+1+4=10$.
+Step 2. $R^2=1-\frac{0.2}{10}=0.98$.
+Step 3. It says how close the points are to the line. It does **not** say that $x$ causes $y$, nor that a line is the right shape.
+## Many inputs at once
+Put a row for each example into a matrix $X$ (with a column of ones for $b$), and all the weights into $\mathbf w$. Then $\hat{\mathbf y}=X\mathbf w$.
+!thm The normal equations | The best $\mathbf w$ satisfies $X^TX\,\mathbf w=X^T\mathbf y$.
+### Proof
+All possible predictions $X\mathbf w$ form a flat subspace: everything that the columns of $X$ can make. The nearest point of it to $\mathbf y$ is the foot of the perpendicular. So the residual $\mathbf y-X\mathbf w$ stands at right angles to every column: $X^T(\mathbf y-X\mathbf w)=\mathbf 0$. $\blacksquare$ (No calculus: just the shortest way to a plane.)
+### Worked example 3: the same four points
+Solve the normal equations for Worked example 1.
+Step 1. $X^TX=\begin{pmatrix}4&10\\10&30\end{pmatrix}$ (number of points, sum of $x$, sum of $x^2$). $X^T\mathbf y=\begin{pmatrix}16\\47\end{pmatrix}$.
+Step 2. $4b+10w=16$ and $10b+30w=47$.
+Step 3. $30w-25w=47-40$, so $w=1.4$ and $b=0.5$. The same.
+### Worked example 4: curves with a linear method
+How can you fit $y=ax^2+bx+c$, or $y=Ce^{kx}$?
+Step 1. The first is linear **in the unknowns** $a,b,c$. Give $X$ the columns $x^2,x,1$. Nothing else changes.
+Step 2. For the second take logarithms: $\ln y=\ln C+kx$, a line in $x$.
+Step 3. But then you make the errors of $\ln y$ small, not those of $y$: large values count for less. Sometimes that is what you want, sometimes not.
+### Going deeper: why squares?
+Suppose the truth is a line and each measurement is off by a random amount that follows the bell curve, $\varepsilon_i\sim N(0,\sigma^2)$. How likely is the data you saw, for given $w$ and $b$? It is $\prod\frac1{\sigma\sqrt{2\pi}}e^{-(y_i-wx_i-b)^2/2\sigma^2}$. Take the logarithm, and the product becomes a constant minus $\frac1{2\sigma^2}\sum(y_i-wx_i-b)^2$. So the line that makes the data **most likely** is the least squares line. With other errors you get other losses. If wild outliers are common, the sum of $|r_i|$ is better: it follows the crowd, as a median does, while squares follow the outlier, as a mean does. Behind every loss is an opinion about errors. It is good to know which one you signed.
+!exam Compute $\bar x$ and $\bar y$ first, then make a table of the deviations. Check at the end that the residuals add up to 0.
+>>>
+F: w=\frac{S_{xy}}{S_{xx}},\quad b=\bar y-w\bar x :: least squares line
+F: X^TX\,\mathbf w=X^T\mathbf y :: normal equations
+F: R^2=1-\frac{\sum r_i^2}{S_{yy}} :: share of the variation explained
+W: Using the line far outside the data. Nobody has checked it there.
+W: Reading a large $R^2$ as a cause.
+W: Swapping $x$ and $y$: the line for $x$ from $y$ is a different one.
+N: [2] Fit a line to $(0,1),(1,3),(2,5),(3,6)$. Find $w$. = 1.7 ~ 0.0068
+N: [2] Find $b$ for the same points. = 1.2 ~ 0.0048
+N: [2] Find the sum of the squared residuals for the same points. = 0.3 ~ 0.0012
+N: [1] $S_{xy}=18$, $S_{xx}=12$, $\bar x=4$, $\bar y=10$. Find $b$. = 4 ~ 0.016
+N: [1] $\sum r_i^2=12$, $S_{yy}=80$. Find $R^2$. = 0.85 ~ 0.0034
+N: [1] A line has $w=2.5$, $b=1$. The point $(4,9)$: find its residual. = -2 ~ 0.008
+N: [2] A line **through the origin**, $\hat y=wx$, for $(1,2),(2,3),(3,7)$. Find the best $w$. Give your answer to 3 significant figures. = 2.07143 ~ 0.006
+N: [2] Which single number $c$ makes $\sum(y_i-c)^2$ smallest for $y=2,3,10$? = 5 ~ 0.02
+N: [2] Which single number $c$ makes $\sum|y_i-c|$ smallest for $y=2,3,10$? = 3 ~ 0.012
+C: [1] The least squares line always passes through | the origin | *$(\bar x,\bar y)$ | the first point | at least two of the points | $b=\bar y-w\bar x$.
+C: [1] In the picture with subspaces the residual is | in the subspace | *at right angles to the subspace | zero | parallel to $\mathbf y$ | The shortest way to a plane.
+C: [2] All $x_i$ are equal. Then | $w=0$ | *$S_{xx}=0$ and the slope is not determined | $R^2=1$ | the line is horizontal | You cannot learn how $y$ changes with $x$ if $x$ never changes.
+C: [2] $\hat y=a\sin x+bx^2+c$ is linear regression, because it is linear | in $x$ | *in the unknowns $a,b,c$ | in $y$ | nowhere | The columns are $\sin x$, $x^2$ and 1.
+C: [2] One point is far off the others. Compared with $\sum|r_i|$, the sum of squares is | less affected | *more affected | not affected | equally affected | A gap of 10 counts as 100.
+C: [2] You add one more input that has nothing to do with $y$. On the data used for the fit $R^2$ | falls | *cannot fall | becomes 0 | becomes 1 | The old answer is still allowed (weight 0), so the best can only be as good or better.
+C: [2] Ice cream sales and drownings have a large $R^2$. The best explanation is | ice cream is dangerous | drownings sell ice cream | *hot days raise both | a wrong calculation | A common cause.
+X: [2] For $\hat y=wx$ (no $b$) with $A=\sum x_iy_i$ and $B=\sum x_i^2$, find the best $w$. (in A,B) = A/B
+X: [2] Find the smallest value of $\sum(y_i-wx_i-b)^2$ with $p=S_{yy}$, $q=S_{xy}$, $r=S_{xx}$. (in p,q,r) = p-q^2/r
+Q: [4] Derive the best $w$ for $\hat y=wx$ and explain why it is a minimum.
++ $L=\sum(y_i-wx_i)^2$ :: sum|\sum
++ $L'=-2\sum x_i(y_i-wx_i)$ :: -2|derivative|L'|differentiat
++ $w=\frac{\sum x_iy_i}{\sum x_i^2}$ :: x_iy_i|x_i y_i|xy
++ $L''=2\sum x_i^2>0$ :: second derivative|L''|>0|opens up|parabola|positive
+A: $L(w)=\sum(y_i-wx_i)^2$ has the derivative $L'(w)=-2\sum x_i(y_i-wx_i)$. It is 0 for $w=\frac{\sum x_iy_i}{\sum x_i^2}$. The second derivative $2\sum x_i^2$ is positive, so this is the minimum.
+Q: [3] A company fits sales against advertising for 12 months and finds $w=3$, $R^2=0.9$. The boss says: "Each extra euro brings 3 euros, so let us spend ten times as much." Give two objections.
++ far outside the data :: outside|extrapolat|range|never tried|ten times
++ correlation is not cause, for example the season :: cause|causa|season|Christmas|third
++ only 12 points, or a curve that flattens :: 12|few|flatten|saturat|line
+A: Ten times the budget lies far outside the data, and the effect of advertising will surely flatten out, so the line need not hold there. And $R^2$ does not show a cause: perhaps the company spends more before Christmas, when people buy more anyway. Besides, 12 points are few.
+
+
+== ml-1-2
+S: A student learns last year's exam by heart, answers and all, and gets full marks on it. Would you bet on this year's exam? A model can do just the same. It can know every example it has seen and understand nothing. The most important skill in machine learning is not building models. It is finding out honestly whether they are any good.
+<<<
+## Two kinds of error
+!def Training error and test error | The **training error** is measured on the data used to fit. The **test error** is measured on new data. Only the second one matters.
+!def Overfitting and underfitting | **Overfitting:** low training error, high test error; the model has learned the noise. **Underfitting:** both are high; the model is too simple.
+!fig {"t":"chart","x":[0,10],"y":[0,6],"h":300,"lx":"how flexible the model is","ly":"error","c":[{"f":"5*exp(-0.45*x)+0.15","from":0.4,"to":9.6,"col":"blue","lab":"training","at":7.4,"dy":-16},{"f":"5*exp(-0.45*x)+0.9+0.04*x^2","from":0.4,"to":9.6,"col":"red","lab":"new data","at":7.6,"dx":-26,"dy":-18}],"v":[{"x":4.1,"y0":0,"y1":5,"lab":""}],"pts":[{"x":4.1,"y":2.362,"lab":"best","dx":-14,"dy":-20}]} | More freedom always helps on the old data. On new data it helps only up to a point.
+### Worked example 1: a curve through every point
+Ten points lie near a line. You fit a polynomial of degree 9. What are its training and test errors?
+Step 1. Ten free numbers, ten points: it can pass through every one. Training error 0.
+Step 2. Between the points it swings wildly, to catch every accident of the measurement.
+Step 3. Test error: huge. With 1000 points instead of ten the same polynomial would do little harm. Overfitting is about freedom **compared with** data.
+## Where the error comes from
+!thm Bias, variance, noise | Let $y=f(x)+\varepsilon$, where $\varepsilon$ has mean 0 and variance $\sigma^2$. For a model $\hat f$ fitted on random training data, the mean squared error at a new $x$ is $E[(y-\hat f)^2]=\underbrace{(f-E\hat f)^2}_{\text{bias}^2}+\underbrace{\operatorname{Var}\hat f}_{\text{variance}}+\sigma^2$.
+### Proof
+Write $m=E\hat f$ and $y-\hat f=\varepsilon+(f-m)+(m-\hat f)$. Square and take the mean. The squares give $\sigma^2$, $(f-m)^2$ and $\operatorname{Var}\hat f$. The mixed terms vanish: $\varepsilon$ and $m-\hat f$ have mean 0 and are independent of each other, and $f-m$ is a fixed number. $\blacksquare$
+**Bias:** wrong even on average, because the model is too stiff. **Variance:** a different answer for every sample, because it is too loose. **Noise:** nobody can remove it.
+### Worked example 2: read the three parts
+At some $x$ the truth is $f=10$. Fitted on many samples, a model gives 9 on average, with standard deviation 2. The noise has $\sigma=1$. Find the expected squared error.
+Step 1. Bias$^2=(10-9)^2=1$. Variance $=4$. Noise $=1$.
+Step 2. Total 6. Most of it is variance: more data or a stiffer model would help.
+## Honest testing
+!key Split the data in three. **Training** set: fit the weights. **Validation** set: choose between models. **Test** set: look at it **once**, at the very end.
+If you try 50 models on the test set and report the best, you have fitted the test set.
+!def k-fold cross-validation | Cut the data into $k$ parts. Train on $k-1$, test on the one left out, and do so for each part in turn. Report the average.
+### Worked example 3: choose by cross-validation
+Five folds give the errors $4,6,5,4,6$ for model A and $1,2,1,2,14$ for model B. Which one?
+Step 1. Means: A $=5$, B $=4$.
+Step 2. B is better on average, but it failed badly once. Look at that fold: perhaps a kind of example that the others did not contain.
+Step 3. A mean alone hides this. If a disaster costs a lot, take A, or repair B.
+!def Ridge regression | Minimise $\sum r_i^2+\lambda\sum w_j^2$. The second term keeps the weights small. $\lambda$ is chosen on the validation set.
+### Worked example 4: shrink a slope
+For centred data and one input show that $w=\frac{S_{xy}}{S_{xx}+\lambda}$, and find it for $S_{xy}=7,\,S_{xx}=5,\,\lambda=2$.
+Step 1. $L=S_{yy}-2wS_{xy}+w^2S_{xx}+\lambda w^2$.
+Step 2. $L'=0$: $w(S_{xx}+\lambda)=S_{xy}$.
+Step 3. $w=\frac77=1$ instead of 1.4. A little more bias, less variance.
+## Right 99% of the time, and useless
+!def Precision and recall | **Precision** $=\frac{TP}{TP+FP}$: of those that the model flagged, how many are real? **Recall** $=\frac{TP}{TP+FN}$: of the real ones, how many did it find?
+### Worked example 5: a rare illness
+Of 10 000 people 100 are ill. A test finds 90 of them, and also flags 495 healthy people. Find accuracy, precision and recall. Compare with the "test" that always says healthy.
+Step 1. $TP=90,\;FN=10,\;FP=495,\;TN=9405$.
+Step 2. Accuracy $\frac{9495}{10000}=0.950$. Precision $\frac{90}{585}=0.154$. Recall $0.9$.
+Step 3. "Always healthy" has accuracy 0.99, which is higher! And recall 0. For rare things accuracy is the wrong question.
+### Going deeper: leaks
+In 2021 a group in Cambridge looked at more than two thousand papers that promised to find Covid on chest X-rays by machine learning. Of the 62 that they studied closely, **none** was fit for use in a hospital. One reason came up again and again: a leak. In some data sets the healthy pictures were all of children and the ill ones of adults, so the model had learned to tell children from adults. In others, pictures of the same patient were in both the training and the test set. Leaks are quiet. They make the score **better**. So when a result looks too good, do not celebrate. Look for the leak: is there something in the data that the model will not have on the day it is needed? Have I met this patient before? Does the file name give it away?
+!exam Always say **on which data** an error was measured. "The error is 3%" means nothing without it.
+>>>
+F: E[(y-\hat f)^2]=\text{bias}^2+\text{variance}+\sigma^2 :: where the error comes from
+F: \text{precision}=\frac{TP}{TP+FP},\quad\text{recall}=\frac{TP}{TP+FN} :: for rare things
+F: F_1=\frac{2PR}{P+R} :: one number from precision and recall
+F: \min\sum r_i^2+\lambda\sum w_j^2 :: ridge regression
+W: Choosing the model on the test set.
+W: Boasting about accuracy when one class is rare.
+W: Scaling or selecting inputs with **all** the data before splitting. That is already a leak.
+N: [1] $TP=40$, $FP=10$, $FN=20$. Find the precision. = 0.8 ~ 0.0032
+N: [1] For the same numbers find the recall. Give your answer to 3 significant figures. = 0.666667 ~ 0.0006
+N: [2] Find $F_1$ for the same numbers. Give your answer to 3 significant figures. = 0.727273 ~ 0.0006
+N: [2] $f=5$, the mean of $\hat f$ is 5.5, its variance 0.75, and $\sigma^2=2$. Find the expected squared error. = 3 ~ 0.012
+N: [2] A model gives $3,5,4,8$ at the same point after training on four samples; the truth is 4. Find the bias squared. = 1 ~ 0.004
+N: [2] Find the variance of these four answers (divide by 4). = 3.5 ~ 0.014
+N: [2] $S_{xy}=12$, $S_{xx}=4$. Which $\lambda$ makes the ridge slope 2? = 2 ~ 0.008
+N: [1] 600 examples and 5-fold cross-validation: on how many is each model trained? = 480 ~ 1.9
+N: [2] 2% of the mails are spam. A filter has recall 0.9 and flags 1% of the good mails. Find its precision. Give your answer to 3 significant figures. = 0.647482 ~ 0.0006
+C: [1] Training error 1%, test error 25%. This is | underfitting | *overfitting | noise only | perfect | It learned the examples, not the rule.
+C: [1] Training error 24%, test error 25%, while people make 2%. First try | more data | *a more flexible model | a larger $\lambda$ | a smaller test set | It underfits. More data will not bend a stiff model.
+C: [2] A larger $\lambda$ in ridge regression gives | less bias, more variance | *more bias, less variance | less of both | more of both | The model gets stiffer.
+C: [2] You double the training data. Mostly this lowers | the bias | *the variance | the noise | nothing | Accidents average out.
+C: [2] A smoke alarm should have, first of all, high | precision | *recall | accuracy | bias | A missed fire is worse than burnt toast.
+C: [2] You compare 100 useless models by coin tossing on a test set with 10 yes/no questions. The best of them will probably score | 50% | about 60% | *80% or more | 0% | One in 18 tosses 8 or more right. Among 100 some will.
+C: [2] Which one is a leak? | using age to predict income | *using "date of discharge" to predict who will be sent to hospital | splitting at random | cross-validation | On the day of the prediction it is not known.
+X: [2] Find the ridge slope for $S_{xy}=p$, $S_{xx}=q$, $\lambda=k$. (in p,q,k) = p/(q+k)
+X: [2] A share $a$ of people is ill, the test has recall $r$ and flags a share $f$ of the healthy. Find the precision. (in a,r,f) = a*r/(a*r+(1-a)*f)
+Q: [4] Explain why you need a validation set **and** a test set.
++ weights are fitted on the training set :: training
++ validation is used to choose between models or settings :: choose|select|compare|tune
++ the best on validation is partly lucky, too optimistic :: luck|optimis|too good|fitted
++ test set untouched gives an honest estimate :: once|untouched|honest|unseen|never
+A: The weights are fitted on the training set, so its error is too low. With the validation set we choose between models and settings. But the winner of many is partly the luckiest on just that data, so its validation error is too optimistic as well. Only a test set that has not been used for any decision, and is looked at once, gives an honest estimate for new data.
+Q: [3] A bank's model finds 60% of all frauds, and 1 in 5 of its alarms is a real fraud. Say in words what precision and recall are here, and which mistake costs whom.
++ recall 0.6, precision 0.2 :: 0.6|60|0.2|20|1 in 5
++ missed frauds cost the bank :: miss|bank|40
++ false alarms annoy honest customers :: customer|false alarm|honest|block
+A: Recall is 0.6: of 10 frauds 6 are found. Precision is 0.2: of 10 alarms only 2 are frauds. The 4 missed frauds cost the bank money. The 8 false alarms hit honest customers, whose cards are blocked. Moving the threshold trades one against the other.
+
+
+== ml-2-1
+S: Will it rain, yes or no? A straight line is a bad answer: it can say 140%, or minus 20. Bend it into an S and it always lies between 0 and 1. That is logistic regression, more than sixty years old and still at work in banks and hospitals. It is also a single neuron. If you understand this one, you understand what the billions in a large network do.
+<<<
+## The S-curve
+!def The logistic function | $\sigma(z)=\dfrac1{1+e^{-z}}$. The model says $P(y=1\mid x)=p=\sigma(wx+b)$.
+!fig {"t":"chart","x":[-6,6],"y":[0,1.1],"h":280,"lx":"z","yt":[[0.5,"0.5"]],"xt":[[-4,"−4"],[-2,"−2"],[2,"2"],[4,"4"]],"c":[{"f":"1","col":"dim","dash":1,"lab":"1","at":-5.6,"dy":-12},{"f":"1/(1+exp(-x))","col":"t","lab":"σ(z)","at":2.1,"dx":26,"dy":18}],"pts":[{"x":0,"y":0.5}]} | Any number goes in, a probability comes out. It is steepest at 0.
+!thm Three facts about σ | $\sigma(-z)=1-\sigma(z)$; $\;\ln\frac p{1-p}=z$; $\;\sigma'(z)=\sigma(z)(1-\sigma(z))$.
+### Proof
+(3) $\sigma'=\frac{e^{-z}}{(1+e^{-z})^2}=\frac1{1+e^{-z}}\cdot\frac{e^{-z}}{1+e^{-z}}=\sigma(1-\sigma)$. (2) $\frac p{1-p}=\frac1{e^{-z}}=e^z$. (1) is found in the same way. $\blacksquare$
+The second fact says: the model is linear in the **log-odds**. One more unit of $x$ multiplies the odds by $e^w$.
+### Worked example 1: hours and exams
+A model for passing: $z=0.8h-3$, with $h$ hours of study. Find $P(\text{pass})$ for 5 hours, and the hours that give 50%.
+Step 1. $z=4-3=1$, $p=\frac1{1+e^{-1}}=0.731$.
+Step 2. $p=0.5$ at $z=0$: $h=3.75$.
+Step 3. Each hour multiplies the odds by $e^{0.8}=2.23$.
+## The loss
+!def Cross-entropy | For one example $\ell=-y\ln p-(1-y)\ln(1-p)$. That is $-\ln$ of the probability that the model gave to **what really happened**.
+### Worked example 2: the price of being sure
+It rained ($y=1$). Three forecasters had said 0.9, 0.5 and 0.01. Find their losses.
+Step 1. $-\ln0.9=0.105$, $-\ln0.5=0.693$, $-\ln0.01=4.61$.
+Step 2. To be sure and wrong is punished hard. Who says 0 and is wrong, pays without limit. So an honest probability is the best policy.
+!thm A beautiful gradient | $\dfrac{\partial\ell}{\partial w}=(p-y)\,x$ and $\dfrac{\partial\ell}{\partial b}=p-y$.
+### Proof
+$\frac{\partial\ell}{\partial p}=-\frac yp+\frac{1-y}{1-p}=\frac{p-y}{p(1-p)}$, and $\frac{\partial p}{\partial z}=p(1-p)$. Multiply: $\frac{\partial\ell}{\partial z}=p-y$. Then $\frac{\partial z}{\partial w}=x$. $\blacksquare$ Error times input: just as for least squares.
+## Rolling downhill
+There is no formula for the best $w$ here. So we walk.
+!def Gradient descent | Start somewhere. Repeat $w\leftarrow w-\eta\dfrac{\partial L}{\partial w}$. The number $\eta$ is the **learning rate**.
+### Worked example 3: one step by hand
+Start with $w=b=0$, $\eta=0.5$. Examples: $x=2,\,y=1$ and $x=-1,\,y=0$. The loss is the mean over both. Take one step.
+Step 1. $p=\sigma(0)=0.5$ for both. Errors $p-y$: $-0.5$ and $0.5$.
+Step 2. $\frac{\partial L}{\partial w}=\frac{(-0.5)(2)+(0.5)(-1)}2=-0.75$. $\frac{\partial L}{\partial b}=\frac{-0.5+0.5}2=0$.
+Step 3. $w=0-0.5(-0.75)=0.375$, $b=0$.
+Step 4. New: $\sigma(0.75)=0.679$ for the yes and $\sigma(-0.375)=0.407$ for the no. Both have moved the right way. The mean loss fell from $0.693$ to $0.455$.
+### Worked example 4: how large a step?
+For $L(w)=w^2$ find all $\eta$ for which gradient descent works.
+Step 1. $w\leftarrow w-2\eta w=(1-2\eta)w$.
+Step 2. It goes to 0 exactly when $|1-2\eta|<1$, that is $0<\eta<1$.
+Step 3. $\eta=0.5$ arrives in one step. $\eta=0.9$ jumps from side to side, $w\to-0.8w$, but gets there. $\eta=1.1$ flies away: $w\to-1.2w$.
+!key The loss of logistic regression is **convex**: one valley, no false bottoms. For a deep network this is not so.
+With millions of examples you do not add up all of them for each step. **Stochastic** gradient descent takes a small random batch. Each step is a little wrong, but a thousand rough steps beat one exact one.
+### Going deeper: where the line is drawn
+Two inputs give $z=w_1x_1+w_2x_2+b$, and $p=0.5$ on the line $z=0$. The vector $(w_1,w_2)$ stands at right angles to it and points to the "yes" side. So logistic regression can only cut the plane by a **straight** line. Put yes at $(0,1)$ and $(1,0)$, and no at $(0,0)$ and $(1,1)$. No straight line separates them. In 1969 Minsky and Papert's book about such limits helped to cool the interest in neural networks for years. There are two ways out. Give the model better inputs, such as $x_1x_2$: then a line in the new space is a curve in the old one. Or let the machine find the better inputs by itself. That is a network with a hidden layer, and it is the fifth lecture.
+!exam Learn "error times input". From it you can write down the gradient for a line, for logistic regression and for the last layer of a network.
+>>>
+F: \sigma(z)=\frac1{1+e^{-z}},\quad\sigma'=\sigma(1-\sigma) :: the logistic function
+F: \ln\frac p{1-p}=wx+b :: the log-odds are linear
+F: \ell=-y\ln p-(1-y)\ln(1-p) :: cross-entropy
+F: \frac{\partial\ell}{\partial w}=(p-y)x :: gradient
+F: w\leftarrow w-\eta\frac{\partial L}{\partial w} :: gradient descent
+W: Reading $w$ as a change of the probability. It is a change of the log-odds.
+W: Adding the gradient instead of taking it away.
+W: Raising $\eta$ when the loss jumps up and down. Lower it.
+N: [1] Find $\sigma(2)$. Give your answer to 3 significant figures. = 0.880797 ~ 0.0006
+N: [1] $p=0.8$. Find $z$. Give your answer to 3 significant figures. = 1.38629 ~ 0.006
+N: [2] What is the largest value of $\sigma'(z)$? = 0.25 ~ 0.001
+N: [2] $z=1.5x-6$. For which $x$ is $p=0.5$? = 4 ~ 0.016
+N: [2] $w=0.7$. By which factor do the odds change when $x$ grows by 2? Give your answer to 3 significant figures. = 4.0552 ~ 0.006
+N: [2] $y=0$ and $p=0.75$. Find the cross-entropy loss. Give your answer to 3 significant figures. = 1.38629 ~ 0.006
+N: [2] $w=1$, $b=0$, one example $x=2$, $y=0$, $\eta=0.1$. Find $w$ after one step. Give your answer to 3 significant figures. = 0.823841 ~ 0.0006
+N: [2] $L(w)=(w-3)^2$, $w=0$, $\eta=0.25$. Find $w$ after two steps. = 2.25 ~ 0.009
+N: [2] $L(w)=5w^2$. Below which value must $\eta$ stay so that gradient descent converges? = 0.2 ~ 0.0008
+C: [1] The line $p=0.5$ is where | $x=0$ | *$wx+b=0$ | $w=b$ | the loss is 0 | $\sigma(0)=0.5$.
+C: [1] A model says $p=1$ exactly and it is wrong. The cross-entropy is | 0 | 1 | *infinite | $-1$ | $-\ln0$.
+C: [2] The loss grows from step to step. Most likely | $\eta$ is too small | *$\eta$ is too large | there are too many data | the model has no $b$ | It jumps over the valley.
+C: [2] Stochastic gradient descent uses at each step | all examples | *a small random batch | no gradient | the test set | Cheap steps, a little noisy.
+C: [2] Which set of points can logistic regression with inputs $x_1,x_2$ **not** separate? | two far clouds | *yes at $(0,1),(1,0)$, no at $(0,0),(1,1)$ | yes above the line $x_1+x_2=5$ | one yes and one no | No straight line does it.
+C: [2] The data can be separated perfectly by a line. Then, without a penalty, the best $w$ | is 0 | is unique | *runs to infinity | is negative | A steeper S always lowers the loss a little more. That is why one adds $\lambda w^2$.
+C: [2] Why cross-entropy and not squared error for $p$? With squared error a neuron that is sure and **wrong** has | a huge gradient | *almost no gradient, because of the factor $\sigma'(z)$ | a negative loss | no loss | It would hardly learn from its worst mistakes.
+X: [2] Find the $x$ at which $\sigma(wx+b)=\frac12$. (in w,b) = -b/w
+X: [2] $L(w)=cw^2$. Find the $\eta$ that reaches the minimum in one step. (in c) = 1/(2*c)
+Q: [4] Show that $\sigma'(z)=\sigma(z)(1-\sigma(z))$ and find where $\sigma$ is steepest.
++ derivative $\frac{e^{-z}}{(1+e^{-z})^2}$ :: e^{-z}|e^-z|chain|quotient
++ $1-\sigma=\frac{e^{-z}}{1+e^{-z}}$ :: 1-\sigma|1 - \sigma|1-s|1-p
++ $\sigma(1-\sigma)$ is largest at $\sigma=\frac12$ :: 1/2|0.5|\frac12
++ that is $z=0$ with slope $\frac14$ :: z=0|z = 0|1/4|0.25|\frac14
+A: By the chain rule $\sigma'=\frac{e^{-z}}{(1+e^{-z})^2}$. As $1-\sigma=\frac{e^{-z}}{1+e^{-z}}$, this is $\sigma(1-\sigma)$. A product $p(1-p)$ is largest at $p=\frac12$, so $\sigma$ is steepest at $z=0$, with slope $\frac14$.
+Q: [3] A model for a loan has $w=-0.5$ for "number of late payments". Explain to a customer what this means.
++ log-odds fall by 0.5 :: log-odds|log odds|0.5
++ odds of being accepted are multiplied by $e^{-0.5}\approx0.61$ :: 0.61|0.6|multipl|e^
++ for each late payment, other things equal :: each|every|other
+A: With everything else the same, each late payment lowers the log-odds by 0.5. So it multiplies the odds of a yes by $e^{-0.5}\approx0.61$. Odds of 2 to 1 become about 1.2 to 1. How far the probability falls depends on where it was before.
+
+
+== ml-2-2
+S: How does a doctor know that it is the flu? "I have seen many like you." Or: "Fever? Yes. Cough? Yes. Then..." Or: "At this time of the year it is most likely." Those are three different ways to decide, and each one has become a machine that people still use every day.
+<<<
+## Ask the neighbours
+!def k nearest neighbours | To label a new point, find the $k$ training points nearest to it and take the vote of their labels.
+There is no training at all. The data **is** the model. Small $k$: wiggly borders, high variance. Large $k$: smooth borders, high bias.
+### Worked example 1: a vote
+Yes: $(1,1),(2,1),(1,3)$. No: $(4,4),(5,3),(3,4)$. Label $(2,3)$ with $k=1$ and $k=3$.
+Step 1. Squared distances to the yes points: $1+4=5$, $0+4=4$, $1+0=1$.
+Step 2. To the no points: $4+1=5$, $9+0=9$, $1+1=2$.
+Step 3. $k=1$: nearest is $(1,3)$: yes. $k=3$: distances 1 (yes), 2 (no), 4 (yes): yes by 2 to 1.
+!warn Scale your inputs. If one is income in euros and the other is age in years, a difference of 100 euros drowns 60 years.
+### Worked example 2: the curse of many dimensions
+Data fill a cube of side 1 evenly. How long must the side of a small cube be to hold 1% of the data, in 2 and in 100 dimensions?
+Step 1. Side $s$ with $s^d=0.01$, so $s=0.01^{1/d}$.
+Step 2. $d=2$: $s=0.1$. $d=100$: $s=0.955$.
+Step 3. In 100 dimensions your "neighbours" live almost at the other end of the house. Nearness loses its meaning, unless the data lie on something much thinner than the whole space. Luckily, real data mostly do.
+## Twenty questions
+A **decision tree** asks one yes/no question after another. Which one first? The one that leaves the purest groups.
+!def Gini impurity | For a group with a share $p$ of yes: $G=2p(1-p)$. It is 0 for a pure group and at most $\frac12$. (With several classes: $1-\sum p_i^2$.)
+### Worked example 3: choose the first question
+10 mails, 5 spam and 5 good. "Contains *free*?": yes for 4 mails, all spam. "Longer than 100 words?": yes for 5 mails, 2 of them spam. Which question is better?
+Step 1. Before: $G=2\cdot0.5\cdot0.5=0.5$.
+Step 2. *Free*: group of 4 with $G=0$; group of 6 with 1 spam, $G=2\cdot\frac16\cdot\frac56=0.278$. Weighted: $0.6\cdot0.278=0.167$.
+Step 3. *Length*: groups of 5 with shares $0.4$ and $0.6$, both $G=0.48$. Weighted $0.48$.
+Step 4. *Free* takes the impurity from 0.5 to 0.17, *length* only to 0.48. Ask *free* first.
+!fig {"t":"draw","h":230,"e":["box 160 14 160 42 t |contains “free”?","line 200 56 110 108 dim","text 130 76 dim |yes","line 280 56 370 108 dim","text 352 76 dim |no","box 40 108 140 42 red |4 spam","box 290 108 160 42 ink |1 spam, 5 good","line 330 150 290 194 dim","line 410 150 450 194 dim","text 370 180 dim |next question","text 110 172 dim |pure: stop"]} | The tree goes on with each group that is not pure yet.
+Grown to the end, a tree learns its examples by heart. Two cures: stop early, or grow a **forest**.
+!thm Why forests work | The mean of $n$ predictions with variance $\sigma^2$ each and correlation $\rho$ between any two has the variance $\rho\sigma^2+\frac{1-\rho}n\sigma^2$.
+### Proof
+$\operatorname{Var}\frac1n\sum T_i=\frac1{n^2}\left(n\sigma^2+n(n-1)\rho\sigma^2\right)=\frac{\sigma^2}n+\left(1-\frac1n\right)\rho\sigma^2$, which is the claim. $\blacksquare$ More trees kill the second part. Only trees that **differ** lower the first. So each tree gets its own random sample of the data and may look only at some of the inputs.
+## Bayes, naively
+!def Naive Bayes | $P(\text{class}\mid\text{words})\propto P(\text{class})\prod P(\text{word}\mid\text{class})$. "Naive", because it acts as if the words were independent within each class.
+### Worked example 4: a spam filter by hand
+40% of mails are spam. *Free* is in 50% of spam and 5% of good mail, *meeting* in 2% and 20%. A mail contains both. Is it spam?
+Step 1. Spam: $0.4\cdot0.5\cdot0.02=0.004$.
+Step 2. Good: $0.6\cdot0.05\cdot0.2=0.006$.
+Step 3. $P(\text{spam})=\frac{0.004}{0.004+0.006}=0.4$. Rather not.
+Step 4. If a word never appeared in spam so far, its factor is 0 and kills all other evidence. So one adds 1 to every count (Laplace).
+### Going deeper: no free lunch
+Which of the three is best? A theorem by David Wolpert says something strange: averaged over **all possible** worlds, every method is equally good on examples it has not seen, and no better than guessing. If anything at all could be true, the past says nothing about the future. A method can win only because our world is not just any world. Neighbours works where similar things behave alike. Trees work where a few sharp questions decide, as in tables of customers or patients, and there forests and their cousins often still beat neural networks. Naive Bayes works when data are few. Every learner brings a prejudice. The art is to bring one that fits.
+!exam For a tree question always give the **weighted** impurity after the split: each group counts by its size.
+>>>
+F: G=1-\sum p_i^2\quad(=2p(1-p)\text{ for two classes}) :: Gini impurity
+F: \rho\sigma^2+\frac{1-\rho}n\sigma^2 :: variance of a forest of $n$ trees
+F: P(c\mid x_1,\dots,x_m)\propto P(c)\prod P(x_i\mid c) :: naive Bayes
+W: Using nearest neighbours without scaling the inputs.
+W: Averaging the impurity of two groups without weights.
+W: Taking the numbers of naive Bayes as true probabilities. The winner is often right, the certainty is exaggerated.
+N: [1] A group has 3 yes and 1 no. Find the Gini impurity. = 0.375 ~ 0.0015
+N: [2] Three classes with 5, 3 and 2 members. Find the Gini impurity. = 0.62 ~ 0.0025
+N: [2] A split gives groups 6 yes 2 no, and 0 yes 4 no. Find the weighted Gini impurity. = 0.25 ~ 0.001
+N: [2] Find the drop in impurity for that split. = 0.25 ~ 0.001
+N: [2] Points: A at $(0,0),(0,2)$; B at $(3,0),(3,3),(1,3)$. How many of the 3 nearest neighbours of $(1,1)$ are A? = 2 ~ 0.008
+N: [2] A small cube must hold 10% of evenly spread data in 10 dimensions. Find its side. Give your answer to 3 significant figures. = 0.794328 ~ 0.0006
+N: [2] 25 trees, $\sigma^2=4$, $\rho=0.3$. Find the variance of their mean. Give your answer to 3 significant figures. = 1.312 ~ 0.006
+N: [2] 30% spam. A word is in 40% of spam and 10% of good mail. Find $P(\text{spam}\mid\text{word})$. Give your answer to 3 significant figures. = 0.631579 ~ 0.0006
+N: [2] The same word and a second one, in 5% of spam and 20% of good mail, both occur. Find $P(\text{spam})$ by naive Bayes. = 0.3 ~ 0.0012
+C: [1] $k=1$ on the training data itself makes | 50% errors | *no errors (if no two equal points differ) | many errors | it depends on scaling | Each point is its own nearest neighbour. That says nothing about new data.
+C: [1] $k$ = the number of all training points. The prediction is | the nearest label | *always the most frequent label | random | perfect | Everybody votes.
+C: [2] A full-grown tree mostly has | high bias | *high variance | high noise | no error on new data | Change a few examples and it looks quite different.
+C: [2] In a forest each split may look at a random part of the inputs only. This is done to | save memory | *make the trees less alike | raise $\sigma^2$ | get pure groups | It lowers $\rho$.
+C: [2] Multiplying one input by 1000 changes | the tree | *nearest neighbours, but not the tree | both | neither | A tree asks "larger than?", and the order stays.
+C: [2] Two words always occur together. Naive Bayes counts this evidence | once | *twice | not at all | half | It thinks that they are independent, so it gets too sure.
+C: [2] A word was seen in 0 of 50 spam mails. Without a correction every mail with it gets | $P(\text{spam})=0.5$ | *$P(\text{spam})=0$, whatever else it contains | $P(\text{spam})=1$ | no result | One zero kills the product.
+X: [2] A group has a share $p$ of yes. Find $\;1-p^2-(1-p)^2$ as a product. (in p) = 2*p*(1-p)
+X: [2] What does the variance of a forest approach for endlessly many trees, with $\sigma=s$ and correlation $r$? (in s,r) = r*s^2
+Q: [4] Compare the first questions "older than 30?" (yes: 4 yes, 1 no; no: 1 yes, 4 no) and "owns a car?" (yes: 5 yes, 3 no; no: 0 yes, 2 no) by Gini impurity.
++ age: both groups $2\cdot0.8\cdot0.2=0.32$ :: 0.32
++ car: $2\cdot\frac58\cdot\frac38=0.469$ and 0 :: 0.469|0.47|0.468|15/32
++ weighted $0.8\cdot0.469=0.375$ :: 0.375|3/8|weight
++ age is better :: age|older|30
+A: Age: both groups have shares 0.8 and 0.2, so $G=0.32$, and the weighted mean is 0.32. Car: the group of 8 has $G=2\cdot\frac58\cdot\frac38=0.469$, the group of 2 is pure. Weighted: $0.8\cdot0.469=0.375$. The question about age leaves less impurity, so it is asked first.
+Q: [3] Explain why averaging many trees helps, but averaging one tree with itself does not.
++ each tree has its own random errors :: error|variance|random
++ in the mean they partly cancel :: cancel|average out|lower|smaller
++ equal trees make equal errors ($\rho=1$) :: same|identical|correlat|\rho
+A: Each tree makes errors that come from the accidents of its sample. If the trees differ, the errors point in different directions and partly cancel in the mean, so the variance falls. The same tree makes the same errors every time ($\rho=1$), so nothing cancels.
+
+
+== ml-3-1
+S: A network with a million weights must learn from a mistake. Which weights were to blame, and how much? You could wiggle them one by one and look. A million runs for one step. Backpropagation finds **all** the answers in one sweep back through the network, for about the price of one or two runs. It is nothing but the chain rule, done in the right order.
+<<<
+## A layer
+!def A neuron and a layer | A neuron adds up its inputs with weights and bends the result: $a=g(\mathbf w\cdot\mathbf x+b)$. A layer of neurons is $\mathbf a=g(W\mathbf x+\mathbf b)$. The usual bend is $\operatorname{ReLU}(z)=\max(0,z)$.
+!thm Without the bend depth is useless | Two layers without $g$ are one layer.
+### Proof
+$W_2(W_1\mathbf x+\mathbf b_1)+\mathbf b_2=(W_2W_1)\mathbf x+(W_2\mathbf b_1+\mathbf b_2)$: again a matrix and a shift. $\blacksquare$
+### Worked example 1: solve the puzzle that stopped them
+Build a network with two hidden ReLU neurons that gives 1 for $(0,1),(1,0)$ and 0 for $(0,0),(1,1)$.
+Step 1. Let $s=x_1+x_2$, which is 0, 1, 1 or 2. We need a hat: 0 at $s=0$, 1 at $s=1$, 0 at $s=2$.
+Step 2. $h_1=\operatorname{ReLU}(x_1+x_2)$, $h_2=\operatorname{ReLU}(x_1+x_2-1)$.
+Step 3. $y=h_1-2h_2$. Check: $s=0$: 0. $s=1$: $1-0=1$. $s=2$: $2-2=0$. $\checkmark$
+!fig {"t":"chart","x":[-0.4,2.9],"y":[-0.5,2.4],"h":290,"lx":"s","xt":[[1,"1"],[2,"2"]],"yt":[[1,"1"]],"c":[{"f":"(x+abs(x))/2","to":2.3,"col":"blue","lab":"h_1","at":2,"dx":-20,"dy":-10},{"f":"(x-1+abs(x-1))/2","to":2.8,"col":"gold","lab":"h_2","at":2.6,"dx":18,"dy":10},{"f":"(x+abs(x))/2-(x-1+abs(x-1))","to":2.4,"col":"t","lab":"h_1 − 2h_2","at":1,"dx":-46,"dy":-14}]} | Two bent lines make a hat. With enough of them you can build any curve you like.
+!key With enough hidden neurons a network with one hidden layer can come as close as you like to any continuous function on a closed box. The theorem says that good weights **exist**. It does not say that you will find them.
+### Worked example 2: count the weights
+A network takes pictures of $28\times28$ points, has one hidden layer of 100 neurons and 10 outputs. How many numbers does it learn?
+Step 1. First layer: $784\cdot100$ weights and 100 shifts: $78\,500$.
+Step 2. Second: $100\cdot10+10=1010$.
+Step 3. Total $79\,510$.
+## The sweep back
+Think of the calculation as a chain of small steps. Forwards: work out and **store** each value. Backwards: for each value $v$ find $\bar v=\frac{\partial L}{\partial v}$, starting from $\bar L=1$.
+!thm Backpropagation | If $v$ feeds into $u_1,\dots,u_m$, then $\dfrac{\partial L}{\partial v}=\displaystyle\sum_k\dfrac{\partial L}{\partial u_k}\dfrac{\partial u_k}{\partial v}$. Going from the end to the start, each step is used once.
+### Worked example 3: a whole network by hand
+$x=2$, $h=\operatorname{ReLU}(w_1x)$, $\hat y=w_2h$, $L=(\hat y-y)^2$, with $w_1=0.5,\;w_2=3,\;y=1$. Find both gradients and take a step with $\eta=0.01$.
+Step 1. Forwards: $w_1x=1$, $h=1$, $\hat y=3$, $L=4$.
+Step 2. Backwards: $\frac{\partial L}{\partial\hat y}=2(\hat y-y)=4$.
+Step 3. $\frac{\partial L}{\partial w_2}=4\cdot h=4$. $\frac{\partial L}{\partial h}=4\cdot w_2=12$.
+Step 4. ReLU has slope 1 here. $\frac{\partial L}{\partial w_1}=12\cdot1\cdot x=24$.
+Step 5. $w_1=0.5-0.24=0.26$, $w_2=3-0.04=2.96$. New: $\hat y=2.96\cdot0.52=1.54$, $L=0.291$. The loss fell from 4.
+### Worked example 4: check by wiggling
+Check $\frac{\partial L}{\partial w_1}=24$ with a small change.
+Step 1. $w_1=0.501$: $h=1.002$, $\hat y=3.006$, $L=2.006^2=4.02$.
+Step 2. $w_1=0.499$: $\hat y=2.994$, $L=1.994^2=3.98$.
+Step 3. $\frac{4.024036-3.976036}{0.002}=24$. $\checkmark$ Everyone who writes a gradient by hand tests it like this.
+## When the signal dies
+Going back through $n$ layers the gradient is multiplied $n$ times. If each factor is about 0.25, after 10 layers a millionth is left: the first layers do not learn. This is the **vanishing gradient**. If the factors are 2, it explodes.
+Cures: ReLU (slope 1 when it is on); starting weights of the right size; and **shortcuts** $\mathbf a_{\text{new}}=\mathbf a+F(\mathbf a)$, whose derivative $1+F'$ keeps a clear road back.
+### Worked example 5: how fast it dies
+In a chain of 8 neurons with the logistic function and weights 1, how large at most is the gradient at the start compared with the end?
+Step 1. $\sigma'\le\frac14$ at each of the 8 steps.
+Step 2. At most $0.25^8=1.53\times10^{-5}$.
+Step 3. That is why the S-curve has almost vanished from the inside of deep networks.
+### Going deeper: the cheap gradient
+It is worth stopping to wonder at this. For a function of a million variables you might expect that a million partial derivatives cost a million times as much as the function. They do not: **all together** cost only a few times as much as one evaluation. The secret is the order. The chain rule is a product of matrices, $J_nJ_{n-1}\cdots J_1$, and the loss at the end is one number, so $J_n$ is a single row. Multiply from that end, and you only ever carry a row. Start at the other end, and you drag huge matrices along. The price is memory: every value of the way forward must be kept for the way back. The idea was found several times, by Seppo Linnainmaa in 1970 for rounding errors, and became famous with neural networks in 1986. Without this one trick there would be no speech recognition on your phone.
+!exam In a backpropagation question draw the chain first and write the forward value over each step. Then go back and write the gradient under it.
+>>>
+F: \mathbf a=g(W\mathbf x+\mathbf b) :: a layer
+F: \operatorname{ReLU}(z)=\max(0,z) :: the usual bend
+F: \frac{\partial L}{\partial v}=\sum_k\frac{\partial L}{\partial u_k}\frac{\partial u_k}{\partial v} :: backpropagation
+F: \frac{L(w+\varepsilon)-L(w-\varepsilon)}{2\varepsilon} :: check a gradient by wiggling
+W: Forgetting to **add** when a value is used in two places.
+W: Starting all weights at 0. Then all neurons of a layer stay twins for ever.
+W: Changing $w_2$ before the gradient of $w_1$ has been worked out. All gradients belong to the **old** weights.
+N: [1] Find $\operatorname{ReLU}(-3)+\operatorname{ReLU}(2)$. = 2 ~ 0.008
+N: [2] Layers of 20, 15 and 4 neurons (20 are inputs). How many weights and shifts are there? = 379 ~ 1.5
+N: [2] $x=3$, $w_1=1$, $w_2=2$, $h=\operatorname{ReLU}(w_1x)$, $\hat y=w_2h$, $L=(\hat y-5)^2$. Find $\frac{\partial L}{\partial w_2}$. = 6 ~ 0.024
+N: [2] For the same network find $\frac{\partial L}{\partial w_1}$. = 12 ~ 0.048
+N: [2] $L=(ab+a)^2$ with $a=2$, $b=1$. Find $\frac{\partial L}{\partial a}$. = 16 ~ 0.064
+N: [2] For the same $L$ find $\frac{\partial L}{\partial b}$. = 16 ~ 0.064
+N: [2] $y=\operatorname{ReLU}(x)-2\operatorname{ReLU}(x-1)+\operatorname{ReLU}(x-2)$. Find $y$ at $x=1.5$. = 0.5 ~ 0.002
+N: [2] For the same $y$ find the value at $x=10$. = 0 ~ 1e-09
+N: [2] In each of 5 layers the gradient is multiplied by 0.3. How much of it is left? = 0.00243 ~ 9.7e-06
+C: [1] What makes depth worth while is | more data | *the bend $g$ between the layers | the shifts $\mathbf b$ | the loss | Without it all layers melt into one.
+C: [1] Backpropagation is | a kind of network | *the chain rule, from the end to the start | a loss | random search | And it stores the values of the way forward.
+C: [2] A ReLU neuron has $z<0$ for **every** example. Then it | learns fastest | *gets no gradient and stays dead | gives 1 | explodes | Its slope is 0 everywhere.
+C: [2] Why not start with all weights equal? | it is too slow | *the neurons of a layer would get equal gradients and stay equal | the loss would be 0 | ReLU would fail | Random starting values break the tie.
+C: [2] A shortcut $a+F(a)$ helps because its derivative | is 0 | is $F'$ | *contains the 1 of the straight way | is random | The signal can pass even if $F'$ is tiny.
+C: [2] Training a network needs much more memory than using it, because | the weights double | *the values of the way forward must be kept | the test set is large | ReLU stores zeros | They are needed again on the way back.
+C: [2] The theorem that networks can come close to any continuous function promises | that training finds the weights | *only that good weights exist | that small networks are enough | no overfitting | Finding them is another matter.
+X: [2] $\hat y=wx+b$, $L=(\hat y-y)^2$. Find $\frac{\partial L}{\partial w}$. (in w,x,b,y) = 2*(w*x+b-y)*x
+X: [2] A layer takes $m$ inputs to $n$ neurons. How many numbers does it learn? (in m,n) = n*(m+1)
+Q: [4] $h=\operatorname{ReLU}(w_1x+b)$, $\hat y=w_2h$, $L=(\hat y-y)^2$, with $x=1,\,w_1=2,\,b=-1,\,w_2=3,\,y=1$. Find the gradients for $w_1$, $b$ and $w_2$.
++ forwards: $h=1$, $\hat y=3$ :: 3
++ $\frac{\partial L}{\partial\hat y}=4$ :: 4
++ $\frac{\partial L}{\partial w_2}=4h=4$ and $\frac{\partial L}{\partial h}=12$ :: 12
++ $\frac{\partial L}{\partial w_1}=12$, $\frac{\partial L}{\partial b}=12$ :: b|w_1
+A: Forwards: $w_1x+b=1$, $h=1$, $\hat y=3$, $L=4$. Backwards: $\frac{\partial L}{\partial\hat y}=2(3-1)=4$. So $\frac{\partial L}{\partial w_2}=4\cdot h=4$ and $\frac{\partial L}{\partial h}=4\cdot3=12$. ReLU is on, slope 1. So $\frac{\partial L}{\partial w_1}=12x=12$ and $\frac{\partial L}{\partial b}=12$.
+Q: [3] Explain why a deep network with logistic neurons learns badly in its first layers, and name two cures.
++ each layer multiplies by $\sigma'\le\frac14$ :: 1/4|0.25|\frac14|\sigma'|small factor|multipl
++ the product becomes tiny for early layers :: tiny|vanish|small|zero
++ cures: ReLU, shortcuts, good starting weights :: ReLU|shortcut|skip|start|initial
+A: On the way back the gradient is multiplied by $\sigma'(z)\le\frac14$ (and a weight) in each layer. After many layers the product is almost 0, so the first layers get hardly any signal. ReLU, whose slope is 1 when it is on, and shortcuts $a+F(a)$, whose derivative contains a 1, both help. So do starting weights of the right size.
+
+
+== ml-3-2
+S: Nobody has labelled the stars, and yet astronomers found their families. Most data in the world has no labels. Can a machine still learn something from it? Yes: which things belong together, and in which directions things really differ. The second idea can shrink a thousand numbers to ten and lose almost nothing.
+<<<
+## Which ones belong together?
+!def k-means | Choose $k$ centres. Repeat: (1) give every point to its nearest centre; (2) move each centre to the mean of its points. Stop when nothing changes.
+It tries to make $J=\sum_i|\mathbf x_i-\mathbf c(i)|^2$ small, where $\mathbf c(i)$ is the centre of point $i$.
+!thm k-means always stops | $J$ never rises, and after finitely many rounds nothing changes any more.
+### Proof
+Step (1) gives each point to its nearest centre, so no term of $J$ rises. In step (2) the mean is the point with the smallest sum of squared distances, so $J$ does not rise either. If $J$ falls whenever the grouping changes (break ties by staying), no grouping comes back, and there are only finitely many. $\blacksquare$
+### Worked example 1: two rounds by hand
+Points on a line: $1,2,3,8,9,13$. Start with the centres 1 and 3.
+Step 1. Nearest: $\{1,2\}$ (2 is a tie; take the first) and $\{3,8,9,13\}$. New centres: $1.5$ and $8.25$.
+Step 2. The middle is $4.875$. Groups $\{1,2,3\}$ and $\{8,9,13\}$. Centres 2 and 10.
+Step 3. Middle 6: no change. Stop. $J=1+0+1+4+1+9=16$.
+!warn The end depends on the start. $J$ may be stuck in a false bottom. Run it several times from random starts and keep the best.
+### Worked example 2: how many groups?
+For $k=1,2,3,4,5$ a data set gives $J=1000,\,420,\,150,\,130,\,118$. Which $k$?
+Step 1. $J$ always falls with $k$. With one centre for each point it is 0. So "smallest $J$" is no answer.
+Step 2. Look for the bend: up to 3 each new centre pays a lot (580, 270), then little (20, 12).
+Step 3. $k=3$. It is a rule of thumb, not a proof.
+## In which direction do things differ?
+Centre the data (subtract the mean). The **covariance matrix** is $S=\frac1nX^TX$. The variance of the data along a unit vector $\mathbf u$ is $\mathbf u^TS\mathbf u$.
+!thm Principal components | The variance $\mathbf u^TS\mathbf u$ is largest for the eigenvector of $S$ with the largest eigenvalue $\lambda_1$, and it equals $\lambda_1$.
+### Proof
+$S$ is symmetric, so it has eigenvectors $\mathbf v_i$ at right angles, of length 1. Write $\mathbf u=\sum c_i\mathbf v_i$ with $\sum c_i^2=1$. Then $\mathbf u^TS\mathbf u=\sum\lambda_ic_i^2\le\lambda_1\sum c_i^2=\lambda_1$, with equality for $\mathbf u=\mathbf v_1$. $\blacksquare$
+### Worked example 3: PCA by hand
+Data: $(2,1),(-2,-1),(1,2),(-1,-2)$. Find the principal directions and the share of variance in the first.
+Step 1. The mean is 0. $\sum x^2=10$, $\sum y^2=10$, $\sum xy=8$. So $S=\begin{pmatrix}2.5&2\\2&2.5\end{pmatrix}$.
+Step 2. Eigenvalues: $(2.5-\lambda)^2=4$, so $\lambda=4.5$ and $0.5$.
+Step 3. For 4.5: $\mathbf v_1=\frac1{\sqrt2}(1,1)$. For 0.5: $\frac1{\sqrt2}(1,-1)$.
+Step 4. Share: $\frac{4.5}{5}=90\%$. One number for each point keeps nine tenths of the variation.
+!fig {"t":"draw","h":300,"e":["line 60 150 420 150 dim","line 240 20 240 280 dim","arrow 240 150 350 40 t |λ₁ = 4.5","arrow 240 150 203 187 blue","arrow 240 150 277 187 blue |λ₂ = 0.5","disc 350 95 6 ink |","text 384 96 ink |(2, 1)","disc 295 40 6 ink |","text 262 28 ink |(1, 2)","disc 130 205 6 ink |","text 96 226 ink |(−2, −1)","disc 185 260 6 ink |","text 150 280 ink |(−1, −2)"]} | The long arrow is the direction in which the points differ most.
+### Worked example 4: squeeze and restore
+Store the point $(2,1)$ by its first component only. What do you get back, and how large is the error?
+Step 1. $t=\mathbf v_1\cdot(2,1)=\frac3{\sqrt2}$: one number instead of two.
+Step 2. Back: $t\,\mathbf v_1=(1.5,1.5)$.
+Step 3. Error $(0.5,-0.5)$, squared length $0.5$. Each of the four points loses 0.5, and that is just $\lambda_2$.
+!key The mean squared error of keeping the first $m$ components is the sum of the eigenvalues you threw away: $\lambda_{m+1}+\lambda_{m+2}+\dots$
+### Worked example 5: how many components?
+The eigenvalues are $6,\,2.5,\,1,\,0.3,\,0.2$. How many components keep at least 90%?
+Step 1. Total 10. One: 60%. Two: 85%. Three: 95%.
+Step 2. Three.
+!warn PCA looks at spread, and spread depends on units. Measure height in millimetres and it will rule everything. Usually you first divide each input by its standard deviation.
+### Going deeper: a map of Europe hidden in genes
+In 2008 John Novembre and others took the DNA of more than a thousand Europeans, about half a million places for each person. Nobody told the computer where anyone came from. They kept only the first two principal components, two numbers for each person, and made a picture. It looked like a **map of Europe**: Italy at the bottom, Spain to one side, the Swiss in between, even split by the language they spoke. People marry near home, so genes change little by little across the land, and distance on the map is the largest pattern in half a million numbers. Be careful all the same. PCA finds directions, but it does not name them. In other data the first component turned out to be nothing but the day on which the sample was measured. The machine shows a pattern. To say what it means is your job.
+!exam Centre the data first. Forgetting this is the most frequent mistake: the first "component" then only points to the mean.
+>>>
+F: J=\sum_i|\mathbf x_i-\mathbf c(i)|^2 :: what k-means makes small
+F: S=\frac1nX^TX :: covariance matrix of centred data
+F: S\mathbf v_i=\lambda_i\mathbf v_i :: principal directions and their variances
+F: \frac{\lambda_1+\dots+\lambda_m}{\lambda_1+\dots+\lambda_d} :: share of variance kept
+W: Choosing $k$ by the smallest $J$.
+W: PCA on data that are not centred or have mixed units.
+W: Believing that clusters must be real. k-means returns $k$ groups even from an even cloud.
+N: [2] Points $2,4,10,12$ with starting centres 2 and 4. Find the **larger** centre at the end. = 11 ~ 0.044
+N: [2] Find $J$ at the end for these points. = 4 ~ 0.016
+N: [2] The points $(0,0),(2,0),(1,3)$ form one cluster. Find their part of $J$. = 8 ~ 0.032
+N: [2] $S=\begin{pmatrix}5&2\\2&2\end{pmatrix}$. Find the largest eigenvalue. = 6 ~ 0.024
+N: [2] For this $S$ find the share of variance in the first component. Give your answer to 3 significant figures. = 0.857143 ~ 0.0006
+N: [2] Eigenvalues $8,4,2,1,1$. How many components keep at least 80%? = 3 ~ 0.012
+N: [2] For these eigenvalues find the mean squared error when two components are kept. = 4 ~ 0.016
+N: [2] $\mathbf v_1=(0.6,0.8)$. Find the first component $t$ of the point $(5,10)$, already centred. = 11 ~ 0.044
+N: [2] For the same point find the length of what is lost. = 2 ~ 0.008
+C: [1] In step (2) of k-means a centre moves to | the nearest point | *the mean of its points | the origin | the median | The mean makes the sum of squares smallest.
+C: [1] The variance along the first principal direction equals | the sum of all eigenvalues | *the largest eigenvalue | 1 | 0 | $\mathbf v_1^TS\mathbf v_1=\lambda_1$.
+C: [2] k-means finds | the best possible grouping always | *a grouping that no single step can improve | the true number of groups | labels | It depends on the start.
+C: [2] Two long, thin, parallel clouds lie close together. k-means with $k=2$ will probably | find them | *cut across both | find one cluster | not stop | It likes round groups.
+C: [2] All variables are uncorrelated with variance 1. PCA | finds one strong direction | *cannot compress: all eigenvalues are 1 | fails | gives zeros | No direction is better than another.
+C: [2] The covariance matrix has an eigenvalue 0. This means | an error in the data | *the data lie in a flat subspace: one direction has no spread | the data are independent | there is one cluster | One variable can be worked out from the others.
+C: [2] PCA differs from least squares for $y$ on $x$, because it measures distances | along $y$ | *at right angles to the line | along $x$ | not at all | It treats $x$ and $y$ alike.
+X: [2] $S=\begin{pmatrix}a&c\\c&a\end{pmatrix}$ with $c>0$. Find the largest eigenvalue. (in a,c) = a+c
+X: [2] For the same $S$ find the share of the variance in the first component. (in a,c) = (a+c)/(2*a)
+Q: [4] Show that the point $\mathbf c$ that makes $\sum|\mathbf x_i-\mathbf c|^2$ smallest is the mean.
++ write $\mathbf x_i-\mathbf c=(\mathbf x_i-\mathbf m)+(\mathbf m-\mathbf c)$ or set the gradient to 0 :: gradient|derivative|m-c|mathbf m
++ mixed term: $\sum(\mathbf x_i-\mathbf m)=0$ :: 0|sum
++ total $=\sum|\mathbf x_i-\mathbf m|^2+n|\mathbf m-\mathbf c|^2$ :: n|
++ smallest at $\mathbf c=\mathbf m$ :: mean|c=m|smallest|minimum
+A: Let $\mathbf m$ be the mean. Then $\sum|\mathbf x_i-\mathbf c|^2=\sum|\mathbf x_i-\mathbf m|^2+2(\mathbf m-\mathbf c)\cdot\sum(\mathbf x_i-\mathbf m)+n|\mathbf m-\mathbf c|^2$. The middle sum is $\mathbf 0$ by the definition of the mean. The first part does not depend on $\mathbf c$, and the last is smallest, namely 0, for $\mathbf c=\mathbf m$.
+Q: [3] A shop finds four "types of customers" with k-means, $k=4$. What should it check before building a campaign on them?
++ different starts give the same groups? :: start|again|stable|sample
++ is 4 a good choice, bend in $J$ :: k|bend|number|other
++ were the inputs scaled; do groups mean anything (k-means always returns k groups) :: scale|unit|always|real|mean
+A: k-means always returns 4 groups, even from an even cloud. So the shop should run it from other starts and on another sample and see whether the same groups come back; compare $J$ for other values of $k$ and look for a bend; and check that the inputs were scaled, so that not just one of them, such as money spent, made the groups.
