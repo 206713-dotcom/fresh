@@ -107,7 +107,7 @@ const EXTRA = new Set(readdirSync(path.join(B, 'js')).filter(f => f.endsWith('.j
 const spoken = (v, s, lo, hi) => { s = String(s || ''); const n = s.split(/\s+/).filter(Boolean).length; stats.words += n; if (n < lo || n > hi) note(`${v}: ${n} spoken words, ${lo}–${hi} expected`); const m = /[$\\^_=+*/<>|{}\d√²³π∞×−]/.exec(s); if (m) note(`${v}: the voice would have to read "${m[0]}" (write it in words): "${s.slice(Math.max(0, m.index - 20), m.index + 20)}"`); };
 const SHOW = /^(tangent -?[\d.]+|secant -?[\d.]+ -?[\d.]+|area -?[\d.]+ -?[\d.]+|riemann -?[\d.]+ -?[\d.]+ \d+ (left|right|mid)|point -?[\d.]+|asymptote [xy] ?= ?-?[\d./a-z()]+|hole -?[\d.]+|limit -?[\d.]+|taylor -?[\d.]+ \d+|slopefield)$/;
 for (const [c, p] of partsOf) {
-  if (c.track === 'discover' && !existsSync(path.join(B, `films/${p}.json`))) { notices.push(`${c.title}: no films yet`); continue; }
+  if ((c.films === false || c.track === 'discover') && !existsSync(path.join(B, `films/${p}.json`))) { notices.push(`${c.title}: no films yet`); continue; }
   const F = readJSON(path.join(B, `films/${p}.json`)); if (!F) continue;
   if (F.part !== p) note(`films/${p}.json: "part" is ${JSON.stringify(F.part)}, expected "${p}"`);
   const mine = [...BY.values()].filter(x => x.p === p).map(x => x.L.id), seen = new Set();

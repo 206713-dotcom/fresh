@@ -1,0 +1,63 @@
+{
+ "course": "em",
+ "part": "em-a",
+ "files": [
+  "src/em1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Charges at rest",
+   "lectures": [
+    {
+     "id": "em-1-1",
+     "code": "1.1",
+     "title": "The electric field and Gauss's law",
+     "blurb": "Count the lines that come out and you know the charge inside",
+     "mins": 50
+    },
+    {
+     "id": "em-1-2",
+     "code": "1.2",
+     "title": "Potential, capacitors and energy",
+     "blurb": "Voltage is a height map for charges",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Currents and magnets",
+   "lectures": [
+    {
+     "id": "em-2-1",
+     "code": "2.1",
+     "title": "Circuits that change with time",
+     "blurb": "Filling and emptying, and the number RC",
+     "mins": 45
+    },
+    {
+     "id": "em-2-2",
+     "code": "2.2",
+     "title": "Magnetic fields and forces",
+     "blurb": "Moving charges make them, and only moving charges feel them",
+     "mins": 50
+    },
+    {
+     "id": "em-2-3",
+     "code": "2.3",
+     "title": "Induction",
+     "blurb": "Change a magnet and electricity runs",
+     "mins": 45
+    },
+    {
+     "id": "em-2-4",
+     "code": "2.4",
+     "title": "Maxwell's equations and light",
+     "blurb": "Four lines that hold all of it, and a wave falls out",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}

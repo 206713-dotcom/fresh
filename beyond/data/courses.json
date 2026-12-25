@@ -9,7 +9,7 @@
     {
       "id": "university",
       "title": "University",
-      "kicker": "First-year university mathematics and physics",
+      "kicker": "First-year university courses",
       "sub": "The calculus, linear algebra, probability and differential equations every science and engineering degree begins with, and the physics of the twentieth century, taught with the rigour of a top university course: definitions, theorems, proofs and problems."
     },
     {
@@ -259,6 +259,45 @@
       "sub": "Functions you can see in colour, integrals round a loop, groups, the seventeen wallpaper patterns, and why there is no formula for equations of degree five.",
       "level": "Year 1–2 · pure maths",
       "section": "maths"
+    },
+    {
+      "id": "cm",
+      "track": "university",
+      "title": "Classical Mechanics",
+      "short": "Mechanics",
+      "parts": [
+        "cm-a"
+      ],
+      "sub": "Newton with calculus, energy wells, rockets, spinning things, orbits and Lagrange's method.",
+      "level": "Year 1 · physics",
+      "section": "physics",
+      "films": false
+    },
+    {
+      "id": "em",
+      "track": "university",
+      "title": "Electricity and Magnetism",
+      "short": "Electromagnetism",
+      "parts": [
+        "em-a"
+      ],
+      "sub": "Fields, Gauss's law, circuits, magnets that make electricity, and why light is an electric wave.",
+      "level": "Year 1–2 · physics",
+      "section": "physics",
+      "films": false
+    },
+    {
+      "id": "oc",
+      "track": "university",
+      "title": "Organic Chemistry",
+      "short": "Organic",
+      "parts": [
+        "oc-a"
+      ],
+      "sub": "Read a molecule, follow the electrons and predict the product: shapes, mirror images, substitution, carbonyls and benzene.",
+      "level": "Year 1 · chemistry",
+      "section": "science",
+      "films": false
     },
     {
       "id": "ofm",

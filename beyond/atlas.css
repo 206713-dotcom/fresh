@@ -165,3 +165,8 @@ body::before { background: radial-gradient(90vmax 60vmax at 80% -20%, rgba(70, 1
   .sh dl > div { grid-template-columns: minmax(0, 1fr); gap: 4px; } .topic-pick { flex-wrap: nowrap; overflow-x: auto; margin-right: -16px; scrollbar-width: none; } .topic-pick a { white-space: nowrap; flex: none; }
 }
 @media print { .nav5, .pick, .cbar, .page-head, .sheet-top button, .wex-act, .lsteps { display: none !important; } .wex-s { display: grid !important; } .leaf, .leaf-in, .leaf-side { background: #fff; display: block; padding: 0; } .leaf::before { display: none; } .sh dl > div { padding: 4px 0; break-inside: avoid; } }
+
+/* printed diagrams in the notes (js/sketch.js) */
+.sk-fig { --sk-ink: #16302a; --sk-dim: #5d6f66; --sk-t: var(--t, #1c6b4f); --sk-red: #b8432f; --sk-blue: #2563a8; --sk-gold: #96660a; --sk-green: #2d7a4b; --sk-paper: #fffdf6; --sk-wash: var(--wash, #eef3e2); max-width: 620px; margin: 26px auto; padding: 16px 14px 14px; background: #fffdf6; border: 1px solid rgba(22, 48, 42, .16); border-radius: 6px; }
+.sk { display: block; width: 100%; height: auto; font: italic 400 16px "Source Serif 4", Georgia, serif; } .sk .on { fill: #fffdf6; }
+.sk-fig figcaption { margin: 12px 4px 0; font-size: 15px; line-height: 1.5; color: #4a5d54; text-align: center; }
