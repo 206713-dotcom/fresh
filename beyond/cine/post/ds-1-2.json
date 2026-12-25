@@ -1,0 +1,6 @@
+{
+  "title": "Sorting 16 ostriches without ever looking at more than two",
+  "desc": "A pangolin has to line up sixteen ostriches from short to tall, and all she can do is tell which one of two is shorter. So she cuts the line in half, and hands both halves to a copy of herself. This is merge sort, one of the fastest ways to sort that there is. Every hop in the film is worked out by the real method. Made by students at gisfresh.me, where you can choose the number of ostriches yourself.",
+  "tags": ["merge sort", "recursion", "algorithms", "divide and conquer", "computer science", "sorting algorithm", "programming", "ostriches", "3D animation"],
+  "short": { "title": "She never looks at more than two of them", "cut": [[0, 0, 2], [3, 1, 4], [4, 4, 6]] }
+}
