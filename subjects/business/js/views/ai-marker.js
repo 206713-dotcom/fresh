@@ -2345,6 +2345,75 @@
             app = 1;
             for (var f = 0; f < found.length; f++) { if (indexOf(appLedger, found[f].toLowerCase()) === -1) appLedger.push(found[f].toLowerCase()); }
           }
+          if (!app && wc(appText) >= minApp) {
+            /* A specific case project/asset named with its own case qualifier
+             * ("the one new cafe", "existing factory") and tied to the student's
+             * own point in the same sentence applies THIS case even when the
+             * student writes "one new cafe" rather than repeating "50 cafes".
+             * A bare common noun ("cafes", "salons") or the question's own
+             * words never qualify. */
+            var cnQ = String(qtext || "").toLowerCase(), cnStem = String(caseStem || "").toLowerCase();
+            var cnSents = splitSentences(appText);
+            for (var cnw in CONCRETE_CASE_NOUNS) {
+              if (app) break;
+              if (isGenericAppWord(cnw) || cnQ.indexOf(cnw) !== -1) continue;
+              if (!new RegExp("\\b" + escapeRegExp(cnw) + "(?:s|es)?\\b", "i").test(cnStem)) continue;
+              for (var cns = 0; cns < cnSents.length && !app; cns++) {
+                var cnSent = cnSents[cns];
+                if (!topicHits(cnSent, opts.topic).length) continue;
+                var tieM = cnSent.match(new RegExp("\\b(?:one\\s+new|new|existing|flagship)\\s+" + escapeRegExp(cnw) + "(?:s|es)?\\b", "i"));
+                if (tieM && exactSpan(appText, tieM[0])) { app = 1; found.push(tieM[0]); }
+              }
+            }
+            /* Qualitative application can also name distinctive details from
+             * this business's stem (not from the question and not general
+             * business words) inside a sentence that makes the student's
+             * point: either two case nouns, or a case noun plus another
+             * specific stem detail word. Generic business verbs and finance
+             * words never qualify as the second detail. */
+            if (!app) {
+              var STEM_CTX_STOP = lowerArr([
+                "private", "limited", "company", "companies", "business", "operating", "operates", "operation", "operations",
+                "management", "manager", "managing", "employing", "employees", "employee", "workers", "monthly", "annual",
+                "total", "plans", "planned", "planning", "expand", "expansion", "requiring", "required", "investment",
+                "produce", "producing", "products", "product", "services", "service", "selling", "sales", "market",
+                "customers", "customer", "costs", "price", "prices", "increase", "decrease", "reducing", "reduce",
+                "higher", "lower", "generate", "generates", "financial", "finance", "funding", "sources", "source",
+                "million", "thousand", "summary", "statement", "appendix", "extract", "december", "january", "gazette",
+                "introduces", "government", "rates", "interest", "director", "board", "shareholders", "owner", "owners"
+              ]);
+              var ctxStop = {}; for (var csi = 0; csi < STEM_CTX_STOP.length; csi++) ctxStop[STEM_CTX_STOP[csi]] = true;
+              var qToks = {}, stemNouns = {}, stemCtx = {};
+              var qwRaw = normalizeText(qtext).split(/\s+/);
+              for (var qi = 0; qi < qwRaw.length; qi++) { qToks[qwRaw[qi]] = true; qToks[stemWord(qwRaw[qi])] = true; }
+              var swRaw = normalizeText(String(caseStem || "")).replace(/[^a-z0-9\s-]/g, " ").split(/\s+/);
+              for (var si = 0; si < swRaw.length; si++) {
+                var sw = swRaw[si];
+                if (!sw || qToks[sw] || qToks[stemWord(sw)] || isGenericAppWord(sw)) continue;
+                var cnKey = CONCRETE_CASE_NOUNS[sw] ? sw : (sw.slice(-1) === "s" && CONCRETE_CASE_NOUNS[sw.slice(0, -1)] ? sw.slice(0, -1) : "");
+                if (cnKey) stemNouns[cnKey] = true;
+                else if (sw.length >= 5 && !ctxStop[sw]) stemCtx[sw] = true;
+              }
+              for (var ds = 0; ds < cnSents.length && !app; ds++) {
+                var dSent = cnSents[ds];
+                if (!topicHits(dSent, opts.topic).length) continue;
+                var dLow = " " + normalizeText(dSent).replace(/[^a-z0-9\s-]/g, " ").replace(/\s+/g, " ") + " ", nounsHere = [], ctxHere = [];
+                for (var snw in stemNouns) {
+                  var snBase = snw.slice(-1) === "s" ? snw.slice(0, -1) : snw;
+                  if (hasTerm(dLow, snw) || hasTerm(dLow, snw + "s") || (snBase !== snw && hasTerm(dLow, snBase))) {
+                    if (indexOf(nounsHere, snw) === -1) nounsHere.push(snBase);
+                  }
+                }
+                for (var scw in stemCtx) {
+                  if (hasTerm(dLow, scw)) ctxHere.push(scw);
+                }
+                if (nounsHere.length >= 2 || (nounsHere.length >= 1 && ctxHere.length >= 1)) {
+                  var dQuoteSpan = exactSpan(appText, nounsHere[0]) || exactSpan(appText, nounsHere[1]);
+                  if (dQuoteSpan) { app = 1; found.push(dQuoteSpan); }
+                }
+              }
+            }
+          }
         } else if (segWords >= minApp + 2) app = 1;
         if (ai && Number(ai.app_score) >= 1 && !app) {
           if (wc(appText) >= minApp && sameSentence && (!requiresApp || found.length)) app = 1;
@@ -2417,7 +2486,10 @@
       var wl = word.toLowerCase();
       var inQuestion = q2.indexOf(wl) !== -1;
       var complexWord = /[\d\s-]/.test(word);
-      if (complexWord && !inQuestion) { anchored.push(word); continue; }
+      /* Multi-word phrases in `effective` are already non-generic case facts
+       * (generic phrases such as "share capital" are filtered out upstream),
+       * so they anchor application even when the question names the option. */
+      if (complexWord) { anchored.push(word); continue; }
       if (phraseHit || hasFigure || nounCount >= 2) { anchored.push(word); continue; }
       var pat = escapeRegExp(wl);
       if (new RegExp("\\b(?:of|its|their|'s)\\s+(?:(?:hlc|tgd|zre)'s\\s+)?" + pat + "\\b", "i").test(sentence)) { anchored.push(word); continue; }
@@ -2452,10 +2524,28 @@
         }) || splitSentences(trimmed)[0] || "";
         anQuote = exactSpan(answerText, anQuote);
       }
+      /* On Paper 2 8-mark parts AO3 has a 4-mark cap (up to two analysis marks
+       * per explained point). A paragraph that develops a SECOND distinct
+       * causal chain to a business outcome carries that second AO3 mark in its
+       * own words; without its quote the Evidence pass cannot hold it. */
+      var anQuote2 = "";
+      if (an && caps[2] >= 4) {
+        var anS2 = splitSentences(trimmed), anQSeen = [];
+        for (var ai2 = 0; ai2 < anS2.length; ai2++) {
+          var al2 = anS2[ai2].toLowerCase();
+          if (!hasStrictCausalLink(al2) || !consequenceHits(al2).length) continue;
+          var asp2 = exactSpan(answerText, anS2[ai2]);
+          if (!asp2 || quoteKey(asp2) === quoteKey(anQuote)) continue;
+          var seenQ2 = false;
+          for (var aqi = 0; aqi < anQSeen.length; aqi++) if (quoteKey(anQSeen[aqi]) === quoteKey(asp2)) seenQ2 = true;
+          if (!seenQ2) anQSeen.push(asp2);
+        }
+        if (anQSeen.length) anQuote2 = anQSeen[0];
+      }
 
       return {
         k: k, app: app, an: an, duplicate: false, echo: false, hadEcho: !!empty.hadEcho, found: found,
-        kQuote: kQuote, appQuote: appQuote, anQuote: anQuote,
+        kQuote: kQuote, appQuote: appQuote, anQuote: anQuote, anQuote2: anQuote2,
         noBusiness: !an && caps[2] > 0, reason: empty.reason,
         point: {
           paragraph: opts.index + 1, topicTerms: hits, schemeMatched: pk ? pk.matchedPoints : [],
@@ -2482,14 +2572,15 @@
         !analysisIsRestatementOnly(segments[s]);
       var paraEcho = !!(r.echo || (r.hadEcho && !r.k && !r.app && !r.an));
       var paraRole = (segIsConclusion && caps[3] > 0) || (s === segments.length - 1 && CONCLUSION_HEAD.test(segments[s].trim())) ? "conclusion" : "body_point";
-      /* A conclusion weighs points; it is not itself another body point. Its
-       * knowledge, application and analysis must not be counted a second
-       * time, or a two-paragraph answer with a summary reads as three
-       * developed paragraphs and takes the top mark. */
+      /* A conclusion weighs points; it is not itself another body knowledge
+       * point (ck stays 0, so it never counts as a third developed body point).
+       * On 12-mark Paper 2 parts the AO2 cap (3) and AO3 cap (4) exceed what two
+       * body paragraphs supply, so applied case justification and analysis in
+       * a well-earned recommendation may still be credited to AO2/AO3. */
       var isConclusionPara = paraRole === "conclusion";
       var ck = isConclusionPara ? 0 : r.k;
-      var capp = isConclusionPara ? 0 : r.app;
-      var can = isConclusionPara ? 0 : r.an;
+      var capp = isConclusionPara ? (marks === 12 ? r.app : 0) : r.app;
+      var can = isConclusionPara ? (marks === 12 ? r.an : 0) : r.an;
       audits.push({
         paragraph_number: s + 1,
         role: paraRole,
@@ -2517,7 +2608,11 @@
       if (!r.duplicate) {
         if (ck) { validKCount++; markRows.push(markRow("AO1", 1, r.kQuote, "syllabus point made in paragraph " + (s + 1))); }
         if (capp) { appCount++; markRows.push(markRow("AO2", 1, r.appQuote, "case fact applied to your own point in paragraph " + (s + 1))); }
-        if (can) { anCount++; markRows.push(markRow("AO3", 1, r.anQuote, "cause and effect on a business outcome in paragraph " + (s + 1))); }
+        if (can) {
+          anCount++;
+          markRows.push(markRow("AO3", 1, r.anQuote, "cause and effect on a business outcome in paragraph " + (s + 1)));
+          if (r.anQuote2) markRows.push(markRow("AO3", 1, r.anQuote2, "second cause-and-effect step in paragraph " + (s + 1)));
+        }
         if (ck && capp && can) completeCount++;
         if (ck && capp && can && detailed) detailedCount++;
         ao1 += ck; ao2 += capp; ao3 += can;
@@ -2633,6 +2728,17 @@
         markRows = markRows.filter(function (r) { return r.ao !== "AO1"; }).concat(halves.map(function (h, n) {
           return markRow("AO1", 1, h, "part " + (n + 1) + " of the definition");
         }));
+      }
+      /* When two defining parts interleave so halves cannot cut them cleanly,
+       * the single full definition sentence still carries both AO1 marks
+       * (carried by two mark rows with distinct reasons; allowSameQuote below
+       * keeps them paired rather than collapsing them to one). */
+      if (isDef2 && !defFault && !singleRepeat && ao1 === 2 && !isCaseEchoSentence(textForK, caseStem)) {
+        var ao1VRows = markRows.filter(function (r) { return r.ao === "AO1" && exactSpan(text, r.quote); });
+        if (ao1VRows.length < 2) {
+          var bothDefQ = exactSpan(text, textForK) || exactSpan(text, text);
+          if (bothDefQ) markRows.push(markRow("AO1", 1, bothDefQ, "full clear definition earns the second mark-scheme credit"));
+        }
       }
       ruleNotes.push("[Knowledge Rule] 2-mark " + (isDef2 ? "definition" : isList2 ? "identification" : "short-answer") +
         " question assessed on pure Knowledge (AO1 max 2) under its command word and published allocation; " +
@@ -2965,7 +3071,7 @@
         var dupRow = false;
         /* Two evaluation marks (and a full-credit 2-mark definition) can be
          * carried by one quoted sentence, so they are not collapsed. */
-        var allowSameQuote = key === "AO4" || (key === "AO1" && marks <= 2 && isDef2 && fullCreditDefinitionMatched(knowledge));
+        var allowSameQuote = key === "AO4" || (key === "AO1" && marks <= 2 && isDef2 && !defFault && ao1 === 2);
         if (!allowSameQuote) {
           /* The same sentence with/without a full stop is one point, not two. */
           var rk = quoteKey(rowsForAo[kr].quote);

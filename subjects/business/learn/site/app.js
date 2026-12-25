@@ -92,7 +92,7 @@
       .then(d => (d && d.videos) || [])
       .catch(e => { delete SLICES[L.id]; throw e; }));
   }
-  const watch = v => `#films`;
+  const watch = v => `#video/${encodeURIComponent(v.id)}`;
   const lessonVideos = (V, L) => V.filter(v => codeOwner(v.code) === L.id);
 
   /* ---------- the question bank: one section file at a time, only when needed ---------- */
