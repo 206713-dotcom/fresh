@@ -1,0 +1,183 @@
+# Fresh Beyond, Number Theory, part two.
+
+== nt-4-1
+S: At fifteen, Carl Friedrich Gauss had a hobby. In a quiet quarter of an hour he would count the primes in another block of a thousand numbers. Close up they jump about like rain on a roof. But as his tables grew, he saw that the rain has a density, and he wrote down a formula for it in the back of a book of logarithms. The proof came a hundred years later.
+<<<
+## Counting
+!def Prime counting function | $\pi(x)$ is the number of primes up to $x$. So $\pi(10)=4$ and $\pi(100)=25$. (It has nothing to do with circles.)
+!thm Prime number theorem | $\displaystyle\pi(x)\sim\frac{x}{\ln x}$: the quotient of the two sides goes to 1. Near $x$, about one number in $\ln x$ is prime.
+### Worked example 1: test the formula
+Compare $\frac{x}{\ln x}$ with the true $\pi(1000)=168$ and $\pi(10^6)=78\,498$.
+Step 1. $\frac{1000}{\ln1000}=\frac{1000}{6.908}=145$. True value over estimate: 1.16.
+Step 2. $\frac{10^6}{13.816}=72\,382$. Quotient: 1.08.
+Step 3. It creeps towards 1, slowly. Gauss's own formula, the area $\int_2^x\frac{dt}{\ln t}$ under the density, is far better: it gives about $78\,627$ for a million, wrong by 0.2%.
+!fig {"t":"chart","x":[2,100],"y":[0,28],"lx":"x","ly":"number of primes","c":[{"p":[[2,1],[3,1],[3,2],[5,2],[5,3],[7,3],[7,4],[11,4],[11,5],[13,5],[13,6],[17,6],[17,7],[19,7],[19,8],[23,8],[23,9],[29,9],[29,10],[31,10],[31,11],[37,11],[37,12],[41,12],[41,13],[43,13],[43,14],[47,14],[47,15],[53,15],[53,16],[59,16],[59,17],[61,17],[61,18],[67,18],[67,19],[71,19],[71,20],[73,20],[73,21],[79,21],[79,22],[83,22],[83,23],[89,23],[89,24],[97,24],[97,25],[100,25]],"col":"blue","lab":"π(x)","at":60,"dx":-26,"dy":-14},{"f":"x/log(x)","from":4,"col":"red","lab":"x / ln x","at":84,"dx":20,"dy":22}]} | The staircase of the primes and the smooth curve. Each step is one prime.
+### Worked example 2: how rare are large primes?
+About how many of the numbers with 300 digits are prime?
+Step 1. $\ln10^{300}=300\ln10=691$. So about one in 691.
+Step 2. Even numbers are never prime, so test only odd ones: about one in 345.
+Step 3. A computer that needs such a prime for a secret key simply guesses odd numbers and tests them. It has to wait only a few hundred tries.
+## Why should there be a logarithm?
+!def Sieve | Cross out the multiples of 2, then of 3, of 5 and so on. Each prime $p$ leaves the share $1-\frac1p$.
+!thm Euler | $\displaystyle\sum_{n=1}^\infty\frac1{n^s}=\prod_p\frac1{1-p^{-s}}$ for $s>1$.
+### Proof
+$\frac1{1-p^{-s}}=1+\frac1{p^s}+\frac1{p^{2s}}+\dots$ Multiply these out for all primes: each term is $\frac1{n^s}$ for a product $n$ of prime powers. Since factorisation is unique, each $n$ comes exactly once. $\blacksquare$
+!thm The primes are not too rare | There are infinitely many primes, and even $\sum\frac1p$ is infinite.
+### Proof
+Put $s\to1$ in Euler's product: the left side becomes $1+\frac12+\frac13+\dots$, which is infinite. A product over finitely many primes would be finite. So there are infinitely many. Take logarithms: $\sum_p-\ln(1-\frac1p)$ is infinite, and each term is at most $\frac2p$. So $\sum\frac1p$ is infinite too. $\blacksquare$
+### Worked example 3: infinite, but how slowly
+$\sum_{p\le x}\frac1p$ is about $\ln\ln x+0.26$. How large is it for the primes up to a million? Up to $10^{100}$?
+Step 1. $\ln\ln10^6=\ln13.8=2.63$. The sum is about 2.89.
+Step 2. $\ln(100\ln10)=\ln230=5.44$: about 5.70.
+Step 3. It is infinite, but it does not pass 6 before the numbers have more than a hundred digits.
+### Worked example 4: do two numbers share a factor?
+Choose two large whole numbers by chance. How likely is it that they have no common factor?
+Step 1. Both are multiples of $p$ with chance $\frac1{p^2}$. So they do not share $p$ with chance $1-\frac1{p^2}$.
+Step 2. For all primes together: $\prod_p\left(1-\frac1{p^2}\right)$. By Euler this is $1$ over $\sum\frac1{n^2}$.
+Step 3. $\sum\frac1{n^2}=\frac{\pi^2}6$, so the chance is $\frac6{\pi^2}=0.608$. Here the circle number does come in.
+## Gaps and patterns
+!thm Gaps as long as you like | For each $n$ there are $n$ numbers in a row without a prime.
+### Proof
+Take $(n+1)!+2,\ (n+1)!+3,\ \dots,\ (n+1)!+n+1$. The first is a multiple of 2, the second of 3, and so on. $\blacksquare$
+!thm Bertrand and Dirichlet | Between $n$ and $2n$ there is always a prime ($n>1$). And if $a$ and $m$ have no common factor, then infinitely many primes are $\equiv a$ mod $m$.
+### Worked example 5: primes that end in 7
+What share of all primes ends in 7?
+Step 1. Apart from 2 and 5, a prime ends in 1, 3, 7 or 9.
+Step 2. Dirichlet: each of these four classes mod 10 has infinitely many. More exactly, all get the same share in the long run.
+Step 3. So a quarter. Up to a million: $19\,665$ primes end in 3 and $19\,621$ in 7. Close, not equal.
+### Worked example 6: only one triple
+$3,5,7$ are three primes with distance 2. Are there more such triples?
+Step 1. Look at $n,n+2,n+4$ mod 3: they are $n,n+2,n+1$, three different remainders.
+Step 2. So one of them is a multiple of 3. It is prime only if it is 3 itself.
+Step 3. $1,3,5$ fails since 1 is not prime. So $3,5,7$ is the only one. For pairs of distance 2, the **twin primes**, nobody knows if they ever end.
+### Going deeper: a million dollars on a line
+Riemann put complex numbers $s$ into Euler's sum and stretched its meaning to the whole plane. The result, $\zeta(s)$, has zeros, and each zero adds one wave to the staircase of primes. Add up the waves and the smooth curve bends into the exact steps, corner by corner. The staircase stays as close to Gauss's area as it can, about within $\sqrt x$, exactly if all these zeros (apart from simple ones at $-2,-4,\dots$) lie on the line with real part $\frac12$. Trillions of zeros have been checked and all are on the line. A proof is worth a million dollars and a place in history. In 2013 Yitang Zhang, then little known, proved that some fixed gap below 70 million occurs infinitely often between primes. Others soon pushed the number down to 246. The dream is 2.
+!exam "One in $\ln x$" is the density **near** $x$. For the number of primes between $a$ and $b$, multiply the length by $\frac1{\ln}$ of a number in between.
+>>>
+F: \pi(x)\sim\frac x{\ln x} :: prime number theorem
+F: \sum_n\frac1{n^s}=\prod_p\frac1{1-p^{-s}} :: Euler's product, s > 1
+F: P(\text{no common factor})=\frac6{\pi^2} :: two random whole numbers
+W: Using $\log_{10}$ in the prime number theorem. It is the natural logarithm.
+W: "The quotient goes to 1" does not mean that the difference goes to 0. It grows.
+W: Taking a pattern in small primes as a proof. $n^2+n+41$ is prime for $n=0$ to 39 and fails at 40.
+N: [2] Estimate $\pi(10^9)$ with $\frac x{\ln x}$, in millions. Give your answer to 3 significant figures. = 48.2549 ~ 0.06
+N: [2] Near $10^{50}$, about one number in how many is prime? Give your answer to 3 significant figures. = 115.129 ~ 0.6
+N: [2] About how many primes lie between $10^6$ and $10^6+10\,000$? Use the density $\frac1{\ln10^6}$. Give your answer to 3 significant figures. = 723.824 ~ 0.6
+N: [1] How many primes are there up to 30? = 10 ~ 0.04
+N: [2] What is the chance that a random whole number is not a multiple of 2, 3 or 5? Give your answer to 3 significant figures. = 0.266667 ~ 0.0006
+N: [2] What is the chance that a random whole number has no square factor greater than 1? (It is $\prod(1-\frac1{p^2})$.) Give your answer to 3 significant figures. = 0.607927 ~ 0.0006
+N: [2] How many of the numbers from 1 to 210 are not multiples of 2, 3, 5 or 7? = 48 ~ 0.19
+N: [2] What is the smallest $n>0$ for which $n^2+n+41$ is not prime? = 40 ~ 0.16
+N: [2] How long is the gap between the prime 113 and the next prime? = 14 ~ 0.056
+C: [1] $\pi(20)$ is | 7 | *8 | 9 | 10 | 2, 3, 5, 7, 11, 13, 17, 19.
+C: [2] When $x$ becomes $x^2$, the density of primes there | stays | *halves | is squared | falls to zero | $\ln x^2=2\ln x$.
+C: [2] Which class mod 12 has infinitely many primes? | 3 | 4 | *5 | 9 | Only 5 has no common factor with 12.
+C: [2] $20!+2$ to $20!+20$ are | all prime | *all not prime | partly prime | not known | Each has a factor from 2 to 20.
+C: [2] Euler's product works because | primes are odd | *factorisation is unique | the sum is finite for $s=1$ | $\pi$ is irrational | Each $n$ appears exactly once.
+C: [1] Twin primes go on for ever: this is | proved | disproved | *not known | false after a million | Only gaps up to 246 are proved to repeat for ever.
+C: [2] $n$, $n+2$ and $n+4$ can all be prime | never | *once | infinitely often | when $n$ is large | One is a multiple of 3.
+X: [2] By the prime number theorem, about one in how many numbers near $10^n$ is prime? (in n) = n*ln(10)
+X: [2] What is the exact chance that a random whole number is not a multiple of $p$ and not a multiple of $q$, for different primes $p,q$? (in p,q) = (1-1/p)*(1-1/q)
+Q: [4] Use Euler's product to prove that there are infinitely many primes.
++ the product equals the sum over all $n$ :: sum|product
++ for $s\to1$ the sum becomes the harmonic series :: harmonic|1+
++ which is infinite :: infinite|diverges
++ finitely many factors would give a finite product :: finite
+A: For $s>1$, $\prod_p\frac1{1-p^{-s}}=\sum\frac1{n^s}$. Let $s\to1$. The right side grows without limit, because the harmonic series is infinite. If there were only finitely many primes, the left side would go to the finite number $\prod\frac1{1-1/p}$. So there are infinitely many.
+Q: [3] A friend says: "Large primes get rarer and rarer, so they must end." What is wrong?
++ rarer is a density going to 0 :: density|share
++ the number still grows without bound :: grow|infinite
++ example or theorem: x/ln x goes to infinity, Euclid :: ln|Euclid|squares
+A: The density $\frac1{\ln x}$ goes to 0, but $\frac x{\ln x}$ still grows without bound. Becoming rare is not the same as ending: squares become rare too, and there are infinitely many. Euclid's proof shows directly that primes never end.
+
+
+== nt-4-2
+S: Here is a number with 600 digits. Is it prime? Your phone can say no, with certainty, before you blink. What are its factors? All the computers in the world, running for longer than the universe is old, would probably not find out. How can you know that a thing can be split, and have no idea how? The safety of every bank rests on that gap.
+<<<
+## Testing without dividing
+Trial division needs up to $\sqrt n$ steps. For 600 digits that is $10^{300}$. Fermat gives a better idea: if $n$ is prime, then $a^{n-1}\equiv1$ mod $n$. If not 1 comes out, $n$ is **not** prime, although we have seen no factor.
+### Worked example 1: convict 91
+Is 91 prime? Work out $2^{90}$ mod 91.
+Step 1. Square again and again: $2^2=4$, $2^4=16$, $2^8=256\equiv74$, $2^{16}\equiv74^2=5476\equiv16$, $2^{32}\equiv74$, $2^{64}\equiv16$.
+Step 2. $90=64+16+8+2$: $16\cdot16\cdot74\cdot4$. $256\equiv74$, $74\cdot74\equiv16$, $16\cdot4=64$.
+Step 3. $2^{90}\equiv64\ne1$. So 91 is not prime. ($91=7\cdot13$, but we did not need it.)
+!warn Some numbers cheat. $561=3\cdot11\cdot17$ passes Fermat's test for each $a$ without a common factor with 561. Such **Carmichael numbers** go on for ever.
+!thm Miller and Rabin | Let $n-1=2^s d$ with $d$ odd. If $n$ is an odd prime, then for each $a$ not divisible by $n$: $a^d\equiv1$, or one of $a^d,a^{2d},\dots,a^{2^{s-1}d}$ is $\equiv-1$ mod $n$. If $n$ is odd and not prime, at most a **quarter** of all $a$ pass this test.
+### Proof
+(First part.) $a^{2^sd}=a^{n-1}\equiv1$. Go back by square roots. Modulo a prime, $x^2\equiv1$ means $(x-1)(x+1)\equiv0$, so $x\equiv\pm1$. So on the way back we either meet $-1$ or arrive at $a^d\equiv1$. $\blacksquare$
+### Worked example 2: catch the cheat 561
+Test $n=561$ with $a=2$.
+Step 1. $560=2^4\cdot35$, so $d=35$ and $s=4$.
+Step 2. $2^{35}\equiv263$, $2^{70}\equiv166$, $2^{140}\equiv67$, $2^{280}\equiv1$.
+Step 3. $67^2\equiv1$ although $67\ne\pm1$. In a prime world 1 has only two roots. So 561 is not prime.
+Step 4. A present: $67^2-1=66\cdot68$ is a multiple of 561, and $\gcd(66,561)=33$ is a factor.
+### Worked example 3: how sure is sure?
+A number passes 40 tests with random $a$. How likely is a mistake?
+Step 1. A number that is not prime passes one test with chance at most $\frac14$.
+Step 2. Forty times: $4^{-40}=8.27\times10^{-25}$.
+Step 3. A hardware fault during the sum is far more likely. In 2002 Agrawal, Kayal and Saxena found a fast test with no luck in it at all. In practice people still use the lucky one because it is quicker.
+!key "Not prime" is a proof. "Probably prime" is a very good bet.
+## Finding the factors
+!thm Fermat's way | If $n=ab$ is odd, then $n=\left(\frac{a+b}2\right)^2-\left(\frac{a-b}2\right)^2$. So look for $x\ge\sqrt n$ such that $x^2-n$ is a square.
+### Worked example 4: factors that are too close
+Factorise $n=8051$.
+Step 1. $\sqrt{8051}=89.7$. Try $x=90$: $8100-8051=49=7^2$.
+Step 2. $n=90^2-7^2=(90-7)(90+7)=83\cdot97$.
+Step 3. One step! That is why the two primes of a key must not lie close together.
+!def Pollard's rho | Choose $f(x)=x^2+1$ mod $n$ and walk: $x_0=2$, $x_1=f(x_0)$, and so on. Modulo a hidden factor $p$ the walk must repeat after about $\sqrt p$ steps. When $x_i\equiv x_j$ mod $p$, $\gcd(x_i-x_j,n)$ shows a factor.
+### Worked example 5: a walk that bites its tail
+Factorise $8051$ with rho. One walker takes one step at a time, the other two.
+Step 1. Walk: $2,5,26,677,7474,2839,871,\dots$
+Step 2. After one step: $|5-26|=21$, $\gcd(21,8051)=1$. After two: $|26-7474|=7448$, gcd 1.
+Step 3. After three: $|677-871|=194$ and $\gcd(194,8051)=97$. Found.
+!fig {"t":"draw","h":260,"e":["disc 70 220 6 ink","disc 130 190 6 ink","disc 190 160 6 ink","disc 250 130 6 blue","disc 300 80 6 blue","disc 360 80 6 blue","disc 400 130 6 blue","disc 360 180 6 blue","disc 300 180 6 blue","arrow 77 216 123 194 dim","arrow 137 186 183 164 dim","arrow 197 156 243 134 dim","arrow 254 123 295 87 blue","arrow 308 80 352 80 blue","arrow 365 86 396 123 blue","arrow 396 137 365 174 blue","arrow 352 180 308 180 blue","arrow 294 176 256 136 blue","text 90 245 t |start","text 325 134 blue |loop","text 170 40 t |the walk mod p looks like the letter rho"]} | On $p$ places a walk must meet itself. The birthday surprise says: soon, after about the root of $p$ steps.
+### Worked example 6: what does it cost?
+A factor $p$ has 20 digits. Compare trial division, rho and the time at $10^9$ steps a second.
+Step 1. Trial division: $10^{20}$ steps, $10^{11}$ seconds, about 3200 years.
+Step 2. Rho: about $\sqrt{10^{20}}=10^{10}$ steps: ten seconds.
+Step 3. For two primes of 300 digits each, rho would need $10^{150}$ steps. Better methods exist (the number field sieve). The record for a number of the RSA kind is 250 digits, in 2020, and it took about 2700 years of computer core time.
+### Worked example 7: when $p-1$ gives it away
+Factorise $n=5893$ with the hope that some $p-1$ has only small prime factors.
+Step 1. Take $M=\operatorname{lcm}(1,\dots,8)=840$. If $p-1$ divides 840, then $2^{840}\equiv1$ mod $p$ by Fermat, so $p$ divides $2^{840}-1$.
+Step 2. Squaring gives $2^{840}\equiv5681$ mod 5893, and $\gcd(5680,5893)=71$.
+Step 3. $5893=71\cdot83$. It worked because $70=2\cdot5\cdot7$ divides 840, while $82=2\cdot41$ does not. This is Pollard's $p-1$ method, and a reason to choose the primes of a key with care.
+### Going deeper: a machine that hears the period
+In 1994 Peter Shor found a way to factorise quickly on a computer that did not exist yet. The idea is Miller's gift from example 2: find the smallest $r$ with $a^r\equiv1$ mod $n$. If $r$ is even and $a^{r/2}\ne\pm1$, then $\gcd(a^{r/2}-1,n)$ is a factor. For an ordinary computer $r$ is as hard to find as the factors. A quantum computer can hold all powers $a^0,a^1,a^2,\dots$ in one state and let them interfere like sound waves, so that only the period stays loud. Today's machines are far too small and too noisy for real keys. But some secrets must last for thirty years, so new locks that do not depend on factors were made standard in 2024, before the thief has been built.
+!exam To show that $n$ is not prime you do not need a factor. One $a$ with $a^{n-1}\not\equiv1$ is enough.
+>>>
+F: a^{n-1}\not\equiv1\Rightarrow n\text{ not prime} :: Fermat's test
+F: P(\text{mistake})\le4^{-k} :: Miller and Rabin, k random tries
+F: n=x^2-y^2=(x-y)(x+y) :: Fermat's way to factors
+F: \text{rho: about }\sqrt p\text{ steps} :: p the smallest prime factor
+W: Saying "it passed Fermat's test, so it is prime". 341 passes for $a=2$, and $341=11\cdot31$.
+W: Working out $a^{n-1}$ first and reducing afterwards. Reduce after each squaring.
+W: Thinking that a fast test gives a fast way to factorise. Nobody has found such a link.
+N: [2] Work out $3^{90}$ mod 91. = 1 ~ 0.004
+N: [2] Work out $2^{340}$ mod 341. = 1 ~ 0.004
+N: [2] Factorise $5959$ by Fermat's way. What is the larger factor? = 101 ~ 0.4
+N: [2] $n=10\,403=102^2-1$. What is its smaller prime factor? = 101 ~ 0.4
+N: [2] Write $n-1$ as $2^sd$ for $n=1729$. What is $d$? = 27 ~ 0.11
+N: [2] $67^2\equiv1$ mod 561. What is $\gcd(68,561)$? = 17 ~ 0.068
+N: [2] At most what share of wrong numbers passes 5 Miller-Rabin tests? Give it as one in how many. Give your answer to 3 significant figures. = 1024.0 ~ 6.0
+N: [2] How many steps does rho need, roughly, for a smallest factor near $10^{12}$, in millions? = 1 ~ 0.004
+N: [3] For $n=15$, $a=7$: what is the smallest $r>0$ with $7^r\equiv1$? = 4 ~ 0.016
+C: [1] $a^{n-1}\not\equiv1$ mod $n$ for some $a$ with $\gcd(a,n)=1$. Then $n$ is | prime | *not prime | probably prime | even | Fermat's theorem is broken.
+C: [2] 561 is special, because it | is prime | *passes Fermat's test for all $a$ without a common factor | has no factors below 100 | is a square | The smallest Carmichael number.
+C: [2] Modulo a prime, $x^2\equiv1$ has | one | *two solutions | four solutions | no solutions | $p$ divides $x-1$ or $x+1$.
+C: [2] Fermat's way is quick when | $n$ is even | *the two factors are close | one factor is small | $n$ is prime | Then $x$ is just above the root of $n$.
+C: [2] Rho finds first, usually, | the largest factor | *a small prime factor | a proof that $n$ is prime | the root of $n$ | The walk repeats after about $\sqrt p$ steps.
+C: [2] To find $a^{1000}$ mod $n$ you need about | 1000 | 500 | *15 multiplications | 100 | Ten squarings and a few products.
+C: [1] A quantum computer would be dangerous for | all codes | *RSA | one-time pads | passwords written on paper | Shor's way finds the period and so the factors.
+X: [2] $n=x^2-y^2$. What is the larger factor? (in x,y) = x+y
+X: [2] $n=ab$ with odd $a>b$. For which $y$ is $n=x^2-y^2$ with $x=\frac{a+b}2$? (in a,b) = (a-b)/2
+Q: [4] Explain how a computer can be sure that a number is not prime without knowing a factor, and give an example.
++ if n were prime, $a^{n-1}\equiv1$ for all a :: a^{n-1}|Fermat
++ the power is quick by squaring :: squar
++ another result than 1 is a contradiction :: contradict|not 1|cannot
++ an example such as $2^{90}\equiv64$ mod 91 :: 91|example|mod
+A: By Fermat's theorem each prime $n$ has $a^{n-1}\equiv1$ for all $a$ it does not divide. The power can be found with few squarings. If another number comes out, $n$ cannot be prime. For instance $2^{90}\equiv64$ mod 91, so 91 is not prime. No factor was used.
+Q: [3] In a key, both primes were chosen as $p$ and the next prime after $p$. Why is that dangerous?
++ the factors are close :: close
++ Fermat's way starts at the root of n :: root|sqrt|\sqrt
++ and finds them in very few steps :: few|quick|step
+A: Then $\frac{p+q}2$ is only a tiny bit above $\sqrt n$. Fermat's way tries $x$ from $\sqrt n$ upwards until $x^2-n$ is a square, and finds the factors after very few steps, however many digits the primes have.

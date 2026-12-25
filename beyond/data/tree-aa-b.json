@@ -1,0 +1,29 @@
+{
+ "course": "aa",
+ "part": "aa-b",
+ "files": [
+  "src/aa2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "Groups at work",
+   "lectures": [
+    {
+     "id": "aa-4-1",
+     "code": "4.1",
+     "title": "Groups that act",
+     "blurb": "Orbits, stabilisers and how to count what symmetry hides",
+     "mins": 50
+    },
+    {
+     "id": "aa-4-2",
+     "code": "4.2",
+     "title": "Sylow, and all small groups",
+     "blurb": "Which groups exist at all?",
+     "mins": 55
+    }
+   ]
+  }
+ ]
+}
