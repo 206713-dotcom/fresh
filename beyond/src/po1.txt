@@ -1,0 +1,505 @@
+# Fresh Beyond, Politics and International Relations.
+
+== po-1-1
+S: The same people, the same crosses on the same paper; and depending on how you count, one party governs alone, or another one, or five have to agree. The rules of counting look like the dullest part of democracy. Whoever writes them has half won.
+<<<
+This course explains how politics works; it does not say whom to vote for. Examples come from many countries and camps.
+## Two big families
+!def First past the post | The country is cut into constituencies; in each one the candidate with the most votes wins. (Britain, India, Malaysia, USA, Canada.) A majority is not needed: with 6 candidates 20% can be enough.
+!def Proportional representation | Each party gets seats in proportion to its votes; often with a **threshold** (Germany 5%, Netherlands practically none).
+### Worked example 1: one country, two parliaments
+100 constituencies. Party A has 40% and leads narrowly in 58; B has 35% and wins 40; C has 20%, evenly spread, and wins 2; D 5%, none. Seats with both systems? How many votes does a seat cost A and C, if 5 million vote?
+Step 1. First past the post: 58, 40, 2, 0: A governs alone. Proportional: 40, 35, 20, 5: nobody has a majority.
+Step 2. A: $\frac{2\,000\,000}{58}=34500$; C: $\frac{1\,000\,000}{2}=500\,000$ votes for one seat.
+Step 3. Not only **how many** vote for you counts, but **where** they live. C would have been better off with all its voters in one corner.
+!fig {"t":"cells","cw":70,"rows":[{"lab":"votes, %","v":["40","35","20","5"]},{"lab":"FPTP seats","v":["58","40","2","0"],"hot":[0]},{"lab":"PR seats","v":["40","35","20","5"]}]} | Parties A, B, C, D. In Britain in 2024 the winner had 34% of the votes and 63% of the seats.
+### Worked example 2: sharing out ten seats
+Votes in thousands: 340, 280, 160, 60. **D'Hondt**: divide by 1, 2, 3, … and take the ten largest. Do it.
+Step 1. A: 340, 170, 113, 85, 68. B: 280, 140, 93, 70, 56. C: 160, 80, 53. D: 60.
+Step 2. In order: 340, 280, 170, 160, 140, 113, 93, 85, 80, 70. A 4, B 4, C 2, D 0.
+Step 3. Exact shares: 4.05, 3.33, 1.90, 0.71. D'Hondt is kind to the large. With the divisors 1, 3, 5, … (**Sainte-Laguë**) D gets one: 340, 280, 160, 113.3, 93.3, 68, 60, 56, 53.3, 48.6: 4, 3, 2, 1.
+!thm Duverger's law | First past the post drives towards two large parties; proportional systems allow many. Because: whoever votes for the third "wastes" their vote, and therefore votes for the lesser evil.
+!thm Effective number of parties | $N=\frac1{\sum s_i^2}$.
+### Worked example 3: count parties
+Find $N$ for the votes 40, 35, 20, 5, and for the seats 58, 40, 2.
+Step 1. $\frac1{0.16+0.1225+0.04+0.0025}=3.08$.
+Step 2. $\frac1{0.3364+0.16+0.0004}=2.01$. The system has made two parties out of three.
+## Drawing borders
+### Worked example 4: the salamander
+50 voters, 30 blue and 20 red, 5 constituencies of 10. How can red win 3 of 5?
+Step 1. **Pack** the blue ones: two constituencies with 9 and 9 blue. Leaves 12 blue.
+Step 2. **Crack** the rest: 4 blue and 6 red in each of three. Red wins 3 : 2 with 40% of the votes.
+Step 3. In 1812 Governor Gerry of Massachusetts signed a map with a district that looked like a salamander: *gerrymander*. Both American parties do it. A remedy: independent commissions, as in Britain, Canada and Australia, and mathematicians who draw a thousand random maps and show how odd the official one is.
+### Worked example 5: how odd is it?
+Efficiency gap: wasted votes (all of the loser's, and the winner's above half), difference divided by all. Do it for example 4.
+Step 1. Blue: wins 9 : 1 twice: wastes $4+4$; loses three times: $4\cdot3=12$: 20.
+Step 2. Red: $1+1$ and $1\cdot3$: 5.
+Step 3. $\frac{20-5}{50}=30\%$. Over 7 to 8% was proposed as suspicious.
+## What is best?
+!key **No system can do everything.** First past the post: clear winners, a member of one's own, but votes that count for nothing. Proportional: fair, but coalitions, and small parties can tip the scales. Mixed: Germany, New Zealand (since 1996). Ranking: Australia, Ireland.
+### Worked example 6: rank them
+100 voters: 42 A only; 30 B, then C; 28 C, then B. Who wins first past the post? Who with the **alternative vote** (strike out the last, pass on their votes)?
+Step 1. A with 42.
+Step 2. C is struck out, 28 go to B: B 58 : 42. With the first system the two who like each other have taken votes from each other: the **spoiler**.
+### Going deeper: a country changes its rules
+In 1978 in New Zealand the Labour Party had more votes than the National Party, and lost. In 1981 again. And the Social Credit party got 21% of the votes and two seats of 92. Twice the one who has fewer wins: that hurts. A commission was set up, which recommended the German system; and the politicians put the report in a drawer, for why change the rules by which one has won? Then the prime minister, David Lange, promised a referendum in a television debate. As his advisers later told it, he had looked at his notes wrongly. Now it stood there. The other party promised it as well, so as to have something to hold against him. In 1992 85% wanted a change, in 1993 54% for the new system, against an expensive campaign by business people. Since 1996 parliament has looked more like the country: more women, more Māori, more parties, and hardly ever anyone who governs alone. (In 2020 one did: a pandemic.) In 2011 they asked the people again. 58% wanted to keep it. Whoever has once had a vote that counts does not like to give it back.
+!exam Name for each system **one** strength and **one** weakness with a number or a country. "PR is fairer" alone is an opinion.
+>>>
+F: N=\frac1{\sum s_i^2} :: effective number of parties
+F: \text{d'Hondt}: V/1,V/2,V/3,\dots :: sharing seats
+F: \text{gap}=\frac{\text{wasted}_1-\text{wasted}_2}{\text{all votes}} :: a measure for gerrymandering
+W: "They had the most votes, so they had a majority."
+W: "In a proportional system small parties rule." Sometimes they tip the scales; sometimes the large ones agree.
+W: Comparing seats of one system with votes of another as if people would have voted the same way.
+N: [1] 650 seats. How many for an absolute majority? = 326 ~ 1.3
+N: [2] 34% of the votes, 411 of 650 seats. How many percentage points more seats than votes? Give your answer to 3 significant figures. = 29.2308 ~ 0.06
+N: [2] Seat shares 50, 25, 25%. Find $N$. Give your answer to 3 significant figures. = 2.66667 ~ 0.006
+N: [2] Four parties alike: $N$? = 4 ~ 0.016
+N: [2] Votes 100, 80, 30; 5 seats after d'Hondt. How many does the first one get? = 3 ~ 0.012
+N: [2] And with Sainte-Laguë (1, 3, 5): how many for the third one? = 1 ~ 0.004
+N: [2] 7 candidates. With how many % (just over) can one win at the least? Give your answer to 3 significant figures. = 14.2857 ~ 0.06
+N: [2] 9 constituencies with 101 voters each. With how many votes at least can one win 5 of them? = 255 ~ 1.0
+N: [2] What % of all votes is that? Give your answer to 3 significant figures. = 28.0528 ~ 0.06
+C: [1] In first past the post the winner is who has | over half | *more than anyone else | the most money | the most seats already | Plurality.
+C: [1] A 5% threshold is to prevent | corruption | *too many tiny parties | large parties | referendums | At the price of lost votes.
+C: [2] A regional party with 4% can win more seats under FPTP than a national one with 12%, since | it cheats | *its votes are concentrated | it is older | the borders are secret | Where, not only how many.
+C: [2] By Duverger, voters leave the third party, because | it is bad | *they do not want to waste their vote | it is forbidden | of polls only | Lesser evil.
+C: [2] Packing means | many small districts | *putting the opponents into few districts | paying voters | long ballot papers | They win there by far too much.
+C: [2] Coalitions are the rule in | the USA | *Germany and the Netherlands | nowhere | one-party states | Proportional.
+C: [2] An odd shape on the map alone proves | gerrymandering | *nothing: rivers and coasts are odd too | cleverness | fraud | One needs a comparison.
+X: [2] $n$ parties of the same size: find $\sum s_i^2$. (in n) = 1/n
+X: [2] $2k+1$ districts with $2m+1$ voters each. With how many votes at least does one win? (in k,m) = (k+1)*(m+1)
+Q: [4] A country with first past the post wants to change to proportional representation. Give the two best arguments on each side, and say who will resist and why.
++ for: seats match votes; no wasted votes :: match|fair|wasted|proportion
++ for: more parties/turnout; or no gerrymandering :: parties|turnout|gerrymander|choice
++ against: coalitions, less clear who is responsible; loss of local member :: coalition|local|stable|clear|responsib
++ who governs has won by the old rules :: govern|won|benefit|large part
+A: For: seats would match votes, and nobody's vote is lost only because of where they live; drawing the borders loses its power. Against: there would mostly be coalitions, whose deals are made after the election, so it is harder to vote a government out; and the link to one local member weakens. Those will resist who have just won by the old rules, that is, those who would have to change them.
+Q: [3] Why can a party get more votes than its opponent and yet fewer seats?
++ votes counted by district :: district|constituen
++ wins some by a lot (wasted), loses many narrowly :: large|narrow|wasted|big
++ example :: New Zealand|USA|1978|2000|2016|Britain|1951|example
+A: What counts is how many districts one wins, not by how much. A party that wins its strongholds with 80% and loses many others with 48% has a lot of votes that bring nothing. This happened in Britain in 1951, in New Zealand in 1978 and 1981, and with the American electoral college in 2000 and 2016.
+
+
+== po-1-2
+S: Three friends decide between pizza, sushi and curry. Two prefer pizza to sushi. Two prefer sushi to curry. So pizza is best? No: two prefer curry to pizza. Nobody has gone mad; each one knows perfectly well what they want. Only "we" want something that cannot be. In 1951 a young man proved that there is no way out.
+<<<
+## Round in circles
+!thm Condorcet's paradox (1785) | Even if everyone has a sensible order, the majority can go in a circle: A before B, B before C, C before A.
+### Worked example 1: whoever sets the agenda wins
+Ann: P > S > C. Ben: S > C > P. Cem: C > P > S. Two rounds: first two against each other, then the winner against the third. How does the chairman get P?
+Step 1. Pairs: P beats S (Ann, Cem), S beats C (Ann, Ben), C beats P (Ben, Cem).
+Step 2. P must not meet C: first S against C: S; then P against S: **P**.
+Step 3. And S? First P against C. Everything is possible: three orders, three winners.
+!fig {"t":"draw","h":200,"e":["disc 240 40 26 red |P","disc 140 150 26 blue |S","disc 340 150 26 gold |C","arrow 216 62 164 124 t","arrow 172 150 308 150 t","arrow 316 124 264 62 t","text 166 82 dim |beats","text 240 138 dim |beats","text 318 82 dim |beats"]} | Rock, paper, scissors. With three voters and three choices it happens in one case out of 18; with very many voters in some 9%.
+### Worked example 2: five methods, five winners
+55 voters, five candidates:
+18: A D E C B. 12: B E D C A. 10: C B E D A. 9: D C E B A. 4: E B D C A. 2: E C D B A. Who wins (a) by simple majority, (b) by a run-off of the best two, (c) by striking out the last one each time?
+Step 1. (a) A with 18.
+Step 2. (b) A against B: 18 : 37: **B**.
+Step 3. (c) First votes 18, 12, 10, 9, 6: E out (4 to B, 2 to C): 16, 12, 9: D out (to C): C 21: B out (16 to C): **C** 37 : 18. By points (**Borda**, 4 3 2 1 0) D wins with 136, and E beats every other one in single combat.
+Step 4. The same voters! "The will of the people" is partly the will of the one who chose the method.
+!thm Arrow (1951) | With three or more options **no** way of making one order out of the orders of the voters fulfils all of: (1) if all prefer A to B, so does the result; (2) A against B does not depend on where C stands; (3) nobody is a dictator. (And it works with every kind of orders.)
+### Worked example 3: does it pay to lie?
+In example 2 with simple majority: what should the 9 with D C E B A do? What does this say in general?
+Step 1. Vote for B or C: D cannot win anyway, and A is their worst.
+Step 2. Gibbard and Satterthwaite (1973, 1975): each method with three or more possible winners can sometimes be **manipulated**, unless someone is a dictator.
+## The voter in the middle
+!thm Median voter (Black, 1948; Downs, 1957) | If all opinions lie on a line and each votes for the nearest, then of two parties the one closer to the **middle voter** wins. Both move towards the middle.
+### Worked example 4: how high shall the tax be?
+Wishes: 10, 20, 25, 40, 90%. Which proposal beats all others? What would the average be? What if 90 becomes 60?
+Step 1. The middle one: 25. Against 40: the first three are for 25.
+Step 2. Average 37. The extreme one pulls the average but not the median.
+Step 3. 60 instead of 90: still 25. Whoever shouts louder changes nothing.
+Step 4. So why are parties so different? Because extremes stay at home if offended, because members choose the candidates, and because opinions do not lie on **one** line.
+## Who really has power?
+### Worked example 5: a tiny party, great power
+Parliament: 49, 48, 3 seats; 51 needed. Banzhaf: count the coalitions in which someone is **needed**. How much power has each?
+Step 1. Winning: AB, AC, BC, ABC. In AB both are needed, in AC both, in BC both, in ABC nobody.
+Step 2. Each 2 of 6: a **third** each! 3 seats are worth as much as 49.
+Step 3. Now 51, 46, 3: A has everything, the others nothing. Weight is not power.
+### Worked example 6: Luxembourg's empty chair
+1958, six states: Germany, France, Italy 4 votes each, Belgium, Netherlands 2, Luxembourg 1; needed: 12 of 17. How often was Luxembourg decisive?
+Step 1. It would be if the others had exactly 11.
+Step 2. The others have only even numbers: 4, 4, 4, 2, 2. Never 11!
+Step 3. For fifteen years Luxembourg had a vote that could never change anything. Nobody seems to have done the sum.
+### Worked example 7: does my vote count?
+$n$ others vote by tossing a coin. The chance of a tie is about $\sqrt{\frac2{\pi n}}$. For $n=100$ and 10 000 000?
+Step 1. $7.98$%; $0.025\%$.
+Step 2. If it is not 50 : 50 but 52 : 48, it drops to practically zero. Why do people vote all the same? Because it is not a purchase but a voice; and because if all reckoned like this, one vote would decide everything.
+### Going deeper: the marquis under the bridge
+Marie Jean Antoine Nicolas de Caritat, Marquis de Condorcet, mathematician, believed that reason could be calculated. In 1785 he published a thick book with two results. The first is bright: if each juror is right a little more often than not, then many together are almost always right. The second is dark: the circle. He hid it a bit. Four years later came the Revolution, and he, a nobleman, was for it with all his heart: for schools for all, for votes for women, against slavery. He wrote a constitution. It lost to another, worse one; and he said so aloud. That was enough for an arrest warrant. For months a widow, Madame Vernet, hid him in Paris: "The Convention can put you outside the law, monsieur, but not outside humanity." There, in one room, with death at the door, he wrote a book about the steady progress of the human mind. When he feared for her he stole out of the house. In an inn, so it is told, he ordered an omelette. How many eggs? "Twelve," said the marquis, who had never cooked. Two days later he lay dead in a cell. His paradox was forgotten, was found again by an English clergyman called Dodgson, who wrote *Alice in Wonderland*, and forgotten again. Arrow found it a third time, as a doctoral student, over a few weeks, because somebody at a research institute had asked him what it actually means that "the Soviet Union wants" something.
+!exam For each voting problem make the table of **pairs** first. If one option beats all the others (Condorcet winner), every method that does not elect it has something to explain.
+>>>
+F: A\succ B\succ C\succ A :: majority in a circle
+F: \text{median}\ne\text{mean} :: who is in the middle decides
+F: P(\text{tie})\approx\sqrt{\frac2{\pi n}} :: how often one vote decides
+W: "Arrow proved that democracy is impossible." He showed that every method has a flaw.
+W: Taking the share of seats for the share of power.
+W: Looking only at first choices.
+N: [1] 4 options. How many orders can a voter have? = 24 ~ 0.096
+N: [2] How many pair duels with 6 options? = 15 ~ 0.06
+N: [2] In example 2 by Borda: how many points does E get? = 134 ~ 0.54
+N: [2] And A? = 72 ~ 0.29
+N: [2] Wishes: 3, 8, 9, 14, 30, 31, 80. Which one wins every duel? = 14 ~ 0.056
+N: [2] Seats 40, 35, 25; 51 needed. Find the Banzhaf power of the smallest in %. Give your answer to 3 significant figures. = 33.3333 ~ 0.06
+N: [2] Seats 50, 30, 20; 51 needed. How many % power has the largest (3 of 5)? = 60 ~ 0.24
+N: [2] $n=1000$: chance of a tie in %? Give your answer to 3 significant figures. = 2.52313 ~ 0.006
+N: [2] 3 jurors, each right with 60%: how many % has the majority? = 64.8 ~ 0.26
+C: [1] A Condorcet winner is who | has the most first votes | *beats each other one in a duel | gets the most points | is in the middle by age | Pairs.
+C: [2] In the circle P, S, C wins who | is best | *comes in last in the agenda | begins | has most friends | Example 1.
+C: [2] The two ice-cream sellers on a beach stand side by side in the middle. That is like | Condorcet | *Downs's parties | Arrow | Banzhaf | Median.
+C: [2] "I'd like the Greens, but they can't win, so I vote for the lesser evil." That is | irrational | *strategic voting | forbidden | Borda | Gibbard–Satterthwaite.
+C: [2] Arrow's third condition forbids | parties | *a dictator | ties | lies | One whose will always wins.
+C: [2] A new law needs a two-thirds majority. This gives more power to | the majority | *whoever wants things to stay as they are | the smallest party always | nobody | Blocking gets easier.
+C: [2] A candidate drops out and thereby the order of two **others** changes. This breaks Arrow's | first condition | *second condition | third condition | none | Independence of C.
+X: [2] $n$ options. How many duels? (in n) = n*(n-1)/2
+X: [2] $n$ others toss coins. By which factor does the chance of a tie fall if $n$ becomes $k$ times as large? (in k) = 1/sqrt(k)
+Q: [4] A class of 27 votes on a trip: 12: zoo, museum, lake. 10: lake, museum, zoo. 5: museum, lake, zoo. Who wins by most votes, by run-off, by duels? Which would you choose and why?
++ most votes: zoo :: zoo
++ run-off: lake (15 : 12) :: lake|15
++ duels: museum beats zoo 15:12 and lake 17:10 :: museum|17
++ choice with reason :: because|since|nobody|most
+A: By most votes the zoo wins with 12, though it is the last choice of 15. In the run-off lake beats zoo 15 : 12. In duels the museum beats the zoo 15 : 12 and the lake 17 : 10. I should choose the museum: a majority prefers it to each of the others, and it is nobody's last choice. It only has few who are thrilled.
+Q: [3] What does Arrow's theorem say, and what does it not say?
++ no method fulfils all fair conditions with 3+ options :: no method|none|all|three
++ does not say that all methods are equally bad :: equally|worse|better
++ one must choose which flaw one can live with :: flaw|choose|trade|which
+A: It says that with three or more options no method of making one order out of many always fulfils a few conditions that all sound obvious. It does not say that voting is pointless or that all methods are equally good: some fail rarely, others often. So one must choose which flaw one is prepared to live with.
+
+
+== po-2-1
+S: A dictator cannot force anyone. He is one old man; he sleeps at night. That 50 million people obey him nevertheless is the greatest riddle of politics. On 21 December 1989 one of them stood on a balcony and heard, for the first time in 24 years, someone in the crowd booing. Four days later he was dead.
+<<<
+## What is a state?
+!def State | (Max Weber, 1919) Whoever successfully claims the **monopoly of legitimate force** in a territory. Who may lock someone up? If the answer is "it depends who has the guns", there is none.
+!def Legitimacy | Why does one obey? **Tradition** (it was always so), **charisma** (he is special), **law** (the rules say so). Force alone is dear and tiring.
+### Worked example 1: a bandit who stays
+Bandits roam and take **everything** each time. One settles down and taxes. Why is that better for the peasants? He takes the share $t$; people produce $100(1-t)$. Which $t$ is best for him?
+Step 1. Income $100t(1-t)$: greatest at $t=\frac12$: 25. Peasants keep 25.
+Step 2. The roving one takes 100%, so nobody sows: 0 for all. The settled one has a reason to keep others out and build roads.
+Step 3. Mancur Olson: perhaps the first states were just that. If the people themselves decide, who also **earn** from the harvest, the tax will be lower and more goes into roads.
+## The dictator's sum
+!thm Selectorate (Bueno de Mesquita) | To rule one needs a **winning coalition** $W$. If $W$ is small (generals, cousins), one pays them privately. If $W$ is large (half the voters), private presents are too dear: one must offer **public goods**.
+### Worked example 2: bribe or school?
+100 million a year. (a) 500 people keep him in power; (b) he needs 5 million. How much for each? School for all is worth £30 to each person and costs 100 million. What does he do?
+Step 1. (a) £200 000 each: no school can compete.
+Step 2. (b) £20 each: the school with 30 is better.
+Step 3. Good governing is less a question of character than of arithmetic: **whom do you need tomorrow?** It explains too why oil does democracies no good: whoever needs no taxpayers need not listen to them.
+!fig {"t":"chart","x":[0,10.5],"y":[0,105],"h":290,"lx":"people the ruler needs (millions)","ly":"£ for each of them","xt":[[1,"1"],[3.33,"3.3"],[5,"5"],[10,"10"]],"yt":[[30,"30"],[60,"60"],[100,"100"]],"c":[{"f":"100/x","from":0.98,"to":10,"col":"red","lab":"private presents","at":1.7,"dx":60,"dy":-8},{"f":"30","from":0,"to":10,"col":"t","lab":"public goods","at":8,"dx":0,"dy":-12}],"pts":[{"x":3.33,"y":30,"lab":"","dx":0,"dy":0,"drop":1}]} | From some 3.3 million on schools and roads win over envelopes.
+## Why does nobody rise up, until everybody does?
+### Worked example 3: thresholds
+100 people. One would demonstrate alone, one if 1 is already there, one if 2 … up to 99. What happens? And if the one with threshold 1 has 2 instead?
+Step 1. 1 goes, then the second, the third …: 100 on the square.
+Step 2. Now: the first one stands alone, nobody has threshold 1. **One** person demonstrates.
+Step 3. Two countries that no opinion poll could tell apart: in one a revolution, in the other a madman. That is why all secret services were surprised in 1989 and in 2011 (Granovetter 1978, Kuran 1991).
+Step 4. What a dictator fears is not hatred but that people **know** of one another that they hate him. Hence no gatherings, hence statues: everybody shall see that everybody bows.
+### Worked example 4: with stones or without?
+Of 323 great uprisings from 1900 to 2006 the peaceful ones succeeded in 53% of cases, the violent ones in 26% (Chenoweth and Stephan). Is that proof that peace is better?
+Step 1. More take part: grandmothers and children too. Soldiers find it harder to shoot, some come over.
+Step 2. Careful: perhaps people take up arms where it is hopeless anyway. They tried to allow for that; the difference remained, but since 2010 both succeed less often.
+Step 3. No movement in which 3.5% took part at its height had failed, they found. For a country of 34 million that is $1.19$ million. (A rule of thumb from few cases, with exceptions since.)
+## Democracy
+!key **More than elections.** Free and fair elections; a free press; courts; an opposition that may win; **and a loser who goes**. Democracies today mostly do not die by tanks but slowly, by those who were elected: first the referees (courts, electoral commission), then the press, then the rules.
+### Worked example 5: money and survival
+Przeworski (data 1950–1990): the chance per year that a democracy breaks down, by income: poorest 12.5%, middle 2%, above some 6000 dollars (Argentina 1975) none ever had. How long does each last on average, and with what chance does each survive 20 years?
+Step 1. $\frac1{0.125}=8$ and 50 years.
+Step 2. $0.875^{20}=6.92$%, $0.98^{20}=67\%$.
+Step 3. Wealth does not make democracies so much as keep them **alive**. (Later rich ones have wobbled too. No law of nature.)
+### Worked example 6: dogs that do not bark
+No famine has ever taken place in a working democracy with a free press (Amartya Sen). Why?
+Step 1. In 1943 up to three million died in Bengal; there was hardly less food than usual, but no one had to answer to them.
+Step 2. A government that wants to be re-elected and reads about it in the newspaper sends grain. A famine is easy to prevent if one **wants** to.
+### Going deeper: the booing
+Nicolae Ceaușescu had come back early from Iran. In Timișoara people had been shot at, but in Bucharest all was quiet; so on 21 December 1989 a crowd was driven together as usual, with flags, with red banners, eighty thousand of them, to cheer. It was on live television. He began, as always, in that hoarse voice. After some eighty seconds there was a noise at the back; to this day nobody knows for certain what it was. A shriek, perhaps a firework. And then a whistle, a booing. One can see it on film: he stops. He raises his hand as if to stop a car. "Hello! Hello!" he calls, like someone on a bad telephone line. His wife beside him: "Be quiet!" In that moment he understood it, and what is worse, everyone in front of the television understood it, and each knew that the others were watching too. He promised a wage rise. The next day the crowd did not go home. The army changed sides. He fled in a helicopter from the roof, so overloaded that one of the men sat on another's knees. On Christmas Day there was a trial of an hour, and at its end the firing squad. Not five weeks before, a party congress had stood up to applaud him sixty-seven times.
+!exam For each regime ask: **whom does the ruler need?** From this follow taxes, schools, corruption and how it ends.
+>>>
+F: \text{income}=t(1-t),\ t^*=\frac12 :: the settled bandit
+F: \frac{\text{budget}}{W} :: private presents get dearer with each one needed
+F: (1-p)^n :: a democracy that lasts n years
+W: "There are elections, so it is a democracy."
+W: "The people love him: 97% voted for him."
+W: Taking a wave of success for a law. History has few cases.
+N: [1] 60 million, 800 people keep the ruler in power. How many £ for each? = 75000 ~ 300.0
+N: [2] He has 90 million; a public good for 90 million is worth £45 to each one. From how many (in millions) on whom he needs does it win? = 2 ~ 0.008
+N: [2] Production $200(1-t)$. Which income is the greatest for the bandit? = 50 ~ 0.2
+N: [2] And if people produce $100(1-t^2)$: which $t$ in %? Give your answer to 3 significant figures. = 57.735 ~ 0.06
+N: [2] Risk of a coup 4% a year. How long does the ruler last on average (years)? = 25 ~ 0.1
+N: [2] With what chance (in %) does he survive 10 years? Give your answer to 3 significant figures. = 66.4833 ~ 0.06
+N: [2] Thresholds 0, 1, 2, 3, 5, 6, …: how many are on the square in the end? = 4 ~ 0.016
+N: [2] 3.5% of 60 million, in millions? = 2.1 ~ 0.0084
+N: [2] 10 demonstrators of whom each brings 2 others each hour (who bring others too, all stay: tripled). How many after 6 hours? = 7290 ~ 29.0
+C: [1] By Weber a state is known by | a flag | *the monopoly of legitimate force | elections | an anthem | Who may lock up?
+C: [1] "The king has always ruled" is legitimacy by | charisma | *tradition | law | force | Weber.
+C: [2] A ruler who lives from oil needs least of all | the army | *taxpayers | foreign firms | a palace | So he need not listen to them.
+C: [2] In a dictatorship polls are mostly too kind, since | people are happy | *nobody dares to say it | the sample is small | of the weather | Preference falsification.
+C: [2] That the loser of an election goes home is | self-evident | *the hardest and most important part | without meaning | regulated by the UN | Peaceful change.
+C: [2] The first target of an elected would-be autocrat is mostly | the parks | *courts, electoral commission and press | the tourists | schools for music | The referees.
+C: [2] Oil was found in Norway too, and it remained a democracy. Probably because | oil is cheap | *its institutions were strong before the oil came | it is cold | it sold none | Order matters.
+X: [2] Budget $M$, public good for the same money worth $v$ to each. From which size of the coalition does it win? (in M,v) = M/v
+X: [2] Production $A(1-t)$. Find the greatest tax income. (in A) = A/4
+Q: [4] Explain with the winning coalition why a general who comes to power with the best intentions often ends up corrupt.
++ came to power through few: officers :: few|officers|army|small
++ must keep them content or falls :: pay|loyal|keep|reward|overthrow|fall
++ money for schools is money against him :: school|public|people
++ way out: widen the coalition — elections :: widen|elect|larger|broad
+A: He owes his power to a few officers. If he spends the money on schools instead of them, another will promise them more, and he falls. So he has to pay them, first by exception, then as a rule, whatever he once wanted. Good people who do not play along do not stay long. He could only get out by making the circle of those whom he needs so large that private presents no longer reach: that is, by real elections, in which he can lose.
+Q: [3] Why do revolutions surprise even experts?
++ people hide what they think :: hide|lie|dare|conceal
++ thresholds: small differences, large effects :: threshold|small|chain|domino
++ hence polls and appearances say little until the day before :: poll|appear|quiet|stable
+A: Under a dictatorship people hide what they think, so that nobody, not even the opponents, knows how many they are. Whether a protest swells depends on whether for each number already there is just someone who joins in. A single person more or less can decide it. So a country can look quiet until the day before.
+
+
+== po-2-2
+S: In 1936 the *Literary Digest* asked ten million Americans, got 2.4 million answers and foretold a landslide for Landon. A newcomer named Gallup asked some 50 000 and said: Roosevelt. Roosevelt won 46 of 48 states. The *Digest* went under. How can two million be more stupid than fifty thousand?
+<<<
+## Asking a few
+!thm Margin of error | For a random sample of $n$: $\pm1.96\sqrt{\frac{p(1-p)}n}$, at worst about $\frac1{\sqrt n}$, no matter how large the country is.
+### Worked example 1: a spoon of soup
+$n=1000$, party A 34%, B 31%. Is A ahead?
+Step 1. $1.96\sqrt{\frac{0.34\cdot0.66}{1000}}=2.94$ points.
+Step 2. For the **difference** more: $1.96\sqrt{\frac{0.34+0.31-0.03^2}{1000}}=4.99$. $3<5$: one cannot tell.
+Step 3. To halve the error, one needs **four** times as many. That is why polls stop at one or two thousand.
+Step 4. One spoon is enough to taste a pot, for ten people or a thousand, if one has **stirred**.
+### Worked example 2: the Digest had not stirred
+It took addresses from telephone books and car registers; in 1936 that meant: the better off. And only a quarter answered, the angry ones. Suppose 20% of the voters are rich (30% for Roosevelt) and 80% poor (70%). The sample contained 70% rich. What does it say, what is true?
+Step 1. True: $0.2\cdot30+0.8\cdot70=62\%$ (in fact 61).
+Step 2. Sample: $0.7\cdot30+0.3\cdot70=42\%$ (in fact 43).
+Step 3. **Bias** does not get smaller by asking more. It only gets more precisely wrong.
+### Worked example 3: weights
+In your sample 45% have a university degree, in the country only 30%. Graduates: 60% for X, others 42%. Raw and weighted?
+Step 1. Raw: $0.45\cdot60+0.55\cdot42=50.1$.
+Step 2. Weighted: $0.3\cdot60+0.7\cdot42=47.4$. From just winning to losing.
+Step 3. In 2016 some American state polls had forgotten just this weight. In 2020 they had it and were wrong again: whoever distrusts everything does not answer pollsters either, whatever their degree.
+!note Also ask about the **question**. "Do you think the government spends too little on *helping the poor*?" 65% yes. "… on *welfare*?" 25%. (USA, for decades.)
+## Why vote as one does?
+### Worked example 4: which one thing would you like to know?
+You may ask a stranger one question in order to guess their vote. What do you take?
+Step 1. In Britain in the 1960s: the job. "Class is the basis of British party politics; all else is embellishment and detail."
+Step 2. Today in many countries age or education tell more than income.
+Step 3. And best of all, everywhere: what their **parents** vote. Fewer decide by programme than would like to think so; many choose first the team and then the opinions.
+### Worked example 5: pocketbook
+Rule of thumb for governments: share of votes $=48+0.7\cdot$ (growth in % in the election year) $-0.8\cdot$ (years in power beyond four). Growth 3%, 4 years; growth −1%, 8 years?
+Step 1. $50.1$ and $48-0.7-3.2=44.1$.
+Step 2. (Numbers invented, but models of this type often come within some two or three points.) Voters also punish for droughts and, so one study claims, for shark attacks. That is an argument about how sensible we are.
+## The great sorting
+### Worked example 6: do we live in bubbles?
+In a town 50% are blue. If you know 10 people at random, how likely are all of your colour? And if each one is of your colour with 90%?
+Step 1. $0.5^{10}=0.1\%$.
+Step 2. $0.9^{10}=34.9$%.
+Step 3. Most people even online see more opposing views than they do at their family table. What has grown in many countries is less the distance in **opinions** than the dislike of the **others**. In America 5% would have been unhappy in 1960 if their child married into the other party. In 2010 almost half of one party and a third of the other.
+!fig {"t":"chart","x":[-5,5],"y":[0,0.47],"h":270,"lx":"left … right","ly":"how many","xt":[[-2,""],[0,"middle"],[2,""]],"yt":[],"c":[{"f":"0.4*exp(-x*x/2)","from":-4.6,"to":4.6,"col":"blue","lab":"one hill","at":0.5,"dx":44,"dy":-2},{"f":"0.23*exp(-(x-2)^2/1.2)+0.23*exp(-(x+2)^2/1.2)","from":-4.6,"to":4.6,"col":"red","lab":"two hills","at":2.6,"dx":44,"dy":-10}]} | With one hill both parties fight for the middle. With two it no longer pays to go there: there is hardly anyone.
+### Worked example 7: a lie is faster
+A true story reaches each day 1.3 times as many people, a false one 1.5 times. After ten days, from 100 readers?
+Step 1. $1380$ and $5770$.
+Step 2. A study of 126 000 stories on Twitter (2018): false ones were passed on 70% more often. Not bots were to blame but **people**: the false is newer and more surprising, since it need not have happened.
+Step 3. What helps a little: to be asked beforehand "is this true?" Many share without having asked themselves.
+### Going deeper: the man who counted
+George Gallup came from Jefferson, Iowa, from an eight-sided house that his father had built because he thought corners a waste. In his thesis he sat beside newspaper readers and noted what they really read (the comics) instead of what they said they read (the leading article). In 1936 he did something shameless: he wrote not only how the election would end, but also, months **before** the *Digest* had sent out its ten million cards, what the *Digest* would find, and by how much it would be wrong. The editor was beside himself: never had anyone foretold the result of a poll that had not yet begun. He was right to within a point. Twelve years later his own trap snapped shut. "Dewey Defeats Truman," printed the *Chicago Tribune* in 1948, and a beaming Truman held the paper up to the cameras. Gallup had stopped asking two weeks before the vote; nothing more would happen, he thought. The *Washington Post* invited Truman to a banquet at which the pollsters were to eat crow. He kindly declined. "Polls," Gallup used to say, "are only a snapshot." After 1948 he said it more often.
+!exam With each poll ask: **Who** was asked? How many? How **chosen**? What was the **wording**? Who paid?
+>>>
+F: \pm1.96\sqrt{\frac{p(1-p)}n}\approx\pm\frac1{\sqrt n} :: margin of error
+F: \sum w_i p_i :: weighting by group
+W: "Only 1000 people: that says nothing about 60 million."
+W: "2 million took part online, so it is reliable."
+W: Taking a move of one point for a trend.
+N: [1] $n=2500$. Find $\frac1{\sqrt n}$ in %. = 2 ~ 0.008
+N: [2] $p=0.5$, $n=1600$: margin with 1.96 in points? = 2.45 ~ 0.0098
+N: [2] How many must one ask for ±1 point (rule $\frac1{\sqrt n}$)? = 10000 ~ 40.0
+N: [2] $p=0.05$, $n=1000$: margin in points? Give your answer to 3 significant figures. = 1.35084 ~ 0.006
+N: [2] Sample: 60% old (30% for X), 40% young (60%). Raw % for X? = 42 ~ 0.17
+N: [2] The country is 50 : 50. Weighted? = 45 ~ 0.18
+N: [2] 20 polls are taken; none of them is biased. How many lie outside the 95% margin on average? = 1 ~ 0.004
+N: [2] A post is shared on by each reader to 0.8 new ones on average. How many readers does it reach in all from 100? = 500 ~ 2.0
+N: [2] Turnout 60%, the winner has 45%. What % of all entitled voted for them? = 27 ~ 0.11
+C: [1] The Literary Digest was wrong mainly because | too few were asked | *the wrong ones were asked and answered | they lied | it was too early | Bias.
+C: [1] To halve the margin one needs | twice | *four times | ten times | half as many | Root.
+C: [2] A margin of ±3 says nothing about | chance | *wrong wording and those who do not answer | the size of the sample | p | It covers only the luck of the draw.
+C: [2] "Shy voters" are those who | do not vote | *do not tell pollsters whom they vote for | vote late | are young | Social desirability.
+C: [2] Party A has led in nine polls out of ten by 2 points each. This is | worthless | *rather convincing together, if they do not all err alike | proof | within the margin, so equal | Together the sample is large.
+C: [2] That the media tell us less **what** to think than what to think **about** is called | bias | *agenda setting | censorship | framing of polls | McCombs and Shaw, 1972.
+C: [2] A party moves to the middle and loses. With two hills this can be because | the median is wrong | *its own voters stay at home | of the polls | of the weather | Turnout.
+X: [2] How many must one ask at the worst $p$ for a margin $m$ (with $z$ in place of 1.96)? (in m,z) = z^2/(4*m^2)
+X: [2] Groups with shares $a$ and $1-a$, support $p$ and $q$. Find the whole. (in a,p,q) = a*p+(1-a)*q
+Q: [4] A newspaper reports: "88% against the new bypass! 5000 readers voted on our website." What is wrong, and how would you find out?
++ readers choose themselves (self-selection) :: self|choose|chose|volunt|only those
++ readers are not the town / one can vote several times :: reader|several|twice|not the town
++ size does not help against bias :: size|5000|many|bias
++ random sample, neutral wording, weights :: random|neutral|wording|weight
+A: Only those voted who read this paper, were online and are angry enough to click; some perhaps several times. 5000 make no difference: the mistake is in the choice, not in the number. I should take 1000 inhabitants at random, ask several times those who do not answer, put a neutral question that also names the advantages, and weight by age and part of town. Then the margin would be 3 points.
+Q: [3] Two people have the same facts and more information makes them disagree **more**. How can that be?
++ team first, reasons afterwards (motivated reasoning) :: motivat|team|party|identity|want
++ believe what fits, doubt what does not :: fits|doubt|confirm|critic
++ clever ones are better at it :: clever|better|educat|know more
+A: Many begin with the team they belong to and look for reasons afterwards. What fits is believed at once, what does not is examined until a mistake is found. Whoever knows more finds more mistakes on the other side, and so may even drift further apart than the ignorant. It helps to ask oneself what one would say if the same study had shown the opposite.
+
+
+== po-3-1
+S: At the end both sides mostly get about what they could have had at a table beforehand, minus the dead. So war is always a mistake in the sum, for at least one side. And yet there has hardly been a year without one. What stops sensible people from reading the last page first?
+<<<
+## No police
+!key **Anarchy.** Above states stands no one who protects them. **Realists** (Thucydides, Hobbes, Morgenthau): so each has to look after itself; what counts is power. **Liberals** (Kant): trade, democracy and institutions can tame it. **Constructivists** (Wendt): "anarchy is what states make of it": 500 British nuclear bombs worry America less than five North Korean ones.
+### Worked example 1: the security dilemma
+A arms itself, only for defence. B cannot look into A's head. Payoffs (own, other): both disarmed 3, 3; only A armed 4, 1; both armed 2, 2. What happens? How is this different from a game in which both disarmed is worth 4 and arming alone 3?
+Step 1. Whatever B does, arming is better ($4>3$, $2>1$): **prisoner's dilemma**: 2, 2.
+Step 2. In the second (**stag hunt**) both disarmed is the best for each, **if** one trusts the other. Two peaceful outcomes; what is missing is only trust.
+Step 3. So a good deal of diplomacy is: to find out which of the two games one is in, and to turn the first into the second (inspections, telephones, weapons that can only defend).
+## Why war at all?
+!thm Fearon's riddle (1995) | A wins with chance $p$; war costs $c_A,c_B$ of a prize worth 1. Then each division between $p-c_A$ and $p+c_B$ is better for **both** than war.
+### Proof
+In a war A expects $p-c_A$ and B expects $1-p-c_B$. If A gets the share $x$, then A is content if $x>p-c_A$, B if $1-x>1-p-c_B$, so $x<p+c_B$. Since $c_A+c_B>0$, there is always such an $x$. $\blacksquare$
+!fig {"t":"draw","h":150,"e":["line 40 80 440 80 t","line 40 70 40 90 t","line 440 70 440 90 t","text 40 112 dim |all to B","text 440 112 dim |all to A","box 200 64 130 32 green |","line 280 52 280 108 red","text 280 42 red |p","text 160 28 green |here both are content","arrow 190 38 225 60 green","text 200 126 dim |p − c","text 330 126 dim |p + c"]} | The green piece exists always. Wars happen when one does not find it, does not trust it or cannot share.
+### Worked example 2: find the piece
+$p=0.6$, costs 0.2 and 0.1. In which range lies peace? Now B believes that $p$ is only 0.3. What happens?
+Step 1. From 0.4 to 0.7.
+Step 2. B thinks: at most $0.3+0.1=0.4$. A demands at least 0.4. The piece has shrunk to a point. If A is even more sure of itself ($p=0.7$): no overlap: **war out of too much optimism**. "Home before the leaves fall," each side said in 1914.
+Step 3. Then war itself is the measurement: when both know $p$, it ends.
+!key **Three reasons.** (1) One does not know how strong the other is, and he has reasons to bluff. (2) One cannot promise credibly: who grows stronger will want more tomorrow; so better war **now**. (3) Something cannot be divided, or so one tells oneself (Jerusalem).
+### Worked example 3: the trap of Thucydides
+A rising state has today a $p$ of 0.3, in ten years 0.6; costs of war 0.1 each. What does the old one gain by striking now?
+Step 1. Today A can get at most $0.3+0.1=0.4$, later at least $0.6-0.1=0.5$.
+Step 2. Whatever A promises today, tomorrow it can take more. The old one fears this difference.
+Step 3. "What made war inevitable was the growth of Athenian power and the fear which this caused in Sparta." A Harvard team counted 16 such cases in 500 years, 12 with war. The other four are the interesting ones. (How one counts is disputed.)
+## The bomb
+!thm Deterrence | It works if (1) one **can** hit back, even after a first strike; (2) the other **believes** that one will; (3) he knows what he must not do.
+### Worked example 4: how many submarines?
+One is found with a chance of 10% at the moment of the attack, independently. How likely does at least one survive with 1, 4, 10 at sea? And if a new sensor finds 80%?
+Step 1. $90\%$; $1-10^{-4}$; practically certain.
+Step 2. $0.8^4=41\%$: suddenly the first strike can be tempting. A sensor that only **finds** can be more dangerous than a bomb.
+Step 3. So the superpowers in 1972 even banned **defence** against missiles, apart from remnants. An odd logic: peace lies in being vulnerable.
+### Worked example 5: a small chance, often
+1% a year for a nuclear war by mistake. How likely in 80 years?
+Step 1. $1-0.99^{80}=55.2$%.
+Step 2. That it has gone well until now shows only that it is not 10%: $0.9^{80}=0.02\%$.
+!thm Democratic peace | Two established democracies have hardly ever fought a war against each other. They do so with others about as often as anyone.
+### Worked example 6: law or coincidence?
+Give two explanations and two doubts.
+Step 1. Voters bear the costs; governments are used to compromise; they can see into each other.
+Step 2. Democracies were rare for a long time, and since 1945 on the same side: allies do not shoot at each other. Definitions get bent (was Germany in 1914 one?).
+Step 3. "As close as anything we have to an empirical law in international relations," wrote one. Correlation it is, for certain.
+### Going deeper: Arkhipov
+On 27 October 1962 four Soviet submarines lay in the warm sea off Cuba. They had been built for the Arctic; inside it was over 45 degrees, there was a glass of water a day, men fainted. For days there had been no radio contact with Moscow. Above them American destroyers dropped practice depth charges to force them up; they had told Moscow, but nobody had told the boats. "It felt like sitting in a metal barrel that somebody is hitting with a sledgehammer," an officer later said. What the Americans did not know: on board each was a torpedo with a nuclear warhead, as strong as the bomb on Hiroshima. On B-59 the captain, Savitsky, lost his nerve, according to this officer's report: "Perhaps the war has started up there. We'll blast them now! We will die, but we will sink them all." To fire, on this boat, he also had to have the consent of Vasily Arkhipov, the head of the flotilla, who happened to be on board this one of the four. The year before he had been on a submarine whose reactor nearly melted, and had seen what radiation does to people. He said no. He talked to the captain until he was calm. They came up, in the floodlight, among the ships, on one of which a jazz band was playing. Then they turned round. At home they were told it would have been better if they had gone down with the boat. The world learned of it forty years later at a conference in Havana. How exactly it was, the witnesses tell differently. That it was close, all say.
+!exam Explain a war on three levels: the **people** (Kaiser, generals), the **state** (its politics, economy), the **system** (alliances, balance of power). One alone is rarely enough.
+>>>
+F: p-c_A<x<p+c_B :: where peace lies
+F: 1-(1-p)^n :: small risk, often
+F: 1-q^n :: at least one survives
+W: "War breaks out because people are evil." They are so in peacetime too.
+W: "Deterrence works: there has been no nuclear war." One case, and with luck.
+W: Taking a state for a person. "France wants": who exactly?
+N: [1] $p=0.5$, both costs 0.1. How wide is the range of peace? = 0.2 ~ 0.0008
+N: [2] $p=0.7,c_A=0.15$. What does A want at the least? = 0.55 ~ 0.0022
+N: [2] A believes $p=0.8$, B believes A has 0.5; costs 0.1 each. How large is the gap (A's least minus B's most)? = 0.1 ~ 0.0004
+N: [2] 3 submarines, each found with 30%. Chance in % that at least one survives? = 97.3 ~ 0.39
+N: [2] Risk 0.5% a year. How many % in 100 years? Give your answer to 3 significant figures. = 39.423 ~ 0.06
+N: [2] A state's power doubles each 20 years, the other's stays. Today 1 : 4. After how many years are they equal? = 40 ~ 0.16
+N: [2] 20 democracies of 100 states. What % of all pairs are two democracies (exact)? Give your answer to 3 significant figures. = 3.83838 ~ 0.006
+N: [2] A defends with 60, B attacks with 100 (Lanchester, square law). How many of B are left? = 80 ~ 0.32
+N: [2] Two allies A and B: a coin decides whether each keeps its word. Chance that both do, in %? = 25 ~ 0.1
+C: [1] "Anarchy" in this subject means | chaos | *no authority above the states | terror | war | It can be quite orderly.
+C: [1] A defends itself, B feels threatened, arms itself, A feels confirmed. This is | the democratic peace | *the security dilemma | a stag hunt | trade | A spiral.
+C: [2] A general burns the bridges behind his own army. He thereby shows | fear | *that he cannot go back: it makes him credible | that he is mad | nothing | Commitment.
+C: [2] Red telephones and inspections help mainly against | hatred | *not knowing | poverty | small armies | Reason 1.
+C: [2] Kant's three pillars were republics, trade and | the bomb | *a league of states | one religion | walls | "Perpetual Peace", 1795.
+C: [2] "If you want peace, prepare for war" is right in the prisoner's dilemma and wrong when | the other is weak | *the other only arms from fear of you | it is dear | there is trade | Stag hunt.
+C: [2] In 1914 the timetables of the railways mattered, because | soldiers love trains | *whoever mobilised first had an advantage, so nobody dared to wait | they were late | of coal | First-strike advantage.
+X: [2] War costs one side $a$, the other $b$. How wide is the range of peace? (in a,b) = a+b
+X: [2] Risk $p$ a year. After how many years is it more likely than not that it has happened? (in p) = ln(2)/(-ln(1-p))
+Q: [4] Use Fearon's riddle to explain why wars break out though a deal would be better for both. Use one example from history.
++ there is always a range that both prefer :: range|deal|both|always
++ private information / bluff :: bluff|know|information|optimis|strength
++ commitment: shift of power :: promise|commit|tomorrow|grow|shift
++ example fits :: 1914|Sparta|Iraq|Germany|Japan|war
+A: War costs something, so there is always a division that would be better for both than fighting. It is missed if both overrate themselves, since each knows only its own strength and the other has reasons to exaggerate; or if one side is growing and cannot promise credibly not to ask for more later. In 1914 both came together: all expected a short, victorious war, and in Berlin many thought that against Russia one had to act now, since in three years it would be too strong.
+Q: [3] Why could a shield against missiles make the world more dangerous?
++ deterrence needs that both can be hit :: both|hit back|vulnerable|second strike
++ who has a shield could strike first :: first|strike|shield
++ the other must act before it is finished / builds more :: before|more|arms race|build
+A: The peace of the bomb rests on both being able to hit back. If one side is protected, it could strike first without fear. The other knows this; so it will build many more missiles in order to get through, or be tempted to act before the shield is finished. Something for defence so works like a threat.
+
+
+== po-3-2
+S: In a small wooden house on Spitsbergen, in a jungle radio station, in a letter that crosses five borders for one stamp: everywhere rules are at work that no world government enforces. In 1977 the last person ever to catch smallpox in the wild fell ill, in the middle of the Cold War, because the Soviet Union and America had vaccinated together. Cooperation is as real as war. It only makes less noise.
+<<<
+## How can that work without police?
+!thm The shadow of the future (Axelrod, 1984) | Repeated prisoner's dilemma with payoffs $T>R>P>S$; another round with chance $w$. Whoever threatens "if you cheat, I shall not cooperate any more" is safe if $w\ge\frac{T-R}{T-P}$.
+### Proof
+Cooperating for ever yields $\frac R{1-w}$. Cheating once yields $T$ and then $P$ for ever: $T+\frac{wP}{1-w}$. The first is larger if $R\ge T(1-w)+wP$, so $w\ge\frac{T-R}{T-P}$. $\blacksquare$
+### Worked example 1: fishing quotas
+Two countries: both keep the quota 3 each a year; whoever cheats alone 5, the other 0; both cheat 1. How large must $w$ be? What changes with a government that lasts only a year?
+Step 1. $w\ge\frac{5-3}{5-1}=0.5$.
+Step 2. If it thinks only of itself, $w$ is small and it cheats. Long horizons, frequent meetings and small steps make cooperation safer than great words.
+Step 3. That is why disarmament treaties say "ten warheads each half-year, with inspection" and not "all, at once".
+### Worked example 2: tit for tat
+In 1980 Axelrod let programs play against each other. The shortest won: begin nicely, then do what the other has just done. Against "always cheat" over 10 rounds (5, 3, 1, 0)? Against itself?
+Step 1. $0+9\cdot1=9$; the cheat gets $5+9=14$. Loses this **duel**!
+Step 2. Against itself $30$ each. Two cheats: 10 each.
+Step 3. It never beats anybody and wins the tournament. Four qualities: nice, strikes back at once, forgives, easy to read. (With misunderstandings one ought to be somewhat more forgiving: otherwise one slip echoes for ever.)
+## Institutions
+!key **The United Nations.** General Assembly: 193 states, a vote each, no force. **Security Council**: 15 members, five for ever with a **veto** (USA, Russia, China, Britain, France); 9 votes needed; only it can order sanctions and force. Beside it courts, WHO, UNICEF, the blue helmets, …
+### Worked example 3: how much is a veto worth?
+A resolution needs 9 of 15, and none of the five may vote against it. (That they may also abstain we leave aside.) Each of the ten others agrees with 70%, each of the five with 90%. Chance that it passes?
+Step 1. All five: $0.9^5=59.0\%$.
+Step 2. At least 4 of 10 at 70%: $98.9\%$. Together $58.4$%.
+Step 3. Practically the five alone decide. Unjust? Without a veto the great ones would not have come in 1945, or would have left like others left the League of Nations. A UN with a flaw or none, that was the choice.
+### Worked example 4: do sanctions work?
+A study counted a success in about a third of all cases. They cost the target far more than the sender. When do they work?
+Step 1. Better: **threat** rather than execution (whoever gives in to a threat does not appear in the statistics), against friends, many together, with a clear, small aim.
+Step 2. Worse: against enemies who are not elected. They pass the damage on to the people and blame the foreigners.
+### Worked example 5: do blue helmets help?
+Of civil wars that have ended about 40% flare up again within ten years. With peacekeepers the risk falls by about a half. If out of 30 cases half get some, how many relapses does that prevent?
+Step 1. $15\cdot0.4\cdot0.5=3$.
+Step 2. One UN year costs about 5.6 billion dollars for all missions: roughly what the world's armies spend in **a day**: at 2700 billion a year $\frac{2700}{365}=7.40$ billion.
+Step 3. One hears of the failures, Rwanda, Srebrenica. A war that has not broken out has no pictures.
+## Things that belong to nobody
+### Worked example 6: climate as a game
+Each of 10 blocs can save for 10 billion; each saving brings **each** bloc 3 billion in avoided damage. What does each one do? What would be best? What changes with a club that puts a duty of 8 on outsiders?
+Step 1. Alone: $+3-10=-7$: no. All: $30-10=+20$ each.
+Step 2. With the club: outside costs 8 more: $-7>-8$: come in. The dilemma has been solved by a small threat (Nordhaus's idea; the EU's border tax goes this way).
+Step 3. Paris 2015 does without punishment: each names its own goal, every five years a harder one, all look on. Before Paris one reckoned with some 3.5 to 4 °C by 2100, today with some 2.5 to 3. Not enough. Not nothing.
+!fig {"t":"chart","x":[0,10.5],"y":[-11,33],"h":300,"lx":"","ly":"gain for me, billions","xt":[[3,"3"],[6,"6"],[9,"9"]],"yt":[[-7,"−7"],[20,"20"],[27,"27"]],"c":[{"f":"3*x","from":0,"to":9.6,"col":"red","lab":"I do not","at":6,"dx":-40,"dy":-6},{"f":"3*x-7","from":0,"to":9.6,"col":"t","lab":"I save","at":6,"dx":40,"dy":8},{"f":"3*x-8","from":0,"to":9.6,"col":"gold","dash":1}],"pts":[{"x":9,"y":20,"lab":"","dx":0,"dy":0,"col":"t"}]} | To the right, how many others save. Red is always above green: each wants to be the free rider. Gold, dashed: not saving with the club's duty of 8. Now green is above.
+!def Responsibility to protect | (UN, 2005) Sovereignty means also duty: if a state murders its own people, the others may, through the Security Council, step in. Libya 2011 used it, and many felt cheated afterwards. Since then it has become quiet about it. International law is not nothing and not enough.
+### Worked example 7: help or trade?
+A country earns 40 billion with exports, 4 billion from aid. A rich country lowers a duty, and exports grow by 15%. Compare.
+Step 1. $+6$ billion each year, more than all the aid.
+Step 2. But a vaccine for a child costs a few dollars and no trade pays for it. Not either or: **what** for whom.
+### Going deeper: two enemies and a virus
+In 1958 at the assembly of the WHO in Minneapolis a Soviet delegate stood up, Viktor Zhdanov, quoted Thomas Jefferson, and proposed something mad: to wipe out smallpox. Everywhere. It killed about two million a year. For years little came of it. In 1966 it was voted again, the budget passed with a margin of two votes; an American, D. A. Henderson, was to lead it. The Soviet Union gave in all well over a billion doses of vaccine, the Americans money, doctors and an idea: not to vaccinate everybody, but to find each case and to vaccinate **the ring** around it. Behind closed doors they were the same people whose countries aimed tens of thousands of warheads at each other. In Bangladesh and Ethiopia they negotiated with rebels and generals; in Nigeria there was civil war. When a batch of Soviet vaccine turned out too weak, Henderson flew, against all advice, straight to Moscow and said so, instead of writing a complaint. It got better. In October 1977, in Merca in Somalia, a hospital cook called Ali Maow Maalin caught it. He had shown the driver of two sick children the way, a ride of a few minutes. He had not been vaccinated, because he was afraid of the needle. He survived. Later, when polio came back, he went from house to house for years, and told parents that he had been the last one with smallpox, and that their country should not be the last one with polio. In all the operation cost 300 million dollars; the world saves more than that every few months. It is the only human disease that has ever been wiped out. No treaty of that time was so great, and hardly any page in the history books is so short.
+!exam For each problem: what **kind** of game is it? Coordination (which side do we drive on?) needs only an agreement. A dilemma needs repetition, inspection or punishment.
+>>>
+F: w\ge\frac{T-R}{T-P} :: how long a shadow the future must cast
+F: nb-c>0>b-c :: good for all, not for each
+W: "The UN is useless because it did not prevent X." Who is the UN? It can do what its members allow.
+W: "International law is not law, as there is no police." Planes, letters and ships keep to it daily.
+W: Taking a goal for a deed.
+N: [1] $T=5,R=3,P=2$. Find the least $w$. Give your answer to 3 significant figures. = 0.666667 ~ 0.0006
+N: [2] $T=10,R=6,P=2$. Find the least $w$. = 0.5 ~ 0.002
+N: [2] Tit for tat against tit for tat, 20 rounds, $R=3$: how many points each? = 60 ~ 0.24
+N: [2] "Always cheat" against tit for tat, 20 rounds ($T=5,P=1$). Points for the cheat? = 24 ~ 0.096
+N: [2] $n$ states, saving costs 12, brings each 2. From how many on does saving together pay for each? = 7 ~ 0.028
+N: [2] How large must a duty be at least there, so that one takes part (just)? = 10 ~ 0.04
+N: [2] 5 states with a veto, each agrees with 80%. Chance in % that nobody vetoes? Give your answer to 3 significant figures. = 32.768 ~ 0.06
+N: [2] 193 states, two-thirds majority of all: how many votes? = 129 ~ 0.52
+N: [2] In how many pairs of states do 193 members stand to each other? Give your answer to 3 significant figures. = 18528.0 ~ 60.0
+C: [1] A veto in the Security Council have | all 15 | *five permanent members | the General Assembly | the Secretary-General | 1945.
+C: [1] On which side of the road to drive is a problem of | dilemma | *coordination | war | aid | Nobody wants to break it.
+C: [2] Tit for tat never wins a duel by points, but the tournament, since | it cheats secretly | *it gets much cooperation from many | it is long | it is lucky | One need not beat the other.
+C: [2] Peace helps trade and trade peace. But 1914 shows that | trade causes war | *it is no guarantee | trade is new | there was none | They traded more than ever before.
+C: [2] The treaty on the ozone layer worked better than that on the climate partly because | ozone matters more | *few firms, cheap substitutes, and trade bans for outsiders | it was earlier | of the UN | Costs and threat.
+C: [2] "Free riding" is in climate policy to | drive electric cars | *let the others save | tax fuel | pay in | One's own saving helps all.
+C: [2] International courts can judge a state as a rule only if | it is guilty | *it has agreed to it | it is small | the USA agree | Sovereignty.
+X: [2] Find the least $w$. (in P,R,T) = (T-R)/(T-P)
+X: [2] $n$ states, cost $c$, benefit $b$ for each from each saving. What does one gain if all take part? (in b,c,n) = n*b-c
+Q: [4] Ten countries share a sea whose fish are running out. Design a treaty that has a chance. Use the ideas of this lecture.
++ quota for each, together below what grows back :: quota|limit|share
++ inspection: satellites, observers in harbours :: inspect|satellite|observ|check|monitor
++ reaction graded, no sale of illegally caught fish; repeated :: punish|sanction|ban|graded|penalt
++ meetings each year, small steps, all sit at the table / compensation :: meeting|year|step|compens|poor
+A: First scientists of all ten find out how much grows back; the quotas together lie below it and are renewed each year, so that nobody has only one round to play. Ships carry transmitters, and ports report the catch: whoever cheats is seen. For breaking it there are graded answers: first a smaller quota next year, then nobody buys the fish. Poor fishermen get something from a fund, or their government will not sign.
+Q: [3] Is it unjust that five countries have a veto? Give both sides and your view.
++ unjust: states equal, five winners of 1945 :: equal|1945|unfair|Africa|India
++ but: without it the great ones would not take part / no war of the UN against a nuclear power :: take part|leave|nuclear|great|war
++ view/reform :: I|reform|more members|limit
+A: It is unjust: the five were the victors of 1945, and Africa, Latin America and India have no permanent voice; they also protect themselves and their friends. On the other hand no great power would have joined otherwise, and it prevents the UN from being drawn into a war against one of them. I should keep it but limit it: not in cases of mass murder, and with more permanent seats. The snag is that the five would have to agree to it.

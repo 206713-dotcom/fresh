@@ -1,0 +1,69 @@
+{
+ "course": "po",
+ "part": "po-a",
+ "files": [
+  "src/po1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Votes",
+   "lectures": [
+    {
+     "id": "po-1-1",
+     "code": "1.1",
+     "title": "From votes to seats",
+     "blurb": "Electoral systems",
+     "mins": 45
+    },
+    {
+     "id": "po-1-2",
+     "code": "1.2",
+     "title": "The people want … what exactly?",
+     "blurb": "Paradoxes of voting",
+     "mins": 45
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Power",
+   "lectures": [
+    {
+     "id": "po-2-1",
+     "code": "2.1",
+     "title": "What holds a state together?",
+     "blurb": "States, democracies and dictators",
+     "mins": 50
+    },
+    {
+     "id": "po-2-2",
+     "code": "2.2",
+     "title": "What do people think?",
+     "blurb": "Opinion, polls, parties and media",
+     "mins": 45
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Between states",
+   "lectures": [
+    {
+     "id": "po-3-1",
+     "code": "3.1",
+     "title": "War and peace",
+     "blurb": "Why states fight",
+     "mins": 50
+    },
+    {
+     "id": "po-3-2",
+     "code": "3.2",
+     "title": "Working together",
+     "blurb": "Cooperation, law and the world's problems",
+     "mins": 45
+    }
+   ]
+  }
+ ]
+}
