@@ -166,3 +166,173 @@ Q: [3] Why does a rubber band get shorter when it is heated while stretched by a
 + warm: more motion, disorder counts more ($TS$) :: entropy|disorder|motion
 + so they pull together more strongly :: pull|short|contract
 A: In the stretched band the chains are drawn out straight, which is an ordered state. They want to be tangled, for there are many more ways to be so. This pull comes from entropy and is proportional to the temperature. If the band is heated, it pulls more strongly and lifts the weight a little.
+
+== oc-5-1
+S: A white powder lies in the flask. Nobody has ever seen a molecule of it, and nobody ever will: it is too small for any light. And yet in an hour a chemist can say exactly how its forty atoms are joined together. Not by looking. By listening to how it rings.
+<<<
+## Weighing
+### Worked example 1: whole numbers that are not whole
+!def Mass spectrum | Molecules are given a charge and bent in a magnetic field: the heavy ones less. One reads off mass divided by charge.
+A peak at 46.0055 and one at 46.0419. Which is which?
+Step 1. Possible: $\text{CH}_2\text{O}_2$ $=12.000+2(1.00783)+2(15.9949)=46.0$; $\text{C}_2\text{H}_6\text{O}=46.0$.
+Step 2. Formic acid and ethanol. Both "46" on a kitchen scale; a mass spectrometer at a resolution of 20 000 separates them easily.
+Step 3. The trick is that only carbon-12 is a whole number exactly, by definition. Hydrogen is slightly heavy (0.00783), oxygen slightly light. So each formula has its own fingerprint in the fourth decimal place.
+### Worked example 2: a brother in the peak
+A peak at 108 and another at 110, nearly as tall. What is in it?
+Step 1. Bromine is $^{79}$Br (50.7%) and $^{81}$Br (49.3%): two peaks two apart, nearly equal.
+Step 2. Chlorine: 3 to 1, two apart. Only carbon: $^{13}$C is 1.1%, so a peak one higher of about $1.1n$% for $n$ carbons.
+Step 3. $M+1$ at 6.6% of $M$: $6$ carbons. Nature labels its own atoms, and we only have to count.
+## Ringing
+!thm Nuclear magnetic resonance | A hydrogen nucleus in a field of $B$ tesla turns at $f=42.58\,B$ MHz. Electrons round it screen the field a little: so each kind of hydrogen rings at its own note.
+### Worked example 3: four kinds of hydrogen
+Ethanol, CH₃–CH₂–OH. How many signals, how tall, how split?
+Step 1. Three kinds: 3 H on the first carbon, 2 on the second, 1 on the oxygen. Areas 3 : 2 : 1.
+Step 2. A signal is split by the hydrogens on the **neighbouring** carbon into $n+1$ lines: CH₃ sees 2: a triplet; CH₂ sees 3: a quartet. The OH exchanges so fast that it usually stays one line.
+Step 3. The quartet lies further left (3.7 ppm) because the oxygen pulls electrons away and so takes the shield off. CH₃ at 1.2. Thus one reads: how many kinds, how many of each, who is next to whom, and who sits beside oxygen.
+!fig {"t":"draw","h":225,"e":["line 50 185 450 185 dim","text 250 212 dim |shift (ppm), larger to the left","text 60 168 dim |5","text 180 168 dim |3","text 300 168 dim |2","text 420 168 dim |1","line 150 185 150 70 red","line 142 185 142 95 red","line 158 185 158 95 red","line 134 185 134 125 red","line 166 185 166 125 red","text 150 50 red |CH₂: quartet","line 380 185 380 60 blue","line 370 185 370 85 blue","line 390 185 390 85 blue","text 380 40 blue |CH₃: triplet","line 70 185 70 130 green","text 70 110 green |OH"]} | Ethanol. Three groups; the heights of the lines in each follow the triangle of Pascal.
+### Worked example 4: how far apart are the lines?
+A doublet, 400 MHz machine, the two lines 0.018 ppm apart. What is $J$? And on a 100 MHz machine?
+Step 1. $0.018\cdot400=7.2$ Hz.
+Step 2. $J$ stays 7.2 Hz, for it comes from the bonds, not the magnet. In ppm it becomes four times as large: the lines seem to move apart.
+Step 3. So with a stronger magnet the groups move apart but the splitting stays: a tangle at 60 MHz becomes clean at 600. That is what the money is for.
+### Worked example 5: a whole molecule
+Formula C₄H₈O₂. NMR: 4.1 (quartet, 2H), 2.0 (singlet, 3H), 1.25 (triplet, 3H). Infrared: a strong band at 1740.
+Step 1. Degrees of unsaturation: $\frac{2\cdot4+2-8}2=1$: one ring or one double bond. 1740: a C=O of an ester.
+Step 2. Quartet-triplet of 2H and 3H: an ethyl group on oxygen (4.1 is far left). The singlet of 3H has no neighbours: CH₃ next to C=O.
+Step 3. CH₃–CO–O–CH₂–CH₃: ethyl ethanoate, the smell of nail varnish remover. Nobody has seen it. Everybody knows it.
+### Worked example 6: which band?
+Infrared: a bond vibrates like two balls on a spring, $\tilde\nu=\frac1{2\pi c}\sqrt{k/\mu}$. C–H about 3000 cm⁻¹. What about C–D?
+Step 1. $\mu$ for C–H: $\frac{12\cdot1}{13}=0.923$; C–D: $\frac{12\cdot2}{14}=1.714$.
+Step 2. $3000\sqrt{\frac{0.923}{1.714}}=2200$ cm⁻¹.
+Step 3. Heavier means slower, stiffer means faster: C=O (1700) is far above C–O (1100). O–H in alcohols is wide and round, since the molecules hold each other by hydrogen bonds and so pull the spring about.
+### Worked example 7: how much is in it at all?
+A medicine, 2.0 mg, a known standard of 1.0 mg (M = 122), and in the spectrum the medicine's peak has area 0.34 against the standard's 1.00 for one hydrogen each. What is the medicine's molar mass?
+Step 1. mol of standard: $\frac{1.0}{122}=8.2\ \mu$mol. Medicine: $0.34\cdot8.2=2.79\ \mu$mol.
+Step 2. $\frac{2.0\ \text{mg}}{2.79\ \mu\text{mol}}=717$ g/mol.
+Step 3. NMR counts nuclei, and so measures amounts without any calibration curve. Doping tests, the purity of medicines and the honey in honey are checked like this.
+### Going deeper: two men, two machines, one body
+In 1945, within a few weeks of each other, Felix Bloch in Stanford and Edward Purcell at Harvard saw nuclei ring; they shared a Nobel Prize for it in 1952. Chemists took no interest at first: the lines were all in one place. Then in 1949 somebody noticed that they were **not**: the shift, which was at first a nuisance, was the whole treasure. Richard Ernst, a Swiss who had wanted to be a chemist since finding a box of chemicals in his attic at thirteen, worked in the 1960s at a firm in California on a machine so insensitive that the measurement took hours. In 1966 he and Weston Anderson had the idea of hitting all the frequencies at once with a short pulse and taking the answer apart with a Fourier transform. A hundred times quicker. The paper was rejected twice. Then he went further: pulse, wait, pulse, and so unfold the spectrum into two dimensions, so that one sees which hydrogen sits next to which. In 1991 he got his Nobel Prize, alone, and said he had always wanted to be a rock climber. Paul Lauterbur, in 1971, had the same machine and asked a different question: what if the field were not equal everywhere, so that every place rang at another note? Then one could make a picture. A picture of what? Of a mouse. Of an arm. Today some 150 million people a year are pushed into a tube which is nothing but a very large NMR machine, and nobody calls it nuclear.
+!exam Always in this order: formula from the mass, degrees of unsaturation, what kind from the infrared, who is beside whom from the NMR.
+>>>
+F: \text{DoU}=\frac{2C+2+N-H-X}2 :: rings and double bonds together
+F: f=42.58\,B\ \text{MHz} :: hydrogen in a field of $B$ tesla
+F: \text{lines}=n+1 :: split by $n$ neighbouring hydrogens
+F: \tilde\nu\propto\sqrt{k/\mu} :: stiff and light vibrate fast
+W: Counting the hydrogens of the group itself in the splitting. Count the neighbours.
+W: Taking a peak two higher for an impurity. Look whether it is 1:1 or 3:1.
+W: "The spectrum is simple, so the molecule is small." It may be symmetrical.
+N: [2] C₆H₁₂O: degrees of unsaturation? = 1 ~ 0.004
+N: [2] C₅H₈: degrees of unsaturation? = 2 ~ 0.008
+N: [2] $M+1$ is 8.8% of $M$. How many carbons? = 8 ~ 0.032
+N: [2] NMR at 11.7 T: at how many MHz does hydrogen ring? Give your answer to 3 significant figures. = 498.186 ~ 0.6
+N: [2] 0.025 ppm on a 600 MHz machine: $J$ in Hz? = 15 ~ 0.06
+N: [2] $J=8$ Hz on a 400 MHz machine: how many ppm? = 0.02 ~ 8e-05
+N: [2] CH₃ next to a CH₂: into how many lines is it split? = 3 ~ 0.012
+N: [2] Mass of C₂H₆O to four places ($12$, $1.00783$, $15.9949$)? Give your answer to 3 significant figures. = 46.0419 ~ 0.06
+N: [2] A band at 3000 cm⁻¹; $\mu$ grows 1.5 times. New place? Give your answer to 3 significant figures. = 2449.49 ~ 6.0
+C: [1] Carbon-12 has the mass | 12.0107 | *12 exactly | 11.99 | 13 | By definition.
+C: [2] Two peaks two apart and of the same height show | chlorine | *bromine | carbon | nitrogen | 50.7 to 49.3.
+C: [2] The area under an NMR signal gives | the kind | *the number of hydrogens | the mass | the charge | Counting nuclei.
+C: [2] A signal is split by | its own hydrogens | *those on the neighbouring atom | the solvent | the field | $n+1$.
+C: [2] $J$ in Hz on a stronger magnet | grows | *stays the same | shrinks | doubles | It comes from the bonds.
+C: [2] A band at 1740 cm⁻¹ points to | O–H | C–H | *C=O | C–C | An ester or a ketone.
+C: [2] An NMR singlet of 3H without neighbours sits next to | CH₂ | CH₃ | *C=O or another atom without H | OH only | No neighbours.
+X: [2] Degrees of unsaturation for $c$ carbons and $h$ hydrogens (no N, no halogen)? (in c,h) = (2*c+2-h)/2
+X: [2] Splitting in ppm from $j$ Hz on a machine of $m$ MHz? (in j,m) = j/m
+Q: [4] A liquid has M = 60. NMR: 2.2 (singlet, 3H) and 11.5 (singlet, 1H, wide). Infrared: a wide band 2500 to 3300 and a strong one at 1710. What is it, and how do you know?
++ wide 2500-3300 plus 1710: carboxylic acid :: acid|COOH|carboxyl|wide
++ 11.5 far left, wide: acid hydrogen :: 11|acid H|far left|wide
++ 3H singlet: CH3 without neighbours :: CH3|singlet|no neighb
++ CH3COOH = 60: ethanoic acid :: 60|ethanoic|acetic|vinegar
+A: The wide band from 2500 to 3300 together with the strong one at 1710 is the mark of a carboxylic acid. The signal at 11.5 which is wide and stands for one hydrogen is its acid hydrogen. The three hydrogens as one line without splitting are a methyl group with no hydrogen next to it. CH₃COOH has the mass 60, so it is ethanoic acid, vinegar.
+Q: [3] Why does a stronger magnet make a spectrum easier to read?
++ shift in ppm the same, but in Hz the groups move apart :: ppm|Hz|apart|spread
++ J in Hz stays: patterns stay separate :: J|stays|same|overlap
++ also better signal :: signal|stronger|sensit
+A: The shift in ppm stays the same, but in hertz the groups move apart in proportion to the field. The splitting $J$ in hertz does not change, since it comes from the bonds. So groups that overlapped lie apart, and their patterns can be told apart. The signal itself is also stronger, so less substance is needed.
+
+
+== oc-5-2
+S: Every medicine, every scent, every dye has been through this: a brown sludge comes out of the flask, and something white and exact must come out of it. The chemistry is over by then. What follows is a craft with its own mathematics, and more than half of a chemist's days go on it. Nobody writes it into the papers.
+<<<
+## Sharing between two worlds
+!def Partition coefficient | $K=\frac{c_{\text{organic}}}{c_{\text{water}}}$, how a substance divides between two liquids that do not mix.
+### Worked example 1: once or three times?
+5 g in 100 ml water, $K=4$, 150 ml of ether. All at once, or 3 times 50?
+Step 1. Once: $\frac{\text{in ether}}{\text{in water}}=K\frac{V_o}{V_w}=4\cdot1.5=6$: $\frac67=85.7\%$.
+Step 2. Three times 50: each time $\frac{4\cdot0.5}{1+2}$ left over, that is $\frac1{3}$: $\left(\frac13\right)^3=\frac1{27}$ left: $96.3$%.
+Step 3. Little and often beats much at once, always. The same arithmetic as washing a shirt: rinse it three times with a little rather than once with a lot.
+### Worked example 2: an acid that can be switched
+Benzoic acid ($\text{p}K_a=4.2$) in ether and water. At pH 2 and at pH 10?
+Step 1. pH 2: not ionised, likes the ether: it goes over.
+Step 2. pH 10: as benzoate, charged: it stays in the water. Add acid, and it comes back out.
+Step 3. So a mixture of acid, base and neutral stuff is taken apart with nothing but a funnel, some sodium hydroxide and some acid. The oldest trick in the book, and still the cheapest.
+## A race down a column
+!def Chromatography | The mixture flows through a packed tube. Whoever sticks to the packing more is slower. Whoever likes the liquid more is quicker.
+### Worked example 3: did it work?
+Two substances leave a column at 5.00 and 5.40 min, each peak 0.14 min wide at the base. Are they separated?
+Step 1. $R=\frac{2(t_2-t_1)}{w_1+w_2}=\frac{2\cdot0.40}{0.28}=2.86$.
+Step 2. Above 1.5 means separated to the base line. 2.9 is luxury.
+Step 3. Plates: $N=16\left(\frac{t}{w}\right)^2=16\cdot\left(\frac{5.4}{0.14}\right)^2=23800$. Each "plate" is an imagined step of sharing out; a good column has 100 000 of them in a metre.
+!fig {"t":"chart","x":[0,9],"y":[0,1.15],"lx":"minutes","ly":"signal","h":235,"xt":[[2,"2"],[4,"4"],[6,"6"],[8,"8"]],"c":[{"f":"exp(-((x-3)/0.09)^2)+exp(-((x-3.3)/0.09)^2)","col":"red","from":2.5,"to":3.9,"lab":"well apart","at":3.15,"dx":0,"dy":-18},{"f":"0.9*exp(-((x-6.4)/0.16)^2)+0.9*exp(-((x-6.65)/0.16)^2)","col":"blue","from":5.6,"to":7.5,"lab":"not apart","at":6.5,"dx":0,"dy":-24}]} | Two pairs on the same column. The first can be caught in separate flasks, the second cannot.
+### Worked example 4: how much may one put on?
+A column holds 50 mg before the peaks go crooked. 3 g of crude are to be cleaned.
+Step 1. 60 runs of 20 minutes: 20 hours.
+Step 2. Or a column of four times the diameter: $4^2=16$ times as much, 800 mg: 4 runs.
+Step 3. Hence in a factory nobody runs columns: there one crystallises, distils or extracts, which costs nothing per kilogram. The column is the tool of the laboratory, where time is cheaper than substance.
+## Crystals
+### Worked example 5: how much comes back?
+10.0 g of crude in boiling water: 100 g dissolve 25 g; cold, 2.0 g. How much pure substance, how much is lost?
+Step 1. Take the least water that just dissolves 10 g hot: 40 g of water.
+Step 2. Cold, 40 g of water hold $0.8$ g: back is $9.2$ g: 92%.
+Step 3. With too much water: 100 g holds 2 g cold: only 80% back. Too little, and it falls out while still hot, dirt and all. The art is in the right amount, and nothing else.
+### Worked example 6: why do crystals become pure?
+A crystal grows by a molecule fitting a hole of exactly its shape. A stranger fits 1000 times worse.
+Step 1. Impurity in the crude: 10%. In the crystal: roughly 100 times less: 0.1%.
+Step 2. Crystallise again: 0.001%. Two crystallisations beat nearly every column.
+Step 3. That is also why glass does **not** become pure: it never chooses. And why some substances will not crystallise at all: an oil that cannot make up its mind. Then one makes a salt of it, which can.
+### Worked example 7: how much is left at the end?
+A synthesis of 8 steps, each 85% yield.
+Step 1. $0.85^8=0.272$: 27%.
+Step 2. With 95% each: $0.663$: 66%.
+Step 3. With 20 steps at 85%: 3.9%. For this reason a long synthesis is planned so that the two halves are made apart and joined only at the end (**convergent**): two arms of 10 steps each at 27% joined once give about 7%, against 0.4%. Also for this reason a method that goes from 85% to 95% is worth more than a new reaction.
+### Going deeper: a Russian, some chalk and a forgotten paper
+In 1903 Mikhail Tsvet, a botanist born in Italy to a Russian father and an Italian mother, gave a lecture in Warsaw. He had taken a glass tube, filled it with powdered chalk, poured a green extract of leaves on top and let petroleum run through. The green band parted. Yellow, yellow-green, green, blue-green, in bands one under the other. He called it chromatography, writing with colour, and said at once that it had nothing to do with colours: it would work just as well with colourless things. Chemists of standing told him that he had destroyed the leaf pigments, that he was seeing artefacts. One of them, Willstätter, who would get the Nobel Prize for the chemistry of leaves, advised against the method. Tsvet died in 1919, at 47, of hunger and illness in the civil war, in Voronezh; on his grave stands "he gave us chromatography". The papers lay forgotten in Russian journals until in 1931 Edgar Lederer, in Heidelberg, got the idea of trying the thing with chalk again, and separated the pigments of egg yolk with it. By 1950 everyone was doing it. Archer Martin and Richard Synge got the Nobel Prize in 1952 for the partition version; in his speech Martin said the idea had come to him in the bath. Today a form of it stands in every laboratory on Earth, and the machines do what the chalk did: let them run, and see who sticks.
+!exam In a question about purifying: what is different about the substances? Solubility, acidity, boiling point, size, how they stick. Use that one difference.
+>>>
+F: \text{fraction left}=\left(\frac{1}{1+KV_o/V_w}\right)^n :: $n$ small extractions
+F: R=\frac{2\Delta t}{w_1+w_2} :: separated at the base from 1.5
+F: N=16\left(\frac{t}{w}\right)^2 :: how good the column is
+F: \text{overall}=\prod y_i :: yields multiply
+W: Using more solvent to extract more. Use it in portions.
+W: Washing crystals with hot solvent: they dissolve again.
+W: Adding percentages of yield instead of multiplying them.
+N: [2] $K=3$, 100 ml water, 100 ml ether. What share goes over? = 75 ~ 0.3
+N: [2] Same, but twice 50 ml: share left behind ($1/2.5^2$) in %? = 16 ~ 0.064
+N: [2] Peaks at 4.0 and 4.6 min, both 0.2 wide. Resolution? = 3 ~ 0.012
+N: [2] $t=6$ min, $w=0.12$: how many plates? = 40000 ~ 160.0
+N: [2] 100 g of water dissolve 30 g hot and 3 g cold. From 12 g crude, how much comes back (least water)? = 10.8 ~ 0.043
+N: [2] 6 steps at 90%: overall yield in %? Give your answer to 3 significant figures. = 53.1441 ~ 0.06
+N: [2] 12 steps at 80%: overall in %? Give your answer to 3 significant figures. = 6.87195 ~ 0.006
+N: [2] A column of 2 cm takes 50 mg. How many mg at 6 cm? = 450 ~ 1.8
+N: [2] One crystallisation takes an impurity from 5% to 0.05%. By what factor? = 100 ~ 0.4
+C: [1] It is better to extract | once with much | *several times with little | with hot solvent | not at all | The same total volume.
+C: [2] Benzoic acid goes into the water layer | at pH 2 | *at pH 10 | always | never | As the ion.
+C: [2] A resolution of 1.5 means | overlap | *separated to the base line | one peak | an error | The rule of thumb.
+C: [2] Narrower peaks mean | fewer plates | *more plates | a longer time | more substance | $N=16(t/w)^2$.
+C: [2] Crystals are pure since | they are cold | *the lattice takes only what fits | they are small | of the washing | A hole of the right shape.
+C: [2] Too much solvent in crystallising means | purer | *less comes back | quicker | hotter | It stays dissolved.
+C: [2] A long synthesis is better planned | in a line | *in two arms joined at the end | with more steps | with fewer flasks | Convergent.
+X: [2] Share left in the water after $n$ extractions with ratio $r=KV_o/V_w$? (in n,r) = (1/(1+r))^n
+X: [2] Overall yield of $n$ steps each of $y$ (as a fraction)? (in n,y) = y^n
+Q: [4] You have 5 g of a mixture: a carboxylic acid, an amine and a neutral hydrocarbon, all oily. How do you separate them with a funnel?
++ dissolve in ether; wash with NaHCO3 or NaOH: acid goes as salt into water :: NaOH|bicarb|base|acid goes
++ then wash with HCl: amine goes as salt into water :: HCl|acid wash|amine
++ what is left in the ether: the neutral one, dry and evaporate :: left|neutral|ether|evaporate
++ each water layer back with the opposite, extract again :: back|acidify|basify|recover
+A: I dissolve everything in ether and shake it with sodium hydroxide solution. The acid turns into its salt and goes into the water. Then I shake what is left with dilute hydrochloric acid: the amine becomes its salt and goes into the water too. In the ether only the neutral hydrocarbon is left, which I dry and evaporate. The first water layer I make acid again, the second alkaline, and shake each with fresh ether to get the acid and the amine back.
+Q: [3] Why does one hardly ever use a column in a factory, though it separates better than anything?
++ little substance per run, long time :: little|amount|load|slow
++ much solvent, which costs money and must be got back :: solvent|cost|waste|recover
++ instead: crystallise, distil, extract, cheap per tonne :: crystall|distil|extract|cheap
+A: A column takes only a small amount in each run and needs a long time and a great deal of solvent, which must be bought and then recovered. For a tonne that is impossible. Crystallising, distilling and extracting cost almost nothing per tonne, so a process is designed so that the product can be cleaned in one of those ways.
