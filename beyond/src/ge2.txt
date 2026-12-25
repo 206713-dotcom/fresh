@@ -169,3 +169,170 @@ Q: [3] Snakes have no legs, but pythons have tiny leg bones, and snake embryos b
 + the genes are still there :: gene|still
 + a switch was changed :: switch|enhancer|off
 A: The ancestors of snakes had legs. The genes that build legs are still there, as they are needed elsewhere too, and the embryo even begins with them. But a switch for one gene that keeps the bud growing is damaged, so the growth stops early. In mice that got the snake's version of this switch, the legs stayed tiny.
+
+== ge-5-1
+S: A liver cell and a nerve cell have exactly the same DNA. A caterpillar and its butterfly too. A queen bee and her worker are sisters with the same genes, only the food was different: one lives six weeks, the other three years. So the text is not all. There are bookmarks in it, paper clips and glued pages. Who sets them, who takes them off, and can one inherit them?
+<<<
+## Switches
+!def Expression | A gene is **on** when it is read into RNA. *Transcription factors* are proteins that recognise short words in DNA (6 to 10 letters) and call the reading machine or hold it off. *Enhancers* are such words, often far from the gene; the DNA makes a loop.
+### Worked example 1: how special is a word?
+A factor recognises 8 letters. How often does the word occur by chance in the human genome ($3.2\cdot10^9$ letters, both strands)?
+Step 1. $4^8=65\,536$.
+Step 2. $\frac{2\cdot3.2\cdot10^9}{65\,536}=97700$ times.
+Step 3. Far too many. So one word does nothing. Three factors next to each other: 24 letters: $\frac{6.4\cdot10^9}{4^{24}}=2\cdot10^{-5}$ times: unmistakable. Cells use **combinations**, like a safe. With 1600 factors in humans, there are 700 million threesomes: enough addresses for every gene.
+### Worked example 2: a switch that remembers
+A factor X calls up its own gene, two at a time: made $\frac{10x^2}{4+x^2}$, broken down $2x$. Where does it rest?
+Step 1. $x=0$, or $10x=2(4+x^2)$: $x^2-5x+4=0$: $x=1,\ x=4$.
+Step 2. Just above 1 more is made than broken down (at 2: 5 against 4): it runs to 4. Below 1 to 0. So 0 and 4 are stable, 1 is the watershed.
+Step 3. A short push over 1, and the cell is "on" for ever, even if the signal has long gone. So a cell remembers what it is. In 2006 Shinya Yamanaka pushed four such factors into a skin cell and it forgot everything: it became like an embryo's cell. Nobel Prize 2012.
+!fig {"t":"chart","x":[0,5.6],"y":[0,11.4],"lx":"amount of X","ly":"per hour","h":245,"xt":[[1,"1"],[4,"4"]],"c":[{"f":"10*x*x/(4+x*x)","col":"red","lab":"made","at":2.4,"dx":-46,"dy":-10},{"f":"2*x","col":"blue","lab":"broken down","at":4.9,"dx":-72,"dy":-10}],"pts":[{"x":0,"y":0,"col":"green"},{"x":1,"y":2,"col":"gold","lab":"watershed","dx":10,"dy":12},{"x":4,"y":8,"col":"green","lab":"on","dx":10,"dy":14}]} | Three crossings. The middle one is a mountain ridge, the outer two are valleys: off and on.
+## Bookmarks
+!def Epigenetic marks | A methyl group on the C of a CG pair: mostly "shut". The DNA is wound round **histones**; little flags on their tails (acetyl: open, methyl on lysine 27: shut) say how tightly. When a cell divides the marks are copied.
+### Worked example 3: copied, but not perfectly
+A mark is taken along at each division with 96%. After 20 divisions?
+Step 1. $0.96^{20}=0.442$.
+Step 2. New ones are also set by mistake: with $a$ (lost) and $b$ (gained) it settles at $\frac{b}{a+b}$.
+Step 3. So the pattern slowly blurs with age. Steve Horvath took 353 places and from them read off anybody's age to about 4 years, from blood, spit or brain. A clock, but nobody quite knows what makes it tick. Smokers are ahead of theirs.
+### Worked example 4: only one X
+Women have two X chromosomes, men one. Twice the dose would be deadly. So each cell shuts one, at random, at about 100 cells... and all its daughters keep the choice. Chance that a woman has the good copy shut in at least 80% of the cells, if 10 cells found a tissue?
+Step 1. Binomial with $n=10$, $p=\frac12$: 8, 9 or 10 of ten.
+Step 2. $\frac{45+10+1}{1024}=0.0547$.
+Step 3. So some women who carry haemophilia bleed a little more easily themselves. And a tortoiseshell cat shows you the choice on its fur. The shut X is the size of a dot, wrapped in an RNA called *Xist*.
+### Worked example 5: whose copy is it?
+For some hundred genes it matters from which **parent** the copy comes: one is glued shut (*imprinting*). IGF2: only the father's counts. A mouse gets a broken IGF2 from its mother. Small? And from its father?
+Step 1. From the mother: hers is silent anyway: normal size.
+Step 2. From the father: no growth factor: 60% of the weight.
+Step 3. Its own children: half get the broken copy. If the mouse is a mother they are normal, if a father half are small. Mendel's rule holds; only the reading depends on the sender. In humans a missing piece on chromosome 15 leads to Prader–Willi from the father, to Angelman from the mother: two quite different illnesses, the same gap.
+### Worked example 6: hunger that lasts
+Winter 1944/45: the Germans cut off food for the west of the Netherlands: 400 to 800 kcal a day. Children who were in the womb then: at sixty? What does it prove?
+Step 1. If the hunger was early in pregnancy: later more heart disease, more overweight. Compared with their own brothers and sisters.
+Step 2. At IGF2 they had 5% fewer methyl marks (Heijmans, 2008).
+Step 3. Hint: yes. That these marks are the **cause**: not shown. And that it goes on to grandchildren: in plants and worms, yes; in mammals nearly all marks are wiped off twice, in the egg and in the germ cells. Be careful with headlines about "inherited trauma".
+### Worked example 7: jelly
+Queens and workers: same genes. Larvae get royal jelly for all their time, or only three days. Then one switched off the gene *Dnmt3* in ordinary larvae, which sets new methyl marks. What came out?
+Step 1. Without it: 72% became queens (Kucharski, 2008), as if they had had jelly.
+Step 2. So the food seems to act through the marks.
+Step 3. A larger body, 2000 eggs a day, twenty times the life: all of it was already there in the text of every worker. What lies in **your** text that nobody opens?
+### Going deeper: an idea far ahead of its time
+In 1942 Conrad Waddington in Cambridge made up the word *epigenetics*: that which lies upon the genes. He drew a ball at the top of a landscape with valleys that branch. The ball rolls: left skin, right nerve, further down ever finer. Below the landscape he drew ropes that pull it into shape: the genes. It was only a picture. Then Mary Lyon saw spotted mice in 1961 and understood within weeks that one X is shut in each cell. When Denise Barlow in 1991 found the first gene for which it matters whom it is from, hardly anybody believed it. And in 1996 David Allis found that a protein known for years as a gene activator sticks acetyl flags on histones, and all at once the bookmarks had a chemistry. Today the ball rolls uphill in Yamanaka's laboratory, the first patients carry retina made from their own skin, and there are half a dozen cancer medicines that remove bookmarks. For in tumours the wrong pages are glued together: often the brake has no typing error at all. It has just been shut.
+!exam Say on which level: letter changed (mutation), switch thrown (factor), or mark set (epigenetic). Then: does it survive a division? Does it survive a generation?
+>>>
+F: \frac{2G}{4^n} :: how often a word of n letters occurs by chance
+F: \frac{dx}{dt}=\frac{\beta x^2}{K+x^2}-\gamma x :: a gene that calls itself: a switch
+F: \frac{b}{a+b} :: where marks settle that are lost with a and gained with b
+W: "Epigenetics means that what I learn goes to my children." In mammals almost all is wiped.
+W: "Every cell has its own genes." All have all; other ones are read.
+W: Confusing imprinting (which parent) with linkage to X.
+N: [2] How often does a word of 10 letters occur in $6.4\cdot10^9$ (both strands counted)? Give your answer to 3 significant figures. = 6103.52 ~ 6.0
+N: [2] $\frac{6x^2}{8+x^2}=x$, $x>0$: the larger solution? = 4 ~ 0.016
+N: [2] And the watershed? = 2 ~ 0.008
+N: [2] A mark is kept with 98% at each division. Share after 50? Give your answer to 3 significant figures. = 0.36417 ~ 0.0006
+N: [2] After how many divisions is half gone at 95%? Give your answer to 3 significant figures. = 13.5134 ~ 0.06
+N: [2] Lost with 3%, newly set with 1%. Where does the share settle? = 0.25 ~ 0.001
+N: [2] 8 founder cells. Chance that all shut the same X, in per cent? Give your answer to 3 significant figures. = 0.78125 ~ 0.0006
+N: [2] A father mouse with one broken IGF2. What share of his children is small? = 0.5 ~ 0.002
+N: [2] And of a mother mouse with one broken IGF2? = 0 ~ 1e-09
+C: [1] Skin and nerve cells differ in | their DNA | *which genes are read | their age | the number of chromosomes | The same text.
+C: [2] A methyl group on CG mostly means | on | *shut | broken | new | A glued page.
+C: [2] A gene that calls itself up can | never stop growing | *remember a short signal | not be read | mutate | Two valleys.
+C: [2] In a woman's cells one X is | lost | *shut, at random and for good | doubled | broken | Mosaic.
+C: [2] Imprinted genes are read depending on | age | *which parent they come from | the sex of the child | food | The sender counts.
+C: [2] Yamanaka turned skin cells back with | radiation | *four transcription factors | methyl groups | royal jelly | They forgot.
+C: [2] That marks go on to grandchildren is, in mammals, | the rule | *rare, since nearly all are wiped twice | impossible to test | proven for trauma | Careful with headlines.
+X: [2] Expected number of words of $n$ letters in $g$ places? (in g,n) = g/4^n
+X: [2] Settling share for loss $a$ and gain $b$? (in a,b) = b/(a+b)
+Q: [4] How can a cell remember for years that it is a liver cell, although the signals from the embryo have long gone?
++ factors call up their own gene (positive feedback), two stable states :: own|itself|feedback|stable
++ they keep others shut :: other|shut|repress
++ marks on DNA and histones copied at division :: mark|methyl|histone|copied
++ so state goes to daughter cells :: daughter|division|inherit
+A: The factors of the liver switch on their own genes. Once there are enough of them they keep themselves up, and at the same time hold down the programmes of other tissues. On top of that come marks on DNA and histones: open where the liver reads, shut elsewhere. When the cell divides, factors and marks go to both daughters, and the pattern is copied. So the state lasts without the first signal.
+Q: [3] Two identical twins: one has asthma, the other not. Which explanations are there, and how do you tell them apart?
++ different environment :: environment|smoke|infection|food
++ chance / epigenetic marks differ :: chance|epigenetic|marks|methyl
++ new mutation; compare DNA and marks, many pairs :: mutation|compare|sequence|many
+A: They have had different surroundings: an infection, dust, smoke. Chance in development and different marks on the genes play a part; twins drift apart in these with age. More rarely a new mutation has arisen in one of them. To tell them apart one compares the DNA letter by letter, the marks in the same type of cell, and what the two have lived through, and this for many such pairs. With a single pair one cannot say.
+
+
+== ge-5-2
+S: The first human genome took thirteen years and almost three thousand million dollars. Yours takes a day and costs less than a pair of good shoes, or a bit more. In it stand four to five million differences from the reference, and most say nothing at all. A few say something of weight. The difficulty is no longer the reading. It is to know what it means, whom one tells, and whether one wants to know.
+<<<
+## From one letter to one illness
+### Worked example 1: a needle in four million letters
+A child has a rare illness, its parents are healthy. One reads all three genomes. 4 500 000 variants. How does one find the one?
+Step 1. Common ones out (more than 1 in 1000 people): 40 000 are left. Only those that change a protein: 400.
+Step 2. New ones, in neither parent: each of us has about 70 new letters, of which in proteins: $70\cdot0.015=1.05$.
+Step 3. One candidate! This works in about a third of such families, after years of wandering from doctor to doctor. First done in 2009 and 2010; today hospitals do it for ill newborns in under a day.
+### Worked example 2: a father's age
+New mutations: about 1.5 more for each year of the father's age, 0.4 for the mother's. Father 20 or 45: how many more?
+Step 1. $25\cdot1.5=37.5$.
+Step 2. Why? Sperm cells divide all their life, about 23 times a year; egg cells are all there at birth.
+Step 3. On average most are harmless. For a few illnesses (a certain form of dwarfism) the risk of a man of fifty is ten times that of one of twenty; it is still far below 1 in 1000. Risks have two numbers: how many times more, and of what.
+## Many letters, a little each
+### Worked example 3: a score
+!def Polygenic score | $\sum\beta_ig_i$: add up the small effects of thousands of letters. It is spread like a bell.
+For heart disease: per standard deviation the odds rise 1.7 times. Someone lies at +2. The average risk is 10%. Theirs?
+Step 1. Odds $\frac{0.1}{0.9}=0.111$, times $1.7^2=2.89$: 0.321.
+Step 2. Risk $\frac{0.321}{1.321}=24.3$%.
+Step 3. As much as heavy smoking adds. Three of four of them stay healthy nonetheless. It is no oracle; but whoever knows can start early with exercise and statins, and that takes half of the risk away.
+!fig {"t":"chart","x":[-3.4,4.2],"y":[0,0.48],"lx":"score","ly":"how many people","h":240,"xt":[[-2,"-2"],[0,"0"],[2,"+2"]],"c":[{"f":"0.4*exp(-x*x/2)","col":"blue","lab":"stay healthy","at":-1,"dx":-86,"dy":-8},{"f":"0.4*exp(-(x-0.55)*(x-0.55)/2)","col":"red","lab":"become ill","at":1.5,"dx":22,"dy":-14}]} | The two groups overlap almost entirely. A score shifts chances, it does not sort people.
+### Worked example 4: who was asked?
+A score made from 400 000 British people is used in Kuala Lumpur or Nairobi. How well does it work?
+Step 1. The letters measured are mostly only **neighbours** of the right one, inherited together with it.
+Step 2. Which neighbours go together differs from one part of the world to another. So the score explains half as much in East Asia, a quarter in Africa.
+Step 3. Over 80% of all people studied come from Europe, 16% of the world. The gap is not biology. It is who was asked. Whoever wants fair medicine must begin there.
+## Genes and medicines
+### Worked example 5: codeine
+Codeine does nothing until the enzyme CYP2D6 turns it into morphine. 7% of Europeans have none, some 3% have three or four copies. Dose?
+Step 1. Without: no relief at all, whatever the dose.
+Step 2. With four copies: twice as much morphine as usual, and quickly: dangerous. A newborn died in 2005 whose mother had taken a normal dose while breast-feeding.
+Step 3. In East Asia up to 1 in 12 carries HLA-B*15:02; with it the epilepsy drug carbamazepine can loosen the skin. In Taiwan 4877 patients were tested before treatment, and the 372 carriers got something else: cases expected about 10, seen 0 ($e^{-10}=4.54\cdot10^{-5}$ by chance). One drop of blood.
+### Worked example 6: shall I be tested?
+Breast cancer: usual lifetime risk 12%. With BRCA1 65%. 1 in 400 carries it. In someone whose mother has it?
+Step 1. Chance $\frac12$. Risk before the test: $0.5\cdot65+0.5\cdot12=38.5$%.
+Step 2. After it either 65 or 12. The test does not change the risk, it changes what one **knows**.
+Step 3. For BRCA one can do something: scans every year, an operation. For Huntington's one can do nothing so far; only about one in ten of those at risk wants to know. Both are reasonable. And the result also says something about a sister who did not ask.
+### Worked example 7: found by a cousin
+In 2018 a murderer was caught after more than forty years: his DNA from the scene was put into a hobby database for family trees. How few must take part?
+Step 1. A person has about 850 third cousins. Database: 2% of the population.
+Step 2. Expected in it: 17. Chance that none is: $0.98^{850}=3.48\cdot10^{-8}$.
+Step 3. So practically everyone can be found, even if they never spat into a tube. You decide not for yourself alone. (One can still ask oneself whether one is for it: one rapist caught, everyone findable. No formula helps.)
+### Going deeper: the 36 hours at Bermuda
+In February 1996 the heads of the genome laboratories met on Bermuda, in the off season, since it was cheap. John Sulston from Cambridge, son of a clergyman, who had once followed each of the 959 cells of a worm with his own eyes through a microscope, eight hours a day for a year and a half, stood at the whiteboard and wrote: every sequence longer than 1000 letters is to be put on the net, free, within 24 hours. Before any paper, before any patent. He didn't believe that they would agree. They did. Two years later Craig Venter founded a firm and said he would be faster, cheaper, and would patent the more interesting parts. A race began. In June 2000 a doctoral student in Santa Cruz, Jim Kent, who had for four weeks iced his wrists at night so as to be able to go on typing, put the public pieces together on a hundred borrowed computers, three days before the firm had it, and on 7 July the text of man went on the net for all. Half a million million letters were downloaded on the first day. "The human genome", said Sulston, "is not for sale." In 2013 the Supreme Court of the USA held that a gene as it is in nature cannot be patented. The test for BRCA then became a tenth of the price. The last gaps, 8% of the text, were closed only in 2022.
+!exam With every risk: two numbers, relative and absolute. And ask: from whom does the knowledge come, for whom is it meant?
+>>>
+F: \text{odds}'=\text{odds}\cdot r^{z} :: score z, odds ratio r per standard deviation
+F: \text{score}=\sum\beta_ig_i :: many small effects added up
+F: 1-(1-p)^n :: chance that at least one of n relatives is in the database
+W: "Three times the risk" without saying of what.
+W: "I have the gene for heart disease." Many letters, small shifts.
+W: Taking a score made with one group for all.
+N: [2] Odds for a risk of 20%? = 0.25 ~ 0.001
+N: [2] Average risk 5%, odds ratio 2 per SD, score +1. Risk in per cent? Give your answer to 3 significant figures. = 9.52381 ~ 0.006
+N: [2] The same with +3? Give your answer to 3 significant figures. = 29.6296 ~ 0.06
+N: [2] Father 40 instead of 25: how many more new letters at 1.5 a year? = 22.5 ~ 0.09
+N: [2] 60 new letters, 1.5% of them in proteins. Chance of none there (Poisson)? Give your answer to 3 significant figures. = 0.40657 ~ 0.0006
+N: [2] Risk of the carrier 70%, others 10%; the chance to be a carrier is 25%. Risk before the test in per cent? = 25 ~ 0.1
+N: [2] 1% of the people in the database, 200 cousins. Chance that at least one is there? Give your answer to 3 significant figures. = 0.86602 ~ 0.0006
+N: [2] 13 years, $2.7\cdot10^9$ dollars then; today 500 dollars. How many million times cheaper? = 5.4 ~ 0.022
+N: [2] A test rate: expected 12 cases, seen 0. Probability by chance, in $10^{-6}$? Give your answer to 3 significant figures. = 6.14421 ~ 0.006
+C: [1] Most of the 4.5 million variants of a person | make ill | *do nothing noticeable | are new | are deadly | One of a million counts.
+C: [2] To find a new mutation one reads | the child | *child and both parents | the grandmother | a cousin | Then subtract.
+C: [2] A polygenic score says | who falls ill | *how the chances are shifted | which gene is broken | the age | The groups overlap.
+C: [2] Scores made in Europe work worse elsewhere since | people are quite different | *the measured letters are only neighbours of the causes, and the neighbours differ | the machines are | of the climate | And who was asked.
+C: [2] Codeine is dangerous for people with | no CYP2D6 | *many copies of it | blue eyes | asthma in the family only | Too much morphine too quickly.
+C: [2] A test for a gene changes | the risk | *what one knows about the risk | the gene | nothing | On average the risk stays.
+C: [2] The Bermuda rules said | patent first | *publish within 24 hours | keep secret | print in a journal first | Free for all.
+X: [2] New risk with old risk $p$ and odds ratio $r$? (in p,r) = p*r/(1-p+p*r)
+X: [2] Risk before the test with the carrier chance $c$, risk $a$ for carriers and $b$ for others? (in a,b,c) = c*a+(1-c)*b
+Q: [4] A friend wants to send spit to a company "to know what I'll die of". What do you tell them?
++ most illnesses: many genes + life, only chances :: chance|many|lifestyle|not certain
++ some serious single genes; think before if you want to know :: single|BRCA|Huntington|want to know
++ relatives are affected too :: relative|family|sister|cousin
++ data: who keeps, who uses :: data|company|police|sold|privacy
+A: For most illnesses it says only by how much the chance is shifted; way of living and luck count at least as much. For a few single genes it is serious, and then one should think first if one wants to know it and what one would do, best with a genetic adviser. What you learn also concerns your parents and your sister. And the data stay with a company that may be sold. What you once gave away you cannot change like a password.
+Q: [3] Why has the risk to be given in absolute numbers? Use an example.
++ relative depends on the base :: relative|times|base
++ example: 2 times of 1 in 10 000 vs of 10% :: 1 in|of 10|example|2
++ decision depends on absolute gain :: decide|benefit|absolute
+A: "Twice the risk" may mean 2 instead of 1 in 10 000, which one need not worry about, or 20% instead of 10%, which one should act upon. The relative number is the same. For the decision, whether for example to take a tablet with side effects, only the absolute number counts: how many of a hundred people like me are helped, how many harmed?

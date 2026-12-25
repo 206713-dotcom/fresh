@@ -169,3 +169,171 @@ Q: [3] A newspaper writes: "Scan proves: chocolate is like love for the brain." 
 + fMRI shows only a difference in blood flow :: blood|difference|flow
 + how many people, how many tests, corrected? :: people|tests|correct|sample
 A: An area that is active for both chocolate and love is active for many other things as well, so one cannot read a feeling back from it. The scan only shows slightly more blood than in another task. And I would like to know how many people took part and whether the number of tests was corrected for, else it may be a second dead salmon.
+
+== ne-5-1
+S: A monkey gets a drop of juice. In its midbrain a few thousand cells fire. The next day a light goes on before the juice. After a while the cells fire at the **light**, and at the juice: nothing. And if the juice fails to come they fall silent for a moment, exactly then. Engineers who wanted to teach a computer backgammon had, a few years before, written down a formula. It gave the same curve.
+<<<
+## The sum of a surprise
+!def Prediction error | $\delta=r-V$: what I got minus what I expected. Learning: $V\leftarrow V+\alpha\,\delta$, with the learning rate $\alpha$ (Rescorla and Wagner, 1972).
+### Worked example 1: learning by hand
+Reward 10, $V=0$, $\alpha=0.3$. Expected after 1, 2, 3 tries? After $n$?
+Step 1. $V_1=3$; $\delta=7$: $V_2=5.1$; $\delta=4.9$: $V_3=6.57$.
+Step 2. $V_n=10\,(1-0.7^n)$; after 10: $9.72$.
+Step 3. One learns fast at first and then ever less, since the surprise vanishes. Whoever already knows learns nothing. That is why a test with mistakes teaches more than reading a page for the fifth time.
+### Worked example 2: why the bell comes before
+!thm Temporal difference (Sutton and Barto) | $\delta=r+\gamma V(\text{next})-V(\text{now})$. The value runs backwards from the reward to the first sign of it. $\gamma$: how much later counts.
+Light, 3 steps, juice 1. $\gamma=0.9$, all learned. Values? $\delta$ at the light, at the juice, and if none comes?
+Step 1. Before the juice: $V=1$, one step earlier 0.9, then $0.81$; the light: $0.9^3=0.729$.
+Step 2. At the light (nobody expected it): $\delta=+0.73$. At the juice: $1-1=0$.
+Step 3. No juice: $0-1=-1$: the pause. Wolfram Schultz had seen just these three pictures in monkeys. In 1997 Peter Dayan and Read Montague laid the formula beside them. So dopamine does not say "lovely". It says "better than thought".
+!fig {"t":"draw","h":250,"e":["line 60 60 440 60 dim","line 60 130 440 130 dim","line 60 200 440 200 dim","path 60 60 330 60 336 26 344 60 440 60 red","path 60 130 150 130 156 98 164 130 440 130 red","path 60 200 150 200 156 168 164 200 330 200 334 214 350 214 354 200 440 200 red","dash 156 20 156 222 blue","dash 336 20 336 222 gold","text 156 240 blue |light","text 336 240 gold |juice","text 400 46 ink |new","text 400 116 ink |learned","text 402 186 ink |juice fails"]} | Firing of dopamine cells. The surprise moves from the juice to the light. If the juice fails, a gap.
+### Worked example 3: blocked
+A bell already means food. Now bell **and** light, then food. What does the animal learn about the light?
+Step 1. $V=V_{\text{bell}}+V_{\text{light}}=1+0$; reward 1; $\delta=0$.
+Step 2. Nothing! Though light and food came together a hundred times (Kamin, 1969).
+Step 3. So it is not about being together, but about **news**. The same with you: what a teacher says that you already expected does not go in.
+## Choosing
+### Worked example 4: how brave?
+!thm Softmax | $P(A)=\frac{1}{1+e^{-\beta(V_A-V_B)}}$. $\beta$ large: always the better one; small: tries things out.
+$V_A=6$, $V_B=4$. $\beta=0.5$ and 3?
+Step 1. $\frac{1}{1+e^{-1}}=0.731$.
+Step 2. $\frac1{1+e^{-6}}=0.998$.
+Step 3. Young people have, measured in many experiments, a smaller $\beta$: they choose worse, and find out more. If the world changes, that is an advantage.
+### Worked example 5: too little
+In Parkinson's disease dopamine cells die. A task: choose between symbols which mostly bring gain (A, 80%) and which mostly loss (B, 80%). Patients without their medicine, with it?
+Step 1. Good surprises raise dopamine, bad ones make a gap. Without medicine there is little to raise: they learn badly from gain and well from loss: they avoid B.
+Step 2. With L-dopa the level is high **all the time**: the gap is filled up: they learn from gain and hardly from loss (Frank, 2004).
+Step 3. Some patients begin to gamble under certain medicines, people who had never been in a casino. If the gap is missing, losing doesn't hurt. When the dose goes down it stops. That is worth knowing before one calls somebody weak in character.
+### Worked example 6: a drug that cheats the formula
+Cocaine sets free dopamine directly, whatever is expected: $\delta\ge D$ always. What becomes of $V$?
+Step 1. Normally $V$ grows until $\delta=0$. Here $\delta$ never gets to 0: $V\leftarrow V+\alpha D$ at each dose: without limit.
+Step 2. With $\alpha=0.1$, $D=2$: after 100 doses $V=20$, and everything else, food, friends, is at 1.
+Step 3. (Redish, 2004; a model, not the whole truth.) *Wanting* grows, *liking* falls. Slot machines get near this without any substance: a reward that can never be foretold never stops surprising. Likes on a telephone, too, come at irregular times.
+### Worked example 7: waiting for the marshmallow
+10 now, or 20 in a month? And 10 in a year or 20 in 13 months? Most people take the 10 first, then the 20. With $V=\frac{A}{1+kt}$, $k=1.5$ per month.
+Step 1. $10$ against $\frac{20}{2.5}=8$: now.
+Step 2. $\frac{10}{1+18}=0.53$ against $\frac{20}{1+19.5}=0.976$: the 20.
+Step 3. So one is **two** people: the wise one in January, the weak one in the evening. Whoever knows it binds oneself: savings that go off by themselves, the telephone in another room. The exponential $e^{-kt}$ of economics never changes its mind; we do.
+### Going deeper: the man who felt nothing
+In 1954 James Olds and Peter Milner in Montreal wanted to put a wire into the brain of a rat, missed their aim, and the rat kept going back to the corner where it had had the current. They gave it a lever. It pressed two thousand times an hour, and forgot to eat. "Pleasure centre" stood in the newspapers. For forty years dopamine was the stuff of happiness. Then Kent Berridge at Michigan did something simple: he watched rats' faces. A rat with sugar on its tongue licks its lips, as babies do. He destroyed almost all dopamine cells. The rats would starve before a full bowl. But if one put sugar on their tongue: they licked their lips just as happily. They still **liked** it. They no longer **wanted** it. He had expected the opposite and for a while no one believed him. Between 1917 and 1927 a sleeping sickness had left thousands of people who sat motionless like statues for decades. In 1969 a young doctor in the Bronx, Oliver Sacks, gave them L-dopa. They got up, sang, asked after friends long dead. For some weeks. Then it became too much, with tics and frenzy, and most sank back. Some told him that they had seen everything all those years. They had only not been able to want anything.
+!exam Always write down $\delta=r-V$. Where is it above zero, where below, where zero? Learning is only where it is not zero.
+>>>
+F: \delta=r+\gamma V'-V :: better or worse than thought
+F: V\leftarrow V+\alpha\delta :: learning from the error
+F: P(A)=\frac1{1+e^{-\beta(V_A-V_B)}} :: choosing, more or less strictly
+F: V=\frac{A}{1+kt} :: how later becomes less, in people
+W: "Dopamine = happiness." It drives wanting and learning.
+W: "Rewards must be large." They must surprise.
+W: "Two things come together, so we learn they belong together." Not if there is no news.
+N: [2] $V=4$, $r=10$, $\alpha=0.5$. New $V$? = 7 ~ 0.028
+N: [2] $V=8$, no reward, $\alpha=0.25$. New $V$? = 6 ~ 0.024
+N: [2] $\alpha=0.2$, from 0 towards 100. Value after 5 rewards? Give your answer to 3 significant figures. = 67.232 ~ 0.06
+N: [2] $\gamma=0.8$, reward 1 in 2 steps. Value now? = 0.64 ~ 0.0026
+N: [2] $r=0$, $\gamma V'=3.6$, $V=3$. $\delta$? = 0.6 ~ 0.0024
+N: [2] $\beta=1$, $V_A-V_B=2$. $P(A)$? Give your answer to 3 significant figures. = 0.880797 ~ 0.0006
+N: [2] $A=30$, $k=0.5$ per week, 4 weeks. Worth now? = 10 ~ 0.04
+N: [2] For which wait in months are 20 later as good as 10 now, with $k=1.5$? Give your answer to 3 significant figures. = 0.666667 ~ 0.0006
+N: [2] Two signs, together $V=0.6+0.2$, reward 1, $\alpha=0.5$. By how much does each rise? = 0.1 ~ 0.0004
+C: [1] After learning, the dopamine cells fire at | the juice | *the sign that foretells it | nothing | night | The surprise wanders forward.
+C: [2] If an expected reward fails to come, they | fire more | *fall silent for a moment | fire as ever | die | δ is negative.
+C: [2] Blocking shows that learning needs | much time | *surprise | pain | sugar | The light told nothing new.
+C: [2] With a small β one | always takes the best | *often tries other things | never chooses | chooses faster | Explore.
+C: [2] Rats without dopamine | dislike sugar | *still like it but do not go and get it | eat more | sleep | Wanting and liking are two things.
+C: [2] Rewards that come at random are so catching since | they are large | *they never cease to surprise | they are free | they are seldom | δ does not go to zero.
+C: [2] One who takes 10 now but 20 in 13 months discounts | exponentially | *hyperbolically | not at all | linearly | He changes his mind.
+X: [2] Value after $n$ rewards of size $r$ with the learning rate $a$, from 0? (in a,n,r) = r*(1-(1-a)^n)
+X: [2] Value of $a$ after the time $t$ with the impatience $k$? (in a,k,t) = a/(1+k*t)
+Q: [4] Explain with the prediction error why a pupil who gets a sweet for each right answer soon no longer cares.
++ first unexpected, large error :: surprise|unexpected|first|large
++ learned: expected = got, error zero :: expected|zero|used to
++ no sweet: negative, disappointment :: missing|negative|disappoint|without
++ varying praise / progress works longer :: vary|sometimes|unexpected|progress
+A: The first sweet is a surprise: the error is large, and something is learned. Soon the pupil expects it, reward and expectation are equal, the error is zero, and nothing drives any more. If it fails to come once the error is even negative: worse than before. Praise that comes unexpectedly and for something of substance surprises for longer; and best of all is noticing that one can do more than one thought.
+Q: [3] In what way did an idea from computer science help to understand the brain?
++ TD learning written for machines :: temporal|TD|machine|computer|formula
++ same signal seen in dopamine cells :: dopamine|cells|same|Schultz
++ explained shift and gap, made predictions testable :: explain|shift|gap|predict
+A: To teach machines, a rule was written down in which value runs back from the reward to earlier signs, driven by the difference between expectation and what came. The recordings of dopamine cells had puzzled people: why do they fire at the light and not at the juice, why the gap? The rule foretold precisely these three patterns. So one had not only a picture but a formula that could be tested.
+
+
+== ne-5-2
+S: You hear three words a second. For each you have to find the right one among some fifty thousand, in a quarter of a second, while the next is already on its way. No gaps between them: they are only in your head. At the age of three, a child who cannot tie its shoes can do it, without a single lesson. A few centimetres of cortex on the left side, and in most people we know since one day in April 1861 where to look.
+<<<
+## From sound to words
+### Worked example 1: b or p?
+Say "ba" and "pa". The only difference is when the voice begins after the lips open: 0 ms or 60 ms. A computer makes steps in between. What does one hear at 20, at 30 ms?
+Step 1. Not "a bit more p". Up to 25 ms: b. From 30 ms on: p. Between: it flips.
+Step 2. Two sounds 20 ms apart on the same side of the border one can hardly tell apart; across it at once. *Categorical* perception.
+Step 3. Babies of a month can hear **all** such borders of all languages. At ten to twelve months only those of their own. Japanese babies lose r and l. Not: they learn to hear. They learn what to ignore.
+### Worked example 2: how does a baby find words?
+Eight-month-old babies hear two minutes of "bidakupadotigolabubidaku…", without pause or stress (Saffran, 1996). Three-syllable words, each followed by one of the three others. What could tell them the borders?
+Step 1. Within a word: after "bi" always "da": chance 1. At its end: after "ku" one of three: $0.333$.
+Step 2. They listen longer to "non-words" across the borders: these surprise them.
+Step 3. So they had counted. Two minutes were enough. With English "pretty baby": after "pre" comes "ty" in 80%, after "ty" comes "ba" in 0.03%. Language begins as statistics.
+### Worked example 3: what comes next?
+!def Surprisal | $-\log_2p(\text{word}\mid\text{so far})$ in bits.
+"He spread the warm bread with …" *butter* ($p=0.8$), *jam* (0.05), *socks* ($10^{-5}$). Bits? What does the brain do?
+Step 1. $-\log_20.8=0.32$; $-\log_20.05=4.32$; $16.6$.
+Step 2. With *socks*, 400 ms after it, a wave of some microvolts, negative: the **N400** (Kutas and Hillyard, 1980). The larger the surprisal the larger the wave.
+Step 3. So you are always guessing ahead. Reading time grows straight with the bits, some 4 ms for each. And today's language models make good forecasts of the size of the wave: they guess as well. Whether they understand is another question.
+!fig {"t":"chart","x":[0,760],"y":[-3.4,6.4],"lx":"ms after the word","ly":"negative upwards, µV","h":250,"xt":[[200,"200"],[400,"400"]],"c":[{"f":"1.6*exp(-(x-110)^2/1400)-2*exp(-(x-200)^2/2600)+0.6*exp(-(x-400)^2/9000)","col":"blue","lab":"butter","at":400,"dx":-22,"dy":-8},{"f":"1.6*exp(-(x-110)^2/1400)-2*exp(-(x-200)^2/2600)+5.4*exp(-(x-400)^2/9000)","col":"red","lab":"socks","at":450,"dx":14,"dy":-4}]} | The same sentence, two endings. 400 ms after the wrong word the brain raises an eyebrow.
+## Where is it?
+### Worked example 4: "tan"
+A patient could say only "tan", but understood everything. Another speaks fluently, and it makes no sense. Where is it broken?
+Step 1. Paul Broca, 1861: after the death of the first: a hole at the left front. Speaking.
+Step 2. Carl Wernicke, 1874: left, further back at the top of the temple: understanding, and choosing words.
+Step 3. If only the cable between them is torn: understands, speaks fluently, cannot **repeat**. Wernicke foretold this case before anyone had it. Today one knows that the picture is too simple: larger areas, two paths, one for "what does it mean" and one for "how do I say it". But as a first map it is still in use.
+### Worked example 5: is it always left?
+Before an operation one side is put to sleep for minutes (Wada). Speech on the left in 96% of right-handers, 70% of left-handers, 10% of people are left-handed. Someone has speech on the right. How likely left-handed?
+Step 1. (Of the left-handers' 30% half have it right, half on both sides: 15%.) Right-handers: 4%.
+Step 2. $\frac{0.1\cdot0.15}{0.1\cdot0.15+0.9\cdot0.04}=0.294$.
+Step 3. Signers who are deaf have a stroke at the left front and lose **signing**, though their hands move well. So this place is not for sounds, nor for the mouth. It is for language.
+### Worked example 6: is there a door that shuts?
+Second language; how well at the end? Learned from the age of 3, 10, 20? In a study with 670 000 people online (2018) the talent for grammar held until about 17.4 and then fell. Does that mean: too late?
+Step 1. Accent: hardly ever perfect if one begins after 10 or so.
+Step 2. Words: no limit at any age; one learns about one a day all one's life.
+Step 3. Grammar: slower, not impossible. Whoever hears **no** language at all until twelve never gets it fully: deaf children who are kept from sign language are robbed of something. The first language must come early. Which one does not matter.
+### Worked example 7: reading is stolen
+Writing is 5400 years old: too short for evolution. And yet all who read have a small region at the same place on the left below, 4 mm this way or that. Why?
+Step 1. It lies between seeing and speaking and before that recognises faces and corners of things.
+Step 2. Stanislas Dehaene: reading **recycles** it. In people who learn to read as adults the faces move over to the right a little.
+Step 3. Junctions like T, L, Y, on which this place is keen, are found in all scripts, equally often as in pictures of nature. Our brain was not fitted to writing. Writing was fitted to the brain. Mirror writing in children: the region had learned that a tiger from the left is a tiger from the right too. b and d are against its nature.
+### Going deeper: the children of Managua
+Before 1977 there was no school for the deaf in Nicaragua. Each child lived alone with its hearing family, with a few gestures of its own. Then a school was opened, and after the revolution of 1979 it had four hundred children. The teachers wanted to teach them to read lips and spell with their fingers. It failed. But in the yard and in the bus something went on between the children which the teachers did not understand. In 1986 the ministry asked an American linguist, Judy Kegl, to come and see. She found that the older ones had put their gestures together to a kind of common makeshift. And the **little ones**, who came at four or five and saw it, had made something else of it: with verbs that agree, with places in the air for who does what to whom, with sentences inside sentences. Nobody had shown them that, for there was nobody. Within some ten years a language with grammar had come into being, and there were tapes of it. Ann Senghas later showed that each new class of small children made it more regular still. A man who rolls down a hill: the older ones show it in one picture, as it is. The little ones break it up: *roll*, *down*. That is what language is. Not for the first time children had done what no academy can.
+!exam Ask on which level: sound (b or p), word (which one, how likely), sentence (who does what). And with a patient: understand, speak, repeat?
+>>>
+F: -\log_2p :: surprise of a word in bits
+F: p(\text{B}\mid\text{A})=\frac{\#(AB)}{\#A} :: how a baby finds the borders of words
+F: \text{N400}\propto-\log_2p :: about 400 ms after the word that does not fit
+W: "There are pauses between the words." Look at the sound curve: there are not.
+W: "Broca's area makes sounds." It is needed for signing too.
+W: "Children learn by being corrected." They are hardly ever corrected in grammar.
+N: [2] $p=0.25$. Surprisal in bits? = 2 ~ 0.008
+N: [2] $p=0.01$? Give your answer to 3 significant figures. = 6.64386 ~ 0.006
+N: [2] "New" 2000 times, "New York" 500 times. $p(\text{York}\mid\text{New})$? = 0.25 ~ 0.001
+N: [2] At 4 ms a bit: how many ms longer does one read a word with $p=\frac1{1024}$ than one with $\frac12$? = 36 ~ 0.14
+N: [2] 3 words a second. How many in a lecture of 45 minutes? = 8100 ~ 32.0
+N: [2] Four made-up words in random order without repeats: chance of a given word following? Give your answer to 3 significant figures. = 0.333333 ~ 0.0006
+N: [2] 60 000 words known at 20, learned from the age of 1: how many a day? Give your answer to 3 significant figures. = 8.65177 ~ 0.006
+N: [2] Speech on the right in 15% of left-handers (10% of people), in 4% of the others. In what share of all people? = 0.051 ~ 0.0002
+N: [2] A sentence with 5 words of 2, 3, 1, 4 and 2 bits. Its probability is 1 in …? Give your answer to 3 significant figures. = 4096.0 ~ 6.0
+C: [1] Between b and p in hearing there is | a gradual change | *a sharp border | no difference | a pause | Categorical.
+C: [2] Babies of one month can tell apart | nothing | only their own sounds | *the sounds of all languages | only vowels | Later they lose some.
+C: [2] Babies find the borders of words by | pauses | *how surely one syllable follows another | the dictionary | loudness only | They count.
+C: [2] The N400 is large at words that are | loud | *unexpected | long | written | Socks on bread.
+C: [2] One who understands and speaks but cannot repeat has damage in | the ear | *the link between the two areas | Broca's area | the tongue | Foretold by Wernicke.
+C: [2] Deaf signers with a stroke at the left front | can sign as ever | *can no longer sign well | hear better | lose their sight | Language, not sound.
+C: [2] The Nicaraguan sign language was made above all by | teachers | *small children | the ministry | parents | More regular in each class.
+X: [2] Share of people with speech on the right: $l$ left-handers with $a$, the others with $b$? (in a,b,l) = l*a+(1-l)*b
+X: [2] Probability of a word with $s$ bits? (in s) = 2^(-s)
+Q: [4] What speaks for it that language is laid down in the human brain, and what for it that it is learned?
++ laid down: same areas, also in signing; all children same steps; Nicaragua :: same|area|all children|Nicaragua|invent
++ learned: which language depends on surroundings; statistics :: which language|surroundings|statistic|hear
++ early time matters :: early|critical|age
++ both: prepared to learn :: both|prepared|ready
+A: For "laid down" speaks that in almost all people it is the same areas on the left, whether they speak or sign, that all children go through the same steps without lessons, and that deaf children in Nicaragua made a grammar by themselves. For "learned" speaks that each child gets exactly the language around it, counting which syllables go together, and that without any language in early years it never comes fully. So both: the brain is prepared to learn a language, and needs one in time.
+Q: [3] Why do small children often write letters the wrong way round, and why is this no cause for worry?
++ recognising things regardless of side :: mirror|both sides|left or right|same thing
++ region recycled for reading, must unlearn :: recycle|unlearn|region|learn
++ normal until about 8 :: normal|goes|7|8|time
+A: For millions of years it was useful that a thing seen from the left and from the right is taken for the same. The place in the brain that learns to read had just this habit. With letters it has to unlearn it, as b and d differ only in that. This takes time, and until about the age of seven or eight mirror writing is quite normal. It has nothing to do with being clever.

@@ -168,3 +168,173 @@ Q: [3] Why does a sun cream protect you although it lets visible light through?
 + they swallow it and turn it into heat :: heat|swallow|absorb
 + visible photons are too small for this step :: visible|too small|not fit|less energy
 A: The molecules of the cream have electron steps of just the size of UV photons, so they swallow them, and give the energy away as a little heat. Photons of visible light carry less energy. They do not fit any step and pass through, so the cream looks clear.
+
+== pc-5-1
+S: Iron burns only as a sponge, not as a nail. Flour is harmless in a bag and explodes in a cloud. The air in a car's exhaust gets clean in a tenth of a second, on a gram or two of metal that you could hide under a fingernail. In all these cases it is the same: chemistry between solid and gas happens on the surface only. So the art is to have much surface. A sugar cube of active carbon has as much as a football field.
+<<<
+## Much outside for little inside
+### Worked example 1: cut it up
+1 cm³ of platinum, cut into cubes of side 3 nm. Surface? What share of the atoms lies outside?
+Step 1. Surface per volume of a cube: $\frac6a$. $\frac6{3\cdot10^{-9}}\cdot10^{-6}=2000$ m²; before: 6 cm².
+Step 2. A platinum atom is 0.28 nm wide: about 11 in each edge: outside $1-\left(\frac9{11}\right)^3=0.452$.
+Step 3. So in a nail one atom in ten million works, in the catalyst almost every second one. A catalyst that has been too hot, whose little lumps have run together, is dead though it still weighs the same.
+!thm Langmuir (1916) | Molecules sit on $N$ places, one on each. Sticking: $k_ap(1-\theta)$, leaving: $k_d\theta$. In balance $\theta=\frac{Kp}{1+Kp}$, $K=\frac{k_a}{k_d}$.
+### Worked example 2: a layer builds up
+$K=0.5$ per kPa. Covered at 1, 2, 10 kPa?
+Step 1. $\frac{0.5}{1.5}=0.33$; $\frac12$; $\frac5{6}=0.833$.
+Step 2. First each molecule finds a place, later only gaps. At $p=\frac1K$: half.
+Step 3. The same formula stands for oxygen on myoglobin and for enzymes (Michaelis). Whoever has a fixed number of chairs gets this curve.
+!fig {"t":"chart","x":[0,12],"y":[0,1.18],"lx":"pressure in kPa","ly":"share covered","h":235,"yt":[[0.5,"½"],[1,"1"]],"xt":[[2,"2"],[10,"10"]],"c":[{"f":"0.5*x/(1+0.5*x)","col":"red","lab":"K = 0.5","at":7,"dx":0,"dy":22},{"f":"3*x/(1+3*x)","col":"blue","lab":"K = 3: sticks better","at":3.4,"dx":16,"dy":20},{"f":"1","col":"dim","dash":1}],"pts":[{"x":2,"y":0.5,"col":"gold"}]} | Chairs fill up. At p = 1/K half of them are taken.
+### Worked example 3: measure a football field
+How does one measure the surface of a powder? Lay nitrogen on it at 77 K. One gram takes up 230 cm³ (0 °C, 1 bar: 22.7 l/mol) for the first layer. One N₂ covers 0.162 nm².
+Step 1. $\frac{0.230}{22.7}=0.01013$ mol: $6.1\cdot10^{21}$ molecules.
+Step 2. Times $1.62\cdot10^{-19}$: $988$ m².
+Step 3. (Brunauer, Emmett, Teller, 1938. With 77 K several layers form; their formula finds the first.) The record holds a cage-like stuff of zinc and organic struts with 7000 m² a gram: a sugar cube with the area of a football pitch. People want to keep hydrogen in it.
+## The meeting place
+### Worked example 4: two on one floor
+CO and O on platinum: rate $\propto\theta_{\text{CO}}\,\theta_{\text O}$, both want the same places. What happens with ever more CO?
+Step 1. $\theta_A\theta_B=\frac{K_Ap_A\,K_Bp_B}{(1+K_Ap_A+K_Bp_B)^2}$.
+Step 2. Little CO: more helps. Much CO: it takes all places, no oxygen lands: rate $\propto\frac1{p_{\text{CO}}}$. The most at $K_Ap_A=1+K_Bp_B$: half and half.
+Step 3. A cold car: CO sticks so tightly that the catalyst is choked. Only at 250 °C do enough leave ("light-off"). So most of the dirt of a drive comes out in the first two minutes. Not too weak, not too tight: this is **Sabatier's rule**, and why it is platinum and not iron or gold.
+### Worked example 5: how much faster?
+A catalyst lowers the hill from 200 to 100 kJ/mol. At 600 K?
+Step 1. $e^{\frac{100\,000}{8.314\cdot600}}=5.08\cdot10^8$.
+Step 2. Instead of ten years: a second.
+Step 3. The balance does not move: the way back becomes quicker by just as much. Gerhard Ertl showed step by step how N₂ falls apart on iron: that is the slow part of the ammonia which feeds half of humanity. Nobel Prize on his 71st birthday, 2007.
+## Between dissolved and not
+### Worked example 6: why does milk stay milk?
+Fat droplets of 1 µm should clump together. Why not?
+Step 1. All attract each other (van der Waals): $-\frac{A\,r}{12d}$ for two balls. At 1 nm with $A=5\cdot10^{-21}$, $r=0.5$ µm: $\frac{5\cdot10^{-21}\cdot5\cdot10^{-7}}{1.2\cdot10^{-8}}=50.6\ kT$. That holds.
+Step 2. But all carry the **same charge**, and a cloud of ions about them pushes away. The cloud's thickness is $\frac{0.304}{\sqrt c}$ nm ($c$ in mol/l).
+Step 3. Salt or acid makes it thin: in 0.001 mol/l 9.6 nm, in the sea (0.7) $0.363$ nm: now they get near enough and stick. So milk curdles with lemon, and so the Nile and the Mississippi drop their mud exactly where they come to the sea. That is a delta.
+### Worked example 7: a wall against burning
+Why does flour dust explode, and how fast does a grain burn?
+Step 1. Rate $\propto$ surface, content $\propto$ volume: time $\propto r$ (if the surface decides), $r^2$ if the oxygen has to wander in.
+Step 2. From 5 mm to 50 µm: a hundred times smaller, 100 to 10 000 times quicker: hours become seconds.
+Step 3. In 1878 the largest mill in the world blew up in Minneapolis, 18 dead, five more mills with it. Since then dust is sucked away. A spoon of flour, blown over a candle, please only in the video.
+### Going deeper: the lady with the bowl
+Agnes Pockels in Brunswick had wanted to study physics, but girls were not admitted. From eighteen on she kept house for her ill parents. Doing the dishes in 1880 she noticed that grease changes how water holds a thread or a button. She built a trough out of a tin, with a strip of tin across it to push the skin together, and a button on a balance to measure how hard the surface pulls. For ten years she measured in the kitchen: from a certain area on, the pull suddenly changes. That is where the molecules touch each other: a layer **one** molecule thick. She got no answer from the professor in Göttingen. Then she read that Lord Rayleigh in England was working on the same, and wrote to him in January 1891, twelve pages in German. "My lord, will you kindly excuse my venturing to trouble you with a German letter on a scientific subject?" His wife translated. He sent it to Nature with the request to print it all. Irving Langmuir improved the trough in 1917, with it he found that oil molecules stand upright side by side on the water, and in 1932 he got the Nobel Prize for surface chemistry. The trough bears his name to this day. In the same year Agnes Pockels, at seventy, got an honorary doctorate. When she was asked about her work she said that she had later had to look after the family, and hardly had time.
+!exam Surface or volume? Then: how many places, how many taken? A catalyst changes the time, never the balance.
+>>>
+F: \theta=\frac{Kp}{1+Kp} :: Langmuir: share of places taken
+F: \frac{A}{V}=\frac6a :: surface of cubes of side a (balls: 3/r)
+F: \lambda_D=\frac{0.304\ \text{nm}}{\sqrt c} :: how far a charge reaches in salt water
+W: "A catalyst shifts the balance." It gets there sooner, both ways.
+W: "The tighter it sticks, the better." Then nothing leaves.
+W: "Colloids are solutions." They are bits that only do not dare to clump.
+N: [2] $K=2$ per kPa, $p=3$ kPa. Share covered? Give your answer to 3 significant figures. = 0.857143 ~ 0.0006
+N: [2] $\theta=0.8$ at 4 kPa. $K$ per kPa? = 1 ~ 0.004
+N: [2] Balls of radius 5 nm: surface in m² per cm³? = 600 ~ 2.4
+N: [2] $K=0.25$ per kPa. Pressure for half cover, in kPa? = 4 ~ 0.016
+N: [2] A gram takes 0.004 mol of N₂ in one layer. Surface in m²? Give your answer to 3 significant figures. = 390.235 ~ 0.6
+N: [2] The hill falls by 50 kJ/mol at 500 K. How many hundred thousand times quicker? Give your answer to 3 significant figures. = 1.6736 ~ 0.006
+N: [2] $\lambda_D$ in 0.01 mol/l, in nm? = 3.04 ~ 0.012
+N: [2] $K_Ap_A=1$, $K_Bp_B=1$. $\theta_A\theta_B$? Give your answer to 3 significant figures. = 0.111111 ~ 0.0006
+N: [2] 1 g of a stuff with 7000 m². How many tennis courts of 261 m²? Give your answer to 3 significant figures. = 26.8199 ~ 0.06
+C: [1] Reactions of a solid with a gas happen | within | *on the surface | above it | in the dark | So make it large.
+C: [2] In Langmuir's picture each place holds | many | *one molecule | two | none | One chair, one guest.
+C: [2] A catalyst that has been overheated is bad since | it burned | *its grains have grown together: less surface | it is dirty | it is lighter | Same weight, fewer places.
+C: [2] Too much CO chokes the catalyst as | it is poisonous to us | *it takes the places the oxygen needs | it burns | it cools | It cannot meet anyone.
+C: [2] Sabatier: the best catalyst binds | not at all | as tightly as possible | *neither too weakly nor too tightly | only oxygen | A guest should come and go.
+C: [2] Rivers drop their mud at the sea since the salt | is heavy | *thins the charge clouds that keep the grains apart | is cold | dissolves mud | Then they clump.
+C: [2] Agnes Pockels measured | the weight of soap | *how the surface pulls when a film is pushed together | the heat of water | light | With a button.
+X: [2] Pressure for the cover $q$ with the constant $k$? (in k,q) = q/(k*(1-q))
+X: [2] Surface of $v$ cubic metres cut into balls of radius $r$? (in r,v) = 3*v/r
+Q: [4] Why does a car's catalyst need precious metal, a honeycomb and warmth?
++ metal binds CO and O2 neither too tightly nor weakly, O2 split :: bind|tight|split|platinum
++ tiny grains on honeycomb: large surface :: surface|tiny|grains|honeycomb
++ gas passes easily :: pass|through|flow|contact
++ warm: CO leaves, places free, rate up :: warm|leave|free|hot|places
+A: The molecules have to land on the surface, fall apart, and leave again. Platinum and its relatives bind them just tightly enough. As only the outermost atoms work, the metal is spread in grains of a few nanometres over a honeycomb, which gives much surface and lets the gas through. In the cold CO sits on all the places and does not go. Only from about 250 °C on are there free places for oxygen, and then it works.
+Q: [3] Somebody claims to have a catalyst that turns water into hydrogen and oxygen without energy. What do you say?
++ catalyst does not change balance / free energy :: balance|equilibrium|free energy
++ lies on the side of water by 237 kJ/mol :: 237|water|uphill
++ only lowers hill, energy must be supplied :: energy|supply|hill|light|current
+A: That cannot be. A catalyst lowers only the hill between, for both directions, not the difference in height. Water lies 237 kJ/mol below hydrogen and oxygen, so this energy has to be supplied, by current or light. A good catalyst can see to it that not much more than this is needed. Without a supply it would rather make water out of the gases.
+
+
+== pc-5-2
+S: Tell me how a single molecule looks: how heavy it is, how long, how stiff. From this I will tell you how much heat a kilogram of it takes, how much disorder it has, and how far a reaction goes. Without a test tube. Only by counting. It sounds boastful, but it works to three digits, and it was done as early as 1912 for mercury vapour. The trick is a sum over all states, and it has a German name that nobody translates properly.
+<<<
+## The sum over states
+!def Partition function | $q=\sum_ig_i\,e^{-E_i/kT}$: roughly, how many states a molecule can **reach** at this temperature. ($Z$, from *Zustandssumme*.) Share in the state $i$: $\frac{g_ie^{-E_i/kT}}q$.
+### Worked example 1: two levels
+Ground state, and one at 2.0 kJ/mol. At 300 K: $q$? Who sits above?
+Step 1. $kT$: $RT=2.494$ kJ/mol. $q=1+e^{-0.802}=1.45$.
+Step 2. Above: $\frac{0.448}{1.448}=0.310$.
+Step 3. Cold: $q\to1$, one state. Hot: $q\to2$, both. Never more above than below, however hot it is.
+### Worked example 2: turning
+A molecule turns with $E_J=BJ(J+1)$, $g_J=2J+1$. CO: $B=1.93$ cm⁻¹, 298 K ($kT=207$ cm⁻¹). How many states?
+Step 1. Many, close together: sum → integral: $q_{\text{rot}}=\frac{kT}{\sigma B}=\frac{207.1}{1.93}=107$.
+Step 2. $\sigma$: how often it looks the same in one turn. N₂: 2, methane: 12, benzene: 12.
+Step 3. Most sit not at $J=0$ but at $J\approx\sqrt{\frac{kT}{2B}}-\frac12=7$. From the brightness of the lines in a spectrum one reads the temperature: of a flame, of an interstellar cloud, of the air on Mars.
+!fig {"t":"chart","x":[0,24],"y":[0,0.23],"lx":"J","ly":"share of CO","h":235,"xt":[[7,"7"],[14,"14"],[21,"21"]],"c":[{"f":"(2*x+1)*exp(-1.93*x*(x+1)/207.1)/107.6","col":"red","lab":"298 K","at":12,"dx":10,"dy":-10},{"f":"(2*x+1)*exp(-1.93*x*(x+1)/34.8)/18.4","col":"blue","lab":"50 K","at":3.4,"dx":14,"dy":-4}],"pts":[{"x":6.8,"y":0.0818,"col":"gold"}]} | More places higher up, less courage to go there: between, there is a hump. It tells the temperature.
+### Worked example 3: shaking
+Vibration: $q_{\text{vib}}=\frac1{1-e^{-h\nu/kT}}$. N₂: 2359 cm⁻¹; I₂: 215 cm⁻¹. At 298 K?
+Step 1. N₂: $e^{-11.4}=1.1\cdot10^{-5}$: $q=1.00001$. It does not vibrate: frozen.
+Step 2. I₂: $e^{-1.038}=0.354$: $q=1.55$.
+Step 3. So air has $C_V=\frac52R$ and not $\frac72R$. For fifty years before quantum physics that was the great scandal: Maxwell called it "the greatest difficulty yet encountered". Kelvin saw in it one of two clouds over physics. It was the first of the two to rain quanta.
+## Everything from q
+!key $U=NkT^2\frac{\partial\ln q}{\partial T}$, $\ S=\frac UT+Nk\ln\frac{q}{N}+Nk$ (gas), $\ G-H_0=-NkT\ln\frac{q}{N}$.
+### Worked example 4: the entropy of argon, from nothing
+!thm Sackur and Tetrode (1912) | $S_m=R\left[\ln\left(\frac{(2\pi mkT)^{3/2}}{h^3}\,\frac{kT}p\right)+\frac52\right]$.
+Argon, 40 u, 298 K, 1 bar?
+Step 1. $\frac{(2\pi mkT)^{3/2}}{h^3}=2.47\cdot10^{32}$ per m³; $\frac{kT}p=4.11\cdot10^{-26}$ m³.
+Step 2. Product $1.02\cdot10^7$, $\ln=16.13$, $+2.5$: $S=8.314\cdot18.63=155$ J/(mol K).
+Step 3. Measured, by warming argon from 0 K and adding $\frac{C}{T}$: 154.8. Exactly. And in this formula stands $h$! Otto Sackur and Hugo Tetrode found with it in 1912 that Planck's constant hides in the vapour pressure of mercury.
+### Worked example 5: disorder that stays
+CO at absolute zero should have the entropy 0. Measured: 4.6 J/(mol K). Why?
+Step 1. In the crystal each molecule can lie as CO or OC. They look nearly alike to it.
+Step 2. $2^N$ arrangements: $S=R\ln2=5.76$ J/(mol K); a little less, as some do turn round.
+Step 3. Ice: each O has four neighbours, two hydrogens near, two far. Linus Pauling simply counted: $\left(\frac32\right)^N$ arrangements: $R\ln1.5=3.37$. Measured: 3.4. Counting works even where nobody can look.
+### Worked example 6: how far does it go?
+Isotope exchange $\text H_2+\text D_2\rightleftharpoons2\,\text{HD}$ at high temperature. $K$?
+Step 1. Energies almost equal. What decides is the symmetry: $\sigma=2$ for H₂ and D₂, 1 for HD.
+Step 2. $K\approx\frac{(1/1)^2}{\frac12\cdot\frac12}=4$ (times a mass factor 1.06 and a bit of zero-point energy).
+Step 3. Throw coins: HD can be made in two ways, HH in one. $\frac{(1/2)^2}{\frac14\cdot\frac14}=4$ ✓. At 298 K it is 3.3: here the zero-point energy counts. From such small differences one reads out of a shell how warm the sea was a hundred million years ago.
+### Worked example 7: how quickly?
+!thm Eyring (1935) | $k=\frac{kT}h\,e^{\Delta S^\ddagger/R}\,e^{-\Delta H^\ddagger/RT}$. $\frac{kT}h=6.2\cdot10^{12}$ per s at 298 K.
+Half life of 1 hour at 298 K, $\Delta S^\ddagger=0$. How high is the hill?
+Step 1. $k=\frac{\ln2}{3600}=1.93\cdot10^{-4}$ per s.
+Step 2. $\Delta G^\ddagger=RT\ln\frac{6.2\cdot10^{12}}{1.93\cdot10^{-4}}=94.2$ kJ/mol.
+Step 3. A number to remember: about 95 kJ/mol = an hour at room temperature. Each 5.7 kJ/mol less: ten times quicker. 65: milliseconds. 120: some years. Whoever finds a medicine reckons with this every day.
+### Going deeper: a stone in Vienna
+Ludwig Boltzmann believed in atoms when many of the most important professors did not. "Have you seen one?" Ernst Mach would ask him. From the counting of atoms he derived what was known about heat: disorder grows since there are more disorderly states than tidy ones. It is a matter of probability, nothing more. Objections came: if one turned all speeds round, would the milk not come out of the coffee again? "Go on, turn them round!" he is said to have answered. And if one waits long enough, all must come back? "You should live so long." He was heavy, warm, short-sighted, and laughed about himself; he played the piano, kept a cow in Graz, and swung between joy and despair. In September 1906, on holiday by the sea near Trieste, ill and exhausted, he took his life. He did not know that the year before a clerk in Bern had shown with the trembling of pollen how to count atoms, nor that Jean Perrin in Paris would do it two years later. In the central cemetery of Vienna stands his bust, and over it a formula that he himself never wrote in this way, Planck did: $S=k\log W$. In it stands everything of this lesson. It is perhaps the only gravestone in the world by which one can work out how far a reaction goes.
+!exam First compare each step $\Delta E$ with $kT$ (207 cm⁻¹ at room temperature, 2.5 kJ/mol). Much larger: frozen, $q=1$. Much smaller: classical, $q=\frac{kT}{\Delta E}$ or so.
+>>>
+F: q=\sum_ig_ie^{-E_i/kT} :: how many states are within reach
+F: q_{\text{rot}}=\frac{kT}{\sigma B},\quad q_{\text{vib}}=\frac1{1-e^{-h\nu/kT}} :: turning and shaking
+F: S_0=R\ln W :: disorder left at zero, W ways per molecule
+F: k=\frac{kT}h\,e^{-\Delta G^\ddagger/RT} :: Eyring: speed from the height of the hill
+W: Forgetting $g$: at higher $J$ there are more places.
+W: "At high temperature most are above." At best equally many.
+W: The symmetry number: N₂ turned by half looks the same, CO does not.
+N: [2] Levels at 0 and at $kT$. $q$? Give your answer to 3 significant figures. = 1.36788 ~ 0.006
+N: [2] A single level at 0 and a threefold one above it. $q$ in the limit of high temperature? = 4 ~ 0.016
+N: [2] N₂: $B=2.00$ cm⁻¹, $\sigma=2$, 298 K ($kT=207.1$ cm⁻¹). $q_{\text{rot}}$? Give your answer to 3 significant figures. = 51.775 ~ 0.06
+N: [2] A vibration of 400 cm⁻¹ at 298 K. $q_{\text{vib}}$? Give your answer to 3 significant figures. = 1.16951 ~ 0.006
+N: [2] What share of those molecules is above the ground state? Give your answer to 3 significant figures. = 0.14494 ~ 0.0006
+N: [2] A molecule can lie in 3 ways in the crystal. $S_0$ in J/(mol K)? Give your answer to 3 significant figures. = 9.13386 ~ 0.006
+N: [2] Molar entropy: argon against helium (40 and 4 u), difference $\frac32R\ln10$? Give your answer to 3 significant figures. = 28.7155 ~ 0.06
+N: [2] $\Delta G^\ddagger=80$ kJ/mol at 298.15 K, $\frac{kT}h=6.21\cdot10^{12}$. $k$ in 10⁻² per s? Give your answer to 3 significant figures. = 5.98299 ~ 0.006
+N: [2] By how many kJ/mol must a hill sink at 298 K for a hundred times the speed? Give your answer to 3 significant figures. = 11.4154 ~ 0.06
+C: [1] The partition function counts roughly | all states | *the states within reach at this temperature | the molecules | the atoms | Cold: 1.
+C: [2] At 298 K N₂ hardly vibrates since | it is light | *the step is eleven times kT | it is cold | it is a gas | Frozen.
+C: [2] The symmetry number of CO₂ (O=C=O) is | 1 | *2 | 3 | 12 | Half a turn, and it looks the same.
+C: [2] CO keeps entropy at 0 K because | it is a gas | *each molecule can lie either way round | it vibrates | it is poisonous | R ln 2.
+C: [2] H₂ + D₂ gives at high temperature K near | 1 | 2 | *4 | 0 | Two ways to be HD.
+C: [2] The peak at J = 7 for CO tells | its mass | *the temperature | the pressure | the colour | More places, less courage.
+C: [2] An hour at room temperature means a hill of about | 20 | *95 | 300 | 5 kJ/mol | Remember it.
+X: [2] Share above for two single levels with $x=\frac{\Delta E}{kT}$? (in x) = 1/(1+2.718281828^x)
+X: [2] $q_{\text{rot}}$ with $t=kT$, $b=B$, $s=\sigma$? (in b,s,t) = t/(s*b)
+Q: [4] Explain in words why the heat capacity of air is 5/2 R and rises at a thousand degrees.
++ each quadratic freedom R/2 if step small against kT :: R/2|half|freedom|equipartition
++ 3 ways to move, 2 to turn: 5 :: three|two|five|turn
++ vibration step 11 kT: frozen :: frozen|vibrat|large
++ hot: vibration wakes, towards 7/2 :: hot|wake|7/2|rise
+A: Each way to store energy takes ½R if its steps are small against kT. Moving in three directions and turning about two axes makes five halves. For vibrating the first step is eleven times kT at room temperature, so practically no molecule makes it: this freedom is frozen. At a thousand degrees kT is several times larger, more and more molecules vibrate, and the heat capacity rises towards 7/2 R.
+Q: [3] Why does entropy rise when a gas expands into an empty room? Answer by counting.
++ each molecule has twice as many places :: twice|double|places|states
++ all together 2^N :: 2^N|N|enormous|power
++ go back possible but never happens :: back|improbable|never|unlikely
+A: If the room is twice as large each molecule has twice as many places. For N molecules this makes $2^N$ times as many arrangements, an unimaginably large number, and so $S$ grows by $Nk\ln2$. Nothing forces them to spread out. But that all of them come back by chance into one half has the probability $1/2^N$, and one would wait in vain far longer than the age of the universe.

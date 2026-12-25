@@ -172,3 +172,171 @@ Q: [3] Why is it not enough to kill 99.9% of a tumour's cells?
 + they double and the tumour comes back :: double|grow|back
 + those left are often the resistant ones :: resist
 A: A tumour of ten thousand million cells still has ten million after that. Ten doublings later it is as large as before. And those that lived are often the ones that the drug cannot harm, so the second time it does not help any more. So one gives several rounds and several drugs.
+
+== hp-5-1
+S: "One tablet three times a day after meals." Why three? Why not all three at once? Why does one medicine work after twenty minutes and another after two weeks? Why may you not drink grapefruit juice with some? Behind each line on the leaflet stands a small calculation with two numbers: how much room is there in the body, and how fast is it being tidied up. If one gets it wrong a tablet does nothing, or it kills.
+<<<
+## Two numbers for each medicine
+!def Volume of distribution | $V=\frac{\text{dose}}{C_0}$: in how much blood plasma it **seems** to have dissolved.
+!def Clearance | $CL$: how many litres of plasma are completely cleaned each hour. Then the amount falls with $k=\frac{CL}V$, and $t_{1/2}=\frac{\ln2\cdot V}{CL}$.
+### Worked example 1: read a curve
+500 mg into a vein. After 1 h 8.4 mg/l, after 5 h 4.2 mg/l. $t_{1/2}$, $V$, $CL$?
+Step 1. Halved in 4 h: $t_{1/2}=4$ h, $k=0.173$ per h.
+Step 2. Back to the start: $C_0=8.4\cdot2^{1/4}=9.99$; $V=\frac{500}{9.99}=50$ l.
+Step 3. $CL=kV=8.66$ l/h. A person has only 3 l of plasma: so most of it sits in the tissues. With some drugs $V$ is thousands of litres: they hide in fat, and washing the blood does not help in a poisoning.
+### Worked example 2: three times a day
+Dose $D$ every $\tau$ hours. What does the level climb to?
+Step 1. Before each dose a share $r=e^{-k\tau}$ of the last is left: top level $\frac{D}{V}\left(1+r+r^2+\dots\right)=\frac DV\,\frac1{1-r}$.
+Step 2. $t_{1/2}=8$ h, $\tau=8$ h: $r=\frac12$: twice the first dose. $\tau=24$: $r=\frac18$: $1.14$.
+Step 3. After 4 to 5 half lives it has settled, **whatever** the dose. Some thyroid tablets have 7 days: so it takes five weeks until one knows whether the dose is right. If one is in a hurry one begins with a double dose.
+!fig {"t":"chart","x":[0,50],"y":[0,2.7],"lx":"hours","ly":"level","h":245,"xt":[[8,"8"],[16,"16"],[24,"24"],[32,"32"],[40,"40"]],"c":[{"p":[[0,1],[4,0.707],[8,0.5],[8.01,1.5],[12,1.06],[16,0.75],[16.01,1.75],[20,1.237],[24,0.875],[24.01,1.875],[28,1.326],[32,0.9375],[32.01,1.9375],[36,1.37],[40,0.969],[40.01,1.969],[44,1.392],[48,0.984]],"col":"red"},{"f":"2.3","col":"gold","dash":1,"lab":"too much","at":44,"dx":-20,"dy":-8},{"f":"0.8","col":"blue","dash":1,"lab":"too little","at":44,"dx":-20,"dy":18}]} | Half life 8 hours, a tablet every 8 hours. After some doses the level swings evenly between the two lines.
+### Worked example 3: the window
+Theophylline (asthma): works from 10, harms from 20 mg/l. $V=35$ l, $t_{1/2}=8$ h. How often, how much?
+Step 1. From 20 down to 10 is one half life: so at most every 8 hours.
+Step 2. Dose: $35\cdot(20-10)=350$ mg.
+Step 3. A forgotten tablet: down to 5. Two at once: 30. So such drugs are packed so that they dissolve slowly. A cigarette smoker clears it twice as fast; whoever stops smoking may be poisoned by the same dose within a week.
+## Through the liver
+### Worked example 4: how much arrives?
+From the gut all blood goes first through the liver. Morphine: 90% taken up from the gut, the liver removes 70% at the first pass. Dose by mouth for the same effect as 10 mg by needle?
+Step 1. Share: $F=0.9\cdot0.3=0.27$.
+Step 2. $\frac{10}{0.27}=37.0$ mg.
+Step 3. Below the tongue, through the skin or the nose the liver is avoided. Grapefruit contains something which knocks out the enzyme CYP3A4 in the gut wall for a day: with some blood pressure tablets three times as much gets in. It was found by chance in 1989, when juice was to hide the taste of alcohol in a study.
+### Worked example 5: a queue at the counter
+Most enzymes have plenty of room: a fixed **share** goes per hour. Alcohol is different: the enzyme is full, a fixed **amount** goes: 0.15 g/l per hour. At midnight 1.5 g/l. When is it 0? At 8 in the morning?
+Step 1. $\frac{1.5}{0.15}=10$ hours: 10 o'clock.
+Step 2. At 8: $1.5-1.2=0.3$ g/l: still over some limits.
+Step 3. Coffee, showers, sleep: nothing makes it quicker. With such a "full counter" twice the dose is more than twice the time, and a little too much can climb without end: so it is also with the epilepsy drug phenytoin.
+### Worked example 6: a dangerous helper
+Paracetamol: 4 g a day are safe, 10 g at once can destroy the liver, and one notices it only after two days. Why?
+Step 1. 95% is tied to sugar and sulphate and leaves. 5% becomes a poison (NAPQI), which glutathione catches at once.
+Step 2. With 10 g the usual ways are full, more goes the wrong way; glutathione is used up after about 4 hours... then NAPQI eats liver cells.
+Step 3. The antidote, acetylcysteine, refills it. Within 8 hours it helps practically everyone. So: with too much of it go to hospital **at once**, even if one feels well. It is in many cold remedies, too; people take it twice without knowing.
+### Worked example 7: small people
+A child of 20 kg, an adult of 70 kg with 400 mg. A share of $\frac{20}{70}=114$ mg?
+Step 1. Clearance goes with $m^{3/4}$ (metabolism): $\left(\frac{20}{70}\right)^{0.75}=0.39$: $400\cdot0.39=156$ mg a day.
+Step 2. So per kilogram small children often need **more**. But newborns have unripe enzymes and need much less.
+Step 3. In 1959 one gave newborns chloramphenicol by weight; they turned grey and died. A child is not a small adult, and an elderly person not an old young one: their kidneys clear half as much. And an elephant was killed in 1962 with a dose scaled up from cats by weight.
+### Going deeper: the taste of a sweet medicine
+In 1937 a firm in Tennessee brought out the new wonder drug sulfanilamide as a syrup for children, with raspberry taste. The chemist had looked for something in which it dissolves, and found diethylene glycol. Nobody tested whether it is poisonous. The law demanded nothing. It is; the kidneys fail. 105 people died, 34 of them children. The firm could only be punished since it had called the stuff an "elixir", which must contain alcohol. After that a law came: whoever sells a medicine must first show that it is safe. In 1960 a tablet from Germany lay on the desk of Frances Kelsey, in her first month at the office in Washington: thalidomide, "completely harmless", already sold in dozens of countries for sleep and against sickness in pregnancy. As a student she had worked on the poisoned syrup. She asked: what does it do to nerves? Does it get through to the unborn child? The firm rang fifty times, called on her, complained about her to her boss. She did not sign. In 1961 it came out: more than ten thousand children in the world were born with arms and legs missing. In the USA there were seventeen. All she did was to say that the documents did not suffice. For that President Kennedy gave her a medal. It is probably the greatest thing ever achieved by a person by **not** signing.
+!exam Two numbers: $V$ (from the first level) and half life (from the falling). All else follows. Always ask by which way it leaves: kidney or liver, and whether this way is full.
+>>>
+F: t_{1/2}=\frac{\ln2\cdot V}{CL} :: large room or slow cleaning: long
+F: C_{\text{top}}=\frac{D}{V}\,\frac{1}{1-2^{-\tau/t_{1/2}}} :: where the level settles
+F: \text{rate}=CL\cdot\bar C :: what must be supplied to hold a level
+F: F=f_{\text{gut}}\,(1-E_{\text{liver}}) :: how much of a tablet arrives
+W: "Twice the dose lasts twice as long." One half life longer, no more.
+W: "It is natural or without prescription, so I can't take too much."
+W: Taking a double dose for a forgotten one without asking.
+N: [2] 200 mg into a vein, $C_0=5$ mg/l. $V$ in l? = 40 ~ 0.16
+N: [2] $V=40$ l, $CL=5$ l/h. Half life in h? Give your answer to 3 significant figures. = 5.54518 ~ 0.006
+N: [2] $t_{1/2}=6$ h. What share is there after 24 h? = 0.0625 ~ 0.00025
+N: [2] $t_{1/2}=12$ h, a dose every 12 h of 100 mg, $V=50$ l. Settled top level in mg/l? = 4 ~ 0.016
+N: [2] After how many hours has a drug with $t_{1/2}=20$ h settled (5 half lives)? = 100 ~ 0.4
+N: [2] Absorbed 80%, liver takes 50%. $F$? = 0.4 ~ 0.0016
+N: [2] Wanted: 2 mg/l on average, $CL=6$ l/h. mg per day? = 288 ~ 1.2
+N: [2] Alcohol 0.9 g/l, 0.15 per hour. Hours to zero? = 6 ~ 0.024
+N: [2] $\left(\frac{10}{70}\right)^{0.75}$ of 600 mg, in mg? Give your answer to 3 significant figures. = 139.421 ~ 0.6
+C: [1] The half life of a drug is | half of the tablets | *the time in which the level halves | its shelf life | how long it works | Room over cleaning.
+C: [2] A volume of 5000 l means | a mistake | *that it sits in the tissues and hardly in the blood | much water | a giant | It hides.
+C: [2] How long until the level has settled depends on | the dose | *the half life | the weight only | the price | 4 to 5 of them.
+C: [2] Why does morphine by mouth need a larger dose? | it is tastier | *the liver takes away much at the first pass | the stomach is slow | habit | F = 0.27.
+C: [2] Alcohol falls | by a fixed share an hour | *by a fixed amount an hour | not at all | faster with coffee | The counter is full.
+C: [2] After far too much paracetamol one should | wait and see | *go to hospital at once, even feeling well | drink coffee | sleep | Within 8 hours the antidote helps.
+C: [2] Frances Kelsey became known because she | discovered a drug | *refused approval as data were missing | was ill | ran a firm | By not signing.
+X: [2] Dose per $t$ hours to hold the mean level $c$ with the clearance $k$? (in c,k,t) = c*k*t
+X: [2] Settled top level with first level $a$ and left-over share $r$? (in a,r) = a/(1-r)
+Q: [4] A doctor says: "Take the antibiotic every 8 hours, and to the end, even if you feel well after three days." Explain both.
++ level must stay above the minimum :: level|above|minimum|fall
++ half life short, so often :: half life|short|hours
++ feeling well: most bacteria dead, not all :: not all|left|survive|remaining
++ the hardier ones would grow again / resistance :: resist|hardy|again|return
+A: The drug is broken down quickly. After 8 hours the level has fallen so far that the bacteria could grow again if no new tablet came. When one feels well most of them are dead, but not all; those left are rather the hardier ones. If one stops too early they can multiply again. (For some illnesses shorter courses are enough today; the doctor decides how long, not the feeling.)
+Q: [3] Why can an elderly person be poisoned by a dose that did them good for twenty years?
++ kidney/liver clear less with age :: kidney|liver|slower|clear
++ level rises with the same dose :: level|rises|higher|accumulate
++ other medicines block the enzyme, less water/weight :: other|medicine|interact|weight
+A: With age the kidneys and the liver clear less, often only half. The mean level is dose over clearance: if clearance halves the level doubles with the same tablets, and perhaps goes above the window. On top of that come other medicines that need the same enzyme. So the dose has to be checked now and then.
+
+
+== hp-5-2
+S: In January 2020 the world had some hundred known cases of a new pneumonia. In March it stood still. Whoever had not learned what an exponential is learned it in those weeks. This lesson is about the arithmetic of it: why it starts so slowly and then all at once is everywhere; why it ends before all have had it; and why a test that is right 99% of the time may mostly be wrong.
+<<<
+## Three boxes
+!thm SIR (Kermack and McKendrick, 1927) | S (can catch it) → I (infects others) → R (over it): $\dot S=-\beta\frac{SI}N,\ \dot I=\beta\frac{SI}N-\gamma I,\ \dot R=\gamma I$. $R_0=\frac\beta\gamma$: how many one person infects when nobody is immune.
+### Worked example 1: from one to a million
+$R_0=2.5$, 5 days from one infection to the next. From 100 cases to a million: when?
+Step 1. $2.5^n=10^4$: $n=\frac{\ln10^4}{\ln2.5}=10.1$ rounds.
+Step 2. $\cdot5=50.3$ days. Seven weeks.
+Step 3. Doubling: $5\cdot\frac{\ln2}{\ln2.5}=3.8$ days. If one acts a week earlier: $2^{7/3.8}=3.6$ times fewer. Who waits until it is bad has waited two weeks too long, for those who will lie in hospital then have already been infected today.
+### Worked example 2: when does it turn?
+Step 1. $\dot I=0$: $\frac SN=\frac1{R_0}$. The effective number $R=R_0\frac SN$ is then 1.
+Step 2. For 2.5: when 60% have had it or are vaccinated. Measles, $R_0=15$: $1-\frac1{15}=0.933$.
+Step 3. **Herd immunity**. If the vaccine protects 95%, for measles $\frac{0.933}{0.95}=98\%$ must be vaccinated. It protects babies who are too young, and people whose defence is broken. That is why it is enough for a few per cent to refuse.
+### Worked example 3: when does it end?
+At the turn the fire still burns. How many get it in all?
+!thm Final size | Share $z$ of all: $z=1-e^{-R_0z}$.
+Step 1. $R_0=2.5$: try $z=0.9$: $1-e^{-2.25}=0.895$; $0.895$: $0.893$. $z=0.893$.
+Step 2. So 89%, not 60%: it **overshoots**. 30% of all people get it only since the wave has swing.
+Step 3. If one brakes at the peak so that it goes out at 60%, a third of the ill are spared for good. "Flattening the curve" is not merely putting off.
+!fig {"t":"chart","x":[0,79],"y":[0,1.1],"lx":"days","ly":"share of all","h":245,"xt":[[25,"25"],[50,"50"],[75,"75"]],"c":[{"p":[[0,0.999],[2.5,0.997],[5,0.993],[7.5,0.985],[10,0.969],[12.5,0.936],[15,0.875],[17.5,0.776],[20,0.642],[22.5,0.497],[25,0.372],[27.5,0.281],[30,0.220],[32.5,0.181],[35,0.156],[37.5,0.140],[40,0.129],[42.5,0.122],[45,0.117],[47.5,0.114],[50,0.112],[52.5,0.110],[55,0.109],[57.5,0.109],[60,0.108],[62.5,0.108],[65,0.108],[67.5,0.107],[70,0.107],[72.5,0.107],[75,0.107]],"col":"blue","lab":"can still catch it","at":5,"dx":-10,"dy":24},{"p":[[0,0.001],[2.5,0.002],[5,0.004],[7.5,0.009],[10,0.019],[12.5,0.038],[15,0.072],[17.5,0.123],[20,0.181],[22.5,0.224],[25,0.233],[27.5,0.212],[30,0.175],[32.5,0.136],[35,0.102],[37.5,0.074],[40,0.053],[42.5,0.038],[45,0.027],[47.5,0.019],[50,0.013],[52.5,0.009],[55,0.006],[57.5,0.004],[60,0.003],[62.5,0.002],[65,0.001],[67.5,0.001],[70,0.001],[72.5,0.000],[75,0.000]],"col":"red","lab":"ill","at":25,"dx":6,"dy":-10},{"p":[[0,0.000],[2.5,0.001],[5,0.002],[7.5,0.006],[10,0.012],[12.5,0.026],[15,0.053],[17.5,0.101],[20,0.177],[22.5,0.279],[25,0.395],[27.5,0.507],[30,0.604],[32.5,0.682],[35,0.742],[37.5,0.785],[40,0.817],[42.5,0.840],[45,0.856],[47.5,0.867],[50,0.875],[52.5,0.880],[55,0.884],[57.5,0.887],[60,0.889],[62.5,0.890],[65,0.891],[67.5,0.892],[70,0.892],[72.5,0.892],[75,0.892]],"col":"green","lab":"over it","at":60,"dx":-20,"dy":16}]} | R₀ = 2.5, ill for 5 days on average. The peak comes when 40% are left. It ends with one in ten never ill.
+## What works?
+### Worked example 4: multiply small things
+$R_0=3$. Masks: −20%, half of contacts: −50%, quick testing: −25%. $R$?
+Step 1. $3\cdot0.8\cdot0.5\cdot0.75=0.9$.
+Step 2. No single one is enough; together they are below 1, and it goes out.
+Step 3. Between 0.9 and 1.1 lies everything: after 20 rounds 0.12 or 6.7 of the beginning: 55 times. That is why people argue so hard about small measures, and why that is not foolish.
+### Worked example 5: most infect nobody
+With Covid some 10% of the infected caused 80% of cases. What follows?
+Step 1. A mean of 2.5 can mean: nine infect hardly anyone, one infects 20.
+Step 2. A single imported case dies out by itself mostly. A single choir practice may be enough: 53 of 61 (Skagit, March 2020).
+Step 3. So: avoid crowds, closed rooms, close talking. And trace **backwards**: from whom did you get it? There sits probably somebody who gave it to many. Japan did this from the start.
+### Worked example 6: 99% right and mostly wrong
+A test finds 95% of the ill and says "no" rightly to 99% of the healthy. One in 1000 has it. Yours is positive. How ill are you?
+Step 1. Of 100 000: 100 ill, 95 found. 99 900 healthy, 999 false alarms.
+Step 2. $\frac{95}{95+999}=8.68$%.
+Step 3. With a fever and an ill family (30%) it is $\frac{28.5}{28.5+0.7}=98\%$. The same test, the same strip. What it says depends on who asks. So a second test on a positive result, and so a negative one is no free pass if one has symptoms.
+### Worked example 7: does the vaccine work?
+18 000 each: vaccine 8 ill, salt water 162 (Pfizer, 2020). Protection? And half a year later the paper says: "half of those in hospital are vaccinated". A contradiction?
+Step 1. $1-\frac8{162}=95.1$%.
+Step 2. Suppose 90% are vaccinated, risk in hospital one tenth: $\frac{0.9\cdot0.1}{0.9\cdot0.1+0.1\cdot1}=47.4$%.
+Step 3. Almost half, **with** a protection of 90%. If all are vaccinated all patients are vaccinated. One must always divide by how many there are of each.
+### Going deeper: a pump in Soho
+At the end of August 1854 cholera broke out in Soho in London: within ten days five hundred dead in a few streets. All knew where it came from: bad air. John Snow, a doctor who had chloroformed the Queen at a birth, did not believe it. He went from door to door and asked: which water do you drink? He marked the dead on a map. They lay round a pump in Broad Street. The brewery nearby: nobody ill; the men were allowed free beer. A workhouse: hardly anyone; it had its own well. And a widow in distant Hampstead, dead: she had once lived in Soho, liked the taste of the water, and had a bottle of it brought to her every day. That was the proof. On 7 September he went to the parish council; the next day the handle of the pump was taken off. (The wave was already falling. He said so himself. That is why one believes him.) The authorities did not. When it was over, the handle was put on again. The curate Henry Whitehead, who wanted to prove Snow wrong, found the first case: a baby, whose nappies the mother had rinsed into a cesspit, less than a metre from the well. He became Snow's friend. Snow died in 1858, aged forty-five; that summer Parliament stank so much from the Thames that it had sewers built at last. Against the smell. It helped against the cholera.
+!exam First $R$: above or below 1? Then per how many days. With numbers of cases always ask: of how many, and found how?
+>>>
+F: R=R_0\,\frac SN :: how many each infects now
+F: 1-\frac1{R_0} :: share that must be immune
+F: z=1-e^{-R_0z} :: how many get it in the end
+F: \text{VE}=1-\frac{\text{risk vaccinated}}{\text{risk not}} :: how well a vaccine protects
+W: "Herd immunity reached, so it is over." It overshoots.
+W: "Only 100 cases." How many three doubling times from now?
+W: "Test positive = ill." Depends on how common it is.
+N: [2] $\beta=0.5$, $\gamma=0.2$ per day. $R_0$? = 2.5 ~ 0.01
+N: [2] $R_0=5$. Share that must be immune? = 0.8 ~ 0.0032
+N: [2] $R_0=4$, 60% immune. $R$? = 1.6 ~ 0.0064
+N: [2] 50 cases, doubling every 4 days. How many after 20 days? = 1600 ~ 6.4
+N: [2] $R=0.8$, 1000 cases. How many new ones in the 5th round after? Give your answer to 3 significant figures. = 327.68 ~ 0.6
+N: [2] Vaccinated: 20 of 10 000 ill, not: 100 of 10 000. Protection? = 0.8 ~ 0.0032
+N: [2] $R_0=6$, the vaccine protects 90%. Share to be vaccinated? Give your answer to 3 significant figures. = 0.925926 ~ 0.0006
+N: [2] Finds 90%, false alarm 2%, 1% have it. Share of positives that are ill, in per cent? Give your answer to 3 significant figures. = 31.25 ~ 0.06
+N: [2] $z=0.8$ in the end. What was $R_0$? Give your answer to 3 significant figures. = 2.0118 ~ 0.006
+C: [1] An epidemic grows if | R0 is known | *R is above 1 | many are immune | it is winter | More than one each.
+C: [2] The peak is reached when | all are ill | *S/N has fallen to 1/R0 | nobody is ill | half are over it | R = 1.
+C: [2] After the peak | it is over at once | *many still get it | it begins again | nobody dies | Swing.
+C: [2] If a few people infect most others, one should | test at random | *avoid gatherings and trace backwards | do nothing | vaccinate only the old | That is where it spreads.
+C: [2] A positive test in a rare illness is often false since | tests are bad | *there are so many healthy people to give false alarms | labs are slow | of the season | 999 against 95.
+C: [2] If 90% are vaccinated, many vaccinated in hospital mean | that it does not work | *little; one must divide by the size of the groups | that it harms | an error | Whose share?
+C: [2] John Snow showed that cholera comes | from bad air | *with the water | from rats | from food only | With a map and questions.
+X: [2] Share to be vaccinated for $r=R_0$ and protection $v$? (in r,v) = (1-1/r)/v
+X: [2] Cases after $n$ rounds from $a$ with $r$? (in a,n,r) = a*r^n
+Q: [4] Why does one vaccinate healthy children against measles, though most would get through it?
++ R0 about 15, nearly all would catch it :: 15|all|catch|contagious
++ some get serious illness, 1-2 of 1000 die, weakens defence :: die|serious|1000|brain
++ 95% needed to stop it, protects babies and ill :: 95|herd|babies|protect
++ vaccine risk far smaller :: vaccine|risk|smaller|rare
+A: Measles is one of the most catching illnesses there are: without protection practically every child gets it. One or two in a thousand die even in rich countries, others get an inflammation of the brain, and it wipes out part of the memory of the immune system. If about 95% are vaccinated it can no longer spread, and then babies and children who may not be vaccinated are protected as well. The risk of the vaccine is many hundred times smaller.
+Q: [3] In a country the number of cases doubles in a week. The minister says it is only since more are tested. How do you check that?
++ share of positive tests :: share|per cent|positive rate
++ hospital / deaths, do not depend on testing (later) :: hospital|deaths
++ random samples, sewage :: random|sample|sewage|waste water
+A: I look at the share of positive tests. If only more were being tested it would stay the same or fall; if it rises, the illness is spreading. Then the admissions to hospital, which do not depend on how many are tested; they follow about one or two weeks later. And random samples of the population or measurements of the sewage tell it without anybody having to go for a test.
