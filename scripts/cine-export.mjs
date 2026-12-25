@@ -171,7 +171,7 @@ function setup({ list, S, end, short }) {
   const el = c => { const e = document.createElement('div'); e.className = c; stage.appendChild(e); return e; }, val = el('x-val'), cap = el('x-cap'), fin = el('x-end'); let capNow = null;
   // words of the tall picture: what a film writes in its corners goes in one column at the top, one under the other if they are there together; names of points stay clear of the edges and the captions
   const tidy = s => {
-    const E = [...stage.querySelectorAll('.cine-t')].map(e => [e, s.over[+e.dataset.j]]), W = innerWidth, H = innerHeight, col = E.filter(x => !x[1].w && x[1].pos !== 'c'), when = o => [o.at || 0, o.to == null ? 1e9 : o.to];
+    const E = [...stage.querySelectorAll('.cine-t')].map(e => [e, s.over[+e.dataset.j]]), W = innerWidth, H = innerHeight, col = E.filter(x => !x[1].w && x[1].pos !== 'c'), when = o => [o.at || 0, o.to == null ? 1e9 : o.to > (o.at || 0) ? o.to : Math.floor(o.at || 0) + 1];
     if (col.some(x => !x[0]._p)) { const G = {}; col.forEach(x => (G[x[1].pos || 'tl'] = G[x[1].pos || 'tl'] || []).push(x)); const names = Object.keys(G).sort((a, b) => (a[0] === 'b') - (b[0] === 'b')); names.forEach((g, n) => G[g].forEach(([e, o]) => { const [a, z] = when(o); let y = H * .09; for (const h of names.slice(0, n)) y += Math.max(0, ...G[h].filter(x => { const [c, d] = when(x[1]); return c < z && a < d; }).map(x => x[0].offsetHeight + 18)); e._p = 1; e._y = y; })); col.forEach(([e]) => { e.style.cssText += `;left:7%;right:auto;bottom:auto;top:${e._y}px;transform:none;text-align:left`; }); }
     for (const [e, o] of E) if (o.w) { e.style.margin = 0; const r = e.getBoundingClientRect(); e.style.marginLeft = (Math.max(0, W * .04 - r.left) - Math.max(0, r.right - W * .88)) + 'px'; e.style.marginTop = (Math.max(0, H * .08 - r.top) - Math.max(0, r.bottom - H * .62)) + 'px'; }
   };
@@ -183,6 +183,7 @@ function setup({ list, S, end, short }) {
     if (short) tidy(s);
     const g = q('canvas').getContext('webgl2'); if (g.isContextLost()) throw new Error('the 3D picture was lost');
   };
+  X.go(0, 0, 0);   // at once: until the first seek the player draws the film's poster scene, which a short list may not have
 }
 const shot = p => p.screenshot({ type: 'jpeg', quality: 95 });
 
