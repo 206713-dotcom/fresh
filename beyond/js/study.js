@@ -41,14 +41,14 @@
   }
 
   /* ---------- a row of courses to choose from ---------- */
-  const chooser = (base, on) => `<nav class="pick" aria-label="Course">${GC().IDX.sections.map(X => { const Ss = stages().filter(S => S.sec === X.id); return Ss.length ? `<details${Ss.includes(on) ? ' open' : ''} data-sec="${X.id}"><summary>${esc(X.title)}</summary><div>${Ss.map(S => `<a href="#${base}/${S.hash}"${S === on ? ' aria-current="page"' : ''}>${esc(S.label)}</a>`).join('')}</div></details>` : ''; }).join('')}</nav>`;
+  const chooser = (base, on, ok = () => 1) => `<nav class="pick" aria-label="Course">${GC().IDX.sections.map(X => { const Ss = stages().filter(S => S.sec === X.id && ok(S)); return Ss.length ? `<details${Ss.includes(on) ? ' open' : ''} data-sec="${X.id}"><summary>${esc(X.title)}</summary><div>${Ss.map(S => `<a href="#${base}/${S.hash}"${S === on ? ' aria-current="page"' : ''}>${esc(S.label)}</a>`).join('')}</div></details>` : ''; }).join('')}</nav>`;
   const last = () => { const L = GC().BY[GC().store.get('bx.last', '')]; return L || null; };
 
   /* ---------- worked examples ---------- */
   function vExamples(view, id) {
-    const T = stages().flatMap(S => S.topics).find(t => t.hash === id) || (stage(id) || {}).topics?.[0] || (last() || stage('calc1').all[0]).topic, S = T.stage;
+    const has = t => t && t.stage.track !== 'discover', T = [stages().flatMap(S => S.topics).find(t => t.hash === id), (stage(id) || {}).topics?.[0], (last() || {}).topic].find(has) || stage('calc1').topics[0], S = T.stage;
     document.title = 'Worked examples · Fresh Beyond';
-    view.innerHTML = head('Worked examples', 'Read the question, try it on paper, then open the working one step at a time.', [['', 'Worked examples']]) + `<div class="leaf" data-sec="${S.sec}"><div class="leaf-in leaf-side">${chooser('examples', S)}<div class="leaf-main"><h2>${esc(S.label)}</h2><nav class="topic-pick" aria-label="Topic">${S.topics.map(t => `<a href="#examples/${t.hash}"${t === T ? ' aria-current="page"' : ''}>${esc(t.n)} ${esc(t.title)}</a>`).join('')}</nav><div id="exList" class="notes ex-list"><p>Loading the examples…</p></div></div></div></div>`;
+    view.innerHTML = head('Worked examples', 'Read the question, try it on paper, then open the working one step at a time.', [['', 'Worked examples']]) + `<div class="leaf" data-sec="${S.sec}"><div class="leaf-in leaf-side">${chooser('examples', S, x => x.track !== 'discover')}<div class="leaf-main"><h2>${esc(S.label)}</h2><nav class="topic-pick" aria-label="Topic">${S.topics.map(t => `<a href="#examples/${t.hash}"${t === T ? ' aria-current="page"' : ''}>${esc(t.n)} ${esc(t.title)}</a>`).join('')}</nav><div id="exList" class="notes ex-list"><p>Loading the examples…</p></div></div></div></div>`;
     GC().lectData(T.lectures).then(() => {
       const box = $('#exList'); if (!box || !box.isConnected) return; let n = 0;
       box.innerHTML = T.lectures.map(L => { const r = GC().REC[L.id]; if (!r) return ''; const B = r.b, out = []; for (let i = 0; i < B.length; i++) if (B[i][0] === 'h3' && /^worked example/i.test(B[i][1])) { let j = i + 1; while (j < B.length && B[j][0] !== 'h2' && B[j][0] !== 'h3') j++; out.push(...B.slice(i, j).filter(b => b[0] !== 'lab' && b[0] !== 'fig')); n++; } return out.length ? `<h3 class="ex-from"><a href="#${L.id}">${esc(L.code)} ${esc(L.title)}</a></h3>${GC().blocks(out)}` : ''; }).join('') || '<p>This topic has no worked examples yet.</p>';
@@ -61,7 +61,7 @@
     view.innerHTML = head('Formula sheets', 'Every definition, theorem and formula of a course on one page. Hide one side to test yourself, or print it.', [['', 'Formula sheets']]) + `<div class="leaf" data-sec="${S.sec}"><div class="leaf-in leaf-side">${chooser('sheets', S)}<div class="leaf-main"><div class="sheet-top"><h2>${esc(S.label)}</h2><button type="button" class="chip" data-hide aria-pressed="false">Hide the meanings</button><button type="button" class="chip" data-print>Print</button></div><div id="shList"><p>Loading the sheet…</p></div></div></div></div>`;
     GC().stageData(S).then(() => {
       const box = $('#shList'); if (!box || !box.isConnected) return; const G = GC();
-      box.innerHTML = S.topics.map(T => { const rows = T.lectures.flatMap(L => { const r = G.REC[L.id]; if (!r) return []; return r.b.filter(b => b[0] === 'def' || b[0] === 'thm' && b[1]).map(b => [G.inline(b[1]), G.inline(b[2]), L]).concat(r.f.map(f => [G.fTex(f[0], f[2]), G.inline(f[1]), L])); }); return rows.length ? `<section class="sh"><h3><a href="#${T.hash}">${esc(T.n)} ${esc(T.title)}</a></h3><dl>${rows.map(([a, b, L]) => `<div><dt>${a}</dt><dd><button type="button" class="sh-b">${b}</button><a href="#${L.id}" title="${esc(L.title)}">${esc(L.code)}</a></dd></div>`).join('')}</dl></section>` : ''; }).join('');
+      box.innerHTML = S.topics.map(T => { const rows = T.lectures.flatMap(L => { const r = G.REC[L.id]; if (!r) return []; return r.b.filter(b => b[0] === 'def' || b[0] === 'thm' && b[1]).map(b => [G.inline(b[1]), G.inline(b[2]), L]).concat(r.f.map(f => [G.fTex(f[0], f[2]), G.inline(f[1]), L, String(f[0]).replace(/\\[a-zA-Z]+/g, 'x').length > 26])); }); return rows.length ? `<section class="sh"><h3><a href="#${T.hash}">${esc(T.n)} ${esc(T.title)}</a></h3><dl>${rows.map(([a, b, L, w]) => `<div${w ? ' class="is-wide"' : ''}><dt>${a}</dt><dd><button type="button" class="sh-b">${b}</button><a href="#${L.id}" title="${esc(L.title)}">${esc(L.code)}</a></dd></div>`).join('')}</dl></section>` : ''; }).join('');
     });
     const on = e => {
       const h = e.target.closest('[data-hide]'); if (h) { const v = h.getAttribute('aria-pressed') !== 'true'; h.setAttribute('aria-pressed', String(v)); h.textContent = v ? 'Show the meanings' : 'Hide the meanings'; const b = $('#shList'); b.classList.toggle('is-hid', v); $$('.sh-b.is-on', b).forEach(x => x.classList.remove('is-on')); }
@@ -78,5 +78,5 @@
   }
 
   const PAGES = { paths: vPaths, examples: vExamples, sheets: vSheets, tests: vTests };
-  window.Study = { is: h => !!PAGES[h.split('/')[0]], page: (view, h) => { const [p, ...r] = h.split('/'); return PAGES[p](view, r.join('/')); }, tool: h => /^paths/.test(h) ? 'courses' : 'practice-sets', pathsRow, after, PATHS };
+  window.Study = { is: h => !!PAGES[h.split('/')[0]], page: (view, h) => { const [p, ...r] = h.split('/'); return PAGES[p](view, r.join('/')); }, tool: h => /^paths/.test(h) ? 'courses' : 'practice-sets', pathsRow, after, chooser, PATHS };
 })();
