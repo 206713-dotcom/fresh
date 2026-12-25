@@ -1,0 +1,190 @@
+== ds-6-1
+S: A robot vacuum has to decide whether the sofa leg it has just bumped into is inside the map it drew yesterday or outside it. A graphics card decides, sixty times a second and for two million triangles, which side of each one you are looking at. Both questions come down to the same single line of arithmetic with three points in it, and both go wrong in exactly the same way when that arithmetic is done in decimals. Geometry on a computer is not the geometry of the classroom: there is no picture and no "obviously", only the sign of a whole number. Get that sign right and a cloud of a million points gives up its shape in under a second.
+<<<
+## One line of arithmetic
+!def Orientation | For three points $a,b,c$ put $D=(b_x-a_x)(c_y-a_y)-(b_y-a_y)(c_x-a_x)$. $D>0$: $c$ lies to the left of the line $a\to b$ (a left turn). $D<0$: to the right. $D=0$: the three are in a line.
+That is the whole of plane geometry for a program. Is a point inside a triangle? Three orientations, all the same sign. Do two segments cross? Four orientations. Is a polygon drawn clockwise? The sign of its area. Nothing else is needed, and nothing else should be used.
+!key Twice the signed area of the triangle $abc$ is exactly $D$. So "which side" and "how big" are the same calculation.
+### Worked example 1: a turn and an area
+Take $a=(1,1)$, $b=(4,3)$, $c=(2,5)$. Which way does the path turn, and what is the area of the triangle?
+Step 1. $D=(4-1)(5-1)-(3-1)(2-1)=3\cdot4-2\cdot1=10$.
+Step 2. Positive, so $c$ is to the left of $a\to b$: the path turns left.
+Step 3. Area $=\frac{|D|}2=5$. Notice that no division happened until the last line. Keep the whole numbers whole for as long as you can.
+!thm Shoelace | For a polygon $p_1,\dots,p_n$ in order, twice the signed area is $\sum_i (x_iy_{i+1}-x_{i+1}y_i)$, with $p_{n+1}=p_1$. It is positive when the polygon is drawn anticlockwise.
+## When the arithmetic lies
+### Worked example 2: a sign you cannot trust
+Coordinates come from a map as whole numbers up to $10^9$. Someone stores them as doubles. How wrong can the orientation be?
+Step 1. The differences reach $2\cdot10^9$, so each product reaches $4\cdot10^{18}$ and $D$ itself can reach $8\cdot10^{18}$, which still fits in a signed 64-bit integer (it holds up to $9.22\cdot10^{18}$).
+Step 2. A double carries 53 bits. Near $4\cdot10^{18}$ the gap between one representable number and the next is $4\cdot10^{18}\cdot2^{-52}=888$.
+Step 3. So a true value of $D=500$ can be computed as 0, or as $-400$. Three points that really do turn left are reported as turning right. A hull builder then throws away a point it needed, and the "hull" is not convex. This is not a rare edge case: it was shown in 2004 by Lutz Kettner and co-workers that every standard hull algorithm can be made to crash or to return nonsense this way.
+!warn Never compare a floating-point determinant with zero. Use integers when the input is integral; otherwise use exact arithmetic for the sign and floating point only for speed, checking the result.
+!fig {"t":"draw","h":235,"e":["path 55 175 150 38 330 45 425 150 245 196 55 175 blue","disc 55 175 5 red","disc 150 38 5 red","disc 330 45 5 red","disc 425 150 5 red","disc 245 196 5 red","disc 170 130 4 dim","disc 250 110 4 dim","disc 300 150 4 dim","disc 120 140 4 dim","disc 350 110 4 dim","text 150 26 red |on the hull","text 250 98 dim |inside","text 240 218 ink |walk the edge: every other point is on your left"]} | Ten points, five of them corners. The hull is the rubber band, and the test for each corner is one determinant.
+## The rubber band
+!def Convex hull | The smallest convex set holding every point. For a finite set it is a polygon whose corners are points of the set.
+### Worked example 3: build one by hand
+The six points $(0,0),(1,3),(2,1),(3,4),(4,0),(5,2)$. Which are corners?
+Step 1. Sort by $x$. Sweep left to right keeping a lower chain: add a point, and while the last three turn the wrong way, drop the middle one.
+Step 2. Lower chain: $(0,0),(4,0),(5,2)$. $(2,1)$ is dropped because $(0,0),(2,1),(4,0)$ turns the wrong way for a lower hull. Upper chain, sweeping back: $(5,2),(3,4),(1,3),(0,0)$.
+Step 3. Hull $(0,0),(4,0),(5,2),(3,4),(1,3)$: five of the six. Its area by the shoelace is $\frac{0+8+14+5+0}{2}=13.5$. Each point goes on the chain once and comes off at most once, so after the sort the whole sweep is linear: $O(n\log n)$ in all, and the log is only the sorting.
+!note This is A. M. Andrew's monotone chain, published in 1979. It is six lines shorter than Graham's 1972 scan and does not need any angles, which is exactly why it does not need any trigonometry to go wrong.
+### Worked example 4: how many corners are there?
+A million points are scattered evenly over a square. How many end up on the hull?
+Step 1. For $n$ points spread evenly in a convex polygon with $r$ corners, the expected number of hull corners is about $\frac{2r}{3}\ln n$. For a square, $\frac83\ln n$: for $n=10^6$ that is $36.8$.
+Step 2. Thirty-seven. Out of a million. Almost every point you own is in the middle of the crowd.
+Step 3. So gift wrapping, which costs $O(nh)$ with $h$ corners, would take $40$ million steps here, while Chan's 1996 method costs $O(n\log h)$: $\log_2 40=5.32$, under six million. For a round cloud $h$ grows like $n^{1/3}$ instead, and the gift wrapping loses badly.
+## Divide the plane, then sweep it
+!thm Closest pair | The nearest two of $n$ points can be found in $O(n\log n)$. Split by a vertical line, solve each half, let $d$ be the better of the two answers, and then only points within $d$ of the line can improve it.
+### Proof
+Take any point $p$ in that strip and ask which points can be within $d$ of it and also ahead of it. They all lie in a rectangle $2d$ wide and $d$ tall on the far side of $p$. Cut that rectangle into eight squares of side $\frac d2$. Two points in the same square are at most $\frac{d}{\sqrt2}<d$ apart, and every pair in the same half of the strip is already known to be at least $d$ apart, so each square holds at most one point. So at most eight comparisons per point, a constant, and the merge step is linear. $\blacksquare$
+!fig {"t":"draw","h":235,"e":["box 160 60 160 80 gold","dash 240 25 240 165 ink","dash 160 25 160 165 dim","dash 320 25 320 165 dim","line 160 100 320 100 dim","line 200 60 200 140 dim","line 240 60 240 140 dim","line 280 60 280 140 dim","disc 180 80 4 red","disc 220 75 4 red","disc 260 85 4 red","disc 300 78 4 red","disc 185 120 4 red","disc 225 125 4 red","disc 265 118 4 red","disc 305 122 4 red","text 240 45 ink |at most eight points fit in here","text 240 188 dim |the strip is two d wide","text 240 218 ink |so each point costs a constant, not a search"]} | Eight squares of side d over two. Each holds one point at most, because the points in each half are already d apart.
+### Worked example 5: is it worth it?
+Two thousand points. Compare the plain method with the clever one.
+Step 1. Plain: every pair, $\frac{2000\cdot1999}{2}=2\times10^{6}$ distance calculations.
+Step 2. Divide and conquer: roughly $n\log_2 n=2000\cdot11=22\,000$, plus the constant from the strip.
+Step 3. Ninety times fewer. And the gap grows: at a million points it is five thousand times. But below about two hundred points the plain loop wins on a real machine, because it touches memory in order and the recursion does not. Every good library switches over at a threshold it measured.
+### Worked example 6: a line that sweeps
+A thousand straight segments on a plan. Which of them cross?
+Step 1. Plain: $\frac{1000\cdot999}{2}\approx500\,000$ pairs, each a handful of orientations.
+Step 2. Sweep a vertical line left to right, keeping only the segments it currently cuts, in order from bottom to top in a balanced tree. Two segments can only cross if they become neighbours in that order first, so you need only test neighbours when the order changes.
+Step 3. With $k$ crossings the cost is $(n+k)\log_2 n$. For $k=3000$: $4000\cdot9.97$, that is $39.9$ thousand steps. Bentley and Ottmann published this in 1979, and it was the first time anyone had said out loud that the number of answers should appear in the cost.
+!key A sweep turns a two-dimensional problem into a one-dimensional problem that changes over time. Nearly every geometry algorithm you will meet is a sweep, a divide and conquer, or a hull in disguise.
+### Worked example 7: the two points furthest apart
+A million points again. How far apart are the two most distant?
+Step 1. Both must be corners of the hull, since moving a point towards the middle of the cloud cannot increase its distance to anything on the far side.
+Step 2. So build the hull (37 corners), then walk two pointers round it: for each edge, keep the corner furthest from that edge. Both pointers go round once, so the whole thing is linear in the number of corners.
+Step 3. A million points, and the answer comes from 37 of them in a few dozen comparisons. This is rotating callipers, named by Michael Shamos in 1978. It also gives the width of the cloud, the smallest enclosing rectangle and the shortest distance between two convex shapes.
+### Going deeper: a subject that did not exist
+In 1971 Michael Shamos was a graduate student at Yale, and then at Carnegie Mellon, with a habit of asking how long a geometrical question would take a machine. At that time nobody had an answer, because nobody had asked. His doctoral thesis of 1978 gave the field its name, computational geometry, and most of its first results: the closest pair in $n\log n$, the diameter by callipers, the Voronoi diagram as a general tool. Ronald Graham, at Bell Labs, had published his scan for the convex hull in 1972 in a two-page paper, after a colleague asked him to fit a curve through some data and the first step turned out to be the hull. Jon Bentley and Thomas Ottmann gave the sweep line in 1979. Then the subject grew a hard edge: Timothy Chan showed in 1996 that the hull can be found in $O(n\log h)$, which is best possible, and Kettner, Mehlhorn, Pion, Schirra and Yap showed in 2004 that nearly every published implementation was wrong, not in its logic but in its arithmetic. The repair, exact predicates with a fast floating-point filter, is now in every serious library. It is a rare and honest story: a field that found its own bugs and said so in public.
+!exam Three questions for any geometry problem. Are the inputs whole numbers? What is the degenerate case (three in a line, two points the same, a vertical segment)? And can a sweep or a hull cut the problem down before the real work starts?
+>>>
+F: D=(b_x-a_x)(c_y-a_y)-(b_y-a_y)(c_x-a_x) :: left, right or in a line, and twice the area
+F: 2A=\sum_i(x_iy_{i+1}-x_{i+1}y_i) :: the shoelace, for any polygon
+F: \mathbb E[h]\approx\tfrac{2r}3\ln n :: how few points are corners
+F: (n+k)\log n :: a sweep pays for the answers it finds
+W: Comparing a floating-point determinant with zero.
+W: Forgetting that three points in a line give $D=0$, which is neither left nor right.
+W: Using gift wrapping on a round cloud, where the number of corners is not small.
+N: [2] Orientation $D$ for $a=(1,1)$, $b=(4,3)$, $c=(2,5)$? = 10 ~ 0.04
+N: [2] Area of the hull $(0,0),(4,0),(5,2),(3,4),(1,3)$ by the shoelace? = 13.5 ~ 0.054
+N: [2] Expected hull corners for a million points in a square, $\frac83\ln n$? Give your answer to 3 significant figures. = 36.8414 ~ 0.06
+N: [2] Chan's cost $n\log_2 h$ in millions, for $n=10^6$ and $h=40$? Give your answer to 3 significant figures. = 5.32193 ~ 0.006
+N: [2] How many points can lie in the strip rectangle, by the square argument? = 8 ~ 0.032
+N: [2] Distance calculations for the plain closest pair with 2000 points? Give your answer to 3 significant figures. = 1999000.0 ~ 6000.0
+N: [2] Gap between neighbouring doubles near $4\cdot10^{18}$, that is $4\cdot10^{18}\cdot2^{-52}$? Give your answer to 3 significant figures. = 888.178 ~ 0.6
+N: [2] Sweep cost $(n+k)\log_2 n$ in thousands, $n=1000$, $k=3000$? Give your answer to 3 significant figures. = 39.8631 ~ 0.06
+N: [2] Radius of the smallest circle round $(0,0),(6,0),(0,8)$? = 5 ~ 0.02
+C: [1] The sign of $D$ tells you | the distance between the points | *which side $c$ lies on | the area only | the order of sorting | Left, right or in a line.
+C: [2] Twice the area of the triangle $abc$ equals | $D$ squared | *the size of $D$ | half of $D$ | the square root of $D$ | The same determinant, read as a size.
+C: [2] A million points evenly spread in a square have on the hull about | a thousand | *forty | half of them | one | Logarithmic, not linear.
+C: [2] Doubles are dangerous here because | they are slow | *the sign can come out wrong | they cannot hold large numbers | they round down | A gap of about 900 near 4e18.
+C: [2] In the closest-pair strip each point is compared with | all the others | *a constant number | half of them | its left neighbour only | Eight squares, one point each.
+C: [2] At any moment a sweep line holds | all the segments there are | *the ones it cuts now | the crossings found | the hull | Ordered from bottom to top.
+C: [2] The two furthest points of a set are | anywhere | *both on the hull | both inside | always neighbours | Moving inwards cannot help.
+X: [2] Orientation of $(0,0)$, $(p,q)$, $(r,s)$? (in p,q,r,s) = p*s-q*r
+X: [2] Pairs compared by the plain closest pair on $n$ points? (in n) = n*(n-1)/2
+Q: [4] A game stores the corners of each wall as whole numbers of millimetres, up to a kilometre. Explain how to test whether the player's path crosses a wall, and why no decimals are needed.
++ a crossing is four orientation tests, two for each segment against the other :: four|orientation|both sides|cross
++ each is one determinant of coordinate differences :: determinant|D|difference
++ millimetres over a kilometre is at most 10^6, so the products fit easily in 64 bits :: 10^6|million|64|fits|integer
++ decimals would risk a wrong sign on a near miss :: wrong sign|round|near|exact
+A: Two segments cross when each one has the other's ends on opposite sides of it, which is four orientation tests, and each test is one determinant of the coordinate differences. A kilometre in millimetres is a million, so every difference is at most two million and every product at most four times ten to the twelve, which fits in a 64-bit integer with room to spare, so the answer is exact. If the coordinates were stored as decimals a wall the player only just misses could give a determinant so close to zero that rounding returns the wrong sign, and the player would walk through it.
+Q: [3] Why does the closest-pair algorithm sort the points by $y$ as well as by $x$, and what would go wrong without it?
++ the strip must be scanned in y order so that only the next few points are tested :: y order|sorted|order|scan
++ otherwise one would compare every pair in the strip :: every pair|all|quadratic|n^2
++ the strip can hold all n points, so the merge would cost n^2 and the recursion n^2 log n :: all n|whole|worst|n^2
+A: The merge step only works because the points in the strip are scanned in order of $y$, so that for each point only the next few need testing, and the eight-squares argument bounds that number by a constant. Without the $y$ order there is no way to know which points are near, so one would have to compare every pair inside the strip. The strip can easily contain all $n$ points, for example when they lie on a vertical line, so the merge would cost $n^2$ and the whole recursion would be worse than the plain method it was meant to beat.
+
+
+== ds-6-2
+S: A shop has sold things for ten years, one row a sale, four hundred million rows. The manager asks what the takings were between two dates, and the answer appears before the finger leaves the mouse. Nobody read four hundred million rows. Somebody, once, read them all and left behind a few numbers that answer every such question for ever after, and knows how to mend those numbers when one more sale comes in. That trade, a little work now against no work later, is the whole of this lecture.
+<<<
+## Read once, answer for ever
+!def Prefix sum | $P_0=0$ and $P_i=a_1+\dots+a_i$. Then the sum of $a_i$ to $a_j$ is $P_j-P_{i-1}$: one subtraction, whatever the length.
+### Worked example 1: by hand, and then in two dimensions
+Take $3,1,4,1,5,9,2,6$. What is the sum of entries 3 to 6?
+Step 1. $P=0,3,4,8,9,14,23,25,31$.
+Step 2. $P_6-P_2=23-4=19$, and indeed $4+1+5+9$ is that.
+Step 3. In two dimensions the same trick needs four lookups, not two: the sum over a rectangle is $P_{r_2,c_2}-P_{r_1-1,c_2}-P_{r_2,c_1-1}+P_{r_1-1,c_1-1}$, because the corner is taken away twice and must be put back. That single line is how every image blurring filter with a box kernel runs at the same speed whatever the box size.
+!warn Prefix sums are useless as soon as the data change. One edit to $a_1$ spoils every $P_i$ after it: $O(n)$ to repair.
+## A tree hidden in the bits
+!def Fenwick tree | Keep an array $T$ where $T_i$ holds the sum of the $\text{lowbit}(i)$ entries ending at $i$, with $\text{lowbit}(i)=i\,\&\,(-i)$, the lowest set bit. To read $P_i$, add $T_i$ and jump to $i-\text{lowbit}(i)$ until zero. To change $a_i$, add to $T_i$ and jump to $i+\text{lowbit}(i)$ until past the end.
+### Worked example 2: follow the bits
+Which entries does $T_{12}$ hold, and what does a query at 13 touch?
+Step 1. $12=1100_2$, lowbit 4, so $T_{12}$ is the sum of entries 9 to 12. Its lowest index is $12-4+1=9$.
+Step 2. Query at 13: $13=1101_2$, take $T_{13}$ (entry 13 alone), jump to 12, take $T_{12}$ (9 to 12), jump to 8, take $T_8$ (1 to 8), jump to 0 and stop. Three lookups.
+Step 3. Each jump clears the lowest set bit, and a number below $n$ has at most $\log_2 n$ of them, so a query is at most $\log_2 n$ lookups. An update sets bits instead and is just as short.
+### Proof
+Write $i$ in binary with $k$ ones. Subtracting the lowest set bit clears exactly that one bit and changes nothing above it, so after each step the number of ones falls by exactly one, and the walk stops when none are left. Hence the walk has exactly $k$ steps, and $k\le\lfloor\log_2 i\rfloor+1$. $\blacksquare$
+!key A Fenwick tree is about eight lines of code and one array. It is the smallest structure in this course that still does something a plain array cannot.
+## When a sum is not enough
+!def Segment tree | A binary tree over the array. Each node holds the answer for its half, so any range breaks into at most $2\log_2 n$ nodes. Store it in a flat array of size $4n$ and the children of node $v$ are $2v$ and $2v+1$.
+!thm Lazy propagation | An update over a whole range can be parked at the nodes that cover it and pushed down only when something below is asked for. Range update and range query are then both $O(\log n)$.
+!fig {"t":"draw","h":235,"e":["ring 240 35 22 ink","ring 140 100 22 ink","ring 340 100 22 gold","ring 90 165 20 ink","ring 190 165 20 gold","ring 290 165 20 ink","ring 390 165 20 ink","line 240 57 140 78 dim","line 240 57 340 78 dim","line 140 122 90 145 dim","line 140 122 190 145 dim","line 340 122 290 145 dim","line 340 122 390 145 dim","text 240 41 ink |1-4","text 140 106 ink |1-2","text 340 106 gold |3-4","text 90 171 ink |1","text 190 171 gold |2","text 290 171 ink |3","text 390 171 ink |4","text 240 215 ink |the sum of 2 to 4 is two nodes, not three numbers"]} | A segment tree over four entries. A range is covered by whole nodes wherever it can be, so the work is the depth, not the length.
+### Worked example 3: which structure for which job?
+An array of a million numbers, a million operations, half of them reads of a range and half single changes.
+Step 1. Prefix sums: reads cost 1, changes cost $10^6$. Half a million changes is $5\cdot10^{11}$ steps. Hopeless.
+Step 2. Fenwick: both cost at most $\log_2 10^6=19.9$, so under 20 million steps in all. Milliseconds.
+Step 3. If the question had been the minimum over a range rather than the sum, a Fenwick tree would not do, because a minimum cannot be undone by subtraction. A segment tree can, because it never undoes anything: it combines. Ask of any structure whether its operation has an inverse. That one question decides between them.
+### Worked example 4: memory is the price
+Range minima over a million values, never changing, with ten million queries.
+Step 1. A sparse table stores the minimum of every block of length $2^k$ starting at every position: $\log_2 n+1$ rows, so about 20 rows of a million.
+Step 2. At 4 bytes an entry that is $\frac{10^6\cdot20\cdot4}{10^6}=80$ MB. In return a query is two lookups and one comparison, with no loop at all: the two blocks of length $2^k$ that cover the range from each end overlap, and for a minimum overlapping does not matter.
+Step 3. Eighty megabytes to answer in constant time, against four megabytes and twenty steps for a segment tree. There is no right answer. There is only your machine and your query count.
+### Worked example 5: answer them all at once
+A hundred thousand values, a hundred thousand range questions, and all the questions are known in advance.
+Step 1. If you may reorder the questions, sort them into blocks of $\sqrt n$ by their left end and by their right end inside each block. Then move the two ends of a window from one question to the next, one step at a time.
+Step 2. The total movement is $O((n+q)\sqrt n)$: $63.2$ million steps.
+Step 3. Slower than a segment tree in theory, but it answers questions a segment tree cannot, such as how many different values a range holds, and it is twenty lines long. Being allowed to read the questions first is a real power, and it has a name: offline.
+## Questions about space
+!def k-d tree | Split the points by $x$, then the halves by $y$, then by $x$ again, down to small leaves. Looking for the nearest point, go down the side the query is on, then come back up and only cross to the other side when the distance to the splitting line is less than the best found so far.
+### Worked example 6: why it stops working
+A nearest-neighbour search over a million points in 2 dimensions takes a few dozen steps. In 20 dimensions it reads nearly every point. Why?
+Step 1. In $d$ dimensions, the share of a unit cube lying within 0.05 of its surface is $1-0.9^d$. For $d=20$ that is $0.878$.
+Step 2. Almost nine points in ten are near a wall, so almost every query ball crosses the splitting plane and both sides must be searched. The tree stops pruning.
+Step 3. The rule of thumb is that a k-d tree needs $n\gg2^d$ to be worth anything, and $2^{20}$ is already more than a million. Past about 20 dimensions, people give up on the exact answer and ask for a point that is probably near, which is what hashing by random projections does.
+!note This is the curse of dimensionality, named by Richard Bellman in 1957 while he was working on dynamic programming. It is the reason the whole of modern nearest-neighbour search is approximate.
+### Worked example 7: the same idea, one dimension up
+Count how many of a million points lie in a given rectangle, for a thousand rectangles.
+Step 1. Sort the points by $x$. Sweep the rectangles' left and right edges in $x$ order, keeping the points seen so far in a Fenwick tree indexed by $y$.
+Step 2. Each rectangle becomes two Fenwick queries, each $\log_2 10^6=20$ steps, and each point one update, also 20. In all about $20.0$ million steps.
+Step 3. So a two-dimensional counting question became a one-dimensional structure plus time. That is the same trick as the sweep line in the last lecture, and it is the most reusable idea in the whole of this topic.
+### Going deeper: two small papers
+Peter Fenwick was a lecturer in Auckland working on arithmetic coding, a way of squeezing files that needs a running table of how often each symbol has been seen and needs to change it after every symbol. The obvious structures were either slow to read or slow to update. In 1994 he published, in the journal Software: Practice and Experience, a three-page description of an array in which the index's own binary digits say what each entry holds. He called it a binary indexed tree. It is not really a tree at all, which is why it is so small. Jon Bentley had done something similar twenty years earlier: as a student at Stanford in 1975 he described the k-d tree, and a few years later, with Ottmann, the sweep line. Bentley went on to write the Programming Pearls columns, which taught a generation that the right data structure is usually worth more than a faster machine. Both papers are short, both were written by people who had a job to do rather than a theory to build, and both are now in every competitive programmer's toolkit. The lesson is not that cleverness pays. It is that a structure small enough to write from memory at two in the morning will be used, and a beautiful one that takes a page will not.
+!exam Before choosing, write down four numbers: how many queries, how many updates, whether the operation has an inverse, and whether you may see the queries in advance. The structure then chooses itself.
+>>>
+F: \text{sum}(i,j)=P_j-P_{i-1} :: prefix sums, one subtraction
+F: \text{lowbit}(i)=i\,\&\,(-i) :: what a Fenwick node covers
+F: 2\log_2 n :: nodes a range needs in a segment tree
+F: (n+q)\sqrt n :: the offline block method
+W: Using a Fenwick tree for minima. Subtraction cannot undo a minimum.
+W: Rebuilding prefix sums after every change.
+W: Trusting a k-d tree in high dimensions.
+N: [2] Sum of entries 3 to 6 of $3,1,4,1,5,9,2,6$? = 19 ~ 0.076
+N: [2] Lowest index held by the Fenwick node $T_{12}$? = 9 ~ 0.036
+N: [2] Lookups in a Fenwick query at index 13? = 3 ~ 0.012
+N: [2] Lookups for a rectangle sum from a 2D prefix table? = 4 ~ 0.016
+N: [2] Sparse table memory in MB: a million values, 20 rows, 4 bytes? = 80 ~ 0.32
+N: [2] Depth of a segment tree over $10^6$ leaves, $\log_2 n$? Give your answer to 3 significant figures. = 19.9316 ~ 0.06
+N: [2] Entries in the flat array of a segment tree over 100 000 values, in thousands ($4n$)? = 400 ~ 1.6
+N: [2] Share of a unit cube within 0.05 of its surface in 20 dimensions? Give your answer to 3 significant figures. = 0.878423 ~ 0.0006
+N: [2] Offline cost $(n+q)\sqrt n$ in millions, $n=q=10^5$? Give your answer to 3 significant figures. = 63.2456 ~ 0.06
+C: [1] A prefix sum answers a range question in | time $\log n$ | *one subtraction | time $n$ | time proportional to the length | Two lookups and a minus.
+C: [2] A Fenwick query walks by | halving the index at every step | *clearing the lowest set bit | adding one to the index | doubling | So the steps count the ones.
+C: [2] A segment tree covers a range with at most | one node for every entry in it | *about $2\log n$ nodes | one node | $\sqrt n$ nodes | Two per level.
+C: [2] A Fenwick tree cannot do range minima because | the indices are in the wrong order | *a minimum cannot be undone | it is too small | it is not a tree | Subtraction needs an inverse.
+C: [2] A sparse table buys constant queries with | more code | *more memory | slower updates only | nothing at all | Twenty rows instead of one.
+C: [2] Reading all the queries before answering any is called | caching them first | *offline | lazy | greedy | It is a real advantage.
+C: [2] A k-d tree fails in high dimensions because | the tree becomes far too deep | *nothing gets pruned | sorting takes too long | the points are all far away | Almost every ball crosses the splitting plane.
+X: [2] Offline cost for $n$ values and $q$ questions? (in n,q) = (n+q)*sqrt(n)
+X: [2] Lowest index a Fenwick node $i$ with lowbit $b$ holds? (in b,i) = i-b+1
+Q: [4] A website keeps a leaderboard of ten million players. It must answer, after each score change, what rank a given player now has. Explain the structure you would use and its cost.
++ ranks mean counting how many scores are above a value, a prefix count :: count|rank|prefix|how many
++ hold the scores as a Fenwick tree over the range of possible scores :: Fenwick|binary indexed|tree|array of counts
++ a change is one decrease and one increase, each log steps :: decrease|increase|two updates|log
++ with scores up to a million, about twenty steps for everything :: twenty|20|log_2|million
+A: A rank is really a count of how many scores lie above a value, which is a prefix count, so I would hold a Fenwick tree indexed by score rather than by player, each entry counting how many players have that score. A score change is one decrease at the old score and one increase at the new one, and a rank is one prefix query, so each costs at most $\log_2$ of the number of possible scores. With scores up to a million that is about twenty steps for every operation, and the whole structure is one array of a million counters, which is far smaller than the list of players.
+Q: [3] Prefix sums, a Fenwick tree and a segment tree all answer range sums. Say honestly what each is for.
++ prefix sums: no updates, fastest possible query, trivial code :: prefix|no update|never change|fastest
++ Fenwick: sums with updates, smallest code, needs an inverse :: Fenwick|update|small|inverse
++ segment tree: any combining operation, range updates with lazy, more code :: segment|any|minimum|lazy|range update
+A: Prefix sums are for data that never change: the query is a single subtraction and the code is two lines, but one update spoils everything after it. A Fenwick tree is for sums that do change: both operations are logarithmic and it is the shortest code of the three, but it only works for operations that can be undone, so sums yes, minima no. A segment tree costs more code and a little more time, but it combines rather than subtracts, so it handles minima, maxima, greatest common divisors and anything else associative, and with lazy propagation it also takes updates over a whole range.

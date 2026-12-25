@@ -1,0 +1,29 @@
+{
+ "course": "cs",
+ "part": "cs-c",
+ "files": [
+  "src/cs3.txt"
+ ],
+ "topics": [
+  {
+   "n": "6",
+   "title": "Data that must not be lost",
+   "lectures": [
+    {
+     "id": "cs-6-1",
+     "code": "6.1",
+     "title": "Finding one row in a thousand million",
+     "blurb": "Indexes, trees and the cost of a question",
+     "mins": 60
+    },
+    {
+     "id": "cs-6-2",
+     "code": "6.2",
+     "title": "A promise that survives the power cut",
+     "blurb": "Logs, transactions and who may see what",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

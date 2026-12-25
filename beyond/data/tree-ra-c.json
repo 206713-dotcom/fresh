@@ -1,0 +1,29 @@
+{
+ "course": "ra",
+ "part": "ra-c",
+ "files": [
+  "src/ra3.txt"
+ ],
+ "topics": [
+  {
+   "n": "6",
+   "title": "The space a function lives in, and the waves it is made of",
+   "lectures": [
+    {
+     "id": "ra-6-1",
+     "code": "6.1",
+     "title": "The shape of a space",
+     "blurb": "Metric spaces, compactness, and what continuity really needs",
+     "mins": 60
+    },
+    {
+     "id": "ra-6-2",
+     "code": "6.2",
+     "title": "The sound of a function",
+     "blurb": "Fourier series, Parseval, and the overshoot that will not go",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

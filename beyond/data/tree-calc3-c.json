@@ -1,0 +1,29 @@
+{
+ "course": "calc3",
+ "part": "calc3-c",
+ "files": [
+  "src/calc33.txt"
+ ],
+ "topics": [
+  {
+   "n": "6",
+   "title": "The curvature of surfaces",
+   "lectures": [
+    {
+     "id": "c3-6-1",
+     "code": "6.1",
+     "title": "How a surface bends",
+     "blurb": "Normal curvature, principal directions, Gauss",
+     "mins": 60
+    },
+    {
+     "id": "c3-6-2",
+     "code": "6.2",
+     "title": "The theorem Gauss called remarkable",
+     "blurb": "Curvature from the inside, and Gauss–Bonnet",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

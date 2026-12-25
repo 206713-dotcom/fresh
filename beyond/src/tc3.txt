@@ -1,0 +1,185 @@
+== tc-6-1
+S: A lorry has forty stops to make and there are $10^{46}$ orders to choose from. Nobody will ever find the shortest route by trying them, and if P is not NP nobody will find it by being clever either. So the firm does not ask for the shortest. It asks for a route that is never worse than half as long again as the best, worked out in a second, and it gets one. The surprise is that this second question, "how near can you get in reasonable time", has exact answers of its own, and for some problems the answer is that a coin does as well as anything we will ever write.
+<<<
+## Measuring how near
+!def Approximation ratio | An algorithm has ratio $\rho$ if its answer $A$ and the best answer $O$ always satisfy $A\le\rho O$ for a smallest cost, or $A\ge O/\rho$ for a largest value. The promise must hold for every input, not on average.
+!def Vertex cover | A set of vertices touching every edge of a graph. Finding the smallest is NP-hard, one of Karp's original twenty-one problems of 1972.
+### Worked example 1: two for the price of one
+Take the graph below. Pick edges one at a time, each one sharing no vertex with those already picked, until no more can be picked. Then take both ends of every picked edge. How good is that?
+Step 1. Three edges are picked here: $ab$, $cd$, $ef$. No two share a vertex, and every other edge touches one of the six chosen vertices, or it could have been picked too.
+Step 2. Our cover has 6 vertices. Any cover at all must take at least one end of each picked edge, and those ends are all different, so the best possible cover has at least 3.
+Step 3. The best here is in fact 4, namely $a,c,f,g$, so we were half as bad again as we had to be, and we found it by a rule a child could follow. The promise, though, is only a factor 2.
+!fig {"t":"draw","h":235,"e":["disc 60 60 9 ink","disc 180 40 9 ink","disc 300 70 9 ink","disc 420 50 9 ink","disc 120 160 9 ink","disc 260 150 9 ink","disc 400 150 9 ink","line 60 60 180 40 gold","line 300 70 420 50 gold","line 120 160 260 150 gold","line 180 40 300 70 dim","line 60 60 120 160 dim","line 180 40 260 150 dim","line 300 70 260 150 dim","line 420 50 400 150 dim","line 260 150 400 150 dim","text 40 52 ink |a","text 180 24 ink |b","text 302 96 ink |c","text 444 46 ink |d","text 102 182 ink |e","text 260 182 ink |f","text 424 168 ink |g","text 240 214 dim |the gold edges share no vertex, so any cover needs three"]} | A maximal matching in gold. Take both ends of each gold edge and you have a cover of six, when four would have done.
+### Proof
+Let $M$ be a set of edges no two of which share a vertex, chosen so that no further edge can be added, and let $C$ be the set of all their endpoints, so $|C|=2|M|$. Every edge of the graph meets $C$: if some edge met neither end of any edge of $M$, it could have been added to $M$, against the choice of $M$. So $C$ is a cover. Now let $O$ be a smallest cover. Each edge of $M$ needs a vertex of $O$ on it, and no vertex can serve two edges of $M$, since those edges share no vertex. Hence $|O|\ge|M|$ and $|C|=2|M|\le2|O|$. $\blacksquare$
+## When greed is nearly right
+### Worked example 2: covering with sets
+A thousand items are to be covered by sets chosen from a list. Greedy takes at each step the set covering the most items still uncovered. How bad can it be?
+Step 1. After each step the uncovered part shrinks by at least the fraction $\frac1k$, where $k$ is the best possible number of sets, since one of those $k$ sets covers at least that share of what is left.
+Step 2. So after $k\ln 1000$ steps fewer than one item remains: greedy uses at most $1+\ln 1000=7.91$ times the best.
+Step 3. Uriel Feige proved in 1998 that no algorithm can promise better than $\ln n$ unless P equals NP. So this simple rule is, up to the small print, the last word. Being greedy is not a lazy answer here; it is the optimal answer.
+### Worked example 3: the lorry
+With distances obeying the triangle inequality, build a cheapest spanning tree of weight $w=240$ and walk round it, using each edge twice. Then do better.
+Step 1. Walking the tree costs $2w=480$. Short-cutting past places already visited can only shorten it, by the triangle inequality. The best tour contains a spanning tree once it loses an edge, so $O\ge w$: ratio 2.
+Step 2. Christofides, 1976: instead of doubling everything, add a cheapest perfect matching on the odd-degree vertices only. That matching costs at most $\frac O2$, giving $w+\frac O2\le\frac32O$: $360$ here.
+Step 3. That ratio stood for 44 years. In 2020 Anna Karlin, Nathan Klein and Shayan Oveis Gharan beat it by about $10^{-36}$. A gain that small is worthless to the lorry and enormous to the subject: it showed the wall was not a wall.
+!note The ratio 3/2 is for distances that obey the triangle inequality. We do not know the true best ratio; it is somewhere between about 1.008 and 1.5, and the gap has barely moved in forty years.
+### Worked example 4: no help at all
+For a general distance table, with no triangle inequality, show that any constant ratio would settle P equals NP.
+Step 1. Take a graph on $n$ vertices and ask whether it has a cycle through every vertex. Build a distance table: 1 where the graph has an edge, and $\rho n+1$ where it has not.
+Step 2. If the graph has such a cycle, the best tour costs $n$. If not, every tour uses at least one missing edge and costs more than $\rho n$.
+Step 3. So an algorithm with ratio $\rho$ would tell the two cases apart and solve an NP-complete problem. Approximation is not a general escape hatch; whether it helps depends on the problem, and the gap trick is how one proves it does not.
+## As near as you like, for a price
+### Worked example 5: rounding the prices
+A knapsack problem with $n=60$ items. Exact solution by table costs $n$ times the total value, which may be huge. Round every value down to a multiple of $\frac{\varepsilon V}{n}$ and solve the rounded problem exactly. What does it cost, and how good is it?
+Step 1. Each item loses at most $\frac{\varepsilon V}{n}$ in the rounding, and at most $n$ items are chosen, so the answer loses at most $\varepsilon V$, which is at most $\varepsilon$ times the best. We keep at least $1-\varepsilon$ of the best value.
+Step 2. The table now has $\frac n\varepsilon$ different values, so the work is about $\frac{n^3}\varepsilon$. With $\varepsilon=0.05$: $4.32\times10^{6}$ steps, under a second.
+Step 3. Any accuracy you ask for, at a price polynomial in $\frac1\varepsilon$: that is a fully polynomial approximation scheme. Knapsack has one, vertex cover does not unless P equals NP, and general TSP has nothing at all. NP-hardness is one word covering very different fates.
+## When a coin is the best we have
+### Worked example 6: toss for it
+A formula has 2400 clauses, each of three different variables. Set every variable at random. How many clauses hold?
+Step 1. A clause fails only if all three literals are false: chance $\frac18$.
+Step 2. Expected number holding: $\frac78\cdot2400=2100$. Some assignment reaches the average, and one can find it by trying variables one at a time and keeping the better half, so no luck is needed.
+Step 3. Johan Håstad proved in 1997 that if any algorithm could promise a fraction $\frac78+\delta$ for a fixed $\delta>0$, then P equals NP. For this problem the coin is exactly optimal. We do not know many facts of that shape, and this is the most striking one.
+!fig {"t":"draw","h":235,"e":["box 60 44 360 28 green","box 60 104 315 28 red","line 420 34 420 142 dim","text 240 92 green |yes: every clause can be made true","text 240 152 red |no: at most seven in eight, whatever you do","text 240 196 ink |a method that told these apart quickly would settle P = NP"]} | The gap the PCP theorem makes. Instead of yes or no, the reduction produces either all or barely seven eighths, and nothing in between.
+### Worked example 7: where the hardness comes from
+Why can one not prove such things by the usual reduction? Because a reduction that merely maps yes to yes says nothing about near misses. The PCP theorem supplies the missing step.
+Step 1. It says every proof can be rewritten so that a checker reading a constant number of its bits at random accepts a true claim always, and a false one with chance at most $\frac12$.
+Step 2. Repeating the check $k$ times cuts the error to $2^{-k}$: for one chance in a hundred, $k=6.64$, so seven looks at a handful of bits each.
+Step 3. Turn the checker into a formula and you get an instance that is either fully satisfiable or far from it. The gap is manufactured, and every hardness-of-approximation result since is built on it.
+!warn A ratio is a promise for every input. An algorithm that is usually within 1% has no ratio at all, and a ratio of 2 says nothing about how it behaves on your data.
+### Going deeper: proofs you can read three bits of
+In the 1980s several people began to ask what a proof is if the reader is lazy and may toss coins. Interactive proofs came first, from Shafi Goldwasser, Silvio Micali and Charles Rackoff, and from László Babai, around 1985. In 1990 Noam Nisan sent out an email with an idea; within weeks, in a famous burst of work over the Christmas holidays, Lund, Fortnow, Karloff and Nisan, and then Adi Shamir, proved that interactive proofs capture exactly PSPACE. Babai, Fortnow and Lund then showed that a proof could be written so that a checker reading a few random places catches any error. Two papers in 1992 finished the job: Sanjeev Arora and Shmuel Safra, and Arora with Carsten Lund, Rajeev Motwani, Madhu Sudan and Mario Szegedy. Their theorem, now called PCP, said a constant number of bits suffices. Nobody had expected it to have anything to do with lorries, but Feige, Goldwasser, Lovász, Safra and Szegedy had already noticed the link: a probabilistic checker is a gap, and a gap is exactly what a proof of hardness of approximation needs. The 2001 Gödel Prize went to that work, the 2011 one to Håstad. Subhash Khot then asked in 2002 whether one particular problem is hard, the Unique Games Conjecture. If it is true, the best ratios for a long list of problems are exactly the ones we already have. Twenty years on, nobody knows.
+!exam Say which side you are proving: an algorithm with a promise, or a gap reduction showing no better promise exists.
+>>>
+F: A\le\rho\,O :: the promise an approximation makes
+F: |C|=2|M|\le2|O| :: the matching bound for vertex cover
+F: 1+\ln n :: how bad greed can be on set cover
+F: \frac78 :: the share of clauses a coin satisfies
+W: "NP-hard, so approximate it." Some problems allow any accuracy, some a fixed factor, some nothing at all.
+W: Reading a ratio as what usually happens. It is a worst case, and only a worst case.
+W: Thinking a gap reduction is an ordinary reduction. Yes must go to yes and no must go to far from yes.
+N: [2] Greedy set cover over 500 items: the factor $1+\ln 500$, to 3 significant figures? Give your answer to 3 significant figures. = 7.21461 ~ 0.006
+N: [2] A maximal matching has 37 edges. How many vertices does the cover take? = 74 ~ 0.3
+N: [2] And how large is the smallest cover, at least? = 37 ~ 0.15
+N: [2] A spanning tree weighs 310. The doubled tour? = 620 ~ 2.5
+N: [2] The Christofides bound for the same tree? = 465 ~ 1.9
+N: [2] 4000 clauses of three literals, set at random. How many fail, on average? = 500 ~ 2.0
+N: [2] And how many hold? = 3500 ~ 14.0
+N: [2] Knapsack with $n=50$ and $\varepsilon=0.02$: about $\frac{n^3}{\varepsilon}$ steps? = 6250000 ~ 25000.0
+N: [2] A checker errs with chance $\frac12$ each time. After 9 runs, chance of error, to 3 significant figures? Give your answer to 3 significant figures. = 0.00195312 ~ 6e-06
+C: [1] A ratio of 2 for a smallest cover means the answer is | half of the best possible | *at most twice the best | twice as quick | exact | A promise for every input.
+C: [2] The matching bound works because the picked edges | are short | *share no vertex | are many | touch the best cover somewhere | Each needs its own vertex.
+C: [2] Greedy set cover is within about | 2 | *$\ln n$ | $\sqrt n$ | $n^2$ | And no method can promise better.
+C: [2] Doubling a spanning tree is allowed as a tour because | trees are cheap | *short-cuts only shorten | every edge repeats exactly twice | it is sorted | The triangle inequality.
+C: [2] General TSP has no constant ratio unless P equals NP, shown by | counting the tours one by one | *making missing edges huge | sorting | a coin | A manufactured gap.
+C: [2] Knapsack allows any accuracy you ask for because | it is easy | *values can be rounded | the items are few in number | of greed | Rounding loses a controlled share.
+C: [2] For MAX-3SAT, tossing a coin is | hopeless | *optimal | exact | slow | Nothing can promise more than seven eighths.
+X: [2] How bad greedy set cover can be, for $n$ items? (in n) = 1+ln(n)
+X: [2] Clauses expected to hold among $c$ clauses of three literals, set at random? (in c) = 7*c/8
+Q: [4] "If a problem is NP-hard, just settle for an approximate answer." Say when that works and when it does not.
++ some problems take any accuracy: knapsack, a scheme with 1+ε :: knapsack|any accuracy|scheme|epsilon|FPTAS
++ some have a fixed factor and no better: vertex cover 2, set cover ln n :: factor|two|2|ln|fixed
++ some have no constant ratio at all: general TSP :: no constant|general TSP|nothing|hopeless
++ which case holds is itself proved, by gap reductions :: gap|proved|reduction|PCP|hard to approximate
+A: It works beautifully for some problems and not at all for others, and which is which is known. Knapsack has a scheme that gets within any accuracy you name, for a price that grows only polynomially in one over epsilon. Vertex cover has a factor of two from a maximal matching, and set cover a factor of about the natural logarithm of the number of items, and for set cover no better factor is possible unless P equals NP. General travelling salesman, with no triangle inequality, has no constant ratio at all, since a gap reduction turns any such algorithm into an exact one. These limits are themselves theorems, proved with gap reductions built on the PCP theorem, so the right question is never whether to approximate but which of the three cases your problem sits in.
+Q: [3] Explain why a plain reduction cannot prove that approximating a problem is hard, and what a gap reduction adds.
++ a plain reduction only maps yes to yes and no to no :: yes|no|maps|ordinary
++ a near-optimal answer may still tell the two cases apart badly :: near|almost|still|says nothing
++ a gap reduction sends no to far from yes, so near-optimal answers decide :: gap|far from|two values|apart
+A: An ordinary reduction promises only that yes instances become yes instances and no instances become no instances. A no instance may then sit just under the line, so an algorithm that returns something close to the best tells you nothing about which side it came from. A gap reduction promises more: yes instances become instances whose best answer is at least some value, and no instances become instances whose best answer is below a clearly smaller value. Then any algorithm whose answer lies inside that gap decides the original problem, so if the original is NP-hard, so is approximating within the gap.
+
+
+== tc-6-2
+S: Almost every function of twenty bits needs tens of thousands of logic gates. That is not a guess: you can prove it by counting, in a paragraph, and the proof says that nearly all of them are hard. Now name one. Write down a function anyone can describe, and prove it needs more than about sixty gates, and you will have done something nobody has managed in fifty years. We know the room is full of hard functions and we cannot point at a single one. Worse, we have three separate theorems explaining why the obvious ways of pointing will never work.
+<<<
+## Hardness by counting
+!def Circuit | A finite network of AND, OR and NOT gates with $n$ inputs and one output. Its **size** is the number of gates, its **depth** the longest path. A family of circuits, one for each input length, may be different for each length, with nobody obliged to be able to write them down.
+!fig {"t":"draw","h":235,"e":["box 85 118 50 26 blue","box 285 118 50 26 blue","box 180 48 60 26 gold","ring 60 190 7 ink","ring 160 190 7 ink","ring 260 190 7 ink","ring 360 190 7 ink","line 60 183 95 144 dim","line 160 183 125 144 dim","line 260 183 295 144 dim","line 360 183 325 144 dim","line 110 118 190 74 dim","line 310 118 230 74 dim","arrow 210 48 210 22 ink","text 110 136 blue |AND","text 310 136 blue |AND","text 210 66 gold |OR","text 60 212 ink |x1","text 160 212 ink |x2","text 260 212 ink |x3","text 360 212 ink |x4","text 244 20 ink |out"]} | A circuit of size three and depth two. Nothing loops, nothing is stored, and the whole computation is the picture.
+### Worked example 1: the room is full
+How many functions are there of $n$ bits, and how many small circuits? Take $n=20$.
+Step 1. Functions: a truth table of $2^{20}$ rows, so $2^{2^{20}}$ of them, a number with over three hundred thousand digits.
+Step 2. Circuits of size $s$: each gate picks an operation and two earlier wires from at most $n+s$, so at most $\left(16(n+s)^2\right)^s$ circuits. With $s=30\,000$ the logarithm to base 2 of one gate's choices is $33.7$, so the whole family has at most $2^{30000\cdot35.8}$ members.
+Step 3. $30\,000\cdot35.8$ is about $1.07\cdot10^6$, only just above $2^{20}=1\,048\,576$. Drop to $s=25\,000$ and there are fewer circuits than functions, so most functions of twenty bits need more than twenty-five thousand gates. The count is brutal and it names nobody: Shannon pointed this out in 1949.
+!key Counting proves that hard functions are everywhere. It cannot produce one, because it never looks at any particular function.
+### Worked example 2: what we can actually prove
+The counting bound is about $\frac{2^n}n$ gates. What is the best lower bound proved for a function anyone can write down? Take only $n=60$ inputs.
+Step 1. Counting, for $n=60$: about $\frac{2^{60}}{60}=1.92\times10^{16}$ gates for a typical function, already past anything that could be built.
+Step 2. Proved for an explicit function in NP: a little over $3n$, which here is about $181$ gates. That is the state of the art for circuits with no restriction, improved by small fractions every decade or so.
+Step 3. A hundred and eighty against ten thousand million million. If anyone proved a bound growing faster than every polynomial for a function in NP, P would not equal NP, since a problem in P has circuits of size about its running time.
+!def P/poly | The problems solved by some family of circuits of polynomial size. Everything in P is there. The converse fails badly, and that is the point of the next example.
+### Worked example 3: circuits can do the impossible
+Show that some family of small circuits decides a problem that no program decides.
+Step 1. Take any undecidable set $S$ of whole numbers, for instance the numbers $n$ whose $n$-th program halts on its own text. Define the language $L$ of strings $1^n$ with $n$ in $S$.
+Step 2. For each length $n$ the circuit has only to answer always yes or always no, which is one gate.
+Step 3. So $L$ is in P/poly and is undecidable. Circuits get a fresh start at each length and nobody has to be able to build them. That freedom is why circuit lower bounds are hard: you must beat all circuits, including ones nothing could ever write.
+## The first wall: oracles
+!def Oracle | A set $A$ that a machine may ask about, each question answered in one step. $\textbf P^A$ and $\textbf{NP}^A$ are the classes defined with that extra power.
+!thm Baker, Gill and Solovay, 1975 | There is an oracle $A$ with $\textbf P^A=\textbf{NP}^A$ and an oracle $B$ with $\textbf P^B\ne\textbf{NP}^B$.
+### Proof
+For $A$ take any PSPACE-complete set. A polynomial-time machine with that oracle can be simulated in polynomial space, and a nondeterministic one too, by Savitch, so both classes collapse to PSPACE. For $B$, let $L_B$ be the set of strings $1^n$ such that $B$ contains some string of length $n$. Whatever $B$ is, $L_B$ is in $\textbf{NP}^B$: guess the string and ask. Now build $B$ in stages, keeping it finite at each stage. At stage $i$ consider the $i$-th polynomial-time machine, running in time $n^k$. Choose $n$ larger than every string decided so far and large enough that $n^k<2^n$. Run the machine on $1^n$, answering every unsettled question with no. It asks fewer than $2^n$ questions, so some string of length $n$ was never asked about. If the machine accepted, put no string of length $n$ into $B$; if it rejected, put that unasked string in. Either way the machine is wrong on $1^n$, and nothing it asked about has changed. So no polynomial-time machine with oracle $B$ decides $L_B$. $\blacksquare$
+### Worked example 4: how little a machine sees
+Why is there always an unasked string? Take $n=40$ and a machine running in time $n^4$.
+Step 1. Questions it can ask: at most $2.56\times10^{6}$.
+Step 2. Strings of length 40: $2^{40}$, that is $4.29\times10^{5}$ times as many.
+Step 3. A diagonal argument works by simulating a machine and doing the opposite, and simulation carries any oracle along unchanged. So any proof of that shape proves the same thing with $A$ and with $B$ in place, and those two give opposite answers. Hence no such proof can settle P against NP. That is the first wall, and it stood from 1975 with nothing to say what might get past it.
+## The second wall: what the method can reach
+### Worked example 5: a famous victory, and its ceiling
+Razborov proved in 1985 that deciding whether a graph has a clique of size $k$ needs a huge number of gates if no NOT gates are allowed. Roughly $n^{\sqrt k}$, so for $n=64$ and $k=9$ that is about $2.62\times10^{5}$ gates. Why did this not break the problem open?
+Step 1. Clique is monotone: adding edges never turns a yes into a no, so a monotone circuit is a fair model for it.
+Step 2. In the same year Razborov showed that perfect matching, which is in P, also needs superpolynomially many monotone gates.
+Step 3. So a monotone lower bound says nothing about general circuits: a problem can be easy with NOT gates and hard without them. The method had a ceiling, and the ceiling was found within months of the method.
+### Worked example 6: one function we can beat
+Parity, the XOR of $n$ bits, cannot be computed by small circuits of fixed depth with unbounded fan-in. Håstad's bound of 1986 has the shape $2^{c\,n^{1/(d-1)}}$ for depth $d$. Take $n=256$ and depth 3.
+Step 1. $n^{1/2}=16$, so the bound has the shape $2^{16c}$, and with $c=1$ that is $65500$ gates.
+Step 2. The proof works by randomly fixing most of the inputs, which flattens the circuit a layer at a time but leaves parity still parity. It beats all circuits of that shape, not merely the clever ones.
+Step 3. It is a real unconditional lower bound against a real class. But the class is weak: constant depth cannot even add two numbers. The gap between what we can beat and what we need to beat is enormous.
+## The third wall: proofs that are too useful
+### Worked example 7: a lower bound would break cryptography
+Razborov and Rudich looked in 1994 at how such proofs are built. Nearly all of them find a property of truth tables that is easy to test and that most functions have, and then show the function in question lacks it. What goes wrong?
+Step 1. A truth table of a function of 30 bits is $2^{30}$ bits, or 134 MB. Easy to test means a time polynomial in that size.
+Step 2. If small circuits can produce functions that look random to anyone with that much time, which is exactly what a pseudorandom function is, then such a property would distinguish them from random and break the cryptography built on them.
+Step 3. So either the usual kind of proof cannot work, or factoring and the rest are easy. Most people believe the first. Natural proofs are the second wall, and algebrization, found by Scott Aaronson and Avi Wigderson in 2008, is the third: the algebraic tricks that proved interactive proofs equal PSPACE also fail to separate P from NP.
+!note Something has got past all three. In 2011 Ryan Williams showed that NEXP has no small circuits of constant depth with counting gates, by turning a slightly faster than brute-force satisfiability algorithm into a lower bound. It is a narrow result and the only real road anyone has found.
+!warn Nobody has proved that P is not NP, and nobody has proved it is. The three walls are not a proof that it is unprovable; they say only that the tools we have are not enough.
+!note The island of proved facts is small. P is not EXP, by the time hierarchy. And SAT cannot be solved in time $n^{1.8}$ by a machine using almost no memory, an exponent Ryan Williams pushed as far as $2\cos\frac\pi7=1.80$. Everything else above is belief with evidence.
+### Going deeper: two mathematicians and a wall
+Alexander Razborov was a young researcher at the Steklov Institute in Moscow when, in 1985, he proved that monotone circuits for clique must be enormous. It was the first real lower bound of its kind and it caused great excitement; people assumed that removing the word monotone was a matter of time. Razborov himself removed that hope within the year by proving a similar bound for perfect matching, which is an easy problem, so the method clearly could not tell easy from hard in general. For the next decade dozens of attempts stalled in the same place. In 1994 Razborov and Steven Rudich of Carnegie Mellon wrote "Natural Proofs" and explained why. They defined what almost every known proof had in common, called such arguments natural, and showed that a natural proof of a strong circuit lower bound would also be an algorithm for breaking pseudorandom generators, and so for breaking the cryptography everyone believes in. The paper is unusual: it is a theorem about theorems, a map of a region of mathematics drawn from inside it. They received the Gödel Prize in 2007. Razborov has since said that the right reading is not despair but a demand for a genuinely new idea, and that the barriers tell us where not to dig. Nineteen years after Baker, Gill and Solovay had done the same with oracles, the subject had learned its second lesson in humility, and it has had a third since.
+!exam When asked why P versus NP is open, do not say it is hard. Name a barrier, say which proofs it rules out, and give its year.
+>>>
+F: \left(16(n+s)^2\right)^s :: how many circuits of size $s$ there are
+F: \frac{2^n}n :: the size most functions need
+F: 2^{c\,n^{1/(d-1)}} :: parity needs this at depth $d$
+F: \textbf P^A=\textbf{NP}^A,\ \textbf P^B\ne\textbf{NP}^B :: why diagonalisation alone cannot decide
+W: "Counting shows some function in NP is hard." Counting shows most functions are hard and names none.
+W: "A monotone lower bound nearly does it." Matching is easy and monotone-hard.
+W: Treating the barriers as a proof that the question is undecidable. They rule out tools, not answers.
+N: [2] How many functions are there of 4 bits? Give your answer to 3 significant figures. = 65536.0 ~ 60.0
+N: [2] The counting bound $\frac{2^n}n$ for $n=24$? Give your answer to 3 significant figures. = 699051.0 ~ 600.0
+N: [2] The best proved bound for an explicit function, about $3n$, for $n=2000$? Give your answer to 3 significant figures. = 6023.26 ~ 6.0
+N: [2] A machine running in time $n^4$ on input length 23: how many questions at most? Give your answer to 3 significant figures. = 279841.0 ~ 600.0
+N: [2] Strings of length 23: how many? Give your answer to 3 significant figures. = 8388610.0 ~ 6000.0
+N: [2] Parity at depth 3 with $n=400$: the shape $2^{\sqrt n}$ gives what? Give your answer to 3 significant figures. = 1048580.0 ~ 6000.0
+N: [2] A truth table of a function of 24 bits, in MB? Give your answer to 3 significant figures. = 2.09715 ~ 0.006
+N: [2] Williams' exponent $2\cos\frac\pi7$, to 3 significant figures? Give your answer to 3 significant figures. = 1.80194 ~ 0.006
+N: [2] Monotone clique, $n^{\sqrt k}$ with $n=50$ and $k=4$? = 2500 ~ 10.0
+C: [1] Counting functions against circuits shows | one hard function | *most are hard | nothing | that all are easy | It names nobody.
+C: [2] P/poly contains some undecidable problems because circuits | are built by a program | *differ at each length | use NOT gates | are fast | Nobody must be able to build them.
+C: [2] Baker, Gill and Solovay built | one oracle for each machine | *two opposite oracles | a fast program | a circuit | So simulation alone cannot settle it.
+C: [2] A proof that still works when every machine is given the same oracle is called | natural | *relativizing | algebrizing | monotone and natural | And so it cannot separate P from NP.
+C: [2] Razborov's monotone bound did not settle P against NP because | it was wrong | *matching is hard too | cliques are rare in graphs | NOT is slow | Easy problems fail it as well.
+C: [2] Parity needs many gates at constant depth, proved by | counting all the circuits | *fixing inputs at random | an oracle | a reduction | Håstad's switching lemma.
+C: [2] A natural proof of a strong circuit bound would also | prove that P is NP after all | *break cryptography | need an oracle | take for ever | Which is why it is thought impossible.
+X: [2] How many functions of $n$ bits? (in n) = 2^(2^n)
+X: [2] Share of the strings of length $n$ that a machine asking $t$ questions can see? (in n,t) = t/2^n
+Q: [4] Explain why diagonalisation, which settles the halting problem and the time hierarchy, cannot settle P against NP.
++ diagonalisation works by simulating a machine and doing the opposite :: simulat|opposite|diagonal
++ a simulation carries any oracle along, so the proof relativizes :: oracle|relativ|carries|still works
++ Baker, Gill and Solovay, 1975: two oracles give opposite answers :: Baker|1975|two oracles|both ways
++ so any relativizing proof would prove both, a contradiction :: both|contradiction|cannot|rules out
+A: Diagonalisation works by building a machine that simulates another and then answers the opposite, which is how the halting problem and the time hierarchy theorems are proved. The trouble is that a simulation still works when both machines are given the same oracle to ask questions of, so a proof of that shape proves its theorem for every oracle at once. Baker, Gill and Solovay showed in 1975 that there is an oracle making P equal to NP and another making them different. A relativizing proof would therefore have to prove both statements, which is impossible, so diagonalisation on its own cannot settle the question and some new idea is needed.
+Q: [3] What is a natural proof, and why is it bad news?
++ it finds a property of truth tables that is easy to test and common :: easy to test|constructive|most functions|large|property
++ such a property distinguishes small circuits from random functions :: distinguish|tell apart|random
++ that breaks pseudorandom functions, so the cryptography we trust :: pseudorandom|crypto|break|secure
+A: Almost every circuit lower bound we have works by finding some property of a function's truth table that can be tested reasonably quickly and that most functions have, and then showing the target function does not have it. Razborov and Rudich called such an argument natural. If small circuits could produce functions indistinguishable from random ones, which is what a pseudorandom function is, then a natural property would distinguish them and so break those functions. Since the cryptography that protects everything rests on such functions existing, a natural proof of a strong lower bound would destroy it, and that is why most people think the usual methods cannot work.

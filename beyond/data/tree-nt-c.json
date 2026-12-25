@@ -1,0 +1,29 @@
+{
+ "course": "nt",
+ "part": "nt-c",
+ "files": [
+  "src/nt3.txt"
+ ],
+ "topics": [
+  {
+   "n": "6",
+   "title": "Points on curves, and the view from one prime",
+   "lectures": [
+    {
+     "id": "nt-6-1",
+     "code": "6.1",
+     "title": "The chord and the tangent",
+     "blurb": "Elliptic curves and the strangest addition in mathematics",
+     "mins": 60
+    },
+    {
+     "id": "nt-6-2",
+     "code": "6.2",
+     "title": "Close, in the eyes of a prime",
+     "blurb": "p-adic numbers, Hensel's lemma and the local-global principle",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

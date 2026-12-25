@@ -1,0 +1,173 @@
+== li-6-1
+S: In Mandarin the syllable ma on a level high pitch means mother, rising it means hemp, dipping it means horse and falling it means to scold. An English speaker makes all four of those pitches in an ordinary sentence and hears none of them as part of a word. About four in ten of the 526 languages in the largest survey we have use pitch this way, so it is we who are the odd ones. On the island of La Gomera people turn Spanish into whistling and throw it across a ravine two kilometres wide, and the other side understands. Pitch is not decoration. For most of the world it is spelling.
+<<<
+## Pitch that spells
+!def Tone | Pitch that belongs to the word, as a consonant does. It is not intonation, which belongs to the sentence. A tone language has both, and speakers keep them apart without effort, as English keeps the word stress of *import* apart from a questioning rise.
+### Worked example 1: what tone buys you
+Mandarin has only about 400 different syllables if you ignore pitch, where English has thousands. How does it manage?
+Step 1. Four tones on each syllable: $400\times4=1600$ possible words of one syllable.
+Step 2. Not all are used; counts of about 1,300 are usual. Still, pitch has more than tripled the stock of short words.
+Step 3. So a language that allows few shapes of syllable can buy back what it lost, and it buys it in a channel that English wastes. There is no free lunch here either: those words are now fragile. Say one on the wrong pitch and you have said another word, not a funny accent.
+### Proof: how many level tones a voice can hold
+Suppose a speaker's useful pitch range is $R$ semitones, and that two level tones can be told apart in running speech only if their centres differ by at least $d$ semitones.
+Step 1. Put $n$ level tones in the range. The best you can do is space them evenly, which gives gaps of $\frac{R}{n-1}$.
+Step 2. Every gap must be at least $d$, so $\frac{R}{n-1}\ge d$, that is $n\le 1+\frac{R}{d}$.
+Step 3. In running speech a speaker uses something like an octave, $R=12$, and careful listening tests put $d$ at around 3 semitones once voices, moods and sentence melody have moved things about. Then $n\le5$. And indeed: languages with two, three and four level tones are common, five is rare and disputed, and six has never been established. $\blacksquare$
+!fig {"t":"draw","h":235,"e":["line 25 55 455 55 dim","line 25 175 455 175 dim","line 40 60 110 60 blue","line 150 130 220 58 blue","curve 260 95 300 180 330 105 blue","line 370 55 440 170 blue","text 75 205 ink |ma1 mother","text 185 205 ink |ma2 hemp","text 295 205 ink |ma3 horse","text 405 205 ink |ma4 scold"]} | One syllable of Mandarin on four pitch paths. The upper grey line is the top of the voice and the lower one the bottom. Nothing in the mouth changes; only the path does, and with it the word.
+### Worked example 2: measure a tone properly
+A man says the high tone at 125 Hz and a child says it at 250 Hz. Are they saying the same tone?
+Step 1. Pitch is heard as ratios, so differences in hertz are the wrong unit. Use semitones: $n=12\log_2\frac{f_2}{f_1}$.
+Step 2. The child is $12\log_2 2=12$ semitones up, a whole octave, and still says the same tone.
+Step 3. What the listener uses is the pattern inside one speaker's range. A man whose high tone sits at 125 and whose low sits at 90 is using $12\log_2\frac{125}{90}=5.69$ semitones of space, and the hearer rescales to that within a syllable or two, as the eye rescales to the light in a room.
+## What tones do when they meet
+### Worked example 3: the rule that hides a tone
+In Mandarin two third tones in a row do not survive: the first is said as a second tone, so *nǐ hǎo* comes out as *ní hǎo*.
+Step 1. There are $4\times4=16$ ordered pairs of tones, and of these $4$ begin with a third tone.
+Step 2. Exactly one pair, third plus third, changes its tone category. The others are only smoothed.
+Step 3. This is **sandhi**, and it is a nuisance for a learner and a gift for a linguist: a rule that hides a tone proves the tone is there, because the pattern only makes sense if you write the underlying third tone first and then change it. In Xiamen the sandhi runs in a circle through five tones, and every speaker applies it without being able to state it.
+### Worked example 4: the slope of a sentence
+In Yoruba and in many languages of Africa each high tone after a low one sits a little lower than the last. Say each one is 5% lower, and the first is at 210 Hz.
+Step 1. The sixth high: $210\times0.95^{5}=162$ Hz.
+Step 2. In semitones that is $12\log_2\frac{162.5}{210}=-4.44$, a drop of nearly four and a half semitones across one sentence.
+Step 3. So by the end of the line, a high tone is lower in hertz than a low tone was at the start. Absolute pitch would hear it as nonsense. The listener is tracking two drifting lines and asking which one this syllable is nearer to, and small children do it before they can tie a shoe.
+!warn A high tone is not a high note. Only the comparison with its neighbours is fixed, and over a long sentence the whole frame slides downwards.
+### Worked example 5: where tones come from
+A language without tone can grow them. Suppose its syllables end in three ways, with nothing, with a breathy -h, or with a catch in the throat, and that these endings then wear away.
+Step 1. The pitch left behind by each ending is different, so one tone becomes $3$.
+Step 2. Now the first consonant of a syllable, voiced or voiceless, drags the pitch down or up, and the voicing distinction is then lost in its turn. Each tone splits in two: $3\times2=6$.
+Step 3. That is the standard account of Vietnamese and of Chinese, and the arithmetic is the whole argument: the six tones line up with exactly the right old consonants, word for word, across related languages. Tone is not something a people decide to have. It is the shadow left by consonants that died.
+!key Tone is made by the same machinery as every other sound change: something is lost, and the pitch that was its side effect becomes the thing itself.
+### Worked example 6: the pitch sent alone
+On La Gomera, whistlers reduce the vowels of Spanish to about four pitch levels and the consonants to about eight kinds of jump. How much is left?
+Step 1. One whistled syllable then has $4\times8=32$ possibilities, that is $\log_2 32=5$ bits.
+Step 2. Ordinary speech carries far more per syllable, so whistling is a lossy channel and listeners lean hard on context.
+Step 3. What it buys is distance. A whistle carries over a ravine where a shout dies, and the islands kept it for herding goats. Experiments find that whistlers understand sentences they have never heard well above chance, and brain scans show the language areas doing the work, not the music areas. Spanish has no tone, and yet it can be carried on pitch alone.
+### Worked example 7: the part we cannot do yet
+A cochlear implant gives a deaf child good speech but a poor copy of pitch, because it carries the pattern of loudness across frequency bands much better than it carries the fine timing that pitch lives in.
+Step 1. For English the loss is mild: pitch mostly carries the sentence melody, and the words survive.
+Step 2. For Mandarin or Thai it takes part of the spelling away, and children with implants are reliably worse at tone than at consonants and vowels.
+Step 3. Nobody has yet built a processor that solves this, and training helps less than one would like. Here is an honest gap: we know what information is missing, we can measure it, and we cannot yet put it back. Half the world's children who need an implant speak a tone language.
+!exam If you are asked whether a pitch difference is tone or intonation, test it on one word in a frame sentence. If the word changes, it is tone. If the sentence changes, it is intonation.
+### Going deeper: the man who read tones backwards
+André-Georges Haudricourt was a French scholar who spent his life among plants, tools and languages, and had studied agronomy before linguistics. Vietnamese has six tones, and in 1954 everybody took that as proof that it belonged with Chinese, since tone looked like a family trait. Haudricourt published a short paper that year in the bulletin of the Paris linguistic society and turned the argument round. He compared Vietnamese words with their relatives in the Mon-Khmer languages, which have no tone at all, and found that the words carrying one Vietnamese tone ended in -s or -h in the relatives, those carrying another ended in a glottal catch, and the rest ended in nothing. Then a second split followed the old voiced and voiceless first consonants. Six tones, from three endings and two beginnings. So Vietnamese was not Chinese at all: it was a Mon-Khmer language that had grown tones in the last fifteen hundred years, by the same wearing away that gives English its irregular plurals. The method has since been used on Tibetan, on Korean, on Punjabi and on the languages of the Amazon. It also makes a prediction that keeps coming true: where a language is losing final consonants today, pitch differences can be measured growing in the recordings, generation by generation.
+>>>
+F: n=12\log_2\frac{f_2}{f_1} :: the distance between two pitches, in semitones
+F: N=s\cdot t :: syllables times tones gives the possible words
+F: n_{\max}=1+\frac{R}{d} :: how many level tones fit in a voice
+F: f_k=f_0\,q^{\,k} :: downdrift, each step a fixed fraction lower
+W: Treating tone as a mood. In a tone language the pitch is in the dictionary.
+W: Reading pitch in hertz. The ear works in ratios, so use semitones, and compare only within one speaker.
+W: Assuming tone comes from singing or from the climate. It comes from consonants that wore away.
+N: [2] Semitones between 160 Hz and 240 Hz? Give your answer to 3 significant figures. = 7.01955 ~ 0.006
+N: [2] A language has 420 syllables and 4 tones. How many one-syllable words are possible? = 1680 ~ 6.7
+N: [2] A range of 14 semitones, with 3.5 needed between levels. How many level tones fit? = 5 ~ 0.02
+N: [2] Downdrift of 5% a step from 210 Hz: the sixth high tone, in Hz? Give your answer to 3 significant figures. = 162.494 ~ 0.6
+N: [2] Three kinds of ending and two kinds of beginning. How many tones result? = 6 ~ 0.024
+N: [2] Four vowel levels and eight consonant kinds: bits per whistled syllable? = 5 ~ 0.02
+N: [2] How many of the 16 ordered pairs of four tones begin with a third tone? = 4 ~ 0.016
+N: [2] A syllable lasts 0.22 s. How many in a minute of speech? Give your answer to 3 significant figures. = 272.727 ~ 0.6
+N: [2] Two speakers sit at 110 Hz and 190 Hz. How many semitones apart? Give your answer to 3 significant figures. = 9.46195 ~ 0.006
+C: [1] Tone is | the mood of a sentence | a kind of stress | *pitch that belongs to the word | loudness, measured against the words around it | It is in the dictionary.
+C: [2] Adding four tones to 400 syllables multiplies the possible short words by | two | three | *four | sixteen | One tone each.
+C: [2] Pitch should be measured in semitones because the ear | counts hertz | is slow to react in running speech | *hears ratios | prefers round numbers | Doubling is an octave either way.
+C: [2] Two third tones in Mandarin come out as | two third tones said more slowly than usual | *a second and a third | a first and a third | nothing at all | Sandhi.
+C: [2] Downdrift means that over one sentence | tones get louder | the speaker tires | *the whole pitch frame slides down | tones are lost one after another until the end | Compare with the neighbours.
+C: [2] Tones usually arise from | singing and poetry | the climate of hot countries | *final and initial consonants that are lost | borrowing from Chinese and the languages near it | The pitch was their side effect.
+C: [2] A cochlear implant makes tone languages harder because it carries | no sound at all | the vowels poorly, and nothing else | *pitch poorly | only low frequencies | The fine timing is lost.
+X: [2] Semitones from pitch $a$ to pitch $b$. (in a,b) = 12*ln(b/a)/ln(2)
+X: [2] Possible one-syllable words with $s$ syllables and $t$ tones. (in s,t) = s*t
+Q: [4] A friend says tone languages must be harder to learn and easier to mishear. Answer with evidence.
++ children learn tone early, as early as consonants :: child|early|infant|same age
++ tone carries information like any other contrast :: informat|contrast|spell|dictionary|word
++ redundancy and context repair mistakes, as with consonants :: context|redundan|repair|guess
++ but a real cost shows where pitch is damaged, as with implants :: implant|deaf|noise|damage|cost
+A: Children in Beijing or Lagos have their tones right at about the age English children have their consonants right, so the learning is not harder for a baby. Tone is simply one more contrast that carries information, exactly like the difference between p and b, and the dictionary uses it. When a tone is misheard, context repairs it just as it repairs a misheard consonant in a noisy room. The honest exception is where pitch itself is damaged: with a cochlear implant, or over a bad telephone line, a tone language does lose more than English does.
+Q: [3] How would you show that a language you have just met is a tone language?
++ look for minimal pairs differing only in pitch :: minimal pair|only difference|identical
++ test them in the same frame sentence, so intonation is held still :: frame|same sentence|same position|control
++ check that the difference survives in questions and statements :: question|statement|survive|both
+A: I would record words that sound alike and look for pairs whose consonants and vowels are identical and whose meanings differ, with pitch the only difference. Then I would put each of them in the same frame sentence, in the same position, so that the melody of the sentence is held still and cannot be the cause. Finally I would check that the pair stays different when the sentence is turned into a question, since a tone must survive a change of intonation.
+
+
+== li-6-2
+S: Japanese is spoken at around eight syllables a second, Vietnamese at around five. You would think the Japanese get through more. In 2019 a team in Lyon measured seventeen languages and found the opposite of a difference: the faster a language runs, the less each syllable carries, and the two cancel so well that nearly every language delivers something close to 39 bits a second. Speech seems to have a speed limit, and it is not in the mouth or the ear but somewhere in the middle. This lecture is about the beat that carries those bits, and about a famous idea for describing it that turned out to be wrong.
+<<<
+## Which syllable, and why
+!def Stress | One syllable of a word made more prominent than its neighbours. English makes it with length, loudness, full vowel quality and usually a pitch movement. It is relative: there is no absolute loudness at which a syllable becomes stressed.
+### Worked example 1: a noun and a verb in one spelling
+Say *a permit* and *to permit*. Nothing is spelled differently.
+Step 1. In the noun the first syllable is longer, louder and has a full vowel; in the verb the second one has.
+Step 2. Measure the first vowel: say 155 ms stressed against 95 ms unstressed, a ratio of $1.63$. Pitch and loudness move too, but duration is the most reliable of the three in English.
+Step 3. Dozens of English pairs work this way, and a learner who gets it wrong is understood with a jolt, the way a wrong tone is in Mandarin. English has traded pitch for position: our dictionary difference lives in which syllable is strong.
+### Worked example 2: a beautiful idea that failed
+In 1945 Kenneth Pike described English as stress-timed, with equal time between stresses, and French as syllable-timed, with equal time per syllable. It explains why the two sound so different. Does it survive measurement?
+Step 1. Take a line with five stresses in 2.5 seconds. Strict stress timing predicts 0.50 s between each.
+Step 2. Measured intervals in real English run roughly 0.35 to 0.70 s, a spread of about $\frac{0.70-0.35}{0.5}=70$% of the mean.
+Step 3. The intervals grow with the number of syllables in them, just as syllable timing would predict, only less steeply. Peter Roach in 1982 and Rebecca Dauer in 1983 both found that the equal timing is not there in either kind of language. So the idea is wrong as stated and the difference it points at is real, which is the most awkward result a field can get.
+### Worked example 3: measure the rhythm instead
+Franck Ramus and colleagues in 1999 dropped timing and measured two simple things: the share of the recording that is vowel, written %V, and how much the consonant stretches vary.
+Step 1. English comes out near 40% vowel, Spanish near 44%, Japanese near 53%.
+Step 2. Why? English allows *strengths*, six consonants round one vowel, and squashes unstressed vowels to a neutral one. Japanese allows almost nothing but consonant plus vowel.
+Step 3. Plot the languages on those two numbers and the old classes appear as clouds, not as boxes. So the rhythm is a by-product of what syllables the language allows, not a clock inside the speaker. Here is the honest part: there is still no agreed measure of rhythm, and the clouds overlap.
+!warn Do not say English is stress-timed as though it had been measured. Say that English reduces unstressed vowels and allows heavy consonant clusters, which is what people are hearing.
+### Worked example 4: the speed limit
+Christophe Coupé and colleagues, publishing in 2019, recorded 170 speakers of 17 languages reading the same texts, and counted the information each syllable carries.
+Step 1. A language whose syllables are many and simple carries few bits each: about 4.9 bits for Japanese. One with complex syllables and tone carries more: about 8 bits for Vietnamese.
+Step 2. Multiply by the speed: $8.0\times4.9=39.2$ bits a second, and $5.2\times7.5=39$ bits a second.
+Step 3. Across all seventeen the average came out near 39 bits a second, with a spread far narrower than either factor alone. Nobody knows why that number and not another. The two usual guesses are a limit in how fast the listener can decode, and a limit in how fast the speaker can plan, and neither has been pinned down.
+!fig {"t":"chart","x":[3,10],"y":[0,10.5],"lx":"syllables a second","ly":"bits a syllable","h":245,"xt":[[4,"4"],[6,"6"],[8,"8"],[10,"10"]],"yt":[[2,"2"],[4,"4"],[6,"6"],[8,"8"],[10,"10"]],"c":[{"p":[[4,9.75],[4.5,8.67],[5,7.8],[5.5,7.09],[6,6.5],[6.5,6],[7,5.57],[7.5,5.2],[8,4.88],[8.5,4.59],[9,4.33],[9.5,4.11],[10,3.9]],"col":"dim","lab":"39 bits a second","at":8.8,"dx":8,"dy":-18}],"pts":[{"x":8,"y":4.9,"col":"blue","lab":"Japanese","dx":6,"dy":14},{"x":6.2,"y":6.3,"col":"gold","lab":"English","dx":8,"dy":12},{"x":5.2,"y":7.5,"col":"red","lab":"Vietnamese","dx":4,"dy":-14}]} | Fast and thin, or slow and dense. Seventeen languages sat close to one curve, where the two numbers multiply to about thirty-nine. The three marked here are rough positions, not exact ones.
+## The melody of the sentence
+### Worked example 5: the same words, two meanings
+Say *you are going* as a statement and then as a question. The words are identical.
+Step 1. The statement falls on the last stressed syllable; the question rises through it.
+Step 2. A rise of 5 semitones from 180 Hz reaches $180\times2^{5/12}=240$ Hz.
+Step 3. English can also put the news anywhere: *I lent her my bike* answers three different questions depending on which word is made strong. No change of word order, no change of grammar. This is why writing has punctuation at all, and why it still loses the argument.
+### Worked example 6: a comma you can hear
+*The old men and women* can mean old men together with women of any age, or old people of both kinds.
+Step 1. In the first reading there is a boundary after *men*: the syllable before it is drawn out by something like a third, from 180 ms to $180\times1.3=234$ ms, and a small pause may follow.
+Step 2. In the second there is no boundary there, and *old* is spread over the whole phrase by its pitch.
+Step 3. Listeners use this before the sentence is finished. Where the prosody leads them the wrong way, eye tracking shows them looking at the wrong object within half a second. So prosody is not an ornament added at the end; it is part of the parse.
+### Worked example 7: the tune is learned first
+Newborns can already hear a difference between languages, and the difference is rhythmic.
+Step 1. Nazzi, Bertoncini and Mehler showed in 1998 that French newborns tell English from Japanese, which sit in different rhythm classes, but not English from Dutch, which sit in the same one.
+Step 2. Mampe and colleagues in 2009 recorded the cries of French and German newborns in their first days: the French cries tend to rise, the German ones to fall, matching the melody of the language heard in the womb.
+Step 3. A baby hears the tune months before it hears a word, because low frequencies pass through the body wall and the consonants do not. The melody is also how the baby finds the edges of phrases, which is where the grammar is cut. Of all the parts of language, this is the one that is learned first and the one that textbooks put last.
+!exam Never write that a language has equal intervals. Write what is measured: vowel reduction, syllable shapes, final lengthening, and the direction of the pitch movement.
+### Going deeper: the rhythm that nobody could find
+Kenneth Pike was a missionary linguist who worked on the tone languages of Mexico and wrote, in 1945, a book on the intonation of American English. In it he drew the contrast that every language teacher now repeats: some languages are timed by the stresses, some by the syllables. David Abercrombie in Edinburgh put it more strongly in 1967, saying that the feet of English are of equal length and that a speaker produces them like the beats of a machine. Generations of pronunciation teaching were built on it. Then people began to measure. Peter Roach in 1982 compared recordings of languages from both camps and found that the intervals between stresses varied just as much in the stress-timed ones, and that they grew with the number of syllables inside. Rebecca Dauer in 1983 showed that what the classes really tracked was the shape of the syllable and whether unstressed vowels were reduced. The honest summary is that the ear hears something real and the stopwatch cannot find it. What has survived is the second half of the idea, that the rhythm of a language follows from its sound system, and the measures of Ramus and others that try to catch it in two numbers. Pike was not wrong about the phenomenon. He was wrong about the clock.
+>>>
+F: \text{bits a second}=r\cdot b :: syllable rate times bits a syllable
+F: f_2=f_1\,2^{n/12} :: the pitch after a rise of n semitones
+F: \%V=\frac{\text{vowel time}}{\text{total time}} :: the rhythm measure that replaced timing
+W: Calling the loudest syllable the stressed one. Length and vowel quality carry more of it in English.
+W: Treating intonation as feeling only. It marks questions, boundaries and what is new.
+W: Assuming a fast-sounding language says more. The bits a second come out much the same.
+N: [2] 8.0 syllables a second, 4.9 bits each. Bits a second? = 39.2 ~ 0.16
+N: [2] 39 bits a second at 5.2 syllables a second. Bits a syllable? = 7.5 ~ 0.03
+N: [2] A foot lasts 0.48 s. How many in 12 seconds? = 25 ~ 0.1
+N: [2] A stressed vowel is 165 ms and an unstressed one 95 ms. How many times longer? Give your answer to 3 significant figures. = 1.73684 ~ 0.006
+N: [2] A rise of 5 semitones from 180 Hz. The pitch reached, in Hz? Give your answer to 3 significant figures. = 240.271 ~ 0.6
+N: [2] A sentence of 14 syllables at 6.1 syllables a second. How many seconds? Give your answer to 3 significant figures. = 2.29508 ~ 0.006
+N: [2] Final lengthening of 30% on a 180 ms syllable. The new length in ms? = 234 ~ 0.94
+N: [2] A recording has 1.84 s of vowel in 4.6 s. What is %V? = 40 ~ 0.16
+N: [2] 150 words a minute at 1.4 syllables a word. Syllables a second? = 3.5 ~ 0.014
+C: [1] Stress in English is carried mainly by | loudness alone | the first letter | *length, vowel quality and pitch together | the spelling, which marks it in most English words | Loudness is the weakest of them.
+C: [2] Pike's stress timing claims that the time between stresses is | growing through a sentence | *equal | random | set by the words | Equal feet.
+C: [2] Measurements of that claim in the 1980s found the intervals | exactly equal in English only | *varying, and growing with the syllables inside | equal in all languages | too short to be measured with the equipment of the day | Roach and Dauer.
+C: [2] %V is high in Japanese mainly because Japanese | is spoken slowly by most of its speakers | has tone | *allows few consonants together | has long words | Consonant plus vowel.
+C: [2] Across seventeen languages the information rate was about | 4 bits a second | *39 bits a second | 390 bits a second | the same as reading | Rate times density.
+C: [2] A prosodic boundary is marked above all by | a louder syllable | *lengthening of the syllable before it | a faster start | a new voice quality on the syllable after it | Final lengthening.
+C: [2] French newborns tell English from Japanese but not English from Dutch, which shows they hear | words | the grammar of the sentence they have just been told | *rhythm | consonants | Different classes, same class.
+X: [2] Bits a second from syllable rate $r$ and bits a syllable $b$. (in b,r) = b*r
+X: [2] The pitch after a rise of $n$ semitones from $f$. (in f,n) = f*2^(n/12)
+Q: [4] "English is stress-timed and Spanish is syllable-timed." How much of this is true?
++ the idea: equal feet against equal syllables, Pike 1945 :: Pike|equal|foot|feet|timed
++ measurement does not find equal intervals in either :: measure|not found|vary|no equal|fail
++ the real difference is vowel reduction and syllable shape :: reduc|vowel|cluster|syllable shape|complex
++ better measures are %V and the variation of consonants :: %V|vowel share|Ramus|measure|two numbers
+A: The idea goes back to Pike in 1945: English was said to put equal time between stresses and Spanish equal time on each syllable. When people measured it in the 1980s, neither held: the intervals between stresses vary widely and grow with the number of syllables in them. What is really different is that English squashes unstressed vowels to a neutral one and allows long consonant clusters, while Spanish keeps its vowels full and its syllables simple. Modern work therefore describes rhythm with numbers such as the share of the recording that is vowel, rather than with a clock.
+Q: [3] Why does speech come out at about the same number of bits a second in very different languages?
++ fast languages carry less per syllable, and the two cancel :: cancel|trade|fewer bits|less per syllable|inverse
++ the limit is in the listener or the planner, not the mouth :: listener|brain|plan|decode|not the mouth
++ it is an average over 17 languages and we do not know the cause :: average|not known|unexplained|seventeen|unknown
+A: Languages with many simple syllables, such as Japanese, carry few bits in each one, and they are spoken fast. Languages with complex syllables or tone carry more bits in each and are spoken slowly. The two factors move in opposite directions and cancel. That suggests the limit is not in how fast a mouth can move but in how fast a listener can decode or a speaker can plan. The figure of about 39 bits a second is an average over seventeen languages, and why it should be that number is still unexplained.

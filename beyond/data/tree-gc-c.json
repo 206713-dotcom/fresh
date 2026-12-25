@@ -1,0 +1,29 @@
+{
+ "course": "gc",
+ "part": "gc-c",
+ "files": [
+  "src/gc3.txt"
+ ],
+ "topics": [
+  {
+   "n": "6",
+   "title": "Symmetry and order",
+   "lectures": [
+    {
+     "id": "gc-6-1",
+     "code": "6.1",
+     "title": "Counting what symmetry repeats",
+     "blurb": "Orbits, Burnside's lemma and Polya's necklaces",
+     "mins": 60
+    },
+    {
+     "id": "gc-6-2",
+     "code": "6.2",
+     "title": "Chains, antichains and a sieve for any order",
+     "blurb": "Posets, Dilworth and Mobius inversion",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

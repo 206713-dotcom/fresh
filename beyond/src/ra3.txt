@@ -1,0 +1,186 @@
+== ra-6-1
+S: Take $f(x)=\frac1x$ on the half-open interval $(0,1]$. It is continuous at every single point of it. Yet if you ask the output to stay within $1$, then near $x=0.001$ a step of a millionth in $x$ is already too large. The trouble is not the function but the end point that is missing. One word mends this, and it is neither closed nor bounded but something stronger than both: compact. It is the most useful word in analysis, and it was invented to say exactly why certain proofs work.
+<<<
+## Distance, and nothing else
+!def Metric space | A set $X$ with a rule $d(x,y)\ge0$ such that $d(x,y)=0$ only when $x=y$, $d(x,y)=d(y,x)$, and $d(x,z)\le d(x,y)+d(y,z)$. Nothing else is assumed: no adding of points, no coordinates.
+That short list is enough to say "near", and "near" is enough for everything in the first three topics. The line with $|x-y|$ is one example. The plane with the usual length is another. But so is the set of all continuous functions on $[0,1]$ with $\|f-g\|=\sup_x|f(x)-g(x)|$, where a point is a whole function and two points are close when their graphs never stray far apart.
+### Worked example 1: is that a distance?
+Is $\rho(x,y)=\dfrac{|x-y|}{1+|x-y|}$ a metric on $\mathbb R$?
+Step 1. It is zero only when $x=y$, and it does not care about the order. Two rules down.
+Step 2. For the third, note that $t\mapsto\frac t{1+t}$ is increasing. So from $|x-z|\le|x-y|+|y-z|$ we get $\rho(x,z)\le\frac{a+b}{1+a+b}$ where $a=|x-y|$, $b=|y-z|$, and $\frac{a+b}{1+a+b}\le\frac a{1+a}+\frac b{1+b}$.
+Step 3. So it is a metric. For $|x-y|=4$ it gives $0.8$, and it never exceeds $1$. The same sequences converge as before, but now the whole line has finite width.
+!note The discrete metric puts $d(x,y)=1$ for $x\ne y$. Every set is open in it, every sequence that converges is eventually constant, and it is a useful place to test a claim you are unsure of.
+## Open, closed, and why closed alone is not enough
+!def Open and closed | $U$ is open if round every point of it there is a ball that stays inside. $F$ is closed if its complement is open, which is the same as: every limit of points of $F$ that exists lies in $F$.
+### Worked example 2: a set that is almost closed
+Is $A=\{1,\tfrac12,\tfrac13,\dots\}$ closed in $\mathbb R$?
+Step 1. The points of $A$ march towards $0$, and $0$ is not in $A$.
+Step 2. So the complement is not open: every ball round $0$ meets $A$. Hence $A$ is not closed.
+Step 3. Add the one missing point. $A\cup\{0\}$ is closed, bounded, and as we shall see compact, while $A$ alone is neither. One point changes everything.
+!warn Closed and bounded is the right test in $\mathbb R^n$ and nowhere else. In a space of functions it fails, and the failure is the whole point of this lecture.
+## Compact
+!def Compact | Every open cover of $K$ has a finite subcover. That is: whenever a family of open sets together contains $K$, finitely many of them already do.
+!thm Heine and Borel | A subset of $\mathbb R^n$ is compact exactly when it is closed and bounded. In a general metric space, compact is the same as: every sequence has a subsequence converging inside the set.
+### Worked example 3: a cover with no finite part
+Show that $(0,1)$ is not compact, by exhibiting a cover.
+Step 1. Take $U_n=\left(\tfrac1n,1\right)$ for $n=2,3,4,\dots$ Each is open, and every $x$ in $(0,1)$ lies in $U_n$ as soon as $\tfrac1n<x$.
+Step 2. Any finite collection of them has a largest $n$, so it covers only $\left(\tfrac1N,1\right)$ and misses everything below $\tfrac1N$.
+Step 3. So no finite subcover exists. The sequence $\tfrac1n$ says the same thing: it has no subsequence converging inside the set.
+### Proof: a continuous function on a compact set reaches its largest value
+Let $f$ be continuous on a compact $K$, and let $S=\sup_{x\in K}f(x)$, which may at first be $+\infty$. Choose $x_n$ in $K$ with $f(x_n)>S-\tfrac1n$ when $S$ is finite, or $f(x_n)>n$ when it is not. By compactness some subsequence $x_{n_k}$ converges to a point $c$ of $K$. Continuity gives $f(x_{n_k})\to f(c)$, a finite number, which rules out the second case; so $S$ is finite and $f(c)=S$. Hence the supremum is a maximum, attained at $c$. $\blacksquare$
+!key Compactness is not a property of a function. It is a licence, granted by the domain, to pass from "for each point" to "for all points at once".
+### Worked example 4: one delta for the whole interval
+Find a $\delta$ that works at every point for $f(x)=\sqrt x$ on $[0,4]$ with $\varepsilon=0.02$.
+Step 1. For $x,y\ge0$, $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$, since squaring both sides turns it into $x+y-2\sqrt{xy}\le|x-y|$, which is true.
+Step 2. So $|x-y|<\varepsilon^2$ forces $|\sqrt x-\sqrt y|<\varepsilon$. Here $\delta=0.02^2=4\times10^{-4}$.
+Step 3. The same $\delta$ serves at every point, including $0$, where the graph is steepest. That is uniform continuity, and on a compact set it comes free.
+!thm Uniform continuity | A continuous function on a compact metric space is uniformly continuous: one $\delta$ answers for the whole set.
+!fig {"t":"chart","x":[0,1],"y":[0,1.05],"lx":"x","ly":"value","h":240,"xt":[[0.5,"0.5"],[1,"1"]],"yt":[[0.25,"0.25"],[0.5,"0.5"],[1,"1"]],"c":[{"f":"x","col":"blue","lab":"f","at":0.8,"dx":10,"dy":-6},{"f":"x^2","col":"green","lab":"g","at":0.88,"dx":12,"dy":14},{"p":[[0.5,0.25],[0.5,0.5]],"col":"red","lab":"widest gap","at":0.5,"dx":44,"dy":6}]} | In the space of continuous functions the distance between two points is the widest gap between their graphs. Here it is one quarter, reached at one half.
+### Worked example 5: a ball with no room
+In $C[0,1]$ with the sup distance, show the closed ball of radius $1$ about $0$ is not compact.
+Step 1. Let $f_n$ be the tent of height $1$ sitting on the interval $\left[\tfrac1{n+1},\tfrac1n\right]$ and zero elsewhere. Each has $\|f_n\|=1$, so all lie in the ball.
+Step 2. Two different tents sit on disjoint intervals, so $\|f_n-f_m\|=1$ whenever $n\ne m$.
+Step 3. No subsequence can be Cauchy, so none converges. The ball is closed and bounded and still not compact. Room ran out in a direction that a bounded set in $\mathbb R^n$ does not have.
+### Worked example 6: a nearest point exists
+How close does the parabola $y=x^2$ come to the point $(0,2)$, and why must a closest point exist?
+Step 1. Distance squared is $x^2+(x^2-2)^2$. Put $u=x^2\ge0$: it becomes $u^2-3u+4$.
+Step 2. The least value is at $u=1.5$, giving $2.25-4.5+4=1.75$, so the distance is $1.32$, reached at $x=\pm\sqrt{1.5}$.
+Step 3. The general reason needs no calculus. Cut the parabola down to the part with $|x|\le10$: that piece is closed and bounded, so compact, and the continuous distance function attains its least value there. Outside it everything is further away. So a nearest point exists even for curves you cannot differentiate.
+## One piece
+!def Connected | A set is connected if it cannot be split into two non-empty open pieces that do not meet. On the line the connected sets are exactly the intervals.
+A continuous image of a connected set is connected. Put that beside the result above and the two famous theorems of a first course fall out at once: on $[a,b]$ a continuous function has a largest value because $[a,b]$ is compact, and it takes every value in between because $[a,b]$ is connected. One idea each, and neither has anything to do with formulas.
+### Going deeper: the word that had to be invented
+For most of the nineteenth century the arguments we have just given were made by hand, one at a time. Eduard Heine, lecturing in Halle in 1872, proved that a continuous function on a closed bounded interval is uniformly continuous, and the covering idea is hidden inside his proof. In 1895 Emile Borel, in work on analytic continuation, stated the covering property outright for countable covers of an interval, and Henri Lebesgue a little later removed the word countable. The general setting came in 1906, when Maurice Frechet wrote his doctoral thesis in Paris under Jacques Hadamard. Frechet noticed that most proofs about functions used only distance, and he defined what he called an ecart, our metric, together with the word compact. In 1914 Felix Hausdorff published a book that set out the whole subject with neighbourhoods rather than distances, and modern topology begins there. It is worth seeing what was gained. Before Frechet, a theorem about sequences of numbers, a theorem about sequences of functions and a theorem about sequences of curves were three theorems. After him they were one. The last word is a warning that geometry still keeps secrets: Karol Borsuk asked in 1933 whether every bounded set in $n$ dimensions can be cut into $n+1$ pieces of smaller width. The answer is yes for $n$ up to three, and no for large $n$, as Jeff Kahn and Gil Kalai showed in 1993. For the dimensions in between, nobody knows.
+!exam Write the definition you are using before you argue. Half of the marks in this topic are for saying which quantity is chosen first and which may depend on it.
+>>>
+F: d(x,z)\le d(x,y)+d(y,z) :: the only rule with any content
+F: \|f-g\|_\infty=\sup_x|f(x)-g(x)| :: distance between two functions
+F: K\subset\mathbb R^n\ \text{compact}\iff K\ \text{closed and bounded} :: Heine and Borel
+F: d(\varphi(x),\varphi(y))\le q\,d(x,y),\ q<1 :: a contraction, which has one fixed point
+W: Reading closed and bounded as compact in a space of functions. The tents disprove it.
+W: Choosing $\delta$ after looking at the point, then calling the function uniformly continuous.
+W: Expecting a bounded sequence to converge. It has a convergent subsequence, and that is all.
+N: [2] With $\rho=\frac{|x-y|}{1+|x-y|}$ and $|x-y|=9$, what is $\rho$? = 0.9 ~ 0.0036
+N: [2] The sup distance between $x$ and $x^3$ on $[0,1]$. Give your answer to 3 significant figures. = 0.3849 ~ 0.0006
+N: [2] The sup distance between $x^5$ and $x^6$ on $[0,1]$. Give your answer to 3 significant figures. = 0.0669796 ~ 6e-05
+N: [2] Shortest distance from $(0,3)$ to the parabola $y=x^2$. Give your answer to 3 significant figures. = 1.65831 ~ 0.006
+N: [2] For $\sqrt x$ on $[0,9]$ and $\varepsilon=0.05$, a $\delta$ that works everywhere. = 0.0025 ~ 1e-05
+N: [2] For $f(x)=x^2$ on $[0,3]$ the slope never exceeds 6. A $\delta$ for $\varepsilon=0.03$. = 0.005 ~ 2e-05
+N: [2] How many closed balls of radius $0.1$ are needed to cover $[0,1]$? = 5 ~ 0.02
+N: [2] A contraction with factor $0.6$ moves the first step a distance $2$. Bound on the distance from $x_1$ to the fixed point. = 3 ~ 0.012
+N: [2] A contraction with factor $0.5$: the least $n$ with $0.5^n$ below one thousandth. = 10 ~ 0.04
+C: [1] A set in $\mathbb R^n$ is compact exactly when it is | bounded but not closed | *closed and bounded | open and bounded | the union of countably many points | Heine and Borel.
+C: [2] Which of these is compact? | $(0,1)$ | *$\{0\}\cup\{1/n\}$ | $\mathbb R$ | the rationals inside $[0,1]$ | Closed and bounded.
+C: [2] Continuity at every point gives uniform continuity when the domain is | open | *compact | infinite | bounded but not closed | One delta for all.
+C: [2] In $C[0,1]$ with the sup distance the closed unit ball is | compact | *not compact | empty | a single point | The tents never settle.
+C: [2] The image of a compact set under a continuous map is | open | *compact | unbounded | always an interval | Covers pull back.
+C: [2] With the usual distance the rationals are | complete | *not complete | compact | a closed subset of the line | A sequence can aim at $\sqrt2$.
+C: [2] A continuous function on a connected set has an image that is | finite | *connected | open | the whole of the line | That is the intermediate value theorem.
+X: [2] A contraction with factor $q$ whose first step has length $d$: bound on the distance from $x_1$ to the fixed point? (in d,q) = d*q/(1-q)
+X: [2] With $\rho=\frac{t}{1+t}$ where $t$ is the ordinary distance, write $\rho$. (in t) = t/(1+t)
+Q: [4] Explain why a continuous function on $[0,1]$ must reach a largest value, and give two ways the claim fails when the interval is changed.
++ the interval is compact: closed and bounded, so every sequence has a convergent subsequence :: compact|closed and bounded|subsequence|Bolzano
++ take points whose values climb towards the supremum and pass to a convergent subsequence :: suprem|climb|towards|sequence
++ on an open interval it can fail: $1/x$ on $(0,1]$ has no largest value :: open|(0,1)|1/x|no largest
++ on an unbounded set it can fail: $x$ on the whole line :: unbounded|whole line|infinite|half line
+A: The interval $[0,1]$ is closed and bounded, hence compact, so every sequence in it has a subsequence converging to a point of the interval. Take points whose values climb towards the supremum. A convergent subsequence has a limit inside the interval, and by continuity the value there is the supremum, so the supremum is reached. On an open interval this can fail: $1/x$ on $(0,1]$ climbs without bound and has no largest value. On an unbounded set it can fail as well, since $x$ on the whole line has no maximum.
+Q: [3] Why is uniform continuity the right idea, and why does it hold on $[1,2]$ but not for $1/x$ on $(0,1]$?
++ uniform means one delta serves every point :: one delta|same delta|uniform|independent of the point
++ near zero the graph of $1/x$ is as steep as you like, so the delta must shrink :: steep|slope|near zero|shrink
++ on a compact set finitely many balls cover it and the smallest delta works :: finite|cover|smallest|compact
+A: Uniform continuity asks for one $\delta$ that serves every point of the set, not a different one at each point. For $1/x$ on $(0,1]$ the graph near zero is as steep as you like, so the $\delta$ needed shrinks towards nothing and no single value works. On a closed bounded interval such as $[1,2]$ the set is compact, so finitely many balls cover it, and taking the smallest of the finitely many deltas gives one that works everywhere.
+
+
+== ra-6-2
+S: Pluck a guitar string and you hear one note with the other notes quietly inside it. Joseph Fourier claimed in 1807 that every function on an interval is such a chord, a sum of sines and cosines. The judges of his paper, Lagrange among them, refused to publish it. They were right to be suspicious and wrong about the mathematics. Here is the part that still surprises people: build a square corner out of a thousand smooth waves and the corner still overshoots by about nine per cent of the jump, and a million waves will not cure it.
+<<<
+## Waves as perpendicular directions
+!def Inner product of functions | $\langle f,g\rangle=\int_{-\pi}^{\pi}f(x)g(x)\,dx$. Two functions are perpendicular when this is zero.
+The whole subject rests on one calculation. For whole numbers $m$ and $k$, $\int_{-\pi}^{\pi}\sin kx\sin mx\,dx$ is $0$ unless $m=k$, when it is $\pi$; the same holds for cosines, and a sine against a cosine always gives $0$. So the waves are perpendicular directions, like the axes in space, and a coefficient is found by projecting.
+!def Fourier coefficients | $a_k=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos kx\,dx$, $b_k=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin kx\,dx$, and the series is $\frac{a_0}2+\sum_{k\ge1}(a_k\cos kx+b_k\sin kx)$.
+### Worked example 1: the square wave
+Find the series of the function that is $-1$ on $(-\pi,0)$ and $+1$ on $(0,\pi)$.
+Step 1. The function is odd, so every $a_k$ is zero and only sines survive.
+Step 2. $b_k=\frac2\pi\int_0^\pi\sin kx\,dx=\frac2{k\pi}\left(1-\cos k\pi\right)$, which is $0$ for even $k$ and $\frac4{k\pi}$ for odd $k$.
+Step 3. So the wave is $\frac4\pi\left(\sin x+\frac{\sin3x}3+\frac{\sin5x}5+\dots\right)$, whose leading amplitude is $1.27$. Putting $x=\frac\pi2$ gives $1=\frac4\pi\left(1-\frac13+\frac15-\dots\right)$, so that alternating sum is $0.785$.
+### Worked example 2: the sawtooth
+Find the series of $f(x)=x$ on $(-\pi,\pi)$.
+Step 1. Odd again, so sines only. $b_k=\frac2\pi\int_0^\pi x\sin kx\,dx$.
+Step 2. Integrating by parts, $\int_0^\pi x\sin kx\,dx=\left[-\frac{x\cos kx}k\right]_0^\pi+\frac1k\int_0^\pi\cos kx\,dx=-\frac{\pi\cos k\pi}k$.
+Step 3. So $b_k=\frac{2(-1)^{k+1}}k$, giving $x=2\left(\sin x-\frac{\sin2x}2+\frac{\sin3x}3-\dots\right)$. The third coefficient is $0.667$.
+## Best fit, and the sum of the squares
+!thm Best approximation | Among all combinations of the first $n$ waves, the one closest to $f$ in the mean square sense is the truncated Fourier series itself. No search is needed.
+### Proof: why the truncation wins
+Write $T=\frac{c_0}2+\sum_{k\le n}(c_k\cos kx+d_k\sin kx)$ with any coefficients. Expand $\int(f-T)^2$. The cross terms use only the perpendicularity above, and the result is $\int f^2-\pi\left(\frac{c_0a_0}{1}+\dots\right)$ rearranged into $\int f^2-\pi\left(\frac{a_0^2}2+\sum(a_k^2+b_k^2)\right)+\pi\left(\frac{(c_0-a_0)^2}2+\sum\left((c_k-a_k)^2+(d_k-b_k)^2\right)\right)$. Only the last bracket contains the choice, and it is a sum of squares, so it is least when every $c_k=a_k$ and $d_k=b_k$. Since the whole expression is at least zero, we also get $\frac{a_0^2}2+\sum_{k\le n}(a_k^2+b_k^2)\le\frac1\pi\int f^2$ for every $n$, which is Bessel's inequality. $\blacksquare$
+!thm Parseval | If $\int f^2$ is finite then Bessel's inequality is an equality: $\frac1\pi\int_{-\pi}^{\pi}f^2=\frac{a_0^2}2+\sum_{k\ge1}(a_k^2+b_k^2)$. In words, the energy of the function is the energy of its parts.
+### Worked example 3: a famous sum for nothing
+Apply Parseval to $f(x)=x$.
+Step 1. The left side is $\frac1\pi\int_{-\pi}^\pi x^2dx=\frac{2\pi^2}3=6.58$.
+Step 2. The right side is $\sum\frac4{k^2}$.
+Step 3. So $\sum\frac1{k^2}=\frac{\pi^2}6=1.64$. Euler found this in 1735 by a daring argument about an infinite product; here it falls out of one integral.
+### Worked example 4: and one for the odd numbers
+Apply Parseval to the square wave.
+Step 1. The left side is $\frac1\pi\int_{-\pi}^{\pi}1\,dx=2$.
+Step 2. The right side is $\sum_{\text{odd }k}\frac{16}{k^2\pi^2}$.
+Step 3. So $\sum_{\text{odd }k}\frac1{k^2}=\frac{\pi^2}8=1.23$. Subtracting this from $\frac{\pi^2}6$ leaves the even terms, and they indeed come to one quarter of the whole.
+## Does it converge, and where
+!thm Dirichlet, 1829 | If $f$ is bounded, piecewise smooth and has finitely many jumps on a period, then at every point its series converges to $\frac{f(x^+)+f(x^-)}2$: the value where $f$ is continuous, the middle of the step at a jump.
+!warn At a jump the series does not converge to the value of $f$ there, whatever that value is. Change $f$ at one point and the coefficients, which are integrals, do not notice.
+### Worked example 5: how many terms do I need?
+For $f(x)=x$, how many sine terms keep the mean square error below $0.04$?
+Step 1. By the proof above the error is exactly $\sum_{k>n}b_k^2=\sum_{k>n}\frac4{k^2}$.
+Step 2. Compare with an integral: $\sum_{k>n}\frac1{k^2}<\frac1n$, so the error is below $\frac4n$.
+Step 3. Take $n=100$: the bound is $0.04$. The true value at $n=10$ is about $0.38$, so the estimate is honest rather than wasteful.
+!fig {"t":"chart","x":[0,3.15],"y":[-0.1,1.35],"lx":"x","ly":"partial sum","h":250,"xt":[[1,"1"],[2,"2"],[3,"3"]],"yt":[[1,"1"],[1.18,"1.18"]],"c":[{"p":[[0,1],[3.1416,1]],"col":"dim","dash":1},{"p":[[0,0.0],[0.05,0.127],[0.1,0.253],[0.15,0.375],[0.2,0.493],[0.25,0.604],[0.275,0.657],[0.3,0.709],[0.35,0.805],[0.4,0.891],[0.45,0.968],[0.5,1.034],[0.55,1.089],[0.6,1.132],[0.7,1.187],[0.8,1.2],[0.9,1.179],[1.0,1.131],[1.2,0.999],[1.4,0.885],[1.571,0.849],[1.75,0.888],[1.95,1.005],[2.15,1.136],[2.35,1.2],[2.55,1.126],[2.7,0.956],[2.85,0.692],[2.95,0.473],[3.0,0.355],[3.05,0.232],[3.09,0.131],[3.142,0.0]],"col":"blue","lab":"2 waves","at":1.4,"dx":4,"dy":28},{"p":[[0,0.0],[0.05,0.374],[0.1,0.706],[0.15,0.96],[0.2,1.117],[0.25,1.179],[0.275,1.179],[0.3,1.162],[0.35,1.095],[0.4,1.011],[0.45,0.94],[0.5,0.902],[0.55,0.903],[0.6,0.936],[0.7,1.035],[0.8,1.072],[0.9,1.017],[1.0,0.949],[1.2,1.013],[1.4,1.025],[1.571,0.947],[1.75,1.03],[1.95,1.007],[2.15,0.953],[2.35,1.073],[2.55,0.929],[2.7,0.95],[2.85,1.169],[2.95,1.098],[3.0,0.923],[3.05,0.655],[3.09,0.386],[3.142,0.0]],"col":"red","lab":"6 waves","at":0.25,"dx":40,"dy":-14}]} | Partial sums of the square wave on half a period. More waves make the ripple narrower but leave the first peak standing at about 1.18.
+### Worked example 6: the overshoot has a value
+How high does the partial sum of the square wave rise near the jump?
+Step 1. The first maximum of the sum of $n$ odd waves sits at about $x=\frac\pi n$, and as $n$ grows the height tends to $\frac2\pi\int_0^\pi\frac{\sin t}t\,dt$.
+Step 2. Expand $\frac{\sin t}t$ and integrate term by term: $\pi-\frac{\pi^3}{18}+\frac{\pi^5}{600}-\frac{\pi^7}{35280}+\dots$, which comes to $1.8519$.
+Step 3. So the peak is $1.18$ where the function is $1$. The jump is $2$, and the overshoot is $0.0895$ of it, close to nine per cent, for ever.
+## What it was for
+### Worked example 7: a hot bar cools
+A bar from $0$ to $\pi$ with cold ends starts at temperature $f(x)$. Then $u(x,t)=\sum b_k\mathrm e^{-k^2t}\sin kx$ solves the heat equation. How long until the third harmonic is one per cent of the first?
+Step 1. Each mode keeps its shape and fades at its own rate, because two derivatives in $x$ of $\sin kx$ bring down $-k^2$.
+Step 2. The ratio of the third to the first is $\mathrm e^{-(9-1)t}$ times its starting ratio. Set $\mathrm e^{-8t}=0.01$.
+Step 3. $t=\frac{\ln100}8=0.576$. Short ripples die first, which is why a rough temperature profile smooths itself within a moment and then cools slowly in one long arch.
+!key The coefficients tell you what the function is made of; Parseval tells you how much of it; the decay rate tells you which parts survive. All three come from one orthogonality calculation.
+### Going deeper: a quarrel that lasted a century
+Joseph Fourier submitted his work on heat to the Institute in Paris in 1807. Lagrange, Laplace, Monge and Lacroix read it. The prize of 1811 went to him and the report still complained about rigour, and the book, the Analytical Theory of Heat, only appeared in 1822. The complaint was fair, because Fourier had no proof that his series converged, and the word function then meant something vaguer than it does now. Sorting this out took a hundred years and built most of modern analysis on the way. Peter Gustav Lejeune Dirichlet gave the first real convergence theorem in 1829. Bernhard Riemann wrote his habilitation on the subject in 1854 and invented the integral of the previous topic for it. Paul du Bois-Reymond then built, in 1873, a continuous function whose series diverges at a point, which settled that continuity alone is not enough. Andrey Kolmogorov produced in 1926 an integrable function whose series diverges at every point. Only in 1966 did Lennart Carleson prove that for a function with a finite integral of its square the series converges at almost every point, a result many had expected to be false. One loose end remains in plain sight. Parseval hands you every even sum, $\frac{\pi^2}6$, then $\frac{\pi^4}{90}$, and so on. For $\sum\frac1{k^3}$ nobody has ever found a closed form, and for $\sum\frac1{k^5}$ nobody has even proved that the answer is irrational.
+!exam Say which symmetry you are using before integrating. An odd function kills every cosine, an even one every sine, and half the work with it.
+>>>
+F: b_k=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin kx\,dx :: project onto one wave
+F: \frac1\pi\int_{-\pi}^{\pi}f^2=\frac{a_0^2}2+\sum(a_k^2+b_k^2) :: Parseval, energy in equals energy out
+F: S_n(x)\to\frac{f(x^+)+f(x^-)}2 :: at a jump it lands in the middle
+F: \sum\frac1{k^2}=\frac{\pi^2}6 :: what Parseval gives from $f(x)=x$
+W: Expecting the series to take the value of $f$ at a jump. It takes the average of the two sides.
+W: Believing that more terms remove the overshoot at a corner. They only make it narrower.
+W: Dropping the factor $\frac12$ on $a_0$ when writing out the series.
+N: [2] The amplitude of the first sine in the square wave. Give your answer to 3 significant figures. = 1.27324 ~ 0.006
+N: [2] The amplitude of the fifth sine in the square wave. Give your answer to 3 significant figures. = 0.254648 ~ 0.0006
+N: [2] The sum $1-\frac13+\frac15-\frac17+\dots$ Give your answer to 3 significant figures. = 0.785398 ~ 0.0006
+N: [2] The sum of $1/k^2$ over all whole $k\ge1$. Give your answer to 3 significant figures. = 1.64493 ~ 0.006
+N: [2] The sum of $1/k^2$ over odd $k$ only. Give your answer to 3 significant figures. = 1.2337 ~ 0.006
+N: [2] The mean square $\frac1\pi\int_{-\pi}^{\pi}x^2dx$. Give your answer to 3 significant figures. = 6.57974 ~ 0.006
+N: [2] The third sine coefficient of $f(x)=x$ on $(-\pi,\pi)$, as a size. Give your answer to 3 significant figures. = 0.666667 ~ 0.0006
+N: [2] A partial sum peaks at 1.179 where the function is 1 and the jump is 2. What fraction of the jump is the overshoot? = 0.0895 ~ 0.00036
+N: [2] Time for the mode $\sin3x$ to fall to one per cent of the mode $\sin x$ in the heat equation. Give your answer to 3 significant figures. = 0.575646 ~ 0.0006
+C: [1] A Fourier coefficient is found by | guessing | *an integral against one wave | a derivative | solving a large linear system by hand | Orthogonality picks it out.
+C: [2] At a jump the series converges to | the left value | the right value | *the middle | neither of the two | Dirichlet's theorem.
+C: [2] Parseval says the mean square of $f$ equals | the first coefficient | *the sum of the squares | the largest term | the sum of the coefficients themselves | Pythagoras in infinitely many directions.
+C: [2] As more terms are added the overshoot at a corner | goes away | *stays the same height | grows without end | falls to half of what it was | It only gets narrower.
+C: [2] The best fit to $f$ by $n$ waves is | a fresh least squares solve done each time | *the first $n$ Fourier terms | the tangent line | impossible to write down | Perpendicular directions again.
+C: [2] A continuous function whose Fourier series diverges at a point | cannot exist | *exists | is unique | must be unbounded somewhere | Du Bois-Reymond built one in 1873.
+C: [2] In the heat equation the mode $\sin kx$ fades like | $1/k$ | *$\mathrm e^{-k^2t}$ | $\mathrm e^{-kt}$ | the same rate for every $k$ | Two derivatives bring down $k^2$.
+X: [2] The size of the $k$-th sine coefficient of $f(x)=x$ on $(-\pi,\pi)$. (in k) = 2/k
+X: [2] A sine series has only $b_1=b$ and $b_2=c$. Write $\frac1\pi\int_{-\pi}^{\pi}f^2$. (in b,c) = b^2+c^2
+Q: [4] A square wave is built from smooth sine waves. Say in what sense the series is right at the jump, what happens just beside it, and how the error should be measured.
++ at the jump the series converges to the average of the two sides :: average|middle|half way|midpoint
++ beside the jump the partial sums overshoot by about nine per cent of the jump :: overshoot|Gibbs|nine|9|per cent
++ the overshoot does not shrink, it only moves nearer the jump :: narrow|nearer|does not shrink|stays
++ measured in the mean square sense the error does go to zero :: mean square|Parseval|integral of the square|average error
+A: At the jump itself the series converges to the average of the value on the left and the value on the right, so it sits in the middle of the step. Just beside the jump the partial sums overshoot by about nine per cent of the jump, which is the Gibbs effect. Adding more waves does not shrink that peak; it only moves it nearer the jump and makes the ripple narrower. The right measure of error here is the mean square one, since by Parseval the integral of the square of the difference does go to zero even though the pointwise picture never looks tidy.
+Q: [3] Why do sines and cosines make the calculation easy, and what does Parseval give you free of charge?
++ they are perpendicular: the integral of one against another is zero :: perpendicular|orthogon|integral of the product is zero
++ so each coefficient can be read off on its own by one integral :: read off|on its own|one at a time|project
++ Parseval turns the mean square into a sum of squares and gives sums such as $\frac{\pi^2}6$ :: Parseval|sum of the squares|pi|energy
+A: The waves are perpendicular to one another, in the sense that the integral of one against a different one is zero. That means each coefficient can be read off on its own by a single integral, with no simultaneous equations to solve. Parseval then says that the mean square of the function is the sum of the squares of the coefficients, which costs nothing extra and immediately gives numerical sums such as the one for $1/k^2$ being $\frac{\pi^2}6$.

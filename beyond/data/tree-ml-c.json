@@ -1,0 +1,29 @@
+{
+ "course": "ml",
+ "part": "ml-c",
+ "files": [
+  "src/ml3.txt"
+ ],
+ "topics": [
+  {
+   "n": "6",
+   "title": "Wide roads and large committees",
+   "lectures": [
+    {
+     "id": "ml-6-1",
+     "code": "6.1",
+     "title": "The widest road",
+     "blurb": "Support vector machines and the kernel trick",
+     "mins": 60
+    },
+    {
+     "id": "ml-6-2",
+     "code": "6.2",
+     "title": "A committee of trees",
+     "blurb": "Bagging, random forests and boosting",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

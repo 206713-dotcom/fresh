@@ -1,0 +1,182 @@
+== cs-6-1
+S: A shop has a thousand million orders on its machines. You type your postcode into the box, and the list of your parcels is back before your finger has left the key. Reading all those orders once, as fast as a good disk can give them, would take a minute and a half. So the machine did not read them. It followed four signposts, and the first two of them were already in its hand. The whole trade of a database is in those four steps.
+<<<
+## Reading the lot
+!def Table scan | Reading every row of a table from the beginning, in order. The cost does not depend on the question, only on the size of the table.
+### Worked example 1: a minute and a half for one question
+A table of $10^9$ orders, 200 bytes each. A fast disk gives 2 GB a second. How long does one scan take, and how many questions a second can the machine answer that way?
+Step 1. Bytes: $10^9\cdot200=2\cdot10^{11}$. Time: $\frac{2\cdot10^{11}}{2\cdot10^9}=100$ s.
+Step 2. One question a minute and a half, and the disk is then doing nothing else.
+Step 3. A shop wants a few thousand a second. That is a factor of 3\times10^{5} between what is wanted and what a scan can do. No faster disk closes a gap of that size. One has to stop reading rows that cannot be the answer.
+## A tree that is wide, not deep
+!def B-tree | A sorted tree in which one node fills one page of the disk and holds hundreds of keys with the pointers between them. All leaves lie at the same depth. Bayer and McCreight, 1972.
+!thm Height | If every node but the root has at least $t$ children and every node at least $t-1$ keys, a tree with $n$ keys has height $h\le\log_t\frac{n+1}2$.
+### Proof
+Count the nodes level by level. The root is one node. It has at least 2 children, and every node below it at least $t$, so level 1 holds at least 2 nodes, level 2 at least $2t$, and level $i$ at least $2t^{i-1}$. Every node away from the root holds at least $t-1$ keys, and the root at least one. So
+$$n\ \ge\ 1+(t-1)\sum_{i=1}^{h}2t^{i-1}=1+2(t-1)\frac{t^h-1}{t-1}=2t^h-1 .$$
+Rearranged, $t^h\le\frac{n+1}2$, that is $h\le\log_t\frac{n+1}2$. $\blacksquare$
+### Worked example 2: how wide is wide?
+A page holds 8192 bytes. A key of 16 bytes and a pointer of 8 bytes make an entry of 24. How many entries fit, and how deep is the tree for $10^9$ keys? How deep would a tree with two children per node be?
+Step 1. $\frac{8192}{24}=341$ entries in a node.
+Step 2. $\log_{341}10^9=3.55$, so four levels are enough: $341^3=3.97\times10^{7}$ is not yet $10^9$, $341^4$ is far past it.
+Step 3. Two children per node: $\log_2 10^9=29.9$, so thirty levels. Thirty jumps about the disk instead of four. Width is bought with nothing: the page had to be fetched whole anyway.
+!fig {"t":"draw","h":235,"e":["box 180 18 120 30 blue","box 40 86 120 30 ink","box 180 86 120 30 ink","box 320 86 120 30 ink","box 8 150 64 28 green","box 88 150 64 28 green","box 168 150 64 28 green","box 248 150 64 28 green","box 328 150 64 28 green","box 408 150 64 28 green","line 240 48 100 86 dim","line 240 48 240 86 dim","line 240 48 380 86 dim","line 100 116 40 150 dim","line 100 116 120 150 dim","line 240 116 200 150 dim","line 240 116 280 150 dim","line 380 116 360 150 dim","line 380 116 440 150 dim","text 240 38 blue |50  90","text 100 106 ink |20  35","text 240 106 ink |60  75","text 380 106 ink |120  160","text 40 169 green |1 9","text 120 169 green |22 30","text 200 169 green |52 58","text 280 169 green |77 82","text 360 169 green |95 110","text 440 169 green |170 200","text 240 208 dim |a real node holds some three hundred keys, not two"]} | Three levels of a B-tree. Every key tells you which single child can hold what you are looking for.
+### Worked example 3: which of the four steps cost anything?
+The top two levels are 1 node and 341 nodes. A page is 8 KB, one read from a solid-state disk takes 100 µs. What does one lookup really cost?
+Step 1. The top two levels take $342\cdot8192=2.80$ MB. That sits in memory for ever, in every database.
+Step 2. So two reads are left: $2\cdot100\ \mu\text{s}=0.2$ ms, against 100 s for the scan.
+Step 3. The third level is $341^2$ nodes, 955 MB with the levels above it. On a machine with enough memory that is cached too, and only the leaf is fetched. The deeper a level, the rarer and the dearer.
+## Choosing the plan
+!def Selectivity | The share of rows that a condition lets through. A planner guesses it from stored counts and histograms, then costs each plan and takes the cheapest.
+### Worked example 4: when the index is the wrong idea
+In our $10^9$ rows, "town = Ipoh" lets one row in 2000 through, "age = 17" one in 60. Each row found through an index costs a random read of 100 µs. Which plan wins?
+Step 1. Town: $\frac{10^9}{2000}=5\times10^{5}$ rows, at 100 µs each: $50$ s.
+Step 2. Age: $\frac{10^9}{60}=1.67\cdot10^7$ rows, which is 1670 s. The town index beats the scan of 100 s; the age index loses to it by a factor of sixteen.
+Step 3. The crossover: $\frac{100\ \text{s}}{100\ \mu\text{s}}=10^{6}$ rows, one row in a thousand of this table. Below it, jump; above it, sweep. This is why a database sometimes ignores the index you built for it, and why it is right to.
+!warn An index on a column with three different values in it is nearly useless. Never judge an index by how clever it looks, only by how few rows it leaves.
+### Worked example 5: two tables, one question
+Table A has $10^6$ rows, table B has $10^8$, and we want the pairs that match. Compare the plain double loop with a hash join, at 10 ns a comparison and 100 ns a probe.
+Step 1. Double loop: $10^6\cdot10^8=10^{14}$ comparisons, $10^{14}\cdot10$ ns $=10^6$ s, that is 11.6 days.
+Step 2. Hash join: build a table of the $10^6$ small rows in memory, then read B once: $10^8\cdot100$ ns $=10$ s.
+Step 3. If A does not fit in memory, cut both tables into pieces by the same hash and join piece by piece, or sort both and walk through them together. The planner picks by size. Ten seconds against eleven days is not a tuning detail; it is the whole program.
+## What an index costs you back
+### Worked example 6: the price of a signpost
+A table has six indexes. One new row touches the table page and six index pages, each 8192 bytes. How many bytes are written for a row of 200?
+Step 1. $7\cdot8192=57\,344$ bytes.
+Step 2. $\frac{57\,344}{200}=287$ times the size of the row.
+Step 3. That is why a table for writing has few indexes and a table for reading has many, and why people often keep two copies of the same data with different shapes. Every signpost has to be repainted whenever the road moves.
+### Worked example 7: a structure that likes writing
+A log-structured merge tree keeps new rows in memory, writes them out as a sorted run, and merges runs into bigger ones. With seven levels, each ten times the one above, each row is rewritten about once a level. A reader may then have to look in every level, so each run carries a Bloom filter with 10 bits a key and 7 hash functions. How much work is added, and how often does the filter lie?
+Step 1. Writing: about $7\cdot10=70$ bytes moved for each byte stored, spread out over time and always in long sequential runs, which a disk likes.
+Step 2. A Bloom filter with $m/n=10$ and $k=7$ says yes wrongly with chance $(1-\mathrm e^{-7/10})^7=0.00819$, so under one percent.
+Step 3. Seven levels, each with a filter: about 0.0574 of a wasted read for each real one, or one in twenty. The tree says "probably not here" nearly always, and is never wrong when it says no.
+!note A Bloom filter can say yes when the answer is no, never no when the answer is yes. That one-sidedness is what makes it safe to put in front of a disk.
+### Going deeper: a paper nobody at IBM wanted
+In June 1970 Edgar Codd, an Englishman who had flown with the RAF and then gone to IBM, published "A Relational Model of Data for Large Shared Data Banks". It said that data should be plain tables, and that a person should ask what they want, not say how to get it. IBM was at that moment selling IMS, a system in which the programmer walked through a tree of records by hand, and had no wish to hear it. Codd went round his own company by arguing in public. In 1974 Donald Chamberlin and Raymond Boyce designed a language for the tables and called it SEQUEL; the name was already a trademark, so it became SQL. Between 1974 and 1979 the System R group in San Jose built a working relational database, and in 1979 Patricia Selinger and her colleagues published the piece that made the idea practical: a planner that works out the cost of every way of answering a question and chooses. That paper is why you can write a question in four lines and get a good plan. Meanwhile, at Berkeley, Michael Stonebraker and Eugene Wong built Ingres from the same papers, and a young Larry Ellison read the System R work and sold a product before IBM did. Codd received the Turing Award in 1981. He had wanted a mathematician's tidiness, and ended by changing how every shop in the world keeps its books.
+!exam Cost a plan in reads, not in cleverness: how many rows does each condition leave, and does each one cost a jump or a sweep?
+>>>
+F: h\le\log_t\frac{n+1}2 :: a wide tree is a shallow tree
+F: \text{rows kept}=n\cdot s :: selectivity times the size of the table
+F: \text{index wins while}\ n\,s\,t_{\text{jump}}<\frac{B}{v} :: hopping beats sweeping only for few rows
+F: p=(1-\mathrm e^{-kn/m})^k :: how often a Bloom filter says yes by mistake
+W: "An index always helps." Past about one row in a thousand, reading the lot in order is quicker.
+W: Counting rows and forgetting pages. The disk moves whole pages, and the row you want shares its page with others.
+W: Reading an "average time" for a lookup without asking what is cached. The first two levels are free, the last one is not.
+N: [2] $5\cdot10^8$ rows of 150 bytes, a disk at 3 GB a second. Seconds for one scan? = 25 ~ 0.1
+N: [2] A page of 16 384 bytes, entries of 32 bytes. How many entries in a node? = 512 ~ 2.0
+N: [2] How many keys fit in three levels of a tree with 200 entries a node? = 8000000 ~ 32000.0
+N: [2] $\log_2 10^{12}$: levels of a tree with two children a node, to 3 significant figures. Give your answer to 3 significant figures. = 39.8631 ~ 0.06
+N: [2] A condition lets one row in 400 through, the table has $8\cdot10^7$ rows. How many rows come back? = 200000 ~ 800.0
+N: [2] Those rows at 120 µs each. How many seconds? = 24 ~ 0.096
+N: [2] A table page and four index pages of 8192 bytes for a row of 250 bytes. How many times the row is written? Give your answer to 3 significant figures. = 163.84 ~ 0.6
+N: [2] A Bloom filter with $m/n=8$ and $k=6$. Chance of a wrong yes, to 3 significant figures? Give your answer to 3 significant figures. = 0.0215771 ~ 6e-05
+N: [2] A hash join probes $4\cdot10^7$ rows at 90 ns. Seconds? = 3.6 ~ 0.014
+C: [1] A table scan costs | more for a rare answer | *always the same | nothing when there is an index | one read | It reads everything.
+C: [2] A B-tree node is made as wide as a page because | memory is cheap | *the page comes whole anyway | keys are short and cheap to store | it looks neat | The read is the cost, not the comparing.
+C: [2] The top two levels of a big index are | on the disk | *in memory | never used | sorted twice | They are a few megabytes.
+C: [2] A planner ignores your index when the condition | is unusual | *keeps too many rows | has no number in it anywhere | is first | Jumping loses to sweeping.
+C: [2] A double loop over $10^6$ and $10^8$ rows is beaten by a hash join by a factor of about | ten | a thousand | *100 000 | two | Eleven days against ten seconds.
+C: [2] Six extra indexes make writing slower because | the rows are longer | *each is another page to change | they lock the whole table while writing | of the log | Seven pages for one row.
+C: [2] A Bloom filter may | miss a key that is there | *say yes by mistake | be exact | replace the tree | One-sided.
+X: [2] Rows read through an index, table of $n$ rows, a share $s$ kept, at $t$ seconds each? (in n,s,t) = n*s*t
+X: [2] Levels of a tree of $n$ keys with $f$ entries a node? (in f,n) = ln(n)/ln(f)
+Q: [4] Your question over a large table takes two minutes. Explain how you would find out whether an index would help, and when it would not.
++ which conditions, and how many rows each leaves (selectivity) :: selectiv|how many rows|share|condition
++ ask the planner for its plan and compare with reality :: plan|explain|estimate|statistic
++ an index pays while the rows kept are far fewer than the whole :: few|small share|thousand|fraction
++ it does not pay for a large share, or when writing matters more :: large share|most rows|scan|write|insert
+A: First I would ask which conditions the question has, and how many rows each of them leaves, since that share is what decides everything. Then I would look at the plan the database has chosen and at its guess for the number of rows, and compare that guess with the true count, because a wrong guess is the usual cause. An index pays when the rows kept are a small share of the table, roughly under one in a thousand, as each row then costs a jump. It does not pay when the question keeps most of the table, for then reading the lot in order is quicker, and it costs something every time a row is written.
+Q: [3] Why does a B-tree have hundreds of keys in a node when a binary tree is simpler to write?
++ the unit of a disk read is a page, not a key :: page|block|whole|unit
++ wide means shallow: four levels instead of thirty :: four|shallow|levels|log
++ comparing inside a page is free next to a read :: free|cheap|memory|compare
+A: The disk hands over a whole page whether you want one key or three hundred, so the cost of a lookup is the number of pages fetched. Making the node as wide as the page makes the tree shallow: about four levels for a thousand million keys, where a binary tree would need thirty. Searching inside the page that has arrived costs nothing worth counting next to one more read, so the width is free.
+
+
+== cs-6-2
+S: You press send, the money leaves one account, and the lights go out before it arrives in the other. When the machine comes back, where is it? A database answers that question the same way for a bank and for a game: before changing anything, write down what you are about to do. The hard part is not the writing. It is that a disk may tell you it has written when it has not, and that a thousand other people are pressing send at the same moment.
+<<<
+## All of it or none of it
+!def Transaction | A group of changes with four promises: all or nothing, the rules still hold afterwards, it looks as though it ran alone, and once it says yes it survives a crash.
+### Worked example 1: half a transfer
+Take 100 from account A, add 100 to B. The power goes after the first write. What does the database have to have on the disk for this to be mendable?
+Step 1. If only the new A is on the disk, 100 has gone out of the world. The rule "the total never changes" is broken, and nothing on the disk says so.
+Step 2. So before either page is changed, a record goes into a **log**: this transaction, this page, the old value, the new value.
+Step 3. On restart: a transaction with no "committed" record in the log is undone from the old values, one with it is redone from the new ones. The data pages may be in any state at all. That freedom is what makes the whole thing fast.
+!key Write the intention before the act, in one place, in order. Everything else about recovery follows from that one rule.
+## Why a log is cheap and a page is dear
+### Worked example 2: a few hundred bytes against eight thousand
+10 000 transactions a second, each changing one row. Compare writing the log with writing the pages.
+Step 1. Log: about 300 bytes each, written one after another at the end of a file: $10^4\cdot300=3$ MB a second, in order, which any disk does easily.
+Step 2. Pages: $10^4\cdot8192=81.9$ MB a second, scattered all over the disk.
+Step 3. So the pages are written later, lazily, in big tidy sweeps, and the log is the only thing that has to be on the disk before the answer "yes" goes back.
+### Worked example 3: the only slow instruction in the system
+Telling the disk to make sure the log is really written takes 1 ms. How many transactions a second can commit? And with group commit, where 200 waiting transactions share one such wait?
+Step 1. One at a time: $\frac1{0.001}=1000$ a second, however many cores the machine has.
+Step 2. Sharing: $200\cdot1000=2\times10^{5}$ a second, with no change to the promise, since all 200 records are on the disk before any of them is told yes.
+Step 3. A little waiting makes the whole system faster. If instead the disk says "written" while the bytes sit in its own cache, you have bought speed with a lie, and a power cut collects the debt.
+!warn A system that is fast because it does not wait for the disk has not solved the problem; it has moved it to the next power cut.
+!fig {"t":"draw","h":235,"e":["box 22 52 66 30 dim","box 92 52 66 30 dim","box 162 52 66 30 dim","box 232 52 66 30 green","box 302 52 66 30 dim","box 372 52 66 30 dim","line 265 100 265 86 green","line 440 30 440 110 red","arrow 270 130 436 130 gold","text 55 71 ink |T1 old","text 125 71 ink |T1 new","text 195 71 ink |T2 old","text 265 71 green |check","text 335 71 ink |T3 new","text 405 71 ink |T2 done","text 265 118 green |point","text 404 26 red |power cut","text 352 150 gold |replay this part","text 240 190 dim |the log is written in order; the pages catch up later","text 240 212 dim |anything older than the check point is already safe"]} | What a database reads on waking up. Only the part after the check point has to be looked at.
+### Worked example 4: how long is the machine down?
+A check point is taken every 30 s. The log is written at 50 MB a second and can be read back at 200 MB a second. How long does recovery take?
+Step 1. Log since the check point: $30\cdot50=1.5$ GB.
+Step 2. Reading it: $\frac{1500}{200}=7.5$ s, plus the pages it has to fetch and change.
+Step 3. Shorter check points mean a shorter wait after a crash and more work while running. A bank chooses seconds; a machine holding a cache chooses never, and simply loses it.
+## A thousand people at once
+!def Serialisable | The result is the same as if the transactions had run one after another in some order. Weaker levels allow particular strange sights in return for speed.
+### Worked example 5: the update that vanishes
+Two people each read a counter of 100, add one, and write 101. Two clicks, one lost. How often does that happen with 500 transactions a second, each lasting 10 ms, over 1000 counters?
+Step 1. At any moment about $500\cdot0.01=5$ transactions are running.
+Step 2. The chance that another of the four picks your counter is about $\frac{4}{1000}=0.004$, so roughly one click in 250.
+Step 3. One in 250 sounds small until the shop has a million clicks a day: 4000 lost. A rare race is a daily event at scale. The cure is to let the database do the adding, under a lock, or to check that the value is still what you read.
+### Worked example 6: locks, and the knot they can tie
+Fifty transactions run at once, each locking 10 rows of a table of 100 000. How many pairs of them want the same row?
+Step 1. Pairs: $\binom{50}2=1220$.
+Step 2. Chance that a given pair shares a row: about $\frac{10\cdot10}{100\,000}=0.001$. Expected clashing pairs: $1225\cdot0.001=1.23$.
+Step 3. A clash costs waiting; a cycle of waiting is a deadlock, and is rarer by about the same factor again. Databases do not avoid deadlocks, they watch for a cycle and kill the youngest transaction. Locking in a fixed order, and holding locks for as short a time as possible, keeps both numbers down.
+### Worked example 7: everyone reads the past
+Under multiversion concurrency control a writer makes a new version of a row and leaves the old one for readers that began earlier. A report runs for 20 minutes while 10 000 rows a second are updated, each old version 100 bytes. What does the report cost the machine?
+Step 1. Versions kept: $10^4\cdot1200=1.2\cdot10^7$ rows.
+Step 2. Space: $1.2\cdot10^7\cdot100$ bytes $=1.2$ GB, which cannot be tidied away until the report ends.
+Step 3. So readers never block writers, which is why nearly every modern database works this way, and the price is that one forgotten long query can swell the store and slow everything down. There is no free isolation, only a choice of where to pay.
+!note Snapshot isolation is not quite serialisable: two transactions can each read the old world and write different rows in a way that no serial order allows. Systems that need the full promise watch for that pattern and refuse one of them.
+### Going deeper: the man who made it a word
+Before 1981 every system did its own patching after a crash. In that year Jim Gray, then at Tandem, wrote "The Transaction Concept: Virtues and Limitations", which gave the idea its name and its promises, and the four letters followed soon after in a paper by Theo Härder and Andreas Reuter in 1983. Gray had written the first doctorate in computer science awarded by Berkeley, in 1969, and had worked on System R; he spent the rest of his life on the plain question of how a machine keeps a promise. In 1992 Chandrasekaran Mohan and his colleagues at IBM published ARIES, which settled how recovery is actually done: write the log first, redo everything to the state at the crash, then undo what was not committed, and log the undoing too so that a crash during recovery is harmless. Nearly every serious database since has followed it. Gray received the Turing Award in 1998. In January 2007 he sailed his boat out of San Francisco to scatter his mother's ashes near the Farallon Islands and was never seen again; a search by the coastguard, and then by thousands of volunteers over satellite pictures, found nothing. The promise he worked on is now kept, quietly, several thousand times a second, in every bank in the world.
+!exam Name the order: log first, then the page, and say what the restart does with a record that has no commit after it.
+>>>
+F: \text{undo}\ \text{if no commit},\ \text{redo}\ \text{if commit} :: what a restart does with the log
+F: \text{commits per s}=\frac{g}{t_{\text{sync}}} :: group commit, $g$ sharing one wait
+F: t_{\text{recovery}}=\frac{r\,\Delta t}{v} :: log written since the check point, read back
+F: \Pr(\text{clash})\approx\frac{k^2}{R} :: two transactions of $k$ rows out of $R$
+W: "It is committed, so it is on the disk." Only if the disk was told to flush and did not lie.
+W: Counting on reading your own row twice and getting the same answer. Only the strictest level promises that.
+W: Taking rare for impossible. One click in 250 is a few thousand a day.
+N: [2] 20 000 transactions a second, 250 bytes of log each. MB a second? = 5 ~ 0.02
+N: [2] The same in pages of 8192 bytes, in MB a second? Give your answer to 3 significant figures. = 163.84 ~ 0.6
+N: [2] A flush takes 2 ms and 150 transactions share one. Commits a second? = 75000 ~ 300.0
+N: [2] A check point every 60 s, log at 40 MB a second. GB to replay? = 2.4 ~ 0.0096
+N: [2] That log read back at 250 MB a second. Seconds? = 9.6 ~ 0.038
+N: [2] 800 transactions a second, each 20 ms long. How many run at once? = 16 ~ 0.064
+N: [2] 16 running at once over 5000 rows, 8 rows each. Chance that a given pair shares a row, to 3 significant figures? = 0.0128 ~ 5.1e-05
+N: [2] $\binom{40}2$: how many pairs among 40 transactions? = 780 ~ 3.1
+N: [2] 5000 updates a second for 15 minutes, 80 bytes an old version. How many MB? = 360 ~ 1.4
+C: [1] The log is written before the page because | it is smaller | *the plan must survive | pages are sorted by key on the disk | of locks | Then either can be mended.
+C: [2] A transaction with no commit record in the log is | redone | *undone | left alone | logged again | Nobody was told yes.
+C: [2] Group commit works by | writing less | *sharing one wait | skipping the log entirely | caching everything in memory | The promise is unchanged.
+C: [2] Check points taken more often make recovery | slower | *shorter | impossible | the same | Less log to replay.
+C: [2] Two people adding one to the same counter can lose a click unless | the rows are short | the log is flushed to the disk first | *one holds the row while it works | the index is fresh | Read and write as one step.
+C: [2] A deadlock is normally handled by | avoiding it in advance always | *killing one of them | more memory | waiting longer | Detection is cheaper than prevention.
+C: [2] Keeping old versions of rows means readers | block writers | *read the past | see the future | lock every page | They never block writers.
+X: [2] Commits a second if $g$ share one flush of $t$ seconds? (in g,t) = g/t
+X: [2] Seconds to replay a log written at $r$ MB a second for $c$ seconds and read at $v$ MB a second? (in c,r,v) = c*r/v
+Q: [4] A friend turns off "wait for the disk" and says the database is now five times faster with no downside. Answer them.
++ what is gained: the flush is the slow step :: flush|wait|disk|slow|sync
++ what is lost: durability, committed work can vanish :: durab|lost|vanish|gone|commit
++ the other promises still hold: no half transactions :: all or nothing|atom|half|consistent
++ a better way: group commit, or accept it where the data can be rebuilt :: group|batch|cache|rebuild|replica
+A: The gain is real, because waiting for the disk is the one genuinely slow step in a commit, and everything else happens in memory. What is lost is durability: a transaction can be told yes and then vanish in a power cut, which for a payment is not allowed. The other promises survive, since on restart the log still shows no half transactions, so the database is tidy but out of date. A better answer is group commit, where many transactions share one wait and the promise is kept, or keeping the setting only for data that can be worked out again, such as a cache or a session.
+Q: [3] Explain why a database may refuse your transaction and ask you to try again, and why that is better than making you wait.
++ a conflict or deadlock was found :: conflict|deadlock|cycle|clash
++ waiting for ever is worse than failing quickly :: for ever|forever|stuck|quick|fail fast
++ the application retries, usually with no conflict the second time :: retry|again|second time
+A: Two transactions can end up each holding what the other needs, or each writing in a way that no single order would allow, and the database finds the cycle or the conflict. If it waited, both would wait for ever, and every other transaction behind them too. So it kills one and tells the program plainly, which is why code that writes to a database should be ready to run its transaction again. The second attempt nearly always meets no conflict, because the other transaction has by then finished.

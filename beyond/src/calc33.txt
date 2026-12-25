@@ -1,0 +1,189 @@
+== c3-6-1
+S: Take a slice of pizza by the crust and hold it out flat. The tip droops into the sauce. Now fold the crust upwards into a shallow trough, and the same slice holds itself out straight. You have not added anything: no stiffener, no extra dough. You have used a theorem. The same theorem says that no flat sheet of paper will ever wrap a football without creasing, and that a map of the world must lie about something. This lecture builds the numbers behind it.
+<<<
+## Bending in every direction
+A curve has one curvature at each point. A surface has a different one in every direction you walk, so the honest question is not "how curved is it" but "how curved is it this way".
+!def Normal curvature | Stand at a point $P$ of a surface with unit normal $\mathbf n$. Pick a unit direction $\mathbf u$ in the tangent plane, cut the surface with the plane through $P$ containing $\mathbf n$ and $\mathbf u$, and measure the signed curvature of the curve you get. That number, $\kappa_n(\mathbf u)$, is positive when the surface bends towards $\mathbf n$.
+### Proof: the normal curvature depends only on the direction
+Let $\boldsymbol\gamma(t)$ be any curve on the surface with $\boldsymbol\gamma(0)=P$ and $\boldsymbol\gamma'(0)=\mathbf u$, a unit vector. On the surface $\mathbf n\cdot\boldsymbol\gamma'=0$ for all $t$. Differentiate: $\mathbf n'\cdot\boldsymbol\gamma'+\mathbf n\cdot\boldsymbol\gamma''=0$, so $\mathbf n\cdot\boldsymbol\gamma''=-\mathbf n'\cdot\boldsymbol\gamma'$. The right-hand side uses only $\mathbf u$ and how $\mathbf n$ turns along the surface, not the curve's own wiggling. So every curve through $P$ with the same tangent has the same component of acceleration along $\mathbf n$, and dividing by $|\boldsymbol\gamma'|^2$ gives one number for the direction. $\blacksquare$
+!key The whole bending of a surface at a point is carried by the single quantity $\mathrm{II}(\mathbf u,\mathbf u)=-\mathbf n'\cdot\mathbf u$, the second fundamental form. The first fundamental form measures lengths in the surface; the second measures how the surface leaves its tangent plane.
+!thm Euler (1760) | The directions where $\kappa_n$ is largest and smallest are at right angles. Call those values $\kappa_1\ge\kappa_2$, the principal curvatures. For a direction at angle $\theta$ from the first, $\kappa_n(\theta)=\kappa_1\cos^2\theta+\kappa_2\sin^2\theta$.
+### Worked example 1: a tube and a ball
+A drinks can has radius $a=0.04$ m. Find its principal curvatures, then do the same for a ball of the same radius.
+Step 1. Cut the can across: a circle of radius 0.04, so $\kappa_1=\frac1{0.04}=25$ per metre. Cut it along: a straight line, $\kappa_2=0$.
+Step 2. For the ball every slice through the centre is a great circle: $\kappa_1=\kappa_2=25$ per metre.
+Step 3. Multiply the two: the can gives $25\times0=0$, the ball gives $625$ per square metre. That product is about to become the most important number in the subject.
+!def Gaussian and mean curvature | $K=\kappa_1\kappa_2$ and $H=\tfrac12(\kappa_1+\kappa_2)$. $K>0$ where the surface is bowl-shaped or dome-shaped, $K<0$ at a saddle or a mountain pass, $K=0$ where at least one principal curvature vanishes.
+### Worked example 2: walking over a pass
+At a mountain pass the principal curvatures are $\kappa_1=0.5$ and $\kappa_2=-0.2$ per metre. How does the path bend at $30^\circ$ from the first direction, and in which directions is it momentarily straight?
+Step 1. Euler: $\kappa_n=0.5\cos^230^\circ-0.2\sin^230^\circ=0.5(0.75)-0.2(0.25)=0.325$ per metre.
+Step 2. Straight means $\kappa_n=0$: $0.5\cos^2\theta=0.2\sin^2\theta$, so $\tan^2\theta=2.5$ and $\theta=57.7^\circ$.
+Step 3. There are two such directions, at $\pm57.7^\circ$. They are called asymptotic directions, and a saddle always has two of them. A footpath along one of them climbs the pass without bending away from the tangent plane at all.
+!fig {"t":"chart","x":[0,180],"y":[-0.3,0.6],"lx":"direction, degrees","ly":"normal curvature","h":245,"xt":[[0,"0"],[45,"45"],[90,"90"],[135,"135"],[180,"180"]],"yt":[[-0.2,"-0.2"],[0,"0"],[0.5,"0.5"]],"c":[{"p":[[0,0.5],[10,0.479],[20,0.418],[30,0.325],[40,0.211],[50,0.089],[60,-0.025],[70,-0.118],[80,-0.179],[90,-0.2],[100,-0.179],[110,-0.118],[120,-0.025],[130,0.089],[140,0.211],[150,0.325],[160,0.418],[170,0.479],[180,0.5]],"col":"red","lab":"bending this way","at":25,"dx":10,"dy":-18},{"p":[[0,0],[180,0]],"col":"dim"}]} | How the bending changes as you turn on the spot at a mountain pass. It is biggest one way, most negative at right angles to it, and twice it passes through zero.
+## When the surface is a graph
+Most surfaces in a calculus course come as $z=f(x,y)$, so it pays to have the two curvatures straight from the partial derivatives.
+!thm Curvature of a graph | For $z=f(x,y)$, with $W=1+f_x^2+f_y^2$, $$K=\frac{f_{xx}f_{yy}-f_{xy}^2}{W^2},\qquad H=\frac{(1+f_y^2)f_{xx}-2f_xf_yf_{xy}+(1+f_x^2)f_{yy}}{2W^{3/2}}.$$
+!note At a critical point $f_x=f_y=0$ the formula collapses to $K=f_{xx}f_{yy}-f_{xy}^2$, which is exactly the discriminant of the second derivative test. A local maximum or minimum has $K>0$; a saddle has $K<0$. The test you already use is a curvature test.
+### Worked example 3: the saddle $z=xy$
+Find $K$ at the origin and at $(1,1)$.
+Step 1. $f_x=y$, $f_y=x$, $f_{xx}=f_{yy}=0$, $f_{xy}=1$.
+Step 2. At the origin $W=1$, so $K=\frac{0-1}{1}=-1$ per square unit.
+Step 3. At $(1,1)$, $W=1+1+1=3$, so $K=\frac{-1}{9}=-0.111$. The surface is the same shape everywhere in the sense that it is always a saddle, but it is flatter where it is steep, because a steep graph spreads its bending over more surface.
+### Worked example 4: the monkey saddle
+$z=x^3-3xy^2$ has three valleys and three ridges. Find $K$ at $(1,0)$.
+Step 1. $f_x=3x^2-3y^2=3$, $f_y=-6xy=0$, so $W=1+9+0=10$.
+Step 2. $f_{xx}=6x=6$, $f_{yy}=-6x=-6$, $f_{xy}=-6y=0$.
+Step 3. $K=\frac{6(-6)-0}{10^2}=-0.36$. At the origin all second derivatives vanish, so $K=0$ there even though the surface is clearly not flat. Gaussian curvature can be zero at an isolated point of a genuinely curved surface.
+### Worked example 5: the two sides of a doughnut
+A torus is made by swinging a circle of radius $r=1$ around an axis at distance $R=3$. Its Gaussian curvature is $K=\dfrac{\cos u}{r(R+r\cos u)}$, where $u$ is the angle round the small circle, measured from the outer equator. Find $K$ outside, inside and on top.
+Step 1. Outside, $u=0$: $K=\frac{1}{1(3+1)}=0.25$. Positive, a dome.
+Step 2. Inside, $u=\pi$: $K=\frac{-1}{1(3-1)}=-0.5$. Negative, a saddle, and twice as strong.
+Step 3. On top, $u=\pi/2$: $\cos u=0$, so $K=0$. The top and bottom circles of a doughnut are flat in Gauss's sense, and they separate the dome from the saddle. Work out $\int K\,dA$ over the whole torus and you get exactly zero; the next lecture explains why that is not luck.
+## Films that pull themselves tight
+!def Minimal surface | A surface with $H=0$ everywhere, so $\kappa_1=-\kappa_2$ at every point. A soap film spanning a wire frame takes this shape, because surface tension makes it shrink its area as far as it can.
+### Worked example 6: a bubble and a film
+Surface tension of soapy water is about $\sigma=0.025$ N per metre. Laplace's law gives the pressure jump across one surface as $\Delta p=2\sigma H$. Find the pressure inside a soap bubble of radius 1 cm, and say what $H$ is for a soap film stretched between two rings.
+Step 1. A bubble has two surfaces, inner and outer, so $\Delta p=4\sigma H=\frac{4\sigma}{R}$ with $H=1/R$.
+Step 2. $\Delta p=\frac{4(0.025)}{0.01}=10$ pascals.
+Step 3. That is about one ten-thousandth of atmospheric pressure, which is why a bubble bursts rather than pops. A film between two rings is open at both ends, so there is no pressure difference: $H=0$, and the film is the catenoid, with $\kappa_1=-\kappa_2$ at every point and $K<0$ everywhere.
+### Worked example 7: curvature from measurements
+A glass roof panel is measured on a grid of spacing $h=0.5$ m. Near the centre the second differences give $f_{xx}=0.08$, $f_{yy}=0.05$ and $f_{xy}=-0.02$ per metre, and the panel is nearly level, so $W\approx1$. Find $K$, $H$ and the two principal radii.
+Step 1. $K=f_{xx}f_{yy}-f_{xy}^2=0.08(0.05)-(-0.02)^2=0.004-0.0004=0.0036$ per square metre.
+Step 2. The principal curvatures are the eigenvalues of $\begin{pmatrix}0.08&-0.02\\-0.02&0.05\end{pmatrix}$: trace $0.13$, determinant $0.0036$, so $\lambda=\frac{0.13\pm\sqrt{0.0169-0.0144}}{2}=\frac{0.13\pm0.05}{2}$, giving $0.09$ and $0.04$.
+Step 3. The radii are $\frac1{0.09}=11.1$ m and $\frac1{0.04}=25$ m, at right angles to each other. $H=\tfrac12(0.09+0.04)=0.065$. The matrix of second derivatives is the shape operator in disguise, and its eigenvalues and eigenvectors are the principal curvatures and directions.
+!warn $K$ and $H$ are not two measurements of the same thing. A cylinder has $K=0$ and $H\ne0$; a catenoid has $H=0$ and $K\ne0$. Only $K$ survives bending, as the next lecture shows.
+### Going deeper: the man who watched soap films
+Leonhard Euler wrote the first paper on the curvature of surfaces in 1760, and found that the normal curvature in every direction is fixed once you know its largest and smallest values. Jean Baptiste Meusnier, a French military engineer, added the missing piece in 1776 and also found the first two minimal surfaces after the plane: the catenoid and the helicoid. The experiments came much later. Joseph Plateau, a Belgian physicist, dipped wire frames into soapy water for thirty years and in 1873 published the rules the films obey: three films always meet along an edge at 120 degrees, and four such edges meet at a point at about 109 degrees. By then Plateau had been blind for about thirty years, and his students and his son made the observations for him; he had ruined his sight in experiments on the after-images left by bright light. The question he left behind, whether every closed wire frame bounds a surface of least area, was only settled around 1930, by Jesse Douglas in New York and Tibor Rado in Hungary working separately. Douglas received one of the first two Fields Medals for it in 1936. And the subject is not closed. The least possible bending energy of a surface with one hole was found only in 2012, by Fernando Coda Marques and Andre Neves; for surfaces with two or more holes nobody yet knows the answer.
+!exam Always say which curvature you mean, and give its units: $\kappa$ is one over a length, $K$ is one over a length squared. When a question gives a graph $z=f(x,y)$, check whether the point is critical before you reach for the full formula.
+>>>
+F: \kappa_n(\theta)=\kappa_1\cos^2\theta+\kappa_2\sin^2\theta :: Euler's formula for bending in any direction
+F: K=\kappa_1\kappa_2,\quad H=\tfrac12(\kappa_1+\kappa_2) :: Gaussian and mean curvature
+F: K=\dfrac{f_{xx}f_{yy}-f_{xy}^2}{(1+f_x^2+f_y^2)^2} :: Gaussian curvature of a graph
+F: \Delta p=2\sigma H :: Laplace's law for a liquid surface
+W: Calling a cylinder curved in Gauss's sense. It bends in space, but $K=\kappa_1\kappa_2=0$.
+W: Forgetting the denominator $(1+f_x^2+f_y^2)^2$ away from a critical point, which can be out by a factor of nine or more.
+W: Treating $K$ as a number for the whole surface. It is a function of position, as the doughnut shows.
+N: [2] A sphere of radius 2 m. Give $K$ in units of one per square metre. = 0.25 ~ 0.001
+N: [2] $\kappa_1=0.6$ and $\kappa_2=-0.1$ per metre. Find $H$ in units of one per metre. = 0.25 ~ 0.001
+N: [2] $\kappa_1=0.8$, $\kappa_2=0.3$ per metre. Find the normal curvature at $60^\circ$ from the first direction. = 0.425 ~ 0.0017
+N: [2] For $z=x^2+2y^2$ at the origin, find $K$. = 4 ~ 0.016
+N: [2] For $z=xy$ at the point $(2,0)$, find $K$. = -0.04 ~ 0.00016
+N: [2] On the torus with $R=5$, $r=2$, find $K$ at the inner equator. Give your answer to 3 significant figures. = -0.166667 ~ 0.0006
+N: [2] A soap bubble of radius 2 cm, with $\sigma=0.025$ N per metre. Find the excess pressure in pascals. = 5 ~ 0.02
+N: [2] The principal radii are 10 m and 40 m, both bending the same way. Find $K$ in one per square metre. = 0.0025 ~ 1e-05
+N: [2] A saddle has $\kappa_1=0.9$ and $\kappa_2=-0.4$ per metre. Find the angle in degrees to an asymptotic direction. Give your answer to 3 significant figures. = 56.3099 ~ 0.06
+C: [1] The Gaussian curvature of a flat sheet rolled into a cylinder is | $1/a$ | $1/a^2$ | *0 | $2/a$ | One principal curvature is zero.
+C: [2] At a saddle point of a graph, $K$ is | positive | zero | *negative | undefined | The two principal curvatures have opposite signs.
+C: [2] The principal directions at a point are always | parallel | *at right angles | at an angle of sixty degrees | in no fixed relation to each other | Euler's theorem gives the extremes of a quadratic form.
+C: [2] A soap film between two rings has | $K=0$ | *$H=0$ | $\kappa_1=\kappa_2$ | no curvature | There is no pressure difference across it.
+C: [2] For $z=f(x,y)$ at a critical point, $f_{xx}f_{yy}-f_{xy}^2>0$ tells you the point is | a saddle point of some kind | *a maximum or a minimum | a flat spot | a hole | It is $K>0$, so the surface is bowl-shaped.
+C: [2] Asymptotic directions exist at a point where | $K>0$ | *$K<0$ | $H=0$ | the surface is flat | Euler's formula must be able to reach zero.
+C: [2] Doubling every length of a surface multiplies $K$ by | two | a half | *a quarter | one and a half | Each curvature halves, and $K$ is their product.
+X: [2] A graph has $f_x=f_y=0$ at a point, with $f_{xx}=a$, $f_{yy}=b$, $f_{xy}=c$ there. Give $K$. (in a,b,c) = a*b-c^2
+X: [2] The principal curvatures are $a$ and $b$. Give the normal curvature at angle $t$ from the first. (in a,b,t) = a*cos(t)^2+b*sin(t)^2
+Q: [4] Explain why a slice of pizza stops drooping when you fold it along its length, using curvature.
++ flat dough has K = 0 :: flat|K = 0|K=0|zero
++ bending along one direction makes that principal curvature non-zero :: fold|one direction|principal|cross
++ K cannot change under bending, so the other must stay zero :: cannot change|stays|other|product|remains zero
++ the tip therefore cannot curve downwards :: tip|droop|sag|straight|cannot curve
+A: The dough starts flat, so its Gaussian curvature is zero everywhere, and the product of the two principal curvatures is zero. Folding it along its length makes the curvature across the slice clearly non-zero. Since bending a sheet without stretching it cannot change the Gaussian curvature, the product must remain zero, so the curvature along the slice is forced to stay zero. That is exactly the direction in which the tip would have to bend to droop, so it cannot droop.
+Q: [3] A surface has $K>0$ at a point. What can you say about its shape near that point, and what can you not say?
++ both principal curvatures have the same sign, so it is dome or bowl shaped :: same sign|dome|bowl|cup
++ it lies on one side of its tangent plane near the point :: one side|tangent plane|above|below
++ you cannot say how much it bends, or in which direction most :: cannot|how much|which direction|H|mean
+A: Both principal curvatures have the same sign, so near the point the surface is shaped like a bowl or a dome and lies on one side of its tangent plane. You cannot say how strongly it bends: $K=1$ could mean both curvatures equal to 1, or one of them 100 and the other 0.01. You also cannot say which way up it is, since a bowl and a dome have the same $K$, nor which direction bends most, since that needs the mean curvature or the separate principal curvatures.
+
+
+== c3-6-2
+S: Gauss spent years of the 1820s on a hillside with a theodolite, surveying the Kingdom of Hanover, and the triangles he measured were big: one had corners on three mountains, about 70, 85 and 107 km apart. He knew that the three angles of a triangle on a sphere do not add to 180 degrees. He also knew, by then, something stranger: that an ant living in a surface, with no idea that a third dimension exists, could work the curvature out for itself by measuring triangles. He called it the Theorema Egregium, the remarkable theorem. It is the reason every flat map of the world is a lie, and it leads to a formula that ties the curvature of a whole surface to the number of holes in it.
+<<<
+## Curvature you can feel from the inside
+Bend a sheet of paper. Lengths along the paper do not change, angles between curves drawn on it do not change, areas do not change. Anything built out of those three is the same before and after bending. Such quantities are called intrinsic.
+!thm Theorema Egregium (Gauss, 1827) | $K$ is intrinsic. It can be computed from the first fundamental form alone, so any bending that does not stretch the surface leaves $K$ unchanged at every point.
+!key This is surprising because $K=\kappa_1\kappa_2$ is defined using the normal, which points out of the surface. Each factor depends on how the surface sits in space; the product does not.
+### Worked example 1: what cannot be wrapped
+Can a flat sheet be wrapped smoothly onto a sphere of radius 6371 km, without stretching, tearing or creasing?
+Step 1. The sheet has $K=0$ at every point.
+Step 2. The sphere has $K=\frac1{R^2}$ everywhere, which for $R=6371$ km is $2.46\times10^{-14}$ per square metre.
+Step 3. By the Theorema Egregium the sheet must keep $K=0$, and zero is not that number, so it is impossible. The same argument says the reverse: an orange peel cannot be flattened, which is why cartographers must choose what to spoil.
+!fig {"t":"chart","x":[0,75],"y":[0,16],"lx":"latitude, degrees","ly":"area multiplied by","h":245,"xt":[[0,"0"],[15,"15"],[30,"30"],[45,"45"],[60,"60"],[75,"75"]],"yt":[[1,"1"],[4,"4"],[8,"8"],[15,"15"]],"c":[{"p":[[0,1.0],[5,1.01],[10,1.03],[15,1.07],[20,1.13],[25,1.22],[30,1.33],[35,1.49],[40,1.7],[45,2.0],[50,2.42],[55,3.04],[60,4.0],[65,5.6],[70,8.55],[75,14.93]],"col":"blue","lab":"Mercator","at":52,"dx":-40,"dy":-6}]} | How much a Mercator map blows up area, by latitude. At sixty degrees it is four times, and the curve runs away to infinity at the poles.
+### Worked example 2: Greenland against Africa
+On a Mercator map Greenland looks about the size of Africa. Greenland covers 2.17 million square kilometres and Africa 30.4 million. By how much is the eye deceived?
+Step 1. Africa over Greenland: $\frac{30.4}{2.17}=14.0$.
+Step 2. Greenland sits around latitude 72 degrees, where Mercator multiplies areas by $\sec^2 72^\circ=10.5$.
+Step 3. Africa straddles the equator, where the factor is about 1. Those two numbers are close, which is exactly why the illusion works so well. The distortion is not a mistake by Mercator: his map was made so that a constant compass bearing is a straight line, and no map can do that and keep areas as well.
+## Angles that refuse to add to 180
+!def Geodesic | The straightest possible curve in a surface: it has no sideways bending within the surface, so its acceleration is purely along the normal. On a sphere the geodesics are the great circles.
+!thm Girard's theorem (1629) | A triangle on a sphere of radius $R$ whose geodesic sides meet at angles $\alpha,\beta,\gamma$ has area $R^2(\alpha+\beta+\gamma-\pi)$.
+### Proof: the area of a spherical triangle
+Two great circles meet at two opposite points and cut the sphere into four lunes. A lune of angle $\alpha$ is the fraction $\frac{\alpha}{2\pi}$ of the sphere, so its area is $\frac{\alpha}{2\pi}\cdot4\pi R^2=2\alpha R^2$. Now take the triangle $T$ with angles $\alpha,\beta,\gamma$. Extend its three sides to full great circles. The three lunes containing $T$, together with their three opposite copies, cover the whole sphere, with $T$ and its antipodal copy covered three times instead of once. So $2(2\alpha R^2+2\beta R^2+2\gamma R^2)=4\pi R^2+4\cdot\text{area}(T)$, which rearranges to $\text{area}(T)=R^2(\alpha+\beta+\gamma-\pi)$. $\blacksquare$
+### Worked example 3: a triangle with three right angles
+Walk from the north pole to the equator, a quarter of the way round, then back to the pole. What are the angles, and what fraction of the sphere do you enclose?
+Step 1. Each angle is $90^\circ$, so the excess is $\frac{3\pi}2-\pi=\frac\pi2$.
+Step 2. Area $=R^2\cdot\frac\pi2=\frac{\pi R^2}{2}$.
+Step 3. The sphere has area $4\pi R^2$, so the fraction is $\frac{\pi R^2/2}{4\pi R^2}=0.125$. One eighth, and a triangle whose angles add to 270 degrees. On a small enough patch the excess is tiny and Euclid's geometry comes back, which is why nobody noticed for a long time.
+!fig {"t":"draw","h":235,"e":["line 120 175 360 175 dim","line 120 175 240 40 dim","line 360 175 240 40 dim","curve 120 175 240 205 360 175 blue","curve 360 175 345 95 240 40 blue","curve 240 40 135 95 120 175 blue","text 240 130 ink |angles add to more than 180","text 240 155 dim |the gap is the area times K","text 400 120 blue |geodesic","text 80 120 dim |flat"]} | A geodesic triangle drawn on a surface of positive curvature, with the flat triangle on the same corners for comparison. The sides bow outwards and the angles grow.
+### Worked example 4: Gauss's own triangle
+Gauss's survey triangle had sides of roughly 69, 85 and 107 km. How far do its angles depart from 180 degrees?
+Step 1. Heron's formula: $s=\frac{69+85+107}2=130.5$, and the area is $\sqrt{130.5(61.5)(45.5)(23.5)}=2930$ square kilometres.
+Step 2. The excess in radians is $\frac{\text{area}}{R^2}=\frac{2930}{6371^2}=7.22\times10^{-5}$.
+Step 3. In arcseconds, multiply by 206265: $14.9$ seconds of arc, about a quarter of a minute. Gauss's instruments could see that, and every survey of that size has to allow for it. The story that he was testing whether physical space itself is curved is often repeated, but there is no good evidence for it in his own writing, and the triangle was far too small to detect anything of the kind.
+## Gauss–Bonnet
+!thm Gauss–Bonnet | For a region $S$ with boundary curve $\partial S$, $$\iint_S K\,dA+\oint_{\partial S}\kappa_g\,ds+\sum(\text{exterior angles})=2\pi\chi(S),$$ where $\kappa_g$ is the sideways bending of the boundary within the surface and $\chi$ is the Euler characteristic: 1 for a disc, 2 for a sphere, 0 for a torus, $2-2g$ for a surface with $g$ holes.
+!note For a closed surface there is no boundary, so the whole left side is $\iint K\,dA$. The total curvature of a closed surface is then $2\pi\chi$: it depends only on how many holes the surface has, not on its shape at all.
+### Worked example 5: the sphere and the doughnut
+Check the theorem on both.
+Step 1. Sphere: $K=\frac1{R^2}$ and the area is $4\pi R^2$, so $\iint K\,dA=4\pi=12.6$. And $2\pi\chi=2\pi(2)=4\pi$.
+Step 2. Torus: $\chi=0$, so the total curvature must be zero. The positive dome on the outside exactly cancels the negative saddle on the inside, which is what we found by hand last lecture.
+Step 3. A pretzel with two holes has $\chi=-2$, so $\iint K\,dA=-4\pi$ no matter how it is baked. Squash it, stretch it, tie it in knots: the total stays put.
+### Worked example 6: a cap of a sphere
+Take the cap above colatitude $\theta_0=30^\circ$ on a unit sphere. Check Gauss–Bonnet for it.
+Step 1. Area of the cap is $2\pi(1-\cos\theta_0)$, and $K=1$, so $\iint K\,dA=2\pi(1-\cos30^\circ)=0.842$.
+Step 2. The boundary circle is not a geodesic. Its geodesic curvature is $\cot\theta_0$ and its length is $2\pi\sin\theta_0$, so $\oint\kappa_g\,ds=2\pi\cos\theta_0=5.44$.
+Step 3. The sum is $2\pi$, and a cap is a disc, with $\chi=1$. The two terms trade off against each other: push the boundary down to the equator and the first grows while the second shrinks, always adding to $6.28$.
+### Worked example 7: a cone, and an arrow that comes back turned
+A cone of half-angle $30^\circ$ is flat everywhere except at the tip. Carry an arrow once round the tip, keeping it as parallel as the surface allows. By how much has it turned?
+Step 1. Cut the cone open and lay it flat: it becomes a sector of a circle. A circle at slant distance $\ell$ from the tip has radius $\ell\sin30^\circ=\ell/2$, so its length is $2\pi\ell/2=\pi\ell$, against $2\pi\ell$ for a full disc.
+Step 2. So the sector has angle $2\pi\sin30^\circ=\pi$. The missing angle, $2\pi-\pi=3.14$ radians, is the angle deficit, and all the curvature of the cone is concentrated at the point.
+Step 3. Gauss–Bonnet says the arrow comes back turned by exactly that: half a full turn. Try it with a paper cone and a pencil line. Nothing you do away from the tip matters, because the surface there is flat.
+!warn Gauss–Bonnet needs the boundary traversed once, anticlockwise, and the corners counted as exterior angles, which are $\pi$ minus the interior angles. Dropping the corner terms is the commonest way to get $2\pi$ when the answer should be something else.
+### Going deeper: a theorem from a hillside
+Carl Friedrich Gauss was put in charge of surveying the Kingdom of Hanover in 1818, and it took most of his attention until about 1832. He disliked the work, but it forced him to think about what happens when you try to cover a curved Earth with flat sheets. He invented an instrument for it, the heliotrope, in 1821: a small mirror that flashed sunlight from one hilltop to another so that a distant station could be sighted exactly. The mathematics came out in 1827, in a Latin paper on the general study of curved surfaces, and the theorem he singled out as egregium, remarkable, was that the product of the two principal curvatures can be found without ever leaving the surface. Pierre Ossian Bonnet added the boundary term in 1848. In 1854 Gauss, then in his seventies, set his student Bernhard Riemann the subject of his probationary lecture, and Riemann spoke on the foundations of geometry, extending curvature to spaces of any dimension. Sixty years later that language was exactly what Einstein needed. As for our own universe, the measurements of the cosmic microwave background by the Planck satellite, published in 2018, put its overall curvature at zero to within about two parts in a thousand. Flat, or very slightly curved; we cannot yet tell which.
+!exam Check your answer against the three fixed numbers: $2\pi$ for any disc-like patch, $4\pi$ for any closed surface with no holes, $0$ for a torus. If a long calculation misses one of these, the mistake is usually a dropped corner or a boundary gone round the wrong way.
+>>>
+F: \text{area}=R^2(\alpha+\beta+\gamma-\pi) :: a spherical triangle, from its angle excess
+F: \iint_S K\,dA+\oint\kappa_g\,ds=2\pi\chi(S) :: Gauss–Bonnet, with smooth boundary
+F: \chi=2-2g :: Euler characteristic of a closed surface with g holes
+F: \text{deficit}=2\pi(1-\sin\alpha) :: the curvature hidden at the tip of a cone
+W: Thinking a cylinder is curved intrinsically. An ant on it measures ordinary flat geometry.
+W: Using Girard's formula with angles in degrees. The excess must be in radians.
+W: Forgetting that $\kappa_g$ is zero only for geodesics, so a circle of latitude usually contributes.
+N: [2] A spherical triangle on a unit sphere with angles $\tfrac\pi2,\tfrac\pi2,\tfrac\pi3$. Find its area. Give your answer to 3 significant figures. = 1.0472 ~ 0.006
+N: [2] A triangle on the Earth ($R=6371$ km) of area 1000 square km. Find its excess in arcseconds. Give your answer to 3 significant figures. = 5.08172 ~ 0.006
+N: [2] The angles of a spherical triangle add to 182 degrees, on a sphere of radius 100 m. Find its area in square metres. Give your answer to 3 significant figures. = 349.066 ~ 0.6
+N: [2] Find the total Gaussian curvature of a closed surface with three holes. Give your answer to 3 significant figures. = -25.1327 ~ 0.06
+N: [2] A cone of half-angle 40 degrees. Find its angle deficit in radians. Give your answer to 3 significant figures. = 2.24443 ~ 0.006
+N: [2] On a Mercator map, by what factor is area multiplied at latitude 50 degrees? Give your answer to 3 significant figures. = 2.42028 ~ 0.006
+N: [2] A sphere of radius 3 m. Find $\iint K\,dA$ over the whole sphere. Give your answer to 3 significant figures. = 12.5664 ~ 0.06
+N: [2] A spherical cap on a unit sphere above colatitude 60 degrees. Find $\iint K\,dA$. Give your answer to 3 significant figures. = 3.14159 ~ 0.006
+N: [2] A geodesic quadrilateral on a unit sphere with four angles of 100 degrees. Find its area. Give your answer to 3 significant figures. = 0.698132 ~ 0.0006
+C: [1] The Theorema Egregium says that bending a surface without stretching leaves unchanged | $\kappa_1$ | $H$ | *$K$ | the normal | It is intrinsic.
+C: [2] On a sphere the angles of a geodesic triangle add to | exactly 180 degrees, as in Euclid | *more than 180 degrees | less than 180 | 360 degrees | The excess is the area over $R^2$.
+C: [2] The total Gaussian curvature of any torus is | $4\pi$ | $2\pi$ | *0 | $-4\pi$ | Its Euler characteristic is zero.
+C: [2] A flat map that keeps every area right must spoil | nothing | *some shapes or angles | only distances at the poles | the equator | No flat map of a sphere keeps both.
+C: [2] An ant living in a cylinder measures the angles of its triangles and gets | more than 180 | less than 180 | *exactly 180 | a different answer each time | A cylinder is intrinsically flat.
+C: [2] Carrying an arrow round a loop on a curved surface, it comes back turned by | nothing at all | the length of the loop it went round | *the curvature enclosed | twice the area | That is Gauss–Bonnet.
+C: [2] Gaussian curvature has units of | one per metre | *one per square metre | metres multiplied by metres | none | It is a product of two curvatures.
+X: [2] A geodesic triangle on a sphere of radius $r$ has angles adding to $s$ radians. Give its area. (in r,s) = r^2*(s-pi)
+X: [2] A cone has half-angle $a$. Give the angle in radians by which an arrow turns after one loop round the tip. (in a) = 2*pi*(1-sin(a))
+Q: [4] An ant lives on a surface and cannot see out of it. Describe a measurement it could make to decide whether its world is a sphere or a plane, and say what it would find.
++ draw a circle of radius r by walking out r in all directions :: circle|radius|walk out|geodesic circle
++ measure the circumference, or a triangle's angles :: circumference|perimeter|angles|triangle
++ on a sphere the circumference is less than 2 pi r, angles add to more than 180 :: less than|more than 180|excess|smaller
++ comparing the shortfall with r gives K itself :: K|curvature|shortfall|deficit|calculate
+A: The ant can pick a point, walk out a fixed distance $r$ along every straight path, and so draw a circle, then measure its circumference. On a plane it finds $2\pi r$ exactly. On a sphere it finds less, and the shortfall grows like $r^3$, so dividing it in the right way gives the ant the Gaussian curvature. It could equally measure the angles of a large triangle: on a plane they add to 180 degrees, on a sphere to more, and the excess divided by the area is again $K$. None of this needs any view from outside the surface.
+Q: [3] Why does the total curvature of a closed surface not change when the surface is dented or stretched?
++ Gauss–Bonnet makes the total equal to 2 pi times the Euler characteristic :: Gauss-Bonnet|Gauss–Bonnet|2 pi chi|Euler characteristic
++ the Euler characteristic counts holes and is a topological quantity :: holes|topolog|genus|count
++ denting moves curvature about but cannot change the number of holes :: dent|moves|cancels|number of holes|still
+A: Gauss–Bonnet says the integral of $K$ over a closed surface equals $2\pi\chi$, and $\chi=2-2g$ depends only on the number of holes. Denting or stretching a surface does not create or destroy a hole, so $\chi$ stays the same. The curvature itself moves about freely: a dent pushes in some negative curvature, but an equal amount of positive curvature appears around its rim, and the total is unchanged.

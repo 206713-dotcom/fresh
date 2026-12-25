@@ -1,0 +1,190 @@
+== oi-6-1
+S: A problem hands you two hundred thousand numbers, each below a million, and asks for the prime factors of every one. Trying every divisor up to the square root costs about a thousand tries each, so two hundred million tries, and the clock gives you one second. Build a table instead. One pass of a sieve writes down, for every number below a million, its smallest prime factor, at a cost of about 2.89 million marks and four megabytes, and after that each of the two hundred thousand numbers falls apart in at most nineteen steps. Almost all number theory in a contest is that one trick: pay once, then answer for ever.
+<<<
+## The sieve that remembers
+!def Sieve of Eratosthenes | Write down $2,3,\dots,n$. Take the smallest number not yet crossed out, call it prime, cross out all its multiples, repeat. What survives is exactly the primes.
+!key Do not store "is it prime". Store, for each number, its **smallest prime factor**. The same pass, the same memory, and factorising afterwards is free.
+### Worked example 1: what does a sieve cost?
+Each prime $p$ crosses out about $\frac np$ numbers. Add that up for $n=10^7$.
+Step 1. The total is $n\sum_{p\le n}\frac1p$, and Mertens showed $\sum_{p\le n}\frac1p\approx\ln\ln n+0.261$.
+Step 2. $\ln 10^7=16.1$, and $\ln$ of that is $2.78$, so the sum is about $3.04$.
+Step 3. So about $30.4$ million marks: a few hundredths of a second. A double loop over all pairs would have been $10^{14}$. And $\ln\ln n$ grows so slowly that sieving to $10^9$ costs only a fifth more per number than sieving to $10^7$.
+!note Below $10^7$ there are 664 579 primes, one number in fifteen. A bit array of $10^7$ bits is 1.25 MB, a byte array 10 MB, an array of 4-byte smallest prime factors 40 MB. Read the memory limit before you choose.
+### Worked example 2: factorise two hundred thousand numbers
+With the smallest prime factor table, how long does the whole job take?
+Step 1. To factorise $m$: write down $\mathrm{spf}[m]$, divide, repeat. Each step at least halves $m$.
+Step 2. For $m<10^6$ that is at most 19 steps, because $2^{19}=524288$ and $2^{20}=1048576$.
+Step 3. $200\,000\times19=3.8$ million steps. Against $2\times10^8$ tries for trial division, a factor of fifty. If instead you want the **number of divisors** of every $m\le n$, loop $d=1,2,\dots,n$ and add one to every multiple of $d$: $n\sum_{d\le n}\frac1d\approx n(\ln n+0.577)$, which for $n=10^6$ is $14.4$ million steps.
+!fig {"t":"chart","x":[0,1000],"y":[0,180],"lx":"x","ly":"primes below x","h":250,"xt":[[200,"200"],[400,"400"],[600,"600"],[800,"800"],[1000,"1000"]],"yt":[[50,"50"],[100,"100"],[150,"150"]],"c":[{"p":[[100,25],[200,46],[300,62],[400,78],[500,95],[600,109],[700,125],[800,139],[900,154],[1000,168]],"col":"blue","lab":"the true count","at":600,"dx":-34,"dy":-18},{"f":"x/ln(x)","from":20,"to":1000,"col":"red","dash":1,"lab":"x over ln x","at":830,"dx":0,"dy":30}]} | The number of primes below x, and the rough rule x over ln x. The rule is always a little low here, by about a seventh at a thousand.
+## Euclid, forwards and backwards
+!thm Euclid | $\gcd(a,b)=\gcd(b,a\bmod b)$, and $\gcd(a,0)=a$. The worst pairs are neighbouring Fibonacci numbers, so the number of steps is at most about $\log_\varphi(\sqrt5\,a)$ with $\varphi=\frac{1+\sqrt5}2$.
+### Proof
+Write $a=qb+r$ with $r=a\bmod b$. Anything that divides $b$ and $r$ also divides $qb+r$, which is $a$, so it is a common divisor of $a$ and $b$. Anything that divides $a$ and $b$ also divides $a-qb$, which is $r$, so it is a common divisor of $b$ and $r$. The two pairs therefore have exactly the same common divisors, and so the same greatest one. $\blacksquare$
+### Worked example 3: how slow can it be?
+Two numbers below $10^{18}$. How many divisions at worst?
+Step 1. $\log_\varphi(\sqrt5\cdot10^{18})=\frac{\ln(\sqrt5\cdot10^{18})}{\ln\varphi}=87.8$.
+Step 2. The worst pair really is Fibonacci: $F_{87}=679\,891\,637\,638\,612\,258$ and $F_{88}$, just over $10^{18}$.
+Step 3. So fewer than ninety divisions, whatever you feed it. A million gcds of 64-bit numbers still fit in a second.
+!thm Bézout | For any $a,b$ there are whole numbers $x,y$ with $ax+by=\gcd(a,b)$. The extended Euclidean algorithm finds them while it divides.
+### Worked example 4: an inverse the honest way
+Find $17^{-1}$ modulo 43.
+Step 1. $43=2\cdot17+9$, $17=1\cdot9+8$, $9=1\cdot8+1$.
+Step 2. Walk back: $1=9-8=9-(17-9)=2\cdot9-17=2(43-2\cdot17)-17=2\cdot43-5\cdot17$.
+Step 3. So $-5\cdot17\equiv1$, and the inverse is $43-5=38$. Check: $17\cdot38=646=15\cdot43+1$. Fermat's $a^{p-2}$ would also work here, but only because 43 is prime. Extended Euclid asks nothing of the modulus except $\gcd(a,m)=1$.
+!warn Modulo $2^{32}$, or modulo 1000, there is no inverse of an even number at all. If a problem divides by 2 and the modulus is even, the problem is not asking what you think.
+### Worked example 5: two remainders at once
+Find the smallest $x>0$ with $x\equiv2\ (\mathrm{mod}\ 3)$, $x\equiv3\ (\mathrm{mod}\ 5)$, $x\equiv2\ (\mathrm{mod}\ 7)$.
+Step 1. From the first two: $x\equiv8\ (\mathrm{mod}\ 15)$, since 8 leaves 2 and 3.
+Step 2. Numbers $8,23,38,\dots$; the first that leaves 2 modulo 7 is $23$. The whole answer is $23+105k$.
+Step 3. That is the Chinese remainder theorem: coprime moduli can be glued, and the glued modulus is their product. In a contest it has a second use. If the true answer fits in $10^{18}$ but every step overflows, work modulo two primes near $10^9$ and glue at the end, because $(10^9)^2=10^{18}$.
+!thm Chinese remainder | If $\gcd(m_1,m_2)=1$, then for any $r_1,r_2$ there is exactly one $x$ modulo $m_1m_2$ with $x\equiv r_1$ and $x\equiv r_2$. If the moduli are not coprime, a solution exists exactly when $r_1\equiv r_2$ modulo $\gcd(m_1,m_2)$.
+## Counting what is coprime
+!def Euler's $\varphi$ | $\varphi(n)$ counts the numbers in $1..n$ with no common factor with $n$. It equals $n\prod_{p\mid n}\left(1-\frac1p\right)$.
+### Worked example 6: how many are coprime to 360?
+First $\varphi(360)$, then how many of $1..10^6$ are coprime to 360.
+Step 1. $360=2^3\cdot3^2\cdot5$, so $\varphi(360)=360\cdot\frac12\cdot\frac23\cdot\frac45=96$.
+Step 2. For $1..10^6$ take away multiples of 2, 3 and 5, then put back the ones taken twice: $10^6-500000-333333-200000+166666+100000+66666-33333=2.67\times10^{5}$.
+Step 3. The share is $\frac{266666}{10^6}=0.2667$, and $\frac{96}{360}=0.267$. They agree because $10^6$ is close to a multiple of 360. Take away and put back is the whole of this lecture's second half, so hold on to it.
+### Worked example 7: when the number is too big to sieve
+Factorise an $n$ near $10^{18}$.
+Step 1. Trial division needs $\sqrt n=10^9$ tries. Too slow.
+Step 2. Miller and Rabin first: if $n$ is composite, a random base betrays it with chance at least $\frac34$. With the twelve bases $2,3,5,\dots,37$ the test has been checked to be **exact** for every $n$ below $3.3\cdot10^{24}$, so for 64-bit numbers it is a proof, not a guess.
+Step 3. Then Pollard's rho: follow $x\mapsto x^2+c$ modulo $n$ and take gcds of differences. It finds a factor $p$ after about $\sqrt p$ steps by the birthday argument, so about $n^{1/4}=31600$ steps for the hardest $n$. A full factorisation of a 64-bit number takes a millisecond. Nobody knows a method that is fast for numbers of six hundred digits, and the whole of internet banking is built on that ignorance.
+!exam Read the modulus. Prime: Fermat. Composite but coprime: extended Euclid. Even, and the problem divides by 2: look again, the intended answer is probably exact.
+### Going deeper: a sieve, a librarian and a boy with a log table
+Eratosthenes of Cyrene, born about 276 BC, ran the library at Alexandria and measured the size of the Earth from two shadows. The sieve carries his name because Nicomachus of Gerasa, writing around AD 100, says it was his; no writing of Eratosthenes on it survives. For two thousand years after that, counting primes was a handicraft. In 1792 or 1793, aged fifteen, Carl Friedrich Gauss was given a book of logarithms with a table of primes bound into the back, and noticed that the primes thin out like $\frac1{\ln x}$. He published nothing, and only described it in a letter to the astronomer Encke in 1849. Legendre printed a similar guess in 1798. Chebyshev proved in 1852 that the ratio of the true count to $\frac x{\ln x}$ stays between fixed bounds, and in 1896 Hadamard and de la Vallée Poussin, working apart, proved that the ratio really goes to 1, using Riemann's complex function. The sieve itself got a second life in machinery: Derrick Henry Lehmer built number sieves out of bicycle chains in 1926, and a photoelectric one in 1932 that tested five thousand numbers a second. We still do not know whether there are infinitely many pairs of primes two apart. In 2013 Yitang Zhang proved there are infinitely many pairs less than seventy million apart, and within a year a public collaboration pulled that down to 246.
+>>>
+F: \sum_{p\le n}\frac1p\approx\ln\ln n+0.261 :: why the sieve is nearly linear
+F: ax+by=\gcd(a,b) :: extended Euclid, and the inverse
+F: \varphi(n)=n\prod_{p\mid n}\left(1-\frac1p\right) :: how many numbers are coprime to n
+F: \pi(x)\approx\frac x{\ln x} :: roughly how many primes lie below x
+W: An inverse modulo $m$ needs $\gcd(a,m)=1$. Fermat's $a^{p-2}$ needs $m$ to be prime as well.
+W: `a*b % m` overflows 64 bits once $m$ is near $10^{18}$. Use 128-bit multiplication or two smaller moduli.
+W: Trial dividing by every number up to $\sqrt n$ instead of by the primes. Four times the work for nothing.
+N: [2] $\gcd(1071,462)$? = 21 ~ 0.084
+N: [2] $\frac{10^6}{\ln 10^6}$, the rough number of primes below a million? Give your answer to 3 significant figures. = 72382.4 ~ 60.0
+N: [2] Marks made by a sieve up to $10^7$, in millions, using $n(\ln\ln n+0.261)$? Give your answer to 3 significant figures. = 30.4094 ~ 0.06
+N: [2] $\varphi(360)$? = 96 ~ 0.38
+N: [2] $17^{-1}$ modulo 43? = 38 ~ 0.15
+N: [2] Smallest $x>0$ with $x\equiv2\ (3)$, $x\equiv3\ (5)$, $x\equiv2\ (7)$? = 23 ~ 0.092
+N: [2] How many of $1..10^6$ are coprime to 360? Give your answer to 3 significant figures. = 266666.0 ~ 600.0
+N: [2] The divisor-table loop costs $n(\ln n+0.577)$. For $n=10^6$, in millions? Give your answer to 3 significant figures. = 14.3927 ~ 0.06
+N: [2] About how many steps does Pollard's rho need for $n=10^{18}$, taking $n^{1/4}$? Give your answer to 3 significant figures. = 31622.8 ~ 60.0
+C: [1] A sieve up to $n$ costs about | $n^2$ | *$n\ln\ln n$ | $n\sqrt n$ | $n\log_2 n\log_2\log_2 n$ | Each prime crosses out $n/p$ numbers.
+C: [2] An inverse of $a$ modulo $m$ exists exactly when | $m$ is prime | *$\gcd(a,m)=1$ | $a<m$ | $a$ is odd and $m$ is a power of two | Bézout gives it, and nothing else can.
+C: [2] A table of the smallest prime factor of every number below $10^6$, as 4-byte entries, takes | 4 kB | *4 MB | 4 GB | exactly four hundred bytes | Four bytes a number.
+C: [2] Two congruences with moduli 6 and 10 can be glued exactly when the remainders agree modulo | 6 | 10 | *2 | 60 | The common factor is their gcd.
+C: [2] Miller and Rabin with the first twelve primes as bases, for $n<10^{18}$, is | a guess | *a proof | wrong for Carmichael numbers | useful only for numbers below a thousand | Every case has been checked.
+C: [2] Pollard's rho finds a factor in about | $\sqrt n$ | *$n^{1/4}$ | $\ln n$ | the time trial division would take | Birthdays among the residues.
+C: [2] Working modulo two primes near $10^9$ and gluing gives answers that are right up to about | $10^9$ | *$10^{18}$ | $10^{12}$ | the largest number a 32-bit integer can hold | The moduli multiply.
+X: [2] How many of $1..n$ are divisible by $a$ or by $b$, with $a,b$ coprime, written without floors? (in a,b,n) = n/a + n/b - n/(a*b)
+X: [2] $\varphi(pq)$ for two different primes? (in p,q) = (p-1)*(q-1)
+Q: [4] You must answer 200 000 questions of the form "how many divisors has $m$?", with $m\le10^6$. Describe a method and its cost.
++ sieve once for the smallest prime factor, or a divisor-count table :: sieve|smallest prime|table|spf
++ divisor count from the exponents: product of (exponent + 1) :: exponent|e+1|power|product
++ or the harmonic loop: for each d add 1 to every multiple :: harmonic|multiple|n log n|each d
++ cost about 10^7 steps and a few MB, then O(1) or 19 steps a question :: 10^7|million|constant|19
+A: I sieve once up to a million and store the smallest prime factor of every number, which costs about three million marks and four megabytes. To answer a question I divide $m$ by its smallest prime factor again and again, which takes at most 19 steps, collect the exponents, and multiply the exponents each raised by one, because a divisor chooses an exponent for each prime. If the questions are many and the numbers are all below a million I can instead build a divisor-count table in one harmonic loop: for each $d$ add one to every multiple of $d$, which costs about fourteen million steps, and then each question is a single lookup.
+Q: [3] Why does working modulo two primes of about $10^9$ let you report an answer of size $10^{18}$?
++ moduli coprime, so the pair of remainders fixes x modulo the product :: coprime|product|Chinese|unique
++ the product is about 10^18, bigger than the answer :: 10^18|bigger|range|fits
++ each multiplication stays inside 64 bits :: overflow|64|fits|small
+A: Two different primes are coprime, so by the Chinese remainder theorem the pair of remainders fixes the number uniquely modulo their product. The product is about $10^{18}$, which is bigger than the true answer, so the gluing gives back the answer itself and not some other number with the same remainders. Meanwhile every multiplication stays below $10^{18}$, so nothing overflows a 64-bit integer on the way.
+
+
+== oi-6-2
+S: A robot walks from one corner of a thousand by thousand grid to the other, going only right and up. How many paths are there? The answer has 601 digits, which is why the problem says "give it modulo 1000000007". You will never see the number, and you do not need to. The whole skill is to build the answer out of a table of factorials prepared before you read the question, and then, when the counting has a condition attached, to count everything and take away the bad cases.
+<<<
+## Factorials, prepared once
+!thm Binomials modulo a prime | With $p$ prime and $n<p$: $\binom nk=n!\,(k!)^{-1}((n-k)!)^{-1}$. Store $f[i]=i!$ and $g[i]=(i!)^{-1}$ for $i\le N$, and every binomial costs two multiplications.
+!key Do not take a power for each inverse factorial. Take one power at the top and walk down: $g[i-1]=g[i]\cdot i$, because $\frac1{(i-1)!}=\frac1{i!}\cdot i$.
+### Worked example 1: build the table
+$N=2\cdot10^5$, $p=10^9+7$. How many operations?
+Step 1. $N$ multiplications for the factorials.
+Step 2. One modular power for $g[N]=f[N]^{p-2}$, about 30 squarings.
+Step 3. $N$ more multiplications walking down. In all about $4\cdot10^5$ operations, which is a millisecond, and after that a binomial costs two multiplications.
+```
+MOD = 10**9 + 7
+N = 200001
+f = [1]*N
+for i in range(1, N): f[i] = f[i-1]*i % MOD
+g = [1]*N
+g[N-1] = pow(f[N-1], MOD-2, MOD)
+for i in range(N-1, 0, -1): g[i-1] = g[i]*i % MOD
+def C(n, k): return 0 if k < 0 or k > n else f[n]*g[k] % MOD * g[n-k] % MOD
+```
+### Worked example 2: paths that must stay below a line
+Of the paths from $(0,0)$ to $(4,4)$, how many never go above the diagonal?
+Step 1. All paths: choose which 4 of the 8 steps go right, $\binom84=70$.
+Step 2. A bad path touches the line $y=x+1$. Reflect the piece before its first touch in that line: the start $(0,0)$ becomes $(-1,1)$, and bad paths to $(4,4)$ match exactly the free paths from $(-1,1)$ to $(4,4)$, of which there are $\binom85=56$.
+Step 3. Good paths: $70-56=14$, which is the Catalan number $C_4=\frac1{n+1}\binom{2n}n=14$. Catalan numbers count bracketings, triangulations of a polygon and stack-sortable sequences too, and they turn up in contests about three times a year.
+!fig {"t":"draw","h":250,"e":["dash 100 200 100 88 dim","dash 128 200 128 88 dim","dash 156 200 156 88 dim","dash 184 200 184 88 dim","dash 212 200 212 88 dim","dash 100 200 212 200 dim","dash 100 172 212 172 dim","dash 100 144 212 144 dim","dash 100 116 212 116 dim","dash 100 88 212 88 dim","line 100 200 212 88 ink","path 100 200 128 200 128 172 156 172 156 144 184 144 184 116 212 116 212 88 green","path 100 200 100 172 128 172 128 144 156 144 156 116 184 116 184 88 212 88 red","text 345 56 ink |70 paths, 14 of them good","text 330 108 green |never above the line","text 330 140 red |steps over the line","text 156 232 dim |four steps right, four steps up"]} | Two of the seventy paths across a four by four grid. The reflection trick turns every bad path into a free path starting one square away, so the bad ones can be counted and taken off.
+### Worked example 3: stars and bars, with a ceiling
+How many solutions has $x_1+x_2+x_3+x_4=20$ with every $x_i$ between 0 and 8?
+Step 1. Without the ceiling: put 20 stars in a row and choose 3 of the 23 places for bars, $\binom{23}3=1770$.
+Step 2. If $x_1\ge9$, set $x_1'=x_1-9$ and the sum becomes 11: $\binom{14}3=364$, and there are 4 choices of which one is big, so $4\cdot364=1460$.
+Step 3. If two of them are at least 9 the sum left to share is $20-18=2$, giving $\binom53=10$ each, and there are $\binom42=6$ such pairs: $60$. Three big ones would need 27, so no term. Answer $1771-1456+60=375$.
+## Take away, put back
+!thm Inclusion and exclusion | $\left|A_1\cup\dots\cup A_m\right|=\sum|A_i|-\sum|A_i\cap A_j|+\sum|A_i\cap A_j\cap A_k|-\dots$ With $m$ conditions there are $2^m$ terms, so it is a tool for $m\le20$ or for conditions that collapse.
+### Worked example 4: nobody gets their own coat
+$n$ coats handed back at random. How many ways has nobody theirs?
+Step 1. Let $A_i$ be "person $i$ gets their own". $|A_i|=(n-1)!$, $|A_i\cap A_j|=(n-2)!$, and so on.
+Step 2. $D_n=n!\sum_{k=0}^n\frac{(-1)^k}{k!}$. For $n=5$: $120(1-1+\frac12-\frac16+\frac1{24}-\frac1{120})=44$.
+Step 3. The share is $\frac{44}{120}=0.3667$, and for large $n$ it tends to $\frac1{\mathrm{e}}=0.368$. With twenty people at a cloakroom the chance that nobody gets their own coat is already right to seventeen decimal places.
+### Worked example 5: counting coprime pairs with Möbius
+How many pairs $(a,b)$ with $1\le a,b\le n$ have $\gcd(a,b)=1$?
+Step 1. Take away pairs both divisible by 2, by 3, by 5, and put back for 6, 10, 15. That bookkeeping is exactly $\mu$: $\sum_{d=1}^n\mu(d)\left\lfloor\frac nd\right\rfloor^2$.
+Step 2. For $n=10$ the values of $\mu$ at $1..10$ are $1,-1,-1,0,-1,1,-1,0,0,1$ and the floors are $10,5,3,2,2,1,1,1,1,1$: $100-25-9-4+1-1+1=63$.
+Step 3. Check it another way: $2\sum_{a\le10}\varphi(a)-1=2\cdot32-1=63$. For large $n$ the share tends to $\frac6{\pi^2}=0.608$, so about three pairs in five are coprime. The whole sum costs $O(n)$ with a Möbius sieve, or $O(\sqrt n)$ if you group equal floors.
+### Worked example 6: necklaces
+Eight beads in a ring, two colours. How many different necklaces if turning the ring counts as the same, and how many if you may also flip it?
+Step 1. Burnside: average the number of colourings each symmetry leaves alone. The turn by $k$ places splits the beads into $\gcd(k,8)$ cycles, so it fixes $2^{\gcd(k,8)}$ colourings: $2^8,2,2^2,2,2^4,2,2^2,2$.
+Step 2. Average over the 8 turns: $\frac{256+16+8+8}8=36$.
+Step 3. With the 8 flips as well: four flips go through two beads and fix $2^5$, four go between beads and fix $2^4$. $\frac{288+4\cdot32+4\cdot16}{16}=30$. In general, under turns alone, $\frac1n\sum_{d\mid n}\varphi(d)k^{n/d}$.
+### Worked example 7: a binomial that is far too big
+$\binom{1000}{500}$ modulo 7. The factorial table cannot help, because $7!\equiv0$.
+!thm Lucas | For $p$ prime, write $n$ and $k$ in base $p$. Then $\binom nk\equiv\prod_i\binom{n_i}{k_i}$, and the answer is 0 as soon as some digit of $k$ beats the matching digit of $n$.
+Step 1. $1000=(2,6,2,6)_7$ and $500=(1,3,1,3)_7$.
+Step 2. $\binom21\binom63\binom21\binom63=2\cdot20\cdot2\cdot20=1600$.
+Step 3. $1600\bmod7=4$. Lucas also explains Pascal's triangle modulo 2: the entry is odd exactly when every binary digit of $k$ sits under a 1 of $n$, which is why the odd entries draw a Sierpiński triangle.
+!warn Counting is not the same as deciding. Deciding whether a graph has a perfect matching is easy; counting the perfect matchings is a problem nobody knows how to do quickly, and most people believe nobody will.
+!exam Write the answer as a product of binomials before you write any code. Then check it on a tiny case by brute force. Nine counting bugs in ten are an off-by-one in a binomial, and brute force on $n=4$ finds them all.
+### Going deeper: a card game at the court of Louis XIV
+Pierre Rémond de Montmort was a rich young Frenchman who gave up the church for mathematics and bought himself an estate near Paris. In 1708 he published, anonymously, the *Essay d'analyse sur les jeux de hazard*, the first serious book on the mathematics of games. One of his questions was about a card game called Treize. The dealer turns up thirteen cards calling out "one, two, three" and so on, and wins if a card ever matches the number called. What is the chance of that? Montmort found the alternating sum that we now write as $1-\frac1{1!}+\frac1{2!}-\dots$, and in the second edition of 1713 he printed his long correspondence with Nicolaus Bernoulli, in which the two of them pushed the problem about between Paris and Basel. Euler came back to it in 1753 and gave the recurrence $D_n=(n-1)(D_{n-1}+D_{n-2})$, apparently not knowing Montmort's work. What none of them could have said is the modern punchline: the chance of no match settles down to $\frac1{\mathrm e}$, and it does so faster than almost anything else in mathematics. By thirteen cards the answer is already correct to ten decimal places. Montmort died of smallpox in 1719, aged forty one. The game is forgotten and the number is not.
+>>>
+F: \binom nk\equiv n!\,(k!)^{-1}((n-k)!)^{-1} :: binomials from a factorial table
+F: C_n=\frac1{n+1}\binom{2n}n :: paths that stay below the diagonal
+F: D_n=n!\sum_{k=0}^n\frac{(-1)^k}{k!} :: nobody in the right place
+F: \frac1{|G|}\sum_{g}|X^g| :: Burnside, the average of the fixed points
+W: Taking a modular power for every inverse factorial. One power and a walk down is $n$ times faster.
+W: Using the factorial method when $n$ is bigger than the prime. That needs Lucas.
+W: Forgetting that $\binom nk$ is 0 when $k<0$ or $k>n$. Inclusion and exclusion feeds it such cases on purpose.
+N: [2] $\binom84$? = 70 ~ 0.28
+N: [2] The fourth Catalan number? = 14 ~ 0.056
+N: [2] Solutions of $x_1+\dots+x_4=20$ with each $x_i$ in $0..8$? = 375 ~ 1.5
+N: [2] $D_5$, the number of ways five coats all go to the wrong people? = 44 ~ 0.18
+N: [2] For many people, the chance that nobody gets their own coat? Give your answer to 3 significant figures. = 0.367879 ~ 0.0006
+N: [2] Coprime pairs $(a,b)$ with $1\le a,b\le10$? = 63 ~ 0.25
+N: [2] The share of coprime pairs for large $n$? Give your answer to 3 significant figures. = 0.607927 ~ 0.0006
+N: [2] Necklaces of 8 beads in 2 colours, turns only? = 36 ~ 0.14
+N: [2] $\binom{1000}{500}$ modulo 7? = 4 ~ 0.016
+C: [1] Binomials modulo a prime are built from | a full Pascal triangle | *factorials and their inverses | repeated addition | a table of every binomial coefficient up to a million | Two multiplications a question.
+C: [2] Inverse factorials are best made by | one power each | *one power, then down | a sieve | solving a linear system in a million unknowns | Each one is the next times $i$.
+C: [2] Paths that never rise above the diagonal are counted by | $\binom{2n}n$ | *the Catalan number | $2^n$ | the number of ways of seating $n$ people in a line | Reflect the bad ones away.
+C: [2] Inclusion and exclusion over 20 conditions needs | 20 terms | *about a million terms | 400 terms | one term for each prime below twenty | Two to the twenty.
+C: [2] The share of coprime pairs below $n$ tends to | 1 | *$6/\pi^2$ | $\frac12$ | the reciprocal of the logarithm of $n$ | It is one over zeta of two.
+C: [2] Burnside's lemma says the number of patterns is | the number of symmetries | *the average of the fixed points | the largest orbit | the product of the sizes of all the orbits | Average, not total.
+C: [2] Lucas's theorem compares $n$ and $k$ | in decimal | *in base $p$ | by size | by their greatest common divisor with $p$ | One digit at a time.
+X: [2] Stars and bars: the number of ways to split $n$ among $k$ boxes is a binomial. What is its top entry? (in k,n) = n+k-1
+X: [2] Necklaces of $p$ beads, $p$ prime, in $k$ colours, turns only? (in k,p) = (k^p - k)/p + k
+Q: [4] For 200 000 questions "how many paths from $(0,0)$ to $(a,b)$ by right and up steps", with $a,b\le10^6$ and the answer modulo $10^9+7$, describe the method.
++ the answer is a binomial: choose which steps go right :: binomial|choose|C(a+b
++ build factorials and inverse factorials up to 2 million once :: factorial|table|inverse|prepare
++ inverse factorials by one power then walking down :: one power|down|Fermat|p-2
++ each question is two or three multiplications, so about 10^6 operations in all :: two|three|constant|O(1)
+A: A path is a sequence of $a+b$ steps of which $a$ go right, so the answer is the binomial of $a+b$ choose $a$. I build a table of factorials up to two million modulo the prime, then one modular power gives the inverse of the last factorial, and I walk down multiplying by $i$ to get every inverse factorial. After that each question is two or three multiplications, so the preparation costs about four million operations and the 200 000 questions cost almost nothing.
+Q: [3] Why can you use inclusion and exclusion over the prime divisors of $n$ even when $n$ is a million?
++ a number below 10^6 has at most 7 or 8 different primes :: 7|8|few|at most
++ so at most 2^8 = 256 terms, not 2^n :: 256|2^8|subsets|few terms
++ 2*3*5*7*11*13*17 already passes half a million :: product|510|grows|half a million
+A: Inclusion and exclusion costs one term for each subset of the conditions, and here the conditions are the **different** prime divisors of $n$, not all its divisors. A number below a million has at most seven or eight different primes, because 2 times 3 times 5 times 7 times 11 times 13 times 17 is already 510 510. So there are at most 256 terms for each $n$, which is nothing, and the squarefree divisors are exactly what the Möbius function picks out.

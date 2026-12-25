@@ -1,0 +1,188 @@
+== th-6-1
+S: Cool a block of copper down to absolute zero and its electrons do not stop. The average one still flies at about 1570 kilometres a second, and nothing you can do will slow it down. A teaspoon of the star Sirius B weighs some twelve tonnes, and what holds that star up against its own gravity is the same stubbornness. All of it comes from one rule, written down in 1925: two electrons may never be in the same state. In this lesson we turn that one sentence into numbers.
+<<<
+## Two ways of being a crowd
+!def Fermion and boson | Particles with half a spin (electrons, protons, neutrons) go one to a state at most. Particles with a whole spin (photons, sound quanta, helium-4 atoms) may pile into one state without limit.
+!thm Fermi–Dirac | A state of energy $E$ is full with probability $f(E)=\dfrac1{e^{(E-\mu)/k_BT}+1}$, where $\mu$, the chemical potential, is fixed by counting the particles.
+### Proof
+Take one single state and let particles come and go from a bath. It can hold $n=0$ or $n=1$, nothing else. A state holding $n$ particles has taken the energy $nE$ from the bath and $n$ particles out of it, so its weight is $e^{-n(E-\mu)/k_BT}$: this is the Boltzmann factor with the bath's charge $\mu$ for each particle. Then
+$$\langle n\rangle=\frac{0\cdot 1+1\cdot e^{-(E-\mu)/k_BT}}{1+e^{-(E-\mu)/k_BT}}=\frac1{e^{(E-\mu)/k_BT}+1}.$$
+The whole shape of the answer comes from those two words, nothing else. $\blacksquare$
+!key At $T=0$ the formula is a step: every state below $\mu$ full, every state above empty. That $\mu(0)$ is the **Fermi energy** $E_F$. Warming rounds the step off over a width of about $k_BT$, and only there can anything happen.
+!fig {"t":"chart","x":[0,2],"y":[0,1.15],"lx":"energy, in units of the Fermi energy","ly":"chance the state is full","h":245,"xt":[[1,"1"]],"yt":[[0.5,"half"],[1,"1"]],"c":[{"f":"1/(exp((x-1)/0.012)+1)","col":"blue","lab":"at absolute zero","at":0.42,"dx":10,"dy":-16},{"f":"1/(exp((x-1)/0.15)+1)","col":"red","lab":"warm","at":1.4,"dx":20,"dy":-10}]} | Warming a metal only blurs the edge of the sea. Everything deep inside is locked in place, because there is nowhere to go.
+## How deep is the sea
+!thm Fermi energy of a free gas | With $n$ particles in each cubic metre and two spin states for each momentum, $E_F=\dfrac{\hbar^2}{2m}\left(3\pi^2n\right)^{2/3}$.
+!note Where that comes from: the filled states make a ball in momentum space. Its volume times $\frac{2V}{h^3}$ must equal $N$, which gives the Fermi momentum, and $E_F=\frac{p_F^2}{2m}$.
+### Worked example 1: copper at absolute zero
+Copper has one loose electron for each atom: $n=8.49\times10^{28}$ per m³. Find $E_F$, the speed at the top of the sea, and $T_F=E_F/k_B$.
+Step 1. $\left(3\pi^2n\right)^{1/3}=1.36\times10^{10}$ per m. So $E_F=7.05$ eV.
+Step 2. $v_F=\sqrt{2E_F/m}=1570$ km per second. At absolute zero.
+Step 3. $T_F=81700$ K. Room temperature is a quarter of a per cent of that. A metal at 300 K is, as far as its electrons are concerned, extremely cold.
+### Worked example 2: the heat capacity that is missing
+Classical physics gives each free electron $\frac32k_B$. For a mole that is $\frac32R=12.5$ J/(mol K), which should nearly double copper's heat capacity. Measurement says the electrons add about one per cent. Why?
+Step 1. To take energy, an electron must move to an empty state. Only those within about $k_BT$ of the top have one: a share $\frac T{T_F}$.
+Step 2. A careful count gives $C_{el}=\frac{\pi^2}2Nk_B\frac T{T_F}$. At 300 K the share is $\frac{\pi^2}2\cdot\frac{300}{81700}=0.0181$, so $C_{el}=0.151$ J/(mol K).
+Step 3. The measured value for copper is about 0.21 J/(mol K). Our number is a third too small, because an electron in a crystal does not weigh quite what a free one weighs. The shape, a heat capacity in proportion to $T$, is exactly right, and that is how $E_F$ is measured.
+### Worked example 3: a gas that pushes without being warm
+Find the pressure of copper's electron gas at absolute zero, from $P=\frac25nE_F$.
+Step 1. $P=0.4\times8.49\times10^{28}\times7.04\times1.602\times10^{-19}=38.3$ GPa.
+Step 2. That is 380 thousand atmospheres, in a wire lying on your desk, at any temperature.
+Step 3. Squeeze it and the pressure fights back: the bulk modulus of such a gas is $\frac53P=63.8$ GPa, against copper's measured 140. The ions do the rest. This is why solids are so hard to compress and why you do not fall through the floor.
+## Stars that cannot fall in
+### Worked example 4: a star the size of the Earth
+Sirius B has 1.02 solar masses in a ball of radius 5840 km. Find its density, and ask whether its electrons are still slow.
+Step 1. $\rho=2.43\times10^{9}$ kg/m³. A teaspoon holds $12.2$ tonnes. Its radius is smaller than the Earth's 6371 km.
+Step 2. There are two atomic masses for each electron, so $n_e=\frac\rho{2m_u}=7.3\times10^{35}$ per m³. Then $p_Fc=\hbar c\left(3\pi^2n_e\right)^{1/3}=0.55$ MeV.
+Step 3. An electron's rest energy is 0.511 MeV. The electrons at the top of the sea are moving at nearly the speed of light. That turns out to be fatal.
+### Worked example 5: why there is a heaviest white dwarf
+A rough argument. $N$ electrons in a ball of radius $R$: the top ones have momentum $\hbar(N/R^3)^{1/3}$, so, when they are fast, a kinetic energy $\hbar cN^{4/3}/R$. Gravity gives $-GM^2/R$, with $M=2m_uN$.
+Step 1. Both go as $\frac1R$. So shrinking changes nothing: either the electrons always win, or gravity always wins.
+Step 2. Gravity wins when $G(2m_uN)^2>\hbar cN^{4/3}$, that is for $N>\left(\frac{\hbar c}{G(2m_u)^2}\right)^{3/2}=2.82\times10^{56}$.
+Step 3. That is a mass of $0.470$ suns. Doing it properly, with the real run of density from centre to surface, gives 1.44. Chandrasekhar found that in 1930. Nothing in it depends on what the star is made of, only on $\hbar$, $c$, $G$ and the mass of a nucleon.
+!fig {"t":"chart","x":[0,1.5],"y":[0,17000],"lx":"mass, in suns","ly":"radius in km","h":260,"xt":[[0.5,"0.5"],[1,"1"],[1.44,"1.44"]],"yt":[[5000,"5000"],[10000,"10000"],[15000,"15000"]],"c":[{"p":[[0,6371],[1.5,6371]],"col":"dim","dash":1,"lab":"the Earth","at":0.3,"dx":0,"dy":-12},{"p":[[0.15,16151],[0.2,14497],[0.3,12307],[0.4,10807],[0.5,9640],[0.6,8659],[0.7,7790],[0.8,6987],[0.9,6220],[1.0,5461],[1.1,4682],[1.2,3847],[1.3,2879],[1.38,1856],[1.42,1064],[1.44,0]],"col":"blue"}],"pts":[{"x":1.02,"y":5461,"col":"gold","lab":"Sirius B","dx":30,"dy":-18}]} | Drawn roughly. The heavier a white dwarf is, the smaller it is, and at one and a half suns the curve runs into the ground.
+### Worked example 6: swap the electron for a neutron
+Above the limit the star collapses until neutrons take over. For a non-relativistic degenerate gas $R\propto\frac{\hbar^2}{Gm\,(\mu m_u)^{5/3}M^{1/3}}$, where $m$ is the mass of the particle that pushes and $\mu m_u$ the mass carried per particle. Estimate the radius.
+Step 1. For the dwarf: $m=m_e$, $\mu=2$. For the neutron star: $m=m_n$, $\mu=1$.
+Step 2. Ratio: $\frac{m_e}{m_n}\cdot2^{5/3}=0.00173$.
+Step 3. $5840\times0.00173=10.1$ km. Measured neutron stars are 11 to 13 km across the radius. One and a half suns inside a city. What the matter really does at those densities we do not know: whether the core is neutrons, or quarks set free, is still open, and it is measured today by listening to two of them colliding.
+## When does any of this matter
+### Worked example 7: the test for a quantum crowd
+A gas is classical while the particles' waves do not overlap. The crossing point is the quantum concentration $n_Q=\left(\frac{mk_BT}{2\pi\hbar^2}\right)^{3/2}$, which for electrons at 300 K is $1.25\times10^{25}$ per m³.
+Step 1. Copper: $\frac{8.49\times10^{28}}{1.25\times10^{25}}=6790$. Far above: a degenerate sea.
+Step 2. Electrons in a doped semiconductor, $10^{22}$ per m³: a ratio of $8\times10^{-4}$. Far below, so the plain Boltzmann factor works, and that is why transistors can be understood with ordinary statistics.
+Step 3. Nitrogen in this room is 50 000 times heavier, which lifts $n_Q$ to $1.4\times10^{32}$. The air is a classical gas by a factor of several million. Being quantum is not about being small. It is about being crowded compared with $n_Q$.
+### Going deeper: a nineteen-year-old on a boat
+In July 1930 Subrahmanyan Chandrasekhar sailed from Madras to England to study at Cambridge. He was nineteen. Ralph Fowler had shown in 1926 that white dwarfs are held up by Fermi–Dirac pressure, and on the voyage Chandrasekhar asked what happens when that pressure has to carry more and more weight. He found that the electrons at the top go relativistic, that their pressure then rises too slowly, and that above about one and a half solar masses nothing can stop the collapse. Edward Stoner in Leeds reached a limiting mass in the same year by a different route. On 11 January 1935, at a meeting of the Royal Astronomical Society in London, Chandrasekhar presented the finished work. Arthur Eddington, the most respected astrophysicist alive and until then his friendly senior, rose immediately afterwards and ridiculed it, saying there ought to be a law of nature to stop a star behaving in that absurd way. The audience, who could not follow the relativistic quantum mechanics, sided with Eddington. Chandrasekhar left the subject and worked on other things for decades. He was right, and in 1983 he shared the Nobel Prize for exactly this calculation. The pulsars and the black holes that the limit predicts had by then been found. Eddington never gave way.
+!exam Compare $k_BT$ with $E_F$ before anything else. If $T\ll T_F$ the gas is degenerate and classical formulas such as $\frac32Nk_B$ for the heat capacity are simply wrong.
+>>>
+F: f(E)=\frac1{e^{(E-\mu)/k_BT}+1} :: Fermi–Dirac occupancy
+F: E_F=\frac{\hbar^2}{2m}(3\pi^2n)^{2/3} :: how deep the sea is
+F: C_{el}=\frac{\pi^2}2Nk_B\frac T{T_F} :: only the surface can take heat
+F: P=\frac25nE_F :: degeneracy pressure at absolute zero
+W: "The electrons are fast because the metal is warm." At absolute zero they are just as fast.
+W: "Degeneracy pressure is the electrons pushing each other away." It is there with no force between them at all.
+W: Forgetting that each momentum state holds two electrons, one of each spin.
+N: [2] Sodium has $2.54\times10^{28}$ electrons per m³. Find $E_F$ in eV. Give your answer to 3 significant figures. = 3.15149 ~ 0.006
+N: [2] Find the Fermi temperature in K for $E_F=7.04$ eV. Give your answer to 3 significant figures. = 81666.0 ~ 60.0
+N: [2] Find the speed at the top of the sea in km/s for $E_F=3.15$ eV. Give your answer to 3 significant figures. = 1052.61 ~ 6.0
+N: [2] $T_F=81700$ K. Find $\frac{\pi^2}2\frac T{T_F}$ at 300 K. Give your answer to 3 significant figures. = 0.0181204 ~ 6e-05
+N: [2] $n=8.49\times10^{28}$ per m³ and $E_F=7.04$ eV. Find $P=\frac25nE_F$ in GPa. Give your answer to 3 significant figures. = 38.3004 ~ 0.06
+N: [2] The quantum concentration for electrons at 300 K is $1.25\times10^{25}$ per m³. By what factor does copper's $8.49\times10^{28}$ beat it? Give your answer to 3 significant figures. = 6792.0 ~ 6.0
+N: [2] A white dwarf of 1.02 suns has a radius of 5840 km. Find its density in units of $10^9$ kg/m³. Give your answer to 3 significant figures. = 2.43169 ~ 0.006
+N: [2] For a degenerate star $R\propto M^{-1/3}$. If one sun gives 5500 km, what does 0.6 suns give, in km? Give your answer to 3 significant figures. = 6520.97 ~ 6.0
+N: [2] A neutron star's radius is $\frac{m_e}{m_n}2^{5/3}$ times a white dwarf's of the same mass. Take 5840 km and give the answer in km. Give your answer to 3 significant figures. = 10.0829 ~ 0.06
+C: [1] At absolute zero the electrons of a metal | stand still | *fill every state up to $E_F$ | crowd into the lowest state | leave the metal and sit on its surface | One to a state.
+C: [2] Warming a metal by 300 K can move | all of the electrons, each taking its own share of the heat | *only those within about $k_BT$ of the top | the ions alone | none of them | The rest have nowhere to go.
+C: [2] The electron heat capacity of a metal grows with temperature as | $T^2$ | *$T$ | $T^3$ | not at all | The share $\frac T{T_F}$ of a constant.
+C: [2] Degeneracy pressure is there even | in a very hot gas | *with no force between the particles | when the gas is charged up by a passing magnetic field | in empty space | Counting, not pushing.
+C: [2] A white dwarf with more mass is | larger | *smaller | exactly the same size | not possible | $R$ goes as $M^{-1/3}$.
+C: [2] Above the Chandrasekhar mass a dwarf gives way because its electrons | cool down | *move near the speed of light | are blown out of the star by the light it radiates | stop spinning | Then their pressure grows too slowly.
+C: [2] A neutron star is far smaller than a white dwarf of the same mass because | gravity there is stronger than anywhere else known | *the neutron is much heavier than the electron | it is colder | it turns faster | $R$ goes as $\frac1m$.
+X: [2] Fermi energy with $h$ for $\hbar$, mass $m$, number per volume $n$. (in h,m,n) = h^2/(2*m)*(3*pi^2*n)^(2/3)
+X: [2] A degenerate gas has Fermi temperature $f$. What share of the classical $\frac32Nk_B$ is its heat capacity at temperature $t$? (in f,t) = pi^2*t/(3*f)
+Q: [4] Classical physics says every free electron in a metal should add $\frac32k_B$ to its heat capacity. Measurement finds almost nothing. Explain, and say what is measured instead.
++ classically every electron shares the heat :: classical|every|each|3/2
++ to take energy an electron needs an empty state above it, and the sea below is full :: full|empty|exclusion|occupied|no state
++ only those within about $k_BT$ of the top can move: a share $\frac T{T_F}$ :: k_BT|top|share|T_F|surface
++ with $T_F$ near 80 000 K that is about one per cent at room temperature, and $C$ goes as $T$ :: 80|per cent|1%|small|in proportion to T|goes as T
+A: Classically each of the free electrons would take its own $\frac32k_B$, which would nearly double the heat capacity of the metal. But an electron can only take energy if there is an empty state a little above it, and in a degenerate gas every state below the Fermi energy is already full. Only those within about $k_BT$ of the top have anywhere to go, and that is the small share $\frac T{T_F}$ of them. With $T_F$ near 80 000 K it is about one per cent at room temperature. So what one measures is not a constant but a heat capacity in proportion to $T$, and its slope gives $E_F$.
+Q: [3] Explain why a white dwarf cannot have any mass we like.
++ the weight is carried by the pressure of a degenerate electron gas :: degenerate|electron|pressure
++ more mass squeezes it, the electrons go near the speed of light, and the pressure then rises more slowly :: light|relativ|4/3|slowly
++ above about 1.4 suns gravity always wins, whatever the radius :: 1.4|limit|gravity wins|collapse
+A: What holds a white dwarf up is the pressure of its electrons, which cannot share states and so cannot be packed quietly. Adding mass squeezes them harder and pushes the top of the sea towards the speed of light. Once they are relativistic their pressure rises only as the four-thirds power of the density, which is exactly how fast gravity rises, so shrinking no longer helps. Above about 1.4 solar masses gravity wins at every radius and the star must collapse.
+
+
+== th-6-2
+S: Hold a diamond and a copper coin and cool both to thirty kelvin. The copper takes nearly three hundred times as much heat to warm by one degree as the diamond does, although both are just atoms on springs. Cool helium instead, to 2.17 kelvin, and it starts to climb up the wall of its own cup and run out over the top. The coldest matter ever made sits on a laboratory bench in Colorado, far colder than anywhere in deep space. All three come from the other half of the rule we met last time: some particles do not merely allow each other into the same state, they prefer it.
+<<<
+## The other sign
+!thm Bose–Einstein | For particles with no limit on sharing, a state of energy $E$ holds on average $\langle n\rangle=\dfrac1{e^{(E-\mu)/k_BT}-1}$.
+### Proof
+Again take one state and let particles come and go, but now $n$ may be any whole number. Write $x=e^{-(E-\mu)/k_BT}$. The weight of $n$ particles is $x^n$, so
+$$\langle n\rangle=\frac{\sum_{n\ge0}nx^n}{\sum_{n\ge0}x^n}=\frac{x/(1-x)^2}{1/(1-x)}=\frac x{1-x}=\frac1{\frac1x-1},$$
+which is the formula. The two sums converge only for $x<1$, that is for $\mu<E$. $\blacksquare$
+!key One sign is the whole difference. Plus one for fermions, minus one for bosons, and when $E-\mu\gg k_BT$ both become the plain Boltzmann factor $e^{-(E-\mu)/k_BT}$. Rarely filled states do not care which rule they obey.
+!warn $\mu$ can never rise above the lowest energy of a boson system, or the occupancy would come out negative. What happens when it tries to is the subject of the second half of this lesson.
+!fig {"t":"chart","x":[0.2,4],"y":[0,5],"lx":"energy above the chemical potential, in units of kT","ly":"average number in the state","h":250,"xt":[[1,"1"],[2,"2"],[3,"3"]],"yt":[[1,"1"],[3,"3"]],"c":[{"f":"1/(exp(x)-1)","col":"blue","lab":"bosons","at":0.75,"dx":30,"dy":-6},{"f":"exp(-x)","col":"dim","dash":1,"lab":"Boltzmann","at":1.9,"dx":34,"dy":-14},{"f":"1/(exp(x)+1)","col":"red","lab":"fermions","at":2.9,"dx":26,"dy":12}]} | The three rules part company only on the left, where states are crowded. On the right they agree.
+## Sound in packets
+!def Phonon | One quantum of a sound wave in a solid, of energy $hf$. It is a boson, and $\mu=0$, since the crystal can make and destroy them freely. A solid of $N$ atoms has exactly $3N$ modes of vibration and no more.
+!thm Debye | Taking the modes as sound waves up to a highest frequency, the heat capacity is $C=\frac{12\pi^4}5Nk_B\left(\frac T{\theta_D}\right)^3$ for $T\ll\theta_D$, and flattens off at $3Nk_B$ when $T\gg\theta_D$, which is the old rule of Dulong and Petit.
+### Worked example 1: the highest note a crystal can play
+Copper has $\theta_D=343$ K and $8.49\times10^{28}$ atoms per m³. Find the highest phonon frequency and the speed of sound it implies.
+Step 1. $f_D=\frac{k_B\theta_D}h=7.15$ THz. A wave of that frequency has a wavelength of about two atoms: you cannot have a shorter one, because there is nothing between the atoms to wave.
+Step 2. From $\theta_D=\frac{\hbar v}{k_B}(6\pi^2n)^{1/3}$: $v=2620$ m/s.
+Step 3. Copper's measured sound speeds are 4760 m/s for pressure waves and 2325 for shear waves. The Debye average sits between them, as it should: the model replaces three real kinds of wave by one made-up kind, and still gets the heat capacity right.
+### Worked example 2: cold copper
+Find copper's heat capacity per mole at 20 K, and compare with Dulong and Petit.
+Step 1. $\frac T{\theta_D}=\frac{20}{343}=0.0583$.
+Step 2. $C=\frac{12\pi^4}5R\left(0.0583\right)^3=0.385$ J/(mol K).
+Step 3. Dulong and Petit give $3R=24.9$. So at 20 K the heat capacity has fallen to $1.54$ per cent of it. Measurements on copper at 20 K give about 0.46 J/(mol K); the extra is the electrons and the fact that copper is not quite a Debye solid.
+### Worked example 3: why the diamond feels so empty
+Diamond has $\theta_D=2230$ K, copper 343 K. Compare them at 30 K.
+Step 1. Both are deep in the $T^3$ region, so the ratio is $\left(\frac{343}{2230}\right)^3=0.00364$.
+Step 2. Copper holds $275$ times as much heat per atom at that temperature.
+Step 3. Diamond's atoms are light and their bonds very stiff, so its modes cost a great deal of energy, and at 30 K nearly all of them are frozen. The same stiffness is why diamond carries heat better than any metal: the few phonons it has travel fast and far.
+### Worked example 4: where the cube comes from
+Show in three lines why $C\propto T^3$, without doing an integral.
+Step 1. A mode of frequency $f$ is awake only if $hf\lesssim k_BT$. With $f=\frac v\lambda$, that means wavevectors up to $k_{max}\propto T$.
+Step 2. The awake modes fill a ball in wavevector space, so their number goes as $k_{max}^3\propto T^3$. Each awake mode carries about $k_BT$ of energy.
+Step 3. So $U\propto T^4$ and $C=\frac{dU}{dT}\propto T^3$. Light in an oven does exactly the same thing, which is why the Stefan law has the fourth power. Sound and light differ only in the number of polarisations and in the fact that a crystal runs out of modes.
+!fig {"t":"chart","x":[0,1.5],"y":[0,1.12],"lx":"temperature, in units of the Debye temperature","ly":"heat capacity, in units of 3R","h":250,"xt":[[0.5,"0.5"],[1,"1"]],"yt":[[0.5,"half"],[1,"1"]],"c":[{"p":[[0,0],[0.02,0.0006],[0.05,0.0097],[0.08,0.0397],[0.1,0.0758],[0.15,0.213],[0.2,0.3687],[0.3,0.6079],[0.4,0.7461],[0.5,0.8257],[0.7,0.9053],[1.0,0.9521],[1.5,0.978]],"col":"blue","lab":"the real curve","at":0.78,"dx":10,"dy":22},{"p":[[0,0],[0.08,0.0399],[0.14,0.2139],[0.2,0.6234],[0.235,1.011]],"col":"red","dash":1,"lab":"the cube law","at":0.2,"dx":-24,"dy":-16}]} | The cube law is excellent below about a tenth of the Debye temperature and hopeless above it. At the top the curve flattens, because the solid has run out of modes.
+## When they pile in
+!thm Condensation | Cool a gas of $N$ bosons at fixed density and $\mu$ climbs towards the lowest energy. The excited states can hold only so many; below $k_BT_c=\frac{2\pi\hbar^2}m\left(\frac n{2.612}\right)^{2/3}$ the rest have nowhere to go but the ground state, and pile into that one state in their millions.
+### Worked example 5: the coldest gas ever made
+Rubidium-87, $m=86.9$ atomic mass units, held in a magnetic trap at $n=2.8\times10^{19}$ per m³. Find $T_c$.
+Step 1. $\frac n{2.612}=1.07\times10^{19}$ per m³; its two-thirds power is $4.9\times10^{12}$.
+Step 2. $T_c=\frac{2\pi\hbar^2}{mk_B}\times4.9\times10^{12}=170$ nK.
+Step 3. That is 170 thousand-millionths of a degree above absolute zero. Deep space is 2.7 K, so this gas, made at Boulder in June 1995, is about sixteen million times colder than anywhere else we know of. The air in this room is a million times denser than that trapped gas and nowhere near condensing: what decides it is $n$ against $m^{3/2}T^{3/2}$, nothing else.
+### Worked example 6: helium that climbs out of its cup
+Liquid helium-4 has a density of 145 kg/m³ and $m=4.00$ atomic mass units. What does the formula predict, and what happens in fact?
+Step 1. $n=\frac{145}{6.65\times10^{-27}}=2.18\times10^{28}$ per m³.
+Step 2. $T_c=3.13$ K.
+Step 3. Helium in fact turns superfluid at 2.17 K. For a formula that pretends a dense liquid is an ideal gas, that is a remarkable hit, and Fritz London pointed it out in 1938. But it is not the whole story: in liquid helium only about a tenth of the atoms are in the ground state even at absolute zero, because the atoms push each other about. Why a ten per cent condensate gives a hundred per cent frictionless flow is still not a solved problem.
+### Worked example 7: why a laser beats the sun
+How many photons sit in one single mode of sunlight at 500 nm, and how many in the beam of a 1 mW laser pointer at 633 nm whose light stays in step for a microsecond?
+Step 1. Sun: $\frac{hc}{\lambda k_BT}=\frac{3.97\times10^{-19}}{1.381\times10^{-23}\times5770}=4.99$, so $\langle n\rangle=0.00685$. Less than one photon per mode.
+Step 2. Laser: $\frac{10^{-3}}{hc/\lambda}=3.2\times10^{15}$ photons a second, and a microsecond's worth stay in the same mode: $3.2\times10^{9}$ in one state.
+Step 3. Put that occupancy back into the Bose formula and ask what temperature it would need: $T=72.7\times10^{12}$ K. A laser is not hot; it is simply allowed to put everything in one state, which fermions never could. And it is why a lens can never focus sunlight to more than about 5770 K: you cannot raise the occupancy of a mode by bending its path.
+### Going deeper: a letter from Dhaka
+In 1924 Satyendra Nath Bose was a reader in physics at the University of Dhaka. He had found a way to derive Planck's radiation law without borrowing anything at all from classical electromagnetism: count the ways of putting indistinguishable packets of light into cells of phase space, and the formula falls out. He sent the paper to the Philosophical Magazine in London. It was turned down. He then posted it to Albert Einstein in Berlin, with a letter asking him, a complete stranger, to read it and if he thought it worth anything to have it published in German. Einstein translated the paper himself, added a note saying it was an important advance, and sent it to the Zeitschrift für Physik, where it appeared that year. Then Einstein did what Bose had not: he applied the same counting to atoms with mass, and found in 1924 and 1925 that below a certain temperature a finite fraction of them must collect in the single lowest state. He was not sure it was real physics rather than an artefact of the idealisation. Fritz London connected it with superfluid helium in 1938. It took until 5 June 1995, and seventy years of refrigeration, for Eric Cornell and Carl Wieman in Boulder to make a pure one out of rubidium, and Wolfgang Ketterle at MIT out of sodium a few months later; the three shared the Nobel Prize in 2001. Bose never received one. The particles are named after him.
+!exam Work out $\frac T{\theta_D}$ or $\frac T{T_c}$ before choosing a formula. The cube law is only for $T$ below about $\frac{\theta_D}{10}$, and $3Nk_B$ only for $T$ well above $\theta_D$.
+>>>
+F: \langle n\rangle=\frac1{e^{(E-\mu)/k_BT}-1} :: Bose–Einstein occupancy
+F: C=\frac{12\pi^4}5Nk_B\left(\frac T{\theta_D}\right)^3 :: a cold solid's heat capacity
+F: \theta_D=\frac{\hbar v}{k_B}(6\pi^2n)^{1/3} :: Debye temperature from the speed of sound
+F: k_BT_c=\frac{2\pi\hbar^2}m\left(\frac n{2.612}\right)^{2/3} :: where a boson gas condenses
+W: "Heat capacity is a fixed property of a material." It falls to nothing as the temperature does.
+W: Using the cube law near or above $\theta_D$. There it gives far too much.
+W: "A condensate is just a very cold liquid." It is a crowd of atoms sharing one single state.
+N: [2] Copper, $\theta_D=343$ K. Find $C$ in J/(mol K) at 20 K, with $R=8.314$. Give your answer to 3 significant figures. = 0.385326 ~ 0.0006
+N: [2] In the cube law, by what factor does $C$ fall when $T$ is halved? = 8 ~ 0.032
+N: [2] Find the Debye frequency in THz for $\theta_D=343$ K. Give your answer to 3 significant figures. = 7.14885 ~ 0.006
+N: [2] Diamond has $\theta_D=2230$ K and copper 343 K. Find the ratio of their heat capacities at 30 K. Give your answer to 3 significant figures. = 0.00363888 ~ 6e-06
+N: [2] Find the Bose occupancy of a state at $E-\mu=k_BT$. Give your answer to 3 significant figures. = 0.581977 ~ 0.0006
+N: [2] Find the Bose occupancy of a state at $E-\mu=5k_BT$. Give your answer to 3 significant figures. = 0.00678365 ~ 6e-06
+N: [2] $T_c$ goes as $n^{2/3}$. By what factor does it rise if $n$ is made 8 times larger? = 4 ~ 0.016
+N: [2] Rubidium-87 at $n=2.8\times10^{19}$ per m³. Find $T_c$ in nK. Give your answer to 3 significant figures. = 170.453 ~ 0.6
+N: [2] A mode of 633 nm light holds $3.2\times10^9$ photons. Find the temperature that would give it, in units of $10^{12}$ K. Give your answer to 3 significant figures. = 72.7169 ~ 0.06
+C: [1] Bosons differ from fermions in that they | are always heavier | *may share one state | carry no energy at all | cannot move about inside a solid | One sign in the formula.
+C: [2] When a state is rarely filled, both rules turn into | a step with a sharp edge at the chemical potential | *the Boltzmann factor | a constant | nothing | The one in the denominator stops mattering.
+C: [2] Dulong and Petit's $3R$ per mole fails | at temperatures well above the Debye temperature of the solid | *once $k_BT$ is below most mode energies | only in metals | only in crystals | Frozen modes.
+C: [2] The cube law comes from | the three directions in which an atom can be pushed by its neighbours | *the awake modes growing as $T^3$ | three kinds of atom | the three laws of thermodynamics | A ball in wavevector space.
+C: [2] Diamond holds far less heat than copper at 30 K because | it is harder to scratch than anything else | *its modes cost much more energy | it is transparent | it has fewer atoms in a mole | A very high Debye temperature.
+C: [2] A gas condenses when | it is squeezed until it becomes a solid at the bottom of the trap | *the waves of neighbouring atoms begin to overlap | the atoms stick together | light is let into it | Then sharing becomes likely.
+C: [2] A laser outshines the sun because | its filament is much hotter than the surface of the sun | *very many photons sit in one mode | it carries more power | its beam is narrow | Bosons may pile up.
+X: [2] Bose occupancy at an energy $a$ above $\mu$ when $k_BT=b$. (in a,b) = 1/(exp(a/b)-1)
+X: [2] Heat capacity per mole in the cube law: temperature $t$, Debye temperature $d$, gas constant $r$. (in d,r,t) = 12*pi^4/5*r*(t/d)^3
+Q: [4] Explain why the heat capacity of every solid falls towards zero as it is cooled, and why it falls as $T^3$.
++ heat is held in vibrations, and their energy comes in packets $hf$ :: packet|quant|hf|phonon
++ a mode with $hf$ much larger than $k_BT$ is frozen and takes nothing :: frozen|larger|cannot|nothing
++ as $T$ falls only modes below $k_BT$ stay awake, filling a ball that shrinks :: awake|below|ball|sphere|wavevector
++ their number goes as $T^3$, each holds about $k_BT$, so $U\propto T^4$ and $C\propto T^3$ :: T^3|T^4|cube|fourth
+A: A solid holds heat in the vibrations of its atoms, and the energy of a vibration comes in packets of $hf$. A mode whose packet costs much more than $k_BT$ is almost never excited, so it takes no heat at all: it is frozen. As the solid is cooled, fewer and fewer modes are still awake, namely those with $hf$ below about $k_BT$. Those fill a ball in wavevector space whose radius is in proportion to $T$, so their number goes as $T^3$, and each carries roughly $k_BT$. The energy therefore goes as $T^4$ and the heat capacity, its derivative, as $T^3$.
+Q: [3] A gas of bosons is cooled at a fixed density. Say what happens at $T_c$, and correct the common picture of it.
++ the excited states can only hold a certain number, which falls with $T$ :: excited|hold|limit|only so many
++ below $T_c$ the surplus goes into the single lowest state :: lowest|ground|single|one state
++ it is not a liquid or a solid, and it happens with no attraction between the atoms :: not a liquid|nothing becomes a liquid|did not attract|not freezing
+A: The states above the ground state can between them hold only a certain number of particles, and that number falls as the gas is cooled. At $T_c$ it drops below the number of particles present, and every further atom taken out of the excited states has nowhere to go but the single lowest state, which then holds a macroscopic fraction of the whole gas. It is not condensation in the everyday sense: nothing becomes a liquid, and it would still happen if the atoms did not attract each other at all. It is a consequence of counting alone.

@@ -1,0 +1,186 @@
+== ph-6-1
+S: The Babylonians watched a bright star in the evening and a bright star before dawn, and kept tablets on both for something like a thousand years before anyone wrote down that they were the same object. The discovery was real work. And yet, once you know it, "the evening star is the morning star" seems to say no more than "Venus is Venus", which nobody had to observe anything to learn. Something in the two sentences differs, and it is not what they are about. Working out what it is took philosophy from 1892 to about 1975 and rebuilt the theory of meaning twice on the way.
+<<<
+## One thing, two names
+!def Reference | What a word picks out in the world. "Venus", "the evening star" and "the second planet" all have the same reference.
+!def Sense | The way the reference is presented: the route by which the word reaches the thing. Gottlob Frege introduced the distinction in 1892, and it is the standard answer to why "a is b" can be news while "a is a" cannot.
+### Worked example 1: two names for one planet
+Why is "Hesperus is Phosphorus" informative, if both names pick out the same planet?
+Step 1. If a name contributed nothing but its reference, the two sentences would say the same thing, since you may swap a name for another with the same reference.
+Step 2. But one is learnt by looking and the other is not, so they do not say the same thing. Something beyond reference is contributed.
+Step 3. Frege's answer: each name carries a sense, a mode of presentation, and the senses differ. The fact behind it is that Venus returns to the same point of its cycle every 583.92 days, which is 1.60 years, so it swaps between evening and morning sky. The Venus tablet of Ammisaduqa, copied from records of about 1600 BC, that is some 3630 years ago, lists twenty-one years of risings and settings, 13.1 whole cycles of exactly this behaviour, with no hint that one object is involved.
+!key Sense is not a feeling or an image in your head. For Frege it is public, something two people can grasp in common, or communication would be impossible.
+### Worked example 2: where swapping fails
+George IV wished to know whether Scott was the author of *Waverley*. Scott was the author of *Waverley*. Did George IV wish to know whether Scott was Scott?
+Step 1. The second sentence is true, and swapping a name for a phrase with the same reference ought to be harmless.
+Step 2. It is not: the conclusion is plainly false, and slightly insulting to the king.
+Step 3. So inside "wished to know whether", "believes that" and the like, words do not simply stand for their references. Frege said that in such places a word stands for its ordinary sense instead. Whatever the right account, every theory of meaning since has had to say something about these contexts, and none of them is comfortable.
+!fig {"t":"draw","h":235,"e":["box 25 18 170 30 blue","box 285 18 170 30 blue","ring 110 108 42 dim","ring 370 108 42 dim","disc 240 180 22 gold","arrow 110 50 110 64 dim","arrow 370 50 370 64 dim","arrow 143 136 212 168 dim","arrow 337 136 268 168 dim","text 110 39 ink |Hesperus","text 370 39 ink |Phosphorus","text 110 104 ink |the star","text 110 120 ink |of evening","text 370 104 ink |the star","text 370 120 ink |of morning","text 240 186 ink |Venus","text 240 218 dim |Two names, two routes, one planet."]} | Frege's picture: a name reaches its object by way of a sense, and two names may take different roads to the same place.
+## Describing
+!thm Russell, 1905 | "The F is G" is not a name followed by a predicate. It says: there is something that is F, there is at most one such thing, and it is G.
+### Proof
+Suppose nothing is F. The first of Russell's three claims fails, so "The F is G" is false. Read the negation inside the description, "there is something that is F, it is unique, and it is not G": that fails for the same reason, so it is false as well. Both sentences are false, which looks like a breach of excluded middle. It is not. The contradictory of "The F is G" is not that sentence but "it is not the case that there is a unique F which is G", with the negation outside, and when nothing is F that one is true. So exactly one of a sentence and its contradictory is true, as required, and the appearance of trouble came from reading the negation in the wrong place. $\blacksquare$
+### Worked example 3: the king who is not there
+"The present King of France is bald." France has no king. Is the sentence true, false, or neither?
+Step 1. Before Russell the choices looked bad. If it is a name and has no bearer, the sentence seems to say nothing at all, and yet one plainly understands it.
+Step 2. On Russell's reading it is simply false, since the existence claim it makes is false. It is as false as "there is a unique golden mountain and it is high".
+Step 3. Peter Strawson objected in 1950 that this is not how speech works: the existence of the king is **presupposed**, not asserted, and a sentence whose presupposition fails does not get a truth value at all. The argument has run for seventy-five years. Both sides agree that a sentence can be perfectly meaningful while picking nothing out, which is the point Russell was defending.
+!note Russell's purpose was partly technical. Logic needs every name to have a bearer. His analysis empties ordinary language of names in disguise and lets logic keep its rule.
+### Worked example 4: a man drinking water
+At a party you say "the man drinking a martini is a philosopher". The man you mean is drinking water from a martini glass, and somebody else at the party is drinking a martini and is no philosopher. Have you said something true?
+Step 1. On Russell's reading, no. There is a unique martini drinker, and he is not a philosopher, so what you said is false.
+Step 2. And yet everyone understood you, looked at the right man, and agreed with you about him.
+Step 3. Keith Donnellan separated the two uses in 1966: **attributive**, where you mean whoever fits the description, and **referential**, where the description is only a tool for pointing. The same words do both jobs, and nothing in the words tells you which. Our theories of meaning are built for the first use and most of our speech is the second.
+## Naming
+!def Rigid designator | A term that picks out the same thing in every situation in which that thing exists. Saul Kripke argued in three lectures in January 1970 that ordinary proper names are rigid and descriptions generally are not.
+### Worked example 5: Gödel and Schmidt
+Suppose almost everything you believe about Gödel is "the man who proved the incompleteness of arithmetic". Now suppose the proof was really the work of a man called Schmidt, whose friend Gödel took the manuscript and the credit.
+Step 1. If the name were short for the description, then when you say "Gödel proved incompleteness" you would be talking about Schmidt, and saying something true.
+Step 2. But you are not. You are saying something false about Gödel, the man who took the credit.
+Step 3. So the name reaches its bearer some other way. Kripke's picture is a causal chain: somebody named the baby, and the name was handed from speaker to speaker, each meaning to use it as the last one did. The description you happen to carry is not the link. If each handover keeps the name straight 99 times in 100, a chain of fifty speakers holds with chance 0.605, which is one reason names of the distant past are shakier than names of yesterday.
+!warn A causal chain is not a magic thread. Chains do break, names do shift their bearer, and Kripke himself gave the case of a name that moves to the wrong man. The theory tells you what fixes reference when it is fixed; it does not promise that it always is.
+### Worked example 6: discovered, and yet necessary
+"Hesperus is Phosphorus" was learnt by observation. Could it have been false?
+Step 1. Both names are rigid, so in any situation at all each picks out that same planet.
+Step 2. Then in any situation at all the sentence says that the planet is itself, and that cannot fail. The identity is necessary.
+Step 3. So here is a truth that is necessary and could only be found out by looking: necessary **a posteriori**. Philosophy had assumed since Kant that the necessary and the knowable-without-experience were the same list. Kripke prised them apart in an afternoon, and the same move gives "water is H₂O" and "this table is not made of ice".
+## Meaning outside the head
+### Worked example 7: Twin Earth
+Somewhere there is a planet exactly like Earth except that the stuff in its rivers, which its inhabitants call water, is not H₂O but a different compound, XYZ, that looks and tastes the same. In 1750 nobody on either planet knows any chemistry. Oscar on Earth and his twin on Twin Earth are, atom for atom, alike, down to all eighty-six thousand million neurons. Do they mean the same by "water"?
+Step 1. Everything in their heads is the same, so if meaning were in the head, they would.
+Step 2. But Oscar's word is true of H₂O and his twin's is true of XYZ. The words have different extensions, so they do not mean the same.
+Step 3. Hilary Putnam concluded in 1975 that meanings "just ain't in the head". What a word picks out depends partly on the stuff around the speaker and partly on other speakers: I use "elm" correctly without being able to tell an elm from a beech, because the botanists in my community can. Meaning is a social and environmental matter, not a private one. Whether this is a deep discovery or a decision about how to use the word "meaning" is still argued, honestly, with no end in sight.
+!exam Say which theory you are applying, apply it to the exact sentence given, then produce the case it cannot handle. Keep sense, reference and speaker's meaning apart in your own prose, or the examiner cannot tell what you think.
+### Going deeper: three lectures without notes
+Saul Kripke was a teenager in Omaha, Nebraska, writing to logicians who assumed from the letters that they were dealing with a colleague. He proved a completeness theorem for modal logic and published it in the *Journal of Symbolic Logic* in 1959, while still an undergraduate at Harvard. In January 1970, aged twenty-nine, he gave three lectures at Princeton with no written text. They were recorded, transcribed, lightly tidied, and printed in 1972 in a collection on the semantics of natural language, then as the book *Naming and Necessity* in 1980. The transcript keeps the hesitations: he tells the audience when an argument is only a hunch, and he refuses more than once to give a general theory, saying that a picture may be truer than a definition. The content undid a consensus. Frege and Russell had made a name a description in compressed form; Kripke's thought experiments about Gödel, about Jonah, about the standard metre bar in Paris, left that position looking untenable within a few years, and brought back into philosophy a notion of necessity that logical positivism had worked hard to get rid of. He published very little afterwards and lectured a great deal; much of what circulated was photocopies of transcripts of talks. He died in September 2022, and a large part of his work is still unpublished.
+>>>
+F: \text{sense}\to\text{reference} :: a word reaches its object by a route, and routes can differ
+F: \exists x\,(Fx\wedge\forall y\,(Fy\to y=x)\wedge Gx) :: Russell's reading of "the F is G"
+F: \neg\exists x\,(Fx\wedge\forall y\,(Fy\to y=x)\wedge Gx) :: the real contradictory, with the negation outside
+F: a=b\ \text{necessary, known a posteriori} :: two rigid names for one thing
+W: Taking a sense to be a private picture in the mind. Frege needed it to be shareable.
+W: Reading "the F is not G" as the denial of "the F is G". Where the negation sits changes the claim.
+W: Saying a name "means" the description you would give if asked. You can be wrong about the bearer and still be talking about him.
+N: [2] Venus returns to the same point of its cycle every 583.92 days. How many years is that? Give your answer to 3 significant figures. = 1.59869 ~ 0.006
+N: [2] A tablet of Venus records twenty-one years of risings. How many Venus cycles is that? Give your answer to 3 significant figures. = 13.1358 ~ 0.06
+N: [2] Records of about 1600 BC: how many years before 2027? Give your answer to 3 significant figures. = 3627.0 ~ 6.0
+N: [2] Frege's essay on sense and reference is from 1892. How many years before 2027? = 135 ~ 0.54
+N: [2] Russell's "On Denoting" is from 1905. How many years before 2027? = 122 ~ 0.49
+N: [2] Kripke lectured in 1970 and the book appeared in 1980. How many years between? = 10 ~ 0.04
+N: [2] A language of 60,000 words. How many strings of five words are there, written as a power of ten? Give your answer to 3 significant figures. = 23.8908 ~ 0.06
+N: [2] Out of 2,000 words, how many unordered pairs are there? Give your answer to 3 significant figures. = 1999000.0 ~ 6000.0
+N: [2] A name passed through fifty speakers, each handing it on rightly 99 times in 100. Chance the chain holds? Give your answer to 3 significant figures. = 0.605006 ~ 0.0006
+C: [1] Frege's sense is best described as | a private mental image that belongs to one speaker | *the route by which a word reaches its object | the sound | the spelling | Public, not private.
+C: [2] "Hesperus is Phosphorus" is informative because | there really are two different planets up there in the sky | *the names take different routes to one planet | it is false | it is a guess | Same reference, different sense.
+C: [2] On Russell's reading, "The present King of France is bald" is | meaningless until a king appears | *false | true | neither true nor false | The existence claim fails.
+C: [2] Strawson's reply was that the existence of the king is | asserted outright by the speaker | *presupposed | denied | irrelevant | A failed presupposition leaves no truth value.
+C: [2] A rigid designator picks out | whatever happens to fit the description there | *the same thing in every situation | a different thing each time | nothing at all | That is what makes identities necessary.
+C: [2] The Gödel and Schmidt case is meant to show that a name is not | a sound made by a speaker | *short for a description | rigid | useful | You would otherwise be talking about Schmidt.
+C: [2] Twin Earth is meant to show that what a word picks out depends on | nothing beyond the speaker's own brain state | *the speaker's surroundings and community | spelling | logic | Two identical heads, two extensions.
+X: [2] A vocabulary of $n$ words. How many unordered pairs of words are there? (in n) = n*(n-1)/2
+X: [2] A chain of $n$ speakers, each handing a name on rightly with probability $p$. Chance the chain holds? (in n,p) = p^n
+Q: [4] "The present King of France is bald" is neither obviously true nor obviously false. Set out Russell's treatment and one serious objection to it.
++ the sentence is not a name plus a predicate :: not a name|disguise|quantif|three claims
++ it asserts existence, uniqueness and baldness :: exist|unique|only one|bald
++ so it is false, and excluded middle is saved by scope :: false|scope|negation|outside|excluded middle
++ Strawson: existence is presupposed, so no truth value :: Strawson|presuppos|no truth value|gap
+A: Russell denies that the phrase is a name at all. The sentence asserts three things at once: that there is a King of France, that there is only one, and that he is bald. Since the first is false, the whole sentence is false, and we never need an object for a name to stand for. The apparent clash with excluded middle disappears once you see that "the King is not bald" has two readings, and that the real contradictory puts the negation outside the whole description, where it comes out true. Strawson objected that in ordinary speech the existence of the king is presupposed rather than asserted, so that a speaker who says this has not made a false statement but has failed to make a statement at all.
+Q: [3] Why does Kripke deny that a proper name is short for a description?
++ you can be mostly wrong about the bearer and still refer :: wrong|mistaken|false belief|still refer
++ the Gödel case: otherwise you would be talking about the other man :: Gödel|Schmidt|other man|wrong person
++ reference travels by a causal chain of use :: chain|causal|handed|passed|baptism
+A: Because the description a speaker would give can be false of the person and the name still reach him. If "Gödel" meant the man who proved incompleteness, then in a world where somebody else did the proof, my sentence about Gödel would be about that other man, which is plainly not what I am saying. Kripke's alternative is that a name is fixed to its bearer by an initial naming and then handed from speaker to speaker, each intending to use it as he received it, so reference is carried by a chain of use rather than by anything in the speaker's head.
+
+
+== ph-6-2
+S: A professor is asked to write a reference for a student applying to a philosophy post. He writes that the young man's English is excellent and that he attended tutorials regularly, and signs it. Every word is true, and nobody who reads it will think the student has any talent for philosophy. Nothing false has been said, and yet something very damaging has been communicated. Working out exactly how that happens turned out to need a whole theory, and the same theory explains jokes, politeness, and why you cannot say where a heap begins.
+<<<
+## What you say and what you mean
+!def Implicature | Something a speaker conveys without saying it, which follows from the assumption that he is cooperating rather than from the meaning of his words. Paul Grice named it in lectures at Harvard in 1967.
+!thm Grice's maxims | Be as informative as required and no more (quantity), say what you believe true and have evidence for (quality), be relevant (relation), be clear and orderly (manner). Breaking one openly is itself a way of meaning something.
+### Worked example 1: some, and not all
+"Some of the students passed." You later learn that all of them passed. Did the speaker lie?
+Step 1. In logic, "some" is compatible with "all", so what was said is true.
+Step 2. But the hearer concluded that not all passed, because a cooperative speaker who knew they all had would have said so. That is the maxim of quantity doing the work.
+Step 3. The test is cancellation. "Some passed, in fact all of them" is odd but not contradictory, whereas "Some passed, in fact none did" is contradictory. What can be taken back was never part of what was said. That one test separates meaning from suggestion, and it is why the reference letter is not a lie, and why it is still dishonest.
+### Worked example 2: the reference letter
+Why does a letter full of true and irrelevant praise destroy a candidate?
+Step 1. The writer is clearly able to say more and has not. He is openly flouting quantity.
+Step 2. A hearer who assumes he is cooperating all the same must find an explanation, and the only available one is that there was nothing good to report.
+Step 3. So the message arrives with no false sentence anywhere in it. That is also the structure of damning with faint praise, of the witness who answers exactly the question asked, and of most diplomacy.
+!key What is said can be judged true or false. What is implicated is cancellable, calculable from the context, and carried by the fact of speaking rather than by the words.
+## Doing things with words
+!def Performative | An utterance that is not a report but an act: naming a ship, promising, apologising, resigning, declaring war. J. L. Austin pointed out that such sentences are not true or false but, in his word, felicitous or not.
+### Worked example 3: I name this ship
+A passer-by at a launch seizes the bottle, smashes it and says "I name this ship the Generalissimo Stalin". What has happened?
+Step 1. Nothing false has been uttered, because nothing has been asserted.
+Step 2. The act has simply not come off: he lacks the standing, the procedure has not been followed, and nobody takes him to have named anything.
+Step 3. Austin called these conditions felicity conditions, and found that assertions have them too: a statement by somebody with no evidence is defective in the same family of ways. By the end of his lectures he had given up the division he started with, and replaced it with three layers in every utterance: the words said, the act performed in saying them, and the effect produced. That third layer, the effect, is the one speakers cannot control.
+!note Austin lectured on this at Harvard in 1955 and the book came out in 1962, that is 7 years later, because he was dead. The text was assembled from his notes by a former pupil.
+## Meaning as use
+### Worked example 4: the beetle in the box
+Everyone has a box with something in it that he calls a beetle. Nobody may look into anybody else's box. What does "beetle" mean?
+Step 1. If the meaning were the private object, no two people would mean the same, and the word would be useless for talking.
+Step 2. Yet the word works perfectly in the language game, which shows that the object in the box is doing no work at all. Wittgenstein's conclusion is that it "drops out of consideration as irrelevant".
+Step 3. The target is the picture of a sensation word as a name for a private item. The suggestion is that "pain" gets its use from public circumstances, behaviour and reactions, not from an inner object each of us inspects. Nearly everyone agrees this cuts against something; almost nobody agrees on exactly what survives.
+!fig {"t":"draw","h":235,"e":["box 28 44 92 72 dim","box 148 44 92 72 dim","box 268 44 92 72 dim","box 388 44 64 72 dim","disc 74 80 13 gold","ring 194 80 14 red","disc 314 80 9 green","ring 420 80 11 blue","text 74 136 ink |Anna","text 194 136 ink |Ben","text 314 136 ink |Cem","text 420 136 ink |Dee","text 240 172 ink |Each one calls what is in his own box a beetle.","text 240 196 dim |Nobody may look into another box, and the word works all the same."]} | Wittgenstein's thought experiment. If the private object can differ or be missing without the language changing, it is not what the word means.
+### Worked example 5: the rule that was never followed
+You have added numbers all your life. Asked for 68 plus 57 you answer 125. A sceptic says that by "plus" you always meant a function that agrees with addition on every pair you have ever met and gives 5 for this one.
+Step 1. Nothing in your past behaviour rules him out, since you have met only finitely many pairs.
+Step 2. Nothing in your head rules him out either: whatever image or instruction you recall is itself open to deviant readings, and the trouble starts again one level up.
+Step 3. Kripke drew this out of Wittgenstein in 1982, and it is the sharpest form of the problem of rule following. His own reading is that there is no fact about you alone that fixes what you meant, only the agreement of a community in calling your answers right. Many readers think that is Kripke's view rather than Wittgenstein's, and the dispute is lively, which is a polite way of saying unsettled.
+## Edges
+!thm Sorites | One grain is not a heap. Adding one grain to something that is not a heap never makes a heap. Therefore nothing is a heap.
+### Proof
+Write $H(n)$ for "n grains make a heap". The first premise gives $\neg H(1)$. The second gives, for every $n$, that $\neg H(n)$ implies $\neg H(n+1)$. Take any $n$. Apply the second premise $n-1$ times, starting from $\neg H(1)$: each application is a step of modus ponens, which preserves truth. After $n-1$ steps we have $\neg H(n)$. Since $n$ was arbitrary, no number of grains makes a heap. The argument is valid, so anyone who accepts the conclusion is false must reject a premise. $\blacksquare$
+### Worked example 6: where to break the chain
+Ten thousand grains, taken away one at a time down to a single grain. Which step stops it being a heap?
+Step 1. There are 10000 steps. The argument says each one is harmless, and the end result is absurd.
+Step 2. Three ways out. **Epistemicism**: there is an exact number, and we cannot know it, because "heap" is fixed by a pattern of use too complicated for any speaker to survey. **Degrees**: truth comes in degrees, and a chain of a hundred steps each true to degree 0.99 is true only to degree 0.366, falling below a half after 69.0 steps. **Supervaluation**: a sentence is true if it comes out true on every way of sharpening the word, and the borderline cases come out neither.
+Step 3. Each costs something. Epistemicism keeps all of logic and asks you to believe in a fact nobody could ever reach. Degrees give up the law that a sentence or its negation is true. Supervaluation keeps that law while denying that either disjunct is true, which strikes many people as cheating. Eubulides of Miletus set the puzzle around 350 BC, that is 2380 years ago, and there is no settled answer.
+!warn Vagueness is not ambiguity and it is not ignorance of the facts. You can know every grain's position and still not know whether it is a heap.
+### Worked example 7: can a machine promise?
+A program writes "I promise you a refund by Friday". Has a promise been made?
+Step 1. The words are a standard performative, so on the surface of the language they look like a promise.
+Step 2. Austin's conditions ask for the right person in the right position with the right intention, and Grice makes meaning depend on an intention to produce a belief by means of the hearer's recognising that intention.
+Step 3. So on either theory the answer turns on whether there is anybody there to intend anything, or whether a firm has lent the machine its standing in the way it lends it to a clerk. Courts have begun deciding such cases on the second ground, treating the words as the firm's. That is a legal decision, not a philosophical one, and whether the two should come apart is a good question to sit with.
+!exam Name the theory, apply it line by line to the exact words quoted, then find the case it mishandles. Always use the cancellation test before claiming something was implied rather than said.
+### Going deeper: a man who listened to how we talk
+John Langshaw Austin spent the war in British military intelligence, where he worked on the preparation for the Normandy landings; he came out of it a lieutenant colonel with a decoration from three countries, and a reputation for exactness about what a given piece of evidence did and did not show. Back in Oxford, he ran Saturday morning meetings in which a small group would take a single family of words, perhaps "accident", "mistake" and "inadvertently", and spend weeks on the differences between them, on the grounds that distinctions which had survived in ordinary use for centuries were unlikely to be worthless. From that patience came the observation that opens *How to Do Things with Words*: that philosophers had assumed every indicative sentence was a report of a fact, true or false, and that a great many of them are not reports at all but deeds. He delivered the William James Lectures at Harvard in 1955. He died of lung cancer in February 1960, forty-eight years old, and the book was put together from his notes by J. O. Urmson and published in 1962. Those who were there said that the published text is thinner than the lectures; Austin's gift was for the particular example, and examples do not survive summary. Speech act theory, which grew directly out of these lectures, is now used in linguistics, law and computing, mostly by people who have never read him.
+>>>
+F: \text{said}+\text{implicated}=\text{meant} :: the two halves of what a speaker gets across
+F: \text{cancellable}\Rightarrow\text{implicature, not meaning} :: the test that separates them
+F: \neg H(1),\ \forall n\,(\neg H(n)\to\neg H(n+1))\ \vdash\ \forall n\,\neg H(n) :: the sorites, laid out
+F: d^{\,n} :: how true a chain of n steps is, if truth comes in degrees
+W: Treating an implicature as part of the meaning. If it can be taken back without contradiction, it was never said.
+W: Calling a performative true or false. Ask instead whether it came off.
+W: Taking vagueness for ignorance of the facts. Knowing every grain still leaves the question open.
+N: [2] Ten thousand grains taken away one at a time down to one. How many steps? Give your answer to 3 significant figures. = 9999.0 ~ 6.0
+N: [2] A chain of a hundred steps, each true to degree 0.99, multiplying. How true is the whole? Give your answer to 3 significant figures. = 0.366032 ~ 0.0006
+N: [2] How many such steps before the chain falls below a half? Give your answer to 3 significant figures. = 68.9676 ~ 0.06
+N: [2] Austin lectured in 1955 and the book came out in 1962. How many years between? = 7 ~ 0.028
+N: [2] Wittgenstein died in 1951 and the Investigations appeared in 1953. How many years between? = 2 ~ 0.008
+N: [2] Eubulides set the puzzle about 350 BC. How many years before 2027? Give your answer to 3 significant figures. = 2377.0 ~ 6.0
+N: [2] "The" is about 6 per cent of English running text. In a book of 90,000 words, how many are "the"? = 5400 ~ 22.0
+N: [2] Four maxims. How many ordered pairs of them can pull against each other? = 12 ~ 0.048
+N: [2] Three truth values over four borderline sentences. How many assignments? = 81 ~ 0.32
+C: [1] An implicature is | part of what the words themselves mean | *conveyed without being said | always false | a figure of speech | It can be cancelled.
+C: [2] "Some passed" suggests that not all did because of the maxim of | quality | *quantity | manner | relation to the topic in hand | A cooperative speaker says as much as he can.
+C: [2] A performative utterance is judged | true or false, like a report of a fact | *felicitous or not | polite or rude | long or short | It is an act, not a report.
+C: [2] The beetle in the box is aimed at the idea that | words refer to objects in the world around us | *a sensation word names a private object | sensations are unreal | language is useless | The object drops out.
+C: [2] The sorites argument is | invalid, and that is the easy answer | *valid, so a premise must go | about ignorance | about spelling | Each step is modus ponens.
+C: [2] Epistemicism says there is an exact boundary and | we fixed it by an explicit convention long ago | *nobody can know where it is | it moves | there is none | Use fixes it beyond our reach.
+C: [2] Degrees of truth buy an answer to vagueness at the cost of | relevance | *the law that a sentence or its negation is true | the evidence we normally demand before accepting a claim of this kind | clarity | A borderline case is half true either way.
+X: [2] A chain of $n$ steps, each true to degree $d$, with degrees multiplying. How true is the whole? (in d,n) = d^n
+X: [2] A heap of $g$ grains loses one grain at a time until $k$ are left. How many steps? (in g,k) = g-k
+Q: [4] A letter says only that a candidate is punctual and writes good English. Explain, using Grice, how it conveys that he is weak, and why it is not a lie.
++ what is said is true, so no false statement is made :: true|not false|no lie|accurate
++ the writer flouts the maxim of quantity :: quantity|informative|says too little|flout
++ the hearer assumes cooperation and works out the reason :: cooperat|infer|work out|calculate|assume
++ it is cancellable, so it was implicated and not said :: cancel|take back|deniab|implicat
+A: Everything in the letter is true, so no false statement has been made. The writer is clearly in a position to say much more about the candidate's philosophy and has not, which openly breaks the maxim of quantity. A reader who still assumes the writer is cooperating must explain the gap, and the only explanation available is that there was nothing good to report, so the message arrives without being stated. It counts as an implicature rather than part of the meaning because the writer could add "and he is also the best student I have taught" without contradicting himself, which shows the suggestion was never part of what the words said.
+Q: [3] Why does the sorites paradox force a choice, and what does each way out cost?
++ the argument is valid, so rejecting the conclusion means rejecting a premise :: valid|modus ponens|premise|reject
++ either a sharp boundary nobody can find, or non-classical truth :: sharp|exact|boundary|degrees|gaps
++ each option gives up something we wanted to keep :: cost|give up|lose|price
+A: Each step of the chain is modus ponens, so the argument is valid, and since the conclusion is absurd one of the premises has to go. Rejecting the first premise is hopeless, so the small step premise must fail, which means there is some grain that makes the difference. Epistemicism accepts that and says the boundary is unknowable, keeping all of classical logic at the price of a fact nobody could reach. Degrees of truth and supervaluation keep the boundary soft instead, and pay by giving up the principle that a sentence or its negation must be true, or by denying that either half of a true disjunction is true.

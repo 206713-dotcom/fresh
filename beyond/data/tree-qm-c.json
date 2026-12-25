@@ -1,0 +1,29 @@
+{
+ "course": "qm",
+ "part": "qm-c",
+ "files": [
+  "src/qm3.txt"
+ ],
+ "topics": [
+  {
+   "n": "6",
+   "title": "What the rules really say",
+   "lectures": [
+    {
+     "id": "qm-6-1",
+     "code": "6.1",
+     "title": "Every path at once",
+     "blurb": "Feynman's sum over histories",
+     "mins": 60
+    },
+    {
+     "id": "qm-6-2",
+     "code": "6.2",
+     "title": "A question that nature answers",
+     "blurb": "Bell, CHSH, and what the experiments settled",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

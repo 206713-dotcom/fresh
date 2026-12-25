@@ -1,0 +1,29 @@
+{
+ "course": "em",
+ "part": "em-c",
+ "files": [
+  "src/em3.txt"
+ ],
+ "topics": [
+  {
+   "n": "5",
+   "title": "Working the field out, and reading it from far away",
+   "lectures": [
+    {
+     "id": "em-5-1",
+     "code": "5.1",
+     "title": "The equation with nothing in it",
+     "blurb": "Laplace, uniqueness, and how fast detail dies",
+     "mins": 60
+    },
+    {
+     "id": "em-5-2",
+     "code": "5.2",
+     "title": "What the far field remembers",
+     "blurb": "Multipoles, the vector potential and the missing monopole",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

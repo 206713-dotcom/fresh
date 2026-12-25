@@ -1,0 +1,29 @@
+{
+ "course": "tc",
+ "part": "tc-c",
+ "files": [
+  "src/tc3.txt"
+ ],
+ "topics": [
+  {
+   "n": "6",
+   "title": "Hard problems: how near we get, and why we cannot prove it",
+   "lectures": [
+    {
+     "id": "tc-6-1",
+     "code": "6.1",
+     "title": "Good enough",
+     "blurb": "Approximation, and the limits of being nearly right",
+     "mins": 60
+    },
+    {
+     "id": "tc-6-2",
+     "code": "6.2",
+     "title": "Why nobody has proved it",
+     "blurb": "Circuits, oracles and three walls",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

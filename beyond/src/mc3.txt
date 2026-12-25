@@ -1,0 +1,169 @@
+== mc-6-1
+S: In the summer of 2001 the American treasury posted cheques to most households, between three hundred and six hundred dollars, in an order fixed by the last two digits of the taxpayer's social security number. That last detail is why economists still talk about it: the week your money arrived was effectively random, so the effect could be measured cleanly. Theory at the time had a clear prediction. A one-off windfall should be spread over the rest of your life, so almost none of it should be spent this year. Households spent between a fifth and a third of it within three months, and macroeconomics has been repairing itself ever since.
+<<<
+## Spending as a plan, not a reflex
+!def Marginal propensity to consume | The share of one extra pound of income that is spent rather than saved. Written $c$, and it is the single most important number in short-run macroeconomics.
+!thm Permanent income (Milton Friedman, 1957) | A household's spending follows the annuity value of everything it expects to have over its life, not the income that happens to arrive this year. Temporary income is saved; permanent income is spent.
+### Proof
+Take a household maximising $\sum_{t}\beta^t u(c_t)$ subject to $\sum_t\frac{c_t}{(1+r)^t}=W$, with $u'>0$ and $u''<0$. The first-order condition for $c_t$ is $\beta^tu'(c_t)=\frac{\lambda}{(1+r)^t}$, so dividing consecutive periods gives $\frac{u'(c_{t+1})}{u'(c_t)}=\frac1{\beta(1+r)}$. If the household discounts the future at exactly the rate of interest, $\beta(1+r)=1$, then $u'(c_{t+1})=u'(c_t)$, and because $u'$ is strictly decreasing this forces $c_{t+1}=c_t$. The path is flat. A flat path $c$ with present value $W$ over $n$ periods satisfies $c\sum_{t=0}^{n-1}(1+r)^{-t}=W$, which rearranges to $c=\frac{rW}{1-(1+r)^{-n}}$. $\blacksquare$
+### Worked example 1: a windfall, spread thin
+You are handed 1200 once, out of the blue. The real interest rate is 2 per cent and you expect 40 more years. How much more should you spend this year?
+Step 1. The annuity: $c=\frac{0.02\times1200}{1-1.02^{-40}}$.
+Step 2. $1.02^{40}=2.208$, so $1-\frac1{2.208}=0.547$, and $c=43.9$ a year.
+Step 3. That is a marginal propensity to consume of $0.0366$, under four pence in the pound. Now change one word. If instead your pay rises by 1200 a year for the rest of your working life, you should spend nearly all of it. The same sum of money, the same person, and the right answer differs by a factor of twenty-five. Everything depends on how long it lasts.
+### Worked example 2: but they do spend it
+The 2001 rebates were spent at about 25 per cent within three months. Theory says 4 per cent. Suppose a share $h$ of households live hand to mouth and spend everything that arrives, while the rest behave like the theory. What is $h$?
+Step 1. The aggregate MPC is $h\times1+(1-h)\times0.04$.
+Step 2. Set it to 0.25: $h=\frac{0.25-0.04}{0.96}=0.219$.
+Step 3. About a fifth to a quarter of households behaving hand to mouth explains the whole puzzle, and surveys find roughly that many with almost no liquid savings. Greg Kaplan and Giovanni Violante pointed out something sharper: many of them are not poor. They own a house and a pension and have nothing in the current account, which they called the wealthy hand to mouth. A household can be worth two hundred thousand and still spend a rebate the week it arrives.
+!fig {"t":"chart","x":[0,40],"y":[0,50],"lx":"age, from the start of work","ly":"a year","h":250,"xt":[[10,"10"],[20,"20"],[30,"30"],[40,"40"]],"yt":[],"c":[{"p":[[0,12],[3,18],[5,16],[8,26],[11,24],[14,34],[17,31],[20,40],[23,36],[26,42],[29,38],[32,40],[35,30],[38,16],[40,12]],"col":"blue","lab":"income","at":20,"dx":0,"dy":-14},{"p":[[0,27],[10,28],[20,29],[30,30],[40,31]],"col":"red","lab":"spending","at":33,"dx":0,"dy":17}]} | Income jumps about and then stops. Spending does not. Early on the gap is debt, in the middle it is saving, and at the end it is the saving being spent.
+## Why the smoothing is only half true
+### Worked example 3: smoother than income
+Let measured income be a permanent part plus a temporary part, independent, with equal variances. Consumption tracks only the permanent part. How much smoother is it?
+Step 1. $\frac{\operatorname{var}(c)}{\operatorname{var}(y)}=\frac{\sigma_p^2}{\sigma_p^2+\sigma_t^2}=0.5$.
+Step 2. In standard deviations, $\sqrt{0.5}=0.707$: consumption wobbles about seven tenths as much as income.
+Step 3. In the data, spending on food and services is indeed much steadier than income over a cycle. Spending on cars and washing machines is not: it swings more than income, because a durable good is a lump of capital and the decision is when to buy it, not how much. Lumping the two together as "consumption" hides the most cyclical thing households do.
+### Worked example 4: taxes cut today, taxes raised tomorrow
+The state cuts your tax by 100 now and borrows the money at 3 per cent, to be repaid by a tax of 103 on you next year. What should you do?
+Step 1. Your lifetime resources have not changed by a penny. So spend nothing extra and put the 100 aside at 3 per cent.
+Step 2. Private saving then rises exactly as much as public saving falls. The deficit has done nothing. This is Ricardian equivalence, named by Robert Barro in 1974 after David Ricardo, who set it out and then said he did not believe it.
+Step 3. It fails for four reasons that all matter. Some households cannot borrow, so cash now is worth more to them than cash later. Some will be dead or elsewhere when the tax arrives. The future tax is uncertain, and uncertainty makes people save in a way the clean argument ignores. And almost nobody does this arithmetic. Estimates of the offset cluster around a half rather than one.
+### Worked example 5: fear itself is a reason to save
+A household has constant relative risk aversion with $\gamma=2$, so $u'(c)=c^{-2}$. Its income will be either 80 or 120, equally likely, instead of a sure 100. How does it behave?
+Step 1. $E[u'(c)]=\tfrac12\left(80^{-2}+120^{-2}\right)=1.13\times10^{-4}$.
+Step 2. The certain income that would give the same marginal utility is $94.1$.
+Step 3. So the household plans as though it had about 94 rather than 100, and saves the difference as a buffer. This is precautionary saving, and it is why recessions feed themselves. The news that jobs are less safe raises saving without anybody losing a job yet, which lowers spending, which costs jobs.
+## What this does to the multiplier
+!key The multiplier is not a constant of nature. It is built out of the MPC, and the MPC depends on who gets the money, how long they think it will last and whether they could borrow anyway.
+### Worked example 6: rebuilding the multiplier honestly
+Take an MPC out of a temporary payment of 0.25, a tax rate of 35 per cent and an import share of 30 per cent. What is the multiplier?
+Step 1. Each round, a pound of income returns $0.25\times(1-0.35)\times(1-0.30)=0.114$ of a pound of domestic spending.
+Step 2. $k=\frac1{1-0.114}=1.13$.
+Step 3. About 1.1, not the 4 or 5 of the textbook with $\frac1{1-c}$. Empirical estimates sit between about 0.5 and 1.5, and the spread is not sloppiness: the multiplier really is larger when there is slack, when the central bank is stuck at zero and cannot offset the stimulus, and when the money goes to people who will spend it. It is smaller, sometimes well below one, at full employment with a central bank that intends to hit its inflation target whatever the treasury does.
+!exam Before using any multiplier, say three things out loud: who receives the money, whether they think it is temporary, and what the central bank will do in response. A number without those three is decoration.
+### Going deeper: the puzzle Kuznets set
+In 1946 Simon Kuznets published long runs of American national accounts and set a puzzle that took a decade to answer. Keynes had written that as income rises people spend a smaller share of it, and across households in any single year the figures show exactly that. But over the long haul the share Americans spent stayed near nine tenths, decade after decade, however much richer they became. Two answers arrived within a few years, from people who disagreed about almost everything else. Franco Modigliani and Richard Brumberg, in 1954, said that a person borrows when young, saves in the middle of life and spends it at the end, so what the cross-section is really showing is age. Milton Friedman, in 1957, said that measured income is permanent income plus noise, and that spending follows only the permanent part. In any one year the apparently rich include people having an unusually good year, who save the surplus, which is why the rich look thrifty and the poor look spendthrift without anybody's character coming into it. Friedman took pains to say that the empirical work of Dorothy Brady, Margaret Reid and his wife Rose had pushed him to the idea. The two theories brought Nobel prizes, to Friedman in 1976 and Modigliani in 1985, and both are now known to be about half right, since roughly a quarter of households hold so little in the bank that they simply spend what arrives. The puzzle was better than either answer.
+>>>
+F: c=\frac{rW}{1-(1+r)^{-n}} :: spend the annuity value of what you have
+F: \frac{u'(c_{t+1})}{u'(c_t)}=\frac1{\beta(1+r)} :: the Euler equation, which flattens the path
+F: MPC=h+(1-h)\,m :: a share h who spend everything raise the aggregate MPC
+F: k=\frac1{1-c(1-t)(1-m)} :: the multiplier built from the true MPC
+W: Using this year's income to predict this year's spending. People look at the whole of their lives.
+W: "They were sent the money, so it was all spent." A fifth to a third in three months is the usual finding.
+W: Treating one multiplier as the multiplier. It depends on slack, on the central bank and on who is paid.
+N: [2] A windfall of 2000, a real rate of 2 per cent, 30 years left. Extra spending a year? Give your answer to 3 significant figures. = 89.2998 ~ 0.06
+N: [2] A permanent rise of 2000 a year, of which 95 per cent is spent. Extra spending a year? = 1900 ~ 7.6
+N: [2] A share 0.3 live hand to mouth; the rest have an MPC of 0.05. The aggregate MPC? = 0.335 ~ 0.0013
+N: [2] The measured MPC is 0.2 and the smoothers' is 0.04. What share live hand to mouth? Give your answer to 3 significant figures. = 0.166667 ~ 0.0006
+N: [2] Permanent and temporary shocks of equal variance. Share of the variance of income that spending follows? = 0.5 ~ 0.002
+N: [2] Taxes cut by 500 now, repaid with 4 per cent interest next year. How much is owed then? = 520 ~ 2.1
+N: [2] With $\gamma=2$, a fifty-fifty income of 90 or 110. The certain income that feels the same? Give your answer to 3 significant figures. = 98.5087 ~ 0.06
+N: [2] An MPC of 0.3, a tax rate of 0.3, an import share of 0.25. The multiplier? Give your answer to 3 significant figures. = 1.18694 ~ 0.006
+N: [2] The state spends 20 thousand million with a multiplier of 0.8. The rise in income? = 16 ~ 0.064
+C: [1] The permanent income idea says spending follows | this year's pay | *what you expect over a lifetime | last year's pay | the money that happens to be in your pocket now | Smooth it out.
+C: [2] A one-off windfall should raise this year's spending by | all of it | *its annuity value | half of it | the amount you would get by spending it all at once | Spread it over the years left.
+C: [2] Of the 2001 rebates, households actually spent within three months about | nothing | *a fifth to a third | all of it | rather more than they had been sent | Between the theory and the reflex.
+C: [2] Hand-to-mouth households raise the aggregate MPC because they | save more | *spend it at once | borrow less | turn out to own more wealth than anybody expected | There is no buffer.
+C: [2] Ricardian equivalence mostly fails because | people are stupid | *some cannot borrow | taxes are low | the state always spends the money on the wrong things | Constraints and finite lives.
+C: [2] Uncertainty about next year's income makes a careful household | spend more | *save more | borrow more | change nothing at all about its plans | Prudence.
+C: [2] The fiscal multiplier is largest when | the economy is at full stretch | *there is slack and rates are stuck | taxes are high | imports are a large share of everything bought | Nothing offsets it.
+X: [2] Yearly spending from a windfall $w$ at a real rate $r$ over $n$ years? (in n,r,w) = w*r/(1-(1+r)^(-n))
+X: [2] The aggregate MPC if a share $h$ spend everything and the rest have MPC $m$? (in h,m) = h+(1-h)*m
+Q: [4] A government wants to raise spending in a slump. It can send the same total to every household, or only to households with almost no savings. Which does more, and what are the catches?
++ the MPC differs: smoothers spend a little, the constrained spend it all :: MPC|hand to mouth|constrain|spend it all|differ
++ the effect on demand is the weighted average of the MPCs :: weighted|average|aggregate|share
++ targeting raises the average MPC, so more output per pound :: target|more|per pound|larger|higher
++ catches: reaching them, delay, fairness, and the central bank's response :: reach|delay|fair|central bank|offset|rates
+A: The two plans differ because the marginal propensity to consume differs. A household with savings treats a one-off payment as a windfall and spreads it over many years, so it spends only a few pence in the pound this year. A household with nothing in the bank spends it almost at once, because it has been going without. The effect on demand is the average of the MPCs weighted by how much money each group receives, so paying the constrained households gives more output per pound spent. The catches are practical: the state has to be able to find them quickly, the payment has to arrive while the slump is still on, there is a fairness argument about paying some and not others, and if the central bank thinks the economy is at full stretch it will raise rates and cancel much of the effect.
+Q: [3] Why is consumption smoother than income over a cycle, and what does that do to the multiplier?
++ households treat most shocks as temporary and spread them over years :: temporary|spread|smooth|lifetime|save
++ so the MPC out of a temporary change in income is small :: small|MPC|temporary|low
++ a small MPC makes the multiplier close to one rather than several :: multiplier|close to one|small|not large|about one
+A: Most of what happens to a household's income in a recession is understood to be temporary, and a temporary loss can be met out of savings or borrowing rather than by cutting spending to match. So spending falls by much less than income, and the marginal propensity to consume out of a temporary change is small. Since each round of the multiplier passes on only that small share, and some of it leaks into taxes and imports, the multiplier comes out somewhere near one rather than the four or five of the simple formula. It is larger when many households cannot borrow and smaller when they can.
+
+
+== mc-6-2
+S: In a bad recession household spending falls by two or three per cent, which is unpleasant but survivable. Business investment falls by a fifth, sometimes more, and takes four or five years to come back. Investment is about a sixth of what a rich country produces and yet it accounts for most of the swing from boom to slump. So the question of what makes a firm buy a machine is not a detail of corporate finance. It is the question of why economies have cycles at all.
+<<<
+## What a machine has to earn
+!def User cost of capital | The rent a firm implicitly pays itself for a year of its own machine: $uc=p_k\,(r+\delta-\pi_k)$, where $p_k$ is the price of the machine, $r$ the real interest rate, $\delta$ the rate at which it wears out and $\pi_k$ the rate at which its price is rising.
+### Worked example 1: should the machine be bought?
+A machine costs 400000, lasts about ten years so $\delta=0.10$, the real rate is 5 per cent, and machines of this kind get 2 per cent cheaper every year. What must it earn?
+Step 1. The price is falling, so $\pi_k=-0.02$ and the costs add up: $uc=400000\times(0.05+0.10+0.02)=68000$ a year.
+Step 2. If it earns 75000 a year, buy it. If it earns 60000, do not, even though 60000 looks like a handsome return on anything.
+Step 3. Notice which term is largest. Wear and tear is twice the interest rate. Halving the interest rate changes the user cost by a seventh. That is the first clue about why cheap money does less for investment than people expect.
+### Worked example 2: what the market thinks the machine is worth
+!def Tobin's q | The market value of a firm divided by what it would cost to replace its capital from scratch. James Tobin, 1969.
+A firm's shares and bonds are worth 6 thousand million. Rebuilding its factories and fleet would cost 4 thousand million. Should it build?
+Step 1. $q=\frac64=1.5$.
+Step 2. A pound of new capital raises the firm's market value by 1.50, so yes, and it should keep building until $q$ falls back to one.
+Step 3. Fuyuhiko Hayashi showed in 1982 that the $q$ you can measure, the average, equals the $q$ that matters, the marginal one, only under constant returns and competition. And the market value can be wrong. In 1999 the $q$ of a telecoms company said build, and the fibre laid in those two years sat unused for a decade.
+### Worked example 3: the accelerator
+A firm wants capital of three times its output, and 10 per cent of the stock wears out each year. Output is 100 and rises to 104. What happens to investment?
+Step 1. Before: output flat, so investment is only replacement, $0.10\times300=30$.
+Step 2. After: replacement 30, plus $3\times4=12$ of new capital, total $42$.
+Step 3. Output rose 4 per cent and investment rose by $1.4$ times, which is 40 per cent. That is the accelerator, and it is the arithmetic behind the whole cycle: investment responds to the change in output, so a mild slowing of growth can halve it, and a mild recovery can double it, without anybody changing their mind about anything.
+!fig {"t":"chart","x":[0,20],"y":[60,130],"lx":"quarters","ly":"index","h":250,"xt":[[4,"4"],[8,"8"],[12,"12"],[16,"16"]],"yt":[[100,"100"]],"c":[{"p":[[0,100],[2,101],[4,101],[6,100],[8,97],[10,96],[12,97],[16,100],[20,103]],"col":"blue","lab":"output","at":18,"dx":0,"dy":-16},{"p":[[0,100],[2,102],[4,103],[6,98],[8,85],[10,78],[12,82],[16,95],[20,106]],"col":"red","lab":"investment","at":10,"dx":0,"dy":18}]} | The same recession seen two ways. Output dips a few per cent; investment falls by a fifth and takes years to climb back.
+## The value of doing nothing
+!thm Irreversible investment | If a project cannot be undone and its value is uncertain, the right to wait has a value. Investing destroys that right, so the project must beat not only its cost but its cost plus the option.
+### Worked example 4: wait a year
+A project costs 100 now. What it will be worth is 120 today, but in a year it will be known to be either 160 or 80, equally likely. The real interest rate is zero and the concrete cannot be un-poured. Build now or wait?
+Step 1. Build now: $120-100=20$.
+Step 2. Wait: build only in the good state, so $\tfrac12\times(160-100)=30$, and nothing in the bad one.
+Step 3. Waiting is worth 30 against 20, so the option to wait is worth $10$, and the firm will not build at a positive net present value of 20. Surveys that find firms demanding returns of 15 or 20 per cent when they can borrow at 6 are not finding stupidity. They are finding this.
+!key Uncertainty is not neutral for an irreversible decision. More uncertainty makes waiting more valuable, so a firm invests less even if nothing about the average return has changed. A trade dispute, an election or a change in the tax rules can stall investment without a single interest rate moving.
+### Worked example 5: where interest rates really bite
+Compare a machine with $\delta=0.10$ and a house with $\delta=0.02$. The real rate falls from 6 per cent to 4. What happens to the user cost of each?
+Step 1. Machine: from $0.16$ to $0.14$ of the price, a fall of $12.5$ per cent.
+Step 2. House: from $0.08$ to $0.06$, a fall of $25$ per cent.
+Step 3. The same cut in the rate does twice as much to housing as to machinery, because interest is most of the cost of holding a thing that barely wears out. This is why housing is the part of the economy that turns first when a central bank moves, and why monetary policy in many countries is, in practice, mostly housing policy.
+### Worked example 6: the rate the firm actually pays
+A small firm borrows at the policy rate plus a risk spread. In the boom the policy rate is 4 per cent and the spread 2 points. In the crisis the central bank cuts to 0.5 and the spread widens to 5.5. What does the firm pay?
+Step 1. Before: $4+2=6$ per cent. After: $0.5+5.5=6$ per cent.
+Step 2. The policy rate fell by three and a half points and the firm's borrowing cost did not move at all.
+Step 3. This is the financial accelerator of Ben Bernanke, Mark Gertler and Simon Gilchrist: a slump damages the balance sheets that lenders look at, which widens spreads, which cuts investment, which deepens the slump. It is why credit spreads predict investment better than policy rates do, and why rescuing banks and rescuing firms turned out to be the same problem.
+### Worked example 7: the warehouse amplifies it
+A firm sells 100 a quarter and keeps stock equal to one and a half quarters of sales. Sales fall 5 per cent, to 95. What happens to production?
+Step 1. Wanted stock falls from $1.5\times100=150$ to $1.5\times95=142.5$, a fall of 7.5.
+Step 2. Production equals sales plus the change in stock: $95-7.5=87.5$ in the quarter of adjustment.
+Step 3. Sales fell 5 per cent and output fell $12.5$ per cent. Stocks are a tiny share of what a country produces and a large share of how much that figure moves, and the same arithmetic runs in reverse on the way up, which is why recoveries often start with a quarter of restocking that nobody ordered and nobody can repeat.
+!exam In any question about investment, separate three things: the level of the capital stock a firm wants, the flow it takes to get there, and the uncertainty that makes it wait. Most wrong answers confuse the first two.
+### Going deeper: the value of waiting
+For a long time the rule taught to firms was simple. Work out what a project will earn, discount it, subtract what it costs, and if the answer is positive, build. Managers kept not doing it. Surveys through the nineteen-seventies and eighties found companies demanding returns of fifteen or twenty per cent on projects they could have financed at six, and economists filed it under short-sightedness, or under managers protecting a quiet life. Then in 1986 Robert McDonald and Daniel Siegel published a paper called "The Value of Waiting to Invest", and the short-sightedness turned into arithmetic. An opportunity to build, if nobody else can take it away from you and the concrete cannot be un-poured afterwards, is a call option. You may exercise it; you need not; and the right to wait and see has a value that you destroy at the moment you build. Fischer Black and Myron Scholes had priced exactly that kind of right in 1973, for shares. Avinash Dixit and Robert Pindyck gathered the whole subject into a book in 1994 and showed that for ordinary amounts of uncertainty the correct hurdle is often two or three times the cost of capital. The consequences are everywhere once you look. A central bank can make money very cheap and watch firms sit on it. A tariff that might be removed next year stops more investment than a tariff that is permanent. The managers had been right all along and were only missing a word for what they were doing.
+>>>
+F: uc=p_k(r+\delta-\pi_k) :: what a year of a machine costs its owner
+F: q=\frac{\text{market value}}{\text{replacement cost}} :: build while q is above one
+F: K^*=vY :: wanted capital follows output, so investment follows its change
+F: I=\delta K+\Delta K^* :: replacement plus the move to the new target
+W: Confusing the capital stock with investment. One is the lake, the other the river.
+W: "Rates have fallen, so firms will invest." What a firm pays is the policy rate plus a spread, and spreads widen in slumps.
+W: Reading a high $q$ as an order to build when the market is merely excited.
+N: [2] A machine of 500000 lasting 8 years, a real rate of 4 per cent, its price steady. The user cost? = 82500 ~ 330.0
+N: [2] The same machine, but its price falls 3 per cent a year. The user cost? = 97500 ~ 390.0
+N: [2] A firm worth 7.2 thousand million whose capital would cost 4.5 to replace. Find $q$. = 1.6 ~ 0.0064
+N: [2] Wanted capital is 3 times output, output rises from 200 to 208, 10 per cent wears out. Total investment? = 84 ~ 0.34
+N: [2] And with output flat it would have been 60. By what factor did investment rise? = 1.4 ~ 0.0056
+N: [2] Pay 100 now for something worth 120, or wait and pay 100 only if it becomes 160, chance a half. The value of waiting? = 10 ~ 0.04
+N: [2] A house with 2 per cent wear: the real rate falls from 6 to 4 per cent. Fall in user cost, per cent? = 25 ~ 0.1
+N: [2] The policy rate falls from 4 to 0.5 while the spread widens from 2 to 5.5 points. The firm now pays? = 6 ~ 0.024
+N: [2] Sales fall from 200 to 190 and stocks are kept at 1.5 quarters of sales. Production this quarter? = 175 ~ 0.7
+C: [1] The user cost of capital is made of | the price only | *interest, wear and the price's drift | wages | everything the firm will ever borrow over its whole life | What one year of the machine costs.
+C: [2] Tobin's $q$ above one says | sell the firm | *capital is worth more than it costs | wages are high | the firm has more debt than it can possibly carry | So build more of it.
+C: [2] The accelerator says investment follows | the level of output | *the change in output | the interest rate | the amount of cash the firm happens to be holding | It is a derivative.
+C: [2] An irreversible project with an uncertain value should be judged against | the cost of capital | *a hurdle above it | nothing at all | whatever the firm next door decided to do last year | Waiting has a value of its own.
+C: [2] Interest rates move housing more than machinery because houses | are dearer | *wear out slowly | are taxed | are bought by households rather than by firms | Interest is most of the cost.
+C: [2] In a crisis the policy rate fell but firms' borrowing cost did not, because | banks are slow | *the spread widened | taxes rose | firms refused to borrow at any price at all | Add the two together.
+C: [2] Stocks of goods are a small part of output but a large part of its swing, because firms | hold more in a slump | *cut stock and sales together | never adjust them | keep exactly the same months of sales for ever | Production falls by more than sales do.
+X: [2] The user cost for a price $p$, a real rate $r$ and wear $d$, with the price steady? (in d,p,r) = p*(r+d)
+X: [2] Total investment with a stock $k$, wear $d$ and a wanted rise $r$ in the stock? (in d,k,r) = d*k+r
+Q: [4] The central bank has cut rates by two points and firms are still not investing. Give four reasons why this can be perfectly rational.
++ the user cost is dominated by wear, so the rate is a small part of it :: user cost|wear|depreciat|small part|dominat
++ firms pay the policy rate plus a spread, and spreads widen in a slump :: spread|credit|risk|bank|borrowing cost
++ uncertainty raises the hurdle, because waiting has a value :: uncertain|wait|option|hurdle|irreversib
++ with spare capacity there is nothing to build for :: demand|spare|capacity|idle|accelerator|no orders
+A: First, what a machine must earn each year is the interest rate plus the rate at which it wears out, and for most equipment the wear is the larger part, so two points off the rate changes the user cost by rather little. Second, a firm does not borrow at the policy rate but at the policy rate plus a spread for its own risk, and in a slump that spread widens by more than the central bank has cut. Third, the project is irreversible and the future is unusually uncertain, so the right to wait and see is worth a great deal and the hurdle rate rises. Fourth, and often decisive, firms already have more capacity than they can sell, so the question of how to finance new capacity does not arise.
+Q: [3] Why does investment fall so much further than output in a recession?
++ wanted capital follows output, so investment follows the change in output :: accelerat|change|wanted capital|derivative
++ a small fall in output can wipe out net investment entirely :: net|replacement|wipe out|zero|only replacement
++ irreversibility and tighter credit make firms wait and cut hard :: wait|uncertain|credit|option|spread
+A: Firms hold capital in proportion to the output they expect to sell, so what they add each year depends on the change in that output, not its level. When output stops growing the whole of net investment disappears at once, leaving only replacement, so a fall of a few per cent in output can mean a fall of a fifth or more in investment. On top of that arithmetic, a recession is uncertain and credit is dearer, and because a factory cannot be unbuilt the value of waiting rises exactly when confidence falls, so firms postpone even the projects that still look profitable on paper.

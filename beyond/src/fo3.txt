@@ -1,0 +1,194 @@
+== fo-6-1
+S: Drop a stone in a pond and watch one crest carefully. It runs forward, slides out through the front of the ring, and dies. Behind it another crest is born at the back and does the same. The ring of water moves at one speed, the wrinkles in it at another, exactly twice as fast. Nothing like that happens with sound or light in air, where every tone keeps step. In this lecture we find out which speed carries the energy, which speed carries the message, and why a fibre under the Atlantic smears a flash of light into a smudge 170 picoseconds long.
+<<<
+## The medium decides
+Up to now a wave has been $\cos(kx-\omega t)$ with $\omega=ck$, so every wave, long or short, ran at the same $c$. That is the exception, not the rule.
+!def Dispersion relation | The rule $\omega(k)$ that a medium imposes on its waves. Put $\cos(kx-\omega t)$ into the equation of motion and see what $\omega$ must be. Light in glass, water, a stiff beam, an electron: each has its own.
+!def Two speeds | The **phase velocity** $v_p=\dfrac\omega k$ is how fast one crest moves. The **group velocity** $v_g=\dfrac{d\omega}{dk}$ is how fast the lump moves. On a graph of $\omega$ against $k$ the first is the chord from the origin, the second the tangent.
+### Worked example 1: two waves and a beat
+Add two waves of the same height, with $k\pm\Delta k$ and $\omega\pm\Delta\omega$. What do you see?
+Step 1. $\cos((k+\Delta k)x-(\omega+\Delta\omega)t)+\cos((k-\Delta k)x-(\omega-\Delta\omega)t)=2\cos(\Delta k\,x-\Delta\omega\,t)\cos(kx-\omega t)$.
+Step 2. The second factor is the old wave, moving at $\frac\omega k$. The first is a slow envelope, moving at $\frac{\Delta\omega}{\Delta k}$.
+Step 3. Let the two be close together and that ratio becomes $\frac{d\omega}{dk}$. Two tones a little apart give the same thing in sound: the loud-soft throb of a beat is the envelope.
+!key If $\omega=ck$ exactly, then $v_p=v_g=c$ and a shape of any kind travels unchanged. Any bend in the curve $\omega(k)$ makes the two speeds differ, and a shape then falls apart.
+### Proof
+A packet is $\displaystyle u(x,t)=\int A(k)\,e^{i(kx-\omega(k)t)}\,dk$, with $A$ bunched near $k_0$. Write $\omega(k)=\omega_0+v_g(k-k_0)+\frac12\beta(k-k_0)^2+\dots$ with $v_g=\omega'(k_0)$ and $\beta=\omega''(k_0)$. Then
+$$u=e^{i(k_0x-\omega_0t)}\int A(k)\,e^{i(k-k_0)(x-v_gt)}\,e^{-\frac i2\beta(k-k_0)^2t}\,dk.$$
+Drop $\beta$ for a moment. What is left of the integral depends on $x$ and $t$ only through $x-v_gt$: the envelope keeps its shape and slides at $v_g$, while the factor in front slides at $\frac{\omega_0}{k_0}=v_p$. $\blacksquare$ The term in $\beta$ is what spoils this, and we come to it below.
+!fig {"t":"chart","x":[0,4],"y":[0,2.4],"lx":"k","ly":"omega","h":250,"xt":[[1,"1"],[2,"2"],[3,"3"]],"yt":[[1,"1"],[2,"2"]],"c":[{"f":"sqrt(x)","col":"blue","lab":"deep water","at":3.6,"dx":-24,"dy":24},{"f":"0.70711*x","col":"dim","dash":1,"from":0,"to":3.3,"lab":"chord: crests","at":2.9,"dx":26,"dy":-12},{"f":"0.70711+0.35355*x","col":"red","from":0.3,"to":4,"lab":"tangent: group","at":1.1,"dx":22,"dy":-18}],"pts":[{"x":2,"y":1.4142,"col":"ink"}]} | Water waves on deep water. At the marked point the tangent is half as steep as the chord, so the crests run at twice the speed of the lump.
+## On water
+!thm Deep water | Where the depth is much more than the wavelength, $\omega=\sqrt{gk}$. So $v_p=\sqrt{\frac gk}$ and $v_g=\frac12\sqrt{\frac gk}=\frac12v_p$. Where the depth $h$ is much less than the wavelength, $\omega=k\sqrt{gh}$: no dispersion at all, and $v_g=v_p=\sqrt{gh}$.
+### Worked example 2: a ten second swell
+A swell on the open ocean has a period of 10 s. How long is it, and how fast does it travel?
+Step 1. $\omega=\frac{2\pi}{10}=0.628$ per second, and $k=\frac{\omega^2}g=0.0402$ per metre.
+Step 2. $\lambda=\frac{2\pi}k=156$ m, $v_p=\frac\omega k=15.6$ m/s.
+Step 3. The group, which is the part that actually brings the energy to the beach, moves at $7.81$ m/s. Useful short cuts for deep water: $\lambda=\frac{gT^2}{2\pi}=1.56T^2$ m and $v_g=\frac{gT}{4\pi}$.
+### Worked example 3: where was the storm?
+A beach records the long 15 s waves first, and the 10 s waves 36 hours later. How far away was the storm?
+Step 1. $v_g=\frac{gT}{4\pi}$: for 15 s, $11.7$ m/s; for 10 s, $7.81$ m/s.
+Step 2. The distance $D$ satisfies $\frac D{7.81}-\frac D{11.7}=36\cdot3600$ s.
+Step 3. $D=3.04\times10^{6}$ m, about 3000 km. Walter Munk did this in 1963 with waves that had crossed the whole Pacific from a storm near Antarctica, and found them still measurable after 15 000 km. Dispersion is a clock: it tells you when and where the wave was born.
+### Worked example 4: a tsunami is not a swell
+A tsunami has a wavelength of about 200 km over an ocean 4 km deep. How fast does it go, and why does it keep its shape?
+Step 1. $kh=\frac{2\pi\cdot4}{200}=0.126$, far less than 1: this is the shallow case, however deep the sea looks to a swimmer.
+Step 2. $c=\sqrt{gh}=\sqrt{9.81\cdot4000}=198$ m/s, which is $713$ km/h, the speed of an airliner.
+Step 3. Since $\omega=ck$ here, every part of it travels at the same speed, so the pulse arrives as one pulse and not as a long smear. That is exactly what makes it dangerous.
+!warn Deep and shallow are not about the sea, they are about the ratio of depth to wavelength. A 200 km wave finds the Pacific shallow; a 2 m ripple finds a swimming pool deep.
+## Packets that spread
+Keep the $\beta=\omega''(k_0)$ term and the envelope no longer holds still. A Gaussian packet whose width starts at $\sigma_0$ has, after a time $t$, the width
+$$\sigma(t)=\sigma_0\sqrt{1+\left(\frac{\beta t}{2\sigma_0^2}\right)^2}.$$
+!key The narrower the packet to begin with, the wider its spread of $k$, the more different speeds it holds, and the faster it falls apart. Spreading is the price of being short, and it is Fourier's uncertainty rule wearing different clothes.
+!fig {"t":"chart","x":[-7,7],"y":[-1.2,1.2],"lx":"x","ly":"height","h":245,"xt":[[-4,"-4"],[0,"0"],[4,"4"]],"c":[{"f":"exp(-(x/2.6)*(x/2.6))*cos(5*x)","col":"blue","lab":"the crests","at":0.63,"dx":34,"dy":22},{"f":"exp(-(x/2.6)*(x/2.6))","col":"dim","dash":1,"lab":"the group","at":-3.2,"dx":-8,"dy":-16},{"f":"-exp(-(x/2.6)*(x/2.6))","col":"dim","dash":1}]} | A packet. The dashed envelope travels at one speed and the crests inside it at another, so crests appear at one end and vanish at the other.
+### Worked example 5: an electron will not sit still
+A free electron is localised to $\sigma_0=1$ nm. How long before it is twice as wide? Here $\omega=\frac{\hbar k^2}{2m}$, so $\beta=\frac\hbar m$.
+Step 1. Doubling needs $\frac{\beta t}{2\sigma_0^2}=\sqrt3$, so $t=\frac{2\sqrt3\,m\sigma_0^2}\hbar$.
+Step 2. $t=\frac{2\cdot1.732\cdot9.109\cdot10^{-31}\cdot10^{-18}}{1.055\cdot10^{-34}}=29.9$ femtoseconds.
+Step 3. Thirty femtoseconds. A proton, 1836 times heavier, takes 1836 times as long. A dust grain of a microgram would take longer than the age of the universe, which is why you have never seen a brick blur at the edges.
+### Worked example 6: why the Atlantic smears light
+A single-mode fibre at 1550 nm has $D=17$ ps per nanometre per kilometre. A laser pulse has a spectral width of 0.1 nm. How much is it smeared over 100 km?
+Step 1. Spread $=D\,\Delta\lambda\,L=17\cdot0.1\cdot100=170$ ps.
+Step 2. At 10 gigabits a second each bit has a slot of 100 ps. The pulse is now wider than its slot and leans into its neighbours.
+Step 3. Two cures, both in use. Put in a short length of fibre with $D$ of the opposite sign and the smear undoes itself; or make $D$ zero by design. Keep $D$ exactly zero, though, and four waves in the fibre start to swap energy, so engineers leave a little dispersion on purpose. Perfection is the wrong aim.
+## Two honest difficulties
+### Worked example 7: the angle of a ship's wake
+Every ship, duck and swan leaves a wake with the same half-angle. Why?
+Step 1. The pattern stands still relative to the boat, so only those waves survive whose group keeps pace with it. On deep water the group goes at half the speed of the crests.
+Step 2. Work out which directions can do this, and the whole fan is caught inside $\arcsin\frac13$.
+Step 3. $19.5$ degrees, whatever the speed, whatever the boat. Kelvin found it in 1887. Satellite photographs show it behind every ship on Earth. Very fast or very small boats break the rule, because then the short ripples held together by surface tension matter and their $\omega(k)$ bends the other way.
+!note Group velocity can be bigger than $c$, or even negative, in a medium that absorbs strongly. In 2000 a group in New Jersey sent a pulse through caesium vapour and its peak left before it arrived. No message travelled faster than light: the front edge of the pulse, which carries the news, never does. What exactly deserves the name "the speed of the signal" is still argued over in those cases.
+### Going deeper: the man who timed the waves of war
+In the spring of 1944 the Allies wanted to land in North Africa, and the surf on the Moroccan beaches was often too big for the boats. Walter Munk, an Austrian who had come to California to work in a bank and run away to study the sea instead, and Harald Sverdrup, the Norwegian director of the Scripps Institution, were asked whether the surf could be forecast. They worked out how a storm far out at sea feeds energy into waves, and how those waves then sort themselves out on the journey, the long ones first. They taught the method to military forecasters in a classified course. It was used for the landings in North Africa in 1942, and again for Normandy in June 1944. After the war Munk kept listening. In 1963 he set up recorders on islands across the Pacific and watched the slow arrival of swell from storms thousands of kilometres away in the Southern Ocean, a wave train whose frequency climbed steadily for days. He called the paper "Directional recording of swell from distant storms". He was still publishing when he died in 2019, aged 101. The young man who could not forecast surf had by then measured the temperature of the whole ocean by timing sound across it.
+!exam Say which speed you are using and why. Energy and information travel with the group; the crests are bookkeeping. Check that $v_g$ falls out with the units of a speed, and check $kh$ before you call water deep or shallow.
+>>>
+F: v_p=\frac\omega k,\qquad v_g=\frac{d\omega}{dk} :: the two speeds
+F: \omega=\sqrt{gk}\ \text{(deep)},\qquad \omega=k\sqrt{gh}\ \text{(shallow)} :: water
+F: \sigma(t)=\sigma_0\sqrt{1+\left(\frac{\beta t}{2\sigma_0^2}\right)^2} :: how a packet spreads
+F: \lambda=\frac{gT^2}{2\pi},\qquad v_g=\frac{gT}{4\pi} :: deep water by period
+W: Taking $\frac\omega k$ for the speed of the signal. It is the speed of one crest only.
+W: Calling deep water deep because the sea is deep. Compare the depth with the wavelength.
+W: Forgetting that a shorter pulse spreads faster. Narrow in $x$ means wide in $k$.
+N: [2] Deep water, period 8 s. Group speed in m/s? Give your answer to 3 significant figures. = 6.24524 ~ 0.006
+N: [2] Deep water, period 12 s. Wavelength in m? Give your answer to 3 significant figures. = 224.829 ~ 0.6
+N: [2] Deep water, wavelength 100 m. Phase speed in m/s? Give your answer to 3 significant figures. = 12.4952 ~ 0.06
+N: [2] A tsunami over water 5000 m deep. Speed in m/s? Give your answer to 3 significant figures. = 221.472 ~ 0.6
+N: [2] The half-angle of a ship's wake, in degrees? Give your answer to 3 significant figures. = 19.4712 ~ 0.06
+N: [2] An electron packet of width 2 nm. Time to double, in femtoseconds? Give your answer to 3 significant figures. = 119.683 ~ 0.6
+N: [2] Fibre with $D=17$ ps/(nm km), spectral width 0.5 nm, length 80 km. Smear in ps? = 680 ~ 2.7
+N: [3] A storm 2000 km away. How many hours between the arrival of the 16 s and the 12 s swell? Give your answer to 3 significant figures. = 14.8261 ~ 0.06
+N: [2] Capillary ripples obey $\omega=\sqrt{\sigma k^3/\rho}$. What is $v_g/v_p$? = 1.5 ~ 0.006
+C: [1] The group velocity is | $\frac\omega k$ | *$\frac{d\omega}{dk}$ | $\omega k$ | $\frac{dk}{d\omega}$ | The tangent, not the chord.
+C: [2] On deep water the crests move, compared with the lump of waves, | at the same speed | *twice as fast | half as fast | backwards | Half the slope, so twice the chord.
+C: [2] A pulse keeps its shape for ever only if $\omega(k)$ is | a curve that bends upwards near zero | a square | *a straight line through the origin | large | Then one speed serves all.
+C: [2] Narrowing a wave packet makes it spread | more slowly | at the same rate | not at all | *faster | It needs a wider spread of $k$.
+C: [2] A 200 km tsunami over a 4 km ocean counts as | deep water, since the sea is deep | *shallow water | capillary | standing | Compare depth with wavelength.
+C: [2] The long swell reaches the beach before the short swell because | the wind that made it was stronger | it is older | *its group travels faster | the wind pushed it | $v_g$ grows with the period.
+C: [2] A group velocity above $c$ in an absorbing gas means | relativity fails in a hot caesium vapour | *no message went faster than light | the gas is cold | $k$ is negative | The front edge carries the news.
+X: [2] Deep water, $\omega=\sqrt{gk}$. Write the group speed. (in g,k) = 0.5*sqrt(g/k)
+X: [2] A packet of start width $s$ in a medium with $\omega''=b$. Write its width after a time $t$. (in b,s,t) = s*sqrt(1+(b*t/(2*s^2))^2)
+Q: [4] A friend says that since light slows down in glass, a short flash must simply arrive late and otherwise unchanged. Put them right.
++ in glass the refractive index depends on colour :: index|colour|frequenc|wavelength|depends
++ so each component travels at its own speed :: own speed|different speed|each|component
++ the flash spreads and gets longer, lower and chirped :: spread|longer|wider|smear|chirp
++ the energy arrives with the group speed, not $c/n$ :: group|energy
+A: Glass does slow light down, but not by the same factor for every colour, so the refractive index depends on frequency. A short flash is a sum of many frequencies, and each component travels at its own speed. The flash therefore arrives later **and** spread out: it gets longer and lower, with the red and blue parts no longer on top of each other. The arrival time of the energy is set by the group speed, which is not the same as the phase speed $c/n$.
+Q: [3] Why does a ring of ripples on a pond keep making new crests at the back?
++ the ring travels at the group speed :: group|lump|envelope|ring
++ the crests travel at the phase speed, which is faster :: phase|crest|faster
++ so crests cross the ring and die at the front :: through|cross|front|die|disappear
+A: The ring of disturbance is a packet, and a packet travels at the group speed. On deep water each crest travels at the phase speed, which is twice as fast. So crests are born at the back of the ring, run forward through it, and vanish out of the front edge, while the ring itself spreads at half their pace.
+
+
+== fo-6-2
+S: In August 1834 a young engineer was watching a barge being towed along a narrow canal near Edinburgh when the rope snapped. The boat stopped; the water did not. A single smooth heap of water, about ten metres long and half a metre high, rolled away up the canal. He got on his horse and chased it for a mile or two before it was lost in the bends. Everything he had been taught said that heap should have spread out and died, and for fifty years most people thought he had simply seen things.
+<<<
+## When big waves travel faster
+Everything so far was linear: double the input, double the output. Real waves are not quite like that. A taller wave usually travels a little faster, and that one small fact changes everything.
+!def The simplest nonlinear wave | $u_t+u\,u_x=0$. Each value of $u$ is carried along at its own speed, which is $u$ itself.
+!thm Characteristics | The solution is given implicitly by $u=f(x-ut)$ where $f$ is the starting shape: the point that started at $x_0$ moves along the straight line $x=x_0+f(x_0)t$. The slope becomes infinite first at the time $t_b=\dfrac1{\max(-f'(x_0))}$.
+### Proof
+Along the line $x=x_0+f(x_0)t$ we have $\frac{du}{dt}=u_t+u_xx'=u_t+uu_x=0$, so $u$ keeps its starting value $f(x_0)$ and the line really is straight. Differentiating $u=f(x-ut)$ gives $u_x=\frac{f'}{1+f't}$, which blows up when $1+f'(x_0)t=0$, that is at $t=-1/f'(x_0)$. The earliest such time is the one with the steepest fall. $\blacksquare$
+### Worked example 1: the first breaker
+Take $u(x,0)=\sin x$. When does the front go vertical, and where?
+Step 1. $f'=\cos x$, and the most negative value is $-1$, at $x=\pi$.
+Step 2. $t_b=1$.
+Step 3. Up to $t=1$ the front face of the wave leans over more and more; after that the formula would give three values of $u$ at one place, which water deals with by breaking and air deals with by making a shock.
+!fig {"t":"draw","h":235,"e":["path 60 52 74 47 89 42 103 38 118 35 132 33 146 32 161 32 175 34 190 37 204 40 218 45 233 49 247 55 262 59 276 64 290 67 305 70 319 72 334 72 348 71 362 69 377 66 391 62 406 57 420 52 blue","path 60 122 77 118 94 115 111 111 127 108 142 106 156 104 169 103 181 102 192 102 201 103 209 105 217 107 223 110 228 113 233 116 238 120 242 124 247 128 252 131 257 134 263 137 271 139 279 141 288 142 299 142 311 141 324 140 338 138 353 136 369 133 386 129 403 126 420 122 blue","path 60 192 76 189 92 186 107 184 122 181 137 179 150 177 163 175 175 174 186 173 196 172 205 172 213 172 219 173 225 173 229 175 233 176 236 178 238 180 239 183 239 185 240 188 240 191 240 193 240 196 241 199 241 201 242 204 244 206 247 208 251 209 255 211 261 211 267 212 275 212 284 212 294 211 305 210 317 209 330 207 343 205 358 203 373 200 388 198 404 195 420 192 blue","text 30 52 dim |start","text 30 122 dim |later","text 30 192 red |breaks"]} | The same wave three times. The crest overtakes the trough in front of it until the front face stands vertical.
+### Worked example 2: a traffic jam travels backwards
+Drivers choose $v=v_{\max}(1-\rho/\rho_{\max})$ with $v_{\max}=120$ km/h and $\rho_{\max}=180$ cars per km. Busy traffic at 70 cars/km runs into a jam of 150. How fast does the back of the jam move?
+Step 1. The flow is $q=\rho v$. For 70 cars/km, $q_1=70\cdot120\left(1-\frac{70}{180}\right)=5130$ cars/h; for 150, $q_2=3000$ cars/h.
+Step 2. Cars are conserved, so a jump joining the two states moves at $\frac{q_2-q_1}{\rho_2-\rho_1}=-26.7$ km/h.
+Step 3. Negative: the back of the jam crawls **up** the road against the traffic, even though every single car is going forwards. You have met it as the jam with no cause. Measured jam fronts move back at about 15 to 20 km/h, so this crude model is a little fast, but it gets the sign and the size right from nothing but counting cars.
+!warn Superposition is gone. Adding two solutions of a nonlinear equation does not give a solution, so Fourier methods cannot simply be carried over.
+!key A shock is where the smooth solution would become many-valued. You replace it by a jump, and the jump moves at the rate set by what is conserved across it.
+## Dispersion against steepening
+So nonlinearity sharpens a wave, and dispersion smears it. Let them fight.
+!def Korteweg–de Vries equation | $u_t+6uu_x+u_{xxx}=0$. The middle term steepens, the last term, which comes from the first correction to shallow-water dispersion, spreads.
+!thm The soliton | $u(x,t)=\frac c2\,\mathrm{sech}^2\!\left(\frac{\sqrt c}2(x-ct-x_0)\right)$ solves it for every $c>0$.
+### Worked example 3: check it
+Show that the two effects cancel exactly.
+Step 1. Write $z=\frac{\sqrt c}2(x-ct)$ and $u=\frac c2S$ with $S=\mathrm{sech}^2z$. Then $u_t=-c\,u_x$, so we need $u_{xxx}+6uu_x-cu_x=0$.
+Step 2. From $S'=-2S\tanh z$ and $\tanh^2z=1-S$ we get $S''=4S-6S^2$, and one more derivative gives $S'''=4S'-6(S^2)'$.
+Step 3. Each $x$ brings a factor $\frac{\sqrt c}2$, so the three terms add up to $c^{5/2}\left[-\frac14S'+\frac34SS'+\frac1{16}\left(4S'-12SS'\right)\right]$. The $S'$ parts cancel, and $\frac34-\frac{12}{16}=0$ kills the rest. It works for every $c$, and only for this shape.
+### Worked example 4: tall means fast and thin
+A soliton of speed $c$: how tall is it, and how wide?
+Step 1. Height $=\frac c2$, so a soliton twice as tall travels twice as fast.
+Step 2. Its argument carries $\frac{\sqrt c}2$, so its width goes as $\frac1{\sqrt c}$: twice as tall is $\sqrt2$ times narrower.
+Step 3. Height times width squared is fixed. That is why the family is so rigid, and why a big one always catches a small one.
+!fig {"t":"chart","x":[0,14],"y":[0,2.4],"lx":"x","ly":"height","h":245,"xt":[[4,"4"],[8,"8"],[12,"12"]],"yt":[[1,"1"],[2,"2"]],"c":[{"f":"2*sech(x-3)*sech(x-3)","col":"blue","lab":"speed 4","at":3,"dx":0,"dy":-16},{"f":"0.5*sech(0.5*(x-9))*sech(0.5*(x-9))","col":"red","lab":"speed 1","at":9,"dx":0,"dy":-16}]} | Two solitons. The tall one is narrower and four times as fast, and it will overtake the small one without damaging it.
+### Worked example 5: Russell's heap
+A canal 1.2 m deep carries a solitary wave 0.4 m high. How fast should it go?
+Step 1. For a shallow-water solitary wave, $c=\sqrt{g(h+a)}$.
+Step 2. $c=\sqrt{9.81\cdot1.6}=3.96$ m/s.
+Step 3. That is $14.3$ km/h, a brisk trot: just what Russell reported, and just what a horse can do along a towpath. A wave with no height at all would travel at $\sqrt{9.81\cdot1.2}=3.43$ m/s, slower. Height buys speed.
+### Worked example 6: they pass through each other
+A soliton of speed 9 overtakes one of speed 1. What is left afterwards?
+Step 1. Both come out with exactly the same height, width and speed as before. Only their positions have changed.
+Step 2. The fast one is pushed forward by $\frac2{\sqrt{c_1}}\ln\frac{\sqrt{c_1}+\sqrt{c_2}}{\sqrt{c_1}-\sqrt{c_2}}=0.462$ and the slow one back by $\frac2{\sqrt{c_2}}\ln(\dots)=1.39$.
+Step 3. Two lumps of water that meet and come apart unchanged, with only a limp in their step, behave far more like particles than like waves. That is why they are called solitons, and it is why the subject exploded.
+## Out of the canal
+### Worked example 7: a soliton in a fibre
+In glass the intensity raises the refractive index a little, which is a nonlinearity. At 1550 nm a fibre has $|\beta_2|=21.7$ ps² per km and $\gamma=1.3$ per watt per km. What peak power holds a 10 ps pulse together?
+Step 1. The fundamental soliton needs $P_0=\frac{|\beta_2|}{\gamma T_0^2}$.
+Step 2. $P_0=\frac{21.7}{1.3\cdot100}=0.167$ W, about 170 milliwatts.
+Step 3. Its natural length scale is $z_0=\frac\pi2\frac{T_0^2}{|\beta_2|}=7.24$ km. Linn Mollenauer and his colleagues saw these pulses in 1980 and later sent them thousands of kilometres. A hundred and fifty years after a canal in Scotland, the same shape carries telephone calls under the sea.
+!note Not every balance is this kind. Where waves on deep water grow by feeding on each other, a train of swell can concentrate itself into one monster. Whether the rogue waves that sink ships are mostly this effect, or just the rare chance meeting of many ordinary crests, is still argued about, and the measurements so far have not settled it.
+### Going deeper: a computer that would not behave
+In 1955 Enrico Fermi, John Pasta and Stanislaw Ulam set the MANIAC computer at Los Alamos a simple task. Take a few dozen masses joined by springs that are very slightly nonlinear, start them all moving in the lowest mode, and watch. Everyone expected the energy to leak into all the other modes and settle into an even, thermal sharing. Instead, after wandering among a few low modes, nearly all the energy came back to the first one. The machine seemed to be refusing to go to equilibrium. Mary Tsingou wrote and ran the code; for decades her name was left off the report, and it is now usually cited as Fermi–Pasta–Ulam–Tsingou. Fermi died before the paper appeared, and it was never formally published. Ten years later Norman Zabusky and Martin Kruskal looked at the same system as a continuous medium, found the Korteweg–de Vries equation of 1895 inside it, and solved it on a computer. They saw the solitary humps form, overtake one another and come out whole, and the return of the energy was just these humps coming back into line. They named them solitons in 1965. Scott Russell's horse ride, a forgotten Dutch equation, an unpublished failure in New Mexico, and the fibre under the Atlantic are one story.
+!exam For a nonlinear wave, say first which term steepens and which spreads. If you are asked for a shock speed, use what is conserved, not what looks reasonable.
+>>>
+F: u_t+uu_x=0,\quad u=f(x-ut) :: each height carries itself
+F: t_b=\frac1{\max(-f'(x_0))} :: when the front goes vertical
+F: s=\frac{q_2-q_1}{\rho_2-\rho_1} :: the speed of a shock
+F: u=\frac c2\,\mathrm{sech}^2\!\left(\frac{\sqrt c}2(x-ct)\right) :: the KdV soliton
+W: Expecting a nonlinear wave to obey superposition. Two solutions added are not a solution.
+W: Reading a shock speed as the speed of the stuff. Cars go forward while the jam goes back.
+W: Thinking a solitary wave is just a very narrow ordinary pulse. Its height, width and speed are locked together.
+N: [2] $u_t+uu_x=0$ with $u(x,0)=3\sin 2x$. Breaking time? Give your answer to 3 significant figures. = 0.166667 ~ 0.0006
+N: [2] $v_{\max}=120$ km/h, $\rho_{\max}=180$ per km. Largest possible flow, in cars per hour? = 5400 ~ 22.0
+N: [3] Same road: a shock between 30 and 160 cars per km. Its speed in km/h? Give your answer to 3 significant figures. = -6.66667 ~ 0.006
+N: [1] A KdV soliton of speed 8. Its height? = 4 ~ 0.016
+N: [2] A KdV soliton of speed 9. Its full width at half height? Give your answer to 3 significant figures. = 1.17516 ~ 0.006
+N: [2] Solitons of speed 9 and 1 collide. How far forward is the fast one pushed? Give your answer to 3 significant figures. = 0.462098 ~ 0.0006
+N: [2] Fibre with $|\beta_2|=20$ ps²/km, $\gamma=1.5$ /(W km), $T_0=5$ ps. Soliton power in W? Give your answer to 3 significant figures. = 0.533333 ~ 0.0006
+N: [2] Same fibre and pulse. Soliton length scale in km? Give your answer to 3 significant figures. = 1.9635 ~ 0.006
+N: [2] A canal 1.5 m deep, a solitary wave 0.3 m high. Speed in m/s? Give your answer to 3 significant figures. = 4.20214 ~ 0.006
+C: [1] In $u_t+uu_x=0$ each value of $u$ travels at | the speed of the tallest point | 1 | *its own value | zero | That is what the equation says.
+C: [2] Steepening is stopped in the KdV equation by | friction with the bed of the canal | gravity | *the third derivative | the depth | Dispersion fights it.
+C: [2] A taller KdV soliton is | slower and wider, like a swell | *faster and narrower | faster and wider | the same | Height, speed and width are locked.
+C: [2] After two solitons collide they are | merged into one taller hump | broken up | smaller | *unchanged but shifted | Only a phase shift is left.
+C: [2] The front of a traffic jam can move backwards because | some drivers reverse out of the queue | *what travels is the jump in density | the road slopes | drivers brake | Shock speed, not car speed.
+C: [2] A shock forms when the smooth solution would become | periodic in time but not in space | periodic | *many-valued at one place | negative | Three heights at one point is impossible.
+C: [2] A soliton in an optical fibre balances dispersion against | absorption of light by traces of water in the glass | heating | *the intensity changing the refractive index | reflection | The Kerr nonlinearity.
+X: [2] $u_t+uu_x=0$ with $u(x,0)=a\sin(kx)$. When does it break? (in a,k) = 1/(a*k)
+X: [1] A KdV soliton of speed $c$. Its height? (in c) = c/2
+Q: [4] Explain why a solitary wave can hold together when an ordinary pulse spreads out.
++ dispersion alone spreads a pulse, as the parts have different speeds :: dispers|spread|different speeds
++ nonlinearity alone steepens it, as the tall part goes faster :: nonlinear|steep|taller|faster
++ at one particular shape and height the two exactly cancel :: cancel|balance|exactly|particular
++ so height, width and speed are not free but tied together :: tied|locked|fixed|related|family
+A: An ordinary pulse is a sum of waves with different wavelengths, and in a dispersive medium these travel at different speeds, so the pulse spreads. Nonlinearity works the other way: the tall middle of the pulse travels faster than its edges, so the front face steepens. For one particular shape, with its height, width and speed tied together, the spreading and the steepening cancel at every point, and the wave then travels for ever without changing. That is the soliton.
+Q: [3] A road is busy but moving. Why can a jam appear and then travel backwards with nobody braking hard?
++ flow depends on density and has a maximum :: flow|density|maximum|q
++ a small rise in density lowers the flow past the peak, so it grows :: rise|grows|lower|past|peak
++ the jump in density travels at $\frac{\Delta q}{\Delta\rho}$, which can be negative :: jump|shock|negative|backward
+A: The number of cars passing a point depends on how closely packed they are, and that flow has a maximum at a middling density. Past the peak, packing the cars more closely means fewer get through, so any small increase in density feeds itself and a jump forms. What then travels is the jump, not the cars. Its speed is the change in flow divided by the change in density, which comes out negative here, so the front of the jam moves up the road while every car moves down it.

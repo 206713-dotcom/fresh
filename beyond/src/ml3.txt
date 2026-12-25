@@ -1,0 +1,189 @@
+== ml-6-1
+S: Two clouds of points, and a thousand straight lines that separate them. Which one would you pick? In 1963 a young mathematician in Moscow answered: the one that leaves the most empty space on both sides, because that is the line a slightly different sample is least likely to overturn. Thirty years later that answer, plus one trick for curved boundaries, matched the best machine in the world at reading handwritten postcodes. The trick lets a machine work in a space of 186 million features while never writing down a single one of them.
+<<<
+## The road between the classes
+Write a boundary as $\mathbf w\cdot\mathbf x+b=0$. Multiplying $\mathbf w$ and $b$ by the same number changes nothing geometrically, so we are free to fix the scale by demanding that the nearest points on each side satisfy $y_i(\mathbf w\cdot\mathbf x_i+b)=1$, with $y_i=\pm1$.
+!def Margin | The strip between the planes $\mathbf w\cdot\mathbf x+b=\pm1$, inside which no training point lies. Its width is $\frac2{\|\mathbf w\|}$.
+### Proof: why the width is two over the length
+Take a point $\mathbf p$ on the plane $\mathbf w\cdot\mathbf x+b=-1$ and walk perpendicular to the planes, that is along the unit vector $\frac{\mathbf w}{\|\mathbf w\|}$, a distance $t$. The value of $\mathbf w\cdot\mathbf x+b$ changes from $-1$ to $-1+t\frac{\mathbf w\cdot\mathbf w}{\|\mathbf w\|}=-1+t\|\mathbf w\|$. To reach the other plane this must equal $+1$, so $t=\frac2{\|\mathbf w\|}$. Making the road wide therefore means making $\|\mathbf w\|$ small, and we may just as well minimise $\frac12\|\mathbf w\|^2$ because squaring and halving do not move the minimum. $\blacksquare$
+!key Every other method in this course minimises an error. This one minimises a length, and the error enters only as a constraint. That change of view is what gives the method its name and its theory.
+### Worked example 1: the widest road through two points
+One point of class B at $(2,2)$, one of class A at $(0,0)$. Find $\mathbf w$, $b$ and the width.
+Step 1. By symmetry the boundary is perpendicular to the line joining them, so $\mathbf w=(c,c)$ for some $c$.
+Step 2. The conditions are $2c+2c+b=1$ and $b=-1$, so $4c=2$ and $c=0.5$.
+Step 3. Then $\|\mathbf w\|=\sqrt{0.5}$ and the width is $\frac2{\sqrt{0.5}}=2.83$, which is exactly the distance between the two points. Nothing is wasted.
+### Worked example 2: only a few points matter
+Add a third point of class B at $(5,5)$. What changes?
+Step 1. Its value of $\mathbf w\cdot\mathbf x+b$ is $0.5(5)+0.5(5)-1=4$, well past the margin.
+Step 2. The constraint $y(\mathbf w\cdot\mathbf x+b)\ge1$ is satisfied with room to spare, so the old solution is still allowed and still the widest.
+Step 3. Move that point anywhere beyond the margin and the answer does not stir. The boundary is held up by the few points sitting on the margin: the **support vectors**. Delete every other example and you get the same machine.
+!fig {"t":"draw","h":235,"e":["disc 120 70 6 blue","disc 150 140 6 blue","disc 105 185 6 blue","disc 200 105 6 blue","disc 200 165 6 blue","disc 280 80 6 gold","disc 280 150 6 gold","disc 350 60 6 gold","disc 370 120 6 gold","disc 330 185 6 gold","ring 200 105 11 red","ring 200 165 11 red","ring 280 80 11 red","ring 280 150 11 red","line 200 50 200 205 dim","line 280 50 280 205 dim","line 240 45 240 210 ink","arrow 200 38 280 38 red","text 240 28 red |the road","text 120 45 red |circled: support vectors","text 120 212 blue |class A","text 350 212 gold |class B"]} | The widest strip that holds no training point. Only the four circled points touch it, and only they decide where the middle line goes.
+## When the classes overlap
+Real data are not separable. Allow each point a slack $\xi_i\ge0$ and ask only for $y_i(\mathbf w\cdot\mathbf x_i+b)\ge1-\xi_i$.
+!def Soft margin | Minimise $\frac12\|\mathbf w\|^2+C\sum_i\xi_i$. The constant $C$ is the price of one unit of trespass. Large $C$ means a narrow road kept clean; small $C$ means a wide road with points inside it.
+Eliminating the slacks gives a loss you have already met in disguise: $\xi_i=\max(0,1-y_i(\mathbf w\cdot\mathbf x_i+b))$, the **hinge loss**. So the machine is just regularised empirical risk with a particular loss, which is why it sits in the same family as logistic regression.
+### Worked example 3: counting the hinge
+Four points with $y(\mathbf w\cdot\mathbf x+b)$ equal to $1.6$, $0.7$, $1.0$ and $-0.3$. Find the total hinge loss, and the objective if $\|\mathbf w\|^2=2$ and $C=1$.
+Step 1. Hinge is $\max(0,1-m)$: the values are $0$, $0.3$, $0$ and $1.3$.
+Step 2. Total trespass $=1.6$.
+Step 3. Objective $=\frac12(2)+1(1.6)=2.6$. Only the second and fourth points pull on the answer; the first and third are already safe and contribute nothing at all.
+!warn A large $C$ is less regularisation, not more. It is the fine for a mistake, so raising it drives the machine to bend round every awkward point.
+## The kernel trick
+Solving the problem with Lagrange multipliers turns it inside out. The answer takes the form $\mathbf w=\sum_i\alpha_iy_i\mathbf x_i$ with $\alpha_i\ge0$, and both the training problem and the prediction $\sum_i\alpha_iy_i(\mathbf x_i\cdot\mathbf x)+b$ involve the data **only** through scalar products.
+!def Kernel | A function $K(\mathbf x,\mathbf z)$ that equals $\phi(\mathbf x)\cdot\phi(\mathbf z)$ for some map $\phi$ into a larger space. Replace every scalar product by $K$ and the machine runs in that larger space without ever visiting it.
+!thm Mercer | A symmetric $K$ is a kernel exactly when every matrix $[K(\mathbf x_i,\mathbf x_j)]$ built from finitely many points has no negative eigenvalue.
+### Worked example 4: how much space do you get free?
+Images of $16\times16$ pixels give 256 numbers. How many features does the degree-four polynomial kernel $(1+\mathbf x\cdot\mathbf z)^4$ stand for, and what does it cost?
+Step 1. The features are all products of at most four coordinates, so there are $\binom{260}4$ of them.
+Step 2. That is $\frac{260\cdot259\cdot258\cdot257}{24}=1.86\times10^{8}$.
+Step 3. The cost is one scalar product of length 256, one addition and one fourth power: about 256 multiplications. You never see the 186 million numbers, and you do not need to, because the algorithm only ever asks for products of pairs.
+### Worked example 5: a circle made straight
+Points inside the unit circle are class A, points outside are class B. Show the quadratic kernel handles it.
+Step 1. The kernel $(\mathbf x\cdot\mathbf z)^2$ in two dimensions corresponds to the features $x_1^2$, $x_2^2$ and $\sqrt2\,x_1x_2$.
+Step 2. In those coordinates the circle $x_1^2+x_2^2=1$ becomes the plane $u_1+u_2=1$. A curved boundary downstairs is a flat one upstairs.
+Step 3. A point at radius $0.5$ lands at $u_1+u_2=0.25$ and one at radius $1.5$ at $2.25$. The machine never computes $u$; it computes one square of one number.
+### Worked example 6: what does the width of a Gaussian do?
+With $K=\exp(-\gamma\|\mathbf x-\mathbf z\|^2)$, compare $\gamma=0.5$ and $\gamma=0.05$ for two points a distance $2$ apart.
+Step 1. At $\gamma=0.5$: $\exp(-2)=0.135$, so the two points barely see each other.
+Step 2. At $\gamma=0.05$: $\exp(-0.2)=0.819$, so they are almost the same point.
+Step 3. Large $\gamma$ gives narrow bumps and a boundary that can wrap round every single example, which is perfect on the training set and useless off it. Small $\gamma$ gives something close to a straight line. $\gamma$ and $C$ must be chosen together, by cross-validation, and never on the test set.
+### Worked example 7: why it lost at scale
+A kernel machine is fitted to 50,000 examples. How much memory does the kernel matrix need at eight bytes a number?
+Step 1. The matrix has $50000^2=2.5\times10^9$ entries.
+Step 2. At eight bytes each that is $20$ gigabytes, for the matrix alone.
+Step 3. Training also costs between the square and the cube of the number of examples. That is the whole story of why these machines ruled from 1995 to about 2011 and then gave way to neural networks, which cost only a fixed amount per example per pass. Nothing was disproved; the data simply got larger than the method.
+!note Honest gap: the theory that made these machines famous bounds the error by the margin and the number of support vectors, and those bounds are usually hundreds of times looser than the error actually measured. Nobody can tell you in advance whether a polynomial or a Gaussian kernel will win on your data. You try both.
+### Going deeper: the portrait and the postcode
+Vladimir Vapnik and Alexey Chervonenkis, working at the Institute of Control Sciences in Moscow in the early 1960s, wrote down an algorithm they called the generalised portrait: the separating plane that stands furthest from both classes. Out of the same work came the theory of how many examples a learner needs, now carried under their initials. The second half of the idea came from Mark Aizerman, Emmanuil Braverman and Lev Rozonoer, who showed in 1964 that an algorithm using only scalar products can be run with a different product and so in a different space. For twenty-five years the two halves sat apart. Vapnik moved to AT and T Bell Laboratories in New Jersey in 1990, and in 1992 he, Bernhard Boser and Isabelle Guyon put them together and presented the result at a learning theory meeting. Corinna Cortes and Vapnik added the soft margin in 1995, which is what made the method work on data that overlap. The test bed was a set of handwritten digits taken from United States postal envelopes, and down the corridor Yann LeCun was teaching convolutional networks on the very same digits. For about fifteen years the kernel machines were ahead. The thing to take from this is not who won. It is that an idea can wait a quarter of a century for its other half.
+!exam Say what you are minimising, what the constraints are, and which points are active. Marks go for recognising that the solution depends only on the support vectors.
+>>>
+F: \text{width}=\frac2{\|\mathbf w\|} :: wide road means short weight vector
+F: \tfrac12\|\mathbf w\|^2+C\sum_i\max(0,1-y_i(\mathbf w\cdot\mathbf x_i+b)) :: the soft margin written as a loss
+F: \mathbf w=\sum_i\alpha_iy_i\mathbf x_i :: the answer is built out of the examples
+F: K(\mathbf x,\mathbf z)=\exp(-\gamma\|\mathbf x-\mathbf z\|^2) :: the Gaussian kernel
+W: Treating a large $C$ as more regularisation. It is the fine for a mistake, so it is less.
+W: Feeding in columns on wildly different scales. A kernel measures distance, so a column in thousands drowns one in units.
+W: Reading every example into the answer. Only the support vectors carry a non-zero weight.
+N: [2] The width of the road when $\|\mathbf w\|=0.4$. = 5 ~ 0.02
+N: [2] The width for one point of each class at $(0,0)$ and $(2,2)$. Give your answer to 3 significant figures. = 2.82843 ~ 0.006
+N: [2] The hinge loss of a point with $y(\mathbf w\cdot\mathbf x+b)=-0.2$. = 1.2 ~ 0.0048
+N: [2] The Gaussian kernel with $\gamma=0.5$ for two points a distance $2$ apart. Give your answer to 3 significant figures. = 0.135335 ~ 0.0006
+N: [2] With $\gamma=2$, at what distance does the Gaussian kernel fall to $0.1$? Give your answer to 3 significant figures. = 1.07298 ~ 0.006
+N: [2] How many features of degree at most three are there in 100 inputs? Use $\binom{103}3$. Give your answer to 3 significant figures. = 176851.0 ~ 600.0
+N: [2] Memory in gigabytes for a kernel matrix on 50,000 examples at eight bytes an entry. = 20 ~ 0.08
+N: [2] 1,200 support vectors out of 60,000 examples: what percentage? = 2 ~ 0.008
+N: [2] The kernel $(1+\mathbf x\cdot\mathbf z)^2$ when the scalar product is 3. = 16 ~ 0.064
+C: [1] The margin of a separating plane is the | number of errors | *distance to the nearest point | number of support vectors | the sum of the distances to every point | Half the width of the road.
+C: [2] Raising $C$ in a soft margin machine | widens the road | *costs mistakes more | removes the kernel | leaves the answer completely unchanged | It is the price of a trespass.
+C: [2] A kernel lets you | avoid all training | *skip the coordinates | throw away the data | prove the answer is right | Only scalar products are needed.
+C: [2] Which points decide where the boundary goes? | all of them | *those on the margin | the average of each class | the ones furthest away | The rest carry zero weight.
+C: [2] The hinge loss of a point with margin $1.4$ is | $1.4$ | *$0$ | $0.4$ | $-0.4$ | Past the margin costs nothing.
+C: [2] A very small $\gamma$ in the Gaussian kernel makes the machine | memorise each point | *act almost linearly | ignore the labels | split the data into single points | Wide bumps blur everything together.
+C: [2] Fitting a kernel machine to a million examples is hard because the kernel matrix | is sparse | *is too large to hold | has rank one | contains only zeros and ones | It grows with the square of the count.
+X: [2] The width of the road when the weight vector has length $w$. (in w) = 2/w
+X: [2] A polynomial kernel $(1+s)^d$ of degree $d$ where $s$ is the scalar product. (in d,s) = (1+s)^d
+Q: [4] Explain what the kernel trick is, why it is not cheating, and one price you pay for it.
++ training and prediction use the data only through scalar products between examples :: scalar product|dot product|inner product|only through
++ replacing that product by a kernel is the same as mapping into a larger space first :: kernel|map|feature space|larger space
++ the larger space is never written down, so millions of features cost almost nothing :: never written|millions|implicit|without computing
++ the price: the kernel matrix grows with the square of the number of examples :: square|matrix|memory|slow|cubic
+A: Both the training problem and the prediction rule touch the data only through scalar products between pairs of examples. The kernel trick replaces each of those products by a kernel function, which is exactly the scalar product in some larger space, so the machine behaves as though the examples had been mapped there first. It is not cheating because that larger space really exists; it is simply never written down, so a space of millions of features costs little more than the original one. The price is that the kernel matrix has one entry for every pair, so memory and time grow with the square of the number of examples, which is why these machines do not scale to very large data.
+Q: [3] Why does the soft margin need a constant $C$, and what happens at each extreme?
++ real classes overlap, so some points must be allowed inside the road or on the wrong side :: overlap|not separable|noise|slack|inside the road
++ C sets the price of those trespasses against the width of the road :: price|trade|balance|width|against
++ large C gives a narrow road and overfitting, small C a wide road and underfitting :: large|small|overfit|underfit|narrow|wide
+A: Real classes overlap, so no plane separates them and some points have to be allowed inside the road or even on the wrong side. The constant $C$ sets the price of one unit of that trespass, weighed against the width of the road. With $C$ very large the machine pays almost anything to keep the road clean, so the road becomes narrow and bent and it overfits. With $C$ very small it ignores the labels of awkward points, so the road is wide and the machine underfits.
+
+
+== ml-6-2
+S: Ask one person who is right sixty per cent of the time and you have a sixty per cent answer. Ask a hundred and one such people, who think independently, and take the majority: the answer is right ninety-eight per cent of the time. That arithmetic is three hundred years old and it is the whole idea behind the two most useful methods in practical machine learning. The hard part is the word independently, because a hundred trees grown on the same data are not independent at all. Everything interesting here is about how to make them disagree.
+<<<
+## Why a committee helps, and how far
+!thm Averaging | If $B$ predictors each have variance $\sigma^2$ and any two of them have correlation $\rho$, their average has variance $\rho\sigma^2+\frac{1-\rho}B\sigma^2$.
+Read the two terms. The second melts away as you add members. The first does not. However many trees you grow, the shared part of their error stays, so the game is to push $\rho$ down.
+### Worked example 1: the hundred and one voters
+Each of 101 voters is right with chance $0.6$ and they are independent. How often is the majority right?
+Step 1. The majority is right when at least 51 of them are, which is $\sum_{k=51}^{101}\binom{101}k0.6^k0.4^{101-k}$.
+Step 2. That comes to $0.979$.
+Step 3. Now let them all read the same newspaper. If every voter copies the same mistakes, the majority is right exactly sixty per cent of the time, no matter how many there are. Correlation, not numbers, is the limit.
+### Worked example 2: how much does averaging buy?
+Trees with correlation $\rho=0.4$, fifty of them. By what factor does the standard deviation of the error fall?
+Step 1. Variance factor $=0.4+\frac{0.6}{50}=0.412$.
+Step 2. Standard deviation factor $=\sqrt{0.412}=0.642$.
+Step 3. Going from fifty trees to five hundred changes it only to $\sqrt{0.4012}=0.633$. Almost all the gain is in the first fifty. Halving $\rho$ to $0.2$ would do far more than ten times the trees.
+## Bagging, and the forest
+!def Bootstrap | Draw $n$ examples from the $n$ you have, with replacement. Fit a model to each such sample and average the models. This is **bagging**, short for bootstrap aggregating.
+### Worked example 3: who is left out?
+What share of the original examples misses a given bootstrap sample?
+Step 1. One particular example avoids one draw with chance $1-\frac1n$, and all $n$ draws with chance $\left(1-\frac1n\right)^n$.
+Step 2. For $n=10$ that is $0.349$; as $n$ grows it tends to $\frac1{\mathrm e}=0.368$.
+Step 3. So about $0.632$ of the data goes into each tree and the rest, the **out-of-bag** examples, are free test data. With 500 trees each example is unseen by roughly 184 of them, and averaging those gives an honest error estimate without a separate validation set.
+!def Random forest | Bagged deep trees, with one extra rule: at each split only a random handful of the features may be tried, often about the square root of the number of features. That is what lowers the correlation between trees.
+!warn A forest's feature importances say which columns the trees found useful, not which things cause the outcome. Two columns carrying the same information will share the credit and both look half as important as either really is.
+## Boosting: learn from what you got wrong
+!def AdaBoost | Give every example weight $\frac1n$. Fit a weak learner, measure its weighted error $\varepsilon$, give it the vote $\alpha=\frac12\ln\frac{1-\varepsilon}\varepsilon$, multiply the weights of the points it got wrong by $\mathrm e^{\alpha}$ and the rest by $\mathrm e^{-\alpha}$, renormalise, repeat. Predict by the weighted vote.
+### Worked example 4: one round by hand
+A stump gets 3 of 10 equally weighted points wrong. Find its vote and the new weights.
+Step 1. $\varepsilon=0.3$, so $\alpha=\frac12\ln\frac{0.7}{0.3}=0.424$.
+Step 2. The multipliers are $\mathrm e^{\alpha}=1.53$ for the three wrong points and $\mathrm e^{-\alpha}=0.655$ for the seven right ones.
+Step 3. Unnormalised totals: wrong $0.3\times1.5275=0.458$, right $0.7\times0.6547=0.458$. They are equal, so after renormalising the same stump would now score exactly $0.5$: the round has made that learner useless, which forces the next one to look somewhere else. This is not a coincidence; it follows from the formula for $\alpha$.
+!thm Training error | After $m$ rounds the weighted vote misclassifies at most $\prod_{t=1}^m 2\sqrt{\varepsilon_t(1-\varepsilon_t)}$ of the training set. Every learner better than a coin shrinks the bound.
+### Worked example 5: how fast does the bound fall?
+Each round has error $0.35$. What does the bound give after 100 rounds?
+Step 1. One round contributes $2\sqrt{0.35\times0.65}=0.954$.
+Step 2. After 100 rounds: $0.00896$.
+Step 3. So learners barely better than guessing, stacked, drive the training error below one per cent. The weak learnability question asked whether this was possible at all, and this inequality is the answer.
+!fig {"t":"chart","x":[0,200],"y":[0,0.35],"lx":"rounds","ly":"error","h":240,"xt":[[50,"50"],[100,"100"],[150,"150"],[200,"200"]],"yt":[[0.1,"0.1"],[0.2,"0.2"],[0.3,"0.3"]],"c":[{"p":[[0,0.3],[10,0.17],[20,0.09],[30,0.04],[45,0.012],[60,0],[200,0]],"col":"blue","lab":"training","at":90,"dx":0,"dy":-16},{"p":[[0,0.32],[10,0.22],[20,0.16],[30,0.12],[50,0.09],[80,0.075],[120,0.068],[160,0.065],[200,0.064]],"col":"red","lab":"test","at":140,"dx":0,"dy":-18}]} | The shape usually seen when boosting stumps, drawn roughly and not from one real data set. The test error often keeps falling after the training error has reached zero.
+## Gradient boosting
+!def Gradient boosting | Start with a constant. At each round fit a small tree to the negative gradient of the loss at the current predictions, and add a shrunken amount of it: $F_m=F_{m-1}+\nu h_m$. For squared error the negative gradient is just the residual, so each tree is fitted to what is left over.
+### Worked example 6: one step with squared error
+Targets $2$, $4$, $6$, $9$. Start with the mean and take one stump with learning rate $\nu=0.1$.
+Step 1. The mean is $5.25$, so the residuals are $-3.25$, $-1.25$, $0.75$, $3.75$ and the mean squared error is $6.69$.
+Step 2. A stump that splits the first two from the last two predicts $-2.25$ on the left and $2.25$ on the right. With $\nu=0.1$ the new predictions are $5.025$ and $5.475$.
+Step 3. New residuals $-3.025$, $-1.025$, $0.525$, $3.525$, so the error falls to $5.73$. A small step, taken a thousand times. Shrinkage is what lets the committee creep up on the answer instead of lurching at it, and it is the single setting that matters most.
+### Worked example 7: a tree that is too deep to feed
+How many leaves can a binary tree of depth 20 have, and what does that mean for a single tree?
+Step 1. Up to $2^{20}=1.05\times10^{6}$ leaves.
+Step 2. A data set of 100,000 rows cannot fill even a thousandth of them, so most leaves hold one example or none.
+Step 3. That is exactly why a single deep tree has almost no bias and enormous variance, and why it is the perfect thing to bag. Boosting wants the opposite: stumps or trees of depth three, each adding a little, with the committee supplying the flexibility.
+!note Honest gap: in the picture above the test error often keeps improving long after the training error is zero, which no simple counting of parameters explains. The margin theory of Schapire and others accounts for much of it and not all, and there is still no rule that tells you the right number of rounds without trying them.
+### Going deeper: a question, an answer, and a prize
+In 1988 Michael Kearns and Leslie Valiant asked whether a learner only slightly better than a coin toss could always be turned into one as accurate as you please. Valiant had already set up the framework that made the question precise. For two years nobody knew. In 1990 Robert Schapire proved that the answer is yes, by a recursive scheme of three learners voting; Yoav Freund improved it soon after; and in 1995 the two of them published AdaBoost, which is the version everyone uses and which won them the Godel Prize in 2003. Meanwhile Leo Breiman, a statistician at Berkeley who had left academia for thirteen years to work as a consultant, published bagging in 1996 and random forests in 2001. Breiman was one of the first established statisticians to say plainly that prediction and explanation are different jobs and that the field had neglected the first. Jerome Friedman then recast boosting as gradient descent in the space of functions in 1999, which is the form that Tianqi Chen packaged as XGBoost in 2014 and that has since won more competitions on ordinary table-shaped data than every neural network put together. When Netflix gave away its prize in 2009 the winning entry was a blend of more than a hundred models, and Netflix never put the whole thing into service: it was accurate and far too heavy. Committees win. Committees are also expensive.
+!exam Name the method, say what makes the members differ, and say whether you are attacking variance or bias. Those three sentences earn most of the marks on this topic.
+>>>
+F: \rho\sigma^2+\frac{1-\rho}B\sigma^2 :: variance of an average of $B$ correlated models
+F: \left(1-\frac1n\right)^n\to\frac1{\mathrm e} :: the share left out of a bootstrap sample
+F: \alpha=\frac12\ln\frac{1-\varepsilon}\varepsilon :: AdaBoost's vote for a weak learner
+F: F_m=F_{m-1}+\nu h_m :: gradient boosting, with shrinkage $\nu$
+W: Bagging something that is already steady. It calms a wobbly model and does nothing for a straight line.
+W: Reading a forest's feature importances as a list of causes.
+W: Choosing the number of boosting rounds by looking at the test set.
+N: [2] The chance a given example misses a bootstrap sample of size 10. Give your answer to 3 significant figures. = 0.348678 ~ 0.0006
+N: [2] The share of distinct examples in a large bootstrap sample. Give your answer to 3 significant figures. = 0.632121 ~ 0.0006
+N: [2] Standard deviation factor for 50 models with correlation $0.4$. Give your answer to 3 significant figures. = 0.641872 ~ 0.0006
+N: [2] AdaBoost's vote $\alpha$ for a weak learner with error $0.25$. Give your answer to 3 significant figures. = 0.549306 ~ 0.0006
+N: [2] The weight multiplier for a wrongly classified point when $\varepsilon=0.2$. = 2 ~ 0.008
+N: [2] The training error bound after 100 rounds, each with error $0.35$. Give your answer to 3 significant figures. = 0.00895508 ~ 6e-06
+N: [2] The largest number of leaves in a binary tree of depth 15. Give your answer to 3 significant figures. = 32768.0 ~ 60.0
+N: [2] 300 trees at $0.8$ seconds each: how many minutes? = 4 ~ 0.016
+N: [2] Five independent voters, each right with chance $0.7$: how often is the majority right? Give your answer to 3 significant figures. = 0.83692 ~ 0.0006
+C: [1] Bagging mainly reduces | bias | *variance | the data | the number of features | Averaging steadies a wobbly model.
+C: [2] The share of distinct examples in a large bootstrap sample tends to | one half | *about 63 per cent | all of them | about nine tenths of them | One minus one over e.
+C: [2] A random forest differs from plain bagging by | using more trees | *trying only some features at each split | taking the median vote | fitting each tree on the whole data set twice | Lower correlation between the trees.
+C: [2] After each round AdaBoost raises the weight of | the easy points | *the misclassified ones | the first point | points with the largest feature values | Learn from what went wrong.
+C: [2] A weak learner whose error is exactly $0.5$ receives a vote of | one | *zero | minus one | as much as a perfect learner | A coin tells you nothing.
+C: [2] Shrinking the learning rate in gradient boosting | speeds up fitting | *needs more rounds | removes the trees | makes each tree much deeper | Small steps, more of them.
+C: [2] Boosting goes wrong fastest when the data are | large | *very noisy | high dimensional | already perfectly separable | It chases mislabelled points.
+X: [2] The variance factor for $b$ models of variance 1 with correlation $r$. (in b,r) = r+(1-r)/b
+X: [2] The chance that a given example misses a bootstrap sample of size $n$. (in n) = (1-1/n)^n
+Q: [4] One deep decision tree and a forest of 500 are fitted to the same data. Say why the forest usually wins, what limits the gain, and one thing you give up.
++ a single deep tree has low bias and very high variance :: variance|wobbl|unstable|low bias
++ averaging many trees divides away the part of the error they do not share :: average|divide|independent|shared
++ the correlation between trees sets a floor, which the random choice of features lowers :: correlation|floor|random features|decorrelat
++ you give up the readable rule that a single tree gives you :: readable|interpret|explain|single rule|transparent
+A: A single deep tree splits until the leaves are almost pure, so it has very low bias and very high variance: another sample of the same data would give a different tree. Averaging 500 of them divides away the part of that error which the trees do not share. What limits the gain is their correlation, since the shared part of the error does not shrink at all, and the random choice of features at each split exists precisely to lower it. What you give up is the readable rule: one tree can be drawn on a page and explained to somebody, while a forest cannot.
+Q: [3] Why does boosting attack bias where bagging attacks variance?
++ bagging fits the same kind of model many times on different samples and averages :: independent|different samples|average|parallel|same kind
++ boosting fits each new model to what the committee still gets wrong, so it grows more flexible :: residual|still wrong|errors|one after another|each new
++ so boosting uses weak shallow learners and bagging strong deep ones :: shallow|stump|weak|deep|strong
+A: Bagging fits the same kind of model many times, each on a different bootstrap sample, and averages them. Each member already fits the data well, so the average cannot be less biased, only steadier. Boosting instead fits each new model to what the committee still gets wrong, so the sum becomes more flexible with every round and the bias falls. That is why boosting is used with weak shallow learners such as stumps, while bagging is used with strong deep trees.

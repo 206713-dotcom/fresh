@@ -1,0 +1,175 @@
+== cr-6-1
+S: The cipher was not broken. Nobody guessed the key, nobody found a flaw in the mathematics, and the ciphertext that went down the wire is as good as random to anybody who reads it. And yet the key came out, in an afternoon, from a smart card lying on a desk with two wires on it. What gave it away was the current the card drew while it worked. A computer that keeps a secret is still a physical object, and physical objects are talkative.
+<<<
+## What a computer says while it works
+!def Side channel | Anything that carries information out of a computation other than its output: how long it took, how much current it drew, what it did to the cache, the sound of the capacitors, the heat.
+!key The attacker does not attack the cipher. He attacks the machine that runs it, and the machine is honest to a fault: it tells him exactly how much work it is doing.
+### Worked example 1: a clock that counts the ones
+A card signs with RSA by square-and-multiply: for each bit of the secret exponent it squares, and if the bit is a one it also multiplies. A squaring takes 0.6 microseconds, a multiplication 0.9. The exponent is 1024 bits long and the whole signature took 1046.4 microseconds. How many one bits does the key have?
+Step 1. The squarings happen whatever the bits are: $1024\times0.6=614.4$ microseconds.
+Step 2. What is left is the multiplications: $\frac{1046.4-614.4}{0.9}=480$ one bits.
+Step 3. By itself that is almost nothing: knowing the weight still leaves astronomically many keys. But Paul Kocher's real attack in 1996 worked bit by bit. Guess that bit 3 is a one, predict the time of the operation it causes, and sort your measurements by that prediction. If the guess is right the two piles have different average times. If it is wrong they do not. One bit at a time, left to right, and the work is 1024 small decisions rather than one impossible search.
+### Worked example 2: hearing it through the noise
+The gap you are listening for is 0.9 microseconds. The network adds jitter with a standard deviation of 40 microseconds, which is forty times larger. How many measurements does it take?
+Step 1. Averaging $n$ of them shrinks the noise to $\frac{\sigma}{\sqrt n}$. To be three standard errors clear, $\frac{3\sigma}{\sqrt n}<\Delta$.
+Step 2. $n>\left(\frac{3\times40}{0.9}\right)^2=17800$.
+Step 3. At two thousand requests a second that is $8.89$ seconds of polite traffic. This is the part people get wrong: noise does not protect a secret, it only makes the attacker wait. Noise costs the attacker a square, and squares are cheap.
+!warn A comparison that stops at the first wrong byte takes longer the more of your guess is right. That turns an impossible search over all 16-byte tags into 16 small searches of 256 each.
+## The cache as a loudspeaker
+!def Flush+Reload | Throw a line of shared memory out of the cache, let the victim run, then read that line and time the read. Quick means the victim touched it.
+### Worked example 3: eighty cycles or three hundred
+A read from the first-level cache takes 80 cycles, a read from main memory 300. The processor runs at 3.0 GHz. How big is the signal, and how fast can a byte be read out?
+Step 1. The gap is 220 cycles, that is $\frac{220}{3.0}=73.3$ nanoseconds. A plain loop with a cycle counter can see it.
+Step 2. To read one secret byte, Spectre makes the processor speculatively load from slot number $b$ of a 256-slot array, then probes all 256 slots: $\frac{256\times300}{3000}=25.6$ microseconds.
+Step 3. That is about $39.1$ bytes a second in this crude form, and the published Meltdown attack of 2018 reached roughly half a megabyte a second. The processor had done nothing wrong by its own rulebook. It had guessed a branch, run ahead, found it had guessed wrong and thrown the result away. It threw away the value. It did not throw away the footprint.
+!fig {"t":"chart","x":[0,400],"y":[0,1],"lx":"cycles for one read","ly":"how often","h":240,"xt":[[80,"80"],[300,"300"]],"yt":[],"c":[{"p":[[40,0],[55,0.07],[65,0.3],[72,0.64],[80,0.85],[88,0.66],[96,0.32],[108,0.09],[125,0.01],[140,0]],"col":"blue","lab":"from the cache","at":80,"dx":0,"dy":-14},{"p":[[195,0],[230,0.06],[255,0.2],[280,0.42],[300,0.5],[320,0.42],[345,0.22],[370,0.07],[395,0.01]],"col":"red","lab":"from memory","at":300,"dx":0,"dy":-14}]} | Time one read and you learn whether somebody else had already touched that address. Two humps, far apart, and no cipher in sight.
+## Current, and what it draws
+!thm Hamming weight model | The current a chip draws in a clock cycle rises roughly with the number of bits set in the value it is moving. So the trace is a noisy picture of the data, not of the program.
+### Worked example 4: eleven thousand traces
+You guess one byte of an AES key, predict the weight of the first S-box output, and correlate your prediction with the measured current at the right instant. A right guess gives a correlation of about 0.05. The rule of thumb is $n\approx\frac{28}{\rho^2}$. How many traces, and how long?
+Step 1. $n\approx\frac{28}{0.05^2}=11200$.
+Step 2. An oscilloscope that captures 50 encryptions a second needs $224$ seconds, under four minutes.
+Step 3. And the 16 bytes are independent, so the whole 128-bit key is 16 separate problems of 256 guesses, $4100$ correlations in all, which a laptop does while you fetch a coffee. Nothing here searches $2^{128}$. The key never had to be searched for.
+## Making the machine quiet
+!def Constant time | Code whose running time, memory addresses and branches depend only on public values. No secret ever decides an "if", an array index or a loop count.
+### Worked example 5: blinding costs one per cent
+RSA with a 2048-bit secret exponent costs about 2048 squarings and 1024 multiplications. Before decrypting, multiply the input by $r^{\,e}$ for a fresh random $r$, and divide the answer by $r$ afterwards. With $e=65537$ that costs 16 squarings and one multiplication for $r^{\,e}$, one multiplication to blind, and about ten multiplications' worth of work to invert $r$. What is the overhead?
+Step 1. Ordinary cost: $2048+1024=3070$ big multiplications.
+Step 2. Extra: about 29. $\frac{29}{3072}=0.944$ per cent.
+Step 3. For that one per cent the secret exponent now meets a different number every time, so no two measurements line up and averaging gives the attacker nothing. There is an even cheaper trick: keep $r$ and $r^{-1}$ from last time and square them both, two multiplications a signature.
+### Proof
+Split a secret byte $s$ into two shares, $a$ uniform on the 256 values and $b=s\oplus a$. Claim: the distribution of either share alone does not depend on $s$. For $a$ it is true by construction, $P(a=x)=\frac1{256}$ for every $x$. For $b$, fix any $y$: $P(b=y)=P(a=s\oplus y)=\frac1{256}$, the same for every $s$. So any measurement that is a function of one share alone has exactly the same distribution whatever the secret is, and therefore carries no information about it. $\blacksquare$
+!note That is masking. It does not make leakage impossible, it makes the attacker combine two instants of the trace instead of reading one, and the number of traces he needs goes up sharply. It is a tax on him, not a wall.
+### Worked example 6: two thousand polite questions
+A server decrypts CBC ciphertext and answers "bad padding" when the padding is wrong. Blocks are 16 bytes. How many questions does it take to read a block without the key?
+Step 1. For the last byte you try values until the padding checks out: 256 at worst, about 128 on average.
+Step 2. Then the next byte, and the next: $16\times128=2050$ questions for a block, and $1.31\times10^{5}$ for a message of a kilobyte.
+Step 3. The server never decrypted anything for you, never leaked a key, and answered every question with one of two words. Vaudenay published this in 2002. Versions of it were still being found in real libraries ten years later, because the obvious fix, timing the error path to be identical, is harder than it sounds.
+!exam For any system, ask three questions. Does a secret decide a branch? Does a secret decide an address? Does a secret decide how long a loop runs? If any answer is yes, there is a channel, and the only question left is how many measurements it costs.
+### Going deeper: a spike on a screen in 1943
+In the spring of 1943 an engineer at Bell Telephone Laboratories in New York was watching an oscilloscope while, along the corridor, a 131-B2 mixer enciphered a teleprinter message. Every time the machine stepped, a spike jumped across his screen, and the spikes spelled out the plain text. He told the Signal Corps. They did not believe him, so Bell Labs set up a listening post in a building about twenty-five metres from the army's own code room and in an hour recovered most of what was being sent. The army's answer was to classify the problem. The work that grew out of it is known by the codename TEMPEST, and a good deal of it is still secret. Fifty-three years later Paul Kocher, a young consultant with no laboratory and no special access to anybody's hardware, showed that the same thing happens inside software: RSA takes longer when the secret exponent has a one bit in it, and by timing enough signatures you can read the key off the clock. Two years after that, with Joshua Jaffe and Benjamin Jun, he did it with a cheap oscilloscope and the current drawn by a smart card, and the banking industry had to redesign its chips. In 2018 his name was on the Spectre paper, which showed that the branch predictor inside almost every processor built since the nineteen-nineties leaks through the cache. The lesson has not moved in eighty years. A secret is only as safe as the quietest thing it touches.
+>>>
+F: t=n\,t_s+k\,t_m :: the time tells how many one bits the exponent has
+F: n\approx\left(\frac{3\sigma}{\Delta}\right)^2 :: measurements needed to see a gap through noise
+F: n\approx\frac{28}{\rho^2} :: traces needed to find a correlation of size rho
+F: s=a\oplus b :: split a secret so that neither share alone says anything
+W: "It is encrypted, so it is safe." The cipher can be perfect and the key still walk out through the clock.
+W: Comparing a secret with a loop that stops at the first wrong byte.
+W: Testing on your own laptop and calling it constant time. The compiler is allowed to put the branch back.
+N: [2] 2048 squarings at 0.6 microseconds and 700 multiplications at 0.9. Total in microseconds? Give your answer to 3 significant figures. = 1858.8 ~ 6.0
+N: [2] 1024 squarings at 0.6 microseconds, multiplications 0.9, total 1064.4. How many one bits? = 500 ~ 2.0
+N: [2] A gap of 1.5 microseconds against noise of 60. How many measurements? = 14400 ~ 58.0
+N: [2] Cache 70 cycles, memory 310, at 2.5 GHz. The gap in nanoseconds? = 96 ~ 0.38
+N: [2] A correlation of 0.04. About how many traces? = 17500 ~ 70.0
+N: [2] Probing 256 slots at 300 cycles each, 3 GHz. Microseconds for one byte? = 25.6 ~ 0.1
+N: [2] Blinding costs 29 extra multiplications out of 3072. Overhead in per cent? Give your answer to 3 significant figures. = 0.94401 ~ 0.0006
+N: [2] A padding oracle at 128 tries a byte. Tries for a message of 320 bytes? Give your answer to 3 significant figures. = 40960.0 ~ 60.0
+N: [2] An attack needs 11000 traces and the scope takes 45 a second. Seconds? Give your answer to 3 significant figures. = 244.444 ~ 0.6
+C: [1] A side channel carries information out through | the message that was printed out | *the time or the power used | the key file | the ciphertext | Not through the output.
+C: [2] A comparison that stops at the first wrong byte leaks | nothing at all | *how many bytes were right | the whole key at once | the length of the whole message | The time grows with the match.
+C: [2] Flush+Reload works because a read is | always exactly the same speed whatever happens | *quicker if the line is cached | slower if encrypted | silent | Eighty cycles against three hundred.
+C: [2] Power analysis finds | the whole key in a single step | *one key byte at a time | the plaintext | the clock speed | Correlate each guess on its own.
+C: [2] Splitting a secret into two random shares helps because | it is shorter | *one share alone is uniform | it is encrypted twice | the shares are kept in two different places | There is nothing to correlate with.
+C: [2] Blinding an RSA signature stops timing attacks because the secret exponent meets | a shorter number | *a different number each time | a public number | a number the attacker chose himself | The measurements no longer line up.
+C: [2] A padding oracle gives the attacker | the key | *the plaintext, byte by byte | nothing useful | a copy of the server's certificate chain | One question at a time.
+X: [2] Measurements needed for a gap $d$ against noise $s$, at three standard errors? (in d,s) = (3*s/d)^2
+X: [2] Traces for a correlation $r$ by the rule 28 over $r^2$, if the scope takes $n$ a second: how many seconds? (in n,r) = 28/(r^2*n)
+Q: [4] A login page compares the password's tag with the stored one using an ordinary loop. Explain how somebody on the network can find the tag without guessing it whole, and how to stop them.
++ an early exit makes the answer come back later the more bytes match :: time|longer|later|match|early
++ repeat and average to beat the network noise :: average|repeat|many|noise
++ recover one byte at a time, so the work is 256 times the length :: byte at a time|one byte|256|linear|short
++ fix: always compare every byte, or compare hashes of both :: every byte|constant|hash|xor|all
+A: The loop stops at the first byte that does not match, so a guess whose first byte is right takes a little longer to be rejected than one whose first byte is wrong. The difference is tiny next to the noise of the network, so the attacker sends each guess many times and averages, which shrinks the noise by the square root of the number of tries. He fixes the first byte by trying all 256 and keeping the slowest, then moves to the second. The work is 256 times the length of the tag rather than 256 raised to that length. The cure is to compare every byte every time, for example by combining all the differences with exclusive or and testing the result once, or by comparing hashes of the two values instead.
+Q: [3] Why is masking not a complete answer to power analysis?
++ the attacker can combine two instants of the same trace :: second order|combine|two points|higher order|two instants
++ it raises the number of traces rather than making it impossible :: more traces|cost|harder|not impossible
++ the two shares can leak together in the hardware :: glitch|hardware|same bus|transition|together
+A: Masking means that no single point of the trace depends on the secret, but a point that depends on one share and a point that depends on the other can be multiplied together, and that product does depend on the secret. This is a second order attack, because it combines two instants of one trace. It needs far more traces than the plain attack, so masking raises the cost rather than removing the leak. Worse, real hardware does not keep the shares apart as cleanly as the mathematics assumes: glitches in the logic, or the two shares travelling over the same bus one after the other, can make them leak at the same instant.
+
+
+== cr-6-2
+S: Every message you send today is encrypted, and your phone company still knows roughly everything about you. It knows who you call, for how long, how often, and from which four streets, and in 2013 a study of a million and a half people found that four points in time and place were enough to pick almost any one of them out of the crowd. The content was never the interesting part. Even the film you are streaming can be named from the pattern of bitrates, through the encryption, without a key. What leaks here is not a secret. It is a shape.
+<<<
+## The envelope, not the letter
+!def Metadata | Who talked to whom, when, for how long, how much was sent and in which direction. Encryption hides the letter. It does not hide the envelope, the postmark or the weight.
+### Worked example 1: four points in a crowd
+A phone network of 1.5 million people records, for each person, the antenna they used each hour. Suppose that in a given hour a person could plausibly be at any of 60 antennas. If you know four of somebody's hours, how many other people match?
+Step 1. The chance that one other person matches all four is about $\left(\frac1{60}\right)^4$.
+Step 2. Expected matches among the rest: $\frac{1.5\times10^6}{60^4}=0.116$. So nine times out of ten there is nobody else.
+Step 3. Count it in bits instead. Naming one person out of 1.5 million takes $20.5$ bits; four points at 60 choices each carry $23.6$ bits. More than enough, with some to spare. The real study, by Yves-Alexandre de Montjoye and colleagues in 2013, found 95 per cent of people unique on four points, and it is this arithmetic, not any clever algorithm, that makes "anonymised location data" a contradiction.
+### Worked example 2: a page you can recognise by its weight
+A site has 1000 pages. Over TLS an eavesdropper cannot read them, but he can count the bytes, to the nearest kilobyte, and the pages spread over 10 megabytes. How many pages share a size?
+Step 1. Buckets: $\frac{10\,000}{1}=10\,000$ of them. Pairs of pages: $\frac{1000\times999}2$.
+Step 2. Expected colliding pairs: $\frac{1000\times999}{2\times10\,000}=50.0$. About fifty pairs, out of a thousand pages.
+Step 3. So nine pages in ten are named by their size alone, and real attacks do far better by using the sizes and directions of the individual packets in order. The defence is to pad every page to the same size, which on this site would mean sending ten megabytes to read a recipe.
+!key Hiding the content is easy and cheap. Hiding the shape is expensive, because the only way to hide a pattern is to send things you do not need to send.
+## Hiding in a crowd
+!def Anonymity set | The group of people you could have been, as far as the watcher can tell. Its size $N$, or better $\log_2N$ bits, is the whole of your protection.
+### Worked example 3: three relays, and why the first one is fixed
+A path goes through three relays. An adversary quietly runs 5 per cent of the network's capacity. He learns who is talking to whom only if he happens to own both the first relay and the last. What is the risk over time?
+Step 1. For one path: $0.05^2=0.0025$, a quarter of one per cent. Comfortable.
+Step 2. A browser builds a new path every ten minutes. Over 500 paths the chance of being caught at least once is $1-(1-0.0025)^{500}=0.714$. Nearly three quarters. Comfortable was the wrong word.
+Step 3. The cure is to stop drawing. Pick one entry relay, a guard, and keep it for months. Then either it is hostile, with probability 5 per cent, and you are in trouble whatever you do, or it is honest and you are safe for ever. Five per cent of users at risk, instead of three quarters of them over a few months. Tor added guards for exactly this reason, and it is a general lesson: repeated independent draws against a fixed enemy always end badly.
+!fig {"t":"draw","h":225,"e":["box 14 55 58 34 blue","box 108 55 58 34 blue","box 203 55 58 34 blue","box 298 55 58 34 blue","box 396 55 68 34 blue","arrow 72 72 108 72 t","arrow 166 72 203 72 t","arrow 261 72 298 72 t","arrow 356 72 396 72 t","text 43 76 ink |you","text 137 76 ink |guard","text 232 76 ink |middle","text 327 76 ink |exit","text 430 76 ink |server","text 240 122 dim |Guard: knows you, not the site.","text 240 146 dim |Exit: knows the site, not you.","text 240 170 dim |Only one who owns both knows the pair.","text 240 198 t |Three layers of encryption, peeled one at a time."]} | Nobody in the chain is trusted. The protection comes from splitting what each one is allowed to know.
+### Worked example 4: a mix, and what repetition gives away
+A mix collects 100 messages, shuffles them and sends them on. There are 10000 users. Alice sends to Bob on three separate days. What is left of her anonymity?
+Step 1. In one batch she is one of 100: $\log_2100=6.64$ bits of hiding.
+Step 2. But the watcher lists who was in the batch each time Bob received. Another given user is in a batch with probability about $\frac{99}{9999}=0.0099$. After two sightings the expected number of other users in both lists is $9999\times0.01^2=1.000$, about one. After three it is $0.01000$.
+Step 3. Three messages and the crowd has gone. This is the intersection attack, and it is the reason there is no such thing as being anonymous repeatedly. The counter-measures all cost something: send to Bob through dummy traffic that other people also send, or make the batches very large and therefore very slow, or do not keep a habit.
+### Worked example 5: the price of a constant stream
+To hide the pattern completely you must send at a constant rate whether or not you have anything to say. Say 10 kilobytes a second, in each direction, all day. What does that cost?
+Step 1. $\frac{10\times86400}{1000}=864$ megabytes a day in each direction.
+Step 2. A person who really uses about 2 gigabytes a month is sending about 67 megabytes a day. The overhead is $\frac{864}{67}=12.9$ times.
+Step 3. Which is why almost nothing does it. Real systems pad a little, batch a little, and accept that a patient watcher with a view of both ends wins. It is honest to say so. A design that claims to beat a global watcher and does not pay for cover traffic is claiming something for nothing.
+!warn Using a tool that only a handful of people in your country use is worse than using nothing, because the tool itself is the signal.
+### Worked example 6: typing through the wire
+An interactive session sends one small packet for each key pressed. The gaps between packets are the gaps between your keystrokes, and those depend on which pairs of letters you typed. Suppose this cuts the search for a password by a factor of 50.
+Step 1. In bits: $\log_250=5.64$. A password has shrunk by five and a half characters' worth of a two-letter alphabet, or rather by that much entropy wherever it was.
+Step 2. An eight-character password from 64 symbols has $64^8=2.81\times10^{14}$ possibilities; after the timing it is $5.63\times10^{12}$.
+Step 3. Still a large number, and that is the honest answer. Dawn Song, David Wagner and Xuqing Tian published this in 2001; the fix was to send packets at a steady rate while a password is being typed. The attack did not break anything. It shaved a factor of fifty off something that was meant to be impossible, and that is how real systems fall: by factors, one after another.
+### Worked example 7: a crowd of three thousand
+A tool is used by 3000 people in a country of 30 million. How much does being a user cost you, before you have done anything at all?
+Step 1. $\log_2\frac{30\times10^6}{3000}=13.3$ bits, gone at the start.
+Step 2. The remaining hiding is $\log_23000=11.6$ bits, and only if all 3000 behave alike.
+Step 3. So anonymity systems have a strange property for a security technology: they get stronger the more people use them, including people you might not like. A tool used only by dissidents identifies dissidents. This is why the organisations that build these systems spend their effort on making them fast and ordinary rather than on more cryptography.
+!exam Whenever you are told something is private, ask three things. Who can see the pattern, not just the content? Does the same thing happen more than once? And how many other people are doing exactly this, right now, in the same place?
+### Going deeper: a navy laboratory
+Onion routing was invented at the United States Naval Research Laboratory. In the mid nineteen-nineties Paul Syverson, David Goldschlag and Michael Reed were given a practical government problem: how does an officer abroad use a public network without the other side working out, from the traffic alone, who is talking to whom. Their answer was to wrap a message in several layers of encryption and send it through several computers, each of which can peel exactly one layer. The first knows the sender, the last knows the destination, and no single one knows both. A working system ran in 1996 and the design was published soon after.
+Then comes the part that is easy to miss. A network used only by the navy hides nobody. If every connection comes from a spy, then being a connection is the same as being a spy, and the mathematics above says so in one line. The traffic has to be mixed with the traffic of ordinary people who have ordinary reasons for wanting it. So in 2002 Roger Dingledine and Nick Mathewson, working with Syverson, released Tor as free software for anybody at all, and in 2006 it became an independent non-profit organisation, still partly funded by the same government. Journalists, police, criminals, researchers and people living under censorship all use it, and every one of them is part of the crowd the others hide in. It is an uncomfortable arrangement and there is no way around it. You cannot be anonymous by yourself.
+>>>
+F: H=\log_2N :: bits of hiding in a crowd of N
+F: P=f^2 :: both ends of a three-hop path in the same hands
+F: 1-(1-f^2)^m :: caught at least once over m paths
+F: s_k\approx N\left(\frac nN\right)^k :: suspects left after k sightings of a batch of n
+W: "It is encrypted, so nobody knows what I read." The sizes and the timings are not encrypted.
+W: Being anonymous twice in the same way. Two sightings intersect, and the crowd disappears.
+W: Thinking a single relay hides you. It moves the watcher, it does not remove him.
+N: [2] 2 million people, 50 possible places an hour. Expected others matching 3 points? = 16 ~ 0.064
+N: [2] How many bits are needed to name one person out of 2 million? Give your answer to 3 significant figures. = 20.9316 ~ 0.06
+N: [2] 800 pages sorted into 5000 size buckets. Expected colliding pairs? Give your answer to 3 significant figures. = 63.92 ~ 0.06
+N: [2] A hostile 8 per cent of the relays. Chance of owning both ends, in per cent? = 0.64 ~ 0.0026
+N: [2] With that chance 0.0025 per path, and 300 paths: chance of being caught at least once? Give your answer to 3 significant figures. = 0.528077 ~ 0.0006
+N: [2] Batches of 50 drawn from 5000 users. Expected suspects left after 3 sightings? Give your answer to 3 significant figures. = 0.00470784 ~ 6e-06
+N: [2] A constant stream of 8 kilobytes a second. Megabytes a day? Give your answer to 3 significant figures. = 691.2 ~ 0.6
+N: [2] An attack cuts the search by a factor of 64. How many bits is that? = 6 ~ 0.024
+N: [2] 5000 users in a country of 40 million. Bits that using the tool costs you? Give your answer to 3 significant figures. = 12.9658 ~ 0.06
+C: [1] Metadata is | the words inside the message itself | *who talked to whom, and when | the key | the padding | The envelope, not the letter.
+C: [2] Over TLS a browser still gives away | the words on the page you read | *the size and timing of pages | the private key | nothing at all | Shape, not content.
+C: [2] Three relays are used so that | it is faster | *no single one knows both ends | it is cheaper | the traffic is padded out to a fixed size | Split what each is told.
+C: [2] A fixed guard relay helps because | it is faster | *a bad draw happens only once | it is run by the project | it peels twice as many layers as the others do | You stop drawing again and again.
+C: [2] A mix that forwards messages at once, in the order they arrived, gives | perfect hiding | *no hiding at all | more hiding | hiding that grows with the number of people it serves | Order and timing still match.
+C: [2] Writing to the same friend every day | helps you | *narrows the suspects fast | changes nothing | makes each batch larger than the one before | Intersect the lists.
+C: [2] Cover traffic hides the pattern but costs | nothing | *bandwidth, all the time | the key | the right to use the network at all | You send when you have nothing to say.
+X: [2] Chance that an adversary with a share $f$ owns both ends of at least one of $m$ paths? (in f,m) = 1-(1-f^2)^m
+X: [2] Suspects left out of $n$ users after $k$ sightings of a batch that is a share $b$ of them? (in b,k,n) = n*b^k
+Q: [4] A journalist says: my messages are end-to-end encrypted, so my source is safe. What is wrong with that?
++ the content is hidden but who, when and how often is not :: metadata|who|when|how often|content
++ the pattern alone can point at the source :: pattern|times|correlat|intersect|repeat
++ an app used by very few people is itself a signal :: few|unusual|signal|stands out|crowd
++ what helps: padding, batching, delay, a large ordinary crowd, no habit :: pad|batch|delay|crowd|mix|habit
+A: Encryption hides the content, and leaves the metadata untouched: who talked to whom, and when. It does not hide that these two phones exchanged messages at nine in the evening, every evening, each time just before a story was published. The pattern of times, lengths and repetitions is often enough on its own, and if the source and the journalist are seen together even twice the list of possible sources collapses. It is worse if the app is unusual, because then using the app is already evidence. What helps is padding messages to a fixed size, delaying and batching them, sending dummy traffic, choosing a tool that millions of ordinary people use for ordinary reasons, and above all not repeating the same pattern.
+Q: [3] Why does a three-hop anonymity network keep the same first relay for months rather than choosing a fresh one each time?
++ every fresh draw is another chance of picking a hostile entry :: every|each|fresh|draw|another chance
++ over many paths the chance of being caught at least once approaches one :: over time|many|approaches|eventually|at least once
++ a fixed guard makes you either unlucky once or safe throughout :: fixed|once|either|safe|lucky
+A: If the entry relay is chosen afresh for every path, each choice is an independent chance of handing the entry to the adversary, and the chance of this happening at least once grows towards one as the paths pile up. Keeping one guard replaces that growing risk with a single draw: either the guard is hostile, which happens with the adversary's share of the network, or it is honest and no amount of later browsing can give him the entry. The expected harm is the same for the population, but it falls on a small unlucky minority instead of eventually on everybody.

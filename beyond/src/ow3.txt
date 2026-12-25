@@ -1,0 +1,175 @@
+== ow-6-1
+S: Window glass looks clear until you look along the edge of a pane, where it goes green. The glass of a telecommunications fibre is so clear that you could look through fifteen kilometres of it and still see half the light. Under every ocean lie threads of it, thinner than a hair, and nearly all the words, pictures and money of the world go through them. The physics is total reflection, which you met at the level of rays. At the level of waves it is a box with standing waves in it, and that is what decides how much a fibre can carry.
+<<<
+## What a fibre takes in
+!def Step-index fibre | A core of index $n_1$ inside a cladding of index $n_2<n_1$. Light that strikes the boundary beyond the critical angle cannot leave.
+!thm Numerical aperture | Light entering the flat end is trapped if it lies in a cone of half angle $\theta_a$ with $\sin\theta_a=\sqrt{n_1^2-n_2^2}\equiv\text{NA}$.
+### Worked example 1: the cone it accepts
+A fibre has $n_1=1.480$ and $n_2=1.465$. Find the numerical aperture and the half angle of the cone.
+Step 1. $\text{NA}=\sqrt{1.480^2-1.465^2}=\sqrt{0.0442}=0.210$.
+Step 2. $\theta_a=\arcsin(0.210)=12.1$ degrees.
+Step 3. The two indices differ by one per cent, and that one per cent is the whole trick. Make the difference larger and the fibre takes in more light but carries it worse, as the next example shows. Everything in a fibre is a bargain between those two.
+!def V number | $V=\frac{2\pi a}{\lambda}\text{NA}$, with $a$ the core radius. It counts how many half wavelengths fit across the core. The number of guided modes of a step-index fibre is about $V^2/2$; for $V<2.405$ only one survives.
+### Worked example 2: how many ways through
+A multimode fibre has a core 50 µm across and $\text{NA}=0.20$. How many modes at $\lambda=1.55$ µm? How small must a core be for one mode at $\text{NA}=0.12$ and $\lambda=1.31$ µm?
+Step 1. $V=\frac{2\pi(25)(0.20)}{1.55}=20.3$.
+Step 2. Modes: $\frac{V^2}{2}=205$, counting both polarisations.
+Step 3. Single mode: $a<\frac{2.405\lambda}{2\pi\,\text{NA}}=4.18$ µm, a core about 8.4 µm across. Inside the cable under the Atlantic the light runs in a channel eight micrometres wide, one tenth the width of a hair, for five thousand kilometres.
+!key A mode is a standing wave across the core that keeps its shape as it travels. Different modes travel at different speeds along the fibre. That, and not the glass, is what ruins a fat fibre.
+### Worked example 3: why a fat fibre is slow
+In a step-index fibre the steepest trapped ray zigzags, the straight one does not. With $\Delta=\frac{n_1-n_2}{n_1}=0.01$ and $n_1=1.48$, find the spread in arrival time per kilometre, and the fastest clean bit rate over 1 km.
+Step 1. The steepest ray travels a path longer by $1/\cos\theta_c=n_1/n_2$, so $\frac{\Delta\tau}{L}=\frac{n_1\Delta}{c}=\frac{1.48(0.01)}{3.00\times10^8}$ s per metre.
+Step 2. Per kilometre: $49.3$ ns.
+Step 3. Pulses must not overlap, so the bit time is about $2\Delta\tau$: $10.1$ Mbit per second over one kilometre. A grading of the index, parabolic from the middle outwards, lets the outer rays run through faster glass and cuts this by about $\Delta/8$, to under a nanosecond per kilometre. A single mode has no such spread at all, because there is nothing to race against.
+!fig {"t":"chart","x":[0.8,1.8],"y":[0,1.2],"lx":"wavelength in micrometres","ly":"dB per km","h":245,"xt":[[1.0,"1.0"],[1.31,"1.31"],[1.55,"1.55"]],"yt":[[0.2,"0.2"],[0.6,"0.6"],[1.0,"1.0"]],"c":[{"f":"1.0/x^4","col":"blue","dash":1,"lab":"scattering","at":1.02,"dx":34,"dy":-16},{"f":"0.000001*exp(7*x)","col":"red","dash":1,"lab":"absorption","at":1.72,"dx":-10,"dy":-46},{"f":"1.0/x^4 + 0.000001*exp(7*x)","col":"gold","lab":"what is left","at":1.3,"dx":30,"dy":-34}]} | Short waves are scattered by the frozen-in ripples of the glass, long ones are swallowed by the shaking of the bonds. Between them sits a window. The real curve also has a bump near 1.4 micrometres from water in the glass.
+## What the line loses
+!def Decibel | $\text{dB}=10\log_{10}\frac{P_0}{P}$. Losses in dB add; 3 dB is a half, 10 dB a tenth, 20 dB a hundredth.
+### Worked example 4: across an ocean
+The loss at 1.55 µm is 0.20 dB per km. How far until half the light is gone, and what would 10 000 km cost?
+Step 1. Half: 3.0 dB, so $\frac{3.0}{0.20}=15$ km.
+Step 2. Ten thousand kilometres: $2000$ dB, a factor of $10^{200}$. The Sun in its whole life does not emit $10^{200}$ photons of visible light, so no amount of power would do.
+Step 3. So the light is lifted back up on the way. Amplifiers stand about every 80 km, where the loss is 16 dB, a factor of $39.8$. A short length of fibre doped with erbium, pumped by a cheap diode, amplifies every channel at once without ever turning the light into electricity. That one trick, in 1987, is what made the modern internet affordable.
+!warn Decibels are logarithms. Twice the distance is twice the dB and the square of the loss factor, not twice the loss factor.
+## What smears a pulse
+!def Chromatic dispersion | $D=-\frac{\lambda}{c}\frac{d^2n}{d\lambda^2}$, measured in ps per nm per km. A pulse of width $\Delta\lambda$ spreads by $D\,\Delta\lambda\,L$. Silica has $D=0$ near 1.31 µm and about $+17$ ps nm$^{-1}$ km$^{-1}$ at 1.55 µm.
+### Worked example 5: the price of the good window
+A laser at 1.55 µm has a linewidth of 0.10 nm. How much does its pulse spread over 100 km, and how does that compare with a bit at 10 Gbit per second?
+Step 1. $\Delta\tau=17(0.10)(100)=170$ ps.
+Step 2. A bit slot at 10 Gbit per second is 100 ps. The pulse is already wider than its own slot.
+Step 3. Two ways out. Work at 1.31 µm, where $D=0$ but the loss is nearly twice as big; or stay at 1.55 µm and splice in a short length of fibre built with $D=-100$, which brings the fast colours back level with the slow ones. Dispersion, unlike loss, can be undone, because nothing has been thrown away.
+!note Material dispersion is not the whole of it. In a single-mode fibre part of the light runs in the cladding, and how much depends on the wavelength; shaping the index profile moves the zero of $D$ where one wants it.
+### Worked example 6: how much can one thread carry?
+Erbium amplifies from 1530 to 1565 nm. How wide is that in frequency, and what can a fibre carry if clever coding gets 4 bits per second out of each hertz?
+Step 1. $\nu=\frac c\lambda$: $\frac{3.00\times10^8}{1530\times10^{-9}}-\frac{3.00\times10^8}{1565\times10^{-9}}=4.39$ THz.
+Step 2. At 4 bits per hertz: $17.5$ Tbit per second, in one thread the width of a hair.
+Step 3. That is about two hundred and seventy million telephone calls at 64 kbit each. The band is cut into channels 50 or 100 GHz wide, each with its own laser, mixed in at one end and sorted out at the other. The honest unknown: nobody can say where the ceiling is. Fibres with several cores, or several spatial modes used on purpose, are being tried, and the engineering of keeping the modes apart is unfinished.
+### Going deeper: the man who said it was the dirt
+In 1966 Charles Kao and George Hockham, at Standard Telecommunication Laboratories in Harlow, published a paper on dielectric fibres for optical frequencies. The best glass then lost about 1000 dB per km, so after twenty metres only one part in a hundred was left. Everybody took that as a property of glass. Kao took samples apart and argued that the loss was not the glass at all but iron and other metals dissolved in it, and that pure fused silica should reach 20 dB per km, which would be enough for telephone traffic. It was a claim about chemistry made by a man working on waves, and it was unpopular. He spent years travelling to glassworks to ask them to try. In 1970 three researchers at Corning in New York, Robert Maurer, Donald Keck and Peter Schultz, grew silica from vapour instead of melting sand, doped it with titanium, and measured 17 dB per km. In 1988 the first transatlantic fibre cable, TAT-8, was switched on; it carried about forty thousand telephone calls, more than every copper cable before it put together. In 2009 Kao shared the Nobel Prize in Physics. By then he had Alzheimer's disease, and his wife Gwen spoke for him. The glass in the sea is now so clear that if the Pacific were made of it you could see the bottom.
+!exam Say which smearing you mean. Modal spread is geometry and lives only in multimode fibre; chromatic spread is the glass and lives in both; loss is a separate account, kept in dB.
+>>>
+F: \text{NA}=\sqrt{n_1^2-n_2^2} :: the cone of light a fibre end accepts
+F: V=\frac{2\pi a}{\lambda}\text{NA} :: how many modes fit: about V squared over two
+F: \frac{\Delta\tau}{L}=\frac{n_1\Delta}{c} :: the smearing of a step-index multimode fibre
+F: P=P_0\,10^{-\alpha L/10} :: what is left after a length of lossy line
+W: Reading the numerical aperture as an angle. It is the sine of the half angle.
+W: Adding loss factors instead of decibels, or doubling the factor when the length doubles.
+W: Thinking a single-mode fibre spreads nothing. The colours still arrive at different times.
+N: [2] Numerical aperture of a fibre with $n_1=1.500$, $n_2=1.480$? Give your answer to 3 significant figures. = 0.244131 ~ 0.0006
+N: [2] Half angle in degrees of the accepted cone for $\text{NA}=0.22$? Give your answer to 3 significant figures. = 12.709 ~ 0.06
+N: [2] $V$ for $a=4$ µm, $\text{NA}=0.12$, $\lambda=1.55$ µm? Give your answer to 3 significant figures. = 1.94576 ~ 0.006
+N: [2] About how many modes has a fibre with $V=30$? = 450 ~ 1.8
+N: [2] Largest single-mode core diameter in µm for $\text{NA}=0.12$ at $\lambda=1.55$ µm? Give your answer to 3 significant figures. = 9.88816 ~ 0.006
+N: [2] Loss in dB over 120 km at 0.20 dB per km? = 24 ~ 0.096
+N: [2] What fraction of the power is left after 24 dB? Give your answer to 3 significant figures. = 0.00398107 ~ 6e-06
+N: [2] Modal spread in ns over 2 km at 49.3 ns per km? = 98.7 ~ 0.39
+N: [2] One-way time in ms through 10 000 km of fibre with $n=1.468$? Give your answer to 3 significant figures. = 48.966 ~ 0.06
+C: [1] A fibre guides light because the core has | a larger radius | *a larger refractive index | a coating of silver round the outside | more colour | Total reflection needs the denser side.
+C: [2] Raising the index difference makes the fibre | dimmer and much harder to splice in the field | *take in more light but spread pulses more | single mode | shorter | The bargain of a fibre.
+C: [2] A single mode is reached when | the core is wide | *$V<2.405$ | the loss is small | the light is red | One standing wave across the core.
+C: [2] Modal spread is cut most cheaply by | a stronger laser at the sending end | *grading the index of the core | cooling the glass | a wider core | Outer rays then run in faster glass.
+C: [2] The minimum of loss near 1.55 µm lies between | the water dissolved in the glass and the metal left in it | *scattering at short waves and absorption at long ones | water and glass | core and cladding | A valley between two hills.
+C: [2] An erbium amplifier is used because it | is cheaper to run than any cooled copper repeater | *lifts every channel at once without electronics | needs no pump | removes dispersion | Light in, light out.
+C: [2] Chromatic spread can be undone later because | the fibre is short and the laser is very narrow | *no light has been lost, only delayed | the laser is narrow | amplifiers repair it | A delay can be reversed.
+X: [2] Find $V$ for core radius $a$, numerical aperture $n$ and wavelength $w$. (in a,n,w) = 2*pi*a*n/w
+X: [2] Power left from $p$ after $l$ km at $d$ dB per km? (in d,l,p) = p*10^(-d*l/10)
+Q: [4] A student proposes a cheap link: a red laser pointer and a fibre with a 200 µm core. Explain why the long-distance world uses a narrow core and 1.55 µm light instead.
++ modal spread in a fat core limits the bit rate :: modal|many modes|spread|zigzag
++ loss at red is far higher; the window is 1.55 :: loss|window|dB|1.55|infrared
++ single mode has no modal spread, only chromatic, which can be undone :: single mode|one mode|undo|compensat
++ erbium amplifiers only work in that band :: erbium|amplif|band
+A: A core of 200 micrometres carries thousands of modes, and they arrive at different times, so pulses overlap after a kilometre or two and the bit rate is stuck in the megabits. Red light is also scattered far more strongly, so the loss is several decibels per kilometre instead of 0.2, and no amount of power survives a long link. A narrow core carries one mode, so the only spread left is chromatic, and that can be undone with a length of fibre of opposite dispersion. The erbium amplifiers that make long links possible work near 1.55 micrometres, so the window chooses itself.
+Q: [3] A 400 km link is built with amplifiers every 80 km. Say what each amplifier does and does not fix, and what still has to be dealt with.
++ it restores power, 16 dB each span :: power|dB|restore|level
++ it adds noise, which builds up along the chain :: noise|spontaneous|signal to noise
++ dispersion accumulates and needs compensating fibre :: disperse|compensat|spread|smear
+A: Each amplifier puts back the 16 decibels lost in its span, so the power never falls to nothing. It does not clean the signal: each one adds spontaneous emission, and that noise adds up along the five spans, which is what finally limits the length. Chromatic spreading also accumulates over the whole 400 km, so lengths of fibre with the opposite dispersion are spliced in to bring the colours back together.
+
+
+== ow-6-2
+S: Put two good mirrors half a metre apart and send in a flash of light. It will still be bouncing between them five thousand round trips later, having travelled five kilometres inside a box you could carry. While it is in there it crosses whatever gas you have put in the box ten thousand times, which is how a sniffer finds one molecule in a thousand million. The same two mirrors, held still to a nanometre, turn a laser into the most exact thing people have ever built. All of it comes from adding up an infinite number of beams.
+<<<
+## Not two beams, but all of them
+!def Fabry-Perot | Two parallel mirrors of reflectance $R$ at a spacing $L$. Light goes in, bounces, and a little leaks out at each bounce. What you see is the sum of infinitely many beams, each one $\sqrt R$ weaker and $\delta=\frac{4\pi nL\cos\theta}{\lambda}$ further on in phase.
+!thm Airy | Summing the geometric series gives the transmission $T=\frac1{1+F\sin^2(\delta/2)}$ with the coefficient $F=\frac{4R}{(1-R)^2}$. It is 1 whenever $\delta$ is a multiple of $2\pi$, however good the mirrors.
+!key Two slits give $\cos^2$, a gentle ripple. An infinity of beams gives needles: broad dark stretches with sharp bright lines, and the better the mirrors the sharper.
+### Proof: how sharp the needles are
+Transmission is half when $F\sin^2(\delta/2)=1$. Near a peak $\sin(\delta/2)\approx\delta/2$ measured from the peak, so the half-power points are at $\delta=\pm2/\sqrt F$ and the full width is $4/\sqrt F$. Peaks are $2\pi$ apart in $\delta$, so the number of linewidths in one free spectral range is $\mathcal F=\frac{2\pi}{4/\sqrt F}=\frac{\pi\sqrt F}2=\frac{\pi\sqrt R}{1-R}$. That number is the finesse, and it depends on the mirrors alone, not on the spacing or the wavelength. $\blacksquare$
+### Worked example 1: a real cavity
+Two mirrors with $R=0.990$ stand 10.0 cm apart in air. Find the spacing of the resonances, the finesse, the width of one resonance, and the quality factor at 1064 nm.
+Step 1. Free spectral range $\frac c{2L}=\frac{2.998\times10^8}{0.200}=1.50$ GHz.
+Step 2. Finesse $\frac{\pi\sqrt{0.990}}{0.010}=313$.
+Step 3. Width $\frac{1.50\text{ GHz}}{313}=4.80$ MHz, and $Q=\frac\nu{\Delta\nu}=\frac{2.82\times10^{14}}{4.80\times10^6}=5.88\times10^{7}$. That is about sixty million, so the stored wave keeps its step for tens of millions of cycles. A good tuning fork manages a few thousand.
+!fig {"t":"chart","x":[0,2.4],"y":[0,1.15],"lx":"round-trip phase, in turns","ly":"what gets through","h":245,"xt":[[1,"1"],[2,"2"]],"yt":[[0.5,"half"],[1,"all"]],"c":[{"f":"1/(1+15*sin(3.14159265*x)^2)","col":"blue","lab":"R = 0.6","at":1.5,"dx":0,"dy":-20},{"f":"1/(1+360*sin(3.14159265*x)^2)","col":"red","lab":"R = 0.9","at":2.0,"dx":-26,"dy":-16}]} | Better mirrors do not change where the peaks are, only how narrow they are. The number of widths between two peaks is the finesse.
+### Worked example 2: what happens inside
+On resonance, how much power circulates between the mirrors compared with what goes in, and why does that matter?
+Step 1. In the steady state the power leaking out of each mirror must equal the power going in, and each mirror leaks a fraction $1-R$ of the circulating power: $\frac{P_{\text{circ}}}{P_{\text{in}}}\approx\frac1{1-R}=100$.
+Step 2. A laser of 10 W therefore puts a kilowatt onto a coating a few micrometres thick, which is why mirror coatings, not lasers, limit the big instruments.
+Step 3. Gravitational wave detectors use this twice over: the light in their arms is stored, so each photon measures the arm length thousands of times before it leaves. A cavity does not make energy. It only lets the same photons work for you again and again.
+### Worked example 3: let it ring down
+Mirrors with $R=0.99995$ stand 0.30 m apart. How long does the light stay, how far does it travel, and why is that a good way to measure a trace gas?
+Step 1. Each round trip of $\frac{2L}c$ loses $2(1-R)$, so $\tau=\frac L{c(1-R)}=20.0$ µs.
+Step 2. Distance travelled: $c\tau=6$ km inside a box of 30 cm.
+Step 3. Put a gas in the box and $\tau$ gets shorter. You measure a decay time, not a brightness, so it does not matter in the least how bright the laser was or how its power drifts. That is why ring-down spectrometers can see parts per thousand million of methane from a vehicle driving down a street.
+## Holding it still
+### Worked example 4: how still is still?
+The 10 cm cavity of example 1 must stay on resonance to within its linewidth. By how much may its length change?
+Step 1. The resonance condition $m\lambda=2L$ means $\frac{\Delta L}L=\frac{\Delta\nu}\nu$.
+Step 2. $\Delta L=0.100\times\frac{4.80\times10^6}{2.82\times10^{14}}=1.70$ nm, about five atoms.
+Step 3. Nothing stands that still by itself, so you do not try. The Pound-Drever-Hall method, published in 1983, puts radio sidebands on the laser and looks at the reflected light: the beat tells you at once which side of the resonance you are on, and a feedback loop pushes the laser frequency there a million times a second. Every optical clock and every gravitational wave detector runs on this.
+!warn Finesse and $Q$ are different numbers. Finesse counts round trips before the light leaks away; $Q$ counts cycles of the light wave. They differ by the number of wavelengths in the cavity.
+## A ruler made of light
+### Worked example 5: counting the uncountable
+A laser whose pulses come out every 4.0 ns is sent through a fibre that smears it into a rainbow. Its spectrum turns out to be a comb of lines spaced by the repetition rate, $\nu_m=mf_{\text{rep}}+f_0$. If $f_{\text{rep}}=250$ MHz, which tooth sits at 193 THz?
+Step 1. $m=\frac{1.93\times10^{14}}{2.50\times10^8}=7.72\times10^{5}$.
+Step 2. Counting electronics stops at a few tens of GHz, so an optical frequency of $2\times10^{14}$ Hz could never be counted directly. Here it is reduced to two radio numbers, $f_{\text{rep}}$ and the offset $f_0$, and one integer.
+Step 3. That is the frequency comb of Theodor Hänsch and John Hall, Nobel Prize 2005. Clocks built on it now keep time to a part in $10^{18}$, which is less than half a second of error over the whole age of the universe. We do not yet know what to do with all of it: such clocks already feel a height change of a centimetre through gravitational time dilation, which may become a way of mapping the shape of the Earth.
+### Worked example 6: a very narrow sieve
+A cavity 1.00 cm long with finesse 100 is used to look at 500 nm light. What resolving power does it have, and how does that compare with a good grating?
+Step 1. The order is $m=\frac{2L}\lambda=\frac{0.0200}{5.00\times10^{-7}}=40000$.
+Step 2. Resolving power $\frac\lambda{\Delta\lambda}=m\mathcal F=4\times10^{6}$.
+Step 3. A grating with $10^5$ lines used in second order gives $2\times10^5$, twenty times worse. The catch is the free spectral range: the cavity cannot tell one order from the next, so it is used after a grating, which says roughly where you are, not instead of one.
+### Worked example 7: a sieve for the fibre
+Make an etalon of glass ($n=1.45$) whose resonances sit 100 GHz apart, to pick one channel out of a fibre. How thick is it?
+Step 1. $L=\frac c{2n\,\Delta\nu}=\frac{2.998\times10^8}{2(1.45)(1.00\times10^{11})}=1.03$ mm.
+Step 2. A millimetre of glass with good coatings. The channel grid of the undersea cables is held by objects you could lose in a pocket.
+Step 3. Tilt it and $\cos\theta$ in the phase changes, so it tunes. Warm it and $n$ changes, so it drifts; such filters are held to a hundredth of a degree.
+### Going deeper: two men in Marseille, and what became of their instrument
+Charles Fabry and Alfred Perot began working together at Marseille in the 1890s, and in 1899 described the instrument that carries both their names: two half-silvered plates held apart by an invisible ring of quartz. Before it, interference meant two beams; they made all of them count. Within a few years it was the sharpest tool in physics. In 1913 Perot and Fabry, with the French metrologist Jean-René Benoît, used it to compare the standard metre bar in Sèvres with the wavelength of red cadmium light, work which eventually led to the metre being defined by light rather than by metal. In the same year Fabry and Henri Buisson pointed one at the sky and found that the ultraviolet from the Sun stops abruptly at a certain wavelength: they had measured the ozone layer, and could say how much ozone there was above their heads, in 1913. The instrument never went out of fashion. Astronomers put it in front of telescopes to map velocities across a galaxy; it sorts the channels in the cables under the sea; and in the arms of the gravitational wave detectors, four kilometres long, there is a pair of mirrors forming one Fabry-Perot cavity, storing the light while it measures a change of length a thousand times smaller than a proton.
+!exam Three numbers decide everything about a cavity: the free spectral range from the spacing, the finesse from the mirrors, and their quotient, the linewidth. Work them out in that order.
+>>>
+F: T=\frac1{1+F\sin^2(\delta/2)} :: the Airy shape, with F from the mirrors
+F: \mathcal F=\frac{\pi\sqrt R}{1-R} :: finesse: how many linewidths fit between peaks
+F: \Delta\nu_{\text{FSR}}=\frac c{2nL} :: the gap between resonances
+F: \nu_m=mf_{\text{rep}}+f_0 :: every tooth of a comb from two radio numbers
+W: Thinking two mirrors give two beams. The sum runs to infinity, and that is what makes the peaks sharp.
+W: Mixing finesse with the quality factor. One counts round trips, the other counts wave cycles.
+W: Saying a cavity amplifies. It stores, and the same light works many times.
+N: [2] Free spectral range in MHz of a cavity 25.0 cm long in air? Give your answer to 3 significant figures. = 599.6 ~ 0.6
+N: [2] Finesse for mirrors with $R=0.980$? Give your answer to 3 significant figures. = 155.501 ~ 0.6
+N: [2] Linewidth in MHz for that cavity and those mirrors? Give your answer to 3 significant figures. = 3.85593 ~ 0.006
+N: [2] The coefficient $F=\frac{4R}{(1-R)^2}$ for $R=0.900$? = 360 ~ 1.4
+N: [2] How many times does the power build up inside, for $R=0.995$? = 200 ~ 0.8
+N: [2] Ring-down time in µs for $L=0.30$ m and $R=0.99995$? Give your answer to 3 significant figures. = 20.0133 ~ 0.06
+N: [2] How many km does the light travel in that time? = 6 ~ 0.024
+N: [2] How many teeth has a comb of 100 MHz spacing below 384 THz? = 3840000 ~ 15000.0
+N: [2] Thickness in mm of a glass etalon ($n=1.45$) with a 50 GHz free spectral range? Give your answer to 3 significant figures. = 2.06759 ~ 0.006
+C: [1] The peaks of a Fabry-Perot are sharp because | the mirrors are small and perfectly flat | *very many beams are added | the light is red | the gap is wide | An infinite sum.
+C: [2] Doubling the spacing of the mirrors changes | the finesse of each coating | *the free spectral range | the reflectance | nothing | Finesse belongs to the mirrors.
+C: [2] A finesse of 300 means the linewidth is | 300 Hz | *the free spectral range over 300 | three hundred times the free range | unknown | One divides the other.
+C: [2] In ring-down measurement the quantity read off is | the brightness | *the decay time | the colour | the phase | So laser drift does not matter.
+C: [2] A cavity must be held still to about | the width of a human hair | *a few nanometres | a micron | a millimetre | The length sets the resonant frequency.
+C: [2] A frequency comb is useful because it | makes the light brighter and steadier than any other source | *turns an optical frequency into countable radio numbers | removes noise | widens lines | Counters stop at gigahertz.
+C: [2] Compared with a grating, a cavity has a higher resolving power but | costs much less to build and to align | *cannot tell one order from the next | needs no mirrors | sees no colour | Hence both are used together.
+X: [2] Free spectral range for speed $c$, index $n$ and spacing $l$? (in c,l,n) = c/(2*n*l)
+X: [2] Transmission with coefficient $f$ and half phase $p$? (in f,p) = 1/(1+f*(sin(p))^2)
+Q: [4] Explain why storing light between two mirrors helps a gravitational wave detector, and what it costs.
++ each photon measures the arm many times, so the phase shift builds up :: many times|again|build|store|phase
++ the effective path is the arm length times about the finesse :: finesse|effective|times longer
++ the circulating power is far above the laser power, which heats the coatings :: circulat|power|heat|coating
++ the cavity must be held on resonance, so it has to be locked :: lock|resonance|held|control
+A: A photon that bounces thousands of times samples the change in arm length thousands of times, so the phase shift it carries out is that much larger and the detector reaches a smaller strain. The effective path is roughly the arm length multiplied by the finesse, which turns four kilometres into hundreds. The price is that the power circulating between the mirrors is hundreds of times the laser power, so the coatings heat and distort, and the cavity only works on resonance, which means a control loop must hold the mirrors there all the time.
+Q: [3] Why does a ring-down spectrometer beat a simple absorption cell of the same size?
++ the path is multiplied by thousands of bounces :: path|bounce|thousand|longer
++ a time is measured, not an intensity, so source drift cancels :: time|decay|drift|intensity
++ it detects very weak absorption, parts per thousand million :: weak|trace|ppb|sensitive
+A: In a cell 30 cm long the light passes the gas once, so a weak absorber changes the brightness by far too little to see. Between two very good mirrors the same light passes the gas thousands of times, so the effective path is kilometres. What is measured is the time for the stored light to decay, and a time does not care how bright or how steady the laser was, so slow drifts cancel instead of masquerading as absorption. Together these let such an instrument see trace gases at parts per thousand million.

@@ -1,0 +1,514 @@
+{
+ "part": "linalg-c",
+ "films": [
+  {
+   "lecture": "la-8-1",
+   "title": "Chains behind a repeated eigenvalue",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Chains behind a repeated eigenvalue",
+     "sub": "When a matrix has too few eigenvectors",
+     "t": "plane",
+     "u": 70,
+     "ox": 660,
+     "oy": 300,
+     "m": [
+      2,
+      1,
+      0,
+      2
+     ],
+     "eig": true,
+     "say": "Set the damper on a door closer just right and the door shuts as fast as it can without slamming. Work out the motion and something odd turns up: an answer with a lonely t sitting in front of the exponential. Nothing in the equation had a t in it. So where did it come from?"
+    },
+    {
+     "kind": "la",
+     "h": "Only one straight road",
+     "t": "plane",
+     "u": 70,
+     "m": [
+      2,
+      1,
+      0,
+      2
+     ],
+     "eig": true,
+     "side": [
+      "$\\lambda=2$ twice",
+      "Only one line stays put",
+      "$\\dim\\operatorname{Nul}(A-2I)=1$"
+     ],
+     "sat": [
+      1,
+      2,
+      4
+     ],
+     "say": "Watch what this matrix does to the plane. Everything is stretched by two, and then pushed sideways. Hunt for directions that stay on their own line and you find exactly one. The characteristic polynomial says the eigenvalue comes twice, but there is only one eigenvector to go with it. No cleverness will produce a second."
+    },
+    {
+     "kind": "equation",
+     "h": "Count the eigenvectors, not the roots",
+     "lines": [
+      "(A-\\lambda I)^m\\mathbf v=\\mathbf 0",
+      "d_k=\\dim\\operatorname{Nul}(A-\\lambda I)^k,\\qquad d_1\\le d_2\\le\\cdots"
+     ],
+     "say": "So loosen the definition. Ask for vectors that die after you apply the thing a few times, rather than just once. Those null spaces grow as you take more powers, and then they stop growing. Where they stop is the multiplicity. Those numbers are going to tell us everything."
+    },
+    {
+     "kind": "la",
+     "h": "The best you can do",
+     "t": "mat",
+     "M": [
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       0,
+       2
+      ]
+     ],
+     "x": 120,
+     "y": 190,
+     "s": 50,
+     "side": [
+      "$\\lambda$ down the diagonal",
+      "ones just above it",
+      "$A\\mathbf v_2=2\\mathbf v_2+\\mathbf v_1$"
+     ],
+     "sat": [
+      1,
+      2,
+      4
+     ],
+     "say": "Here is the shape you end up with. Twos down the diagonal, and ones just above them. It is nearly diagonal, and those little ones are the whole story. The first basis vector is a real eigenvector. Each one after it is sent to two of itself, plus the one before."
+    },
+    {
+     "kind": "equation",
+     "h": "A chain, built downwards",
+     "lines": [
+      "(A-\\lambda I)\\mathbf v_1=\\mathbf 0,\\qquad(A-\\lambda I)\\mathbf v_j=\\mathbf v_{j-1}",
+      "A=PJP^{-1}"
+     ],
+     "say": "Think of it as a chain. Each vector is sent to the one below it, and the bottom one is sent to zero. Build it from the top downwards, always. Pick the top vector first and multiply your way down. Start from an eigenvector and work upwards and you will usually find there is no solution at all."
+    },
+    {
+     "kind": "equation",
+     "h": "A three by three that refuses",
+     "lines": [
+      "A=\\begin{pmatrix}3&1&0\\\\-1&1&0\\\\0&0&2\\end{pmatrix},\\qquad(\\lambda-2)^3",
+      "\\operatorname{rank}(A-2I)=1\\Rightarrow d_1=2:\\ \\text{blocks }2+1",
+      "\\mathbf v_2=(1,0,0),\\quad\\mathbf v_1=(A-2I)\\mathbf v_2=(1,-1,0)"
+     ],
+     "say": "Let's do one. The eigenvalue two, three times over. Take two off the diagonal and what is left has rank one, so there are two eigenvectors, which means two blocks. Their sizes add to three, so they can only be two and one. Then pick a vector that is not an eigenvector, multiply once, and the chain is finished."
+    },
+    {
+     "k": "q",
+     "q": "A $5\\times5$ matrix has one eigenvalue and a three dimensional eigenspace. How many Jordan blocks?",
+     "o": [
+      "$2$",
+      "$3$",
+      "$5$"
+     ],
+     "c": 1,
+     "a": "$3$",
+     "w": [
+      "each block gives exactly one eigenvector",
+      "so the number of blocks is $d_1$"
+     ],
+     "qn": "A five by five matrix has one eigenvalue, and its eigenspace is three dimensional. How many Jordan blocks are there?",
+     "an": "Three. Every block contributes exactly one eigenvector, so counting blocks is the same as measuring the eigenspace. Their sizes still have to add to five."
+    },
+    {
+     "kind": "equation",
+     "h": "Sizes, from the ranks alone",
+     "lines": [
+      "\\#\\{\\text{blocks of size}\\ge k\\}=d_k-d_{k-1}",
+      "d=(2,4,5,6)\\ \\Rightarrow\\ 2,\\,2,\\,1,\\,1\\ \\Rightarrow\\ J_4\\oplus J_2"
+     ],
+     "say": "And you need no vectors at all if you only want the shape. Take the nullities, and the jumps between them count the blocks of each size. Here the nullities are two, four, five and six. So there are two blocks, both of them at least two long, and one reaching all the way up to four."
+    },
+    {
+     "kind": "la",
+     "h": "Same rank, different matrix",
+     "items": [
+      {
+       "t": "mat",
+       "M": [
+        [
+         0,
+         1,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0,
+         1
+        ],
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ],
+       "x": 40,
+       "y": 200,
+       "s": 30
+      },
+      {
+       "t": "mat",
+       "M": [
+        [
+         0,
+         1,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1,
+         0
+        ],
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ],
+       "x": 280,
+       "y": 200,
+       "s": 30
+      }
+     ],
+     "side": [
+      "both: $\\lambda=0$ four times",
+      "both: rank $2$",
+      "$B^2=O$, but $\\operatorname{rank}C^2=1$"
+     ],
+     "sat": [
+      1,
+      2,
+      4
+     ],
+     "say": "Here are two matrices. Same size, same eigenvalue four times over, same rank. Are they the same map in different coordinates? Square them and you can tell. One dies completely, the other does not. So the characteristic polynomial and the rank together are still not enough, and that is exactly why the Jordan form is worth having."
+    },
+    {
+     "kind": "equation",
+     "h": "The quickest test there is",
+     "lines": [
+      "m(\\lambda)=\\prod_i(\\lambda-\\lambda_i)^{s_i}",
+      "P^2=P\\Rightarrow m\\mid\\lambda^2-\\lambda\\Rightarrow\\text{diagonalisable}"
+     ],
+     "say": "There is a shortcut. The smallest polynomial that kills the matrix carries, for each eigenvalue, the size of its largest block as the power. So no repeated root means every block has size one, and the matrix is diagonalisable. A projection squares to itself, so it passes without any work at all."
+    },
+    {
+     "k": "q",
+     "q": "A matrix satisfies $A^2=A$. Is it diagonalisable?",
+     "o": [
+      "Never",
+      "Always",
+      "Only if it is invertible"
+     ],
+     "c": 1,
+     "a": "Always",
+     "w": [
+      "$m(\\lambda)\\mid\\lambda^2-\\lambda=\\lambda(\\lambda-1)$",
+      "no repeated root, so every block has size one"
+     ],
+     "qn": "A matrix squares to itself. Is it diagonalisable?",
+     "an": "Always. Its minimal polynomial divides lambda times lambda minus one, which has no repeated root, so every block has size one."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "Count eigenvectors, not roots",
+      "Chains: $(A-\\lambda I)\\mathbf v_j=\\mathbf v_{j-1}$",
+      "Block sizes from $d_k-d_{k-1}$",
+      "Diagonalisable exactly when $m$ has no repeated root"
+     ],
+     "say": "Okay, let's put it together. A repeated eigenvalue proves nothing on its own, so go and count the eigenvectors. When there are too few, the matrix breaks into chains, and the nullities tell you how long each chain is. Next time we will see what all this machinery is actually for."
+    }
+   ]
+  },
+  {
+   "lecture": "la-8-2",
+   "title": "Powers, exponentials and resonance",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Powers, exponentials and resonance",
+     "sub": "What the Jordan form is for",
+     "t": "flow2",
+     "m": [
+      -0.4,
+      1,
+      0,
+      -0.4
+     ],
+     "x": 380,
+     "y": 0,
+     "w": 580,
+     "hh": 540,
+     "u": 80,
+     "ox": 670,
+     "oy": 300,
+     "say": "Push a swing at exactly its own rhythm and it does not settle at some comfortable size. It grows, and it grows in a straight line: one more handspan every push. Push at any other rhythm and it wobbles between limits for ever. That difference is two eigenvalues colliding, and a Jordan block doing its work."
+    },
+    {
+     "kind": "equation",
+     "h": "Split the block in two",
+     "lines": [
+      "J=\\lambda I+N,\\qquad N^m=O",
+      "J^k=\\sum_{j=0}^{m-1}\\binom kj\\lambda^{k-j}N^j"
+     ],
+     "say": "The trick is to split the block in two. A multiple of the identity, plus a thing with ones above the diagonal. Those two commute, so the binomial theorem works exactly as it does for numbers. And the second part vanishes after a few powers, so the sum stops, however large the power gets."
+    },
+    {
+     "kind": "la",
+     "h": "What a power looks like",
+     "items": [
+      {
+       "t": "mat",
+       "M": [
+        [
+         2,
+         1,
+         0
+        ],
+        [
+         0,
+         2,
+         1
+        ],
+        [
+         0,
+         0,
+         2
+        ]
+       ],
+       "x": 60,
+       "y": 210,
+       "s": 40
+      },
+      {
+       "t": "mat",
+       "M": [
+        [
+         64,
+         192,
+         240
+        ],
+        [
+         0,
+         64,
+         192
+        ],
+        [
+         0,
+         0,
+         64
+        ]
+       ],
+       "x": 290,
+       "y": 210,
+       "s": 40
+      }
+     ],
+     "side": [
+      "$J=J_3(2)$",
+      "next to the diagonal: $\\binom61\\lambda^5$",
+      "the corner: $\\binom62\\lambda^4$"
+     ],
+     "sat": [
+      1,
+      3,
+      4
+     ],
+     "say": "Take a block of size three with a two on the diagonal, and raise it to the sixth power. The diagonal does just what you expect. But look at the corners. The entry beside the diagonal picks up a factor of six, and the top right one picks up fifteen. Those are binomial coefficients."
+    },
+    {
+     "kind": "la",
+     "h": 230,
+     "t": "bars",
+     "x": 40,
+     "y": 170,
+     "w": 460,
+     "vs": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       7.3,
+       19.4,
+       28.5,
+       22.8,
+       10.7
+      ]
+     ],
+     "wait": 0.8,
+     "per": 2.4,
+     "labs": [
+      "k = 5",
+      "k = 10",
+      "k = 19",
+      "k = 30",
+      "k = 45"
+     ],
+     "cols": [
+      "gold"
+     ],
+     "max": 32,
+     "dp": 1,
+     "side": [
+      "$J_3(0.9)$: every entry tends to $0$",
+      "the peak is near $k=19$",
+      "almost thirty times its start"
+     ],
+     "sat": [
+      2,
+      4,
+      5
+     ],
+     "say": "Here is why that matters. Take a block of size three with nought point nine on the diagonal. Every eigenvalue is inside the unit circle, so in the end everything dies away. But watch what happens on the way. It climbs to nearly thirty times where it started, around step nineteen, and only then turns round. Engineers call that transient growth."
+    },
+    {
+     "kind": "equation",
+     "h": "The exponential stops too",
+     "lines": [
+      "\\mathrm{e}^{Jt}=\\mathrm{e}^{\\lambda t}\\left(I+tN+\\tfrac{t^2}{2!}N^2+\\cdots+\\tfrac{t^{m-1}}{(m-1)!}N^{m-1}\\right)"
+     ],
+     "say": "The same thing happens with the exponential, which is what you need for differential equations. The series stops after a few terms again. And read what it is telling you. A block gives the usual exponential, multiplied by polynomials in time whose degree is one less than the size of the block."
+    },
+    {
+     "kind": "equation",
+     "h": "Where critical damping comes from",
+     "lines": [
+      "x''+2\\omega x'+\\omega^2x=0,\\qquad(\\lambda+\\omega)^2=0",
+      "x=t\\mathrm{e}^{-4t},\\qquad x_{\\max}=\\tfrac14\\mathrm{e}^{-1}=0.0920\\ \\text{m}"
+     ],
+     "say": "Back to the door. At exactly the right damping the characteristic equation has a double root, so the matrix keeps one eigenvector and a block of size two. That is where the lonely t came from. Start the door moving at one metre per second and it swings about nine centimetres, then comes quietly back."
+    },
+    {
+     "k": "q",
+     "q": "Eigenvalues $\\pm\\mathrm i$, each with a block of size $2$. The solutions are",
+     "o": [
+      "bounded and oscillating",
+      "growing like $t$",
+      "decaying"
+     ],
+     "c": 1,
+     "a": "growing like $t$",
+     "w": [
+      "$\\mathrm{e}^{\\mathrm it}(I+tN)$",
+      "the oscillation keeps its rhythm, the envelope climbs"
+     ],
+     "qn": "Imagine eigenvalues plus and minus i, each with a block of size two. What do the solutions do?",
+     "an": "They grow like time. The block puts a factor of t in front of the oscillation, so the envelope climbs steadily. That is resonance."
+    },
+    {
+     "kind": "la",
+     "h": 540,
+     "t": "flow2",
+     "m": [
+      -0.4,
+      1,
+      0,
+      -0.4
+     ],
+     "x": 0,
+     "y": 0,
+     "w": 600,
+     "u": 90,
+     "eig": true,
+     "side": [
+      "one eigendirection only",
+      "paths lean across before dying",
+      "$\\mathrm{e}^{\\lambda t}(\\mathbf v_2+t\\mathbf v_1)$"
+     ],
+     "sat": [
+      1,
+      2,
+      3
+     ],
+     "say": "Here is the whole thing as a picture. Every arrow is a velocity, and the paths are the solutions. There is a single straight road, the one eigendirection. Everything else leans across it before it dies away. A diagonalisable matrix never does that: its paths keep to their own directions."
+    },
+    {
+     "kind": "equation",
+     "h": "When does everything die away?",
+     "lines": [
+      "\\mathbf x'=A\\mathbf x\\to\\mathbf 0\\iff\\operatorname{Re}\\lambda<0\\ \\text{for every }\\lambda",
+      "\\text{bounded}\\iff\\operatorname{Re}\\lambda\\le0,\\ \\text{with size }1\\text{ blocks when }\\operatorname{Re}\\lambda=0"
+     ],
+     "say": "For dying away, the blocks do not matter at all, because an exponential beats any polynomial. Negative real parts and you are safe. It is right on the boundary that the blocks decide. A zero eigenvalue with single blocks drifts to a steady value; with a block of size two it walks off to infinity."
+    },
+    {
+     "kind": "equation",
+     "h": "Why no computer finds it",
+     "lines": [
+      "\\begin{pmatrix}2&1\\\\\\varepsilon&2\\end{pmatrix}:\\qquad\\lambda=2\\pm\\sqrt\\varepsilon",
+      "\\text{a block of size }n:\\quad\\lambda\\mapsto\\lambda\\pm\\varepsilon^{1/n}"
+     ],
+     "say": "Now the bad news. Nudge the bottom left corner by a hair and the double eigenvalue splits in two, so the Jordan form jumps from one block to a pair of them. For a big block the shift is a high root of the nudge, which makes it enormous. No machine working to fifteen decimal places can decide this."
+    },
+    {
+     "k": "q",
+     "q": "Perturb a $10\\times10$ Jordan block by $10^{-16}$. Its eigenvalues move by about",
+     "o": [
+      "$10^{-16}$",
+      "$10^{-8}$",
+      "$0.025$"
+     ],
+     "c": 2,
+     "a": "$0.025$",
+     "w": [
+      "the shift is $\\varepsilon^{1/n}$",
+      "$(10^{-16})^{1/10}=10^{-1.6}$"
+     ],
+     "qn": "Perturb a ten by ten Jordan block by a rounding error. By roughly how much do its eigenvalues move?",
+     "an": "By about two and a half per cent. The shift is the tenth root of the nudge, and the tenth root of ten to the minus sixteen is around nought point nought two five."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "$J=\\lambda I+N$, and every sum stops",
+      "A block adds factors of $k$, or of $t$",
+      "Eigenvalues for the long run, blocks for the first steps",
+      "Real data: use the Schur form $A=QTQ^{*}$"
+     ],
+     "say": "Let's put it together. Split the block into a diagonal part and a shifting part, and everything becomes a short sum. The extra factors of time are the fingerprint of a block, and they are what makes a swing grow and a door close so neatly. Eigenvalues tell you about for ever. Blocks tell you about tomorrow."
+    }
+   ]
+  }
+ ]
+}
