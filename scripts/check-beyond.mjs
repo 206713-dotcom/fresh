@@ -6,6 +6,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { counts } from './beyond-counts.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url)), B = path.join(root, 'beyond');
 const require = createRequire(import.meta.url);
@@ -181,6 +182,8 @@ for (const [c, p] of partsOf) {
 
 // the opening puzzles of the older lectures
 { const w = {}; new Function('window', readFileSync(path.join(B, 'js/guess.js'), 'utf8'))(w); for (const [k, q] of Object.entries(w.BGUESS)) if (!BY.has(k)) note(`js/guess.js: no lecture ${k}`); else if (q.o.length < 3 || new Set(q.o).size < q.o.length || !q.o[q.a] || !q.y) note(`js/guess.js ${k}: needs three or more different answers and a reason`); }
+// the numbers on the home page and the course cards
+if (JSON.stringify(counts()) !== readFileSync(path.join(B, 'data/counts.json'), 'utf8').trim()) note('data/counts.json is out of date: run node scripts/beyond-counts.mjs');
 if (problems.length) { console.log(problems.join('\n')); console.log(`\n${problems.length} problem${problems.length === 1 ? '' : 's'}.`); process.exit(1); }
 console.log(`Checked ${stats.lectures} lectures (${stats.q} questions: ${stats.c} C, ${stats.n} N, ${stats.x} X, ${stats.m || 0} M, ${stats.w} Q) and ${stats.films} films (${stats.scenes} scenes).`);
 notices.forEach(n => console.log('Note: ' + n));
