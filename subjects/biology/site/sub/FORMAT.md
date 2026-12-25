@@ -96,6 +96,9 @@ About **6 per topic**, mixing Core and Extended (`tier`), covering every subtopi
     of that diagram (case-insensitive, as labels.mjs prints it); those labels are shown as the letters and every
     other label is hidden, so the question can ask the student to identify, name or describe A, B, C. Only
     letter real structures (not arrows' notes like "stops backflow"). Use `"letters": {}` to show it with no labels.
+    A hidden label takes its line and its empty box with it. `keep` (optional): labels left as they are, where the
+    question makes no sense without them ("Stem", "Root", a graph's axes), never one that gives an answer away.
+    `crop` (optional): `[x, y, width, height]` in the drawing's own units, to show only the part the question is about.
   - `table`: `headers` and `rows` (strings), in exam style: headings with units after a slash (`Time / min`).
   - `graph`: `type` `line` or `bar`; numeric axes for line (`min`, `max`, `step`); for `bar` give `x.categories`
     and points as `[categoryIndex, value]`. 1–3 series; realistic, internally consistent data.
@@ -135,8 +138,8 @@ About **35–60 per topic**, spread over every subtopic (`sub`). Short, one fact
 
 ## asks.json and where.json
 
-A lesson opens one part at a time (`site/parts.js`): each `##` section of the notes is a part, with its own diagrams.
-- `asks.json`: subtopic -> `##` heading (without `[Extended]`) -> the question that ends that part: the id of a
+A lesson is one page: each `##` section of the notes with its own diagrams, then the tables, questions and cards.
+- `asks.json`: subtopic -> `##` heading (without `[Extended]`) -> the question that ends that section: the id of a
   multiple-choice question of the lesson, or `c:` and the front of one of its cards to say from memory. A section on
   Core content takes a Core question. Renaming a heading needs the same change here.
 - `where.json`: several subtopics can share an old lesson (`from`), so its diagrams (`art:`, `vis:`, `dia:`), tables
