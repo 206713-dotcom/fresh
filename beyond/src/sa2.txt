@@ -180,3 +180,171 @@ Q: [3] In a hospital, patients with a broken leg have less flu than patients wit
 + hospital is a common effect of both :: common effect|collider|both
 + those without a broken leg must have something else, often flu :: something else|other|without
 A: No. A broken leg and flu are both reasons to be in hospital, so being there is a common effect. A patient without a broken leg must have another reason to be there, and that is often flu. In the whole city there need be no connection at all. Looking only inside the hospital has made one.
+
+== sa-5-1
+S: On Monday 100 people visit a page, on Tuesday 104, on Wednesday 97. What on Thursday? With numbers in a row there is something that the usual formulas do not know: today knows about yesterday. If one forgets this one finds trends where there are none, believes in connections between storks and babies, and is a hundred times too sure. If one uses it one can forecast. How far? That, too, can be reckoned.
+<<<
+## Today knows about yesterday
+!def Autocorrelation | $r_k$: the correlation of the series with itself, $k$ steps later. $r_1$ near 1: it changes slowly. $r_7$ high for daily data: a weekly pattern.
+### Worked example 1: a hundred numbers, how many opinions?
+100 daily temperatures with $r_k=0.8^k$. How exact is the mean?
+Step 1. If they were independent: $\frac\sigma{\sqrt{100}}=0.1\sigma$.
+Step 2. Neighbours nearly say the same. As many independent values as $n_{\text{eff}}\approx n\,\frac{1-r}{1+r}=100\cdot\frac{0.2}{1.8}=11.1$.
+Step 3. So the error is $\frac\sigma{\sqrt{11.1}}=0.30\sigma$: three times as large. Whoever forgets this finds everything "significant".
+## Three simple forecasters
+!def The bar to jump over | **Naive**: tomorrow = today. **Seasonal**: as a week ago. **Mean**. A method that does not beat these is worth nothing, no matter how clever it looks.
+!def Exponential smoothing | $s_t=\alpha x_t+(1-\alpha)s_{t-1}$. The weights fall like $(1-\alpha)^k$: the past fades.
+### Worked example 2: smooth by hand
+Sales 20, 24, 22, 30, $\alpha=0.5$, start $s=20$. Forecast?
+Step 1. $s=20$; then $22$; then $22$; then $26$.
+Step 2. Forecast for the next day: 26. (Naive: 30. Mean: 24.)
+Step 3. $\alpha$ large: quick and nervous. Small: calm and late. One chooses it by trying out which would have had the smallest error **so far**.
+!thm AR(1) | $x_t-\mu=\varphi\,(x_{t-1}-\mu)+\varepsilon_t$. Forecast for $h$ steps: $\mu+\varphi^h(x_t-\mu)$, error variance $\sigma^2\frac{1-\varphi^{2h}}{1-\varphi^2}$.
+### Worked example 3: how far can one see?
+Temperature, mean 15 °C, $\varphi=0.7$, $\sigma=2$. Today 25 °C. Forecast for 1, 3, 10 days?
+Step 1. $15+0.7\cdot10=22$; $15+0.343\cdot10=18.4$; $15+0.028\cdot10=15.3$.
+Step 2. Error: 2.0; $2\sqrt{\frac{1-0.118}{0.51}}=2.63$; $2.80$.
+Step 3. After ten days the best forecast is the mean, and its error the usual spread: one knows nothing more. **Every** forecast has such a horizon. For weather it is about two weeks.
+!fig {"t":"chart","x":[0,16.5],"y":[8,29],"lx":"days ahead","ly":"°C","h":250,"xt":[[5,"5"],[10,"10"],[15,"15"]],"yt":[[15,"15"],[25,"25"]],"c":[{"f":"15+10*exp(-0.35667*x)","col":"red","from":0,"to":15.5},{"f":"15+10*exp(-0.35667*x)+3.92*sqrt((1-exp(-0.71335*x))/0.51)","col":"dim","from":0.01,"to":15.5,"dash":1},{"f":"15+10*exp(-0.35667*x)-3.92*sqrt((1-exp(-0.71335*x))/0.51)","col":"dim","from":0.01,"to":15.5,"dash":1}],"pts":[{"x":0,"y":25,"col":"gold","lab":"today","dx":8,"dy":-24}]} | The forecast runs back to the mean, the band opens to the usual spread. An honest forecast shows both.
+## The drunkard and the trend
+### Worked example 4: a trend out of nothing
+$x_t=x_{t-1}+\varepsilon_t$: a random walk ($\varphi=1$). After 100 steps with $\sigma=1$: how far away on average?
+Step 1. The variance adds up: $\sqrt{100}=10$.
+Step 2. No mean to go back to. The best forecast: today's value, for all time. The error grows as $\sqrt h$.
+Step 3. Fit a line to such a walk and in most cases it looks "highly significant". Share prices are nearly like this. Look at the **steps** instead: is their mean other than 0?
+### Worked example 5: storks and babies
+Two independent random walks of 100 steps. How often does the usual test at 5% find a correlation?
+Step 1. If the values were independent: in 5 of 100 cases.
+Step 2. Granger and Newbold tried it in 1974: in about **three quarters** of all cases. Udny Yule had asked in 1926 why one sometimes gets nonsense correlations: marriages in church and deaths in England fell together for 45 years, $r=0.95$.
+Step 3. Medicine: correlate the **changes** from year to year. If cause and effect are at work it is still seen there. If it was only two trends, it vanishes.
+## Take it apart
+### Worked example 6: ice cream in winter
+Sales by quarter: 40, 100, 140, 60; 48, 120, 168, 72. Growth? And is 72 good or bad?
+Step 1. Year on year: $\frac{48}{40}=1.2$, the same for all: +20% a year.
+Step 2. Season: share of the mean of the year (85): 0.47, 1.18, 1.65, 0.71.
+Step 3. $\frac{72}{0.706}=102$: seasonally adjusted that is as good as the summer. The newspaper writes: "Collapse after the third quarter!" Always compare with the same season.
+### Worked example 7: was it the law?
+Accidents: 50, 52, 47, 51, 49 a month, then a new law: 41, 44, 40. Effect?
+Step 1. Mean before 49.8, after 41.7: down by 8.1, 16%.
+Step 2. Counts spread like $\sqrt{50}=7$. Mean of three: $4.08$, of five: 3.2. Together 5.2.
+Step 3. $\frac{8.1}{5.2}=1.6$: a hint, no more. And one asks: was the law made **because** of a bad month (then it falls by itself)? Did it fall where there was no law, too? Without a comparison one knows little.
+### Going deeper: Admiral FitzRoy's word
+In October 1859 the steamer Royal Charter broke up in a storm off Wales; some 450 people drowned. Robert FitzRoy, who had been the captain of the Beagle with the young Darwin on board, had telegraphs put up along the coast and collected the pressure and wind of the morning. From this he wrote what would come. For it he made up a word: **forecast**. "Prophecies or predictions they are not." From 1 August 1861 it stood in The Times. When it was wrong people laughed. Members of parliament asked about the cost. Scientists said it had no theory. Fishermen on the other hand lived by it, and shipowners complained that the boats stayed in harbour. In 1865 FitzRoy, ill, in debt and worn out, died. A commission found that his forecasts had no scientific basis, and they were stopped. The fishermen protested until the storm warnings came back. Today the forecast for five days is as good as that for three was around 1990: a day gained every ten years, since better measurements, more computing and above all honest checking go on. Of all forecasters in the world the weather people are the best, for they learn every evening whether they were right. Since 2002 a sea area to the west of the Channel has been called FitzRoy.
+!exam First plot. Then: trend, season, rest. Name the simple forecaster that yours has to beat. And never give a forecast without a band.
+>>>
+F: n_{\text{eff}}\approx n\,\frac{1-r_1}{1+r_1} :: how many independent values a series is worth
+F: \hat x_{t+h}=\mu+\varphi^h(x_t-\mu) :: AR(1): back to the mean
+F: s_t=\alpha x_t+(1-\alpha)s_{t-1} :: exponential smoothing
+W: Correlating two series that both grow. Almost everything grows.
+W: Testing a forecaster on the data from which it was built. Hold back the **last** part, not a random part.
+W: "The model fits the past perfectly." So does a string.
+N: [2] $n=200$, $r_1=0.6$. How many independent values is that worth? = 50 ~ 0.2
+N: [2] $\alpha=0.2$, old value 50, new observation 60. New smoothed value? = 52 ~ 0.21
+N: [2] AR(1), mean 100, $\varphi=0.5$, today 140. Forecast for 2 steps? = 110 ~ 0.44
+N: [2] AR(1), $\sigma=3$, $\varphi=0.8$. The usual spread in the long run? = 5 ~ 0.02
+N: [2] A random walk with steps of 2 (standard deviation). How far does it stray in 25 steps? = 10 ~ 0.04
+N: [2] Sales of a December 180, season factor 1.5. Seasonally adjusted? = 120 ~ 0.48
+N: [2] Quarters 30, 50, 80, 40. Season factor of the third? = 1.6 ~ 0.0064
+N: [2] With $\alpha=0.3$: how many per cent weight has the observation of three steps before the latest? Give your answer to 3 significant figures. = 10.29 ~ 0.06
+N: [2] After how many steps has $\varphi=0.9$ forgotten half of a deviation? Give your answer to 3 significant figures. = 6.57881 ~ 0.006
+C: [1] The naive forecast is | zero | *the last value | the mean | the highest value | Tomorrow like today.
+C: [2] High autocorrelation makes the mean of $n$ values | more exact | *less exact than for independent ones | no different | wrong | Neighbours repeat each other.
+C: [2] The long-range forecast of an AR(1) with $|\varphi|<1$ goes to | zero | *the mean | infinity | today's value | It forgets.
+C: [2] Two independent random walks are often highly correlated because | they influence each other | *both drift about slowly | they are long | chance is rare | Nonsense correlation.
+C: [2] A large $\alpha$ in smoothing means | calm | *quick reaction and more noise | no reaction | a trend | The newest value counts most.
+C: [2] To test a forecasting method one holds back | random points | *the latest stretch of time | the first days | nothing | In life one does not know the future either.
+C: [2] Seasonal adjustment serves to | hide bad months | *compare months with each other fairly | raise sales | find the cause | Winter with summer.
+X: [2] AR(1) with mean $m$: forecast for $h$ steps from today's $x$, with $p=\varphi$? (in m,p,h,x) = m+p^h*(x-m)
+X: [2] Standard deviation of a random walk after $n$ steps of size $s$? (in n,s) = s*n^(1/2)
+Q: [4] In a country the number of televisions and life expectancy both rose for forty years, r = 0.97. What do you say?
++ both have a trend, correlation automatic :: trend|both rose|both grow|time
++ values not independent, test useless :: independent|autocorrel|test
++ common cause wealth :: wealth|income|rich|common cause
++ look at yearly changes or compare countries/experiment :: change|difference|compare|other countries
+A: Any two things that rise over forty years are highly correlated; time alone does that. The forty values are not independent, so the usual test means nothing. A common cause is likely: with growing wealth people buy televisions and have better medicine. I would look at whether years with an especially large rise in one are also special in the other, and compare countries with the same income.
+Q: [3] Why does an honest forecast get a wider band the further it looks, and why does the band stop growing for some series?
++ new surprises add up :: surprise|error|add|noise
++ mean-reverting: old ones forgotten, limit is the usual spread :: forget|mean|usual spread|limit
++ random walk: grows without limit like root h :: random walk|without limit|root|sqrt
+A: With each step new surprises come in and add up. If the series always returns to its mean, old surprises fade away, and the band grows only up to the ordinary spread of the series: then one knows no more than somebody who has never seen today's value. With a random walk nothing fades, so the band goes on growing like the root of the time.
+
+
+== sa-5-2
+S: Stanislaw Ulam lay ill in 1946 and played patience. How likely is it to come out? He began to calculate, gave up, and thought: why not play it a hundred times and count? His friend von Neumann saw at once what one could do with this in Los Alamos. It got a cover name, after the casino at which Ulam's uncle liked to lose his money. Today it is how one prices options, finds planets, traces rays in films and turns Bayes's formula into numbers.
+<<<
+## Count instead of calculate
+!thm Monte Carlo | $\int f\,p\,dx\approx\frac1N\sum f(x_i)$ with random $x_i$ from $p$. Error $\frac{\sigma_f}{\sqrt N}$, in **any** number of dimensions.
+### Worked example 1: π from rain
+Throw $N$ points into a square, count those in the circle. How many for three decimals?
+Step 1. The share is $p=\frac\pi4=0.785$, $\pi\approx4\hat p$, spread $4\sqrt{\frac{p(1-p)}N}=\frac{1.64}{\sqrt N}$.
+Step 2. For an error of 0.0005: $N=\left(\frac{1.64}{0.0005}\right)^2=10.8$ million.
+Step 3. A miserable method for π! Each further decimal costs a hundred times more. But with 100 dimensions a grid of only 10 points a side would need $10^{100}$. Chance does not mind the number of dimensions. There it has no rival.
+### Worked example 2: rare things
+How likely is $Z>5$ for a standard normal? Throwing directly?
+Step 1. True: $2.87\cdot10^{-7}$. A million throws: mostly no hit at all.
+Step 2. **Importance sampling**: throw from a normal around 5 and correct each with the weight $w=\frac{p(x)}{q(x)}=e^{-5x+12.5}$.
+Step 3. Half of all throws hit now. With 10 000 one has 2% accuracy. For the same by simple throwing one would need some $\frac{1}{0.02^2\cdot2.87\cdot10^{-7}}=8.71$ thousand million.
+### Worked example 3: mirror your dice
+Estimate $\int_0^1e^xdx$ with random $u$. Cheaper: use $u$ **and** $1-u$. What does it bring?
+Step 1. Spread of $e^u$: $\operatorname{Var}=\frac{e^2-1}2-(e-1)^2=0.242$.
+Step 2. Pairs: $\frac{e^u+e^{1-u}}2$. If one is large the other is small: $\operatorname{Var}=\frac12\left(0.242+e-(e-1)^2\right)=0.00391$.
+Step 3. Two throws independently: 0.121. Mirrored: 0.0039. Thirty times better for one minus sign. Pencil before power.
+## A walk that finds its own way
+!thm Metropolis (1953) | To get random $x$ from $p(x)$: propose a step $x\to x'$ (as likely there as back). Go if $p(x')\ge p(x)$, else go with the chance $\frac{p(x')}{p(x)}$; otherwise stay **and count $x$ once more**. In the long run each place is visited in proportion to $p$.
+### Proof
+For two places with $p(x')\ge p(x)$: flow there $p(x)\cdot q\cdot1$, back $p(x')\cdot q\cdot\frac{p(x)}{p(x')}=p(x)\,q$. Equal: **detailed balance**. So $p$ stays as it is. $\blacksquare$
+### Worked example 4: three islands
+A politician hops between three islands in a row with 1, 2 and 3 thousand people. He tosses a coin: left or right (no island there: stay). He then goes by Metropolis. Where is he how often?
+Step 1. From 3 to 2: propose with $\frac12$, accept with $\frac23$: $\frac13$. From 2 to 3: $\frac12\cdot1$. Balance: $\pi_3\cdot\frac13=\pi_2\cdot\frac12$, $\frac{\pi_3}{\pi_2}=\frac32$ ✓.
+Step 2. From 2 to 1: $\frac12\cdot\frac12=\frac14$; from 1 to 2: $\frac12$: $\frac{\pi_2}{\pi_1}=2$ ✓. So $\frac16,\frac13,\frac12$.
+Step 3. He never needed to know how many people there are **in all**. Only ratios. This is the whole trick, for in Bayes's formula it is precisely the denominator that nobody can work out.
+!fig {"t":"draw","h":210,"e":["box 40 130 90 30 t |1000","box 195 100 90 60 t |2000","box 350 70 90 90 t |3000","curve 90 122 160 60 236 92 blue","curve 244 92 316 30 390 62 blue","text 160 66 blue |always","text 312 32 blue |always","curve 392 168 316 206 246 166 red","curve 236 166 160 206 90 166 red","text 318 198 red |with 2/3","text 162 198 red |with 1/2"]} | Uphill always, downhill sometimes. So he spends one sixth, one third and one half of his days on the islands, without a census.
+### Worked example 5: a coin with a doubt
+7 heads in 10 throws, all $p$ equally plausible before. By Metropolis: at $p=0.7$ the step to 0.8 is proposed. Accept?
+Step 1. Posterior $\propto p^7(1-p)^3$.
+Step 2. $\frac{0.8^7\cdot0.2^3}{0.7^7\cdot0.3^3}=0.755$: go with 75%.
+Step 3. After 10 000 steps the visited $p$ are a sample: their mean comes out near $\frac8{12}=0.667$, and 95% of them lie between about 0.39 and 0.89. No integral was solved. With 1000 unknowns the program is the same.
+### Worked example 6: has it arrived?
+Someone shows you a chain of 10 000 steps. What do you ask?
+Step 1. **Start**: the first part still remembers where it began: throw it away.
+Step 2. **Several chains** from quite different starts: do they agree? If one sits on another mountain they have not found each other.
+Step 3. **Autocorrelation**: with $r_1=0.98$ the 10 000 are worth only $10\,000\cdot\frac{0.02}{1.98}=101$. Steps that are too small: a crawl. Too large: nearly everything refused. A rule of thumb: accept between a quarter and a half.
+### Going deeper: who wrote it?
+The paper of 1953, "Equation of State Calculations by Fast Computing Machines", has five authors: Nicholas Metropolis, Arianna and Marshall Rosenbluth, Augusta and Edward Teller. The method is called after the first, for he stood at the front of the alphabet and at the head of the computer. Fifty years later Marshall Rosenbluth said at a conference, quite calmly, that Metropolis had done nothing for it but give them time on the machine. The idea with the ratio had come from a talk with Teller, he himself had worked out the proof, and the program, the very first of its kind in the world, had been written by his wife Arianna. She was twenty-five, had taken her doctorate at twenty-one with later Nobel prize winners around her, and had learned to talk with a machine that had a thousand words of memory. Two years later she stopped work, to bring up four children. The program that she wrote ran in one form or another in every physics laboratory. Around 1990 statisticians discovered it for Bayes, and a formula from 1763 suddenly could be used for real. A magazine later put it among the ten most important algorithms of the century. She died in December 2020. Many of the first obituaries of her have the same sentence: hardly anyone had known.
+!exam Monte Carlo: what is averaged, from which $p$, and the error $\sigma/\sqrt N$. Metropolis: ratio, compare with 1, and count the place **also** when you stay.
+>>>
+F: \text{error}=\frac{\sigma_f}{\sqrt N} :: four times the work, half the error, in any dimension
+F: a=\min\left(1,\frac{p(x')}{p(x)}\right) :: chance of accepting a step
+F: p(x)\,P(x\to x')=p(x')\,P(x'\to x) :: detailed balance: as many go there as back
+W: Forgetting to count again when a step is refused. Then the result is false.
+W: "10 000 steps are 10 000 independent values." Neighbours cling together.
+W: "The computer's random numbers are random." They come from a formula. With the same seed the same ones, which helps when hunting for mistakes.
+N: [2] An estimate with 10 000 throws has the error 0.03. How many thousand throws for 0.01? = 90 ~ 0.36
+N: [2] 7850 of 10 000 points lie in the quarter circle. The estimate of π? = 3.14 ~ 0.013
+N: [2] $p(x')=0.06$, $p(x)=0.15$. With what chance is the step accepted? = 0.4 ~ 0.0016
+N: [2] Two places with weights 1 and 4. In the long run, what share of the time does Metropolis spend in the second? = 0.8 ~ 0.0032
+N: [2] Posterior $\propto p^3(1-p)$. Accept ratio from 0.5 to 0.6? Give your answer to 3 significant figures. = 1.3824 ~ 0.006
+N: [2] A chain of 5000 steps with $r_1=0.9$. How many independent values is it worth? Give your answer to 3 significant figures. = 263.158 ~ 0.6
+N: [2] Average of $u^2$ over uniform $u$ in $[0,1]$? Give your answer to 3 significant figures. = 0.333333 ~ 0.0006
+N: [2] A grid with 10 points a side in 6 dimensions: how many million points? = 1 ~ 0.004
+N: [2] To see at least one event of chance 1 in 1000 with 95%: how many throws? Give your answer to 3 significant figures. = 2995.0 ~ 6.0
+C: [1] Four times as many throws make the Monte Carlo error | a quarter | *half | twice | the same | One over the root.
+C: [2] Monte Carlo is especially good for | one integral | *many dimensions | small sums | exact values | The error does not know the dimension.
+C: [2] Metropolis needs $p$ only | exactly | *up to a constant factor | as a logarithm table | at one place | Ratios.
+C: [2] If a step is refused one | ends | *stays and counts the place again | goes back to the start | takes the next anyway | Else the shares are wrong.
+C: [2] Several chains from different starts serve to | save time | *see if they all find the same distribution | get more digits | be fair | Or do they sit on different mountains?
+C: [2] Importance sampling throws more often where | it is easy | *it matters, and corrects by weights | p is zero | the grid is | For rare events.
+C: [2] If nearly all steps are refused the steps are probably | too small | *too large | just right | not random | One lands in the valleys.
+X: [2] Accept ratio for the posterior $p^k(1-p)^m$ from $a$ to $b$? (in a,b,k,m) = (b/a)^k*((1-b)/(1-a))^m
+X: [2] An error $s$ with $n$ throws. How many throws for the error $t$? (in s,n,t) = n*(s/t)^2
+Q: [4] Explain how to get the posterior of a complicated model with Metropolis, and why one need not know the denominator.
++ posterior prop. to likelihood times prior :: likelihood|prior|proportional
++ propose, compute ratio, accept or stay :: propose|ratio|accept
++ denominator cancels :: cancel|denominator|constant
++ histogram of visited values, discard the start, several chains :: histogram|visited|discard|burn|chains|sample
+A: The posterior is likelihood times prior, divided by a constant which is an integral that one can hardly ever solve. I start anywhere, propose a small random step and work out likelihood times prior at both places. In their ratio the unknown constant cancels. If the ratio is above 1 I go, else with this chance; otherwise I stay and count the place again. After throwing away the beginning, the visited places are a sample from the posterior, and I read off means and intervals. Several chains from different starts must agree.
+Q: [3] Why does one not use Monte Carlo for a simple integral over one variable, but does for one over 50?
++ error 1/sqrt N slow :: slow|root|sqrt|1/
++ in one dimension a grid is much better :: grid|Simpson|rule|better
++ grid in 50 dimensions needs k^50 points :: 50|grow|explode|10^
+A: The error of Monte Carlo falls only like one over the root of N; for one more decimal one needs a hundred times the points. With one variable a rule such as Simpson's gets ten decimals from a hundred points. But a grid with 10 points a side has $10^{50}$ points in 50 dimensions, which nobody can visit. The error of Monte Carlo is the same in every dimension, so there it is the only way.
