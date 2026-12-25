@@ -105,7 +105,7 @@
     var fb = (window.BizFeedbackLink && window.BizFeedbackLink.URL) || '';
     return '<p>EcBiz · IGCSE Business · ' +
       '<a href="#info/about">About</a> · ' +
-      '<a href="#tool/progress">Progress on this device</a> · ' +
+      '<a href="#tool/progress">My progress</a> · ' +
       '<a href="../../../privacy.html">Privacy notice</a>' +
       (fb ? ' · <a href="' + esc(fb) + '" target="_blank" rel="noopener noreferrer" data-biz-report>Report a problem</a>' : '') +
       '</p>';
@@ -177,4 +177,55 @@
   };
 
   window.BizChrome = api;
+
+  /* Business naming and reachability in shared widgets we do not own:
+     1. Fresh Game pack: label the subject "Business" (not "Business Studies").
+     2. GIS Points panel: the Business row used to say "Business Studies" and
+        point at the old workspace URL (business.html?open=checklist). Point it
+        straight at the learn site and call it "Business". */
+  (function () {
+    if (typeof window === 'undefined' || typeof document === 'undefined' || !document.addEventListener) return;
+    var src = (document.currentScript && document.currentScript.src) || '';
+    var learnUrl = null;
+    try { if (src && typeof URL === 'function') learnUrl = new URL('../index.html#start', src).href; } catch (e) { }
+
+    function nameGamePack() {
+      try {
+        var FC = window.FreshClass;
+        if (!FC || typeof FC.register !== 'function' || FC.__bizNameWrapped) return;
+        var orig = FC.register;
+        FC.register = function (pack) {
+          if (pack && pack.id === 'business-studies') { try { pack.name = 'Business'; } catch (e) { } }
+          return orig.apply(this, arguments);
+        };
+        FC.__bizNameWrapped = true;
+      } catch (e) { }
+    }
+
+    function fixGisLinks() {
+      try {
+        var list = document.querySelectorAll('dialog.gisp-dialog a[href], .gisp-dialog a[href]');
+        for (var i = 0; i < list.length; i++) {
+          var a = list[i], h = a.getAttribute('href') || '';
+          if (/business\.html(\?|#|$)/.test(h) || (a.textContent || '').trim() === 'Business Studies' && /business/i.test(h)) {
+            if (a.textContent !== 'Business') a.textContent = 'Business';
+            if (learnUrl && a.getAttribute('href') !== learnUrl) a.setAttribute('href', learnUrl);
+          }
+        }
+      } catch (e) { }
+    }
+
+    nameGamePack();
+    function start() {
+      nameGamePack();
+      fixGisLinks();
+      try {
+        if (typeof MutationObserver === 'function' && document.body) {
+          new MutationObserver(fixGisLinks).observe(document.body, { childList: true, subtree: true });
+        }
+      } catch (e) { }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+    else start();
+  })();
 })();

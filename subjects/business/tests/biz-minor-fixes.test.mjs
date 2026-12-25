@@ -6,7 +6,7 @@
  *      falls back to printing its old syllabus code;
  *   2. Word drop: the result is printed once, in the header, and the helper note
  *      is a block after the button row instead of a span inside it;
- *   3. the learn Explore "Revision notes" tile opens the revision notes tool page;
+ *   3. the learn Explore "Chapter sheets" tile opens the chapter sheets tool page;
  *   4. the arena kicker keeps its lime;
  *   5. the arena "VS" divider clears 4.5:1 on the painted arena and neither it
  *      nor the Daylight kicker rule can reach outside .bt-arena.
@@ -173,15 +173,15 @@ test('the Word drop prints one result line and keeps the note out of the button 
 });
 
 /* ---------- 3. Revision notes tile ---------- */
-test('the Explore Revision notes tile does not share the Lessons target', (t) => {
+test('the Explore Chapter sheets tile does not share the Lessons target', (t) => {
   const fake = {};
   new Function('window', read('explore/features.js'))(fake);
   const items = fake.BizExploreFeatures.groups.flatMap((g) => g.items);
   const lessons = items.find((i) => i.name === 'Lessons');
-  const notes = items.find((i) => i.name === 'Revision notes');
+  const notes = items.find((i) => i.name === 'Chapter sheets');
   assert.ok(lessons && notes, 'both tiles exist');
 
-  assert.notEqual(notes.hrefs.learn, lessons.hrefs.learn, 'Revision notes still points where Lessons points');
+  assert.notEqual(notes.hrefs.learn, lessons.hrefs.learn, 'Chapter sheets still points where Lessons points');
   assert.equal(notes.hrefs.learn, '#tool/sheets', 'the learn tile does not open the Chapter sheets page');
   assert.notEqual(notes.hrefs.learn, '#tool/compare', 'the learn tile still opens the advantages/disadvantages compare tool');
   assert.equal(lessons.hrefs.learn, '#business', 'the Lessons tile target changed');

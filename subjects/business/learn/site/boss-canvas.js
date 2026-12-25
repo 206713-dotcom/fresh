@@ -3397,7 +3397,7 @@
     if (!st.content) return;
     var entries = reviewList(), r = st.review, out = [];
     out.push('<div class="bb-review"><header class="bb-review-hero">' +
-      '<p class="bb-match-meta">Cambridge IGCSE Business Studies · Mistake review</p>' +
+      '<p class="bb-match-meta">Cambridge IGCSE Business · Mistake review</p>' +
       '<h1>Mistake <span>Review</span></h1>' +
       '<p>Questions you get wrong in Boss Battle land here. Review the mark scheme answer, practise them again, and decide which ones deserve a place in the MCQ Wrong Only bank.</p>' +
       '<div class="bb-lobby-actions">' +
