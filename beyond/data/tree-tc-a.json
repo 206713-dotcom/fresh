@@ -1,0 +1,69 @@
+{
+ "course": "tc",
+ "part": "tc-a",
+ "files": [
+  "src/tc1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Small machines",
+   "lectures": [
+    {
+     "id": "tc-1-1",
+     "code": "1.1",
+     "title": "A machine with no memory",
+     "blurb": "Finite automata and regular languages",
+     "mins": 45
+    },
+    {
+     "id": "tc-1-2",
+     "code": "1.2",
+     "title": "Grammars and stacks",
+     "blurb": "From brackets to programs",
+     "mins": 45
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "What cannot be done",
+   "lectures": [
+    {
+     "id": "tc-2-1",
+     "code": "2.1",
+     "title": "Turing's machine",
+     "blurb": "One machine for everything",
+     "mins": 50
+    },
+    {
+     "id": "tc-2-2",
+     "code": "2.2",
+     "title": "The question no program answers",
+     "blurb": "The halting problem and what follows",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "What takes too long",
+   "lectures": [
+    {
+     "id": "tc-3-1",
+     "code": "3.1",
+     "title": "The million-dollar question",
+     "blurb": "P, NP and hard problems",
+     "mins": 50
+    },
+    {
+     "id": "tc-3-2",
+     "code": "3.2",
+     "title": "Chance, proof and secrets",
+     "blurb": "Randomness, zero knowledge and quanta",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}
