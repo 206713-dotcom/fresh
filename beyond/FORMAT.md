@@ -272,6 +272,24 @@ the opening scene, the picture near x = 720.
 - After changing a lecture, a film or a kit: `node scripts/check-beyond.mjs`, `node --test tests/beyond*.test.mjs`, then look at the
   changed scenes at 960 and at 390 px.
 
+## 8a. The study courses (56 courses, December 2026)
+The 36 courses added after the Discover ones (ids `aa nt to sa gc fo`, `qm ow as pn fl se el`, `pc ge ne hp cl`, `cs tc cr`,
+`mc fi li lw po oi` and the ones before them) are one source file each, `src/<id>1.txt`, and one tree, `data/tree-<id>-a.json`:
+three topics of two lectures. They have no films of their own yet (`"films": false` in data/courses.json).
+- Each lecture: `S:` a first look, notes with six or seven worked examples in steps, one `### Going deeper` story, `F:` three or
+  four formulas, `W:` three watch-outs, then 9 `N:`, 7 `C:`, 2 `X:` and 2 `Q:` questions with a model answer. A `C:` reason ends in a
+  full stop, or it is read as a fifth answer.
+- A new course needs its line in data/courses.json, its constellation in js/atlas.js (`SHAPE`, `ORDER`) and, if it fits one, a place
+  in a path (`PATHS` in js/study.js). Then run `node scripts/beyond-counts.mjs`: the home page's numbers come from it.
+- Still diagrams: `!fig {"t": …} | caption`, drawn by js/sketch.js. `chart`: `x`, `y` ranges, `xt`/`yt` ticks, `c` curves (`f` a formula
+  in x, or `p` a list of points; `col`, `lab` with `at`, `dx`, `dy`, `dash`), `pts`, `v`, `fill`. `draw`: 480 wide, `h` high, `e` a list of
+  strings such as `"box 20 30 120 40 blue |label"` (line, dash, arrow, both, box, disc, ring, arc, coil, poly, path, curve, curl, text; colours
+  ink dim t red blue gold green). `tree` (values in heap order, `null` for none), `cells` (rows with `lab`, `v`, `hot`) and `mol`.
+  Look at each one at 390 px and 1180 px: a label must not sit on a line or on the axis words.
+- A program is a block between two lines of three backticks.
+- Numbers are worked out by a program and a second time by hand or by another program; facts, dates and quotations are checked, and
+  a quotation that cannot be checked is told in our own words.
+
 ## 9. Machines to play with (Play) and the Discover courses
 **Machines** are js/play/<group>.js, drawn by js/play.js (its list of fields is at the top): `Play.def(name, {…})` with a name, one line
 that says what to do, controls, a picture and up to three goals. `at` is the list of lectures it belongs to: it opens at the top of the
