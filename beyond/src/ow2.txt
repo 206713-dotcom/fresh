@@ -170,3 +170,166 @@ Q: [3] Why can an ultrasound picture not see the lungs well, but the liver very 
 + $Z$ of air is very different: nearly everything is reflected :: reflect|Z|back
 + liver is soft tissue with small differences :: small|similar|tissue|liver
 A: The lungs are full of air. At the border from tissue to air $Z$ changes by a factor of thousands, so nearly all of the sound is thrown back at once and nothing from behind can be seen. In the liver $Z$ changes only a little from place to place: each border sends back a small echo and lets the rest go on.
+
+== ow-5-1
+S: Glass is full of electrons, and yet you look through it. Milk is made of clear water and clear fat, and is white. The sky is made of clear air, and is blue. In the evening the same air is red. All this is done by one little actor: an electron on a spring, which swings along when light goes by. Ask only: how does the colour of the light compare with the pitch of the spring?
+<<<
+## An electron on a spring
+!thm Lorentz | $\ddot x+\gamma\dot x+\omega_0^2x=-\frac{eE}m$ gives $n^2\approx1+\frac{Ne^2}{\varepsilon_0m}\,\frac{1}{\omega_0^2-\omega^2-i\gamma\omega}$. Below $\omega_0$: $n>1$, and rising towards blue.
+### Worked example 1: does light slow down?
+Light in glass "travels at $\frac c{1.5}$". But between the atoms there is nothing. So why?
+Step 1. The incoming wave goes on at $c$. Each electron swings and sends out a small wave of its own, a little late.
+Step 2. The sum of both is again a wave of the same frequency, and its crests come later: as though it were slower.
+Step 3. A sheet of thickness $d$ delays the crests by $\frac{(n-1)d}c$. For 1 mm of glass: $1.67$ ps. When the light is out it is as quick as before, with no need to speed up: nothing was ever slow.
+### Worked example 2: a prism
+Crown glass: $n=1.522$ at 486 nm (blue), 1.514 at 656 nm (red). A thin prism with the angle 20°. How far apart?
+Step 1. Deflection of a thin prism: $\delta=(n-1)A$.
+Step 2. Blue $10.44°$, red $10.28°$: $0.16$° apart.
+Step 3. Small! At 3 m that is 8 mm. Newton used a hole in the shutter and 22 feet of room. For lenses it is a nuisance: blue is focused nearer than red. Two sorts of glass, one bending more, one spreading more, cure it: Newton thought that impossible and built mirrors.
+### Worked example 3: the group arrives later
+Fused silica at 800 nm: $n=1.4533$, $\frac{dn}{d\lambda}=-0.0173$ per µm. How fast is a pulse?
+!def Group index | $n_g=n-\lambda\frac{dn}{d\lambda}$. A pulse travels at $\frac c{n_g}$, the crests at $\frac cn$.
+Step 1. $n_g=1.4533+0.8\cdot0.0173=1.47$.
+Step 2. The pulse is 1% slower than its own crests: they run through it from back to front.
+Step 3. And blue slower than red: a pulse of 10 fs becomes three times as long in only a few millimetres of glass. In a fibre of 100 km it would run into its neighbour. So one uses 1.3 µm, where the curve has its flat place, or one undoes it at the end with a fibre that does the opposite.
+## Scattering
+!thm Rayleigh (1871) | A particle much smaller than the wavelength scatters $\propto\frac{a^6}{\lambda^4}$.
+### Worked example 4: blue
+How much more is blue (450 nm) scattered than red (650 nm)?
+Step 1. $\left(\frac{650}{450}\right)^4=4.35$.
+Step 2. Why $\lambda^{-4}$: a driven charge sends out $E\propto\ddot x\propto\omega^2$, power $\propto\omega^4$. All springs in air are tuned to ultraviolet, so they swing in step.
+Step 3. Why not violet, then? The Sun sends less of it, ozone takes some, and the eye is weak there. And at right angles to the Sun the sky is polarised: bees find their way by it.
+### Worked example 5: a red evening
+Seen straight up, 20% of the blue light is scattered out, 5% of the red. At sunset the path is 38 times as long. What comes?
+Step 1. Blue: $0.8^{38}=2.08\cdot10^{-4}$.
+Step 2. Red: $0.95^{38}=0.142$.
+Step 3. Seven hundred times as much red as blue. The blue that you miss is just then making the sky blue for someone further west. Moon in eclipse: all the sunsets of the Earth at once, thrown on its face.
+!fig {"t":"draw","h":220,"e":["ring 240 330 190 blue","arc 240 330 224 20 160 dim","disc 240 140 6 ink","line 240 134 240 106 gold","line 240 134 348 134 red","text 240 96 gold |noon: short","text 372 154 red |evening: 38 times as long","text 240 196 blue |Earth","text 80 110 dim |air (drawn too thick)"]} | The same air, another path. The blue gets lost on the way.
+### Worked example 6: milk and clouds
+Why is a cloud white and not blue?
+Step 1. Droplets of 10 µm are twenty times larger than $\lambda$: they do not know colours, they simply cast light about.
+Step 2. A gram of water as 10 µm drops: cross-section $\frac{3}{4a\rho}\cdot$ mass: $\frac{3\cdot10^{-3}}{4\cdot5\cdot10^{-6}\cdot1000}=0.15$ m². As vapour: almost nothing.
+Step 3. Milk with one drop in a glass of water: bluish from the side, reddish through. Fat droplets below $\lambda$. Blue eyes are that as well: there is no blue in them, only a clear mist before black. Butterflies and jays do it with layers.
+### Going deeper: a holiday on the Mediterranean
+In the summer of 1921 C. V. Raman, professor in Calcutta, sailed home from Europe. Lord Rayleigh had said that the blue of the sea is only the mirrored sky. Raman stood at the rail with a small prism of his own, looked at the water at the angle at which mirrored light vanishes, and it was still blue, even deeper. Before the ship was in Bombay he had written his paper: the water itself scatters. That did not let him go. If light scatters from molecules, could they not keep some of its energy, so that it changes **colour**? On 28 February 1928 he and K. S. Krishnan saw it, with sunlight, a telescope as lens and their own eyes: weak lines beside the strong one, one photon in ten million. Each molecule has its own set. He was so sure of himself that he booked the ship to Stockholm for the winter of 1930 in July, before anything had been announced. He got it. The instruments had cost about two hundred rupees. Today one points a laser at a tablet, a drop of paint or a stone on Mars, and the scattered light says what it is. In India 28 February is National Science Day.
+!exam Compare the size with the wavelength first. Much smaller: $\lambda^{-4}$, blue. About equal: rings and odd colours. Much larger: white.
+>>>
+F: n^2\approx1+\frac{Ne^2}{\varepsilon_0m(\omega_0^2-\omega^2)} :: the spring model
+F: n_g=n-\lambda\,\frac{dn}{d\lambda} :: how late a pulse is
+F: \sigma\propto\frac{a^6}{\lambda^4} :: Rayleigh's scattering
+W: "The sky is blue since it mirrors the sea." The other way round, in part.
+W: "Photons get tired in glass and speed up afterwards." The sum of waves has late crests, that is all.
+W: Using Rayleigh for fog. The drops are far too large.
+N: [2] How many times more strongly does air scatter 400 nm than 800 nm? = 16 ~ 0.064
+N: [2] $n=1.5$, $\frac{dn}{d\lambda}=-0.05$ per µm at 0.6 µm. $n_g$? = 1.53 ~ 0.0061
+N: [2] A prism of 10° with $n=1.62$. Deflection in degrees? = 6.2 ~ 0.025
+N: [2] 10% is lost on one unit of path. What share gets through 20 units? Give your answer to 3 significant figures. = 0.121577 ~ 0.0006
+N: [2] Particles twice as large, still tiny. By what factor does each scatter more? = 64 ~ 0.26
+N: [2] And the same mass of them in all: by what factor more? = 8 ~ 0.032
+N: [2] By how many ps does 6 mm of glass ($n_g=1.5$) delay a pulse against vacuum? Give your answer to 3 significant figures. = 10.0067 ~ 0.06
+N: [2] $n=1.33$. How fast do crests go in water, in $10^8$ m/s? Give your answer to 3 significant figures. = 2.25414 ~ 0.006
+N: [2] Thickness of air straight up 8 km. Path in evening light at 38 times, in km? = 304 ~ 1.2
+C: [1] The sky is blue because small molecules scatter | red more | *blue more | all alike | nothing | Fourth power.
+C: [2] The sunset is red as the blue | is weaker in the Sun | *has been scattered out on the long way | is swallowed by water | is bent up | Others see it as their blue sky.
+C: [2] In glass, blue compared with red is | faster | *slower and bent more | equal | not let through | Nearer to the ultraviolet spring.
+C: [2] A cloud is white since its drops | are water | *are much larger than the wavelength | are cold | shine | All colours alike.
+C: [2] A pulse travels at | the speed of the crests | *the group velocity | always c | the speed of the electrons | Group index.
+C: [2] In Raman scattering the light | gets stronger | *changes its colour a little | stops | is bent | The molecule keeps some.
+C: [2] Blue eyes are blue owing to | a blue dye | *scattering in a clear layer | the sky | little light | No dye at all.
+X: [2] How many times more is wavelength $a$ scattered than $b$, by tiny particles? (in a,b) = (b/a)^4
+X: [2] A share $p$ is lost on one unit. What share is left after $n$ units? (in n,p) = (1-p)^n
+Q: [4] A child asks why the sky is blue but the evening sky is red. Answer so that both follow from one thing.
++ sunlight has all colours :: all colours|white|mix
++ air throws blue about more :: blue|scatter|throw|more
++ by day blue comes from everywhere :: everywhere|all sides|sky
++ in the evening long path, blue lost, red left :: long|path|left|red
+A: Sunlight is a mixture of all colours. The tiny bits of air throw blue light about much more than red. By day some blue comes to you from every part of the sky after being thrown about: so the sky is blue. In the evening the light comes in flat and has to go through nearly forty times as much air. On this way almost all the blue is thrown out, and what is left when it gets to you is red.
+Q: [3] Why does a pulse of light get longer in glass even though nothing is taken from it?
++ short pulse contains many colours :: many|colours|frequencies|wide
++ each travels at its own speed (dispersion) :: speed|dispersion|slower
++ red arrives first, blue last :: first|last|spread|apart
+A: A short pulse is always made of a wide band of colours. In glass the colours do not travel equally fast: blue is slower than red. So after a stretch the red part is in front and the blue behind, and the pulse has been drawn out in time. If one delays the red by the same amount it is short again.
+
+
+== ow-5-2
+S: A green laser pointer has no green laser in it. Within there is an infrared one, which nobody sees, and a crystal that makes one green photon out of two red ones. In ordinary light such a thing never happens: two torch beams go through each other as if the other were not there. But if light is strong enough it shakes the electrons beyond what their spring can take. Then glass begins to answer, to focus, to sing in new colours, and one can film an electron.
+<<<
+## A spring that is pulled too far
+!def Nonlinear polarisation | $P=\varepsilon_0\left(\chi^{(1)}E+\chi^{(2)}E^2+\chi^{(3)}E^3+\dots\right)$. For weak light only the first counts.
+### Worked example 1: how strong is strong?
+The field in an atom is $5\cdot10^{11}$ V/m. Sunlight: 1 kW/m². A laser pulse: 1 mJ in 100 fs, focused on 100 µm². Fields?
+Step 1. $I=\frac12\varepsilon_0cE^2$. Sun: $E=\sqrt{\frac{2\cdot1000}{8.85\cdot10^{-12}\cdot3\cdot10^8}}=868$ V/m.
+Step 2. Pulse: $10^{10}$ W on $10^{-10}$ m²: $10^{20}$ W/m²: $E=2.74\cdot10^{11}$ V/m.
+Step 3. Sun: a thousand-millionth of the field in the atom. Pulse: half of it! That is why all this began only in 1961, one year after the laser.
+### Worked example 2: twice the tone
+$E=E_0\cos\omega t$. What does the $E^2$ do?
+Step 1. $\cos^2\omega t=\frac12+\frac12\cos2\omega t$.
+Step 2. The electrons swing at $2\omega$ too and send it out: 1064 nm becomes $532$ nm, green. And a constant part: a voltage from light.
+Step 3. In glass and all that looks the same from left and right $\chi^{(2)}=0$: with $E\to-E$ also $P\to-P$, and $E^2$ does not do so. One needs lopsided crystals. At a surface, too, left and right differ: so one sees **only** the topmost layer of molecules.
+### Worked example 3: in step
+In a crystal of 5 mm: at 1064 nm $n=1.75$, at 532 nm $n=1.79$. What comes out?
+Step 1. Each slice sends out green in step with the infrared there. But green from the front travels more slowly than the infrared: they get out of step.
+Step 2. After $L_c=\frac{\lambda}{4\,\Delta n}=\frac{1.064}{4\cdot0.04}=6.65$ µm the new green cancels the old. So only a few µm work, not 5 mm.
+Step 3. Cure 1: a birefringent crystal cut at the angle at which one polarisation at 532 sees the same $n$ as the other at 1064. Cure 2: turn the crystal over every 6.65 µm. Then all of 5 mm adds up in step: strength $\propto L^2$, hundreds of thousands of times more.
+!fig {"t":"chart","x":[0,6.6],"y":[0,8.4],"lx":"way through the crystal, in L_c","ly":"green light","h":240,"xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"],[5,"5"],[6,"6"]],"c":[{"f":"0.22*x*x","col":"red","lab":"in step","at":5,"dx":-62,"dy":-6},{"f":"0.36*(sin(1.5708*x))^2","col":"blue","lab":"out of step","at":4.6,"dx":-6,"dy":-14}]} | In step the light grows with the square of the way. Out of step it comes and goes and never gets anywhere.
+### Worked example 4: one into two
+Backwards: a blue photon of 405 nm splits in two. One has 780 nm. The other?
+Step 1. Energy: $\frac1{405}=\frac1{780}+\frac1\lambda$.
+Step 2. $\lambda=842$ nm.
+Step 3. It happens to one in some $10^{9}$, by itself, and nobody knows when. But they always come in **pairs**, and what is measured on one is at once certain for the other. Almost all tests of Bell's inequality since 1990 use them. A click on one side says: now there is just one photon on the other.
+## The third term
+### Worked example 5: light makes its own lens
+$n=n_0+n_2I$, glass: $n_2=3\cdot10^{-20}$ m²/W. What does a beam do that is strongest in the middle?
+Step 1. $n$ is larger in the middle: that is a lens. The beam draws itself together, becomes stronger, the lens too…
+Step 2. Against this works diffraction. Both go with $\frac1{r^2}$: so it is only the **power** that decides. $P_c\approx\frac{0.15\,\lambda^2}{n_0n_2}=\frac{0.15\cdot(8\cdot10^{-7})^2}{1.45\cdot3\cdot10^{-20}}=2.21$ MW.
+Step 3. Above this it collapses and burns a thread into the glass. A pulse of 100 fs has it already with 0.2 µJ. That was the wall against which all lasers ran in 1980.
+### Worked example 6: stretch, strengthen, squeeze
+How did one get over the wall? (Donna Strickland and Gérard Mourou, 1985)
+Step 1. **Stretch**: with gratings let red go ahead: 100 fs become 1 ns: power $10^4$ times smaller.
+Step 2. **Strengthen** by a million: glass does not notice.
+Step 3. **Squeeze** with two gratings that do the opposite: $\frac{1\ \text J}{100\ \text{fs}}=10$ TW. That is half of what all the people in the world use, for a ten-million-millionth of a second. Some 30 million eye operations use such pulses: they cut without heat. It was the first paper of her life. Nobel Prize 2018.
+### Worked example 7: filming an electron
+Such a pulse in a gas: the field tears an electron out of its atom, turns round and throws it back. It hits and gives off light. How short?
+Step 1. It happens every half period: at 800 nm every 1.33 fs a flash.
+Step 2. Greatest energy: $I_p+3.17\,U_p$. Argon (15.8 eV) with $U_p=30$ eV: $111$ eV: X-rays from red light, the 71st harmonic.
+Step 3. Each flash lasts about 100 **attoseconds**. One second holds more than twice as many attoseconds as there have been seconds since the beginning of the world. With this one saw in 2010 that an electron leaves neon a shade later from one orbit than from another: 20 as. Pierre Agostini, Ferenc Krausz and Anne L'Huillier got the Nobel Prize for it in 2023. L'Huillier got the news on the telephone in the middle of a lecture, and went back in to finish it.
+### Going deeper: the printer's mistake
+In the summer of 1961 Peter Franken and three others in Ann Arbor borrowed a ruby laser, barely a year after the first, and shone 3 joules of deep red light, 694 nm, into a quartz crystal. Behind it stood a prism and a photographic plate. The red had burned a thick spot in it; and there, where 347 nm must be, was a tiny weak dot. Of ten million million million red photons some hundred thousand million had become ultraviolet. It was the first time in history that light of one colour had made light of another in clear matter, just as that. They sent the picture to Physical Review Letters. It was printed with an arrow that says "the second harmonic". The arrow points at nothing at all. Somebody at the press had seen a bit of dirt on the plate and touched it up. The most famous picture in nonlinear optics therefore shows only its own caption. Nobody doubted it nonetheless, for all could do it again. The green pointer in the classroom and the best clocks in the world stand on that little speck. And part of the Nobel prize for this field, in 1981, went to Nicolaas Bloembergen, who had worked out the theory within a year of that dot.
+!exam Which term? $E^2$: two photons, new sum or double, only in lopsided crystals. $E^3$: in everything, lens and three photons. And always ask: do they stay in step?
+>>>
+F: P=\varepsilon_0(\chi^{(1)}E+\chi^{(2)}E^2+\chi^{(3)}E^3) :: what strong light does to matter
+F: L_c=\frac{\lambda}{4\,\Delta n} :: how far old and new light stay in step
+F: \frac1{\lambda_p}=\frac1{\lambda_1}+\frac1{\lambda_2} :: one photon into two
+F: n=n_0+n_2I :: light that makes its own lens
+W: "Two photons join as soon as they meet." Only in matter, strong and in step.
+W: "Glass can double light." Not in bulk: it looks the same from both sides.
+W: Adding wavelengths. The **frequencies** add up.
+N: [2] The second harmonic of 1550 nm, in nm? = 775 ~ 3.1
+N: [2] The third harmonic of 1064 nm, in nm? Give your answer to 3 significant figures. = 354.667 ~ 0.6
+N: [2] Sum of 1064 nm and 532 nm: wavelength in nm? Give your answer to 3 significant figures. = 354.667 ~ 0.6
+N: [2] 532 nm splits; one photon has 810 nm. The other, in nm? Give your answer to 3 significant figures. = 1550.07 ~ 6.0
+N: [2] $\Delta n=0.02$ at 800 nm. $L_c$ in µm? = 10 ~ 0.04
+N: [2] 2 mJ in 50 fs. Power in GW? = 40 ~ 0.16
+N: [2] Half as long in step, how many times less light? = 4 ~ 0.016
+N: [2] $n_2=3\cdot10^{-20}$, $I=10^{17}$ W/m². By how much does $n$ rise? = 0.003 ~ 1.2e-05
+N: [2] Twice the laser power in doubling (little is used up): by what factor does the green grow? = 4 ~ 0.016
+C: [1] Doubling the frequency makes 1064 nm into | 2128 nm | *532 nm | 1064 nm | 266 nm | Half the wavelength.
+C: [2] $\chi^{(2)}$ is zero in materials that | are clear | *look the same from both sides (centre of symmetry) | are hard | are thin | So glass cannot.
+C: [2] Phase matching means that | colours are alike | *old and new light stay in step | the beam is round | the crystal is cold | Then all adds up.
+C: [2] Self-focusing starts above a certain | intensity | *power | colour | time | Both sides go like 1/r².
+C: [2] Chirped pulse amplification stretches a pulse so as | to save energy | *not to destroy the amplifier | to change colour | to see it | Then it is squeezed again.
+C: [2] In splitting one photon into two what is kept is | the wavelength | *the energy and the momentum | the number | the colour | So the pair is linked.
+C: [2] Attosecond flashes come from electrons that | fall to the ground | *are torn out and thrown back on their atom | run in a wire | decay | Twice in each period.
+X: [2] A photon of wavelength $a$ splits, one gets $b$. The other? (in a,b) = a*b/(b-a)
+X: [2] Coherence length for the wavelength $w$ and the difference $d$? (in d,w) = w/(4*d)
+Q: [4] In a green pointer sits an infrared laser of 1064 nm. How does it become green, and why does a cheap one endanger the eye?
++ crystal with chi2, two photons make one of 532 :: crystal|two|double|half
++ needs strong light and phase matching :: strong|in step|phase|angle
++ only part converted :: part|not all|rest|left
++ rest is infrared, invisible, no blink reflex, filter missing :: invisible|infrared|blink|filter
+A: In a lopsided crystal strong infrared light makes the electrons swing at twice the frequency as well. From two photons of 1064 nm comes one of 532 nm, green, if the crystal is cut so that both stay in step. But only a part is changed. The rest leaves as infrared, unless a filter holds it back, and in cheap pointers this is often missing. One does not see it, so the lid does not close, and it can burn the retina although the green spot seems weak.
+Q: [3] Why does doubling need a pulsed or tightly focused laser?
++ goes with E squared: green ~ intensity squared :: square|squared
++ in weak light chi1 only :: weak|tiny|small|ordinary
++ squeezing in time or space raises intensity :: focus|pulse|squeeze|intensity
+A: The new light comes from the term with $E^2$, so its power grows with the square of the intensity. In weak light it is unmeasurably small beside the ordinary answer. If one squeezes the same energy into a short pulse or a small spot the intensity rises by many powers of ten, and the share of light that is doubled rises with it.

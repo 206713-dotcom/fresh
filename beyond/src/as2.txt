@@ -167,3 +167,171 @@ Q: [3] Why do we need a detector of a cubic kilometre for neutrinos, when a phon
 + nearly all fly through :: through|pass
 + many targets make up for it :: many|more|targets|volume
 A: A photon is caught by the first atoms it meets. A neutrino flies through the whole Earth and in nearly all cases nothing happens. The only cure for such a small chance is a huge number of targets, so one takes a cubic kilometre of ice, and waits for years.
+
+== as-5-1
+S: Look through the foot of a wine glass at a candle: you see a ring, an arc, sometimes four candles. The sky does the same. A galaxy stands before another one further back, bends its light, and we see the back one four times. From the shape of the arc one reads how heavy the front one is, whether it shines or not. That is how one weighs what cannot be seen. And the scales say: most of it cannot be seen.
+<<<
+## One angle
+!thm Einstein's deflection | Light that passes a mass $M$ at the distance $b$ is bent by $\hat\alpha=\frac{4GM}{c^2b}$. Twice as much as Newton's particle would be.
+### Worked example 1: the edge of the Sun
+$M=1.99\cdot10^{30}$ kg, $b=6.96\cdot10^8$ m. How much?
+Step 1. $\frac{4GM}{c^2}=5.91$ km.
+Step 2. $\frac{5910}{6.96\cdot10^8}=8.49\cdot10^{-6}$ rad $=1.75''$.
+Step 3. As wide as a coin seen from three kilometres. On 29 May 1919 Eddington measured it in the eclipse on Príncipe, Crommelin in Brazil. "Lights all askew in the heavens", wrote the New York Times. Today radio telescopes check it to one part in ten thousand, without waiting for an eclipse.
+!thm The ring | If source, lens and we stand in one line we see a ring with the radius $\theta_E=\sqrt{\frac{4GM}{c^2}\,\frac{D_{LS}}{D_L\,D_S}}$.
+### Worked example 2: weigh a galaxy with a ruler
+A ring of $1.5''$. $D_L=1.0$, $D_S=1.7$, $D_{LS}=1.0$ Gpc. How heavy is the front galaxy inside the ring?
+Step 1. $\theta_E=7.27\cdot10^{-6}$ rad. $M=\frac{c^2\theta_E^2}{4G}\,\frac{D_LD_S}{D_{LS}}$.
+Step 2. $=\frac{9\cdot10^{16}\cdot5.29\cdot10^{-11}}{2.67\cdot10^{-10}}\cdot1.7\cdot3.09\cdot10^{25}=4.70\cdot10^{11}$ solar masses.
+Step 3. No assumption about what it is made of, whether it is at rest, or how it moves. A ruler suffices. Its stars weigh about half of it.
+### Worked example 3: two pictures
+The source lies $\beta=0.6''$ beside the line, $\theta_E=1''$. Where are the pictures, how bright?
+Step 1. $\theta=\frac{\beta\pm\sqrt{\beta^2+4\theta_E^2}}2=\frac{0.6\pm2.088}2$: $1.34''$ and $-0.744''$, one on each side.
+Step 2. Together brighter by $\frac{u^2+2}{u\sqrt{u^2+4}}$ with $u=\frac\beta{\theta_E}$: $\frac{2.36}{0.6\cdot2.088}=1.88$.
+Step 3. The lens throws no light away and makes none: it only draws the picture larger. With the brightest clusters it reaches a factor of thousands. In 2022 Hubble so saw **one single star**, Earendel, whose light left 12.9 thousand million years ago.
+!fig {"t":"draw","h":220,"e":["disc 50 110 7 blue","ring 240 110 18 gold","disc 430 110 7 ink","line 50 110 240 60 blue","line 240 60 430 110 blue","line 50 110 240 160 blue","line 240 160 430 110 blue","dash 430 110 60 12 red","dash 430 110 60 208 red","text 50 136 blue |quasar","text 240 114 gold |M","text 430 136 ink |we","text 150 16 red |here we see it","text 150 206 red |and here"]} | Light goes both ways round. We look back along straight lines and see the one source twice.
+### Worked example 4: a clock in the sky
+A quasar flares up. In picture A one sees it at once, in B 30 days later. What does one learn?
+Step 1. The ways differ in length by 30 light days, of thousands of millions of light years.
+Step 2. The angles give all **ratios** of distances, the delay one real length. So: the size of the universe. $H_0\propto\frac1{\Delta t}$.
+Step 3. Sjur Refsdal thought of this in 1964, fifteen years before the first double quasar was found. In 2014 a supernova appeared four times round a galaxy; from the model of the cluster one foretold a fifth for the end of 2015. It came on 11 December. A film of which one knew the end.
+## What the scales say
+### Worked example 5: two clusters that ran through each other
+In the Bullet Cluster two clusters collided. The gas (hot, seen in X-rays, most of the ordinary matter) lies in the middle, braked. The galaxies went through. Where is the mass?
+Step 1. If there is no dark matter the mass has to be where the gas is.
+Step 2. Lensing (2006): it lies with the **galaxies**, on both sides, away from the gas.
+Step 3. So most of it is something that does not even bump into itself. This is hard to explain by changing the law of gravity. Hard, not impossible: people keep trying, and that is right.
+### Worked example 6: count the dark stars
+Could it be dark lumps, planets, old stars, black holes? If one passes before a star it becomes brighter for a while. $M=0.5$ suns, half way to a star at 50 kpc, moving at 200 km/s. For how long?
+Step 1. Radius: $R_E=\sqrt{\frac{4GM}{c^2}\cdot\frac{25\cdot25}{50}\ \text{kpc}}=\sqrt{1477\cdot2\cdot3.86\cdot10^{20}}$ m $=7.14$ AU.
+Step 2. $t=\frac{R_E}v=61.8$ days.
+Step 3. Two teams watched ten million stars every night for years. They found some dozen such events, not hundreds: at most a small part of what is needed. The dark matter is not made of dark stars. With the same method, though, one finds **planets**: a second little spike of a few hours. Some 200 so far.
+### Worked example 7: a hint in the shapes
+A cluster stretches the pictures behind it by 1%. Galaxies are themselves oval, with a spread of 0.3. How many must one average?
+Step 1. The oval shapes lie at random. $\frac{0.3}{\sqrt N}=0.002$ for 5σ.
+Step 2. $N=150^2=22500$.
+Step 3. So since 2023 the space telescope Euclid has been measuring one and a half thousand million galaxies. From the tiny, common tilt it draws a map of the dark matter in the whole sky, and how it has clotted in ten thousand million years.
+### Going deeper: a dishwasher and a letter
+In spring 1936 a Czech engineer, Rudi Mandl, came to Einstein's house in Princeton. He washed dishes for a living, and he had an idea: stars could act as lenses, and that might even explain why whole groups of animals had died out. Einstein was friendly, worked out the lens and left the animals out. Mandl did not let go, until Einstein wrote two pages for Science. "Some time ago R. W. Mandl paid me a visit and asked me to publish the results of a little calculation, which I had made at his request." There was "of course no hope of observing this phenomenon directly". To the editor he wrote: "It is of little value, but it makes the poor guy happy." A year later Fritz Zwicky in Pasadena read it. Zwicky, whom hardly anyone could bear, for he called his colleagues spherical bastards (bastards from whichever side one looks), had already found in 1933 that the galaxies in the Coma cluster fly far too fast, and had written of *dunkle Materie*. He saw at once: not stars, whole **galaxies** must be the lenses, and these one would see, and weigh the dark matter with them. That was in 1937. The first lens was found in 1979. In Einstein's notebooks people later found the same calculation from 1912, three years before his theory was finished. He had forgotten it.
+!exam The deflection falls as $\frac1b$, the ring grows as $\sqrt M$. And lensing sees **all** mass, light or dark.
+>>>
+F: \hat\alpha=\frac{4GM}{c^2b} :: how strongly a mass bends light
+F: \theta_E=\sqrt{\frac{4GM}{c^2}\frac{D_{LS}}{D_LD_S}} :: radius of Einstein's ring
+F: \mu=\frac{u^2+2}{u\sqrt{u^2+4}} :: how much brighter
+W: "A gravitational lens has a focus." It bends most in the middle: rings and arcs, not a point.
+W: Forgetting the root: four times the mass is twice the ring.
+W: Lensing changes no colours: red and blue are bent alike. So one recognises copies.
+N: [2] How large is the bending at 3 solar radii, in arcseconds? Give your answer to 3 significant figures. = 0.583333 ~ 0.0006
+N: [2] A ring with 4 times the mass, same distances. By what factor larger? = 2 ~ 0.008
+N: [2] $\beta=0$, $\theta_E=1.2''$. Diameter of the ring in arcseconds? = 2.4 ~ 0.0096
+N: [2] $\beta=1$, $\theta_E=1$. The outer picture? Give your answer to 3 significant figures. = 1.61803 ~ 0.006
+N: [2] $u=1$. How many times brighter? Give your answer to 3 significant figures. = 1.34164 ~ 0.006
+N: [2] $u=0.1$. How many times brighter? Give your answer to 3 significant figures. = 10.0375 ~ 0.06
+N: [2] 9 times the mass of a dark lens. By what factor does the brightening last longer? = 3 ~ 0.012
+N: [2] Tilt of 0.3%, spread of shape 0.3. How many galaxies for a tilt at 3σ? = 90000 ~ 360.0
+N: [2] $\frac{4GM}{c^2}$ for $10^{12}$ solar masses, in light years? Give your answer to 3 significant figures. = 0.624426 ~ 0.0006
+C: [1] If source, lens and we are in line we see | nothing | *a ring | two points | a cross | The same all round.
+C: [2] Einstein's deflection is ... Newton's | half | equal to | *twice | four times | That is what 1919 decided.
+C: [2] Lensing measures | only stars | only gas | *all mass | only dark matter | Whatever bends space.
+C: [2] In the Bullet Cluster the mass lies | with the gas | *with the galaxies, away from the gas | nowhere | in the middle | It went through.
+C: [2] A star that becomes brighter once, evenly and in all colours alike, was probably | a variable star | *lensed by something passing in front | a supernova | an eclipse | Symmetric and without colour.
+C: [2] The delay between two pictures gives | the mass alone | *a real length and so the size of the universe | the colour | the age of the quasar | All else are angles.
+C: [2] Pictures of the same source are recognised by | the same brightness | *the same spectrum | the same place | nothing | Lenses change no colours.
+X: [2] Bending with $s=\frac{2GM}{c^2}$ at the distance $b$? (in b,s) = 2*s/b
+X: [2] Mass in a ring of angle $t$ with $k=\frac{4G}{c^2}$, distances $l$, $s$, and between them $d$? (in d,k,l,s,t) = t^2*l*s/(k*d)
+Q: [4] Give three independent hints that there is dark matter, and say what each measures.
++ rotation of galaxies / clusters: speeds :: rotation|speed|fast|cluster
++ lensing: bending of light :: lens|bend|ring|arc
++ Bullet Cluster: mass not where gas is :: bullet|collision|gas
++ (or) background radiation, growth of structure :: background|structure|microwave|early
+A: First: stars at the edge of galaxies, and galaxies in clusters, move much faster than the visible mass allows; one measures speeds. Second: gravitational lenses bend the light of what lies behind more strongly than the visible matter could; one measures angles. Third: in colliding clusters the mass lies beside the gas, although the gas is most of the ordinary matter. And the ripples in the cosmic background fit only if about five sixths of matter is dark.
+Q: [3] Why does one need a statistic over thousands of galaxies to see weak lensing, and why does it work nevertheless?
++ effect 1%, own shape 30% :: 1%|small|tiny|own shape
++ own directions random, cancel :: random|cancel|average
++ lensing tilts all in the same way :: same|common|together
+A: The lens stretches each picture by only about 1%, but galaxies are oval by themselves, by some 30%. In a single one it cannot be seen. The directions of their own shapes however are random and cancel when one averages over many. The stretching is the same for neighbours, and stays. With $N$ galaxies the noise falls like $1/\sqrt N$.
+
+
+== as-5-2
+S: In April 2019 people saw for the first time a black hole: an orange ring, a little blurred, with a dark spot. To see it one had to make out a doughnut on the Moon. No mirror can do that. So eight telescopes from Hawaii to the South Pole looked at the same moment, wrote everything on hard discs, and the discs flew by aeroplane. In a hall the pieces were put together to an eye as large as the Earth. How does that work?
+<<<
+## Collecting light
+### Worked example 1: how many photons?
+A star of magnitude 0 gives about $10^{10}$ photons per second and m² in visible light. Your pupil has 0.4 cm². The faintest star, magnitude 6?
+Step 1. Five magnitudes are a factor 100; six: $100^{6/5}=251$.
+Step 2. $\frac{10^{10}}{251}\cdot4\cdot10^{-5}=1590$ photons per second.
+Step 3. A mirror of 8 m has 50 m²: a million times more, and it can look for hours. With Hubble's deepest picture, magnitude 31, there comes in **one** photon per minute from a galaxy.
+### Worked example 2: how long must one look?
+!key Signal $S\,t$, noise $\sqrt{(S+B)\,t}$ (sky $B$). $\text{SNR}=\frac{S\sqrt t}{\sqrt{S+B}}$.
+A galaxy gives 2 electrons a second, the sky below it 48. For SNR 10?
+Step 1. $t=\frac{100\cdot(S+B)}{S^2}=\frac{100\cdot50}{4}=1250$ s.
+Step 2. Half as bright: $100\cdot49=4900$ s: nearly four times. In a dark sky time goes with $\frac1{S^2}$.
+Step 3. So a dark sky is worth as much as a large mirror. A town that lights its streets downwards and not upwards makes telescopes larger.
+### Worked example 3: how sharp?
+Mirror 8 m, 550 nm: $1.22\frac\lambda D$. And in truth?
+Step 1. $8.4\cdot10^{-8}$ rad $=17.3$ milliarcseconds.
+Step 2. Air trembles: about $0.8''$ $=$ 40 times worse. Without help 8 m see no sharper than 15 cm. They only see fainter things.
+Step 3. **Adaptive optics**: watch a bright star, or make one with a laser 90 km up in the sodium layer, measure how the wave is bent, and bend a thin mirror against it, a thousand times a second. With this one followed the star S2 round the black hole at the centre of the Milky Way for thirty years. Nobel Prize 2020 for Andrea Ghez and Reinhard Genzel.
+## Two are better than one
+!thm Interferometer | Two dishes at the distance $B$ (across the line of sight) see together a stripe pattern in the sky with the width $\frac\lambda B$. They measure **one** Fourier component of the picture. Finest detail: $\approx\frac\lambda{B_{\max}}$.
+### Worked example 4: which direction?
+Two dishes, 300 m apart, wavelength 21 cm. A source stands $\theta$ from the vertical. Path difference? How narrow are the stripes?
+Step 1. $300\sin\theta$. If that is $m\lambda$: in step.
+Step 2. Stripes: $\frac{0.21}{300}=7\cdot10^{-4}$ rad $=2.41'$.
+Step 3. One dish of 25 m sees $\frac{\lambda}{D}$: 29'. So together ten times as fine. What they do not have is the area. An interferometer is a mirror with almost everything scraped off.
+!fig {"t":"draw","h":220,"e":["line 40 180 440 180 dim","path 90 150 105 164 120 168 135 164 150 150 ink","line 120 168 120 180 ink","path 330 150 345 164 360 168 375 164 390 150 ink","line 360 168 360 180 ink","line 238 10 215 39 blue","arrow 470 20 370 144 blue","dash 360 156 215 39 dim","both 215 39 123 152 red","text 240 200 t |baseline B","both 124 188 356 188 t","text 126 88 red |extra way","text 340 40 blue |from the source"]} | The wave reaches one dish earlier. From the delay comes the direction, and from many pairs a picture.
+### Worked example 5: how many pairs?
+27 dishes in New Mexico. How many pairs? And if one waits?
+Step 1. $\frac{27\cdot26}2=351$ Fourier components at one glance.
+Step 2. The Earth turns, and with it each pair draws an ellipse in Fourier space. After 8 hours the plane is well covered.
+Step 3. Martin Ryle and Antony Hewish got the Nobel Prize for this in 1974, the first for astronomy. What stays empty has to be guessed: as few and simple sources as possible. It is the tomography of the heavens.
+### Worked example 6: the doughnut on the Moon
+M87*: $6.5\cdot10^9$ solar masses, 16.8 Mpc. How large is the ring? Does the Earth suffice?
+Step 1. The shadow has the diameter $\sqrt{27}\cdot\frac{2GM}{c^2}=5.2\cdot1.92\cdot10^{13}$ m $=1.0\cdot10^{14}$ m.
+Step 2. Angle: $\frac{1.0\cdot10^{14}}{5.18\cdot10^{23}}=1.93\cdot10^{-10}$ rad $=39.7$ µas.
+Step 3. At 1.3 mm and 10 700 km: $\frac\lambda B=25.1$ µas. It just suffices. Seen was: $42\pm3$ µas. The light of the ring left when the dinosaurs had been gone for ten million years and the first primates were climbing about in the trees.
+### Worked example 7: put half a ton of discs together
+Each station writes 64 Gbit/s for 8 hours. How much? Why aeroplanes?
+Step 1. $64\cdot10^9\cdot28\,800/8=230$ TB.
+Step 2. By a line of 100 Mbit/s: 213 days. By aeroplane: a day. From the South Pole one had to wait till spring, for in winter none flies.
+Step 3. At each station stands a hydrogen maser which loses a second in some ten million years. Shift the tapes until they fit to a million-millionth of a second, multiply, average. Four teams made pictures without being allowed to speak with each other. When they laid them side by side in July 2018 there was the same ring on all.
+### Going deeper: a merry-go-round
+In 1931 a young engineer of the telephone company, Karl Jansky, was to find out what crackled in radio calls over the Atlantic. In a potato field in New Jersey he built an aerial thirty metres long on four wheels of a Ford Model T, which turned once in twenty minutes; the people called it "Jansky's merry-go-round". He heard near thunderstorms, distant thunderstorms, and a faint steady hiss whose source he did not know. It wandered through the sky once a day. The Sun? No: it came four minutes **earlier** every day. He asked an astronomer friend what that means. Four minutes a day: that is what the **stars** do. It came from the middle of the Milky Way. The New York Times had it on the front page in May 1933. Jansky wanted to build a large dish; the company knew now that one could do nothing about the noise and gave him other work. No astronomer took it up. Only a radio amateur, Grote Reber, built a dish of nine metres in his mother's garden in 1937, by himself with his own money, and for ten years he was the only radio astronomer in the world. Jansky died at forty-four. The unit of radio brightness is called after him: $10^{-26}$ W per m² and Hz. All the energy that all radio telescopes have ever collected would not melt a snowflake.
+!exam Area gives light, diameter gives sharpness. $\frac\lambda D$ in radians, times 206 265 for arcseconds.
+>>>
+F: \text{SNR}=\frac{S\sqrt t}{\sqrt{S+B}} :: signal against star and sky
+F: \theta\approx\frac\lambda{B_{\max}} :: sharpness of an array
+F: \frac{N(N-1)}2 :: pairs from N dishes
+F: \sqrt{27}\,\frac{2GM}{c^2} :: diameter of a black hole's shadow
+W: "Larger mirrors see sharper." From the ground only with adaptive optics.
+W: "The ring is the horizon." It is the light that just got away, 2.6 times as large.
+W: "An array collects as much as one dish of that size." As sharp, not as bright.
+N: [2] How many times more light has a mirror of 8 m than one of 2 m? = 16 ~ 0.064
+N: [2] Star of magnitude 10 against magnitude 5: how many times fainter? = 100 ~ 0.4
+N: [2] $S=5$, $B=20$ electrons per second. SNR after 400 s? = 20 ~ 0.08
+N: [2] $S=1$, $B=99$. Seconds for SNR 5? = 2500 ~ 10.0
+N: [2] How many pairs do 66 dishes make? Give your answer to 3 significant figures. = 2145.0 ~ 6.0
+N: [2] $\lambda=1$ mm, baseline 16 km. Sharpness in milliarcseconds? Give your answer to 3 significant figures. = 12.8916 ~ 0.06
+N: [2] $1.22\frac\lambda D$ for 6.5 m at 2 µm, in arcseconds? Give your answer to 3 significant figures. = 0.0774287 ~ 6e-05
+N: [2] The shadow of Sagittarius A*, $4.3\cdot10^6$ suns at 8.28 kpc, in µas? Give your answer to 3 significant figures. = 53.2767 ~ 0.06
+N: [2] How many times weaker does a source look by 2.5 magnitudes? = 10 ~ 0.04
+C: [1] The sharpness of a telescope in space goes with | its length | *wavelength over diameter | its area | its price | Diffraction.
+C: [2] An interferometer of two dishes measures | the whole picture | *one Fourier component | only brightness | only the distance | One pattern of stripes.
+C: [2] That the Earth turns | disturbs | *gives each pair new directions | makes it blurred | does not matter | More of the plane is filled.
+C: [2] If the sky is much brighter than the source, half the brightness needs | twice the time | *four times the time | the same | half | 1/S².
+C: [2] Adaptive optics corrects | the colour | *the trembling of the air | the mirror's weight | the Earth's turning | A thousand times a second.
+C: [2] Jansky knew it was stars and not the Sun, as | it was loud | *it came four minutes earlier each day | it was hot | it was at night | Sidereal day.
+C: [2] A black hole's shadow is ... its horizon | smaller than | equal to | *2.6 times as wide as | ten times | Half of the root of 27.
+X: [2] Time for the ratio $r$ with signal $s$ and sky $b$ per second? (in b,r,s) = r^2*(s+b)/s^2
+X: [2] How many times fainter is a star by $m$ magnitudes? (in m) = 100^(m/5)
+Q: [4] How can eight telescopes be as sharp as one of the size of the Earth? What is missing?
++ each pair measures stripes of width lambda/B :: pair|stripes|Fourier|baseline
++ record the wave with time stamp and combine later :: record|clock|time|combine|disc
++ largest distance gives finest detail :: largest|distance|finest
++ little area and gaps in Fourier space, must be filled by assumptions :: area|gaps|missing|assum|faint
+A: Each station records the wave itself, with the time from an atomic clock. Later each pair is brought together. A pair at the distance $B$ sees stripes of the width $\lambda/B$ in the sky, one Fourier component of the picture. The largest distance, nearly the diameter of the Earth, decides the finest detail. What is missing is the area: only bright things can be seen. And there are gaps in the Fourier plane, so one must fill in with assumptions and check that different methods give the same.
+Q: [3] Why do astronomers build telescopes in space or on high deserts though it costs so much?
++ air blurs :: blur|tremble|seeing|sharp
++ air swallows infrared, UV, X-ray, water vapour :: absorb|swallow|infrared|X-ray|water
++ dark sky :: dark|light|town|glow
+A: Air trembles and blurs the picture; in space or high up there is less of it or none. Air also swallows most kinds of light: X-rays, much ultraviolet and, owing to water vapour, much of the infrared and of millimetre waves. In a dry high desert much more comes through. And far away from towns the sky is dark, so that faint things stand out and one needs less time.

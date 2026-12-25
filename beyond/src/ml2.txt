@@ -208,7 +208,7 @@ All data lie at $+1$ or $-1$, half each. Seen: $x=0.6$, with $x=a\,x_0+s\varepsi
 Step 1. Odds for $+1$: $\frac{e^{-(0.6-0.8)^2/0.72}}{e^{-(0.6+0.8)^2/0.72}}=e^{2ax/s^2}=e^{2.67}$.
 Step 2. Mean: $\tanh\frac{ax}{s^2}=\tanh1.333=0.870$.
 Step 3. So the noise is guessed as $\frac{0.6-0.8\cdot0.870}{0.6}=-0.16$. With much noise ($a$ small) the guess is near 0, the mean of all: grey mush. The less there is, the more the point has to decide for one side. So a picture grows: first the rough light and dark, then a face, at last the hairs.
-!fig {"t":"chart","x":[-2.2,2.4],"y":[-1.25,1.3],"lx":"x seen","ly":"best guess","h":240,"yt":[[1,"+1"],[-1,"-1"]],"c":[{"f":"tanh(0.8*x/0.36)","col":"red","lab":"little sand","at":0.35,"dx":14,"dy":10},{"f":"tanh(0.3*x/0.91)","col":"blue","lab":"much sand","at":1.5,"dx":0,"dy":20}],"pts":[{"x":0.6,"y":0.87,"col":"gold","lab":"0.87","dx":-38,"dy":-6}]} | How to clean one number. Much sand: careful, near the mean. Little sand: decide.
+!fig {"t":"chart","x":[-2.2,2.4],"y":[-1.25,1.3],"lx":"x seen","ly":"best guess","h":240,"yt":[[1,"+1"],[-1,"-1"]],"c":[{"f":"tanh(0.8*x/0.36)","col":"red","lab":"little sand","at":1.2,"dx":0,"dy":-10},{"f":"tanh(0.3*x/0.91)","col":"blue","lab":"much sand","at":1.5,"dx":0,"dy":20}],"pts":[{"x":0.6,"y":0.87,"col":"gold","lab":"0.87","dx":-38,"dy":-6}]} | How to clean one number. Much sand: careful, near the mean. Little sand: decide.
 ### Worked example 6: "an astronaut on a horse"
 How does the sentence get in? And what does "guidance 7.5" mean?
 Step 1. Train with captions: $\varepsilon_\theta(x,t,c)$; in one of ten cases leave the caption out.

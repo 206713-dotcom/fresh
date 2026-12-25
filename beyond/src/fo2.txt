@@ -186,7 +186,7 @@ $R(\tau)=4e^{-|\tau|/\tau_0}$, $\tau_0=1$ ms. Spectrum? Where does it bend?
 Step 1. $S(f)=\frac{2\cdot4\,\tau_0}{1+(2\pi f\tau_0)^2}$.
 Step 2. Flat below $f_0=\frac1{2\pi\tau_0}=159$ Hz, above it falling like $\frac1{f^2}$.
 Step 3. Short memory: wide spectrum. No memory at all: all frequencies alike, **white**. So one reads from the bend how long something lasts, be it the flicker of a quasar (days, so it is no larger than light days) or a protein in a membrane.
-!fig {"t":"chart","x":[0,5.4],"y":[0,1.15],"lx":"f in units of the bend","ly":"S(f)","h":235,"xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"],[5,"5"]],"c":[{"f":"1/(1+x*x)","col":"red","lab":"long memory","at":1.6,"dx":6,"dy":-22},{"f":"0.45","col":"blue","dash":1,"lab":"no memory: white","at":3.6,"dx":-20,"dy":-12}],"pts":[{"x":1,"y":0.5,"col":"gold","lab":"half","dx":-34,"dy":14}]} | From the bend one reads off the memory. White noise is a flat line.
+!fig {"t":"chart","x":[0,5.4],"y":[0,1.15],"lx":"f in units of the bend","ly":"S(f)","h":235,"xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"],[5,"5"]],"c":[{"f":"1/(1+x*x)","col":"red","lab":"long memory","at":1.7,"dx":8,"dy":14},{"f":"0.45","col":"blue","dash":1,"lab":"no memory: white","at":3.6,"dx":-20,"dy":-12}],"pts":[{"x":1,"y":0.5,"col":"gold","lab":"half","dx":8,"dy":-10}]} | From the bend one reads off the memory. White noise is a flat line.
 ### Worked example 2: white through a filter
 Noise of density $S_0$ (two-sided) goes through an RC low pass. What power comes out?
 !thm Filters | $S_{\text{out}}(f)=|H(f)|^2\,S_{\text{in}}(f)$. Phases do not matter: noise has none that one could spoil.
