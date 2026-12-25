@@ -19,9 +19,34 @@
   const gbp = x => { const r = Math.round(x * 100) / 100; return (r < 0 ? '−£' : '£') + (Math.abs(r - Math.round(r)) < 0.005 ? f0(Math.abs(r)) : f2(Math.abs(r))); };
   const r50 = x => Math.max(1, Math.round(x * 2) / 2);
 
-  /* Demand line: units sold = 1200 − 30 × price (illustrative). */
-  const A = 1200, B = 30, QMAX = 1200;
-  const unitsAt = p => Math.max(0, Math.round(A - B * p));
+  const CASES = {
+    bakery: {
+      label: 'Local bakery', biz: 'Hearth & Grain Bakery', otherDesc: 'global electronics manufacturer',
+      defaults: { strategy: 'costPlus', price: 15, cost: 10, markup: 50, comp: 16, disc: 25 },
+      ranges: { price: [2, 45, 0.5], cost: [2, 25, 0.5], markup: [0, 100, 5], comp: [5, 40, 0.5], disc: [5, 50, 5] },
+      demand: { A: 1200, B: 30, QMAX: 1200 },
+      keywords: ['bakery', 'local', 'price', 'margin', 'loyalty', 'customers'],
+      rubric: [
+        'Links the small local customer base and demand response to why price cuts add limited volume',
+        'Uses a case figure such as unit cost, selling price, going rate or units sold',
+        'Explains the effect on margin per unit versus total profit',
+      ],
+      modelAnswer: (s, p, penPrice) => `Hearth & Grain Bakery is a small local shop with unit costs of ${gbp(s.cost)} and a small local demand line (only 30 more units sold per £1 price cut). At ${gbp(p.price)} under ${STRAT[s.strategy].name.toLowerCase()} it sells ${f0(p.q)} units with a ${f1(p.margin)}% margin and ${money(p.prof)} profit. Dropping to a penetration price of ${gbp(penPrice)} adds too few extra local buyers to make up for a thinner margin per item, so cost-plus or matching the going rate (${gbp(s.comp)}) protects margin better. A global electronics manufacturer faces a far larger market where price moves shift tens of thousands of units.`,
+    },
+    electronics: {
+      label: 'Global electronics manufacturer', biz: 'VoltCore Electronics', otherDesc: 'small local bakery',
+      defaults: { strategy: 'costPlus', price: 142.5, cost: 95, markup: 50, comp: 180, disc: 20 },
+      ranges: { price: [40, 400, 0.5], cost: [20, 220, 0.5], markup: [0, 100, 5], comp: [60, 350, 0.5], disc: [5, 50, 5] },
+      demand: { A: 90000, B: 200, QMAX: 90000 },
+      keywords: ['electronics', 'manufacturer', 'global', 'market share', 'volume', 'skimming'],
+      rubric: [
+        'Links the manufacturer’s large global demand and price sensitivity (200 units per £1 change) to volume response',
+        'Uses a case figure such as unit cost, selling price, competitor price or units sold',
+        'Explains how the strategy’s margin–volume trade-off differs from a small local bakery',
+      ],
+      modelAnswer: (s, p, penPrice) => `VoltCore Electronics is a global electronics manufacturer with unit costs of ${gbp(s.cost)} selling on a large demand line (200 more units sold per £1 price cut). Under ${STRAT[s.strategy].name.toLowerCase()} at ${gbp(p.price)} it sells ${f0(p.q)} units at a ${f1(p.margin)}% margin for ${money(p.prof)} profit. Because its global market is huge, penetration at ${gbp(penPrice)} can chase large market-share gains while skimming at high launch prices can capture early high-budget buyers — a margin–volume choice that looks very different for Hearth & Grain Bakery’s tiny local demand.`,
+    },
+  };
 
   const STRAT = {
     costPlus: {
@@ -91,8 +116,15 @@
   function dot(g, x, y, col, r = 5) { g.save(); g.globalAlpha = 0.16; g.fillStyle = col; g.beginPath(); g.arc(x, y, r * 2.3, 0, TAU); g.fill(); g.restore(); g.fillStyle = C_CUR.surface; g.beginPath(); g.arc(x, y, r + 2, 0, TAU); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
 
   window.Models.register('pricingStrategies', 'Pricing strategies', function (root, addKill) {
+    const MC = window.Models.cases;
+    MC.injectCss();
     root.className = 'fig';
-    const S0 = { strategy: 'costPlus', price: 15, cost: 10, markup: 50, comp: 16, disc: 25 };
+    let caseKey = CASES[root.dataset.case] ? root.dataset.case : 'bakery';
+    root.dataset.case = caseKey;
+    /* Demand line per case: units sold = A − B × price (illustrative), formula unchanged. */
+    let A = CASES[caseKey].demand.A, B = CASES[caseKey].demand.B, QMAX = CASES[caseKey].demand.QMAX;
+    const unitsAt = p => Math.max(0, Math.round(A - B * p));
+    let S0 = Object.assign({}, CASES[caseKey].defaults);
     const S = Object.assign({}, S0);
     let auto = true, prev = null, uidBase = 'bmps' + Math.random().toString(36).slice(2, 7) + '-';
 
@@ -100,18 +132,20 @@
     const stratItems = ORDER.map(k => [k, STRAT[k].name]);
     const lid = uidBase + 'lstrategy';
     const pick = `<div class="cf-field"><span class="cf-flab" id="${lid}">Pricing strategy (0264)</span><div class="seg" role="group" aria-labelledby="${lid}" data-seg="strategy">${stratItems.map(([v, t]) => `<button type="button" data-v="${v}"${v === S0.strategy ? ' class="is-on"' : ''}>${t}</button>`).join('')}</div></div>`;
+    const r0 = CASES[caseKey].ranges;
 
     root.innerHTML = `<div class="fig-head"><h3>Pricing strategies</h3><span class="live-dot">Live</span></div>
+      ${MC.topHTML(CASES, caseKey)}
       <div class="fig-body"><div class="fig-split ps-split">
         <canvas role="img" aria-label="Demand curve showing price and units sold"></canvas>
         <div class="ctl ps-ctl">
           ${pick}
           <p class="ps-why" data-ps-why></p>
-          ${slider('Selling price', 2, 45, 0.5, S0.price, 'price')}
-          ${slider('Unit cost', 2, 25, 0.5, S0.cost, 'cost')}
-          ${slider('Markup percent', 0, 100, 5, S0.markup, 'markup')}
-          ${slider('Competitor price', 5, 40, 0.5, S0.comp, 'comp')}
-          ${slider('Promotional discount', 5, 50, 5, S0.disc, 'disc')}
+          ${slider('Selling price', ...r0.price, S.price, 'price')}
+          ${slider('Unit cost', ...r0.cost, S.cost, 'cost')}
+          ${slider('Markup percent', ...r0.markup, S.markup, 'markup')}
+          ${slider('Competitor price', ...r0.comp, S.comp, 'comp')}
+          ${slider('Promotional discount', ...r0.disc, S.disc, 'disc')}
           <button type="button" class="ps-reset" data-ps-reset>Reset</button>
           <div class="read">
             <div class="ps-out">
@@ -144,7 +178,8 @@
           </div>
         </div>
       </div></div>
-      <p class="fig-note">Illustrative figures, not real market data. One product on a simple downward demand line (units sold = 1,200 − 30 × price); total cost = unit cost × units sold, and margin = profit ÷ revenue. Strategy names follow the 0264 syllabus (cost-plus, competitive, penetration, skimming and promotional pricing).</p>`;
+      <p class="fig-note" data-ps-note>Illustrative figures, not real market data. One product on a simple downward demand line; total cost = unit cost × units sold, and margin = profit ÷ revenue. Strategy names follow the 0264 syllabus (cost-plus, competitive, penetration, skimming and promotional pricing).</p>`;
+    root.insertAdjacentHTML('beforeend', MC.answerHTML());
 
     const body = root.querySelector('.fig-body'), split = body.querySelector('.fig-split'), rail = body.querySelector('.ctl');
     const c = body.querySelector('canvas'), whyEl = body.querySelector('[data-ps-why]'), tradeEl = body.querySelector('[data-ps-trade]');
@@ -158,12 +193,12 @@
       const { g, w, h } = cv(c, twoCol ? Math.max(380, Math.min(500, rail.offsetHeight || 420)) : (c.clientWidth > 560 ? 320 : 300));
       const small = w < 340, pad = { l: small ? 42 : 50, r: 14, t: 26, b: 44 };
       g.clearRect(0, 0, w, h);
-      const pMax = Math.max(40, Math.ceil(Math.max(p.price, S.comp, S.cost) * 1.18 / 10) * 10), yStep = pMax <= 50 ? 10 : 20;
+      const pMax = Math.max(40, Math.ceil(Math.max(p.price, S.comp, S.cost) * 1.18 / 10) * 10), yStep = pMax <= 50 ? 10 : pMax <= 120 ? 20 : pMax <= 260 ? 50 : 100;
       const X = q => pad.l + (cl(q, 0, QMAX) / QMAX) * (w - pad.l - pad.r), Y = v => h - pad.b - (cl(v, 0, pMax) / pMax) * (h - pad.t - pad.b);
 
       g.save(); g.strokeStyle = C.line; g.lineWidth = 1;
       for (let v = 0; v <= pMax + 1e-6; v += yStep) { g.beginPath(); g.moveTo(pad.l, Y(v)); g.lineTo(w - pad.r, Y(v)); g.stroke(); txt(g, '£' + v, pad.l - 6, Y(v), C.ink3, 12, 'right'); }
-      for (let q = 0; q <= QMAX; q += 300) { g.beginPath(); g.moveTo(X(q), pad.t); g.lineTo(X(q), Y(0)); g.stroke(); txt(g, f0(q), X(q), Y(0) + 14, C.ink3, 12, 'center'); }
+      for (let q = 0; q <= QMAX + 1e-6; q += QMAX / 4) { g.beginPath(); g.moveTo(X(q), pad.t); g.lineTo(X(q), Y(0)); g.stroke(); txt(g, small && q >= 1000 ? (+(q / 1000).toFixed(1)) + 'k' : f0(q), X(q), Y(0) + 14, C.ink3, 12, 'center'); }
       g.restore();
       g.strokeStyle = C.ink2; g.lineWidth = 1.6; g.beginPath(); g.moveTo(pad.l, pad.t - 4); g.lineTo(pad.l, Y(0)); g.lineTo(w - pad.r + 4, Y(0)); g.stroke();
       txt(g, 'Price (£)', pad.l + 4, 12, C.ink2, 12, 'left', 600);
@@ -222,8 +257,14 @@
       c.setAttribute('aria-label', `Demand line: at ${gbp(p.price)} the business sells ${f0(p.q)} units and makes ${money(p.prof)} profit (illustrative). Going rate ${gbp(S.comp)}.`);
     }
 
+    let lastQ = '';
     function ui() {
-      const start = startPrice(S.strategy, S), p = calc();
+      const cfg = CASES[caseKey], start = startPrice(S.strategy, S), p = calc();
+      MC.syncCaseBar(root, caseKey);
+      const noteEl = root.querySelector('[data-ps-note]');
+      if (noteEl) noteEl.textContent = `Illustrative figures for ${cfg.biz}, not real market data. One product on a simple downward demand line (units sold = ${f0(A)} − ${B} × price); total cost = unit cost × units sold, and margin = profit ÷ revenue. Strategy names follow the 0264 syllabus.`;
+      lastQ = `Question for ${cfg.biz} (illustrative): ${STRAT[S.strategy].name} gives a price of ${gbp(p.price)} and ${f0(p.q)} units sold — why is the answer different for this business from a ${cfg.otherDesc}?`;
+      MC.setQuestion(root, lastQ);
       body.querySelectorAll('[data-seg]').forEach(grp => { const val = S[grp.dataset.seg]; [...grp.querySelectorAll('button')].forEach(b => b.classList.toggle('is-on', String(b.dataset.v) === String(val))); });
       out('price', gbp(S.price)); out('cost', gbp(S.cost)); out('markup', S.markup + '%'); out('comp', gbp(S.comp)); out('disc', S.disc + '%');
       body.querySelectorAll('input[type=range][data-k]').forEach(i => { const k = i.dataset.k; if (+i.value !== S[k]) i.value = S[k]; const o = i.parentElement.querySelector('b'); if (o) i.setAttribute('aria-valuetext', o.textContent); });
@@ -250,6 +291,10 @@
       draw(p);
     }
 
+    function syncRanges() {
+      const rs = CASES[caseKey].ranges;
+      Object.keys(rs).forEach(k => { const i = body.querySelector(`input[data-k="${k}"]`), r = rs[k]; if (i && r) { i.min = r[0]; i.max = r[1]; i.step = r[2]; } });
+    }
     body.addEventListener('input', e => {
       const k = e.target.dataset && e.target.dataset.k; if (!k) return;
       S[k] = +e.target.value;
@@ -258,7 +303,7 @@
     });
     body.addEventListener('click', e => {
       if (e.target.closest('[data-ps-reset]')) {
-        Object.assign(S, S0); auto = true; prev = null; ui(); return;
+        Object.keys(S).forEach(k => delete S[k]); Object.assign(S, S0); auto = true; prev = null; ui(); return;
       }
       const b = e.target.closest('[data-seg="strategy"] button'); if (!b) return;
       const key = b.dataset.v; if (!STRAT[key] || key === S.strategy) { ui(); return; }
@@ -266,6 +311,23 @@
       prev = { key: S.strategy, name: STRAT[S.strategy].name, short: STRAT[S.strategy].short, price: leaving.price, q: leaving.q, profit: leaving.prof };
       S.strategy = key; auto = true; S.price = startPrice(key, S); ui();
     });
+    MC.wireCaseBar(root, key => {
+      if (!CASES[key]) return;
+      caseKey = key; root.dataset.case = key;
+      const cfg = CASES[key], d = cfg.demand;
+      A = d.A; B = d.B; QMAX = d.QMAX;
+      S0 = Object.assign({}, cfg.defaults);
+      Object.keys(S).forEach(k => delete S[k]); Object.assign(S, S0);
+      auto = true; prev = null;
+      syncRanges(); ui();
+    });
+    MC.wireAnswer(root.querySelector('[data-mc-answer]'), () => ({
+      questionText: lastQ,
+      modelAnswer: CASES[caseKey].modelAnswer(S, calc(), startPrice('penetration', S)),
+      rubric: CASES[caseKey].rubric,
+      caseStem: `${CASES[caseKey].biz} (${CASES[caseKey].label}, illustrative figures): ${STRAT[S.strategy].name}, unit cost ${gbp(S.cost)}, selling price ${gbp(S.price)}, competitor going rate ${gbp(S.comp)}, demand units = ${A} − ${B} × price. At the current settings ${f0(calc().q)} units sell, giving profit ${money(calc().prof)} and margin ${f1(calc().margin)}%.`,
+      keywords: CASES[caseKey].keywords,
+    }));
 
     /* Repaint when Daylight/Midnight flips html.dark while the model is on screen. */
     if (typeof MutationObserver !== 'undefined' && window.addEventListener) {
