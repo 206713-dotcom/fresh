@@ -1,0 +1,170 @@
+# Fresh Beyond, Microeconomics, part two.
+
+== ec-4-1
+S: In 2000 the British government sold air: the right to send mobile phone signals. Economists had planned the sale for three years. It brought 22.5 billion pounds. The Dutch copied it carelessly a few months later and got less than a third of what they had hoped for. The rules of a sale are worth more than the thing. Who writes them must think like a chess player, for all sides at once.
+<<<
+## Four ways to sell a painting
+!def Forms | **English**: the price rises until one is left. **Dutch**: it falls until someone shouts. **First price**: sealed letters, the highest wins and pays its bid. **Second price** (Vickrey): sealed, the highest wins, and pays the **second** highest bid.
+!thm Truth pays | In a second price auction it is best to bid just what the thing is worth to you, whatever the others do.
+### Proof
+Your value is $v$, the highest other bid $h$. You never set the price, only whether you win. If $h<v$ you want to win: bidding $v$ does it, and more changes nothing. If $h>v$ you want to lose: bidding $v$ does it. A lower bid can only lose a good deal, a higher one can only win a bad one. $\blacksquare$
+### Worked example 1: why not a bit more?
+Your value is 100. Compare a bid of 100 with one of 120, if the best other bid is 90, 110, 130.
+Step 1. 90: both win and pay 90. Gain 10 each.
+Step 2. 110: with 100 you lose, gain 0. With 120 you win and pay 110: $-10$.
+Step 3. 130: both lose. So 120 is never better and once worse. On eBay it works in the same way: enter your true limit and go to sleep.
+### Worked example 2: how low in a first price auction?
+Two bidders, each with a value anywhere from 0 to 1, all equally likely, known only to themselves. Show that bidding half of your value is stable.
+Step 1. Suppose the other bids half of his. With the bid $b$ you win if his value is below $2b$: chance $2b$.
+Step 2. Expected gain: $(v-b)\cdot2b$. Greatest at $b=\frac v2$.
+Step 3. So if one does it, it is best for the other as well. With $n$ bidders: $b=\frac{n-1}nv$. The more rivals, the closer to the truth.
+!thm Revenue equivalence | If bidders are alike, know only their own value and do not mind risk, all four forms bring the seller the **same** on average.
+### Worked example 3: check it for two
+Two bidders, values from 0 to 1. What does each form bring?
+Step 1. Second price: the smaller of two values. On average $\frac13$.
+Step 2. First price: half of the larger one. The larger is $\frac23$ on average: half of it $\frac13$.
+Step 3. The same. With $n$: $\frac{n-1}{n+1}$. For $n=5$: $0.667$. So one more bidder is worth more than any clever rule.
+!fig {"t":"chart","x":[1,12],"y":[0,1.05],"lx":"number of bidders","ly":"what the seller gets","xt":[[2,"2"],[5,"5"],[10,"10"]],"yt":[[0.333,"⅓"],[0.667,"⅔"],[1,"1"]],"c":[{"f":"(x-1)/(x+1)","from":1,"to":12,"col":"red","lab":"average price","at":7,"dx":34,"dy":22},{"f":"1","from":1,"to":12,"col":"dim","dash":1,"lab":"highest possible value","at":4,"dx":-10,"dy":16}],"pts":[{"x":2,"y":0.333,"col":"gold"},{"x":5,"y":0.667,"col":"gold"}]} | From two bidders to five the price doubles. Bring people into the room: that is the first rule of selling.
+## When you win and lose
+!def Winner's curse | If the thing has **one** true value that nobody knows (an oil field, a jar of coins), each one guesses. The highest guess wins, and it is mostly too high.
+### Worked example 4: a jar of coins
+In a jar are coins worth 80. Ten people guess, on average right, with a spread of 20. About how high is the highest guess?
+Step 1. The highest of ten normal guesses lies about 1.54 standard deviations above the mean.
+Step 2. $80+1.54\cdot20=111$.
+Step 3. Who bids his own guess pays 31 too much. So ask: "If mine is the **highest** of ten guesses, what is it then worth?" and bid less. The more rivals, the more careful. In the 1960s firms that bought oil fields in the Gulf of Mexico earned less than a savings bank gives, until three engineers wrote down why.
+## Selling many things at once
+### Worked example 5: a pair of shoes
+A left and a right licence are for sale. Anna: both together 10, one alone 0. Ben: either one 6, a second adds nothing. Who should get them? Why does selling one after the other go wrong?
+Step 1. Sum of values: Anna both: 10. Ben one: 6. Best: Anna.
+Step 2. One after the other: for the first Anna must bid up to 6. If she then loses the second or has to pay 6 again, she has paid 12 for 10.
+Step 3. If she sees this she does not even begin, and Ben gets one for almost nothing. One must let people bid for **packages**. Then finding the best split is a problem of the hard kind (NP), and computers work for days.
+### Worked example 6: what each one costs the others
+**Vickrey, Clarke, Groves:** each pays the harm his presence does to the others. Three want one of two equal seats: values 10, 7, 4. Who wins, who pays what?
+Step 1. The seats go to 10 and 7.
+Step 2. Without the first: 7 and 4 would sit. The others together would have 11 in place of 7. He pays 4.
+Step 3. The second pays also 4 (without him 14 in place of 10). Everybody says the truth, and the two who want it most sit. Search engines sell the places for ads billions of times a day with a relative of this.
+### Going deeper: air for sale
+Until 1994 America gave radio licences away by hearings and later by **lottery**. One group of dentists won one and soon sold it on for 41 million dollars. Then Paul Milgrom and Robert Wilson planned an auction in which all licences rise together, round by round, until nobody bids any more on any, and who sits still loses his right to bid. It has brought more than 200 billion dollars since. People tried to cheat, too: in one auction a firm bid 313 378, where 378 was the number of a town that it wanted a rival to keep away from. After that bids had to be round numbers. In 2020 both got the Nobel Prize. When the call came at night Milgrom had switched his phone off. Wilson, 83 years old and living across the street, went over in the dark and knocked at his door.
+!exam First ask: does each have his own value, or is there one common value? In the first case count rivals, in the second beware of the winner's curse.
+>>>
+F: b=\frac{n-1}nv :: stable bid in a first price auction, values even from 0 to v's range
+F: E=\frac{n-1}{n+1} :: what the seller gets on average (values from 0 to 1)
+F: \text{pay}=\text{harm to the others} :: Vickrey, Clarke, Groves
+W: "In a second price auction the seller gives money away." Bids are higher in turn.
+W: Bidding your own guess when the value is common. You win just when you were too hopeful.
+W: "A higher price for the state means dearer phone calls." What is paid once does not change the best price per minute.
+N: [2] Second price auction, bids 70, 95, 88, 40. What does the winner pay? = 88 ~ 0.35
+N: [2] First price, 4 bidders, your value 60, values even from 0 to 100. Find the stable bid. = 45 ~ 0.18
+N: [2] Values from 0 to 1, 9 bidders. What does the seller get on average? = 0.8 ~ 0.0032
+N: [2] The same with values from 0 to 500 and 3 bidders? = 250 ~ 1.0
+N: [2] Common value 200, spread 30, the highest of 5 guesses is 1.16 deviations up. How high is it? Give your answer to 3 significant figures. = 234.8 ~ 0.6
+N: [2] Three equal seats, values 12, 9, 8, 5, 3. What does each winner pay (VCG)? = 5 ~ 0.02
+N: [2] You value a thing at 50, others bid at most 42. What do you gain in a second price auction with a true bid? = 8 ~ 0.032
+N: [2] Two bidders, your value is 0.8, you bid 0.3, the other bids half of his value. What is your expected gain? = 0.3 ~ 0.0012
+N: [2] And with the best bid? = 0.32 ~ 0.0013
+C: [1] In a second price auction with a value of 100 you bid | 50 | 99 | *100 | 150 | Truth pays.
+C: [2] A Dutch auction is, for the thinking, the same as | an English one | *a first price auction | a second price auction | a lottery | One decides when to stop without seeing anything.
+C: [2] The winner's curse is worst with | two bidders | *many bidders and a common value | private values | a low price | The highest of many guesses.
+C: [2] The seller gains most by | a secret form | *one more serious bidder | longer speeches | a red carpet | From two to three: $\frac13$ to $\frac12$.
+C: [2] A lowest price set by the seller | is always bad | *can raise the income, at the risk of keeping the thing | is useless | is illegal | Like a monopolist's price.
+C: [2] In a first price auction everybody bids | the truth | *less than the truth | more than the truth | zero | Else there would be no gain in winning.
+C: [2] Rivals agree beforehand who wins. This is easiest | in a sealed first price auction | *in an English auction, where a cheat is seen and answered at once | with many bidders | never | So one often uses sealed bids.
+X: [2] Stable bid with $n$ bidders and the value $v$. (in n,v) = (n-1)*v/n
+X: [2] What does the seller get on average with $n$ bidders and values from 0 to $a$? (in n,a) = a*(n-1)/(n+1)
+Q: [4] Explain to your grandmother, who sells an old clock at an auction with sealed bids, why "the second highest bid is paid" does not have to bring her less.
++ people bid their full value then :: full|true|honest
++ with "pay what you bid" they bid less :: less|lower|shade
++ on average the same :: same|equal|average
++ more important: many bidders :: many|more bidders
+A: If the winner has to pay his own bid, everybody writes down less than the clock is worth to him, or he would gain nothing. If he pays only the second bid, nobody has to be cunning and all write their full value. So the second honest bid is about as high as the highest cunning one. On average it comes to the same. More important is that many people hear of the clock.
+Q: [3] Why should you be a bit sad when you win an auction for an oil field?
++ common value, everyone guesses :: common|guess|estimate
++ winner had the highest guess :: highest|most optimistic
++ probably too high: paid too much :: too high|too much|over
+A: The field contains the same oil for everyone, and each firm only has a guess. Winning means that all the others thought it was worth less. So my guess was the highest, and probably too high. If I did not allow for this beforehand, I have paid too much.
+
+
+== ec-4-2
+S: Some things may not be sold: a place at a school, a kidney, a partner. Still they have to be shared out, and one can do it well or badly. In New York 30 000 children a year got a school that they had not even named. Then an algorithm from 1962 was put in. After that it was 3000. In the same way strangers save each other's lives, in chains, one of them with thirty-five kidneys in a row.
+<<<
+## Stable
+!def Matching | Two sides, students and schools. Each has a list of wishes. A pair is **blocking** if both would rather have each other than what they have. A matching without a blocking pair is **stable**.
+!thm Gale and Shapley, 1962 | There is always a stable matching. **Deferred acceptance**: each student asks his favourite. Each school keeps the best so far, up to its places, and turns the others away. Those ask the next on their list. And so on, until nobody asks any more.
+### Proof
+It ends, since nobody asks the same school twice. Suppose student $s$ and school $S$ were blocking. Then $s$ likes $S$ better than his own, so he asked there before and was turned away for somebody better. A school only ever gets better. So $S$ does not want him. $\blacksquare$
+### Worked example 1: by hand
+Anna: X, Y, Z. Ben: X, Z, Y. Cem: Y, X, Z. Schools with one place: X likes Cem, Ben, Anna. Y: Anna, Cem, Ben. Z: Anna, Ben, Cem.
+Step 1. Round 1: X gets Anna and Ben, keeps Ben. Y gets Cem. Anna is out.
+Step 2. Anna asks Y. Y likes her better than Cem. Cem is out, and asks X. X likes him better than Ben. Ben is out, and asks Z.
+Step 3. End: Anna–Y, Ben–Z, Cem–X. Check Ben and X: X would rather keep Cem. Stable.
+### Worked example 2: who asks matters
+The same lists, but the schools ask. What comes out? Who is better off?
+Step 1. X asks Cem, Y asks Anna, Z asks Anna. Anna has Y and Z, she keeps Y. Z asks Ben, who has nothing yet.
+Step 2. Anna–Y, Ben–Z, Cem–X: the same here, so this is the only stable matching.
+Step 3. In general the side that **asks** gets the best it can have in any stable matching, and the other side the worst. American hospitals used to ask. Since 1998 the young doctors do.
+!key For the side that asks it is best to say the truth. Nobody needs to be cunning. (Not so for the other side.)
+### Worked example 3: the Boston way
+Before 2005 Boston gave each school first to those who had named it **first**, then to those who had named it second. Why did clever parents lie?
+Step 1. A good school X has 1 place, and Anna, who lives next to Y, has priority at Y, her second wish.
+Step 2. If she says "X, Y" and loses at X, then Y may already be full with those who named it first.
+Step 3. So it was wiser to write "Y" first. Parents with time and friends knew that, others did not. With deferred acceptance a second wish costs nothing. "Fair" here means: no reward for being cunning.
+## Swapping
+!def Top trading cycles | Everybody owns something. Each points to what he likes best. There is always a **circle**. All in it swap and go home. The others point anew.
+### Proof
+There are only $n$ people and each points to one. Follow the arrows: at some time you must come to somebody again. That is a circle. $\blacksquare$
+### Worked example 4: four rooms
+Four students own rooms 1 to 4. Wishes: A (1): 2, 3, 1. B (2): 1, 4, 2. C (3): 1, 2, 4. D (4): 3, 1, 4. Who gets what?
+Step 1. A→B's, B→A's: a circle. A gets 2, B gets 1.
+Step 2. Left: C and D. C wanted 1 and 2, both gone, then 4: →D. D→3: C. A circle: C gets 4, D gets 3.
+Step 3. Nobody has less than before. No group could do better by swapping among themselves. (**Core**, Shapley and Scarf, 1974.)
+!fig {"t":"draw","h":220,"e":["disc 90 60 22 t","disc 200 60 22 t","disc 90 160 22 t","disc 200 160 22 t","text 90 28 ink |A","text 200 28 ink |B","text 90 196 ink |C","text 200 196 ink |D","arrow 112 54 178 54 red","arrow 178 68 112 68 red","arrow 112 154 178 154 blue","arrow 178 168 112 168 blue","text 330 62 red |first circle: they swap","text 330 162 blue |then these two"]} | Arrows always make a circle somewhere. Those in it go home happy, and the rest begin again.
+## A kidney for a kidney
+### Worked example 5: my wife's blood does not fit
+Everybody has two kidneys and needs one. A healthy husband wants to give, but his blood group does not fit. O gives to all, A to A and AB, B to B and AB. Husband A, wife B. In another town: husband B, wife A. What to do? How often does a random person's blood group fit (O 45%, A 40%, B 11%, AB 4%)?
+Step 1. Swap: each husband gives to the other's wife. All four operations at the **same** hour, so that nobody can change his mind.
+Step 2. Fit: receiver O: 0.45. A: 0.85. B: 0.56. AB: 1.
+Step 3. $0.45^2+0.40\cdot0.85+0.11\cdot0.56+0.04=0.644$. So one in three pairs of the willing cannot help each other directly.
+### Worked example 6: a chain
+Now someone gives a kidney away to nobody in particular. Pairs 1, 2, 3 and so on: each willing partner gives only **after** his own has got one. Why may one now operate one after the other?
+Step 1. In a swap, one who runs away leaves a pair which has lost its kidney and got nothing.
+Step 2. In a chain each pair has already received before it gives. If somebody runs away, the next only goes on waiting as before.
+Step 3. So chains can be long. One in America had 35 operations in a row. One stranger's gift, and thirty-five people got a kidney. To find the best chains among 300 pairs is NP-hard, and is worked out by a program each night.
+### Going deeper: the secretary who was right
+The young doctors of America had been matched with hospitals since 1952 by a clearing house. Nobody knew the mathematics. In 1984 Alvin Roth looked at the old rules and found with surprise that they were just the algorithm of Gale and Shapley, ten years before their paper. It had survived because it was stable: other places in Britain had used other rules, where people went round them in secret, and these had died. Then came couples, who wanted two jobs in one town. For couples there may be **no** stable matching at all. Roth mended it in 1998. In 2012 he and Shapley got the Nobel Prize in economics. Shapley, 89, said: "I consider myself a mathematician and the award is for economics. I never, never in my life took a course in economics." Their first example had not been about schools but about marriages. It is still told so in every lecture, and everybody laughs, and then grows thoughtful.
+!exam To test stability go through all pairs that are not matched and ask **both** sides. One blocking pair is enough to say no.
+>>>
+F: \text{stable}\Leftrightarrow\text{no blocking pair} :: nobody can do better by running off together
+F: \text{asks}\le n^2 :: deferred acceptance ends soon
+F: \text{the side that asks gets its best stable partner} :: who asks matters
+W: "Stable means that all are happy." It means that no two of them can do better together.
+W: Letting a school keep the first who comes. It keeps the best **so far**, only for the time being.
+W: "Without prices there can be no good solution." Rules do the work of prices.
+N: [2] How many matchings are there between 5 students and 5 schools with one place each? = 120 ~ 0.48
+N: [2] $n=6$ on each side. How many times at most does somebody ask? = 36 ~ 0.14
+N: [2] Anna: X, Y. Ben: X, Y. X likes Ben, Y likes Ben. How many of the 2 matchings are stable? = 1 ~ 0.004
+N: [2] Anna: X, Y. Ben: Y, X. X likes Ben, Y likes Anna. How many are stable? = 2 ~ 0.008
+N: [2] What is the chance that a random donor's blood group fits a receiver of group B, in %? (O 45, B 11) = 56 ~ 0.22
+N: [2] And for two independent pairs, each with a chance of 0.36 not to fit: how likely do both not fit? Give your answer to 3 significant figures. = 0.1296 ~ 0.0006
+N: [2] A chain begins with a stranger and has 12 pairs. How many people get a kidney (each pair one)? = 12 ~ 0.048
+N: [2] In four trading rounds circles of 3, 2, 2 and 1 people are formed. How many people were there? = 8 ~ 0.032
+N: [2] 1000 children, 85% get one of their three wishes. How many do not? = 150 ~ 0.6
+C: [1] A blocking pair consists of two who | hate each other | *would both rather have each other | live close | are matched | They would run off.
+C: [2] With deferred acceptance students should | be cunning | *write down their true wishes | write only one | write the easiest first | For the side that asks.
+C: [2] A school turns somebody away at the start, and he | is lost for ever | *asks the next on his list, with no loss | waits a year | pays | Second wishes cost nothing.
+C: [2] In top trading cycles nobody | gets his first wish | *gets something worse than what he had | is in a circle | swaps twice in one round | He can always point to his own.
+C: [2] Swaps of kidneys take place at the same hour, since | it is cheaper | *nobody can be made to give later | doctors like it | kidneys grow back | A promise of this kind cannot be enforced.
+C: [2] In the old Boston way it paid to | say the truth | *name a safe school first | name none | name all | A lie for the better.
+C: [2] For flatmates (only **one** group, all with lists) a stable matching | always exists | *may not exist | is unique | needs money | Three who like each other in a circle and all dislike the fourth.
+X: [2] How many matchings are there between $n$ students and $n$ schools? Give the ratio of the number for $n$ to that for $n-1$. (in n) = n
+X: [2] Blood group O has the share $p$. How likely is it that both partners are O? (in p) = p^2
+Q: [4] Explain to a friend why it is safe to write down his dream school first in deferred acceptance, even if he has hardly a chance there.
++ if turned away he asks the next :: next|turned away|refused
++ schools hold places only for the time being :: time being|keep|not final|provisional
++ he is judged at the second as if he had named it first :: as if|same|equal|no loss
++ so nothing is lost :: nothing|safe|no risk
+A: If the dream school turns you away, you simply ask the next one on your list. That one has given no place for good yet: it keeps the best so far and compares you with them just as if you had come first. So asking the dream school first costs you nothing. The worst that can happen is that you end where you would have been anyway.
+Q: [3] Why are chains of kidneys more useful than swaps between two pairs?
++ need not all be done at once :: one after|same time|once
++ who runs away harms nobody that has already given :: harm|lost|already
++ longer, so more people fit :: longer|more|fit
+A: In a swap all operations must happen at the same time, for nobody can be forced to give later. In a chain each pair receives before it gives. If someone breaks his word nobody has lost a kidney for nothing. So a chain can go on for weeks and grow long, and with many pairs it is easier to find one that fits next.

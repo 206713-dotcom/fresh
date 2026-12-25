@@ -1,0 +1,166 @@
+# Fresh Beyond, Climate Physics, part two.
+
+== cl-4-1
+S: A small white cloud on a summer's day has the mass of a hundred elephants. It does not fall down. A thunderstorm frees in an hour as much energy as a power station does in weeks. And no raindrop could ever form in perfectly clean air, unless it held three times as much vapour as air normally can. The sky is a machine of water.
+<<<
+## Rising air gets cold
+!thm Dry step | Rising dry air cools by $\Gamma=\dfrac g{c_p}=9.8$ K per kilometre, without giving any heat away.
+### Proof
+Air that rises by $dz$ gets into lower pressure and swells. No heat: $c_p\,dT=\dfrac{dp}\varrho$. With $dp=-\varrho g\,dz$: $\dfrac{dT}{dz}=-\dfrac g{c_p}=-\dfrac{9.81}{1005}$. $\blacksquare$
+!key If water condenses on the way, its heat warms the air, and it cools by only about 5 K per km in warm air. The real average of the atmosphere is 6.5.
+### Worked example 1: how high is the cloud?
+At the ground the air has 28 °C and its **dew point** is 16 °C. Where do clouds begin?
+Step 1. Rising air cools by 9.8 K per km. Its dew point falls too, by 1.8 K per km, since the pressure falls.
+Step 2. They come closer by 8 K per km: $h=\frac{28-16}8=1.5$ km.
+Step 3. So all the clouds of a summer's day have a flat floor at the same height. 125 m for each degree: a hang-glider's rule.
+### Worked example 2: will it thunder?
+The ground has 30 °C. At 5 km a balloon measures −10 °C. A bubble of air rises, dry for 1.5 km, then wet with 5 K per km. Does it go on rising?
+Step 1. At 1.5 km: $30-14.7=15.3$ °C. The air around has 18: up to here the bubble needs a push, from a hill or a front. At 2.4 km both are equal.
+Step 2. At 5 km: $15.3-3.5\cdot5=-2.2$ °C. The air around it: −10.
+Step 3. It is 8 K warmer, so lighter, and shoots up by itself. Greatest speed: $w=\sqrt{2g\,\overline{\frac{\Delta T}T}\,h}$, with 5 K on average over 8 km: $\sqrt{2\cdot9.81\cdot\frac5{260}\cdot8000}=54.9$ m/s. In truth about half, for it mixes with the air around. This carries hailstones as large as eggs.
+!fig {"t":"chart","x":[-40,32],"y":[0,8.4],"lx":"","ly":"height in km","xt":[[-30,"−30"],[-10,"−10"],[10,"10"],[30,"30 °C"]],"yt":[[2.4,"2.4"],[8,"8"]],"c":[{"p":[[30,0],[-10,5],[-34,8]],"col":"blue","lab":"the air around","at":-18,"dx":-66,"dy":4},{"p":[[30,0],[15.3,1.5],[-2.2,5],[-20,8]],"col":"red","lab":"the rising bubble","at":-11,"dx":96,"dy":-10}],"pts":[{"x":15.3,"y":1.5,"col":"gold","lab":"cloud begins","dx":-92,"dy":4}]} | Where the red line lies to the right of the blue one, the bubble is warmer than the air around it, and climbs.
+## A drop is hard to start
+!thm Kelvin's curse | Over a small drop the vapour pressure is higher, by $\ln\dfrac p{p_0}=\dfrac{2\gamma V_m}{rRT}\approx\dfrac{1.1\text{ nm}}r$.
+### Worked example 3: clean air cannot rain
+How damp must air be for a drop of 1 nm? And for one that starts on a grain with $r=100$ nm?
+Step 1. $e^{1.1}=3.0$: 300% humidity. There is never more than about 101%.
+Step 2. 100 nm: $e^{0.011}=1.011$. Salt in the grain lowers this even below 100%.
+Step 3. So each drop needs a grain: sea salt, dust, soot, pollen, bacteria. A cloud over the sea has 100 drops per cm³, over a city 1000, smaller and brighter ones. Ships draw white lines into the clouds.
+### Worked example 4: from droplet to drop
+A cloud droplet has $r=10$ μm, a raindrop 1 mm. How many make one drop? How fast does each fall?
+Step 1. $100^3=10^6$. A million.
+Step 2. Droplet, by Stokes: $v=\frac{2\varrho gr^2}{9\eta}=\frac{2\cdot1000\cdot9.81\cdot10^{-10}}{9\cdot1.8\cdot10^{-5}}=1.21$ cm/s. The slightest wind from below holds it.
+Step 3. The raindrop falls with 6.5 m/s. The way from one to the other: larger ones catch smaller ones, or some freeze. Ice takes the water away from the drops round it and grows. Most rain in our latitudes began as snow, even in July.
+## Turning storms
+!key Lightning: soft hail and small ice crystals collide and share charges. The heavy ones sink with minus, the light ones rise with plus. At some hundred million volts the air gives way.
+### Worked example 5: how far away?
+You count 9 s from flash to thunder. How far? A flash carries 15 C through 300 MV. How many kWh are in it?
+Step 1. $9\cdot343=3.1$ km. Below 30 s, go indoors.
+Step 2. $E\approx\frac12QU=\frac12\cdot15\cdot3\cdot10^8=2.25$ GJ.
+Step 3. $\frac{2.25\cdot10^9}{3.6\cdot10^6}=625$ kWh: what one flat uses in two or three months, and most of it goes into bang and light. Not worth catching.
+### Worked example 6: why a hurricane turns
+Air streams from 500 km away towards a low at 15° north. The Earth turns under it: at the start it has the spin $\frac12fr_0^2$ round the centre, with $f=2\Omega\sin15°=3.8\cdot10^{-5}$ per s. How fast is it at $r=50$ km, without friction?
+Step 1. $vr+\frac12fr^2=\frac12fr_0^2$.
+Step 2. $v=\frac{f(r_0^2-r^2)}{2r}=\frac{3.8\cdot10^{-5}\cdot2.475\cdot10^{11}}{10^5}=94.0$ m/s.
+Step 3. Half of it is lost by friction: 47 m/s, a real hurricane. On the equator $f=0$: none ever forms there. The famous bathtub is too small by a factor of a hundred thousand.
+### Going deeper: the butterfly
+In the winter of 1961 Edward Lorenz let a small computer calculate weather. To see one part again he typed in a number from the printout: 0.506 in place of 0.506127, and went for coffee. When he came back, the new weather had at first been the same as the old, and then something quite different. He thought that a valve was broken. It was not. Tiny differences double every few days, so nobody can foretell the weather for more than about two weeks, however good the computer. But the **climate** can be foretold: the average of all possible weathers. Nobody knows if it will rain on 14 March. Everybody knows that July will be warmer than March. Today forecasts are run fifty times with slightly different starts. If all agree, be sure. If not, take an umbrella. A forecast for four days is now about as good as one for a single day was thirty or forty years ago.
+!exam Up to the cloud's floor 9.8 K per km, above it about 5. Compare the bubble with the air around it at the **same height**.
+>>>
+F: \Gamma=\frac g{c_p}=9.8\text{ K/km} :: cooling of rising dry air
+F: h\approx125\text{ m}\cdot(T-T_d) :: height where clouds begin
+F: v=\frac{2\varrho gr^2}{9\eta} :: speed of a tiny drop (Stokes)
+W: "Clouds are made of vapour." Vapour cannot be seen. They are drops or ice.
+W: "Warm air can hold more water like a sponge." More vapour can exist when it is warm, with or without air.
+W: Using 9.8 K per km inside a cloud.
+N: [2] 25 °C, dew point 19 °C. How high does the cloud begin, in m? = 750 ~ 3.0
+N: [2] Dry air of 20 °C is lifted by 2 km. What temperature has it, in °C (9.8 K per km)? = 0.4 ~ 0.0016
+N: [2] How fast does a droplet with $r=5$ μm fall, in mm/s ($\eta=1.8\cdot10^{-5}$)? Give your answer to 3 significant figures. = 3.02778 ~ 0.006
+N: [2] How many droplets with 10 μm make a drizzle drop with 100 μm? = 1000 ~ 4.0
+N: [2] 14 s between flash and thunder. How far, in km? Give your answer to 3 significant figures. = 4.802 ~ 0.006
+N: [2] 10 mm of rain on 1 km². How many tonnes? = 10000 ~ 40.0
+N: [2] The heat freed when it condenses ($2.5\cdot10^6$ J/kg), in TJ? = 25 ~ 0.1
+N: [2] An error doubles every 2 days. By how many times has it grown after 14 days? = 128 ~ 0.51
+N: [2] A cloud of 1 km³ has 0.5 g of water per m³. How many tonnes? = 500 ~ 2.0
+C: [1] Why does a cloud not fall? | it is lighter than air | *its drops are so small that rising air carries them | it is warm | magic | One centimetre per second.
+C: [2] Air over a city has more grains. Its clouds have | fewer, larger drops | *more, smaller drops and are brighter | no drops | only ice | The water is shared.
+C: [2] Behind mountains it is warm and dry, because | the sun shines more | *the heat of the rain stays in the air as it sinks again | the rock is warm | it is lower | Up with 5, down with 9.8 K per km.
+C: [2] A layer in which it gets warmer with height | causes storms | *stops all rising: smog stays below | is impossible | brings snow | An inversion.
+C: [2] No hurricane forms on the equator, because | it is too warm | *the turning of the Earth has no effect there | there is no sea | winds are too strong | $f=0$.
+C: [2] Weather can be foretold for about | 2 days | *2 weeks | 1 year | for ever | Small errors double and double.
+C: [2] Most rain in the middle latitudes begins as | drizzle | *ice | hail | dew | Ice grows at the cost of drops.
+X: [2] Ground $T$, dew point $D$ (°C). How high in m does the cloud begin? (in T,D) = 125*(T-D)
+X: [2] A drop is $k$ times as large as a droplet. How many droplets are in it? (in k) = k^3
+Q: [4] Tell the story of a thunderstorm on a hot afternoon, from the warm ground to the lightning.
++ warm damp air rises and cools :: rise|warm|cool
++ water condenses, its heat drives it further :: condens|heat|latent
++ ice and hail form, collide and separate charges :: ice|hail|charge
++ the voltage grows until a flash :: flash|volt|lightning|spark
+A: The sun warms the ground, and bubbles of warm damp air rise and get colder. At some height the water in them condenses to a cloud. This frees heat, so the bubble stays warmer than the air around it and shoots up to ten kilometres and more. Up there ice crystals and soft hail collide and separate charges, minus below, plus above. When the voltage gets too high for the air, it breaks through in a flash.
+Q: [3] Why does the forecast fail after two weeks while climate can be calculated for a hundred years?
++ weather depends on the exact start; errors double :: start|error|double
++ climate is an average of many weathers :: average|mean|statist
++ it depends on sun, gases and oceans, not on the start :: sun|gas|energy|not on the start
+A: Weather depends on the exact state of the air today. We never know it perfectly, and each small error doubles every few days, so after two weeks nothing is left of the forecast. Climate asks only for averages over years. These do not depend on today's state but on the sun, the gases in the air and the oceans, and these can be calculated.
+
+
+== cl-4-2
+S: Each of us in a rich country uses about 5 kW, day and night, as if 50 strong servants pedalled for us. Four fifths of it still come from fire. Can wind and sun do it? People shout about this. Let us do something better, and calculate. David MacKay, a physicist in Cambridge, did it on the back of an envelope and called his book "without the hot air".
+<<<
+## Wind
+!thm Power of the wind | Through an area $A$ flows $P=\frac12\varrho Av^3$. Not more than $\frac{16}{27}=59\%$ of it can be taken (Betz).
+### Proof
+Behind the rotor the wind has the speed $av$. In the rotor it has the mean, $\frac{v(1+a)}2$. Power taken: $\frac12\varrho A\frac{v(1+a)}2\cdot(v^2-a^2v^2)$, that is the share $\frac{(1+a)(1-a^2)}2$. Its derivative is zero at $1-2a-3a^2=0$, so $a=\frac13$. Value: $\frac{\frac43\cdot\frac89}2=\frac{16}{27}$. $\blacksquare$
+### Worked example 1: one big one
+A rotor with a diameter of 220 m at sea, wind 10 m/s, takes 45%. How much power? And at 5 m/s?
+Step 1. $A=\pi\cdot110^2=38\,000$ m².
+Step 2. $0.45\cdot\frac12\cdot1.225\cdot38\,000\cdot1000=10.5$ MW: with 400 W per home on average that is 26 000 homes.
+Step 3. Half the wind: an **eighth**, 1.3 MW. That is why people build at sea, and high.
+!fig {"t":"chart","x":[0,27],"y":[0,17],"lx":"wind in m/s","ly":"power in MW","xt":[[3,"3"],[11,"11"],[25,"25"]],"yt":[[5,"5"],[10,"10"],[14,"14"]],"c":[{"f":"0.01048*x^3","from":3,"to":11,"col":"blue","lab":"grows with v³","at":8,"dx":-54,"dy":-6},{"p":[[11,14],[25,14],[25,0]],"col":"red","lab":"held at its greatest","at":18,"dx":0,"dy":-14},{"f":"0.01048*x^3","from":11,"to":11.6,"col":"dim","dash":1}]} | What a real turbine gives. Above 11 m/s the blades turn out of the wind. Above 25 it stops, to save itself.
+## Sun, water, atoms
+### Worked example 2: how much land for the sun?
+A solar park in Britain gives 5 W per m² of land on average, in the Sahara 15 to 20. How much land for 5 kW per person, for 60 million?
+Step 1. One person: $\frac{5000}5=1000$ m².
+Step 2. $6\cdot10^7\cdot1000=6\cdot10^{10}$ m² $=60\,000$ km²: a quarter of the country.
+Step 3. Wind parks give 2 to 3 W per m² of land, but cows can graze below. Plants for fuel: 0.5 W per m². So: possible, but never small. Energy from nature needs **country-sized** plants. All these numbers hold for all energy, not only for the electricity of today.
+### Worked example 3: a lake as a battery
+Water falls from an upper lake through 400 m. How much water stores 10 GWh? (90% efficiency on the way down)
+Step 1. 1 m³ gives $1000\cdot9.81\cdot400\cdot0.9=3.5$ MJ $=0.98$ kWh.
+Step 2. $\frac{10^7}{0.98}=10.2$ million m³: a lake of 1 km² and 10 m depth.
+Step 3. A battery of a car has 60 kWh. 170 000 cars hold as much. A country has thirty million cars.
+### Worked example 4: a gram of uranium
+Splitting one ²³⁵U nucleus frees 200 MeV. How much is in 1 g? How much coal (30 MJ/kg) is that?
+Step 1. $\frac{6.02\cdot10^{23}}{235}=2.56\cdot10^{21}$ nuclei.
+Step 2. Times $200\cdot1.6\cdot10^{-13}$ J: $82.1$ GJ.
+Step 3. 2.7 tonnes of coal, and about 8 tonnes of CO₂ that are not made. The price is waste that must be kept safe for a hundred thousand years, plants that take ten years or more to build, and a small chance of something bad. Counted in deaths per kWh, with all accidents, it lies near wind and sun, and coal some hundred times higher, mostly by dirty air.
+## Using less
+!thm Heat pump | It carries heat from cold to warm. For each kWh of electricity it brings at most $\dfrac{T_h}{T_h-T_c}$ kWh of heat (temperatures in K). In practice about half of that.
+### Worked example 5: a fridge turned round
+Outside 2 °C, water for the heaters 40 °C. What does a heat pump bring, compared with a gas boiler?
+Step 1. Limit: $\frac{313}{38}=8.2$. In practice 45%: 3.7.
+Step 2. A gas power station makes 0.55 kWh of electricity from 1 kWh of gas. With the pump: $0.55\cdot3.7=2.04$ kWh of heat. The boiler: 0.95.
+Step 3. So with the **same** gas twice the heat, and with wind none at all. And if the heater needs 60 °C the pump gets worse: first insulate the house, then change the heating.
+### Worked example 6: car against car
+A petrol car needs 7 L per 100 km (8.9 kWh per litre), an electric one 17 kWh. Making the car: 6 t against 11 t of CO₂. Petrol: 2.8 kg of CO₂ per litre with all that comes before. Electricity: 0.25 kg per kWh. After how many km is the electric one better?
+Step 1. Per 100 km: petrol 19.6 kg, electric 4.25 kg. Saved: 15.35 kg.
+Step 2. $\frac{5000}{15.35}\cdot100=32600$ km: two to three years.
+Step 3. With electricity from coal (1 kg per kWh) only after 190 000 km. The car is only as clean as its grid. Best of all remains the bicycle: 1 kWh per 100 km.
+### Going deeper: the price that fell off a cliff
+In 1954 three men at Bell Labs showed the first good solar cell. It drove a toy Ferris wheel. A watt cost some hundred dollars, and only satellites could afford it. Then, step by step, each time the number of all modules ever built doubled, the price fell by about a fifth. That is **Wright's law**, first seen in 1936 with aeroplanes. It is not a law of time, but of doing: one learns by making. Since 1976 the price of a module has fallen by more than 99%. Batteries fell by about 90% in fifteen years. For decades nearly all official forecasts said that this would now stop. It did not. In many sunny places it is today the cheapest electricity that ever existed. Coal and gas do not learn like this: half their price is the fuel. So the question of the thirty years to come is hardly whether we **can**. It is how fast, who pays, and what we do in a week in January without wind.
+!exam Watch W against Wh. A plant "with 1 GW" of sun gives in Britain 0.11 GW on average, of wind at sea 0.45, atomic 0.85.
+>>>
+F: P=\frac12\varrho Av^3\cdot c_p,\quad c_p\le\frac{16}{27} :: power from wind
+F: COP\le\frac{T_h}{T_h-T_c} :: heat pump, temperatures in kelvin
+F: \text{price}\propto N^{-0.32} :: Wright: 20% less for each doubling
+W: Adding up peak powers. What counts is the average, and the hour.
+W: "Every little helps." If everyone does a little, only a little is done. (MacKay)
+W: "Wind turbines never earn back their energy." They do in about half a year to a year.
+N: [2] $\frac12\varrho v^3$ at 8 m/s, $\varrho=1.225$. Find it in W/m². Give your answer to 3 significant figures. = 313.6 ~ 0.6
+N: [2] Wind grows from 6 to 9 m/s. By which factor does the power grow? Give your answer to 3 significant figures. = 3.375 ~ 0.006
+N: [2] A turbine of 12 MW has a share of 45% over the year. How many GWh per year? Give your answer to 3 significant figures. = 47.304 ~ 0.06
+N: [2] 20 m² of modules, 20%, 1000 kWh of sun per m² and year, 85% on the way. How many kWh per year? = 3400 ~ 14.0
+N: [2] $T_h=308$ K, $T_c=273$ K. What is the limit of a heat pump? = 8.8 ~ 0.035
+N: [2] How many kWh are in 1000 m³ of water, 200 m high, at 100%? = 545 ~ 2.2
+N: [2] After 5 doublings, each with 20% less: how much of the price is left, in %? Give your answer to 3 significant figures. = 32.768 ~ 0.06
+N: [2] A phone charger takes 0.5 W all year. How many kWh? = 4.38 ~ 0.018
+N: [2] A hot bath: 120 L from 12 to 40 °C ($4.18$ kJ/kgK). How many kWh? Give your answer to 3 significant figures. = 3.90133 ~ 0.006
+C: [1] Twice the wind speed gives | twice | four times | *eight times | sixteen times | Power goes as v³.
+C: [2] Why can a turbine not take all of the wind's energy? | bad blades | *the air behind it would stand still and block the way | friction | noise | Betz.
+C: [2] What saves more in a year? | unplugging the phone charger | *one flight less across an ocean | switching off one LED | shorter e-mails | Some thousand kWh against four.
+C: [2] A heat pump of 1 kW gives 3 kW of heat. This is | against the first law | *fine: 2 kW come from the cold air outside | against the second law | a trick | It carries, it does not make.
+C: [2] The price of solar modules follows mostly | the years | *how many have been made | the price of oil | the weather | Wright's law.
+C: [2] A grid with much sun and wind needs above all | more coal | *stores, long lines and use that can wait | fewer people | higher voltage at home | To carry power over time and space.
+C: [2] A car's battery against a pump store: 10 GWh are | 100 cars | 5000 cars | *about 170 000 cars | all cars of Europe | 60 kWh each.
+X: [2] Share of the wind's power taken if it leaves with $a$ times its speed. (in a) = (1+a)*(1-a^2)/2
+X: [2] After $n$ doublings with 20% less each: which share of the price is left? (in n) = 0.8^n
+Q: [4] A neighbour says: "Heat pumps are nonsense. Electricity costs three times as much as gas per kWh." What do you answer?
++ a pump brings 3 to 4 kWh of heat per kWh :: 3|4|times|COP
++ so the cost is about equal or lower :: equal|cost|cheaper|same
++ less gas burnt, even if the electricity comes from gas :: less gas|half|CO|emission
++ depends on insulation and the temperature of the heaters :: insulat|temperature|house
+A: One kWh of electricity does not become one kWh of heat but three to four, because the pump brings heat in from outside. So even at three times the price it costs about the same as gas or less. And it makes only about half the CO₂, even if the electricity comes from gas, and hardly any with wind. But it depends on the house: with good walls and large heaters that need only 35 to 40 °C the pump works best.
+Q: [3] Why does a solar plant of 1 GW not replace an atomic plant of 1 GW?
++ 1 GW only at noon in full sun :: noon|sun|peak
++ average about 11 to 25% :: average|11|share|percent
++ needs stores or others for the night :: night|store|winter
+A: One gigawatt is what the solar plant gives at best, at noon under a clear sky. On average it gives about 0.11 GW in Britain and 0.25 in a desert, while the atomic plant gives about 0.85 nearly all the time. So one needs about eight times as many modules in Britain, and stores or other plants for the nights and the winter.

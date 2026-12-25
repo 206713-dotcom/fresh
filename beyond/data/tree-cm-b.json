@@ -1,0 +1,29 @@
+{
+ "course": "cm",
+ "part": "cm-b",
+ "files": [
+  "src/cm2.txt"
+ ],
+ "topics": [
+  {
+   "n": "3",
+   "title": "Swinging together, spinning alone",
+   "lectures": [
+    {
+     "id": "cm-3-1",
+     "code": "3.1",
+     "title": "Oscillators that talk to each other",
+     "blurb": "Damping, resonance and normal modes",
+     "mins": 55
+    },
+    {
+     "id": "cm-3-2",
+     "code": "3.2",
+     "title": "The world from a turning chair",
+     "blurb": "Coriolis, and why a tennis racket flips",
+     "mins": 55
+    }
+   ]
+  }
+ ]
+}

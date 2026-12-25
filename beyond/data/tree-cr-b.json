@@ -1,0 +1,29 @@
+{
+ "course": "cr",
+ "part": "cr-b",
+ "files": [
+  "src/cr2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "Privacy by mathematics",
+   "lectures": [
+    {
+     "id": "cr-4-1",
+     "code": "4.1",
+     "title": "Money made of numbers, votes nobody can trace",
+     "blurb": "Hash trees, blockchains and blind signatures",
+     "mins": 50
+    },
+    {
+     "id": "cr-4-2",
+     "code": "4.2",
+     "title": "After the quantum computer",
+     "blurb": "Lattices, noise and keys made of light",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}

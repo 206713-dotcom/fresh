@@ -1,0 +1,182 @@
+# Fresh Beyond, Graphs and Counting, part two.
+
+== gc-4-1
+S: Three houses, three wells. Draw a path from each house to each well so that no two paths cross. People have tried for a hundred years on paper, in sand and on coffee cups. On paper it cannot be done, and two lines of counting prove it. On a coffee cup with a handle it can.
+<<<
+## Planar graphs
+!def Planar | A graph is **planar** if it can be drawn in the plane without crossing edges. The drawing cuts the plane into **faces**, and the outside counts as a face.
+!thm Euler | For a connected planar graph with $v$ vertices, $e$ edges and $f$ faces: $v-e+f=2$.
+### Proof
+Start with one vertex: $1-0+1=2$. Draw the graph edge by edge, always connected. A new edge either brings a new vertex ($v$ and $e$ grow by 1) or joins two old ones and cuts a face in two ($e$ and $f$ grow by 1). The sum $v-e+f$ never changes. $\blacksquare$
+!thm Not too many edges | A simple planar graph with $v\ge3$ has $e\le3v-6$. If it has no triangles, $e\le2v-4$.
+### Proof
+Each face has at least 3 edges on its border, and each edge lies on at most 2 borders: $3f\le2e$. Put $f=2-v+e$ in: $6-3v+3e\le2e$, so $e\le3v-6$. Without triangles each face has at least 4 edges: $4f\le2e$ gives $e\le2v-4$. $\blacksquare$
+### Worked example 1: houses and wells
+Prove that three houses and three wells ($K_{3,3}$) cannot be joined without crossing.
+Step 1. $v=6$, $e=9$.
+Step 2. There is no triangle: two houses are never joined. So $e\le2\cdot6-4=8$.
+Step 3. $9>8$. Impossible. (The weaker rule $e\le12$ would not have seen it.)
+### Worked example 2: five towns
+Can five towns be joined, each to each, without a crossing ($K_5$)?
+Step 1. $v=5$, $e=\binom52=10$.
+Step 2. $3v-6=9<10$. No.
+Step 3. $K_4$ has $6\le6$: possible. Draw the fourth town inside the triangle of the other three.
+!key Kuratowski (1930): these two are the only reasons. A graph is planar exactly when it hides no $K_5$ and no $K_{3,3}$ (possibly with extra vertices on the edges).
+!fig {"t":"draw","h":230,"e":["line 60 50 60 170 red","line 60 50 130 170 red","line 60 50 200 170 red","line 130 50 60 170 blue","line 130 50 130 170 blue","line 130 50 200 170 blue","line 200 50 60 170 green","line 200 50 130 170 green","dash 200 50 200 170 green","disc 60 50 7 ink","disc 130 50 7 ink","disc 200 50 7 ink","disc 60 170 7 dim","disc 130 170 7 dim","disc 200 170 7 dim","text 130 30 t |houses","text 130 202 t |wells","path 370 40 450 98 420 185 320 185 290 98 370 40 ink","path 370 40 420 185 290 98 450 98 320 185 370 40 ink","disc 370 40 7 red","disc 450 98 7 red","disc 420 185 7 red","disc 320 185 7 red","disc 290 98 7 red","text 370 215 t |five towns"]} | The two villains. Each graph that cannot be drawn without crossings hides one of them.
+### Worked example 3: someone has few friends
+Show that each planar graph has a vertex with at most 5 edges.
+Step 1. Suppose all have at least 6. Then the sum of the degrees is at least $6v$.
+Step 2. The sum of degrees is $2e$, so $e\ge3v$.
+Step 3. But $e\le3v-6$. Contradiction.
+!thm Six colours are enough | Each map can be coloured with 6 colours so that neighbours differ.
+### Proof
+Make each country a vertex and join neighbours: a planar graph. Take a vertex with at most 5 neighbours away and colour the rest (by induction). Put it back: its neighbours use at most 5 colours, so one of six is free. $\blacksquare$
+With a bit more care the proof gives 5. For 4 one needs a computer: Appel and Haken did it in 1976 with nearly 2000 cases, and many people did not like it.
+## Order in every crowd
+### Worked example 4: six guests
+Show that among any 6 people there are 3 who all know each other or 3 who are all strangers.
+Step 1. Colour the edge between two people red (know) or blue (strangers). Look at Ann. She has 5 edges, so at least 3 have the same colour, say red, to B, C, D.
+Step 2. If one of the edges BC, CD, BD is red, it makes a red triangle with Ann.
+Step 3. If none is red, BCD is a blue triangle.
+Step 4. Five people are not enough: put them in a circle, neighbours red, the others blue. No triangle of one colour.
+!def Ramsey number | $R(s,t)$ is the smallest $n$ such that each red-blue colouring of the edges of $K_n$ has a red $K_s$ or a blue $K_t$. So $R(3,3)=6$.
+!thm Ramsey | All these numbers exist, and $R(s,t)\le R(s-1,t)+R(s,t-1)$.
+### Proof
+Take $n=R(s-1,t)+R(s,t-1)$ people and look at Ann. She has $n-1$ edges, so either at least $R(s-1,t)$ red ones or at least $R(s,t-1)$ blue ones. In the first case her red neighbours contain a blue $K_t$ (done) or a red $K_{s-1}$, which with Ann is a red $K_s$. The second case is the same with the colours exchanged. $\blacksquare$
+### Worked example 5: a bound for $R(3,4)$ and $R(4,4)$
+Step 1. $R(2,t)=t$: one red edge, or all blue.
+Step 2. $R(3,4)\le R(2,4)+R(3,3)=4+6=10$. (A finer look gives the true value 9.)
+Step 3. $R(4,4)\le R(3,4)+R(4,3)=9+9=18$. And 18 is exactly right.
+### Worked example 6: order in a list of numbers
+Show that each list of 10 different numbers contains 4 that rise or 4 that fall (not necessarily next to each other).
+Step 1. Give each number the pair $(u,d)$: the length of the longest rising part that ends there, and of the longest falling one.
+Step 2. Two different numbers never have the same pair: if the later is larger, its $u$ is larger, else its $d$.
+Step 3. If all $u,d\le3$, there are only 9 pairs for 10 numbers. So some $u$ or $d$ is at least 4.
+!thm Erdős and Szekeres | Each list of $ab+1$ different numbers has $a+1$ that rise or $b+1$ that fall.
+### Going deeper: when aliens ask
+$R(5,5)$ is not known. It is at least 43 and at most 46. Why not let a computer try? With 43 people there are $903$ pairs and $2^{903}$ colourings, a number with 272 digits. Paul Erdős told it like this. Suppose aliens land and say: tell us $R(5,5)$ within a year or we destroy the Earth. Then we should put all computers and all mathematicians to work, and we might find it. But if they ask for $R(6,6)$, we had better attack them first. In 2023, after almost ninety years of tiny steps, four mathematicians proved the first real improvement of the old upper bound: $4^k$ became $(4-\varepsilon)^k$, with a very small $\varepsilon$.
+!exam To show that a graph is **not** planar, count: $e>3v-6$, or $e>2v-4$ when there are no triangles. To show that it is, draw it.
+>>>
+F: v-e+f=2 :: Euler, connected planar graph
+F: e\le3v-6 :: simple planar, v at least 3
+F: e\le2v-4 :: and without triangles
+F: R(s,t)\le R(s-1,t)+R(s,t-1) :: Ramsey
+W: Using $e\le3v-6$ backwards. A graph with few edges can still hide a $K_{3,3}$.
+W: Forgetting the outer face in $f$.
+W: Reading $R(3,3)=6$ as "exactly one triangle". There are always at least two, in fact.
+N: [1] A connected planar graph has 8 vertices and 12 edges. How many faces? = 6 ~ 0.024
+N: [2] What is the largest number of edges of a simple planar graph with 20 vertices? = 54 ~ 0.22
+N: [2] And if it has no triangles? = 36 ~ 0.14
+N: [2] A planar graph has 10 vertices, each with 3 edges, and is connected. How many faces? = 7 ~ 0.028
+N: [2] How many edges must be removed from $K_6$, at least, to have a chance of being planar? = 3 ~ 0.012
+N: [2] What is $R(2,7)$? = 7 ~ 0.028
+N: [2] $R(3,5)\le R(2,5)+R(3,4)$ with $R(3,4)=9$. What bound do you get? = 14 ~ 0.056
+N: [2] How long must a list of different numbers be to be sure of 6 that rise or 6 that fall? = 26 ~ 0.1
+N: [2] How many different red-blue colourings have the edges of $K_5$? Give your answer to 3 significant figures. = 1024.0 ~ 6.0
+C: [1] $K_4$ is | not planar | *planar | a tree | without triangles | Put one vertex inside the triangle.
+C: [2] A connected planar graph with 7 vertices and 7 edges has | 1 | *2 faces | 7 | 0 | $7-7+f=2$: inside and outside.
+C: [2] In a planar graph the average degree is always | 3 | exactly 6 | *less than 6 | more than 5 | $\frac{2e}v\le6-\frac{12}v$.
+C: [2] On a coffee cup with a handle, houses and wells | still fail | *can be joined without crossing | need two handles | need more wells | One path uses the handle.
+C: [2] $R(3,3)>5$ is shown by | trying all colourings | *one colouring of $K_5$ without a one-coloured triangle | Euler's formula | the pigeonhole principle | The circle of five.
+C: [2] Each map needs at most | 3 | *4 colours | 5 colours, and some need 5 | 7 | The four colour theorem.
+C: [2] In a list of 10 different numbers without 4 that rise there are | no falling parts | *4 that fall | 5 that fall always | 3 that are equal | $3\cdot3+1=10$.
+X: [2] A planar map has only triangles as faces (also outside) and $v$ vertices. How many faces has it? (in v) = 2*v-4
+X: [2] A connected planar graph has $v$ vertices, each of degree 4. How many faces has it? (in v) = v+2
+Q: [4] Prove that $K_{3,3}$ is not planar, starting from Euler's formula.
++ $v=6,e=9$, so $f=5$ would follow :: 5|f
++ no triangles, so each face has at least 4 edges :: 4|triangle|four
++ $4f\le2e$ gives $20\le18$ :: 20|18|2e
++ contradiction :: contradict|impossible|not
+A: Suppose it is planar. $v=6$ and $e=9$, so $f=2-6+9=5$. All circuits in $K_{3,3}$ have even length, so each face has at least 4 edges, and each edge borders at most two faces: $4f\le2e$. But $4\cdot5=20>18$. A contradiction, so it is not planar.
+Q: [3] 17 people write letters to each other, each to each, about one of three subjects. Show that three of them write to each other about the same subject.
++ one person has 16 partners, so at least 6 with one subject :: 6|six|16
++ if two of these six use this subject, done :: two|done|same
++ else six people with two subjects: $R(3,3)=6$ :: R(3,3)|six people|two subjects
+A: Take one person: 16 letters in 3 subjects, so at least 6 are about the same one, say art. If two of these six also write about art, we have three. If not, these six use only two subjects among themselves, and by $R(3,3)=6$ three of them share one.
+
+
+== gc-4-2
+S: How many ways are there to walk through your town in exactly 20 steps and come home? You would never finish drawing them. Write the town as a table of noughts and ones, multiply the table by itself, and the answer stands on the diagonal. The same kind of table decides which page a search engine shows you first.
+<<<
+## Powers count walks
+!def Adjacency matrix | Number the vertices. $A_{ij}=1$ if $i$ and $j$ are joined, else 0.
+!thm Walks | $(A^n)_{ij}$ is the number of walks with exactly $n$ steps from $i$ to $j$.
+### Proof
+By induction. A walk of $n+1$ steps to $j$ is a walk of $n$ steps to some neighbour $k$ and one more step: $\sum_k(A^n)_{ik}A_{kj}=(A^{n+1})_{ij}$. $\blacksquare$
+### Worked example 1: a triangle with a tail
+Edges 12, 13, 23, 34. How many walks of 3 steps lead from 1 to 4? How many triangles are there?
+Step 1. $A=\begin{pmatrix}0&1&1&0\\1&0&1&0\\1&1&0&1\\0&0&1&0\end{pmatrix}$, $A^2=\begin{pmatrix}2&1&1&1\\1&2&1&1\\1&1&3&0\\1&1&0&1\end{pmatrix}$. The diagonal of $A^2$ shows the degrees: out and back.
+Step 2. $(A^3)_{14}=\sum_k(A^2)_{1k}A_{k4}=(A^2)_{13}=1$: only 1, 2, 3, 4.
+Step 3. $(A^3)_{11}=(A^2)_{12}+(A^2)_{13}=2$, likewise 2 for vertex 2, 2 for vertex 3, 0 for 4. Sum 6. Each triangle is counted 6 times (3 starts, 2 directions): one triangle.
+### Worked example 2: the number that rules long walks
+In the complete graph $K_4$, how many closed walks of $n$ steps start at vertex 1?
+Step 1. $A$ has the eigenvalues 3 (once) and $-1$ (three times).
+Step 2. The sum of the diagonal of $A^n$ is $3^n+3(-1)^n$. By symmetry each vertex has a quarter: $\frac{3^n+3(-1)^n}4$.
+Step 3. Check: $n=2$: $\frac{9+3}4=3$. Right. $n=20$: $8.72\times10^{8}$. For long walks only the largest eigenvalue matters.
+## Counting trees with a determinant
+!def Laplacian | $L=D-A$, where $D$ has the degrees on its diagonal. Each row has the sum 0.
+!thm Kirchhoff's matrix tree theorem | Strike out one row and the column with the same number from $L$. The determinant of the rest is the number of spanning trees.
+### Worked example 3: trees of the tailed triangle
+Step 1. Degrees 2, 2, 3, 1. Strike out row and column 4: $\begin{pmatrix}2&-1&-1\\-1&2&-1\\-1&-1&3\end{pmatrix}$.
+Step 2. Determinant: $2(6-1)+1(-3-1)-1(1+2)=10-4-3=3$.
+Step 3. True: the tail must stay, and one of the three sides of the triangle goes. 3 trees.
+!thm Cayley | There are $n^{n-2}$ trees on $n$ numbered vertices.
+### Worked example 4: check Cayley for $n=4$
+Step 1. For $K_4$ the shortened matrix is $\begin{pmatrix}3&-1&-1\\-1&3&-1\\-1&-1&3\end{pmatrix}$.
+Step 2. Its eigenvalues are 4, 4 and 1 (for the vector $(1,1,1)$). Determinant 16.
+Step 3. $4^{4-2}=16$. By hand: 4 stars and 12 paths.
+## Who is important?
+!def PageRank | A surfer sits on a page. With chance $d$ (say 0.85) a random link is followed, else a random page is opened. The **rank** of a page is the share of time spent there in the long run.
+$$r_j=\frac{1-d}N+d\sum_{i\to j}\frac{r_i}{\text{links out of }i}$$
+!fig {"t":"draw","h":220,"e":["ring 90 60 31 blue","text 90 65 blue |A","ring 300 60 21 red","text 300 65 red |B","ring 195 165 32 gold","text 195 170 gold |C","arrow 124 54 276 54 ink","arrow 118 79 178 134 ink","arrow 286 78 220 142 ink","arrow 163 158 94 95 ink","text 195 44 t |half","text 172 104 t |half","text 104 140 t |all","text 270 128 t |all","text 356 66 red |0.215","text 32 40 blue |0.388","text 262 186 gold |0.397"]} | A links to B and C, B links to C, C links to A. Whoever is linked by the important is important.
+### Worked example 5: three pages
+A links to B and C, B links to C, C links to A. Find the ranks with $d=0.85$.
+Step 1. $a=0.05+0.85c$, $b=0.05+0.425a$, $c=0.05+0.425a+0.85b$.
+Step 2. Put $b$ in $c$: $c=0.0925+0.78625a$. Put this in $a$: $a=0.128625+0.6683a$, so $a=0.388$.
+Step 3. $b=0.05+0.425a=0.215$, $c=0.397$. Together 1.
+Step 4. A has only one link, but it comes from the strongest page. That beats many weak ones.
+### Worked example 6: how fast does it settle?
+Programs start with equal ranks and apply the rule again and again. How many rounds for an error near $10^{-6}$?
+Step 1. In each round the total error shrinks at least by the factor $d=0.85$.
+Step 2. $0.85^n=10^{-6}$ gives $n=\frac{6\ln10}{-\ln0.85}=85.0$.
+Step 3. 85 rounds, for a million pages as for a hundred thousand million. The random jumps with chance 0.15 are there to make this work. Without them the surfer could be caught in a corner of the web.
+### Going deeper: hear the weak spot of a network
+Order the eigenvalues of $L$: $0=\lambda_1\le\lambda_2\le\dots$ The number of zeros is the number of separate pieces. The second one, $\lambda_2$, says how hard it is to cut the network in two. For a long chain it is tiny, for the complete graph it is $n$. Its eigenvector even shows **where** to cut: vertices with plus on one side, with minus on the other. Think of the network as masses joined by springs. $\lambda_2$ belongs to its deepest tone, in which two halves swing against each other, and the bridge between them hardly moves. Biologists find groups of proteins in this way, engineers weak lines in power nets, and your photo app cuts the person from the background. Linear algebra listens to a graph and hears where it would break.
+!exam $(A^n)_{ij}$ counts **walks**: they may use an edge again and again. It does not count paths.
+>>>
+F: (A^n)_{ij}=\#\text{walks of }n\text{ steps} :: adjacency matrix
+F: \#\text{triangles}=\tfrac16\operatorname{tr}A^3 :: diagonal sum of the third power
+F: \#\text{spanning trees}=\det(L\text{ without row and column }i) :: Kirchhoff, L = D - A
+F: n^{n-2} :: trees on n numbered vertices
+W: Taking the determinant of the whole $L$. It is always 0.
+W: Raising each entry of $A$ to a power. $A^n$ is matrix multiplication.
+W: Ranking pages by the number of links. It matters who links, and how many other links they give.
+N: [2] In $K_3$, how many walks of 4 steps lead from a vertex back to itself? = 6 ~ 0.024
+N: [1] The diagonal of $A^3$ has the sum 24. How many triangles has the graph? = 4 ~ 0.016
+N: [2] How many trees are there on 6 numbered vertices? Give your answer to 3 significant figures. = 1296.0 ~ 6.0
+N: [2] How many spanning trees has a circuit with 9 vertices? = 9 ~ 0.036
+N: [2] How many spanning trees has a square with one diagonal? = 8 ~ 0.032
+N: [2] The diagonal of $A^2$ has the sum 30. How many edges has the graph? = 15 ~ 0.06
+N: [2] $N=5$ pages, $d=0.85$. A page has no links to it. What is its rank? = 0.03 ~ 0.00012
+N: [2] With $d=0.5$, how many rounds make the factor $d^n$ smaller than $10^{-3}$? = 10 ~ 0.04
+N: [3] Two pages, A links to B and B links to A, and $d=0.85$. What is the rank of A? = 0.5 ~ 0.002
+C: [1] $(A^2)_{ii}$ is | 1 | *the degree of $i$ | the number of triangles | 0 | Out along an edge and back.
+C: [2] $(A^5)_{12}=0$ but $(A^4)_{12}>0$. This happens in | complete graphs | *graphs without odd circuits | all trees with 3 vertices only | no graph | In a bipartite graph the parity of a walk is fixed.
+C: [2] Each row of $L=D-A$ has the sum | 1 | *0 | the degree | $n$ | Degree minus the number of neighbours.
+C: [2] A graph is not connected. The determinant in Kirchhoff's theorem is | 1 | *0 | negative | $n$ | There is no spanning tree.
+C: [2] $L$ has the eigenvalue 0 three times. The graph has | 3 vertices | 3 edges | *3 pieces | 3 triangles | One for each piece.
+C: [2] Page X gets one link from a page with rank 0.4 and 40 links, page Y one from a page with rank 0.1 and 2 links. More rank comes to | X | *Y | both the same | neither | $0.01$ against $0.05$.
+C: [2] Why does the surfer sometimes jump? | to save time | *so as not to be caught in a corner of the web | because links are broken | to make all ranks equal | It also makes the ranks unique.
+X: [2] How many closed walks of 2 steps has the complete graph $K_n$ in total? (in n) = n*(n-1)
+X: [2] How many spanning trees has a chain of two circuits with $a$ and $b$ vertices that share exactly one vertex? (in a,b) = a*b
+Q: [4] Explain why the number of triangles is $\frac16$ of the diagonal sum of $A^3$.
++ $(A^3)_{ii}$ counts closed walks of 3 steps from i :: closed|3 steps|three steps|back
++ such a walk goes round a triangle :: triangle
++ each triangle is counted from 3 vertices :: 3|three
++ and in 2 directions :: two|2|direction
+A: $(A^3)_{ii}$ is the number of walks of three steps from $i$ back to $i$. With no loops such a walk must go round a triangle. Each triangle is counted once for each of its 3 starting points and each of 2 directions, so 6 times.
+Q: [3] A shop owner buys 1000 links from 1000 new, empty pages to push the shop up. Why does it help little with PageRank?
++ empty pages have almost no rank :: no rank|small rank|low|nothing
++ rank comes from the rank of the linking page :: from|passes|give|share
++ nobody links to them :: nobody|no links
+A: A page passes on only its own rank, divided by its number of links. Nobody links to the empty pages, so each has only the small basic rank $\frac{1-d}N$. A thousand times almost nothing is still very little compared with one link from an important page.

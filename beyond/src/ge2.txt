@@ -1,0 +1,171 @@
+# Fresh Beyond, Genetics and Evolution, part two.
+
+== ge-4-1
+S: A bee that stings you dies. It will never have a child, and still its behaviour is in the genes. How can a gene that kills its owner win? A peacock drags a tail that every tiger loves. A fish swims into the open mouth of a larger one, cleans its teeth and swims out again. If evolution is a fight, why is there so much kindness, waste and trust?
+<<<
+## The gene's view
+!def Relatedness | $r$ is the chance that a certain gene copy in one animal is there in the other by common descent. Parent and child: $\frac12$. Full siblings: $\frac12$. Half siblings: $\frac14$. Cousins: $\frac18$.
+### Worked example 1: count the paths
+Why is $r=\frac18$ for cousins?
+Step 1. Each step from parent to child passes a gene copy with the chance $\frac12$.
+Step 2. From one cousin up to a grandparent and down to the other: 4 steps, $\left(\frac12\right)^4=\frac1{16}$.
+Step 3. There are two shared grandparents, so two paths: $2\cdot\frac1{16}=\frac18$.
+!thm Hamilton's rule | A gene for helping spreads if $rB>C$: what the helped one gains, times the relatedness, is more than what the helper loses (both counted in children).
+### Proof
+A copy of the gene in the helper loses $C$. In the helped one there is a copy with the chance $r$ by descent, which gains $B$. The number of copies grows if $rB-C>0$. $\blacksquare$
+### Worked example 2: two brothers or eight cousins
+J. B. S. Haldane is said to have joked in a pub that he would give his life for two brothers or eight cousins. Check it.
+Step 1. $C$ = one life. Two brothers: $\frac12\cdot2=1$. Eight cousins: $\frac18\cdot8=1$.
+Step 2. Just equal: no gain. For **three** brothers he should jump.
+Step 3. A ground squirrel that screams when it sees an eagle is in greater danger. Females, who live among sisters and daughters, scream often. Males, who have moved far away from home, seldom do.
+### Worked example 3: bees and strange sisters
+In bees a male comes from an egg that was not fertilised: he has only one set of genes. How closely are two sisters related with the same father?
+Step 1. From the father: he gives **all** his genes to each. Half of a sister's genes, equal with certainty: $\frac12\cdot1$.
+Step 2. From the mother: the other half, equal with the chance $\frac12$: $\frac14$.
+Step 3. $r=\frac34$. More than to her own daughter ($\frac12$)! It was thought that this explained why workers rear sisters. But queens mate with ten males or so, and termites have normal genes. Today it counts as one helper among others. A safe nest that is worth defending matters more.
+## Games
+!def Evolutionarily stable strategy | A behaviour that cannot be pushed out by a rare other one, once nearly all have it.
+### Worked example 4: hawks and doves
+Two animals want the same food, worth $V=4$. **Hawks** fight until one is hurt, at a cost of $C=10$. **Doves** threaten and give way. What share of hawks is stable?
+Step 1. Hawk against hawk: $\frac{V-C}2=-3$. Hawk against dove: 4. Dove against hawk: 0. Dove against dove: 2.
+Step 2. With the share $p$ of hawks: hawk gets $-3p+4(1-p)$, dove $2(1-p)$.
+Step 3. Equal at $4-7p=2-2p$: $p=\frac25=\frac VC$. If hawks are rarer they do better, if more frequent worse. So most fights are shows. A real one is only worth it if the prize is worth a wound.
+!fig {"t":"chart","x":[0,1],"y":[-3.4,4.6],"lx":"","ly":"children gained","xt":[[0,"0"],[0.4,"0.4"],[1,"1"]],"yt":[[0,"0"],[2,"2"],[4,"4"]],"c":[{"f":"4-7*x","col":"red","lab":"hawk","at":0.14,"dx":26,"dy":-8},{"f":"2-2*x","col":"blue","lab":"dove","at":0.72,"dx":18,"dy":-14}],"pts":[{"x":0.4,"y":1.2,"col":"gold","lab":"stable","dx":10,"dy":-12}]} | From left to right: the share of hawks. Left of the crossing hawks do better and become more, right of it fewer. Nobody plans it, and yet it settles there.
+### Worked example 5: help me today, I'll help you tomorrow
+A vampire bat that finds no blood for two nights starves. Lucky ones bring up blood for hungry ones. It costs 6 hours of life and gives 18. When does it pay among strangers?
+Step 1. Once only: helping loses 6. It never pays.
+Step 2. If the two meet again with the chance $w$ and the other gives back only to those who gave: win $18w$, lose 6. It pays for $w>\frac6{18}=\frac13$.
+Step 3. So one needs a long life, a good memory for faces, and a refusal for cheats. Bats have all three. $wB>C$ looks just like Hamilton's rule, with **meeting again** in place of kinship.
+## Love is expensive
+!def Sexual selection | What helps to get a mate spreads, even if it shortens life.
+### Worked example 6: why half and half?
+One male could father all the children. Why do most species make as many sons as daughters?
+Step 1. Say there are 10 males and 90 females, and each female has 4 children: 360. Each child has one father and one mother.
+Step 2. A female has 4 children on average, a male 36. Who has sons gets nine times as many grandchildren. Genes for sons spread.
+Step 3. Until there are as many males as females. Ronald Fisher wrote this in 1930. It is the best for each parent, and a waste for the herd: evolution does not work for the good of the species.
+!key **Handicap:** a peacock's tail is honest **because** it is expensive. Only a healthy bird can afford it. A cheap signal would be faked at once.
+### Going deeper: the race that nobody wins
+Why sex at all? A mother who made copies of herself would have twice as many daughters who bear young. Still nearly all animals pay this double price. One answer is the parasites. They are small and change quickly, and always fit the most frequent type of host. Rare is safe, and sex deals new cards for each child. "It takes all the running you can do, to keep in the same place," says the Red Queen to Alice. In New Zealand lives a small snail with two kinds: some have sex, others are copies. Curtis Lively counted them in 66 lakes. Where worms are frequent, sex is frequent. In ten years of looking, the most common copies of one year became the sickest later on, just as the theory asks. And there are the bdelloid rotifers, which seem to have lived without sex for tens of millions of years. They can dry out completely and be blown away by the wind, and leave their parasites behind.
+!exam In Hamilton's rule $B$ and $C$ are measured in children or the chance of them, not in feelings. And $r$ is about shared descent, not about how alike two animals look.
+>>>
+F: rB>C :: when helping spreads
+F: p=\frac VC\quad(V<C) :: stable share of hawks
+F: wB>C :: when "you help me, I help you" pays
+W: "They do it for the good of the species." Selection works on genes and their carriers.
+W: "The animal calculates $r$." It follows simple rules, like: help those you grew up with.
+W: $r=\frac12$ for siblings is an average. For parent and child it is exact.
+N: [2] Relatedness of an aunt and her niece? = 0.25 ~ 0.001
+N: [2] And of second cousins (common great-grandparents)? Give your answer to 3 significant figures. = 0.03125 ~ 6e-05
+N: [2] Helping costs 1.2 children and gives the other 5. How large must $r$ be at least? = 0.24 ~ 0.00096
+N: [2] $V=6$, $C=15$. What share of hawks is stable? = 0.4 ~ 0.0016
+N: [2] What does each animal gain on average there (use the dove)? = 1.8 ~ 0.0072
+N: [2] 20 males, 80 females, 5 children per female. How many children has a male on average? = 20 ~ 0.08
+N: [2] $B=12$, $C=3$. How large must the chance to meet again be at least? = 0.25 ~ 0.001
+N: [2] A bee queen has mated with very many males. How closely are two workers related on average? = 0.25 ~ 0.001
+N: [2] In 20 generations without other forces a type that doubles its number of daughters against another grows by $2^{20}$ relative to it. How many millions? Give your answer to 3 significant figures. = 1.04858 ~ 0.006
+C: [1] A worker bee dies for her hive. The gene wins, because | bees are brave | *copies of it live in her relatives | she is old | the hive decides | $rB>C$.
+C: [2] In a group with only doves, the first hawk | dies | *does splendidly | does as well as they | is driven out | It always wins without a fight.
+C: [2] A peacock's tail is believed, since | it is beautiful | *a weak bird could not carry it | females are blind | it scares tigers | Cost makes it honest.
+C: [2] A cleaner fish that bites its customers | wins always | *loses them, since they come back only to good ones | is eaten at once | becomes a shark | Repeated games.
+C: [2] Animals recognise kin mostly by | reading genes | *smell and growing up together | colour only | luck | Simple rules that are right mostly.
+C: [2] Parasites favour sex, because | they like it | *they fit the frequent types and sex makes rare ones | sex kills them | it makes hosts larger | The Red Queen.
+C: [2] A half brother needs help that costs you one child. $B$ must be more than | 2 | *4 | 8 | 1 | $r=\frac14$.
+X: [2] Stable share of hawks for $V<C$. (in V,C) = V/C
+X: [2] What does everyone gain on average at that share? (in V,C) = V*(1-V/C)/2
+Q: [4] A bird of a certain kind helps its parents to raise young instead of having its own. Explain when this can spread, and give one more reason that has nothing to do with kinship.
++ helps siblings with $r=\frac12$ :: sibling|brother|half|\frac12
++ spreads if the extra siblings times $r$ exceed its own lost young times $r$ :: rB|more|extra|exceed
++ own nest often impossible: no free places :: place|territor|nest|free
++ other: may inherit the nest, learns, is safer in a group :: inherit|learn|safe|later|group
+A: The young that it helps are its siblings, as closely related to it ($\frac12$) as its own young would be. So the gene spreads if by its help more extra siblings survive than it could have had young of its own, for instance because all good nesting places are taken. Another reason: it stays safe in the group, learns how to raise young and may inherit the place later.
+Q: [3] Why do two stags roar and walk side by side for an hour before they fight, if they fight at all?
++ a fight can cost life or a wound :: wound|cost|danger|hurt
++ roaring and walking show strength honestly :: show|honest|strength
++ the weaker one can leave without loss :: weaker|leave|give way
+A: A real fight is dangerous for both, even for the winner. Roaring for a long time is tiring and only a strong stag can do it well, so it is an honest sign of strength. Mostly it becomes clear who is stronger, and the weaker one goes away unhurt. They fight only if both seem equal.
+
+
+== ge-4-2
+S: A fly with legs on its head where its feelers should be. It was found in a laboratory in Switzerland, it lived, and only one gene was changed. Even stranger: we have the same gene. Your hand, a bat's wing and a whale's flipper have the same bones. Evolution seldom invents. It plays with old switches.
+<<<
+## One cell, two hundred kinds
+Every cell has all 20 000 genes. A nerve cell and a liver cell differ only in which are **on**.
+!def Switch | A piece of DNA near a gene (an **enhancer**) to which proteins bind and turn it on or off. A gene can have ten, one for each place in the body.
+### Worked example 1: how many kinds can be made?
+Say that 5 master genes can each be on or off. How many kinds of cells? How many genes for 200 kinds?
+Step 1. $2^5=32$.
+Step 2. $2^n\ge200$: $n=8$ (256).
+Step 3. In truth we have about 1600 such genes, and four of them (Yamanaka, 2006) are enough to turn a skin cell back into one that can become anything.
+## Where am I?
+!def Morphogen | A substance that comes from one place and gets thinner with distance: $c=c_0e^{-x/\lambda}$. Cells read the concentration as an address.
+### Proof
+It spreads with $D$ and decays with the rate $k$. In steady state $Dc''=kc$. The solution that dies out is $e^{-x/\lambda}$ with $\lambda=\sqrt{\frac Dk}$. $\blacksquare$
+### Worked example 2: the French flag
+In the egg of a fly **Bicoid** has $\lambda=100$ μm in a length of 500 μm. A gene is on above 20% of $c_0$. Where does it end? What if the mother has twice as many copies of the gene?
+Step 1. $e^{-x/\lambda}=0.2$: $x=100\ln5=161$ μm: a third of the egg.
+Step 2. $2c_0$: $x=100\ln10=230$ μm. The border moves by $\lambda\ln2=69$ μm to the back.
+Step 3. Seen in the experiment: the border moves, though less than foretold, for other genes correct it. The fly that hatches looks normal. The body can mend its plan.
+!fig {"t":"chart","x":[0,500],"y":[0,1.1],"lx":"distance from the front end in μm","ly":"","xt":[[0,"0"],[69,"69"],[161,"161"],[500,"500"]],"c":[{"f":"exp(-x/100)","col":"blue","lab":"concentration","at":100,"dx":56,"dy":-10},{"p":[[0,0.5],[69,0.5],[69,0]],"col":"red","dash":1},{"p":[[0,0.2],[161,0.2],[161,0]],"col":"gold","dash":1}],"pts":[{"x":69,"y":0.5,"col":"red","lab":"gene A off","dx":12,"dy":-6},{"x":161,"y":0.2,"col":"gold","lab":"gene B off","dx":12,"dy":-8}]} | One substance, two borders, three zones: like the stripes of a flag.
+### Worked example 3: how exact can it be?
+Two neighbouring nuclei in the egg are 8 μm apart. By how much does the concentration differ? What does it mean?
+Step 1. $e^{-8/100}=0.923$: 8% less.
+Step 2. So a nucleus must measure to better than 10%, with only about 700 molecules in it. Chance alone: $\frac1{\sqrt{700}}=4\%$, and only a few reach the switch in a minute.
+Step 3. It does it by averaging over time and over neighbours. Life works here close to the limit that physics sets.
+## Stripes from nothing
+!thm Turing, 1952 | Two substances, an **activator** that makes itself and its own **inhibitor**, form patterns by themselves, if the inhibitor spreads much faster. The distance of the stripes is about $2\pi\sqrt{\lambda_a\lambda_i}$.
+### Worked example 4: spots and stripes
+Why do some cats have a spotted body and a striped tail, but never a striped body and a spotted tail?
+Step 1. The pattern has a fixed distance, say 2 cm.
+Step 2. On the wide back it can form in two directions: spots. On the thin tail there is only room along it: rings.
+Step 3. The other way round is not possible: the mathematics forbids it. In 2012 it was shown that mice grow their fingers so too. If certain genes are taken away, one by one, they get up to 14 fingers, thinner and closer: a stripe pattern with a smaller distance.
+## Old tools, new shapes
+!def Hox genes | A row of master genes that tell each piece of the body what it is. They lie on the chromosome in the same order as the parts of the body: head, breast, tail. In the fly, the mouse and you.
+### Worked example 5: the fly with four wings
+A fly has two wings and, behind them, two small knobs. If the gene **Ubx** is switched off in the third piece of its breast, what grows there? What does it say about evolution?
+Step 1. Ubx says "I am piece three: make knobs". Without it the piece believes that it is piece two.
+Step 2. So the fly gets four wings, like its ancestors 250 million years ago.
+Step 3. All the genes for a wing are still there. One switch keeps them quiet. Large changes of shape need no new genes, only new **places** where old ones are used. The gene **Pax6** starts an eye in the fly. When the one from a mouse was put on the leg of a fly, an eye grew there. A **fly's** eye.
+### Worked example 6: fish that lost their spines
+Sticklebacks from the sea have spines at the belly. In lakes, cut off by the ice 10 000 years ago, many have lost them. The gene **Pitx1** is the same in both. How?
+Step 1. Pitx1 is needed also in the jaw and the brain. A broken gene would be deadly.
+Step 2. In the lake fish one switch, the one for the belly, is missing. The gene works everywhere else.
+Step 3. It happened again and again in different lakes, in the same place. Put the switch back and the spines grow. So evolution works mostly on switches: they allow one part to change without spoiling the rest.
+### Going deeper: a fish with a neck
+In 2004 Neil Shubin was looking for the step from fish to land animals. Animals with legs were known from 365 million years ago, fish that nearly had them from 385. So rocks of 375 million years, made by rivers, had to be searched. A map showed such rocks in the far north of Canada. After several summers with little luck, on Ellesmere Island, a flat snout looked out of the cliff. *Tiktaalik* has scales and fins like a fish, but a neck, ribs that carry, and in its fin the same bones as in your arm: one, then two, then many small ones. It could do a push-up. It is perhaps not our direct ancestor, and footprints found later in Poland are older. But the forecast (what, when and where) had come true. That is how science differs from a story that is told afterwards.
+!exam For a threshold: $x=\lambda\ln\frac{c_0}{c}$. If $c_0$ is multiplied by $a$, the border moves by $\lambda\ln a$, wherever it was.
+>>>
+F: c=c_0e^{-x/\lambda},\ \lambda=\sqrt{\frac Dk} :: address by concentration
+F: x=\lambda\ln\frac{c_0}c :: place of a border
+F: \text{distance}\approx2\pi\sqrt{\lambda_a\lambda_i} :: Turing's stripes
+W: "Each part of the body has its own genes." The same genes are used in many places, with other switches.
+W: "Humans have most genes." A water flea and a grape have more.
+W: "The embryo repeats evolution." It shares early stages with others, but was never a fish.
+N: [2] How many master genes, on or off, are needed for 1000 kinds of cells at least? = 10 ~ 0.04
+N: [2] $\lambda=80$ μm. Where has $c$ fallen to 10%, in μm? Give your answer to 3 significant figures. = 184.207 ~ 0.6
+N: [2] $c_0$ becomes three times as large, $\lambda=100$ μm. By how many μm do all borders move? Give your answer to 3 significant figures. = 109.861 ~ 0.6
+N: [2] $D=4$ μm²/s, $k=10^{-3}$ per s. Find $\lambda$ in μm. Give your answer to 3 significant figures. = 63.2456 ~ 0.06
+N: [2] How many minutes does half of it take to decay ($k=10^{-3}$ per s)? Give your answer to 3 significant figures. = 11.5525 ~ 0.06
+N: [2] From one cell to $3\cdot10^{13}$: how many rounds of division at least? (not rounded) Give your answer to 3 significant figures. = 44.77 ~ 0.06
+N: [2] Two borders at 50% and 5% of $c_0$, $\lambda=100$ μm. How far apart, in μm? Give your answer to 3 significant figures. = 230.259 ~ 0.6
+N: [2] A nucleus counts 100 molecules. How large is the error by chance, in %? = 10 ~ 0.04
+N: [2] How many times longer must it count to get to 2.5%? = 16 ~ 0.064
+C: [1] A liver cell and a nerve cell of the same person differ in | their genes | *which genes are on | the number of chromosomes | age only | Same book, other pages.
+C: [2] A mouse's Pax6 on a fly's leg makes | a mouse's eye | *a fly's eye | a leg | nothing | It only says: here an eye. The fly knows how.
+C: [2] Turing's patterns need | a plan | *an inhibitor that spreads faster than the activator | light | gravity | Help near, forbid far.
+C: [2] Changes in switches are frequent in evolution, because | they are larger | *they change one part and leave the others alone | genes cannot change | they are visible | As in the stickleback.
+C: [2] Hox genes lie on the chromosome | at random | *in the order of the body parts | in the order of size | only in flies | Head to tail.
+C: [2] A whale's flipper and a hand have the same bones, since | both grip | *both come from the same ancestor | it is the best for swimming | by chance | Rebuilt, not invented.
+C: [2] A cat with spots on its tail and stripes on its back is | frequent | *not to be expected from Turing's theory | rare but known | only male | The narrower part has the simpler pattern.
+X: [2] Where does the border lie at the share $s$ of $c_0$? The length $\lambda$ is called $b$ here. (in s,b) = b*log(1/s)
+X: [2] $n$ master genes with three levels each (off, weak, strong). How many kinds? (in n) = 3^n
+Q: [4] Explain how one single substance that spreads from one end of an egg can make three different zones.
++ it gets thinner with distance :: thinner|less|falls|gradient
++ each gene has its own threshold :: threshold|above|level
++ near: both on; middle: one; far: none :: both|middle|one|none
++ so three zones with sharp borders :: three|border|zone
+A: The substance is made at one end and gets thinner with distance. Two genes react to it, one only to much of it, the other to little as well. Near the source both are on, in the middle only the second, and far away none. So there are three kinds of cells with two borders between them, although there is only one substance.
+Q: [3] Snakes have no legs, but pythons have tiny leg bones, and snake embryos begin with buds of legs. What does this tell us?
++ ancestors had legs :: ancestor|legs
++ the genes are still there :: gene|still
++ a switch was changed :: switch|enhancer|off
+A: The ancestors of snakes had legs. The genes that build legs are still there, as they are needed elsewhere too, and the embryo even begins with them. But a switch for one gene that keeps the bud growing is damaged, so the growth stops early. In mice that got the snake's version of this switch, the legs stayed tiny.

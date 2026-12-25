@@ -76,7 +76,7 @@
     return [h, s];
   }
   function cells(o) {
-    let s = '', y = 16; const wl = o.rows.some(r => r.lab) ? 104 : 14, m = Math.max(...o.rows.map(r => r.v.length)), w = Math.min(46, (W - wl - 14) / m);
+    let s = '', y = 16; const wl = o.rows.some(r => r.lab) ? 104 : 14, m = Math.max(...o.rows.map(r => r.v.length)), w = Math.min(Math.max(46, o.cw || 0), (W - wl - 14) / m);
     o.rows.forEach(r => {
       if (r.idx) y += 14; if (r.arr) y += 20; const hot = new Set(r.hot || []); if (r.lab) s += text(wl - 12, y + 17, r.lab, 'dim', { a: 'end', px: 14 });
       r.v.forEach((v, i) => { const x = wl + i * w, H = hot.has(i); if (v === null) return; s += `<rect x="${n1(x)}" y="${y}" width="${n1(w)}" height="34" fill="${H ? col('t') : 'var(--sk-paper)'}" stroke="${col('ink')}" stroke-width="1.4"/>` + text(x + w / 2, y + 17.5, v, 'ink', { px: Math.min(15, w * .42), k: H ? 'on' : '' }); if (r.idx) s += text(x + w / 2, y - 8, i, 'dim', { px: 12 }); });

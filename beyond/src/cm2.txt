@@ -1,0 +1,170 @@
+# Fresh Beyond, Classical Mechanics, part two.
+
+== cm-3-1
+S: Hang two equal pendulums from the same string and push only one. It swings, and slowly gets tired. The other, which nobody touched, starts to move. After a while the first one stands still and the second has everything. Then it comes back. Where did the motion go, and how does it know the way? The answer is a trick with coordinates, and it works for molecules, bridges and planets.
+<<<
+## One oscillator with friction and a push
+!def Damped and driven | $\ddot x+\gamma\dot x+\omega_0^2x=\dfrac{F_0}m\cos\omega t$, with $\omega_0=\sqrt{\frac km}$. The number $Q=\dfrac{\omega_0}\gamma$ is the **quality**.
+!thm What it does | Without a push and for $\gamma<2\omega_0$: $x=Ae^{-\gamma t/2}\cos(\omega_1t+\varphi)$ with $\omega_1=\sqrt{\omega_0^2-\frac{\gamma^2}4}$. With a push, after some time: a swing with the frequency $\omega$ **of the push** and the amplitude $\displaystyle A(\omega)=\frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}}$.
+### Proof
+Try $x=\operatorname{Re}Ce^{i\omega t}$. Then $C(-\omega^2+i\gamma\omega+\omega_0^2)=\frac{F_0}m$, and $A=|C|$. For the free swing try $e^{\lambda t}$: $\lambda^2+\gamma\lambda+\omega_0^2=0$, so $\lambda=-\frac\gamma2\pm i\omega_1$. $\blacksquare$
+### Worked example 1: a wine glass
+A glass rings at 500 Hz and fades to $\frac1e$ in 0.5 s. Find $\gamma$ and $Q$. How much larger is the swing at resonance than under a steady force of the same size?
+Step 1. $\frac\gamma2=\frac1{0.5}$, so $\gamma=4\text{ s}^{-1}$.
+Step 2. $Q=\frac{2\pi\cdot500}4=785$.
+Step 3. Steady: $\frac{F_0}{m\omega_0^2}$. At $\omega=\omega_0$: $\frac{F_0}{m\gamma\omega_0}$. The quotient is $\frac{\omega_0}\gamma=Q$: about 800 times. That is how a loud singer breaks a glass, if the note is right to within about one hertz.
+!fig {"t":"chart","x":[0,2],"y":[0,5.6],"lx":"ω / ω₀","ly":"amplitude","c":[{"f":"1/sqrt((1-x*x)^2+0.04*x*x)","col":"red","lab":"Q = 5","at":0.9,"dx":-48,"dy":-2},{"f":"1/sqrt((1-x*x)^2+0.25*x*x)","col":"blue","lab":"Q = 2","at":1.3,"dx":42,"dy":-6}]} | Little friction: a high, narrow peak. Push slowly and it follows you, push fast and it hardly moves.
+## Two that are joined
+Two equal masses $m$ stand between walls, each on its own spring $k$, with a spring $k'$ between them:
+$$m\ddot x_1=-kx_1-k'(x_1-x_2),\qquad m\ddot x_2=-kx_2-k'(x_2-x_1).$$
+### Worked example 2: the right coordinates
+Solve it with $s=x_1+x_2$ and $d=x_1-x_2$.
+Step 1. Add: $m\ddot s=-ks$. Subtract: $m\ddot d=-(k+2k')d$.
+Step 2. Two **separate** oscillators! $\omega_s=\sqrt{\frac km}$: both swing together, and the middle spring sleeps. $\omega_d=\sqrt{\frac{k+2k'}m}$: they swing against each other.
+Step 3. Each motion is a mixture of these two. They never exchange energy.
+!def Normal mode | A motion in which all parts swing with the same frequency. A system with $n$ coordinates has $n$ of them. Write $M\ddot{\mathbf x}=-K\mathbf x$, try $\mathbf x=\mathbf ve^{i\omega t}$, and get $\det(K-\omega^2M)=0$.
+### Worked example 3: where the motion goes
+Two pendulums have the mode frequencies 1.00 Hz and 1.10 Hz. Only the first is pulled aside. When does it stand still for the first time?
+Step 1. Start: both modes with equal strength. $x_1=\frac a2(\cos\omega_st+\cos\omega_dt)=a\cos\left(\frac{\omega_d-\omega_s}2t\right)\cos\left(\frac{\omega_s+\omega_d}2t\right)$.
+Step 2. The slow factor is 0 when $\pi\cdot0.10\cdot t=\frac\pi2$: $t=5$ s.
+Step 3. At 5 s all is in the second one, at 10 s it is back. Nothing travels, really: two pure swings get out of step and into step again. It is a **beat**.
+### Worked example 4: carbon dioxide
+CO₂ is a line O=C=O. Model it by masses $m,M,m$ and two springs $k$. Find the ratio of the two frequencies along the line. ($m=16$, $M=12$)
+Step 1. Symmetric: C at rest, both O's move outwards: $\omega_1^2=\frac km$.
+Step 2. Antisymmetric: both O's move by $u$, C by $-\frac{2m}Mu$, so that the centre of mass rests. A spring changes by $u+\frac{2m}Mu$: $\omega_2^2=\frac km\left(1+\frac{2m}M\right)$.
+Step 3. $\frac{\omega_2}{\omega_1}=\sqrt{1+\frac{32}{12}}=1.91$. Measured: $\frac{2349}{1333}=1.76$, close for such a simple model.
+Step 4. In the second one the charges move apart, so it can catch infrared light. That swing warms the Earth.
+### Worked example 5: a bridge that dances
+On the day it opened in 2000, the Millennium Bridge in London swayed sideways at about 1 Hz. People walk with about 2 steps a second. Why sideways at 1 Hz, and what helped?
+Step 1. Left foot, right foot: the sideways push repeats after two steps, so 1 Hz. The bridge had a mode just there.
+Step 2. When it swayed a little, people fell into step to keep their balance, and pushed at the right moment. The push grew with the swing: like **negative** friction.
+Step 3. Cure: dampers. More $\gamma$, lower $Q$. The bridge was closed for almost two years and stands still today.
+### Going deeper: a mode for every sound
+Join a hundred masses with springs and you get a hundred modes. With a million, the modes become waves: a crystal, a string, the air in a room. Each mode is an oscillator of its own and knows nothing about the others. That is why physicists love modes: a hopeless crowd of particles becomes a list of simple, separate springs. Quantum mechanics then lets each spring take energy only in steps. The steps of the modes in a crystal are called phonons, and those of the modes of the electric field are photons. So a particle of light is one step up on the ladder of one normal mode of empty space. All of field theory grows out of example 2.
+!exam For two equal oscillators try sum and difference first. It saves the determinant.
+>>>
+F: A(\omega)=\frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}} :: driven oscillator
+F: Q=\frac{\omega_0}\gamma :: quality: how many times larger at resonance
+F: \det(K-\omega^2M)=0 :: frequencies of the normal modes
+F: T_{\text{beat}}=\frac1{|f_1-f_2|} :: from full to full
+W: Saying that a driven oscillator swings with its own frequency. After a while it follows the push.
+W: Taking $\gamma$ instead of $\frac\gamma2$ in the exponent of the amplitude. The **energy** falls like $e^{-\gamma t}$.
+W: Forgetting the middle spring counts double in the opposite mode: $k+2k'$.
+N: [2] $m=0.5$ kg, $k=200$ N/m. Find $\omega_0$ in rad/s. = 20 ~ 0.08
+N: [2] The same with $\gamma=2\text{ s}^{-1}$. Find $Q$. = 10 ~ 0.04
+N: [2] After what time has its amplitude fallen to a half, in s? Give your answer to 3 significant figures. = 0.693147 ~ 0.0006
+N: [2] It is pushed at resonance with $F_0=1$ N. Find the amplitude in cm. = 5 ~ 0.02
+N: [2] Two masses of 1 kg, $k=16$ N/m, $k'=10$ N/m. Find the higher mode frequency $\omega_d$ in rad/s. = 6 ~ 0.024
+N: [2] Modes at 2.0 Hz and 2.2 Hz. After how many seconds has the first pendulum all the energy again? = 5 ~ 0.02
+N: [2] $m_1=m_2=m$, only one spring $k$ between them and no walls. By which factor is $\omega$ larger than $\sqrt{k/m}$? Give your answer to 3 significant figures. = 1.41421 ~ 0.006
+N: [2] A system has $\gamma=0.1\text{ s}^{-1}$. What share of its energy is left after 10 s? Give your answer to 3 significant figures. = 0.367879 ~ 0.0006
+N: [3] $\omega_0=10$, $\gamma=12$ (in s⁻¹). Find the frequency $\omega_1$ of the free swing in rad/s. = 8 ~ 0.032
+C: [1] A push with a frequency far above $\omega_0$ gives | a huge swing | *a tiny swing | no swing at all | a swing with $\omega_0$ | The mass cannot follow.
+C: [2] How many normal modes have three masses on a line, counting only motion along it? | 1 | 2 | *3 | 6 | One for each coordinate (one may be a plain shift).
+C: [2] In the mode where both masses move together, the middle spring | does most of the work | *does nothing | breaks | counts double | Its length does not change.
+C: [2] Two modes have exactly the same frequency. Then the motion | wanders from one to the other | *never shows beats | stops | is chaotic | The beat time is infinite.
+C: [2] A car's shock absorber should have | a very high $Q$ | *a low $Q$ | no friction | $\gamma=0$ | It should not go on bouncing.
+C: [2] Which statement about modes is true? | they exchange energy | *each keeps its energy (without friction) | only one can exist at a time | they need equal masses | That is why they are useful.
+C: [2] Doubling the force $F_0$ makes the amplitude at resonance | 4 times | *2 times | equal | $\sqrt2$ times as large | The equation is linear.
+X: [2] Two equal masses $m$, outer springs $k$, middle spring $c$. Write $\omega^2$ of the opposite mode. (in k,c,m) = (k+2*c)/m
+X: [2] A diatomic molecule: masses $a$ and $b$, spring $k$. Write $\omega^2$. (in a,b,k) = k*(a+b)/(a*b)
+Q: [4] Explain with normal modes why the energy of one pendulum goes over to a second one that hangs from the same string, and comes back.
++ pulling one aside is a mixture of two modes :: mix|both modes|sum
++ together and opposite, with slightly different frequencies :: different|frequenc
++ they get out of step: in one pendulum they cancel :: cancel|out of step|phase
++ later they are in step again :: again|back|beat
+A: Pulling only the first one aside is the sum of two modes with equal strength: both together and both against each other. The two have slightly different frequencies. At first they add up in the first pendulum and cancel in the second. After half a beat they are out of step: now they cancel in the first and add in the second. After a full beat everything is as at the start.
+Q: [3] Soldiers break step when they cross a bridge. Explain why, using the words driven, resonance and friction.
++ equal steps are a driving force with one frequency :: driv|periodic|same
++ if it matches a mode: resonance, large swing :: resonance|match
++ only friction limits it :: friction|damp|\gamma
+A: Many feet in step are a driving force with one frequency. If this is close to a mode of the bridge, there is resonance: each push comes at the right moment and the swing grows until friction takes away as much energy as comes in. With little friction this may be more than the bridge can bear. Out of step, the pushes cancel each other.
+
+
+== cm-3-2
+S: Throw a tennis racket up with a flip, handle towards you. You catch it, and the other side of the racket is up. You did not twist it. It does this every time. A Soviet cosmonaut saw a wing nut do the same in his space station, over and over, and people who heard of it later worried about the Earth. And while we worry, the floor under us is turning too.
+<<<
+## In a turning frame
+!thm Rates seen from a turning frame | If a frame turns with $\boldsymbol\omega$, then for every vector $\left(\frac{d\mathbf A}{dt}\right)_{\text{rest}}=\left(\frac{d\mathbf A}{dt}\right)_{\text{turning}}+\boldsymbol\omega\times\mathbf A$.
+### Proof
+A vector that is fixed in the turning frame moves, seen from outside, with $\boldsymbol\omega\times\mathbf A$ (its tip runs round the axis). If it also changes inside the frame, that change is added. $\blacksquare$
+Use it twice for the position and move the extra terms to the side of the forces:
+$$m\mathbf a_{\text{turning}}=\mathbf F-\underbrace{2m\,\boldsymbol\omega\times\mathbf v}_{\text{Coriolis}}-\underbrace{m\,\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf r)}_{\text{centrifugal}}$$
+Both extra terms are not pushes by anything. They are the price for using a turning frame. But in that frame they act like real forces.
+### Worked example 1: lighter at the equator
+By how much does the turning of the Earth lower $g$ at the equator?
+Step 1. $\omega=\frac{2\pi}{86\,164\text{ s}}=7.29\cdot10^{-5}\text{ s}^{-1}$ (one turn against the stars).
+Step 2. $\omega^2R=(7.29\cdot10^{-5})^2\cdot6.378\cdot10^6=0.0339$ m/s².
+Step 3. That is 0.35% of $g$. (The measured difference between pole and equator is larger, 0.5%, because the Earth has become a little flat by turning.)
+### Worked example 2: which way does the wind turn?
+On the northern half, a wind blows north at 20 m/s at latitude 50°. Find size and direction of the Coriolis acceleration along the ground.
+Step 1. The part of $\boldsymbol\omega$ that points up is $\omega\sin50°=5.59\cdot10^{-5}$.
+Step 2. $a=2v\omega\sin50°=0.00223$ m/s².
+Step 3. Direction $-\boldsymbol\omega\times\mathbf v$: up × north = west, with the minus: **east**, to the right. On the southern half to the left.
+Step 4. Tiny. But in 6 hours it turns the wind by a large angle. For the water in your sink it is far too small. The sink turns as it likes.
+### Worked example 3: dropped from a tower
+A stone falls $h=100$ m at the equator. Where does it land?
+Step 1. $v=gt$ downwards. Coriolis pushes east with $2\omega gt$.
+Step 2. Twice the integral: $x=\frac13\omega gt^3$, with $t=\sqrt{\frac{2h}g}=4.52$ s.
+Step 3. $x=\frac13\cdot7.29\cdot10^{-5}\cdot9.81\cdot92.1=2.20$ cm to the east. From outside: the top of the tower moves faster than its foot, and the stone keeps this speed.
+### Worked example 4: Foucault's pendulum
+In 1851 Léon Foucault hung a 67 m pendulum in the Panthéon in Paris (latitude 48.85°). How long does its plane need for a full turn?
+Step 1. Only the part of $\boldsymbol\omega$ that points up turns the floor: $\omega\sin\beta$.
+Step 2. $T=\frac{23.93\text{ h}}{\sin48.85°}=31.8$ h.
+Step 3. That is 11° in each hour. People could **see** the Earth turn, without looking at the sky.
+!fig {"t":"draw","h":240,"e":["ring 120 120 80 blue","arrow 120 200 120 20 ink","text 138 28 ink |ω","dash 40 120 200 120 dim","disc 172 60 5 red","arrow 172 60 200 27 red","text 226 30 red |up","arrow 172 60 172 14 gold","text 172 226 t |only ω sin β points up","line 300 120 460 120 dim","line 380 40 380 200 dim","arrow 380 180 380 70 blue","curve 380 180 384 110 430 66 red","text 350 70 blue |aim","text 446 60 red |path","text 380 226 t |north: always to the right"]} | The higher the latitude, the more the floor turns under you.
+## Free bodies that turn
+!def Principal axes | Each body has three perpendicular axes with moments $I_1,I_2,I_3$ for which $\mathbf L$ is simply $(I_1\omega_1,I_2\omega_2,I_3\omega_3)$.
+!thm Euler's equations | Without a torque: $I_1\dot\omega_1=(I_2-I_3)\,\omega_2\omega_3$, and round in a circle $1\to2\to3\to1$.
+### Proof
+Outside, $\frac{d\mathbf L}{dt}=0$. In the frame of the body: $\dot{\mathbf L}+\boldsymbol\omega\times\mathbf L=0$. The first line reads $I_1\dot\omega_1+\omega_2I_3\omega_3-\omega_3I_2\omega_2=0$. $\blacksquare$
+### Worked example 5: the racket
+$I_1<I_2<I_3$. Turn the body about axis 2 with a very small disturbance. What happens?
+Step 1. $\omega_2\approx$ const, $\omega_1,\omega_3$ tiny. $\dot\omega_1=\frac{I_2-I_3}{I_1}\omega_2\omega_3$, $\dot\omega_3=\frac{I_1-I_2}{I_3}\omega_1\omega_2$.
+Step 2. Differentiate the first and put in the second: $\ddot\omega_1=\frac{(I_2-I_3)(I_1-I_2)}{I_1I_3}\omega_2^2\,\omega_1$.
+Step 3. Both brackets are negative, so the factor is **positive**: $\omega_1$ grows like $e^{\lambda t}$. The turn about the middle axis is unstable and the racket flips.
+Step 4. About axis 1 or 3 one bracket changes sign: the factor is negative, a small harmless wobble. Try it with a book held shut by a rubber band.
+### Worked example 6: a coin of a planet
+The Earth is a little flat: $\frac{I_3-I_1}{I_1}=\frac1{305}$, $I_1=I_2$. Show that its axis wobbles and find the time Euler predicted.
+Step 1. $\dot\omega_3=0$. $\dot\omega_1=-\Omega\omega_2$, $\dot\omega_2=\Omega\omega_1$ with $\Omega=\frac{I_3-I_1}{I_1}\omega_3$.
+Step 2. So $(\omega_1,\omega_2)$ runs round in a circle once in $\frac{2\pi}\Omega=305$ days.
+Step 3. In 1891 Seth Chandler found the wobble, a few metres at the pole, but with about 430 days. The Earth is not stiff. It gives way a little, like very hard rubber, and this makes the wobble slower.
+### Going deeper: will the Earth flip?
+The wing nut of Vladimir Dzhanibekov turned over every few seconds in 1985. Will the Earth do it? No. The Earth turns about its axis with the **largest** moment, which is stable. And there is one more reason. A body that is not quite stiff loses energy by being bent, but it cannot lose its angular momentum. For a fixed $L$ the energy $\frac{L^2}{2I}$ is least when $I$ is largest. So each body in space ends up turning about the axis with the largest moment. The first American satellite, Explorer 1, was a thin pencil, set to spin along its length. Within hours it was tumbling end over end. Its designers had thought of a stiff body, but its soft antennas had bent and eaten the energy.
+!exam First say which frame you use. In a frame at rest there is no Coriolis and no centrifugal force. Never mix the two pictures in one line.
+>>>
+F: \mathbf a_{\text{Cor}}=-2\,\boldsymbol\omega\times\mathbf v :: only for things that move in the turning frame
+F: \omega_{\text{floor}}=\omega\sin\beta :: at latitude beta
+F: I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3 :: Euler, no torque; then in a circle
+W: Blaming Coriolis for the whirl in the sink. The way the water came in is a thousand times stronger.
+W: Adding a centrifugal force in a frame at rest.
+W: Thinking that $\boldsymbol\omega$ and $\mathbf L$ always point the same way. Only along a principal axis.
+N: [2] A roundabout makes a full turn in 6 s. Find the centrifugal acceleration 2 m from the axis, in m/s². Give your answer to 3 significant figures. = 2.19325 ~ 0.006
+N: [2] On the same roundabout you walk with 1 m/s straight outwards. How large is the Coriolis acceleration, in m/s²? Give your answer to 3 significant figures. = 2.0944 ~ 0.006
+N: [2] A train of 400 t drives with 50 m/s at latitude 60° north. With which sideways force does it press on the rails, in kN? ($\omega=7.29\cdot10^{-5}$) Give your answer to 3 significant figures. = 2.52533 ~ 0.006
+N: [2] How many hours does a Foucault pendulum need for a full turn at latitude 30°? (Use 23.93 h.) Give your answer to 3 significant figures. = 47.86 ~ 0.06
+N: [2] How long would the day be, in hours, if things at the equator weighed nothing? ($R=6378$ km, $g=9.81$) Give your answer to 3 significant figures. = 1.40729 ~ 0.006
+N: [2] A stone falls 20 m at the equator. How far east does it land, in mm? ($g=9.81$, $\omega=7.29\cdot10^{-5}$) Give your answer to 3 significant figures. = 1.96274 ~ 0.006
+N: [2] $I_1=1,I_2=2,I_3=3$ and $\omega_2=10\text{ s}^{-1}$. By $\lambda^2=\frac{(I_3-I_2)(I_2-I_1)}{I_1I_3}\omega_2^2$, find $\lambda$ in s⁻¹. Give your answer to 3 significant figures. = 5.7735 ~ 0.006
+N: [2] $I=(2,3,4)$ kg m², $\boldsymbol\omega=(1,0,2)$ s⁻¹. Find $|\mathbf L|$ in kg m²/s. Give your answer to 3 significant figures. = 8.24621 ~ 0.006
+N: [2] A space station with radius 100 m should give $g$ at the rim. How many turns a minute? Give your answer to 3 significant figures. = 2.99093 ~ 0.006
+C: [1] On the southern half of the Earth moving air is turned | to the right | *to the left | upwards | not at all | $\sin\beta$ is negative there.
+C: [2] The Coriolis force does | positive work | negative work | *no work | work only at the poles | It is always perpendicular to $\mathbf v$.
+C: [2] A Foucault pendulum at the equator | turns fastest | *does not turn its plane | turns once a day | stops | $\sin0=0$.
+C: [2] A book turns stably about | all three axes | the middle axis only | *the axes with the smallest and the largest moment | no axis | The middle one is unstable.
+C: [2] A soft satellite in space ends up turning about the axis with | the smallest moment | *the largest moment | the middle moment | any moment | Least energy for a fixed $L$.
+C: [2] Storms (low pressure) in the north turn anticlockwise, because | the Earth turns from east to west | *air flowing in is turned to the right | warm air rises | of the Moon | It misses the centre on the right side.
+C: [2] For $I_1=I_2=I_3$ (a ball) Euler's equations say | it flips | *$\boldsymbol\omega$ stays constant | it wobbles | it stops | All differences are 0.
+X: [2] A disc turns with $w$. A beetle walks outwards with speed $v$. How large is its Coriolis acceleration? (in w,v) = 2*w*v
+X: [2] A floor turns with $w$. At which distance from the axis is the centrifugal acceleration equal to $g$? (in w,g) = g/w^2
+Q: [4] A child on a roundabout throws a ball straight at a friend on the opposite side and misses. Explain it once from the ground and once from the roundabout.
++ from the ground the ball flies straight :: straight|ground
++ and the friend moves on meanwhile :: friend|move|turn
++ on the roundabout the ball bends :: bend|curve|sideways
++ because of the Coriolis (and centrifugal) force, which belongs to the turning frame :: Coriolis
+A: From the ground: after it is thrown the ball flies in a straight line. While it is in the air the friend is carried on by the roundabout, so the ball arrives where the friend no longer is. (It also keeps the sideways speed of the thrower.) On the roundabout both children are at rest, and the ball bends to one side. There one explains it with the Coriolis force, which exists only in the turning frame.
+Q: [3] A figure skater, a bicycle wheel and a tennis racket all turn. Which of them may suddenly flip over in free flight, and why?
++ the racket about its middle axis :: racket|middle
++ small disturbances grow :: grow|unstable
++ the wheel turns about its largest moment: stable :: wheel|largest|stable
+A: The racket, when it turns about the axis with the middle moment. There a small disturbance grows exponentially. The wheel turns about its axis with the largest moment and the upright skater about the smallest one. In both cases a small disturbance only makes a small wobble.

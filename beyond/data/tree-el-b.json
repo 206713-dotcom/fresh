@@ -1,0 +1,29 @@
+{
+ "course": "el",
+ "part": "el-b",
+ "files": [
+  "src/el2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "Electricity that does work",
+   "lectures": [
+    {
+     "id": "el-4-1",
+     "code": "4.1",
+     "title": "The grid: one machine as large as a continent",
+     "blurb": "Three wires, transformers and motors",
+     "mins": 50
+    },
+    {
+     "id": "el-4-2",
+     "code": "4.2",
+     "title": "Switches that shape power",
+     "blurb": "Chargers, solar panels and batteries",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}
