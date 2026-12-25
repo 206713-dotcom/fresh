@@ -1,0 +1,69 @@
+{
+ "course": "ne",
+ "part": "ne-a",
+ "files": [
+  "src/ne1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "How a nerve speaks",
+   "lectures": [
+    {
+     "id": "ne-1-1",
+     "code": "1.1",
+     "title": "A salty battery",
+     "blurb": "The resting membrane",
+     "mins": 50
+    },
+    {
+     "id": "ne-1-2",
+     "code": "1.2",
+     "title": "The spark",
+     "blurb": "Action potential and its speed",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Talking and learning",
+   "lectures": [
+    {
+     "id": "ne-2-1",
+     "code": "2.1",
+     "title": "The gap",
+     "blurb": "Synapses, transmitters and drugs",
+     "mins": 50
+    },
+    {
+     "id": "ne-2-2",
+     "code": "2.2",
+     "title": "How matter learns",
+     "blurb": "Plasticity and memory",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Seeing, moving, deciding",
+   "lectures": [
+    {
+     "id": "ne-3-1",
+     "code": "3.1",
+     "title": "How you see",
+     "blurb": "From light to a world",
+     "mins": 50
+    },
+    {
+     "id": "ne-3-2",
+     "code": "3.2",
+     "title": "Moving and choosing",
+     "blurb": "Control, reward and the self",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}
