@@ -71,7 +71,7 @@
   const lab = n => { const l = (window.PLAY_LIST || []).find(x => x.n === n); return l; };
   const load = n => { if (DEF[n]) return Promise.resolve(); const l = lab(n); if (!l || !l.f) return Promise.reject(new Error('no machine ' + n)); return LOAD[l.f] || (LOAD[l.f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = `js/play/${l.f}.js?v=${window.PLAY_V || V}`; s.onload = ok; s.onerror = () => { delete LOAD[l.f]; no(new Error('offline')); }; document.head.append(s); })); };
   function mount(el, name) {
-    const l = lab(name) || {}; let off = null, dead = 0; el.className = 'lab play'; el.innerHTML = `<div class="lab-head"><span class="lab-tag">Play</span><h3>${esc(l.t || '')}</h3></div><div class="play-wait"><button type="button" class="btn small" hidden>Try again</button></div>`;
+    const l = lab(name) || {}; let off = null, dead = 0; el.className = 'lab play'; el.innerHTML = `<div class="lab-head"><span class="lab-tag">Diagram</span><h3>${esc(l.t || '')}</h3></div><div class="play-wait"><button type="button" class="btn small" hidden>Try again</button></div>`;
     const go = () => load(name).then(() => { if (!dead) off = build(el, name, DEF[name]); }).catch(e => { if (dead) return; console.warn('Beyond play', name, e); const b = el.querySelector('.play-wait button'); if (b) { b.hidden = false; b.onclick = () => { b.hidden = true; go(); }; } });
     let io = null; if (window.IntersectionObserver) { io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); io = null; go(); } }, { rootMargin: '700px 0px' }); io.observe(el); } else go();
     return () => { dead = 1; if (io) io.disconnect(); if (off) off(); };
@@ -84,8 +84,8 @@
       S[k] = c[4]; return `<label class="lab-sl" for="${id}${k}"><span>${c[0]} <b id="${id}${k}-v"></b></span><input id="${id}${k}" data-sl="${k}" type="range" min="${c[1]}" max="${c[2]}" step="${c[3]}" value="${c[4]}"></label>`;
     }).join('') + (D.tick ? `<div class="lab-tg">${Object.entries(D.tick).map(([k, t]) => { S[k] = !!t[1]; return `<label><input type="checkbox" data-tick="${k}"${t[1] ? ' checked' : ''}> ${t[0]}</label>`; }).join('')}</div>` : '');
     const goals = D.goals || [];
-    el.innerHTML = `<div class="lab-head"><span class="lab-tag">Play</span><h3>${esc(D.title)}</h3></div><p class="play-line">${D.line}</p><div class="lab-body"><div class="lab-plot"><canvas tabindex="-1" role="img" aria-label="${esc(D.title)}. ${esc(D.line.replace(/<[^>]*>/g, ''))}"></canvas><p class="lab-read"></p></div>
-      <div class="lab-ctl"><div class="play-acts">${acts}<button type="button" class="chip" data-do="again">Start again</button></div>${html}${goals.length ? `<div class="play-goals"><h4>Can you do it?</h4><ol>${goals.map((q, i) => `<li class="${done[i] ? 'is-done' : ''}"><i aria-hidden="true"></i><span>${q[0]}</span></li>`).join('')}</ol><p class="sr" aria-live="polite"></p></div>` : ''}</div></div>`;
+    el.innerHTML = `<div class="lab-head"><span class="lab-tag">Diagram</span><h3>${esc(D.title)}</h3></div><p class="play-line">${D.line}</p><div class="lab-body"><div class="lab-plot"><canvas tabindex="-1" role="img" aria-label="${esc(D.title)}. ${esc(D.line.replace(/<[^>]*>/g, ''))}"></canvas><p class="lab-read"></p></div>
+      <div class="lab-ctl"><div class="play-acts">${acts}<button type="button" class="chip" data-do="again">Start again</button></div>${html}${goals.length ? `<div class="play-goals"><h4>Things to try</h4><ol>${goals.map((q, i) => `<li class="${done[i] ? 'is-done' : ''}"><i aria-hidden="true"></i><span>${q[0]}</span></li>`).join('')}</ol><p class="sr" aria-live="polite"></p></div>` : ''}</div></div>`;
     const $ = s => el.querySelector(s), cv = $('canvas'), g = cv.getContext('2d'), k = kit(g), read = $('.lab-read'); let w = 0, h = 0, s = 1, raf = 0, last = 0, seen = true, said = 0, words = '', who = null, stroke = 0, party = 0, bits = [];
     k.fonts = 1; if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw());
     const shown = () => ctl.forEach(([n, c]) => { const o = document.getElementById(id + n + '-v'); if (o) o.textContent = String(c[5] ? c[5](S[n], S) : S[n]).replace(/(^|[^\w])-(?=[\d.])/g, '$1−'); });
@@ -124,7 +124,7 @@
 
   /* ---------- the Play page: every machine on one wall ---------- */
   const total = () => (window.PLAY_LIST || []).filter(l => l.g).reduce((a, l) => a + l.g, 0), got = () => { const d = store.get({}); return (window.PLAY_LIST || []).reduce((a, l) => a + (l.g ? (d[l.n] || []).filter(Boolean).length : 0), 0); };
-  function card(l) { const d = (store.get({})[l.n] || []).filter(Boolean).length, all = l.g && d >= l.g; return `<a class="play-card" href="#play/${l.n}"><img src="img/play/${l.n}.webp" width="480" height="300" loading="lazy" decoding="async" alt=""><span class="play-stars" aria-label="${l.g ? `${d} of ${l.g} goals` : ''}">${l.g ? Array.from({ length: l.g }, (_, i) => `<i class="${i < d ? 'on' : ''}">★</i>`).join('') : ''}</span><b>${esc(l.t)}</b><small>${esc(l.s)}</small></a>`; }
+  function card(l) { return `<a class="play-card" href="#play/${l.n}"><img src="img/play/${l.n}.webp" width="480" height="300" loading="lazy" decoding="async" alt=""><b>${esc(l.t)}</b><small>${esc(l.s)}</small></a>`; }
   // one machine for the day, the same for everyone
   const today = () => { const L = (window.PLAY_LIST || []).filter(l => l.g), n = Math.floor((Date.now() + 8 * 36e5) / 864e5); return L[(n * 37 + 11) % L.length]; };
   // a row of machines for other pages: a different choice each day
@@ -132,13 +132,12 @@
   function page(view, h) {
     const GC = window.GC, L = window.PLAY_LIST || [], name = h.split('/')[1], l = lab(name), KIND = [...new Set(L.map(x => x.k))];
     if (l) {
-      document.title = `${l.t} · Play · Fresh Beyond`; const i = L.indexOf(l), next = L[(i + 1) % L.length], from = (l.at || []).map(x => GC.BY[x]).filter(Boolean).slice(0, 3);
-      view.innerHTML = `<div class="page play-one">${GC.crumbs([['#play', 'Play'], ['', l.t]])}<div class="lab-host"></div>${from.length ? `<p class="play-from">Want to know why? ${from.map(L => `<a href="#${L.id}">${esc(L.title)}</a>`).join(' · ')}</p>` : ''}<nav class="lect-nav" aria-label="Machines"><a href="#play"><small>All machines</small><b>Back to Play</b></a><a href="#play/${next.n}"><small>Next machine</small><b>${esc(next.t)}</b></a></nav></div>`;
+      document.title = `${l.t} · Interactive diagrams · Fresh Beyond`; const i = L.indexOf(l), next = L[(i + 1) % L.length], from = (l.at || []).map(x => GC.BY[x]).filter(Boolean).slice(0, 3);
+      view.innerHTML = `<div class="page play-one">${GC.crumbs([['#play', 'Interactive diagrams'], ['', l.t]])}<div class="lab-host"></div>${from.length ? `<p class="play-from">From the lesson: ${from.map(L => `<a href="#${L.id}">${esc(L.title)}</a>`).join(' · ')}</p>` : ''}<nav class="lect-nav" aria-label="Diagrams"><a href="#play"><small>All of them</small><b>Interactive diagrams</b></a><a href="#play/${next.n}"><small>Next diagram</small><b>${esc(next.t)}</b></a></nav></div>`;
       return window.Labs.mount(view.querySelector('.lab-host'), name, { arg: l.a || '', L: from[0] });
     }
-    document.title = 'Play · Fresh Beyond'; const t = today();
-    view.innerHTML = `<div class="page play-page"><header class="page-head"><p class="kicker">Play</p><h1>${L.length} machines to play with</h1><p>No reading first. Pick one, move things about, and try to reach its goals. You have <b>${got()}</b> of ${total()} stars.</p></header>
-      ${t ? `<a class="play-today" href="#play/${t.n}"><img src="img/play/${t.n}.webp" width="480" height="300" alt=""><span><small>Today's machine</small><b>${esc(t.t)}</b><em>${esc(t.s)}</em><span class="btn small">Play ${GC.ARROW}</span></span></a>` : ''}
+    document.title = 'Interactive diagrams · Fresh Beyond';
+    view.innerHTML = `<div class="page play-page"><header class="page-head"><h1>Interactive diagrams</h1><p>All ${L.length} moving diagrams from the lessons, in one place. Each one says which lesson explains it.</p></header>
       <div class="lab-fns play-kinds" role="group" aria-label="Show"><button type="button" class="chip is-on" data-kind="">All</button>${KIND.map(x => `<button type="button" class="chip" data-kind="${esc(x)}">${esc(x)}</button>`).join('')}</div>
       ${KIND.map(x => `<section class="play-sec" data-sec-kind="${esc(x)}"><h2>${esc(x)}</h2><div class="play-wall">${L.filter(y => y.k === x).map(card).join('')}</div></section>`).join('')}</div>`;
     view.querySelector('.play-kinds').addEventListener('click', e => { const b = e.target.closest('[data-kind]'); if (!b) return; view.querySelectorAll('[data-kind]').forEach(x => x.classList.toggle('is-on', x === b)); view.querySelectorAll('[data-sec-kind]').forEach(x => { x.hidden = !!b.dataset.kind && x.dataset.secKind !== b.dataset.kind; }); });

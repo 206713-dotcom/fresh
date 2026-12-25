@@ -4,7 +4,7 @@
       "id": "discover",
       "title": "Discover",
       "kicker": "No maths needed to begin",
-      "sub": "Big ideas from computers, space, the Earth, money, life and the mind. Every lesson is short and has a machine you can play with. Start anywhere."
+      "sub": "Big ideas from computers, space, the Earth, money, life and the mind. Short lessons, no maths needed to begin."
     },
     {
       "id": "university",
@@ -19,6 +19,38 @@
       "sub": "Problem solving for the olympiads: how to write a proof, the ideas behind olympiad mathematics, and the Malaysian Physics Olympiad (OFM) on the road to IPhO. Careful arguments, elegant ideas and hard problems that reward patience."
     }
   ],
+  "sections": [
+    {
+      "id": "maths",
+      "title": "Mathematics",
+      "sub": "Calculus, algebra, chance and proof: the language the rest is written in."
+    },
+    {
+      "id": "physics",
+      "title": "Physics and Engineering",
+      "sub": "Why things move, burn, shine and stay up, from bridges to black holes."
+    },
+    {
+      "id": "science",
+      "title": "Chemistry, Life and Earth",
+      "sub": "Molecules, cells, brains, planets and the ground you stand on."
+    },
+    {
+      "id": "computing",
+      "title": "Computing and AI",
+      "sub": "How machines sort, hide, learn and decide."
+    },
+    {
+      "id": "society",
+      "title": "Mind, Money and Society",
+      "sub": "How people choose, trade, argue and know anything at all."
+    },
+    {
+      "id": "olympiad",
+      "title": "Olympiad",
+      "sub": "Competition problems in maths and physics, and how to think your way in."
+    }
+  ],
   "courses": [
     {
       "id": "ai",
@@ -29,7 +61,9 @@
         "ai-a"
       ],
       "sub": "From one tiny neuron to a program that writes. Train everything yourself.",
-      "level": "Computers · 11 short lessons"
+      "level": "Computers · 11 short lessons",
+      "section": "computing",
+      "films": false
     },
     {
       "id": "al",
@@ -40,7 +74,9 @@
         "al-a"
       ],
       "sub": "Find, sort, pack, squash and hide things. How computers do it, and how to break it.",
-      "level": "Computers · 12 short lessons"
+      "level": "Computers · 12 short lessons",
+      "section": "computing",
+      "films": false
     },
     {
       "id": "st",
@@ -51,7 +87,9 @@
         "st-a"
       ],
       "sub": "Shrink the Sun, build a planet, make a black hole, and run the universe backwards.",
-      "level": "Space · 12 short lessons"
+      "level": "Space · 12 short lessons",
+      "section": "science",
+      "films": false
     },
     {
       "id": "gm",
@@ -62,7 +100,9 @@
         "gm-a"
       ],
       "sub": "Beat a machine, fix a price, share a cake, and see why a new road can make traffic worse.",
-      "level": "People · 12 short lessons"
+      "level": "People · 12 short lessons",
+      "section": "society",
+      "films": false
     },
     {
       "id": "br",
@@ -73,7 +113,9 @@
         "br-a"
       ],
       "sub": "Evolution, epidemics, nerve cells and the tricks your own eyes play on you.",
-      "level": "Life · 12 short lessons"
+      "level": "Life · 12 short lessons",
+      "section": "science",
+      "films": false
     },
     {
       "id": "ea",
@@ -84,7 +126,9 @@
         "ea-a"
       ],
       "sub": "Earthquakes, storms, tides, climate, and how anyone can know what happened 4 billion years ago.",
-      "level": "Earth · 12 short lessons"
+      "level": "Earth · 12 short lessons",
+      "section": "science",
+      "films": false
     },
     {
       "id": "ht",
@@ -95,7 +139,9 @@
         "ht-a"
       ],
       "sub": "Planes, bridges, headphones, GPS, fridges, and the jam that nobody caused.",
-      "level": "Engineering · 12 short lessons"
+      "level": "Engineering · 12 short lessons",
+      "section": "physics",
+      "films": false
     },
     {
       "id": "pa",
@@ -106,7 +152,9 @@
         "pa-a"
       ],
       "sub": "True things that sound impossible: full hotels with room, dice with no best one, sentences nobody can say.",
-      "level": "Puzzles · 12 short lessons"
+      "level": "Puzzles · 12 short lessons",
+      "section": "maths",
+      "films": false
     },
     {
       "id": "calc1",
@@ -118,7 +166,8 @@
         "calc1-b"
       ],
       "sub": "Limits, continuity, derivatives and their applications, and the definite integral.",
-      "level": "Year 1 · single-variable calculus"
+      "level": "Year 1 · single-variable calculus",
+      "section": "maths"
     },
     {
       "id": "calc2",
@@ -130,7 +179,8 @@
         "calc2-b"
       ],
       "sub": "Techniques of integration, applications, differential equations, sequences, series and power series.",
-      "level": "Year 1 · single-variable calculus"
+      "level": "Year 1 · single-variable calculus",
+      "section": "maths"
     },
     {
       "id": "calc3",
@@ -142,7 +192,8 @@
         "calc3-b"
       ],
       "sub": "Vectors, curves in space, partial derivatives, multiple integrals and the theorems of Green, Stokes and Gauss.",
-      "level": "Year 1–2 · multivariable calculus"
+      "level": "Year 1–2 · multivariable calculus",
+      "section": "maths"
     },
     {
       "id": "linalg",
@@ -154,7 +205,8 @@
         "linalg-b"
       ],
       "sub": "Vectors, matrices as movements of space, determinants, eigenvalues, least squares and the SVD, with grids and spaces you can drag.",
-      "level": "Year 1"
+      "level": "Year 1",
+      "section": "maths"
     },
     {
       "id": "prob",
@@ -166,7 +218,8 @@
         "prob-b"
       ],
       "sub": "Chance, conditions, expectation, the famous distributions, the bell curve and random walks, with experiments you can run ten thousand times.",
-      "level": "Year 1"
+      "level": "Year 1",
+      "section": "maths"
     },
     {
       "id": "de",
@@ -178,7 +231,8 @@
         "de-b"
       ],
       "sub": "Everything that moves and changes: tipping points, pendulums, epidemics, the Lorenz butterfly, the Mandelbrot set, heat and the sound of a string.",
-      "level": "Year 1–2"
+      "level": "Year 1–2",
+      "section": "maths"
     },
     {
       "id": "rq",
@@ -190,7 +244,8 @@
         "rq-b"
       ],
       "sub": "Spacetime, black holes, two slits, the hydrogen atom, qubits and Bell’s test: the two ideas that changed physics, with everything you need to work them out yourself.",
-      "level": "Year 1–2 · physics"
+      "level": "Year 1–2 · physics",
+      "section": "physics"
     },
     {
       "id": "cx",
@@ -202,7 +257,8 @@
         "cx-b"
       ],
       "sub": "Functions you can see in colour, integrals round a loop, groups, the seventeen wallpaper patterns, and why there is no formula for equations of degree five.",
-      "level": "Year 1–2 · pure maths"
+      "level": "Year 1–2 · pure maths",
+      "section": "maths"
     },
     {
       "id": "ofm",
@@ -223,7 +279,8 @@
         "ofm-3": "STPM Semester 3: Waves, optics and modern physics",
         "ofm-4": "Beyond STPM: towards IPhO"
       },
-      "mock": true
+      "mock": true,
+      "section": "olympiad"
     },
     {
       "id": "oly-ps",
@@ -235,7 +292,8 @@
       "parts": [
         "ps-a",
         "ps-b"
-      ]
+      ],
+      "section": "olympiad"
     },
     {
       "id": "oly-proof",
@@ -247,7 +305,8 @@
       "parts": [
         "proof-a",
         "proof-b"
-      ]
+      ],
+      "section": "olympiad"
     }
   ]
 }
