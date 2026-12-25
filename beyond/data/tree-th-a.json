@@ -1,0 +1,69 @@
+{
+ "course": "th",
+ "part": "th-a",
+ "files": [
+  "src/th1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "The laws",
+   "lectures": [
+    {
+     "id": "th-1-1",
+     "code": "1.1",
+     "title": "Energy and the first law",
+     "blurb": "Heat, work and a gas you can push",
+     "mins": 45
+    },
+    {
+     "id": "th-1-2",
+     "code": "1.2",
+     "title": "Entropy and the second law",
+     "blurb": "Why eggs never unscramble",
+     "mins": 45
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Counting",
+   "lectures": [
+    {
+     "id": "th-2-1",
+     "code": "2.1",
+     "title": "Counting states",
+     "blurb": "Entropy is a number of ways",
+     "mins": 45
+    },
+    {
+     "id": "th-2-2",
+     "code": "2.2",
+     "title": "The Boltzmann factor",
+     "blurb": "One small formula, from the air on Everest to the colour of stars",
+     "mins": 45
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Large numbers together",
+   "lectures": [
+    {
+     "id": "th-3-1",
+     "code": "3.1",
+     "title": "Radiation and phases",
+     "blurb": "Light from hot things, and why ice melts at 0 °C",
+     "mins": 45
+    },
+    {
+     "id": "th-3-2",
+     "code": "3.2",
+     "title": "Randomness that adds up",
+     "blurb": "Random walks, diffusion and the shaking of small things",
+     "mins": 45
+    }
+   ]
+  }
+ ]
+}
