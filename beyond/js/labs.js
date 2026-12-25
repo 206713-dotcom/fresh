@@ -285,5 +285,5 @@
     const f = LABS[kind]; if (!f || !window.BMath) { el.remove(); return () => { }; }
     try { return f(el) || (() => { }); } catch (e) { console.warn('Beyond lab', kind, e); el.remove(); return () => { }; }
   }
-  window.Labs = { mount, kinds, names: Object.keys(LABS) };
+  window.Labs = { mount, kinds, names: Object.keys(LABS), add: (k, f) => { LABS[k] = f; }, frame, slider };   // more labs plug in with add (js/la-labs.js)
 })();

@@ -1,0 +1,1810 @@
+{
+ "part": "prob-a",
+ "films": [
+  {
+   "lecture": "pr-1-1",
+   "title": "What could have happened?",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "What could have happened?",
+     "sub": "The first question of probability",
+     "items": [
+      {
+       "t": "dice",
+       "s": 52,
+       "cx": 725,
+       "cy": 290,
+       "marks": [
+        {
+         "sum": 7,
+         "at": 2
+        }
+       ]
+      }
+     ],
+     "say": "A die has no memory, and no plan. You can't say what it'll show next. And yet you can say a lot about ten thousand throws. How can that be? It all starts with one honest question. What could have happened?"
+    },
+    {
+     "kind": "la",
+     "h": "Two dice, one table",
+     "side": [
+      "Gold: the row",
+      "Blue: the column",
+      "$6\\cdot6=36$ outcomes"
+     ],
+     "items": [
+      {
+       "t": "dice",
+       "s": 54,
+       "cx": 300,
+       "cy": 305
+      }
+     ],
+     "sat": [
+      1,
+      1.4,
+      2
+     ],
+     "say": "Throw a gold die and a blue one. Each square here is one thing that can happen. Six rows, six columns, so thirty-six squares. And they're all equally likely. In each square, you see the total. That's the whole world of two dice, on one board."
+    },
+    {
+     "kind": "la",
+     "h": "Seven or eight?",
+     "side": [
+      "$P(7)=\\frac6{36}$",
+      "$P(8)=\\frac5{36}$"
+     ],
+     "items": [
+      {
+       "t": "dice",
+       "s": 54,
+       "cx": 300,
+       "cy": 305,
+       "marks": [
+        {
+         "sum": 7,
+         "col": "gold",
+         "at": 1
+        },
+        {
+         "sum": 8,
+         "col": "rose",
+         "ring": 1,
+         "at": 3
+        }
+       ]
+      }
+     ],
+     "sat": [
+      2,
+      3
+     ],
+     "say": "Which total would you bet on, seven or eight? Look for the sevens. They fill a whole diagonal, six squares. The eights are the pink ones, and there are only five. So seven wins. Not by luck, but because more squares lead to it."
+    },
+    {
+     "kind": "compare",
+     "h": "Careful here",
+     "left": {
+      "title": "Not equally likely",
+      "items": [
+       "Totals $2,3,4,\\dots,12$",
+       "One chance in eleven each?",
+       "No!"
+      ]
+     },
+     "right": {
+      "title": "Equally likely",
+      "items": [
+       "The $36$ pairs",
+       "$(3,4)$ and $(4,3)$ are two",
+       "$(4,4)$ is only one"
+      ]
+     },
+     "say": "Here's the mistake nearly everybody makes once. There are eleven totals, so each has one chance in eleven? No. You have to count things that really are equally likely, and that's the pairs. A three and a four can come in two ways. Two fours, only in one."
+    },
+    {
+     "k": "q",
+     "q": "Two coins. How likely is one head and one tail?",
+     "qn": "You toss two coins. How likely do you get one head and one tail?",
+     "o": [
+      "$\\frac13$",
+      "$\\frac12$",
+      "$\\frac14$"
+     ],
+     "c": 1,
+     "a": "$\\frac12$",
+     "w": [
+      "HH, HT, TH, TT",
+      "Two of the four"
+     ],
+     "an": "One half. It's tempting to say a third, because there could be two heads, two tails, or one of each. But head-tail and tail-head are two different things. So that's two out of four."
+    },
+    {
+     "kind": "equation",
+     "h": "At least one six",
+     "lines": [
+      "P(\\text{no six in 4 throws})=\\left(\\tfrac56\\right)^4\\approx0.48",
+      "P(\\text{at least one})=1-0.48=0.52"
+     ],
+     "say": "Throw a die four times. How likely is at least one six? That's hard to count, because it could be one, or two, or more. So turn it round. No six at all is easy. Five sixths, four times. That's a bit less than a half. So at least one six is a bit more than a half."
+    },
+    {
+     "kind": "la",
+     "h": "Whose birthday is it?",
+     "side": [
+      "Across: how many people",
+      "$23$ people: $51\\%$",
+      "$50$ people: $97\\%$"
+     ],
+     "items": [
+      {
+       "t": "hist",
+       "cx": 300,
+       "cy": 300,
+       "w": 500,
+       "hh": 290,
+       "p": [
+        0.027,
+        0.117,
+        0.253,
+        0.411,
+        0.569,
+        0.706,
+        0.814,
+        0.891,
+        0.941,
+        0.97
+       ],
+       "labs": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50
+       ],
+       "max": 1.05,
+       "marks": [
+        {
+         "from": 4,
+         "to": 9,
+         "col": "gold",
+         "at": 3
+        }
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      3,
+      4
+     ],
+     "say": "Now take a room with twenty-three people. Would you bet that two of them share a birthday? You should. The chance is just over a half. With fifty people, it's almost certain. It sounds wrong, doesn't it?"
+    },
+    {
+     "kind": "la",
+     "h": "Count the pairs, not the people",
+     "side": [
+      "$\\binom{23}2=253$ pairs"
+     ],
+     "items": [
+      {
+       "t": "graph",
+       "ring": 23,
+       "r": 185,
+       "size": 8,
+       "cx": 300,
+       "cy": 300,
+       "full": 1
+      }
+     ],
+     "sat": [
+      4
+     ],
+     "say": "Why so high? Because you're not looking for somebody with your birthday. Any two will do. Join every person to every other one. With twenty-three people that's two hundred and fifty-three pairs, and each pair is a chance. Suddenly it isn't strange any more."
+    },
+    {
+     "k": "q",
+     "q": "$P(A)=0.3$ and $P(B)=0.4$. When is $P(A\\text{ or }B)=0.7$?",
+     "qn": "A has probability nought point three, and B nought point four. When may you simply add them?",
+     "o": [
+      "Always",
+      "Only if they cannot both happen",
+      "Only if they are independent"
+     ],
+     "c": 1,
+     "a": "Only if they cannot both happen",
+     "w": [
+      "Otherwise the overlap is counted twice"
+     ],
+     "an": "Only if they can't happen together. If they can, then you've counted the overlap twice, and you must take it away once."
+    },
+    {
+     "kind": "la",
+     "h": "Will they meet?",
+     "side": [
+      "One point: one lunch",
+      "Band: less than $\\frac14$ hour apart",
+      "$P=1-\\left(\\frac34\\right)^2=\\frac7{16}$"
+     ],
+     "items": [
+      {
+       "t": "square",
+       "cx": 290,
+       "cy": 310,
+       "w": 320,
+       "rule": "meet",
+       "d": 0.25,
+       "dots": 300,
+       "ax": [
+        "Ann",
+        "Ben"
+       ],
+       "region": {
+        "at": 7
+       },
+       "go": 6,
+       "dur": 5
+      }
+     ],
+     "sat": [
+      6,
+      7,
+      7.5
+     ],
+     "say": "Ann and Ben both come to a café at some random time between twelve and one. Each waits a quarter of an hour. Will they meet? Now you can't count any more. So draw it. Ann's time goes across, and Ben's goes up. Every lunch is one point. In the gold band, they meet."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "What could have happened?",
+      "Are those really equally likely?",
+      "At least one: count none",
+      "Too many to count: draw an area"
+     ],
+     "say": "So before you calculate anything, ask what could've happened. Then ask if those things really are equally likely. For at least one, count none. And if there are too many to count, draw a picture and measure the area. That's already half of probability."
+    }
+   ]
+  },
+  {
+   "lecture": "pr-1-2",
+   "title": "A smaller world",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "A smaller world",
+     "sub": "What new information does to a chance",
+     "items": [
+      {
+       "t": "crowd",
+       "n": 60,
+       "per": 10,
+       "r": 15,
+       "cx": 730,
+       "cy": 290,
+       "marks": [
+        {
+         "n": 20,
+         "col": "blue",
+         "at": 1
+        },
+        {
+         "n": 13,
+         "col": "gold",
+         "ring": 1,
+         "at": 3
+        }
+       ]
+      }
+     ],
+     "say": "You look at the sky before you leave the house. Grey clouds. So you take an umbrella. You've just used conditional probability. Something you learned has changed what you expect. Today you'll see by exactly how much."
+    },
+    {
+     "kind": "la",
+     "h": "Someone peeks",
+     "side": [
+      "Before: $\\frac6{36}=\\frac16$",
+      "Given a five: $\\frac26=\\frac13$"
+     ],
+     "items": [
+      {
+       "t": "dice",
+       "s": 54,
+       "cx": 300,
+       "cy": 305,
+       "marks": [
+        {
+         "sum": 10,
+         "ge": 1,
+         "col": "rose",
+         "ring": 1,
+         "at": 1
+        },
+        {
+         "a": 5,
+         "col": "blue",
+         "at": 3
+        }
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      4
+     ],
+     "say": "I throw two dice, and I want ten or more. The chance is six squares out of thirty-six. Now somebody peeks, and says, the gold one is a five. So forget everything except that row. Six squares are left, and two of them are good. One in three. The world got smaller, and my chance got bigger."
+    },
+    {
+     "kind": "equation",
+     "h": "The formula says the same",
+     "lines": [
+      "P(A\\mid B)=\\dfrac{P(A\\cap B)}{P(B)}",
+      "=\\dfrac{2/36}{6/36}=\\dfrac13"
+     ],
+     "say": "That's all the formula says. The bar means given. Take the part where both happen, and divide by the part you know you're in. B is the new world, and you ask how much of it belongs to A."
+    },
+    {
+     "k": "q",
+     "q": "Most football players have two legs. So do most people with two legs play football?",
+     "qn": "Nearly all football players have two legs. So do nearly all people with two legs play football?",
+     "o": [
+      "Yes",
+      "No"
+     ],
+     "c": 1,
+     "a": "No",
+     "w": [
+      "$P(A\\mid B)$ is not $P(B\\mid A)$"
+     ],
+     "an": "Of course not. But people make exactly this mistake all the time, in court, and at the doctor's. The chance of A given B is one question. The chance of B given A is another one."
+    },
+    {
+     "kind": "la",
+     "h": "Follow the branches",
+     "side": [
+      "Along a path: multiply",
+      "Between paths: add",
+      "$\\frac38+\\frac16=\\frac{13}{24}$"
+     ],
+     "items": [
+      {
+       "t": "tree",
+       "cx": 295,
+       "cy": 300,
+       "w": 520,
+       "hh": 330,
+       "br": [
+        {
+         "lab": "I",
+         "p": "1/2",
+         "ch": [
+          {
+           "lab": "red",
+           "p": "3/4",
+           "end": "3/8"
+          },
+          {
+           "lab": "blue",
+           "p": "1/4",
+           "end": "1/8"
+          }
+         ]
+        },
+        {
+         "lab": "II",
+         "p": "1/2",
+         "ch": [
+          {
+           "lab": "red",
+           "p": "1/3",
+           "end": "1/6"
+          },
+          {
+           "lab": "blue",
+           "p": "2/3",
+           "end": "1/3"
+          }
+         ]
+        }
+       ],
+       "seq": [
+        {
+         "at": 1
+        },
+        {
+         "at": 2
+        }
+       ],
+       "runs": [
+        {
+         "path": [
+          0,
+          0
+         ],
+         "at": 5
+        },
+        {
+         "path": [
+          1,
+          0
+         ],
+         "at": 5.5,
+         "col": "rose"
+        }
+       ]
+      }
+     ],
+     "sat": [
+      5,
+      6,
+      6.5
+     ],
+     "say": "Two bags. The first has three red balls and a blue one. The second has one red and two blue. Toss a coin to choose a bag, then draw a ball. How likely is red? Along each path, you multiply. Then you add the paths that end in red."
+    },
+    {
+     "kind": "la",
+     "h": "Three doors",
+     "side": [
+      "Stay with $1$?",
+      "Switch to $2$?"
+     ],
+     "items": [
+      {
+       "t": "doors",
+       "s": 132,
+       "cx": 300,
+       "cy": 300,
+       "car": 1,
+       "seq": [
+        {
+         "pick": null
+        },
+        {
+         "pick": 0,
+         "at": 2
+        },
+        {
+         "pick": 0,
+         "open": [
+          2
+         ],
+         "at": 4
+        }
+       ]
+      }
+     ],
+     "sat": [
+      5,
+      5.4
+     ],
+     "say": "Now a famous one. Behind one of three doors there's a car, and behind the others, goats. You pick door one. The host knows where the car is. He opens door three, and there's a goat. Do you want to stay, or switch to door two?"
+    },
+    {
+     "k": "q",
+     "q": "Three doors. Should you switch?",
+     "qn": "So, what do you do? Think about it for a moment.",
+     "o": [
+      "Stay",
+      "Switch",
+      "It makes no difference"
+     ],
+     "c": 1,
+     "a": "Switch",
+     "w": [
+      "First choice right: $\\frac13$",
+      "So the other door: $\\frac23$"
+     ],
+     "an": "Switch. You win twice as often. Most people say it makes no difference, and thousands of them once wrote angry letters about it. So let's see why."
+    },
+    {
+     "kind": "la",
+     "h": "Why switching wins",
+     "side": [
+      "Yours stays at $\\frac13$",
+      "The other door: $\\frac23$"
+     ],
+     "items": [
+      {
+       "t": "doors",
+       "s": 132,
+       "cx": 300,
+       "cy": 300,
+       "car": 1,
+       "seq": [
+        {
+         "pick": 0,
+         "p": [
+          "1/3",
+          "1/3",
+          "1/3"
+         ]
+        },
+        {
+         "pick": 0,
+         "open": [
+          2
+         ],
+         "p": [
+          "1/3",
+          "2/3",
+          "0"
+         ],
+         "at": 3.3
+        }
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      4
+     ],
+     "say": "Your first guess is right one time in three. Nothing the host does can change that, because he can always show you a goat. So two times in three, the car is behind one of the others. And he's just told you which one it isn't. So the whole two thirds sits behind that last door."
+    },
+    {
+     "kind": "compare",
+     "h": "What do you really know?",
+     "left": {
+      "title": "The older one is a girl",
+      "items": [
+       "GG, GB",
+       "Two girls: $\\frac12$"
+      ]
+     },
+     "right": {
+      "title": "At least one is a girl",
+      "items": [
+       "GG, GB, BG",
+       "Two girls: $\\frac13$"
+      ]
+     },
+     "say": "One more. A family has two children. I tell you, the older one's a girl. Then two girls has a chance of a half. But if I tell you, at least one's a girl, it's a third. It sounds nearly the same. But the second sentence leaves three cases, and the first only two."
+    },
+    {
+     "k": "q",
+     "q": "Two cards from a pack. How likely are two aces?",
+     "qn": "You draw two cards from a pack of fifty-two. How likely are two aces?",
+     "o": [
+      "$\\frac4{52}\\cdot\\frac4{52}$",
+      "$\\frac4{52}\\cdot\\frac3{51}$",
+      "$\\frac4{52}+\\frac3{51}$"
+     ],
+     "c": 1,
+     "a": "$\\frac4{52}\\cdot\\frac3{51}$",
+     "w": [
+      "One ace less, one card less",
+      "$\\frac1{221}$"
+     ],
+     "an": "Four out of fifty-two, times three out of fifty-one. After the first ace, there's one ace less, and one card less. That's about once in two hundred and twenty."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Given: throw the rest away",
+      "Along a path multiply, between paths add",
+      "Which cases does the news remove?",
+      "Your door keeps its $\\frac13$"
+     ],
+     "say": "So when you learn something new, ask which cases it removes. Throw those away, and look at what's left. Draw a tree, multiply along the paths, and add at the end. And if a host ever offers you another door, take it."
+    }
+   ]
+  },
+  {
+   "lecture": "pr-1-3",
+   "title": "You tested positive",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "You tested positive",
+     "sub": "Bayes, or how to learn from evidence",
+     "items": [
+      {
+       "t": "crowd",
+       "n": 200,
+       "per": 20,
+       "r": 7,
+       "cx": 752,
+       "cy": 290,
+       "marks": [
+        {
+         "n": 2,
+         "col": "gold",
+         "at": 0
+        },
+        {
+         "from": 2,
+         "n": 18,
+         "col": "blue",
+         "at": 3
+        }
+       ]
+      }
+     ],
+     "say": "The letter comes, and it says positive. The test is right ninety per cent of the time. So you're ninety per cent likely to be ill? No. It might be only nine per cent. Let me show you why, because one day this could be you."
+    },
+    {
+     "kind": "la",
+     "h": "A thousand people",
+     "side": [
+      "Ill: $10$ of $1000$",
+      "Found: $9$",
+      "Missed: $1$"
+     ],
+     "items": [
+      {
+       "t": "crowd",
+       "n": 1000,
+       "per": 40,
+       "r": 5.2,
+       "cx": 300,
+       "cy": 300,
+       "marks": [
+        {
+         "n": 9,
+         "col": "gold",
+         "at": 3
+        },
+        {
+         "from": 9,
+         "n": 1,
+         "col": "rose",
+         "at": 5
+        }
+       ]
+      }
+     ],
+     "sat": [
+      2,
+      3,
+      5
+     ],
+     "say": "Forget percentages. Think of a thousand people. The illness is rare, so only ten of them have it. The test finds nine of those ten. They're the gold ones. One person is missed. So far, that's a good test."
+    },
+    {
+     "kind": "la",
+     "h": "But look at the healthy ones",
+     "side": [
+      "Healthy: $990$",
+      "False alarms: $89$",
+      "Ill, if positive: $\\frac9{98}\\approx9\\%$"
+     ],
+     "items": [
+      {
+       "t": "crowd",
+       "n": 1000,
+       "per": 40,
+       "r": 5.2,
+       "cx": 300,
+       "cy": 300,
+       "marks": [
+        {
+         "n": 9,
+         "col": "gold",
+         "t": -1
+        },
+        {
+         "from": 9,
+         "n": 1,
+         "col": "rose",
+         "t": -1
+        },
+        {
+         "from": 10,
+         "n": 89,
+         "col": "blue",
+         "at": 1
+        }
+       ]
+      }
+     ],
+     "sat": [
+      0,
+      2,
+      5
+     ],
+     "say": "There are nine hundred and ninety healthy people. And for nine per cent of them, the test rings by mistake. That's about eighty-nine people, the blue ones. Your letter says positive. So you're somewhere among the gold and the blue. Now, which is more likely?"
+    },
+    {
+     "k": "q",
+     "q": "Where do most of the positive tests come from?",
+     "qn": "So where do most of the positive letters come from?",
+     "o": [
+      "From people who are ill",
+      "From healthy people",
+      "Half and half"
+     ],
+     "c": 1,
+     "a": "From healthy people",
+     "w": [
+      "Rare illness: far more healthy people",
+      "So more mistakes"
+     ],
+     "an": "From healthy people. Not because the test is bad, but because there are so many more of them. If something is rare, even a small share of mistakes beats it."
+    },
+    {
+     "kind": "equation",
+     "h": "Bayes' theorem",
+     "lines": [
+      "P(\\text{ill}\\mid+)=\\dfrac{P(\\text{ill})\\,P(+\\mid\\text{ill})}{P(+)}",
+      "=\\dfrac{0.01\\cdot0.9}{0.01\\cdot0.9+0.99\\cdot0.09}\\approx0.092"
+     ],
+     "say": "Here's the same thing as a formula. It's called Bayes' theorem. On top, the people who are ill and positive. Below, everybody who's positive. It turns a condition round. You knew how often ill people test positive. Now you know how often positive people are ill."
+    },
+    {
+     "kind": "la",
+     "h": "Keep the score in odds",
+     "side": [
+      "$1:99$",
+      "$10:99$",
+      "$100:99$",
+      "$1000:99$"
+     ],
+     "items": [
+      {
+       "t": "hist",
+       "cx": 300,
+       "cy": 300,
+       "w": 460,
+       "hh": 290,
+       "p": [
+        0.01,
+        0.092,
+        0.503,
+        0.91
+       ],
+       "labs": [
+        "before",
+        "1 test",
+        "2 tests",
+        "3 tests"
+       ],
+       "vals": [
+        "1%",
+        "9%",
+        "50%",
+        "91%"
+       ],
+       "max": 1.05,
+       "marks": [
+        {
+         "i": 3,
+         "col": "gold",
+         "at": 8
+        }
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      4,
+      6,
+      8
+     ],
+     "say": "There's an easier way to think about it. Before the test, the odds are one to ninety-nine. A positive test is ten times as likely if you're ill. So multiply by ten. Ten to ninety-nine. A second positive test? Times ten again. Now it's about fifty-fifty. A third, and you're over ninety per cent."
+    },
+    {
+     "kind": "list",
+     "h": "In court",
+     "items": [
+      "The DNA fits one person in a million",
+      "The country has $60$ million people",
+      "So about $60$ people fit",
+      "One of them is guilty"
+     ],
+     "say": "Now go to court. The DNA fits the suspect, and only one person in a million. So he's guilty, nearly for certain? Wait. In a country of sixty million, about sixty people fit. If that's all you've got, he's just one of sixty. It's the same mistake as with the test."
+    },
+    {
+     "kind": "la",
+     "h": "When does news tell you nothing?",
+     "side": [
+      "Independent:",
+      "$P(A\\cap B)=P(A)\\,P(B)$"
+     ],
+     "items": [
+      {
+       "t": "mosaic",
+       "cx": 190,
+       "cy": 300,
+       "w": 230,
+       "hh": 280,
+       "b": [
+        {
+         "w": 0.4,
+         "p": 0.3,
+         "lab": "B",
+         "col": "gold"
+        },
+        {
+         "w": 0.6,
+         "p": 0.3,
+         "lab": "not B",
+         "col": "blue"
+        }
+       ]
+      },
+      {
+       "t": "mosaic",
+       "cx": 480,
+       "cy": 300,
+       "w": 230,
+       "hh": 280,
+       "at": 4,
+       "b": [
+        {
+         "w": 0.4,
+         "p": 0.7,
+         "lab": "B",
+         "col": "gold"
+        },
+        {
+         "w": 0.6,
+         "p": 0.2,
+         "lab": "not B",
+         "col": "blue"
+        }
+       ]
+      }
+     ],
+     "sat": [
+      3,
+      3.4
+     ],
+     "say": "On the left, look at how high the two columns are filled. A happens just as often with B as without it. So B tells you nothing about A. We say they're independent. On the right, knowing B changes a lot. There, they depend on each other."
+    },
+    {
+     "k": "q",
+     "q": "Ten heads in a row with a fair coin. The next toss is heads with probability",
+     "qn": "A fair coin has just shown ten heads in a row. How likely is heads now?",
+     "o": [
+      "Less than $\\frac12$",
+      "Exactly $\\frac12$",
+      "More than $\\frac12$"
+     ],
+     "c": 1,
+     "a": "Exactly $\\frac12$",
+     "w": [
+      "The coin has no memory",
+      "Independent tosses"
+     ],
+     "an": "Exactly one half. The coin doesn't know what it did before. Ten heads in a row is rare. But you're already there. What comes next is just one toss."
+    },
+    {
+     "kind": "compare",
+     "h": "Two words that get mixed up",
+     "left": {
+      "title": "Disjoint",
+      "items": [
+       "Never both",
+       "If A happens, B can't",
+       "Very dependent!"
+      ]
+     },
+     "right": {
+      "title": "Independent",
+      "items": [
+       "Know nothing of each other",
+       "Multiply: $P(A)P(B)$",
+       "Usually both can happen"
+      ]
+     },
+     "say": "People often mix these up. Disjoint means they can't both happen. Then if one happens, you know for sure that the other didn't. That's not independent at all. It's the exact opposite. Independent means that one tells you nothing about the other."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Think of $1000$ people",
+      "How rare was it before?",
+      "New odds $=$ old odds $\\times$ factor",
+      "Ask for a second test"
+     ],
+     "say": "So when a letter says positive, take a breath. Think of a thousand people. How many are ill, how many are healthy, and how many letters come from each? Ask how rare it was before. And then ask for a second test."
+    }
+   ]
+  },
+  {
+   "lecture": "pr-2-1",
+   "title": "What to expect",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "What to expect",
+     "sub": "Averages, and a trick with ones and noughts",
+     "items": [
+      {
+       "t": "hist",
+       "cx": 752,
+       "cy": 300,
+       "w": 340,
+       "hh": 230,
+       "x0": 1,
+       "p": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666
+       ],
+       "mean": {
+        "at": 4
+       },
+       "max": 0.24
+      }
+     ],
+     "say": "Here's a game. You pay three pounds, throw a die, and get that many pounds back. Would you play? You can't know what happens once. But you can know exactly what happens on average. And that's a surprisingly powerful thing to know."
+    },
+    {
+     "kind": "la",
+     "h": "The balance point",
+     "side": [
+      "Value times chance, added up",
+      "$E(X)=\\sum x\\,P(X=x)$"
+     ],
+     "items": [
+      {
+       "t": "hist",
+       "cx": 300,
+       "cy": 310,
+       "w": 500,
+       "hh": 280,
+       "p": [
+        0.5,
+        0.25,
+        0.15,
+        0,
+        0,
+        0,
+        0,
+        0.1
+       ],
+       "vals": 1,
+       "mean": {
+        "at": 2
+       },
+       "mlab": "1.25",
+       "max": 0.6
+      }
+     ],
+     "sat": [
+      2,
+      5
+     ],
+     "say": "Put a weight on each number, as heavy as its chance. Now hold the ruler with one finger. Where does it balance? Here, half the weight sits at nought. But the small weight far away pulls hard. That point is the expected value."
+    },
+    {
+     "kind": "equation",
+     "h": "So, do you play?",
+     "lines": [
+      "E(X)=\\tfrac16(1+2+3+4+5+6)=3.5",
+      "3.5-3=0.5"
+     ],
+     "say": "For a die, all six are equally likely, so you get three and a half. You pay three. So you win half a pound a game, on average. Play it all day. And notice, no die ever shows three and a half. The expected value isn't what you expect to see."
+    },
+    {
+     "kind": "list",
+     "h": "Averages add. Always.",
+     "items": [
+      "$E(X+Y)=E(X)+E(Y)$",
+      "Two dice: $7$",
+      "A hundred dice: $350$",
+      "Even if they depend on each other"
+     ],
+     "say": "Now the best rule in this course. The average of a sum is the sum of the averages. Always. Two dice give seven, a hundred dice give three hundred and fifty. And it's true even if the two things depend on each other. You don't have to check anything."
+    },
+    {
+     "k": "q",
+     "q": "$X$ is a die, and $Y$ is the number on the bottom of the same die. What is $E(X+Y)$?",
+     "qn": "X is the number on top of a die, and Y the one underneath. What do they add up to on average?",
+     "o": [
+      "$7$",
+      "Unknown, they depend on each other",
+      "$3.5$"
+     ],
+     "c": 0,
+     "a": "$7$",
+     "w": [
+      "$3.5+3.5$",
+      "In fact it is always $7$"
+     ],
+     "an": "Seven. They depend on each other as much as they possibly can, and still the averages add. In fact, top and bottom of a die always make seven."
+    },
+    {
+     "kind": "la",
+     "h": "The hat trick",
+     "side": [
+      "Lucky: $1$",
+      "Not lucky: $0$",
+      "Add them all up"
+     ],
+     "items": [
+      {
+       "t": "flips",
+       "s": 52,
+       "cx": 300,
+       "cy": 290,
+       "up": "1",
+       "down": "0",
+       "seq": [
+        {
+         "v": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "v": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "at": 4
+        },
+        {
+         "v": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+         ],
+         "at": 5
+        }
+       ]
+      }
+     ],
+     "sat": [
+      5,
+      5.4,
+      5.7
+     ],
+     "say": "A hundred people throw their hats in a box. Everyone takes one out at random. How many get their own hat back, on average? You could try to list all the ways. Please don't. Give each person a one if they're lucky, and a nought if they're not."
+    },
+    {
+     "kind": "equation",
+     "h": "One. That's all.",
+     "lines": [
+      "E(I_k)=\\tfrac1{100}",
+      "100\\cdot\\tfrac1{100}=1"
+     ],
+     "say": "Each person is lucky one time in a hundred. So each of those ones is worth a hundredth, on average. Now add up a hundred of them. You get one. And it's one for five people, and one for five million. Isn't that lovely?"
+    },
+    {
+     "kind": "la",
+     "h": "Collecting them all",
+     "side": [
+      "Chance $p$: wait $\\frac1p$",
+      "Together $14.7$"
+     ],
+     "items": [
+      {
+       "t": "hist",
+       "cx": 300,
+       "cy": 300,
+       "w": 480,
+       "hh": 290,
+       "p": [
+        1,
+        1.2,
+        1.5,
+        2,
+        3,
+        6
+       ],
+       "labs": [
+        "1st",
+        "2nd",
+        "3rd",
+        "4th",
+        "5th",
+        "6th"
+       ],
+       "vals": 1,
+       "max": 6.6,
+       "marks": [
+        {
+         "i": 5,
+         "col": "rose",
+         "at": 4
+        }
+       ]
+      }
+     ],
+     "sat": [
+      3,
+      5
+     ],
+     "say": "Six different pictures, one in every packet. How many packets for the full set? The first is always new. But the more you have, the longer you wait. For the last one you need six packets, on average, all by itself. Add them up, and it's nearly fifteen."
+    },
+    {
+     "k": "q",
+     "q": "Roulette has $37$ numbers. £1 on one number pays back £36. What do you win on average?",
+     "qn": "A roulette wheel has thirty-seven numbers. You bet one pound on a number. If it comes, you get thirty-six back. What's your average gain?",
+     "o": [
+      "$+36$ pence",
+      "$0$",
+      "About $-3$ pence"
+     ],
+     "c": 2,
+     "a": "About $-3$ pence",
+     "w": [
+      "$\\frac{36}{37}-1=-\\frac1{37}$"
+     ],
+     "an": "You lose nearly three pence in every pound. And because averages add, any mix of bets loses the same share. That's why there's no clever system. The casino doesn't need luck. It has linearity."
+    },
+    {
+     "kind": "list",
+     "h": "Careful with products",
+     "items": [
+      "$E(XY)=E(X)E(Y)$: only if independent",
+      "$E(X^2)$ is not $E(X)^2$",
+      "Die: $\\frac{91}6\\approx15.2$, but $3.5^2=12.25$"
+     ],
+     "say": "One warning. Sums are always kind. Products aren't. You can only multiply averages if the two things are independent. Take a die times itself. The average square is about fifteen, but three and a half squared is only about twelve."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Value times chance, added up",
+      "Averages of sums add, always",
+      "How many? Sum of ones and noughts"
+     ],
+     "say": "So the expected value is a balance point. Averages add, whether or not things depend on each other. And whenever you're asked how many, on average, give everybody a one or a nought. Then you just add up chances. You'll be amazed how often that works."
+    }
+   ]
+  },
+  {
+   "lecture": "pr-2-2",
+   "title": "How far from the middle?",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "How far from the middle?",
+     "sub": "Variance, and a right-angled triangle",
+     "items": [
+      {
+       "t": "hist",
+       "cx": 725,
+       "cy": 300,
+       "w": 400,
+       "hh": 230,
+       "seq": [
+        {
+         "p": [
+          0,
+          0,
+          0,
+          0.3,
+          0.4,
+          0.3,
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "p": [
+          0.5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.5
+         ],
+         "at": 3
+        }
+       ],
+       "labs": 0
+      }
+     ],
+     "say": "Two buses. Both take ten minutes, on average. The first takes nine, ten or eleven. The second takes one minute, or nineteen. Which one would you take to an exam? The average can't tell you. You need a second number."
+    },
+    {
+     "kind": "la",
+     "h": "The same middle, three times",
+     "side": [
+      "Variance $0.5$",
+      "Variance $4.7$",
+      "Variance $16$"
+     ],
+     "items": [
+      {
+       "t": "hist",
+       "cx": 300,
+       "cy": 310,
+       "w": 500,
+       "hh": 280,
+       "seq": [
+        {
+         "p": [
+          0,
+          0,
+          0,
+          0.25,
+          0.5,
+          0.25,
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "p": [
+          0.05,
+          0.1,
+          0.12,
+          0.15,
+          0.16,
+          0.15,
+          0.12,
+          0.1,
+          0.05
+         ],
+         "at": 1
+        },
+        {
+         "p": [
+          0.5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.5
+         ],
+         "at": 3
+        }
+       ],
+       "mean": 1,
+       "mlab": "4",
+       "max": 0.55
+      }
+     ],
+     "sat": [
+      0,
+      1,
+      3
+     ],
+     "say": "Here's a distribution with its middle at four. Now let it spread out. The middle hasn't moved. Now push all the weight to the ends. Still four. What changes is only how far the weight sits from the middle. That's what we want to measure."
+    },
+    {
+     "kind": "equation",
+     "h": "Square the distance",
+     "lines": [
+      "\\operatorname{Var}(X)=E\\big((X-\\mu)^2\\big)",
+      "=E(X^2)-\\mu^2",
+      "\\sigma=\\sqrt{\\operatorname{Var}(X)}"
+     ],
+     "say": "Take the distance to the middle, and square it. Then take the average. That's the variance. Why square it? Because otherwise the pluses and minuses cancel. There's a quicker way too, the average square minus the square of the average. And the root of it is called the standard deviation."
+    },
+    {
+     "k": "q",
+     "q": "You double every number. What happens to the variance?",
+     "qn": "You double every value. What happens to the variance?",
+     "o": [
+      "It doubles",
+      "It becomes four times as big",
+      "Nothing"
+     ],
+     "c": 1,
+     "a": "It becomes four times as big",
+     "w": [
+      "Distances double",
+      "Squares: times $4$"
+     ],
+     "an": "Four times as big. Every distance doubles, and then you square it. But the standard deviation only doubles. And if you add five to everything, nothing happens at all. No distance has changed."
+    },
+    {
+     "kind": "la",
+     "h": "Two errors, one triangle",
+     "side": [
+      "$\\sigma^2=4^2+3^2$",
+      "$\\sigma=5$, not $7$"
+     ],
+     "items": [
+      {
+       "t": "geo",
+       "def": [
+        [
+         "X",
+         "xy",
+         -160,
+         -105
+        ],
+        [
+         "Y",
+         "xy",
+         160,
+         -105
+        ],
+        [
+         "Z",
+         "xy",
+         160,
+         135
+        ]
+       ],
+       "draw": [
+        {
+         "s": "seg",
+         "a": "X",
+         "b": "Y",
+         "col": "gold",
+         "lab": "4",
+         "at": 1
+        },
+        {
+         "s": "seg",
+         "a": "Y",
+         "b": "Z",
+         "col": "blue",
+         "lab": "3",
+         "at": 1.5
+        },
+        {
+         "s": "ang",
+         "a": "X",
+         "b": "Y",
+         "c": "Z",
+         "col": "lime",
+         "at": 5
+        },
+        {
+         "s": "seg",
+         "a": "X",
+         "b": "Z",
+         "col": "rose",
+         "lab": "5",
+         "at": 6
+        }
+       ],
+       "cx": 290,
+       "cy": 300
+      }
+     ],
+     "sat": [
+      5,
+      6
+     ],
+     "say": "You measure two lengths, and add them. One error is about four millimetres, the other about three. How big is the error of the sum? Not seven. Sometimes they cancel. If they're independent, they add like the sides of a right-angled triangle. So the answer is five."
+    },
+    {
+     "k": "q",
+     "q": "$X$ and $Y$ are independent. What is $\\operatorname{Var}(X-Y)$?",
+     "qn": "X and Y are independent. What's the variance of the difference, X minus Y?",
+     "o": [
+      "$\\operatorname{Var}(X)-\\operatorname{Var}(Y)$",
+      "$\\operatorname{Var}(X)+\\operatorname{Var}(Y)$",
+      "$0$"
+     ],
+     "c": 1,
+     "a": "$\\operatorname{Var}(X)+\\operatorname{Var}(Y)$",
+     "w": [
+      "Minus one, squared, is plus one",
+      "Two uncertain things"
+     ],
+     "an": "Plus. It's still a sum of two uncertain things, and turning one round doesn't make it any more certain. Otherwise you could get a negative variance, and that can't be."
+    },
+    {
+     "kind": "la",
+     "h": "One die doubled, or two dice?",
+     "side": [
+      "One die doubled: $11.7$",
+      "Two dice: $5.8$"
+     ],
+     "items": [
+      {
+       "t": "hist",
+       "cx": 300,
+       "cy": 185,
+       "w": 480,
+       "hh": 140,
+       "x0": 2,
+       "p": [
+        0.16666666666666666,
+        0,
+        0.16666666666666666,
+        0,
+        0.16666666666666666,
+        0,
+        0.16666666666666666,
+        0,
+        0.16666666666666666,
+        0,
+        0.16666666666666666
+       ],
+       "col": "blue",
+       "max": 0.2
+      },
+      {
+       "t": "hist",
+       "cx": 300,
+       "cy": 395,
+       "w": 480,
+       "hh": 160,
+       "x0": 2,
+       "at": 2,
+       "p": [
+        0.027777777777777776,
+        0.05555555555555555,
+        0.08333333333333333,
+        0.1111111111111111,
+        0.1388888888888889,
+        0.16666666666666666,
+        0.1388888888888889,
+        0.1111111111111111,
+        0.08333333333333333,
+        0.05555555555555555,
+        0.027777777777777776
+       ],
+       "col": "gold",
+       "max": 0.2
+      }
+     ],
+     "sat": [
+      1,
+      2
+     ],
+     "say": "Both have the average seven. The blue one is one die, times two. The gold one is two dice. See how two dice stay near the middle? A high one can be balanced by a low one. One die alone has nobody to help it. That's why you don't put all your eggs in one basket."
+    },
+    {
+     "kind": "la",
+     "h": "Why averages are steady",
+     "side": [
+      "Sum: $\\sigma\\sqrt n$",
+      "Average: $\\dfrac\\sigma{\\sqrt n}$"
+     ],
+     "items": [
+      {
+       "t": "paths",
+       "cx": 305,
+       "cy": 310,
+       "w": 470,
+       "hh": 330,
+       "src": "die",
+       "avg": 1,
+       "n": 300,
+       "m": 4,
+       "y": [
+        1.5,
+        5.5
+       ],
+       "base": 1.5,
+       "mu": 3.5,
+       "env": 3.416,
+       "lines": [
+        {
+         "v": 3.5,
+         "lab": "3.5"
+        }
+       ],
+       "go": 2,
+       "dur": 9
+      }
+     ],
+     "sat": [
+      1,
+      2
+     ],
+     "say": "Now take many. The spread of a sum grows, but only like the root of n. And to get the average, you divide by n. So the average gets steadier and steadier. Here are four people, each averaging their throws. The dashed lines show how far off they should be."
+    },
+    {
+     "k": "q",
+     "q": "$10$ measurements. You want the error to be half as big. How many do you need?",
+     "qn": "You've got ten measurements, and you want the error of the average to be half as big. How many do you need?",
+     "o": [
+      "$20$",
+      "$40$",
+      "$100$"
+     ],
+     "c": 1,
+     "a": "$40$",
+     "w": [
+      "$\\sqrt4=2$",
+      "Four times as many"
+     ],
+     "an": "Forty. Because of the root, half the error costs four times the work. A tenth of the error costs a hundred times. Being exact is expensive."
+    },
+    {
+     "kind": "equation",
+     "h": "Which mark was better?",
+     "lines": [
+      "\\text{history: }\\;z=\\dfrac{68-50}{15}=1.2",
+      "\\text{physics: }\\;z=\\dfrac{72-60}8=1.5"
+     ],
+     "say": "You've got seventy-two in physics, and sixty-eight in history. Which is better? Look at the class. Take away the mean, and divide by the standard deviation. In history you're one point two standard deviations above. In physics, one and a half. So physics it is."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Variance: average square distance",
+      "Independent: variances add, even for $X-Y$",
+      "Average of $n$: divide by $\\sqrt n$"
+     ],
+     "say": "So the average tells you where, and the standard deviation tells you how far off. Independent spreads add like Pythagoras. And if you want half the error, do four times the work. That one rule runs every laboratory in the world."
+    }
+   ]
+  },
+  {
+   "lecture": "pr-2-3",
+   "title": "Three famous shapes",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Three famous shapes",
+     "sub": "How many? How long? How rare?",
+     "items": [
+      {
+       "t": "galton",
+       "rows": 8,
+       "n": 160,
+       "cx": 725,
+       "cy": 280,
+       "s": 42,
+       "hh": 130,
+       "go": 0,
+       "gap": 0.05
+      }
+     ],
+     "say": "How many heads in ten tosses? How long until the first six? How many calls in the next hour? Three questions. And each of them has its own shape. Once you know the three, you'll see them everywhere."
+    },
+    {
+     "kind": "la",
+     "h": "Left or right?",
+     "side": [
+      "Each peg: a coin",
+      "Rights in $10$ rows: binomial"
+     ],
+     "items": [
+      {
+       "t": "galton",
+       "rows": 10,
+       "n": 260,
+       "cx": 300,
+       "cy": 305,
+       "s": 42,
+       "hh": 150,
+       "go": 0.5,
+       "gap": 0.045,
+       "dt": 0.13,
+       "curve": 1,
+       "seed": 3
+      }
+     ],
+     "sat": [
+      1,
+      5
+     ],
+     "say": "Drop a ball on a board full of pegs. At each peg it goes left or right, like tossing a coin. Nobody steers it. And now drop a few hundred. Look what they build. A hill, high in the middle, and almost empty at the ends."
+    },
+    {
+     "kind": "list",
+     "h": "Why the middle wins",
+     "items": [
+      "All right: only $1$ path",
+      "Five right, five left: $252$ paths",
+      "$P(X=k)=\\binom nk p^k(1-p)^{n-k}$"
+     ],
+     "say": "Why? To land at the very end, a ball must go right every single time. There's one path like that. To land in the middle, it needs five and five, in any order. There are two hundred and fifty-two paths. So the formula is just this. The number of paths, times the chance of each."
+    },
+    {
+     "k": "q",
+     "q": "Which of these is **not** binomial?",
+     "qn": "Which of these isn't binomial?",
+     "o": [
+      "Sixes in $10$ throws",
+      "Hearts among $5$ cards dealt",
+      "Heads in $20$ tosses"
+     ],
+     "c": 1,
+     "a": "Hearts among $5$ cards dealt",
+     "w": [
+      "Cards are not put back",
+      "The chance changes each time"
+     ],
+     "an": "The hearts. After each card, the pack's a little different, so the chance changes. Binomial needs the same chance every time, and tries that don't care about each other."
+    },
+    {
+     "kind": "la",
+     "h": "Waiting for a six",
+     "side": [
+      "Mean $\\frac1p=6$",
+      "$P(X=k)=(1-p)^{k-1}p$"
+     ],
+     "items": [
+      {
+       "t": "hist",
+       "cx": 300,
+       "cy": 305,
+       "w": 500,
+       "hh": 280,
+       "x0": 1,
+       "p": [
+        0.16666666666666666,
+        0.1388888888888889,
+        0.11574074074074076,
+        0.09645061728395064,
+        0.0803755144032922,
+        0.06697959533607684,
+        0.0558163294467307,
+        0.04651360787227558,
+        0.038761339893562986,
+        0.032301116577969156,
+        0.02691759714830763,
+        0.022431330956923026,
+        0.01869277579743586,
+        0.015577313164529883
+       ],
+       "marks": [
+        {
+         "i": 0,
+         "col": "gold",
+         "at": 4
+        }
+       ]
+      }
+     ],
+     "sat": [
+      2,
+      5
+     ],
+     "say": "Now throw a die until the first six. When does it come? On average, you need six throws. But look at the shape. The most likely moment is the very first throw. After that, each bar is five sixths of the one before. It's called geometric."
+    },
+    {
+     "k": "q",
+     "q": "Ten throws and still no six. How many more do you need on average?",
+     "qn": "You've thrown ten times, and still no six. How many more throws do you need, on average?",
+     "o": [
+      "Almost none, it is due",
+      "$6$",
+      "More than $6$"
+     ],
+     "c": 1,
+     "a": "$6$",
+     "w": [
+      "The die has no memory"
+     ],
+     "an": "Six. The same as at the beginning. The die doesn't know that you've been waiting. It has no memory, and so the waiting starts fresh, every single time."
+    },
+    {
+     "kind": "la",
+     "h": "Many chances, all tiny",
+     "side": [
+      "$10$ pieces, $p=0.3$",
+      "$100$ pieces, $p=0.03$",
+      "$P(X=k)=e^{-\\lambda}\\dfrac{\\lambda^k}{k!}$"
+     ],
+     "items": [
+      {
+       "t": "hist",
+       "cx": 300,
+       "cy": 305,
+       "w": 500,
+       "hh": 280,
+       "seq": [
+        {
+         "p": [
+          0.0282,
+          0.1211,
+          0.2335,
+          0.2668,
+          0.2001,
+          0.1029,
+          0.0368,
+          0.009,
+          0.0014,
+          0.0001,
+          0
+         ]
+        },
+        {
+         "p": [
+          0.0476,
+          0.1471,
+          0.2252,
+          0.2275,
+          0.1706,
+          0.1013,
+          0.0496,
+          0.0206,
+          0.0074,
+          0.0023,
+          0.0007
+         ],
+         "at": 4
+        },
+        {
+         "p": [
+          0.0498,
+          0.1494,
+          0.224,
+          0.224,
+          0.168,
+          0.1008,
+          0.0504,
+          0.0216,
+          0.0081,
+          0.0027,
+          0.0008
+         ],
+         "at": 6
+        }
+       ],
+       "max": 0.29
+      }
+     ],
+     "sat": [
+      3,
+      4,
+      7
+     ],
+     "say": "And the calls in an hour? There's no number of tries. So cut the hour into pieces. In ten pieces, each with a small chance. Now a hundred pieces, with a tinier chance. The average stays at three. And the shape settles down. That's Poisson's distribution."
+    },
+    {
+     "kind": "equation",
+     "h": "How many goals?",
+     "lines": [
+      "\\lambda=1.4",
+      "P(0)=e^{-1.4}\\approx0.25",
+      "P(1)=1.4\\,e^{-1.4}\\approx0.35"
+     ],
+     "say": "A team scores one point four goals a match, on average. How likely is a match without a goal? Put nought into Poisson's formula, and you get about a quarter. One goal, about a third. It fits real football surprisingly well, although nobody told the players."
+    },
+    {
+     "k": "q",
+     "q": "One in $5000$ people has an allergy. A town has $10\\,000$. What do you use?",
+     "qn": "One person in five thousand has an allergy, and a town has ten thousand people. How many cases will there be? What do you use?",
+     "o": [
+      "Geometric",
+      "Poisson with $\\lambda=2$",
+      "A die"
+     ],
+     "c": 1,
+     "a": "Poisson with $\\lambda=2$",
+     "w": [
+      "Very many tries, a tiny chance",
+      "$10\\,000\\cdot\\frac1{5000}=2$"
+     ],
+     "an": "Poisson, with an average of two. Strictly, it's binomial, with ten thousand tries. But nobody wants to calculate that. Many tries, a tiny chance, and a known average. That's exactly what Poisson is for."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Fixed number of tries: **binomial**",
+      "Until the first one: **geometric**",
+      "Many rare chances: **Poisson**"
+     ],
+     "say": "So first ask what kind of question it is. A fixed number of tries, and how many work? Binomial. Waiting for the first one? Geometric. Lots of tiny chances, and you only know the average? Poisson. Name it first. Then the formula is easy."
+    }
+   ]
+  }
+ ]
+}

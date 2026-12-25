@@ -9,7 +9,7 @@
      "kind": "title",
      "title": "Three-dimensional coordinates",
      "sub": "Naming every point of space",
-     "say": "Calculus in several variables happens in space. Our first job is to give every point of space an address made of three numbers, and then turn geometry into equations."
+     "say": "Hold your finger up in the air. How would you tell someone exactly where it is? How far along, how far across, and how far up. Three numbers. That's all you need for anywhere in the universe."
     },
     {
      "kind": "list",
@@ -19,7 +19,8 @@
       "Coordinate planes $z=0$, $x=0$, $y=0$",
       "Eight octants, sorted by the signs of $x,y,z$"
      ],
-     "say": "Three perpendicular axes meet at the origin. Curl your right hand from the x-axis to the y-axis and your thumb points along z. The three coordinate planes cut space into eight octants."
+     "say": "So we need three axes, all at right angles. Point the fingers of your right hand along x, and curl them towards y. Your thumb shows you z. Use your left hand by mistake, and everything comes out backwards.",
+     "h": "Three axes"
     },
     {
      "kind": "space",
@@ -30,7 +31,8 @@
       0,
       1
      ],
-     "say": "This straight segment runs from the origin out to the point three, minus four, twelve. The point is reached by moving three along x, minus four along y and twelve up the z-axis."
+     "say": "To get to this point, go three along x. Then four backwards along y. Then up twelve. Start at the origin, and do them one at a time. You can't get lost.",
+     "h": "Finding a point"
     },
     {
      "kind": "equation",
@@ -39,7 +41,8 @@
       "\\lvert AP_2\\rvert^2=(z_2-z_1)^2",
       "\\lvert P_1P_2\\rvert^2=(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2"
      ],
-     "say": "Pythagoras twice gives the distance. First across the horizontal floor of the box, then straight up the vertical edge. The two legs are perpendicular, so their squares add to the square of the diagonal."
+     "say": "How far is it in a straight line? Imagine a box. First go corner to corner across the floor. That's Pythagoras. Then go up the edge. That's another right angle, so it's Pythagoras again. You just get three squares instead of two.",
+     "h": "Pythagoras, twice"
     },
     {
      "kind": "equation",
@@ -48,7 +51,19 @@
       "\\text{to the } z\\text{-axis: } \\sqrt{3^2+(-4)^2}=5",
       "\\text{to the } xy\\text{-plane: } \\lvert 12\\rvert=12"
      ],
-     "say": "For the point three, minus four, twelve, the distance from the origin is thirteen. Its distance to the z-axis ignores z and is five, and its height above the floor is twelve."
+     "say": "For our point, it's nine, plus sixteen, plus a hundred and forty-four. So it's thirteen away. How far is it from the z-axis? Forget the height, and it's five. And from the floor? That's just the height, twelve.",
+     "h": "Our point"
+    },
+    {
+     "k": "q",
+     "q": "Find the distance from $(1,2,3)$ to $(3,5,9)$.",
+     "qn": "Find the distance from one, two, three, to three, five, nine.",
+     "a": "$7$",
+     "m": 1,
+     "w": [
+      "$2^2+3^2+6^2=49$"
+     ],
+     "an": "It's seven. The differences are two, three and six. Their squares add up to forty-nine."
     },
     {
      "kind": "equation",
@@ -57,7 +72,8 @@
       "(x-3)^2+(y+2)^2+(z-1)^2=2+9+4+1",
       "(x-3)^2+(y+2)^2+(z-1)^2=16"
      ],
-     "say": "A sphere is all points at one distance from a centre. To recognise one, complete the square in each variable. This equation is the sphere with centre three, minus two, one and radius four."
+     "say": "A sphere is everything that's the same distance from one point. But questions like to hide it. Complete the square three times, once for each letter. Now you can read off the centre, and a radius of four.",
+     "h": "A ball"
     },
     {
      "kind": "surface",
@@ -77,7 +93,8 @@
      "show": [
       "contours"
      ],
-     "say": "Here is the upper half of that sphere, drawn as a surface over the floor. Its horizontal slices are circles, shrinking to a single point at the top, height five."
+     "say": "There's the top half of it. Cut it level, anywhere, and you get a circle. They get smaller as you go up, until there's just one point, at height five.",
+     "h": "The top half"
     },
     {
      "kind": "space",
@@ -88,7 +105,8 @@
       0,
       6.2832
      ],
-     "say": "Setting z equal to zero cuts the sphere along the floor. What remains is a circle of radius root fifteen, centred directly below the centre of the sphere."
+     "say": "Now put z as nought. That's cutting it with the floor. What's left is a circle again, and it's right underneath the middle of the ball. Its radius is root fifteen, not four, because we didn't cut through the centre.",
+     "h": "Where it meets the floor"
     },
     {
      "kind": "contour",
@@ -102,7 +120,8 @@
       3
      ],
      "levels": 6,
-     "say": "The distance to the z-axis depends only on x and y. Its level curves in the plane are circles about the origin, and in space each circle sweeps up and down into a cylinder."
+     "say": "What if there's no z in the equation? Then z can be anything. So take the circle, and slide it up and down for ever. You've got a tube. It's one of the big surprises in three dimensions.",
+     "h": "A circle that goes up"
     },
     {
      "kind": "equation",
@@ -111,7 +130,8 @@
       "4x+8y-8z=24",
       "x+2y-2z=6"
      ],
-     "say": "Points equidistant from one, zero, two and three, four, minus two: square both distances and the squares of x, y and z cancel, leaving a single linear equation."
+     "say": "Which points are the same distance from here as from there? Write both distances, and square them. All the squares cancel. You're left with something very simple.",
+     "h": "The same distance from two points"
     },
     {
      "kind": "surface",
@@ -127,7 +147,8 @@
      "show": [
       "point 2 2"
      ],
-     "say": "That equation is a flat plane, shown here as z equals x plus two y minus six, all over two. The marked point is the midpoint two, two, zero, which lies on it."
+     "say": "It's a flat sheet, half way between the two points. In two dimensions, you'd have got a line. Everything's gone up by one.",
+     "h": "It's a flat sheet"
     },
     {
      "kind": "compare",
@@ -147,7 +168,8 @@
        "equidistant points: a plane"
       ]
      },
-     "say": "The same equation means more in space. A missing variable is free, so a line becomes a plane, a circle becomes a cylinder, and a perpendicular bisector becomes a plane."
+     "say": "So look at the same equation in both worlds. A line turns into a flat sheet. A circle turns into a tube. Before you answer, always ask, am I in two dimensions or three?",
+     "h": "The same, but bigger"
     },
     {
      "kind": "steps",
@@ -158,7 +180,8 @@
       "Read free variables as sweeping",
       "Square distances to compare them"
      ],
-     "say": "The toolkit: right-handed axes, the distance formula from Pythagoras twice, completing the square for spheres, reading missing variables as sweeping, and squaring distances to compare them."
+     "say": "Use your right hand for the axes. Distance is Pythagoras with three squares. Complete the square to find a ball. A missing letter means it's free to be anything. And when you compare distances, square them first.",
+     "h": "What to remember"
     }
    ]
   },
@@ -170,7 +193,7 @@
      "kind": "title",
      "title": "Vectors",
      "sub": "Displacements you can add and stretch",
-     "say": "A vector says how far to move and in which direction, but not where to start. Writing it in components turns geometry with arrows into simple arithmetic."
+     "say": "Three steps forward and two to the left. It doesn't matter if you start in your kitchen or on the Moon. It's the same move. That's what a vector is. A move, without saying where from."
     },
     {
      "kind": "list",
@@ -180,7 +203,8 @@
       "Position vector of $P$: the arrow from $O$ to $P$",
       "$\\overrightarrow{PQ}=\\mathbf q-\\mathbf p$"
      ],
-     "say": "Arrows with the same length and direction are the same vector. Its components are head minus tail, so the vector from P to Q is q minus p."
+     "say": "To find the move from P to Q, take where you end up, and subtract where you started. Head minus tail. Two arrows with the same length and the same direction are the same vector, wherever you draw them.",
+     "h": "Head minus tail"
     },
     {
      "kind": "space",
@@ -191,7 +215,8 @@
       0,
       1
      ],
-     "say": "This segment runs from P, two, minus one, three, to Q, five, three, minus twelve. The dot marks Q, the head of the arrow from P."
+     "say": "Here's P, and here's Q. The arrow goes from one to the other. We want to know what the move is, and how long it is.",
+     "h": "From here to there"
     },
     {
      "kind": "equation",
@@ -200,7 +225,8 @@
       "\\lvert\\overrightarrow{PQ}\\rvert=\\sqrt{9+16+144}=13",
       "\\hat{\\mathbf u}=\\left\\langle \\tfrac{3}{13},\\tfrac{4}{13},-\\tfrac{12}{13}\\right\\rangle"
      ],
-     "say": "Head minus tail gives three, four, minus twelve. Its length is the square root of one hundred and sixty nine, which is thirteen, and dividing by thirteen gives the unit vector."
+     "say": "Subtract each part. Three, four, minus twelve. The length is thirteen. And if you divide by the length, you get an arrow that's exactly one long. It's only a direction now. That turns out to be very useful.",
+     "h": "The move"
     },
     {
      "kind": "compare",
@@ -220,7 +246,8 @@
        "$c\\mathbf v=\\langle cv_1,cv_2,cv_3\\rangle$"
       ]
      },
-     "say": "On the left, the pictures: add nose to tail or along a parallelogram, and stretch by a scalar. On the right, the same operations done component by component."
+     "say": "To add two moves, just do one, and then the other. In a picture, put them nose to tail. With numbers, add each part. It's the same thing. And it doesn't matter which one you do first.",
+     "h": "Adding"
     },
     {
      "kind": "equation",
@@ -228,7 +255,8 @@
       "\\lvert c\\mathbf v\\rvert=\\sqrt{c^2v_1^2+c^2v_2^2+c^2v_3^2}=\\lvert c\\rvert\\,\\lvert\\mathbf v\\rvert",
       "\\lvert\\langle3,0,0\\rangle+\\langle0,4,0\\rangle\\rvert=5\\neq 3+4"
      ],
-     "say": "Scaling a vector by c multiplies its length by the absolute value of c. But lengths do not add: three plus four would be seven, while the sum has length five."
+     "say": "Double a vector, and its length doubles. But careful. Walk three east and four north. You've walked seven, but you're only five from home. So you can't add the lengths.",
+     "h": "Lengths don't add"
     },
     {
      "kind": "surface",
@@ -244,7 +272,8 @@
      "show": [
       "point 1 1"
      ],
-     "say": "Every combination of u, one, zero, one, and v, zero, one, two, lies on this plane, z equals x plus two y. The marked point is u plus v, which is one, one, three."
+     "say": "Take two arrows, and use any amount of each. Where can you get to? You get a flat sheet through the origin. If the two pointed the same way, you'd only get a line.",
+     "h": "A whole flat sheet"
     },
     {
      "kind": "equation",
@@ -253,7 +282,20 @@
       "\\mathbf p=\\mathbf a+\\tfrac{m}{m+n}(\\mathbf b-\\mathbf a)",
       "\\mathbf p=\\dfrac{n\\mathbf a+m\\mathbf b}{m+n}"
      ],
-     "say": "To divide a segment in the ratio m to n, walk the fraction m over m plus n of the way from A to B. Tidying up gives the section formula."
+     "say": "Want to go two thirds of the way from A to B? Start at A, and add two thirds of the move. That's all the section formula is. If you forget it, just walk.",
+     "h": "Part of the way"
+    },
+    {
+     "k": "q",
+     "q": "$A(1,1,1)$ and $B(7,4,-2)$. Find the point one third of the way from $A$ to $B$.",
+     "qn": "A is one, one, one, and B is seven, four, minus two. Find the point one third of the way from A to B.",
+     "a": "$(3,2,0)$",
+     "m": 1,
+     "w": [
+      "$\\overrightarrow{AB}=\\langle6,3,-3\\rangle$",
+      "$(1,1,1)+\\langle2,1,-1\\rangle$"
+     ],
+     "an": "Three, two, nought. The move is six, three, minus three. Take a third of that, and add it to A."
     },
     {
      "kind": "space",
@@ -264,7 +306,8 @@
       0,
       0.6667
      ],
-     "say": "In the triangle with vertices one, zero, two, then three, four, zero, then minus one, two, four, this median starts at A and stops two thirds of the way along, at the centroid one, two, two."
+     "say": "Here's a triangle. Go from one corner to the middle of the opposite side. Stop two thirds of the way. What's special about that point?",
+     "h": "The middle of a triangle"
     },
     {
      "kind": "equation",
@@ -273,7 +316,8 @@
       "\\dfrac{1\\cdot\\mathbf a+2\\,\\mathbf m_A}{3}=\\dfrac{\\mathbf a+\\mathbf b+\\mathbf c}{3}",
       "\\text{symmetric in }\\mathbf a,\\mathbf b,\\mathbf c"
      ],
-     "say": "Two thirds of the way along the median from A is a plus b plus c, over three. That is symmetric in the vertices, so all three medians meet there."
+     "say": "Work it out, and it's the average of the three corners. But that doesn't care which corner you started from. So all three of those lines go through the same point. That's a whole proof, in one line.",
+     "h": "All three meet"
     },
     {
      "kind": "equation",
@@ -282,7 +326,8 @@
       "\\mathbf R=\\langle-1,4,6\\rangle",
       "\\lvert\\mathbf R\\rvert=\\sqrt{53}\\approx7.28"
      ],
-     "say": "Forces on one particle add as vectors. These three forces have resultant minus one, four, six, of magnitude root fifty three, about seven point two eight newtons."
+     "say": "If three people pull on the same thing, what happens? Add the forces, part by part. You get one force that does the same job. It's about seven point three newtons.",
+     "h": "Forces"
     },
     {
      "kind": "equation",
@@ -291,7 +336,8 @@
       "\\langle a+40,\\ b\\rangle=\\langle0,\\ b\\rangle\\Rightarrow a=-40",
       "b=\\sqrt{200^2-40^2}\\approx195.96"
      ],
-     "say": "Velocities add too. To fly due north at two hundred through a forty kilometre per hour west wind, the pilot aims forty west, and the ground speed is about one hundred and ninety six."
+     "say": "You want to fly straight north, but the wind's blowing you east at forty. So you point the plane a bit west, just enough to cancel it. That costs you some speed. You make a hundred and ninety-six instead of two hundred.",
+     "h": "Flying in the wind"
     },
     {
      "kind": "steps",
@@ -302,7 +348,8 @@
       "Locate points with the section formula",
       "Reduce geometry to vector identities"
      ],
-     "say": "The toolkit: head minus tail, componentwise arithmetic, normalising by the length, the section formula for points, and proofs that become identities between vectors."
+     "say": "Head minus tail. Add and stretch each part by itself. Divide by the length to get a direction. To go part of the way, start and add a fraction. And lots of geometry becomes one line of algebra.",
+     "h": "What to remember"
     }
    ]
   },
@@ -314,7 +361,7 @@
      "kind": "title",
      "title": "The dot product",
      "sub": "One number that measures agreement",
-     "say": "The dot product multiplies two vectors and returns a single number. It is large when they point together, zero when they are perpendicular, and negative when they oppose."
+     "say": "You're pulling a suitcase by its strap. Some of your pull goes into moving it along, and some just lifts it a bit. How much actually helps? The dot product tells you."
     },
     {
      "kind": "equation",
@@ -323,7 +370,8 @@
       "\\langle1,2,2\\rangle\\cdot\\langle2,-1,2\\rangle=2-2+4=4",
       "\\mathbf v\\cdot\\mathbf v=\\lvert\\mathbf v\\rvert^2"
      ],
-     "say": "Multiply matching components and add. For one, two, two and two, minus one, two, that gives four. Dotting a vector with itself gives its squared length."
+     "say": "It's easy to do. Multiply the first parts, the second parts, the third parts, and add them up. You get one number, not a vector. And if you dot a vector with itself, you get its length squared.",
+     "h": "Multiply and add"
     },
     {
      "kind": "equation",
@@ -332,7 +380,8 @@
       "\\lvert\\mathbf u-\\mathbf v\\rvert^2=\\lvert\\mathbf u\\rvert^2+\\lvert\\mathbf v\\rvert^2-2\\,\\mathbf u\\cdot\\mathbf v",
       "\\mathbf u\\cdot\\mathbf v=\\lvert\\mathbf u\\rvert\\lvert\\mathbf v\\rvert\\cos\\theta"
      ],
-     "say": "The law of cosines gives the first line, and expanding the dot product gives the second. Comparing them, the dot product equals the two lengths times the cosine of the angle."
+     "say": "Now here's the magic. Work out the third side of a triangle in two ways. Once with the cosine rule, and once with the dot product. Compare them. And the dot product turns out to be length, times length, times cosine of the angle.",
+     "h": "There's an angle inside"
     },
     {
      "kind": "equation",
@@ -341,7 +390,8 @@
       "\\cos\\theta=\\dfrac{1}{3\\sqrt2}\\approx0.2357",
       "\\theta\\approx76.37^\\circ"
      ],
-     "say": "For two, two, minus one and one, zero, one, the dot product is one and the lengths are three and root two. The angle is about seventy six point four degrees."
+     "say": "So you can find the angle between any two arrows, even in space, where you can't use a protractor. Dot product, over the two lengths. Here it's about seventy-six degrees.",
+     "h": "Find an angle"
     },
     {
      "kind": "list",
@@ -350,7 +400,19 @@
       "$\\mathbf u\\cdot\\mathbf v=0$: perpendicular",
       "$\\mathbf u\\cdot\\mathbf v<0$: obtuse angle"
      ],
-     "say": "Because lengths are positive, the sign of the dot product decides the angle: positive means acute, zero means perpendicular, and negative means obtuse."
+     "say": "Often you don't even need the angle. Positive means they're pointing roughly the same way. Negative, roughly opposite. And zero means they're at right angles. That's the one you'll use most.",
+     "h": "Just look at the sign"
+    },
+    {
+     "k": "q",
+     "q": "For what $k$ are $\\langle2,k,1\\rangle$ and $\\langle3,-1,2\\rangle$ perpendicular?",
+     "qn": "For what k are two, k, one, and three, minus one, two, perpendicular?",
+     "a": "$k=8$",
+     "m": 1,
+     "w": [
+      "$6-k+2=0$"
+     ],
+     "an": "k is eight. The dot product is six, minus k, plus two, and that has to be zero."
     },
     {
      "kind": "graph",
@@ -366,7 +428,8 @@
      "show": [
       "point -0.4444"
      ],
-     "say": "For u equal to one, two, two and v equal to two, minus one, two, the squared length of u plus t v is this parabola. Its marked lowest point, at t equals minus four ninths, is still above zero."
+     "say": "Take one arrow, and add on some amount of another. The length squared is this curve. A length can't be negative. So the curve can never go under the axis.",
+     "h": "Never below zero"
     },
     {
      "kind": "equation",
@@ -375,7 +438,8 @@
       "4(\\mathbf u\\cdot\\mathbf v)^2-4\\lvert\\mathbf u\\rvert^2\\lvert\\mathbf v\\rvert^2\\le0",
       "\\lvert\\mathbf u\\cdot\\mathbf v\\rvert\\le\\lvert\\mathbf u\\rvert\\lvert\\mathbf v\\rvert"
      ],
-     "say": "A quadratic in t that is never negative has discriminant at most zero. That single fact is the Cauchy Schwarz inequality, with no pictures needed."
+     "say": "A quadratic that never crosses the axis has a discriminant that isn't positive. Write that down, and you get a famous result, Cauchy Schwarz. The dot product can never be bigger than the two lengths multiplied.",
+     "h": "What that tells us"
     },
     {
      "kind": "space",
@@ -386,7 +450,8 @@
       0,
       1
      ],
-     "say": "Projecting three, four, five onto the direction one, two, two gives seven thirds of that vector. This segment runs from the origin to its tip, seven thirds, fourteen thirds, fourteen thirds."
+     "say": "Shine a light straight down on to a line, and an arrow makes a shadow on it. That's called a projection. This is the shadow of three, four, five, along the direction one, two, two.",
+     "h": "A shadow"
     },
     {
      "kind": "equation",
@@ -395,7 +460,8 @@
       "\\mathbf v_\\perp=\\langle3,4,5\\rangle-\\mathbf v_\\parallel=\\left\\langle\\tfrac23,-\\tfrac23,\\tfrac13\\right\\rangle",
       "\\mathbf u\\cdot\\mathbf v_\\perp=0"
      ],
-     "say": "What is left over, two thirds, minus two thirds, one third, is perpendicular to one, two, two. Every vector splits uniquely into a part along u and a part across it."
+     "say": "To get the shadow, it's the dot product over the length squared, times the direction. Take that away from the arrow you started with. What's left is at right angles to the line. Check it. The dot product's zero.",
+     "h": "What's left over"
     },
     {
      "kind": "surface",
@@ -411,7 +477,8 @@
      "show": [
       "point 0.6667 -0.6667"
      ],
-     "say": "All vectors perpendicular to one, two, two form this plane through the origin, x plus two y plus two z equals zero. The marked point is the perpendicular part, two thirds, minus two thirds, one third."
+     "say": "Which arrows are at right angles to one, two, two? A whole flat sheet of them. So one arrow can describe a whole plane. Remember that, because we'll need it soon.",
+     "h": "Everything at right angles"
     },
     {
      "kind": "equation",
@@ -419,7 +486,8 @@
       "W=\\mathbf F\\cdot\\mathbf D=\\lvert\\mathbf F\\rvert\\lvert\\mathbf D\\rvert\\cos\\theta",
       "W=50\\cdot20\\cos30^\\circ\\approx866\\ \\text{J}"
      ],
-     "say": "Only the part of a force along the motion does work. A fifty newton pull at thirty degrees, dragging a crate twenty metres, does about eight hundred and sixty six joules."
+     "say": "So here's your suitcase, or a crate. You pull with fifty newtons, at thirty degrees, for twenty metres. Only the part along the ground counts. Eight hundred and sixty-six joules, not a thousand.",
+     "h": "Back to the suitcase"
     },
     {
      "kind": "equation",
@@ -428,7 +496,8 @@
       "d^2=9-\\tfrac{64}{9}=\\tfrac{17}{9}",
       "d=\\tfrac{\\sqrt{17}}{3}\\approx1.374"
      ],
-     "say": "The distance from a point to a line is the length of the perpendicular part. Here the squared distance is nine minus sixty four ninths, so the distance is root seventeen over three."
+     "say": "How far is a point from a line? Go from the line to the point. Take away the shadow. What's left is the shortest way. Pythagoras gives you root seventeen over three.",
+     "h": "Distance from a line"
     },
     {
      "kind": "steps",
@@ -439,7 +508,8 @@
       "Project: divide by the squared length",
       "Perpendicular part gives distances"
      ],
-     "say": "The toolkit: multiply and add, divide by lengths for the angle, test perpendicularity with a zero dot product, project, and use the perpendicular part for distances."
+     "say": "Multiply and add. For an angle, divide by the lengths. Zero means a right angle. For a shadow, divide by the length squared, and people often forget the squared. What's left over gives you distances.",
+     "h": "What to remember"
     }
    ]
   },
@@ -451,7 +521,7 @@
      "kind": "title",
      "title": "Determinants and the cross product",
      "sub": "Signed area, signed volume, perpendicular vectors",
-     "say": "A determinant measures signed area in the plane and signed volume in space. The cross product uses one to build a vector perpendicular to two others."
+     "say": "Two arrows lie on a table. Which way is straight up? You can point to it. But if they're floating about in space at strange angles, could you still find an arrow at right angles to both? There's a machine for that."
     },
     {
      "kind": "equation",
@@ -459,7 +529,8 @@
       "\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}=ad-bc=\\lvert\\mathbf u\\rvert\\lvert\\mathbf v\\rvert\\sin(\\beta-\\alpha)",
       "\\begin{vmatrix}3&1\\\\1&2\\end{vmatrix}=6-1=5"
      ],
-     "say": "In polar form the determinant is the two lengths times the sine of the angle from u to v. For three, one and one, two it is five, a positive, anticlockwise area."
+     "say": "Start on the page. Two arrows make a slanted box. This little calculation gives you its area. A d, minus b c. It can come out negative, and that just tells you that you went round the other way.",
+     "h": "An area with a sign"
     },
     {
      "kind": "equation",
@@ -467,7 +538,8 @@
       "\\begin{vmatrix}2&1&3\\\\1&0&-1\\\\4&2&5\\end{vmatrix}=2(0+2)-1(5+4)+3(2-0)",
       "=4-9+6=1"
      ],
-     "say": "A three by three determinant expands along the first row, with signs plus, minus, plus. Here the three pieces are four, minus nine and six, which add to one."
+     "say": "For three by three, go along the top row. Cover up the row and the column, and do the little one that's left. The signs go plus, minus, plus. That minus in the middle is where most mistakes happen.",
+     "h": "Three by three"
     },
     {
      "kind": "list",
@@ -477,7 +549,8 @@
       "Two equal rows: zero",
       "Add a multiple of one row to another: no change"
      ],
-     "say": "Four rules do most of the work. Swapping rows flips the sign, each row enters linearly, equal rows give zero, and adding a multiple of one row to another changes nothing."
+     "say": "You can save yourself a lot of work. Swap two rows, and the sign flips. Two rows the same, and it's zero. Add a bit of one row to another, and nothing changes. So make some zeros first.",
+     "h": "Four rules"
     },
     {
      "kind": "equation",
@@ -486,7 +559,20 @@
       "=\\langle 2-12,\\ 3+4,\\ 8+1\\rangle=\\langle-10,7,9\\rangle",
       "\\mathbf u\\cdot\\langle-10,7,9\\rangle=0,\\quad \\mathbf v\\cdot\\langle-10,7,9\\rangle=0"
      ],
-     "say": "Put i, j and k in the top row and expand. For two, minus one, three and one, four, minus two, the cross product is minus ten, seven, nine, and both dot products are zero."
+     "say": "Now put i, j and k along the top, and your two arrows underneath. Work it out as before. You get a new arrow, and it's at right angles to both. Always check that with two dot products. It takes ten seconds.",
+     "h": "The machine"
+    },
+    {
+     "k": "q",
+     "q": "Find $\\mathbf i\\times\\mathbf k$.",
+     "qn": "Find i cross k.",
+     "a": "$-\\mathbf j$",
+     "m": 1,
+     "w": [
+      "$\\mathbf k\\times\\mathbf i=\\mathbf j$",
+      "swapping changes the sign"
+     ],
+     "an": "It's minus j. Going round i, j, k in order gives plus, and i then k goes the other way."
     },
     {
      "kind": "surface",
@@ -502,7 +588,8 @@
      "show": [
       "point 2 -1"
      ],
-     "say": "The vectors u and v span this plane through the origin, z equals ten x minus seven y, all over nine. The marked point is the tip of u, at two, minus one, three."
+     "say": "Here's the flat sheet that our two arrows lie in. Every mix of the two is somewhere on it.",
+     "h": "The sheet they lie in"
     },
     {
      "kind": "space",
@@ -513,7 +600,8 @@
       0,
       1
      ],
-     "say": "This segment runs from the origin to minus ten, seven, nine, the cross product. It is perpendicular to every vector in the plane we just saw."
+     "say": "And here's the arrow we found. It sticks straight out of that sheet. There are two ways it could go, out of one side or the other. Your right hand tells you which.",
+     "h": "Straight out of it"
     },
     {
      "kind": "equation",
@@ -522,7 +610,8 @@
       "100+49+81=14\\cdot21-(-8)^2=230",
       "\\lvert\\mathbf u\\times\\mathbf v\\rvert=\\lvert\\mathbf u\\rvert\\lvert\\mathbf v\\rvert\\sin\\theta"
      ],
-     "say": "Lagrange's identity: the squared length of the cross product is the product of squared lengths minus the squared dot product. Both sides give two hundred and thirty here."
+     "say": "And how long is it? Length, times length, times sine. That's the area of the slanted box again. So the length means something too. You get a direction and an area, both at once.",
+     "h": "How long is it?"
     },
     {
      "kind": "compare",
@@ -544,7 +633,8 @@
        "anticommutative"
       ]
      },
-     "say": "The dot product is a number with cosine, vanishing for perpendicular vectors. The cross product is a vector with sine in its length, vanishing for parallel vectors, and it changes sign when the order is swapped."
+     "say": "So don't mix them up. Dot gives you a number, and it's zero at right angles. Cross gives you an arrow, and it's zero if they're in line. And with cross, the order matters.",
+     "h": "Dot or cross"
     },
     {
      "kind": "equation",
@@ -553,7 +643,8 @@
       "k=0:\\ \\text{volume } 5",
       "k=5:\\ \\text{coplanar}"
      ],
-     "say": "The triple product is a determinant and its size is a volume. These three vectors span a box of volume five when k is zero, and they become coplanar when k is five."
+     "say": "Put three arrows in, and you get the volume of a slanted box. If it's zero, the box is squashed flat. So all three lie in one sheet. It's a really quick test for that.",
+     "h": "Three arrows make a box"
     },
     {
      "kind": "equation",
@@ -561,7 +652,8 @@
       "\\boldsymbol\\tau=\\langle0.3,0,0\\rangle\\times\\langle0,40,-30\\rangle=\\langle0,9,12\\rangle",
       "\\lvert\\boldsymbol\\tau\\rvert=15\\ \\text{N m}"
      ],
-     "say": "Torque is position cross force. The force zero, forty, minus thirty newtons at the end of a thirty centimetre wrench gives torque zero, nine, twelve, of size fifteen newton metres."
+     "say": "When you turn a spanner, the twist is position cross force. It's thirty centimetres long, and you push with fifty newtons. You get fifteen newton metres. Push along the handle instead, and you get nothing. Cross products know that.",
+     "h": "A spanner"
     },
     {
      "kind": "equation",
@@ -569,7 +661,8 @@
       "(\\mathbf i\\times\\mathbf i)\\times\\mathbf j=\\mathbf 0",
       "\\mathbf i\\times(\\mathbf i\\times\\mathbf j)=\\mathbf i\\times\\mathbf k=-\\mathbf j"
      ],
-     "say": "Brackets matter. The cross product of i with itself is zero, but i crossed with k is minus j, so the cross product is not associative."
+     "say": "You're used to brackets not mattering when you multiply. Here they do. Do i cross i first, and you get nothing. Do it the other way, and you get minus j. So leave the brackets where they are.",
+     "h": "Mind the brackets"
     },
     {
      "kind": "steps",
@@ -580,7 +673,8 @@
       "Area: half the length for a triangle",
       "Volume: the triple product"
      ],
-     "say": "The toolkit: expand determinants with alternating signs, build the cross product from the symbolic determinant, check with two dot products, then read off areas and volumes."
+     "say": "Go along a row, plus, minus, plus. For a cross product, put i, j, k on top. Check it with two dots. Half the length is the area of a triangle. And three arrows give you a volume.",
+     "h": "What to remember"
     }
    ]
   },
@@ -592,7 +686,7 @@
      "kind": "title",
      "title": "Lines and planes",
      "sub": "A point and a direction, a point and a normal",
-     "say": "A line in space is a point and a direction. A plane is a point and a normal vector. Dot and cross products then answer every question about how they meet."
+     "say": "A laser pointer needs two things, where it is, and which way it's pointing. That's a line. A table top needs a place too, and which way is up. That's a plane. And with those two ideas you can answer nearly anything."
     },
     {
      "kind": "space",
@@ -606,7 +700,8 @@
      "show": [
       "tangent 0"
      ],
-     "say": "This is the line through A, one, minus two, three, with direction three, two, minus one, the arrow drawn at A. At t equals three it reaches the floor at ten, four, zero."
+     "say": "Start at A. Pick a direction. Now walk, for as long as you like. t tells you how far you've gone. When t is three, you hit the floor. If t's negative, you're walking backwards.",
+     "h": "A line"
     },
     {
      "kind": "equation",
@@ -615,7 +710,8 @@
       "x=1+3t,\\quad y=-2+2t,\\quad z=3-t",
       "\\frac{x-1}{3}=\\frac{y+2}{2}=\\frac{z-3}{-1}"
      ],
-     "say": "The same line in three forms: vector, parametric, and symmetric. The symmetric form is really two equations, so a line is where two planes meet."
+     "say": "You can write it all at once. Or x, y and z separately. Or get t from each one, and set them equal. They're all the same line. The middle one's usually the easiest to work with.",
+     "h": "Three ways to write it"
     },
     {
      "kind": "compare",
@@ -637,7 +733,8 @@
        "no common point"
       ]
      },
-     "say": "Give each line its own parameter. Solve two equations and test the third: if it holds, the lines meet; if it fails and the lines are not parallel, they are skew."
+     "say": "Do two lines meet? Give them different letters, because they needn't get there at the same time. Solve two of the equations. Then try the third. If it works, they meet. If it doesn't, one goes over the other, like a bridge.",
+     "h": "Do they meet?"
     },
     {
      "kind": "surface",
@@ -653,7 +750,8 @@
      "show": [
       "point 1 0"
      ],
-     "say": "The plane five x minus y plus three z equals eight, through three given points. Its normal is five, minus one, three, and the marked point is A, one, zero, one."
+     "say": "Here's a flat sheet, through three points. Three points always make one, unless they're in a line. That's why a stool with three legs never wobbles.",
+     "h": "A plane"
     },
     {
      "kind": "equation",
@@ -662,7 +760,8 @@
       "5(x-1)-y+3(z-1)=0",
       "5x-y+3z=8"
      ],
-     "say": "For a plane through three points, cross two edge vectors to get a normal, then use the point normal form. Here the plane is five x minus y plus three z equals eight."
+     "say": "Take two edges of the triangle, and cross them. That gives you the arrow sticking straight out. Those three numbers go straight in front of x, y and z. Then use one point to find the last number.",
+     "h": "Finding it"
     },
     {
      "kind": "space",
@@ -673,7 +772,8 @@
       0,
       2
      ],
-     "say": "This segment starts at two, one, zero and follows the direction one, two, three. It stops at t equals two, at four, five, six, where the line meets a plane."
+     "say": "Now a line, coming in from here. At some moment it goes through the plane. When?",
+     "h": "A line hits a plane"
     },
     {
      "kind": "surface",
@@ -689,7 +789,8 @@
      "show": [
       "point 4 5"
      ],
-     "say": "That plane is two x minus y plus z equals nine. The marked point four, five, six is where the line pierces it, found by substituting the line into the equation."
+     "say": "Every point on the line has a t in it. So put those into the equation of the plane, and solve for t. It's two. Then use that t to find the point. Four, five, six.",
+     "h": "Just put it in"
     },
     {
      "kind": "equation",
@@ -698,7 +799,20 @@
       "z=0:\\ x+y=1,\\ x-y=3\\ \\Rightarrow\\ (2,-1,0)",
       "\\mathbf r=\\langle2,-1,0\\rangle+t\\langle3,-1,-2\\rangle"
      ],
-     "say": "Two planes meet in a line whose direction is the cross product of the normals. Setting z equal to zero gives the point two, minus one, zero on both planes."
+     "say": "Open a book. Two pages meet in a line, the spine. The spine's at right angles to both of the arrows sticking out. So cross them, and you've got its direction. For a point on it, let z be nought, and solve.",
+     "h": "Where two planes meet"
+    },
+    {
+     "k": "q",
+     "q": "Find the distance from the origin to the plane $2x+y-2z=12$.",
+     "qn": "Find the distance from the origin to the plane two x plus y minus two z equals twelve.",
+     "a": "$4$",
+     "m": 1,
+     "w": [
+      "$\\lvert\\mathbf n\\rvert=\\sqrt{4+1+4}=3$",
+      "$\\dfrac{12}{3}$"
+     ],
+     "an": "It's four. Put in the origin to get minus twelve, and take its size. Then divide by the length of the normal, which is three."
     },
     {
      "kind": "equation",
@@ -706,7 +820,8 @@
       "D=\\dfrac{\\lvert\\mathbf n\\cdot(\\mathbf r_1-\\mathbf r_0)\\rvert}{\\lvert\\mathbf n\\rvert}=\\dfrac{\\lvert ax_1+by_1+cz_1-d\\rvert}{\\sqrt{a^2+b^2+c^2}}",
       "P(3,-1,4),\\ 2x-2y+z=1:\\quad D=\\dfrac{\\lvert6+2+4-1\\rvert}{3}=\\dfrac{11}{3}"
      ],
-     "say": "The distance from a point to a plane is the projection of a connecting vector onto the normal. For three, minus one, four and this plane, it is eleven thirds."
+     "say": "The shortest way to a wall is straight at it. So go to the wall any way you like, and take the shadow along the straight-out direction. You get this formula. Put the point in, and divide by the length.",
+     "h": "How far from a plane?"
     },
     {
      "kind": "equation",
@@ -715,7 +830,8 @@
       "(\\mathbf r_2-\\mathbf r_1)\\cdot\\mathbf n=\\langle1,-1,3\\rangle\\cdot\\langle-3,1,2\\rangle=2",
       "D=\\dfrac{2}{\\sqrt{14}}\\approx0.5345"
      ],
-     "say": "For skew lines, the cross product of the directions is perpendicular to both. Projecting the gap between the base points onto it gives the distance, two over root fourteen."
+     "say": "What about two lines that miss each other? How close do they get? Cross the two directions. That's the shortest way across. Then join them anyhow, and take the shadow.",
+     "h": "Two lines that miss"
     },
     {
      "kind": "list",
@@ -725,7 +841,8 @@
       "point to line: $\\lvert\\overrightarrow{AP}\\times\\mathbf v\\rvert/\\lvert\\mathbf v\\rvert$",
       "skew lines: $\\lvert(\\mathbf r_2-\\mathbf r_1)\\cdot\\mathbf n\\rvert/\\lvert\\mathbf n\\rvert$"
      ],
-     "say": "Four distance formulas, one idea: find a direction perpendicular to the objects and project a connecting vector onto it, or use the cross product for a line."
+     "say": "Here are the four of them together. But don't just learn them. It's the same idea every time. Find the direction that goes straight across, and take the shadow.",
+     "h": "Four formulas, one idea"
     },
     {
      "kind": "steps",
@@ -736,7 +853,8 @@
       "Intersection direction: cross the normals",
       "Distances: project onto a normal"
      ],
-     "say": "The toolkit: lines from a point and a direction, planes from a point and a normal, two parameters for two lines, crossed normals for intersections, and projections for distances."
+     "say": "A line is a point and a direction. A plane is a point and the arrow sticking out. Two lines need two letters. Two planes, cross the arrows. And for distance, take a shadow.",
+     "h": "What to remember"
     }
    ]
   },
@@ -748,7 +866,7 @@
      "kind": "title",
      "title": "Matrices and linear systems",
      "sub": "Linear maps, inverses and three planes",
-     "say": "A three by three matrix moves the whole of space linearly. Products are compositions, the determinant measures volume, and a linear system is three planes meeting."
+     "say": "When you turn a model round on a screen, every point of it has to move. Thousands of them. The computer does it with nine numbers in a square. The same nine, for every point."
     },
     {
      "kind": "equation",
@@ -757,7 +875,8 @@
       "\\begin{pmatrix}1&2&0\\\\0&1&3\\\\2&0&1\\end{pmatrix}\\begin{pmatrix}1\\\\-1\\\\2\\end{pmatrix}=\\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix}-\\begin{pmatrix}2\\\\1\\\\0\\end{pmatrix}+2\\begin{pmatrix}0\\\\3\\\\1\\end{pmatrix}",
       "=\\begin{pmatrix}-1\\\\5\\\\4\\end{pmatrix}"
      ],
-     "say": "In the column picture, A times x is a combination of the columns, weighted by the components of x. Here the weights are one, minus one and two, giving minus one, five, four."
+     "say": "What does it do to a point? The first number says how much of the first column. The second, how much of the second, and so on. Add them up. That's a much better way to see it than rows times columns.",
+     "h": "It mixes the columns"
     },
     {
      "kind": "list",
@@ -767,7 +886,8 @@
       "Linear maps fix the origin",
       "Translations are not linear"
      ],
-     "say": "So the columns are exactly where the basis vectors go. Every linear map is a matrix, found by tracking i, j and k. Linear maps keep the origin fixed, so translations are not linear."
+     "say": "So the first column is where i goes. The second is where j goes, and the third is k. If you know where those three land, you know everything. And the origin never moves.",
+     "h": "Follow three arrows"
     },
     {
      "kind": "equation",
@@ -776,7 +896,8 @@
       "\\text{reflection in } z=0:\\ \\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&-1\\end{pmatrix}",
       "\\text{projection onto } z=0:\\ \\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&0\\end{pmatrix}"
      ],
-     "say": "Rotation about the z-axis turns i and j through angle theta and fixes k. Reflection in the xy-plane flips k, and projection onto the xy-plane sends k to zero."
+     "say": "To turn about the z-axis, just ask where i and j end up. k stays put. To reflect in the floor, flip k. To squash everything on to the floor, send k to nothing. You can write each one down without any formula.",
+     "h": "Turn, flip, flatten"
     },
     {
      "kind": "compare",
@@ -796,7 +917,8 @@
        "reflection in $y=-x$"
       ]
      },
-     "say": "Order matters. A quarter turn R and the reflection F that negates y, done in the two orders, give reflections in two different planes, y equals x and y equals minus x."
+     "say": "Put on your socks, then your shoes. Now try it the other way round. Matrices are like that. Flip then turn isn't the same as turn then flip. And you read them from right to left.",
+     "h": "Order matters"
     },
     {
      "kind": "equation",
@@ -805,7 +927,19 @@
       "\\det(AB)=\\det A\\,\\det B",
       "\\det R_\\theta=1,\\quad \\det(\\text{projection})=0"
      ],
-     "say": "The determinant is the volume scale factor. Doing B then A scales volume by both factors, so determinants multiply. A rotation keeps volume, while a projection flattens it to zero."
+     "say": "The determinant tells you how much bigger a box gets. Do two, one after the other, and you multiply. Turning something doesn't change its size, so it's one. Squash it flat, and it's zero.",
+     "h": "How much bigger?"
+    },
+    {
+     "k": "q",
+     "q": "$A$ is a $3\\times3$ matrix with $\\det A=5$. What is $\\det(2A)$?",
+     "qn": "A is a three by three matrix with determinant five. What's the determinant of two A?",
+     "a": "$40$",
+     "m": 1,
+     "w": [
+      "$2^3\\times5$"
+     ],
+     "an": "It's forty. Doubling stretches all three directions, so the volume goes up eight times."
     },
     {
      "kind": "equation",
@@ -814,7 +948,8 @@
       "\\operatorname{adj}A=\\begin{pmatrix}2&-1&1\\\\-1&2&-2\\\\1&-2&5\\end{pmatrix}",
       "A^{-1}=\\tfrac13\\operatorname{adj}A"
      ],
-     "say": "To invert a three by three matrix, find its determinant, here three, then the transposed matrix of cofactors, the adjugate. Dividing the adjugate by three gives the inverse."
+     "say": "To undo a matrix, find its determinant. Then all the little ones, with their signs. Flip it over the diagonal, and divide. It's a lot of steps, so multiply back at the end to check.",
+     "h": "Going back"
     },
     {
      "kind": "equation",
@@ -823,7 +958,8 @@
       "\\det A=7,\\quad \\det A_1=7,\\quad \\det A_2=14,\\quad \\det A_3=21",
       "(x,y,z)=(1,2,3)"
      ],
-     "say": "Cramer's rule: replace one column by the right-hand side and divide by the determinant. Seven over seven, fourteen over seven and twenty-one over seven give the point one, two, three."
+     "say": "Three equations, and three unknowns. Cramer's rule says swap the right-hand side in for one column, and take the ratio. Seven over seven, fourteen over seven, twenty-one over seven. One, two, three.",
+     "h": "Three equations"
     },
     {
      "kind": "surface",
@@ -839,7 +975,8 @@
      "show": [
       "point 1 2"
      ],
-     "say": "Each equation is a plane. This is the first one, x plus y plus z equals six, drawn as z equals six minus x minus y, with the solution point one, two, three marked."
+     "say": "But what does it look like? Each equation is a flat sheet. This is the first one, and our answer is a point on it.",
+     "h": "Each one's a plane"
     },
     {
      "kind": "surface",
@@ -855,7 +992,8 @@
      "show": [
       "point 1 2"
      ],
-     "say": "The second plane, x minus y plus two z equals five, drawn as a surface, passes through the same marked point one, two, three. A solution must lie on every one of the planes."
+     "say": "This is the second sheet. The same point's on this one as well. And it's on the third. So solving three equations means finding where three sheets meet. Think of the corner of a room.",
+     "h": "And they meet"
     },
     {
      "kind": "compare",
@@ -875,7 +1013,8 @@
        "$A\\mathbf x=\\mathbf 0$ has $\\mathbf x\\neq\\mathbf 0$"
       ]
      },
-     "say": "If the determinant is not zero, the three planes meet in exactly one point. If it is zero, they share a line or a plane, or miss altogether, and the homogeneous system has non-zero solutions."
+     "say": "If the determinant isn't zero, there's exactly one corner. If it is, they might share a whole line, like the pages of a book. Or they might never all meet. You have to look and see.",
+     "h": "When it goes wrong"
     },
     {
      "kind": "graph",
@@ -892,7 +1031,8 @@
       "point 1"
      ],
      "label": "x + y = 2 and x + 1.1y = 2.1",
-     "say": "A warning about nearly parallel planes, seen edge on as lines. These two lines cross at one, one, but because they are so close in slope, a tiny change in data moves the crossing far."
+     "say": "Here's something to watch out for. These two are nearly parallel. If you move one of them by a tiny bit, the crossing point jumps miles away. The determinant isn't zero, but the answer still can't be trusted.",
+     "h": "Nearly parallel"
     },
     {
      "kind": "steps",
@@ -903,7 +1043,8 @@
       "Back substitute from the bottom",
       "A zero pivot row: a line, a plane or nothing"
      ],
-     "say": "Gaussian elimination: clear the entries below the diagonal with row operations, track what they do to the determinant, then back substitute. A row of zeros signals infinitely many solutions or none."
+     "say": "Make zeros below the diagonal. Swapping rows flips the sign of the determinant, and adding rows doesn't change it. Then work up from the bottom. A whole row of zeros means there's no single answer.",
+     "h": "What to remember"
     }
    ]
   },
@@ -915,7 +1056,7 @@
      "kind": "title",
      "title": "Cylinders and quadric surfaces",
      "sub": "Reading surfaces from their slices",
-     "say": "After planes come cylinders, made by sliding a curve along a line, and quadric surfaces, the shapes of second-degree equations. We will read them all from their slices."
+     "say": "A doctor can see inside you without cutting anything. The scanner takes slices, one after another, and builds up the shape. We'll do the same with equations."
     },
     {
      "kind": "surface",
@@ -935,7 +1076,8 @@
      "show": [
       "slice y=0"
      ],
-     "say": "The equation z equals x squared has no y in it, so it is a parabolic cylinder. The slice at y equals zero is the parabola, and every other slice is the same parabola."
+     "say": "There's no y in this equation. So y can be anything. Take the parabola, and slide it along. You get a long gutter, like half a pipe. Whenever a letter's missing, that's what happens.",
+     "h": "No y anywhere"
     },
     {
      "kind": "list",
@@ -945,7 +1087,8 @@
       "elliptic cone: $\\frac{z^2}{c^2}=\\frac{x^2}{a^2}+\\frac{y^2}{b^2}$",
       "paraboloids: $\\frac zc=\\frac{x^2}{a^2}\\pm\\frac{y^2}{b^2}$"
      ],
-     "say": "There are six standard quadrics: the ellipsoid, the hyperboloids of one and two sheets, the elliptic cone, and the elliptic and hyperbolic paraboloids, told apart by their signs."
+     "say": "Here are the ones made from squares. There are only six, and they've got horrible names. Don't learn the pictures. Learn to look at the signs, and take slices.",
+     "h": "The family"
     },
     {
      "kind": "surface",
@@ -961,7 +1104,8 @@
      "show": [
       "contours"
      ],
-     "say": "The paraboloid z equals x squared plus y squared is a bowl with its lowest point at the origin. Its horizontal traces, the contours drawn here, are circles that widen as we rise."
+     "say": "x squared plus y squared. Slice it level, and you get circles, bigger and bigger. Slice it down the middle, and you get a parabola. Put those together, and it's a bowl.",
+     "h": "A bowl"
     },
     {
      "kind": "surface",
@@ -978,7 +1122,8 @@
       "slice y=0",
       "slice x=0"
      ],
-     "say": "The saddle z equals x squared minus y squared. The slice y equals zero is a parabola opening upwards, the slice x equals zero is one opening downwards, and they cross at the origin."
+     "say": "Change one sign, and look what happens. This way, it curves up. That way, it curves down. It's a saddle, or a crisp. At the middle it's flat, but it's not the top, and it's not the bottom.",
+     "h": "A saddle"
     },
     {
      "kind": "surface",
@@ -994,7 +1139,8 @@
      "show": [
       "contours"
      ],
-     "say": "The upper half of the cone z squared equals x squared plus y squared. Its contours are circles whose radius equals their height, shrinking to the vertex at the origin."
+     "say": "Here's an ice cream cone. Every level slice is a circle, and its radius is exactly how high you are. Down at the point, the circle's got no size at all.",
+     "h": "A cone"
     },
     {
      "kind": "surface",
@@ -1010,7 +1156,8 @@
      "show": [
       "contours"
      ],
-     "say": "The upper sheet of the hyperboloid of two sheets, z squared minus x squared minus y squared equals one. It never dips below height one, so there is a gap between the two sheets."
+     "say": "With two minus signs, it's in two pieces. This is the top one. The lowest it goes is one. There's another one underneath, upside down. Between them, nothing at all.",
+     "h": "Two pieces"
     },
     {
      "kind": "surface",
@@ -1026,7 +1173,20 @@
      "show": [
       "contours"
      ],
-     "say": "The top half of the hyperboloid of one sheet, x squared plus y squared minus z squared equals one. It rises from its waist, the unit circle at height zero, through ever wider circles."
+     "say": "With one minus sign, it's in one piece, with a narrow waist. You've seen this shape. It's a cooling tower at a power station. This is its top half.",
+     "h": "One piece"
+    },
+    {
+     "k": "q",
+     "q": "What surface is $x^2+z^2=9$ in space?",
+     "qn": "What surface is x squared plus z squared equals nine, in space?",
+     "a": "A cylinder along the $y$-axis",
+     "m": 1,
+     "w": [
+      "circle of radius $3$ in the $xz$-plane",
+      "$y$ is free"
+     ],
+     "an": "It's a tube, a cylinder, going along the y-axis. There's no y, so the circle slides along that way."
     },
     {
      "kind": "equation",
@@ -1035,7 +1195,8 @@
       "(x-2)^2+2(y+1)^2+(z-1)^2=4",
       "\\frac{(x-2)^2}{4}+\\frac{(y+1)^2}{2}+\\frac{(z-1)^2}{4}=1"
      ],
-     "say": "To identify a shifted quadric, complete the square in each variable. This one becomes an ellipsoid with centre two, minus one, one and semi-axes two, root two and two."
+     "say": "If it's been moved, there'll be single x's and y's in it. Complete the square three times. Then make the right-hand side one. This one's a squashed ball, with its middle at two, minus one, one.",
+     "h": "Tidy it up first"
     },
     {
      "kind": "surface",
@@ -1051,7 +1212,8 @@
      "show": [
       "slice x=1"
      ],
-     "say": "The saddle z equals x y is ruled. Its slice at x equals one is not curved at all: it is the straight line z equals y, lying entirely in the surface."
+     "say": "Look at this slice through the saddle. It isn't curved. It's a perfectly straight line, and it's lying in a curved surface. That's a gift for builders. You can make a curvy roof out of straight beams.",
+     "h": "Straight lines in it"
     },
     {
      "kind": "equation",
@@ -1060,7 +1222,8 @@
       "(\\cos\\theta-t\\sin\\theta)^2+(\\sin\\theta+t\\cos\\theta)^2-t^2",
       "=1+t^2-t^2=1"
      ],
-     "say": "The hyperboloid of one sheet is doubly ruled too. Through each point of the waist run two lines, tilted up and down, and substituting shows every point of them satisfies the equation."
+     "say": "The cooling tower does the same. Through every point of it, there are two straight lines. So you can build that lovely curve with straight steel bars. People really do.",
+     "h": "The tower, too"
     },
     {
      "kind": "equation",
@@ -1069,7 +1232,8 @@
       "\\lambda=2,\\,-1,\\,-1",
       "2u^2-v^2-w^2=1"
      ],
-     "say": "Cross terms call for a symmetric matrix. Its eigenvalues are two, minus one and minus one, so in rotated axes the equation is a hyperboloid of two sheets along one, one, one."
+     "say": "What if it's got x times y in it? Then it's been turned round. Write the numbers in a square, and find the eigenvalues. Their signs tell you which of the six it is.",
+     "h": "If the letters are mixed"
     },
     {
      "kind": "steps",
@@ -1080,7 +1244,8 @@
       "Slice perpendicular to the axis",
       "Cross terms: eigenvalues of $Q$"
      ],
-     "say": "The method: a missing variable means a cylinder; complete the square; put one on the right and count signs; check with slices; and for cross terms, use the eigenvalues of the symmetric matrix."
+     "say": "Missing letter, it's a tube of some kind. Complete the square. Make the right side one. Count the minus signs. And if you're not sure, take a few slices, and look.",
+     "h": "What to remember"
     }
    ]
   },
@@ -1092,7 +1257,7 @@
      "kind": "title",
      "title": "Space curves",
      "sub": "Vector functions and the paths they trace",
-     "say": "A vector function gives a point of space for each time t. As t runs through an interval, the point moves and traces out a curve."
+     "say": "A drone takes off, circles round a tower, and climbs. Where is it after ten seconds? You need three numbers, and they all depend on the time. So let's hook three functions up to one clock."
     },
     {
      "kind": "space",
@@ -1103,7 +1268,8 @@
       0,
       12.566
      ],
-     "say": "This is the helix two cos t, two sin t, t over pi, for two full turns. It winds round the cylinder of radius two and rises two units in each turn."
+     "say": "Go round a circle, with cosine and sine, and climb steadily at the same time. That's a helix. It's the shape of a spring, and of a spiral staircase. Every time round, you're two higher.",
+     "h": "A spring"
     },
     {
      "kind": "equation",
@@ -1112,7 +1278,8 @@
       "\\text{domain: } [-1,0)\\cup(0,3)",
       "\\lim_{t\\to0}\\mathbf r(t)=\\langle1,\\ \\ln3,\\ 1\\rangle"
      ],
-     "say": "The domain is where all three components make sense. Limits are taken one component at a time, so as t tends to zero this vector tends to one, log three, one."
+     "say": "When does it make sense? When all three parts do. For a limit, do each part by itself. The first one's sine t over t, which goes to one. The others you can just put in.",
+     "h": "One at a time"
     },
     {
      "kind": "equation",
@@ -1120,7 +1287,8 @@
       "\\lvert v_i\\rvert\\le\\lvert\\mathbf v\\rvert\\le\\lvert v_1\\rvert+\\lvert v_2\\rvert+\\lvert v_3\\rvert",
       "\\lvert\\mathbf r(t)-\\mathbf L\\rvert<\\tfrac\\varepsilon3+\\tfrac\\varepsilon3+\\tfrac\\varepsilon3=\\varepsilon"
      ],
-     "say": "Why componentwise works: a component is never longer than the vector, and the vector is never longer than the sum of its components. Give each component a third of epsilon."
+     "say": "Is it fair to do them one at a time? Yes. If every part's nearly right, then the whole thing's nearly right. The error can't be more than the three little errors added together.",
+     "h": "Why that's allowed"
     },
     {
      "kind": "space",
@@ -1131,7 +1299,8 @@
       -1.5,
       1.5
      ],
-     "say": "The twisted cubic t, t squared, t cubed. It lies on the cylinder y equals x squared and on the saddle z equals x y, and any plane meets it at most three times."
+     "say": "t, t squared, t cubed. It looks like nothing on paper, but in space it twists as it goes. Any two of its letters are linked. y is x squared, for a start. So it lies on that gutter we saw.",
+     "h": "A twisted curve"
     },
     {
      "kind": "space",
@@ -1142,7 +1311,8 @@
       0,
       12.566
      ],
-     "say": "The conical helix t cos t, t sin t, t. Its distance from the z-axis always equals its height, so it spirals outwards up the cone z squared equals x squared plus y squared."
+     "say": "Now make the circle get bigger as you climb. How far out you are is always equal to how high you are. So it winds up the outside of a cone. Like the stripe on an ice cream.",
+     "h": "Up a cone"
     },
     {
      "kind": "space",
@@ -1153,7 +1323,19 @@
       0,
       6.2832
      ],
-     "say": "The cylinder x squared plus y squared equals one, cut by the plane y plus z equals two. Using cos t and sin t on the cylinder, the plane gives z equals two minus sin t: a tilted ellipse."
+     "say": "Take a glass of water, and tilt it. The edge of the water is an ellipse. To describe it, go round the glass with cosine and sine. Then the flat water tells you how high you have to be.",
+     "h": "Where two shapes meet"
+    },
+    {
+     "k": "q",
+     "q": "Which surface does $\\langle\\cos t,\\ t,\\ \\sin t\\rangle$ lie on?",
+     "qn": "Which surface does cosine t, t, sine t lie on?",
+     "a": "The cylinder $x^2+z^2=1$",
+     "m": 1,
+     "w": [
+      "$\\cos^2t+\\sin^2t=1$"
+     ],
+     "an": "It lies on the tube x squared plus z squared equals one. It's a helix that climbs along the y-axis."
     },
     {
      "kind": "equation",
@@ -1162,7 +1344,8 @@
       "z^2=4-(2+2\\cos t)=4\\sin^2\\tfrac t2",
       "\\mathbf r(t)=\\left\\langle1+\\cos t,\\ \\sin t,\\ 2\\sin\\tfrac t2\\right\\rangle,\\ 0\\le t\\le4\\pi"
      ],
-     "say": "For the sphere of radius two and the cylinder about one, zero, parametrise the cylinder, then solve the sphere for z. Letting t run to four pi collects both signs of z."
+     "say": "Push a tube through a ball, just touching the middle. Where do they cross? Follow the tube with an angle. Then ask the ball how high you are. A half angle comes out, so you have to go round twice.",
+     "h": "A ball and a tube"
     },
     {
      "kind": "space",
@@ -1173,7 +1356,8 @@
       0,
       12.566
      ],
-     "say": "This is Viviani's curve, a figure eight on the sphere. It passes through the north pole and the south pole, and crosses itself at the point two, zero, zero."
+     "say": "And that's the curve. A figure of eight, wrapped round a ball. It goes through the top and through the bottom. It's called Viviani's curve. He was Galileo's student.",
+     "h": "There it is"
     },
     {
      "kind": "compare",
@@ -1193,7 +1377,8 @@
        "$\\phi$ decreasing"
       ]
      },
-     "say": "Reparametrising changes the timetable, not the route. An increasing change of parameter keeps the direction of travel; a decreasing one reverses it. Going round twice is not a reparametrisation at all."
+     "say": "You can drive the same road fast or slow. It's still the same road. That's changing the parameter. If your new clock runs backwards, you go along it the other way. But the road doesn't change.",
+     "h": "Same road, different speed"
     },
     {
      "kind": "param",
@@ -1203,7 +1388,8 @@
       -1.5,
       1.5
      ],
-     "say": "The shadow of the twisted cubic on the y z-plane, with y equals t squared across and z equals t cubed up. It has a sharp cusp at the origin, though the space curve is smooth."
+     "say": "This is the shadow of that twisted curve, on a wall. It's got a sharp point. But the real curve's perfectly smooth. So don't trust a shadow. Look at it from more than one side.",
+     "h": "A shadow with a corner"
     },
     {
      "kind": "space",
@@ -1214,7 +1400,8 @@
       0,
       6.2832
      ],
-     "say": "The trefoil knot, a closed curve that never meets itself. Unlike a loop in the plane, it can never be untangled into a circle without cutting it."
+     "say": "And here's one that's tied in a knot. It never touches itself. And you can't undo it without cutting it. In two dimensions, you can't even have a knot.",
+     "h": "A knot"
     },
     {
      "kind": "steps",
@@ -1225,7 +1412,8 @@
       "Intersections: parametrise one surface, solve the other",
       "Same image is not the same motion"
      ],
-     "say": "To summarise: the domain is where every component works, limits go componentwise, relations without t give surfaces, intersections are parametrised one surface at a time, and a parametrisation is more than its image."
+     "say": "It makes sense where all three parts do. Do limits one part at a time. Find links between the letters to see what it's lying on. And the same road can be driven in many ways.",
+     "h": "What to remember"
     }
    ]
   },
@@ -1237,7 +1425,7 @@
      "kind": "title",
      "title": "Derivatives and integrals",
      "sub": "Velocity, tangent lines and the product rules",
-     "say": "Differentiating a vector function gives the velocity of a moving point and the direction of its curve. Integrating undoes it, one component at a time."
+     "say": "Let go of a ball on a string while it's swinging round. Which way does it fly? Not outwards. It goes straight on, along the way it was already moving. That direction is a derivative."
     },
     {
      "kind": "equation",
@@ -1246,7 +1434,8 @@
       "=\\langle r_1'(t),\\ r_2'(t),\\ r_3'(t)\\rangle",
       "\\frac{d}{dt}\\langle t^2,\\ \\sin t,\\ e^{3t}\\rangle=\\langle2t,\\ \\cos t,\\ 3e^{3t}\\rangle"
      ],
-     "say": "The derivative is the limit of secant vectors divided by h. Because limits are componentwise, so are derivatives: differentiate each component separately."
+     "say": "Look where you are now, and where you are a moment later. Join them, and divide by the time. Make the time tiny. That's your velocity. And all you do is differentiate each part.",
+     "h": "Differentiate each part"
     },
     {
      "kind": "space",
@@ -1260,7 +1449,8 @@
      "show": [
       "tangent 1.5708"
      ],
-     "say": "The helix cos t, sin t, t with its tangent line at t equals pi over two. The point is zero, one, pi over two, and the velocity there is minus one, zero, one."
+     "say": "Here's the spring, and the way you're heading at this moment. Minus one, nought, one. So you're going back along x, and up. Not sideways at all.",
+     "h": "On the spring"
     },
     {
      "kind": "space",
@@ -1274,7 +1464,8 @@
      "show": [
       "tangent 1"
      ],
-     "say": "The twisted cubic with its tangent line at the point one, one, one, where t equals one. The velocity there is one, two, three, and the line runs along that direction."
+     "say": "And on the twisted one. At t equals one, you're at one, one, one, and you're heading one, two, three. The line just touches it, and shows you where you'd go if you let go.",
+     "h": "On the twisted curve"
     },
     {
      "kind": "param",
@@ -1284,7 +1475,8 @@
       -1.4,
       1.4
      ],
-     "say": "The curve t squared, t cubed has smooth components, but its velocity two t, three t squared is zero at t equals zero, and the curve has a cusp at the origin."
+     "say": "Here's the curve with the sharp point. Both parts are smooth, but at nought the velocity is nothing. You've stopped. And after stopping, you can go off any way you like. That's how you get a corner.",
+     "h": "If you stop"
     },
     {
      "kind": "param",
@@ -1294,7 +1486,8 @@
       0,
       6.2832
      ],
-     "say": "The astroid, cos cubed t, sin cubed t. Its velocity vanishes at four parameter values, and those are exactly its four cusps, at plus or minus one on each axis."
+     "say": "The star has four points. And if you find where the velocity is nothing, you get exactly four times. So to be sure a curve's smooth, check that it never stops.",
+     "h": "Four stops"
     },
     {
      "kind": "list",
@@ -1304,7 +1497,8 @@
       "$(\\mathbf u\\times\\mathbf v)'=\\mathbf u'\\times\\mathbf v+\\mathbf u\\times\\mathbf v'$",
       "$\\big(\\mathbf u(f(t))\\big)'=f'(t)\\,\\mathbf u'(f(t))$"
      ],
-     "say": "All the product rules have the same shape: derivative of the first times the second, plus the first times the derivative of the second. In the cross product rule, keep the order."
+     "say": "There are three kinds of multiplying now, but only one rule. Differentiate one, leave the other, and add the two. Just don't swap the order in the cross product.",
+     "h": "Product rules"
     },
     {
      "kind": "equation",
@@ -1313,7 +1507,8 @@
       "=\\frac{\\mathbf u(t+h)-\\mathbf u(t)}{h}\\times\\mathbf v(t+h)+\\mathbf u(t)\\times\\frac{\\mathbf v(t+h)-\\mathbf v(t)}{h}",
       "\\to\\mathbf u'\\times\\mathbf v+\\mathbf u\\times\\mathbf v'"
      ],
-     "say": "The proof of the cross product rule: add and subtract u of t cross v of t plus h, split into two quotients, and let h tend to zero, never swapping a factor."
+     "say": "The proof's the same old trick. Add something in, and take it away again. It splits into two bits, and each one's a derivative. All the time, u stays in front of v.",
+     "h": "Why it works"
     },
     {
      "kind": "equation",
@@ -1322,7 +1517,19 @@
       "\\Rightarrow\\ 2\\,\\mathbf r\\cdot\\mathbf r'=0",
       "\\Rightarrow\\ \\mathbf r\\perp\\mathbf r'"
      ],
-     "say": "If a vector has constant length, differentiate r dot r equals c squared. The product rule gives two r dot r prime equals zero, so the velocity is perpendicular to the position."
+     "say": "If you're always the same distance from the origin, then r dot r never changes. Differentiate it. You get r dot velocity equals nought. So you're always moving at right angles to where you are.",
+     "h": "A beautiful result"
+    },
+    {
+     "k": "q",
+     "q": "$\\mathbf r(t)=\\langle t^2,\\ \\ln t,\\ 3t\\rangle$. Find $\\mathbf r'(1)$.",
+     "qn": "r of t is t squared, log t, three t. Find its derivative at t equals one.",
+     "a": "$\\langle2,1,3\\rangle$",
+     "m": 1,
+     "w": [
+      "$\\mathbf r'(t)=\\langle2t,\\tfrac1t,3\\rangle$"
+     ],
+     "an": "Two, one, three. Differentiate each part, and then put in one."
     },
     {
      "kind": "space",
@@ -1336,7 +1543,8 @@
      "show": [
       "tangent 0.7854"
      ],
-     "say": "On the unit circle the position has constant length one. The tangent line drawn at t equals pi over four is perpendicular to the radius to that point, as the theorem predicts."
+     "say": "That's something you learned at school. A tangent to a circle is at right angles to the radius. But now it works on a ball as well, and for any path on it.",
+     "h": "You knew that"
     },
     {
      "kind": "equation",
@@ -1345,7 +1553,8 @@
       "=\\left\\langle1,\\ 1,\\ \\tfrac{\\pi^2}{8}\\right\\rangle",
       "\\int_a^b\\mathbf r'(t)\\,dt=\\mathbf r(b)-\\mathbf r(a)"
      ],
-     "say": "Integrals are also componentwise. This one is one, one, pi squared over eight, and the fundamental theorem says integrating a derivative gives the change in position."
+     "say": "To integrate, do each part again. And if you integrate the velocity, you get how far you've moved from the start. Don't forget that your constant is a vector now. It's got three parts.",
+     "h": "Integrating"
     },
     {
      "kind": "space",
@@ -1356,7 +1565,8 @@
       0,
       3
      ],
-     "say": "From acceleration six t, zero, minus ten, starting at the origin with velocity one, two, fifteen, two integrations give this path. It peaks at height eleven point two five and lands at thirty, six, zero."
+     "say": "Say you know the acceleration, and how you started. Integrate once for the velocity, and once more for where you are. This one goes up to eleven and a quarter, and lands at thirty, six.",
+     "h": "Throwing something"
     },
     {
      "kind": "equation",
@@ -1364,7 +1574,8 @@
       "\\mathbf r(2\\pi)-\\mathbf r(0)=\\mathbf 0,\\quad \\lvert\\mathbf r'(c)\\rvert=1",
       "\\lvert\\mathbf r(b)-\\mathbf r(a)\\rvert\\le\\int_a^b\\lvert\\mathbf r'(t)\\rvert\\,dt"
      ],
-     "say": "The mean value theorem fails for vectors: one lap of the circle has zero displacement, though the velocity never vanishes. What survives is an inequality: displacement is at most distance travelled."
+     "say": "Run one lap of a track. You're back where you began, so you've gone nowhere. But you never stopped. So the mean value theorem doesn't work here. All you can say is that you ran at least as far as you moved.",
+     "h": "Something that breaks"
     }
    ]
   },
@@ -1376,7 +1587,7 @@
      "kind": "title",
      "title": "Arc length and curvature",
      "sub": "How long, how bent, how twisted",
-     "say": "A curve in space has a length, a bending and a twisting. We measure length by adding up speed, then measure bending and twisting per unit of that length."
+     "say": "On a mountain road, you want to know three things. How long is it? How sharp are the bends? And does it twist as well? We can put a number on every one of those."
     },
     {
      "kind": "space",
@@ -1390,7 +1601,8 @@
      "show": [
       "tangent 1"
      ],
-     "say": "Here is one turn of the helix three cos t, three sin t, four t, from t equals zero to two pi. The arrow at t equals one is its unit tangent, the direction of motion."
+     "say": "Here's one turn of a spring. The arrow shows which way you're going. It's always one long, so it only tells you the direction, and not the speed.",
+     "h": "One turn of a spring"
     },
     {
      "kind": "equation",
@@ -1399,7 +1611,8 @@
       "\\lvert\\mathbf r'(t)\\rvert=\\sqrt{9\\sin^2t+9\\cos^2t+16}=5",
       "L=\\int_0^{2\\pi}5\\,dt=10\\pi"
      ],
-     "say": "Length is the integral of speed. For this helix the speed is the constant five, so one turn has length ten pi, about thirty-one point four."
+     "say": "Speed times time is distance. If the speed keeps changing, integrate it. Here it's five all the time. So one turn is five times two pi. Ten pi. Imagine pulling the wire out straight.",
+     "h": "How long is it?"
     },
     {
      "kind": "equation",
@@ -1408,7 +1621,8 @@
       "\\mathbf r(s)=\\left\\langle3\\cos\\tfrac s5,\\ 3\\sin\\tfrac s5,\\ \\tfrac{4s}{5}\\right\\rangle",
       "\\left\\lvert\\frac{d\\mathbf r}{ds}\\right\\rvert=1"
      ],
-     "say": "The arc length function s equals five t can be inverted, t equals s over five. Substituting gives the same helix traced at unit speed, the parametrisation the curve itself provides."
+     "say": "On a motorway there are signs that tell you how far along you are. You can do that for a curve. Use the distance as your clock, and you're always going at speed one. Then only the shape's left.",
+     "h": "Mile markers"
     },
     {
      "kind": "equation",
@@ -1417,7 +1631,19 @@
       "\\mathbf r'\\times\\mathbf r''=v^2\\,\\mathbf T\\times\\mathbf T'",
       "\\lvert\\mathbf r'\\times\\mathbf r''\\rvert=v^2\\lvert\\mathbf T'\\rvert=\\kappa v^3"
      ],
-     "say": "Curvature is the rate at which T turns per unit length. Crossing velocity with acceleration kills the part along T, and since T prime is perpendicular to T, kappa equals the cross product over speed cubed."
+     "say": "Bending means, how fast does your direction change, for every metre you go? To find it, cross the velocity and the acceleration. Take the length, and divide by the speed cubed.",
+     "h": "How sharp is the bend?"
+    },
+    {
+     "k": "q",
+     "q": "What is the curvature of a circle of radius $5$?",
+     "qn": "What's the curvature of a circle of radius five?",
+     "a": "$\\tfrac15$",
+     "m": 1,
+     "w": [
+      "$\\kappa=\\dfrac1R$"
+     ],
+     "an": "It's a fifth. A big circle bends gently, so curvature is one over the radius."
     },
     {
      "kind": "graph",
@@ -1430,7 +1656,8 @@
       -0.5,
       4
      ],
-     "say": "The parabola y equals x squared, with its curvature, two over one plus four x squared to the three halves, as the second graph. The curvature peaks at two at the vertex and fades away."
+     "say": "On a parabola, where's the sharpest bend? At the bottom. It's two there, and it fades away on both sides. Far up, it's nearly straight.",
+     "h": "A parabola"
     },
     {
      "kind": "graph",
@@ -1443,7 +1670,8 @@
       -0.3,
       1.72
      ],
-     "say": "At the vertex the best-fitting circle has radius one half, the reciprocal of the curvature two, and centre zero, one half. This osculating circle hugs the parabola to second order."
+     "say": "Here's a nice way to picture it. Which circle fits the bend best? The curvature's two, so the radius is a half. If your steering wheel got stuck at that moment, that's the circle you'd drive.",
+     "h": "The best circle"
     },
     {
      "kind": "space",
@@ -1457,7 +1685,8 @@
      "show": [
       "frame 1"
      ],
-     "say": "At t equals one the helix carries its Frenet frame: T along the curve, N pointing horizontally in towards the axis, and B perpendicular to both. Here kappa is three twenty-fifths and tau four twenty-fifths."
+     "say": "Take three arrows along for the ride. One forwards. One towards the inside of the bend. And one at right angles to both. In a roller coaster, they're your front, your side, and the top of your head.",
+     "h": "Three arrows"
     },
     {
      "kind": "equation",
@@ -1466,7 +1695,8 @@
       "\\frac{d\\mathbf N}{ds}=-\\kappa\\mathbf T+\\tau\\mathbf B",
       "\\frac{d\\mathbf B}{ds}=-\\tau\\mathbf N"
      ],
-     "say": "The Frenet–Serret formulas say how the frame turns as we move along the curve. Curvature turns T towards N; torsion turns B, tipping the osculating plane about the tangent."
+     "say": "These three lines say how the arrows turn as you go. There are only two numbers in there. Kappa is how much you bend. Tau is how much you twist. And those two numbers tell you the whole shape.",
+     "h": "How they turn"
     },
     {
      "kind": "space",
@@ -1480,7 +1710,8 @@
      "show": [
       "frame 1"
      ],
-     "say": "The twisted cubic t, t squared, t cubed, with its frame drawn at t equals one, the point one, one, one. Unlike the helix, its curvature and torsion change from point to point."
+     "say": "A spring bends the same everywhere. This one doesn't. The bend and the twist are different at every point. So let's work them out at just one.",
+     "h": "One that changes"
     },
     {
      "kind": "equation",
@@ -1490,7 +1721,8 @@
       "\\tau=\\frac{\\langle6,-6,2\\rangle\\cdot\\langle0,0,6\\rangle}{76}=\\frac{3}{19}",
       "\\text{osculating plane: }3x-3y+z=1"
      ],
-     "say": "At t equals one the cross product is six, minus six, two. That gives curvature about 0.1664, torsion three nineteenths, and the osculating plane three x minus three y plus z equals one."
+     "say": "Differentiate three times, and put in one. The cross product gives you the bend, about a sixth. The triple product gives you the twist, three nineteenths. And the cross product's also the arrow sticking out of the flat sheet it nearly lies in.",
+     "h": "Work it out"
     },
     {
      "kind": "steps",
@@ -1501,7 +1733,8 @@
       "Binormal from $\\mathbf r'\\times\\mathbf r''$, then $\\mathbf N=\\mathbf B\\times\\mathbf T$",
       "Torsion from the triple product with $\\mathbf r'''$"
      ],
-     "say": "The recipe: integrate speed for length, normalise velocity for T, use the cross product for curvature and the binormal, take N as B cross T, and the triple product for torsion."
+     "say": "Integrate the speed for length. Divide velocity by speed for direction. For the bend, it's cross product over speed cubed. For the twist, you need the third derivative. If the twist's nought all the way, it's flat.",
+     "h": "What to remember"
     }
    ]
   },
@@ -1513,7 +1746,7 @@
      "kind": "title",
      "title": "Motion in space",
      "sub": "From velocity to Kepler's laws",
-     "say": "Velocity is the first derivative of position and acceleration the second. With Newton's law they describe projectiles, circular motion and, in three short computations, the orbits of the planets."
+     "say": "A man sat down with twenty years of numbers about where Mars had been. After a lot of work, he found three rules. Sixty years or so later, Newton got all three from one law. Today, you're going to do that too."
     },
     {
      "kind": "space",
@@ -1527,7 +1760,8 @@
      "show": [
       "tangent 1"
      ],
-     "say": "The path three t, three t squared, two t cubed. The arrow at t equals one shows the direction of the velocity three, six, six, whose length, the speed, is nine."
+     "say": "Here's a path, with an arrow showing which way you're going. The velocity's three, six, six. How fast is that? Take its length. Nine. So velocity's an arrow, and speed's a number.",
+     "h": "Velocity and speed"
     },
     {
      "kind": "equation",
@@ -1536,7 +1770,8 @@
       "a_T=v'=\\frac{\\mathbf v\\cdot\\mathbf a}{\\lvert\\mathbf v\\rvert}",
       "a_N=\\kappa v^2=\\frac{\\lvert\\mathbf v\\times\\mathbf a\\rvert}{\\lvert\\mathbf v\\rvert}"
      ],
-     "say": "Acceleration splits into two parts. The tangential part changes the speed; the normal part, curvature times speed squared, changes the direction and points towards the centre of curvature."
+     "say": "Press the pedal, and you speed up. Turn the wheel, and you change direction. Both of them are acceleration. One goes along the road, and the other goes across it, into the bend.",
+     "h": "Two ways to accelerate"
     },
     {
      "kind": "equation",
@@ -1546,7 +1781,8 @@
       "\\lvert\\mathbf a\\rvert^2=36+144t^2",
       "a_N=\\sqrt{36+144t^2-144t^2}=6"
      ],
-     "say": "For our path the speed is three plus six t squared, so the tangential part is twelve t. Subtracting its square from the squared acceleration leaves a normal part of exactly six."
+     "say": "For our path, the pedal part is twelve t. And the turning part? Use Pythagoras. It's exactly six, always. You don't even need to know the curvature.",
+     "h": "Split them"
     },
     {
      "kind": "param",
@@ -1556,7 +1792,8 @@
       0,
       3.0612
      ],
-     "say": "A ball kicked at thirty metres per second, thirty degrees above the ground. It flies for about 3.06 seconds along a parabola, rises 11.5 metres and lands 79.5 metres away."
+     "say": "Kick a ball at thirty metres a second, thirty degrees up. Sideways, nothing changes. Upwards, gravity pulls it back. It's in the air for three seconds, and it lands nearly eighty metres away.",
+     "h": "Kick a ball"
     },
     {
      "kind": "graph",
@@ -1572,7 +1809,8 @@
      "show": [
       "point 0.7854"
      ],
-     "say": "The range against the launch angle in radians, for the same speed. It peaks at pi over four, forty-five degrees, at about 91.8 metres, and angles equally either side give equal ranges."
+     "say": "What angle goes furthest? The top of this curve is at forty-five degrees. And look, it's the same on both sides. So thirty and sixty land in the same place. One's just much higher.",
+     "h": "The best angle"
     },
     {
      "kind": "equation",
@@ -1581,7 +1819,19 @@
       "\\mathbf v=R\\omega\\langle-\\sin\\omega t,\\cos\\omega t\\rangle",
       "\\mathbf a=-\\omega^2\\mathbf r,\\qquad \\lvert\\mathbf a\\rvert=R\\omega^2=\\frac{v^2}{R}"
      ],
-     "say": "In uniform circular motion the speed R omega never changes, yet the acceleration is minus omega squared times r: it points at the centre with size v squared over R."
+     "say": "Go round a circle at a steady speed. Are you accelerating? Yes, because you keep turning. It points at the middle, and it's v squared over R. That's why you feel pushed against the car door.",
+     "h": "Round in a circle"
+    },
+    {
+     "k": "q",
+     "q": "A car goes round a bend of radius $50$ m at $20$ m/s. Find its acceleration.",
+     "qn": "A car goes round a bend of radius fifty metres, at twenty metres a second. Find its acceleration.",
+     "a": "$8$ m/s² towards the centre",
+     "m": 1,
+     "w": [
+      "$\\dfrac{v^2}{R}=\\dfrac{400}{50}$"
+     ],
+     "an": "Eight, towards the centre. It's four hundred over fifty."
     },
     {
      "kind": "equation",
@@ -1590,7 +1840,8 @@
       "\\mathbf h'=\\mathbf v\\times\\mathbf v+\\mathbf r\\times\\mathbf a=\\mathbf 0",
       "\\mathbf r\\cdot\\mathbf h=0"
      ],
-     "say": "For a central force, acceleration is parallel to position, so the derivative of r cross v is zero. Angular momentum is constant and the motion stays in the plane perpendicular to it."
+     "say": "Now the planets. The Sun pulls straight along the line to it. So cross r with v, and differentiate. Both parts vanish. So that arrow never changes. And that means the planet stays in one flat sheet for ever.",
+     "h": "It stays flat"
     },
     {
      "kind": "equation",
@@ -1598,7 +1849,8 @@
       "\\mathbf h=r^2\\theta'\\,\\mathbf k",
       "\\frac{dA}{dt}=\\frac12r^2\\theta'=\\frac h2"
      ],
-     "say": "In polar coordinates angular momentum is r squared times theta dash. The swept area grows at half that rate, a constant: Kepler's second law, equal areas in equal times."
+     "say": "The size of that arrow is r squared, times how fast the angle's turning. Half of it is the area you sweep each second. So it's always the same area. That's Kepler's second law. Close to the Sun, planets go faster.",
+     "h": "Equal areas"
     },
     {
      "kind": "equation",
@@ -1608,7 +1860,8 @@
       "h^2=r\\,(GM+\\lvert\\mathbf c\\rvert\\cos\\theta)",
       "r=\\frac{h^2/GM}{1+e\\cos\\theta}"
      ],
-     "say": "For the inverse-square law, v cross h minus GM times the unit radial vector is a constant vector c. Dotting with r gives the polar equation of a conic with the Sun at a focus."
+     "say": "Now use the fact that gravity goes like one over r squared. There's a second arrow that never changes. Dot it with r, and out comes one short formula. And you know that one. It's an ellipse, with the Sun at one focus.",
+     "h": "The shape"
     },
     {
      "kind": "param",
@@ -1618,7 +1871,8 @@
       0,
       6.2832
      ],
-     "say": "With GM equal to one, a planet starts one unit from the Sun at the origin, moving at speed 1.2. Its orbit is an ellipse of eccentricity 0.44, reaching about 2.57 units away."
+     "say": "Here's one, going round. It starts one away from the Sun, and gets as far as two and a half. It takes its time out there, and it rushes round on this side.",
+     "h": "A planet"
     },
     {
      "kind": "equation",
@@ -1627,7 +1881,8 @@
       "T^2=\\frac{4\\pi^2}{GM}\\,a^3",
       "a=\\frac{1.44}{1-0.44^2}\\approx1.786,\\qquad T=2\\pi a^{3/2}\\approx14.99"
      ],
-     "say": "Sweeping the whole ellipse at the constant rate h over two gives the third law. For our orbit the semi-major axis is about 1.786, so one revolution takes about 14.99 time units."
+     "say": "Take the whole area of the ellipse, and divide by the area each second. That's how long a year is. T squared goes like a cubed. So if you're four times as far out, your year is eight times as long.",
+     "h": "How long is a year?"
     },
     {
      "kind": "steps",
@@ -1638,7 +1893,8 @@
       "Central force: $\\mathbf r\\times\\mathbf v$ constant",
       "Inverse square: conserve $\\mathbf v\\times\\mathbf h-GM\\mathbf u$"
      ],
-     "say": "The toolkit: differentiate for velocity and acceleration, split acceleration along and across the path, integrate gravity for projectiles, and use the two conserved vectors to derive Kepler's laws."
+     "say": "Differentiate for velocity, and again for acceleration. Split it into along and across. Integrate gravity to get a throw. And two arrows that never change give you all of Kepler. Not bad for one lesson.",
+     "h": "What to remember"
     }
    ]
   },
@@ -1650,7 +1906,7 @@
      "kind": "title",
      "title": "Functions of several variables",
      "sub": "Surfaces and contour maps",
-     "say": "A function of two variables gives a number at every point of the plane. We can draw it as a surface over the plane, or flatten it into a map of level curves."
+     "say": "A map of a mountain is flat. But if you can read it, you can see the whole mountain. Where it's steep, where the top is, and where you'd get across. We're going to learn to read maps like that for functions."
     },
     {
      "kind": "surface",
@@ -1666,7 +1922,8 @@
      "show": [
       "contours"
      ],
-     "say": "The graph of x squared plus y squared is a bowl, a paraboloid. Cutting it with horizontal planes and dropping the cuts to the floor gives its level curves, circles about the origin."
+     "say": "Put in two numbers, get one out. Draw that as a height, and you get a surface. This one's a bowl. Now slice it level, at different heights, and drop the slices on to the floor. Those are its contours.",
+     "h": "A bowl"
     },
     {
      "kind": "contour",
@@ -1680,7 +1937,8 @@
       2
      ],
      "levels": 8,
-     "say": "Here is its contour map, with equally spaced levels. The circles crowd together as we move outwards, because the bowl gets steeper: close contours mean steep ground."
+     "say": "So here's the map of the bowl. The gap in height from one ring to the next is always the same. But the rings get closer together. That means it's getting steeper. On a hill, you'd be out of breath out here.",
+     "h": "The bowl's map"
     },
     {
      "kind": "surface",
@@ -1696,7 +1954,8 @@
      "show": [
       "contours"
      ],
-     "say": "The square root of x squared plus y squared is the distance from the origin. Its graph is a cone, with the same slope along every ray, and again its level curves are circles."
+     "say": "Here's a cone. It's got circles as well. But it's equally steep all the way up.",
+     "h": "A cone"
     },
     {
      "kind": "contour",
@@ -1710,7 +1969,8 @@
       2
      ],
      "levels": 8,
-     "say": "This time equally spaced levels give equally spaced circles, the signature of constant steepness. Same circles as the bowl, different labels: a contour map needs its labels."
+     "say": "And you can see that on the map. The rings are evenly spaced. So two different shapes can both have circles. It's the spacing, and the numbers on them, that tell you which one it is.",
+     "h": "The cone's map"
     },
     {
      "kind": "surface",
@@ -1726,7 +1986,8 @@
      "show": [
       "contours"
      ],
-     "say": "The saddle x squared minus y squared rises along the x-axis and falls along the y-axis. Its level curves on the floor are hyperbolas, opening two different ways."
+     "say": "This is the saddle again. Walk one way, and you're going up. Walk the other way, and you're going down. What would its map look like?",
+     "h": "A saddle"
     },
     {
      "kind": "contour",
@@ -1743,7 +2004,8 @@
      "show": [
       "point 0 0"
      ],
-     "say": "On the map, the middle level is zero: the two lines y equals x and y equals minus x, crossing at the marked origin. That crossing contour marks a pass, neither a peak nor a pit."
+     "say": "Like this. In the middle, there's a cross. When you see contours crossing like that, you're at a pass. It's how you'd get over from one valley to the next.",
+     "h": "A cross on the map"
     },
     {
      "kind": "contour",
@@ -1757,7 +2019,19 @@
       3
      ],
      "levels": 8,
-     "say": "A linear function, x plus two y. Its level curves are parallel straight lines, all perpendicular to the vector one, two, and equal steps in level give equally spaced lines."
+     "say": "x plus two y is just a tilted sheet. So its contours are straight, and evenly spaced. And the quickest way up is straight across them. Hold on to that idea.",
+     "h": "A flat slope"
+    },
+    {
+     "k": "q",
+     "q": "What are the level curves of $f(x,y)=y-x^2$?",
+     "qn": "What are the level curves of y minus x squared?",
+     "a": "Parabolas $y=x^2+k$",
+     "m": 1,
+     "w": [
+      "$y-x^2=k$"
+     ],
+     "an": "They're parabolas, all the same shape, moved up and down. Set it equal to k, and solve for y."
     },
     {
      "kind": "contour",
@@ -1771,7 +2045,8 @@
       2
      ],
      "levels": 8,
-     "say": "The temperature of a plate, one hundred over one plus x squared plus two y squared. The isotherms are nested ellipses around the hottest point, the origin, narrower in the y-direction."
+     "say": "It doesn't have to be a height. This is the temperature on a metal plate. It's hottest in the middle. You've seen maps like this on the weather forecast, with pressure instead.",
+     "h": "A hot plate"
     },
     {
      "kind": "contour",
@@ -1785,7 +2060,8 @@
       10
      ],
      "levels": 8,
-     "say": "Cobb–Douglas production, the square root of labour times capital, with labour across and capital up. Each level curve is a hyperbola: different mixes of inputs giving the same output."
+     "say": "This one's from economics. Across is workers, up is machines. Anywhere on one curve, you make the same amount. You could have lots of people and few machines, or the other way round.",
+     "h": "Workers and machines"
     },
     {
      "kind": "surface",
@@ -1802,7 +2078,8 @@
       "contours",
       "point 0 0"
      ],
-     "say": "Two hills side by side, centred near x equals one and x equals minus one. The marked point at the origin is the pass between them: lowest along the ridge, highest across it."
+     "say": "Now, two hills, side by side. The point between them is a pass. If you walk from one top to the other, it's the lowest you go. If you walk through it from the side, it's the highest.",
+     "h": "Two hills"
     },
     {
      "kind": "contour",
@@ -1819,7 +2096,8 @@
      "show": [
       "point 0 0"
      ],
-     "say": "On the contour map each hill is a set of nested loops around its summit. The small loops stay apart, while the larger loops enclose both hills, and the marked pass sits between them."
+     "say": "On the map, each top has its own rings. Further down, the rings join up and go round both. The pass is just where that changes. Once you've seen it, you'll spot it on every hiking map.",
+     "h": "Their map"
     },
     {
      "kind": "steps",
@@ -1830,7 +2108,8 @@
       "Read steepness from spacing, height from labels",
       "Three variables: level surfaces"
      ],
-     "say": "To understand a function of several variables: find its domain, picture its graph, solve f equals k for its level curves, read steepness from their spacing, and use level surfaces in three variables."
+     "say": "Ask where the formula makes sense. Set it equal to k, and draw the curve. Close together means steep. Read the numbers to see if you're going up or down. With three letters, you get level surfaces instead.",
+     "h": "What to remember"
     }
    ]
   },
@@ -1842,7 +2121,7 @@
      "kind": "title",
      "title": "Limits and continuity",
      "sub": "Approaching a point from every direction at once",
-     "say": "On the line a point has only two sides. In the plane we can close in on a point from infinitely many directions and along curved paths, and a limit must agree with all of them."
+     "say": "There are lots of roads into a city. If everyone who arrives tells you the weather's fine, it probably is. But if one road says sunshine, and another says snow, something's wrong. Limits in two dimensions are like that."
     },
     {
      "kind": "list",
@@ -1852,7 +2131,8 @@
       "Interior and boundary points, open and closed sets",
       "The value at $\\mathbf a$ itself plays no part"
      ],
-     "say": "The definition copies one variable, with distance in place of absolute value. Every point in a small punctured disc around the point must give a value within epsilon of the limit."
+     "say": "On a line, you can only come from the left or from the right. On a page, you can come from anywhere, even in a spiral. A limit has to be the same for all of them. And what happens at the point itself doesn't matter.",
+     "h": "Every way in"
     },
     {
      "kind": "contour",
@@ -1866,7 +2146,8 @@
       1
      ],
      "levels": 8,
-     "say": "These are the level curves of x y over x squared plus y squared. Each one is a straight line through the origin, so every level crowds into the origin from its own direction."
+     "say": "Look at this map. All of these level curves are straight lines, and they all run into the origin. So what's the height there? Every line would tell you something else.",
+     "h": "A bad sign"
     },
     {
      "kind": "surface",
@@ -1887,7 +2168,8 @@
       "slice y=0",
       "point 0.5 0.5"
      ],
-     "say": "The same function as a surface. Along the slice y equals zero it is flat at height zero, but the marked point above the diagonal sits at height one half. Two paths, two limits."
+     "say": "Here it is as a surface. Come in along the axis, and you're at nought all the way. Come in along the diagonal, and you're at a half all the way. So there's no limit.",
+     "h": "Two answers"
     },
     {
      "kind": "equation",
@@ -1896,7 +2178,20 @@
       "m=0:\\ 0,\\qquad m=1:\\ \\tfrac12",
       "\\Rightarrow\\ \\lim_{(x,y)\\to(0,0)}\\dfrac{xy}{x^2+y^2}\\ \\text{does not exist}"
      ],
-     "say": "Along the line y equals m x the function is the constant m over one plus m squared. Slope zero gives zero, slope one gives one half, so the limit does not exist."
+     "say": "To show it, put y equals m x. The x's cancel, and you're left with something that depends on m. A different slope gives a different answer. That's the end of it.",
+     "h": "Show it"
+    },
+    {
+     "k": "q",
+     "q": "Does $\\displaystyle\\lim_{(x,y)\\to(0,0)}\\frac{x^2-y^2}{x^2+y^2}$ exist?",
+     "qn": "Does the limit of x squared minus y squared, over x squared plus y squared, exist at the origin?",
+     "a": "No",
+     "m": 1,
+     "w": [
+      "$y=0:\\ \\dfrac{x^2}{x^2}=1$",
+      "$x=0:\\ \\dfrac{-y^2}{y^2}=-1$"
+     ],
+     "an": "No. Along the x-axis it's one, and along the y-axis it's minus one."
     },
     {
      "kind": "surface",
@@ -1917,7 +2212,8 @@
       "point 0.5 0.25",
       "slice x=0.5"
      ],
-     "say": "A new surface: x squared y over x to the fourth plus y squared. The marked point lies on the parabola y equals x squared, and the slice x equals one half peaks there, at height one half."
+     "say": "This one's a trap. There's a ridge on it that follows a parabola. Along that ridge, you're at a half, all the way in.",
+     "h": "A nasty one"
     },
     {
      "kind": "equation",
@@ -1926,7 +2222,8 @@
       "f(x,x^2)=\\dfrac{x^4}{x^4+x^4}=\\tfrac12",
       "\\text{lines agree, the parabola does not: no limit}"
      ],
-     "say": "Along every straight line this function tends to zero, yet along the parabola it is always one half. Straight lines can refute a limit, but they can never prove one."
+     "say": "Every straight line gives you nought. Every single one. You'd be sure the limit was nought. But come in along the parabola, and it's a half. So checking lines can never prove that there is a limit.",
+     "h": "Straight lines aren't enough"
     },
     {
      "kind": "compare",
@@ -1946,7 +2243,8 @@
        "polar bound in $r$ alone"
       ]
      },
-     "say": "Disproving needs only two disagreeing paths. Proving needs one inequality that holds on a whole punctured disc, with a bound that tends to zero, such as the product inequality or a polar bound in r alone."
+     "say": "To say no, you need two ways in that disagree. To say yes, checking paths is no use, because there are too many. You need one inequality that covers all of them at once.",
+     "h": "No is easier than yes"
     },
     {
      "kind": "surface",
@@ -1962,7 +2260,8 @@
      "show": [
       "contours"
      ],
-     "say": "This surface is x squared y squared over x squared plus y squared. It lies between zero and a quarter of x squared plus y squared, so it is squeezed flat at the origin."
+     "say": "This one's fine. Whatever you do, it's caught between nought and a quarter of the distance squared. That goes to nought, so this does too. From every side, at once.",
+     "h": "Squeezed"
     },
     {
      "kind": "equation",
@@ -1971,7 +2270,8 @@
       "\\lvert r\\cos3\\theta\\rvert\\le r\\to0",
       "\\text{but } \\dfrac{x^2y}{x^4+y^2}=\\dfrac{r\\cos^2\\theta\\sin\\theta}{r^2\\cos^4\\theta+\\sin^2\\theta}\\ \\text{has no bound in } r \\text{ alone}"
      ],
-     "say": "In polar form the first fraction is r cos three theta, bounded by r for every theta, so its limit is zero. The second tends to zero for each fixed theta, but not uniformly, and has no limit."
+     "say": "Changing to r and theta helps. If you can say it's never bigger than r, whatever the angle, you're done. But it has to be whatever the angle. The second one looks all right for each angle, and it still fails.",
+     "h": "Use the distance"
     },
     {
      "kind": "surface",
@@ -1984,7 +2284,8 @@
       -1,
       1
      ],
-     "say": "Continuity means the limit equals the value. This bowl is undefined only at the origin, where its limit is one. Setting the value one there fills the hole: a removable discontinuity."
+     "say": "Continuous just means that the limit's the same as the value. This one's got a hole at the origin, where the limit's one. So just say that it's one there, and it's mended.",
+     "h": "Mending a hole"
     },
     {
      "kind": "equation",
@@ -1993,7 +2294,8 @@
       "\\lvert g(\\mathbf x)-g(\\mathbf a)\\rvert<\\eta\\ \\text{ when }\\ \\lvert\\mathbf x-\\mathbf a\\rvert<\\delta",
       "\\Rightarrow\\ \\lvert h(g(\\mathbf x))-h(g(\\mathbf a))\\rvert<\\varepsilon"
      ],
-     "say": "Compositions of continuous functions are continuous. Continuity of h turns epsilon into eta, continuity of g turns eta into delta, and that delta works for the composition."
+     "say": "If you put one continuous thing inside another, it stays continuous. That's why you can often just put the numbers in. If nothing goes wrong, don't make it hard.",
+     "h": "One after another"
     },
     {
      "kind": "steps",
@@ -2004,7 +2306,8 @@
       "Agreement: squeeze with a bound in $r$ alone",
       "Polynomials and rational functions: just substitute"
      ],
-     "say": "The routine: test axes, lines and curves. Any disagreement ends the question. If they agree, prove the limit with a squeeze whose bound depends on the distance alone, or simply substitute when the formula is continuous."
+     "say": "Try the axes. Try some lines. Try a parabola. If two disagree, there's no limit. If they all agree, squeeze it with the distance. And if nothing's dividing by nought, put the numbers in.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2016,7 +2319,7 @@
      "kind": "title",
      "title": "Partial derivatives",
      "sub": "Freeze every variable but one",
-     "say": "A function of two variables can change at different rates in different directions. A partial derivative holds every variable fixed except one, and differentiates in that one, exactly as in single-variable calculus."
+     "say": "You're standing on a hillside. How steep is it? That depends which way you're facing. So let's face east, and measure. Then face north, and measure again. That's all a partial derivative is."
     },
     {
      "kind": "equation",
@@ -2025,7 +2328,8 @@
       "f_y(a,b)=\\lim_{k\\to0}\\dfrac{f(a,b+k)-f(a,b)}{k}",
       "\\text{to find } f_x\\text{, treat } y \\text{ as a constant}"
      ],
-     "say": "The definitions: f sub x nudges only x, and f sub y nudges only y. In practice, to find f sub x you treat y as a constant and use the ordinary rules."
+     "say": "So move x a little, and keep y exactly where it is. How much does the height change? That's f x. For the other one, move y, and keep x still. In practice, pretend the other letter's just a number.",
+     "h": "Hold one still"
     },
     {
      "kind": "surface",
@@ -2042,7 +2346,8 @@
       "slice y=1",
       "point 1 1"
      ],
-     "say": "The surface z equals nine minus x squared minus two y squared, cut by the plane y equals one. The slice is the parabola z equals seven minus x squared, with slope minus two at the marked point."
+     "say": "Here's a hill. Cut it with a flat sheet, where y is one. The cut edge is an ordinary curve. Its slope here is minus two. So if you walked this way, you'd be going down.",
+     "h": "Cut it this way"
     },
     {
      "kind": "surface",
@@ -2059,7 +2364,8 @@
       "slice x=1",
       "point 1 1"
      ],
-     "say": "Now cut the same surface with the plane x equals one. This slice is z equals eight minus two y squared, and its slope at the same point is minus four. That is f sub y at one, one."
+     "say": "Now cut it the other way, where x is one. A different curve, through the same point. This time the slope's minus four. So it's twice as steep this way. One point, two slopes.",
+     "h": "Cut it that way"
     },
     {
      "kind": "equation",
@@ -2068,7 +2374,19 @@
       "f_x=2xy^3+ye^{xy}",
       "f_y=3x^2y^2+xe^{xy}"
      ],
-     "say": "Computing is routine. For x squared y cubed plus e to the x y, the x partial treats y as a number, and the chain rule brings down a factor y from the exponential."
+     "say": "So let's do one. For f x, treat y as a number. x squared gives two x. And from the e, out comes a y. Then do it again, treating x as the number. There's nothing new to learn here.",
+     "h": "Just do it"
+    },
+    {
+     "k": "q",
+     "q": "$f=x^3y+\\sin y$. Find $f_y$.",
+     "qn": "f is x cubed y, plus sine y. Find f y.",
+     "a": "$x^3+\\cos y$",
+     "m": 1,
+     "w": [
+      "treat $x$ as constant"
+     ],
+     "an": "x cubed, plus cosine y. x is just a number here, so x cubed y gives x cubed."
     },
     {
      "kind": "equation",
@@ -2077,7 +2395,8 @@
       "f_{xy}=(3x^2y^2+e^y)_y=6x^2y+e^y",
       "f_{yx}=(2x^3y+xe^y)_x=6x^2y+e^y"
      ],
-     "say": "Second partials. Differentiating x then y, or y then x, gives the same mixed partial here, six x squared y plus e to the y. Clairaut's theorem says this happens whenever the mixed partials are continuous."
+     "say": "You can do x first and then y, or y first and then x. And look, you get the same thing. That's a surprise, if you think about it. It's nearly always true.",
+     "h": "Do it twice"
     },
     {
      "kind": "equation",
@@ -2086,7 +2405,8 @@
       "\\Delta=hk\\,f_{xy}(c_1,d_1)=hk\\,f_{yx}(c_2,d_2)",
       "(h,k)\\to(0,0):\\ f_{xy}(a,b)=f_{yx}(a,b)"
      ],
-     "say": "The proof takes a double difference over a small rectangle. The mean value theorem, used twice in each order, writes it with either mixed partial. Shrinking the rectangle and using continuity gives equality."
+     "say": "Here's why. Take the heights at the four corners of a tiny rectangle. Add two, take away two. You can group them by rows, or by columns. It's the same four numbers either way.",
+     "h": "Why it's the same"
     },
     {
      "kind": "surface",
@@ -2099,7 +2419,8 @@
       -1,
       1
      ],
-     "say": "This is the surface x y times x squared minus y squared, over x squared plus y squared. It is zero along both axes and both diagonals, and it looks perfectly smooth."
+     "say": "But not always. This surface looks completely innocent. Smooth, gentle, nothing to see. Let's check it at the origin.",
+     "h": "Nearly always"
     },
     {
      "kind": "equation",
@@ -2108,7 +2429,8 @@
       "f_y(x,0)=x",
       "f_{xy}(0,0)=-1\\neq f_{yx}(0,0)=1"
      ],
-     "say": "Yet on the y-axis its x partial is minus y, and on the x-axis its y partial is x. So the mixed partials at the origin are minus one and one. Here the mixed partial is not continuous."
+     "say": "One way round, you get minus one. The other way, you get plus one. So the order does matter here. It's because the second derivative jumps at the origin. You need it to be continuous.",
+     "h": "It isn't the same"
     },
     {
      "kind": "surface",
@@ -2129,7 +2451,8 @@
       "slice y=0",
       "slice x=0"
      ],
-     "say": "Both slices through the origin of x y over x squared plus y squared are flat, so both partial derivatives there exist and equal zero. Still the function is not continuous at the origin."
+     "say": "And here's our old friend. Along both axes, it's flat. So both partials are nought. But it isn't even continuous there. So partial derivatives only see two directions, and there's a lot more going on.",
+     "h": "Flat both ways, but broken"
     },
     {
      "kind": "surface",
@@ -2146,7 +2469,8 @@
       "slice y=0",
       "slice x=0"
      ],
-     "say": "Laplace's equation balances curvature. The saddle x squared minus y squared bends up along the slice y equals zero exactly as much as it bends down along x equals zero: two plus minus two is zero."
+     "say": "On a saddle, it bends up one way just as much as it bends down the other. Add the two, and you get nought. That's Laplace's equation. Soap films do something very like it.",
+     "h": "Up as much as down"
     },
     {
      "kind": "equation",
@@ -2155,7 +2479,8 @@
       "u=\\sin(x-ct):\\quad u_{tt}=-c^2u=c^2u_{xx}",
       "u=\\ln(x^2+y^2):\\quad u_{xx}+u_{yy}=0"
      ],
-     "say": "Checking solutions of the heat, wave and Laplace equations needs nothing more than partial derivatives: a decaying sine mode, a travelling wave, and the logarithm of the squared distance."
+     "say": "Heat spreading out, a wave moving along, and an electric field. Each of those is an equation with partial derivatives in it. And to check an answer, you just differentiate and see.",
+     "h": "Three famous equations"
     },
     {
      "kind": "steps",
@@ -2166,7 +2491,8 @@
       "Mixed partials agree when continuous",
       "Partials existing does not give continuity"
      ],
-     "say": "In short: freeze the other variables and differentiate. At awkward points go back to the limit. Mixed partials agree when they are continuous, and partials alone do not even guarantee continuity."
+     "say": "Freeze everything else, and differentiate. If there's trouble at the point, use the definition. The order doesn't usually matter. And having both partials doesn't mean that it's smooth.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2178,7 +2504,7 @@
      "kind": "title",
      "title": "Tangent planes and differentiability",
      "sub": "A smooth surface looks flat when you zoom in",
-     "say": "Magnify a smooth curve and it straightens into its tangent line. Magnify a smooth surface and it flattens into a plane. This lecture builds that tangent plane and asks when it really exists."
+     "say": "The Earth's round. But your kitchen floor's flat. If you look closely enough, a curved thing looks flat. So near one point, we can swap a complicated surface for a flat sheet. That makes life much easier."
     },
     {
      "kind": "surface",
@@ -2195,7 +2521,8 @@
       "point 1 1",
       "tangentplane 1 1"
      ],
-     "say": "The paraboloid z equals two x squared plus y squared, with its tangent plane at the point one, one, three. The plane is z equals four x plus two y minus three, and the surface lies above it."
+     "say": "Here's a bowl, with a flat sheet that just touches it. Close to that point, you'd hardly know which was which. Further away, the bowl curves up, and leaves it behind.",
+     "h": "Touching at a point"
     },
     {
      "kind": "equation",
@@ -2204,7 +2531,8 @@
       "\\mathbf n=\\langle f_x(a,b),\\,f_y(a,b),\\,-1\\rangle",
       "z=3+4(x-1)+2(y-1)=4x+2y-3"
      ],
-     "say": "The tangent plane contains the tangent lines of both slices, so its slopes are the two partial derivatives and its normal is f x, f y, minus one. For the paraboloid: four x plus two y minus three."
+     "say": "Which flat sheet is it? It has to slope the same as the surface, both ways. So its slopes are the two partials. Start at the height, add slope times how far along, and slope times how far across.",
+     "h": "Which sheet?"
     },
     {
      "kind": "surface",
@@ -2225,7 +2553,8 @@
       "point 2 1",
       "tangentplane 2 1"
      ],
-     "say": "Here the surface z equals the square root of twenty minus x squared minus seven y squared, with its tangent plane at two, one, three. Near that point the plane hugs the surface closely."
+     "say": "Here's a different surface, and its flat sheet at two, one. The height there is three. The square root's awkward, but the sheet isn't.",
+     "h": "Another one"
     },
     {
      "kind": "equation",
@@ -2234,7 +2563,20 @@
       "L(1.95,\\,1.08)=3+0.0333-0.1867\\approx2.8467",
       "f(1.95,\\,1.08)=\\sqrt{8.0327}\\approx2.8342"
      ],
-     "say": "Using the plane to estimate the function at one point nine five, one point zero eight gives about two point eight four six seven. The true value is two point eight three four two."
+     "say": "So what's the height at one point nine five, one point nought eight? With the sheet, you just multiply and add. Two point eight four seven. The true answer's two point eight three four. Not bad at all.",
+     "h": "Use it"
+    },
+    {
+     "k": "q",
+     "q": "Find the tangent plane to $z=xy$ at $(2,3)$.",
+     "qn": "Find the tangent plane to z equals x y, at two, three.",
+     "a": "$z=3x+2y-6$",
+     "m": 1,
+     "w": [
+      "$f_x=y=3,\\ f_y=x=2$",
+      "$z=6+3(x-2)+2(y-3)$"
+     ],
+     "an": "z is three x plus two y minus six. The height is six, the slope in x is three, and the slope in y is two."
     },
     {
      "kind": "equation",
@@ -2243,7 +2585,8 @@
       "\\lvert dV\\rvert\\le60\\pi(0.05)+9\\pi(0.1)=3.9\\pi\\approx12.25",
       "\\dfrac{dV}{V}=2\\dfrac{dr}{r}+\\dfrac{dh}{h}\\approx4.3\\%"
      ],
-     "say": "Differentials estimate errors. A can of radius three and height ten, with errors of five hundredths and one tenth, has a volume error of at most about twelve cubic centimetres, roughly four percent."
+     "say": "You measure a tin, and you could be out by a bit in the radius, and a bit in the height. How wrong could the volume be? Slope times error, twice, and add. About four per cent. And most of that is the radius, because it's squared.",
+     "h": "How wrong could it be?"
     },
     {
      "kind": "equation",
@@ -2252,7 +2595,8 @@
       "f\\ \\text{differentiable}\\iff\\dfrac{E(h,k)}{\\sqrt{h^2+k^2}}\\to0",
       "\\Rightarrow\\ A=f_x(a,b),\\ B=f_y(a,b),\\ f\\ \\text{continuous}"
      ],
-     "say": "Differentiable means the error of the plane is small compared with the distance moved. Then the plane's slopes must be the partial derivatives, and the function must be continuous."
+     "say": "So when is there a flat sheet? When the gap between it and the surface shrinks faster than the distance. Not just small. Small compared with how far you've gone. That's the real meaning of differentiable.",
+     "h": "What smooth really means"
     },
     {
      "kind": "surface",
@@ -2269,7 +2613,8 @@
       "slice y=0",
       "slice x=0"
      ],
-     "say": "The square root of the absolute value of x y. Both slices through the origin are flat at height zero, so both partial derivatives are zero, but along the diagonals the surface rises in a crease."
+     "say": "Look at this one. Along both axes it's flat. So the sheet ought to be flat too. But along the diagonals, it rises straight away, in a sharp crease. No flat sheet fits that.",
+     "h": "A crease"
     },
     {
      "kind": "equation",
@@ -2277,7 +2622,8 @@
       "\\dfrac{E(h,h)}{\\sqrt{2h^2}}=\\dfrac{\\lvert h\\rvert}{\\sqrt2\\,\\lvert h\\rvert}=\\dfrac1{\\sqrt2}\\not\\to0",
       "\\text{continuous, partials } 0,\\ \\text{not differentiable}"
      ],
-     "say": "Along the diagonal the error quotient stays at one over root two instead of tending to zero. So this function is continuous, has partial derivatives, and still has no tangent plane at the origin."
+     "say": "Go along the diagonal, and divide the gap by the distance. You always get one over root two. It doesn't shrink. So it isn't differentiable, even though it's continuous, and it has both partials.",
+     "h": "Check it"
     },
     {
      "kind": "equation",
@@ -2285,7 +2631,8 @@
       "f(a+h,b+k)-f(a,b)=f_x(a+\\theta_1h,b+k)\\,h+f_y(a,b+\\theta_2k)\\,k",
       "\\dfrac{\\lvert E\\rvert}{\\sqrt{h^2+k^2}}\\le\\lvert f_x(\\cdot)-f_x(a,b)\\rvert+\\lvert f_y(\\cdot)-f_y(a,b)\\rvert\\to0"
      ],
-     "say": "The practical test: if the partial derivatives are continuous, the mean value theorem in each variable shows the error quotient tends to zero, so the function is differentiable."
+     "say": "You don't want to do that every time. So here's a quick test. If both partials are continuous, you're fine. With ordinary formulas, that's nearly everywhere.",
+     "h": "A quick test"
     },
     {
      "kind": "compare",
@@ -2305,7 +2652,8 @@
        "$r^2\\sin\\frac1r$: differentiable, not $C^1$"
       ]
      },
-     "say": "The hierarchy: continuous partials give differentiability, which gives continuity and partial derivatives. None of these arrows reverses, and each failure has a standard counterexample."
+     "say": "These arrows only go one way. Continuous partials make it differentiable, and that makes it continuous. But you can't go back up. On the right there's a function that spoils each one.",
+     "h": "One way only"
     },
     {
      "kind": "equation",
@@ -2314,7 +2662,8 @@
       "D\\mathbf F(1,0)=\\begin{pmatrix}0&1\\\\1&1\\\\0&1\\end{pmatrix}",
       "\\mathbf F(1.1,-0.05)\\approx(0,1,1)+(-0.05,\\,0.05,\\,-0.05)"
      ],
-     "say": "For a map with several outputs the partial derivatives form the derivative matrix, one row per component. Multiplying it by the small step gives the linear estimate of the change in every output at once."
+     "say": "If you've got more than one output, put all the partials in a grid. Times the little step, and you get the little change in everything at once. That grid's called the Jacobian.",
+     "h": "Several answers at once"
     },
     {
      "kind": "steps",
@@ -2325,7 +2674,8 @@
       "Continuous partials: differentiable",
       "Exceptional points: test the error quotient"
      ],
-     "say": "To summarise: find the partial derivatives, write the plane, use differentials for estimates, quote the continuous partials theorem where it applies, and test the error quotient directly at exceptional points."
+     "say": "Find the two slopes. Height, plus slope times step, twice. Use it to estimate things, and to see how wrong you are. If the partials are continuous, relax. If not, check the gap.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2337,7 +2687,7 @@
      "kind": "title",
      "title": "The chain rule",
      "sub": "Adding up every route a change can take",
-     "say": "When a quantity depends on variables that depend on other variables, a small change can reach it by several routes. The chain rule multiplies the rates along each route and adds the results."
+     "say": "The price of bread depends on wheat and on fuel. The price of fuel goes up. That makes baking dearer. But it makes wheat dearer as well. So bread gets hit twice. To get the whole change, you add up both routes."
     },
     {
      "kind": "contour",
@@ -2354,7 +2704,8 @@
      "show": [
       "constraint x^2 + y^2 - 1"
      ],
-     "say": "The level curves of x squared y, and the unit circle. A point moving round the circle crosses the level curves, and the value it sees changes at the rate f x x dot plus f y y dot."
+     "say": "Here's a map, and you're walking round this circle. How fast is your height changing? Part of it's because you're moving along, and part of it's because you're moving up the page.",
+     "h": "Walking across a map"
     },
     {
      "kind": "equation",
@@ -2363,7 +2714,19 @@
       "z=x^2y,\\ x=\\cos t,\\ y=\\sin t",
       "\\dfrac{dz}{dt}=2xy(-\\sin t)+x^2\\cos t=\\cos^3t-2\\cos t\\sin^2t"
      ],
-     "say": "On the unit circle, with x equal to cos t and y equal to sin t, the chain rule gives the rate as cos cubed t minus two cos t sin squared t, without writing the composite first."
+     "say": "So it's slope in x, times how fast x changes. Plus slope in y, times how fast y changes. Then put in cosine and sine. You don't have to substitute first, and that can save you a lot of mess.",
+     "h": "Two routes"
+    },
+    {
+     "k": "q",
+     "q": "$z=xy$, $x=t^2$, $y=t^3$. Use the chain rule to find $\\dfrac{dz}{dt}$ at $t=1$.",
+     "qn": "z is x y, x is t squared, and y is t cubed. Find dz by dt at t equals one.",
+     "a": "$5$",
+     "m": 1,
+     "w": [
+      "$\\dfrac{dz}{dt}=y\\cdot2t+x\\cdot3t^2$"
+     ],
+     "an": "It's five. y times two t, plus x times three t squared. At t equals one, that's two plus three."
     },
     {
      "kind": "equation",
@@ -2372,7 +2735,8 @@
       "\\dfrac{\\Delta z}{\\Delta t}=f_x\\dfrac{\\Delta x}{\\Delta t}+f_y\\dfrac{\\Delta y}{\\Delta t}+\\varepsilon\\cdot\\dfrac{\\sqrt{\\Delta x^2+\\Delta y^2}}{\\Delta t}",
       "\\varepsilon\\to0,\\ \\text{fraction bounded}\\ \\Rightarrow\\ \\dfrac{dz}{dt}=f_xx'+f_yy'"
      ],
-     "say": "The proof divides the differentiability formula by the time step. The main terms become the chain rule, and the error is a vanishing epsilon times a bounded fraction, so it disappears."
+     "say": "Near a point, the surface is a flat sheet. So the change in height is one slope times one step, plus the other slope times the other. Divide by the time, and you've got it. What's left over vanishes.",
+     "h": "Why you add"
     },
     {
      "kind": "list",
@@ -2382,7 +2746,8 @@
       "$\\frac{\\partial z}{\\partial s}=\\frac{\\partial z}{\\partial x}\\frac{\\partial x}{\\partial s}+\\frac{\\partial z}{\\partial y}\\frac{\\partial y}{\\partial s}$",
       "one product for each path from $z$ down to $s$"
      ],
-     "say": "With two parameters, draw a tree: z at the top, then x and y, then s and t. The partial of z with respect to s is a sum over all paths down to s, multiplying along each path."
+     "say": "If it gets complicated, draw a tree. z at the top. x and y under it. s and t under them. To get from z to s, follow every path down. Multiply along a path, and add the paths up.",
+     "h": "Draw a tree"
     },
     {
      "kind": "equation",
@@ -2390,7 +2755,8 @@
       "D(\\mathbf f\\circ\\mathbf g)(\\mathbf a)=D\\mathbf f(\\mathbf g(\\mathbf a))\\,D\\mathbf g(\\mathbf a)",
       "\\begin{pmatrix}6&-1\\\\2&3\\end{pmatrix}\\begin{pmatrix}1&1\\\\2&1\\end{pmatrix}=\\begin{pmatrix}4&5\\\\8&5\\end{pmatrix}"
      ],
-     "say": "In general the derivative matrix of a composition is the product of the derivative matrices, outer function on the left. In the worked example the product is four, five, eight, five."
+     "say": "If there are lots of letters, put the slopes in grids, and multiply the grids. It's the same sum. The outside function goes on the left.",
+     "h": "Or multiply grids"
     },
     {
      "kind": "contour",
@@ -2408,7 +2774,8 @@
       "constraint x^3 + y^3 - 6*x*y",
       "point 3 3"
      ],
-     "say": "The folium x cubed plus y cubed equals six x y is the zero level curve of F. At the marked point three, three, its slope is minus F x over F y, which is minus one."
+     "say": "This curve crosses itself, so you can't solve for y. But you can still find its slope. It's minus F x over F y. At three, three, that's minus one.",
+     "h": "A loopy curve"
     },
     {
      "kind": "equation",
@@ -2417,7 +2784,8 @@
       "F(x,y,z)=0,\\ F_z\\neq0\\ \\Rightarrow\\ \\dfrac{\\partial z}{\\partial x}=-\\dfrac{F_x}{F_z}",
       "x^2+2y^2+3z^2+xyz=7:\\quad z_x=-\\tfrac37,\\ z_y=-\\tfrac57"
      ],
-     "say": "The implicit function theorem says that when the partial derivative in the dependent variable is not zero, the equation really defines a function, and the chain rule gives its derivatives."
+     "say": "It's the chain rule. F stays at nought, so its change is nought. Solve for dy by dx. It works as long as F y isn't nought. In three dimensions, it's just the same.",
+     "h": "Where that comes from"
     },
     {
      "kind": "equation",
@@ -2426,7 +2794,8 @@
       "u_\\theta=-ru_x\\sin\\theta+ru_y\\cos\\theta",
       "u_{xx}+u_{yy}=u_{rr}+\\tfrac1ru_r+\\tfrac1{r^2}u_{\\theta\\theta}"
      ],
-     "say": "In polar coordinates the chain rule gives u r and u theta from u x and u y. Applied twice, it turns the Laplacian into u r r, plus u r over r, plus u theta theta over r squared."
+     "say": "This is a famous one, and it's a bit of a slog. You change x and y for r and theta, using the chain rule twice. If you ever study drums or heat, you'll be glad somebody's done it.",
+     "h": "Into polar"
     },
     {
      "kind": "equation",
@@ -2435,7 +2804,8 @@
       "g'(t)=xf_x(tx,ty)+yf_y(tx,ty)=nt^{n-1}f(x,y)",
       "t=1:\\quad xf_x+yf_y=nf"
      ],
-     "say": "Euler's theorem: differentiate f of t x, t y in two ways, by the chain rule and by homogeneity, then set t equal to one. The result is x f x plus y f y equals n f."
+     "say": "Here's a neat one. Suppose doubling everything makes the answer eight times bigger. That's degree three. Differentiate it in two ways, put t equal to one, and Euler's theorem falls out.",
+     "h": "Scaling up"
     },
     {
      "kind": "surface",
@@ -2453,7 +2823,8 @@
       "slice x=0",
       "point 0.5 0.5"
      ],
-     "say": "A warning. Both slices of x squared y over x squared plus y squared through the origin are flat, so both partials there are zero. But the marked point above the diagonal is at height one quarter."
+     "say": "Now a warning. This surface is flat along both axes. So both slopes at the origin are nought. The chain rule says you won't go up at all.",
+     "h": "When it lets you down"
     },
     {
      "kind": "equation",
@@ -2462,7 +2833,8 @@
       "f_x(0,0)\\cdot1+f_y(0,0)\\cdot1=0\\neq\\dfrac12",
       "\\text{the chain rule needs } f \\text{ differentiable}"
      ],
-     "say": "Along the diagonal the function is t over two, with rate one half, but the chain rule formula would give zero. The function is not differentiable at the origin, so the chain rule does not apply."
+     "say": "But walk along the diagonal, and you do go up. By a half for every step. So the chain rule's wrong here. No, it's not wrong. You weren't allowed to use it, because there's no flat sheet.",
+     "h": "But you do"
     },
     {
      "kind": "steps",
@@ -2473,7 +2845,8 @@
       "Implicit: $-F_x/F_y$ when $F_y\\neq0$",
       "Check the outer function is differentiable"
      ],
-     "say": "The method: draw the tree, multiply along each path and add, or multiply Jacobian matrices. Use minus F x over F y for implicit curves, and always check that the outer function is differentiable."
+     "say": "Draw the tree. Multiply along each path. Add up the paths. For a curve you can't solve, it's minus F x over F y. And make sure the outside function really is differentiable.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2485,7 +2858,7 @@
      "kind": "title",
      "title": "Directional derivatives and the gradient",
      "sub": "Which way is up, and how steep?",
-     "say": "Partial derivatives only measure slopes due east and due north. Today we measure the slope in every direction, and find one vector, the gradient, that knows all of them."
+     "say": "You're on a hill in thick fog. You can't see the top, but you can feel the slope under your feet. Which way do you go to climb quickest? There's an arrow that tells you."
     },
     {
      "kind": "equation",
@@ -2494,7 +2867,8 @@
       "\\lvert\\mathbf u\\rvert=1",
       "D_{\\mathbf i}f=f_x,\\qquad D_{\\mathbf j}f=f_y"
      ],
-     "say": "Step a distance h from the point in the direction of a unit vector u, and divide the change in f by h. The limit is the directional derivative. Along i and j it gives the partial derivatives."
+     "say": "So far we've only gone east and north. Now go any way you like. Take a tiny step that way, and see how much the height changes. The arrow for your direction has to be one long, or you're measuring steps, not slope.",
+     "h": "Any direction"
     },
     {
      "kind": "surface",
@@ -2512,7 +2886,8 @@
       "slice x=1",
       "slice y=1"
      ],
-     "say": "Here is a hill, z equals four minus half x squared minus y squared. The two slices through the point one, one have slopes minus one along x and minus two along y: the partial derivatives."
+     "say": "Here's our hill, and we're standing at one, one. East, it goes down by one. North, it goes down by two. What about all the ways in between? Do we have to measure every one?",
+     "h": "Two we know"
     },
     {
      "kind": "equation",
@@ -2521,7 +2896,20 @@
       "\\nabla f(1,1)=\\langle -1,-2\\rangle",
       "\\mathbf u=\\langle 0.6,-0.8\\rangle:\\quad D_{\\mathbf u}f=-0.6+1.6=1"
      ],
-     "say": "For a differentiable function every directional slope is a dot product with the gradient. At one, one, walking in the direction zero point six, minus zero point eight, the hill rises at rate one."
+     "say": "No. Put the two slopes into an arrow, and call it the gradient. To get the slope any way you like, dot it with your direction. This way, it's going up, by one.",
+     "h": "Two numbers are enough"
+    },
+    {
+     "k": "q",
+     "q": "$f=x^2y$ at $(1,2)$, in the direction $\\langle\\tfrac35,\\tfrac45\\rangle$. Find the slope.",
+     "qn": "f is x squared y. At one, two, find the slope in the direction three fifths, four fifths.",
+     "a": "$\\tfrac{16}5$",
+     "m": 1,
+     "w": [
+      "$\\nabla f=\\langle2xy,x^2\\rangle=\\langle4,1\\rangle$",
+      "$\\tfrac{12}5+\\tfrac45$"
+     ],
+     "an": "It's sixteen fifths. The gradient there is four, one. Dot that with three fifths, four fifths."
     },
     {
      "kind": "surface",
@@ -2538,7 +2926,8 @@
       "point 1 1",
       "gradient 1 1"
      ],
-     "say": "The gold arrow on the floor below the point one, one is the gradient, minus one, minus two. It points in the steepest uphill direction, and the steepest slope is its length, root five."
+     "say": "That gold arrow on the floor is the gradient. It isn't pointing at the top of the hill. It's pointing the steepest way from where you are. And its length tells you how steep.",
+     "h": "It points straight up"
     },
     {
      "kind": "equation",
@@ -2548,7 +2937,8 @@
       "\\theta=\\tfrac{\\pi}{2}:\\ \\text{rate } 0",
       "\\theta=\\pi:\\ \\text{smallest rate } -\\lvert\\nabla f\\rvert"
      ],
-     "say": "Write the dot product with the angle between the gradient and u. The rate is largest, the length of the gradient, along the gradient, zero at right angles to it, and most negative straight opposite."
+     "say": "Why's that the steepest? Because a dot product has a cosine in it. It's biggest when you go the same way as the arrow. At right angles, it's nought. You're walking level. And backwards is the quickest way down.",
+     "h": "Why the steepest?"
     },
     {
      "kind": "contour",
@@ -2565,7 +2955,8 @@
      "show": [
       "gradients"
      ],
-     "say": "On the contour map the same hill becomes nested ellipses. Every gradient arrow crosses the level curves at right angles and points towards higher values, inwards to the summit."
+     "say": "Here's the map, with lots of gradient arrows. See how each one goes straight across the rings? It's always at right angles. Water would run down exactly the other way.",
+     "h": "On the map"
     },
     {
      "kind": "contour",
@@ -2583,7 +2974,8 @@
       "point 1 1",
       "gradient 1 1"
      ],
-     "say": "At the point one, one the function has the value two point five. The gradient there, minus one, minus two, is perpendicular to the level curve through that point."
+     "say": "At one, one, here's the arrow, and here's the ring we're on. If you walk along the ring, you stay at the same height.",
+     "h": "At our point"
     },
     {
      "kind": "equation",
@@ -2592,7 +2984,8 @@
       "\\frac{d}{dt}f(\\mathbf r(t))=\\nabla f(\\mathbf r(t))\\cdot\\mathbf r'(t)=0",
       "\\nabla f(P)\\perp\\mathbf r'(t_0)"
      ],
-     "say": "Why perpendicular? A curve in the level set keeps f constant. Differentiating with the chain rule gives the gradient dotted with the velocity equal to zero, for every such curve."
+     "say": "Walk along a ring, and your height doesn't change. So the slope's nought. But the slope is gradient dot velocity. If that's nought, they're at right angles. That's the whole proof.",
+     "h": "Why right angles?"
     },
     {
      "kind": "surface",
@@ -2609,7 +3002,8 @@
       "point 1 1",
       "tangentplane 1 1"
      ],
-     "say": "The upper half of the ellipsoid x squared plus two y squared plus three z squared equals six, with its tangent plane at the point one, one, one."
+     "say": "It works for surfaces too. This is part of an egg shape. The gradient sticks straight out of it. So it's exactly what you need for the flat sheet that touches it.",
+     "h": "In three dimensions"
     },
     {
      "kind": "equation",
@@ -2619,7 +3013,8 @@
       "x+2y+3z=6",
       "\\mathbf r(t)=\\langle 1+2t,\\,1+4t,\\,1+6t\\rangle"
      ],
-     "say": "The gradient of F at one, one, one is two, four, six. It is the normal, so the tangent plane is x plus two y plus three z equals six, and the normal line runs along it."
+     "say": "The gradient at one, one, one is two, four, six. Those are the numbers in front of x, y and z. Put the point in, and you're finished. You didn't have to solve for z at all.",
+     "h": "A very quick plane"
     },
     {
      "kind": "steps",
@@ -2630,7 +3025,8 @@
       "Steepest rate: $\\lvert\\nabla f\\rvert$, along $\\nabla f$",
       "Level sets: $\\nabla F$ is the normal"
      ],
-     "say": "The toolkit: compute the gradient, turn the direction into a unit vector, take the dot product. The steepest rate is the gradient's length, and the gradient is normal to every level set."
+     "say": "Find the gradient. Make your direction one long. Dot them. The steepest way is along the gradient, and its length is how steep. And it's always at right angles to the rings.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2642,7 +3038,7 @@
      "kind": "title",
      "title": "Maxima and minima",
      "sub": "Peaks, pits and passes",
-     "say": "Where is a function of two variables largest or smallest? We find the level points, sort peaks from pits from passes, and then hunt on closed regions, boundary included."
+     "say": "You're looking for the highest place in a park. It might be the top of a hill. It might be somewhere along the fence. If you forget the fence, you could get it wrong. Let's do it properly."
     },
     {
      "kind": "surface",
@@ -2659,7 +3055,8 @@
       "point 0 0",
       "tangentplane 0 0"
      ],
-     "say": "The paraboloid z equals x squared plus y squared has its lowest point at the origin. The tangent plane there is horizontal: both partial derivatives are zero."
+     "say": "At the very bottom of a bowl, it's level. So the flat sheet there is horizontal. Both slopes are nought. That's where to start looking.",
+     "h": "The bottom of a bowl"
     },
     {
      "kind": "surface",
@@ -2676,7 +3073,8 @@
       "point 0 0",
       "tangentplane 0 0"
      ],
-     "say": "A horizontal tangent plane does not guarantee an extremum. On the saddle z equals x squared minus y squared the origin is critical, but the surface rises along x and falls along y."
+     "say": "But the middle of a saddle is level as well. And it isn't the top, and it isn't the bottom. So being level just makes it a suspect. You still have to find out.",
+     "h": "Level isn't enough"
     },
     {
      "kind": "equation",
@@ -2686,7 +3084,8 @@
       "\\text{likewise } f_y(a,b)=0",
       "\\nabla f(a,b)=\\mathbf 0"
      ],
-     "say": "Fermat's theorem: restrict f to the horizontal line through an interior extremum. The one-variable function has an extremum there, so its derivative, the partial derivative, is zero. Do the same for y."
+     "say": "Why does the top have to be level? Because if you were at the top, and it sloped at all, you could take one step and be higher. So then you weren't at the top.",
+     "h": "Why it must be level"
     },
     {
      "kind": "equation",
@@ -2696,7 +3095,8 @@
       "D>0,\\ f_{xx}<0:\\ \\text{local max}",
       "D<0:\\ \\text{saddle};\\quad D=0:\\ \\text{no information}"
      ],
-     "say": "The second derivative test uses the determinant of the Hessian. Positive D means a bowl, up or down according to the sign of f x x. Negative D means a saddle. Zero means the test is silent."
+     "say": "So work out this number, D. If it's negative, it's a saddle. If it's positive, it's a top or a bottom, and f x x tells you which. Positive, like a smile, is a bottom. And if D's nought, you know nothing.",
+     "h": "The test"
     },
     {
      "kind": "surface",
@@ -2717,7 +3117,20 @@
       "point 0 0",
       "point 1 1"
      ],
-     "say": "The surface z equals x cubed plus y cubed minus three x y has two critical points: a saddle at the origin, where D is minus nine, and a local minimum at one, one."
+     "say": "Here's one with two suspects. At the origin, D is minus nine, so that's a saddle. At one, one, it's positive, and it curves up. So that's a low point.",
+     "h": "Two suspects"
+    },
+    {
+     "k": "q",
+     "q": "Classify the critical point of $f=x^2+3xy+y^2$ at the origin.",
+     "qn": "What kind of critical point does x squared plus three x y plus y squared have at the origin?",
+     "a": "A saddle",
+     "m": 1,
+     "w": [
+      "$f_{xx}=2,\\ f_{yy}=2,\\ f_{xy}=3$",
+      "$D=4-9=-5$"
+     ],
+     "an": "It's a saddle. D is two times two, minus three squared, which is minus five."
     },
     {
      "kind": "contour",
@@ -2736,7 +3149,8 @@
       "point 1 1",
       "gradients"
      ],
-     "say": "On the contour map the value at the origin is zero and at one, one it is minus one. Around the minimum every gradient arrow points away from it, uphill in all directions."
+     "say": "On the map, round the low point, all the arrows point away. So everywhere is uphill from there. At the origin, some point in, and some point out.",
+     "h": "On the map"
     },
     {
      "kind": "surface",
@@ -2752,7 +3166,8 @@
      "show": [
       "point 0 0"
      ],
-     "say": "Here D is zero at the origin and the test says nothing. The surface x to the fourth minus y to the fourth is very flat there, yet it is still a saddle: up along x, down along y."
+     "say": "Here D is nought. So the test can't help. But you can just think. Along x, it goes up. Along y, it goes down. So it's a saddle. Sometimes looking is better than a formula.",
+     "h": "When the test gives up"
     },
     {
      "kind": "steps",
@@ -2763,7 +3178,8 @@
       "Include the corners",
       "Compare all the values"
      ],
-     "say": "On a closed bounded region a continuous function has a largest and smallest value. Find interior critical points, solve the boundary as one-variable problems, keep the corners, and compare."
+     "say": "If there's a fence, do the inside first. Then walk along the fence, one side at a time. Each side's an ordinary problem with one letter. Don't forget the corners. Then compare all the heights.",
+     "h": "Now the fence"
     },
     {
      "kind": "contour",
@@ -2781,7 +3197,8 @@
       "point 2 1",
       "point 0 3"
      ],
-     "say": "On the square from zero to three, the minimum, minus three, is at the interior critical point two, one. The maximum, nine, is on the boundary, at the corner zero, three."
+     "say": "On this square, the lowest is inside, at two, one. It's minus three. But the highest is right in the corner. It's nine. If you'd only looked for level places, you'd have missed it.",
+     "h": "A square"
     },
     {
      "kind": "equation",
@@ -2791,7 +3208,8 @@
       "(0,1),(1,3),(2,4),(3,4):\\ 14m+6b=23,\\ 6m+4b=12",
       "m=1,\\quad b=1.5"
      ],
-     "say": "Least squares: choose the slope m and intercept b that make the sum of squared errors smallest. Setting both partials to zero gives the normal equations; for our four points, m is one and b one point five."
+     "say": "Here's a really useful one. You've got some points, and you want the line that fits them best. How wrong is a line? Square the gaps, and add them. Now make that as small as you can. Two slopes, set to nought.",
+     "h": "The best line"
     },
     {
      "kind": "surface",
@@ -2807,7 +3225,8 @@
      "show": [
       "point 1 1.5"
      ],
-     "say": "Here is the error S drawn as a surface over the plane of slope m and intercept b. It is a bowl with a single lowest point, at slope one and intercept one point five."
+     "say": "Every point on this floor is a different line. The height is how wrong it is. And it's a bowl, so there's only one lowest place. That's what your calculator does when it finds a line of best fit.",
+     "h": "A bowl of lines"
     },
     {
      "kind": "compare",
@@ -2827,7 +3246,8 @@
        "boundary and corners, then compare"
       ]
      },
-     "say": "Two jobs, two tools. Locally, a zero gradient gives candidates and the Hessian classifies them. Globally, on a closed bounded region, compare interior critical values with the boundary."
+     "say": "Set both slopes to nought. Use D to sort them out. If D's nought, look for yourself. And if there's an edge, check the edge and the corners as well. Then compare.",
+     "h": "What to remember"
     }
    ]
   },
@@ -2839,7 +3259,7 @@
      "kind": "title",
      "title": "Lagrange multipliers",
      "sub": "Optimising with a constraint",
-     "say": "Often we may not go anywhere we like: we must stay on a curve or a surface. Lagrange multipliers find the largest and smallest values of a function along a constraint."
+     "say": "You're walking on a path across a hill, and you mustn't leave the path. Where on the path are you highest? It probably isn't the top of the hill. So how do you find it?"
     },
     {
      "kind": "contour",
@@ -2856,7 +3276,8 @@
      "show": [
       "constraint x^2 + y^2 - 1"
      ],
-     "say": "The level curves of f equals x squared plus x y plus y squared are tilted ellipses. The gold curve is the constraint, the unit circle. We want the extreme values of f along it."
+     "say": "Here's a map. The gold circle's the path. As you walk round, you keep crossing the rings, going up, and then down. We want the highest point on the circle.",
+     "h": "A path on a map"
     },
     {
      "kind": "contour",
@@ -2875,7 +3296,8 @@
       "point 0.7071 0.7071",
       "gradient 0.7071 0.7071"
      ],
-     "say": "At the point one over root two, one over root two, f equals one point five. The level curve there touches the circle, and the gradient points straight out, along the circle's normal."
+     "say": "Here's the highest one. Look at the ring there. It doesn't cross the path. It only just touches it. If it crossed, you could go a little further and get higher.",
+     "h": "Just touching"
     },
     {
      "kind": "equation",
@@ -2885,7 +3307,8 @@
       "x+2y=2\\lambda y",
       "x^2+y^2=1"
      ],
-     "say": "Tangent curves have parallel normals, so the gradient of f is a multiple lambda of the gradient of g. With the constraint that makes three equations in x, y and lambda."
+     "say": "If two curves just touch, their arrows point the same way. So the gradient of f is some number times the gradient of g. Call that number lambda. And don't leave out the last equation, the path itself.",
+     "h": "So the arrows line up"
     },
     {
      "kind": "equation",
@@ -2894,7 +3317,8 @@
       "y=x:\\ \\lambda=\\tfrac32,\\ f=\\tfrac32",
       "y=-x:\\ \\lambda=\\tfrac12,\\ f=\\tfrac12"
      ],
-     "say": "Subtracting and adding the first two equations splits the problem into cases. Along y equals x, f is three halves, the maximum. Along y equals minus x, f is one half, the minimum."
+     "say": "Now it's just algebra. Subtract the two, and add the two. Either x equals y, or x equals minus y. The first one gives you one and a half. The other gives a half. So that's the highest and the lowest.",
+     "h": "Solve it"
     },
     {
      "kind": "contour",
@@ -2912,7 +3336,8 @@
       "constraint x^2 + y^2 - 1",
       "point 0.7071 -0.7071"
      ],
-     "say": "At one over root two, minus one over root two, the value is one half, the minimum on the circle. Here the circle touches the level ellipse of value one half, which lies inside it."
+     "say": "Here's the lowest one. The ring just touches the path again, but this time from the inside.",
+     "h": "The lowest"
     },
     {
      "kind": "contour",
@@ -2930,7 +3355,20 @@
       "constraint x^2 + 4*y^2 - 8",
       "point 2 1"
      ],
-     "say": "Now f equals x y on the ellipse x squared plus four y squared equals eight. The maximum, two, occurs at the point two, one, where the hyperbola x y equals two just touches the ellipse."
+     "say": "Make x y as big as you can, on this ellipse. The rings of x y are these curves. Slide outwards until one just touches. It's at two, one, and x y is two.",
+     "h": "Another one"
+    },
+    {
+     "k": "q",
+     "q": "Find the largest value of $x+y$ on the circle $x^2+y^2=8$.",
+     "qn": "Find the largest value of x plus y, on the circle x squared plus y squared equals eight.",
+     "a": "$4$",
+     "m": 1,
+     "w": [
+      "$1=2\\lambda x,\\ 1=2\\lambda y\\Rightarrow x=y$",
+      "$2x^2=8$"
+     ],
+     "an": "It's four, at two, two. The gradients line up when x equals y."
     },
     {
      "kind": "steps",
@@ -2941,7 +3379,8 @@
       "Evaluate $f$ at every candidate",
       "Closed and bounded: largest is the max"
      ],
-     "say": "The method: write the equations, solve them carefully by cases, add any points where the gradient of g vanishes, evaluate f at every candidate, and compare."
+     "say": "So write down the equations. Solve them, but don't divide by something that might be nought. That's how answers get lost. Then put every point back in, and see which is biggest.",
+     "h": "The method"
     },
     {
      "kind": "space",
@@ -2955,7 +3394,8 @@
      "show": [
       "tangent 3.6052"
      ],
-     "say": "With two constraints, the plane x plus y plus z equals one cuts the cylinder in this ellipse. At t about three point six zero five, the tangent marks where x plus two y plus three z is largest."
+     "say": "What if you've got to obey two rules at once? Say, stay on a tube, and stay on a flat sheet. Then you're on this tilted ring. Where on it is this biggest?",
+     "h": "Two rules at once"
     },
     {
      "kind": "equation",
@@ -2965,7 +3405,8 @@
       "\\lambda=3,\\ \\mu=\\pm\\tfrac{\\sqrt5}{2}",
       "f_{\\max}=3+\\sqrt5,\\quad f_{\\min}=3-\\sqrt5"
      ],
-     "say": "The gradient of f must lie in the plane of the two normals. Solving gives lambda three and mu plus or minus root five over two, so the extremes are three plus and minus root five."
+     "say": "With two rules, you need two numbers. The gradient of f is some of one, plus some of the other. You solve it the same way. The biggest is three plus root five.",
+     "h": "Two multipliers"
     },
     {
      "kind": "equation",
@@ -2975,7 +3416,8 @@
       "g(P(k))=k\\ \\Rightarrow\\ \\nabla g\\cdot P'(k)=1",
       "M'(k)=\\lambda"
      ],
-     "say": "What is lambda? Let M of k be the best value when the constraint level is k. The chain rule and the constraint show that M prime of k equals lambda: the multiplier is a rate."
+     "say": "People often throw lambda away. Don't. It tells you how much better you'd do if the rule was relaxed a little. If g is your budget, lambda's how much one more dollar would be worth to you.",
+     "h": "What's lambda for?"
     },
     {
      "kind": "contour",
@@ -2993,7 +3435,8 @@
       "constraint y^2 - x^3",
       "point 0 0"
      ],
-     "say": "A warning. Minimise x on the cusp y squared equals x cubed. The minimum, zero, is at the sharp point at the origin, where the gradient of g is zero, so Lagrange's equations miss it."
+     "say": "Here's one that catches people. We want the furthest left that you can go on this curve. It's the sharp point. But the gradient of g is nought there, so the method never finds it. Always check for that.",
+     "h": "A warning"
     },
     {
      "kind": "compare",
@@ -3013,7 +3456,8 @@
        "$\\nabla f$ in the plane of the normals"
       ]
      },
-     "say": "One constraint: the gradients are parallel, provided the constraint's gradient is not zero. Two constraints: the gradient of f lies in the plane of the two normals, provided they are not parallel."
+     "say": "One rule, one lambda. Two rules, two of them. The curves touch, so the gradients line up. Solve carefully. Check the places where the gradient of g is nought. And compare them all.",
+     "h": "What to remember"
     }
    ]
   }

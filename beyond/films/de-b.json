@@ -1,0 +1,1627 @@
+{
+ "part": "de-b",
+ "films": [
+  {
+   "lecture": "de-3-1",
+   "title": "From order to chaos",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "From order to chaos",
+     "sub": "One short rule, and what comes out of it",
+     "items": [
+      {
+       "t": "orbit",
+       "r": 3.9,
+       "n": 40,
+       "w": 300,
+       "hh": 220,
+       "cx": 765,
+       "cy": 300,
+       "lab": 0,
+       "go": 1,
+       "dur": 10,
+       "lx": " "
+      }
+     ],
+     "say": "Take a number between nought and one. Multiply it by one minus itself. Then by three point nine. Now do it again, and again. You'd think that such a tiny rule must be boring. But nobody on earth can tell you what the hundredth number looks like without doing all the steps."
+    },
+    {
+     "kind": "la",
+     "h": "A summer of beetles",
+     "side": [
+      "$x_{n+1}=r\\,x_n(1-x_n)$",
+      "Few: they grow",
+      "Many: they starve"
+     ],
+     "items": [
+      {
+       "t": "cobweb",
+       "r": 3.2,
+       "n": 0,
+       "w": 320,
+       "cx": 300,
+       "cy": 305
+      }
+     ],
+     "sat": [
+      1,
+      1.4,
+      2
+     ],
+     "say": "Think of beetles on an island. If there are few, they multiply. If there are too many, they eat everything, and next year most of them are gone. So next year's number is a hill. Low at both ends, and high in the middle. And r says how good the island is."
+    },
+    {
+     "kind": "la",
+     "h": "Walk along the years",
+     "side": [
+      "Up or down: to the curve",
+      "Across: to $y=x$",
+      "It rests at $1-\\frac1r$"
+     ],
+     "items": [
+      {
+       "t": "cobweb",
+       "r": 2.8,
+       "x0": 0.12,
+       "n": 16,
+       "w": 320,
+       "cx": 300,
+       "cy": 305,
+       "go": 1,
+       "dur": 13
+      }
+     ],
+     "sat": [
+      1,
+      3,
+      6
+     ],
+     "say": "Here's how to read it. From this year, go up to the curve. That's next year. Now go across to the diagonal, and next year becomes this year. Up, across, up, across. And look, it winds into the place where the two lines cross. The beetles have settled."
+    },
+    {
+     "k": "q",
+     "q": "The slope at the crossing is $-0.8$. Does it settle there?",
+     "qn": "At the crossing, the curve has the slope minus nought point eight. Does it settle there?",
+     "o": [
+      "Yes",
+      "No, the slope is negative",
+      "You cannot know"
+     ],
+     "c": 0,
+     "a": "Yes",
+     "w": [
+      "Each step multiplies the error by $-0.8$",
+      "Smaller each time"
+     ],
+     "an": "Yes. Each year, the error's multiplied by the slope. Minus nought point eight changes the side, but it makes the error smaller. So it winds in. Only the size counts, and it must be less than one."
+    },
+    {
+     "kind": "la",
+     "h": "Then it splits",
+     "side": [
+      "$r<3$: one value",
+      "$r=3.2$: two values, $0.51$ and $0.80$"
+     ],
+     "items": [
+      {
+       "t": "orbit",
+       "seq": [
+        {
+         "r": 2.8
+        },
+        {
+         "r": 3.2,
+         "at": 1
+        }
+       ],
+       "n": 30,
+       "w": 500,
+       "hh": 300,
+       "cx": 300,
+       "cy": 300,
+       "dur": 5
+      }
+     ],
+     "sat": [
+      0,
+      3
+     ],
+     "say": "Now make the island better, a little above three. The slope gets steeper than one, and the crossing can't hold them any more. So they jump. A good year, a bad year, a good year, a bad year. For ever. The period's now two."
+    },
+    {
+     "kind": "la",
+     "h": "Two, four, eight, chaos",
+     "side": [
+      "$3$",
+      "$3.449$",
+      "$3.544$",
+      "$3.57$"
+     ],
+     "items": [
+      {
+       "t": "bif",
+       "r": [
+        2.6,
+        4
+       ],
+       "w": 500,
+       "hh": 330,
+       "cx": 300,
+       "cy": 305,
+       "go": 1,
+       "dur": 10,
+       "marks": [
+        {
+         "r": 3,
+         "lab": "2",
+         "at": 2
+        },
+        {
+         "r": 3.449,
+         "lab": "4",
+         "at": 3,
+         "dx": -4
+        },
+        {
+         "r": 3.57,
+         "lab": "chaos",
+         "col": "rose",
+         "at": 4,
+         "dx": 28
+        }
+       ]
+      }
+     ],
+     "sat": [
+      2,
+      3,
+      3.5,
+      4
+     ],
+     "say": "Let's draw what's left in the end, for every r. One line. At three it splits into two. Then into four, and eight, and faster and faster. And here, at about three point five seven, all order breaks. What comes after that is a cloud. This is chaos."
+    },
+    {
+     "k": "q",
+     "q": "In the cloud there are clean gaps. What lives there?",
+     "qn": "In the middle of the cloud there are clean gaps. What do you think lives in there?",
+     "o": [
+      "Nothing",
+      "A short cycle, for example of three years",
+      "The computer made a mistake"
+     ],
+     "c": 1,
+     "a": "A short cycle, for example of three years",
+     "w": [
+      "$r=3.84$: period $3$",
+      "Then it doubles again: $6$, $12$, …"
+     ],
+     "an": "Short cycles. In the biggest gap, the same three numbers repeat. And at the end of it, they split into six, then twelve, and then it's chaos again. There's order inside the chaos, and chaos inside the order."
+    },
+    {
+     "kind": "la",
+     "h": "Nearly the same is not the same",
+     "side": [
+      "Start: $0.2000$ and $0.2001$",
+      "Small errors grow and grow"
+     ],
+     "items": [
+      {
+       "t": "orbit",
+       "r": 3.9,
+       "two": 0.0001,
+       "n": 36,
+       "w": 500,
+       "hh": 300,
+       "cx": 300,
+       "cy": 300,
+       "go": 1,
+       "dur": 11
+      }
+     ],
+     "sat": [
+      1,
+      3
+     ],
+     "say": "Two islands. They start with nearly the same number of beetles, one in ten thousand apart. For ten years you can't see any difference. And then, suddenly, they've got nothing to do with each other. Not because of luck. There's no luck in the rule at all."
+    },
+    {
+     "k": "q",
+     "q": "Errors double every year. You measure a thousand times better. How much longer can you forecast?",
+     "qn": "The error doubles every year. Now you measure a thousand times more exactly. How much longer can you see into the future?",
+     "o": [
+      "A thousand times longer",
+      "Twice as long",
+      "Ten years longer"
+     ],
+     "c": 2,
+     "a": "Ten years longer",
+     "w": [
+      "$2^{10}\\approx1000$"
+     ],
+     "an": "Only ten years longer. Because ten doublings already eat up a factor of a thousand. That's the bitter truth about chaos. You pay a thousand times more, and you get ten more years."
+    },
+    {
+     "kind": "equation",
+     "h": "Where the randomness comes from",
+     "lines": [
+      "x=\\sin^2\\theta:\\quad\\theta\\to2\\theta",
+      "0.1011001\\ldots\\to0.011001\\ldots"
+     ],
+     "say": "For r equal to four, there's a secret. In the right variable, each step just doubles an angle. Write the angle with noughts and ones, and doubling moves everything one place forward. So the far away digits, the ones you never measured, come to the front. That's where the surprise was hiding."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Size of the slope below $1$: it settles",
+      "$1,2,4,8,\\dots$ and then chaos",
+      "No luck, but no forecast either",
+      "Better data: only a few steps more"
+     ],
+     "say": "So a rule can be short, exact, and still impossible to foresee. First it settles. Then it jumps between two, four, and eight. And then it's chaos. The next time somebody tells you that it's complicated, so it must have a complicated reason, remember the beetles."
+    }
+   ]
+  },
+  {
+   "lecture": "de-3-2",
+   "title": "The butterfly",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "The butterfly",
+     "sub": "How a coffee break changed science",
+     "items": [
+      {
+       "t": "lorenz",
+       "s": 6.6,
+       "T": 40,
+       "cx": 740,
+       "cy": 300,
+       "go": 0,
+       "dur": 17,
+       "starts": [
+        [
+         1,
+         1,
+         1,
+         "gold"
+        ]
+       ]
+      }
+     ],
+     "say": "In nineteen sixty-one, Edward Lorenz ran a small weather model on his computer. He wanted to see one part again. So he typed in the numbers from the printout, and went for a coffee. When he came back, the weather was completely different. What had he done wrong? Nothing."
+    },
+    {
+     "kind": "equation",
+     "h": "Three decimals",
+     "lines": [
+      "0.506127",
+      "0.506"
+     ],
+     "say": "The computer worked with six decimals. The printout only showed three. So he'd typed in a number that was off by less than one part in a thousand. That's like a tiny breath of wind. And after a short while, the whole weather had changed."
+    },
+    {
+     "kind": "la",
+     "h": "Air in a pan",
+     "side": [
+      "$x'=10(y-x)$",
+      "$y'=x(28-z)-y$",
+      "$z'=xy-\\frac83z$"
+     ],
+     "items": [
+      {
+       "t": "lorenz",
+       "s": 8.2,
+       "T": 40,
+       "cx": 300,
+       "cy": 305,
+       "go": 4,
+       "dur": 7,
+       "starts": [
+        [
+         1,
+         1,
+         20,
+         "gold"
+        ]
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      2,
+      3
+     ],
+     "say": "He'd made it as simple as he could. Air that's warmed from below, and turns over in rolls. Only three numbers. How fast it turns, and two for the temperature. Three short equations, and nothing random in them. Now let the dot run."
+    },
+    {
+     "kind": "la",
+     "h": "Left, right, left",
+     "side": [
+      "Wing: one way of turning",
+      "It never repeats",
+      "It never crosses itself"
+     ],
+     "items": [
+      {
+       "t": "lorenz",
+       "s": 8.2,
+       "T": 55,
+       "steps": 5200,
+       "cx": 300,
+       "cy": 305,
+       "go": 0,
+       "dur": 17,
+       "starts": [
+        [
+         -8,
+         -8,
+         24,
+         "gold"
+        ]
+       ]
+      }
+     ],
+     "sat": [
+      0,
+      3,
+      5
+     ],
+     "say": "On this wing, the air turns one way. On the other wing, the other way. It circles a few times here, then it tips over, and circles there. How many times? Seven, then two, then one, then eleven. Nobody has ever found a pattern. There isn't one."
+    },
+    {
+     "k": "q",
+     "q": "In the picture the curve seems to cross itself. Does it?",
+     "qn": "In the picture, the curve seems to cross itself. Does it really?",
+     "o": [
+      "Yes, often",
+      "No, never",
+      "Only at the centre"
+     ],
+     "c": 1,
+     "a": "No, never",
+     "w": [
+      "One point, one direction",
+      "In space it passes over or under"
+     ],
+     "an": "Never. From one point there's only one way to go on. If it came back to the same point, it'd have to repeat for ever. In space, it always just misses itself. That's why it needs three dimensions."
+    },
+    {
+     "kind": "la",
+     "h": "Two butterflies",
+     "side": [
+      "Start: $0.001$ apart",
+      "Distance grows like $e^{0.9t}$"
+     ],
+     "items": [
+      {
+       "t": "lorenz",
+       "s": 8.2,
+       "T": 22,
+       "steps": 4200,
+       "cx": 300,
+       "cy": 305,
+       "go": 0,
+       "dur": 15,
+       "starts": [
+        [
+         1,
+         1,
+         20,
+         "gold"
+        ],
+        [
+         1.001,
+         1,
+         20,
+         "blue"
+        ]
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      6
+     ],
+     "say": "Now two of them. They start one thousandth apart. Gold and blue, and you only see one, because they lie on top of each other. Wait. Still together. Still together. There! One goes left, and the other goes right. From now on, they're strangers."
+    },
+    {
+     "k": "q",
+     "q": "Your start is a thousand times more exact. How much longer is the forecast?",
+     "qn": "You make the start a thousand times more exact. How much longer does your forecast last?",
+     "o": [
+      "A thousand times",
+      "Not even twice as long",
+      "For ever"
+     ],
+     "c": 1,
+     "a": "Not even twice as long",
+     "w": [
+      "$\\frac{\\ln20000}{0.9}\\approx11$",
+      "$\\frac{\\ln(2\\cdot10^7)}{0.9}\\approx19$"
+     ],
+     "an": "Not even twice as long. About nineteen units of time, instead of eleven. Each new digit buys you the same small piece of future. For the real weather, people think the limit's around two weeks. More satellites won't change that much."
+    },
+    {
+     "kind": "la",
+     "h": "Everything shrinks",
+     "side": [
+      "Stretch: neighbours part",
+      "Fold: nobody leaves",
+      "Volume: down to nothing"
+     ],
+     "items": [
+      {
+       "t": "lorenz",
+       "s": 8.2,
+       "T": 9,
+       "steps": 3600,
+       "cx": 300,
+       "cy": 305,
+       "go": 0,
+       "dur": 16,
+       "starts": [
+        [
+         1,
+         1,
+         20,
+         "gold"
+        ],
+        [
+         1.4,
+         1,
+         20,
+         "blue"
+        ],
+        [
+         1,
+         1.5,
+         20,
+         "rose"
+        ],
+        [
+         1.2,
+         1.2,
+         21,
+         "green"
+        ],
+        [
+         0.8,
+         1.1,
+         19.6,
+         "violet"
+        ]
+       ]
+      }
+     ],
+     "sat": [
+      2,
+      5,
+      6
+     ],
+     "say": "Here's something strange. Take a small cloud of starts. Its volume shrinks, very fast. But the points in it still fly apart. How can that be? Think of dough. You roll it out, fold it over, and roll it out again. It stays on the table. But two raisins that were neighbours soon aren't."
+    },
+    {
+     "kind": "compare",
+     "h": "What you can know",
+     "left": {
+      "title": "The path",
+      "items": [
+       "Which wing at time $100$?",
+       "Nobody can say",
+       "That is the weather"
+      ]
+     },
+     "right": {
+      "title": "The shape",
+      "items": [
+       "How often on each wing?",
+       "Easy: half and half",
+       "That is the climate"
+      ]
+     },
+     "say": "So can we know nothing? No, that's wrong too. Nobody can say which wing it's on at time one hundred. But the shape is always the same, whatever the start. One's like the weather on a certain day. The other's like the climate. You can't foresee next year's third of July, but you know it's warmer than January."
+    },
+    {
+     "k": "q",
+     "q": "Does the butterfly in Brazil cause the storm in Texas?",
+     "qn": "So does the butterfly in Brazil cause the storm in Texas?",
+     "o": [
+      "Yes",
+      "No, it only shows what we cannot know",
+      "Only if it is a big one"
+     ],
+     "c": 1,
+     "a": "No, it only shows what we cannot know",
+     "w": [
+      "Every other butterfly matters as much"
+     ],
+     "an": "No. Lorenz never said that. Every other butterfly matters just as much, and so does every breath you take. What he meant is this. If such small things matter, then nobody can foresee the storm."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Exact rules, and still no forecast",
+      "Small errors grow like $e^{\\lambda t}$",
+      "Stretch and fold",
+      "Path: unknown. Shape: known."
+     ],
+     "say": "So there's no luck in these equations, and still no forecast. Because things stretch, and fold, and stretch. But from all that wildness comes a shape, and it's always the same one. Isn't it nice that it looks like a butterfly?"
+    }
+   ]
+  },
+  {
+   "lecture": "de-3-3",
+   "title": "A picture that never ends",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "A picture that never ends",
+     "sub": "Fractals and the Mandelbrot set",
+     "items": [
+      {
+       "t": "mandel",
+       "w": 340,
+       "hh": 280,
+       "cx": 745,
+       "cy": 300,
+       "span": 3.2
+      }
+     ],
+     "say": "How long is the coast of Britain? Measure it with a long ruler, and you get one number. With a shorter ruler, you follow more little bays, and you get more. And with a tiny one, more still. It never settles. Some shapes just don't become simple when you come closer."
+    },
+    {
+     "kind": "equation",
+     "h": "What is a dimension?",
+     "lines": [
+      "\\text{line, 2 times smaller: }2=2^1",
+      "\\text{square: }4=2^2\\qquad\\text{cube: }8=2^3",
+      "N=s^D\\;\\Rightarrow\\;D=\\dfrac{\\ln N}{\\ln s}"
+     ],
+     "say": "Cut a line into pieces half as long, and you need two. For a square, four. For a cube, eight. See the powers? The exponent is the dimension. So we can turn it round. Count the copies, see how small they are, and work out the exponent."
+    },
+    {
+     "kind": "la",
+     "h": "Between a line and a plane",
+     "side": [
+      "Four copies, $3$ times smaller",
+      "$D=\\dfrac{\\ln4}{\\ln3}\\approx1.26$"
+     ],
+     "items": [
+      {
+       "t": "koch",
+       "w": 510,
+       "cx": 300,
+       "cy": 320,
+       "seq": [
+        {
+         "n": 0
+        },
+        {
+         "n": 1,
+         "at": 1
+        },
+        {
+         "n": 2,
+         "at": 2
+        },
+        {
+         "n": 3,
+         "at": 3
+        },
+        {
+         "n": 4,
+         "at": 3.7
+        },
+        {
+         "n": 5,
+         "at": 4.4
+        }
+       ]
+      }
+     ],
+     "sat": [
+      4,
+      5
+     ],
+     "say": "Take a line. Put a bump on it, so three pieces become four. Do the same with every piece. And again. Four copies, each three times smaller. The dimension comes out as one point two six. It's more than a line, and less than a surface."
+    },
+    {
+     "k": "q",
+     "q": "A shape is made of $3$ copies, each half as big. Its dimension is",
+     "qn": "A shape's made of three copies of itself, each half as big. What's its dimension?",
+     "o": [
+      "$1.5$",
+      "$\\dfrac{\\ln3}{\\ln2}\\approx1.58$",
+      "$2$"
+     ],
+     "c": 1,
+     "a": "$\\dfrac{\\ln3}{\\ln2}\\approx1.58$",
+     "w": [
+      "Line: $2$ copies. Square: $4$.",
+      "$3$ is in between"
+     ],
+     "an": "About one point five eight. A line would give two copies, and a square would give four. With three, you're in between. It isn't one and a half, because it's an exponent, and not an average."
+    },
+    {
+     "kind": "equation",
+     "h": "The shortest recipe",
+     "lines": [
+      "z\\to z^2+c",
+      "c=1:\\quad0,\\;1,\\;2,\\;5,\\;26,\\ldots",
+      "c=-1:\\quad0,\\;-1,\\;0,\\;-1,\\ldots"
+     ],
+     "say": "And now the most famous fractal of all. Pick a number c. Start at nought. Square, and add c. Again and again. With one, it runs away to infinity. With minus one, it jumps to and fro, and stays. So each c is either in, or out. That's the entire rule."
+    },
+    {
+     "kind": "la",
+     "h": "Colour the plane",
+     "side": [
+      "Black: stays for ever",
+      "Colour: how fast it leaves"
+     ],
+     "items": [
+      {
+       "t": "mandel",
+       "w": 480,
+       "hh": 360,
+       "cx": 300,
+       "cy": 305,
+       "span": 3.3
+      }
+     ],
+     "sat": [
+      1,
+      2
+     ],
+     "say": "Do that for every point of the plane, with complex numbers. Black means it stays. The colours show how fast it runs away. Nobody drew this. Nobody planned it. It was already in there, in square and add."
+    },
+    {
+     "k": "q",
+     "q": "When can the computer stop, and say, this one is out?",
+     "qn": "When can the computer stop, and be sure that a point's out?",
+     "o": [
+      "When $|z|>2$",
+      "After $100$ steps",
+      "When $z$ is negative"
+     ],
+     "c": 0,
+     "a": "When $|z|>2$",
+     "w": [
+      "Then $|z^2+c|>|z|$",
+      "It grows every time"
+     ],
+     "an": "As soon as z is further than two from the middle. From there, squaring always beats adding, so it can only grow. But it doesn't work the other way. If a point hasn't left after a thousand steps, it might leave later."
+    },
+    {
+     "kind": "la",
+     "h": "Come closer",
+     "side": [
+      "$1$ to $300$",
+      "No end to it"
+     ],
+     "items": [
+      {
+       "t": "mandel",
+       "w": 480,
+       "hh": 360,
+       "cx": 300,
+       "cy": 305,
+       "span": 3.3,
+       "seq": [
+        {
+         "x": -0.7435,
+         "y": 0.1314,
+         "span": 0.011,
+         "at": 0,
+         "dur": 15
+        }
+       ]
+      }
+     ],
+     "sat": [
+      4,
+      5
+     ],
+     "say": "Let's go in, right between the heart and the disc. Look at the edge. It doesn't get smoother. There are spirals, and on the spirals there are more spirals. We're now three hundred times closer. And you could go on like this for the rest of your life."
+    },
+    {
+     "kind": "la",
+     "h": "You have met before",
+     "side": [
+      "Heart: one value",
+      "Disc: two values",
+      "$c=\\frac r2-\\frac{r^2}4$"
+     ],
+     "items": [
+      {
+       "t": "mandel",
+       "w": 480,
+       "hh": 230,
+       "cx": 300,
+       "cy": 205,
+       "span": 2.8
+      },
+      {
+       "t": "bif",
+       "r": [
+        2.6,
+        4
+       ],
+       "w": 480,
+       "hh": 120,
+       "cx": 300,
+       "cy": 425,
+       "at": 1,
+       "go": 2,
+       "dur": 9,
+       "ticks": [
+        3,
+        4
+       ]
+      }
+     ],
+     "sat": [
+      3,
+      4,
+      6
+     ],
+     "say": "Remember the beetles, with their two, four, eight, and chaos? They live here. Walk along the middle line, from right to left. In the heart it settles. In the disc it jumps between two. Then four, then eight. It's the same map, in other clothes."
+    },
+    {
+     "kind": "la",
+     "h": "One set for each point",
+     "side": [
+      "Mandelbrot: $c$ changes",
+      "Julia: the start changes"
+     ],
+     "items": [
+      {
+       "t": "mandel",
+       "w": 480,
+       "hh": 330,
+       "cx": 300,
+       "cy": 305,
+       "julia": [
+        -0.8,
+        0.156
+       ],
+       "at0": [
+        0,
+        0
+       ],
+       "span": 3.3
+      }
+     ],
+     "sat": [
+      1,
+      2
+     ],
+     "say": "Now keep c fixed, and ask which starts stay. That gives another picture, a Julia set. And there's a different one for each c. If c is in the black part, its Julia set's all in one piece. If not, it's dust. So the big one is a map of all the others."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Count the copies: $D=\\ln N/\\ln s$",
+      "Square, add, again",
+      "Far away: out for good",
+      "Nobody has seen all of it"
+     ],
+     "say": "So a dimension doesn't have to be a whole number. And a rule with one square and one plus can hold more than anyone will ever see. There are still open questions about this picture, and very clever people have tried for forty years. Maybe one of them is waiting for you."
+    }
+   ]
+  },
+  {
+   "lecture": "de-4-1",
+   "title": "Everything is waves",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Everything is waves",
+     "sub": "Fourier series",
+     "items": [
+      {
+       "t": "fourier",
+       "wave": "square",
+       "n": 9,
+       "circles": 1,
+       "w": 310,
+       "hh": 210,
+       "cx": 765,
+       "cy": 300,
+       "go": 0
+      }
+     ],
+     "say": "In eighteen hundred and seven, Joseph Fourier made a wild claim. Every curve, he said, is a sum of sine waves. Even one with corners. Even one with jumps. The great men in Paris shook their heads. Today, your phone does it thousands of times a second."
+    },
+    {
+     "kind": "la",
+     "h": "Watch it happen",
+     "side": [
+      "$\\sin x$",
+      "$+\\frac13\\sin3x$",
+      "$+\\frac15\\sin5x+\\cdots$"
+     ],
+     "items": [
+      {
+       "t": "fourier",
+       "wave": "square",
+       "parts": 1,
+       "w": 480,
+       "hh": 290,
+       "cx": 300,
+       "cy": 305,
+       "seq": [
+        {
+         "n": 1
+        },
+        {
+         "n": 3,
+         "at": 3
+        },
+        {
+         "n": 5,
+         "at": 4
+        },
+        {
+         "n": 15,
+         "at": 5
+        }
+       ]
+      }
+     ],
+     "sat": [
+      2,
+      3,
+      4
+     ],
+     "say": "The dashed line's what we want. Up, and down, with a hard jump. One sine wave's a poor start. Add the third one, a bit smaller. Then the fifth. Then more. See how it gets flatter on top, and steeper at the side?"
+    },
+    {
+     "k": "q",
+     "q": "How do you find out how much of $\\sin3x$ is in a curve?",
+     "qn": "So how do you find out how much of the third wave is in a curve?",
+     "o": [
+      "Try numbers until it fits",
+      "A kind of dot product",
+      "Solve an equation"
+     ],
+     "c": 1,
+     "a": "A kind of dot product",
+     "w": [
+      "Vectors: $\\mathbf v\\cdot\\mathbf e$",
+      "Functions: $\\int f(x)\\sin3x\\,dx$"
+     ],
+     "an": "With a dot product. If you want to know how far a vector goes east, you take the dot product with east. For functions, multiply them, and add everything up. That's an integral. And the waves are all at right angles to each other."
+    },
+    {
+     "kind": "equation",
+     "h": "The recipe",
+     "lines": [
+      "b_n=\\dfrac1\\pi\\displaystyle\\int_{-\\pi}^{\\pi}f(x)\\sin nx\\,dx",
+      "\\text{square wave: }\\;b_n=\\dfrac4{\\pi n}\\;(n\\text{ odd})"
+     ],
+     "say": "So this is all there is to it. Multiply by the wave that you're looking for, and integrate. Every other wave gives nought, and only yours is left. For our square wave, the even ones are missing. And the odd ones get smaller, like one over n."
+    },
+    {
+     "kind": "la",
+     "h": "Wheels on wheels",
+     "side": [
+      "Wheel $n$: $n$ times as fast",
+      "and $n$ times smaller"
+     ],
+     "items": [
+      {
+       "t": "fourier",
+       "wave": "square",
+       "n": 7,
+       "circles": 1,
+       "w": 520,
+       "hh": 300,
+       "cx": 300,
+       "cy": 305,
+       "go": 1,
+       "speed": 1
+      }
+     ],
+     "sat": [
+      3,
+      3.5
+     ],
+     "say": "Here's another way to see it. Put a wheel on the edge of a wheel. The first turns once. The next, three times as fast, but it's three times smaller. Then five times. And the height of the last point draws our curve. Any curve that repeats, you can draw with wheels."
+    },
+    {
+     "k": "q",
+     "q": "You want a sharper corner. Which waves do you need?",
+     "qn": "You want the corner to be sharper. Which waves do you need for that?",
+     "o": [
+      "Slow ones",
+      "Fast ones",
+      "It does not matter"
+     ],
+     "c": 1,
+     "a": "Fast ones",
+     "w": [
+      "Sharp: high frequencies",
+      "Smooth: a few low ones"
+     ],
+     "an": "The fast ones. Only a fast wave can change quickly. That's why music sounds dull through a wall. The wall keeps the fast waves, and with them all the sharp edges."
+    },
+    {
+     "kind": "la",
+     "h": "The spike that will not go",
+     "side": [
+      "Always too high by $9\\%$",
+      "Only thinner and thinner"
+     ],
+     "items": [
+      {
+       "t": "fourier",
+       "wave": "square",
+       "w": 480,
+       "hh": 290,
+       "cx": 300,
+       "cy": 305,
+       "seq": [
+        {
+         "n": 5
+        },
+        {
+         "n": 15,
+         "at": 2
+        },
+        {
+         "n": 41,
+         "at": 4
+        },
+        {
+         "n": 99,
+         "at": 6
+        }
+       ]
+      }
+     ],
+     "sat": [
+      6,
+      6.5
+     ],
+     "say": "Look closely at the jump. There's a little spike. Add more waves. Does it go away? No. It gets thinner, but it's still as high. About nine per cent of the jump, however many you take. It's a real thing, and it's got a name. Gibbs."
+    },
+    {
+     "kind": "la",
+     "h": "No jump, no trouble",
+     "side": [
+      "Jump: $\\frac1n$",
+      "Corner: $\\frac1{n^2}$"
+     ],
+     "items": [
+      {
+       "t": "fourier",
+       "wave": "tri",
+       "parts": 1,
+       "w": 480,
+       "hh": 290,
+       "cx": 300,
+       "cy": 305,
+       "seq": [
+        {
+         "n": 1
+        },
+        {
+         "n": 3,
+         "at": 1
+        },
+        {
+         "n": 5,
+         "at": 2
+        }
+       ]
+      }
+     ],
+     "sat": [
+      3,
+      3.5
+     ],
+     "say": "This one has corners, but no jumps. And look how quickly it fits. Three waves, and you can hardly see the difference. Here the waves shrink like one over n squared. The smoother the curve, the fewer waves you need. That's how music fits in your pocket."
+    },
+    {
+     "kind": "equation",
+     "h": "A present from Euler",
+     "lines": [
+      "1+\\tfrac14+\\tfrac19+\\tfrac1{16}+\\cdots=\\dfrac{\\pi^2}6"
+     ],
+     "say": "And now a present. The squares of all the wave heights add up to the square of the whole curve. It's Pythagoras, with infinitely many sides. Do that for a sawtooth, and out falls this. One plus a quarter plus a ninth, and so on, is pi squared over six. Where's the circle in that? In the waves."
+    },
+    {
+     "k": "q",
+     "q": "$f$ is an odd function, so $f(-x)=-f(x)$. Which waves does it need?",
+     "qn": "The function's odd. Turn it by half a turn, and it looks the same. Which waves does it need?",
+     "o": [
+      "Only sines",
+      "Only cosines",
+      "Both"
+     ],
+     "c": 0,
+     "a": "Only sines",
+     "w": [
+      "Sines are odd too",
+      "Cosines are even"
+     ],
+     "an": "Only sines, because they're odd as well. If it's a mirror image on both sides, you only need cosines. So look first, before you integrate. It saves you half of the work, every time."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Any repeating curve is a sum of waves",
+      "How much? Multiply and integrate",
+      "Sharp things need fast waves",
+      "Look: odd or even?"
+     ],
+     "say": "So Fourier was right, or nearly. Every reasonable curve's a choir of simple waves, and with one integral you can hear each singer. We'll need that next, because heat and strings can't deal with curves. But they're very good with waves."
+    }
+   ]
+  },
+  {
+   "lecture": "de-4-2",
+   "title": "Why corners die first",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Why corners die first",
+     "sub": "The heat equation",
+     "items": [
+      {
+       "t": "heat",
+       "from": "step",
+       "T": 0.06,
+       "w": 340,
+       "hh": 220,
+       "cx": 740,
+       "cy": 290,
+       "go": 1,
+       "dur": 14,
+       "ly": 0
+      }
+     ],
+     "say": "Put a metal spoon in hot tea, and a minute later the handle's warm. Heat goes from hot to cold. Everybody knows that. But how fast, and in which shape? Fourier asked, and to answer it, he had to invent his waves."
+    },
+    {
+     "kind": "la",
+     "h": "Hills sink, valleys fill",
+     "side": [
+      "Hill: gets colder",
+      "Valley: gets warmer",
+      "Straight: nothing happens"
+     ],
+     "items": [
+      {
+       "t": "heat",
+       "from": "two",
+       "T": 0.03,
+       "w": 500,
+       "hh": 280,
+       "cx": 300,
+       "cy": 300,
+       "go": 2,
+       "dur": 12
+      }
+     ],
+     "sat": [
+      3,
+      3.5,
+      6
+     ],
+     "say": "Here's a rod with two warm patches, and both ends in ice. The curve shows the temperature. Watch. The hills sink, and the valley between them fills up. And the corners? They were gone at once. Every point moves towards the average of its neighbours."
+    },
+    {
+     "kind": "equation",
+     "h": "That is already the equation",
+     "lines": [
+      "\\dfrac{\\partial u}{\\partial t}=k\\,\\dfrac{\\partial^2u}{\\partial x^2}"
+     ],
+     "say": "On top of a hill, the curve bends down. In a valley, it bends up. And the second derivative measures the bending. So the change in time is a constant times the bend in space. That's the whole heat equation. Hills sink, and valleys fill."
+    },
+    {
+     "k": "q",
+     "q": "At some place the curve is a straight, sloping line. What happens there?",
+     "qn": "At some place, the temperature's a straight sloping line. What happens there?",
+     "o": [
+      "It gets warmer",
+      "It gets colder",
+      "Nothing"
+     ],
+     "c": 2,
+     "a": "Nothing",
+     "w": [
+      "$u_{xx}=0$",
+      "As much flows in as out"
+     ],
+     "an": "Nothing changes. Heat does flow through there, all the time. But exactly as much comes in on one side as goes out on the other. So the temperature stays. In the end, every rod becomes a straight line."
+    },
+    {
+     "kind": "la",
+     "h": "One wave is easy",
+     "side": [
+      "$u=\\sin nx\\cdot T(t)$",
+      "$T=e^{-kn^2t}$"
+     ],
+     "items": [
+      {
+       "t": "heat",
+       "from": "one",
+       "T": 0.16,
+       "w": 500,
+       "hh": 280,
+       "cx": 300,
+       "cy": 300,
+       "go": 2,
+       "dur": 10
+      }
+     ],
+     "sat": [
+      3,
+      4
+     ],
+     "say": "Start with just one sine wave. What does heat do to it? It gets lower. That's all. It keeps its shape, and shrinks like an exponential. No other shape is that well behaved. And that's why Fourier wanted waves."
+    },
+    {
+     "kind": "la",
+     "h": "Fast waves die first",
+     "side": [
+      "$n=1$: $e^{-t}$",
+      "$n=2$: $e^{-4t}$",
+      "$n=3$: $e^{-9t}$",
+      "$n=10$: $e^{-100t}$"
+     ],
+     "items": [
+      {
+       "t": "string",
+       "modes": [
+        [
+         1,
+         1
+        ]
+       ],
+       "speed": 0,
+       "w": 460,
+       "amp": 50,
+       "cx": 300,
+       "cy": 165,
+       "env": 0
+      },
+      {
+       "t": "string",
+       "modes": [
+        [
+         2,
+         0.6
+        ]
+       ],
+       "speed": 0,
+       "w": 460,
+       "amp": 50,
+       "cx": 300,
+       "cy": 275,
+       "env": 0,
+       "at": 1
+      },
+      {
+       "t": "string",
+       "modes": [
+        [
+         3,
+         0.4
+        ]
+       ],
+       "speed": 0,
+       "w": 460,
+       "amp": 50,
+       "cx": 300,
+       "cy": 375,
+       "env": 0,
+       "at": 2
+      },
+      {
+       "t": "string",
+       "modes": [
+        [
+         10,
+         0.25
+        ]
+       ],
+       "speed": 0,
+       "w": 460,
+       "amp": 50,
+       "cx": 300,
+       "cy": 465,
+       "env": 0,
+       "at": 3
+      }
+     ],
+     "sat": [
+      0.5,
+      1,
+      2,
+      3
+     ],
+     "say": "And here's the key. The second wave dies four times as fast. The third, nine times. The tenth, a hundred times. So in a mixture, the fast waves are gone almost at once. And they were the ones that made the corners. That's why corners die first."
+    },
+    {
+     "k": "q",
+     "q": "$u=3\\sin x+2\\sin4x$ at the start. What is left after a while?",
+     "qn": "At the start, you've got three times the first wave, and two times the fourth. What's left after a while?",
+     "o": [
+      "Nearly only the first",
+      "Nearly only the fourth",
+      "Both, a bit lower"
+     ],
+     "c": 0,
+     "a": "Nearly only the first",
+     "w": [
+      "$3e^{-t}\\sin x$",
+      "$2e^{-16t}\\sin4x$"
+     ],
+     "an": "Nearly only the first. The fourth dies sixteen times as fast. So whatever you start with, in the end there's one gentle hill. The rod has forgotten nearly everything about you."
+    },
+    {
+     "kind": "equation",
+     "h": "Why the roast takes so long",
+     "lines": [
+      "\\text{time}\\sim L^2",
+      "2\\text{ times as big}\\Rightarrow4\\text{ times as long}"
+     ],
+     "say": "Heat's slow over long distances. Twice as far takes four times as long. So a roast that's twice as big needs four times as long in the oven. And a mouse freezes in a night that an elephant doesn't even notice."
+    },
+    {
+     "kind": "la",
+     "h": "Can you play it backwards?",
+     "side": [
+      "Forwards: $e^{-n^2t}$",
+      "Backwards: $e^{+n^2t}$"
+     ],
+     "items": [
+      {
+       "t": "heat",
+       "from": "two",
+       "T": 0.09,
+       "w": 500,
+       "hh": 280,
+       "cx": 300,
+       "cy": 300,
+       "ghost": 0,
+       "go": 0,
+       "dur": 0.3
+      }
+     ],
+     "sat": [
+      4,
+      5
+     ],
+     "say": "Here's the end of a film. A smooth, low hill. Can you work out how it started? No. Backwards, the fast waves don't die. They explode. The tiniest error in a fast wave becomes a monster. Most laws of physics don't care which way time runs. This one does."
+    },
+    {
+     "k": "q",
+     "q": "One end is kept at $0°$, the other at $100°$. What is it like after a very long time?",
+     "qn": "One end's in ice, the other in boiling water. What does the rod look like after a very long time?",
+     "o": [
+      "Everywhere $50°$",
+      "A straight line from $0$ to $100$",
+      "Everywhere $100°$"
+     ],
+     "c": 1,
+     "a": "A straight line from $0$ to $100$",
+     "w": [
+      "$u_t=0$, so $u_{xx}=0$",
+      "No bend: a straight line"
+     ],
+     "an": "A straight line. If nothing changes any more, there can't be any bend. So first you take that line away. Then what's left has both ends at nought, and that's the problem we've just solved."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Change in time $=$ bend in space",
+      "Cut the start into waves",
+      "Wave $n$ dies like $e^{-kn^2t}$",
+      "Twice as big: four times as long"
+     ],
+     "say": "So hills sink, and valleys fill. Cut the start into waves, let each one die at its own speed, and add them up again. The same equation spreads ink in water and rumours in a town. And now you know why your tea always ends up lukewarm."
+    }
+   ]
+  },
+  {
+   "lecture": "de-4-3",
+   "title": "What you hear in a string",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "What you hear in a string",
+     "sub": "The wave equation",
+     "items": [
+      {
+       "t": "string",
+       "pluck": 0.3,
+       "w": 340,
+       "amp": 95,
+       "cx": 745,
+       "cy": 290,
+       "speed": 1.3,
+       "go": 0
+      }
+     ],
+     "say": "Pluck a guitar in the middle, and it sounds soft. Pluck it close to the end, and it's sharp and bright. But it's the same string, and it's even the same note. So what's changed? Today you'll be able to work it out."
+    },
+    {
+     "kind": "equation",
+     "h": "Almost the heat equation",
+     "lines": [
+      "\\text{heat: }\\;u_t=k\\,u_{xx}",
+      "\\text{string: }\\;u_{tt}=c^2u_{xx}"
+     ],
+     "say": "Bend a string, and it pulls itself straight. The more it bends, the harder it pulls. That's just like heat. But there's one small difference. Here the bend gives you an acceleration, not a speed. So it doesn't stop when it's straight. It shoots through to the other side."
+    },
+    {
+     "kind": "la",
+     "h": "Waves that stay in place",
+     "side": [
+      "$f_1=\\dfrac c{2L}$",
+      "$2f_1$",
+      "$3f_1$"
+     ],
+     "items": [
+      {
+       "t": "string",
+       "modes": [
+        [
+         1,
+         1
+        ]
+       ],
+       "nodes": 1,
+       "w": 460,
+       "amp": 48,
+       "cx": 300,
+       "cy": 175,
+       "at": 2,
+       "speed": 2
+      },
+      {
+       "t": "string",
+       "modes": [
+        [
+         2,
+         1
+        ]
+       ],
+       "nodes": 1,
+       "w": 460,
+       "amp": 48,
+       "cx": 300,
+       "cy": 305,
+       "at": 3,
+       "speed": 2
+      },
+      {
+       "t": "string",
+       "modes": [
+        [
+         3,
+         1
+        ]
+       ],
+       "nodes": 1,
+       "w": 460,
+       "amp": 48,
+       "cx": 300,
+       "cy": 435,
+       "at": 4,
+       "speed": 2
+      }
+     ],
+     "sat": [
+      2,
+      3,
+      4
+     ],
+     "say": "The ends can't move. So only certain waves fit. One hill. Or two halves, with a quiet point between them. Or three. Each one swings at its own speed. The second, twice as fast. The third, three times. Those are the tones inside a string."
+    },
+    {
+     "k": "q",
+     "q": "You press the string down in the middle, so it is half as long. What happens to the note?",
+     "qn": "You press the string down in the middle, so only half of it swings. What happens to the note?",
+     "o": [
+      "Half as high",
+      "Twice the frequency: an octave up",
+      "It gets louder"
+     ],
+     "c": 1,
+     "a": "Twice the frequency: an octave up",
+     "w": [
+      "$f_1=\\dfrac c{2L}$",
+      "Half of $L$, double $f$"
+     ],
+     "an": "It's an octave higher. Half the length, double the frequency. That's why the frets on a guitar get closer and closer together. Each one shortens the string by the same factor, and not by the same distance."
+    },
+    {
+     "kind": "la",
+     "h": "What a pluck looks like",
+     "side": [
+      "The start: a triangle",
+      "A sum of waves"
+     ],
+     "items": [
+      {
+       "t": "string",
+       "pluck": 0.25,
+       "w": 500,
+       "amp": 130,
+       "cx": 300,
+       "cy": 300,
+       "speed": 1.3,
+       "go": 1
+      }
+     ],
+     "sat": [
+      0,
+      3
+     ],
+     "say": "Now pull it up at one point, and let go. You'd expect it to swing like one big hill. But look. It's got corners, and they run along the string, hit the end, and come back upside down. No friction, so it does this for ever. This is what really happens, only too fast for your eyes."
+    },
+    {
+     "kind": "la",
+     "h": "What is inside?",
+     "side": [
+      "Waves $1,3,5,\\dots$",
+      "Heights $1,\\frac19,\\frac1{25},\\dots$"
+     ],
+     "items": [
+      {
+       "t": "hist",
+       "cx": 300,
+       "cy": 305,
+       "w": 480,
+       "hh": 290,
+       "x0": 1,
+       "p": [
+        1,
+        0,
+        0.1111111111111111,
+        0,
+        0.04,
+        0,
+        0.02040816326530612,
+        0,
+        0.012345679012345678
+       ],
+       "max": 1.08
+      }
+     ],
+     "sat": [
+      3,
+      4
+     ],
+     "say": "Cut the triangle into its waves. If you pluck exactly in the middle, every second wave's missing. They'd need the middle to stay still, and you've just pulled it up. So only the odd ones are left. And they shrink fast. That's the soft sound."
+    },
+    {
+     "kind": "la",
+     "h": "And near the end?",
+     "side": [
+      "$b_n\\sim\\dfrac{\\sin(n\\pi p)}{n^2}$",
+      "Plucked at $p=\\frac1{10}$"
+     ],
+     "items": [
+      {
+       "t": "hist",
+       "cx": 300,
+       "cy": 305,
+       "w": 480,
+       "hh": 290,
+       "x0": 1,
+       "p": [
+        1.0,
+        0.4755282582030421,
+        0.290892665510434,
+        0.1923552211962273,
+        0.1294427192430031,
+        0.08549120952026194,
+        0.053429265233104026,
+        0.02972051628453701,
+        0.012345679148743797
+       ],
+       "max": 1.08
+      }
+     ],
+     "sat": [
+      2,
+      3
+     ],
+     "say": "Now pluck it close to the end, at one tenth. Look at the difference. Nearly all of the first nine waves are there, and they're strong. Those are the high tones, and they make it bright and sharp. The note's the same. The mixture isn't."
+    },
+    {
+     "k": "q",
+     "q": "You pluck at one fifth of the string. Which tone is missing first?",
+     "qn": "You pluck the string at one fifth of its length. Which is the first tone that's missing?",
+     "o": [
+      "The second",
+      "The fifth",
+      "None"
+     ],
+     "c": 1,
+     "a": "The fifth",
+     "w": [
+      "$\\sin\\left(n\\pi\\cdot\\frac15\\right)=0$",
+      "for $n=5$"
+     ],
+     "an": "The fifth. It'd have a quiet point exactly where your finger is. And you can't start a wave at a place where it never moves. Piano makers think about this when they decide where the hammer hits."
+    },
+    {
+     "kind": "la",
+     "h": "And now a drum",
+     "side": [
+      "Drum: $1,\\;1.59,\\;2.14,\\dots$",
+      "String: $1,2,3,\\dots$"
+     ],
+     "items": [
+      {
+       "t": "drum",
+       "m": 0,
+       "n": 1,
+       "s": 125,
+       "cx": 160,
+       "cy": 310,
+       "speed": 1.8
+      },
+      {
+       "t": "drum",
+       "m": 1,
+       "n": 1,
+       "s": 125,
+       "cx": 445,
+       "cy": 310,
+       "speed": 1.8,
+       "at": 2,
+       "yaw": 1.1
+      }
+     ],
+     "sat": [
+      4,
+      5
+     ],
+     "say": "A drum swings in two directions. It can go up and down as a whole. Or like this, one half up and the other half down, with a line between them that never moves. There are many more. But their speeds don't fit together. One, one point five nine, two point one four."
+    },
+    {
+     "k": "q",
+     "q": "Why does a string have a clear note, and a drum has not?",
+     "qn": "So why's there a clear note in a string, but not in a drum?",
+     "o": [
+      "Drums are louder",
+      "The string's tones are whole multiples of the first",
+      "Drums have no waves"
+     ],
+     "c": 1,
+     "a": "The string's tones are whole multiples of the first",
+     "w": [
+      "$1,2,3,\\dots$: one note",
+      "$1,1.59,2.14,\\dots$: a boom"
+     ],
+     "an": "Because the string's tones are whole multiples of the first one. Your ear puts them together, and hears a single note. The drum's tones don't fit like that. So your ear hears a boom."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Bend gives acceleration: it swings",
+      "Only whole waves fit: $1,2,3,\\dots$",
+      "Where you pluck sets the mixture",
+      "Same note, other sound"
+     ],
+     "say": "So every note's a choir. The length of the string says which note it is, and your finger says who sings along. Heat forgets. Strings remember. And it's all the same sines. Go and find a guitar, pluck it in two places, and listen."
+    }
+   ]
+  }
+ ]
+}

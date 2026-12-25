@@ -1,0 +1,1536 @@
+{
+ "part": "cx-a",
+ "films": [
+  {
+   "lecture": "cx-1-1",
+   "title": "Multiplying is turning",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Multiplying is turning",
+     "sub": "What i really is",
+     "items": [
+      {
+       "t": "cplane",
+       "w": 340,
+       "hh": 320,
+       "cx": 740,
+       "cy": 300,
+       "R": 2.4,
+       "mul": {
+        "by": [
+         0,
+         1
+        ]
+       }
+      }
+     ],
+     "say": "You've been told that the square of i is minus one. And you thought, fine, but what is it? Here's the whole answer. It's a quarter turn. Do it twice, and you're facing backwards. That's minus one. Nothing about it is imaginary."
+    },
+    {
+     "kind": "la",
+     "h": "A number with a direction",
+     "side": [
+      "Length: $|z|=5$",
+      "Angle: about $53°$"
+     ],
+     "items": [
+      {
+       "t": "cplane",
+       "w": 440,
+       "hh": 360,
+       "cx": 290,
+       "cy": 300,
+       "R": 5.5,
+       "pts": [
+        {
+         "z": [
+          3,
+          4
+         ],
+         "lab": "3 + 4i",
+         "arrow": 1,
+         "dx": 0,
+         "dy": -22
+        }
+       ]
+      }
+     ],
+     "sat": [
+      6,
+      6.5
+     ],
+     "say": "Ordinary numbers live on a line. These ones live on a plane. So each of them's an arrow. It has a length, and it has an angle. This one goes three to the right and four up. So how long is it? That's just Pythagoras. Five."
+    },
+    {
+     "kind": "la",
+     "h": "Now multiply",
+     "side": [
+      "Angles add up",
+      "Lengths multiply"
+     ],
+     "items": [
+      {
+       "t": "cplane",
+       "w": 460,
+       "hh": 370,
+       "cx": 290,
+       "cy": 300,
+       "R": 2.4,
+       "mul": {
+        "by": [
+         0.7,
+         1
+        ]
+       }
+      }
+     ],
+     "sat": [
+      4,
+      5
+     ],
+     "say": "Take a whole shape, and multiply every point of it by the same number. Look what it does. It turns, and it grows. That's all that ever happens. The angle of the number says how far it turns. The length says how much it grows. The shape itself stays what it was."
+    },
+    {
+     "k": "q",
+     "q": "$z$ has the angle $50°$, $w$ has the angle $70°$. What is the angle of $zw$?",
+     "qn": "One number has the angle fifty degrees, the other seventy. What's the angle of their product?",
+     "o": [
+      "$3500°$",
+      "$120°$",
+      "$60°$"
+     ],
+     "c": 1,
+     "a": "$120°$",
+     "w": [
+      "Turn by $50°$, then by $70°$"
+     ],
+     "an": "A hundred and twenty. You turn by fifty, and then by seventy more. Angles add. Do you remember those two horrible formulas for the sine and cosine of a sum? This is where they come from. You'll never have to learn them again."
+    },
+    {
+     "kind": "equation",
+     "h": "The most beautiful line",
+     "lines": [
+      "e^{i\\theta}=\\cos\\theta+i\\sin\\theta",
+      "e^{i\\pi}=-1"
+     ],
+     "say": "Euler wrote this down. Here's why it's true. Imagine a point whose speed is always its own position, turned by a quarter. So it always moves sideways, never in or out. It has to go in a circle. After the time pi it's half way round. And there's minus one."
+    },
+    {
+     "k": "q",
+     "q": "What is $(1+i)^{20}$?",
+     "qn": "Now something that looks awful. One plus i, to the power of twenty. What do you get?",
+     "o": [
+      "$1024i$",
+      "$-1024$",
+      "$1048576$"
+     ],
+     "c": 1,
+     "a": "$-1024$",
+     "w": [
+      "Length: $(\\sqrt2)^{20}=1024$",
+      "Angle: $20\\cdot45°=900°$",
+      "Two full turns and a half"
+     ],
+     "an": "Minus one thousand and twenty-four. The length is the root of two, so twenty times that is two to the ten. The angle's forty-five, so twenty times that is nine hundred. Two turns and a half. And half a turn means minus."
+    },
+    {
+     "kind": "la",
+     "h": "The spiral",
+     "side": [
+      "$|z|<1$: into the middle",
+      "$|z|=1$: round for ever",
+      "$|z|>1$: away"
+     ],
+     "items": [
+      {
+       "t": "cplane",
+       "w": 440,
+       "hh": 370,
+       "cx": 290,
+       "cy": 300,
+       "R": 1.4,
+       "pow": {
+        "z": [
+         0.72,
+         0.56
+        ],
+        "n": 18
+       }
+      }
+     ],
+     "sat": [
+      3,
+      5,
+      5.7
+     ],
+     "say": "Take one number that's a bit shorter than one. And then its powers. Every step turns by the same angle, and shrinks by the same amount. So they walk into the middle on a spiral. You know this shape. It's in shells, and in the seeds of a sunflower."
+    },
+    {
+     "k": "q",
+     "q": "How many solutions does $z^5=1$ have?",
+     "qn": "Here's one for you. How many numbers, multiplied by themselves until you've got five of them, give one?",
+     "o": [
+      "One",
+      "Two",
+      "Five"
+     ],
+     "c": 2,
+     "a": "Five",
+     "w": [
+      "Five times the angle: whole turns",
+      "$0°,72°,144°,216°,288°$"
+     ],
+     "an": "Five. The length has to be one. And five times the angle has to be a number of whole turns. That's nought degrees, but also seventy-two, and so on. On the line you can see only one of them. The others were there all the time."
+    },
+    {
+     "kind": "la",
+     "h": "A polygon out of an equation",
+     "side": [
+      "$z^7=1$",
+      "Sum of all corners: $0$"
+     ],
+     "items": [
+      {
+       "t": "cplane",
+       "w": 440,
+       "hh": 370,
+       "cx": 290,
+       "cy": 300,
+       "R": 1.4,
+       "nth": 7
+      }
+     ],
+     "sat": [
+      0,
+      3
+     ],
+     "say": "Draw the solutions, and there it is. A perfect polygon, with one corner at one. For seven you get seven corners. And if you add them all up, you get nothing. Why? Turn the picture by one corner. It looks the same. So the sum mustn't change either. Only nought does that."
+    },
+    {
+     "k": "q",
+     "q": "$i=\\sqrt{-1}$. So $i\\cdot i=\\sqrt{(-1)(-1)}=1$?",
+     "qn": "Careful, here's a trap. The root of minus one, times the root of minus one. That's the root of plus one, so it's one. Isn't it?",
+     "o": [
+      "Yes",
+      "No, the rule for roots fails here"
+     ],
+     "c": 1,
+     "a": "No, the rule for roots fails here",
+     "w": [
+      "$\\sqrt a\\sqrt b=\\sqrt{ab}$ only for $a,b\\ge0$",
+      "A root has two values"
+     ],
+     "an": "No. That rule for roots only holds for positive numbers. Every number has two roots, a half turn apart. And you can't jump from one to the other in the middle of a line. Remember that. In the last film of this course, that jump will be the hero."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "$i$ is a quarter turn",
+      "Multiply: turn and stretch",
+      "$z^n=1$: a regular polygon"
+     ],
+     "say": "So these numbers aren't imaginary at all. They're the numbers for everything that turns. Alternating current, waves, light, the wheels in a machine. Next time someone tells you that i doesn't exist, ask them to turn left. Twice."
+    }
+   ]
+  },
+  {
+   "lecture": "cx-1-2",
+   "title": "Seeing a function in colour",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Seeing a function in colour",
+     "sub": "How to look at four dimensions",
+     "items": [
+      {
+       "t": "colour",
+       "w": 360,
+       "hh": 320,
+       "cx": 740,
+       "cy": 300,
+       "f": "unity",
+       "p": 5,
+       "span": 4.4
+      }
+     ],
+     "say": "You know what a function looks like. It's a line on a piece of paper. But if you put in a point of the plane, and a point of the plane comes out, you'd need four dimensions to draw it. We don't have four dimensions. We've got something better. We've got colours."
+    },
+    {
+     "kind": "la",
+     "h": "The code",
+     "side": [
+      "Hue: the angle",
+      "Rings: the size, doubling"
+     ],
+     "items": [
+      {
+       "t": "colour",
+       "w": 480,
+       "hh": 360,
+       "cx": 290,
+       "cy": 300,
+       "f": "id"
+      }
+     ],
+     "sat": [
+      1,
+      6
+     ],
+     "say": "It works like this. Every place gets a colour, and the colour tells you which way the answer points. Gold is to the right. Green is up. Blue's to the left, and violet's down. And the rings tell you how big it is. From one ring to the next, it doubles."
+    },
+    {
+     "kind": "la",
+     "h": "What happens at a zero",
+     "side": [
+      "All colours meet: a zero",
+      "Each colour twice: a double one"
+     ],
+     "items": [
+      {
+       "t": "colour",
+       "w": 480,
+       "hh": 360,
+       "cx": 290,
+       "cy": 300,
+       "seq": [
+        {
+         "f": "id"
+        },
+        {
+         "f": "sq",
+         "at": 0
+        }
+       ]
+      }
+     ],
+     "sat": [
+      2,
+      5
+     ],
+     "say": "Now the square. Look at the middle. All the colours meet there. That can only happen at nought, because nought's the only number that has no direction. And walk round it once. You see every colour twice. So it's a double zero. You can simply count it."
+    },
+    {
+     "k": "q",
+     "q": "$f(z)=z^3-1$. In how many places do all the colours meet?",
+     "qn": "Your turn. Take the cube, minus one. In how many places will all the colours meet?",
+     "o": [
+      "One",
+      "Three",
+      "Six"
+     ],
+     "c": 1,
+     "a": "Three",
+     "w": [
+      "$z^3=1$: three solutions",
+      "The corners of a triangle"
+     ],
+     "an": "In three. They're the numbers whose cube is one. And you've met them. They're the corners of a triangle. On the picture, you just see three spots where all the colours run together. You solve the equation by looking at it."
+    },
+    {
+     "kind": "la",
+     "h": "And there they are",
+     "side": [
+      "Near: three simple zeros",
+      "Far: just $z^3$"
+     ],
+     "items": [
+      {
+       "t": "colour",
+       "w": 480,
+       "hh": 360,
+       "cx": 290,
+       "cy": 300,
+       "f": "unity",
+       "p": 3,
+       "span": 5
+      }
+     ],
+     "sat": [
+      1,
+      3
+     ],
+     "say": "Here's the picture. Three points where the colours meet. But look far outside, at the edge. There it's as if there was only one point, with every colour three times. From far away, you don't see the minus one. You only see the cube."
+    },
+    {
+     "kind": "la",
+     "h": "The opposite of a zero",
+     "side": [
+      "Zero: colours forwards",
+      "Pole: colours backwards"
+     ],
+     "items": [
+      {
+       "t": "colour",
+       "w": 480,
+       "hh": 360,
+       "cx": 290,
+       "cy": 300,
+       "f": "rat",
+       "p": {
+        "z": [
+         [
+          1,
+          0
+         ],
+         [
+          -1,
+          0
+         ]
+        ],
+        "p": [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          -1
+         ]
+        ]
+       },
+       "span": 4.6,
+       "pts": [
+        {
+         "z": [
+          0,
+          1
+         ],
+         "lab": "pole",
+         "open": 1
+        },
+        {
+         "z": [
+          1,
+          0
+         ],
+         "lab": "zero"
+        }
+       ]
+      }
+     ],
+     "sat": [
+      5,
+      6
+     ],
+     "say": "Now we divide. Where the bottom's nought, the answer runs off to infinity. All the colours meet there too. So how can you tell them apart? By the direction. Round a zero, they go gold, green, blue. Round one of these, they go the other way. It's called a pole."
+    },
+    {
+     "kind": "la",
+     "h": "The dog and the tree",
+     "side": [
+      "Turns round $0$ =",
+      "zeros $-$ poles inside"
+     ],
+     "items": [
+      {
+       "t": "loop",
+       "w": 520,
+       "hh": 290,
+       "cx": 300,
+       "cy": 300,
+       "f": "rat",
+       "p": {
+        "z": [
+         [
+          0.4,
+          0.3
+         ],
+         [
+          -0.5,
+          -0.2
+         ]
+        ],
+        "p": []
+       },
+       "r": 1.2,
+       "R": 1.7,
+       "marks": [
+        {
+         "z": [
+          0.4,
+          0.3
+         ],
+         "col": "rose"
+        },
+        {
+         "z": [
+          -0.5,
+          -0.2
+         ],
+         "col": "rose"
+        }
+       ]
+      }
+     ],
+     "sat": [
+      4,
+      5
+     ],
+     "say": "Now for the best part. Walk round a loop, on the left, and watch what comes out, on the right. There are two zeros inside. And the answer goes round nought twice. That's no accident. It always counts the zeros inside, minus the poles. You don't even have to know where they are."
+    },
+    {
+     "k": "q",
+     "q": "Inside a loop are 3 zeros and 1 pole. How often does $f(z)$ go round $0$?",
+     "qn": "Inside your loop, there are three zeros and one pole. How many times does the answer go round nought?",
+     "o": [
+      "Three times",
+      "Four times",
+      "Twice"
+     ],
+     "c": 2,
+     "a": "Twice",
+     "w": [
+      "$3-1=2$"
+     ],
+     "an": "Twice. Three forwards, and one back. And now you can find out if an equation has a solution in some place without solving it. Just walk round the fence, and count."
+    },
+    {
+     "kind": "equation",
+     "h": "Every equation has a solution",
+     "lines": [
+      "p(z)=z^n+\\dots",
+      "\\text{far out: }n\\text{ turns}",
+      "\\Rightarrow\\;n\\text{ zeros}"
+     ],
+     "say": "Here's what that's good for. Take any polynomial. Very far out, the highest power's so big that the rest doesn't matter. So if you walk round a gigantic circle, the answer goes round n times. So there are n zeros inside. Gauss needed his whole doctoral thesis for this."
+    },
+    {
+     "kind": "la",
+     "h": "Something wild",
+     "side": [
+      "$e^{1/z}$",
+      "Every value but $0$,",
+      "infinitely often"
+     ],
+     "items": [
+      {
+       "t": "colour",
+       "w": 480,
+       "hh": 360,
+       "cx": 290,
+       "cy": 300,
+       "f": "ess",
+       "span": 1.2
+      }
+     ],
+     "sat": [
+      1,
+      3,
+      5
+     ],
+     "say": "And this is what happens when a function goes crazy. E to the one over z, near nought. There are infinitely many colour stripes, and they all run into one point. However close you go, you find every single number in there. Again and again, without an end. Only nought itself is missing."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Colour: the angle. Rings: the size",
+      "All colours meet: zero or pole",
+      "Walk round it and count"
+     ],
+     "say": "So you can't draw four dimensions. But you can paint them. And then you see things that took people hundreds of years to prove. In the notes there's a lab where you can put the zeros where you like. Try to make the ugliest one."
+    }
+   ]
+  },
+  {
+   "lecture": "cx-1-3",
+   "title": "Maps that keep angles",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Maps that keep angles",
+     "sub": "From sea charts to the wing of a plane",
+     "items": [
+      {
+       "t": "cmap",
+       "w": 370,
+       "hh": 340,
+       "cx": 740,
+       "cy": 300,
+       "f": "sq",
+       "x": [
+        0,
+        1.7
+       ],
+       "y": [
+        0,
+        1.7
+       ],
+       "st": 0.2,
+       "R": 3.2
+      }
+     ],
+     "say": "Draw a grid of tiny squares on a rubber sheet, and pull at it. You get a mess. But there are special ways of pulling, and with them every tiny square stays a square. Sailors have used them for four hundred years. And the first wings were calculated with them."
+    },
+    {
+     "kind": "la",
+     "h": "What a slope means here",
+     "side": [
+      "$f(a+h)\\approx f(a)+f'(a)\\,h$",
+      "Turn and stretch"
+     ],
+     "items": [
+      {
+       "t": "cmap",
+       "w": 460,
+       "hh": 370,
+       "cx": 290,
+       "cy": 300,
+       "f": "sq",
+       "x": [
+        0.3,
+        1.5
+       ],
+       "y": [
+        0.3,
+        1.5
+       ],
+       "st": 0.15,
+       "R": 3
+      }
+     ],
+     "sat": [
+      4,
+      6
+     ],
+     "say": "At school, the derivative's a slope. But there's no slope here. So what is it? Go very close to one point. There, the function just multiplies by a number. And you know what that does. It turns, and it stretches. So a tiny square becomes a tiny square. It's only bigger, and turned."
+    },
+    {
+     "k": "q",
+     "q": "$f(z)=z^2$. Near $a=i$, by how much is everything turned?",
+     "qn": "Take the square. Its derivative's two z. So by how much is everything turned near the point i?",
+     "o": [
+      "Not at all",
+      "By $90°$",
+      "By $180°$"
+     ],
+     "c": 1,
+     "a": "By $90°$",
+     "w": [
+      "$f'(i)=2i$",
+      "Angle $90°$, twice as long"
+     ],
+     "an": "By ninety degrees. The derivative there is two i. So it's a quarter turn, and everything gets twice as long. One number tells you both. That's the nice thing about them."
+    },
+    {
+     "kind": "la",
+     "h": "Everywhere but one point",
+     "side": [
+      "$f'\\ne0$: angles stay",
+      "$f'(0)=0$: the angle doubles"
+     ],
+     "items": [
+      {
+       "t": "cmap",
+       "w": 460,
+       "hh": 370,
+       "cx": 290,
+       "cy": 300,
+       "f": "sq",
+       "x": [
+        0,
+        1.7
+       ],
+       "y": [
+        0,
+        1.7
+       ],
+       "st": 0.2,
+       "R": 3.2,
+       "hold": 1
+      }
+     ],
+     "sat": [
+      2,
+      6
+     ],
+     "say": "Look at the lines. They're bent now, but where they cross, they still cross at right angles. Everywhere. Well, nearly. Look at the corner, at nought. There was a right angle, and now it's a straight line. The derivative's nought there. So nothing's guaranteed."
+    },
+    {
+     "k": "q",
+     "q": "Which of these can never keep angles in the right direction?",
+     "qn": "Which one of these can't have a derivative anywhere?",
+     "o": [
+      "$z^3$",
+      "$e^z$",
+      "$\\bar z$, the mirror image"
+     ],
+     "c": 2,
+     "a": "$\\bar z$, the mirror image",
+     "w": [
+      "A mirror flips left and right",
+      "No turn can do that"
+     ],
+     "an": "The mirror image. It looks so harmless. But if you flip something, left becomes right, and you can never get that by turning. So it's no good at all. Being nice in both directions isn't enough here. They have to fit together."
+    },
+    {
+     "kind": "equation",
+     "h": "How they fit together",
+     "lines": [
+      "f=u+iv",
+      "u_x=v_y,\\qquad u_y=-v_x"
+     ],
+     "say": "This is what fitting together means. Come from the right, and you get one answer for the derivative. Come from above, and you get another. They have to be the same. That gives two little equations. They're named after Cauchy and Riemann. And every electric field and every calm river obeys them too."
+    },
+    {
+     "kind": "la",
+     "h": "The sea chart",
+     "side": [
+      "$\\log$: circles to lines",
+      "Right angles, wrong sizes"
+     ],
+     "items": [
+      {
+       "t": "cmap",
+       "w": 460,
+       "hh": 370,
+       "cx": 290,
+       "cy": 300,
+       "f": "log",
+       "polar": 1,
+       "geo": 1,
+       "rmax": 5,
+       "rings": 22,
+       "R": 3.4
+      }
+     ],
+     "sat": [
+      5,
+      6
+     ],
+     "say": "Now to the sailors. They steer by compass. So they want a map where a fixed course is a straight line. For that, all angles must be right. Take circles and rays, and put them into the logarithm. Out comes a square grid. That's the heart of Mercator's map, and your phone still uses it."
+    },
+    {
+     "k": "q",
+     "q": "On Mercator's map, how much too large is a country at $60°$ north, compared with the equator?",
+     "qn": "So what's the price? How much too large is a country at sixty degrees north, compared with one on the equator?",
+     "o": [
+      "Twice the area",
+      "Four times the area",
+      "It's right"
+     ],
+     "c": 1,
+     "a": "Four times the area",
+     "w": [
+      "Lengths: $\\frac1{\\cos60°}=2$",
+      "Areas: $2^2=4$"
+     ],
+     "an": "Four times. Every length is doubled, so areas are four times as big. That's why Greenland looks like Africa. In truth, Africa's fourteen times larger. You can have right angles, or right sizes. On a flat piece of paper, you can't have both."
+    },
+    {
+     "kind": "la",
+     "h": "How to make a wing",
+     "side": [
+      "$z+\\dfrac1z$",
+      "Circle to wing"
+     ],
+     "items": [
+      {
+       "t": "cmap",
+       "w": 480,
+       "hh": 360,
+       "cx": 295,
+       "cy": 300,
+       "f": "jouk",
+       "polar": 1,
+       "rmax": 2.6,
+       "rings": 8,
+       "R": 3,
+       "circ": [
+        {
+         "c": [
+          -0.1,
+          0.12
+         ],
+         "r": 1.1065
+        }
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      3
+     ],
+     "say": "Here's my favourite. Take a circle that runs through the point one, and add one over z. On one side, the round line gets a sharp edge. And it's a wing. The flow of air round a circle's easy, you can calculate it by hand. So carry it over. That's how people first calculated lift."
+    },
+    {
+     "k": "q",
+     "q": "Why does the circle get a sharp edge exactly at $z=1$?",
+     "qn": "Why's there a sharp edge just there, at the point one?",
+     "o": [
+      "The circle has a corner there",
+      "The derivative is $0$ there",
+      "The function has a pole there"
+     ],
+     "c": 1,
+     "a": "The derivative is $0$ there",
+     "w": [
+      "$f'(z)=1-\\dfrac1{z^2}$",
+      "$f'(1)=0$: angles double"
+     ],
+     "an": "Because the derivative's nought there. It's the same as with the square. Angles double. So the smooth, straight edge of the circle folds up into a point. What was a problem a minute ago is now the back edge of the wing."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "A derivative: turn and stretch",
+      "Angles stay where $f'\\ne0$",
+      "The mirror image is not allowed",
+      "Solve it on a circle, carry it over"
+     ],
+     "say": "And that's the big trick. If a problem lives in an ugly place, don't solve it there. Carry it to a nice place first, with a map that keeps the angles. Solve it on a circle. And then carry the answer home."
+    }
+   ]
+  },
+  {
+   "lecture": "cx-2-1",
+   "title": "Integrals round a loop",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Integrals round a loop",
+     "sub": "Why nothing comes out, except once",
+     "items": [
+      {
+       "t": "loop",
+       "w": 370,
+       "hh": 230,
+       "cx": 740,
+       "cy": 300,
+       "int": 1,
+       "f": "inv",
+       "r": 1,
+       "R": 1.7,
+       "marks": [
+        {
+         "z": [
+          0,
+          0
+         ],
+         "col": "rose"
+        }
+       ],
+       "lb": "the sum"
+      }
+     ],
+     "say": "Here's a strange idea. Go for a walk, end where you started, and add something up all the way. For most functions you'll meet, the result is nought. Always. Whatever loop you take. There's one single exception. And that exception's the most useful thing in this course."
+    },
+    {
+     "kind": "la",
+     "h": "What are we adding up?",
+     "side": [
+      "Left: your steps $dz$",
+      "Right: the steps $f(z)\\,dz$"
+     ],
+     "items": [
+      {
+       "t": "loop",
+       "w": 520,
+       "hh": 290,
+       "cx": 300,
+       "cy": 300,
+       "int": 1,
+       "f": "exp",
+       "r": 1,
+       "R": 1.7
+      }
+     ],
+     "sat": [
+      0,
+      4
+     ],
+     "say": "Cut the way into tiny steps. Every step's a little arrow. Multiply it by the value of the function at that place, so it gets turned and stretched. And then put all those little arrows one behind the other. Where you end up, that's the integral. It's just a walk made out of another walk."
+    },
+    {
+     "k": "q",
+     "q": "The function is $e^z$. You walked once round. What did the sum give?",
+     "qn": "That was e to the z. You've walked round once. Where did the sum end?",
+     "o": [
+      "At $2\\pi i$",
+      "Where it began, at $0$",
+      "At $1$"
+     ],
+     "c": 1,
+     "a": "Where it began, at $0$",
+     "w": [
+      "The second path closes too"
+     ],
+     "an": "Right where it began. The second path wanders off, and comes home. And you can try the square, or the sine, or any polynomial. And any loop you like. It always comes home. That's Cauchy's theorem."
+    },
+    {
+     "kind": "la",
+     "h": "The exception",
+     "side": [
+      "$\\displaystyle\\oint\\frac{dz}z=2\\pi i$"
+     ],
+     "items": [
+      {
+       "t": "loop",
+       "w": 520,
+       "hh": 290,
+       "cx": 300,
+       "cy": 300,
+       "int": 1,
+       "f": "inv",
+       "r": 1,
+       "R": 1.7,
+       "marks": [
+        {
+         "z": [
+          0,
+          0
+         ],
+         "col": "rose"
+        }
+       ]
+      }
+     ],
+     "sat": [
+      6
+     ],
+     "say": "Now one over z, and a loop round nought. Look at the arrows on the right. They all point the same way. Straight up. Not one of them goes back. So at the end you're not home. You're at two pi i. That's the length of the circle, standing upright."
+    },
+    {
+     "kind": "equation",
+     "h": "Why only this one?",
+     "lines": [
+      "\\oint z^n\\,dz=0\\quad(n\\ne-1)",
+      "\\oint z^{-1}\\,dz=2\\pi i"
+     ],
+     "say": "And one over z squared? Nought. One over z cubed? Nought. In all of them, the arrows turn as you walk, and they cancel. Only for one over z, two things turn against each other, exactly equally fast. The step turns left, the function turns right. So the arrow stands still."
+    },
+    {
+     "k": "q",
+     "q": "Now the loop does not go round $0$. What is $\\oint\\frac{dz}z$?",
+     "qn": "Now move the loop, so that nought isn't inside any more. What do you get?",
+     "o": [
+      "$2\\pi i$",
+      "$0$",
+      "$\\pi i$"
+     ],
+     "c": 1,
+     "a": "$0$",
+     "w": [
+      "Inside: no bad point",
+      "So the sum comes home"
+     ],
+     "an": "Nought. It's not about the function alone. It's about what's inside your loop. And you never walk there. You walk round it, and you can still tell if there's something in it. Like walking round a house at night, and knowing if somebody's in."
+    },
+    {
+     "kind": "la",
+     "h": "There it is",
+     "side": [
+      "Pull the loop as you like",
+      "but never over a pole"
+     ],
+     "items": [
+      {
+       "t": "loop",
+       "w": 520,
+       "hh": 290,
+       "cx": 300,
+       "cy": 300,
+       "int": 1,
+       "f": "inv",
+       "c": [
+        1.1,
+        0.4
+       ],
+       "r": 0.7,
+       "R": 1.9,
+       "marks": [
+        {
+         "z": [
+          0,
+          0
+         ],
+         "col": "rose"
+        }
+       ]
+      }
+     ],
+     "sat": [
+      2,
+      5
+     ],
+     "say": "You see? It wanders off, and it comes home. And you can pull the loop about like a rubber band. Make it bigger, make it a square, it doesn't matter. The result never changes. As long as you don't pull it over the red point."
+    },
+    {
+     "k": "q",
+     "q": "$\\oint\\frac{dz}z$ round a square with $0$ in it. What is it?",
+     "qn": "So what's the integral of one over z round a square, with nought inside it?",
+     "o": [
+      "You must calculate four sides",
+      "$2\\pi i$, at once",
+      "$8$"
+     ],
+     "c": 1,
+     "a": "$2\\pi i$, at once",
+     "w": [
+      "Pull the square in to a circle"
+     ],
+     "an": "Two pi i, at once. Pull the square in until it's a circle. There's nothing in between that could stop you. You could also do the four sides one by one, with logarithms. It takes a page. And then it's two pi i."
+    },
+    {
+     "kind": "equation",
+     "h": "The edge knows everything",
+     "lines": [
+      "f(a)=\\frac1{2\\pi i}\\oint\\frac{f(z)}{z-a}\\,dz"
+     ],
+     "say": "Now hold on to something. This formula says, if you know the function on the edge of a disc, then you know it inside. Everywhere. As if you knew the temperature round the walls of a room, and could tell it at every single point. You can't change such a function in one place only. It's stiff."
+    },
+    {
+     "k": "q",
+     "q": "On a disc, where can $|f|$ have its largest value?",
+     "qn": "So where can one of these functions be largest on a disc?",
+     "o": [
+      "In the middle",
+      "Anywhere",
+      "On the edge"
+     ],
+     "c": 2,
+     "a": "On the edge",
+     "w": [
+      "Middle value = average of the edge",
+      "An average is never the largest"
+     ],
+     "an": "On the edge. The value in the middle's the average of the values round it. And an average's never more than the biggest one. So there's no peak inside. Never. Think of a drum skin. Pull at the rim as you like, it won't make a hill in the middle."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Nothing bad inside: $0$",
+      "Once round $\\frac1z$: $2\\pi i$",
+      "Pull the loop, but not over a pole",
+      "The edge knows the inside"
+     ],
+     "say": "One theorem says that nothing happens. And out of it comes nearly everything else. That's the way with these functions. They're so stiff that a little knowledge goes a very long way. Next time we'll make money with the exception."
+    }
+   ]
+  },
+  {
+   "lecture": "cx-2-2",
+   "title": "Residues",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Residues",
+     "sub": "Hard integrals, with a walk",
+     "items": [
+      {
+       "t": "loop",
+       "w": 370,
+       "hh": 230,
+       "cx": 740,
+       "cy": 300,
+       "int": 1,
+       "f": "rat",
+       "p": {
+        "z": [],
+        "p": [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          -1
+         ]
+        ]
+       },
+       "c": [
+        0,
+        0.6
+       ],
+       "r": 1.1,
+       "R": 2,
+       "marks": [
+        {
+         "z": [
+          0,
+          1
+         ]
+        },
+        {
+         "z": [
+          0,
+          -1
+         ]
+        }
+       ],
+       "lb": "the sum"
+      }
+     ],
+     "say": "There are integrals that nobody can do with the tricks from school. Cosine x, over one plus x squared, for instance. From minus infinity to infinity. The answer's pi over e. Both of them, in one fraction. And you get it in three lines, if you leave the line."
+    },
+    {
+     "kind": "equation",
+     "h": "What's left over",
+     "lines": [
+      "f(z)=\\dots+\\frac{c_{-2}}{(z-a)^2}+\\frac{c_{-1}}{z-a}+c_0+\\dots",
+      "\\oint f\\,dz=2\\pi i\\cdot c_{-1}"
+     ],
+     "say": "Near a bad point, you can write a function as a sum of powers. Some of them negative. Now walk round. All the powers give nought. All but one. One over z gives two pi i. So from the whole long sum, one single number's left over. It's called the residue. That's Latin for what's left."
+    },
+    {
+     "k": "q",
+     "q": "What is the residue of $\\frac3z+\\frac7{z^2}+5$ at $0$?",
+     "qn": "So what's the residue here?",
+     "o": [
+      "$7$",
+      "$3$",
+      "$15$"
+     ],
+     "c": 1,
+     "a": "$3$",
+     "w": [
+      "Only the part with $\\frac1z$ counts"
+     ],
+     "an": "Three. The seven's bigger, and it belongs to something much worse. It doesn't matter. Walk once round it, and it cancels. Only the three survives."
+    },
+    {
+     "kind": "la",
+     "h": "Add them up",
+     "side": [
+      "$\\oint f\\,dz=2\\pi i\\sum\\text{Res}$",
+      "Only what is inside"
+     ],
+     "items": [
+      {
+       "t": "loop",
+       "w": 520,
+       "hh": 290,
+       "cx": 300,
+       "cy": 300,
+       "int": 1,
+       "f": "rat",
+       "p": {
+        "z": [
+         [
+          0,
+          0
+         ]
+        ],
+        "p": [
+         [
+          -1,
+          0
+         ],
+         [
+          1,
+          0
+         ]
+        ]
+       },
+       "c": [
+        0.9,
+        0
+       ],
+       "r": 0.9,
+       "R": 2,
+       "marks": [
+        {
+         "z": [
+          -1,
+          0
+         ]
+        },
+        {
+         "z": [
+          1,
+          0
+         ]
+        }
+       ]
+      }
+     ],
+     "sat": [
+      1,
+      3
+     ],
+     "say": "If there are more bad points inside your loop, just add up their residues. That's the whole theorem. Here are two of them, with a half each. The loop goes round one of them only. So you get two pi i times a half. That's pi i. Go round both, and it's twice as much."
+    },
+    {
+     "kind": "equation",
+     "h": "How to find one",
+     "lines": [
+      "\\text{Res}_a\\frac{g}{h}=\\frac{g(a)}{h'(a)}",
+      "\\frac1{z^2+1}\\text{ at }i:\\;\\frac1{2i}"
+     ],
+     "say": "How do you get a residue? If the bottom has a simple zero, it's easy. Take the top, and divide it by the derivative of the bottom. One over z squared plus one, at the point i? The derivative's two z. So it's one over two i. You can do that in your head."
+    },
+    {
+     "k": "q",
+     "q": "What is the residue of $\\frac{z}{z^2-9}$ at $3$?",
+     "qn": "Try this one. Z over z squared minus nine, at the point three.",
+     "o": [
+      "$\\frac12$",
+      "$3$",
+      "$\\frac16$"
+     ],
+     "c": 0,
+     "a": "$\\frac12$",
+     "w": [
+      "$\\dfrac{g}{h'}=\\dfrac z{2z}=\\dfrac12$"
+     ],
+     "an": "A half. The top's z, the derivative of the bottom's two z. So it's a half, and you don't even need the three. Now let's use it for something real."
+    },
+    {
+     "kind": "la",
+     "h": "Leave the line",
+     "side": [
+      "Line + big arc = loop",
+      "Big arc: $\\to0$"
+     ],
+     "items": [
+      {
+       "t": "loop",
+       "w": 520,
+       "hh": 290,
+       "cx": 300,
+       "cy": 300,
+       "int": 1,
+       "half": 1,
+       "f": "rat",
+       "p": {
+        "z": [],
+        "p": [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          -1
+         ]
+        ]
+       },
+       "r": 4,
+       "R": 4.6,
+       "c0": [
+        0,
+        1.4
+       ],
+       "R2": 3.7,
+       "marks": [
+        {
+         "z": [
+          0,
+          1
+         ],
+         "lab": "i",
+         "dx": 16,
+         "dy": 0
+        }
+       ],
+       "go": 1,
+       "dur": 11
+      }
+     ],
+     "sat": [
+      1,
+      5
+     ],
+     "say": "We want one over one plus x squared, added up all along the line. So walk along it. And then, don't stop. Go back in a big half circle, above everything. Out there, the function's so small that it hardly adds a thing. Make the arc bigger, and it adds nothing. So the whole loop's just the line. And the loop, we can do."
+    },
+    {
+     "k": "q",
+     "q": "Inside the half circle is only the pole $i$, with the residue $\\frac1{2i}$. What is $\\int_{-\\infty}^\\infty\\frac{dx}{1+x^2}$?",
+     "qn": "Inside, there's only one bad point, at i. Its residue's one over two i. So what's the area?",
+     "o": [
+      "$\\pi$",
+      "$2\\pi$",
+      "$\\infty$"
+     ],
+     "c": 0,
+     "a": "$\\pi$",
+     "w": [
+      "$2\\pi i\\cdot\\dfrac1{2i}=\\pi$"
+     ],
+     "an": "It's pi. Two pi i, over two i. The i's cancel, and a real number's left. It has to be, it's an area. You could've done this one with the arc tangent. But not the next one."
+    },
+    {
+     "kind": "equation",
+     "h": "The one from the beginning",
+     "lines": [
+      "\\int_{-\\infty}^{\\infty}\\frac{\\cos x}{1+x^2}\\,dx",
+      "2\\pi i\\cdot\\frac{e^{i\\cdot i}}{2i}=\\frac\\pi e"
+     ],
+     "say": "Now put a wave on top. Don't take the cosine, take e to the i z. High up in the plane it's tiny, so the big arc still gives nothing. The bad point's the same. Only now, there's e to the i times i upstairs. That's e to the minus one. So it's pi over e. Done."
+    },
+    {
+     "k": "q",
+     "q": "Why not simply put $\\cos z$ into the loop?",
+     "qn": "Why couldn't we just leave the cosine there?",
+     "o": [
+      "The cosine is not smooth",
+      "High up, it is gigantic",
+      "It works just as well"
+     ],
+     "c": 1,
+     "a": "High up, it is gigantic",
+     "w": [
+      "$\\cos(iy)=\\cosh y$",
+      "The arc would not vanish"
+     ],
+     "an": "Because high up in the plane, the cosine's gigantic. We think of it as something between minus one and one. That's only true on the line. So the big arc wouldn't go away. That's the mistake that everybody makes once."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Only $\\frac1z$ leaves something behind",
+      "Residue: $\\frac g{h'}$",
+      "Close the loop with a big arc",
+      "and say why it gives nothing"
+     ],
+     "say": "There's a proverb by the mathematician Hadamard. The shortest way between two truths about real numbers goes through the complex ones. That's what you've just done. You've left the line, walked round a point that isn't on it, and come back with an area."
+    }
+   ]
+  },
+  {
+   "lecture": "cx-2-3",
+   "title": "Turning the plane like a ball",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Turning the plane like a ball",
+     "sub": "And where infinity is",
+     "items": [
+      {
+       "t": "riem",
+       "s": 46,
+       "RR": 3.4,
+       "cx": 750,
+       "cy": 290,
+       "rays": 1
+      }
+     ],
+     "say": "How many infinities are there? On the number line, there seem to be two. One on the left, one on the right. But in the plane, there's just one. And I can show you exactly where it is. You could put a drawing pin in it."
+    },
+    {
+     "kind": "la",
+     "h": "A lamp on a ball",
+     "side": [
+      "Glass ball = plane",
+      "The top = $\\infty$"
+     ],
+     "items": [
+      {
+       "t": "riem",
+       "s": 66,
+       "RR": 3.4,
+       "cx": 290,
+       "cy": 290,
+       "rays": 1
+      }
+     ],
+     "sat": [
+      2,
+      6
+     ],
+     "say": "Put a glass ball on the table, and a lamp on top of it. Now each point on the glass throws a shadow on the table. And each point of the table is the shadow of something. Only the very top has none. Its shadow would be infinitely far away. So that's it. That's infinity."
+    },
+    {
+     "k": "q",
+     "q": "A circle on the glass runs through the lamp. What is its shadow?",
+     "qn": "Draw a circle on the glass that runs right through the lamp. What does its shadow look like?",
+     "o": [
+      "A circle",
+      "A straight line",
+      "A point"
+     ],
+     "c": 1,
+     "a": "A straight line",
+     "w": [
+      "Every other circle: a circle",
+      "Through the lamp: a line"
+     ],
+     "an": "A straight line. All the rays lie in one flat plane, and that cuts the table in a line. All other circles have circles as shadows. So a straight line's nothing but a circle that runs through infinity. From now on, we don't tell them apart."
+    },
+    {
+     "kind": "la",
+     "h": "Now turn the ball",
+     "side": [
+      "Circles stay circles",
+      "(lines count too)"
+     ],
+     "items": [
+      {
+       "t": "riem",
+       "s": 66,
+       "RR": 3.4,
+       "cx": 290,
+       "cy": 290,
+       "seq": [
+        {
+         "a": 0
+        },
+        {
+         "a": 1.5708,
+         "at": 1,
+         "dur": 7
+        }
+       ]
+      }
+     ],
+     "sat": [
+      3,
+      4
+     ],
+     "say": "And now, turn the ball. Watch the shadow. The point that was at the top comes down, and another one goes up. The red circle opens up, gets huge, and for one moment it's a straight line. All the angles stay right, all the time. The whole plane has been turned inside out."
+    },
+    {
+     "kind": "equation",
+     "h": "The formula for it",
+     "lines": [
+      "f(z)=\\frac{az+b}{cz+d}",
+      "f\\!\\left(-\\tfrac dc\\right)=\\infty,\\quad f(\\infty)=\\tfrac ac"
+     ],
+     "say": "And that movement has a simple formula. A line over a line. It's called a Möbius map, after the man with the twisted strip. And here, you may divide by nought. If the bottom's nought, the answer's infinity. That's allowed now, because infinity's a perfectly normal place on the ball."
+    },
+    {
+     "k": "q",
+     "q": "$f(z)=\\frac{3z+1}{z-2}$. Where does $\\infty$ go?",
+     "qn": "Here's one. Three z plus one, over z minus two. Where does infinity go?",
+     "o": [
+      "To $\\infty$",
+      "To $2$",
+      "To $3$"
+     ],
+     "c": 2,
+     "a": "To $3$",
+     "w": [
+      "For huge $z$: $\\approx\\frac{3z}z=3$"
+     ],
+     "an": "To three. If z's huge, the plus one and the minus two don't matter. And what goes to infinity? The two. So infinity comes down, the two goes up, and everybody else moves along."
+    },
+    {
+     "kind": "la",
+     "h": "One over z",
+     "side": [
+      "Lines run through $\\infty$",
+      "so their pictures run through $0$"
+     ],
+     "items": [
+      {
+       "t": "cmap",
+       "w": 460,
+       "hh": 370,
+       "cx": 290,
+       "cy": 300,
+       "f": "inv",
+       "x": [
+        -2,
+        2
+       ],
+       "y": [
+        -2,
+        2
+       ],
+       "st": 0.25,
+       "R": 2.8
+      }
+     ],
+     "sat": [
+      5,
+      6
+     ],
+     "say": "Here's the simplest interesting one. One over z. All those straight lines get bent into circles. And every one of those circles runs through nought. Why? Because every line ran through infinity. And infinity has gone to nought. Once you know that, there's nothing left to calculate."
+    },
+    {
+     "k": "q",
+     "q": "Two maps, one after the other. How do you find the result fast?",
+     "qn": "If you do two of these maps, one after the other, you get another one. How do you find it quickly?",
+     "o": [
+      "Add the formulas",
+      "Multiply their $2\\times2$ matrices",
+      "You can't"
+     ],
+     "c": 1,
+     "a": "Multiply their $2\\times2$ matrices",
+     "w": [
+      "$\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$",
+      "One after the other = product"
+     ],
+     "an": "Write the four numbers in a square, and multiply the matrices. It's exactly the same rule. So every one of these maps is a matrix in disguise. If you know linear algebra, you know nearly everything about them already."
+    },
+    {
+     "kind": "equation",
+     "h": "Three points are enough",
+     "lines": [
+      "0,\\,1,\\,\\infty\\;\\to\\;\\text{any three you like}"
+     ],
+     "say": "And how free are you? You can choose three points, and say where they should go. Anywhere you like. And then there's exactly one map that does it, and everything else is fixed. So if you want to know where a circle goes, just follow three of its points."
+    },
+    {
+     "kind": "la",
+     "h": "The half plane fits in a plate",
+     "side": [
+      "$\\dfrac{z-i}{z+i}$",
+      "$i$ goes to the middle"
+     ],
+     "items": [
+      {
+       "t": "cmap",
+       "w": 460,
+       "hh": 370,
+       "cx": 290,
+       "cy": 300,
+       "f": "mob",
+       "p": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         -1
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         1
+        ]
+       ],
+       "x": [
+        -12,
+        12
+       ],
+       "y": [
+        0,
+        12
+       ],
+       "st": 0.5,
+       "n": 700,
+       "R": 1.7
+      }
+     ],
+     "sat": [
+      1,
+      5
+     ],
+     "say": "This is the famous one. Z minus i, over z plus i. Take a point on the real line. It's just as far from i as from minus i. So the fraction's length is one, and the whole line becomes a circle. Everything above it lands inside. Half of an endless plane, on one plate."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "$\\infty$ is one point, on top of the ball",
+      "Möbius: circles to circles",
+      "Three points decide it",
+      "One after the other: matrices"
+     ],
+     "say": "There are pictures by Escher, full of angels and devils that get smaller and smaller towards the edge. For them, they're all the same size. They live in this plate, and they move with these maps. And the edge that you can touch with your finger is infinitely far away for them."
+    }
+   ]
+  }
+ ]
+}

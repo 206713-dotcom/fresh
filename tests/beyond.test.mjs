@@ -49,7 +49,9 @@ test('hub links: every course, tool and page the hub links to has a route', () =
   // courses: each live course opens its own map (#<id>); the tracks are University and Olympiad
   assert.deepEqual(courses.tracks.map(t => t.id), ['university', 'olympiad']);
   for (const c of courses.courses) { assert.ok(c.id && c.title && c.track, 'course fields'); if (!c.soon) assert.ok(Array.isArray(c.parts) && c.parts.length, `${c.id} lists its parts`); }
-  assert.ok(courses.courses.some(c => c.soon && c.track === 'university') && courses.courses.some(c => c.soon && c.track === 'olympiad'), 'coming-soon cards on both tracks');
+  // both tracks have live courses, and a course that is not written yet shows a coming-soon card
+  for (const t of courses.tracks) assert.ok(courses.courses.some(c => !c.soon && c.track === t.id), `a live course on the ${t.id} track`);
+  assert.match(app, /Coming soon/);
 });
 
 test('expression answers: equivalent forms count, wrong ones do not, +C is up to a constant', () => {
@@ -91,5 +93,5 @@ test('the opening plays once per session, only at the front door, never for redu
 test('films: the engine knows every scene kind in FORMAT.md, and frames are capped at 30 a second', () => {
   const films = read('js/films.js');
   for (const k of ['title', 'list', 'steps', 'compare', 'equation', 'graph', 'series', 'param', 'polar', 'surface', 'contour', 'field', 'space', 'region']) assert.match(films, new RegExp(`'${k}'`), k);
-  assert.match(films, /FRAME = 1000 \/ 30/); assert.match(films, /IntersectionObserver/); assert.match(read('js/narration.js'), /speechSynthesis/);
+  const player = read('js/video-lessons.js'); assert.match(films, /BVL\._player/); assert.match(player, /FRAME = 1000 \/ 30/); assert.match(player, /visibilitychange/); assert.match(read('js/narration.js'), /speechSynthesis/);
 });

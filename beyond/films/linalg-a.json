@@ -1,0 +1,3712 @@
+{
+ "part": "linalg-a",
+ "films": [
+  {
+   "lecture": "la-1-1",
+   "title": "Vectors and linear combinations",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Vectors and linear combinations",
+     "sub": "Two moves, and everything you can reach",
+     "t": "plane",
+     "u": 58,
+     "ox": 620,
+     "oy": 380,
+     "grid": false,
+     "vecs": [
+      {
+       "v": [
+        2,
+        1
+       ],
+       "col": "green",
+       "at": 1
+      },
+      {
+       "v": [
+        -1,
+        2
+       ],
+       "col": "rose",
+       "at": 1
+      },
+      {
+       "v": [
+        1,
+        3
+       ],
+       "col": "gold",
+       "at": 1
+      }
+     ],
+     "say": "Here's a question to start with. If I give you just two arrows, and you may stretch them and join them as often as you like, how much of the plane can you reach? One line? Half of it? Everything?"
+    },
+    {
+     "kind": "la",
+     "h": "A vector is an arrow, and a list",
+     "t": "plane",
+     "side": [
+      "$\\mathbf v=\\begin{pmatrix}3\\\\2\\end{pmatrix}$",
+      "An arrow for your eyes, a list for your calculator"
+     ],
+     "u": 68,
+     "ox": 170,
+     "oy": 400,
+     "grid": false,
+     "vecs": [
+      {
+       "v": [
+        3,
+        2
+       ],
+       "lab": "v",
+       "at": 0,
+       "comp": 1
+      }
+     ],
+     "say": "This arrow goes three to the right and two up. So you can write it as a list of two numbers, three and two. Arrow or list, it's the same thing, and you can use whichever makes your life easier."
+    },
+    {
+     "kind": "la",
+     "h": "Move one: add",
+     "t": "plane",
+     "side": [
+      "Walk along $\\mathbf v$, then along $\\mathbf w$",
+      "Or $\\mathbf w$ first: same end point",
+      "$\\begin{pmatrix}3\\\\1\\end{pmatrix}+\\begin{pmatrix}1\\\\3\\end{pmatrix}=\\begin{pmatrix}4\\\\4\\end{pmatrix}$"
+     ],
+     "u": 66,
+     "ox": 120,
+     "oy": 440,
+     "grid": false,
+     "sat": [
+      0,
+      2,
+      3
+     ],
+     "vecs": [
+      {
+       "v": [
+        3,
+        1
+       ],
+       "lab": "v",
+       "col": "green",
+       "at": 0
+      },
+      {
+       "v": [
+        1,
+        3
+       ],
+       "from": [
+        3,
+        1
+       ],
+       "col": "rose",
+       "dash": 1,
+       "at": 0
+      },
+      {
+       "v": [
+        4,
+        4
+       ],
+       "lab": "v + w",
+       "col": "gold",
+       "at": 1
+      },
+      {
+       "v": [
+        1,
+        3
+       ],
+       "lab": "w",
+       "col": "rose",
+       "at": 2,
+       "side": -1
+      },
+      {
+       "v": [
+        3,
+        1
+       ],
+       "from": [
+        1,
+        3
+       ],
+       "col": "green",
+       "dash": 1,
+       "at": 2
+      }
+     ],
+     "say": "To add two vectors, walk along the first and then along the second. The place where you end is the sum. And look, if you walk them in the other order, you get to exactly the same point. That's why the picture closes up into a parallelogram."
+    },
+    {
+     "kind": "la",
+     "h": "Move two: stretch",
+     "t": "plane",
+     "side": [
+      "$2\\mathbf v$: twice as long",
+      "$-\\mathbf v$: turned round",
+      "All multiples: a line"
+     ],
+     "sat": [
+      1,
+      3,
+      4
+     ],
+     "u": 74,
+     "ox": 290,
+     "oy": 300,
+     "grid": false,
+     "vecs": [
+      {
+       "v": [
+        1.5,
+        0.75
+       ],
+       "lab": "v",
+       "col": "green",
+       "at": 0
+      },
+      {
+       "v": [
+        3,
+        1.5
+       ],
+       "lab": "2v",
+       "at": 1,
+       "side": -1
+      },
+      {
+       "v": [
+        -1.5,
+        -0.75
+       ],
+       "lab": "−v",
+       "col": "rose",
+       "at": 3
+      }
+     ],
+     "lines": [
+      {
+       "d": [
+        2,
+        1
+       ],
+       "col": "gold",
+       "dash": [
+        8,
+        7
+       ],
+       "at": 4
+      }
+     ],
+     "say": "The other move is to stretch. Twice v is the same direction and twice as long. Half of v is shorter. And minus v turns round and points the other way. Run through all the numbers, and you draw out a whole line."
+    },
+    {
+     "kind": "la",
+     "h": "Put the two moves together",
+     "t": "plane",
+     "side": [
+      "$c\\,\\mathbf v+d\\,\\mathbf w$",
+      "a linear combination",
+      "$2\\mathbf v-\\mathbf w$"
+     ],
+     "sat": [
+      1,
+      2,
+      3
+     ],
+     "u": 62,
+     "ox": 220,
+     "oy": 290,
+     "grid": false,
+     "vecs": [
+      {
+       "v": [
+        2,
+        1
+       ],
+       "lab": "v",
+       "col": "green",
+       "at": 0
+      },
+      {
+       "v": [
+        -1,
+        2
+       ],
+       "lab": "w",
+       "col": "rose",
+       "at": 0,
+       "side": -1
+      },
+      {
+       "v": [
+        4,
+        2
+       ],
+       "lab": "2v",
+       "col": "green",
+       "dash": 1,
+       "at": 3
+      },
+      {
+       "v": [
+        1,
+        -2
+       ],
+       "from": [
+        4,
+        2
+       ],
+       "col": "rose",
+       "dash": 1,
+       "at": 3
+      },
+      {
+       "v": [
+        5,
+        0
+       ],
+       "lab": "2v − w",
+       "at": 3,
+       "ly": 16
+      }
+     ],
+     "say": "Now do both. Take some amount of v and some amount of w, and add. That's called a linear combination, and nearly everything in this course is one. Here is two of v, take away one of w."
+    },
+    {
+     "kind": "la",
+     "h": "The whole plane",
+     "t": "plane",
+     "side": [
+      "Steps of $\\mathbf v$ one way, steps of $\\mathbf w$ the other",
+      "$\\operatorname{span}\\{\\mathbf v,\\mathbf w\\}=\\mathbb R^2$"
+     ],
+     "u": 58,
+     "ox": 290,
+     "oy": 320,
+     "basis": "bare",
+     "m0": [
+      2,
+      -1,
+      1,
+      2
+     ],
+     "m": [
+      2,
+      -1,
+      1,
+      2
+     ],
+     "say": "Back to the first question. Draw a grid with v steps one way and w steps the other. That slanted grid covers the entire plane, so every point is some amount of v plus some amount of w. Two arrows are enough to reach everything."
+    },
+    {
+     "kind": "la",
+     "h": "Unless they point the same way",
+     "t": "plane",
+     "side": [
+      "$\\mathbf w=-1.5\\,\\mathbf v$",
+      "The span is only a line"
+     ],
+     "sat": [
+      1,
+      2
+     ],
+     "u": 70,
+     "ox": 290,
+     "oy": 300,
+     "grid": false,
+     "vecs": [
+      {
+       "v": [
+        2,
+        1
+       ],
+       "lab": "v",
+       "col": "green",
+       "at": 0
+      },
+      {
+       "v": [
+        -3,
+        -1.5
+       ],
+       "lab": "w",
+       "col": "rose",
+       "at": 1
+      }
+     ],
+     "lines": [
+      {
+       "d": [
+        2,
+        1
+       ],
+       "col": "gold",
+       "dash": [
+        8,
+        7
+       ],
+       "at": 2
+      }
+     ],
+     "say": "But here's the catch. If w is just a multiple of v, it adds nothing new. You can walk up and down one line for ever and never leave it. So what counts is not how many vectors you have. It's how many of them bring something new."
+    },
+    {
+     "k": "q",
+     "q": "What does the span of $(1,2)$ and $(3,6)$ look like?",
+     "qn": "What does the span of the vectors one, two and three, six look like?",
+     "o": [
+      "The whole plane",
+      "A line through the origin",
+      "Just two points"
+     ],
+     "c": 1,
+     "a": "A line through the origin",
+     "w": [
+      "$(3,6)=3\\,(1,2)$",
+      "the second vector brings nothing new"
+     ],
+     "an": "It's a line through the origin. Three, six is just three times one, two. So the second arrow points along the first one, and you never leave that line."
+    },
+    {
+     "kind": "la",
+     "h": "The same story in space",
+     "t": "space3",
+     "side": [
+      "Two arrows: a plane",
+      "A third one sticking out: all of space"
+     ],
+     "sat": [
+      0,
+      1
+     ],
+     "u": 88,
+     "R": 2,
+     "spin": 0.1,
+     "planes": [
+      {
+       "n": [
+        1,
+        1,
+        -2
+       ],
+       "d": 0,
+       "col": "green",
+       "at": 0
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        1.6,
+        0,
+        0.8
+       ],
+       "lab": "u",
+       "col": "green",
+       "at": 0
+      },
+      {
+       "v": [
+        0,
+        1.6,
+        0.8
+       ],
+       "lab": "v",
+       "col": "rose",
+       "at": 0
+      },
+      {
+       "v": [
+        -0.5,
+        -0.3,
+        1.9
+       ],
+       "lab": "w",
+       "at": 1
+      }
+     ],
+     "say": "In three dimensions two arrows reach a plane, like a tilted sheet of paper through the origin. A third arrow that sticks out of the sheet gives you all of space. But if the third one lies in the sheet, you've gained nothing."
+    },
+    {
+     "kind": "equation",
+     "h": "Finding the recipe",
+     "lines": [
+      "x\\begin{pmatrix}2\\\\1\\end{pmatrix}+y\\begin{pmatrix}-1\\\\2\\end{pmatrix}=\\begin{pmatrix}4\\\\7\\end{pmatrix}",
+      "2x-y=4,\\qquad x+2y=7",
+      "x=3,\\qquad y=2"
+     ],
+     "say": "How do you find the amounts? Say we want to reach four, seven. Write down what each coordinate has to be, and you get two equations. Solve them and you get three of the first arrow and two of the second. So every question about reaching a point is secretly a system of equations."
+    },
+    {
+     "k": "q",
+     "q": "Which amounts give $x(1,1)+y(1,-1)=(5,1)$?",
+     "qn": "How much of one, one and how much of one, minus one do you need to reach five, one?",
+     "o": [
+      "$x=3,\\;y=2$",
+      "$x=2,\\;y=3$",
+      "$x=5,\\;y=1$"
+     ],
+     "c": 0,
+     "a": "$x=3,\\;y=2$",
+     "w": [
+      "$x+y=5$ and $x-y=1$",
+      "add them: $2x=6$"
+     ],
+     "an": "Three and two. The first coordinate says that x plus y is five, and the second says that x minus y is one. Add those, and two x is six."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "Two moves: add and stretch",
+      "Together they make linear combinations",
+      "The span is everything you can reach",
+      "A vector that lies in the span already adds nothing"
+     ],
+     "say": "So there you go. Two simple moves, add and stretch. Put them together and you get linear combinations, and the span is every place they can take you. Hold on to one question for the rest of the course. Does this new vector bring anything new?"
+    }
+   ]
+  },
+  {
+   "lecture": "la-1-2",
+   "title": "Systems of equations and elimination",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Systems of equations",
+     "sub": "A method that never gets lost",
+     "t": "space3",
+     "u": 100,
+     "R": 2,
+     "x": 650,
+     "spin": 0.16,
+     "planes": [
+      {
+       "n": [
+        1,
+        1,
+        1
+       ],
+       "d": 1,
+       "col": "green"
+      },
+      {
+       "n": [
+        1,
+        -1,
+        1
+       ],
+       "d": 0,
+       "col": "rose"
+      },
+      {
+       "n": [
+        1,
+        0,
+        -1
+       ],
+       "d": 0,
+       "col": "blue"
+      }
+     ],
+     "say": "Two equations with two unknowns, you can do in your head. A bridge has forty thousand. The method that solves both is about two thousand years old, it has just three moves, and it never gets stuck. Let's see how."
+    },
+    {
+     "kind": "la",
+     "h": "One equation is one line",
+     "t": "plane",
+     "side": [
+      "$x+2y=5$",
+      "$3x-y=1$",
+      "Crossing point $(1,2)$"
+     ],
+     "sat": [
+      0,
+      2,
+      3
+     ],
+     "u": 70,
+     "ox": 210,
+     "oy": 380,
+     "grid": false,
+     "lines": [
+      {
+       "p": [
+        5,
+        0
+       ],
+       "d": [
+        -2,
+        1
+       ],
+       "col": "green",
+       "at": 0,
+       "w": 3
+      },
+      {
+       "p": [
+        0,
+        -1
+       ],
+       "d": [
+        1,
+        3
+       ],
+       "col": "rose",
+       "at": 2,
+       "w": 3
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        1,
+        2
+       ],
+       "dot": 8,
+       "lab": "(1, 2)",
+       "at": 3,
+       "lx": 24
+      }
+     ],
+     "say": "Take x plus two y equals five. Every solution is a point, and together the solutions make a line. A second equation makes a second line. So solving both at once simply means finding the place where they cross."
+    },
+    {
+     "kind": "la",
+     "h": "In space, each equation is a plane",
+     "t": "space3",
+     "side": [
+      "One equation: a plane",
+      "Two: a line",
+      "Three: a point"
+     ],
+     "sat": [
+      0,
+      1,
+      2
+     ],
+     "u": 92,
+     "R": 2,
+     "spin": 0.12,
+     "planes": [
+      {
+       "n": [
+        1,
+        1,
+        1
+       ],
+       "d": 1,
+       "col": "green",
+       "at": 0
+      },
+      {
+       "n": [
+        1,
+        -1,
+        1
+       ],
+       "d": 0,
+       "col": "rose",
+       "at": 1
+      },
+      {
+       "n": [
+        1,
+        0,
+        -1
+       ],
+       "d": 0,
+       "col": "blue",
+       "at": 2
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        0.25,
+        0.5,
+        0.25
+       ],
+       "at": 2,
+       "r": 8
+      }
+     ],
+     "say": "With three unknowns each equation is a flat sheet in space. Two sheets cross in a line. The third one cuts that line in a single point, and that point is the solution. Beyond three unknowns nobody can draw it, and we need a method that doesn't care."
+    },
+    {
+     "kind": "list",
+     "h": "Three moves that change nothing",
+     "items": [
+      "Swap two equations",
+      "Multiply an equation by a number (not zero)",
+      "Add a multiple of one equation to another"
+     ],
+     "say": "You're allowed exactly three moves. Swap two equations. Multiply one by a number that isn't zero. Or add a multiple of one equation to another. Each move can be undone, and that's the point, because it means no solution is ever lost and none is invented."
+    },
+    {
+     "kind": "equation",
+     "h": "Leave the letters at home",
+     "lines": [
+      "\\begin{aligned}x+y+z&=6\\\\2x+3y+z&=11\\\\x-y+2z&=5\\end{aligned}",
+      "\\left(\\begin{array}{ccc|c}1&1&1&6\\\\2&3&1&11\\\\1&-1&2&5\\end{array}\\right)"
+     ],
+     "say": "Now, the letters never do any work. Only the numbers change. So write just the numbers, one row for each equation, with a line where the equals signs were. This box is called the augmented matrix."
+    },
+    {
+     "kind": "equation",
+     "h": "Clear the first column",
+     "lines": [
+      "\\left(\\begin{array}{ccc|c}\\boxed{1}&1&1&6\\\\2&3&1&11\\\\1&-1&2&5\\end{array}\\right)",
+      "\\xrightarrow{\\;R_2-2R_1,\\;R_3-R_1\\;}\\left(\\begin{array}{ccc|c}1&1&1&6\\\\0&1&-1&-1\\\\0&-2&1&-1\\end{array}\\right)"
+     ],
+     "say": "Use the one in the top corner to wipe out everything below it. Take twice row one away from row two, and take row one away from row three. Now x has disappeared from both of the lower equations."
+    },
+    {
+     "kind": "equation",
+     "h": "Then the second",
+     "lines": [
+      "\\left(\\begin{array}{ccc|c}1&1&1&6\\\\0&\\boxed{1}&-1&-1\\\\0&-2&1&-1\\end{array}\\right)",
+      "\\xrightarrow{\\;R_3+2R_2\\;}\\left(\\begin{array}{ccc|c}1&1&1&6\\\\0&1&-1&-1\\\\0&0&-1&-3\\end{array}\\right)"
+     ],
+     "say": "Next column, same idea. Use the one in row two to clear what's below it. Add twice row two to row three. And there it is, a staircase, with zeros underneath."
+    },
+    {
+     "kind": "equation",
+     "h": "Walk back up",
+     "lines": [
+      "-z=-3\\;\\Rightarrow\\;z=3",
+      "y-3=-1\\;\\Rightarrow\\;y=2",
+      "x+2+3=6\\;\\Rightarrow\\;x=1"
+     ],
+     "say": "The last row has only one unknown, so z is three. Put that into the row above, and y is two. Put both into the top row, and x is one. Each step up the stairs gives you one more answer."
+    },
+    {
+     "k": "q",
+     "q": "Which move kills the $6$ in $\\begin{pmatrix}2&1\\\\6&5\\end{pmatrix}$?",
+     "qn": "Which move gets rid of the six in the bottom left corner?",
+     "o": [
+      "$R_2\\to R_2-3R_1$",
+      "$R_2\\to R_2-6R_1$",
+      "$R_1\\to R_1-\\tfrac13R_2$"
+     ],
+     "c": 0,
+     "a": "$R_2\\to R_2-3R_1$",
+     "w": [
+      "the number you need is $6\\div2=3$",
+      "new row: $(0,\\,2)$"
+     ],
+     "an": "Row two minus three times row one. Divide the number you want to kill by the one above it. Six over two is three. The new second row is zero, two."
+    },
+    {
+     "kind": "compare",
+     "h": "When the stairs go wrong",
+     "left": {
+      "title": "$0=5$",
+      "items": [
+       "The planes have no common point",
+       "No solution at all"
+      ]
+     },
+     "right": {
+      "title": "$0=0$",
+      "items": [
+       "One equation said nothing new",
+       "A free unknown, so infinitely many"
+      ]
+     },
+     "say": "Sometimes a row turns into all zeros on the left. If the right side isn't zero, the equations contradict each other, and there is no solution. If the right side is zero as well, one of the equations was just a repeat, and you get a whole line of solutions."
+    },
+    {
+     "kind": "la",
+     "h": "Watch the lines while you work",
+     "t": "plane",
+     "side": [
+      "Row moves turn the lines",
+      "The solution stays put"
+     ],
+     "sat": [
+      1,
+      1
+     ],
+     "u": 70,
+     "ox": 210,
+     "oy": 380,
+     "grid": false,
+     "lines": [
+      {
+       "p": [
+        5,
+        0
+       ],
+       "d": [
+        -2,
+        1
+       ],
+       "col": "green",
+       "at": 0,
+       "w": 3
+      },
+      {
+       "p": [
+        0,
+        -1
+       ],
+       "d": [
+        1,
+        3
+       ],
+       "col": "rose",
+       "at": 0,
+       "w": 2,
+       "dash": [
+        7,
+        7
+       ]
+      },
+      {
+       "p": [
+        0,
+        2
+       ],
+       "d": [
+        1,
+        0
+       ],
+       "col": "gold",
+       "at": 2,
+       "w": 3
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        1,
+        2
+       ],
+       "dot": 8,
+       "at": 0
+      }
+     ],
+     "say": "Here's something most people never see. When you do a row move, the lines swing round, but the crossing point doesn't budge. The moves turn an awkward pair of lines into an easy one, and the answer sits still the whole time."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "Write the numbers in a box",
+      "Make zeros under each step",
+      "Solve from the bottom up",
+      "Check by putting the answer back"
+     ],
+     "say": "Okay, all together. Numbers in a box, zeros under each step, then climb back up from the bottom. It works for two unknowns and for two million. Your computer is probably doing it right now. And always put your answer back in at the end, because that takes ten seconds."
+    }
+   ]
+  },
+  {
+   "lecture": "la-1-3",
+   "title": "Echelon form and solution sets",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Echelon form and solution sets",
+     "sub": "None, one, or infinitely many",
+     "t": "space3",
+     "u": 100,
+     "R": 2,
+     "x": 650,
+     "spin": 0.16,
+     "planes": [
+      {
+       "n": [
+        1,
+        1,
+        1
+       ],
+       "d": 1,
+       "col": "green"
+      },
+      {
+       "n": [
+        0,
+        1,
+        -1
+       ],
+       "d": 0,
+       "col": "rose"
+      }
+     ],
+     "say": "Can a system of linear equations have exactly two solutions? Have a guess before we go on. It turns out the answer is never, and by the end of this video you'll be able to see why, just by looking at a staircase of numbers."
+    },
+    {
+     "kind": "equation",
+     "h": "The staircase",
+     "lines": [
+      "\\begin{pmatrix}\\boxed{2}&1&4&0\\\\0&0&\\boxed{3}&1\\\\0&0&0&\\boxed{5}\\end{pmatrix}"
+     ],
+     "say": "This shape is called echelon form. Each row starts further to the right than the row above it. The first number that isn't zero in each row is a pivot, and pivots are what we count."
+    },
+    {
+     "kind": "equation",
+     "h": "Tidy it all the way",
+     "lines": [
+      "\\begin{pmatrix}1&\\tfrac12&0&0\\\\0&0&1&0\\\\0&0&0&1\\end{pmatrix}"
+     ],
+     "say": "If you keep going, you can make every pivot a one, and clear the numbers above it as well. That's reduced echelon form. And here's a nice fact. However you do the work, everybody ends up with exactly the same one."
+    },
+    {
+     "kind": "list",
+     "h": "Pivots and free unknowns",
+     "items": [
+      "A column with a pivot: its unknown is decided",
+      "A column without one: its unknown is **free**",
+      "Free means you may choose any number"
+     ],
+     "say": "Now read the columns. A column with a pivot belongs to an unknown that the equations decide. A column with no pivot belongs to a free one. Free really does mean free. Pick any number you like, and the others adjust."
+    },
+    {
+     "kind": "equation",
+     "h": "Write down every solution",
+     "lines": [
+      "\\left(\\begin{array}{ccc|c}1&0&-2&3\\\\0&1&1&4\\end{array}\\right)",
+      "x=3+2z,\\qquad y=4-z",
+      "\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}3\\\\4\\\\0\\end{pmatrix}+z\\begin{pmatrix}2\\\\-1\\\\1\\end{pmatrix}"
+     ],
+     "say": "Take this one. The third column has no pivot, so z is free. Row one says that x is three plus two z. Row two says that y is four minus z. Collect it as vectors, and you get a fixed point plus any multiple of one direction."
+    },
+    {
+     "kind": "la",
+     "h": "What does that look like?",
+     "t": "space3",
+     "side": [
+      "Fixed point: get onto the line",
+      "Free multiple: slide along it"
+     ],
+     "sat": [
+      0,
+      2
+     ],
+     "u": 92,
+     "R": 2,
+     "spin": 0.12,
+     "planes": [
+      {
+       "n": [
+        1,
+        1,
+        1
+       ],
+       "d": 1,
+       "col": "green",
+       "at": 2
+      },
+      {
+       "n": [
+        0,
+        1,
+        -1
+       ],
+       "d": 0,
+       "col": "rose",
+       "at": 2
+      }
+     ],
+     "lines": [
+      {
+       "p": [
+        1,
+        0,
+        0
+       ],
+       "d": [
+        -0.816,
+        0.408,
+        0.408
+       ],
+       "col": "gold",
+       "at": 1,
+       "len": 2.6
+      }
+     ],
+     "dots": [
+      {
+       "p": [
+        1,
+        0,
+        0
+       ],
+       "at": 0,
+       "r": 8
+      }
+     ],
+     "say": "A point, plus any multiple of a direction. You know that shape. It's a line in space. And you can see it, because two planes that aren't parallel meet in exactly that line. One free unknown, one dimension of freedom."
+    },
+    {
+     "k": "q",
+     "q": "$A$ has 5 columns and 3 pivots. How many free unknowns does $A\\mathbf x=\\mathbf 0$ have?",
+     "qn": "A matrix has five columns and three pivots. How many free unknowns does the system have?",
+     "o": [
+      "$3$",
+      "$2$",
+      "$0$"
+     ],
+     "c": 1,
+     "a": "$2$",
+     "w": [
+      "every column has a pivot or is free",
+      "$5-3=2$"
+     ],
+     "an": "Two. Every column either has a pivot or belongs to a free unknown. Five columns, three pivots, so two are left over. The solutions form a plane."
+    },
+    {
+     "kind": "compare",
+     "h": "Two kinds of question",
+     "left": {
+      "title": "$A\\mathbf x=\\mathbf 0$",
+      "items": [
+       "Always has the solution $\\mathbf 0$",
+       "More solutions if something is free"
+      ]
+     },
+     "right": {
+      "title": "$A\\mathbf x=\\mathbf b$",
+      "items": [
+       "May have none",
+       "If it has one, all others are that one plus the solutions on the left"
+      ]
+     },
+     "say": "When the right side is zero, you always have at least one answer, namely zero. When it isn't, you may have none. But if you find a single one, you have them all. Just add everything that solves the zero version."
+    },
+    {
+     "kind": "la",
+     "h": "Why never exactly two?",
+     "t": "plane",
+     "side": [
+      "Two solutions $\\mathbf p$ and $\\mathbf q$",
+      "The whole line through them works too"
+     ],
+     "sat": [
+      1,
+      3
+     ],
+     "u": 70,
+     "ox": 200,
+     "oy": 360,
+     "grid": false,
+     "vecs": [
+      {
+       "v": [
+        1,
+        1
+       ],
+       "dot": 8,
+       "lab": "p",
+       "at": 1,
+       "ly": 22
+      },
+      {
+       "v": [
+        4,
+        2.5
+       ],
+       "dot": 8,
+       "lab": "q",
+       "at": 1,
+       "ly": 22
+      }
+     ],
+     "lines": [
+      {
+       "p": [
+        1,
+        1
+       ],
+       "d": [
+        2,
+        1
+       ],
+       "col": "gold",
+       "at": 3
+      }
+     ],
+     "say": "So, can there be exactly two solutions? Suppose there are two. Join them with a line. Every point on that line solves the system as well, because flat things contain the whole line through any two of their points. Two solutions already give you infinitely many."
+    },
+    {
+     "kind": "equation",
+     "h": "The row that ends it all",
+     "lines": [
+      "\\left(\\begin{array}{cc|c}1&2&3\\\\0&0&7\\end{array}\\right)",
+      "0x+0y=7"
+     ],
+     "say": "And when is there no solution? Look for this row. All zeros on the left, and something that isn't zero on the right. It says that zero equals seven. The moment you see it you can stop, because no numbers in the world will help."
+    },
+    {
+     "k": "q",
+     "q": "For which $k$ does $x+2y=3,\\;2x+4y=k$ have a solution?",
+     "qn": "For which k does this pair of equations have a solution? X plus two y is three, and two x plus four y is k.",
+     "o": [
+      "Every $k$",
+      "Only $k=6$",
+      "Only $k=3$"
+     ],
+     "c": 1,
+     "a": "Only $k=6$",
+     "w": [
+      "$R_2-2R_1$ gives $0=k-6$",
+      "so $k$ must be $6$"
+     ],
+     "an": "Only when k is six. The left side of the second equation is twice the first. So the right side has to be twice as well. For any other k the lines are parallel and never meet."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "Count the pivots",
+      "Columns without a pivot are free",
+      "Zero row with a non-zero end: no solution",
+      "Never exactly two"
+     ],
+     "say": "Let's put it together. Reduce, count the pivots, and look for free columns. One bad row means none. No free unknown means exactly one. Anything free means infinitely many. And never, ever exactly two."
+    }
+   ]
+  },
+  {
+   "lecture": "la-2-1",
+   "title": "Matrices as linear maps",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Matrices as linear maps",
+     "sub": "What a matrix really does",
+     "t": "plane",
+     "u": 62,
+     "ox": 640,
+     "oy": 330,
+     "basis": "bare",
+     "shape": "F",
+     "seq": [
+      {
+       "m": [
+        1.2,
+        0.7,
+        -0.5,
+        1.1
+       ],
+       "t": 1.5,
+       "dur": 3.2
+      },
+      {
+       "m": [
+        0.4,
+        -1.1,
+        1.2,
+        0.6
+       ],
+       "t": 6,
+       "dur": 3.2
+      }
+     ],
+     "say": "Four numbers in a box. That's how most people meet a matrix, and honestly, it looks like the most boring thing in mathematics. But watch what happens when you let those four numbers loose on the plane."
+    },
+    {
+     "kind": "la",
+     "h": "Every point gets an address",
+     "t": "plane",
+     "side": [
+      "Green arrow $\\hat\\imath=(1,0)$",
+      "Rose arrow $\\hat\\jmath=(0,1)$",
+      "$\\mathbf v=3\\hat\\imath+2\\hat\\jmath$"
+     ],
+     "u": 66,
+     "ox": 190,
+     "oy": 400,
+     "basis": true,
+     "vecs": [
+      {
+       "v": [
+        3,
+        2
+       ],
+       "lab": "v",
+       "at": 3,
+       "comp": 1
+      }
+     ],
+     "say": "Start with an ordinary grid. The green arrow is one step to the right, and the rose arrow is one step up. Every point is just some amount of green plus some amount of rose. This gold one is three greens and two roses."
+    },
+    {
+     "kind": "la",
+     "h": "Now move only the two arrows",
+     "t": "plane",
+     "side": [
+      "$\\hat\\imath$ lands on $(1,1)$",
+      "$\\hat\\jmath$ lands on $(-1,2)$",
+      "$\\mathbf v$ is still $3$ greens and $2$ roses"
+     ],
+     "u": 46,
+     "ox": 250,
+     "oy": 470,
+     "basis": true,
+     "vecs": [
+      {
+       "v": [
+        3,
+        2
+       ],
+       "lab": "v",
+       "comp": 1
+      }
+     ],
+     "seq": [
+      {
+       "m": [
+        1,
+        -1,
+        1,
+        2
+       ],
+       "at": 1,
+       "dur": 6
+      }
+     ],
+     "say": "Here's the trick. Pick up the green arrow and drop it somewhere new. Then do the same with the rose one. Now ask the whole grid to follow, so that three greens and two roses is still three greens and two roses. The gold arrow has no choice. It has to land right there."
+    },
+    {
+     "kind": "equation",
+     "h": "So where did it land?",
+     "lines": [
+      "\\begin{pmatrix}\\color{#9fe0b6}1&\\color{#f6a58a}-1\\\\\\color{#9fe0b6}1&\\color{#f6a58a}2\\end{pmatrix}\\begin{pmatrix}3\\\\2\\end{pmatrix}",
+      "=3\\begin{pmatrix}\\color{#9fe0b6}1\\\\\\color{#9fe0b6}1\\end{pmatrix}+2\\begin{pmatrix}\\color{#f6a58a}-1\\\\\\color{#f6a58a}2\\end{pmatrix}",
+      "=\\begin{pmatrix}1\\\\7\\end{pmatrix}"
+     ],
+     "say": "Write the two landing places side by side, as columns, and you have built a matrix. Multiplying it by a vector means exactly what we just did. Take three of the first column and two of the second. Three minus two is one, and three plus four is seven."
+    },
+    {
+     "kind": "la",
+     "h": "Read the columns",
+     "t": "plane",
+     "side": [
+      "Column 1: where $\\hat\\imath$ lands",
+      "Column 2: where $\\hat\\jmath$ lands"
+     ],
+     "sat": [
+      1,
+      1
+     ],
+     "u": 70,
+     "ox": 250,
+     "oy": 330,
+     "basis": true,
+     "shape": "F",
+     "read": true,
+     "seq": [
+      {
+       "m": [
+        1,
+        1,
+        0,
+        1
+       ],
+       "at": 4,
+       "dur": 2.6
+      }
+     ],
+     "say": "So here is the only sentence you need to remember. The columns of a matrix tell you where the two basic arrows land. Look at this one. The first column says that green stays put. The second says that rose leans over to the right. That is a shear."
+    },
+    {
+     "k": "q",
+     "q": "Which matrix turns the plane by $90^\\circ$ anticlockwise?",
+     "qn": "Which matrix turns the plane by ninety degrees, anticlockwise?",
+     "o": [
+      "$\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$",
+      "$\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$",
+      "$\\begin{pmatrix}-1&0\\\\0&-1\\end{pmatrix}$"
+     ],
+     "c": 1,
+     "a": "$\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$",
+     "w": [
+      "$(1,0)$ swings up to $(0,1)$: the first column",
+      "$(0,1)$ swings left to $(-1,0)$: the second column"
+     ],
+     "an": "It's the second one. The arrow that pointed right swings up, so the first column is zero, one. The arrow that pointed up swings to the left, so the second column is minus one, zero."
+    },
+    {
+     "kind": "la",
+     "h": "Turning by any angle",
+     "t": "plane",
+     "side": [
+      "$\\begin{pmatrix}\\cos\\theta\\\\\\sin\\theta\\end{pmatrix}$ for $\\hat\\imath$",
+      "$\\begin{pmatrix}-\\sin\\theta\\\\\\cos\\theta\\end{pmatrix}$ for $\\hat\\jmath$",
+      "$\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}$"
+     ],
+     "sat": [
+      1,
+      2,
+      3
+     ],
+     "u": 120,
+     "oy": 330,
+     "basis": true,
+     "shape": [
+      {
+       "p": "circle",
+       "stay": 1,
+       "col": "dim"
+      }
+     ],
+     "seq": [
+      {
+       "m": [
+        0.8,
+        -0.6,
+        0.6,
+        0.8
+       ],
+       "at": 1,
+       "dur": 3
+      }
+     ],
+     "say": "The same question works for every angle. Turn the green arrow and its tip is at cosine, sine. The rose arrow is a quarter turn ahead, so it lands at minus sine, cosine. Nobody has to memorise the rotation matrix. You just ask where the arrows go."
+    },
+    {
+     "kind": "compare",
+     "h": "What is allowed?",
+     "left": {
+      "title": "Linear",
+      "items": [
+       "Grid lines stay straight",
+       "They stay parallel and evenly spaced",
+       "The origin does not move"
+      ]
+     },
+     "right": {
+      "title": "Not linear",
+      "items": [
+       "Bending the grid",
+       "Shifting everything sideways",
+       "$f(x)=3x+2$, because $f(0)\\neq0$"
+      ]
+     },
+     "say": "Not every movement is a matrix. The grid lines have to stay straight, parallel and evenly spaced, and the origin has to stay where it is. If you bend the grid, or slide the whole thing sideways, no matrix can do that."
+    },
+    {
+     "kind": "la",
+     "h": "Flattening the plane",
+     "t": "plane",
+     "side": [
+      "$\\begin{pmatrix}2&1\\\\1&\\tfrac12\\end{pmatrix}$",
+      "Both columns lie on one line",
+      "The plane becomes a line"
+     ],
+     "u": 62,
+     "basis": true,
+     "shape": "square",
+     "seq": [
+      {
+       "m": [
+        2,
+        1,
+        1,
+        0.5
+       ],
+       "at": 1,
+       "dur": 3.4
+      }
+     ],
+     "say": "Some matrices do something drastic. Here both columns point along the same line. So the green arrow and the rose arrow end up on top of each other, and the whole plane is squashed flat. Once that happens you can't undo it. Remember this one, because it comes back in every topic."
+    },
+    {
+     "k": "q",
+     "q": "A matrix sends $(1,0)$ to $(2,1)$ and $(1,1)$ to $(1,3)$. Where does it send $(0,1)$?",
+     "qn": "A matrix sends one, zero to two, one. It sends one, one to one, three. Where does it send zero, one?",
+     "o": [
+      "$(3,4)$",
+      "$(1,-2)$",
+      "$(-1,2)$"
+     ],
+     "c": 2,
+     "a": "$(-1,2)$",
+     "w": [
+      "$(0,1)=(1,1)-(1,0)$",
+      "so it lands on $(1,3)-(2,1)=(-1,2)$"
+     ],
+     "an": "Up is the same as one, one take away one, zero. The map respects that, so take the two landing places away as well. One minus two is minus one, and three minus one is two."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "A matrix is a movement of space",
+      "Its columns are where $\\hat\\imath$ and $\\hat\\jmath$ land",
+      "$A\\mathbf x$ is $\\mathbf x$'s recipe, cooked with the new arrows"
+     ],
+     "say": "Okay, let's put it all together. A matrix is a movement. Its columns are where the basic arrows land. And multiplying by a vector means following the same recipe with the new arrows. Next time you see four numbers in a box, try to see the grid move."
+    }
+   ]
+  },
+  {
+   "lecture": "la-2-2",
+   "title": "Multiplying matrices",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Multiplying matrices",
+     "sub": "Do one thing, then another",
+     "t": "plane",
+     "u": 62,
+     "ox": 640,
+     "oy": 340,
+     "basis": "bare",
+     "shape": "F",
+     "seq": [
+      {
+       "m": [
+        0,
+        -1,
+        1,
+        0
+       ],
+       "t": 1.5,
+       "dur": 2.6
+      },
+      {
+       "m": [
+        1,
+        -1,
+        1,
+        0
+       ],
+       "t": 6,
+       "dur": 2.6
+      }
+     ],
+     "say": "Row times column, add it up, next one. Everybody learns to multiply matrices, and almost nobody is told why it's done that strange way. There's a reason, and once you see it, you won't have to memorise the rule at all."
+    },
+    {
+     "kind": "la",
+     "h": "First one, then the other",
+     "t": "plane",
+     "side": [
+      "First $R$: a quarter turn",
+      "Then $S$: a shear",
+      "Together: one matrix"
+     ],
+     "sat": [
+      2,
+      3,
+      5
+     ],
+     "u": 64,
+     "oy": 330,
+     "basis": true,
+     "shape": "F",
+     "read": true,
+     "seq": [
+      {
+       "m": [
+        0,
+        -1,
+        1,
+        0
+       ],
+       "at": 2,
+       "dur": 2
+      },
+      {
+       "m": [
+        1,
+        -1,
+        1,
+        0
+       ],
+       "at": 3,
+       "dur": 2
+      }
+     ],
+     "say": "A matrix moves the plane. So let's do two moves in a row. First a quarter turn. Then a shear on top of it. The result still has straight, evenly spaced grid lines. So the two together must be a single matrix. Which one?"
+    },
+    {
+     "kind": "la",
+     "h": "Follow the arrows",
+     "t": "plane",
+     "side": [
+      "$\\hat\\imath\\to(0,1)\\to(1,1)$",
+      "$\\hat\\jmath\\to(-1,0)\\to(-1,0)$",
+      "$SR=\\begin{pmatrix}1&-1\\\\1&0\\end{pmatrix}$"
+     ],
+     "sat": [
+      2,
+      3,
+      4
+     ],
+     "u": 110,
+     "oy": 330,
+     "basis": true,
+     "seq": [
+      {
+       "m": [
+        0,
+        -1,
+        1,
+        0
+       ],
+       "at": 2,
+       "dur": 1.6
+      },
+      {
+       "m": [
+        1,
+        -1,
+        1,
+        0
+       ],
+       "at": 2,
+       "dur": 2.2
+      }
+     ],
+     "say": "You already know how to find out. Ask where the two basic arrows end. Green goes up with the turn, and then the shear pushes it to one, one. Rose goes left, and the shear leaves it there. Those two landing places are the columns."
+    },
+    {
+     "kind": "equation",
+     "h": "Read it from right to left",
+     "lines": [
+      "(SR)\\mathbf x=S(R\\mathbf x)"
+     ],
+     "say": "One warning about the order of the letters. The vector stands on the right, so the matrix next to it acts first. S R means first R, and then S. It's like reading backwards, and it catches everyone at least once."
+    },
+    {
+     "kind": "equation",
+     "h": "Now the rule explains itself",
+     "lines": [
+      "AB=A\\,(\\mathbf b_1\\;\\;\\mathbf b_2)=(A\\mathbf b_1\\;\\;A\\mathbf b_2)"
+     ],
+     "say": "Here's the rule with its reason. B sends the first arrow to B's first column. Then A moves that. So the first column of the product is A times the first column of B. Do the same for the second. That's all there is to it."
+    },
+    {
+     "kind": "la",
+     "h": "Row by column",
+     "t": "matmul",
+     "A": [
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "B": [
+      [
+       1,
+       -1
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "s": 62,
+     "y": 170,
+     "per": 2.6,
+     "wait": 5,
+     "say": "If you want one single entry, you only need one row of A and one column of B. Multiply in pairs and add. Watch the gold one. Two times one plus one times four is six. The old rule is just this idea, one entry at a time."
+    },
+    {
+     "k": "q",
+     "q": "“Reflect with $F$, then rotate with $R$.” Which product is it?",
+     "qn": "First reflect with F, then rotate with R. Which product is it?",
+     "o": [
+      "$FR$",
+      "$RF$",
+      "$F+R$"
+     ],
+     "c": 1,
+     "a": "$RF$",
+     "w": [
+      "the first move stands next to the vector",
+      "$R(F\\mathbf x)=(RF)\\mathbf x$"
+     ],
+     "an": "It's R F. The move that happens first stands on the right, next to the vector."
+    },
+    {
+     "kind": "la",
+     "h": "Does the order matter?",
+     "items": [
+      {
+       "t": "plane",
+       "x": 0,
+       "w": 474,
+       "u": 48,
+       "oy": 330,
+       "basis": true,
+       "shape": "F",
+       "seq": [
+        {
+         "m": [
+          0,
+          -1,
+          1,
+          0
+         ],
+         "at": 1,
+         "dur": 1.8
+        },
+        {
+         "m": [
+          1,
+          -1,
+          1,
+          0
+         ],
+         "at": 2,
+         "dur": 1.8
+        }
+       ]
+      },
+      {
+       "t": "plane",
+       "x": 486,
+       "w": 474,
+       "u": 48,
+       "oy": 330,
+       "basis": true,
+       "shape": "F",
+       "seq": [
+        {
+         "m": [
+          1,
+          1,
+          0,
+          1
+         ],
+         "at": 1,
+         "dur": 1.8
+        },
+        {
+         "m": [
+          0,
+          -1,
+          1,
+          1
+         ],
+         "at": 2,
+         "dur": 1.8
+        }
+       ]
+      }
+     ],
+     "say": "Let's swap them. On the left, turn and then shear. On the right, shear and then turn. The same two moves, and the letter F ends up in two different places. So A B and B A are usually different. Think of socks and shoes."
+    },
+    {
+     "kind": "compare",
+     "h": "What still works",
+     "left": {
+      "title": "True for matrices",
+      "items": [
+       "$A(BC)=(AB)C$",
+       "$A(B+C)=AB+AC$",
+       "$AI=IA=A$"
+      ]
+     },
+     "right": {
+      "title": "Not true in general",
+      "items": [
+       "$AB=BA$",
+       "$AB=O\\Rightarrow A=O$ or $B=O$",
+       "$(A+B)^2=A^2+2AB+B^2$"
+      ]
+     },
+     "say": "Most of ordinary algebra survives. You can move brackets and multiply out. But you can't change the order. And a product can be zero even though neither matrix is. Flatten onto one axis, then onto the other, and nothing is left."
+    },
+    {
+     "kind": "equation",
+     "h": "A gift from geometry",
+     "lines": [
+      "R_\\theta R_\\theta=R_{2\\theta}",
+      "\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}^{2}",
+      "\\cos2\\theta=\\cos^2\\theta-\\sin^2\\theta"
+     ],
+     "say": "And here's a lovely one. Turn by an angle, and then turn by the same angle again. That's the double angle. So the square of the rotation matrix is the rotation by twice the angle. Look at the top left entry, and you've just proved the double angle formula."
+    },
+    {
+     "k": "q",
+     "q": "$A$ is $2\\times3$ and $B$ is $3\\times4$. What size is $AB$?",
+     "qn": "A has two rows and three columns. B has three rows and four columns. What size is the product A B?",
+     "o": [
+      "$3\\times3$",
+      "It does not exist",
+      "$2\\times4$"
+     ],
+     "c": 2,
+     "a": "$2\\times4$",
+     "w": [
+      "inside numbers match: $3$ and $3$",
+      "outside numbers give the size: $2\\times4$"
+     ],
+     "an": "Two by four. The inside numbers have to match, and here they're both three. The outside numbers tell you the size of the answer."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "$AB$ means: first $B$, then $A$",
+      "Column by column: $A$ acts on the columns of $B$",
+      "The order matters"
+     ],
+     "say": "Right, let's put it all together. A product is one move after another, read from the right. Its columns are what the first matrix does to the columns of the second. And the order matters. Tell me honestly, did anyone ever show you why before?"
+    }
+   ]
+  },
+  {
+   "lecture": "la-2-3",
+   "title": "Inverses",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Inverses",
+     "sub": "When can you undo it?",
+     "t": "plane",
+     "u": 62,
+     "ox": 640,
+     "oy": 340,
+     "basis": "bare",
+     "shape": "F",
+     "seq": [
+      {
+       "m": [
+        1.6,
+        0.8,
+        0.4,
+        1.2
+       ],
+       "t": 1.2,
+       "dur": 2.6
+      },
+      {
+       "m": [
+        1,
+        0,
+        0,
+        1
+       ],
+       "t": 6,
+       "dur": 2.6
+      }
+     ],
+     "say": "You can undo a turn, by turning back. You can undo a stretch, by squeezing. But some movements can't be undone, whatever you do. Today we'll find out which ones, and how to build the matrix that takes you home."
+    },
+    {
+     "kind": "la",
+     "h": "There and back again",
+     "t": "plane",
+     "side": [
+      "$A$ moves the plane",
+      "$A^{-1}$ brings it back",
+      "$A^{-1}A=I$"
+     ],
+     "sat": [
+      0,
+      1,
+      3
+     ],
+     "u": 64,
+     "oy": 340,
+     "basis": true,
+     "shape": "F",
+     "read": true,
+     "seq": [
+      {
+       "m": [
+        1,
+        1,
+        -0.5,
+        1
+       ],
+       "at": 0,
+       "dur": 2.4
+      },
+      {
+       "m": [
+        1,
+        0,
+        0,
+        1
+       ],
+       "at": 1,
+       "dur": 2.6
+      }
+     ],
+     "say": "Here's a movement. And here's the one that takes everything back to where it began. Do one after the other, and it's as if nothing had happened. We call the second one the inverse, and the matrix that does nothing is the identity."
+    },
+    {
+     "kind": "la",
+     "h": "The point of no return",
+     "t": "plane",
+     "side": [
+      "Many points, one landing place",
+      "No inverse: the matrix is **singular**"
+     ],
+     "sat": [
+      2,
+      4
+     ],
+     "u": 62,
+     "basis": true,
+     "shape": "F",
+     "seq": [
+      {
+       "m": [
+        1,
+        2,
+        0.5,
+        1
+       ],
+       "at": 1,
+       "dur": 3
+      }
+     ],
+     "say": "Now this one. Both arrows land on the same line, and the whole plane is squashed flat. Hundreds of different points have landed on the same spot. Nobody can tell you which one came from where. So there's no way back, and no inverse."
+    },
+    {
+     "kind": "equation",
+     "h": "Two by two, once and for all",
+     "lines": [
+      "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}^{-1}=\\frac1{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}"
+     ],
+     "say": "For a two by two matrix there's a recipe. Swap the two numbers on the main diagonal. Change the signs of the other two. Then divide by a d minus b c. If that number is zero, you can't divide, and that's exactly the squashed case."
+    },
+    {
+     "kind": "equation",
+     "h": "Try it",
+     "lines": [
+      "A=\\begin{pmatrix}3&5\\\\1&2\\end{pmatrix},\\quad 3\\cdot2-5\\cdot1=1",
+      "A^{-1}=\\begin{pmatrix}2&-5\\\\-1&3\\end{pmatrix}",
+      "\\begin{pmatrix}2&-5\\\\-1&3\\end{pmatrix}\\begin{pmatrix}3&5\\\\1&2\\end{pmatrix}=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}"
+     ],
+     "say": "Take three, five, one, two. A d minus b c is six minus five, so it's one. Swap the three and the two, and change the other signs. Then multiply to check. You get the identity, so that really is the way back."
+    },
+    {
+     "k": "q",
+     "q": "What is the inverse of $\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}$?",
+     "qn": "What is the inverse of the matrix two, one, five, three?",
+     "o": [
+      "$\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}$",
+      "$\\begin{pmatrix}-2&1\\\\5&-3\\end{pmatrix}$",
+      "$\\begin{pmatrix}3&1\\\\5&2\\end{pmatrix}$"
+     ],
+     "c": 0,
+     "a": "$\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}$",
+     "w": [
+      "$ad-bc=6-5=1$",
+      "swap $2$ and $3$, change the signs of $1$ and $5$"
+     ],
+     "an": "The first one. A d minus b c is six minus five, which is one. Swap the two and the three, and change the signs of the other pair."
+    },
+    {
+     "kind": "equation",
+     "h": "Bigger matrices: work side by side",
+     "lines": [
+      "(A\\mid I)\\;\\longrightarrow\\;(I\\mid A^{-1})",
+      "\\left(\\begin{array}{cc|cc}1&2&1&0\\\\3&7&0&1\\end{array}\\right)\\to\\left(\\begin{array}{cc|cc}1&2&1&0\\\\0&1&-3&1\\end{array}\\right)",
+      "\\to\\left(\\begin{array}{cc|cc}1&0&7&-2\\\\0&1&-3&1\\end{array}\\right)"
+     ],
+     "say": "For bigger ones, write the matrix and the identity next to each other. Now do row moves until the left side has become the identity. Whatever is standing on the right is your inverse. It has collected every move you made."
+    },
+    {
+     "kind": "equation",
+     "h": "Undo in reverse order",
+     "lines": [
+      "(AB)^{-1}=B^{-1}A^{-1}"
+     ],
+     "say": "What about undoing two things? In the morning you put on your socks, and then your shoes. In the evening the shoes come off first. So the inverse of A B is B inverse and then A inverse. The order flips."
+    },
+    {
+     "kind": "list",
+     "h": "One question, many disguises",
+     "items": [
+      "$A$ has an inverse",
+      "Every column has a pivot",
+      "$A\\mathbf x=\\mathbf 0$ only for $\\mathbf x=\\mathbf 0$",
+      "$A\\mathbf x=\\mathbf b$ can always be solved",
+      "The columns reach everything"
+     ],
+     "say": "Now for a square matrix, all of these say the same thing. If one of them is true, they all are. If one fails, they all fail. So you can check whichever is easiest, and you get the other four for free. That is a very good deal."
+    },
+    {
+     "k": "q",
+     "q": "$A$ is $3\\times3$ and $A(1,2,-1)=\\mathbf 0$. Does $A$ have an inverse?",
+     "qn": "A is three by three, and it sends the vector one, two, minus one to zero. Does it have an inverse?",
+     "o": [
+      "Yes",
+      "No",
+      "You cannot tell"
+     ],
+     "c": 1,
+     "a": "No",
+     "w": [
+      "$\\mathbf 0$ goes to $\\mathbf 0$ as well",
+      "two inputs, one output: no way back"
+     ],
+     "an": "No. Zero always goes to zero, and now another vector goes there as well. Two different inputs with the same output means there's no way back."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "An inverse undoes a movement",
+      "It exists unless space is flattened",
+      "$2\\times2$: swap, change signs, divide by $ad-bc$",
+      "Larger: reduce $(A\\mid I)$"
+     ],
+     "say": "Okay, let's put it all together. An inverse is the way back. You have one unless the map crushes space flat. For two by two use the recipe, and for anything larger reduce side by side. Next, we'll see how computers do it even faster."
+    }
+   ]
+  },
+  {
+   "lecture": "la-2-4",
+   "title": "Factorising a matrix: LU",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Factorising a matrix",
+     "sub": "Do the hard work only once",
+     "t": "matmul",
+     "A": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       4,
+       3,
+       1
+      ]
+     ],
+     "B": [
+      [
+       2,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       2
+      ]
+     ],
+     "s": 40,
+     "y": 300,
+     "per": 1.1,
+     "say": "Imagine you have to solve a thousand systems. The numbers on the right change every time, but the matrix stays the same. Do you really have to eliminate a thousand times? No. You do it once, and you keep the receipt."
+    },
+    {
+     "kind": "list",
+     "h": "Triangles are easy",
+     "items": [
+      "$U$: solve from the bottom up",
+      "$L$: solve from the top down",
+      "No elimination needed at all"
+     ],
+     "say": "Some systems are easy from the start. If there are only zeros under the diagonal, the last equation gives you one unknown at once, and you climb up. If the zeros are above it, you start at the top and walk down. So triangles are what we want."
+    },
+    {
+     "kind": "equation",
+     "h": "Eliminate, and write down what you used",
+     "lines": [
+      "A=\\begin{pmatrix}2&1&1\\\\4&3&3\\\\8&7&9\\end{pmatrix}",
+      "R_2-\\boxed2\\,R_1,\\qquad R_3-\\boxed4\\,R_1",
+      "\\begin{pmatrix}2&1&1\\\\0&1&1\\\\0&3&5\\end{pmatrix}"
+     ],
+     "say": "Take this matrix. To clear the first column, take two of row one away from row two, and four of row one away from row three. That's ordinary elimination. The only new thing is that you write down the two and the four."
+    },
+    {
+     "kind": "equation",
+     "h": "Finish the staircase",
+     "lines": [
+      "R_3-\\boxed3\\,R_2",
+      "U=\\begin{pmatrix}2&1&1\\\\0&1&1\\\\0&0&2\\end{pmatrix}"
+     ],
+     "say": "One more step. Take three of row two away from row three, and write down the three as well. Now you've got your upper triangle, and three numbers on your receipt. Two, four and three."
+    },
+    {
+     "kind": "equation",
+     "h": "Put the receipt in a matrix",
+     "lines": [
+      "L=\\begin{pmatrix}1&0&0\\\\\\boxed2&1&0\\\\\\boxed4&\\boxed3&1\\end{pmatrix}",
+      "A=LU"
+     ],
+     "say": "Now put those numbers exactly where the zeros were made, with ones on the diagonal. And here's the surprising part. That little matrix, times the upper triangle, gives you back the matrix you started with. Nothing was lost."
+    },
+    {
+     "kind": "la",
+     "h": "Check it",
+     "t": "matmul",
+     "A": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       4,
+       3,
+       1
+      ]
+     ],
+     "B": [
+      [
+       2,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       2
+      ]
+     ],
+     "s": 48,
+     "y": 170,
+     "per": 1.35,
+     "wait": 1,
+     "say": "Let's see it happen. Watch the last entry. Four times one, plus three times one, plus one times two. That's nine, which is what we had. L remembers every step, and U is the result."
+    },
+    {
+     "k": "q",
+     "q": "Elimination uses $R_2-5R_1$. Which number goes into $L$, and where?",
+     "qn": "Elimination takes five of row one away from row two. Which number goes into L, and where?",
+     "o": [
+      "$5$, in row 2, column 1",
+      "$-5$, in row 2, column 1",
+      "$5$, in row 1, column 2"
+     ],
+     "c": 0,
+     "a": "$5$, in row 2, column 1",
+     "w": [
+      "it stands where the zero was made",
+      "with a plus, because $L$ puts back what you took away"
+     ],
+     "an": "Five, in row two and column one. It goes where the zero was made. And it's plus five, because L has to put back what you took away."
+    },
+    {
+     "kind": "equation",
+     "h": "Now use it",
+     "lines": [
+      "A\\mathbf x=\\mathbf b\\quad\\Longrightarrow\\quad L(U\\mathbf x)=\\mathbf b",
+      "\\text{first }L\\mathbf c=\\mathbf b,\\quad\\text{then }U\\mathbf x=\\mathbf c"
+     ],
+     "say": "So how do you solve a system with it? In two easy steps. First walk down through L to get a helper vector c. Then climb up through U to get x. Both are triangles, so there's no elimination anywhere."
+    },
+    {
+     "kind": "equation",
+     "h": "With numbers",
+     "lines": [
+      "\\mathbf b=(4,10,24)",
+      "c_1=4,\\quad c_2=10-8=2,\\quad c_3=24-16-6=2",
+      "x_3=1,\\quad x_2=2-1=1,\\quad x_1=\\tfrac{4-1-1}2=1"
+     ],
+     "say": "Try it with four, ten and twenty-four on the right. Going down, c is four, then two, then two. Going up, x three is one, x two is one, and x one is one. Done. If a new right side comes in, you repeat only this."
+    },
+    {
+     "kind": "compare",
+     "h": "Is it worth it?",
+     "left": {
+      "title": "$1000$ unknowns, factorise",
+      "items": [
+       "About $\\tfrac13n^3$ steps",
+       "Some $330$ million"
+      ]
+     },
+     "right": {
+      "title": "Each new right side",
+      "items": [
+       "About $n^2$ steps",
+       "Just $1$ million"
+      ]
+     },
+     "say": "Is it really worth it? With a thousand unknowns, the factorising takes about three hundred and thirty million steps. After that, each new right side costs only one million. So the second question is over three hundred times cheaper than the first."
+    },
+    {
+     "kind": "equation",
+     "h": "When a pivot is zero",
+     "lines": [
+      "\\begin{pmatrix}0&1\\\\2&3\\end{pmatrix}\\;\\xrightarrow{\\text{swap}}\\;\\begin{pmatrix}2&3\\\\0&1\\end{pmatrix}",
+      "PA=LU"
+     ],
+     "say": "There's one snag. If there's a zero where the pivot should be, you can't divide by it. So swap two rows and carry on. The swaps go into a matrix P. Computers swap even when they don't have to, because dividing by a tiny number makes errors huge."
+    },
+    {
+     "k": "q",
+     "q": "$L=\\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}$, $\\mathbf b=(2,10)$. What is $\\mathbf c$ in $L\\mathbf c=\\mathbf b$?",
+     "qn": "L is one, zero, three, one, and b is two, ten. Which c solves L c equals b?",
+     "o": [
+      "$(2,\\,16)$",
+      "$(2,\\,4)$",
+      "$(4,\\,2)$"
+     ],
+     "c": 1,
+     "a": "$(2,\\,4)$",
+     "w": [
+      "$c_1=2$",
+      "$3\\cdot2+c_2=10$"
+     ],
+     "an": "Two and four. The first row says that c one is two. The second says that three times two plus c two is ten, so c two is four."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "Eliminate, and keep the multipliers",
+      "$L$ is the receipt, $U$ is the result",
+      "$A=LU$: then every new $\\mathbf b$ is cheap",
+      "Zero pivot: swap rows"
+     ],
+     "say": "Okay, let's put it all together. Elimination isn't something you do and throw away. Keep the multipliers, and you've got the matrix as a product of two triangles. It's what a computer does each time you ask it to solve a system. Now you know what it's up to."
+    }
+   ]
+  },
+  {
+   "lecture": "la-3-1",
+   "title": "Vector spaces and subspaces",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Vector spaces",
+     "sub": "When is something a vector?",
+     "t": "space3",
+     "u": 100,
+     "R": 2,
+     "x": 650,
+     "spin": 0.16,
+     "planes": [
+      {
+       "n": [
+        1,
+        1,
+        -1
+       ],
+       "d": 0,
+       "col": "green"
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        1.2,
+        0.3,
+        1.5
+       ]
+      },
+      {
+       "v": [
+        -0.8,
+        1.4,
+        0.6
+       ],
+       "col": "rose"
+      }
+     ],
+     "say": "Is a polynomial a vector? Is a sound a vector? They don't look like arrows. But you can add two sounds, and you can turn one up. And it turns out that adding and stretching are all that we ever needed."
+    },
+    {
+     "kind": "list",
+     "h": "The deal",
+     "items": [
+      "You can add two of them",
+      "You can multiply one by a number",
+      "The usual rules hold, and there is a zero"
+     ],
+     "say": "Here's the deal. Take any collection of things. If you can add two of them and stay in the collection, and stretch one of them and stay in the collection, and the usual rules of arithmetic hold, then we call it a vector space. And we call the things in it vectors."
+    },
+    {
+     "kind": "compare",
+     "h": "What gets in",
+     "left": {
+      "title": "Vector spaces",
+      "items": [
+       "Lists of $n$ numbers",
+       "Polynomials of degree at most $3$",
+       "All $2\\times2$ matrices"
+      ]
+     },
+     "right": {
+      "title": "Not one",
+      "items": [
+       "Vectors of length $1$",
+       "Polynomials of degree exactly $3$",
+       "Vectors with positive entries"
+      ]
+     },
+     "say": "So lists of numbers are in, and so are polynomials and matrices. But look on the right. Take x cubed plus one, and add minus x cubed. The cube has gone, and you've fallen out of the set. Exactly three doesn't work, but at most three does."
+    },
+    {
+     "kind": "la",
+     "h": "Subspaces: a space inside a space",
+     "t": "space3",
+     "side": [
+      "$\\mathbf u,\\mathbf v$ in the plane",
+      "$\\mathbf u+\\mathbf v$ in the plane",
+      "$c\\,\\mathbf u$ in the plane"
+     ],
+     "sat": [
+      1,
+      2,
+      3
+     ],
+     "u": 84,
+     "R": 2,
+     "spin": 0.14,
+     "planes": [
+      {
+       "n": [
+        1,
+        1,
+        -1
+       ],
+       "d": 0,
+       "col": "green",
+       "at": 1
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        1.2,
+        0.2,
+        1.4
+       ],
+       "lab": "u",
+       "at": 1
+      },
+      {
+       "v": [
+        -0.6,
+        1.2,
+        0.6
+       ],
+       "lab": "v",
+       "col": "rose",
+       "at": 2
+      },
+      {
+       "v": [
+        0.6,
+        1.4,
+        2
+       ],
+       "lab": "u + v",
+       "col": "gold2",
+       "at": 2
+      }
+     ],
+     "say": "Now, inside a space there may be a smaller one. Think of a plane through the origin. Add two arrows that lie in the plane, and the sum lies in the plane too. Stretch one, and it never leaves. That's a subspace."
+    },
+    {
+     "kind": "la",
+     "h": "It has to go through zero",
+     "t": "space3",
+     "side": [
+      "Shifted plane: no longer a subspace",
+      "Quick test: is $\\mathbf 0$ in it?"
+     ],
+     "sat": [
+      0,
+      3
+     ],
+     "u": 84,
+     "R": 2,
+     "spin": 0.14,
+     "planes": [
+      {
+       "n": [
+        0,
+        0,
+        1
+       ],
+       "d": 0.8,
+       "col": "rose",
+       "at": 0
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        1,
+        0.4,
+        0.8
+       ],
+       "lab": "u",
+       "at": 1
+      },
+      {
+       "v": [
+        -0.4,
+        1,
+        0.8
+       ],
+       "lab": "v",
+       "at": 1
+      },
+      {
+       "v": [
+        0.6,
+        1.4,
+        1.6
+       ],
+       "lab": "u + v",
+       "col": "gold2",
+       "at": 1
+      }
+     ],
+     "say": "But slide the plane up a bit, and the whole thing breaks. Add two arrows that end on it, and you land far above. And multiply any arrow by zero, and you're at the origin, which isn't on this plane. So always check zero first."
+    },
+    {
+     "k": "q",
+     "q": "Which of these is a subspace of $\\mathbb R^2$?",
+     "qn": "Which of these is a subspace of the plane?",
+     "o": [
+      "The line $y=2x+1$",
+      "The line $y=2x$",
+      "The points with $xy=0$"
+     ],
+     "c": 1,
+     "a": "The line $y=2x$",
+     "w": [
+      "$y=2x+1$ misses $\\mathbf 0$",
+      "$(1,0)+(0,1)=(1,1)$, and there $xy=1$"
+     ],
+     "an": "The line y equals two x. The first one misses the origin. The third one is the two axes together, and if you add one step along each, you land on neither of them."
+    },
+    {
+     "kind": "equation",
+     "h": "Every matrix brings two",
+     "lines": [
+      "\\operatorname{Col}A=\\{A\\mathbf x\\}",
+      "\\operatorname{Null}A=\\{\\mathbf x:A\\mathbf x=\\mathbf 0\\}"
+     ],
+     "say": "Every matrix comes with two subspaces of its own. The column space is everything that the matrix can produce. The null space is everything that it sends to zero. One lives where the outputs are, and the other where the inputs are."
+    },
+    {
+     "kind": "la",
+     "h": "See them both",
+     "t": "plane",
+     "side": [
+      "Gold: the column space",
+      "Blue: the null space"
+     ],
+     "sat": [
+      1,
+      2
+     ],
+     "u": 66,
+     "oy": 310,
+     "basis": true,
+     "seq": [
+      {
+       "m": [
+        1,
+        0.5,
+        0.5,
+        0.25
+       ],
+       "at": 3,
+       "dur": 3
+      }
+     ],
+     "lines": [
+      {
+       "d": [
+        2,
+        1
+       ],
+       "col": "gold",
+       "at": 1,
+       "stay": 1
+      },
+      {
+       "d": [
+        -1,
+        2
+       ],
+       "col": "blue",
+       "dash": [
+        8,
+        7
+       ],
+       "at": 2,
+       "stay": 1
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        -1,
+        2
+       ],
+       "dot": 7,
+       "col": "blue",
+       "at": 2
+      },
+      {
+       "v": [
+        0.8,
+        -1.6
+       ],
+       "dot": 7,
+       "col": "blue",
+       "at": 2
+      }
+     ],
+     "say": "Here's a matrix that flattens the plane onto a line. The gold line is the column space, because everything lands there. The blue dashed line is the null space. Watch it shrink to a single point, right at zero."
+    },
+    {
+     "kind": "equation",
+     "h": "Why the null space is a subspace",
+     "lines": [
+      "A\\mathbf u=\\mathbf 0,\\quad A\\mathbf v=\\mathbf 0",
+      "A(\\mathbf u+\\mathbf v)=A\\mathbf u+A\\mathbf v=\\mathbf 0",
+      "A(c\\,\\mathbf u)=c\\,A\\mathbf u=\\mathbf 0"
+     ],
+     "say": "Can we prove it? It takes two lines. If u and v both go to zero, then their sum goes to zero plus zero. And a multiple of u goes to a multiple of zero. So you never leave the set, and that's all a subspace has to do."
+    },
+    {
+     "kind": "equation",
+     "h": "Now for some magic",
+     "lines": [
+      "y''=-y",
+      "y=\\sin x,\\quad y=\\cos x",
+      "y=a\\cos x+b\\sin x"
+     ],
+     "say": "Why bother with such a general idea? Look at this equation. The sine solves it, and so does the cosine. And the solutions form a vector space. So any mixture of the two is a solution as well. You didn't have to check a single one."
+    },
+    {
+     "k": "q",
+     "q": "Is $\\{(x,y,z):x+y+z=0\\}$ a subspace of $\\mathbb R^3$?",
+     "qn": "Look at all the points whose coordinates add up to zero. Is that a subspace of space?",
+     "o": [
+      "No, it misses zero",
+      "No, sums can leave it",
+      "Yes"
+     ],
+     "c": 2,
+     "a": "Yes",
+     "w": [
+      "it contains $\\mathbf 0$",
+      "it is the null space of $(1\\;\\;1\\;\\;1)$"
+     ],
+     "an": "Yes. It's the null space of the matrix one, one, one. And a null space is always a subspace, so there's nothing left to check. It's a plane through the origin."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "A vector is anything you can add and stretch",
+      "A subspace never lets you leave",
+      "It must contain zero",
+      "Every matrix has a column space and a null space"
+     ],
+     "say": "Right, let's put it all together. A vector doesn't have to be an arrow. It has to follow the rules. A subspace is a set you can't escape from by adding and stretching. And from now on, whatever we prove for arrows is true for sounds and polynomials as well."
+    }
+   ]
+  },
+  {
+   "lecture": "la-3-2",
+   "title": "Independence, basis and dimension",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Basis and dimension",
+     "sub": "Enough, and not one too many",
+     "t": "space3",
+     "u": 100,
+     "R": 2,
+     "x": 650,
+     "spin": 0.16,
+     "vecs": [
+      {
+       "v": [
+        1.8,
+        0,
+        0
+       ],
+       "col": "rose"
+      },
+      {
+       "v": [
+        0,
+        1.8,
+        0
+       ],
+       "col": "green"
+      },
+      {
+       "v": [
+        0,
+        0,
+        1.8
+       ],
+       "col": "blue"
+      }
+     ],
+     "say": "How do you describe a colour? Red, green and blue. You need three numbers. Two aren't enough, and a fourth would be a waste. That little number three is called a dimension, and today we'll find out why it can never be anything else."
+    },
+    {
+     "kind": "la",
+     "h": "A wasted vector",
+     "t": "space3",
+     "side": [
+      "$\\mathbf v_3=2\\mathbf v_1+\\mathbf v_2$",
+      "**dependent**: one is a waste"
+     ],
+     "sat": [
+      3,
+      4
+     ],
+     "u": 72,
+     "R": 2,
+     "spin": 0.26,
+     "planes": [
+      {
+       "n": [
+        10,
+        -4,
+        2
+       ],
+       "d": 0,
+       "col": "blue",
+       "at": 2
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        0.4,
+        0.8,
+        -0.4
+       ],
+       "lab": "v₁",
+       "col": "green",
+       "at": 0
+      },
+      {
+       "v": [
+        0.4,
+        1.4,
+        0.8
+       ],
+       "lab": "v₂",
+       "col": "rose",
+       "at": 0
+      },
+      {
+       "v": [
+        1.2,
+        3,
+        0
+       ],
+       "lab": "v₃",
+       "at": 0
+      }
+     ],
+     "say": "Here are three arrows in space. They look fine. But turn the picture, and you can see that all three lie in one plane. The third is just a mixture of the other two. It brings nothing new, so we call the set dependent."
+    },
+    {
+     "kind": "equation",
+     "h": "The test",
+     "lines": [
+      "c_1\\mathbf v_1+c_2\\mathbf v_2+c_3\\mathbf v_3=\\mathbf 0",
+      "\\text{only }c_1=c_2=c_3=0\\;\\;\\Longrightarrow\\;\\;\\text{independent}"
+     ],
+     "say": "How do you test for that without a picture? Try to make zero out of them. If the only way is to take none of each, then nobody is wasted, and we say they're independent. If there's any other way, somebody can be written with the others."
+    },
+    {
+     "kind": "equation",
+     "h": "In practice: count pivots",
+     "lines": [
+      "\\begin{pmatrix}1&1&3\\\\2&3&7\\\\0&1&1\\end{pmatrix}\\to\\begin{pmatrix}\\boxed1&1&3\\\\0&\\boxed1&1\\\\0&0&0\\end{pmatrix}",
+      "\\text{2 pivots, 3 columns: dependent}"
+     ],
+     "say": "In practice, put them in the columns of a matrix and eliminate. A pivot in each column means they're independent. Here the third column has none. So the third vector is made of the first two. In fact, it's twice the first plus the second."
+    },
+    {
+     "k": "q",
+     "q": "Four vectors in $\\mathbb R^3$. Can they be independent?",
+     "qn": "You have four vectors in three dimensional space. Can they be independent?",
+     "o": [
+      "Yes, if they are chosen well",
+      "No, never",
+      "Only if one is zero"
+     ],
+     "c": 1,
+     "a": "No, never",
+     "w": [
+      "3 rows give at most 3 pivots",
+      "4 columns, so one has no pivot"
+     ],
+     "an": "Never. There are only three rows, so there can be at most three pivots. With four columns, one of them always goes without."
+    },
+    {
+     "kind": "list",
+     "h": "A basis",
+     "items": [
+      "Independent: nothing is wasted",
+      "Spanning: nothing is missing",
+      "Then every vector has **one** recipe"
+     ],
+     "say": "Now the most important word of the week. A basis is a set of vectors with nothing wasted and nothing missing. And you get something lovely in return. Every vector in the space can be made from the basis in exactly one way."
+    },
+    {
+     "kind": "la",
+     "h": "Many bases, one number",
+     "items": [
+      {
+       "t": "plane",
+       "x": 0,
+       "w": 474,
+       "u": 56,
+       "basis": true
+      },
+      {
+       "t": "plane",
+       "x": 486,
+       "w": 474,
+       "u": 56,
+       "basis": true,
+       "m0": [
+        1.4,
+        -0.6,
+        0.5,
+        1.2
+       ],
+       "m": [
+        1.4,
+        -0.6,
+        0.5,
+        1.2
+       ]
+      }
+     ],
+     "say": "A space doesn't have just one basis. Here's one for the plane, and here's another, with a slanted grid. There are infinitely many. But count the arrows. It's two, every time. You can't do it with one, and you never need three."
+    },
+    {
+     "kind": "equation",
+     "h": "Dimension",
+     "lines": [
+      "\\dim V=\\text{number of vectors in any basis}",
+      "\\dim\\mathbb R^n=n,\\qquad\\dim P_2=3,\\qquad\\dim M_{2\\times2}=4"
+     ],
+     "say": "That number is the dimension. All bases of a space have the same size, and the proof is the pivot count you've just seen. Ordinary space has three. Quadratics also have three, because of one, x and x squared. Two by two matrices have four."
+    },
+    {
+     "kind": "equation",
+     "h": "Find a basis of a plane",
+     "lines": [
+      "x+2y-z=0\\;\\Rightarrow\\;z=x+2y",
+      "\\begin{pmatrix}x\\\\y\\\\x+2y\\end{pmatrix}=x\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}+y\\begin{pmatrix}0\\\\1\\\\2\\end{pmatrix}"
+     ],
+     "say": "Let's find one. Take the plane x plus two y minus z equals zero. Solve for z, and write the whole vector down. Now split it into an x part and a y part. Those two vectors are your basis, and the dimension is two, as it should be for a plane."
+    },
+    {
+     "k": "q",
+     "q": "What is the dimension of the space of symmetric $2\\times2$ matrices?",
+     "qn": "What is the dimension of the space of symmetric two by two matrices?",
+     "o": [
+      "$2$",
+      "$4$",
+      "$3$"
+     ],
+     "c": 2,
+     "a": "$3$",
+     "w": [
+      "$\\begin{pmatrix}a&b\\\\b&c\\end{pmatrix}$",
+      "three free numbers"
+     ],
+     "an": "It's three. A symmetric matrix has the same number in both corners, so you're free to choose only three things. The dimension counts your free choices."
+    },
+    {
+     "kind": "compare",
+     "h": "Two for the price of one",
+     "left": {
+      "title": "If you have the right number",
+      "items": [
+       "$n$ vectors in $n$ dimensions",
+       "Check only one of the two"
+      ]
+     },
+     "right": {
+      "title": "The other comes free",
+      "items": [
+       "Independent $\\Rightarrow$ they span",
+       "They span $\\Rightarrow$ independent"
+      ]
+     },
+     "say": "And here's a time saver for the exam. If you have exactly as many vectors as the dimension, you only need to check one thing. If they're independent, they span automatically. And if they span, they're independent. The other half comes for free."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "Independent: only zero amounts make zero",
+      "Basis: nothing wasted, nothing missing",
+      "All bases have the same size",
+      "That size is the dimension"
+     ],
+     "say": "Okay, all together now. Throw away the wasted vectors, add the missing ones, and you've got a basis. Count it, and you've got the dimension. One for the comments. How many numbers do you need to describe the position of a chair in your room? It's more than three."
+    }
+   ]
+  },
+  {
+   "lecture": "la-3-3",
+   "title": "Rank and the four subspaces",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Rank and the four subspaces",
+     "sub": "What a matrix keeps and what it loses",
+     "t": "plane",
+     "u": 66,
+     "ox": 650,
+     "oy": 330,
+     "basis": "bare",
+     "shape": "square",
+     "seq": [
+      {
+       "m": [
+        1,
+        0.5,
+        0.5,
+        0.25
+       ],
+       "t": 1.5,
+       "dur": 3.5
+      }
+     ],
+     "say": "Every matrix has a budget. It takes in so many dimensions. Some of them survive, and the others are crushed to nothing. The two always add up exactly. That single sentence is one of the most useful theorems in mathematics."
+    },
+    {
+     "kind": "la",
+     "h": "What survives, what's lost",
+     "t": "plane",
+     "side": [
+      "Survives: rank $=1$",
+      "Lost: nullity $=1$",
+      "Together: $2$"
+     ],
+     "sat": [
+      1,
+      2,
+      3
+     ],
+     "u": 66,
+     "oy": 310,
+     "basis": true,
+     "shape": "square",
+     "seq": [
+      {
+       "m": [
+        1,
+        0.5,
+        0.5,
+        0.25
+       ],
+       "at": 1,
+       "dur": 3
+      }
+     ],
+     "lines": [
+      {
+       "d": [
+        2,
+        1
+       ],
+       "col": "gold",
+       "at": 1,
+       "stay": 1
+      },
+      {
+       "d": [
+        -1,
+        2
+       ],
+       "col": "blue",
+       "dash": [
+        8,
+        7
+       ],
+       "at": 0,
+       "stay": 1
+      }
+     ],
+     "say": "Watch this two by two matrix at work. The whole plane falls onto the gold line, so one dimension survives. And everything on the blue line is squashed into the origin, so one dimension is lost. One and one makes two."
+    },
+    {
+     "kind": "equation",
+     "h": "The rank theorem",
+     "lines": [
+      "\\operatorname{rank}A=\\text{number of pivots}",
+      "\\operatorname{rank}A+\\dim\\operatorname{Null}A=\\text{number of columns}"
+     ],
+     "say": "In general, the rank is the number of pivots. It's the dimension of everything the matrix can reach. Add the dimension of the null space, and you get the number of columns. It's obvious, really, because each column either has a pivot or is free."
+    },
+    {
+     "k": "q",
+     "q": "$A$ is $4\\times7$ with rank $3$. What is $\\dim\\operatorname{Null}A$?",
+     "qn": "A has four rows and seven columns, and its rank is three. What is the dimension of its null space?",
+     "o": [
+      "$4$",
+      "$1$",
+      "$3$"
+     ],
+     "c": 0,
+     "a": "$4$",
+     "w": [
+      "count columns, not rows",
+      "$7-3=4$"
+     ],
+     "an": "Four. Use the number of columns, which is seven, and take away the rank. The number of rows doesn't matter here, and that's the usual trap."
+    },
+    {
+     "kind": "equation",
+     "h": "The rows tell the same story",
+     "lines": [
+      "A=\\begin{pmatrix}1&2&3\\\\2&4&6\\end{pmatrix}",
+      "\\text{rank by rows}=1=\\text{rank by columns}"
+     ],
+     "say": "Now here's something that ought to surprise you. Count the independent rows, and then count the independent columns. You always get the same number, even when the matrix is three rows by a thousand columns. Both of them simply count the pivots."
+    },
+    {
+     "kind": "list",
+     "h": "Four subspaces",
+     "items": [
+      "Column space: dimension $r$",
+      "Null space: dimension $n-r$",
+      "Row space: dimension $r$",
+      "Left null space: dimension $m-r$"
+     ],
+     "say": "So turn the matrix on its side, and it gives you two more subspaces. That makes four altogether. If the rank is r, you know the size of every one of them at once. One number tells you the whole story."
+    },
+    {
+     "kind": "la",
+     "h": "They stand at right angles",
+     "t": "space3",
+     "side": [
+      "Green: the row space",
+      "Gold: the null space",
+      "A right angle between them"
+     ],
+     "sat": [
+      1,
+      2,
+      4
+     ],
+     "u": 84,
+     "R": 2,
+     "spin": 0.14,
+     "planes": [
+      {
+       "n": [
+        1,
+        1,
+        2
+       ],
+       "d": 0,
+       "col": "green",
+       "at": 1
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        1.6,
+        0,
+        -0.8
+       ],
+       "col": "green",
+       "lab": "row 1",
+       "at": 1
+      },
+      {
+       "v": [
+        0,
+        1.6,
+        -0.8
+       ],
+       "col": "green",
+       "lab": "row 2",
+       "at": 1
+      }
+     ],
+     "lines": [
+      {
+       "p": [
+        0,
+        0,
+        0
+       ],
+       "d": [
+        0.408,
+        0.408,
+        0.816
+       ],
+       "len": 2.2,
+       "col": "gold",
+       "w": 3,
+       "at": 2
+      }
+     ],
+     "say": "And there's more. The null space and the row space are perpendicular. Look at what A x equals zero really says. It says that every row, dotted with x, gives zero. So x is at a right angle to all the rows at once."
+    },
+    {
+     "kind": "equation",
+     "h": "All four by hand",
+     "lines": [
+      "A=\\begin{pmatrix}1&2&1\\\\2&4&3\\end{pmatrix}\\to\\begin{pmatrix}\\boxed1&2&0\\\\0&0&\\boxed1\\end{pmatrix}",
+      "r=2:\\quad\\dim\\operatorname{Null}A=3-2=1",
+      "\\operatorname{Null}A=\\operatorname{span}\\{(-2,1,0)\\}"
+     ],
+     "say": "Let's do one. Reduce it, and there are two pivots, so the rank is two. The second column is free, so the null space has one dimension. Put one for the free unknown, and you get minus two, one, zero. Dot that with each row to check, and you get zero."
+    },
+    {
+     "kind": "compare",
+     "h": "What rank says about $A\\mathbf x=\\mathbf b$",
+     "left": {
+      "title": "Full row rank",
+      "items": [
+       "Every $\\mathbf b$ can be reached",
+       "At least one solution"
+      ]
+     },
+     "right": {
+      "title": "Full column rank",
+      "items": [
+       "Nothing is lost",
+       "At most one solution"
+      ]
+     },
+     "say": "Rank also tells you about solving equations. If every row has a pivot, you can reach everything, so there's always a solution. If every column has a pivot, nothing is lost, so there's never more than one. If you have both, you have an inverse."
+    },
+    {
+     "k": "q",
+     "q": "$A$ is $5\\times5$ and $\\operatorname{rank}A=4$. How many solutions can $A\\mathbf x=\\mathbf b$ have?",
+     "qn": "A is five by five with rank four. How many solutions can A x equals b have?",
+     "o": [
+      "Exactly one",
+      "None, or infinitely many",
+      "Always infinitely many"
+     ],
+     "c": 1,
+     "a": "None, or infinitely many",
+     "w": [
+      "one row has no pivot: some $\\mathbf b$ is out of reach",
+      "one free unknown: never exactly one"
+     ],
+     "an": "None or infinitely many. Some right sides can't be reached. And if one can, there's a free unknown, so you get a whole line of solutions."
+    },
+    {
+     "kind": "list",
+     "h": "Where you meet it",
+     "items": [
+      "A rank $1$ matrix: a column times a row",
+      "A film rating table: nearly low rank",
+      "A photo: a few layers give most of it"
+     ],
+     "say": "Low rank is everywhere. If you put film ratings in a big table, it's nearly low rank, because people's tastes come in a few kinds. A photo is nearly low rank as well. We'll use that at the end of the course to make pictures smaller."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "Rank: the dimensions that survive",
+      "Rank plus nullity is the number of columns",
+      "Row rank equals column rank",
+      "The null space is perpendicular to the rows"
+     ],
+     "say": "So let's put it all together. What comes in is either kept or lost, and the books always balance. Find the rank, and you know the size of all four subspaces. It's a lot of information from one small number."
+    }
+   ]
+  },
+  {
+   "lecture": "la-3-4",
+   "title": "Coordinates and change of basis",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Change of basis",
+     "sub": "The same arrow in another language",
+     "t": "plane",
+     "u": 64,
+     "ox": 650,
+     "oy": 330,
+     "basis": "bare",
+     "m0": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "m": [
+      2,
+      -1,
+      1,
+      1
+     ],
+     "move": 4,
+     "wait": 1,
+     "say": "Your friend draws a grid on the floor, but it's slanted. You both point at the same spot. You say two, one. Your friend says something else entirely. Who's right? Both of you. And today you learn to translate."
+    },
+    {
+     "kind": "la",
+     "h": "The arrow doesn't move",
+     "t": "plane",
+     "side": [
+      "Ours: $(1,5)$",
+      "Theirs: $(2,3)$",
+      "Same arrow"
+     ],
+     "sat": [
+      3,
+      4,
+      4
+     ],
+     "u": 50,
+     "ox": 230,
+     "oy": 400,
+     "basis": true,
+     "seq": [
+      {
+       "m": [
+        2,
+        -1,
+        1,
+        1
+       ],
+       "at": 1,
+       "dur": 2.4
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        1,
+        5
+       ],
+       "stay": 1,
+       "lab": "v",
+       "at": 0,
+       "side": -1
+      }
+     ],
+     "say": "Here's our grid, and here's an arrow. Now switch to your friend's grid. The arrow hasn't moved at all. Only the lines behind it have changed. In our language it's one, five. In your friend's language it's two steps of green and three of rose."
+    },
+    {
+     "kind": "equation",
+     "h": "From theirs to ours",
+     "lines": [
+      "P=\\begin{pmatrix}2&-1\\\\1&1\\end{pmatrix}",
+      "\\mathbf x=P\\,[\\mathbf x]_B",
+      "\\begin{pmatrix}2&-1\\\\1&1\\end{pmatrix}\\begin{pmatrix}2\\\\3\\end{pmatrix}=\\begin{pmatrix}1\\\\5\\end{pmatrix}"
+     ],
+     "say": "To translate from theirs to ours, put their basis vectors in the columns of a matrix. Two steps of the first and three of the second. That's just a matrix times a vector. And out comes one, five."
+    },
+    {
+     "kind": "equation",
+     "h": "And back again",
+     "lines": [
+      "[\\mathbf x]_B=P^{-1}\\mathbf x",
+      "P^{-1}=\\frac13\\begin{pmatrix}1&1\\\\-1&2\\end{pmatrix}"
+     ],
+     "say": "Going the other way, you undo it, so you use the inverse. This direction feels wrong to nearly everyone at first. The matrix with their vectors in it turns their numbers into ours. To speak their language, you need the inverse."
+    },
+    {
+     "k": "q",
+     "q": "Basis $(1,1),(1,-1)$. What are the coordinates of $(5,1)$?",
+     "qn": "In the basis one, one and one, minus one, what are the coordinates of five, one?",
+     "o": [
+      "$(5,1)$",
+      "$(3,2)$",
+      "$(6,4)$"
+     ],
+     "c": 1,
+     "a": "$(3,2)$",
+     "w": [
+      "$a+b=5$, $\\;a-b=1$",
+      "$a=3$, $b=2$"
+     ],
+     "an": "Three and two. You need three of the first and two of the second, and you can check it. Three plus two is five, and three minus two is one."
+    },
+    {
+     "kind": "la",
+     "h": "Why would anyone do this?",
+     "t": "plane",
+     "side": [
+      "Along the line: stays",
+      "Across it: flips",
+      "$D=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$"
+     ],
+     "sat": [
+      4,
+      4,
+      4
+     ],
+     "u": 76,
+     "oy": 300,
+     "grid": false,
+     "shape": {
+      "p": [
+       [
+        1,
+        0.2
+       ],
+       [
+        2.2,
+        0.8
+       ],
+       [
+        1.4,
+        -0.3
+       ]
+      ],
+      "col": "green"
+     },
+     "lines": [
+      {
+       "d": [
+        2,
+        1
+       ],
+       "col": "gold",
+       "at": 1,
+       "stay": 1
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        1.79,
+        0.894
+       ],
+       "lab": "b₁",
+       "at": 3,
+       "stay": 1
+      },
+      {
+       "v": [
+        -0.6,
+        1.2
+       ],
+       "lab": "b₂",
+       "col": "rose",
+       "at": 3,
+       "side": -1
+      }
+     ],
+     "seq": [
+      {
+       "m": [
+        0.6,
+        0.8,
+        0.8,
+        -0.6
+       ],
+       "at": 4,
+       "dur": 2.6
+      }
+     ],
+     "say": "Because a hard thing can become easy. Say you want to reflect in this gold line. In our grid the matrix is ugly. But choose one arrow along the line, and one across it. Now the first stays put, and the second just flips."
+    },
+    {
+     "kind": "equation",
+     "h": "Translate, act, translate back",
+     "lines": [
+      "A=P\\,D\\,P^{-1}"
+     ],
+     "say": "So here's the plan. Translate into the good language. Do the easy thing there. Then translate back. Read it from right to left. P inverse, then D, then P. This one little formula runs through the whole second half of the course."
+    },
+    {
+     "kind": "equation",
+     "h": "Do it for the reflection",
+     "lines": [
+      "P=\\begin{pmatrix}2&-1\\\\1&2\\end{pmatrix},\\quad D=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}",
+      "PDP^{-1}=\\frac15\\begin{pmatrix}3&4\\\\4&-3\\end{pmatrix}"
+     ],
+     "say": "Here it is with numbers. The direction along the line is two, one, and across it is minus one, two. Multiply it all out, and you get three, four, four, minus three, over five. Good luck finding that one by staring at the picture."
+    },
+    {
+     "kind": "compare",
+     "h": "Similar matrices",
+     "left": {
+      "title": "They share",
+      "items": [
+       "Determinant and trace",
+       "Rank",
+       "Eigenvalues"
+      ]
+     },
+     "right": {
+      "title": "They differ in",
+      "items": [
+       "Their entries",
+       "Which basis they speak in"
+      ]
+     },
+     "say": "Two matrices that are linked like this are called similar. They're the same movement, described in two languages. So anything that belongs to the movement itself has to be the same for both. The determinant, the trace, and the rank."
+    },
+    {
+     "k": "q",
+     "q": "Can $\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$ and $\\begin{pmatrix}2&5\\\\1&4\\end{pmatrix}$ be similar?",
+     "qn": "Can one, two, three, four and two, five, one, four be similar?",
+     "o": [
+      "Yes",
+      "No"
+     ],
+     "c": 1,
+     "a": "No",
+     "w": [
+      "traces: $1+4=5$ and $2+4=6$",
+      "similar matrices have the same trace"
+     ],
+     "an": "No. The first has trace five and the second has trace six. If they were the same movement in two languages, those would have to agree."
+    },
+    {
+     "kind": "equation",
+     "h": "It works for functions too",
+     "lines": [
+      "\\tfrac{d}{dx}:\\;P_2\\to P_2,\\qquad\\text{basis }1,x,x^2",
+      "\\begin{pmatrix}0&1&0\\\\0&0&2\\\\0&0&0\\end{pmatrix}"
+     ],
+     "say": "And once you have a basis, everything becomes a matrix. Take the derivative of a quadratic. One goes to zero, x goes to one, and x squared goes to two x. Write those answers in columns. So differentiation is a three by three matrix. I love that."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "The arrow stays, the numbers change",
+      "$\\mathbf x=P[\\mathbf x]_B$ and $[\\mathbf x]_B=P^{-1}\\mathbf x$",
+      "$A=PDP^{-1}$: translate, act, translate back",
+      "Pick the basis that makes it easy"
+     ],
+     "say": "Let's put it all together. Coordinates are only a language. P takes you from theirs to ours, and P inverse takes you back. And if a problem looks horrible, perhaps you're just speaking the wrong language. So change it."
+    }
+   ]
+  },
+  {
+   "lecture": "la-4-1",
+   "title": "Determinants",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Determinants",
+     "sub": "How much bigger did it get?",
+     "t": "plane",
+     "u": 70,
+     "ox": 640,
+     "oy": 350,
+     "basis": "bare",
+     "shape": "square",
+     "m": [
+      2,
+      1,
+      0.5,
+      1.5
+     ],
+     "move": 3,
+     "wait": 1.5,
+     "say": "You've probably met a d minus b c, and you've probably never been told what it is. It's an area. It tells you how much everything grows when the matrix moves the plane. One number, for every shape at once."
+    },
+    {
+     "kind": "la",
+     "h": "Watch the square",
+     "t": "plane",
+     "side": [
+      "Area before: $1$",
+      "Area after: $2.5$",
+      "$\\det A=2.5$"
+     ],
+     "sat": [
+      0,
+      2,
+      4
+     ],
+     "u": 70,
+     "ox": 190,
+     "oy": 330,
+     "basis": true,
+     "shape": "square",
+     "read": "det",
+     "seq": [
+      {
+       "m": [
+        2,
+        1,
+        0.5,
+        1.5
+       ],
+       "at": 1,
+       "dur": 2.6
+      }
+     ],
+     "say": "Start with a square of area one. The matrix turns it into a parallelogram. Its area is now two and a half. And since the whole grid is made of such squares, every shape gets two and a half times bigger. That factor is the determinant."
+    },
+    {
+     "kind": "equation",
+     "h": "Two by two",
+     "lines": [
+      "\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc",
+      "\\det\\begin{pmatrix}2&1\\\\0.5&1.5\\end{pmatrix}=3-0.5=2.5"
+     ],
+     "say": "For two by two, the area comes out as a d minus b c. Put in our numbers. Two times one and a half is three. One times a half is a half. Three minus a half is two and a half, exactly as in the picture."
+    },
+    {
+     "kind": "la",
+     "h": "What does a minus sign mean?",
+     "t": "plane",
+     "side": [
+      "Mirror image: $\\det<0$",
+      "The size is still the area"
+     ],
+     "sat": [
+      1,
+      3
+     ],
+     "u": 64,
+     "ox": 300,
+     "oy": 310,
+     "basis": true,
+     "shape": "F",
+     "read": "det",
+     "seq": [
+      {
+       "m": [
+        -1,
+        0.4,
+        0.3,
+        1
+       ],
+       "at": 0,
+       "dur": 2.8
+      }
+     ],
+     "say": "Now look at this one. The letter F comes out as a mirror image, as if the plane had been picked up and turned over. That's what a negative determinant means. The size gives the area, and the sign says whether the plane was flipped."
+    },
+    {
+     "kind": "la",
+     "h": "And zero?",
+     "t": "plane",
+     "side": [
+      "$\\det A=0$",
+      "flat",
+      "no inverse"
+     ],
+     "sat": [
+      0,
+      1,
+      3
+     ],
+     "u": 64,
+     "ox": 260,
+     "oy": 320,
+     "basis": true,
+     "shape": "square",
+     "read": "det",
+     "seq": [
+      {
+       "m": [
+        2,
+        1,
+        1,
+        0.5
+       ],
+       "at": 0,
+       "dur": 2.6
+      }
+     ],
+     "say": "And if the determinant is zero, the area is zero. The square has been crushed onto a line. You know this case by now. The columns are dependent, there's no inverse, and nothing can undo it. One number tells you all of that."
+    },
+    {
+     "k": "q",
+     "q": "A matrix has determinant $-3$. What happens to a circle of area $2$?",
+     "qn": "A matrix has determinant minus three. A circle has area two. What does it become?",
+     "o": [
+      "A shape of area $6$, flipped over",
+      "A shape of area $-6$",
+      "A circle of area $5$"
+     ],
+     "c": 0,
+     "a": "A shape of area $6$, flipped over",
+     "w": [
+      "area is multiplied by $|\\det A|=3$",
+      "the minus sign means a mirror image"
+     ],
+     "an": "A shape with area six, turned over. Areas are multiplied by three. The minus sign only says that there's a flip. No area is ever negative."
+    },
+    {
+     "kind": "list",
+     "h": "Three rules decide everything",
+     "items": [
+      "$\\det I=1$",
+      "Swap two rows: the sign changes",
+      "It is linear in each row separately"
+     ],
+     "say": "For bigger matrices, there's a neat way to say what a determinant is. The identity has determinant one. If you swap two rows, the sign changes. And it's linear in each row by itself. Those three rules allow only one possible formula."
+    },
+    {
+     "kind": "equation",
+     "h": "One movement after another",
+     "lines": [
+      "\\det(AB)=\\det A\\cdot\\det B",
+      "\\det(A^{-1})=\\frac1{\\det A}"
+     ],
+     "say": "Now this one looks hard, but the picture makes it obvious. If B makes everything twice as big, and then A makes it three times as big, together that's six times. So determinants multiply. And the inverse has to shrink it all back again."
+    },
+    {
+     "kind": "la",
+     "h": "In space, it's a volume",
+     "t": "space3",
+     "side": [
+      "Columns: edges of a box",
+      "$|\\det A|$: its volume"
+     ],
+     "sat": [
+      0,
+      0
+     ],
+     "u": 84,
+     "R": 2,
+     "yaw": 0.55,
+     "spin": 0.1,
+     "boxes": [
+      {
+       "v": [
+        [
+         1.5,
+         0.2,
+         0.3
+        ],
+        [
+         0.2,
+         1.6,
+         0.2
+        ],
+        [
+         0.3,
+         0.4,
+         1.5
+        ]
+       ],
+       "col": "gold",
+       "at": 0
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        1.5,
+        0.2,
+        0.3
+       ],
+       "lab": "a₁",
+       "col": "green",
+       "at": 0
+      },
+      {
+       "v": [
+        0.2,
+        1.6,
+        0.2
+       ],
+       "lab": "a₂",
+       "col": "rose",
+       "at": 0
+      },
+      {
+       "v": [
+        0.3,
+        0.4,
+        1.5
+       ],
+       "lab": "a₃",
+       "col": "blue",
+       "at": 0
+      }
+     ],
+     "say": "In three dimensions, the three columns are the edges of a slanted box, and the determinant is its volume. If the three arrows lie in one plane, the box is flat, and the determinant is zero. It's the same story, one dimension up."
+    },
+    {
+     "kind": "equation",
+     "h": "An ellipse for free",
+     "lines": [
+      "x=3u,\\quad y=2v",
+      "\\frac{x^2}{9}+\\frac{y^2}{4}=1:\\quad\\text{area}=6\\cdot\\pi=6\\pi"
+     ],
+     "say": "And here's a present. An ellipse is just a circle that's been stretched. Three times one way, and twice the other. So its area is six times pi. No integral at all. In calculus you'd have needed a page for that."
+    },
+    {
+     "k": "q",
+     "q": "$A$ is $3\\times3$ and $\\det A=5$. What is $\\det(2A)$?",
+     "qn": "A is three by three with determinant five. What is the determinant of two A?",
+     "o": [
+      "$10$",
+      "$40$",
+      "$30$"
+     ],
+     "c": 1,
+     "a": "$40$",
+     "w": [
+      "each of the three directions doubles",
+      "$2^3\\cdot5=40$"
+     ],
+     "an": "It's forty. All three edges of the box get twice as long, so the volume grows by two times two times two. Eight times five is forty. If you said ten, don't worry, nearly everybody does."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "$|\\det A|$: how much areas and volumes grow",
+      "Negative: mirror image",
+      "Zero: flattened, no inverse",
+      "$\\det(AB)=\\det A\\det B$"
+     ],
+     "say": "So let's put it all together. The determinant says how much space grows. A minus sign is a flip, and zero is a squash. And because it's a growth factor, determinants multiply. Not bad for a d minus b c."
+    }
+   ]
+  },
+  {
+   "lecture": "la-4-2",
+   "title": "Computing determinants",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Computing determinants",
+     "sub": "The clever way and the hopeless way",
+     "t": "mat",
+     "M": [
+      [
+       2,
+       1,
+       0,
+       3
+      ],
+      [
+       4,
+       1,
+       1,
+       8
+      ],
+      [
+       0,
+       2,
+       5,
+       1
+      ],
+      [
+       2,
+       1,
+       3,
+       4
+      ]
+     ],
+     "x": 630,
+     "y": 270,
+     "s": 44,
+     "say": "To work out a twenty by twenty determinant with the formula in most textbooks, the fastest computer on Earth would need the better part of a minute, and your phone would need years. With elimination it takes your phone a few microseconds. Let's do it the good way."
+    },
+    {
+     "kind": "list",
+     "h": "What row moves do",
+     "items": [
+      "Add a multiple of a row: **no change**",
+      "Swap two rows: change the sign",
+      "Take a factor out of a row: it comes in front"
+     ],
+     "say": "Elimination is made of row moves. So what do they do to a determinant? Adding a multiple of one row to another changes nothing at all. A swap changes the sign. And if you take a factor out of a row, it goes in front. That's all you need to know."
+    },
+    {
+     "kind": "la",
+     "h": "Why adding does nothing",
+     "t": "plane",
+     "side": [
+      "Same base, same height",
+      "Same area"
+     ],
+     "sat": [
+      2,
+      2
+     ],
+     "u": 84,
+     "ox": 130,
+     "oy": 340,
+     "grid": false,
+     "seq": [
+      {
+       "m": [
+        1,
+        1,
+        0,
+        1
+       ],
+       "at": 1,
+       "dur": 3
+      }
+     ],
+     "shape": {
+      "p": [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1.6
+       ],
+       [
+        0,
+        1.6
+       ]
+      ]
+     },
+     "read": "det",
+     "say": "Why does adding do nothing? Here's the picture. Slide the top of a parallelogram sideways. The base is the same, and the height is the same, so the area is the same too. Adding a multiple of one row is just a shear."
+    },
+    {
+     "kind": "equation",
+     "h": "Triangles are free",
+     "lines": [
+      "\\det\\begin{pmatrix}2&5&1\\\\0&3&7\\\\0&0&4\\end{pmatrix}=2\\cdot3\\cdot4=24"
+     ],
+     "say": "And once you have a triangle, you're finished. The determinant is the product of the numbers on the diagonal. The numbers above it don't matter at all, because you could clear them away with row moves that change nothing."
+    },
+    {
+     "kind": "equation",
+     "h": "Do one",
+     "lines": [
+      "\\begin{vmatrix}1&2&3\\\\2&5&8\\\\3&8&10\\end{vmatrix}=\\begin{vmatrix}1&2&3\\\\0&1&2\\\\0&2&1\\end{vmatrix}",
+      "=\\begin{vmatrix}1&2&3\\\\0&1&2\\\\0&0&-3\\end{vmatrix}=-3"
+     ],
+     "say": "Here's one from start to finish. Take two of row one away from row two, and three of row one away from row three. Then two of row two away from row three. Multiply down the diagonal. One times one times minus three. That's minus three."
+    },
+    {
+     "k": "q",
+     "q": "You swap two rows of $A$ and reach a triangle with diagonal $2,3,5$. What is $\\det A$?",
+     "qn": "You swap two rows once, and you end with a triangle that has two, three and five on its diagonal. What is the determinant of A?",
+     "o": [
+      "$30$",
+      "$-30$",
+      "$10$"
+     ],
+     "c": 1,
+     "a": "$-30$",
+     "w": [
+      "product of the diagonal: $30$",
+      "one swap: change the sign"
+     ],
+     "an": "Minus thirty. The diagonal gives thirty, and one swap changes the sign. Always count your swaps."
+    },
+    {
+     "kind": "equation",
+     "h": "The other way: cofactors",
+     "lines": [
+      "\\begin{vmatrix}a&b&c\\\\d&e&f\\\\g&h&i\\end{vmatrix}=a\\begin{vmatrix}e&f\\\\h&i\\end{vmatrix}-b\\begin{vmatrix}d&f\\\\g&i\\end{vmatrix}+c\\begin{vmatrix}d&e\\\\g&h\\end{vmatrix}"
+     ],
+     "say": "The other method goes along a row. Take each number, cross out its row and its column, and multiply by the small determinant that's left. The signs go plus, minus, plus. It's fine for three by three, or when there are letters inside."
+    },
+    {
+     "kind": "equation",
+     "h": "Choose your row well",
+     "lines": [
+      "\\begin{vmatrix}4&7&1\\\\0&3&0\\\\2&9&5\\end{vmatrix}=3\\begin{vmatrix}4&1\\\\2&5\\end{vmatrix}=3\\cdot18=54"
+     ],
+     "say": "And you may choose any row or column you like. So look for zeros. This middle row has two of them, so only one term is left. Three times twenty minus two, which is fifty-four. Ten seconds, if you look before you start."
+    },
+    {
+     "kind": "compare",
+     "h": "Why it matters",
+     "left": {
+      "title": "Cofactors",
+      "items": [
+       "$n!$ products",
+       "$20\\times20$: $2.4\\times10^{18}$"
+      ]
+     },
+     "right": {
+      "title": "Elimination",
+      "items": [
+       "About $\\tfrac13n^3$ steps",
+       "$20\\times20$: about $2700$"
+      ]
+     },
+     "say": "So why not always use cofactors? The number of products is n factorial. For twenty by twenty, that's more than two billion billion. Elimination needs about two thousand seven hundred steps. Same answer. Choosing the right method can be worth more than any computer."
+    },
+    {
+     "kind": "equation",
+     "h": "One unknown only: Cramer's rule",
+     "lines": [
+      "x=\\frac{\\det A_1}{\\det A}",
+      "2x+y=7,\\qquad x+3y=11",
+      "x=\\frac{\\begin{vmatrix}7&1\\\\11&3\\end{vmatrix}}{\\begin{vmatrix}2&1\\\\1&3\\end{vmatrix}}=\\frac{10}5=2"
+     ],
+     "say": "One more trick. If you only want a single unknown, replace its column with the right side, and divide two determinants. Here that's ten over five, so x is two, and you never had to find y. It's nice for small systems and for letters."
+    },
+    {
+     "k": "q",
+     "q": "What is $\\begin{vmatrix}0&2&0\\\\1&5&3\\\\2&7&4\\end{vmatrix}$?",
+     "qn": "What is this determinant? Look at the first row before you start.",
+     "o": [
+      "$4$",
+      "$-4$",
+      "$0$"
+     ],
+     "c": 0,
+     "a": "$4$",
+     "w": [
+      "only the $2$ is left, with a minus sign",
+      "$-2\\,(1\\cdot4-3\\cdot2)=-2\\cdot(-2)$"
+     ],
+     "an": "It's four. Only the two survives, and its place has a minus sign. The small determinant is four minus six, which is minus two. Minus two times minus two is four."
+    },
+    {
+     "kind": "list",
+     "h": "Put it together",
+     "items": [
+      "Numbers: eliminate, multiply the diagonal",
+      "Count the swaps",
+      "Lots of zeros or letters: cofactors",
+      "Look before you calculate"
+     ],
+     "say": "Okay, let's put it all together. If it's numbers, eliminate and multiply the diagonal. If there are zeros or letters, expand along the best row. And always look at the matrix for five seconds before you start. Next, we go looking for right angles."
+    }
+   ]
+  }
+ ]
+}

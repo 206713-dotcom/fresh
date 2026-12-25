@@ -1,0 +1,541 @@
+# Fresh Beyond, Probability, topics 1 and 2: chance, conditions and random variables.
+
+== pr-1-1
+S: A die has no memory and no plan. Still, you can say a great deal about ten thousand throws of it. Probability is the exact mathematics of things nobody can predict. It begins with one honest question: what could have happened?
+<<<
+## What could happen
+!def Sample space and event | The **sample space** $\Omega$ is the set of all possible outcomes. An **event** is a part of it, $A\subseteq\Omega$. When all outcomes are equally likely, $P(A)=\dfrac{|A|}{|\Omega|}$.
+Throw two dice, a gold one and a blue one. An outcome is a pair, first gold and then blue. There are $6\cdot6=36$ pairs, all equally likely.
+!fig {"t":"dice","h":400,"marks":[{"sum":7,"col":"gold"},{"sum":8,"col":"rose","ring":1}]} | The 36 outcomes, with the total in each square. Seven fills a whole diagonal, six squares. Eight fills only five.
+### Worked example 1: seven or eight?
+Which is more likely with two dice, a total of 7 or a total of 8?
+Step 1. Total 7: $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$. Six outcomes, so $P=\tfrac6{36}=\tfrac16$.
+Step 2. Total 8: $(2,6),(3,5),(4,4),(5,3),(6,2)$. Five outcomes, so $P=\tfrac5{36}$.
+Step 3. Seven wins.
+!warn $(3,4)$ and $(4,3)$ are two outcomes, but $(4,4)$ is only one. The totals $2,3,\dots,12$ are eleven possibilities, but they are **not** equally likely. Count pairs, not totals.
+## The rules
+!def Probability | A probability gives every event a number so that $P(A)\ge0$, $P(\Omega)=1$, and for events that cannot happen together (**disjoint** events) $P(A_1\cup A_2\cup\cdots)=P(A_1)+P(A_2)+\cdots$.
+Those three lines are all there is. Everything else follows from them.
+!thm First consequences | $P(\text{not }A)=1-P(A)$. If $A\subseteq B$ then $P(A)\le P(B)$. And $P(A\cup B)=P(A)+P(B)-P(A\cap B)$.
+### Proof
+$A$ and "not $A$" are disjoint and together make $\Omega$, so their probabilities add to 1. If $A\subseteq B$, then $B$ is $A$ together with the rest $B\setminus A$, so $P(B)=P(A)+P(B\setminus A)\ge P(A)$. Finally $A\cup B$ is made of $A$ and $B\setminus A$, while $B$ is made of $A\cap B$ and $B\setminus A$. So $P(A\cup B)=P(A)+P(B)-P(A\cap B)$. $\blacksquare$
+## At least one
+### Worked example 2: a gambler's question
+In 1654 the Chevalier de Méré asked Pascal: is it better to bet on at least one six in 4 throws of a die, or on at least one double six in 24 throws of two dice?
+Step 1. "At least one" is hard to count. "None" is easy. No six in 4 throws: $\left(\tfrac56\right)^4=0.482$.
+Step 2. So at least one six: $1-0.482=0.518$. A good bet, just.
+Step 3. No double six in 24 throws: $\left(\tfrac{35}{36}\right)^{24}=0.509$. At least one: $0.491$. A bad bet, just.
+Step 4. The rule of thumb "four is to six as 24 is to 36" was wrong. That letter started the theory of probability.
+!key At least one? Take one minus the probability of none.
+### Worked example 3: birthdays
+There are 23 people in a room. How likely is it that two of them share a birthday? (365 days, all equally likely.)
+Step 1. None: the second person avoids 1 day, the third avoids 2, and so on. $P(\text{all different})=\tfrac{365}{365}\cdot\tfrac{364}{365}\cdots\tfrac{343}{365}=0.493$.
+Step 2. So $P(\text{a shared birthday})=0.507$. More than a half.
+Step 3. Why so high? What counts is not the people but the **pairs**: $\binom{23}2=253$ chances for a match.
+!fig {"t":"hist","h":400,"w":620,"hh":300,"p":[0.027,0.117,0.253,0.411,0.569,0.706,0.814,0.891,0.941,0.970],"labs":[5,10,15,20,25,30,35,40,45,50],"max":1.1,"vals":1,"marks":[{"from":4,"to":9,"col":"gold","t":0}]} | The chance of a shared birthday among 5, 10, 15, … people. Gold: more likely than not. With 50 people it is almost certain.
+## Counting outcomes
+When all outcomes are equally likely, probability is counting twice: the good ones, and all of them. Use the same kind of counting for both, in order or not in order.
+### Worked example 4: a committee by lot
+Four people are drawn by lot from 6 women and 5 men. How likely are exactly two women?
+Step 1. All: $\binom{11}4=330$, not in order.
+Step 2. Good: two of the six women and two of the five men, $\binom62\binom52=15\cdot10=150$.
+Step 3. $P=\tfrac{150}{330}=\tfrac5{11}$.
+## When there are too many outcomes to count
+If a point is chosen at random in a region, probability is **area**: the good area divided by all of it.
+### Worked example 5: will they meet?
+Ann and Ben each arrive at a random moment between 12 and 1, and each waits 15 minutes. How likely do they meet?
+Step 1. Let $x$ and $y$ be the two times in hours after 12. A pair is a point in a unit square, and every point is as good as another.
+Step 2. They meet if $|x-y|<\tfrac14$, a band along the diagonal.
+Step 3. Outside the band are two triangles with legs $\tfrac34$, together an area of $\left(\tfrac34\right)^2=\tfrac9{16}$. So $P=1-\tfrac9{16}=\tfrac7{16}$.
+!fig {"t":"square","h":420,"w":310,"rule":"meet","d":0.25,"dots":300,"ax":["Ann arrives","Ben arrives"],"play":1,"end":7} | Three hundred imaginary lunches. Gold points are the ones where they meet. The share comes close to 7/16 = 0.4375.
+### Going deeper: you cannot pick a whole number at random
+"Pick a positive whole number at random, all equally likely." It sounds fair, and it is impossible. Say each number has probability $p$. If $p>0$, then more than $\tfrac1p$ numbers together have a probability above 1. If $p=0$, then the probability of all of them together is $0+0+\cdots=0$, not 1. This uses the third rule for infinitely many events, and it shows what that rule does: it makes some innocent sentences meaningless. In a continuous case like the meeting problem, every single point has probability 0 and yet a region does not. That is no contradiction, because a region has too many points to be listed one after another.
+!exam Say what your outcomes are, and why they are equally likely. Half of all wrong answers in probability come from outcomes that are not.
+>>>
+F: P(A)=\frac{|A|}{|\Omega|} :: only if all outcomes are equally likely
+F: P(\text{not }A)=1-P(A) :: the complement
+F: P(A\cup B)=P(A)+P(B)-P(A\cap B) :: for any two events
+W: Treating totals, or "0, 1 or 2 heads", as equally likely.
+W: Adding probabilities of events that can happen together.
+W: Counting the good outcomes in order and all outcomes without order.
+N: [1] Two dice are thrown. Find the probability of a total of 9, to 3 significant figures. = 0.1111 ~ 0.0006
+N: [1] Two dice are thrown. Find the probability of a double, to 3 significant figures. = 0.16667 ~ 0.0006
+N: [2] Three coins are tossed. Find the probability of exactly two heads. = 0.375 ~ 0.0005
+N: [2] A die is thrown 3 times. Find the probability of at least one six, to 3 significant figures. = 0.4213 ~ 0.0006
+N: [2] Two dice are thrown. Find the probability that the larger number is 4 (both may be 4), to 3 significant figures. = 0.19444 ~ 0.0006
+N: [2] $P(A)=0.6$, $P(B)=0.5$ and $P(A\cup B)=0.8$. Find $P(A\cap B)$. = 0.3 ~ 0.0001
+N: [2] Two cards are drawn from a pack of 52. Find the probability that both are hearts, to 3 significant figures. = 0.05882 ~ 0.00006
+N: [2] Five people are in a lift. Assume 12 equally likely birth months. Find the probability that at least two share a month, to 3 significant figures. = 0.6181 ~ 0.0006
+N: [3] A lottery draws 6 numbers from 49. One ticket has 6 numbers. Find the probability of exactly 3 right, to 3 significant figures. = 0.01765 ~ 0.00006
+N: [2] Ann and Ben arrive at random between 12 and 1. Each waits 20 minutes. Find the probability that they meet, to 3 significant figures. = 0.5556 ~ 0.0006
+N: [3] Three dice are thrown. Find the probability that all three numbers are different, to 3 significant figures. = 0.5556 ~ 0.0006
+N: [3] A dart hits a unit square at a random point $(x,y)$. Find the probability that $x+y<\tfrac12$. = 0.125 ~ 0.0005
+C: [1] Two coins are tossed. The probability of one head and one tail is | $\tfrac13$ | *$\tfrac12$ | $\tfrac14$ | $\tfrac23$ | HT and TH are two of the four outcomes.
+C: [1] $A$ and $B$ are disjoint, $P(A)=0.3$ and $P(B)=0.4$. Then $P(A\cup B)$ is | $0.12$ | $0.58$ | *$0.7$ | $0.1$ | Disjoint events simply add.
+C: [2] Which can **not** be true? | $P(A)=0$ although $A$ can be described | $P(A\cup B)=P(A)$ | *$P(A)=0.7$, $P(B)=0.6$ and $A,B$ disjoint | $P(A\cap B)=P(B)$ | Then $P(A\cup B)$ would be $1.3$.
+C: [2] How many people do you need so that two are certain to share a birthday (366 possible days)? | 23 | 183 | 366 | *367 | Certain is not the same as likely: this is the pigeonhole principle.
+C: [2] A die is thrown 6 times. The probability of at least one six is | 1 | *about $0.665$ | exactly $0.5$ | $\tfrac16$ | $1-(5/6)^6=0.665$. You cannot add $\tfrac16$ six times.
+X: [2] An event has probability $p$ in each of $n$ independent tries. Find the probability that it happens at least once. (in n,p) = 1 - (1-p)^n
+X: [2] A dart hits a unit square at random. Find the probability that $|x-y|<d$, for $0<d<1$. (in d) = 1 - (1-d)^2
+Q: [3] Use only the three rules to prove that $P(A\cap B)\ge P(A)+P(B)-1$.
++ $P(A\cup B)=P(A)+P(B)-P(A\cap B)$ :: union|\cup|inclusion|A∪B
++ $P(A\cup B)\le1$ :: \le1|\le 1|at most 1|<=1|≤1|≤ 1|not more than 1
++ rearranges :: P(A)+P(B)-1|P(A) + P(B) - 1|so P(A\cap B)|rearrang
+A: $P(A\cup B)=P(A)+P(B)-P(A\cap B)$. Any probability is at most 1, because $A\cup B\subseteq\Omega$. So $P(A)+P(B)-P(A\cap B)\le1$, and rearranging gives the claim.
+Q: [4] Which total is most likely with three dice, 9 or 10? Both can be written as a sum of three numbers from 1 to 6 in six ways, $9=1+2+6=1+3+5=\dots$ and $10=1+3+6=\dots$. Explain why they are still different, with numbers.
++ the writings are not equally likely: order matters :: order|not equally likely|arrang|216
++ 25 outcomes for 9 :: 25
++ 27 outcomes for 10 :: 27
++ so 10 is more likely :: 10 is more|ten is more|10 wins|27/216|more likely
+A: The equally likely outcomes are the 216 ordered triples. A sum of three different numbers stands for 6 triples, one with two equal numbers for 3, and three equal numbers for 1. For 9: $1{+}2{+}6,\,1{+}3{+}5,\,2{+}3{+}4$ give $18$; $1{+}4{+}4,\,2{+}2{+}5$ give $6$; $3{+}3{+}3$ gives $1$. Together 25. For 10: $1{+}3{+}6,\,1{+}4{+}5,\,2{+}3{+}5$ give $18$; $2{+}2{+}6,\,2{+}4{+}4,\,3{+}3{+}4$ give $9$. Together 27. So 10 is more likely. Galileo was asked this by gamblers who had noticed it.
+Q: [4] $n$ letters are put into $n$ addressed envelopes at random. Find the probability that at least one letter is in the right envelope, for $n=3$, and say what it comes close to as $n$ grows. Give a reason.
++ inclusion–exclusion or a list for $n=3$ :: inclusion|exclusion|list|derangement|2 of 6|none
++ $\tfrac23$ for $n=3$ :: 2/3|\frac23|\tfrac23|\frac{2}{3}|4/6
++ $1-\tfrac1{2!}+\tfrac1{3!}-\cdots$ :: 2!|3!|1/2|series|\frac12|\tfrac12
++ $1-\tfrac1e\approx0.632$ :: 1/e|\frac1e|0.63|\tfrac1e|e^{-1}
+A: For $n=3$ two of the six orders have no letter in place, so $P=\tfrac46=\tfrac23$. In general, letters in $k$ given envelopes are right with probability $\tfrac{(n-k)!}{n!}$, and there are $\binom nk$ choices, so inclusion–exclusion gives $P=\tfrac1{1!}-\tfrac1{2!}+\tfrac1{3!}-\cdots\pm\tfrac1{n!}$. That is the beginning of the series for $1-e^{-1}$, so it comes close to $1-\tfrac1e\approx0.632$, and hardly depends on $n$.
+
+== pr-1-2
+S: You look at the sky before you leave the house. New information changes what you should expect, and conditional probability says by exactly how much. It is a simple idea with a talent for making clever people angry.
+<<<
+## A smaller world
+!def Conditional probability | If $P(B)>0$, the probability of $A$ **given** $B$ is $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$.
+You have learned that $B$ happened. So throw away every outcome outside $B$. What is left is your new world, and you ask what share of it lies in $A$.
+!fig {"t":"dice","h":400,"marks":[{"a":5,"col":"blue"},{"sum":10,"ge":1,"col":"rose","ring":1}]} | Blue: the gold die shows 5. That row is the new world, six squares. In it, two squares have a total of 10 or more.
+### Worked example 1: a glimpse of one die
+Two dice are thrown. Find the probability that the total is at least 10. Then find it again, given that the first die shows 5.
+Step 1. Without a hint: totals 10, 11, 12 have $3+2+1=6$ outcomes, $\tfrac6{36}=\tfrac16$.
+Step 2. With the hint: the six outcomes $(5,1),\dots,(5,6)$ are left. Good are $(5,5)$ and $(5,6)$. So $\tfrac26=\tfrac13$.
+Step 3. The formula agrees: $\dfrac{2/36}{6/36}=\tfrac13$.
+!warn $P(A\mid B)$ and $P(B\mid A)$ are different questions. Almost every football player has two legs. Not almost everybody with two legs plays football.
+## Multiply along the branches
+Turn the definition round, and you have a rule for "first this, then that": $P(A\cap B)=P(B)\,P(A\mid B)$.
+### Worked example 2: two aces
+Two cards are drawn from a pack of 52. How likely are two aces?
+Step 1. First card an ace: $\tfrac4{52}$. Then 3 aces are left among 51: $\tfrac3{51}$.
+Step 2. $\tfrac4{52}\cdot\tfrac3{51}=\tfrac1{221}$, about one in two hundred.
+!thm Total probability | If $B_1,\dots,B_n$ are disjoint and together everything, then $P(A)=P(B_1)P(A\mid B_1)+\dots+P(B_n)P(A\mid B_n)$.
+### Why it is true: cut A into pieces
+$A$ is cut into the disjoint pieces $A\cap B_1,\dots,A\cap B_n$, so $P(A)=\sum P(A\cap B_i)=\sum P(B_i)P(A\mid B_i)$. $\blacksquare$
+!fig {"t":"tree","h":360,"w":620,"hh":290,"br":[{"lab":"I","p":"1/2","col":"gold","ch":[{"lab":"red","p":"3/4","end":"3/8"},{"lab":"blue","p":"1/4","end":"1/8"}]},{"lab":"II","p":"1/2","col":"blue","ch":[{"lab":"red","p":"1/3","end":"1/6"},{"lab":"blue","p":"2/3","end":"1/3"}]}],"runs":[{"path":[0,0],"t":2.6},{"path":[1,0],"t":3.4,"col":"blue"}],"play":1,"end":5} | Multiply along a path. Add the paths that end where you want.
+### Worked example 3: two bags
+Bag I holds 3 red balls and 1 blue. Bag II holds 1 red and 2 blue. Choose a bag with a coin, then draw a ball. How likely is red?
+Step 1. Two paths lead to red: $\tfrac12\cdot\tfrac34=\tfrac38$ and $\tfrac12\cdot\tfrac13=\tfrac16$.
+Step 2. Add them: $\tfrac38+\tfrac16=\tfrac{13}{24}$.
+!key Along a path, multiply. Between paths, add.
+## Two famous puzzles
+### Worked example 4: two children
+A family has two children. Assume boys and girls are equally likely and independent. (a) The older one is a girl. (b) At least one is a girl. In each case, how likely are two girls?
+Step 1. Four outcomes, older first: GG, GB, BG, BB.
+Step 2. (a) leaves GG and GB. One of two: $\tfrac12$.
+Step 3. (b) leaves GG, GB and BG. One of three: $\tfrac13$.
+Step 4. The two sentences sound alike, but they throw away different outcomes. Always ask: which outcomes does the information really remove?
+### Worked example 5: three doors
+Behind one of three doors is a car, behind the others are goats. You pick door 1. The host, who knows where the car is, always opens another door with a goat, and offers you a switch. Should you?
+Step 1. If your first door was right, which happens with $\tfrac13$, switching loses.
+Step 2. If your first door was wrong, with $\tfrac23$, the host has no choice: he must open the other goat. Then the last door hides the car, and switching wins.
+Step 3. So switching wins with $\tfrac23$. Twice as often.
+!fig {"t":"doors","h":340,"s":140,"car":1,"seq":[{"pick":0,"p":["1/3","1/3","1/3"]},{"pick":0,"open":[2],"p":["1/3","2/3","0"],"t":2}],"end":4} | Your door keeps its one third, because the host can always open a goat. The other two thirds are now behind one single door.
+!lab monty
+!note The host's knowledge matters. If he opens a door at random and it **happens** to be a goat, then staying and switching are equally good. The same picture, but a different way of getting there, and so a different answer.
+### Going deeper: Simpson's paradox
+A treatment can be better for men, better for women, and worse for everybody together. Suppose treatment A cures 81 of 87 mild cases and 192 of 263 severe ones, and treatment B 234 of 270 mild and 55 of 80 severe. A wins among the mild ($93\%$ against $87\%$) and among the severe ($73\%$ against $69\%$). Now add: A cures $273$ of $350$, which is $78\%$, and B $289$ of $350$, which is $83\%$. No mistake: A was given mostly to the severe cases. Total probability explains it, since $P(\text{cure}\mid A)=\sum P(\text{type}\mid A)\,P(\text{cure}\mid A,\text{type})$, and the weights $P(\text{type}\mid A)$ and $P(\text{type}\mid B)$ are different. These are real numbers, from a study of kidney stones.
+!exam Write the event after the bar in words, "given that …". If you cannot say which outcomes it removes, you do not yet understand the question.
+>>>
+F: P(A\mid B)=\frac{P(A\cap B)}{P(B)} :: the share of $B$ that lies in $A$
+F: P(A\cap B)=P(B)\,P(A\mid B) :: along a path, multiply
+F: P(A)=\sum_i P(B_i)\,P(A\mid B_i) :: between paths, add
+W: Mixing up $P(A\mid B)$ and $P(B\mid A)$.
+W: Forgetting that the second draw is made from one card less.
+W: Taking "one of them is a girl" to mean "this one is a girl".
+N: [1] $P(A\cap B)=0.12$ and $P(B)=0.4$. Find $P(A\mid B)$. = 0.3 ~ 0.0001
+N: [2] Two dice are thrown and the total is 8. Find the probability that one of them shows a 5. = 0.4 ~ 0.0005
+N: [2] Two dice are thrown and they show different numbers. Find the probability that the total is 6, to 3 significant figures. = 0.13333 ~ 0.0006
+N: [2] Three cards are drawn from a pack of 52. Find the probability that all are red, to 3 significant figures. = 0.11765 ~ 0.0006
+N: [2] A bag holds 5 red and 3 blue balls. Two are drawn without putting back. Find the probability that they have different colours, to 3 significant figures. = 0.5357 ~ 0.0006
+N: [2] It rains on 30% of days. Mia is late on 40% of rainy days and 10% of dry ones. Find the probability that she is late. = 0.19 ~ 0.0005
+N: [2] In the same story, Mia is on time today. Find the probability that it rains, to 3 significant figures. = 0.2222 ~ 0.0006
+N: [3] Three coins are tossed. At least one shows heads. Find the probability that all three do, to 3 significant figures. = 0.142857 ~ 0.0006
+N: [3] A family has three children, boys and girls equally likely. At least one is a girl. Find the probability that there are exactly two girls, to 3 significant figures. = 0.42857 ~ 0.0006
+N: [3] There are 4 doors, one car and three goats. You pick a door, the host opens one of the others with a goat, and you switch to one of the two that are left. Find the probability of the car. = 0.375 ~ 0.0005
+N: [3] Two people each throw a die, taking turns. The first to throw a six wins. Find the probability that the one who starts wins, to 3 significant figures. = 0.54545 ~ 0.0006
+C: [1] $P(A\mid A)$ equals | $P(A)$ | *1 | 0 | $P(A)^2$ | In the world where $A$ happened, $A$ happened.
+C: [2] A card is drawn. Given that it is a picture card (J, Q, K), the probability that it is a king is | $\tfrac1{13}$ | $\tfrac3{13}$ | *$\tfrac13$ | $\tfrac14$ | Four of twelve.
+C: [2] 90% of ill people have a fever. Then | 90% of people with a fever are ill | *you cannot say how many with a fever are ill | 10% of people with a fever are ill | everyone with a fever is ill | That needs $P(\text{ill})$ and the fevers of healthy people.
+C: [2] The host opens one of the two other doors **without knowing** where the car is, and it is a goat. Switching now wins with probability | $\tfrac13$ | *$\tfrac12$ | $\tfrac23$ | $\tfrac14$ | Of the three equally likely cases per door, those where the car appeared are gone.
+C: [2] If $A$ and $B$ are disjoint, both with positive probability, then $P(A\mid B)$ is | $P(A)$ | 1 | *0 | $P(B)$ | If $B$ happened, $A$ cannot.
+X: [2] A bag holds $r$ red and $b$ blue balls. Two are drawn without putting back. Find the probability that both are red. (in r,b) = r*(r-1)/((r+b)*(r+b-1))
+X: [2] There are $n$ doors, one car, and you pick one. The host opens all the others except one, and shows only goats. Find the probability that switching wins. (in n) = (n-1)/n
+Q: [3] Prove that $P(A\mid B)+P(\text{not }A\mid B)=1$, but show with an example that $P(A\mid B)+P(A\mid\text{not }B)$ need not be 1.
++ $B$ is cut into two disjoint parts :: disjoint|two parts|A\cap B|add up to P(B)|adds to P(B)
++ divides by $P(B)$ :: divide|dividing|/P(B)|P(B)}
++ a correct example :: die|coin|example|dice|card|both|independent
+A: $B$ is made of the disjoint parts $A\cap B$ and $(\text{not }A)\cap B$. So $P(A\cap B)+P(\text{not }A\cap B)=P(B)$. Dividing by $P(B)$ gives the first claim. For the second, throw a die, let $A$ be "a six" and $B$ "even". Then $P(A\mid B)=\tfrac13$ and $P(A\mid\text{not }B)=0$, and the sum is $\tfrac13$.
+Q: [4] A bag holds $r$ red and $b$ blue balls. Balls are drawn one after another without putting back. Prove that the **second** ball is red with probability $\tfrac r{r+b}$, the same as the first.
++ splits by the first ball :: first|total probability|case
++ $\tfrac r{r+b}\cdot\tfrac{r-1}{r+b-1}$ :: r-1|r - 1
++ $\tfrac b{r+b}\cdot\tfrac r{r+b-1}$ :: b|blue first
++ adds to $\tfrac r{r+b}$, or a symmetry argument :: r+b-1|symmetr|same|cancel
+A: By the first ball: $\tfrac r{r+b}\cdot\tfrac{r-1}{r+b-1}+\tfrac b{r+b}\cdot\tfrac r{r+b-1}=\tfrac{r(r-1+b)}{(r+b)(r+b-1)}=\tfrac r{r+b}$. Or without any calculation: in a random order of all the balls, every ball is equally likely to stand in second place.
+Q: [4] 100 passengers board a plane with 100 seats. The first has lost his ticket and sits down at random. Everybody after him takes their own seat if it is free, and a random free one if not. Find the probability that the last passenger gets their own seat, with proof.
++ looks at the first passenger's seat and the last one's seat :: seat 1|first seat|last seat|two seats|first passenger's
++ when the last one boards, the free seat is one of these two :: one of|only|must be|other seats are taken
++ the two are equally likely at every random choice :: equally likely|symmetr|same chance
++ $\tfrac12$ :: 1/2|\frac12|\tfrac12|half|50
+A: Look at two seats: the first passenger's own and the last passenger's own. When the last one boards, one seat is free. It cannot be the seat of passenger 2 to 99, for that person would have taken it when boarding. So it is one of the two special seats. Up to then, whenever somebody chose at random, both special seats were still free or the matter was already decided, and both were equally likely to be chosen. By symmetry each is the last free seat with probability $\tfrac12$.
+
+== pr-1-3
+S: A test for a rare illness comes back positive. The test is ninety per cent right. So are you ninety per cent likely to be ill? No. It could be nine per cent. This lecture is about turning a condition round, and it may be the most useful page in this course.
+<<<
+## Turning it round
+You know how often the test rings when somebody is ill. You want to know how often somebody is ill when the test rings.
+!thm Bayes' theorem | $P(A\mid B)=\dfrac{P(A)\,P(B\mid A)}{P(B)}$, where $P(B)=P(A)P(B\mid A)+P(\text{not }A)P(B\mid\text{not }A)$.
+### Proof
+$P(A\cap B)$ can be written in two ways, $P(A)P(B\mid A)$ and $P(B)P(A\mid B)$. Set them equal and divide by $P(B)$. The second line is total probability. $\blacksquare$
+### Worked example 1: the test
+10 people in 1000 have an illness. The test finds 90% of them. It also rings, by mistake, for 9% of the healthy ones. Your test is positive. How likely are you ill?
+Step 1. Think of 1000 people. 10 are ill, and 9 of them test positive.
+Step 2. 990 are healthy, and $9\%$ of them, about 89, test positive too.
+Step 3. So 98 people test positive, and only 9 are ill: $\tfrac9{98}\approx9\%$.
+Step 4. With the formula: $\dfrac{0.01\cdot0.9}{0.01\cdot0.9+0.99\cdot0.09}=\dfrac{0.009}{0.0981}=0.0917$.
+!fig {"t":"crowd","h":420,"n":1000,"per":50,"r":6,"marks":[{"n":9,"col":"gold","t":0.8},{"from":9,"n":1,"col":"rose","t":1.4},{"from":10,"n":89,"col":"blue","t":2.2}],"play":1,"wide":1,"end":5} | A thousand people. Gold: ill and found. Rose: ill and missed. Blue: healthy, but the test rang. A positive test says you are gold or blue.
+!key The illness is rare, so there are far more healthy people to make mistakes about. Think of 1000 people, not of percentages.
+!lab bayes
+## Before and after
+Bayes' theorem says how to learn. There is what you believed before (the **prior**), what you saw, and what you should believe now (the **posterior**). It is simplest in odds:
+$$\frac{P(A\mid B)}{P(\text{not }A\mid B)}=\frac{P(A)}{P(\text{not }A)}\cdot\frac{P(B\mid A)}{P(B\mid\text{not }A)}$$
+New odds are old odds times a factor. The factor says how much better $A$ explains what you saw.
+### Worked example 2: a second test
+Take a second, independent test, also positive. How likely are you ill now?
+Step 1. The old odds are $1:99$. One positive test has the factor $\tfrac{0.9}{0.09}=10$.
+Step 2. After one test $10:99$. After two $100:99$.
+Step 3. $\tfrac{100}{199}=0.503$. From one in a hundred to about a half. One more, and it is $91\%$.
+### Worked example 3: which bag?
+Bag I holds 3 red balls and 1 blue. Bag II holds 1 red and 2 blue. You choose a bag at random and draw a red ball. Which bag is it?
+Step 1. The odds before are $1:1$. The factor for red is $\tfrac34:\tfrac13=9:4$.
+Step 2. So bag I has probability $\tfrac9{13}$. It fits the fraction $\tfrac38/\tfrac{13}{24}$ from the last lecture.
+## Independence
+!def Independent events | $A$ and $B$ are **independent** if $P(A\cap B)=P(A)\,P(B)$. If $P(B)>0$, that is the same as $P(A\mid B)=P(A)$: knowing $B$ tells you nothing about $A$.
+!fig {"items":[{"t":"mosaic","cx":255,"w":270,"hh":270,"b":[{"w":0.4,"p":0.3,"lab":"B","col":"gold"},{"w":0.6,"p":0.3,"lab":"not B","col":"blue"}]},{"t":"mosaic","cx":705,"w":270,"hh":270,"b":[{"w":0.4,"p":0.7,"lab":"B","col":"gold"},{"w":0.6,"p":0.2,"lab":"not B","col":"blue"}]},{"t":"text","x":255,"y":24,"s":"independent","px":21,"col":"lime"},{"t":"text","x":705,"y":24,"s":"not independent","px":21,"col":"rose"}],"h":380} | The full part of each column is how often A happens in it. Independent means: the same height everywhere.
+### Worked example 4: dice again
+Two dice. $A$: the total is 7. $B$: the first die shows 4. $C$: the total is 8. Are $A$ and $B$ independent? And $C$ and $B$?
+Step 1. $P(A)=\tfrac16$, $P(B)=\tfrac16$, $P(A\cap B)=\tfrac1{36}$. Yes, independent, although one is part of the other's sum.
+Step 2. $P(C)=\tfrac5{36}$, but $P(C\mid B)=\tfrac16$. Not independent: a 4 makes a total of 8 a little more likely, since a 1 would have made it impossible.
+!warn Independent is not the same as disjoint. Disjoint events are as **dependent** as possible: if one happens, the other cannot.
+### Worked example 5: in court
+The DNA at the scene fits the suspect. It would fit one person in a million. "So the chance that he is innocent is one in a million." In a country of 60 million people, without any other evidence, what is wrong?
+Step 1. About 60 people in the country fit. One is guilty, the others are innocent.
+Step 2. So $P(\text{innocent}\mid\text{fits})\approx\tfrac{59}{60}$, while $P(\text{fits}\mid\text{innocent})=\tfrac1{1\,000\,000}$.
+Step 3. It is the same mistake as with the test, and real people have gone to prison for it. It is called the prosecutor's fallacy.
+### Going deeper: independent in pairs, but not together
+Toss two fair coins. $A$: the first is heads. $B$: the second is heads. $C$: both are the same. Each has probability $\tfrac12$. Any two of them are independent, for example $P(A\cap C)=P(HH)=\tfrac14$. But $P(A\cap B\cap C)=P(HH)=\tfrac14$, not $\tfrac18$. If you know any two, you know the third. So for three events, independence must mean four equations: one for each pair, and $P(A\cap B\cap C)=P(A)P(B)P(C)$. This is no curiosity. It is how a secret can be split between two people so that neither knows anything alone.
+!exam With a "given a positive test" question, write a table for 1000 or 10 000 people. It takes a minute, and it cannot go wrong.
+>>>
+F: P(A\mid B)=\frac{P(A)\,P(B\mid A)}{P(B)} :: Bayes
+F: \text{new odds}=\text{old odds}\times\frac{P(B\mid A)}{P(B\mid\text{not }A)} :: Bayes in odds
+F: P(A\cap B)=P(A)\,P(B) :: independent, and only then
+W: Forgetting how rare the thing was before the test.
+W: Calling disjoint events independent.
+W: Multiplying probabilities without asking whether the events are independent.
+N: [2] 2% of parts are faulty. A check finds 95% of faulty parts, and rejects 4% of good ones. A part is rejected. Find the probability that it is faulty, to 3 significant figures. = 0.32646 ~ 0.0006
+N: [2] In the same factory, a part is not rejected. Find the probability that it is faulty, to 2 significant figures. = 0.0010618 ~ 0.00006
+N: [2] Machine A makes 60% of the screws, 3% of them bad. Machine B makes 40%, 6% of them bad. A screw is bad. Find the probability that it came from A, to 3 significant figures. = 0.42857 ~ 0.0006
+N: [2] One coin of three has heads on both sides, the others are fair. You take one at random and toss heads. Find the probability that it is the false one. = 0.5 ~ 0.0005
+N: [3] You toss the same coin again, and it is heads again. Find the probability that it is the false one, to 3 significant figures. = 0.66667 ~ 0.0006
+N: [1] $A$ and $B$ are independent, $P(A)=0.5$ and $P(B)=0.2$. Find $P(A\cup B)$. = 0.6 ~ 0.0001
+N: [2] Three independent alarms each work with probability 0.9. Find the probability that at least one works. = 0.999 ~ 0.00005
+N: [2] $A$ and $B$ are independent, $P(A)=0.4$ and $P(A\cup B)=0.7$. Find $P(B)$. = 0.5 ~ 0.0001
+N: [3] The word "winner" is in 40% of spam mails and 2% of the others. 30% of mails are spam. A mail contains the word. Find the probability that it is spam, to 3 significant figures. = 0.89552 ~ 0.0006
+N: [2] The odds for an event are $1:4$. You see something that is 6 times as likely if the event is true. Find the new probability. = 0.6 ~ 0.0005
+N: [3] An illness hits 1 in 1000. A test finds 99% of cases and rings falsely for 1% of the healthy. How many positive tests in a row, all independent, do you need before illness is more likely than not? = 2 ~ 0
+C: [1] A card is drawn from a pack. "It is a heart" and "it is a king" are | disjoint | *independent | neither | both | $\tfrac14\cdot\tfrac1{13}=\tfrac1{52}$.
+C: [2] $A$ and $B$ are independent, both with probability strictly between 0 and 1. Then they are | disjoint | *never disjoint | sometimes disjoint | equal | $P(A\cap B)=P(A)P(B)>0$.
+C: [2] A coin came up heads ten times in a row, and it is fair. The next toss is heads with probability | less than $\tfrac12$ | *exactly $\tfrac12$ | more than $\tfrac12$ | $\tfrac1{2048}$ | The coin does not remember.
+C: [2] The test in worked example 1 is used in a clinic where 30% of the patients are ill. A positive test now means ill with probability about | 9% | 50% | *81% | 90% | $0.27/(0.27+0.063)$. The same test, another prior.
+C: [2] What makes a positive test for a rare illness most convincing? | It finds every ill person | *It almost never rings for healthy ones | It is quick | Many people take it | The false alarms come from the big group.
+X: [2] A test finds an ill person with probability $s$ and rings for a healthy one with probability $f$. A share $p$ of people are ill. Find $P(\text{ill}\mid\text{positive})$. (in p,s,f) = p*s/(p*s+(1-p)*f)
+X: [2] A system works if at least one of two independent parts works, each with probability $p$. Find the probability that it works. (in p) = 2*p - p^2
+Q: [3] Prove: if $A$ and $B$ are independent, then $A$ and "not $B$" are independent too.
++ $P(A\cap\text{not }B)=P(A)-P(A\cap B)$ :: P(A)-P(A|P(A) - P(A|minus|subtract
++ uses $P(A\cap B)=P(A)P(B)$ :: P(A)P(B)|independen
++ $P(A)(1-P(B))$ :: 1-P(B)|1 - P(B)|factor
+A: $P(A\cap\text{not }B)=P(A)-P(A\cap B)=P(A)-P(A)P(B)=P(A)\,(1-P(B))=P(A)\,P(\text{not }B)$.
+Q: [4] In a chest are three boxes: one with two gold coins, one with two silver coins, one with one of each. You take a box at random, and a coin from it at random. It is gold. How likely is the other coin gold? Explain the wrong answer $\tfrac12$.
++ six equally likely coins, or Bayes :: six coins|6 coins|bayes|equally likely coins|three gold|3 gold
++ three gold coins, two of them in the first box :: two of|2 of|2 of the 3|two of the three
++ $\tfrac23$ :: 2/3|\frac23|\tfrac23|\frac{2}{3}
++ the two remaining boxes are not equally likely after seeing gold :: not equally likely|twice as likely|more likely
+A: There are six coins, all equally likely to be the one you took. Three are gold, and two of these lie in the gold box. So the other coin is gold with probability $\tfrac23$. The wrong answer says: the silver box is out, two are left, so $\tfrac12$. But the two boxes are no longer equally likely. The gold box always shows gold, the mixed one only half of the time. So gold makes the first box twice as likely.
+Q: [4] Two events satisfy $P(A\mid B)>P(A)$. Prove that then $P(B\mid A)>P(B)$, and say in words what that means.
++ $P(A\cap B)>P(A)P(B)$ :: >P(A)P(B)|> P(A)P(B)|P(A)P(B)|multiply
++ divides by $P(A)$ :: divide|/P(A)|P(A)}
++ if $B$ speaks for $A$, then $A$ speaks for $B$ :: speaks for|both ways|makes B more likely|symmetric|evidence|each other
+A: Multiply $P(A\mid B)>P(A)$ by $P(B)>0$: $P(A\cap B)>P(A)P(B)$. This also makes $P(A)>0$ certain, for otherwise the left side would be 0. Divide by $P(A)$: $P(B\mid A)>P(B)$. In words: if $B$ makes $A$ more likely, then $A$ makes $B$ more likely. Evidence always works in both directions, although not by the same amount.
+
+== pr-2-1
+S: Would you play a game that costs three pounds and pays you the number on a die? You cannot know what happens once. But you can know exactly what happens on average, and that number has a wonderful habit: averages add up, always, even when nothing else behaves.
+<<<
+## A number that depends on chance
+!def Random variable | A **random variable** $X$ gives a number to every outcome. Its **distribution** is the list of values $x$ with their probabilities $P(X=x)$, which add up to 1.
+The total of two dice is a random variable. So is the number of heads in ten tosses, the money you win, or the minutes until the bus comes.
+!def Expectation | $E(X)=\sum_x x\,P(X=x)$, each value weighed with its probability.
+Think of the probabilities as weights on a ruler. $E(X)$ is the point where the ruler balances. It is also the average over very many tries, which a later lecture will prove.
+!fig {"t":"hist","h":400,"w":560,"hh":280,"p":[0.5,0.25,0.15,0,0,0,0,0.1],"vals":1,"mean":1,"mlab":"balance: 1.25"} | Half the time 0, sometimes 1 or 2, and one time in ten a 7. The far weight pulls the balance point to the right.
+### Worked example 1: a game
+You pay £3 and get the number on a die in pounds. Is it a good game?
+Step 1. $E(X)=\tfrac16(1+2+3+4+5+6)=3.5$.
+Step 2. On average you win $3.5-3=0.5$ pounds a game. Yes, play it all day.
+Step 3. Note that 3.5 is not a possible throw. The expected value need not be a value you should expect.
+## Expectations add
+!thm Linearity | $E(aX+b)=a\,E(X)+b$, and $E(X+Y)=E(X)+E(Y)$ for **any** two random variables, independent or not.
+### Why it is true: add in another order
+Go through the outcomes $\omega$ instead of the values: $E(X)=\sum_\omega X(\omega)P(\omega)$, since the outcomes with $X=x$ together give $x\,P(X=x)$. Then $E(X+Y)=\sum_\omega(X(\omega)+Y(\omega))P(\omega)=E(X)+E(Y)$. The rule for $aX+b$ is the same line. $\blacksquare$
+Two dice have an expected total of $3.5+3.5=7$. A hundred dice: 350. No tables needed.
+!lab roll
+!warn Products are different. $E(XY)=E(X)E(Y)$ is true when $X$ and $Y$ are independent, and usually false when they are not. Take $X$ a die and $Y=X$: $E(X^2)=\tfrac{91}6$, but $3.5^2=12.25$.
+## The indicator trick
+Give an event the number 1 if it happens and 0 if not. This variable $I_A$ is called an **indicator**, and $E(I_A)=P(A)$. Now every "how many" is a sum of indicators.
+### Worked example 2: hats
+$n$ people throw their hats into a box and each takes one out at random. How many get their own back, on average?
+Step 1. Let $I_k=1$ if person $k$ gets their own hat. $E(I_k)=\tfrac1n$.
+Step 2. The number of right hats is $I_1+\dots+I_n$. Its expectation is $n\cdot\tfrac1n=1$.
+Step 3. One. For five people or for five million. The indicators depend on each other in a complicated way, and it does not matter at all.
+!key To count something random, write it as a sum of 0s and 1s. Then add up probabilities.
+### Worked example 3: collecting them all
+Every packet holds one of 6 different pictures, all equally likely. How many packets do you need, on average, for the full set?
+Step 1. Suppose you already have $k$ different ones. The next packet is new with probability $p=\tfrac{6-k}6$.
+Step 2. Waiting for something with probability $p$ takes $\tfrac1p$ tries on average. (Call it $m$. Then $m=1+(1-p)m$, so $m=\tfrac1p$.)
+Step 3. Add the stages: $\tfrac66+\tfrac65+\tfrac64+\tfrac63+\tfrac62+\tfrac61=14.7$.
+Step 4. The last picture alone takes 6 packets. That is why the album is never full.
+!fig {"t":"hist","h":380,"w":540,"hh":280,"p":[1,1.2,1.5,2,3,6],"labs":["1st","2nd","3rd","4th","5th","6th"],"max":6.8,"vals":1,"marks":[{"i":5,"col":"rose","t":0}]} | The average number of packets for each new picture. Together 14.7, and the last one is 41 per cent of it.
+### Worked example 4: the bank wins
+A roulette wheel has 37 numbers, from 0 to 36. You bet £1 on one number. If it comes, you get £36 back. Find your expected gain.
+Step 1. $36\cdot\tfrac1{37}-1=-\tfrac1{37}\approx-0.027$.
+Step 2. So you lose 2.7 pence in every pound. A bet on red (18 numbers, £2 back) gives $2\cdot\tfrac{18}{37}-1=-\tfrac1{37}$, exactly the same.
+Step 3. By linearity, any mixture of such bets loses the same share. There is no clever system.
+### Going deeper: a game nobody would pay for
+Toss a coin until the first head. If it comes on toss $n$, you win $2^n$ pounds. The expected win is $\tfrac12\cdot2+\tfrac14\cdot4+\tfrac18\cdot8+\dots=1+1+1+\cdots=\infty$. So you should be glad to pay a million to play. Nobody would. Daniel Bernoulli's answer, in 1738, was that money is not worth its number: the second million helps you less than the first. There is a second answer. If the bank owns only $2^{20}$ pounds (a million), the game is worth just 21 pounds. An expectation can be ruled by events so rare that they will never come. Before you trust an average, ask where it comes from.
+!exam Look for a sum. If you find yourself working out the whole distribution to get an expectation, there is nearly always a shorter way.
+>>>
+F: E(X)=\sum_x x\,P(X=x) :: the balance point
+F: E(X+Y)=E(X)+E(Y) :: always
+F: E(I_A)=P(A) :: an indicator is 1 or 0
+F: E(\text{tries until success})=\frac1p :: waiting time
+W: Using $E(XY)=E(X)E(Y)$ without independence.
+W: Writing $E(X^2)=E(X)^2$.
+W: Forgetting to take away what the game costs.
+N: [1] $X$ is 1, 2 or 5 with probabilities 0.5, 0.3 and 0.2. Find $E(X)$. = 2.1 ~ 0.0005
+N: [1] $E(X)=4$. Find $E(3X-5)$. = 7 ~ 0
+N: [2] A die is thrown. You win £10 for a six and lose £1 for anything else. Find your expected gain in pounds, to 3 significant figures. = 0.8333 ~ 0.0006
+N: [2] Two dice are thrown. Find the expected value of the larger number, to 3 significant figures. = 4.4722 ~ 0.006
+N: [2] 20 coins are tossed. Find the expected number of heads. = 10 ~ 0
+N: [2] A die is thrown until a six appears. Find the expected number of throws. = 6 ~ 0
+N: [2] 10 people get their coats back at random. Find the expected number who get the right one. = 1 ~ 0
+N: [3] There are 4 different toys in cereal packets, equally likely. Find the expected number of packets for a full set, to 3 significant figures. = 8.3333 ~ 0.006
+N: [3] A coin is tossed 10 times. Find the expected number of places where two heads stand next to each other (HHH counts as two). = 2.25 ~ 0.0005
+N: [3] 30 people are in a class. Find the expected number of pairs who share a birthday (365 days), to 3 significant figures. = 1.1918 ~ 0.006
+N: [3] 10 balls are thrown at random into 5 boxes. Find the expected number of empty boxes, to 3 significant figures. = 0.53687 ~ 0.0006
+C: [1] Can $E(X)$ be a value that $X$ never takes? | *Yes, for example with a die | No | Only if $X$ is negative | Only for infinitely many values | $3.5$.
+C: [1] $E(X)=2$ and $E(Y)=3$, and $X,Y$ depend on each other. Then $E(X+Y)$ is | unknown | *5 | 6 | between 2 and 3 | Linearity does not ask for independence.
+C: [2] $X$ is a fair die and $Y=7-X$. Then $E(XY)$ is | $12.25$ | *less than $12.25$ | more than $12.25$ | 0 | $7\cdot3.5-\tfrac{91}6=9.33$.
+C: [2] You bet on red and double your stake after every loss, in a casino with a limit. Your expected gain is | positive | 0 | *negative | infinite | A sum of losing bets is a losing bet.
+C: [2] A game pays $X$ pounds with $E(X)=5$. A fair price is | what you can afford | less than £4 | *£5 | the largest value of $X$ | Fair means expected gain 0.
+X: [2] $X$ is 1 with probability $p$ and 0 otherwise. Find $E(X^7)$. (in p) = p
+X: [2] $n$ balls are thrown at random into $m$ boxes. Find the expected number of empty boxes. (in n,m) = m*(1-1/m)^n
+Q: [3] In a random order of the numbers $1,\dots,n$, a **record** is a number larger than all before it. Find the expected number of records.
++ indicator for place $k$ :: indicator|I_k|place k|position k
++ probability $\tfrac1k$ :: 1/k|\frac1k|\tfrac1k|\frac{1}{k}
++ reason: the largest of the first $k$ is equally likely in each place :: equally likely|largest of the first
++ sum $1+\tfrac12+\dots+\tfrac1n$ :: harmonic|1/2|\tfrac12|\frac12|\sum
+A: Let $I_k=1$ if place $k$ holds a record. That happens when the largest of the first $k$ numbers stands last among them, and by symmetry this has probability $\tfrac1k$. So the expected number is $1+\tfrac12+\tfrac13+\dots+\tfrac1n$. For a hundred numbers only about 5.2.
+Q: [4] Prove that a variable with whole-number values $0,1,2,\dots$ satisfies $E(X)=P(X\ge1)+P(X\ge2)+P(X\ge3)+\cdots$, and use it for the waiting time with success probability $p$.
++ $X=I_{X\ge1}+I_{X\ge2}+\cdots$, or a double sum :: indicator|I_|double sum|swap|count
++ takes expectations :: linearity|E(I|expect
++ $P(X\ge k)=(1-p)^{k-1}$ :: (1-p)^{k-1}|(1-p)^(k-1)|1-p
++ geometric series gives $\tfrac1p$ :: geometric|1/p|\frac1p|\tfrac1p
+A: If $X=5$, then exactly five of the events $X\ge1,X\ge2,\dots$ happen. So $X=\sum_{k\ge1}I_{X\ge k}$, and taking expectations gives the formula. For the waiting time, $X\ge k$ means that the first $k-1$ tries failed, so $P(X\ge k)=(1-p)^{k-1}$ and $E(X)=\sum_{k\ge1}(1-p)^{k-1}=\tfrac1{1-(1-p)}=\tfrac1p$.
+Q: [4] In a tournament each of $n$ players plays every other once, and there are no draws. Prove that for every $n\ge2$ some result has at least $\tfrac{n!}{2^{n-1}}$ orders of the players in which everyone beat the next one.
++ decides each game with a coin :: coin|random|at random
++ a fixed order works with probability $\tfrac1{2^{n-1}}$ :: 2^{n-1}|2^(n-1)|n-1 games
++ expected number is $\tfrac{n!}{2^{n-1}}$ :: n!|expected number|linearity
++ some result is at least the average :: at least the average|at least one|not all below|some
+A: Decide every game by tossing a coin. A fixed order of the players is good if $n-1$ particular games go the right way, which has probability $\tfrac1{2^{n-1}}$. There are $n!$ orders, so by linearity the expected number of good orders is $\tfrac{n!}{2^{n-1}}$. Not every result can lie below the average. So there is a result with at least that many. This way of proving that something exists, without showing it, is called the probabilistic method. It belongs to Paul Erdős.
+
+== pr-2-2
+S: Two buses arrive after ten minutes on average. One takes between nine and eleven. The other takes one minute, or nineteen. Same average, very different mornings. Variance measures that difference, and it follows a law you would never guess: spreads add like the sides of a right-angled triangle.
+<<<
+## How far from the middle?
+!def Variance and standard deviation | With $\mu=E(X)$, the **variance** is $\operatorname{Var}(X)=E\big((X-\mu)^2\big)$. The **standard deviation** is $\sigma=\sqrt{\operatorname{Var}(X)}$, in the same units as $X$.
+!fig {"t":"hist","h":400,"w":580,"hh":280,"seq":[{"p":[0,0,0,0.25,0.5,0.25,0,0,0],"lab":"variance 0.5"},{"p":[0.05,0.1,0.12,0.15,0.16,0.15,0.12,0.1,0.05],"lab":"variance 4.7","t":2},{"p":[0.5,0,0,0,0,0,0,0,0.5],"lab":"variance 16","t":4.4}],"lx":-190,"mean":1,"end":7} | Three distributions with the same mean 4. What changes is only how far the weight sits from the middle.
+Why squares, and not simply the distance? Without squares or bars, the pluses and minuses cancel: $E(X-\mu)=0$ always. Squares are smooth, and they give the beautiful addition rule below.
+!thm A shorter way | $\operatorname{Var}(X)=E(X^2)-\mu^2$.
+### Proof
+$E\big((X-\mu)^2\big)=E(X^2-2\mu X+\mu^2)=E(X^2)-2\mu E(X)+\mu^2=E(X^2)-\mu^2$. $\blacksquare$
+### Worked example 1: a die
+Find the variance and the standard deviation of a die.
+Step 1. $E(X^2)=\tfrac16(1+4+9+16+25+36)=\tfrac{91}6$.
+Step 2. $\operatorname{Var}(X)=\tfrac{91}6-\tfrac{49}4=\tfrac{35}{12}\approx2.92$.
+Step 3. $\sigma\approx1.71$. A typical throw is about 1.7 away from 3.5.
+## Moving and stretching
+!thm Rules | $\operatorname{Var}(X+b)=\operatorname{Var}(X)$ and $\operatorname{Var}(aX)=a^2\operatorname{Var}(X)$. So $\sigma(aX+b)=|a|\,\sigma(X)$.
+Moving everything by 5 changes no distance. Doubling everything doubles the distances, and so multiplies their squares by 4.
+### Worked example 2: changing units
+A temperature has mean 20 °C and standard deviation 3 °C. What are they in Fahrenheit, $F=1.8C+32$?
+Step 1. Mean: $1.8\cdot20+32=68$.
+Step 2. Standard deviation: $1.8\cdot3=5.4$. The 32 does nothing to it.
+## Adding
+!thm Sums | If $X$ and $Y$ are **independent**, then $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)$. In general there is one more term: $2\operatorname{Cov}(X,Y)$, with $\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$.
+### Why it is true: the mixed term is gone
+Move both so that their means are 0, which changes nothing. Then $\operatorname{Var}(X+Y)=E\big((X+Y)^2\big)=E(X^2)+E(Y^2)+2E(XY)$. The last term is $2\operatorname{Cov}(X,Y)$. For independent variables $E(XY)=E(X)E(Y)=0$. $\blacksquare$
+So standard deviations add like Pythagoras: $\sigma(X+Y)=\sqrt{\sigma_X^2+\sigma_Y^2}$. Independent is the right angle.
+!fig {"t":"geo","h":360,"def":[["X","xy",-160,-95],["Y","xy",160,-95],["Z","xy",160,130]],"draw":[{"s":"seg","a":"X","b":"Y","col":"gold","lab":"σ(X) = 4"},{"s":"seg","a":"Y","b":"Z","col":"blue","lab":"σ(Y) = 3"},{"s":"seg","a":"X","b":"Z","col":"rose","lab":"σ(X + Y) = 5"},{"s":"ang","a":"X","b":"Y","c":"Z","col":"lime"}]} | Independent errors of size 4 and 3 give an error of 5, not 7. Sometimes they help each other, sometimes they cancel.
+### Worked example 3: a hundred dice
+Find the mean and the standard deviation of the total of 100 dice, and of their average.
+Step 1. Total: mean 350, variance $100\cdot\tfrac{35}{12}=291.7$, standard deviation $17.1$.
+Step 2. Average: divide by 100. Mean 3.5, standard deviation $0.171$.
+Step 3. The total wobbles more and more, but only like $\sqrt n$. So the average gets steadier, like $\tfrac1{\sqrt n}$.
+!key For $n$ independent copies: the sum has standard deviation $\sigma\sqrt n$, the average has $\dfrac\sigma{\sqrt n}$. To halve the error, you need four times the work.
+!warn $\operatorname{Var}(X-Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)$ for independent variables. With a **plus**. A difference of two uncertain things is more uncertain, not less.
+### Worked example 4: two dice are not one die doubled
+Compare $X+Y$ (two dice) with $2X$ (one die, doubled).
+Step 1. Both have mean 7.
+Step 2. $\operatorname{Var}(X+Y)=2\cdot\tfrac{35}{12}=5.83$, but $\operatorname{Var}(2X)=4\cdot\tfrac{35}{12}=11.7$.
+Step 3. Two dice can balance each other. One die cannot. That is the whole idea of not putting all your eggs in one basket.
+## Standard units
+Write $Z=\dfrac{X-\mu}\sigma$. Then $E(Z)=0$ and $\operatorname{Var}(Z)=1$. $Z$ says how many standard deviations you are from the middle, and lets you compare things in different units.
+### Worked example 5: which mark is better?
+You have 72 in physics (mean 60, standard deviation 8) and 68 in history (mean 50, standard deviation 15). Where were you better, compared with the class?
+Step 1. Physics: $\tfrac{12}8=1.5$. History: $\tfrac{18}{15}=1.2$.
+Step 2. In physics, although the distance to the mean is smaller.
+### Going deeper: hats again
+In the hat problem the expected number of matches is 1. What is the variance? The indicators are not independent, so use covariances. $\operatorname{Var}(I_k)=\tfrac1n-\tfrac1{n^2}$. For two people, $E(I_jI_k)=\tfrac1{n(n-1)}$, so $\operatorname{Cov}(I_j,I_k)=\tfrac1{n(n-1)}-\tfrac1{n^2}=\tfrac1{n^2(n-1)}$. Add $n$ variances and $n(n-1)$ ordered pairs: $1-\tfrac1n+\tfrac{n(n-1)}{n^2(n-1)}=1-\tfrac1n+\tfrac1n=1$. The variance is exactly 1 as well, for every $n\ge2$. A distribution with mean 1 and variance 1 for whole numbers: you will meet it in the next lecture. It is Poisson's.
+!exam Before you add variances, write the word "independent". If you cannot, you need a covariance.
+>>>
+F: \operatorname{Var}(X)=E(X^2)-E(X)^2 :: the quick way
+F: \operatorname{Var}(aX+b)=a^2\operatorname{Var}(X) :: moving does nothing, stretching counts twice
+F: \operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y) :: for independent variables
+F: \sigma(\bar X)=\frac\sigma{\sqrt n} :: the average of $n$ independent copies
+W: Adding standard deviations instead of variances.
+W: Writing $\operatorname{Var}(2X)=2\operatorname{Var}(X)$.
+W: Subtracting variances for $X-Y$.
+N: [1] $E(X)=3$ and $E(X^2)=13$. Find the standard deviation of $X$. = 2 ~ 0
+N: [2] $X$ is 0, 1 or 2 with probabilities 0.25, 0.5 and 0.25. Find $\operatorname{Var}(X)$. = 0.5 ~ 0.0005
+N: [1] $\operatorname{Var}(X)=5$. Find $\operatorname{Var}(3X-7)$. = 45 ~ 0
+N: [2] $X$ and $Y$ are independent with standard deviations 5 and 12. Find the standard deviation of $X-Y$. = 13 ~ 0
+N: [2] Find the variance of the total of three dice. = 8.75 ~ 0.0005
+N: [2] $X$ is 1 with probability 0.2 and 0 otherwise. Find $\operatorname{Var}(X)$. = 0.16 ~ 0.0005
+N: [2] A scale has a random error with standard deviation 6 g. You weigh something 9 times and take the average. Find its standard deviation in grams. = 2 ~ 0
+N: [2] How often must you weigh to bring it down to 0.5 g? = 144 ~ 0
+N: [3] $\operatorname{Var}(X)=4$, $\operatorname{Var}(Y)=9$ and $\operatorname{Cov}(X,Y)=-3$. Find $\operatorname{Var}(X+Y)$. = 7 ~ 0
+N: [3] $X$ is a fair die and $Y=7-X$ the number underneath. Find $\operatorname{Cov}(X,Y)$, to 3 significant figures. = -2.9167 ~ 0.006
+N: [3] A number is chosen from $1,2,\dots,10$, all equally likely. Find its variance. = 8.25 ~ 0.0005
+C: [1] $\operatorname{Var}(X)=0$ means | $X=0$ | *$X$ is always the same number | $E(X)=0$ | $X$ is a die | No distance from the mean, ever.
+C: [1] Which can not be a variance? | 0 | 0.001 | *$-2$ | one million | An average of squares.
+C: [2] $X,Y$ are independent with variance 1. Then $\operatorname{Var}(2X+3Y)$ is | 5 | 6 | *13 | 25 | $4+9$.
+C: [2] For any $X$, $E(X^2)$ compared with $E(X)^2$ is | always smaller | *never smaller | always equal | sometimes smaller | The difference is the variance.
+C: [2] You put half of your money into each of two independent funds with the same mean and variance. Compared with one fund, the variance is | the same | *half | double | a quarter | $\tfrac14+\tfrac14$.
+X: [2] $X$ is 1 with probability $p$ and 0 otherwise. Find the variance. (in p) = p*(1-p)
+X: [2] $X_1,\dots,X_n$ are independent with standard deviation $s$. Find the standard deviation of their average. (in n,s) = s/sqrt(n)
+Q: [3] Show that $E\big((X-c)^2\big)$ is smallest for $c=E(X)$.
++ writes $X-c=(X-\mu)+(\mu-c)$, or a quadratic in $c$ :: \mu-c|mu - c|quadratic|differentiat|derivative|E(X^2)-2c
++ the mixed term vanishes :: vanish|= 0|=0|zero
++ $\operatorname{Var}(X)+(\mu-c)^2$ :: (\mu-c)^2|(mu-c)^2|plus a square|Var
+A: With $\mu=E(X)$: $E\big((X-c)^2\big)=E\big((X-\mu)^2\big)+2(\mu-c)E(X-\mu)+(\mu-c)^2=\operatorname{Var}(X)+(\mu-c)^2$, since $E(X-\mu)=0$. The square is smallest, namely 0, for $c=\mu$. So the mean is the best guess if errors are punished by their square.
+Q: [4] Find $X$ and $Y$ with $\operatorname{Cov}(X,Y)=0$ that are not independent, and prove both.
++ an example such as $X\in\{-1,0,1\}$, $Y=X^2$ :: X^2|x^2|-1|example
++ $E(XY)=E(X^3)=0$ and $E(X)=0$ :: E(XY)|X^3|= 0|=0
++ shows the dependence with a probability :: P(|not independent|\ne|given
+A: Let $X$ be $-1,0,1$, each with probability $\tfrac13$, and $Y=X^2$. Then $E(X)=0$ and $E(XY)=E(X^3)=0$, so the covariance is 0. But $P(X=0,Y=0)=\tfrac13$, while $P(X=0)P(Y=0)=\tfrac19$. So they are not independent. In fact $Y$ is completely decided by $X$. Covariance only sees straight lines.
+Q: [4] You can mix two independent measurements of the same length, with standard deviations 1 mm and 2 mm, as $wX+(1-w)Y$. Find the best $w$, and the standard deviation you reach.
++ variance $w^2+4(1-w)^2$ :: w^2|w²|4(1-w)
++ differentiates or completes the square :: differentiat|derivative|square|2w|minimum|minim
++ $w=0.8$ :: 0.8|4/5|\frac45|\tfrac45
++ $\sqrt{0.8}\approx0.894$ mm :: 0.89|\sqrt{0.8}|sqrt(0.8)|0.8
+A: The mean is right for every $w$. The variance is $w^2+4(1-w)^2$. Its derivative $2w-8(1-w)$ is 0 for $w=\tfrac45$. The variance is then $\tfrac{16}{25}+\tfrac4{25}=0.8$, so the standard deviation is about $0.894$ mm. That is better than the good measurement alone: even a poor one is worth having, if you give it the right weight, which is one over its variance.
+
+== pr-2-3
+S: How many heads in ten tosses? How long until the first six? How many calls in the next hour? Three questions, three distributions, and you will meet them for the rest of your life. They are also closer relatives than they look.
+<<<
+## How many? The binomial distribution
+Do the same thing $n$ times, independently, with success probability $p$ each time. Let $X$ be the number of successes.
+!thm Binomial | $P(X=k)=\binom nk p^k(1-p)^{n-k}$ for $k=0,1,\dots,n$. Mean $np$, variance $np(1-p)$.
+### Why it is true: one path, many paths
+A particular row with $k$ successes, like $SSFSF\dots$, has probability $p^k(1-p)^{n-k}$, whatever its order. There are $\binom nk$ such rows, one for each choice of the places. For the mean and variance write $X=I_1+\dots+I_n$, with independent indicators. Each has mean $p$ and variance $p(1-p)$, and both add.
+!fig {"t":"galton","h":440,"rows":10,"n":240,"s":46,"hh":150,"gap":0.02,"dt":0.12,"curve":1,"end":9,"seed":3} | At each peg a ball goes right with probability one half. The number of steps to the right is binomial. Many paths lead to the middle, only one to each end.
+!lab pegs
+### Worked example 1: guessing a test
+A test has 10 questions with 4 answers each. You guess everything. How likely are at least 3 right?
+Step 1. $n=10$, $p=\tfrac14$. Take the opposite: 0, 1 or 2 right.
+Step 2. $0.75^{10}+10\cdot0.25\cdot0.75^9+45\cdot0.25^2\cdot0.75^8=0.0563+0.1877+0.2816=0.5256$.
+Step 3. So $1-0.5256=0.474$. The mean is $2.5$, the standard deviation $\sqrt{10\cdot\tfrac14\cdot\tfrac34}=1.37$.
+!warn Binomial needs a fixed number of tries, only two results, the same $p$ every time, and independence. Cards drawn without putting back are **not** binomial: the probability changes.
+## How long? The geometric distribution
+!thm Geometric | Let $X$ be the number of tries up to the first success. $P(X=k)=(1-p)^{k-1}p$ for $k=1,2,\dots$. Mean $\tfrac1p$, variance $\tfrac{1-p}{p^2}$.
+!fig {"t":"hist","h":380,"w":600,"hh":270,"x0":1,"p":[0.1667,0.1389,0.1157,0.0965,0.0804,0.067,0.0558,0.0465,0.0388,0.0323,0.0269,0.0224,0.0187,0.0156],"mean":0,"marks":[{"i":0,"col":"gold","t":0}],"step":1} | Waiting for a six. The most likely moment for the first six is the very first throw, although the average is 6.
+### Worked example 2: no memory
+You have thrown a die 10 times without a six. How likely is it that you need more than 5 further throws?
+Step 1. $P(X>k)=(1-p)^k$, since the first $k$ tries must fail.
+Step 2. $P(X>15\mid X>10)=\dfrac{(5/6)^{15}}{(5/6)^{10}}=\left(\tfrac56\right)^5=0.402$.
+Step 3. The same as at the beginning. The ten failures count for nothing. The geometric distribution has **no memory**.
+## How many, with no fixed number of tries? Poisson
+Calls in an hour, typing errors on a page, goals in a match. There are very many tiny chances. Only the average $\lambda$ is known.
+!thm Poisson | $P(X=k)=e^{-\lambda}\,\dfrac{\lambda^k}{k!}$ for $k=0,1,2,\dots$. Mean $\lambda$, and variance $\lambda$ too.
+### Why it is true: many small chances
+Cut the hour into $n$ short pieces, each with chance $p=\tfrac\lambda n$ of a call. The number of calls is binomial:
+$$\binom nk\left(\frac\lambda n\right)^k\left(1-\frac\lambda n\right)^{n-k}=\frac{\lambda^k}{k!}\cdot\frac{n(n-1)\cdots(n-k+1)}{n^k}\cdot\left(1-\frac\lambda n\right)^n\left(1-\frac\lambda n\right)^{-k}$$
+As $n\to\infty$ the second factor goes to 1, the third to $e^{-\lambda}$ and the last to 1. $\blacksquare$
+!fig {"t":"hist","h":400,"w":600,"hh":280,"seq":[{"p":[0.0282,0.1211,0.2335,0.2668,0.2001,0.1029,0.0368,0.009,0.0014,0.0001,0],"lab":"binomial, n = 10, p = 0.3"},{"p":[0.0476,0.1471,0.2252,0.2275,0.1706,0.1013,0.0496,0.0206,0.0074,0.0023,0.0007],"lab":"binomial, n = 100, p = 0.03","t":2},{"p":[0.0498,0.1494,0.224,0.224,0.168,0.1008,0.0504,0.0216,0.0081,0.0027,0.0008],"lab":"Poisson, λ = 3","t":4.2}],"lx":110,"max":0.31,"end":6.5} | Same average, more and more tries with smaller and smaller chances. The bars settle down to Poisson's.
+### Worked example 3: goals
+A team scores 1.4 goals a match on average. How likely are no goals? At least 3?
+Step 1. $P(0)=e^{-1.4}=0.247$.
+Step 2. $P(1)=1.4\,e^{-1.4}=0.345$ and $P(2)=\tfrac{1.4^2}2e^{-1.4}=0.242$.
+Step 3. At least 3: $1-0.247-0.345-0.242=0.167$.
+### Worked example 4: rare and many
+One person in 5000 has an allergy. In a town of 10 000, how likely are exactly 4 cases?
+Step 1. Binomial with $n=10\,000$ and $p=\tfrac1{5000}$. Nobody wants to compute that.
+Step 2. Poisson with $\lambda=np=2$: $e^{-2}\,\tfrac{2^4}{4!}=0.0902$. The exact value begins with the same three figures.
+!key Fixed number of tries: binomial. Waiting for the first success: geometric. Many rare chances and a known average: Poisson.
+### Going deeper: adding Poissons
+If $X$ and $Y$ are independent and Poisson with means $\lambda$ and $\mu$, then $X+Y$ is Poisson with mean $\lambda+\mu$. Look at every way to split $n$: $\sum_{k=0}^n e^{-\lambda}\tfrac{\lambda^k}{k!}e^{-\mu}\tfrac{\mu^{n-k}}{(n-k)!}=\tfrac{e^{-(\lambda+\mu)}}{n!}\sum_k\binom nk\lambda^k\mu^{n-k}=e^{-(\lambda+\mu)}\tfrac{(\lambda+\mu)^n}{n!}$, by the binomial theorem. Two quiet phone lines make one busier one of the same kind. And clusters are normal: with 7 accidents spread at random over 7 days, the chance that every day has exactly one is $\tfrac{7!}{7^7}=0.6\%$. A quiet Monday and a terrible Thursday need no explanation.
+!exam Name the distribution and its parameters in the first line. That line is worth marks, and it tells you every formula you need.
+>>>
+F: P(X=k)=\binom nk p^k(1-p)^{n-k} :: binomial, mean $np$, variance $np(1-p)$
+F: P(X=k)=(1-p)^{k-1}p :: geometric, mean $\frac1p$
+F: P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!} :: Poisson, mean and variance $\lambda$
+W: Leaving out $\binom nk$ in the binomial formula.
+W: Using the binomial distribution when drawing without putting back.
+W: Forgetting to change $\lambda$ when the time changes: 3 an hour is 1.5 in half an hour.
+N: [2] A coin is tossed 8 times. Find the probability of exactly 4 heads, to 3 significant figures. = 0.27344 ~ 0.0006
+N: [2] A die is thrown 5 times. Find the probability of exactly two sixes, to 3 significant figures. = 0.16075 ~ 0.0006
+N: [2] $X$ is binomial with $n=50$ and $p=0.2$. Find its standard deviation, to 3 significant figures. = 2.8284 ~ 0.006
+N: [2] $X$ is binomial with mean 6 and variance 4.2. Find $n$. = 20 ~ 0
+N: [2] A player hits with probability 0.7. Find the probability that the first miss comes on the 4th throw, to 3 significant figures. = 0.1029 ~ 0.0006
+N: [2] A die is thrown until the first six. Find the probability that more than 6 throws are needed, to 3 significant figures. = 0.3349 ~ 0.0006
+N: [2] A shop has 4 customers an hour on average, Poisson. Find the probability of exactly 2 in an hour, to 3 significant figures. = 0.14653 ~ 0.0006
+N: [3] In the same shop, find the probability of at least one customer in the next 15 minutes, to 3 significant figures. = 0.63212 ~ 0.0006
+N: [3] A book has 200 misprints on 400 pages, at random. Find the probability that a given page has none, to 3 significant figures. = 0.60653 ~ 0.0006
+N: [3] An airline sells 52 tickets for 50 seats. Each passenger comes with probability 0.95, independently. Find the probability that somebody has no seat, to 3 significant figures. = 0.25953 ~ 0.0006
+N: [3] Find the most likely number of sixes in 20 throws of a die. = 3 ~ 0
+C: [1] Which is binomial? | Hearts in 5 cards dealt from a pack | *Sixes in 10 throws of a die | Throws until the first six | Rain in millimetres | Fixed number, same $p$, independent.
+C: [2] A coin was tails 5 times in a row. The expected number of further tosses until heads is | 1 | *2 | 7 | less than 1 | No memory.
+C: [2] A Poisson variable has mean 9. Its standard deviation is | 9 | *3 | 81 | 4.5 | Variance 9.
+C: [2] In a family with four children, what is most likely? | Two boys and two girls | *Three of one and one of the other | All the same | They are equally likely | $\tfrac8{16}$ against $\tfrac6{16}$.
+C: [2] Which stays the same when $n\to\infty$ and $p\to0$ on the way from binomial to Poisson? | $n$ | $p$ | *$np$ | $n+p$ | The average.
+X: [2] $X$ is Poisson with mean $m$. Find $P(X\ge1)$. (in m) = 1 - exp(-m)
+X: [2] $X$ is geometric with success probability $p$. Find $P(X>3)$. (in p) = (1-p)^3
+Q: [3] Prove that the geometric distribution has no memory: $P(X>m+n\mid X>m)=P(X>n)$.
++ $P(X>k)=(1-p)^k$ :: (1-p)^k|(1-p)^n|(1-p)^m|first k
++ $X>m+n$ is part of $X>m$ :: part of|subset|implies|intersection|then also|and also
++ divides powers :: (1-p)^{m+n}|(1-p)^(m+n)|divide|quotient
+A: $X>k$ means that the first $k$ tries failed, so $P(X>k)=(1-p)^k$. If $X>m+n$ then also $X>m$. So $P(X>m+n\mid X>m)=\dfrac{(1-p)^{m+n}}{(1-p)^m}=(1-p)^n=P(X>n)$.
+Q: [4] For a binomial variable, work out $\dfrac{P(X=k+1)}{P(X=k)}$ and use it to find the most likely value.
++ the quotient $\tfrac{n-k}{k+1}\cdot\tfrac p{1-p}$ :: n-k|n - k|(n-k)/(k+1)
++ it is greater than 1 exactly when $k<(n+1)p-1$ :: (n+1)p|> 1|>1|greater than 1
++ grows, then falls: the largest whole number at most $(n+1)p$ :: floor|whole number|largest|integer|(n+1)p
+A: $\dfrac{P(X=k+1)}{P(X=k)}=\dfrac{n-k}{k+1}\cdot\dfrac p{1-p}$. This is greater than 1 exactly when $(n-k)p>(k+1)(1-p)$, that is $k+1<(n+1)p$. So the probabilities grow as long as $k+1<(n+1)p$, and then fall. The most likely value is the largest whole number at most $(n+1)p$. If $(n+1)p$ is itself a whole number, the one before is equally likely.
+Q: [4] Show that a Poisson variable has mean $\lambda$ and variance $\lambda$.
++ $\sum k\,e^{-\lambda}\tfrac{\lambda^k}{k!}=\lambda\sum e^{-\lambda}\tfrac{\lambda^{k-1}}{(k-1)!}$ :: (k-1)!|k-1|shift
++ the sum is 1, so the mean is $\lambda$ :: = 1|=1|\lambda|mean
++ $E(X(X-1))=\lambda^2$ :: X(X-1)|k(k-1)|\lambda^2|lambda^2
++ $\operatorname{Var}=\lambda^2+\lambda-\lambda^2$ :: \lambda^2+\lambda|variance|Var
+A: $E(X)=\sum_{k\ge1}k\,e^{-\lambda}\tfrac{\lambda^k}{k!}=\lambda\sum_{k\ge1}e^{-\lambda}\tfrac{\lambda^{k-1}}{(k-1)!}=\lambda$, because the last sum adds all probabilities. In the same way $E(X(X-1))=\lambda^2\sum_{k\ge2}e^{-\lambda}\tfrac{\lambda^{k-2}}{(k-2)!}=\lambda^2$. So $E(X^2)=\lambda^2+\lambda$ and $\operatorname{Var}(X)=\lambda^2+\lambda-\lambda^2=\lambda$.

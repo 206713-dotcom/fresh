@@ -294,6 +294,9 @@
 
   /* ---------- 8. the business cycle ---------- */
   M.cycle = function (root) {
+    /* views/model-cycle-levers.js adds the 6.1 interest-rate and tax-rate sliders to this same card;
+       the body below stays as the fallback if that file has not loaded. */
+    if (window.BizCycleLevers && typeof window.BizCycleLevers.mount === 'function') return window.BizCycleLevers.mount(root, kill => kills.add(kill));
     const body = frame(root, 'The business cycle', 'Economies grow, boom, fall into recession and sometimes slump before growing again. Pick a stage to see what usually happens to businesses.');
     const ST = { growth: ['Growth', 'GDP is rising; sales improve.', 'Firms may invest and hire.', 0.12], boom: ['Boom', 'Sales are high and unemployment is low.', 'Costs may rise; capacity is stretched.', 0.3], recession: ['Recession', 'Demand and profit fall.', 'Firms may cut output and jobs.', 0.5], slump: ['Slump', 'A deep downturn; weak demand persists.', 'Unemployment is high; confidence is low.', 0.72] };
     const S = { st: 'growth' };

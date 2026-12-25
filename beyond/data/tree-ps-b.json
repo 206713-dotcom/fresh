@@ -1,0 +1,63 @@
+{
+ "course": "oly-ps",
+ "part": "ps-b",
+ "files": [
+  "src/ps2.txt"
+ ],
+ "topics": [
+  {
+   "n": "3",
+   "title": "Counting and graphs",
+   "lectures": [
+    {
+     "id": "ps-3-1",
+     "code": "3.1",
+     "title": "Counting without a list",
+     "blurb": "Multiply, count too much and divide, stars and bars, overlapping groups.",
+     "mins": 50
+    },
+    {
+     "id": "ps-3-2",
+     "code": "3.2",
+     "title": "Recursion",
+     "blurb": "Look at the last step and let the numbers build themselves.",
+     "mins": 50
+    },
+    {
+     "id": "ps-3-3",
+     "code": "3.3",
+     "title": "Graphs and games",
+     "blurb": "Dots and lines, seven bridges, and games that you have won before they start.",
+     "mins": 55
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "title": "Geometry",
+   "lectures": [
+    {
+     "id": "ps-4-1", "lab": "geo",
+     "code": "4.1",
+     "title": "Circles and angles",
+     "blurb": "The hidden circle, tangents and the power of a point, with figures you can drag.",
+     "mins": 55
+    },
+    {
+     "id": "ps-4-2", "lab": "geo",
+     "code": "4.2",
+     "title": "Similar triangles and areas",
+     "blurb": "Ratios, bisectors, Ceva, Menelaus and four formulas for one area.",
+     "mins": 50
+    },
+    {
+     "id": "ps-4-3", "lab": "geo",
+     "code": "4.3",
+     "title": "Centres and transformations",
+     "blurb": "Four centres, a line that nobody expects, and figures that you turn in your head.",
+     "mins": 55
+    }
+   ]
+  }
+ ]
+}

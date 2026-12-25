@@ -4,7 +4,7 @@ BVL.add('ofm-15-1', {
   chapters: [
     { t: 'Slower than a snail', sub: 'The puzzle of the instant lamp', s: [
       { k: 'draw', h: 'The lamp lights at once. The electrons crawl.',
-        n: 'Close the switch: the lamp lights at once, even with a hundred metres of wire. So the electrons must race round? Zoom in: they drift at about a tenth of a millimetre per second, slower than a snail. One takes over two hours to drift a metre. By the end you will explain this, and calculate that speed yourself.',
+        n: "Close the switch: the lamp lights at once, even with a hundred metres of wire. So the electrons must race round? Zoom in: they drift at about a tenth of a millimetre per second, slower than a snail. One takes over two hours to drift a metre. By the end, you'll explain this, and calculate that speed yourself.",
         items: [
           { t: 'circuit', at: 0, dur: 1.6, parts: [
             { t: 'cell', a: [160, 150], b: [240, 150] }, { t: 'wire', a: [240, 150], b: [420, 150] }, { t: 'wire', a: [500, 150], b: [840, 150] },
@@ -84,7 +84,7 @@ BVL.add('ofm-15-1', {
       { k: 'tip', warn: true, h: 'Fast signal, slow electrons',
         wrong: 'Electrons travel round the circuit at nearly the speed of light.',
         p: 'The field (the signal) travels at nearly $c$. The electrons only drift, at about $10^{-4}\\,\\text{m s}^{-1}$.',
-        n: 'So strike this out: electrons do not race round at nearly the speed of light. The signal does. The electrons only drift.', strikeAt: 1 },
+        n: "So strike this out: electrons don't race round at nearly the speed of light. The signal does. The electrons only drift.", strikeAt: 1 },
       { k: 'q', q: 'A wire carries a steady current. At a narrow neck its diameter is half the normal diameter. In the neck, the drift velocity is',
         qn: 'A wire carries a steady current. At a narrow neck, its diameter is half the normal diameter. What is the drift velocity in the neck?',
         o: ['half as large', 'the same', 'twice as large', 'four times as large'], c: 3, a: 'four times as large',
@@ -155,14 +155,14 @@ BVL.add('ofm-15-1', {
         qn: 'Silver has resistivity one point six times ten to the minus eight ohm metres, and five point eight six times ten to the twenty eight free electrons per cubic metre. Find the mean free time, and the drift velocity in a field of nought point nought five volts per metre.',
         steps: [
           { s: '$\\tau = \\dfrac{m}{ne^2\\rho} = \\dfrac{9.11\\times10^{-31}}{(5.86\\times10^{28})(1.60\\times10^{-19})^2(1.6\\times10^{-8})}$', why: 'rearrange $\\rho = m/(ne^2\\tau)$', n: 'Rearrange the Drude result: tau equals m over n e squared rho.' },
-          { s: '$\\tau = 3.8\\times10^{-14}\\,\\text{s}$', why: 'tens of femtoseconds', n: 'That is three point eight times ten to the minus fourteen seconds between collisions.' },
+          { s: '$\\tau = 3.8\\times10^{-14}\\,\\text{s}$', why: 'tens of femtoseconds', n: "That's three point eight times ten to the minus fourteen seconds between collisions." },
           { s: '$v = \\dfrac{eE\\tau}{m} = \\dfrac{(1.60\\times10^{-19})(0.050)(3.8\\times10^{-14})}{9.11\\times10^{-31}} = 3.3\\times10^{-4}\\,\\text{m s}^{-1}$', why: 'velocity gained between collisions', n: 'The drift velocity, e E tau over m, is three point three times ten to the minus four metres per second.' },
           { s: 'Check: $\\dfrac{J}{ne} = \\dfrac{E/\\rho}{ne} = \\dfrac{3.1\\times10^{6}}{9.4\\times10^{9}} = 3.3\\times10^{-4}\\,\\text{m s}^{-1}$', why: 'microscopic Ohm\'s law', n: 'Check with J equals E over rho, divided by n e: the same answer. The model hangs together.' } ] },
     ] },
 
     { t: 'Ohm\'s law and I–V graphs', sub: 'A wire, a lamp and a diode', s: [
       { k: 'draw', h: 'Current against p.d.',
-        n: 'Plot current against potential difference. A metal wire at constant temperature gives a straight line through the origin: it is ohmic. A filament lamp bends over: the filament heats, the ions vibrate more, and the resistance rises. Reversed, the lamp does the same.',
+        n: "Plot current against potential difference. A metal wire at constant temperature gives a straight line through the origin: it's ohmic. A filament lamp bends over: the filament heats, the ions vibrate more, and the resistance rises. Reversed, the lamp does the same.",
         items: [
           { t: 'graph', x: 180, y: 130, w: 600, h: 360, xr: [-4, 4], yr: [-2, 2], fns: [{ f: '0.4*x', col: 'green' }], at: 1, dur: 1.6 },
           { t: 'text', x: 495, y: 112, s: '$I$', col: 'dim' },
@@ -180,7 +180,7 @@ BVL.add('ofm-15-1', {
           { t: 'text', x: 520, y: 200, s: 'forward: steep above $0.6\\,\\text{V}$', col: 'violet', px: 16, at: 2 } ] },
       { k: 'tip', h: 'STPM: Ohm\'s law needs its condition',
         p: 'Current $\\propto$ p.d. for a metallic conductor, provided the temperature and other physical conditions stay constant. $R = V/I$ on its own is a definition, not Ohm\'s law.',
-        n: 'Exam tip. State Ohm\'s law with its condition: current is proportional to potential difference, provided the temperature and other physical conditions stay constant. R equals V over I alone only defines resistance.' },
+        n: "Here's one for the exam. State Ohm's law with its condition: current is proportional to potential difference, provided the temperature and other physical conditions stay constant. R equals V over I alone only defines resistance." },
       { k: 'q', q: 'A filament lamp draws $2.0\\,\\text{A}$ at $12\\,\\text{V}$. At $6.0\\,\\text{V}$ its current is',
         qn: 'A filament lamp draws two amps at twelve volts. At six volts, what is its current?',
         o: ['$0.50\\,\\text{A}$', '$1.0\\,\\text{A}$', 'more than $1.0\\,\\text{A}$', 'less than $1.0\\,\\text{A}$'], c: 2, a: 'more than $1.0\\,\\text{A}$',
@@ -190,7 +190,7 @@ BVL.add('ofm-15-1', {
 
     { t: 'Electrical power', sub: '$P = IV$, and an Olympiad fuse', s: [
       { k: 'draw', h: 'Each coulomb gives up $V$ joules',
-        n: 'When charge d Q passes through a potential difference V, the field does work V d Q on it. In a resistor, the electrons hand that energy to the lattice in collisions, as heat. Per second, that is V times d Q by d t: P equals I V. For a resistor, it is also I squared R, or V squared over R.',
+        n: "When charge d Q passes through a potential difference V, the field does work V d Q on it. In a resistor, the electrons hand that energy to the lattice in collisions, as heat. Per second, that is V times d Q by d t: P equals I V. For a resistor, it's also I squared R, or V squared over R.",
         items: [
           { t: 'circuit', at: 0, parts: [
             { t: 'cell', a: [260, 160], b: [340, 160] }, { t: 'wire', a: [340, 160], b: [480, 160] }, { t: 'res', a: [480, 160], b: [480, 420] },
@@ -231,7 +231,7 @@ BVL.add('ofm-15-1', {
             an: 'B one: R is proportional to L, so it falls to sixteen point eight ohms. B one: at fixed voltage, V squared over R rises to three point one five kilowatts.' } ] },
       { k: 'sum',
         p: ['$I = dQ/dt$; conventional current is opposite to the electron drift', '$I = nAvq$; drift about $10^{-4}\\,\\text{m s}^{-1}$, signal near $c$', '$R = V/I$ defines $R$; $R = \\rho L/A$', 'Drude: $\\rho = m/(ne^2\\tau)$', 'Wire: straight line. Lamp: bends over. Diode: one way', '$P = IV = I^2R = V^2/R$'],
-        n: 'To sum up. Current is charge per second, opposite to the electron drift. I equals n A v q, and the drift is far slower than the signal. R is V over I, or rho L over A, and rho is m over n e squared tau. Wires are ohmic, lamps bend over, and diodes conduct one way. And power is I V.' },
+        n: "OK, let's put it all together. Current is charge per second, opposite to the electron drift. I equals n A v q, and the drift is far slower than the signal. R is V over I, or rho L over A, and rho is m over n e squared tau. Wires are ohmic, lamps bend over, and diodes conduct one way. And power is I V." },
     ] },
   ],
 });

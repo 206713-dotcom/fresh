@@ -1,0 +1,540 @@
+# Fresh Beyond, Differential Equations and Chaos, topics 1 and 2: lines of flow and systems.
+== de-1-1
+S: A differential equation does not tell you where you are. It tells you which way to go from wherever you are. Draw that direction at every point of the plane and you can see all the solutions at once, long before you can write any of them down.
+<<<
+## A direction at every point
+!def First-order equation | $y'=f(x,y)$. A **solution** is a function $y(x)$ whose slope at every one of its points is the value of $f$ there.
+Suppose $y'=x-y$. At the point $(2,1)$ the slope must be $1$. At $(0,2)$ it must be $-2$. Work out the slope at many points, draw a short line with that slope at each, and you have a **slope field**. A solution is a curve that follows the small lines everywhere.
+!fig {"t":"slopes","h":420,"w":560,"hh":340,"f":"line","x":[-4,4],"y":[-3,3],"ticks":[-2,2],"lx":"x","ly":"y","sols":[{"x":-3,"y":2,"t":1},{"x":-3,"y":-2,"t":2},{"x":0,"y":-1,"t":3}]} | The slope field of $y'=x-y$ with three solutions. They all end up beside the straight line $y=x-1$.
+!lab field
+Three things are easy to read from a field.
+- **Where the solutions are flat.** Put $f(x,y)=0$. For $y'=x-y$ that is the line $y=x$: every curve crosses it horizontally.
+- **Isoclines.** The points where $f(x,y)=c$ all have the same slope $c$. Drawing a few of them is the quickest way to sketch a field by hand.
+- **Straight solutions.** Try $y=ax+b$. Then $a=x-ax-b$ for all $x$, so $a=1$ and $b=-1$.
+### Worked example 1: solve it as well
+Solve $y'=x-y$ with $y(0)=2$.
+Step 1. Write it as $y'+y=x$ and multiply by $e^x$: $(e^xy)'=xe^x$.
+Step 2. Integrate: $e^xy=(x-1)e^x+C$, so $y=x-1+Ce^{-x}$.
+Step 3. $y(0)=2$ gives $C=3$, so $y=x-1+3e^{-x}$.
+Step 4. The part $3e^{-x}$ dies out. That is why every curve in the picture joins the line $y=x-1$. The picture showed it first.
+## Can two solutions cross?
+Two curves that cross would need two slopes at one point, but $f$ gives only one. So they cannot cross at an angle. Could they touch and then part? Usually not.
+!thm Existence and uniqueness (Picard and Lindelöf) | Let $f$ and $\frac{\partial f}{\partial y}$ be continuous near $(x_0,y_0)$. Then exactly one solution goes through $(x_0,y_0)$, at least for some interval around $x_0$.
+### Why it is true: keep correcting a guess
+A solution with $y(x_0)=y_0$ is the same thing as a function with
+$$y(x)=y_0+\int_{x_0}^xf(t,y(t))\,dt.$$
+Start with any guess, for example the constant $y_0$, and put it into the right-hand side. You get a better guess. Repeat. If $\left|\frac{\partial f}{\partial y}\right|\le K$, two guesses that differ by at most $d$ give new ones that differ by at most $K|x-x_0|d$. As long as $K|x-x_0|<1$, every round shrinks the difference. So the guesses close in on one function, and two different solutions would have to be closer to each other than they are. $\blacksquare$
+### Worked example 2: watch the guesses
+Use the method on $y'=y$, $y(0)=1$.
+Step 1. Guess $y_0=1$. Then $y_1=1+\int_0^x1\,dt=1+x$.
+Step 2. $y_2=1+\int_0^x(1+t)\,dt=1+x+\tfrac{x^2}2$.
+Step 3. $y_3=1+x+\tfrac{x^2}2+\tfrac{x^3}6$. The guesses are the Taylor polynomials of $e^x$.
+### Worked example 3: when it goes wrong
+Look at $y'=3y^{2/3}$ with $y(0)=0$.
+Step 1. $y=0$ is a solution.
+Step 2. $y=x^3$ is one too, since $3(x^3)^{2/3}=3x^2$.
+Step 3. So two solutions go through the origin. The theorem is not broken: $\frac{\partial f}{\partial y}=2y^{-1/3}$ is not continuous at $y=0$, so it promises nothing there.
+!fig {"t":"slopes","h":420,"w":520,"hh":340,"f":"root","x":[-1.5,1.5],"y":[-2,2],"ticks":[-1,1],"lx":"x","ly":"y","sols":[{"x":1,"y":1,"t":1},{"x":0.4,"y":-1.2,"t":2,"col":"blue"}]} | The field of $y'=3y^{2/3}$. All the slopes on the x-axis are 0, but curves can still leave it.
+### Worked example 4: a solution that runs out of time
+Solve $y'=y^2$, $y(0)=1$.
+Step 1. Separate: $\int\frac{dy}{y^2}=\int dx$, so $-\tfrac1y=x+C$.
+Step 2. $C=-1$ and $y=\frac1{1-x}$.
+Step 3. At $x=1$ it becomes infinite. The equation looks harmless everywhere, and still the solution lives only until $x=1$. This is why the theorem says "for some interval".
+!warn "The equation is smooth, so the solution exists for ever" is false. Growth proportional to $y^2$ reaches infinity in a finite time.
+### Going deeper: a computer follows the lines
+A computer does what you did with your finger: it takes a short step along the slope, and looks again. **Euler's method** is $y_{n+1}=y_n+h\,f(x_n,y_n)$. Halve $h$ and the error is about halved. The curves on this page use a cleverer version by Runge and Kutta (around 1900): it looks at four slopes in each step and takes a weighted average. Halve $h$ there, and the error becomes about sixteen times smaller. That one idea has flown spacecraft and forecast weather. But both of them only follow a slope field, one small step at a time.
+!exam In a sketch, first draw where the slope is 0. Then mark the signs of the slope on both sides. The rest nearly draws itself.
+>>>
+F: y'=f(x,y) :: a slope at every point
+F: f(x,y)=c :: isocline: all points with slope c
+F: y(x)=y_0+\int_{x_0}^xf(t,y(t))\,dt :: the same problem as an integral
+F: y_{n+1}=y_n+h\,f(x_n,y_n) :: Euler's method
+W: Letting two solutions cross in a sketch.
+W: Believing that a smooth equation has solutions for all time.
+W: Forgetting that uniqueness needs a condition on $\frac{\partial f}{\partial y}$.
+N: [1] $y'=x-y$. Find the slope of the solution through $(3,1)$ at that point. = 2 ~ 0
+N: [1] $y'=xy-2$. Find the slope at $(2,3)$. = 4 ~ 0
+N: [2] $y'=x-y$ with $y(0)=2$. Find $y(1)$ to 3 significant figures. = 1.10364 ~ 0.006
+N: [2] For $y'=2x-y$ the line $y=2x+b$ is a solution. Find $b$. = -2 ~ 0
+N: [2] $y'=y^2$ and $y(0)=0.5$. At which $x$ does the solution become infinite? = 2 ~ 0
+N: [2] Use Euler's method with $h=0.5$ for $y'=x-y$, $y(0)=2$. Find the estimate of $y(1)$. = 0.75 ~ 0.0005
+N: [2] Use Euler's method with $h=0.1$ for $y'=y$, $y(0)=1$. Find the estimate of $y(1)$ to 4 significant figures. = 2.59374 ~ 0.0006
+N: [2] $y'=-\frac xy$ and $y(0)=5$. Find $y(3)$. = 4 ~ 0.0005
+N: [3] $y'=1+y^2$ and $y(0)=0$. At which positive $x$ does the solution become infinite? Give 3 significant figures. = 1.5708 ~ 0.006
+N: [3] $y'+2y=4x$ with $y(0)=0$. Find $y(1)$ to 3 significant figures. = 1.13534 ~ 0.006
+N: [3] $y'=3y^{2/3}$ and $y(1)=8$. Find $y(2)$. = 27 ~ 0.001
+C: [1] On an isocline of $y'=f(x,y)$, all the solutions have | the same height | *the same slope | slope 0 | the same formula | That is what the name says: equal inclination.
+C: [1] Two different solutions of $y'=x^2+y$ meet at a point. This is | normal | possible only at the origin | *impossible | possible once | $f$ and $\frac{\partial f}{\partial y}=1$ are continuous, so the solution through a point is unique.
+C: [2] The slope field of an equation looks the same in every vertical line. Then the equation is of the form | $y'=f(x)$ | *$y'=f(y)$ | $y'=f(x+y)$ | $y'=xy$ | Moving sideways changes nothing, so $x$ does not appear.
+C: [2] You halve the step in Euler's method. The error at the end is roughly | the same | *halved | a quarter | a sixteenth | It is a first-order method.
+C: [2] Which equation may have more than one solution with $y(0)=0$? | $y'=y$ | $y'=y^2$ | *$y'=\sqrt{|y|}$ | $y'=\sin y$ | The derivative of $\sqrt{|y|}$ is infinite at 0.
+X: [2] Solve $y'=x-y$ with $y(0)=0$. = x-1+exp(-x)
+X: [2] Solve $y'=2xy$ with $y(0)=1$. = exp(x^2)
+Q: [3] Show that every solution of $y'=x-y$ gets as close as you like to the line $y=x-1$ as $x\to\infty$, without solving the equation first.
++ looks at the difference $u=y-(x-1)$ :: u=|difference|y-x+1|y-(x-1)|distance
++ $u'=-u$ :: u'=-u|-u|u' = -u
++ $u=Ce^{-x}\to0$ :: e^{-x}|e^(-x)|decays|tends to 0|\to0
+A: Let $u=y-(x-1)$ be the difference. Then $u'=y'-1=x-y-1=-u$. So $u=Ce^{-x}$, and this goes to 0. Every solution gets as close to the line as you like, and the gap shrinks by a factor $e$ for every step of 1 in $x$.
+Q: [4] Show that $y'=3y^{2/3}$ with $y(0)=0$ has infinitely many solutions.
++ $y=0$ solves it :: y=0|zero solution|constant
++ $y=(x-a)^3$ solves it :: (x-a)^3|(x-c)^3|shifted cube
++ joins them at $x=a\ge0$ :: join|glue|stays at 0|until x=a|for x\le a|wait
++ checks slope 0 on both sides at the join :: slope 0|slope is 0|both sides|derivative is 0|differentiable
+A: The constant $y=0$ is a solution, and so is $y=(x-a)^3$ for every $a$. Now take any $a\ge0$ and join them: $y=0$ for $x\le a$ and $y=(x-a)^3$ for $x>a$. At the join both pieces have value 0 and slope 0, so the function is differentiable there and satisfies the equation everywhere. It also has $y(0)=0$. Every $a\ge0$ gives another solution. The object can wait at 0 as long as it likes and then leave.
+Q: [4] Let $f$ and $\frac{\partial f}{\partial y}$ be continuous, and let $f(x,0)=0$ for all $x$. Show that a solution of $y'=f(x,y)$ with $y(0)>0$ stays positive for as long as it exists.
++ $y=0$ is a solution :: y=0|zero function|constant solution
++ supposes it reaches 0, at some first point $x_1$ :: suppose|reaches 0|reach 0|crosses|touches|intermediate
++ then two solutions go through $(x_1,0)$ :: two solutions|uniqueness|unique|same point
++ contradiction, since $y(0)>0$ :: contradiction|impossible|cannot
+A: Since $f(x,0)=0$, the constant $y=0$ is a solution. Suppose our solution is not positive somewhere. It is continuous, so it reaches 0 at some point $x_1$. Then two solutions go through $(x_1,0)$: ours, and the constant 0. By uniqueness they are the same function. But ours is positive at $x=0$, a contradiction. So a population that starts above zero can shrink towards zero, but in such a model it never dies out in a finite time.
+
+== de-1-2
+S: How many fish can you take from a lake every year? Take a little less than the limit and the fish recover for ever. Take a little more and one day they are all gone. There is no warning in between, and one parabola shows why.
+<<<
+## Equations that do not look at the clock
+!def Autonomous equation | $y'=f(y)$. The speed depends only on where you are, not on the time. A value with $f(y^*)=0$ is an **equilibrium**: start there, and you stay there.
+You can understand such an equation without solving it. Draw $f(y)$ against $y$. Where the graph is above the axis, $y$ increases. Where it is below, $y$ decreases. Draw arrows on the axis and you have the **phase line**.
+!def Stability | An equilibrium is **stable** if everything near it moves towards it, and **unstable** if everything near it moves away.
+!thm The slope test | Let $f(y^*)=0$. If $f'(y^*)<0$, the equilibrium is stable. If $f'(y^*)>0$, it is unstable.
+### Why it is true: zoom in
+Let $u=y-y^*$ be a small distance from the equilibrium. Then $u'=f(y^*+u)\approx f'(y^*)\,u$. So $u\approx u_0e^{f'(y^*)t}$. A negative exponent dies out, a positive one grows. (If $f'(y^*)=0$, look at the signs of $f$ on both sides instead.) $\blacksquare$
+### Worked example 1: read a phase line
+$y'=y(1-y)$ describes a population, measured in units of the largest one that can live there.
+Step 1. Equilibria: $y=0$ and $y=1$.
+Step 2. $f'(y)=1-2y$, so $f'(0)=1>0$, unstable, and $f'(1)=-1<0$, stable.
+Step 3. Every start above 0 leads to 1. No solving was needed.
+## Fishing
+Let somebody catch fish at a constant rate $h$: $y'=y(1-y)-h$. The parabola moves down by $h$.
+!fig {"t":"flowline","h":400,"w":560,"hh":280,"f":"harvest","y":[-0.1,1.15],"v":[-0.3,0.28],"ticks":[0.5,1],"lx":"fish","ly":"speed","n":26,"end":14,"seq":[{"p":0},{"p":0.16,"t":2},{"p":0.25,"t":5},{"p":0.3,"t":8}]} | Take more and more: the filled point (stable) and the open one (unstable) come closer, meet at 0.25, and vanish. Then every dot runs down to zero.
+### Worked example 2: how much can you take?
+Step 1. Equilibria: $y^2-y+h=0$, so $y=\frac{1\pm\sqrt{1-4h}}2$.
+Step 2. For $h=0.16$ they are $0.8$ (stable) and $0.2$ (unstable). Above 0.2 the lake recovers to 0.8. Below 0.2 it dies.
+Step 3. For $h>\tfrac14$ there is no equilibrium at all. Every lake dies, however full it was.
+Step 4. The largest catch that can go on for ever is $h=\tfrac14$. But right at the limit, one bad year is enough to end below the point where recovery stops.
+!def Bifurcation | A value of a parameter at which the number or the kind of the equilibria changes. When a stable and an unstable one meet and vanish, it is called a **saddle-node**, or a **tipping point**.
+!key Near a tipping point a small change of the cause makes a large change of the result. And going back a little does not bring the old state back.
+## A fork
+### Worked example 3: the bent ruler
+$y'=ay-y^3$ is a simple model of a ruler that you press from both ends. $y$ is how far it bends to one side, and $a$ grows with the force.
+Step 1. Equilibria: $y=0$, and $y=\pm\sqrt a$ if $a>0$.
+Step 2. $f'(0)=a$. So $y=0$ is stable for $a<0$ and unstable for $a>0$.
+Step 3. $f'(\pm\sqrt a)=a-3a=-2a<0$: both bent positions are stable.
+Step 4. So when $a$ passes 0, the straight ruler must choose a side. Nothing in the equation prefers left or right. This is a **pitchfork** bifurcation.
+!fig {"t":"flowline","h":400,"w":560,"hh":280,"f":"cubic","y":[-1.5,1.5],"v":[-0.8,0.8],"ticks":[-1,1],"n":25,"end":8,"seq":[{"p":-0.6},{"p":1,"t":2,"dur":4}]} | Pressing harder: one stable point in the middle becomes unstable, and two new ones appear.
+### Worked example 4: a switch that remembers
+$y'=c+y-y^3$, and you slowly change $c$.
+Step 1. Equilibria: $c=y^3-y$. This curve has a hill and a valley where $3y^2=1$, at $y=\mp\tfrac1{\sqrt3}$.
+Step 2. There $c=\pm\frac2{3\sqrt3}\approx\pm0.385$. Between these values there are three equilibria, outside only one.
+Step 3. Start low, and increase $c$. At $c=0.385$ the low state vanishes and $y$ jumps up. Now decrease $c$. You must go all the way to $c=-0.385$ before it jumps back.
+Step 4. So for the same $c$ the state depends on where it came from. This is called **hysteresis**. Magnets, light switches and probably some ice sheets work like this.
+### Going deeper: slow before the fall
+Can you see a tipping point coming? In the lake, the return to the stable point goes like $e^{f'(y^*)t}$ with $f'(y^*)=-\sqrt{1-4h}$. As $h$ comes near $\tfrac14$, this goes to 0. So after every small disturbance the lake needs longer and longer to recover. This is **critical slowing down**, and it happens before every saddle-node. Scientists look for it in the records of climates, lakes and even hearts. It says that the edge is close. It does not say how close.
+!exam Always give the kind of each equilibrium, with a reason: the sign of $f'$, or the signs of $f$ on both sides.
+>>>
+F: f(y^*)=0 :: equilibrium
+F: f'(y^*)<0 :: stable
+F: f'(y^*)>0 :: unstable
+F: u\approx u_0e^{f'(y^*)t} :: a small disturbance
+W: Drawing $f(y)$ and reading it as the solution $y(t)$. Its horizontal axis is $y$, not time.
+W: Calling an equilibrium stable because the solution "stops" there. All of them stop. Stable means that the neighbours come back.
+W: Using the slope test when $f'(y^*)=0$.
+N: [1] $y'=6-2y$. Find the equilibrium. = 3 ~ 0
+N: [1] $y'=y^2-5y+4$. Find the stable equilibrium. = 1 ~ 0
+N: [2] $y'=y(3-y)$ and $y(0)=0.1$. Which value does $y$ approach? = 3 ~ 0
+N: [2] $y'=y(1-y)-0.09$. Find the stable equilibrium. = 0.9 ~ 0.0005
+N: [2] $y'=y(1-y)-0.09$. Below which value of $y(0)$ does the population die out? = 0.1 ~ 0.0005
+N: [2] $y'=2y(1-\tfrac y{100})-h$. Find the largest $h$ for which there is an equilibrium. = 50 ~ 0
+N: [2] $y'=9y-y^3$. Find the positive equilibrium. = 3 ~ 0
+N: [3] For how many whole numbers $c$ from $-5$ to $5$ does $y'=c+3y-y^3$ have exactly three equilibria? = 3 ~ 0
+N: [3] $y'=c+y-y^3$. Find the positive $c$ at which two equilibria meet, to 3 significant figures. = 0.3849 ~ 0.0006
+N: [3] $y'=y(1-y)-0.16$. A small disturbance from the stable point shrinks like $e^{-kt}$. Find $k$. = 0.6 ~ 0.0005
+N: [3] A drug is given at a steady 10 mg an hour, and the body removes 20 per cent of it an hour: $y'=10-0.2y$, $y(0)=0$. Find $y(5)$ in mg to 3 significant figures. = 31.606 ~ 0.06
+C: [1] $f(y)>0$ between two equilibria. In this region $y$ | is positive | *increases | decreases | is constant | $y'=f(y)>0$.
+C: [1] $y'=y^2$. The equilibrium $y=0$ is | stable | unstable on both sides | *attracting from below, repelling from above | not an equilibrium | $y'>0$ on both sides, so everything moves up.
+C: [2] Can a solution of $y'=f(y)$, with $f$ smooth, go up and later down? | Yes | *No | Only near an equilibrium | Only if $f$ is a polynomial | To turn it would have to pass a point with $f(y)=0$, and there it would have stayed.
+C: [2] After a saddle-node, the stable state has vanished. To get it back in a system with hysteresis you must | wait | undo the last small change | *change the parameter back much further | do nothing, it is impossible | The way back starts at another tipping point.
+C: [2] $f'(y^*)=-5$ and $f'(z^*)=-0.1$ at two stable points. A disturbance fades faster at | *$y^*$ | $z^*$ | both the same | this cannot be told | It fades like $e^{-5t}$, against $e^{-0.1t}$.
+X: [2] Solve $y'=2(1-y)$ with $y(0)=0$. (in t) = 1-exp(-2*t)
+X: [2] For $y'=y(1-y)-h$ find the stable equilibrium. (in h) = (1+sqrt(1-4*h))/2
+Q: [3] Explain why a solution of $y'=f(y)$ with smooth $f$ can never oscillate.
++ to turn round, $y'$ must change sign :: change sign|turn|maximum|changes direction
++ so it reaches a point with $f(y)=0$ :: f(y)=0|equilibrium|zero of f
++ by uniqueness it would then be constant :: unique|constant|stay
+A: To go up and later down, $y'=f(y)$ would have to change sign, so the solution would have to reach a value $y^*$ with $f(y^*)=0$. But the constant $y^*$ is a solution too. By uniqueness no other solution can reach it. So every solution goes one way only for ever. For oscillations you need a second variable.
+Q: [4] Animals that hunt in groups do badly when they are few. Take $y'=y(y-a)(1-y)$ with $0<a<1$. Find the equilibria and their kinds, and explain what it means for saving a rare animal.
++ equilibria $0$, $a$, $1$ :: 0, a|y=a|0,a,1
++ $0$ stable, since $f'(0)=-a<0$ :: 0 is stable|0 stable|-a
++ $a$ unstable, $1$ stable :: unstable|threshold
++ below $a$ the animals die out even if left alone :: die out|extinct|below a|protect|not enough
+A: The equilibria are $0$, $a$ and $1$. For small $y>0$ we have $y-a<0$, so $y'<0$. Between $a$ and $1$ all factors are positive, so $y'>0$, and above 1 it is negative. So 0 is stable, $a$ is unstable, and 1 is stable. The value $a$ is a threshold. Below it the population dies out even if nobody hunts any more. So it is not enough to protect the last few animals. You must bring their number above $a$. This is called the Allee effect.
+Q: [4] Let $f$ be smooth, with a stable equilibrium at $p<q$ and another stable one at $q$, both with $f'<0$. Show that there is at least one more equilibrium between them.
++ just above $p$ we have $f<0$ :: just above p|f<0|negative
++ just below $q$ we have $f>0$ :: just below q|f>0|positive
++ $f$ is continuous :: continuous
++ intermediate value theorem gives a zero :: intermediate value|zero between|must cross
+A: Since $f(p)=0$ and $f'(p)<0$, we have $f<0$ just above $p$. In the same way, $f>0$ just below $q$. So $f$ changes sign between them. It is continuous, so by the intermediate value theorem it is 0 somewhere in between. Between two valleys there is always a hill.
+
+== de-1-3
+S: Push a child on a swing at the right moments, and a small push is enough for a great height. Push at the wrong moments and nothing happens. The same equation tells you why a wine glass breaks, how a radio finds its station, and why your car has shock absorbers.
+<<<
+## The equation of everything that swings
+A mass $m$ hangs on a spring. The spring pulls back with force $-kx$, friction brakes with $-cx'$, and somebody may push with a force $F(t)$. Newton says
+$$mx''+cx'+kx=F(t).$$
+!def Natural frequency | $\omega_0=\sqrt{\tfrac km}$. Without friction and without a push, $x=A\cos(\omega_0t)+B\sin(\omega_0t)$, with period $\tfrac{2\pi}{\omega_0}$.
+Note what is missing in the period: how far you pulled. A big swing and a small one take the same time. That is why clocks work.
+### Worked example 1: free swinging
+$x''+4x=0$, $x(0)=3$, $x'(0)=0$.
+Step 1. Try $x=e^{rt}$: $r^2+4=0$, so $r=\pm2i$, and $\omega_0=2$.
+Step 2. $x=A\cos2t+B\sin2t$. From $x(0)=3$: $A=3$. From $x'(0)=2B=0$: $B=0$.
+Step 3. $x=3\cos2t$, with period $\pi$.
+## Friction
+Try $x=e^{rt}$ in $mx''+cx'+kx=0$. Then $mr^2+cr+k=0$, so
+$$r=\frac{-c\pm\sqrt{c^2-4mk}}{2m}.$$
+| $c^2-4mk$ | name | what you see |
+| negative | underdamped | swings that die out like $e^{-ct/2m}$ |
+| zero | critically damped | back to rest as fast as possible, no swing |
+| positive | overdamped | creeps back slowly |
+!fig {"t":"spring","h":400,"w":550,"hh":260,"c":0.4,"k":4,"env":1,"T":14} | Underdamped: $c=0.4$, $m=1$, $k=4$. The dashed curves are $\pm e^{-0.2t}$.
+### Worked example 2: a car over a bump
+$m=1$, $k=9$. Which $c$ brings the car back fastest without bouncing?
+Step 1. Critical damping: $c^2=4mk=36$, so $c=6$.
+Step 2. Then $r=-3$ twice, and $x=(A+Bt)e^{-3t}$.
+Step 3. After $x(0)=1$, $x'(0)=0$: $A=1$, $B=3$, so $x=(1+3t)e^{-3t}$. After one second only $4e^{-3}\approx0.2$ is left.
+Step 4. More friction would be worse. With $c=10$ the roots are $-1$ and $-9$, and the slow part $e^{-t}$ rules.
+## Pushing in time
+Now push with $F_0\cos\omega t$. After a while the free part has died out, and the mass moves with the rhythm of the push.
+!thm The response | The steady motion of $mx''+cx'+kx=F_0\cos\omega t$ is $x=A\cos(\omega t-\varphi)$ with
+$$A=\frac{F_0}{\sqrt{(k-m\omega^2)^2+(c\omega)^2}}.$$
+### Why it is true: let the exponential do the work
+Replace $\cos\omega t$ by $e^{i\omega t}$ and take the real part at the end. Try $x=Ze^{i\omega t}$. Then $(-m\omega^2+ic\omega+k)Z=F_0$. So $Z=\frac{F_0}{k-m\omega^2+ic\omega}$. The size of $Z$ is the amplitude $A$, and its angle is $-\varphi$. Taking real parts, $x=A\cos(\omega t-\varphi)$. $\blacksquare$
+!key If friction is small, the amplitude is huge near $\omega=\omega_0$. This is **resonance**.
+!fig {"t":"spring","h":420,"w":550,"hh":300,"c":0.2,"k":4,"F":0.6,"w0":2,"x0":0,"T":30,"dur":9,"end":11,"max":1.7} | Small pushes in the right rhythm: $\omega=\omega_0=2$. Every push adds a little, until friction takes away as much as you put in.
+### Worked example 3: in the rhythm and out of it
+$m=1$, $k=4$, $c=0.2$, $F_0=0.6$. Compare $\omega=2$ with $\omega=4$.
+Step 1. At $\omega=2$: $k-m\omega^2=0$, so $A=\frac{0.6}{0.4}=1.5$.
+Step 2. At $\omega=4$: $A=\frac{0.6}{\sqrt{12^2+0.8^2}}\approx0.05$.
+Step 3. The same force, but thirty times the result.
+### Worked example 4: no friction at all
+$x''+4x=\cos2t$, $x(0)=x'(0)=0$.
+Step 1. $\cos2t$ already solves the free equation, so trying $A\cos2t$ gives 0. Try $x=Bt\sin2t$.
+Step 2. $x''=4B\cos2t-4Bt\sin2t$, so $x''+4x=4B\cos2t$ and $B=\tfrac14$.
+Step 3. $x=\tfrac14t\sin2t$. The swings grow without end. In a real object something bends, or breaks, or the spring stops being a simple spring.
+!warn The famous film of the Tacoma Narrows bridge in 1940 is often shown for resonance. But the wind had no rhythm of its own. The bridge's own twisting made the wind feed it, which is another effect, called flutter.
+### Going deeper: beats
+Without friction and with $\omega$ close to $\omega_0$, $x''+\omega_0^2x=\cos\omega t$ from rest has the solution
+$$x=\frac{\cos\omega t-\cos\omega_0t}{\omega_0^2-\omega^2}=\frac2{\omega_0^2-\omega^2}\sin\Big(\frac{\omega_0-\omega}2t\Big)\sin\Big(\frac{\omega_0+\omega}2t\Big).$$
+A fast swing sits inside a slow one: it grows and dies, again and again. You can hear it when two guitar strings are nearly in tune. The sound throbs $|f_1-f_2|$ times a second, and when the throbbing stops the strings agree. Let $\omega\to\omega_0$, and the first half of the slow swing never ends: you are back at $\tfrac{t}{2\omega_0}\sin\omega_0t$.
+!exam First compare the push with the free solution. If they have the same frequency and there is no friction, multiply your guess by $t$.
+>>>
+F: \omega_0=\sqrt{\tfrac km} :: natural frequency
+F: mr^2+cr+k=0 :: from trying $e^{rt}$
+F: c^2=4mk :: critical damping
+F: A=\frac{F_0}{\sqrt{(k-m\omega^2)^2+(c\omega)^2}} :: steady amplitude
+W: Using degrees. $\omega t$ is always in radians.
+W: Trying $A\cos\omega_0t$ for a push at the natural frequency without friction.
+W: Believing that more friction always brings a system to rest faster.
+N: [1] $m=2$ kg and $k=50$ N/m. Find $\omega_0$ in rad/s. = 5 ~ 0
+N: [1] $x''+16x=0$. Find the period to 3 significant figures. = 1.5708 ~ 0.006
+N: [2] $m=1$, $k=25$. Find the $c$ for critical damping. = 10 ~ 0
+N: [2] $x''+9x=0$, $x(0)=4$, $x'(0)=9$. Find the amplitude. = 5 ~ 0.0005
+N: [2] $x''+0.4x'+4x=0$. After how many seconds is the envelope $e^{-ct/2m}$ down to one half? Give 3 significant figures. = 3.4657 ~ 0.006
+N: [2] $x''+3x'+2x=0$, $x(0)=1$, $x'(0)=0$. Find $x(1)$ to 3 significant figures. = 0.60042 ~ 0.0006
+N: [2] $m=1$, $k=9$, $c=0.5$, $F_0=3$. Find the steady amplitude at $\omega=3$. = 2 ~ 0.0005
+N: [3] $m=1$, $k=9$, $c=0.5$, $F_0=3$. Find the steady amplitude at $\omega=1$, to 3 significant figures. = 0.37427 ~ 0.0006
+N: [3] $x''+4x=\cos2t$ starts from rest. Find $x$ at $t=\tfrac{\pi}4$, to 3 significant figures. = 0.19635 ~ 0.0006
+N: [3] $x''+2x'+5x=0$. Find the time from one maximum to the next, to 3 significant figures. = 3.14159 ~ 0.006
+N: [3] Two strings sound at 440 Hz and 443 Hz. How many beats do you hear in a second? = 3 ~ 0
+C: [1] You pull a frictionless spring twice as far. Its period | doubles | *stays the same | halves | grows by $\sqrt2$ | $\omega_0$ does not contain the amplitude.
+C: [1] The best shock absorbers for a car are roughly | not damped | weakly damped | *critically damped | as strongly damped as possible | Fast back to rest, without bouncing.
+C: [2] You double the friction. The amplitude at $\omega=\omega_0$ | stays | *halves | doubles | becomes a quarter | There $A=\frac{F_0}{c\omega_0}$.
+C: [2] A mass is pushed far above its natural frequency. It moves | a lot | *hardly at all | with its natural frequency | for ever faster | $m\omega^2$ in the denominator becomes huge.
+C: [2] After a long time a damped mass with a push of frequency $\omega$ moves with frequency | $\omega_0$ | *$\omega$ | $\omega+\omega_0$ | $\sqrt{\omega\omega_0}$ | The free part has died out.
+X: [2] Solve $x''+4x=0$ with $x(0)=0$ and $x'(0)=6$. (in t) = 3*sin(2*t)
+X: [2] Solve $x''+2x'+x=0$ with $x(0)=1$ and $x'(0)=0$. (in t) = (1+t)*exp(-t)
+Q: [3] Show that the energy $E=\tfrac12mx'^2+\tfrac12kx^2$ of a free spring with friction never increases.
++ differentiates: $E'=mx'x''+kxx'$ :: x'x''|differentiat|E'
++ uses $mx''+kx=-cx'$ :: -cx'|equation of motion
++ $E'=-cx'^2\le0$ :: -cx'^2|-c x'^2|\le0|<=0
+A: Differentiate: $E'=mx'x''+kxx'=x'(mx''+kx)$. By the equation, $mx''+kx=-cx'$. So $E'=-cx'^2\le0$. The energy never increases, and friction takes it away fastest when the mass moves fastest.
+Q: [4] Find the push frequency $\omega$ at which the steady amplitude is largest, for $c^2<2mk$. What does it tell you about resonance with friction?
++ minimises $D=(k-m\omega^2)^2+c^2\omega^2$ :: minim|denominator|derivative
++ $-2m(k-m\omega^2)+c^2=0$ for $\omega^2$ :: c^2|-2m
++ $\omega^2=\frac km-\frac{c^2}{2m^2}$ :: k/m|\frac km|c^2/(2m^2)|\frac{c^2}{2m^2}
++ a little below $\omega_0$ :: below|smaller than|less than
+A: The amplitude is largest when $D=(k-m\omega^2)^2+c^2\omega^2$ is smallest. Put $s=\omega^2$: $\frac{dD}{ds}=-2m(k-ms)+c^2=0$, so $\omega^2=\frac km-\frac{c^2}{2m^2}$. This is a minimum, because $D$ is a parabola in $s$ that opens upwards. So the largest response comes a little below $\omega_0$, and the more friction, the lower. If $c^2\ge2mk$ there is no peak at all.
+Q: [4] A critically damped mass starts at $x(0)=1$ with speed $x'(0)=v$. For which $v$ does it pass through $x=0$ at some later time?
++ $x=(A+Bt)e^{-\omega_0t}$ :: A+Bt|(1+Bt)|e^{-
++ $A=1$, $B=v+\omega_0$ :: v+\omega_0|v + \omega|B=
++ zero at $t=-\tfrac1B$ :: -1/B|-\frac1B|-\tfrac1B|B<0
++ so exactly for $v<-\omega_0$ :: v<-\omega_0|v < -|faster than
+A: For critical damping $x=(A+Bt)e^{-\omega_0t}$. From $x(0)=1$ we get $A=1$, and $x'(0)=B-\omega_0=v$ gives $B=v+\omega_0$. The exponential is never 0, so $x=0$ only if $1+Bt=0$, at $t=-\tfrac1B$. This is a positive time exactly when $B<0$, so when $v<-\omega_0$. You must throw it towards the middle fast enough, and then it passes the middle just once.
+
+== de-2-1
+S: Give every point of a plane an arrow, and let a dot follow the arrows. Some fields wind it into the middle, some throw it out, some carry it past. For linear equations there are only a handful of pictures, and two eigenvalues tell you which one you will get.
+<<<
+## Two quantities that push each other
+!def Linear system | $x'=ax+by$, $y'=cx+dy$, or $\mathbf v'=A\mathbf v$ with $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$. The $(x,y)$ plane is the **phase plane**, and the path of a solution is its **trajectory**.
+Every second-order equation is such a system. For $x''=-x$ call the speed $y=x'$. Then $x'=y$ and $y'=-x$. The state of a spring is a point: how far, and how fast.
+!fig {"t":"phase","h":420,"w":480,"hh":350,"A":[[0,1],[-1,0]],"x":[-3,3],"y":[-2.2,2.2],"T":6.4,"starts":[[1,0,"gold"],[2,0,"blue"]],"lx":"place","ly":"speed"} | A spring without friction. Going round a circle here means swinging to and fro there.
+## Straight lines first
+If $A\mathbf u=\lambda\mathbf u$, then $\mathbf v=e^{\lambda t}\mathbf u$ is a solution, since $\mathbf v'=\lambda e^{\lambda t}\mathbf u=A\mathbf v$. It moves along a straight line: out if $\lambda>0$, in if $\lambda<0$.
+!thm The general solution | If $A$ has two different real eigenvalues with eigenvectors $\mathbf u_1,\mathbf u_2$, every solution is $\mathbf v=c_1e^{\lambda_1t}\mathbf u_1+c_2e^{\lambda_2t}\mathbf u_2$.
+### Why it is true: two directions are enough
+The two eigenvectors point in different directions, so any start can be written as $\mathbf v(0)=c_1\mathbf u_1+c_2\mathbf u_2$. The formula has this start, and it solves the system because sums of solutions of a linear system are solutions. By uniqueness there is no other. $\blacksquare$
+### Worked example 1: two tanks
+$x'=-2x+y$, $y'=x-2y$, starting at $(4,0)$.
+Step 1. $\det(A-\lambda I)=(\lambda+2)^2-1=0$, so $\lambda=-1$ and $\lambda=-3$.
+Step 2. Eigenvectors: $(1,1)$ for $-1$, and $(1,-1)$ for $-3$.
+Step 3. $(4,0)=2(1,1)+2(1,-1)$, so $x=2e^{-t}+2e^{-3t}$, $y=2e^{-t}-2e^{-3t}$.
+Step 4. The part with $e^{-3t}$ dies first. So the point first runs to the line $y=x$, and then slides along it to 0.
+!fig {"t":"phase","h":420,"w":480,"hh":350,"A":[[-2,1],[1,-2]],"x":[-4.4,4.4],"y":[-3.2,3.2],"T":6,"starts":[[4,0,"gold"],[-1,3,"blue"],[-4,-1,"rose"],[1.5,-3,"green"]]} | A stable node. All paths come in along the slow direction $y=x$.
+## When the eigenvalues are complex
+For $\lambda=p\pm qi$ the solutions are $e^{pt}$ times cosines and sines of $qt$. They turn. $p$ decides whether they shrink or grow, and $q$ how fast they go round.
+| eigenvalues | picture | stable? |
+| both negative | node, all paths in | yes |
+| both positive | node, all paths out | no |
+| one of each | saddle | no |
+| $p\pm qi$, $p<0$ | spiral in | yes |
+| $p\pm qi$, $p>0$ | spiral out | no |
+| $\pm qi$ | centre, closed curves | neither in nor out |
+!lab plane
+!key You need only two numbers: the trace $T=a+d=\lambda_1+\lambda_2$ and the determinant $D=ad-bc=\lambda_1\lambda_2$. $D<0$: saddle. $D>0$ and $T<0$: stable. $T^2<4D$: it turns.
+### Worked example 2: classify at sight
+Step 1. $\begin{pmatrix}1&2\\3&1\end{pmatrix}$: $D=-5<0$, a saddle.
+Step 2. $\begin{pmatrix}-1&-4\\1&-1\end{pmatrix}$: $T=-2$, $D=5$, $T^2-4D=-16<0$, a spiral in. Eigenvalues $-1\pm2i$.
+Step 3. $\begin{pmatrix}0&3\\-3&0\end{pmatrix}$: $T=0$, $D=9$, a centre. Once round takes $\tfrac{2\pi}3$.
+!fig {"t":"phase","h":420,"w":480,"hh":350,"A":[[1,0.5],[0.5,-1]],"x":[-3,3],"y":[-2.2,2.2],"T":3,"back":1,"starts":[[0.3,-1.4,"gold"],[-0.3,1.4,"blue"],[0.05,1,"rose"],[-0.6,-1.3,"green"]]} | A saddle. Paths come in along one line, and are carried out along the other.
+### Worked example 3: friction in the phase plane
+$x''+cx'+x=0$ becomes $x'=y$, $y'=-x-cy$, with $T=-c$ and $D=1$.
+Step 1. $c=0$: centre. $0<c<2$: $T^2<4D$, spiral in. $c>2$: node.
+Step 2. These are the three cases of the last lecture. The spiral is the swinging that dies out, and the node is the slow creeping.
+### Worked example 4: love stories
+Steven Strogatz made this famous. $R$ is how much Romeo loves Juliet, $J$ how much she loves him. $R'=J$, but $J'=-R$: the more he loves her, the more she runs away.
+Step 1. $T=0$, $D=1$: a centre.
+Step 2. They go round for ever: love, one-sided love, hate, one-sided love again. For one quarter of the time they love each other.
+### Going deeper: the exponential of a matrix
+$x'=ax$ has the solution $e^{at}x_0$. Can we write $\mathbf v=e^{At}\mathbf v_0$? Yes, with the same series: $e^{At}=I+At+\tfrac{(At)^2}{2!}+\tfrac{(At)^3}{3!}+\cdots$. Differentiate term by term and you get $Ae^{At}$. For $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ we have $A^2=-I$, so the series splits into those of cosine and sine, and $e^{At}=\begin{pmatrix}\cos t&-\sin t\\\sin t&\cos t\end{pmatrix}$. It is a rotation. This is Euler's $e^{it}=\cos t+i\sin t$ in the clothes of a matrix, and quantum mechanics uses it on every page.
+!exam For a sketch: eigenvector lines first, with arrows. Then one arrow anywhere else, to see which way round a spiral or a centre turns.
+>>>
+F: \mathbf v=c_1e^{\lambda_1t}\mathbf u_1+c_2e^{\lambda_2t}\mathbf u_2 :: two real eigenvalues
+F: \lambda^2-T\lambda+D=0 :: trace and determinant
+F: D<0 :: saddle
+F: T<0,\;D>0 :: stable
+W: Reading a trajectory as a graph against time. Time is hidden, it only runs along the arrows.
+W: Calling a centre stable like a spiral in. It never comes closer.
+W: Guessing the direction of a spiral. Work out one arrow.
+N: [1] $x''+3x'+2x=0$ is written as a system with $y=x'$. Find the trace of its matrix. = -3 ~ 0
+N: [1] $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$. Find the larger eigenvalue. = 3 ~ 0
+N: [2] $x'=-2x+y$, $y'=x-2y$, start $(4,0)$. Find $x(1)$ to 3 significant figures. = 0.83533 ~ 0.0006
+N: [2] $x'=-2x+y$, $y'=x-2y$, start $(4,0)$. Find the largest value of $y$, to 3 significant figures. = 0.7698 ~ 0.0006
+N: [2] $x'=2y$, $y'=-8x$. Find the time for one full turn, to 3 significant figures. = 1.5708 ~ 0.006
+N: [2] $A=\begin{pmatrix}-1&-4\\1&-1\end{pmatrix}$. By which factor does the distance scale shrink in one full turn? Give $e^{pt}$ to 3 significant figures. = 0.0432139 ~ 0.00006
+N: [2] $x''+cx'+9x=0$. For which $c>0$ does the picture change from spiral to node? = 6 ~ 0
+N: [2] For which value of $k$ does $\begin{pmatrix}1&k\\2&4\end{pmatrix}$ have the determinant 0? = 2 ~ 0
+N: [3] $\begin{pmatrix}a&1\\-1&a-4\end{pmatrix}$. For which $a$ is the trace 0? = 2 ~ 0
+N: [3] $x'=x+y$, $y'=4x+y$, start $(1,2)$. Find $x(1)$ to 3 significant figures. = 20.0855 ~ 0.06
+N: [3] $x'=x+y$, $y'=4x+y$, start $(1,k)$. For which $k$ does the solution go to $(0,0)$? = -2 ~ 0
+C: [1] The eigenvalues are $-2$ and $3$. The origin is a | stable node | centre | *saddle | spiral | One direction comes in, the other goes out.
+C: [1] The eigenvalues are $-1\pm5i$. The paths | *spiral in, fast | spiral out | go in straight | are circles | Negative real part: in. Imaginary part 5: many turns.
+C: [2] In a stable node with eigenvalues $-1$ and $-10$, most paths arrive along the eigenvector of | *$-1$ | $-10$ | both | neither | The part with $e^{-10t}$ has died long before.
+C: [2] $T=-4$, $D=3$. The origin is a | spiral in | *stable node | saddle | centre | $T^2-4D=4>0$, eigenvalues $-1$ and $-3$.
+C: [2] A small error changes a centre's matrix a tiny bit. The picture is then usually | still a centre | *a slow spiral, in or out | a saddle | a node | The real part is no longer exactly 0.
+X: [2] $x'=y$, $y'=-x$ with $x(0)=0$ and $y(0)=1$. Find $x$. (in t) = sin(t)
+X: [2] $x'=x+3y$, $y'=-2y$ with $y(0)=1$ and $x(0)=-1$. Find $x$. (in t) = -exp(-2*t)
+Q: [3] Show that every solution of $x'=y$, $y'=-x$ stays on a circle.
++ looks at $x^2+y^2$ :: x^2+y^2|distance
++ derivative $2xy-2yx=0$ :: 2xx'|2xy|derivative|=0
++ so the distance from 0 is constant :: constant|circle
+A: Let $r^2=x^2+y^2$. Its derivative is $2xx'+2yy'=2xy-2yx=0$. So the distance from the origin is constant, and the solution stays on the circle on which it starts.
+Q: [4] Show that $\mathbf v'=A\mathbf v$ has all its solutions going to $\mathbf 0$ exactly when $T<0$ and $D>0$, if $A$ has two different eigenvalues.
++ solutions go to 0 exactly when both real parts are negative :: real part|both negative|negative real
++ $T=\lambda_1+\lambda_2$ and $D=\lambda_1\lambda_2$ :: sum|product|\lambda_1+\lambda_2|\lambda_1\lambda_2
++ real case: both negative means sum negative and product positive, and back :: same sign|product positive|D>0
++ complex case: $T=2p$, $D=p^2+q^2>0$ :: 2p|p^2+q^2|complex|conjugate
+A: The solutions are combinations of $e^{\lambda_1t}$ and $e^{\lambda_2t}$, so they all go to 0 exactly when both real parts are negative. We have $T=\lambda_1+\lambda_2$ and $D=\lambda_1\lambda_2$. Real case: if both are negative, then $T<0$ and $D>0$. Conversely, $D>0$ means the same sign, and $T<0$ makes it negative. Complex case, $p\pm qi$ with $q\ne0$: $D=p^2+q^2>0$ always, and $T=2p$ is negative exactly when $p<0$. So in both cases the condition is $T<0$ and $D>0$.
+Q: [4] Two people adjust: $R'=aR+bJ$, $J'=bR+aJ$ with $a<0$ (they are careful with themselves) and $b>0$ (they answer each other). For which $a$ and $b$ does the love grow, and what does it look like in the end?
++ eigenvalues $a+b$ and $a-b$ :: a+b|a-b
++ eigenvectors $(1,1)$ and $(1,-1)$ :: (1,1)|(1,-1)|equal
++ grows exactly when $b>-a$ :: b>-a|a+b>0|b>|a|
++ in the end $R=J$, both loving or both hating :: R=J|equal|same|mutual
+A: The matrix has the eigenvector $(1,1)$ with eigenvalue $a+b$, and $(1,-1)$ with $a-b<0$. The difference $R-J$ always dies out. The sum grows exactly when $a+b>0$, so when they answer more strongly than they hold back. In the end $R\approx J$. If $R+J$ was positive at the start it is mutual love, and if it was negative, mutual hate. If $a+b<0$, everything fades to nothing.
+
+== de-2-2
+S: For small swings a pendulum is a spring. But give it a real push and it does something no spring can do: it goes over the top. One picture holds every motion a pendulum can make, and you can read it without solving anything.
+<<<
+## Near a resting point, everything is linear
+!def Nonlinear system | $x'=f(x,y)$, $y'=g(x,y)$. Its **fixed points** are where both are 0.
+!def Linearisation | Near a fixed point, replace $f$ and $g$ by their tangent planes. The matrix is the **Jacobian** $J=\begin{pmatrix}f_x&f_y\\g_x&g_y\end{pmatrix}$, worked out at that point.
+!thm Hartman and Grobman | If no eigenvalue of $J$ has real part 0, then near the fixed point the picture of the nonlinear system is a slightly bent version of the linear one.
+The sentence with "real part 0" matters. A centre is a knife edge, and the small terms that you threw away can push it to either side.
+### Worked example 1: three steps
+$x'=y$, $y'=x-x^3$.
+Step 1. Fixed points: $y=0$ and $x-x^3=0$, so $(0,0)$, $(1,0)$ and $(-1,0)$.
+Step 2. $J=\begin{pmatrix}0&1\\1-3x^2&0\end{pmatrix}$. At $(0,0)$: $D=-1$, a saddle.
+Step 3. At $(\pm1,0)$: $D=2$, $T=0$, a centre of the linear system. This is the doubtful case, so we need another reason. It comes now.
+## Energy
+Physics gives a function that does not change along a solution. For $x'=y$, $y'=-V'(x)$ take $E=\tfrac12y^2+V(x)$. Then $E'=yy'+V'(x)x'=-yV'+V'y=0$.
+!key If $E$ is constant along solutions, then the trajectories are the level curves of $E$. No solving. Just draw contours.
+In example 1, $V=\tfrac{x^4}4-\tfrac{x^2}2$ has two valleys, at $x=\pm1$. Round the bottom of a valley the level curves are closed. So $(\pm1,0)$ really are centres: a ball that rolls to and fro in one valley.
+## The pendulum
+A pendulum of length $L$ makes the angle $\theta$ with the vertical: $\theta''=-\tfrac gL\sin\theta$. Measure time so that $\tfrac gL=1$. With $x=\theta$ and $y=\theta'$:
+$$x'=y,\qquad y'=-\sin x,\qquad E=\tfrac12y^2-\cos x.$$
+!fig {"t":"phase","h":440,"w":540,"hh":320,"f":"pend","x":[-7.2,7.2],"y":[-3.2,3.2],"T":16,"nx":20,"starts":[[-1,0,"blue"],[-2.2,0,"gold"],[-7.2,2.35,"rose"],[7.2,-2.35,"green"],[5.3,0,"violet"]],"pts":[{"x":0,"y":0,"lab":"hanging","dy":24},{"x":3.1416,"y":0,"lab":"standing","open":1},{"x":-3.1416,"y":0,"lab":"standing","open":1}],"lx":"angle","ly":"speed"} | Every motion of a pendulum. Closed curves swing to and fro. The waves above and below go over the top, again and again.
+### Worked example 2: classify the pendulum
+Step 1. Fixed points: $y=0$, $\sin x=0$, so $x=0,\pm\pi,\pm2\pi,\dots$ Hanging down, or standing on its head.
+Step 2. $J=\begin{pmatrix}0&1\\-\cos x&0\end{pmatrix}$. At $x=0$: $D=1$, a centre (the energy confirms it).
+Step 3. At $x=\pi$: $D=-1$, a saddle. You can balance it there, but any small error grows like $e^t$.
+### Worked example 3: how fast to go over the top?
+It hangs still. Which speed $y$ do you need at the bottom?
+Step 1. At the bottom $E=\tfrac12y^2-1$. At the top, just arriving, $E=0-\cos\pi=1$.
+Step 2. $\tfrac12y^2=2$, so $y=2$ (in units of $\sqrt{g/L}$).
+Step 3. Below 2 it swings back. Above 2 it goes round. With exactly 2 it climbs to the top and never quite arrives.
+!def Separatrix | The curve $\tfrac12y^2-\cos x=1$ through the saddles. It separates swinging from going round.
+## A pendulum with friction
+$x'=y$, $y'=-\sin x-cy$. Now $E'=-cy^2\le0$: the energy leaks away.
+!fig {"t":"phase","h":440,"w":540,"hh":320,"f":"pend","p":0.25,"x":[-7.2,10],"y":[-3.2,3.6],"T":30,"nx":20,"starts":[[-7.2,3.4,"gold"],[-1,2.6,"blue"]],"pts":[{"x":0,"y":0},{"x":6.283,"y":0},{"x":3.1416,"y":0,"open":1}],"lx":"angle","ly":"speed"} | With friction, each path goes over the top a few times, and then winds into a place where the pendulum hangs down.
+### Worked example 4: which kind of spiral?
+Take $c=0.25$. At $x=0$: $T=-0.25$, $D=1$, $T^2<4D$. A spiral in. At $x=\pi$ we have $D=-1$, still a saddle.
+Every hanging point $0,2\pi,4\pi,\dots$ collects its own set of starts, its **basin of attraction**. The basins are separated by curves that run into the saddles.
+!warn The linear system knows only one fixed point, at 0. A nonlinear one can have many, each with its own picture. You must do the linearisation at every single one.
+### Going deeper: the period of a big swing
+For small swings the period is $2\pi\sqrt{L/g}$ and does not depend on the size. For big ones it does. From $\tfrac12y^2=\cos x-\cos\alpha$ you get the time as an integral over $dx/y$, and
+$$P=2\pi\sqrt{\tfrac Lg}\Big(1+\tfrac1{16}\alpha^2+\tfrac{11}{3072}\alpha^4+\cdots\Big).$$
+At $\alpha=20°$ that is 0.8 per cent longer, at $90°$ already 18 per cent. As $\alpha\to180°$ it goes to infinity: the pendulum stands on its head and cannot decide. Christiaan Huygens knew in 1673 that a pendulum clock is wrong for big swings, and found the curve on which it would be right, the cycloid.
+!exam Order of work: fixed points, Jacobian at each, kind of each, then join the pieces. Say so if a centre is only a guess from the linear system.
+>>>
+F: J=\begin{pmatrix}f_x&f_y\\g_x&g_y\end{pmatrix} :: Jacobian at a fixed point
+F: E=\tfrac12y^2+V(x) :: energy, constant along solutions
+F: E=\tfrac12y^2-\cos x :: pendulum
+F: \tfrac12y^2-\cos x=1 :: separatrix
+W: Working out the Jacobian at a general point and forgetting to put in the fixed point.
+W: Trusting a centre from the linear system without a second reason.
+W: Using $\sin x\approx x$ for a big swing.
+N: [1] $x'=y$, $y'=x^2-4$. Find the positive $x$ of a fixed point. = 2 ~ 0
+N: [1] How many fixed points has $x'=y$, $y'=x-x^3$? = 3 ~ 0
+N: [2] $x'=y$, $y'=x^2-4$. Find the determinant of the Jacobian at $(2,0)$. = -4 ~ 0
+N: [2] $x'=x(3-x-y)$, $y'=y(x-1)$. Find the $y$ of the fixed point with $x=1$. = 2 ~ 0
+N: [2] Pendulum with $E=\tfrac12y^2-\cos x$. It is let go from rest at $x=\tfrac{\pi}3$. Find its speed $y$ at the bottom. = 1 ~ 0.0005
+N: [2] Pendulum with $E=\tfrac12y^2-\cos x$. At the bottom it has the speed 1.5. Find the largest angle in radians, to 3 significant figures. = 1.69612 ~ 0.006
+N: [2] Pendulum: at the bottom it has the speed 3. Find its speed at the top, to 3 significant figures. = 2.23607 ~ 0.006
+N: [2] A real pendulum is 1 m long, $g=9.81$. Find the smallest speed of the mass at the bottom, in m/s, with which it reaches the top. Give 3 significant figures. = 6.26418 ~ 0.006
+N: [3] Near the top a pendulum moves like $e^{t}$ away from it (unit $\sqrt{L/g}$). By which factor does a small error grow in 5 units? Give 3 significant figures. = 148.413 ~ 0.6
+N: [3] Use $P\approx2\pi(1+\tfrac{\alpha^2}{16})$ in units of $\sqrt{L/g}$. Find $P$ for $\alpha=0.8$, to 4 significant figures. = 6.53451 ~ 0.006
+N: [3] $x'=y$, $y'=x-x^3$. A solution starts at $(0,1)$. Find the largest $x$ it reaches, to 3 significant figures. = 1.65289 ~ 0.006
+C: [1] The Jacobian at a fixed point has eigenvalues $-1$ and $2$. The fixed point is | stable | *a saddle | a centre | undecided | No real part is 0, so the linear picture holds.
+C: [1] In the phase plane of the pendulum, a closed curve means | going round | *swinging to and fro | standing still | friction | It comes back to the same angle with the same speed.
+C: [2] The linearisation gives a centre. The nonlinear system | has a centre too | has a spiral | *may have a centre or a slow spiral | has a saddle | Real part 0 is the doubtful case.
+C: [2] A pendulum starts exactly on the separatrix. It | goes round for ever | swings back | *climbs towards the top and never arrives | reaches the top and stops there after a finite time | Arriving in a finite time would break uniqueness: standing on top is a solution of its own.
+C: [2] With friction, the energy of a pendulum | is constant | *never increases | goes to 0 linearly | grows near the top | $E'=-cy^2\le0$.
+X: [2] $x'=y$, $y'=-x^3$ has the energy $E=\tfrac12y^2+V(x)$ with $V(0)=0$. Find $V$. = x^4/4
+X: [2] On the separatrix of the pendulum, with $y>0$, find $y$. (in x) = sqrt(2+2*cos(x))
+Q: [3] For the pendulum without friction, show that no solution can go from swinging to going round.
++ $E$ is constant :: constant|conserved|E'=0
++ swinging means $E<1$ :: E<1|less than 1|below
++ going round means $E>1$ :: E>1|greater than 1|above
+A: $E=\tfrac12y^2-\cos x$ is constant along every solution. To pass the top at $x=\pi$ with some speed left you need $E=\tfrac12y^2+1>1$. A pendulum that swings back stops at some angle below the top, with $E=-\cos x<1$. As $E$ never changes, neither does the kind of motion.
+Q: [4] Two kinds of animals eat the same grass: $x'=x(3-x-2y)$, $y'=y(3-y-2x)$. Find all fixed points with $x,y\ge0$, their kinds, and say what happens in the end.
++ $(0,0)$, $(3,0)$, $(0,3)$, $(1,1)$ :: (1,1)|(3,0)|(0,3)
++ $(3,0)$ and $(0,3)$ are stable :: stable
++ $(1,1)$ is a saddle: $J=\begin{pmatrix}-1&-2\\-2&-1\end{pmatrix}$, $D=-3$ :: saddle|-3
++ one kind wins, depending on the start :: one wins|one kind|dies out|depends on the start|who
+A: Fixed points: $(0,0)$, $(3,0)$, $(0,3)$, and $x+2y=3$, $y+2x=3$ gives $(1,1)$. The Jacobian is $\begin{pmatrix}3-2x-2y&-2x\\-2y&3-2y-2x\end{pmatrix}$. At $(0,0)$ both eigenvalues are 3: an unstable node. At $(3,0)$ it is $\begin{pmatrix}-3&-6\\0&-3\end{pmatrix}$: stable, and $(0,3)$ likewise. At $(1,1)$ it is $\begin{pmatrix}-1&-2\\-2&-1\end{pmatrix}$ with $D=-3$: a saddle. So the two can live together only on a knife edge. In the end one of them wins, and which one depends on the start. By symmetry the border is the line $y=x$.
+Q: [4] Show that a system $x'=y$, $y'=-V'(x)$ can never have a spiral or a stable node.
++ $E=\tfrac12y^2+V(x)$ is constant along solutions :: constant|conserved|E'=0
++ suppose all starts near a fixed point go to it :: suppose|attract|tends to|go to
++ then $E$ has the same value on all of them, by continuity :: same value|continuity|equal to E at
++ but $E$ is not constant in any region, since $E_y=y$ :: not constant|depends on y|\tfrac12y^2|contradiction
+A: The energy $E=\tfrac12y^2+V(x)$ is constant along every solution. Suppose there were a fixed point $P$ that attracts every start near it. Along each such solution $E$ keeps its value, and at the end it is close to $E(P)$ by continuity. So $E$ would equal $E(P)$ in a whole region round $P$. But for fixed $x$, $E$ changes with $y$ like $\tfrac12y^2$, a contradiction. Without friction nothing settles down. (Run time backwards and you see that nothing can spiral out either.)
+
+== de-2-3
+S: Foxes eat rabbits, and then there are too few rabbits, and then too few foxes, and then too many rabbits again. An illness spreads until it has used up the people it needs. A heart beats, and beats, and always comes back to the same beat. Three stories in one plane.
+<<<
+## Foxes and rabbits
+Left alone, rabbits $x$ multiply, and foxes $y$ starve. When they meet, rabbits disappear and foxes thrive:
+$$x'=x(a-by),\qquad y'=y(-c+dx).$$
+!def Lotka and Volterra | This is their model from 1925 and 1926. Fixed points: $(0,0)$, a saddle, and $\left(\tfrac cd,\tfrac ab\right)$.
+Look at the second one. The number of rabbits, $\tfrac cd$, is made only of the foxes' numbers. The number of foxes, $\tfrac ab$, only of the rabbits'. That has strange consequences.
+!fig {"t":"phase","h":440,"w":460,"hh":330,"f":"lv","x":[0,3.6],"y":[0,3.6],"T":8,"nx":15,"ticks":[1,2,3],"yticks":[1,2,3],"starts":[[1,0.7,"blue"],[1,0.4,"gold"],[1,0.15,"rose"]],"pts":[{"x":1,"y":1}],"lx":"rabbits","ly":"foxes"} | All constants 1. Every path is closed: rabbits up, foxes up, rabbits down, foxes down.
+### Worked example 1: why the curves close
+Take $a=b=c=d=1$.
+Step 1. $\frac{dy}{dx}=\frac{y(x-1)}{x(1-y)}$. Separate: $\frac{1-y}y\,dy=\frac{x-1}x\,dx$.
+Step 2. Integrate: $\ln y-y=x-\ln x+C$.
+Step 3. So $H=x-\ln x+y-\ln y$ is constant along each path. $H$ has its smallest value at $(1,1)$ and rises on all sides, like a bowl. Its level curves are closed.
+### Worked example 2: a law for fishermen
+In the First World War less was fished in the Adriatic Sea, and the share of sharks went up. Why?
+Step 1. Fishing takes away both: $a$ becomes $a-h$, and $c$ becomes $c+h$.
+Step 2. The balance point moves to $\left(\tfrac{c+h}d,\tfrac{a-h}b\right)$: more prey, fewer hunters.
+Step 3. So less fishing means more sharks and fewer food fish. The same law says: spray poison that kills both greenfly and ladybirds, and you may end up with more greenfly.
+!thm The averages | Over one full turn, the average number of rabbits is exactly $\tfrac cd$, and of foxes exactly $\tfrac ab$.
+### Why it is true: take a logarithm
+$(\ln y)'=\tfrac{y'}y=-c+dx$. Integrate over one turn of length $P$. On the left you get $\ln y(P)-\ln y(0)=0$, as the curve closes. So $0=-cP+d\int_0^Px\,dt$, and the average of $x$ is $\tfrac cd$. The same with $\ln x$ for the foxes. $\blacksquare$
+## An epidemic
+Divide people into those who can still catch it ($s$), those who have it ($i$), and those who are over it ($r$), as shares of everybody: $s+i+r=1$.
+$$s'=-\beta si,\qquad i'=\beta si-\gamma i,\qquad r'=\gamma i.$$
+!def Basic reproduction number | $R_0=\tfrac\beta\gamma$: how many people one ill person infects at the very beginning, when nobody is protected.
+!key $i'=\gamma i(R_0s-1)$. The number of ill people grows exactly as long as $s>\tfrac1{R_0}$.
+!fig {"t":"phase","h":430,"w":500,"hh":320,"f":"sir","p":[3,1],"x":[0,1],"y":[0,0.5],"T":30,"nx":16,"ticks":[1],"starts":[[0.99,0.01,"gold"],[0.7,0.01,"blue"],[0.4,0.3,"rose"]],"pts":[{"x":0.3333,"y":0,"lab":"1/3","col":"lime"}],"lx":"can still catch it","ly":"ill"} | $R_0=3$. Read from right to left. The number of ill people is highest when $s=\tfrac13$.
+### Worked example 3: when is it over?
+$R_0=3$, and at the beginning almost everybody can catch it.
+Step 1. Divide: $\frac{di}{ds}=-1+\frac1{R_0s}$, so $i=1-s+\tfrac1{R_0}\ln s$ (starting from $s=1$, $i=0$).
+Step 2. The peak is at $s=\tfrac13$: $i=1-\tfrac13-\tfrac13\ln3\approx0.30$. Nearly a third of all people are ill at the same time.
+Step 3. The end is at $i=0$: $s=e^{-3(1-s)}$. By trying numbers, $s\approx0.06$. So 94 per cent catch it.
+Step 4. But not all. It does not stop because everyone has had it. It stops because the ill no longer find enough others.
+Step 5. If a share $p$ of the people is vaccinated so that $1-p<\tfrac1{R_0}$, it cannot even start. For $R_0=3$ that is $p>\tfrac23$. For measles, with $R_0$ around 15, about 93 per cent.
+!warn These models know no families, no seasons and no fear. They teach how things hang together, and are not made for exact forecasts.
+## A beat that comes back
+The foxes' circles are weak: a storm moves them to another circle, and there they stay. A heart must do better.
+!def Limit cycle | A closed trajectory that its neighbours wind towards (stable) or away from (unstable).
+Van der Pol found one in 1920s radio circuits: $x''+\mu(x^2-1)x'+x=0$. For $|x|<1$ the friction is negative, and it feeds the swing. For $|x|>1$ it is positive and brakes.
+!fig {"t":"phase","h":430,"w":460,"hh":350,"f":"vdp","p":1,"x":[-3.6,3.6],"y":[-4,4],"T":18,"nx":15,"starts":[[0.1,0,"gold"],[3.3,3.6,"blue"],[-3,-3.4,"rose"]],"lx":"x","ly":"speed"} | $\mu=1$. From inside and from outside, everything ends on the same loop.
+### Worked example 4: a cycle you can solve
+In polar coordinates: $r'=r(1-r^2)$, $\theta'=1$.
+Step 1. $r'=0$ at $r=0$ and $r=1$. The slope of $r-r^3$ is $1$ at 0 and $-2$ at 1.
+Step 2. So 0 is unstable and $r=1$ is stable: a stable limit cycle, once round in $2\pi$.
+### Going deeper: why there is no chaos in the plane
+!thm Poincaré and Bendixson | If a trajectory in the plane stays in a bounded region and does not come near any fixed point, then it is a closed curve, or winds towards one.
+The reason is simple to feel. Two trajectories cannot cross. In a plane, a curve that comes back near its own start has built a wall, and it can only go on inside it or outside it. So it must wind, more and more regularly. In two dimensions the future is a point or a loop, and nothing else. In three dimensions a curve can pass over itself. That is where the next topic begins.
+!exam For an epidemic, first find $R_0$. Then you know at once whether it grows ($R_0s>1$), where the peak is ($s=\tfrac1{R_0}$), and how many to vaccinate ($1-\tfrac1{R_0}$).
+>>>
+F: \left(\tfrac cd,\tfrac ab\right) :: balance of rabbits and foxes
+F: R_0=\tfrac\beta\gamma :: people infected by one
+F: i=1-s+\tfrac1{R_0}\ln s :: the path of an epidemic
+F: p>1-\tfrac1{R_0} :: vaccinate this share
+W: Believing that an epidemic ends because everyone has had it.
+W: Mixing up a centre, with many closed curves side by side, and a limit cycle, which stands alone.
+W: Reading "more food for the rabbits" as "more rabbits". On average, it gives more foxes.
+N: [1] $x'=x(2-0.5y)$, $y'=y(-3+0.1x)$. Find the number of rabbits $x$ in balance. = 30 ~ 0
+N: [1] $x'=x(2-0.5y)$, $y'=y(-3+0.1x)$. Find the number of foxes $y$ in balance. = 4 ~ 0
+N: [1] $\beta=0.5$ a day and $\gamma=0.2$ a day. Find $R_0$. = 2.5 ~ 0
+N: [2] $R_0=4$. Which share of the people must be protected so that an epidemic cannot start? = 0.75 ~ 0.0005
+N: [2] $R_0=2$. Find the largest share of people ill at the same time, to 3 significant figures (start $s\approx1$). = 0.153426 ~ 0.0006
+N: [2] $R_0=2$. Find the share of people who catch it in the end, to 3 significant figures. = 0.796812 ~ 0.0006
+N: [2] $x'=x(2-0.5y)$, $y'=y(-3+0.1x)$, and hunting removes both at the rate 1: $2$ becomes $1$ and $3$ becomes $4$. Find the new balance number of rabbits. = 40 ~ 0
+N: [2] $r'=r(4-r^2)$, $\theta'=2$. Find the radius of the limit cycle. = 2 ~ 0
+N: [3] $r'=r(4-r^2)$, $\theta'=2$. Find the time for one turn, to 3 significant figures. = 3.14159 ~ 0.006
+N: [3] Near the balance point of $x'=x(1-y)$, $y'=4y(x-1)$, find the time for one small turn, to 3 significant figures. = 3.14159 ~ 0.006
+N: [3] $r'=r(r-1)(3-r)$, $\theta'=1$ has two circular cycles. Find the radius of the stable one. = 3 ~ 0
+C: [1] In the model, foxes are most numerous | when rabbits are most numerous | *some time after the rabbits were most numerous | when there are no rabbits | at all times equally | $y'>0$ as long as $x>\tfrac cd$, so foxes still increase while rabbits already decrease.
+C: [1] $R_0s=0.8$. The number of ill people | grows | *shrinks | stays | is highest | $i'=\gamma i(R_0s-1)<0$.
+C: [2] You make the rabbits' food better ($a$ larger). In the long run there are, on average, | more rabbits, same foxes | *same rabbits, more foxes | more of both | fewer foxes | The averages are $\tfrac cd$ and $\tfrac ab$.
+C: [2] A limit cycle in the plane is stable. A small push, and the system | moves to another cycle nearby | goes to a fixed point | *comes back to the same cycle | becomes chaotic | That is what makes it useful for a heart or a clock.
+C: [2] Can a smooth system $x'=f(x,y)$, $y'=g(x,y)$ be chaotic? | Yes, always | Only if it is nonlinear | *No | Only with friction | Poincaré and Bendixson: in the plane the paths have no room.
+X: [2] $s'=-\beta si$, $i'=\beta si-\gamma i$ with $\gamma=1$, $\beta=2$, starting at $s=1$, $i=0$. Find $i$ as a function of $s$. (in s) = 1-s+log(s)/2
+X: [2] $r'=r(1-r^2)$. With $u=r^2$ find $u'$. (in u) = 2*u*(1-u)
+Q: [3] Show that in the model $s'=-\beta si$, $i'=\beta si-\gamma i$ some people never catch the illness, if $s(0)>0$.
++ $\frac{ds}{dr}=-R_0s$ :: ds/dr|\frac{ds}{dr}|-R_0
++ $s=s_0e^{-R_0r}$ :: e^{-R_0|exponential|exp
++ $r\le1$, so $s\ge s_0e^{-R_0}>0$ :: r\le1|r<=1|at most 1|>0
+A: Divide $s'=-\beta si$ by $r'=\gamma i$: $\frac{ds}{dr}=-R_0s$, so $s=s_0e^{-R_0(r-r_0)}$. Since $r-r_0\le1$, we have $s\ge s_0e^{-R_0}>0$ at all times. Some people always escape.
+Q: [4] Show that $x'=x-y-x(x^2+y^2)$, $y'=x+y-y(x^2+y^2)$ has exactly one limit cycle, and that it is stable.
++ uses $r^2=x^2+y^2$ :: r^2|polar|x^2+y^2
++ $rr'=xx'+yy'=r^2-r^4$ :: r^2-r^4|r(1-r^2)|xx'+yy'
++ $\theta'=1$ :: \theta'=1|theta|turns
++ $r=1$ is stable, every other start goes there :: r=1|stable|tends to 1|unit circle
+A: Let $r^2=x^2+y^2$. Then $rr'=xx'+yy'=x^2-xy+xy+y^2-r^2(x^2+y^2)=r^2-r^4$, so $r'=r(1-r^2)$. And $r^2\theta'=xy'-yx'=x^2+xy-xy+y^2=r^2$, so $\theta'=1$. Everything turns round the origin at a steady rate. $r$ increases for $0<r<1$ and decreases for $r>1$. So the unit circle is the only closed path, and every start except the origin winds towards it.
+Q: [4] Bendixson's rule: if $f_x+g_y>0$ everywhere, then $x'=f$, $y'=g$ has no closed trajectory. Prove it with Green's theorem, and show with it that a pendulum with friction has no closed one that does not go over the top.
++ supposes a closed curve $C$ round a region $D$ :: suppose|closed curve|region
++ $\iint(f_x+g_y)\,dA=\oint f\,dy-g\,dx$ :: Green|\oint|\iint
++ on $C$: $f\,dy-g\,dx=(fg-gf)\,dt=0$ :: fg-gf|=0|dt|along the curve
++ pendulum: $f_x+g_y=-c<0$ :: -c|negative
+A: Suppose there is a closed trajectory $C$ round a region $D$. By Green's theorem $\iint_D(f_x+g_y)\,dA=\oint_C f\,dy-g\,dx$. Along $C$ we have $dx=f\,dt$ and $dy=g\,dt$, so the right side is $\oint(fg-gf)\,dt=0$. But the left side is positive, a contradiction. The same proof works if $f_x+g_y<0$ everywhere. For the pendulum, $f=y$ and $g=-\sin x-cy$, so $f_x+g_y=-c<0$. Hence there is no closed trajectory: with friction, no swing ever repeats itself.

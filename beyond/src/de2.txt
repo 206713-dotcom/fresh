@@ -1,0 +1,525 @@
+# Fresh Beyond, Differential Equations and Chaos, topics 3 and 4: chaos, waves and heat.
+== de-3-1
+S: Take a number between 0 and 1. Multiply it by one minus itself, then by 3.9. Do it again, and again. You would expect something simple from such a simple rule. What you get is a list of numbers that nobody can tell from noise.
+<<<
+## Year after year
+Many things do not flow, they step. Insects live one summer and leave eggs. Then next year's number depends on this year's: $x_{n+1}=f(x_n)$.
+!def Logistic map | $x_{n+1}=r\,x_n(1-x_n)$, with $0\le x\le1$ and $0\le r\le4$. $x$ is the population as a share of the largest one possible. $r$ is how fast it grows when there is plenty of room.
+!def Fixed point | A value with $f(x^*)=x^*$. It repeats for ever.
+### Worked example 1: the fixed points
+Step 1. $x=rx(1-x)$ gives $x=0$ or $1=r(1-x)$.
+Step 2. So $x^*=1-\tfrac1r$, which is between 0 and 1 for $r>1$. For $r=2.8$ it is $0.643$.
+You can see the whole story in one picture. Go up to the curve, across to the line $y=x$, up or down to the curve, and so on. This is a **cobweb**.
+!fig {"t":"cobweb","h":430,"w":330,"n":18,"dur":7,"r":2.8,"x0":0.12} | $r=2.8$. The path winds into the crossing point.
+## Does it settle?
+!thm Stability of a fixed point | If $|f'(x^*)|<1$ the fixed point attracts. If $|f'(x^*)|>1$ it repels.
+### Why it is true: errors are multiplied
+Let $x_n=x^*+u_n$ with $u_n$ small. Then $u_{n+1}=f(x^*+u_n)-f(x^*)\approx f'(x^*)u_n$. Each step multiplies the error by $f'(x^*)$. If this is between $-1$ and $1$, it shrinks. If it is negative, it also changes side each time, and the cobweb winds. $\blacksquare$
+### Worked example 2: when does it break?
+Step 1. $f'(x)=r(1-2x)$. At $x^*=1-\tfrac1r$: $f'(x^*)=r-2r+2=2-r$.
+Step 2. $|2-r|<1$ exactly for $1<r<3$.
+Step 3. At $r=3$ the slope is $-1$. From there on the errors no longer shrink.
+### Worked example 3: two years
+What happens just above $r=3$? The values jump between two numbers: many, few, many, few.
+Step 1. Solve $f(f(x))=x$. Two solutions are the old fixed points. Divide them out, and $r^2x^2-r(r+1)x+(r+1)=0$ is left.
+Step 2. $x=\frac{r+1\pm\sqrt{(r+1)(r-3)}}{2r}$. These are real for $r\ge3$.
+Step 3. For $r=3.2$: $0.513$ and $0.799$. Try it: $3.2\cdot0.513\cdot0.487=0.799$.
+!def Period doubling | At $r=3$ the period changes from 1 to 2, at $r\approx3.449$ from 2 to 4, at $3.544$ to 8, and so on, faster and faster. At $r_\infty\approx3.5699$ all the doublings are over.
+!fig {"t":"bif","h":430,"w":530,"hh":320,"r":[2.6,4],"marks":[{"r":3,"lab":"2","t":0},{"r":3.449,"lab":"4","t":0,"dx":-4},{"r":3.57,"lab":"chaos","col":"rose","t":0,"dx":26},{"r":3.8284,"lab":"3","t":0,"col":"green","dx":6}]} | For each $r$, the values that remain after a long time. One, two, four, eight, and then a cloud. In the cloud there are clear gaps, and in the widest one the period is 3.
+!lab logmap
+## Chaos
+!def Chaos | A rule without any chance in it, whose results stay bounded, never repeat, and depend so strongly on the start that tiny differences grow like $e^{\lambda n}$ with $\lambda>0$.
+!def Lyapunov exponent | $\lambda=$ the average of $\ln|f'(x_n)|$ along the path. It measures how fast neighbours part.
+!fig {"t":"orbit","h":380,"w":520,"hh":240,"r":3.9,"two":0.0001,"n":40,"dur":7} | Two starts that differ by 0.0001. For about ten years you see one line. Then they have nothing to do with each other.
+### Worked example 4: how long can you trust a forecast?
+At $r=4$, $\lambda=\ln2$: the error doubles every year. You know $x_0$ to within $0.001$.
+Step 1. The error after $n$ years is about $0.001\cdot2^n$.
+Step 2. It reaches $\tfrac12$, so everything is lost, when $2^n=500$: $n\approx9$.
+Step 3. Measure a thousand times better, and you win only ten more years. That is the trouble with chaos.
+!warn Chaos is not chance. The same start always gives the same path. What you cannot have is the exactly same start twice.
+### Going deeper: solved, and still chaotic
+For $r=4$ there is a formula. Put $x_n=\sin^2\theta_n$. Then $4\sin^2\theta(1-\sin^2\theta)=\sin^22\theta$. So the angle simply doubles, and
+$$x_n=\sin^2(2^n\theta_0).$$
+Write $\tfrac{\theta_0}\pi$ in binary. Doubling moves the point one place to the right, and throws the first digit away. The hundredth value depends on the hundredth digit of your start. If you know only fifty digits, then after fifty steps you know nothing. This is what sensitivity to the start really means: the far digits come to the front. In 1975 Mitchell Feigenbaum found with a pocket calculator that the distances between the doublings shrink by the factor $4.669\ldots$, and that the same number comes for every curve with one smooth hill. It has been measured in dripping taps and in liquid helium.
+!exam For any map: solve $f(x)=x$, then work out $f'$ there and compare its size with 1. Write "size", since $-0.8$ is fine and $-1.2$ is not.
+>>>
+F: x_{n+1}=rx_n(1-x_n) :: logistic map
+F: x^*=1-\tfrac1r :: its fixed point
+F: |f'(x^*)|<1 :: attracts
+F: \lambda=\text{average of }\ln|f'(x_n)| :: Lyapunov exponent
+W: Using the rule $f'<0$ from differential equations. For a map it is $|f'|<1$.
+W: Calling a period of 50 chaos. Chaos never repeats.
+W: Believing that a better computer makes the forecast much longer.
+N: [1] $x_{n+1}=2x_n(1-x_n)$ with $x_0=0.25$. Find $x_1$. = 0.375 ~ 0.0005
+N: [1] $r=2.5$. Find the fixed point that is not 0. = 0.6 ~ 0.0005
+N: [2] $r=3.6$. Find $f'(x^*)$ at the fixed point that is not 0. = -1.6 ~ 0.0005
+N: [2] $x_{n+1}=3.2x_n(1-x_n)$. Find the larger value of the cycle of period 2, to 3 significant figures. = 0.799455 ~ 0.0006
+N: [2] $x_{n+1}=\cos x_n$ (radians). Find the number it settles at, to 3 significant figures. = 0.739085 ~ 0.0006
+N: [2] $x_{n+1}=\tfrac12\left(x_n+\tfrac7{x_n}\right)$ with $x_0=3$. Which number does it approach? Give 4 significant figures. = 2.64575 ~ 0.0006
+N: [2] $r=4$, $x_0=0.75$. Find $x_{100}$. = 0.75 ~ 0.0005
+N: [3] An error doubles at every step and starts at $10^{-6}$. After how many steps is it larger than 1 for the first time? = 20 ~ 0
+N: [3] For which $r$ does an error at the fixed point shrink fastest (slope 0)? = 2 ~ 0
+N: [3] $r=1+\sqrt6$ is where period 2 becomes period 4. Find it to 4 significant figures. = 3.44949 ~ 0.0006
+N: [3] The doublings come at $3$, $3.4495$ and then about $3.5441$. Find the ratio of the first gap to the second, to 3 significant figures. = 4.75159 ~ 0.01
+C: [1] $f'(x^*)=-0.7$ at a fixed point of a map. The cobweb | runs away | *winds in | goes in like stairs | makes a square | The size is below 1, and the sign changes the side.
+C: [1] For $0<r<1$ the population | grows | *dies out | jumps between two values | is chaotic | $x_{n+1}<rx_n$.
+C: [2] In the picture of the logistic map, a gap in the cloud means | nothing lives | *a cycle with a short period | a fixed point | a mistake of the computer | Only a few values remain, for example three.
+C: [2] Two chaotic runs with exactly the same start | part after a while | *are the same for ever | cross once | have the same average only | There is no chance in the rule.
+C: [2] You measure the start 100 times more exactly, and errors double at each step. The forecast gets longer by about | 100 steps | *7 steps | 2 steps | a factor of 100 | $2^7=128$.
+X: [2] $f(x)=rx(1-x)$. Find $f'$ at the fixed point $1-\tfrac1r$. (in r) = 2-r
+X: [2] $x_{n+1}=ax_n+1$ with $|a|<1$. Which value does $x_n$ approach? (in a) = 1/(1-a)
+Q: [3] Show that $x=\sin^2\theta$ turns $x_{n+1}=4x_n(1-x_n)$ into $\theta_{n+1}=2\theta_n$, and find a start of period 3.
++ $4\sin^2\theta\cos^2\theta$ :: cos^2|\cos^2
++ $=\sin^22\theta$ :: sin^2(2|\sin^2 2|\sin^22|double angle
++ period 3: $8\theta=\theta+k\pi$ or $8\theta=k\pi-\theta$ :: 8\theta|2^3|three doublings
++ for example $\theta=\tfrac\pi7$ or $\tfrac\pi9$ :: \pi/7|\frac{\pi}7|\frac\pi7|\tfrac\pi7|\pi/9|\tfrac\pi9
+A: $4\sin^2\theta(1-\sin^2\theta)=4\sin^2\theta\cos^2\theta=\sin^22\theta$. So one step doubles the angle. After three steps the angle is $8\theta$. We need $\sin^28\theta=\sin^2\theta$, for example $8\theta=\theta+\pi$, so $\theta=\tfrac\pi7$. The start $x_0=\sin^2\tfrac\pi7\approx0.188$ gives $0.611$, $0.950$, and then $0.188$ again.
+Q: [4] Find the $r$ for which the 2-cycle of the logistic map stops attracting.
++ slope of $f\circ f$ is $f'(p)f'(q)$ :: f'(p)f'(q)|chain rule|product of the slopes
++ $p+q=\tfrac{r+1}r$, $pq=\tfrac{r+1}{r^2}$ :: p+q|pq|sum and product
++ product is $4+2r-r^2$ :: 4+2r-r^2|r^2-2r-4
++ $=-1$ gives $r=1+\sqrt6$ :: 1+\sqrt6|1+\sqrt{6}|3.449
+A: On the cycle $p\to q\to p$ an error is multiplied by $f'(p)f'(q)=r^2(1-2p)(1-2q)=r^2(1-2(p+q)+4pq)$. From $r^2x^2-r(r+1)x+(r+1)=0$ we read $p+q=\tfrac{r+1}r$ and $pq=\tfrac{r+1}{r^2}$. So the product is $r^2-2r(r+1)+4(r+1)=4+2r-r^2$. At $r=3$ it is 1, and it falls as $r$ grows. The cycle attracts until it reaches $-1$: $r^2-2r-5=0$, so $r=1+\sqrt6\approx3.449$.
+Q: [4] Let $f$ be continuous on $[0,1]$ with values in $[0,1]$, and let it have a cycle $a\to b\to c\to a$ with $a<b<c$. Show that $f$ has a fixed point between $b$ and $c$.
++ $f(b)=c$ and $f(c)=a$ :: f(b)=c|f(c)=a
++ $f(b)-b>0$ and $f(c)-c<0$ :: f(x)-x|>0|<0|difference
++ intermediate value theorem gives a fixed point in $[b,c]$ :: intermediate value|fixed point
+A: Look at $g(x)=f(x)-x$ on $[b,c]$. $g(b)=c-b>0$ and $g(c)=a-c<0$. $g$ is continuous, so it is 0 somewhere between them, and there $f(x)=x$. In fact much more is true: a cycle of period 3 forces cycles of every period. That is a theorem of Sharkovskii (1964), found again by Li and Yorke in 1975 in a paper called "Period three implies chaos".
+
+== de-3-2
+S: In the winter of 1961 Edward Lorenz wanted to see a piece of a computed weather again. He typed in the numbers from the printout, and went for a coffee. When he came back, the weather was a different one. The printout had only three decimals.
+<<<
+## Three lines
+Lorenz looked for the simplest equations that behave like weather. He took air that is warmed from below and turns over in rolls, and kept only three numbers.
+!def The Lorenz system | $x'=\sigma(y-x)$, $\;y'=x(\rho-z)-y$, $\;z'=xy-\beta z$, with $\sigma=10$, $\rho=28$, $\beta=\tfrac83$.
+$x$ is how fast the roll turns, and its sign says which way round. $y$ and $z$ describe the temperature. The only terms that are not linear are $xz$ and $xy$.
+!fig {"t":"lorenz","h":470,"s":8.4,"T":45,"dur":20,"starts":[[1,1,1,"gold"]]} | One path. It circles on one side, then on the other, and nobody can say in advance how often. It never crosses itself and never repeats.
+### Worked example 1: the resting points
+Step 1. $x'=0$ gives $y=x$. Then $y'=x(\rho-1-z)=0$, so $x=0$ or $z=\rho-1$.
+Step 2. $x=0$ gives the origin: no wind at all.
+Step 3. $z=\rho-1=27$ and $x^2=\beta z=72$: $x=y=\pm\sqrt{72}\approx\pm8.49$. A steady roll to the left, and one to the right.
+Step 4. For $\rho=28$ all three are unstable. The roll wants to be steady, wobbles more and more, and tips over to the other side.
+### Worked example 2: the origin
+Near $(0,0,0)$ leave out $xz$ and $xy$.
+Step 1. $z'=-\tfrac83z$ stands alone. For $x,y$ the matrix is $\begin{pmatrix}-10&10\\28&-1\end{pmatrix}$.
+Step 2. $T=-11$, $D=10-280=-270$. A saddle: $\lambda=\frac{-11\pm\sqrt{1201}}2\approx11.8$ and $-22.8$.
+Step 3. In general $D=\sigma(1-\rho)$. So no wind is stable exactly for $\rho<1$, when you warm only a little.
+## Everything shrinks, and yet
+!thm Volumes shrink | A small cloud of starts changes its volume at the rate $\frac{\partial x'}{\partial x}+\frac{\partial y'}{\partial y}+\frac{\partial z'}{\partial z}=-\sigma-1-\beta=-\tfrac{41}3$. So $V(t)=V_0e^{-41t/3}$.
+### Why it is true: the divergence
+The rate at which volume flows out of a small box is the divergence of the field (Calculus 3). Here $\frac{\partial}{\partial x}\sigma(y-x)=-\sigma$, then $-1$, then $-\beta$. It is the same number everywhere. So $V'=-(\sigma+1+\beta)V$. $\blacksquare$
+After one unit of time, a cloud has about a millionth of its volume. In the end everything lies on a set with volume 0.
+!def Strange attractor | A set that draws all paths near it to itself, on which neighbouring paths still move apart, and which has a fractal shape: sheets, and between them more sheets.
+How can neighbours part if everything shrinks? As when you make puff pastry: roll it out in one direction, press it flat in another, fold it, and begin again. Two grains of flour that lay side by side are soon far apart, and the dough never leaves the table.
+!lab wing
+## The butterfly
+### Worked example 3: how far ahead?
+On the attractor, distances grow like $e^{0.9t}$ on average. The start is known to within $10^{-3}$, and the picture is 20 wide.
+Step 1. $10^{-3}e^{0.9t}=20$.
+Step 2. $t=\frac{\ln20000}{0.9}\approx11$.
+Step 3. With $10^{-6}$ it is $\frac{\ln(2\cdot10^7)}{0.9}\approx18.7$. A thousand times better, and not even twice as long.
+!fig {"t":"lorenz","h":470,"s":8.4,"T":25,"dur":18,"starts":[[1,1,20,"gold"],[1.001,1,20,"blue"]]} | Two starts, one thousandth apart. Blue lies hidden behind gold, and then it goes its own way.
+In 1972 Lorenz gave a talk with the title "Does the flap of a butterfly's wings in Brazil set off a tornado in Texas?" He did not say yes. He said that if the weather is like this, then nobody can know. For the real weather, the limit is thought to be around two weeks.
+!warn "Everything depends on everything, so we can know nothing" is wrong. The single path cannot be forecast, but the shape can. Every start gives the same butterfly. That is the difference between weather and climate.
+### Worked example 4: nothing runs away
+Show that the paths stay in a bounded region. Take $W=x^2+y^2+(z-38)^2$ (here $38=\rho+\sigma$).
+Step 1. $\tfrac12W'=x\cdot10(y-x)+y(28x-xz-y)+(z-38)(xy-\tfrac83z)$.
+Step 2. All the products $xy$ and $xyz$ cancel: $\tfrac12W'=-10x^2-y^2-\tfrac83z^2+\tfrac{304}3z$.
+Step 3. Far away the squares win, so $W'<0$: outside a big ball every path comes in. Bounded, no resting place, no repeating. What is left is chaos.
+### Going deeper: is it real, or only the computer?
+If the smallest error ruins everything, how can we trust the picture? A computer rounds at every step. Its path is soon not the true path from that start at all. For many chaotic systems there is a comforting result: close to the computed path there is a true one, from a slightly different start. This is called **shadowing**. That the Lorenz attractor really exists and is strange was proved only in 1999, by Warwick Tucker, with a computer that kept strict bounds for every rounding error. It had been the fourteenth on Stephen Smale's list of problems for the new century.
+!exam If you are asked whether a system can be chaotic, count the variables. A smooth flow needs at least three. A map needs only one.
+>>>
+F: x'=\sigma(y-x),\;y'=x(\rho-z)-y,\;z'=xy-\beta z :: Lorenz
+F: x=y=\pm\sqrt{\beta(\rho-1)},\;z=\rho-1 :: the two rolls
+F: V=V_0e^{-(\sigma+1+\beta)t} :: volumes shrink
+F: t\approx\tfrac1\lambda\ln\tfrac{L}{\delta} :: how long a forecast lasts
+W: Believing that chaos needs complicated equations.
+W: Believing that shrinking volumes bring all the points together. A sheet has no volume, but plenty of room.
+W: Saying that the butterfly causes the storm. It only shows what cannot be known.
+N: [1] $\rho=10$, $\beta=\tfrac83$. Find $z$ at the two rolls. = 9 ~ 0
+N: [2] $\rho=10$, $\beta=\tfrac83$. Find the positive $x$ at a roll, to 3 significant figures. = 4.89898 ~ 0.006
+N: [2] $\sigma=10$, $\rho=2$. Find the larger eigenvalue of $\begin{pmatrix}-\sigma&\sigma\\\rho&-1\end{pmatrix}$, to 3 significant figures. = 0.844289 ~ 0.0006
+N: [2] By which factor does a small volume shrink in $0.1$ units of time ($\sigma+1+\beta=\tfrac{41}3$)? Give $\tfrac V{V_0}$ to 3 significant figures. = 0.254957 ~ 0.0006
+N: [2] Errors grow like $e^{0.9t}$. How long does an error take to become ten times as large? Give 3 significant figures. = 2.55843 ~ 0.006
+N: [2] Errors double every 2 days. After how many days has an error of 0.001 °C become 1 °C? Give 2 significant figures. = 19.9316 ~ 0.1
+N: [2] At the point $(1,2,3)$ of the Lorenz system with $\sigma=10$, $\rho=28$, find $y'$. = 23 ~ 0
+N: [2] At the point $(3,4,3)$ with $\beta=\tfrac83$, find $z'$. = 4 ~ 0.0005
+N: [3] An error of $10^{-3}$ grows like $e^{0.9t}$. How much longer does the forecast last if the error is $10^{-5}$? Give 3 significant figures. = 5.11686 ~ 0.006
+N: [3] Two runs differ by $10^{-8}$ at $t=0$ and by $10^{-2}$ at $t=15$. Find the Lyapunov exponent to 3 significant figures. = 0.921034 ~ 0.0006
+N: [3] For which $\rho$ do the two steady rolls appear? = 1 ~ 0
+C: [1] The Lorenz equations contain chance | in $x$ | in the start | *nowhere | in $\rho$ | The same start gives the same path.
+C: [1] The two wings of the butterfly stand for | warm and cold | *rolls turning one way and the other | day and night | two starts | It is the sign of $x$.
+C: [2] A path of the Lorenz system seems to cross itself in the picture. In space it | does cross | *passes over or under | stops there | closes into a cycle | By uniqueness it cannot cross. The picture is flat, the space is not.
+C: [2] Ten times better measurements make a chaotic forecast | ten times longer | twice as long | *longer by a fixed amount | no longer | $\tfrac{\ln10}\lambda$ more, each time.
+C: [2] Which of these can be forecast far ahead? | The weather on a day next year | *The average temperature of next July | The side of the butterfly at $t=100$ | None | Averages belong to the shape, not to the single path.
+X: [2] Distances grow like $e^{kt}$. After which time has an error doubled? (in k) = log(2)/k
+X: [2] Find the determinant of $\begin{pmatrix}-10&10\\r&-1\end{pmatrix}$. (in r) = 10-10*r
+Q: [3] Show that the Lorenz system does not change if you replace $(x,y)$ by $(-x,-y)$. What does that say about the picture?
++ first equation: both sides change sign :: change sign|both sides|-x
++ second too, third: $xy$ stays :: xy|stays|same|unchanged
++ so the turned path is a path as well :: also a solution|symmetr|rotat|half turn|mirror
+A: Put in $-x$ and $-y$. The first equation becomes $-x'=\sigma(-y+x)$, the same as before. The second becomes $-y'=-x(\rho-z)+y$, the same too. In the third, $(-x)(-y)=xy$. So if $(x,y,z)$ is a solution, then so is $(-x,-y,z)$. The butterfly is the same after half a turn round the $z$ axis: the two wings are alike.
+Q: [4] For $\rho<1$ show that every solution goes to the origin. Use $V=\tfrac{x^2}\sigma+y^2+z^2$.
++ $\tfrac12V'=(\rho+1)xy-x^2-y^2-\beta z^2$ :: (\rho+1)xy|(rho+1)xy|V'
++ completes the square or uses $|xy|\le\tfrac{x^2+y^2}2$ :: square|2|xy||\frac{x^2+y^2}2|\tfrac{x^2+y^2}2|complete
++ $V'<0$ except at 0 :: V'<0|<0|negative
++ so $V$ falls to 0 :: decreas|tends to 0|falls|to the origin
+A: $\tfrac12V'=\tfrac{xx'}\sigma+yy'+zz'=xy-x^2+\rho xy-xyz-y^2+xyz-\beta z^2=(1+\rho)xy-x^2-y^2-\beta z^2$. Since $|xy|\le\tfrac{x^2+y^2}2$, this is at most $-\tfrac{1-\rho}2(x^2+y^2)-\beta z^2$. For $\rho<1$ it is negative everywhere except at the origin, and at most $-kV$ for some $k>0$. So $V$ falls to 0 exponentially, and every solution goes to the origin. If you warm the air only a little, it stays calm.
+Q: [4] A chaotic path stays in a bounded region, and by uniqueness it never crosses itself. Explain why this is possible in space but not in the plane for a path that comes near no resting point and is not periodic.
++ plane: Poincaré and Bendixson :: Poincar|Bendixson
++ a closed curve cuts the plane into inside and outside :: inside|outside|divides|wall|separates
++ so the path must wind towards a cycle :: cycle|winds|periodic
++ space: it can pass over or under :: over|under|third dimension|room
+A: In the plane, a path that comes back close to itself, together with a short piece across, makes a closed curve. This cuts the plane into an inside and an outside, and the path can never go back through its own wall. So it is caught and must wind towards a closed cycle, more and more regularly. This is the theorem of Poincaré and Bendixson. In space a curve divides nothing. A path can pass over or under its earlier parts, and mix for ever without crossing itself.
+
+== de-3-3
+S: Zoom into a circle and it becomes a straight line. Zoom into a coast and it stays a coast. Some shapes never become simple, and the most famous of them comes from squaring a number and adding another one.
+<<<
+## Shapes that do not become smooth
+Take a line. Remove the middle third. From each of the two pieces left, remove the middle third. Go on for ever. What is left is the **Cantor set**.
+### Worked example 1: nothing, and yet so much
+Step 1. After $n$ steps the length is $\left(\tfrac23\right)^n\to0$. The set has no length.
+Step 2. But a point is left for every infinite list of "left" and "right". There are as many of those as there are points on the whole line.
+!def Self-similar | A shape made of $N$ smaller copies of itself, each scaled down by the same factor $s$.
+Cut a square into copies half as big and you get $4=2^2$ of them. For a cube $8=2^3$. The exponent is the dimension. So turn that into a definition:
+!def Similarity dimension | $N=s^D$, so $D=\dfrac{\ln N}{\ln s}$.
+### Worked example 2: between the dimensions
+Step 1. Cantor set: 2 copies, 3 times smaller. $D=\frac{\ln2}{\ln3}\approx0.63$. More than a point, less than a line.
+Step 2. Koch curve: every line becomes 4 lines of a third of the length. $D=\frac{\ln4}{\ln3}\approx1.26$.
+Step 3. Its length after $n$ steps is $\left(\tfrac43\right)^n\to\infty$. Round a small snowflake runs an infinitely long border.
+!fig {"t":"koch","h":300,"w":540,"end":12,"seq":[{"n":0},{"n":1,"t":1},{"n":2,"t":3},{"n":3,"t":5},{"n":4,"t":7},{"n":5,"t":9}]} | The Koch curve after five steps: 1024 pieces, and already more than four times as long as the first line.
+!def Fractal | Roughly: a set with detail at every size, usually with a dimension that is not a whole number.
+Coasts are fractals within limits. The shorter your ruler, the longer the coast of Britain gets, with $D\approx1.25$ on the west side.
+## Squaring and adding
+Take a complex number $c$. Start with $z_0=0$ and repeat
+$$z_{n+1}=z_n^2+c.$$
+!def Mandelbrot set | All the $c$ for which $z_n$ stays bounded.
+### Worked example 3: in or out?
+Step 1. $c=1$: $0,1,2,5,26,\dots$ Out.
+Step 2. $c=-1$: $0,-1,0,-1,\dots$ In.
+Step 3. $c=i$: $0,\;i,\;-1+i,\;-i,\;-1+i,\dots$ In, though only just.
+Step 4. $c=-2$: $0,-2,2,2,2,\dots$ In. It is the very tip on the left.
+!thm The escape radius | If $|c|\le2$ and once $|z_n|>2$, then $z_n\to\infty$. If $|c|>2$, then $c$ is out.
+### Why it is true: once out, always further
+Let $|z|>2$ and $|z|\ge|c|$. Then $|z^2+c|\ge|z|^2-|c|\ge|z|^2-|z|=|z|(|z|-1)$. The factor $|z|-1$ is larger than 1, so the size grows at every step by at least this factor. It goes to infinity. For $|c|>2$ we have $z_1=c$, and it starts at once. $\blacksquare$
+So a computer can draw the set: repeat until $|z|>2$ or until your patience ends. The colours show how long it took.
+!fig {"t":"mandel","h":440,"w":560,"hh":380,"end":15,"seq":[{"x":-0.7435,"y":0.1314,"span":3.6,"t":1,"dur":0.1},{"x":-0.7435,"y":0.1314,"span":0.012,"t":2,"dur":12}]} | Black: in. Colours: how fast it runs away. Press Play to go 300 times deeper, into the valley between the heart and the disc.
+### Worked example 4: the big heart
+For which $c$ does $z_n$ settle at one value?
+Step 1. Fixed point: $z=z^2+c$. It attracts if $|2z|<1$, so $|z|<\tfrac12$.
+Step 2. The border is $z=\tfrac12e^{i\varphi}$, so $c=\tfrac12e^{i\varphi}-\tfrac14e^{2i\varphi}$. That is a heart-shaped curve, a cardioid.
+Step 3. On the real axis it runs from $c=-\tfrac34$ ($\varphi=\pi$) to $c=\tfrac14$ ($\varphi=0$).
+Step 4. The disc to its left, with centre $-1$ and radius $\tfrac14$, has the period 2. Every bud has its own period.
+!key It is the logistic map again. With $z=r(\tfrac12-x)$, the map $x\to rx(1-x)$ becomes $z\to z^2+c$ with $c=\tfrac r2-\tfrac{r^2}4$. Walk along the real axis from $\tfrac14$ to $-2$, and you pass all the doublings.
+## Julia sets
+Keep $c$ fixed instead, and ask which starts $z_0$ stay bounded. The border of that set is the **Julia set** of $c$. There is a different one for each point of the plane.
+!fig {"t":"mandel","h":420,"w":560,"hh":340,"julia":[-0.8,0.156],"at0":[0,0],"span":3.3} | The Julia set for $c=-0.8+0.156i$.
+!thm Fatou and Julia, 1918 | If $c$ is in the Mandelbrot set, its Julia set is in one piece. If not, it falls into infinitely many separate points, like dust.
+So the Mandelbrot set is a map: each place on it tells you what the Julia set of that $c$ looks like.
+!warn A picture from a computer can only prove that a point is out. Points that have not left after a thousand steps may still leave after a million.
+### Going deeper: what is known and what is not
+Benoît Mandelbrot saw the first good pictures in 1980. The little black islands seem to float on their own. But Adrien Douady and John Hubbard proved in 1982 that everything is connected, by threads too thin to see. In 1991 Mitsuhiro Shishikura proved that the border is so wild that its dimension is 2, as if it were a surface. Whether the border has any area is not known. Nor is it known if every thread leads where it seems to lead: the conjecture that the set is **locally connected**, for short MLC, has been open for more than forty years. All that from $z^2+c$.
+!exam For a dimension: count the copies $N$, find how many times smaller each is, $s$, and take $\tfrac{\ln N}{\ln s}$. Check that a line gives 1 and a square 2.
+>>>
+F: D=\frac{\ln N}{\ln s} :: N copies, each s times smaller
+F: z_{n+1}=z_n^2+c,\;z_0=0 :: Mandelbrot
+F: |z_n|>2\Rightarrow z_n\to\infty :: escape
+F: c=\tfrac r2-\tfrac{r^2}4 :: link to the logistic map
+W: Mixing up the two sets. Mandelbrot: $c$ changes, start 0. Julia: $c$ is fixed, the start changes.
+W: Turning the fraction for the dimension upside down.
+W: Saying that a black point is proved to be in the set.
+N: [1] A shape is made of 3 copies, each 2 times smaller. Find its dimension to 3 significant figures. = 1.58496 ~ 0.006
+N: [1] $c=-1$. Find $z_7$. = -1 ~ 0
+N: [2] $c=0.5$. After how many steps is $|z_n|>2$ for the first time ($z_1=0.5$)? = 5 ~ 0
+N: [2] The Koch curve starts with length 1. Find its length after 10 steps, to 3 significant figures. = 17.7577 ~ 0.06
+N: [2] A carpet: a square is cut into 9, and the middle one is removed, again and again. Find the dimension to 3 significant figures. = 1.89279 ~ 0.006
+N: [2] A carpet as above starts with area 1. Find its area after 5 steps, to 3 significant figures. = 0.554929 ~ 0.0006
+N: [2] $c=0.16$. Find the value at which $z_n$ settles. = 0.2 ~ 0.0005
+N: [3] $c=i$. Find $|z_{100}|$ to 3 significant figures. = 1.41421 ~ 0.006
+N: [3] $r=3$ in the logistic map belongs to which $c$? = -0.75 ~ 0.0005
+N: [3] $c=-1.3$. Find the product of the two values of its 2-cycle. = -0.3 ~ 0.0005
+N: [3] For which real $c$ is 0 on a cycle of period 3? Give 3 significant figures. = -1.75488 ~ 0.006
+C: [1] The Cantor set has | length $\tfrac13$ | two points | *length 0 and infinitely many points | no points | $\left(\tfrac23\right)^n\to0$.
+C: [1] $c=0$ is | *in the Mandelbrot set | outside | on its border | not allowed | $z_n=0$ for ever.
+C: [2] $z_5$ has $|z_5|=2.1$, and $|c|=1.5$. Then | nothing is known | *$z_n\to\infty$ | $z_n\to0$ | $z_n$ is periodic | It has passed the escape radius.
+C: [2] A shape needs 5 copies, each 3 times smaller. Its dimension is | below 1 | *between 1 and 2 | exactly 2 | above 2 | $3^1<5<3^2$.
+C: [2] The Julia set of $c=3$ | is a circle | is in one piece | *is dust | is empty | $c=3$ is outside the Mandelbrot set.
+X: [2] A shape has $n$ copies, each 3 times smaller. Find its dimension. (in n) = log(n)/log(3)
+X: [2] For real $c<\tfrac14$ find the fixed point of $z\to z^2+c$ that can attract. (in c) = (1-sqrt(1-4*c))/2
+Q: [3] Show that the real numbers $c>\tfrac14$ are not in the Mandelbrot set.
++ $z^2+c-z=(z-\tfrac12)^2+c-\tfrac14$ :: (z-1/2)^2|(z-\tfrac12)^2|(z-\frac12)^2|complete the square
++ so each step grows by at least $c-\tfrac14>0$ :: at least|c-1/4|c-\tfrac14|c-\frac14
++ no bound :: unbounded|infinity|\infty|no bound
+A: All $z_n$ are real. $z_{n+1}-z_n=z_n^2-z_n+c=(z_n-\tfrac12)^2+c-\tfrac14\ge c-\tfrac14>0$. So each step adds at least the fixed amount $c-\tfrac14$. The numbers grow beyond every bound, and $c$ is out.
+Q: [4] Show that $c$ is in the period-2 disc $|c+1|<\tfrac14$ exactly if $z\to z^2+c$ has an attracting cycle of period 2.
++ divides $(z^2+c)^2+c-z$ by $z^2-z+c$ :: divide|factor|z^2+z+c+1
++ cycle: $z^2+z+c+1=0$ :: z^2+z+c+1
++ product of the two values is $c+1$ :: product|pq|c+1
++ slope $4pq=4(c+1)$, size below 1 :: 4(c+1)|4pq|<1
+A: Points of period 2 solve $(z^2+c)^2+c=z$. The fixed points solve it too, so divide by $z^2-z+c$. What is left is $z^2+z+c+1=0$. Its two solutions $p,q$ are the cycle, and $pq=c+1$. One round multiplies an error by $f'(p)f'(q)=2p\cdot2q=4(c+1)$. The cycle attracts if $|4(c+1)|<1$, so if $|c+1|<\tfrac14$. That is a disc round $-1$ with radius $\tfrac14$.
+Q: [4] Koch's snowflake starts with an equilateral triangle of area 1, and every side becomes a Koch curve on the outside. Find its area.
++ step $n$ adds $3\cdot4^{n-1}$ triangles :: 3\cdot4^{n-1}|4^{n-1}|4^(n-1)|number of sides
++ each of area $\tfrac1{9^n}$ :: 1/9|\frac1{9^n}|9^n
++ geometric series with ratio $\tfrac49$ :: 4/9|\frac49|\tfrac49|geometric
++ area $\tfrac85$ :: 8/5|\frac85|\tfrac85|1.6
+A: Before step $n$ there are $3\cdot4^{n-1}$ sides. Each gets a new triangle of a third of the side, compared with $3^{-n}$ of the first side, so of area $\tfrac1{9^n}$. Step $n$ adds $\tfrac{3\cdot4^{n-1}}{9^n}=\tfrac13\left(\tfrac49\right)^{n-1}$. Together $1+\tfrac13\cdot\tfrac1{1-4/9}=1+\tfrac13\cdot\tfrac95=\tfrac85$. A finite area inside an infinitely long border.
+
+== de-4-1
+S: In 1807 Joseph Fourier claimed that any curve can be built from sine waves, even one with corners and jumps. The best mathematicians of Paris did not believe him. Today your phone does it thousands of times a second.
+<<<
+## Waves that fit
+The functions $\sin x,\sin2x,\sin3x,\dots$ and $1,\cos x,\cos2x,\dots$ all fit into the interval from $-\pi$ to $\pi$. They have the period $2\pi$.
+!def Fourier series | $f(x)=\dfrac{a_0}2+\displaystyle\sum_{n=1}^\infty\big(a_n\cos nx+b_n\sin nx\big)$. The numbers $a_n,b_n$ say how much of each wave is in $f$.
+!fig {"t":"fourier","h":400,"w":550,"hh":250,"wave":"square","parts":1,"seq":[{"n":1},{"n":3,"t":2},{"n":5,"t":4},{"n":9,"t":6},{"n":25,"t":8}]} | A square wave from 1, 2, 3, 5 and 13 sine waves.
+How do you find out how much of $\sin3x$ is in $f$? In linear algebra you would take the dot product with that direction. Here too. The dot product of two functions is $\int_{-\pi}^\pi f(x)g(x)\,dx$.
+!thm The waves are at right angles | $\int_{-\pi}^\pi\sin mx\sin nx\,dx=0$ for $m\ne n$, and $=\pi$ for $m=n\ge1$. The same holds for cosines, and a sine with a cosine always gives 0.
+### Why it is true: turn the product into a sum
+$\sin mx\sin nx=\tfrac12\big(\cos(m-n)x-\cos(m+n)x\big)$. Over a full period every cosine wave has the integral 0. Only for $m=n$ is the first one not a wave but the constant 1, and gives $\tfrac12\cdot2\pi=\pi$. The other cases work the same way. $\blacksquare$
+So multiply $f$ by $\sin nx$ and integrate. All the other terms vanish, and
+$$b_n=\frac1\pi\int_{-\pi}^\pi f(x)\sin nx\,dx,\qquad a_n=\frac1\pi\int_{-\pi}^\pi f(x)\cos nx\,dx.$$
+!key If $f$ is odd, all $a_n=0$. If $f$ is even, all $b_n=0$. Look first, then calculate.
+### Worked example 1: the square wave
+$f(x)=1$ for $0<x<\pi$ and $-1$ for $-\pi<x<0$.
+Step 1. $f$ is odd, so only sines.
+Step 2. $b_n=\frac2\pi\int_0^\pi\sin nx\,dx=\frac2{\pi n}(1-\cos n\pi)$.
+Step 3. For even $n$ this is 0. For odd $n$ it is $\frac4{\pi n}$.
+Step 4. $f(x)=\frac4\pi\left(\sin x+\frac{\sin3x}3+\frac{\sin5x}5+\cdots\right)$.
+### Worked example 2: a present
+Put $x=\tfrac\pi2$ into it.
+Step 1. $f\left(\tfrac\pi2\right)=1$, and the sines are $1,-1,1,\dots$
+Step 2. $1=\frac4\pi\left(1-\tfrac13+\tfrac15-\tfrac17+\cdots\right)$, so $1-\tfrac13+\tfrac15-\cdots=\tfrac\pi4$.
+!lab waves
+## Does it really work?
+!thm Dirichlet | If $f$ has period $2\pi$ and is smooth except for finitely many jumps and corners in each period, the series gives $f(x)$ wherever $f$ is continuous. At a jump it gives the middle of the two sides.
+!warn Near a jump the sum overshoots by about 9 per cent of the jump, however many waves you take. The spike only gets thinner. This is the **Gibbs phenomenon**.
+How fast do the coefficients shrink? With a jump, like $\tfrac1n$. With a corner only, like $\tfrac1{n^2}$. The smoother the curve, the fewer waves you need.
+### Worked example 3: a sawtooth
+$f(x)=x$ for $-\pi<x<\pi$, then repeated.
+Step 1. Odd again. $b_n=\frac2\pi\int_0^\pi x\sin nx\,dx$.
+Step 2. By parts: $\int_0^\pi x\sin nx\,dx=\left[-\tfrac{x\cos nx}n\right]_0^\pi+0=-\tfrac{\pi\cos n\pi}n$.
+Step 3. $b_n=\frac{2(-1)^{n+1}}n$: $x=2\left(\sin x-\tfrac{\sin2x}2+\tfrac{\sin3x}3-\cdots\right)$.
+!thm Parseval | $\frac1\pi\int_{-\pi}^\pi f(x)^2\,dx=\frac{a_0^2}2+\sum(a_n^2+b_n^2)$. It is Pythagoras: the square of the length is the sum of the squares of the parts.
+### Worked example 4: Euler's famous sum
+Use Parseval for $f(x)=x$.
+Step 1. Left: $\frac1\pi\cdot\frac{2\pi^3}3=\frac{2\pi^2}3$.
+Step 2. Right: $\sum\frac4{n^2}$.
+Step 3. So $1+\tfrac14+\tfrac19+\tfrac1{16}+\cdots=\frac{\pi^2}6$. Euler found this in 1734, on another way.
+!fig {"t":"fourier","h":380,"w":550,"hh":250,"wave":"square","n":7,"circles":1,"turns":1.6} | The same sum as wheels on wheels. Each wheel turns a whole number of times as fast as the first. The height of the last point draws the wave.
+### Going deeper: circles can draw anything
+With Euler's formula the series becomes shorter: $f(t)=\sum_{n=-\infty}^\infty c_ne^{int}$ with $c_n=\frac1{2\pi}\int_{-\pi}^\pi f(t)e^{-int}\,dt$. Each term is an arrow that turns at the speed $n$. If $f(t)$ is a complex number, it moves about in the plane, and the sum of the turning arrows can draw any closed curve: a hand, a face, your signature. The old astronomers explained the planets with circles on circles. They were not wrong. They had found a tool that can describe any periodic motion at all, and so it explained nothing.
+!exam Say "odd" or "even" first, and you save half the work. Remember $\cos n\pi=(-1)^n$.
+>>>
+F: b_n=\frac1\pi\int_{-\pi}^\pi f(x)\sin nx\,dx :: how much of $\sin nx$
+F: a_n=\frac1\pi\int_{-\pi}^\pi f(x)\cos nx\,dx :: how much of $\cos nx$
+F: \cos n\pi=(-1)^n :: used every time
+F: \frac1\pi\int f^2=\frac{a_0^2}2+\sum(a_n^2+b_n^2) :: Parseval
+W: Forgetting the $\tfrac12$ in $\tfrac{a_0}2$.
+W: Integrating a function with a jump as if it were one formula. Cut the integral at the jump.
+W: Expecting the value of $f$ at a jump. The series gives the middle.
+N: [1] Find $\int_{-\pi}^\pi\sin2x\sin5x\,dx$. = 0 ~ 0
+N: [1] $f(x)=3+2\cos x-5\sin4x$. Find $b_4$. = -5 ~ 0
+N: [1] $f(x)=3+2\cos x-5\sin4x$. Find $a_0$ (with $\tfrac{a_0}2$ in the series). = 6 ~ 0
+N: [2] For the square wave with values $\pm1$, find $b_3$ to 3 significant figures. = 0.424413 ~ 0.0006
+N: [2] A square wave with values 0 (left) and 10 (right of 0). What does its series give at $x=0$? = 5 ~ 0
+N: [2] $f(x)=x$ on $(-\pi,\pi)$. Find $b_4$. = -0.5 ~ 0.0005
+N: [2] $f(x)=x^2$ on $(-\pi,\pi)$. Find $a_0$ to 3 significant figures. = 6.57974 ~ 0.006
+N: [2] $f(x)=x^2$ on $(-\pi,\pi)$. Find $a_3$ to 3 significant figures. = -0.444444 ~ 0.0006
+N: [3] $f(x)=|x|$ on $(-\pi,\pi)$. Find $a_1$ to 3 significant figures. = -1.27324 ~ 0.006
+N: [3] Use Parseval for $f(x)=2\sin x+3\cos2x$: find $\frac1\pi\int_{-\pi}^\pi f^2\,dx$. = 13 ~ 0
+N: [3] Use $\sum\tfrac1{n^2}=\tfrac{\pi^2}6$ to find $1+\tfrac19+\tfrac1{25}+\tfrac1{49}+\cdots$ to 4 significant figures. = 1.2337 ~ 0.0006
+C: [1] The Fourier series of an even function contains | only sines | *only cosines and a constant | both | only odd $n$ | An even function times a sine has the integral 0.
+C: [1] The coefficients of a function shrink like $\tfrac1n$. It probably has | *a jump | a corner but no jump | only smooth places | no period | A corner gives $\tfrac1{n^2}$.
+C: [2] You take 1000 instead of 10 terms of the square wave. The overshoot at the jump | vanishes | becomes 100 times lower | *stays about as high, but thinner | grows | Gibbs.
+C: [2] $f$ has a period $2\pi$ and $f(x+\pi)=-f(x)$. Its series has | no sines | *only odd $n$ | only even $n$ | only a constant | Waves with even $n$ do not change when moved by $\pi$.
+C: [2] You add 5 to $f$. Which coefficients change? | all | all $b_n$ | *only $a_0$ | none | It is a constant, and that is the wave with $n=0$.
+X: [2] $f(x)=x$ for $-\pi<x<\pi$. Find $b_n$ for odd $n$. (in n) = 2/n
+X: [2] Write $\sin^2x$ as a finite Fourier series. = 1/2-cos(2*x)/2
+Q: [3] Prove that $\int_{-\pi}^\pi\sin mx\cos nx\,dx=0$ for all whole $m$ and $n$, without calculating an integral.
++ $\sin mx$ is odd, $\cos nx$ is even :: odd|even
++ the product is odd :: product is odd|odd function|odd times even
++ integral over a symmetric interval is 0 :: symmetric|cancel|=0|is 0
+A: $\sin mx$ is odd and $\cos nx$ is even, so the product is odd. The interval from $-\pi$ to $\pi$ is symmetric about 0. For every piece on the right there is one on the left with the opposite sign, and they cancel. The integral is 0.
+Q: [4] Find the Fourier series of $f(x)=x^2$ on $(-\pi,\pi)$, and use it at $x=\pi$ to find $\sum\tfrac1{n^2}$.
++ $a_0=\tfrac{2\pi^2}3$, no sines :: 2\pi^2/3|\frac{2\pi^2}3|\tfrac{2\pi^2}3|\pi^2/3|\tfrac{\pi^2}3|\frac{\pi^2}3
++ $a_n=\tfrac{4(-1)^n}{n^2}$ :: 4(-1)^n|\frac{4(-1)^n}{n^2}|4/n^2
++ at $\pi$: $\pi^2=\tfrac{\pi^2}3+\sum\tfrac4{n^2}$ :: x=\pi|\pi^2=
++ $\tfrac{\pi^2}6$ :: \pi^2/6|\frac{\pi^2}6|\tfrac{\pi^2}6
+A: $f$ is even, so $b_n=0$. $a_0=\frac2\pi\int_0^\pi x^2\,dx=\tfrac{2\pi^2}3$. By parts twice, $a_n=\frac2\pi\int_0^\pi x^2\cos nx\,dx=\frac2\pi\cdot\frac{2\pi\cos n\pi}{n^2}=\frac{4(-1)^n}{n^2}$. So $x^2=\tfrac{\pi^2}3+\sum\frac{4(-1)^n}{n^2}\cos nx$. The repeated function is continuous at $x=\pi$, and there $\cos n\pi=(-1)^n$: $\pi^2=\tfrac{\pi^2}3+4\sum\frac1{n^2}$. Hence $\sum\frac1{n^2}=\frac14\cdot\frac{2\pi^2}3=\frac{\pi^2}6$.
+Q: [4] Among all sums $S=\sum_{n=1}^Nc_n\sin nx$, which is nearest to an odd function $f$, if you measure the distance by $\int_{-\pi}^\pi(f-S)^2\,dx$?
++ expands: $\int f^2-2\sum c_n\int f\sin nx+\pi\sum c_n^2$ :: expand|\int f^2|-2
++ uses right angles :: orthogonal|right angle|other products vanish|\pi\sum
++ completes the square: $\pi\sum(c_n-b_n)^2$ :: (c_n-b_n)^2|complet|square|derivative
++ best for $c_n=b_n$ :: c_n=b_n|Fourier coefficients
+A: Multiply out. The products of different sines vanish, so the distance is $\int f^2-2\pi\sum c_nb_n+\pi\sum c_n^2=\int f^2-\pi\sum b_n^2+\pi\sum(c_n-b_n)^2$. Only the last sum depends on our choice, and it is smallest, 0, when $c_n=b_n$ for all $n$. The Fourier coefficients give the best possible fit. And if you add more waves later, you need not change the old ones. It is the projection from linear algebra: the nearest point is found by dropping a perpendicular.
+
+== de-4-2
+S: Hold one end of a metal spoon in hot tea, and after a while the other end is warm. Heat flows from hot to cold, and it flows fastest where the difference is greatest. That one sentence is an equation, and Fourier invented his waves to solve it.
+<<<
+## Hills sink, valleys fill
+Let $u(x,t)$ be the temperature at the place $x$ of a thin rod at the time $t$.
+!def Heat equation | $\dfrac{\partial u}{\partial t}=k\,\dfrac{\partial^2u}{\partial x^2}$. The constant $k$ tells how easily heat moves in the material.
+Read it like this. The second derivative measures how the curve bends. On top of a hill it is negative, so the temperature falls there. In a valley it is positive, so it rises. Where the curve is straight, nothing changes. In other words, each point moves towards the average of its neighbours.
+!fig {"t":"heat","h":420,"w":540,"hh":260,"from":"two","T":0.05,"dur":9} | Two warm patches in a rod whose ends are kept at 0. Dashed: the beginning.
+### Why it is true: count the heat in a short piece
+Heat flows through a point at the rate $-K\,u_x$, from hot to cold. Into a short piece from $x$ to $x+h$ flows $-Ku_x(x)$, and out flows $-Ku_x(x+h)$. What stays is $K\big(u_x(x+h)-u_x(x)\big)\approx Kh\,u_{xx}$. This warms the piece, whose mass is proportional to $h$. So $u_t$ is a constant times $u_{xx}$. $\blacksquare$
+## One wave at a time
+Take a rod from $0$ to $L$ with both ends kept at 0: $u(0,t)=u(L,t)=0$. Look for solutions that only change their height: $u=X(x)\,T(t)$.
+### Worked example 1: separate
+Step 1. $XT'=kX''T$, so $\frac{T'}{kT}=\frac{X''}X$. The left side depends only on $t$, the right only on $x$. So both are the same constant, $-\lambda$.
+Step 2. $X''=-\lambda X$ with $X(0)=X(L)=0$ gives $X=\sin\tfrac{n\pi x}L$ and $\lambda=\left(\tfrac{n\pi}L\right)^2$ for $n=1,2,3,\dots$
+Step 3. $T'=-k\lambda T$ gives $T=e^{-k(n\pi/L)^2t}$.
+!thm The solution | $u(x,t)=\displaystyle\sum_{n=1}^\infty b_n\sin\frac{n\pi x}L\;e^{-k(n\pi/L)^2t}$, where $b_n=\frac2L\int_0^Lu(x,0)\sin\frac{n\pi x}L\,dx$.
+!key Wave number $n$ dies $n^2$ times as fast as the first. So corners and small wiggles vanish almost at once, and in the end only one smooth hill is left.
+!lab rod
+### Worked example 2: two waves
+$L=\pi$, $k=1$, and at the beginning $u=3\sin x+2\sin4x$.
+Step 1. No integrals needed: $b_1=3$, $b_4=2$.
+Step 2. $u=3e^{-t}\sin x+2e^{-16t}\sin4x$.
+Step 3. At $t=0.2$ the first has 82 per cent of its height left, and the other 4 per cent.
+### Worked example 3: how long does it take?
+An iron rod has $k\approx0.23$ cm² per second. How long until the first wave in a rod of 20 cm has halved?
+Step 1. $k\left(\tfrac\pi L\right)^2=0.23\cdot0.02467=0.00567$ per second.
+Step 2. $t=\frac{\ln2}{0.00567}\approx122$ s. Two minutes.
+Step 3. A rod twice as long needs four times as long. Size counts squared. That is why a big roast needs so much more time than a small one, and why an elephant hardly cools at night.
+## Where it ends
+!def Steady state | A temperature with $u_t=0$, so $u_{xx}=0$: a straight line.
+### Worked example 4: ends at different temperatures
+The ends are kept at 20° and 80°, the rod has length 3, and at first it is 20° everywhere.
+Step 1. Steady state: $s(x)=20+20x$.
+Step 2. Put $u=s+v$. Then $v$ solves the heat equation with both ends at 0, and begins as $-20x$.
+Step 3. So $v$ dies out wave by wave, and $u\to s$. A hard problem has become the one we know.
+!warn You cannot run it backwards. Going back, wave $n$ grows like $e^{+n^2t}$. The smallest error in a high wave explodes. From lukewarm tea nobody can calculate where the ice cube was. Here the equations of physics know the direction of time.
+### Going deeper: the heat kernel and the drunkard
+On an endless rod, put all the heat in one point. The solution is a bell curve
+$$u(x,t)=\frac1{\sqrt{4\pi kt}}\,e^{-x^2/4kt}.$$
+Its width is $\sqrt{2kt}$: four times the time, twice the width. It is the same bell as in the central limit theorem, and that is no accident. Heat is carried by countless atoms that are pushed left and right at random. Each of them walks like the drunkard in the Probability course, and $u$ is the share that has arrived at $x$. In 1905 Albert Einstein used exactly this to show from grains of dust in water that atoms are real. And bankers use the same equation, with money in the place of heat, to put a price on options.
+!exam First make the ends 0 by taking away the steady state. Then read off or work out the $b_n$. Write down only then the exponentials.
+>>>
+F: u_t=k\,u_{xx} :: heat equation
+F: u=\sum b_n\sin\tfrac{n\pi x}Le^{-k(n\pi/L)^2t} :: ends kept at 0
+F: b_n=\tfrac2L\int_0^Lu(x,0)\sin\tfrac{n\pi x}L\,dx :: from the start
+F: \sqrt{2kt} :: how far heat spreads
+W: Forgetting the square in $n^2$. The third wave dies nine times as fast.
+W: Using the sine series when the ends are not at 0. Take away the steady state first.
+W: Thinking that a rod twice as long needs twice the time.
+N: [1] The ends of a rod of length 5 are kept at 10° and 60°. Find the steady temperature at $x=2$. = 30 ~ 0
+N: [1] $u=e^{-4t}\sin2x$ solves $u_t=ku_{xx}$. Find $k$. = 1 ~ 0
+N: [2] $u=e^{-18t}\sin3x$ solves $u_t=ku_{xx}$. Find $k$. = 2 ~ 0
+N: [2] $L=\pi$, $k=1$, $u(x,0)=5\sin x$. Find $u$ in the middle at $t=1$, to 3 significant figures. = 1.8394 ~ 0.006
+N: [2] $L=\pi$, $k=1$, $u(x,0)=3\sin x+2\sin3x$. Find $u$ in the middle at $t=0.1$, to 3 significant figures. = 1.90137 ~ 0.006
+N: [2] A potato is ready in 20 minutes. How many minutes does one of twice the size (in every direction) need? = 80 ~ 0
+N: [2] $u_t=u_{xx}$, and at one moment $u=x^3-6x$. Find $u_t$ at $x=2$. = 12 ~ 0
+N: [2] A rod of length 1 has $u(x,0)=1$, ends at 0. Find $b_1$ to 3 significant figures. = 1.27324 ~ 0.006
+N: [3] A rod with $L=1$, $k=1$, $u(x,0)=1$ and ends at 0. Find $u$ in the middle at $t=0.1$, to 3 significant figures. = 0.474486 ~ 0.0006
+N: [3] The first wave has halved after 10 minutes. After how many minutes has the second wave halved? = 2.5 ~ 0.0005
+N: [3] Heat spreads $\sqrt{2kt}$. In 1 hour it goes 6 cm deep into the ground. How many hours for 60 cm? = 100 ~ 0
+C: [1] At a point where $u$ has a maximum in $x$, the temperature | rises | *falls or stays | stays | jumps | There $u_{xx}\le0$.
+C: [1] After a long time, a rod with both ends at 0 looks like | a straight line at the average | *one low sine hill | its beginning, only lower | a step | The first wave lives longest.
+C: [2] The ends of the rod are insulated, so no heat gets out. In the end the temperature is | 0 | *the average of the start | the maximum of the start | a straight line with a slope | The heat stays in the rod and spreads evenly.
+C: [2] A step in the temperature has, a moment later, | a smaller step | a corner | *become smooth | moved | High waves die at once.
+C: [2] Why can you not calculate the past from the present temperature? | The equation has no solution | *Small errors in high waves grow without limit | Heat is lost | $k$ is not known | Backwards the factor is $e^{+n^2t}$.
+X: [2] $L=\pi$, $k=1$, start $u=\sin2x$. Find $u$ in the place $x=\tfrac\pi4$. (in t) = exp(-4*t)
+X: [2] A rod from 0 to 4 has the ends at 100 and 20. Find the steady temperature. = 100-20*x
+Q: [3] A rod has both ends insulated: $u_x=0$ at $0$ and at $L$. Show that its total heat $H=\int_0^Lu\,dx$ never changes.
++ $H'=\int_0^Lu_t\,dx$ :: \int|u_t|differentiat
++ $=k\int u_{xx}\,dx=k[u_x]_0^L$ :: u_{xx}|[u_x]|u_x(L)
++ $=0$ :: =0|zero|constant
+A: $H'=\int_0^Lu_t\,dx=k\int_0^Lu_{xx}\,dx=k\big(u_x(L,t)-u_x(0,t)\big)=0$. No heat gets through the ends, so the total stays the same.
+Q: [4] Show that the heat equation on $[0,L]$ with both ends at 0 has only one solution for a given start. Use $E=\int_0^Lw^2\,dx$ for the difference $w$ of two solutions.
++ $w$ solves the equation, with start 0 and ends 0 :: difference|w=|start 0|zero
++ $E'=2k\int ww_{xx}\,dx$ :: 2k|ww_{xx}|w w_{xx}|E'
++ by parts $=-2k\int w_x^2\,dx\le0$ :: by parts|-2k|w_x^2
++ $E(0)=0$ and $E\ge0$, so $E=0$ :: E(0)=0|E=0|w=0
+A: Let $w$ be the difference of two solutions. It solves the heat equation, begins at 0, and is 0 at both ends. $E'=\int2ww_t\,dx=2k\int_0^Lww_{xx}\,dx$. Integrate by parts: the ends give 0, and $E'=-2k\int_0^Lw_x^2\,dx\le0$. So $E$ never grows. It begins at 0 and can never be negative, so it is 0 for ever. Hence $w=0$ and the two solutions are the same.
+Q: [4] In the ground the temperature at the surface swings like $\cos\omega t$ through the year. Try $u=e^{-ax}\cos(\omega t-ax)$ for the depth $x$, find $a$, and explain why a wine cellar is warmest in winter.
++ works out $u_t$ and $u_{xx}$ :: u_t|u_{xx}
++ $u_{xx}=2a^2e^{-ax}\cdot(-\sin(\omega t-ax))$ :: 2a^2
++ $a=\sqrt{\tfrac\omega{2k}}$ :: \sqrt{\tfrac\omega{2k}}|\sqrt{\frac\omega{2k}}|sqrt(w/(2k))|\omega/(2k)|\omega/2k|\omega=2ka^2
++ delay $ax$: at $ax=\pi$ half a year late :: delay|late|half a year|behind|phase
+A: Let $\varphi=\omega t-ax$. Then $u_t=-\omega e^{-ax}\sin\varphi$. Differentiating by $x$ twice, $u_x=e^{-ax}(-a\cos\varphi+a\sin\varphi)$ and $u_{xx}=-2a^2e^{-ax}\sin\varphi$. So $u_t=ku_{xx}$ holds if $\omega=2ka^2$, and $a=\sqrt{\tfrac\omega{2k}}$. Deeper down the swing is weaker by $e^{-ax}$, and it is late by the angle $ax$. At the depth with $ax=\pi$ it is half a year late, so it is warmest there in winter. The swing is then only $e^{-\pi}\approx4$ per cent of the one at the surface.
+
+== de-4-3
+S: Pluck a string in the middle and it sounds soft. Pluck it near the end and it sounds sharp. It is the same string and the same note. What changes is the mixture of waves inside, and now you have everything you need to work it out.
+<<<
+## A string pulls itself straight
+Let $u(x,t)$ be how far the string is from its resting place at $x$. Where it bends, its two sides pull it towards the straight line. The force is proportional to $u_{xx}$. But a force does not make a speed, as with heat. It makes an acceleration.
+!def Wave equation | $\dfrac{\partial^2u}{\partial t^2}=c^2\,\dfrac{\partial^2u}{\partial x^2}$, with $c=\sqrt{\tfrac{\text{tension}}{\text{mass per length}}}$.
+!thm d'Alembert, 1747 | Every solution is $u=F(x-ct)+G(x+ct)$: one shape runs to the right, one to the left, both with the speed $c$, and neither changes.
+### Why it is true: walk along with it
+Let $\xi=x-ct$ and $\eta=x+ct$. The chain rule turns $u_{tt}-c^2u_{xx}$ into $-4c^2u_{\xi\eta}$. So $u_{\xi\eta}=0$: the derivative by $\xi$ does not depend on $\eta$. Hence $u=F(\xi)+G(\eta)$. $\blacksquare$
+### Worked example 1: let go
+An endless string is pulled into the shape $f(x)$ and let go from rest.
+Step 1. $u(x,0)=F+G=f$, and $u_t(x,0)=-cF'+cG'=0$, so $F=G$ up to a constant.
+Step 2. $u=\tfrac12f(x-ct)+\tfrac12f(x+ct)$. The hill splits into two of half the height, and they run apart.
+## A string with two ends
+Now fix the ends: $u(0,t)=u(L,t)=0$. As with heat, try $u=X(x)T(t)$. The places give $X=\sin\tfrac{n\pi x}L$ again. But the times now give $T''=-\left(\tfrac{n\pi c}L\right)^2T$: they swing.
+!def Standing waves | $\sin\dfrac{n\pi x}L\cos\dfrac{n\pi ct}L$ has the frequency $f_n=\dfrac{nc}{2L}$. The first is the note you hear, the others are its **overtones**.
+!fig {"t":"string","h":360,"w":540,"amp":110,"modes":[[3,1]],"nodes":1} | The third wave. Two points between the ends never move: the nodes.
+!key The frequencies are $1,2,3,\dots$ times the first one. That is why a string sounds like a note and not like a noise.
+### Worked example 2: a guitar
+The high E string is 65 cm long and sounds at 330 Hz.
+Step 1. $c=2Lf_1=1.3\cdot330=429$ m/s.
+Step 2. Press it at the twelfth fret: half the length, 660 Hz, an octave higher.
+Step 3. To raise the open note by an octave with the pegs, $c$ must double, and the tension must be four times as large. The string would break.
+### Worked example 3: where you pluck
+Pull the string at the place $pL$ up by the height 1 and let go. The start is a triangle.
+Step 1. $b_n=\frac2L\int_0^Lu(x,0)\sin\tfrac{n\pi x}L\,dx=\frac{2\sin(n\pi p)}{n^2\pi^2p(1-p)}$.
+Step 2. In the middle, $p=\tfrac12$: all even waves are missing, as $\sin(n\tfrac\pi2)=0$. Soft and hollow.
+Step 3. Near the end, for example $p=0.1$, the waves up to number 9 are all there, and strong. Bright and sharp.
+!fig {"t":"string","h":380,"w":540,"amp":120,"pluck":0.25,"speed":1.6} | A string pulled at a quarter of its length and let go. It does not swing like a sine. A flat piece runs through it.
+!fig {"t":"fourier","h":340,"w":540,"hh":210,"wave":"tri","parts":1,"n":7} | The triangle of a string pulled in the middle, from its first waves: 1, 3, 5 and 7. The even ones are missing.
+## Drums
+A drum has two directions: $u_{tt}=c^2(u_{xx}+u_{yy})$. For a round drum, separate in polar coordinates. Round the circle you get $\cos m\theta$. From the middle to the edge you get a new function, the **Bessel function** $J_m$, which looks like a cosine that dies out.
+!fig {"t":"drum","h":420,"s":200,"m":1,"n":1,"yaw":1.1,"end":3.98} | One of the ways a round drum can swing. One half goes up while the other goes down. The line between them never moves.
+### Worked example 4: why a drum has no clear note
+The frequencies are proportional to the zeros of $J_m$: $2.405$, $3.832$, $5.136$, $5.520,\dots$
+Step 1. Compare with the first: $1$, $1.59$, $2.14$, $2.30$.
+Step 2. These are not whole numbers. The ear cannot put them together as one note.
+Step 3. It is the shape that decides. A string is a line, and its waves fit in whole numbers. A disc has no such luck.
+!warn The waves of a string with fixed ends must be 0 at the ends. In a flute with two open ends, the pressure behaves like that. In a clarinet, closed at one end, only the odd overtones fit, and it sounds an octave lower than a flute of the same length.
+### Going deeper: can you hear the shape of a drum?
+If you know all the frequencies of a drum, do you know its shape? Mark Kac asked this in 1966. Hermann Weyl had shown in 1911 that you can hear the area: the number of frequencies up to $f$ grows like $\tfrac{\pi\cdot\text{area}}{c^2}f^2$. You can hear the length of the edge too. But not everything. In 1992 Carolyn Gordon, David Webb and Scott Wolpert found two different shapes, each with eight corners, which have exactly the same frequencies. Two drums that no ear could ever tell apart. The same mathematics tells physicists the colours of atoms: an atom is a kind of drum, and its light is its sound.
+!exam Heat: $e^{-n^2\dots t}$, everything dies. Wave: $\cos(n\dots t)$, everything goes on. The places have the same sines in both.
+>>>
+F: u_{tt}=c^2u_{xx} :: wave equation
+F: u=F(x-ct)+G(x+ct) :: d'Alembert
+F: f_n=\frac{nc}{2L} :: frequencies of a string
+F: b_n=\frac{2\sin(n\pi p)}{n^2\pi^2p(1-p)} :: plucked at $pL$, height 1
+W: Taking $c$ for the speed of a point of the string. It is the speed of the shape.
+W: Forgetting that four times the tension gives only twice the frequency.
+W: Mixing up nodes and overtones: wave number $n$ has $n-1$ nodes between the ends.
+N: [1] $u_{tt}=9u_{xx}$. Find the speed of the waves. = 3 ~ 0
+N: [1] A string of 0.5 m has $c=200$ m/s. Find its first frequency in Hz. = 200 ~ 0
+N: [1] How many nodes between the ends has the fifth wave of a string? = 4 ~ 0
+N: [2] A string sounds at 220 Hz. You shorten it to two thirds of its length. Find the new frequency in Hz. = 330 ~ 0
+N: [2] A string sounds at 200 Hz. The tension becomes 1.44 times as large. Find the new frequency in Hz. = 240 ~ 0
+N: [2] A tension of 80 N and a mass of 0.002 kg per metre. Find $c$ in m/s. = 200 ~ 0
+N: [2] $u=\sin3x\cos12t$ solves $u_{tt}=c^2u_{xx}$. Find the positive $c$. = 4 ~ 0
+N: [3] A string is plucked in the middle. Find $|b_3|:|b_1|$ to 3 significant figures. = 0.111111 ~ 0.0006
+N: [3] A string is plucked at $\tfrac15$ of its length. Which is the first overtone number $n$ that is missing? = 5 ~ 0
+N: [3] The first frequency of a drum is 100 Hz. Find the next one in Hz, using the zeros 2.405 and 3.832. Give 3 significant figures. = 159.335 ~ 0.6
+N: [3] A string with $L=1$ and $c=2$ is let go. After which time does it have its first shape again? = 1 ~ 0
+C: [1] A wave $F(x-ct)$ with $c>0$ moves | left | *right | up | not at all | To see the same value, $x$ must grow with $t$.
+C: [1] Pressing a guitar string makes it shorter, and the note | *higher | lower | louder | the same | $f_1=\tfrac c{2L}$.
+C: [2] Which sound has only the odd overtones? | A string plucked near the end | *A string plucked in the middle | A flute | Every string | $\sin\tfrac{n\pi}2=0$ for even $n$.
+C: [2] Two hills meet on a string, one from each side. Afterwards | they have destroyed each other | they bounce back | *each goes on as if nothing had happened | they stay together | The equation is linear, so solutions add.
+C: [2] You touch a swinging string lightly in the middle. You then hear | nothing | the first wave | *only the waves with even $n$ | only the odd ones | These have a node there.
+X: [2] $L=\pi$, $c=1$, start $u=\sin2x$ from rest. Find $u$ at $x=\tfrac\pi4$. (in t) = cos(2*t)
+X: [2] A string of length 1 has the wave speed $c$. Find the frequency of its third wave. (in c) = 3*c/2
+Q: [3] Show that every string with fixed ends, let go from rest, comes back to its first shape after the time $\tfrac{2L}c$.
++ $u=\sum b_n\sin\tfrac{n\pi x}L\cos\tfrac{n\pi ct}L$ :: \sum|sum|series
++ at $t=\tfrac{2L}c$: $\cos2\pi n=1$ :: cos(2|\cos2\pi n|\cos 2\pi n|2\pi n
++ all waves are back :: all|every|back
+A: $u=\sum b_n\sin\tfrac{n\pi x}L\cos\tfrac{n\pi ct}L$. At $t=\tfrac{2L}c$ every cosine is $\cos2\pi n=1$. So all the waves are back at the beginning at the same moment, and with them the string. It works because all frequencies are whole multiples of the first. For a drum it is not so.
+Q: [4] Show that the energy $E=\tfrac12\int_0^L(u_t^2+c^2u_x^2)\,dx$ of a string with fixed ends is constant.
++ $E'=\int(u_tu_{tt}+c^2u_xu_{xt})\,dx$ :: u_tu_{tt}|u_t u_{tt}|E'|u_{xt}
++ puts in $u_{tt}=c^2u_{xx}$ :: c^2u_{xx}|wave equation
++ $=c^2[u_xu_t]_0^L$ :: [u_xu_t]|[u_x u_t]|product rule|by parts
++ $u_t=0$ at the ends :: ends|u_t=0|fixed
+A: $E'=\int_0^L(u_tu_{tt}+c^2u_xu_{xt})\,dx$. Put in $u_{tt}=c^2u_{xx}$: $E'=c^2\int_0^L(u_tu_{xx}+u_xu_{xt})\,dx=c^2\int_0^L\frac{\partial}{\partial x}(u_xu_t)\,dx=c^2[u_xu_t]_0^L$. The ends do not move, so $u_t=0$ there, and $E'=0$. A real string gets quieter only because it moves the air and rubs at its ends.
+Q: [4] A square drum has side 1 and the wave speed $c$. Find its waves and frequencies, and show that some frequencies belong to two different waves.
++ $\sin m\pi x\sin n\pi y$ :: \sin m\pi x|sin(m|product of sines
++ $f=\tfrac c2\sqrt{m^2+n^2}$ :: \sqrt{m^2+n^2}|sqrt(m^2+n^2)|m^2+n^2
++ $(1,2)$ and $(2,1)$ have the same frequency :: (1,2)|(2,1)|swap|m\ne n
+A: Try $u=\sin m\pi x\,\sin n\pi y\,T(t)$, which is 0 on all four edges. Then $T''=-c^2\pi^2(m^2+n^2)T$, so $T$ swings with the frequency $f=\tfrac c2\sqrt{m^2+n^2}$. Swap $m$ and $n$: the waves $(1,2)$ and $(2,1)$ are different, but have the same frequency $\tfrac c2\sqrt5$. So has every mixture of the two, which is why sand on a square plate makes so many different patterns. Even $(1,7)$ and $(5,5)$ agree, since $1+49=25+25$.

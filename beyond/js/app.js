@@ -5,7 +5,7 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const FRESH_HOME = '../', VER = 'b4', SUBJECT = 'Beyond';
+  const FRESH_HOME = '../', VER = 'b5', SUBJECT = 'Beyond';
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const view = $('#view'), bar = $('#bar');
   let filmsP = Promise.resolve(), IDX = null, ALL = [], BY = {}, STAGE = {}, TOPIC = {}, SEARCH = [], CUR = null, cleanups = [];
@@ -43,11 +43,11 @@
   }
   function inline(s) {
     if (!s) return ''; const math = [];
-    s = String(s).replace(/\$([^$]+)\$/g, (m, t) => { math.push(t); return '\u0001' + (math.length - 1) + '\u0002'; });
+    s = String(s).replace(/\$\$([^$]+)\$\$|\$([^$]+)\$/g, (m, d, t) => { math.push(d ? [d, true] : [t, false]); return '\u0001' + (math.length - 1) + '\u0002'; });
     s = esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?![*\w])/g, '$1<em>$2</em>').replace(/`([^`\n]+)`/g, '<code>$1</code>');
-    return s.replace(/\u0001(\d+)\u0002/g, (m, i) => tex(math[+i], false));
+    return s.replace(/\u0001(\d+)\u0002/g, (m, i) => tex(...math[+i]));
   }
-  const plain = s => String(s || '').replace(/\$([^$]+)\$/g, '$1').replace(/\*\*/g, '').replace(/\\(?:left|right)/g, '').replace(/\\[a-zA-Z]+/g, m => ({ '\\pi': 'π', '\\to': '→', '\\infty': '∞', '\\theta': 'θ', '\\varepsilon': 'ε', '\\epsilon': 'ε', '\\delta': 'δ' }[m] || ' ')).replace(/[{}_^]/g, '').replace(/\s+/g, ' ').trim();
+  const plain = s => String(s || '').replace(/\$\$?([^$]+)\$\$?/g, '$1').replace(/\*\*/g, '').replace(/\\(?:left|right)/g, '').replace(/\\[a-zA-Z]+/g, m => ({ '\\pi': 'π', '\\to': '→', '\\infty': '∞', '\\theta': 'θ', '\\varepsilon': 'ε', '\\epsilon': 'ε', '\\delta': 'δ' }[m] || ' ')).replace(/[{}_^]/g, '').replace(/\s+/g, ' ').trim();
   const LBL = { key: 'Key idea', warn: 'Watch out', exam: 'Exam tip', note: 'Note', analogy: 'Picture it' };
   function table(rows) {
     const head = rows[0], body = rows.slice(1);
@@ -78,6 +78,7 @@
         case 'def': h += `<div class="call def"><span class="lbl">Definition</span><b class="term">${inline(b[1])}</b>${inline(b[2])}</div>`; break;
         case 'thm': h += `<div class="call thm"><span class="lbl">Theorem</span>${b[1] ? `<b class="term">${inline(b[1])}</b>` : ''}${inline(b[2])}</div>`; break;
         case 'lab': { const [k, ...a] = b[1].split(/\s+/); h += `<div class="lab-host" data-lab="${esc(k)}" data-arg="${esc(a.join(' '))}"></div>`; break; }
+        case 'fig': { const k = b[1].lastIndexOf('} | '), js = k < 0 ? b[1] : b[1].slice(0, k + 1), cap = k < 0 ? '' : b[1].slice(k + 4); h += `<figure class="la-fig" data-fig="${esc(js)}"><canvas aria-hidden="true"></canvas>${cap ? `<figcaption>${inline(cap)}</figcaption>` : ''}</figure>`; break; }
         default: h += `<div class="call ${b[0]}"><span class="lbl">${LBL[b[0]] || 'Note'}</span>${inline(b[1])}</div>`;
       }
     }
@@ -117,6 +118,8 @@
   const lectRow = l => `<li><a href="#${l.id}" class="${done.has(l.id) ? 'is-done' : ''}${l.missing ? ' is-soon' : ''}"><span class="tick">${TICK}</span><b>${esc(l.code)}</b><span>${esc(l.title)}</span><i>${l.missing ? 'being written' : tagsOf(l) || `${l.mins || ''}${l.mins ? ' min' : ''}`}</i></a></li>`;
   const resumeCard = () => { const last = BY[store.get('bx.last', '')]; return last ? `<div class="resume panel"><div><span class="kicker">Carry on where you stopped</span><b>${esc(last.stage.label)} ${esc(last.code)} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lecture ${ARROW}</a></div>` : ''; };
 
+  // lectures with a video, a film or a longer video lesson
+  const videosOf = list => list.filter(L => window.BVL && BVL.has(L.id) || window.Films && Films.has(L.id)).length;
   /* ---------- the hub: two tracks ---------- */
   // a small drawing for each course card: lime and gold strokes on green
   const ART = {
@@ -124,6 +127,11 @@
     calc2: '<path d="M20 100 C80 100 110 30 170 30 S260 70 300 60" stroke="#e4eeb2" stroke-width="2.6" fill="none"/>' + [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const x = 60 + i * 26, y = 100 - (i < 4 ? 18 + i * 17 : 70 - (i - 4) * 6); return `<rect x="${x}" y="${y}" width="24" height="${100 - y}" fill="rgba(232,189,98,.22)" stroke="#e8bd62" stroke-width="1"/>`; }).join(''),
     calc3: [0, 1, 2, 3, 4, 5].map(i => `<path d="M${40 + i * 8} ${30 + i * 12} Q 160 ${80 - i * 10} ${280 - i * 8} ${30 + i * 12}" stroke="${i % 2 ? '#e8bd62' : '#e4eeb2'}" stroke-width="1.4" fill="none" opacity="${0.5 + i * 0.08}"/>`).join('') + [0, 1, 2, 3, 4].map(i => `<path d="M${70 + i * 45} 18 Q ${160} 70 ${70 + i * 45} 104" stroke="#e4eeb2" stroke-width="1" fill="none" opacity=".35"/>`).join(''),
     linalg: '<g stroke="#e4eeb2" stroke-width="1" opacity=".35">' + [0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${40 + i * 40} 10 l40 100"/>`).join('') + [0, 1, 2, 3].map(i => `<path d="M20 ${20 + i * 28} h280"/>`).join('') + '</g><path d="M120 90 L200 40" stroke="#e8bd62" stroke-width="2.6"/><path d="M120 90 L230 84" stroke="#e4eeb2" stroke-width="2.6"/><circle cx="120" cy="90" r="4" fill="#f5dca2"/>',
+    de: (() => { let x = 1, y = 1, z = 20, d = ''; for (let i = 0; i < 2600; i++) { const h = .009, a = 10 * (y - x), b = x * (28 - z) - y, c = x * y - 8 / 3 * z; x += a * h; y += b * h; z += c * h; if (i > 200 && i % 3 === 0) d += `${d ? 'L' : 'M'}${(160 + (x * .8 + y * .5) * 4.2).toFixed(1)} ${(112 - z * 2.25).toFixed(1)}`; } return `<path d="${d}" fill="none" stroke="#e8bd62" stroke-width=".9" stroke-linejoin="round" opacity=".8"/>`; })() + '<circle cx="160" cy="71" r="2.6" fill="#8cc8ff"/>',
+    cx: '<path d="M208.0 59.0 L118.4 35.0" stroke="#f0c66a" stroke-width="1.6" opacity=".6"/><path d="M201.6 35.0 L112.0 59.0" stroke="#d5ce71" stroke-width="1.6" opacity=".6"/><path d="M184.0 17.4 L118.4 83.0" stroke="#bad678" stroke-width="1.6" opacity=".6"/><path d="M160.0 11.0 L136.0 100.6" stroke="#91d28b" stroke-width="1.6" opacity=".6"/><path d="M136.0 17.4 L160.0 107.0" stroke="#68ce9e" stroke-width="1.6" opacity=".6"/><path d="M118.4 35.0 L184.0 100.6" stroke="#65bbc5" stroke-width="1.6" opacity=".6"/><path d="M112.0 59.0 L201.6 83.0" stroke="#62a8ec" stroke-width="1.6" opacity=".6"/><path d="M118.4 83.0 L208.0 59.0" stroke="#8097ec" stroke-width="1.6" opacity=".6"/><path d="M136.0 100.6 L201.6 35.0" stroke="#9e86ec" stroke-width="1.6" opacity=".6"/><path d="M160.0 107.0 L184.0 17.4" stroke="#c688bd" stroke-width="1.6" opacity=".6"/><path d="M184.0 100.6 L160.0 11.0" stroke="#ee8a8e" stroke-width="1.6" opacity=".6"/><path d="M201.6 83.0 L136.0 17.4" stroke="#efa87c" stroke-width="1.6" opacity=".6"/><circle cx="160" cy="59" r="48" stroke="#cfe3c4" stroke-width="1.2" opacity=".45"/><circle cx="208.0" cy="59.0" r="4.6" fill="#f0c66a"/><circle cx="201.6" cy="35.0" r="4.6" fill="#d5ce71"/><circle cx="184.0" cy="17.4" r="4.6" fill="#bad678"/><circle cx="160.0" cy="11.0" r="4.6" fill="#91d28b"/><circle cx="136.0" cy="17.4" r="4.6" fill="#68ce9e"/><circle cx="118.4" cy="35.0" r="4.6" fill="#65bbc5"/><circle cx="112.0" cy="59.0" r="4.6" fill="#62a8ec"/><circle cx="118.4" cy="83.0" r="4.6" fill="#8097ec"/><circle cx="136.0" cy="100.6" r="4.6" fill="#9e86ec"/><circle cx="160.0" cy="107.0" r="4.6" fill="#c688bd"/><circle cx="184.0" cy="100.6" r="4.6" fill="#ee8a8e"/><circle cx="201.6" cy="83.0" r="4.6" fill="#efa87c"/>',
+    rq: '<ellipse cx="160" cy="59" rx="118" ry="15" stroke="#e8bd62" stroke-width="7" opacity=".28"/><path d="M118 56 C118 6 202 6 202 56" stroke="#e8bd62" stroke-width="8" opacity=".8"/><path d="M124 64 C126 100 194 100 196 64" stroke="#e8bd62" stroke-width="2.4" opacity=".6"/><circle cx="160" cy="58" r="31" fill="#07110e"/><circle cx="160" cy="58" r="31" stroke="#f5dca2" stroke-width="1.4"/><path d="M42 59 C42 68 95 74 160 74 S278 68 278 59" stroke="#f5dca2" stroke-width="4"/>',
+    prob: [6, 15, 29, 45, 60, 66, 60, 45, 29, 15, 6].map((h, i) => `<rect x="${84 + i * 14}" y="${106 - h}" width="11" height="${h}" rx="1.5" fill="#e8bd62" opacity="${.45 + h / 150}"/>`).join('') + [0, 1, 2, 3].map(r => Array.from({ length: r + 1 }, (_, i) => `<circle cx="${160 + (i - r / 2) * 20}" cy="${8 + r * 9}" r="2" fill="#e4eeb2" opacity=".6"/>`).join('')).join('') + '<path d="M60 104 C110 100 122 38 160 38 S210 100 260 104" stroke="#e4eeb2" stroke-width="2.2"/>',
+    ofm: '<ellipse cx="160" cy="60" rx="112" ry="40" stroke="#e4eeb2" stroke-width="2" transform="rotate(-8 160 60)"/><circle cx="92" cy="69" r="13" fill="#e8bd62"/><path d="M92 69 L256 27" stroke="#e4eeb2" stroke-width="1.2" stroke-dasharray="4 5" opacity=".6"/><circle cx="256" cy="27" r="6" fill="#f5dca2"/><path d="M256 27 L214 9 m9 -2 l-9 2 l5 8" stroke="#e8bd62" stroke-width="2.2"/>',
     'oly-ps': '<path d="M110 100 L210 100 L160 18 Z" stroke="#e4eeb2" stroke-width="2" fill="none"/><circle cx="160" cy="72" r="28" stroke="#e8bd62" stroke-width="1.6" fill="none"/><circle cx="160" cy="72" r="3" fill="#f5dca2"/>',
     'oly-proof': [0, 1, 2, 3, 4, 5, 6].map(i => `<rect x="${60 + i * 30}" y="${30 + i * 2}" width="10" height="64" rx="2" fill="${i < 3 ? '#e8bd62' : '#e4eeb2'}" opacity="${i < 3 ? .9 : .4}" transform="rotate(${i < 3 ? 28 - i * 4 : 0} ${70 + i * 30} 94)"/>`).join(''),
   };
@@ -163,15 +171,15 @@
           if (c.soon || !S) return `<div class="course panel is-soon" aria-label="${esc(c.title)}, coming soon">${art(c.id)}<div class="course-top"><span class="course-level">${esc(c.level || '')}</span><span class="soon-tag">Coming soon</span></div><h3>${esc(c.title)}</h3><p>${esc(c.sub)}</p></div>`;
           const d = stageDone(S), n = S.all.length;
           return `<a class="course panel" href="#${S.hash}">${art(c.id)}<div class="course-top"><span class="course-level">${esc(c.level || '')}</span>${n ? `<span class="course-n">${d} / ${n}</span>` : '<span class="soon-tag">Being written</span>'}</div><h3>${esc(c.title)}</h3><p>${esc(c.sub)}</p>
-            <div class="course-stats"><span>${plural(S.topics.length, 'topic')}</span><span>${plural(n, 'lecture')}</span>${window.Films && Films.inCourse(S) ? `<span>${plural(Films.inCourse(S), 'film')}</span>` : ''}</div><div class="meter"><i style="--v:${pc(d, n)}%"></i></div><span class="go">Open the course map ${ARROW}</span></a>`;
+            <div class="course-stats"><span>${plural(S.topics.length, 'topic')}</span><span>${plural(n, 'lecture')}</span>${videosOf(S.all) ? `<span>${plural(videosOf(S.all), 'video')}</span>` : ''}</div><div class="meter"><i style="--v:${pc(d, n)}%"></i></div><span class="go">Open the course map ${ARROW}</span></a>`;
         }).join('')}</div></section>`;
     }).join('');
     view.innerHTML = `<div class="hub">
       <section class="hero" aria-labelledby="heroH"><canvas id="heroArt" aria-hidden="true"></canvas>
         <div class="hero-copy"><p class="eyebrow">Fresh Beyond · University and Olympiad</p><h1 id="heroH">Mathematics and physics, <em>beyond</em> the syllabus.</h1>
-          <p class="lede">University calculus and olympiad physics, taught with the care of the best lecture courses: every definition, every theorem and its proof, every law with its derivation, worked examples, and problems marked as you type.</p>
+          <p class="lede">University calculus, linear algebra, probability, differential equations and chaos, relativity and quantum physics, complex numbers and symmetry, the art of proof, olympiad problem solving and olympiad physics: every definition, every theorem and its proof, worked examples, pictures you can drag, and problems marked as you type.</p>
           <div class="hero-cta"><a class="btn" href="#${(STAGE.calc1 || IDX.stages[0] || { hash: 'start' }).hash}">Start Calculus 1 ${ARROW}</a><a class="btn ghost" href="#track-university" data-jump="track-university">Browse the courses</a></div>
-          <div class="hero-facts">${[[IDX.stages.filter(S => S.all.length).length, IDX.stages.filter(S => S.all.length).length === 1 ? 'course' : 'courses'], [ALL.length, 'lectures'], [window.Films ? Films.count : 0, 'narrated films']].filter(x => x[0]).map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>
+          <div class="hero-facts">${[[IDX.stages.filter(S => S.all.length).length, IDX.stages.filter(S => S.all.length).length === 1 ? 'course' : 'courses'], [ALL.length, 'lectures'], [videosOf(ALL), 'narrated videos']].filter(x => x[0]).map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>
         <p class="hero-cap" id="heroCap" aria-hidden="true"></p></section>
       ${resumeCard()}
       ${tracks}
@@ -239,6 +247,7 @@
     let body;
     if (k === 'c') body = `<div class="opts">${q.o.map((o, j) => `<button type="button" data-o="${j}"><i>${'ABCDE'[j]}</i><span>${inline(o)}</span></button>`).join('')}</div>`;
     else if (k === 'n') body = `<div class="q-in"><label class="sr" for="${id}">Your answer, as a number</label><input id="${id}" class="num-in" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 0.25, -3/4 or pi/4"><button type="button" class="btn small" data-act="check">Check</button><button type="button" class="chip" data-act="work">Show answer</button></div>`;
+    else if (k === 'm') body = `<div class="mt-in mt-ans" style="--mc:${q.a[0].length}" role="group" aria-label="Your answer, entry by entry">${q.a.map((r, a) => r.map((_, b) => `<input type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="row ${a + 1}, column ${b + 1}">`).join('')).join('')}</div><div class="q-in"><button type="button" class="btn small" data-act="check">Check</button><button type="button" class="chip" data-act="work">Show answer</button>${q.up ? '<span class="qtag">any multiple counts</span>' : ''}</div>`;
     else if (k === 'x') body = `${mathBox(q, id)}<div class="q-in"><button type="button" class="btn small" data-act="check">Check</button><button type="button" class="chip" data-act="work">Show answer</button></div>`;
     else body = `<label class="sr" for="${id}">Your answer</label><textarea id="${id}" placeholder="Write your answer or proof, then have it marked."></textarea><div class="q-in"><button type="button" class="btn small" data-act="mark">Mark my answer</button><button type="button" class="chip" data-act="model">Show mark scheme</button></div>`;
     return `<div class="q" data-k="${k}" data-i="${it.i}"${src ? ` data-src="${src}"` : ''}>${n}<div class="q-top"><p>${inline(q.q)}</p><span class="q-meta">${tags}<i>${plural(marks, 'mark')}</i></span></div>${body}<div class="fb" hidden></div></div>`;
@@ -257,7 +266,7 @@
   function answerTex(q) { try { return tex(BMath.toTex(q.a, { vars: varsOf(q) }) + (q.c ? ' + C' : ''), true); } catch (e) { return `<code>${esc(q.a)}</code>`; } }
   function workHtml(it) {
     const q = it.q, steps = q.st && q.st.length ? `<ol class="steps">${q.st.map(s => `<li>${inline(s)}</li>`).join('')}</ol>` : '';
-    const ans = it.k === 'x' ? `<div class="ans-eq">${answerTex(q)}</div>` : `<b>Answer: ${/[a-z(]/i.test(q.a) ? tex(BMath.toTex(q.a, { vars: [] }), false) + ' ≈ ' + fmtN(numVal(q.a)) : esc(q.a)}</b>`;
+    const ans = it.k === 'm' ? `<div class="ans-eq">${tex(`\\begin{pmatrix}${q.a.map(r => r.map(x => /^-?[\d.]+$/.test(x) ? x : BMath.toTex(x, { vars: [] })).join('&')).join('\\\\')}\\end{pmatrix}`, true)}</div>` : it.k === 'x' ? `<div class="ans-eq">${answerTex(q)}</div>` : `<b>Answer: ${/[a-z(]/i.test(q.a) ? tex(BMath.toTex(q.a, { vars: [] }), false) + ' ≈ ' + fmtN(numVal(q.a)) : esc(q.a)}</b>`;
     return `<div class="work"><span class="lbl">Model answer</span>${ans}${steps}${q.m ? `<p>${inline(q.m)}</p>` : ''}</div>`;
   }
   /* marks one question card. it = { k, i, q, src? }; returns true when handled. ok/seen are reported back through the card's dataset. */
@@ -274,6 +283,18 @@
       else { const raw = $('input', el).value, r = numOk(q, raw);
         if (r === null) show('', 'Type a number first: for example 0.25, -3/4, 2.4e3, or an exact value such as pi/4 or sqrt(2).');
         else { ok = r; show(ok ? 'ok' : 'no', ok ? `<b>Correct.</b>${workHtml(it)}` : `<b>Not yet.</b> You typed ${esc(fmtN(numVal(raw)))}. Check your working, then try again or press Show answer.`); if (ok) reward(5, 'Calculation solved', claim); } }
+    } else if (it.k === 'm' && a) {
+      if (a === 'work') { show('', workHtml(it)); seen = true; }
+      else {
+        const ins = $$('.mt-ans input', el), got = ins.map(i => numVal(i.value)), want = q.a.flat().map(numVal);
+        if (got.some(isNaN)) show('', 'Fill in every entry with a number: for example 2, -3/4 or sqrt(2).');
+        else {
+          let f = 1; if (q.up) { const i = want.reduce((b, x, j) => Math.abs(x) > Math.abs(want[b]) ? j : b, 0); f = got[i] / want[i]; }
+          const okE = got.map((x, j) => Math.abs(x - f * want[j]) <= 0.006 * Math.max(1, Math.abs(f * want[j]))); ok = Math.abs(f) > 1e-9 && okE.every(Boolean);
+          ins.forEach((i, j) => { i.classList.toggle('is-right', ok || (!q.up && okE[j])); i.classList.toggle('is-wrong', !ok && !q.up && !okE[j]); });
+          show(ok ? 'ok' : 'no', ok ? `<b>Correct.</b>${workHtml(it)}` : q.up ? '<b>Not yet.</b> The entries are not in the right ratio. Try again, or press Show answer.' : `<b>Not yet.</b> ${plural(okE.filter(x => !x).length, 'entry').replace('entrys', 'entries')} to look at again, marked in red.`); if (ok) reward(5, 'Matrix found', claim);
+        }
+      }
     } else if (it.k === 'x' && a) {
       if (a === 'work') { show('', workHtml(it)); seen = true; }
       else {
@@ -354,7 +375,7 @@
       <div class="lect-actions"><button type="button" class="chip" data-jump="questions">Jump to the questions ↓</button>${nProof ? '<button type="button" class="chip" data-act="folds" aria-pressed="false">Open all proofs</button>' : ''}<span id="resumeAt"></span></div>
       ${window.BVL && BVL.has(L.id) ? '<div class="vl-embed" data-vl></div>' : ''}${films.map((f, i) => `<div class="film-host" data-film="${i}"></div>`).join('')}
       <div class="notes" id="notes">${blocks(rec.b)}</div>
-      ${kinds.length ? `<section class="block" id="labs"><h2>Explore it</h2><p class="sub">Live, on your device. Drag, slide and type your own functions.</p>${kinds.map(kd => `<div class="lab-host" data-lab="${kd}"></div>`).join('')}</section>` : ''}
+      ${kinds.filter(kd => !rec.b.some(b => b[0] === 'lab' && b[1].split(/\s+/)[0] === kd)).length ? `<section class="block" id="labs"><h2>Explore it</h2><p class="sub">Live, on your device. Drag, slide and type your own functions.</p>${kinds.map(kd => `<div class="lab-host" data-lab="${kd}"></div>`).join('')}</section>` : ''}
       <section class="block" id="formulas">${rec.f.length ? `<h2>Formulas to know</h2><div class="formulas">${rec.f.map(f => `<div><span class="f-eq">${fTex(f[0], f[2])}</span><span>${inline(f[1])}</span></div>`).join('')}</div>` : ''}
       ${rec.w.length ? `<h2>Watch out</h2><ul class="watch">${rec.w.map(w => `<li>${inline(w)}</li>`).join('')}</ul>` : ''}</section>
       ${L.q ? `<section class="block" id="questions"><h2>Check yourself <small id="qScore"></small></h2><div class="q-progress"><span id="qProg">0 of ${L.q} answered</span><div class="meter"><i id="qBar"></i></div></div><p class="sub">${plural(L.q, 'question')}, easiest first, marked here as you go. Formulas are checked for equivalence, so any correct form counts.</p><div class="quiz" id="lectQuiz">${quizHtml(rec)}</div></section>` : ''}
@@ -363,6 +384,7 @@
     $$('[data-film]', view).forEach(el => cleanups.push(Films.mount(el, films[+el.dataset.film])));
     $$('[data-vl]', view).forEach(el => cleanups.push(BVL.embed(el, L.id)));
     $$('.lab-host', view).forEach(el => cleanups.push(Labs.mount(el, el.dataset.lab, { arg: el.dataset.arg, L })));
+    if (window.LA) $$('.la-fig', view).forEach(el => cleanups.push(LA.figure(el)));
     reading(L);
   }
   // long reading: the strip under the bar (section, progress, contents), the contents rail, and where you stopped
@@ -421,7 +443,7 @@
   }
   function vAbout() {
     document.title = 'About · Fresh Beyond';
-    view.innerHTML = `<div class="page">${crumbs([['', 'About']])}<header class="page-head"><h1>About Fresh Beyond</h1><p>Fresh Beyond is the part of Fresh for students who want more than the school syllabus: university mathematics and olympiad physics, with more olympiad courses to come.</p></header>
+    view.innerHTML = `<div class="page">${crumbs([['', 'About']])}<header class="page-head"><h1>About Fresh Beyond</h1><p>Fresh Beyond is the part of Fresh for students who want more than the school syllabus: university mathematics, proofs and problem solving for mathematics olympiads, and olympiad physics.</p></header>
       <div class="prose panel"><h2>What is here</h2><ul>${IDX.stages.map(S => `<li><a href="#${S.hash}"><strong>${esc(S.label)}</strong></a>: ${esc(S.sub)} ${plural(S.topics.length, 'topic')}, ${plural(S.all.length, 'lecture')}.</li>`).join('')}</ul>
         <h2>How a lecture is built</h2><ul><li><strong>First look</strong>: the idea in plain words.</li><li><strong>Notes</strong>: definitions, theorems, proofs (folded until you open them), worked examples and a "going deeper" section.</li><li><strong>Films</strong> and <strong>labs</strong>: narrated films drawn live, and interactive graphs.</li><li><strong>Questions</strong>: multiple choice, numbers, formulas and written proofs, marked on your device.</li></ul>
         <h2>How formulas are marked</h2><p>When a question asks for a formula, your expression is read by a small maths parser (no code is ever run) and compared with the model answer at many random points. Equivalent forms all count. For an antiderivative, marked (+C), your answer may differ from the model by a constant on each interval.</p>
@@ -500,7 +522,7 @@
       S.topics.forEach(T => T.lectures.forEach(L => S.all.push(L)));
       IDX.stages.push(S); STAGE[S.hash] = S;
     });
-    $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}">${esc(S.short)}</a>`).join('');
+    $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}">${esc(S.short).replace(' Physics', '<i> Physics</i>')}</a>`).join('');
     // the films (about half a megabyte of scene data) load alongside, so the first page never waits for them
     filmsP = window.Films ? Films.load(IDX.stages.flatMap(S => S.parts.map(p => p.id))).catch(() => { }) : Promise.resolve();
     filmsP.then(() => { if (document.body.dataset.view === 'hub' || here('films') || location.hash.startsWith('#films/')) { const y = scrollY; route(); scrollTo(0, y); } });

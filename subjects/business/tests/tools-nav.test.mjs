@@ -75,7 +75,7 @@ test('navHtml("themes") generates correct breadcrumb with "Business > Tools > Th
   // Check tab row
   assert.match(html, /<nav class="bt-jump" aria-label="Tools">/, 'has bt-jump nav');
   // Every tool should be present as a chip
-  const toolNames = ['Progress', 'Checklist', 'Review', 'Achievements', 'Mock exams', 'Local AI', 'Specimen papers', 'MCQ challenge', 'Drill', 'Compare', 'Sheets', 'Formulas', 'Boss battle', '3D lab', 'Study space', 'Themes', 'All tools'];
+  const toolNames = ['My progress', 'Checklist', 'Review', 'Achievements', 'Mock exams', 'Local AI marking', 'Specimen papers', 'MCQ challenge', 'MCQ drill', 'For and against', 'Chapter sheets', 'Formulas', 'Boss battle', '3D lab', 'Study space', 'Themes', 'All tools'];
   for (const name of toolNames) {
     assert.match(html, new RegExp(`>${name}</a>`), `tab row includes ${name}`);
   }
@@ -104,7 +104,7 @@ test('navHtml("sheets") generates correct breadcrumb for Chapter sheets', { skip
   const html = BT.nav.navHtml('sheets');
 
   assert.match(html, /<span>Chapter sheets<\/span>/, 'breadcrumb ends with Chapter sheets in span');
-  assert.match(html, /<a class="chip is-on" href="#tool\/sheets" aria-current="page">Sheets<\/a>/, 'Sheets chip is marked is-on with aria-current');
+  assert.match(html, /<a class="chip is-on" href="#tool\/sheets" aria-current="page">Chapter sheets<\/a>/, 'Chapter sheets chip is marked is-on with aria-current');
 });
 
 /* ---------- Test: Tab row order matches list ---------- */

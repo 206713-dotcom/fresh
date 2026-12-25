@@ -136,8 +136,8 @@
     ['papers', 'Specimen papers', 'Cambridge specimen papers, mark schemes, the syllabus and a revision guide.', 'Exams and marking'],
     ['quiz', 'MCQ challenge', 'The daily and weekly 60-second challenge, plus practice rounds.', 'Exams and marking'],
     ['drill', 'MCQ drill', 'Drill multiple-choice questions by section and topic, with a Wrong Only bank.', 'Exams and marking'],
-    ['compare', 'Advantages and disadvantages', 'Every method side by side, as notes or as flashcards.', 'Revision'],
-    ['sheets', 'Chapter sheets', 'Printable one-page sheets for each section.', 'Revision'],
+    ['compare', 'For and against', 'Every method side by side, as notes or as flashcards.', 'Revision'],
+    ['sheets', 'Chapter sheets', 'Printable chapter sheets for each section, with print or PDF.', 'Revision'],
     ['formulas', 'Formulas', 'All 17 syllabus formulas with live search.', 'Revision'],
     ['boss', 'Boss battle', 'Beat six Business bosses with the question bank and earn GIS Points.', 'Play and focus'],
     /* The 3D lab is its own page (learn/lab/), not a tool page inside the app: t[4] carries its real
@@ -151,7 +151,7 @@
      are pinned by tests/tools-nav.test.mjs. tour.js appends this card to the
      Tools page's "Also here" row instead, in the same .toolcard style. */
   const TOUR = { name: 'tour', title: 'Take the tour', description: 'A quick, skippable look at where everything lives.' };
-  const CHIP = { progress: 'Progress', checklist: 'Checklist', review: 'Review', achievements: 'Achievements', mocks: 'Mock exams', marker: 'Local AI', papers: 'Specimen papers', quiz: 'MCQ challenge', drill: 'Drill', compare: 'Compare', sheets: 'Sheets', formulas: 'Formulas', boss: 'Boss battle', lab3d: '3D lab', focus: 'Study space', themes: 'Themes' };
+  const CHIP = { progress: 'My progress', checklist: 'Checklist', review: 'Review', achievements: 'Achievements', mocks: 'Mock exams', marker: 'Local AI marking', papers: 'Specimen papers', quiz: 'MCQ challenge', drill: 'MCQ drill', compare: 'For and against', sheets: 'Chapter sheets', formulas: 'Formulas', boss: 'Boss battle', lab3d: '3D lab', focus: 'Study space', themes: 'Themes' };
   const ALIAS = { 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review' };
   const info = name => list.find(t => t[0] === name);
   const crumbs = title => `<nav class="crumbs" aria-label="Breadcrumb"><a href="#business">Business</a><span><a href="#tools">Tools</a></span><span>${esc(title)}</span></nav>`;
@@ -609,7 +609,7 @@
     function wrongTab() {
       const W = readWrong(), ids = Object.keys(W).sort((a, b) => W[b].missedAt - W[a].missedAt);
       if (!ids.length) return `<div class="bt-empty panel"><h2>Your Wrong Only bank is empty</h2><p>Questions you get wrong in the MCQ drill go here. Each one leaves after you answer it correctly on ${MASTERY_DAYS} different days.</p><a class="btn small" href="#tool/drill">Open the MCQ drill ${ARROW}</a></div>`;
-      return `<div class="bt-row-between"><p class="hm-note">${plural(ids.length, 'question')} in Wrong Only. Each needs a correct answer on ${MASTERY_DAYS} different days to clear.</p><a class="btn small" href="#tool/drill/wrong">Drill Wrong Only ${ARROW}</a></div><div class="bt-cards" data-bt-wrong>${ids.slice(0, 60).map(id => `<article class="panel bt-pad" data-qid="${esc(id)}"><div class="bt-row-between"><span class="bt-q-meta">${esc(id)}</span><small class="bt-muted">${W[id].correctDates.length}/${MASTERY_DAYS} days correct</small></div><p class="def-wait">Loading the question…</p></article>`).join('')}</div>${ids.length > 60 ? `<p class="hm-note">And ${ids.length - 60} more.</p>` : ''}`;
+      return `<div class="bt-row-between"><p class="hm-note">${plural(ids.length, 'question')} in Wrong Only. Each needs a correct answer on ${MASTERY_DAYS} different days to clear.</p><a class="btn small" href="#tool/drill/wrong">MCQ drill: Wrong Only ${ARROW}</a></div><div class="bt-cards" data-bt-wrong>${ids.slice(0, 60).map(id => `<article class="panel bt-pad" data-qid="${esc(id)}"><div class="bt-row-between"><span class="bt-q-meta">${esc(id)}</span><small class="bt-muted">${W[id].correctDates.length}/${MASTERY_DAYS} days correct</small></div><p class="def-wait">Loading the question…</p></article>`).join('')}</div>${ids.length > 60 ? `<p class="hm-note">And ${ids.length - 60} more.</p>` : ''}`;
     }
     function answersTab() {
       const d = collectData(), low = d.records.filter(r => r.maxMarks && r.percentage < 60), bm = S.arr('bookmarked_questions');
@@ -715,7 +715,7 @@
     body.innerHTML = `<p class="bt-lede">Free access to the official Cambridge International 0264 specimen papers, mark schemes, case insert and syllabus, plus a revision guide. Cambridge papers open from Cambridge’s own site in a new tab.</p>
       <div class="bt-docs">${docs.map(d => `<article class="panel bt-doc"><div class="bt-row-between"><span class="tag">${esc(d.cat)}</span>${d.specimen ? '<span class="bt-pill">First exam 2027</span>' : ''}</div><h2>${esc(d.title)}</h2><p>${esc(d.desc)}</p><div class="hm-row">${link(d.url, d.local ? 'Open the PDF' : 'Question paper PDF', true)}${d.mark ? link(d.mark, 'Mark scheme PDF') : ''}${d.insert ? link(d.insert, 'Case study insert') : ''}</div></article>`).join('')}</div>
       <section class="panel bt-pad bt-gap"><h2 class="bt-h3">Cambridge portals</h2><p class="hm-note">Paper archives and PDFs come straight from the official Cambridge pages, and from the PapaCambridge archive of the earlier 0450 papers.</p><div class="hm-row">${link('https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-business-0264/', 'Cambridge 0264 qualification page')}${link('https://pastpapers.papacambridge.com/papers/caie/igcse-business-studies-0450', 'Old past papers archive (PapaCambridge, 0450)')}</div></section>
-      <section class="panel bt-pad bt-gap"><h2 class="bt-h3">Practise in the same format here</h2><div class="hm-row"><a class="chip" href="#tool/mocks">Timed mock exams ${ARROW}</a><a class="chip" href="#practice">Paper 1 practice</a><a class="chip" href="#practice/p2">Paper 2 case studies</a><a class="chip" href="#tool/marker">AI marker</a></div></section>`;
+      <section class="panel bt-pad bt-gap"><h2 class="bt-h3">Practise in the same format here</h2><div class="hm-row"><a class="chip" href="#tool/mocks">Mock exams ${ARROW}</a><a class="chip" href="#practice">Paper 1 practice</a><a class="chip" href="#practice/p2">Paper 2 case studies</a><a class="chip" href="#tool/marker">Local AI marking</a></div></section>`;
   };
 
   /* ================================================================ */
@@ -1266,7 +1266,7 @@
         <div class="bt-row-between bt-gap"><div class="seg" role="group" aria-label="Challenge">${[['daily', 'Daily'], ['weekly', 'Weekly'], ['practice', 'Practice rounds']].map(([k, l]) => `<button type="button" data-bt="type" data-v="${k}" class="${st.type === k ? 'is-on' : ''}">${l}${k !== 'practice' && H[k === 'daily' ? 'daily-' + todayUTC() : 'weekly-' + isoWeekKey()] ? ' ✓' : ''}</button>`).join('')}</div><div class="hm-row">${st.type === 'practice' ? `<span class="bt-pill">${st.right}/${st.rounds} right · streak ${st.streak}</span>` : ''}<button type="button" class="chip" data-bt="sound" aria-pressed="${st.sound}">${st.sound ? 'Sound on' : 'Sound off'}</button></div></div>
         <section class="bt-ch panel">${card}</section>
         <section class="panel bt-pad bt-gap"><div class="bt-row-between"><h2 class="bt-h3">Challenge history</h2><span class="bt-muted">${plural(days, 'daily challenge')} solved</span></div>${histRows.length ? `<div class="bt-hist">${histRows.map(r => `<div class="bt-hist-row"><div><b>${esc(String(r.challengeId).replace(/^daily-/, 'Daily · ').replace(/^weekly-/, 'Weekly · '))}</b><small>${esc(dateLabel(r.dateCompleted))}${r.selectedOption === 'TIME_EXPIRED' ? ' · time ran out' : ' · ' + num(r.timeRemainingSeconds) + 's left'}</small></div><span>${r.bonusCoinsEarned ? '+' + r.bonusCoinsEarned + ' pts' : ''}</span><i class="bt-grade" data-g="${r.isCorrect ? 'A' : 'U'}">${r.isCorrect ? TICK : '✕'}</i></div>`).join('')}</div>` : '<p class="hm-note">No challenges yet. Start with today’s.</p>'}</section>
-        <div class="hm-row bt-gap"><a class="chip" href="#tool/drill">Chapter drills ${ARROW}</a><a class="chip" href="#tool/review">Review mistakes</a><a class="chip" href="#flashcards">Flashcards</a></div>${mNote()}`;
+        <div class="hm-row bt-gap"><a class="chip" href="#tool/drill">MCQ drill ${ARROW}</a><a class="chip" href="#tool/review">Review mistakes</a><a class="chip" href="#flashcards">Flashcards</a></div>${mNote()}`;
       if (!bmMounted) { bmMounted = true; if (window.BizFlagBookmark) window.BizFlagBookmark.mount(body, { selector: '[data-qid]' }); }
     }
     body.addEventListener('click', e => {

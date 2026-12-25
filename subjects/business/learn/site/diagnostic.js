@@ -198,7 +198,7 @@
     var prev = loadResult();
     host.innerHTML = '<div class="page dx-page">' +
       '<nav class="crumbs" aria-label="Breadcrumb"><a href="#business">Business</a><span>Diagnostic test</span></nav>' +
-      '<header class="page-head"><p class="kicker">Cambridge IGCSE Business Studies · 0264</p>' +
+      '<header class="page-head"><p class="kicker">Cambridge IGCSE Business · 0264</p>' +
       '<h1>Diagnostic test</h1>' +
       '<p>A 20-question placement test covering all six syllabus sections. Questions are drawn from the verified Business question bank. At the end you will see your score, the lesson to start with, and your three weakest topics — each linking to its lesson and practice questions.</p>' +
       (prev ? '<p class="hm-note">Last attempt: <b>' + esc(dateLabel(prev.ts)) + '</b> — ' + prev.score + ' / ' + prev.total + ' <button type="button" class="chip" data-dx="retake">' + ARROW + ' Retake</button></p>' : '') +

@@ -90,6 +90,7 @@ function noteLine(L) {
   const m = /^!([a-z]+)\s+(.*)$/.exec(L);
   if (!m) return L.replace(/^[-*]\s+/, '');
   const [, tag, body] = m;
+  if (tag === 'fig' && body[0] === '{') { const i = body.lastIndexOf('} |'); return i < 0 ? '' : body.slice(i + 3).trim(); }   // a drawn picture: only its caption is text
   if (tag === 'flow' || tag === 'cycle') { const [title, ...steps] = body.split('|').map(s => s.trim()); return `${title}: ${steps.join(' → ')}.`; }
   if (tag in TAGNAME) return (TAGNAME[tag] ? TAGNAME[tag] + ': ' : '') + body.split('|').map(s => s.trim()).join(': ');
   return body.split('|').map(s => s.trim()).join(': ');
@@ -126,7 +127,7 @@ export function quilioPack({ id, name, site, dir, page, prioNotes = 2, tree: giv
           continue;
         }
         if (/^S: /.test(L)) P.add('note', label, L.slice(3), u, 1);
-        else if (/^M: /.test(L)) { const parts = L.slice(3).split(' :: '); P.add('ms', parts[0], parts.length > 1 ? `${plain(parts[0])}: ${plain(parts.slice(1).join(' :: '))}` : parts[0], u, 0); }
+        else if (/^M: (?!\[\d+\])/.test(L)) { const parts = L.slice(3).split(' :: '); P.add('ms', parts[0], parts.length > 1 ? `${plain(parts[0])}: ${plain(parts.slice(1).join(' :: '))}` : parts[0], u, 0); }
         else if (/^Q: /.test(L)) lastQ = L.slice(3).replace(/^\[\d+\]\s*/, '');
         else if (/^A: /.test(L) && lastQ) { P.add('qa', lastQ, L.slice(3), u, 1); lastQ = null; }
       }

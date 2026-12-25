@@ -9,7 +9,7 @@
           "kind": "title",
           "title": "Simple harmonic motion",
           "sub": "Springs, pendulums and the equation a = −ω²x",
-          "say": "Whenever a restoring force grows in proportion to displacement, the motion is simple harmonic. In this film we solve its equation, follow its energy, and find the periods of springs and pendulums."
+          "say": "Ping a ruler on the edge of a desk. Push a swing. Pluck a guitar string. They've all got the same thing going on. Something pulls them back to the middle, and they overshoot. So let's find out what they share."
         },
         {
           "kind": "equation",
@@ -19,7 +19,8 @@
             "v=A\\omega\\cos(\\omega t+\\phi)",
             "T=\\dfrac{2\\pi}{\\omega}"
           ],
-          "say": "The defining equation says acceleration is proportional to displacement and points back to equilibrium. A sine function of time solves it, and the period is two pi over omega, whatever the amplitude."
+          "say": "Here's the whole idea. The further you go, the harder you're pulled back. So the acceleration's minus omega squared, times x. What fits that? A sine wave. And look at the period. There's no A in it. A big swing takes just as long as a small one.",
+          "h": "One equation"
         },
         {
           "kind": "graph",
@@ -33,7 +34,8 @@
             1.5
           ],
           "label": "x, v and a against t, with A = 1 and ω = 1",
-          "say": "Displacement, velocity and acceleration against time. Velocity peaks a quarter cycle before displacement, and acceleration is always the mirror image of displacement, in antiphase with it."
+          "say": "Where it is, how fast it's going, and how hard it's being pulled. It's fastest in the middle, and stopped at the ends. And the acceleration's always the opposite of where it is. When one's up, the other's down.",
+          "h": "Three waves"
         },
         {
           "kind": "param",
@@ -43,7 +45,8 @@
             0,
             6.283
           ],
-          "say": "A point moving steadily round a circle of radius A. Its shadow on the horizontal diameter moves in simple harmonic motion, and the circle's angular speed is exactly omega."
+          "say": "Imagine a light on top of a wheel, going round steadily. Now look only at its shadow on the floor. It slides from side to side, slowing down at the ends. That shadow is the same motion as a spring. It's a circle, seen from the side.",
+          "h": "It's a shadow"
         },
         {
           "kind": "equation",
@@ -53,7 +56,8 @@
             "x^2+\\dfrac{v^2}{\\omega^2}=A^2",
             "v=\\pm\\,\\omega\\sqrt{A^2-x^2}"
           ],
-          "say": "Square the displacement and the velocity over omega, then add them. The sines and cosines combine to one, giving the speed at any displacement: omega times the root of A squared minus x squared."
+          "say": "Often you don't care when. You want the speed at some place. So square both of them, and add. Sine squared and cos squared make one, and the time disappears. Put in x equals A, and the speed's nought. That's right, it's at the end.",
+          "h": "How fast, and where?"
         },
         {
           "kind": "graph",
@@ -67,7 +71,8 @@
             0.6
           ],
           "label": "U, K and E against x, with m, ω and A equal to 1",
-          "say": "Potential energy is an upward parabola, kinetic energy a downward one, and their sum is the flat line of total energy. Each energy is largest exactly where the other is zero."
+          "say": "Here's the energy. The bowl's what's stored, and the hill's what's moving. In the middle, it's all moving. At the ends, it's all stored. Add them, and you get a flat line. Nothing's lost.",
+          "h": "Swapping energy"
         },
         {
           "kind": "graph",
@@ -81,7 +86,19 @@
             0.6
           ],
           "label": "U and K against t over one period",
-          "say": "Against time, the two energies swap back and forth twice in every period of the motion. So energy oscillates at twice the frequency, and each averages half the total."
+          "say": "Now against time. In one full swing, the energy swaps over and back, twice. Why twice? Because it goes through the middle twice, once each way. So the energy wobbles at double the frequency.",
+          "h": "Twice as often"
+        },
+        {
+          "k": "q",
+          "q": "A mass on a spring has amplitude $0.1$ m and $\\omega=20$ rad/s. Find its greatest speed.",
+          "qn": "A mass on a spring has an amplitude of nought point one metres, and omega is twenty. Find its greatest speed.",
+          "a": "$2$ m/s",
+          "m": 1,
+          "w": [
+            "$v_{\\max}=\\omega A=20\\times0.1$"
+          ],
+          "an": "Two metres a second. It's fastest in the middle, where the speed's just omega times the amplitude."
         },
         {
           "kind": "compare",
@@ -101,7 +118,8 @@
               "T = 2π√(m/k) = 2π√(e/g)"
             ]
           },
-          "say": "Hanging the spring vertically moves the equilibrium down by mg over k, but the weight cancels against that extra stretch. The equation of motion and the period are unchanged."
+          "say": "Hang the spring up. Does gravity change the period? You'd think so. But all that it does is move the middle down a bit. The weight and the extra stretch cancel out. So on the Moon, it'd bounce at just the same rate.",
+          "h": "Hang it up"
         },
         {
           "kind": "equation",
@@ -111,7 +129,8 @@
             "\\ddot\\theta=-\\dfrac{g}{L}\\,\\theta",
             "T=2\\pi\\sqrt{L/g}"
           ],
-          "say": "For a pendulum, only the component of weight along the arc restores it. For small angles sine theta is close to theta, which gives simple harmonic motion with period two pi root L over g."
+          "say": "A pendulum's a little bit different. What pulls it back is sine theta, not theta. But for small angles, they're nearly the same. So we swap them. And out comes two pi, root L over g. This one would be slower on the Moon.",
+          "h": "A pendulum"
         },
         {
           "kind": "graph",
@@ -125,7 +144,8 @@
             1.25
           ],
           "label": "T/T₀ against amplitude θ₀ in radians",
-          "say": "The real pendulum period grows slowly with amplitude. At ten degrees, about zero point one seven radians, it is only about zero point two percent longer, so the small angle formula is excellent."
+          "say": "So how small is a small angle? Let's see how wrong we are. At ten degrees, the real one's about two parts in a thousand slower. You'd never notice. If you swing it right out, though, it matters.",
+          "h": "How big is small?"
         },
         {
           "kind": "graph",
@@ -142,7 +162,8 @@
             "point 1"
           ],
           "label": "U(x) = 1/x² − 2/x and its parabola at the minimum",
-          "say": "Near the bottom of any smooth potential well, the curve looks like a parabola. That is why small oscillations are almost always simple harmonic, with omega squared equal to U double dash over m."
+          "say": "This is why it turns up everywhere. Take any smooth valley, and zoom in on the bottom. It looks like a bowl. So if the wobble's small, it's this same motion. Atoms, bridges, drops of water, all of them.",
+          "h": "The bottom of any valley"
         },
         {
           "kind": "steps",
@@ -153,7 +174,8 @@
             "Divide by the mass: a = −ω²x",
             "Read off ω and T = 2π/ω"
           ],
-          "say": "To show a motion is simple harmonic in an exam: find equilibrium, displace slightly, write the net force as minus a constant times x, divide by the mass, and read off omega."
+          "say": "If they ask you to show that it's simple harmonic, do this. Find where it sits still. Move it a little. Work out the push, and get it into minus something times x. Divide by the mass, and read off omega. That minus sign has to be there.",
+          "h": "Prove it in an exam"
         },
         {
           "kind": "list",
@@ -163,7 +185,8 @@
             "E = ½mω²A², shared between K and U",
             "Spring T = 2π√(m/k); pendulum T = 2π√(L/g)"
           ],
-          "say": "To summarise: SHM means a equals minus omega squared x, speed depends on position through one formula, energy goes as amplitude squared, and two period formulas cover springs and pendulums."
+          "say": "If the pull's proportional to x, and it's backwards, it's simple harmonic. You can get the speed from where it is. The energy goes with the amplitude squared. And learn those two periods, for a spring and for a pendulum.",
+          "h": "What to remember"
         }
       ]
     },
@@ -175,7 +198,7 @@
           "kind": "title",
           "title": "Damping and resonance",
           "sub": "Oscillators that lose energy, and oscillators that are pushed",
-          "say": "Real oscillators lose energy and slowly stop. Pushed periodically, they settle into the rhythm of the push, and near their natural frequency the response can grow very large. That is resonance."
+          "say": "Get on a swing, and just sit there. After a while, you stop. But if somebody pushes you at the right moment each time, you go higher and higher. So today, how things die away, and how to keep them going."
         },
         {
           "kind": "equation",
@@ -185,7 +208,8 @@
             "x=A_0e^{-\\gamma t}\\cos(\\omega' t+\\phi)",
             "\\omega'=\\sqrt{\\omega_0^2-\\gamma^2}"
           ],
-          "say": "A damping force minus b v adds a velocity term to the spring equation. With gamma equal to b over two m, light damping gives a cosine inside a decaying exponential, at a slightly lower frequency."
+          "say": "Real things have some drag. Say it's proportional to the speed. That's one extra term. And the answer's still a wave, but now it's got a shrinking exponential on the front. It's a tiny bit slower, too.",
+          "h": "Add some drag"
         },
         {
           "kind": "graph",
@@ -199,7 +223,8 @@
             1.1
           ],
           "label": "x = e^(−0.15t) cos 2t with its envelopes",
-          "say": "A lightly damped oscillation. The curve stays inside the two exponential envelopes, and each peak is the same fraction of the one before: the amplitude falls by equal factors, not equal amounts."
+          "say": "Here's what it looks like. It stays between those two curves. Each peak's the same fraction of the last one. So if the first one drops to three quarters, the next one drops to three quarters of that. It never loses the same amount twice.",
+          "h": "Dying away"
         },
         {
           "kind": "graph",
@@ -213,7 +238,8 @@
             1.05
           ],
           "label": "released from rest at x = 1, ω₀ = 1: light, critical and heavy damping",
-          "say": "Three oscillators released from rest. Light damping overshoots and oscillates. Critical damping returns smoothly and fastest without overshoot. Heavy damping creeps back slowly, which is why it is not used for car suspensions."
+          "say": "You pull three of them back, and let go. One wobbles. One just comes back, as quickly as it can, with no wobble. And one's so stiff that it creeps. You want the middle one for a car. Or for a door that doesn't slam.",
+          "h": "Three ways to stop"
         },
         {
           "kind": "graph",
@@ -227,7 +253,8 @@
             1.05
           ],
           "label": "amplitude e^(−γt) and energy e^(−2γt), γ = 0.15",
-          "say": "Amplitude decays as e to the minus gamma t, but energy goes as amplitude squared, so it decays twice as fast. Its time constant is one over two gamma, which equals m over b."
+          "say": "Energy goes with the amplitude squared. So if the amplitude's shrinking, the energy's shrinking twice as fast. That's these two curves. When it's half as high, there's only a quarter of the energy left.",
+          "h": "Energy goes faster"
         },
         {
           "kind": "equation",
@@ -236,7 +263,20 @@
             "\\dfrac{\\Delta E}{E}\\approx\\dfrac{2\\pi}{Q}\\ \\text{per cycle}",
             "\\Lambda=\\ln\\dfrac{A_n}{A_{n+1}}\\approx\\dfrac{\\pi}{Q}"
           ],
-          "say": "The quality factor Q is omega nought over two gamma. A lightly damped oscillator loses a fraction two pi over Q of its energy each cycle, and the logarithm of successive peak ratios is pi over Q."
+          "say": "Here's one number for how long something rings. It's called Q. A bell's got a high Q. A cushion hasn't. Each time round, you lose about two pi over Q of the energy. So with a Q of a thousand, it hardly notices.",
+          "h": "How good is it?"
+        },
+        {
+          "k": "q",
+          "q": "An oscillator loses about $1\\%$ of its energy each cycle. Roughly what is $Q$?",
+          "qn": "An oscillator loses about one per cent of its energy each cycle. Roughly what is Q?",
+          "a": "About $630$",
+          "m": 1,
+          "w": [
+            "$\\dfrac{2\\pi}{Q}=0.01$",
+            "$Q=200\\pi$"
+          ],
+          "an": "About six hundred and thirty. The fraction you lose is two pi over Q, so Q is two pi over a hundredth."
         },
         {
           "kind": "equation",
@@ -246,7 +286,8 @@
             "A=\\dfrac{F_0/m}{\\sqrt{(\\omega_0^2-\\omega^2)^2+(2\\gamma\\omega)^2}}",
             "\\tan\\delta=\\dfrac{2\\gamma\\omega}{\\omega_0^2-\\omega^2}"
           ],
-          "say": "Add a sinusoidal driving force. After the transient dies, the mass oscillates at the driving frequency, with an amplitude and a phase lag that both depend on how close omega is to omega nought."
+          "say": "Now push it, over and over, at your own speed. At first, it's a mess. Then it gives in, and goes at your frequency, not its own. How far it goes depends on how close the two are. And it always lags a little behind you.",
+          "h": "Now push it"
         },
         {
           "kind": "graph",
@@ -260,7 +301,8 @@
             11
           ],
           "label": "A/(F₀/k) against ω/ω₀ for Q = 1, 3 and 10",
-          "say": "Amplitude against driving frequency for three values of Q. Every curve starts at the static stretch. The peak height is about Q, and stronger damping makes the peak lower, broader and slightly lower in frequency."
+          "say": "Here's how big it gets. Push slowly, and it just follows you. Push near its own frequency, and it goes wild. Push too fast, and it can't keep up. With less drag, the peak's taller, and it's thinner too.",
+          "h": "Resonance"
         },
         {
           "kind": "graph",
@@ -274,7 +316,8 @@
             3.3
           ],
           "label": "phase lag δ against ω/ω₀ for Q = 1, 3 and 10",
-          "say": "The phase lag rises from zero at low frequency, through a quarter cycle exactly at resonance, to pi at high frequency. The higher the Q, the more suddenly the lag switches near omega nought."
+          "say": "It's always behind you. Push slowly, and it's hardly behind at all. At resonance, it's a quarter of a cycle late. That's perfect, because you're pushing just when it's moving fastest. Push really fast, and it's going the wrong way entirely.",
+          "h": "How far behind?"
         },
         {
           "kind": "graph",
@@ -288,7 +331,8 @@
             1.05
           ],
           "label": "absorbed power P/P_max for Q = 5, with the half-power line",
-          "say": "The absorbed power peaks exactly at the natural frequency. It crosses the half-power line at two frequencies separated by exactly two gamma, so Q is also omega nought divided by this bandwidth."
+          "say": "Here's how much power it soaks up. It's most at its own frequency. Look at how wide the peak is, half way up. It's two gamma. So with a high Q, you get a thin peak. That's how a radio picks one station and ignores the rest.",
+          "h": "Tuning in"
         },
         {
           "kind": "compare",
@@ -308,7 +352,8 @@
               "inertia-dominated response"
             ]
           },
-          "say": "In Barton's pendulums, the pendulum matching the driver's length resonates and lags by a quarter cycle. Shorter ones follow the driver nearly in phase, while longer ones swing nearly opposite to it."
+          "say": "Hang a row of pendulums from one string, and swing a heavy one. The one with the same length goes mad. The short ones follow along. The long ones go nearly the opposite way. You can set that up at home with some string and a few nuts.",
+          "h": "A row of pendulums"
         },
         {
           "kind": "list",
@@ -318,7 +363,8 @@
             "Radio tuning: LC resonance, high Q for selectivity",
             "Quartz watch: very high Q at 32 768 Hz"
           ],
-          "say": "Resonance in practice: car dampers sit near critical damping, footbridges get dampers to lower Q, radios select stations with a sharp LC resonance, and quartz crystals keep time with very high Q."
+          "say": "A car wants to be close to critical, so it doesn't bounce. A footbridge has dampers, so it doesn't sway when we all walk on it. But a quartz watch wants the highest Q that it can get. It ticks thirty-two thousand times a second, and it hardly loses any energy at all.",
+          "h": "In real life"
         }
       ]
     },
@@ -330,7 +376,7 @@
           "kind": "title",
           "title": "Wave motion",
           "sub": "Progressive waves, superposition and stationary waves",
-          "say": "A wave is a pattern of oscillation that travels while the medium stays where it is. We describe progressive waves, derive their speed on a string, and see what happens when waves overlap."
+          "say": "Do a wave in a stadium. It goes all the way round. But did you go anywhere? No. You stood up, and you sat down. That's what a wave is. The pattern travels, and the stuff stays put."
         },
         {
           "kind": "compare",
@@ -351,7 +397,8 @@
               "cannot be polarised"
             ]
           },
-          "say": "In a transverse wave the particles move at right angles to the direction of travel, so it can be polarised. In a longitudinal wave they move along it, forming compressions and rarefactions."
+          "say": "There are two kinds. In one, you wobble across the way that it's going. That's a string, or light. In the other, you wobble along it, like a slinky being shoved. That's sound. And only the first kind can be polarised.",
+          "h": "Two kinds"
         },
         {
           "kind": "graph",
@@ -365,7 +412,8 @@
             1.5
           ],
           "label": "snapshots y = sin x and, a moment later, y = sin(x − 1)",
-          "say": "Two snapshots of a wave moving towards positive x. The whole shape has slid one unit to the right, but each point of the string has only moved up or down."
+          "say": "Here's a wave, and here's the same wave a moment later. It's moved to the right. But choose one point, and watch it. It's only gone up or down. No bit of the string has gone sideways.",
+          "h": "A moment later"
         },
         {
           "kind": "equation",
@@ -375,7 +423,19 @@
             "v=\\dfrac{\\omega}{k}=f\\lambda",
             "\\Delta\\phi=\\dfrac{2\\pi}{\\lambda}\\,\\Delta x"
           ],
-          "say": "The sinusoidal progressive wave. The wavenumber k is two pi over lambda, the speed is omega over k, which equals f lambda, and a distance delta x along the wave means a phase lag of k delta x."
+          "say": "So here's how you write one. Omega t for the time, and k x for the place. If there's a minus between them, it's going to the right. A plus, and it goes to the left. Speed is frequency times wavelength, and you know that one already.",
+          "h": "Writing it down"
+        },
+        {
+          "k": "q",
+          "q": "A wave has frequency $50$ Hz and wavelength $6$ m. How fast is it?",
+          "qn": "A wave has a frequency of fifty hertz, and a wavelength of six metres. How fast is it?",
+          "a": "$300$ m/s",
+          "m": 1,
+          "w": [
+            "$v=f\\lambda=50\\times6$"
+          ],
+          "an": "Three hundred metres a second. Fifty waves go past each second, and each of them is six metres long."
         },
         {
           "kind": "equation",
@@ -384,7 +444,8 @@
             "\\dfrac{\\partial^2y}{\\partial x^2}=\\dfrac{1}{v^2}\\dfrac{\\partial^2y}{\\partial t^2}",
             "v=\\sqrt{T/\\mu}"
           ],
-          "say": "For a small piece of string, the difference in the sideways pull of the tension at its two ends accelerates its mass. This gives the wave equation, with wave speed root T over mu."
+          "say": "How fast does it go along a string? Take a tiny piece. The tension pulls a bit differently at each end, and that's what moves it. Work it through, and it's the root of tension over mass per metre. So tighten a guitar string, and the waves go quicker.",
+          "h": "How fast on a string?"
         },
         {
           "kind": "graph",
@@ -398,7 +459,8 @@
             4
           ],
           "label": "intensity ∝ 1/r² and amplitude ∝ 1/r for a point source",
-          "say": "From a point source, the power spreads over spheres of area four pi r squared. Intensity falls as one over r squared, and amplitude, its square root, falls only as one over r."
+          "say": "Walk away from a speaker, and it gets quieter. Go twice as far, and the energy's spread over four times the area. So the intensity's a quarter. But the amplitude's only a half, because intensity goes with amplitude squared.",
+          "h": "Further away"
         },
         {
           "kind": "graph",
@@ -412,7 +474,8 @@
             2.1
           ],
           "label": "two equal waves with phase difference 2π/3 and their sum",
-          "say": "Superposition: at every instant the displacements simply add. Two equal waves a third of a cycle apart give a resultant of the same frequency, whose amplitude here equals that of either wave."
+          "say": "What happens when two waves meet? They just add. At every place, you add up the two heights. Here, they're a third of a cycle apart. And the total comes out exactly as tall as each of them. Two waves, and it's no bigger than one.",
+          "h": "When they meet"
         },
         {
           "kind": "graph",
@@ -426,7 +489,8 @@
             2.2
           ],
           "label": "resultant amplitude 2A|cos(φ/2)| against phase difference φ, A = 1",
-          "say": "The resultant amplitude against phase difference. It is two A when the waves are in phase, zero when they are in antiphase, which is what gives fixed loud and quiet places in interference."
+          "say": "It all depends on how far out of step they are. In step, and you get twice the height. Half a cycle out, and you get nothing at all. That's how your headphones can cancel out the noise of a plane.",
+          "h": "Loud and quiet"
         },
         {
           "kind": "equation",
@@ -435,7 +499,8 @@
             "y=y_1+y_2=2A\\sin kx\\,\\cos\\omega t",
             "\\text{nodes: } x=0,\\ \\tfrac{\\lambda}{2},\\ \\lambda,\\ \\dots"
           ],
-          "say": "Add two identical waves travelling in opposite directions. Position and time separate: every point oscillates in step, with an amplitude two A sine kx, which is zero at nodes half a wavelength apart."
+          "say": "Now send the same wave both ways. Add them, and something funny happens. The place and the time come apart. So it isn't going anywhere any more. There are places where it's always nought. Those are nodes.",
+          "h": "Two ways at once"
         },
         {
           "kind": "graph",
@@ -449,7 +514,8 @@
             2.2
           ],
           "label": "a stationary wave 2 sin x cos t at t = 0, 1, 2 and π",
-          "say": "Snapshots of a stationary wave. The nodes never move; the loops grow and shrink in place. All points in one loop move together, and neighbouring loops move in opposite directions."
+          "say": "Here it is at a few different moments. Look at the nodes. They never move. In between, it just grows and shrinks. In each loop, they all go up together, and in the next one, they're all going down.",
+          "h": "Standing still"
         },
         {
           "kind": "compare",
@@ -469,7 +535,8 @@
               "in phase within a loop, antiphase across a node"
             ]
           },
-          "say": "Progressive waves carry energy, with equal amplitude everywhere and a steadily changing phase. Stationary waves trap their energy between nodes, with amplitude varying from point to point and loops in antiphase."
+          "say": "So a travelling wave carries energy along, and every point goes just as high. A standing wave doesn't take the energy anywhere. Some points go high, and some don't move at all. Shake a skipping rope that's tied to a door, and you can see both.",
+          "h": "What's the difference?"
         },
         {
           "kind": "list",
@@ -479,7 +546,8 @@
             "I ∝ A², and I = P/4πr² for a point source",
             "stationary wave: nodes λ/2 apart"
           ],
-          "say": "To summarise: the sign in the phase gives the direction, the medium fixes the speed, intensity goes as amplitude squared and falls as inverse square, and stationary-wave nodes are half a wavelength apart."
+          "say": "A minus sign means that it's going to the right. On a string, it's the root of tension over mass per metre. Energy goes with the amplitude squared. And nodes are half a wavelength apart, not a whole one. People lose a mark on that every time.",
+          "h": "What to remember"
         }
       ]
     },
@@ -491,7 +559,7 @@
           "kind": "title",
           "title": "Sound waves",
           "sub": "Speed, strings and pipes, beats and the Doppler effect",
-          "say": "Sound is a longitudinal pressure wave. In this film we find its speed, fit it into strings and pipes, hear two notes beat, and see how motion shifts the frequency we hear."
+          "say": "Blow across the top of a bottle. Now drink some, and do it again. The note's gone up. Why? It's the same bottle, and it's the same breath. By the end of this, you'll be able to work out the note."
         },
         {
           "kind": "equation",
@@ -500,7 +568,8 @@
             "K=\\gamma p\\ \\text{(adiabatic)}",
             "v=\\sqrt{\\dfrac{\\gamma p}{\\rho}}=\\sqrt{\\dfrac{\\gamma RT}{M}}"
           ],
-          "say": "The speed of sound is the square root of stiffness over density. Compressions are too quick for heat to flow, so the stiffness is gamma times pressure, giving root gamma R T over M for a gas."
+          "say": "Speed's the root of how springy it is, over how heavy it is. When sound goes by, the air gets squeezed so quickly that no heat can get out. So it's a bit stiffer than you'd think. That's where the gamma comes in.",
+          "h": "How fast is sound?"
         },
         {
           "kind": "graph",
@@ -517,7 +586,8 @@
             "point 273"
           ],
           "label": "speed of sound in air (m s⁻¹) against T (K)",
-          "say": "For air, with gamma one point four and molar mass twenty nine grams per mole, the speed grows as the square root of absolute temperature, about three hundred and thirty one metres per second at zero Celsius."
+          "say": "So it only depends on how hot the air is. At freezing, it's about three hundred and thirty metres a second. On a warm day, it's more like three hundred and fifty. The pressure doesn't matter at all.",
+          "h": "Warmer is faster"
         },
         {
           "kind": "graph",
@@ -531,7 +601,8 @@
             1.2
           ],
           "label": "first three modes of a string fixed at both ends",
-          "say": "A string fixed at both ends must have a node at each end, so it holds one, two or three half wavelengths. The frequencies are whole-number multiples of v over two L."
+          "say": "A guitar string's fixed at both ends, so those can't move. So you can only fit in one loop, or two, or three. Never two and a half. That's why it plays a note, and not just a noise.",
+          "h": "On a string"
         },
         {
           "kind": "graph",
@@ -545,7 +616,8 @@
             1.2
           ],
           "label": "closed pipe: displacement in the first two modes (open end at x = 0)",
-          "say": "In a pipe closed at one end, air cannot move at the closed end, a node, but moves most at the open end, an antinode. Only a quarter wavelength, three quarters, and so on, fit."
+          "say": "Now the bottle. It's shut at the bottom, so the air can't move there. It's open at the top, so there it moves the most. The longest wave that fits is only a quarter of the way through. Then three quarters. Then five.",
+          "h": "In a bottle"
         },
         {
           "kind": "compare",
@@ -565,7 +637,20 @@
               "odd harmonics only"
             ]
           },
-          "say": "An open pipe sounds every harmonic of v over two L. A closed pipe of the same length has a fundamental an octave lower, v over four L, and only its odd multiples."
+          "say": "If a pipe's open at both ends, you get every harmonic. If one end's closed, it sounds an octave lower, and you only get the odd ones. So cover the end of a tube with your hand, and listen to it drop.",
+          "h": "Open or closed?"
+        },
+        {
+          "k": "q",
+          "q": "A pipe closed at one end is $0.85$ m long. Sound travels at $340$ m/s. Find its lowest note.",
+          "qn": "A pipe that's closed at one end is nought point eight five metres long. Sound travels at three hundred and forty metres a second. Find the frequency of its lowest note.",
+          "a": "$100$ Hz",
+          "m": 1,
+          "w": [
+            "$\\lambda=4\\times0.85=3.4$",
+            "$f=\\dfrac{340}{3.4}$"
+          ],
+          "an": "A hundred hertz. Only a quarter of a wave fits in, so the wavelength's four times the pipe."
         },
         {
           "kind": "equation",
@@ -574,7 +659,8 @@
             "=2a\\cos\\!\\left(2\\pi\\,\\tfrac{f_1-f_2}{2}\\,t\\right)\\cos\\!\\left(2\\pi\\,\\tfrac{f_1+f_2}{2}\\,t\\right)",
             "f_{\\text{beat}}=|f_1-f_2|"
           ],
-          "say": "Adding two notes of nearly equal frequency gives a tone at the average frequency inside a slowly varying envelope. Loudness peaks twice per envelope cycle, so the beat frequency is the difference."
+          "say": "Play two notes that are nearly the same. You hear one note, but it goes wow, wow, wow. Why? Add the two waves, and you get a fast one inside a slow one. And how often it swells is just the difference between them.",
+          "h": "Two notes at once"
         },
         {
           "kind": "graph",
@@ -588,7 +674,8 @@
             2.5
           ],
           "label": "two tones of angular frequency 10 and 11, with their envelope",
-          "say": "Two tones with angular frequencies ten and eleven. The sum swells and fades, and the envelope returns to full height every two pi, the period of the difference frequency."
+          "say": "You can see it here. When they're in step, it's loud. When they've slipped out of step, it's quiet. Guitarists use this. They tune until the wobble slows right down and stops. Then the two strings match.",
+          "h": "Swelling and fading"
         },
         {
           "kind": "equation",
@@ -597,7 +684,8 @@
             "\\text{source approaching: wavelength shortened}",
             "\\text{observer approaching: meets crests faster}"
           ],
-          "say": "The Doppler formula. A moving source squeezes the wavelength in front of it, while a moving observer meets crests more often. Speeds are positive when source and observer move towards each other."
+          "say": "An ambulance goes past, and the note drops. When it's coming at you, it's chasing its own waves, so they're squashed together. If you're the one who's moving, you just meet them more often. It's nearly the same thing, but not quite.",
+          "h": "The ambulance"
         },
         {
           "kind": "graph",
@@ -611,7 +699,8 @@
             5.5
           ],
           "label": "f′/f against u_s/v for an approaching and a receding source",
-          "say": "For a source moving towards a still observer, the ratio rises steeply towards infinity as the source speed nears the speed of sound. A receding source gives a gentle fall below one."
+          "say": "The closer you get to the speed of sound, the more the waves pile up. The formula goes off to infinity. That pile-up's what a sonic boom is. Going away from you, nothing so exciting. It just gets lower.",
+          "h": "Catching up"
         },
         {
           "kind": "steps",
@@ -622,7 +711,8 @@
             "Choose signs to make it rise or fall",
             "For an echo, treat the reflector as observer, then as source"
           ],
-          "say": "To get the Doppler signs right, ask whether each motion brings source and observer closer. If it does, the frequency must rise. For an echo, apply the formula twice, with the reflector in the middle."
+          "say": "Everybody mixes up the signs. So don't learn them. Just ask, are they getting closer? Then the note goes up. Choose the signs that make it go up. And if it's an echo, do it twice, once for each way.",
+          "h": "Getting the signs right"
         },
         {
           "kind": "list",
@@ -633,7 +723,8 @@
             "f_beat = |f₁ − f₂|",
             "f′ = f(v + u_o)/(v − u_s)"
           ],
-          "say": "To summarise: the speed of sound depends on temperature, strings and pipes select standing-wave frequencies, beats count the frequency difference, and the Doppler formula handles moving sources and observers."
+          "say": "Warm air's faster. A string, or an open pipe, plays every harmonic. A closed pipe only plays the odd ones, from v over four L. Beats are the difference. And getting closer always means higher.",
+          "h": "What to remember"
         }
       ]
     },
@@ -645,7 +736,7 @@
           "kind": "title",
           "title": "Geometrical optics",
           "sub": "Mirrors, refraction, lenses and instruments",
-          "say": "Light as rays: straight lines that reflect from mirrors and bend at boundaries. In this film we build mirrors, lenses, fibres and telescopes from two simple laws and one sign convention."
+          "say": "Put a pencil in a glass of water, and it looks broken. Take it out, and it's fine. So what happened? The light bent. Not the pencil. And once you know how it bends, you can build a telescope."
         },
         {
           "kind": "list",
@@ -655,7 +746,8 @@
             "n = c/v; frequency unchanged, wavelength λ/n",
             "Paraxial rays: close to the axis, small angles"
           ],
-          "say": "The two laws. Reflection keeps the angle, refraction obeys Snell's law, and both measure angles from the normal. The refractive index is the ratio of the speed in vacuum to the speed in the medium."
+          "say": "You only need two rules. If it bounces, the angles match. If it goes through, it's Snell's law. Always measure from the normal, that's the line that's straight out of the surface. If you measure from the glass, it'll all go wrong.",
+          "h": "Two rules"
         },
         {
           "kind": "graph",
@@ -669,7 +761,8 @@
             1.6
           ],
           "label": "angle of refraction against angle of incidence (radians), air into glass n = 1.5",
-          "say": "Going from air into glass, the refracted angle, the lower curve, is always smaller than the incident angle, the straight line. Even at grazing incidence it only reaches about forty two degrees."
+          "say": "Going into glass, light bends towards the normal. The lower curve's always under the straight line. Even if you come in so flat that you're skimming the surface, inside the glass, it's only forty-two degrees.",
+          "h": "Into glass"
         },
         {
           "kind": "graph",
@@ -686,7 +779,8 @@
             "asymptote x=0.7297"
           ],
           "label": "glass into air: refraction angle against incidence (radians)",
-          "say": "Reverse the direction and the refracted angle grows faster than the incident one. At the critical angle, the dashed line near forty two degrees, it reaches ninety degrees and beyond that every ray is totally reflected."
+          "say": "Now go the other way. It bends outwards, and it gets there fast. At forty-two degrees, it's lying flat along the surface. Go past that, and it can't get out. It all bounces back. That's how the internet gets down a glass fibre.",
+          "h": "Out of glass"
         },
         {
           "kind": "equation",
@@ -696,7 +790,19 @@
             "\\frac1u+\\frac1v=\\frac1f",
             "m=\\frac{|v|}{u}"
           ],
-          "say": "The real is positive convention. Real objects and images have positive distances, virtual ones negative. Converging devices have positive focal length, and one formula then covers every mirror and every thin lens."
+          "say": "There's one formula for every mirror and every thin lens. The hard part's the signs. If it's real, it's plus. If it's virtual, it's minus. If the lens brings light together, f is plus. Stick to that, and don't mix it with another book.",
+          "h": "One rule for the signs"
+        },
+        {
+          "k": "q",
+          "q": "An object is $30$ cm from a converging lens with $f=10$ cm. Where is the image?",
+          "qn": "An object is thirty centimetres from a converging lens, with a focal length of ten centimetres. Where's the image?",
+          "a": "$15$ cm",
+          "m": 1,
+          "w": [
+            "$\\dfrac1v=\\dfrac1{10}-\\dfrac1{30}=\\dfrac1{15}$"
+          ],
+          "an": "Fifteen centimetres, on the other side. A tenth take away a thirtieth is two thirtieths, and that's a fifteenth."
         },
         {
           "kind": "graph",
@@ -715,7 +821,8 @@
             "point 20"
           ],
           "label": "image distance v against object distance u, converging lens f = 10 cm",
-          "say": "Image distance against object distance for a converging lens of focal length ten. Outside the focus the image is real; it rushes to infinity as the object nears the focus, and inside it v turns negative and virtual."
+          "say": "Here's where the image goes as you move. Far away, it sits near the focus. As you come in, it runs off, faster and faster. At the focus, it's gone to infinity. Come even closer, and it jumps to the other side. Now it's virtual.",
+          "h": "Moving closer"
         },
         {
           "kind": "graph",
@@ -733,7 +840,8 @@
             "point 20"
           ],
           "label": "size of magnification against u, f = 10 cm",
-          "say": "The size of the magnification for the same lens. It equals one at twice the focal length, falls towards zero for distant objects, and blows up near the focus, the magnifying glass region."
+          "say": "And here's how big it is. At twice the focal length, it's the same size. Near the focus, it's huge. Just inside there, that's where you hold a magnifying glass. You've done this with your hands lots of times.",
+          "h": "How big?"
         },
         {
           "kind": "equation",
@@ -743,7 +851,8 @@
             "\\text{surface 2: } -\\frac{n}{v_1}+\\frac1v=\\frac{n-1}{R_2}",
             "\\frac1f=(n-1)\\left(\\frac1{R_1}+\\frac1{R_2}\\right)"
           ],
-          "say": "The lensmaker's equation. Refraction at one curved surface gives the first line. Apply it to both faces, treating the first image as a virtual object for the second face, and add: the intermediate image cancels."
+          "say": "How strong is a lens? It depends on how curved the two sides are, and what it's made of. You do one side, and then the other. Whatever happens in the middle cancels out. That gives you the focal length, before you've even made it.",
+          "h": "What makes a lens?"
         },
         {
           "kind": "compare",
@@ -763,7 +872,8 @@
               "u₂ < 0: a virtual object"
             ]
           },
-          "say": "Two lenses. In contact, their powers simply add. Separated, the image from the first lens becomes the object for the second, and if it lies beyond the second lens it is a virtual object with negative distance."
+          "say": "If two lenses are touching, just add their powers. If they're apart, do them one at a time. The first one makes an image, and that's what the second one looks at. If it's on the wrong side, just call the distance minus.",
+          "h": "Two lenses"
         },
         {
           "kind": "steps",
@@ -774,7 +884,8 @@
             "Rays leave parallel at β = h/f_e",
             "M = β/α = f_o/f_e, length f_o + f_e"
           ],
-          "say": "The astronomical telescope in normal adjustment. The objective forms an image in its focal plane, which is also the eyepiece's focal plane, so the final image is at infinity and the magnification is f o over f e."
+          "say": "Here's how a telescope works. The big lens makes a tiny image, and the little lens is a magnifying glass for looking at it. How much bigger is it? Just one focal length over the other. So a long tube and a strong eyepiece.",
+          "h": "A telescope"
         },
         {
           "kind": "graph",
@@ -791,7 +902,8 @@
             "point 1.363"
           ],
           "label": "travel time t(x) across a boundary, n₂/n₁ = 1.5",
-          "say": "Fermat's principle. The travel time from air to glass depends on where the ray crosses the boundary. At the minimum the sines of the two angles are in the ratio one point five: Snell's law."
+          "say": "Here's another way to see all of this. Light takes the quickest way. Like a lifeguard, who'll run further along the sand so they don't have to swim so far. Find the lowest point of this curve, and you've got Snell's law.",
+          "h": "Light's in a hurry"
         },
         {
           "kind": "equation",
@@ -800,7 +912,8 @@
             "\\delta\\approx(n-1)A \\text{ for a thin prism}",
             "f_{\\text{ball}}=\\frac{nR}{2(n-1)}"
           ],
-          "say": "Two olympiad tools. A prism at minimum deviation passes light symmetrically and gives the refractive index precisely. A glass ball is a thick lens whose focal length, measured from its centre, is n R over two n minus one."
+          "say": "Two extra ones. If light goes through a prism evenly, it bends the least that it can, and that's a very good way of measuring the glass. And a glass ball's a lens too. Never leave one on a sunny windowsill.",
+          "h": "Two for the olympiad"
         },
         {
           "kind": "list",
@@ -810,7 +923,8 @@
             "1/u + 1/v = 1/f with real positive",
             "Telescope M = f_o/f_e; magnifier D/f or 1 + D/f"
           ],
-          "say": "To summarise: measure angles from the normal, use apparent depth and the critical angle for flat boundaries, one lens formula with one sign convention, and angular magnification for instruments."
+          "say": "Angles from the normal. A pool always looks shallower than it is, so watch out. One lens formula, and one rule for the signs. And for a telescope, it's one focal length over the other.",
+          "h": "What to remember"
         }
       ]
     },
@@ -822,7 +936,7 @@
           "kind": "title",
           "title": "Wave optics I",
           "sub": "Huygens, Young's slits and thin films",
-          "say": "When two coherent light waves overlap they make bright and dark fringes. In this film we derive the double-slit pattern, shift it with a thin plate, and explain soap films, coatings, wedges and Newton's rings."
+          "say": "Look at a soap bubble. Where do all of those colours come from? There's no paint in it. It's just water and soap, and it's clear. The colours come from light getting in its own way. Let's see how."
         },
         {
           "kind": "steps",
@@ -833,7 +947,8 @@
             "New wavefront is the tangent CD",
             "sin θ₁ / sin θ₂ = v₁/v₂ = n₂/n₁"
           ],
-          "say": "Huygens' construction for refraction. While one end of the wavefront still travels in air, the other end's wavelet grows more slowly in glass. The tangent gives the new wavefront, and the geometry gives Snell's law."
+          "say": "Imagine that every point on a wave sends out its own little ripple. When a wave hits glass at an angle, one end gets there first, and slows down. The other end's still going quickly. So the whole line swings round. That's why light bends.",
+          "h": "Huygens' idea"
         },
         {
           "kind": "equation",
@@ -843,7 +958,8 @@
             "\\sin\\theta\\approx\\frac yD",
             "\\Delta y=\\frac{\\lambda D}{d}"
           ],
-          "say": "Young's double slit. With the screen far away the two rays are nearly parallel and differ in length by d sine theta. Bright fringes need whole wavelengths; for small angles they are spaced lambda D over d."
+          "say": "Shine light through two slits. The two rays go nearly the same way, but one's got a bit further to go. If that extra bit's a whole wavelength, they help each other. If it's a half, they cancel. So you get stripes.",
+          "h": "Two slits"
         },
         {
           "kind": "graph",
@@ -857,7 +973,19 @@
             4.5
           ],
           "label": "I/I₀ against phase φ/2 = π d sinθ / λ, equal slits",
-          "say": "The intensity on the screen. Amplitudes add, so the bright fringes reach four times the intensity of one slit and the dark fringes fall to zero. The flat line at two shows the average: energy is only redistributed."
+          "say": "Now, two slits. So the bright bits should be twice as bright as one. But they're four times! Is that cheating? No. The dark bits are nought. It hasn't made any light. It's just moved it.",
+          "h": "Four times as bright"
+        },
+        {
+          "k": "q",
+          "q": "Slits $0.5$ mm apart, screen $2$ m away, light of $600$ nm. Find the fringe spacing.",
+          "qn": "Two slits are half a millimetre apart, and the screen's two metres away. The light's six hundred nanometres. Find the fringe spacing.",
+          "a": "$2.4$ mm",
+          "m": 1,
+          "w": [
+            "$\\Delta y=\\dfrac{\\lambda D}{d}=\\dfrac{600\\times10^{-9}\\times2}{0.5\\times10^{-3}}$"
+          ],
+          "an": "Two point four millimetres. It's lambda, times the distance to the screen, over the gap."
         },
         {
           "kind": "graph",
@@ -871,7 +999,8 @@
             9.5
           ],
           "label": "intensities 4I₀ and I₀ from the two slits, compared with equal slits",
-          "say": "If one slit gives four times the intensity of the other, the amplitudes are two to one. The fringes now swing between nine and one, so the dark fringes are no longer black and the contrast drops."
+          "say": "What if one slit's brighter? Say it's four times the intensity. Then its waves are twice as tall. So the best you can get is three, and the worst is one. Square those. It's nine, and one. So the dark bits aren't dark any more.",
+          "h": "If they don't match"
         },
         {
           "kind": "graph",
@@ -885,7 +1014,8 @@
             1.2
           ],
           "label": "fringes for violet (narrow) and red (wide) light",
-          "say": "With white light every colour has its bright fringe at the centre, so the central fringe is white. Violet fringes are narrower than red ones, so further out the colours separate and finally blur together."
+          "say": "Now use white light. In the middle, every colour's bright, so it's white. But violet stripes are closer together than red ones. So as you go out, they drift apart, and you get rainbows. Go further, and it's all a blur.",
+          "h": "White light"
         },
         {
           "kind": "equation",
@@ -895,7 +1025,8 @@
             "\\text{shift}=\\frac{(n-1)tD}{d}",
             "N=\\frac{(n-1)t}{\\lambda}\\ \\text{fringes, towards the covered slit}"
           ],
-          "say": "A thin plate over one slit adds optical path n minus one times t. The central fringe moves towards the covered slit, by n minus one t over lambda fringes, while the fringe spacing stays the same."
+          "say": "Put a thin bit of glass over one slit. Light's slower in there, so it's as if that path got longer. All the stripes slide over, towards the side you covered. Count how many went past, and you know how thick the glass is.",
+          "h": "Cover one slit"
         },
         {
           "kind": "compare",
@@ -915,7 +1046,8 @@
               "transmission never changes phase"
             ]
           },
-          "say": "The key rule for thin films. Reflection from a medium of higher refractive index adds a phase change of pi, worth half a wavelength. Reflection from a lower index, and transmission, add nothing."
+          "say": "This is the bit that everybody forgets. If light bounces off something denser, it flips over. That's worth half a wavelength. If it bounces off something less dense, it doesn't. So count the flips before you do anything else.",
+          "h": "A flip, or no flip"
         },
         {
           "kind": "graph",
@@ -929,7 +1061,8 @@
             1.2
           ],
           "label": "relative reflected intensity of 550 nm light against soap-film thickness t in nm",
-          "say": "Reflection of green light from a soap film against its thickness. The thinnest film reflects nothing, which is why a draining film turns black. The first peak is a quarter wavelength in the film, about one hundred nanometres."
+          "say": "Here's green light on a soap film. When it's really thin, there's nothing. It looks black. That's because one bounce flips, and the other doesn't, so they cancel. If you see a black patch on a bubble, it's about to pop.",
+          "h": "A bubble about to pop"
         },
         {
           "kind": "equation",
@@ -938,7 +1071,8 @@
             "t=\\frac{\\lambda}{4n_c}",
             "n_c=\\sqrt{n_g}\\ \\text{for complete cancellation}"
           ],
-          "say": "An anti-reflection coating has a phase change of pi at both surfaces, so the two reflections cancel when the coating is a quarter wavelength thick. Equal amplitudes need an index equal to the square root of the glass index."
+          "say": "This is how the coating on your glasses works. Both bounces flip, so that doesn't matter. Make the coating a quarter of a wavelength thick, and the two bounces cancel. No reflection. So more of the light gets to your eye.",
+          "h": "Your glasses"
         },
         {
           "kind": "graph",
@@ -952,7 +1086,8 @@
             1.2
           ],
           "label": "Newton's rings: reflected intensity against r in units of √(λR)",
-          "say": "Newton's rings. The air gap grows as r squared over two R, so the dark rings fall at the square roots of whole numbers. The centre is dark and the rings crowd together further out."
+          "say": "Rest a curved lens on a flat piece of glass. There's a thin gap, and it gets wider as you go out. So you see rings. The middle's dark, because of that flip. And they crowd together, since the gap's opening up faster and faster.",
+          "h": "Newton's rings"
         },
         {
           "kind": "equation",
@@ -962,7 +1097,8 @@
             "r_m=\\sqrt{m\\lambda R}",
             "\\text{liquid of index } n:\\ r_m=\\sqrt{m\\lambda R/n}"
           ],
-          "say": "Fringes of equal thickness. An air wedge gives straight fringes spaced lambda over two alpha. A curved lens gives rings of radius root m lambda R, shrinking by root n when a liquid fills the gap."
+          "say": "If the gap's a straight wedge, the stripes are evenly spaced. Slide a hair under one end of a slide, and you can work out how thick the hair is. If it's a curve, you get rings. Put some water in the gap, and they all shrink.",
+          "h": "A wedge, and rings"
         },
         {
           "kind": "list",
@@ -972,7 +1108,8 @@
             "A plate adds (n − 1)t of optical path",
             "Count phase changes first, then write 2nt = mλ or (m + ½)λ"
           ],
-          "say": "To summarise: interference needs coherent sources, the double slit gives fringes spaced lambda D over d, plates add optical path, and in every thin film decide the phase changes before writing the condition."
+          "say": "The two waves have to keep in step, so use one source. The spacing's lambda D over d. And with a thin film, count the flips first. Then decide if you need a whole number, or a half. Get that wrong, and it's all the wrong way round.",
+          "h": "What to remember"
         }
       ]
     },
@@ -984,7 +1121,7 @@
           "kind": "title",
           "title": "Diffraction and polarisation",
           "sub": "Single slits, gratings, resolution and polarised light",
-          "say": "Light bends and spreads through narrow openings, and its vibrations can be lined up in one direction. In this film we see diffraction patterns, gratings, the limit of resolution and polarisation."
+          "say": "Hold two fingers up to a light, and nearly close the gap. Look through. You'll see thin dark lines. Those aren't your fingers. That's light, spreading out and cancelling itself. Try it, and then come back."
         },
         {
           "kind": "equation",
@@ -993,7 +1130,8 @@
             "\\beta=\\dfrac{\\pi a\\sin\\theta}{\\lambda}",
             "I=I_0\\left(\\dfrac{\\sin\\beta}{\\beta}\\right)^2"
           ],
-          "say": "For a single slit of width a, dark fringes appear where a sine theta is a whole number of wavelengths. The intensity follows sine beta over beta, squared, with beta proportional to sine theta."
+          "say": "You only need one slit. Light from the top half cancels light from the bottom half, at certain angles. So a sine theta equals m lambda gives you the dark places. Careful! It looks just like the formula for bright ones, with two slits.",
+          "h": "One slit"
         },
         {
           "kind": "graph",
@@ -1007,7 +1145,8 @@
             1.1
           ],
           "label": "single slit: I/I₀ against β",
-          "say": "The single-slit pattern. The central maximum runs from minus pi to pi, twice as wide as the side maxima, which are much fainter: the first is under five percent of the centre."
+          "say": "Here's what you get. One big bright hump in the middle, and little ones on each side. The middle one's twice as wide as the others. And the first little one's less than a twentieth as bright.",
+          "h": "One big hump"
         },
         {
           "kind": "graph",
@@ -1021,7 +1160,8 @@
             1.1
           ],
           "label": "double slit with d = 5a: fringes under the single-slit envelope",
-          "say": "Two slits whose spacing is five times their width. Sharp interference fringes sit under the single-slit envelope, and the fifth-order fringe falls on a diffraction zero, leaving nine bright fringes in the centre."
+          "say": "Now do two slits, with a real width. You get the thin stripes, inside the big hump. Here, the fifth stripe should be there. But it lands right where the hump's nought. So it's missing. There are nine left in the middle.",
+          "h": "Two slits, properly"
         },
         {
           "kind": "graph",
@@ -1035,7 +1175,8 @@
             1.1
           ],
           "label": "six slits: I/I_max against half the phase difference",
-          "say": "With six slits, the principal maxima stay where two slits put them, but they become much narrower, with weak subsidiary peaks between. With thousands of slits the maxima become sharp lines."
+          "say": "Use six slits. The bright places haven't moved. But they've got a lot thinner. Why? Because now, if you're even slightly off, somebody's out of step. With thousands of slits, they're just sharp lines.",
+          "h": "Add more slits"
         },
         {
           "kind": "compare",
@@ -1055,7 +1196,19 @@
               "few orders, widely spread"
             ]
           },
-          "say": "A grating obeys the same condition as a double slit, but its lines are far sharper and brighter, and its tiny spacing spreads the few orders over large angles, ideal for measuring wavelengths."
+          "say": "That's a grating. It's the same rule as for two slits. But the lines are sharp and bright, and they're far apart. So you can measure a wavelength really well. The back of a disc does it too. That's why it's got a rainbow on it.",
+          "h": "A grating"
+        },
+        {
+          "k": "q",
+          "q": "A grating has $500$ lines per mm. What is $d$?",
+          "qn": "A grating has five hundred lines in each millimetre. What's d, the gap between them?",
+          "a": "$2\\times10^{-6}$ m",
+          "m": 1,
+          "w": [
+            "$d=\\dfrac{10^{-3}}{500}$"
+          ],
+          "an": "Two micrometres. One millimetre, shared between five hundred. Always do this step first."
         },
         {
           "kind": "graph",
@@ -1069,7 +1222,8 @@
             1.1
           ],
           "label": "two images just resolved: one peak on the other's first zero",
-          "say": "Two point sources seen through an aperture. They are just resolved when the central peak of one image falls on the first dark ring of the other: the Rayleigh criterion."
+          "say": "Two car headlights, far away. When do you stop seeing two, and see one? Each one's a little hump. If the top of one sits on the first dark place of the other, you can only just tell. That's Rayleigh's rule.",
+          "h": "One star, or two?"
         },
         {
           "kind": "equation",
@@ -1078,7 +1232,8 @@
             "\\text{eye: } \\theta_{\\min}=\\dfrac{1.22\\times550\\times10^{-9}}{4.0\\times10^{-3}}",
             "=1.7\\times10^{-4}\\ \\text{rad}"
           ],
-          "say": "For a circular aperture of diameter D, the smallest resolvable angle is one point two two lambda over D. A four millimetre pupil in green light resolves about one point seven times ten to the minus four radians."
+          "say": "For a round hole, there's a one point two two in it. Put in your own eye, four millimetres across, with green light. You get a tiny angle. It means you could only just split two headlights from about nine kilometres away. That's at best. So big telescopes see more detail.",
+          "h": "How sharp is your eye?"
         },
         {
           "kind": "graph",
@@ -1095,7 +1250,8 @@
             "point 1.5708"
           ],
           "label": "Malus's law: I/I₁ against the angle between the axes (rad)",
-          "say": "Malus's law. Polarised light through an analyser keeps the fraction cos squared of the angle between their axes: all of it when aligned, none at a right angle."
+          "say": "Light through one polariser only wobbles one way. Now put a second one on, and turn it. It gets dimmer, and dimmer, and then it's black. It goes with cos squared. If you've got two pairs of polarised sunglasses, try it.",
+          "h": "Turn your sunglasses"
         },
         {
           "kind": "graph",
@@ -1112,7 +1268,8 @@
             "point 0.7854"
           ],
           "label": "three polarisers: I/I₀ against the middle polariser's angle (rad)",
-          "say": "Crossed polarisers block everything, but a third one between them lets light through. With unpolarised light in, the output is an eighth of sine squared two theta, largest at forty five degrees."
+          "say": "Two polarisers, crossed. It's black. Now slide a third one in between them, at an angle. And light comes through! You put in something that blocks light, and you got more. The middle one turns it round, a step at a time.",
+          "h": "Three beats two"
         },
         {
           "kind": "equation",
@@ -1121,7 +1278,8 @@
             "\\theta_B+\\theta_r=90^\\circ",
             "\\text{water: }\\theta_B=\\tan^{-1}1.33=53.1^\\circ"
           ],
-          "say": "At Brewster's angle the reflected and refracted rays are at right angles, and the reflected light is completely polarised. For water this happens at about fifty three degrees."
+          "say": "Why do people who go fishing wear those glasses? Light that bounces off water, at about fifty-three degrees, is completely polarised. So the glasses can block it, and leave the rest. The glare goes, and you can see the fish.",
+          "h": "Glare on water"
         },
         {
           "kind": "list",
@@ -1132,7 +1290,8 @@
             "Malus: I = I₁cos²θ; unpolarised gives I₀/2",
             "Brewster: tan θ_B = n₂/n₁"
           ],
-          "say": "To summarise: slits set minima, gratings set sharp maxima, apertures limit resolution, polarisers obey Malus's law, and reflection at Brewster's angle polarises light completely."
+          "say": "With one slit, that formula's for the dark places. With a grating, it's for the bright ones. A bigger hole means a sharper picture. For polarisers, cos squared. And if the light starts off unpolarised, the first one always takes half.",
+          "h": "What to remember"
         }
       ]
     },
@@ -1144,7 +1303,7 @@
           "kind": "title",
           "title": "Light arrives in lumps",
           "sub": "The photoelectric effect, photons and their momentum",
-          "say": "Ultraviolet light frees electrons from zinc at once, while bright red light frees none. In this film we see why light must come as photons of energy h f and momentum h over lambda."
+          "say": "Shine a bright red light on a piece of metal, all day long. Nothing happens. Now shine a weak ultraviolet one. Electrons jump out straight away. That made no sense to anyone, until Einstein. And it's what he got his Nobel Prize for."
         },
         {
           "kind": "steps",
@@ -1155,7 +1314,8 @@
             "A variable supply sets the collector potential V",
             "Make V negative until the current just stops: that is −V_s"
           ],
-          "say": "The experiment: light on a metal emitter in an evacuated tube releases electrons, which cross to a collector. We measure the current while changing the collector's potential, down to the reverse voltage that stops it."
+          "say": "Here's how you do it. Light hits some clean metal, in a vacuum. Electrons fly across, and you've got a current. Then make the other side negative, so that it pushes them back. Keep going until the last one can't make it. That voltage tells you how much energy they had.",
+          "h": "The experiment"
         },
         {
           "kind": "graph",
@@ -1172,7 +1332,8 @@
             "point -1"
           ],
           "label": "photocurrent I against collector voltage V, two intensities, same frequency",
-          "say": "Two current–voltage curves for the same frequency. The brighter light gives twice the saturation current, yet both currents fall to zero at the same reverse voltage, the stopping potential."
+          "say": "Two lights, the same colour, and one's twice as bright. You get twice as many electrons. But look on the left. Both of them stop at the same voltage. So they're no faster. There are more of them, that's all.",
+          "h": "Brighter means more"
         },
         {
           "kind": "compare",
@@ -1192,7 +1353,8 @@
               "emission within a nanosecond"
             ]
           },
-          "say": "On the left, what a smooth wave predicts; on the right, what is observed. Every prediction about frequency, speed and timing fails, while only the rise of current with intensity survives."
+          "say": "If light's just a wave, then a bright one should work, whatever the colour. And a dim one should take a while to warm up. Neither of those happens. It's instant, or it's never. So something's wrong with the picture.",
+          "h": "Waves get it wrong"
         },
         {
           "kind": "equation",
@@ -1202,7 +1364,19 @@
             "eV_s=K_{\\max}",
             "V_s=\\dfrac{h}{e}\\,f-\\dfrac{\\phi}{e}"
           ],
-          "say": "Einstein's equation: one photon's energy pays the work function and the rest becomes kinetic energy. Since the stopping potential measures that energy, it is a straight-line function of frequency."
+          "say": "Einstein said that light comes in lumps. One lump hits one electron. Some of the energy gets it out of the metal. Whatever's left, it keeps. And if one lump isn't enough, then it doesn't matter how many you send.",
+          "h": "Einstein's answer"
+        },
+        {
+          "k": "q",
+          "q": "Photons of $5$ eV hit a metal with work function $2$ eV. Find the stopping voltage.",
+          "qn": "Photons of five electronvolts hit a metal with a work function of two electronvolts. Find the stopping voltage.",
+          "a": "$3$ V",
+          "m": 1,
+          "w": [
+            "$K_{\\max}=5-2=3\\text{ eV}$"
+          ],
+          "an": "Three volts. Two of the five are spent getting out, and that leaves three electronvolts."
         },
         {
           "kind": "graph",
@@ -1219,7 +1393,8 @@
             "point 5.5"
           ],
           "label": "K_max in eV against f in units of 10¹⁴ Hz, threshold 5.5 × 10¹⁴ Hz",
-          "say": "Maximum kinetic energy against frequency. Below the threshold at five point five times ten to the fourteen hertz nothing is emitted; above it, the energy rises in a straight line of gradient h."
+          "say": "So here it is. Below this frequency, there's nothing at all. Above it, a straight line. And how steep is it? It's h. So you can measure Planck's constant, with a lamp and a bit of metal.",
+          "h": "Nothing, then a line"
         },
         {
           "kind": "graph",
@@ -1233,7 +1408,8 @@
             2.5
           ],
           "label": "V_s in volts against f in 10¹⁴ Hz for two metals, φ = 2.28 eV and 3.0 eV",
-          "say": "Stopping potential against frequency for two metals, with the lines extended back. They are parallel, of gradient h over e, and cut the voltage axis at minus each work function in electronvolts."
+          "say": "Try two metals. The lines are in different places, because one holds on tighter. But they're parallel. They always will be, because the slope's h over e, and that's got nothing to do with the metal.",
+          "h": "Two metals"
         },
         {
           "kind": "equation",
@@ -1242,7 +1418,8 @@
             "p=\\dfrac{E}{c}=\\dfrac{h}{\\lambda}",
             "F_{\\text{absorbed}}=\\dfrac{P}{c},\\qquad F_{\\text{reflected}}=\\dfrac{2P}{c}"
           ],
-          "say": "A photon has no rest mass, so its momentum is energy over c, which is h over lambda. A beam of power P absorbed gives force P over c; reflected straight back, twice that."
+          "say": "Light's got no mass. But it's got momentum. So when it hits you, it pushes. Not much! If it bounces back, it pushes twice as hard. People have sailed a spacecraft with that. It had a big shiny sail, and no fuel.",
+          "h": "Light can push"
         },
         {
           "kind": "equation",
@@ -1252,7 +1429,8 @@
             "mc(p-p')=pp'(1-\\cos\\theta)",
             "\\lambda'-\\lambda=\\dfrac{h}{mc}(1-\\cos\\theta)"
           ],
-          "say": "Compton scattering treated as a collision. Conserving momentum and relativistic energy between photon and electron leaves one clean result: the wavelength grows by h over m c times one minus cos theta."
+          "say": "Now treat a photon like a snooker ball. It hits an electron, and bounces off. It's lost some energy, so its wavelength's longer. Do it with momentum and energy, and you get this. It only depends on the angle.",
+          "h": "A photon hits an electron"
         },
         {
           "kind": "polar",
@@ -1261,7 +1439,8 @@
             0,
             6.283
           ],
-          "say": "The Compton shift as a polar plot, in units of h over m c. It is zero straight ahead, one unit at ninety degrees, and reaches its maximum of two units for back-scattering."
+          "say": "Here's how much it changes, for each direction. Straight on, nothing. At a right angle, one unit. Straight back, two units, and that's the most. It's a tiny amount, so you only see it with X-rays.",
+          "h": "Which way did it go?"
         },
         {
           "kind": "list",
@@ -1272,7 +1451,8 @@
             "Intensity sets the number of electrons, frequency their energy",
             "p = h/λ; pressure I/c absorbed, 2I/c reflected"
           ],
-          "say": "To summarise: photon energy h f, Einstein's equation and the stopping potential, a straight-line graph of gradient h over e, intensity counting photons, and photon momentum giving radiation pressure."
+          "say": "The colour decides how much energy each electron gets. The brightness decides how many. The slope's h over e. And for the energy of a photon, twelve forty-three over the wavelength in nanometres gives you electronvolts. That'll save you a lot of time.",
+          "h": "What to remember"
         }
       ]
     },
@@ -1284,7 +1464,7 @@
           "kind": "title",
           "title": "Particles that diffract",
           "sub": "de Broglie waves, duality and the uncertainty principle",
-          "say": "If light waves behave like particles, perhaps particles behave like waves. In this film we compute electron wavelengths, see them diffract, and meet the uncertainty principle and the particle in a box."
+          "say": "Light's a wave, but it acts like a particle. So a student called Louis de Broglie asked, what if it goes the other way too? What if particles are waves? It sounded ridiculous. Three years later, somebody saw it happen."
         },
         {
           "kind": "equation",
@@ -1293,7 +1473,8 @@
             "eV=\\dfrac{p^2}{2m}\\;\\Rightarrow\\;p=\\sqrt{2meV}",
             "\\lambda=\\dfrac{h}{\\sqrt{2meV}}\\approx\\dfrac{1.23\\text{ nm}}{\\sqrt{V}}"
           ],
-          "say": "De Broglie's relation, lambda equals h over p. An electron accelerated through V gains kinetic energy e V, so its momentum is root two m e V, giving about one point two three nanometres over root V."
+          "say": "So the wavelength's h over the momentum. For an electron, you know the voltage, so you can get the momentum. Tidy it up, and it's one point two three nanometres, over the root of the voltage. With a hundred volts, that's about the size of an atom.",
+          "h": "How long is an electron?"
         },
         {
           "kind": "graph",
@@ -1310,7 +1491,19 @@
             "point 54"
           ],
           "label": "electron wavelength λ in nm against accelerating voltage V in volts",
-          "say": "The electron's wavelength against accelerating voltage. It falls as one over root V. The marked point, fifty four volts, gives about zero point one seven nanometres, the Davisson and Germer value."
+          "say": "More volts, more speed, and a shorter wave. This point here's fifty-four volts. That's the one that Davisson and Germer used. They were firing electrons at nickel, and they got a pattern, just like X-rays do.",
+          "h": "Turn up the voltage"
+        },
+        {
+          "k": "q",
+          "q": "The voltage on an electron gun is made $4$ times bigger. What happens to the wavelength?",
+          "qn": "The voltage on an electron gun is made four times bigger. What happens to the wavelength?",
+          "a": "It halves",
+          "m": 1,
+          "w": [
+            "$\\lambda\\propto\\dfrac{1}{\\sqrt V}$"
+          ],
+          "an": "It halves. The wavelength goes like one over the root of the voltage, and the root of four's two."
         },
         {
           "kind": "steps",
@@ -1321,7 +1514,8 @@
             "Cones of electrons meet the screen in rings",
             "Raise the voltage: λ falls and the rings shrink"
           ],
-          "say": "Electron diffraction in the laboratory. Fast electrons pass through graphite; tiny crystals at the Bragg angle deflect them into cones, seen as rings. Raising the voltage shortens the wavelength and shrinks the rings."
+          "say": "You might see this one at school. Fire electrons through a thin bit of graphite, and you get rings on the screen. Rings! Particles don't make rings. Turn up the voltage, and the rings shrink, because the wave got shorter.",
+          "h": "Rings on a screen"
         },
         {
           "kind": "compare",
@@ -1341,7 +1535,8 @@
               "wavelength λ = h/p"
             ]
           },
-          "say": "Light and electrons both show two faces. Some experiments reveal lumps with definite energy and momentum; others reveal interference. Neither picture alone is complete, and the wave gives the probability of arrival."
+          "say": "So is it a wave, or a particle? It lands as a dot, in one place. But where it's likely to land, that's a wave. Send them one at a time, and the dots still build up into stripes. Nobody's got a nice picture of that. You're allowed to find it strange.",
+          "h": "So which is it?"
         },
         {
           "kind": "equation",
@@ -1350,7 +1545,8 @@
             "\\Delta p_{\\min}=\\dfrac{h}{4\\pi\\,\\Delta x}",
             "\\Delta E\\,\\Delta t\\gtrsim\\dfrac{h}{4\\pi}"
           ],
-          "say": "Heisenberg's uncertainty principle, in the form used throughout this course: position spread times momentum spread is at least h bar over two. A similar relation links a state's energy spread to its lifetime."
+          "say": "If you know exactly where it is, you can't know how fast it's going. That isn't because your equipment's bad. It's how waves work. A short blip hasn't really got a wavelength. The smaller one of them gets, the bigger the other one has to be.",
+          "h": "You can't have both"
         },
         {
           "kind": "graph",
@@ -1364,7 +1560,8 @@
             12
           ],
           "label": "minimum Δv of an electron, in 10⁵ m s⁻¹, against Δx in nm",
-          "say": "The smallest possible velocity spread of an electron against the size of the region it is confined to. Squeeze it into a tenth of a nanometre and its velocity spread exceeds five hundred kilometres per second."
+          "say": "Squeeze an electron into a space the size of an atom. Now its speed has to be uncertain, by more than five hundred kilometres a second. So it can't sit still. It isn't allowed to.",
+          "h": "Squeeze an electron"
         },
         {
           "kind": "graph",
@@ -1378,7 +1575,8 @@
             1.2
           ],
           "label": "standing de Broglie waves n = 1, 2, 3 in a box of length 1",
-          "say": "A particle in a box: only standing waves with nodes at both walls are allowed. One, two and three half wavelengths fit, so the wavelength is two L over n."
+          "say": "Shut one in a box, and it's like a guitar string. The wave has to be nought at both walls. So you can fit one hump, or two, or three. Nothing in between. And that's why energy comes in steps.",
+          "h": "In a box"
         },
         {
           "kind": "graph",
@@ -1392,7 +1590,8 @@
             18
           ],
           "label": "box energy levels E_n in units of E₁ = h²/8mL²",
-          "say": "The allowed energies in units of the ground state: one, four, nine, sixteen. They grow as n squared, the gaps widen, and the lowest energy is not zero."
+          "say": "Here are the steps. One, four, nine, sixteen. They get further apart as you go up. And look at the bottom one. It isn't nought. Even at its calmest, the electron's still moving.",
+          "h": "Steps that get bigger"
         },
         {
           "kind": "graph",
@@ -1409,7 +1608,8 @@
             "point 2.25"
           ],
           "label": "uncertainty estimate for hydrogen: E in eV against rms radius R in units of a₀",
-          "say": "Estimating hydrogen. The kinetic energy forced by the uncertainty principle grows as one over R squared, while the Coulomb energy falls as minus one over R. The minimum sits near two point two five Bohr radii."
+          "say": "So why doesn't the electron fall into the nucleus? Because if you squeeze it, it speeds up. One part wants it smaller, and one part wants it bigger. Here's the total. The lowest point's where it settles. It's only a rough sum, but it gets the size about right.",
+          "h": "Why atoms don't collapse"
         },
         {
           "kind": "graph",
@@ -1426,7 +1626,8 @@
             "point 0.707"
           ],
           "label": "oscillator energy against Δx, in units with ħ = m = ω = 1",
-          "say": "For an oscillator, the uncertainty kinetic term and the spring energy trade off. Their sum is least when delta x is about zero point seven one, giving exactly one half h bar omega, the zero point energy."
+          "say": "Do the same for a tiny mass on a spring. If it stopped dead in the middle, you'd know where it was, and how fast. That's not allowed. So the least it can have is a half h bar omega. Even at absolute zero.",
+          "h": "A spring can't stop"
         },
         {
           "kind": "list",
@@ -1437,7 +1638,8 @@
             "Box: λ = 2L/n and E_n = n²h²/8mL²",
             "Fast electrons: λ = hc/√(K(K + 2mc²))"
           ],
-          "say": "To summarise: every particle has wavelength h over p, electron diffraction confirms it, the uncertainty principle sets minimum spreads, and confinement in a box produces quantised energies growing as n squared."
+          "say": "Everything's got a wavelength, h over p. A higher voltage means smaller rings. You can't pin down both the place and the momentum. In a box, the energies go up as n squared. And if the electron's really fast, use the relativity version.",
+          "h": "What to remember"
         }
       ]
     },
@@ -1449,7 +1651,7 @@
           "kind": "title",
           "title": "The Bohr atom",
           "sub": "Energy levels, line spectra, X-rays and lasers",
-          "say": "Atoms give out light only at sharp wavelengths. In this film we build Bohr's ladder of energy levels for hydrogen, read its spectral series, and use the same ladder to explain X-ray lines and lasers."
+          "say": "Throw some salt in a flame, and it goes yellow. Always the same yellow. Street lamps used to be that colour. Every element's got its own colours, like a barcode. So where does the barcode come from?"
         },
         {
           "kind": "list",
@@ -1459,7 +1661,8 @@
             "A photon is emitted in a jump: hf = Eᵢ − E_f",
             "Equivalent: a whole number of de Broglie waves fits the orbit"
           ],
-          "say": "Bohr's three postulates: some orbits are stationary, their angular momentum comes in units of h over two pi, and light is emitted only in jumps. The second is the same as fitting whole de Broglie wavelengths round the orbit."
+          "say": "Bohr made up some rules. The electron can only be on certain orbits. While it's there, it doesn't give out light. When it jumps down, it does. Why those orbits? Because the wave has to join up with itself when it gets back round.",
+          "h": "Bohr's rules"
         },
         {
           "kind": "equation",
@@ -1468,7 +1671,8 @@
             "m_evr=\\dfrac{nh}{2\\pi}",
             "r_n=\\dfrac{\\varepsilon_0h^2}{\\pi m_ee^2}\\,n^2=a_0n^2"
           ],
-          "say": "The Coulomb force supplies the centripetal force. Combining this with the quantum condition eliminates the speed and gives radii that grow as n squared, starting from the Bohr radius, about fifty three picometres."
+          "say": "Electricity's holding it in a circle. Put that together with his rule, and the speed drops out. The orbits go up as n squared. One, four, nine. And the smallest one's about fifty-three picometres. That's the size of a hydrogen atom.",
+          "h": "How big?"
         },
         {
           "kind": "equation",
@@ -1477,7 +1681,8 @@
             "E=K+U=-\\dfrac{e^2}{8\\pi\\varepsilon_0r}",
             "E_n=-\\dfrac{m_ee^4}{8\\varepsilon_0^2h^2n^2}=-\\dfrac{13.6\\text{ eV}}{n^2}"
           ],
-          "say": "The kinetic energy is half the size of the potential energy and opposite in sign, so the total is negative. Putting in the allowed radii gives minus thirteen point six electronvolts over n squared."
+          "say": "Now the energy. It's just like a satellite. Kinetic's plus, potential's minus, and it's twice as big. So the total's minus. Put in the sizes, and you get minus thirteen point six, over n squared. Learn that one.",
+          "h": "How much energy?"
         },
         {
           "kind": "graph",
@@ -1491,7 +1696,8 @@
             1
           ],
           "label": "hydrogen energy levels in eV, n = 1 to 5",
-          "say": "The energy levels drawn as rungs of a ladder. The ground state sits deep at minus thirteen point six, and the higher levels crowd together just below zero, the ionisation limit."
+          "say": "Here it is as a ladder. But it's an odd ladder. The first rung's right down here, and then the rest are all squashed up near the top. At nought, the electron's free. It's left.",
+          "h": "The ladder"
         },
         {
           "kind": "graph",
@@ -1511,7 +1717,19 @@
             "point 4"
           ],
           "label": "Eₙ = −13.6/n² eV, with the allowed values marked",
-          "say": "The same energies against n. Only whole-number values of n are allowed. The gap from one to two is ten point two electronvolts, far bigger than any gap higher up."
+          "say": "Here are the same numbers, against n. From one to two, it's more than ten electronvolts. From two to three, it's less than two. After that, you can hardly see the steps. That's why the first jump gives out ultraviolet, and not something you can see.",
+          "h": "The first step's the biggest"
+        },
+        {
+          "k": "q",
+          "q": "A hydrogen electron drops from $-3.4$ eV to $-13.6$ eV. Find the photon's energy.",
+          "qn": "A hydrogen electron drops from minus three point four electronvolts to minus thirteen point six. Find the photon's energy.",
+          "a": "$10.2$ eV",
+          "m": 1,
+          "w": [
+            "$-3.4-(-13.6)$"
+          ],
+          "an": "Ten point two electronvolts. It's only the gap between the two levels that counts."
         },
         {
           "kind": "steps",
@@ -1523,7 +1741,8 @@
             "n₁ = 2: Balmer, visible",
             "n₁ = 3: Paschen, infrared"
           ],
-          "say": "Every line is a jump down the ladder. Dividing the energy by h c gives the Rydberg formula. Lines ending on level one form the Lyman series, on level two the visible Balmer series, on level three Paschen."
+          "say": "So every line's a jump. If it lands on one, it's ultraviolet. If it lands on two, you can see it. If it lands on three, it's infrared. Those have names, but what matters is where they land.",
+          "h": "Reading the barcode"
         },
         {
           "kind": "compare",
@@ -1543,7 +1762,8 @@
               "11.0 eV electron: excites n = 2, keeps 0.8 eV"
             ]
           },
-          "say": "Photons and electrons excite atoms differently. A photon must match a gap exactly, so an eleven electronvolt photon is ignored, but an eleven electronvolt electron can excite level two and keep the rest."
+          "say": "A photon's fussy. It has to be exactly the right energy, or it goes straight past. But an electron that bumps into the atom can give up some, and keep the change. So eleven electronvolts works for an electron, and it doesn't for a photon.",
+          "h": "A coin or a note"
         },
         {
           "kind": "graph",
@@ -1557,7 +1777,8 @@
             0.6
           ],
           "label": "X-ray intensity against λ/λ_min: continuum with two characteristic lines",
-          "say": "An X-ray spectrum. The smooth continuum from braking electrons starts sharply at the cut-off wavelength, h c over e V. On top sit two sharp lines fixed by the target's inner energy levels."
+          "say": "Fire electrons at metal, and they slam on the brakes. That gives you X-rays, at all sorts of wavelengths. But there's a shortest one, when one electron gives everything to one photon. The two spikes come from inside the metal's atoms.",
+          "h": "X-rays"
         },
         {
           "kind": "graph",
@@ -1571,7 +1792,8 @@
             0.7
           ],
           "label": "the same tube at a higher voltage: λ_min moves, the line does not",
-          "say": "Raise the tube voltage and the cut-off moves to a shorter wavelength while the continuum grows stronger. The characteristic line stays exactly where it was, because it belongs to the target metal."
+          "say": "Turn up the voltage. The sharp edge moves to the left. The whole thing gets stronger. But the spike doesn't budge. That's because it belongs to the metal. If you want to move that, change the metal.",
+          "h": "Turn it up"
         },
         {
           "kind": "equation",
@@ -1580,7 +1802,8 @@
             "E_2-E_1=1.96\\text{ eV},\\ T=300\\text{ K}",
             "\\dfrac{N_2}{N_1}\\approx e^{-76}\\approx10^{-33}"
           ],
-          "say": "In thermal equilibrium the upper level is always less populated. For a red laser transition at room temperature the ratio is about ten to the minus thirty three, so an inversion must be pumped, not heated."
+          "say": "A laser needs more atoms up than down. But heat never does that. In a red laser, at room temperature, hardly any are up. It's one in ten to the thirty-three. So you can't just warm it. You have to pump them up there.",
+          "h": "Why lasers are hard"
         },
         {
           "kind": "compare",
@@ -1600,7 +1823,8 @@
               "small pumping gives an inversion"
             ]
           },
-          "say": "In a three-level laser the lasing ends on the crowded ground state, so over half the atoms must be pumped. A four-level laser ends on a nearly empty level, so a small population already gives gain."
+          "say": "With three levels, you land on the ground, and it's crowded. You'd have to lift over half of them. With four levels, you land on a step that's nearly empty. So a few is enough. That's why most lasers use four.",
+          "h": "Three levels or four"
         },
         {
           "kind": "list",
@@ -1610,7 +1834,8 @@
             "X-ray cut-off λ_min = hc/eV; lines set by the target",
             "Lasers need stimulated emission and population inversion"
           ],
-          "say": "To summarise: Bohr's model gives radii growing as n squared and energies falling as one over n squared, the Rydberg formula gives the lines, X-rays have a voltage cut-off and target lines, and lasers need inversion."
+          "say": "The radius goes with n squared, and the energy's minus thirteen point six over n squared. Light comes from the gaps. For X-rays, the voltage sets the edge, and the metal sets the spikes. And a laser needs more up than down.",
+          "h": "What to remember"
         }
       ]
     },
@@ -1622,7 +1847,7 @@
           "kind": "title",
           "title": "The nucleus",
           "sub": "Size, the strong force, mass defect and binding energy",
-          "say": "An atom keeps almost all its mass in a nucleus a few femtometres across. In this film we find how big it is, what holds it together, and why it weighs less than its parts."
+          "say": "If an atom was as big as a football stadium, the nucleus would be a pea in the middle. And nearly all of the weight's in the pea. So how do we know that? And what stops it from blowing itself apart?"
         },
         {
           "kind": "param",
@@ -1632,7 +1857,8 @@
             -2.2,
             2.2
           ],
-          "say": "An alpha particle repelled by a nucleus at the origin follows a hyperbola. It swings round the nucleus, never closer than the vertex of the curve, and leaves in a new direction."
+          "say": "Rutherford's team fired alpha particles at gold. Most of them went straight through. But a few swung round, like this one, and came back. He said it was like firing a shell at tissue paper, and having it bounce back and hit you.",
+          "h": "Fire something at it"
         },
         {
           "kind": "graph",
@@ -1649,7 +1875,8 @@
             "point 5"
           ],
           "label": "closest approach d (fm) against α energy K (MeV), gold",
-          "say": "For a head-on shot at gold, the closest approach is two point eight eight times seventy nine over K, in femtometres. A five MeV alpha stops about forty five femtometres away."
+          "say": "Fire one straight at it. It slows down, stops, and gets thrown back. Where it stops is where all of its energy's been used up. For five million electronvolts, on gold, that's about forty-five femtometres. So the nucleus has to be smaller than that.",
+          "h": "How close can you get?"
         },
         {
           "kind": "graph",
@@ -1666,7 +1893,8 @@
             "point 56"
           ],
           "label": "R (fm) = 1.2 A^(1/3)",
-          "say": "Nuclear radius grows only as the cube root of the nucleon number. Iron fifty six has a radius near four point six femtometres, and uranium, four times heavier, is just one point six times wider."
+          "say": "Pack in more nucleons, and it hardly grows. It goes with the cube root. Uranium's got four times as many as iron, and it's only one point six times as wide. That's just what you'd get if you were packing marbles into a ball.",
+          "h": "Hardly any bigger"
         },
         {
           "kind": "equation",
@@ -1676,7 +1904,20 @@
             "\\rho=\\dfrac{3u}{4\\pi R_0^3}",
             "\\rho\\approx2.3\\times10^{17}\\ \\mathrm{kg\\,m^{-3}}"
           ],
-          "say": "Mass and volume are both proportional to A, so A cancels. Every nucleus has the same enormous density, about two point three times ten to the seventeen kilograms per cubic metre."
+          "say": "So the mass goes with A, and so does the volume. They cancel. Every nucleus is as dense as every other one. And how dense? A teaspoon of it would weigh about a billion tonnes.",
+          "h": "All just as dense"
+        },
+        {
+          "k": "q",
+          "q": "A nucleus has $8$ times as many nucleons as another. How many times wider is it?",
+          "qn": "A nucleus has eight times as many nucleons as another one. How many times wider is it?",
+          "a": "$2$ times",
+          "m": 1,
+          "w": [
+            "$R\\propto A^{1/3}$",
+            "$8^{1/3}=2$"
+          ],
+          "an": "It's twice as wide. The radius goes with the cube root, and the cube root of eight is two."
         },
         {
           "kind": "list",
@@ -1687,7 +1928,8 @@
             "Same for n–n, p–p and n–p",
             "Does not act on electrons"
           ],
-          "say": "The strong force is short range and charge independent. Each nucleon feels only its nearest neighbours, while the electric repulsion between protons reaches right across the nucleus."
+          "say": "All of those protons are pushing each other away. So what's holding it together? The strong force. It's really strong, but it can only reach the neighbours. The push between protons goes all the way across. That's why really big ones fall apart.",
+          "h": "The strong force"
         },
         {
           "kind": "equation",
@@ -1697,7 +1939,8 @@
             "B=0.030377\\times931.5=28.3\\ \\mathrm{MeV}",
             "B/A=7.07\\ \\mathrm{MeV}"
           ],
-          "say": "For helium four, use hydrogen atom masses so the electrons cancel. The nucleus is lighter than its parts by zero point zero three u, a binding energy of twenty eight point three MeV."
+          "say": "Add up the parts of helium. Then weigh it. It's lighter! A little bit of mass has gone. It left as energy, when they stuck together. To pull them apart, you'd have to pay it all back. That's the binding energy.",
+          "h": "Where's the mass gone?"
         },
         {
           "kind": "graph",
@@ -1714,7 +1957,8 @@
             "point 62"
           ],
           "label": "B/A (MeV) against A, liquid-drop model",
-          "say": "Binding energy per nucleon from the liquid drop model. It climbs steeply for light nuclei, peaks near eight point eight MeV around mass sixty, then falls slowly to about seven point six for uranium."
+          "say": "Here's how tightly each nucleon's held. It goes up fast, it's highest near iron, and then it slowly drops. So everything wants to be iron. If you're lighter, you want to join up. If you're heavier, you want to split.",
+          "h": "The most important curve"
         },
         {
           "kind": "compare",
@@ -1734,7 +1978,8 @@
               "17.6 MeV for D + T"
             ]
           },
-          "say": "Fission and fusion both move nucleons towards the peak of the curve. The products are more tightly bound, so their total mass is smaller and the difference appears as kinetic energy."
+          "say": "And that's fission and fusion. Both of them climb towards the top. Splitting one uranium gives you more. But fusion gives you more for each kilogram, because it's on the steep bit. That's how the Sun does it.",
+          "h": "Split or join"
         },
         {
           "kind": "equation",
@@ -1744,7 +1989,8 @@
             "{}^2\\mathrm{H}+{}^3\\mathrm{H}\\to{}^4\\mathrm{He}+n",
             "Q=0.018883\\times931.5=17.6\\ \\mathrm{MeV}"
           ],
-          "say": "The Q value is the mass lost times c squared, or equally the gain in total binding energy. For deuterium plus tritium it is seventeen point six MeV."
+          "say": "How much energy do you get? Weigh everything before, and weigh everything after. What's missing times c squared is your answer. Or use the binding energies, but then it's after, take away before. It's easy to get that the wrong way round.",
+          "h": "How much comes out?"
         },
         {
           "kind": "graph",
@@ -1761,7 +2007,8 @@
             "point 3"
           ],
           "label": "Coulomb energy (MeV) of two deuterons against separation (fm)",
-          "say": "Outside the range of the strong force two deuterons only repel. At three femtometres, where they touch, the barrier is about half an MeV, far above typical thermal energies."
+          "say": "So why haven't we all got fusion at home? Because they push each other away. To get two of them to touch takes about half a million electronvolts. That's why the Sun needs to be so hot, and even then they mostly need a bit of quantum luck.",
+          "h": "Why it's so hard"
         },
         {
           "kind": "steps",
@@ -1772,7 +2019,8 @@
             "Multiply Δm in u by 931.5 MeV",
             "Divide by A for B/A"
           ],
-          "say": "The routine for any binding energy: count the protons and neutrons, add their masses using hydrogen atoms, subtract the atomic mass, convert with nine three one point five, and divide by A."
+          "say": "Here's how to do any of these. Count the protons and the neutrons. Add up the masses, using hydrogen atoms, so the electrons cancel. Take away the real one. Times nine three one point five. Then divide by A, but only if they ask for it.",
+          "h": "Do it in this order"
         },
         {
           "kind": "list",
@@ -1783,7 +2031,8 @@
             "B/A peaks near Fe-56 at 8.8 MeV",
             "Q = gain in total binding energy"
           ],
-          "say": "To sum up: closest approach bounds the nuclear radius, all nuclei share one density, binding energy is the mass defect times c squared, and moving towards the iron peak releases energy."
+          "say": "Closest approach tells you the size, or at least a limit. They're all just as dense. Missing mass is binding energy. The top of the curve's near iron. And energy comes out whenever you climb towards it.",
+          "h": "What to remember"
         }
       ]
     },
@@ -1795,7 +2044,7 @@
           "kind": "title",
           "title": "Radioactive decay",
           "sub": "Random decay, half-life, fission and fusion",
-          "say": "Unstable nuclei decay at random, yet large samples follow a precise exponential law. In this film we meet the decays, derive the law, date a sample, and see how fission and fusion release energy."
+          "say": "There's a banana in your kitchen, and it's radioactive. Only a little bit. Some of its atoms are going to go off in the next second, and nobody can tell you which. But I can tell you how many. That's what's so clever about this."
         },
         {
           "kind": "equation",
@@ -1805,7 +2054,8 @@
             "p\\to n+e^++\\nu_e",
             "{}^{A}_{Z}\\mathrm{X}^*\\to{}^{A}_{Z}\\mathrm{X}+\\gamma"
           ],
-          "say": "Alpha decay removes two protons and two neutrons. Beta minus turns a neutron into a proton, beta plus a proton into a neutron, and gamma emission just carries away excitation energy."
+          "say": "An alpha takes away two protons and two neutrons. In beta minus, a neutron turns into a proton. In beta plus, it's the other way round. And with gamma, nothing changes, it's just calming down. Check that the numbers add up on both sides.",
+          "h": "Four things that can happen"
         },
         {
           "kind": "compare",
@@ -1825,7 +2075,8 @@
               "continuous spectrum up to Q"
             ]
           },
-          "say": "Alpha particles from one nuclide all have the same energy, because only two bodies share it. Beta energies are spread out, which revealed a third, unseen particle: the neutrino."
+          "say": "Alphas from one kind of nucleus all come out with the same energy. Betas don't. They come out with anything, up to a limit. So where's the rest of it going? Something else was taking it. That's how we found out about the neutrino.",
+          "h": "The missing particle"
         },
         {
           "kind": "graph",
@@ -1839,7 +2090,8 @@
             150
           ],
           "label": "neutron number N against proton number Z: the line N = Z and the stability belt",
-          "say": "Stable nuclei follow the line N equals Z when light, then curve upwards to about one and a half neutrons per proton near lead. Nuclei above the belt decay by beta minus."
+          "say": "Small ones like the same number of protons and neutrons. Big ones need extra neutrons, to help hold it all together. If you're above the line, you've got too many. So you turn one into a proton. That's beta minus.",
+          "h": "Staying stable"
         },
         {
           "kind": "equation",
@@ -1849,7 +2101,19 @@
             "N=N_0e^{-\\lambda t}",
             "t_{1/2}=\\dfrac{\\ln2}{\\lambda}"
           ],
-          "say": "Each nucleus has the same chance per second of decaying, so the decay rate is proportional to the number left. Integrating gives an exponential, and its half-life is ln two over lambda."
+          "say": "Every one of them has the same chance of going off, each second. It doesn't matter how old it is. So the more there are, the more go off. Integrate that, and you get an exponential. And the half-life's log two over lambda.",
+          "h": "The rule"
+        },
+        {
+          "k": "q",
+          "q": "A sample has a half-life of $3$ days. What fraction is left after $9$ days?",
+          "qn": "A sample has a half-life of three days. What fraction's left after nine days?",
+          "a": "$\\tfrac18$",
+          "m": 1,
+          "w": [
+            "$\\left(\\tfrac12\\right)^{3}$"
+          ],
+          "an": "An eighth. Nine days is three half-lives. So it's a half, of a half, of a half."
         },
         {
           "kind": "graph",
@@ -1866,7 +2130,8 @@
             "point 0.693"
           ],
           "label": "N/N₀ against λt",
-          "say": "The decay curve with lambda t along the axis. At lambda t equal to zero point six nine three, half the nuclei remain; every further half-life halves what is left again."
+          "say": "After one half-life, half of them are left. After two, it's a quarter. It isn't nought! That's what people get wrong. It never quite gets there. It just keeps on halving.",
+          "h": "Half, and half again"
         },
         {
           "kind": "graph",
@@ -1880,7 +2145,8 @@
             7
           ],
           "label": "ln A against t (h): gradient −0.375 h⁻¹",
-          "say": "Taking the natural log of the activity turns the curve into a straight line. Its gradient is minus lambda, here minus zero point three seven five per hour, giving a half-life of one point eight five hours."
+          "say": "In the lab, you don't try to read it off the curve. Take the log, and it's a straight line. The slope's minus lambda. Here, that gives you a half-life of a bit under two hours.",
+          "h": "Make it straight"
         },
         {
           "kind": "equation",
@@ -1890,7 +2156,8 @@
             "t=\\dfrac{5730}{0.693}\\ln\\dfrac{1}{0.30}",
             "t\\approx9.95\\times10^3\\ \\text{years}"
           ],
-          "say": "Radiocarbon dating compares the carbon fourteen activity of old material with that of living matter. Charcoal at thirty percent of the living activity is about ten thousand years old."
+          "say": "While you're alive, you keep topping up on carbon fourteen. When you die, you stop. So it's a clock. This bit of charcoal's down to thirty per cent. So somebody sat round that fire about ten thousand years ago.",
+          "h": "How old is it?"
         },
         {
           "kind": "graph",
@@ -1907,11 +2174,12 @@
             "point 0.693"
           ],
           "label": "parent and stable daughter, as fractions of N₀, against λt",
-          "say": "With a stable daughter, every parent that decays adds one daughter. The two curves cross at one half-life, and the daughter rises towards the whole sample as the parent dies away."
+          "say": "One goes down, and what it turns into goes up. They cross after exactly one half-life. And the two of them always add up to what you started with. That's how you can date a rock.",
+          "h": "What it turns into"
         },
         {
           "kind": "graph",
-          "fn": "exp(-x); 0.5*(exp(-x) - exp(-3*x))",
+          "fn": "0.5*(exp(-x) - exp(-3*x)); exp(-x)",
           "x": [
             0,
             6
@@ -1924,7 +2192,8 @@
             "point 0.549"
           ],
           "label": "parent and radioactive daughter, λ_B = 3λ_A, against λ_A t",
-          "say": "If the daughter is itself radioactive, it rises, peaks at ln three over two, about zero point five five, then falls, following the parent at a fixed fraction of it."
+          "say": "But what if that one's radioactive as well? Then it goes up, reaches a peak, and comes down. In the end, it just follows the parent. Hospitals use this. They keep the parent, and they take off the daughter each morning.",
+          "h": "When that's radioactive too"
         },
         {
           "kind": "equation",
@@ -1934,7 +2203,8 @@
             "K_\\alpha=Q\\,\\dfrac{A-4}{A}",
             "{}^{226}\\mathrm{Ra}:\\ K_\\alpha=4.87\\times\\tfrac{222}{226}=4.78\\ \\mathrm{MeV}"
           ],
-          "say": "In alpha decay the two products share equal momentum, so energy splits in inverse ratio to mass. The alpha takes Q times A minus four over A, almost all of it."
+          "say": "When an alpha comes out, the nucleus kicks back. They've got the same momentum. So the light one gets nearly all of the energy. It's a skater throwing a ball. For radium, the alpha gets four point seven eight out of four point eight seven.",
+          "h": "Who gets the energy?"
         },
         {
           "kind": "steps",
@@ -1946,7 +2216,8 @@
             "Control rods absorb the surplus",
             "Exactly one neutron per fission goes on: steady power"
           ],
-          "say": "A reactor keeps a chain reaction exactly critical. The moderator slows neutrons so they cause fission, and control rods soak up any surplus, so on average one neutron per fission continues."
+          "say": "In a reactor, one neutron splits a uranium, and two or three come out. If they all split another one, you've got a bomb. So you slow them down, and soak up the spare ones. You want exactly one to carry on. No more, no less.",
+          "h": "Keeping it steady"
         },
         {
           "kind": "equation",
@@ -1956,7 +2227,8 @@
             "{}^3\\mathrm{He}+{}^3\\mathrm{He}\\to{}^4\\mathrm{He}+2p",
             "4\\,{}^1\\mathrm{H}\\to{}^4\\mathrm{He}+26.7\\ \\mathrm{MeV}"
           ],
-          "say": "The Sun fuses hydrogen through the proton proton chain. Overall four protons become one helium nucleus, releasing twenty six point seven MeV, including the annihilation of the two positrons."
+          "say": "And this is the Sun. Four hydrogens go in, one helium comes out, and you get nearly twenty-seven million electronvolts. The first step's incredibly slow. And that's lucky for us. It's why the Sun's still there.",
+          "h": "The Sun"
         }
       ]
     }

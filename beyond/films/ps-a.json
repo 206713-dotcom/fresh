@@ -1,0 +1,4147 @@
+{
+ "part": "ps-a",
+ "films": [
+  {
+   "lecture": "ps-1-1",
+   "title": "Algebra with open eyes",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Algebra with open eyes",
+     "sub": "See the simple thing inside the ugly one",
+     "items": [
+      {
+       "t": "board",
+       "n": 5,
+       "m": 5,
+       "s": 58,
+       "cx": 720,
+       "cy": 280,
+       "cols": [
+        [
+         "blue",
+         "blue",
+         "blue",
+         "blue",
+         "gold"
+        ],
+        [
+         "blue",
+         "blue",
+         "blue",
+         "blue",
+         "gold"
+        ],
+        [
+         "blue",
+         "blue",
+         "blue",
+         "blue",
+         "gold"
+        ],
+        [
+         "blue",
+         "blue",
+         "blue",
+         "blue",
+         "gold"
+        ],
+        [
+         "gold",
+         "gold",
+         "gold",
+         "gold",
+         "rose"
+        ]
+       ]
+      }
+     ],
+     "say": "Two people get the same nasty expression. One of them multiplies everything out and fills a page. The other one looks at it for a moment, smiles, and writes down one line. Today I'd like you to be the second one."
+    },
+    {
+     "kind": "la",
+     "h": "A square with a bite taken out",
+     "side": [
+      "$a^2-b^2$",
+      "$=(a-b)(a+b)$"
+     ],
+     "sat": [
+      1,
+      3
+     ],
+     "items": [
+      {
+       "t": "geo",
+       "cx": 290,
+       "cy": 290,
+       "def": [
+        [
+         "A0",
+         "xy",
+         -210,
+         -60
+        ],
+        [
+         "B0",
+         "xy",
+         -90,
+         -60
+        ],
+        [
+         "C0",
+         "xy",
+         -90,
+         60
+        ],
+        [
+         "D0",
+         "xy",
+         -210,
+         60
+        ],
+        [
+         "A1",
+         "xy",
+         -90,
+         -60
+        ],
+        [
+         "B1",
+         "xy",
+         -30,
+         -60
+        ],
+        [
+         "C1",
+         "xy",
+         -30,
+         0
+        ],
+        [
+         "D1",
+         "xy",
+         -90,
+         0
+        ],
+        [
+         "A2",
+         "xy",
+         -90,
+         0
+        ],
+        [
+         "B2",
+         "xy",
+         -30,
+         0
+        ],
+        [
+         "C2",
+         "xy",
+         -30,
+         60
+        ],
+        [
+         "D2",
+         "xy",
+         -90,
+         60
+        ],
+        [
+         "A3",
+         "xy",
+         20,
+         -60
+        ],
+        [
+         "B3",
+         "xy",
+         200,
+         -60
+        ],
+        [
+         "C3",
+         "xy",
+         200,
+         0
+        ],
+        [
+         "D3",
+         "xy",
+         20,
+         0
+        ],
+        [
+         "A4",
+         "xy",
+         200,
+         -60
+        ],
+        [
+         "B4",
+         "xy",
+         260,
+         -60
+        ],
+        [
+         "C4",
+         "xy",
+         260,
+         0
+        ],
+        [
+         "D4",
+         "xy",
+         200,
+         0
+        ]
+       ],
+       "draw": [
+        {
+         "s": "poly",
+         "p": [
+          "A0",
+          "B0",
+          "C0",
+          "D0"
+         ],
+         "col": "blue",
+         "at": 0
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A1",
+          "B1",
+          "C1",
+          "D1"
+         ],
+         "col": "blue",
+         "at": 0
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A2",
+          "B2",
+          "C2",
+          "D2"
+         ],
+         "col": "red",
+         "at": 1
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A3",
+          "B3",
+          "C3",
+          "D3"
+         ],
+         "col": "gold",
+         "at": 3
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A4",
+          "B4",
+          "C4",
+          "D4"
+         ],
+         "col": "rose",
+         "at": 3
+        }
+       ],
+       "hide": [
+        "A0",
+        "B0",
+        "C0",
+        "D0",
+        "A1",
+        "B1",
+        "C1",
+        "D1",
+        "A2",
+        "B2",
+        "C2",
+        "D2",
+        "A3",
+        "B3",
+        "C3",
+        "D3",
+        "A4",
+        "B4",
+        "C4",
+        "D4"
+       ]
+      },
+      {
+       "t": "text",
+       "s": "b²",
+       "x": 230.0,
+       "y": 260.0,
+       "px": 20,
+       "at": 1
+      },
+      {
+       "t": "text",
+       "s": "a",
+       "x": 170,
+       "y": 372,
+       "px": 20,
+       "at": 0
+      },
+      {
+       "t": "text",
+       "s": "a + b",
+       "x": 430,
+       "y": 372,
+       "px": 20,
+       "at": 3
+      },
+      {
+       "t": "text",
+       "s": "a − b",
+       "x": 430,
+       "y": 268,
+       "px": 20,
+       "at": 4
+      }
+     ],
+     "say": "Take a big square with side a, and cut a small one out of the corner. What's left is an L. Now cut off the top strip, turn it, and put it on the end. You get a rectangle. One side is a minus b, and the other is a plus b."
+    },
+    {
+     "kind": "equation",
+     "h": "Use it on something scary",
+     "lines": [
+      "2027^2-2026^2+2025^2-2024^2",
+      "=(2027+2026)\\cdot1+(2025+2024)\\cdot1",
+      "=8102"
+     ],
+     "say": "Here are four enormous squares, with minus signs in between. Look at them in pairs. In each pair, the two numbers differ by one. So each pair is just the sum of its two numbers. Add up four numbers, and you're finished."
+    },
+    {
+     "k": "q",
+     "q": "Find $1001^2-999^2$ without a calculator.",
+     "qn": "What's a thousand and one squared, minus nine hundred and ninety-nine squared? No calculator, please.",
+     "o": [
+      "$2000$",
+      "$4000$",
+      "$4$"
+     ],
+     "c": 1,
+     "a": "$4000$",
+     "w": [
+      "$(1001-999)(1001+999)$",
+      "$=2\\cdot2000$"
+     ],
+     "an": "Four thousand. The difference of the two numbers is two, and their sum is two thousand. Two times two thousand. That's all there was."
+    },
+    {
+     "kind": "la",
+     "h": "The missing corner",
+     "side": [
+      "$xy-3x-5y=0$",
+      "$(x-5)(y-3)=15$"
+     ],
+     "sat": [
+      1,
+      4
+     ],
+     "items": [
+      {
+       "t": "geo",
+       "cx": 290,
+       "cy": 290,
+       "def": [
+        [
+         "A0",
+         "xy",
+         -190,
+         -70
+        ],
+        [
+         "B0",
+         "xy",
+         40,
+         -70
+        ],
+        [
+         "C0",
+         "xy",
+         40,
+         130
+        ],
+        [
+         "D0",
+         "xy",
+         -190,
+         130
+        ],
+        [
+         "A1",
+         "xy",
+         40,
+         -70
+        ],
+        [
+         "B1",
+         "xy",
+         150,
+         -70
+        ],
+        [
+         "C1",
+         "xy",
+         150,
+         130
+        ],
+        [
+         "D1",
+         "xy",
+         40,
+         130
+        ],
+        [
+         "A2",
+         "xy",
+         -190,
+         -140
+        ],
+        [
+         "B2",
+         "xy",
+         40,
+         -140
+        ],
+        [
+         "C2",
+         "xy",
+         40,
+         -70
+        ],
+        [
+         "D2",
+         "xy",
+         -190,
+         -70
+        ],
+        [
+         "A3",
+         "xy",
+         40,
+         -140
+        ],
+        [
+         "B3",
+         "xy",
+         150,
+         -140
+        ],
+        [
+         "C3",
+         "xy",
+         150,
+         -70
+        ],
+        [
+         "D3",
+         "xy",
+         40,
+         -70
+        ]
+       ],
+       "draw": [
+        {
+         "s": "poly",
+         "p": [
+          "A0",
+          "B0",
+          "C0",
+          "D0"
+         ],
+         "col": "blue",
+         "at": 1
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A1",
+          "B1",
+          "C1",
+          "D1"
+         ],
+         "col": "gold",
+         "at": 2
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A2",
+          "B2",
+          "C2",
+          "D2"
+         ],
+         "col": "green",
+         "at": 2
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A3",
+          "B3",
+          "C3",
+          "D3"
+         ],
+         "col": "rose",
+         "at": 3
+        }
+       ],
+       "hide": [
+        "A0",
+        "B0",
+        "C0",
+        "D0",
+        "A1",
+        "B1",
+        "C1",
+        "D1",
+        "A2",
+        "B2",
+        "C2",
+        "D2",
+        "A3",
+        "B3",
+        "C3",
+        "D3"
+       ]
+      },
+      {
+       "t": "text",
+       "s": "(x − 5)(y − 3)",
+       "x": 215.0,
+       "y": 260.0,
+       "px": 24,
+       "at": 1
+      },
+      {
+       "t": "text",
+       "s": "5",
+       "x": 385.0,
+       "y": 260.0,
+       "px": 24,
+       "at": 2
+      },
+      {
+       "t": "text",
+       "s": "3",
+       "x": 215.0,
+       "y": 395.0,
+       "px": 24,
+       "at": 2
+      },
+      {
+       "t": "text",
+       "s": "15",
+       "x": 385.0,
+       "y": 395.0,
+       "px": 24,
+       "at": 3
+      }
+     ],
+     "say": "Now look for whole numbers with x times y equal to three x plus five y. Draw x times y as a rectangle. Take a strip away at the side, and a strip away at the bottom. But then you've taken the corner away twice. Put it back once, and you're left with a perfect rectangle."
+    },
+    {
+     "kind": "equation",
+     "h": "Fifteen has few factors",
+     "lines": [
+      "(x-5)(y-3)=15",
+      "15=1\\cdot15=3\\cdot5=5\\cdot3=15\\cdot1",
+      "(x,y)=(6,18),\\,(8,8),\\,(10,6),\\,(20,4)"
+     ],
+     "say": "And why is that so much better? Because the two brackets are whole numbers, and they multiply to fifteen. There are only a few ways to do that. So you read off the four answers. An equation with x times y in it wants to be a product."
+    },
+    {
+     "k": "q",
+     "q": "$xy=2x+2y$ with whole numbers $x,y\\ge1$. Which product helps?",
+     "qn": "Now x times y equals two x plus two y. Which product helps you here?",
+     "o": [
+      "$(x-2)(y-2)=4$",
+      "$(x+2)(y+2)=4$",
+      "$x(y-2)=2$"
+     ],
+     "c": 0,
+     "a": "$(x-2)(y-2)=4$",
+     "w": [
+      "$(x-2)(y-2)=xy-2x-2y+4$",
+      "So add the missing $4$"
+     ],
+     "an": "The first one. Multiply out x minus two times y minus two, and you get what we have, plus four. So the corner is four. And four has only three ways to be a product: one times four, two times two, and four times one."
+    },
+    {
+     "kind": "equation",
+     "h": "Give the ugly part a name",
+     "lines": [
+      "(x+1)(x+2)(x+3)(x+4)=24",
+      "(x^2+5x+4)(x^2+5x+6)=24",
+      "u=x^2+5x+5:\\;(u-1)(u+1)=24"
+     ],
+     "say": "Please don't multiply all four brackets. Put the outer two together, and the inner two. Do you see it? The same thing turns up twice, only the last number is different. So call the one in the middle u. Now it says, u squared is twenty-five."
+    },
+    {
+     "kind": "equation",
+     "h": "And back again",
+     "lines": [
+      "u=5:\\;x^2+5x=0\\;\\Rightarrow\\;x=0,\\,-5",
+      "u=-5:\\;x^2+5x+10=0\\;\\text{: none}"
+     ],
+     "say": "So u is five, or minus five. The first one gives you nought and minus five. The second one has no real solution. Something of degree four has fallen apart into two easy quadratics, just because you gave a name to the middle."
+    },
+    {
+     "kind": "la",
+     "h": "Symmetry has two building blocks",
+     "side": [
+      "$s=x+y,\\quad p=xy$",
+      "$x^2+y^2=s^2-2p$"
+     ],
+     "sat": [
+      1,
+      4
+     ],
+     "items": [
+      {
+       "t": "geo",
+       "cx": 290,
+       "cy": 290,
+       "def": [
+        [
+         "A0",
+         "xy",
+         -150,
+         -150
+        ],
+        [
+         "B0",
+         "xy",
+         40,
+         -150
+        ],
+        [
+         "C0",
+         "xy",
+         40,
+         40
+        ],
+        [
+         "D0",
+         "xy",
+         -150,
+         40
+        ],
+        [
+         "A1",
+         "xy",
+         40,
+         40
+        ],
+        [
+         "B1",
+         "xy",
+         150,
+         40
+        ],
+        [
+         "C1",
+         "xy",
+         150,
+         150
+        ],
+        [
+         "D1",
+         "xy",
+         40,
+         150
+        ],
+        [
+         "A2",
+         "xy",
+         40,
+         -150
+        ],
+        [
+         "B2",
+         "xy",
+         150,
+         -150
+        ],
+        [
+         "C2",
+         "xy",
+         150,
+         40
+        ],
+        [
+         "D2",
+         "xy",
+         40,
+         40
+        ],
+        [
+         "A3",
+         "xy",
+         -150,
+         40
+        ],
+        [
+         "B3",
+         "xy",
+         40,
+         40
+        ],
+        [
+         "C3",
+         "xy",
+         40,
+         150
+        ],
+        [
+         "D3",
+         "xy",
+         -150,
+         150
+        ]
+       ],
+       "draw": [
+        {
+         "s": "poly",
+         "p": [
+          "A0",
+          "B0",
+          "C0",
+          "D0"
+         ],
+         "col": "blue",
+         "at": 2
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A1",
+          "B1",
+          "C1",
+          "D1"
+         ],
+         "col": "gold",
+         "at": 2
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A2",
+          "B2",
+          "C2",
+          "D2"
+         ],
+         "col": "rose",
+         "at": 2.6
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A3",
+          "B3",
+          "C3",
+          "D3"
+         ],
+         "col": "rose",
+         "at": 2.6
+        }
+       ],
+       "hide": [
+        "A0",
+        "B0",
+        "C0",
+        "D0",
+        "A1",
+        "B1",
+        "C1",
+        "D1",
+        "A2",
+        "B2",
+        "C2",
+        "D2",
+        "A3",
+        "B3",
+        "C3",
+        "D3"
+       ]
+      },
+      {
+       "t": "text",
+       "s": "x²",
+       "x": 235.0,
+       "y": 345.0,
+       "px": 24,
+       "at": 2
+      },
+      {
+       "t": "text",
+       "s": "y²",
+       "x": 385.0,
+       "y": 195.0,
+       "px": 24,
+       "at": 2
+      },
+      {
+       "t": "text",
+       "s": "p",
+       "x": 385.0,
+       "y": 345.0,
+       "px": 24,
+       "at": 2.6
+      },
+      {
+       "t": "text",
+       "s": "p",
+       "x": 235.0,
+       "y": 195.0,
+       "px": 24,
+       "at": 2.6
+      }
+     ],
+     "say": "Suppose nothing changes when you swap x and y. Then you only ever need two numbers: the sum, and the product. Look at this square. Its side is the sum. Take away the two rectangles, and only x squared and y squared are left."
+    },
+    {
+     "kind": "list",
+     "h": "The roots you never look for",
+     "items": [
+      "$x^2-7x+3=0$: sum $7$, product $3$",
+      "$r^2+q^2=49-6=43$",
+      "$\\frac1r+\\frac1q=\\frac73$"
+     ],
+     "say": "A quadratic tells you the sum and the product of its roots straight away. They're just the two coefficients, and the sum with a minus sign. So if somebody asks for the squares of the roots, added up, don't solve anything. Seven squared, minus two times three."
+    },
+    {
+     "k": "q",
+     "q": "$x+\\tfrac1x=3$. Find $x^2+\\tfrac1{x^2}$.",
+     "qn": "The number x plus one over x is three. What's x squared plus one over x squared?",
+     "o": [
+      "$9$",
+      "$7$",
+      "$11$"
+     ],
+     "c": 1,
+     "a": "$7$",
+     "w": [
+      "Square both sides: $x^2+2+\\tfrac1{x^2}=9$",
+      "The product of $x$ and $\\tfrac1x$ is $1$"
+     ],
+     "an": "Seven. Square both sides. In the middle you get two times x times one over x, and that's just two. So nine minus two. You never had to find out what x is, and it's a rather ugly number."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Differences of squares: always factorise",
+      "$xy$, $x$ and $y$: add the missing corner",
+      "Something twice? Give it a name",
+      "Symmetric? Use sum and product"
+     ],
+     "say": "So here's my advice. If your calculation is getting longer and longer, stop. There's almost always a factor, a missing corner, a name, or a symmetry that you haven't seen yet. Look for ten seconds before you calculate for ten minutes."
+    }
+   ]
+  },
+  {
+   "lecture": "ps-1-2",
+   "title": "Always bigger",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Inequalities",
+     "sub": "One small fact that does nearly everything",
+     "items": [
+      {
+       "t": "geo",
+       "cx": 725,
+       "cy": 300,
+       "def": [
+        [
+         "L",
+         "xy",
+         -170,
+         0
+        ],
+        [
+         "R",
+         "xy",
+         170,
+         0
+        ],
+        [
+         "O",
+         "mid",
+         "L",
+         "R"
+        ],
+        [
+         "c",
+         "circ",
+         "O",
+         "R"
+        ],
+        [
+         "H",
+         "on",
+         "c",
+         50
+        ],
+        [
+         "D",
+         "foot",
+         "H",
+         "L",
+         "R"
+        ]
+       ],
+       "hide": [
+        "L",
+        "R",
+        "O"
+       ],
+       "labs": {
+        "H": "",
+        "D": "",
+        "L": "",
+        "R": "",
+        "O": ""
+       },
+       "draw": [
+        {
+         "s": "circ",
+         "c": "c",
+         "col": "lime"
+        },
+        {
+         "s": "seg",
+         "a": "L",
+         "b": "R"
+        },
+        {
+         "s": "seg",
+         "a": "D",
+         "b": "H",
+         "col": "gold",
+         "w": 4
+        }
+       ],
+       "runs": [
+        {
+         "p": "H",
+         "to": 140,
+         "t": 1,
+         "dur": 7
+        }
+       ]
+      }
+     ],
+     "say": "You want to show that something is always bigger than something else. For every number there is. That sounds like a lot of work. But nearly every inequality you'll meet comes from one tiny fact: a square is never negative."
+    },
+    {
+     "kind": "equation",
+     "h": "The source",
+     "lines": [
+      "(a-b)^2\\ge0",
+      "a^2-2ab+b^2\\ge0",
+      "a^2+b^2\\ge2ab"
+     ],
+     "say": "Take any two numbers. Subtract them, and square the result. It can't be negative. Multiply it out, move one term across, and you've got your first inequality. And it's only equal when the two numbers are the same."
+    },
+    {
+     "kind": "equation",
+     "h": "With three letters",
+     "lines": [
+      "a^2+b^2+c^2\\ge ab+bc+ca\\,?",
+      "2\\times\\text{difference}=(a-b)^2+(b-c)^2+(c-a)^2",
+      "\\ge0"
+     ],
+     "say": "Now three letters. Is a squared plus b squared plus c squared always at least as big as this? Double the difference, and it falls apart into three squares. Squares can't be negative, so their sum can't be negative either. That doubling is a trick to remember."
+    },
+    {
+     "kind": "la",
+     "h": "Two kinds of average",
+     "t": "geo",
+     "side": [
+      "Blue: $\\dfrac{a+b}2$",
+      "Gold: $\\sqrt{ab}$",
+      "$\\dfrac{a+b}2\\ge\\sqrt{ab}$"
+     ],
+     "cx": 290,
+     "cy": 325,
+     "sat": [
+      1,
+      3,
+      5
+     ],
+     "def": [
+      [
+       "L",
+       "xy",
+       -190,
+       0
+      ],
+      [
+       "R",
+       "xy",
+       190,
+       0
+      ],
+      [
+       "O",
+       "mid",
+       "L",
+       "R"
+      ],
+      [
+       "c",
+       "circ",
+       "O",
+       "R"
+      ],
+      [
+       "H",
+       "on",
+       "c",
+       40
+      ],
+      [
+       "D",
+       "foot",
+       "H",
+       "L",
+       "R"
+      ],
+      [
+       "T",
+       "on",
+       "c",
+       90
+      ]
+     ],
+     "labs": {
+      "L": "",
+      "R": "",
+      "O": "",
+      "H": "",
+      "D": "",
+      "T": ""
+     },
+     "draw": [
+      {
+       "s": "circ",
+       "c": "c",
+       "col": "lime",
+       "w": 2
+      },
+      {
+       "s": "seg",
+       "a": "L",
+       "b": "D",
+       "lab": "a",
+       "side": -1
+      },
+      {
+       "s": "seg",
+       "a": "D",
+       "b": "R",
+       "lab": "b",
+       "side": -1
+      },
+      {
+       "s": "seg",
+       "a": "O",
+       "b": "T",
+       "col": "blue",
+       "w": 4,
+       "at": 1
+      },
+      {
+       "s": "seg",
+       "a": "D",
+       "b": "H",
+       "col": "gold",
+       "w": 4,
+       "at": 2
+      }
+     ],
+     "runs": [
+      {
+       "p": "H",
+       "to": 90,
+       "at": 4,
+       "dur": 2
+      },
+      {
+       "p": "H",
+       "to": 140,
+       "at": 5,
+       "dur": 2
+      }
+     ],
+     "say": "Put two lengths, a and b, side by side, and draw a half circle over them. The blue line is the radius, half of the two together. The gold one stands where they meet. It's the square root of a times b. Let it run along. It never gets longer than the radius."
+    },
+    {
+     "kind": "list",
+     "h": "AM–GM",
+     "items": [
+      "The mean is at least the $n$th root of the product",
+      "For numbers that aren't negative",
+      "Equal only when all numbers are the same"
+     ],
+     "say": "That's called A M G M, for arithmetic mean and geometric mean. It works for any number of numbers, as long as none of them is negative. And they're only equal when all the numbers are the same. Remember that last part. It tells you where the smallest value is."
+    },
+    {
+     "k": "q",
+     "q": "Find the smallest value of $x+\\tfrac{16}x$ for $x>0$.",
+     "qn": "Take a positive number x, and add sixteen divided by x. How small can that get?",
+     "o": [
+      "$4$",
+      "$8$",
+      "$17$"
+     ],
+     "c": 1,
+     "a": "$8$",
+     "w": [
+      "$x+\\tfrac{16}x\\ge2\\sqrt{16}=8$",
+      "Equal when $x=4$"
+     ],
+     "an": "Eight. The product of the two parts is always sixteen, whatever x is. So the sum is at least two times four. And it really gets there, when both parts are four. No calculus needed."
+    },
+    {
+     "kind": "equation",
+     "h": "Split it first",
+     "lines": [
+      "x^2+\\tfrac{16}x=x^2+\\tfrac8x+\\tfrac8x",
+      "\\ge3\\sqrt[3]{x^2\\cdot\\tfrac8x\\cdot\\tfrac8x}=12"
+     ],
+     "say": "Now x squared, plus sixteen over x. The product isn't constant any more, so that doesn't help. But split the second part into two equal halves. Now multiply all three, and the x disappears. So the sum is at least twelve, and you get it when x is two."
+    },
+    {
+     "k": "q",
+     "q": "Why not split $\\tfrac{16}x$ into $\\tfrac4x+\\tfrac{12}x$?",
+     "qn": "Why don't we split sixteen over x into four over x, plus twelve over x?",
+     "o": [
+      "The product would still contain $x$",
+      "The three terms could never be equal",
+      "It is allowed and gives the same answer"
+     ],
+     "c": 1,
+     "a": "The three terms could never be equal",
+     "w": [
+      "Equality needs $x^2=\\tfrac4x=\\tfrac{12}x$",
+      "That is impossible, so the bound is never reached"
+     ],
+     "an": "Because then the three parts can never all be equal. What you'd get is still true, but it's too low. Nobody ever reaches it. Always ask whether all the parts can be equal at the same time."
+    },
+    {
+     "kind": "la",
+     "h": "The best box",
+     "side": [
+      "Side $12$, cut $x$",
+      "$V=x(12-2x)^2$"
+     ],
+     "sat": [
+      0,
+      3
+     ],
+     "items": [
+      {
+       "t": "board",
+       "n": 6,
+       "m": 6,
+       "s": 58,
+       "cx": 290,
+       "cy": 290,
+       "cols": [
+        [
+         "rose",
+         "blue",
+         "blue",
+         "blue",
+         "blue",
+         "rose"
+        ],
+        [
+         "blue",
+         "gold",
+         "gold",
+         "gold",
+         "gold",
+         "blue"
+        ],
+        [
+         "blue",
+         "gold",
+         "gold",
+         "gold",
+         "gold",
+         "blue"
+        ],
+        [
+         "blue",
+         "gold",
+         "gold",
+         "gold",
+         "gold",
+         "blue"
+        ],
+        [
+         "blue",
+         "gold",
+         "gold",
+         "gold",
+         "gold",
+         "blue"
+        ],
+        [
+         "rose",
+         "blue",
+         "blue",
+         "blue",
+         "blue",
+         "rose"
+        ]
+       ]
+      }
+     ],
+     "say": "Cut a small square out of each corner of a piece of card, and fold up the sides. If you cut too little, the box is flat. If you cut too much, it's tall and thin. Somewhere in between it's as big as possible. Can you find the place without calculus?"
+    },
+    {
+     "kind": "equation",
+     "h": "Make the sum constant",
+     "lines": [
+      "4V=4x\\,(12-2x)(12-2x)",
+      "4x+(12-2x)+(12-2x)=24",
+      "4V\\le8^3\\;\\Rightarrow\\;V\\le128"
+     ],
+     "say": "Multiply the volume by four. Why four? Because now the three factors add up to twenty-four, whatever x is. So their mean is eight, and their product is at most eight cubed. That makes the volume at most a hundred and twenty-eight, and you get it by cutting two."
+    },
+    {
+     "kind": "la",
+     "h": "The second tool",
+     "t": "plane",
+     "side": [
+      "$ax+by\\le$ length $\\times$ length",
+      "$(ax+by)^2\\le(a^2+b^2)(x^2+y^2)$"
+     ],
+     "w": 540,
+     "u": 52,
+     "ox": 250,
+     "oy": 420,
+     "grid": false,
+     "sat": [
+      1,
+      4
+     ],
+     "vecs": [
+      {
+       "v": [
+        4,
+        3
+       ],
+       "lab": "(a, b)",
+       "at": 0
+      },
+      {
+       "v": [
+        2.4,
+        1.8
+       ],
+       "col": "blue",
+       "at": 1,
+       "off": 2,
+       "side": -1
+      },
+      {
+       "v": [
+        1,
+        2.83
+       ],
+       "col": "blue",
+       "lab": "(x, y)",
+       "at": 2,
+       "side": -1
+      }
+     ],
+     "say": "Look at two arrows. If they point the same way, their product is as big as it can be: length times length. Turn one of them, and it gets smaller. That's all that Cauchy and Schwarz say. Multiply matching parts and add, and you never get more than the two lengths multiplied."
+    },
+    {
+     "k": "q",
+     "q": "$3x+4y=25$. How small can $x^2+y^2$ be?",
+     "qn": "Three x plus four y is twenty-five. How small can x squared plus y squared be?",
+     "o": [
+      "$25$",
+      "$5$",
+      "$12.5$"
+     ],
+     "c": 0,
+     "a": "$25$",
+     "w": [
+      "$25^2\\le(9+16)(x^2+y^2)$",
+      "Equal for $x=3$, $y=4$"
+     ],
+     "an": "Twenty-five. Twenty-five squared is at most twenty-five times what you're looking for. And three and four really do it, because then the two arrows point the same way."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Collect everything on one side, look for squares",
+      "AM–GM: the product or the sum must be constant",
+      "Cauchy: two lists, multiplied and added",
+      "Always say when there's **equality**"
+     ],
+     "say": "So that's the whole tool box. Squares first. Then A M G M, if you can make a sum or a product constant. Then Cauchy, if you see two lists. And whenever you say that something is the smallest, show that it's really reached. That's half of the answer."
+    }
+   ]
+  },
+  {
+   "lecture": "ps-1-3",
+   "title": "Things that cancel",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Things that cancel",
+     "sub": "Long sums, and functions nobody shows you",
+     "t": "numline",
+     "a": 0,
+     "b": 1,
+     "step": 0.5,
+     "w": 330,
+     "cx": 735,
+     "cy": 300,
+     "hops": [
+      {
+       "from": 0,
+       "to": 0.5
+      },
+      {
+       "from": 0.5,
+       "to": 0.6667,
+       "col": "blue"
+      },
+      {
+       "from": 0.6667,
+       "to": 0.75,
+       "col": "rose"
+      },
+      {
+       "from": 0.75,
+       "to": 0.8,
+       "col": "green"
+      },
+      {
+       "from": 0.8,
+       "to": 0.8333,
+       "col": "violet"
+      }
+     ],
+     "say": "Somebody gives you a sum with a hundred fractions. You could start adding, and still be there tonight. Or you could find out that ninety-eight of them kill each other. Let's do that."
+    },
+    {
+     "kind": "equation",
+     "h": "Split one fraction",
+     "lines": [
+      "\\tfrac1{1\\cdot2}+\\tfrac1{2\\cdot3}+\\tfrac1{3\\cdot4}+\\dots+\\tfrac1{99\\cdot100}",
+      "\\tfrac1{k(k+1)}=\\tfrac1k-\\tfrac1{k+1}"
+     ],
+     "say": "Here it is. One over one times two, one over two times three, and so on up to a hundred. The trick is to split each fraction into a difference. One over two times three is a half minus a third. Check it. It really is a sixth."
+    },
+    {
+     "kind": "la",
+     "h": "Now watch",
+     "t": "numline",
+     "side": [
+      "$(1-\\tfrac12)+(\\tfrac12-\\tfrac13)+\\dots$",
+      "$=1-\\tfrac1{100}$"
+     ],
+     "a": 0,
+     "b": 1,
+     "step": 0.25,
+     "w": 470,
+     "sat": [
+      0,
+      4
+     ],
+     "hops": [
+      {
+       "from": 0,
+       "to": 0.5,
+       "lab": "1/2",
+       "at": 1
+      },
+      {
+       "from": 0.5,
+       "to": 0.6667,
+       "lab": "1/6",
+       "col": "blue",
+       "at": 2
+      },
+      {
+       "from": 0.6667,
+       "to": 0.75,
+       "lab": "1/12",
+       "col": "rose",
+       "at": 3
+      },
+      {
+       "from": 0.75,
+       "to": 0.8,
+       "col": "green",
+       "at": 3.4
+      },
+      {
+       "from": 0.8,
+       "to": 0.8333,
+       "col": "violet",
+       "at": 3.7
+      },
+      {
+       "from": 0.8333,
+       "to": 0.8571,
+       "col": "lime",
+       "at": 4
+      }
+     ],
+     "say": "Write the differences one after another. Take a half away, then add a half. Take a third away, then add a third. On the number line, each jump starts exactly where the last one landed. So only the first point and the last point matter."
+    },
+    {
+     "k": "q",
+     "q": "Find $\\tfrac1{1\\cdot2}+\\tfrac1{2\\cdot3}+\\dots+\\tfrac1{9\\cdot10}$.",
+     "qn": "Now a shorter one. The same fractions, but stop at one over nine times ten. What's the sum?",
+     "o": [
+      "$\\tfrac9{10}$",
+      "$1$",
+      "$\\tfrac1{10}$"
+     ],
+     "c": 0,
+     "a": "$\\tfrac9{10}$",
+     "w": [
+      "Only the first and the last survive",
+      "$1-\\tfrac1{10}$"
+     ],
+     "an": "Nine tenths. One at the front, and minus a tenth at the end. Everything between them has cancelled. That's why it's called a telescope. A long thing, and you push it together with one hand."
+    },
+    {
+     "kind": "equation",
+     "h": "Products do it too",
+     "lines": [
+      "\\left(1-\\tfrac1{2^2}\\right)\\left(1-\\tfrac1{3^2}\\right)\\cdots\\left(1-\\tfrac1{10^2}\\right)",
+      "1-\\tfrac1{k^2}=\\tfrac{k-1}k\\cdot\\tfrac{k+1}k",
+      "=\\tfrac1{10}\\cdot\\tfrac{11}2=\\tfrac{11}{20}"
+     ],
+     "say": "The same thing works when you multiply. One minus one over k squared is a difference of squares, so it splits into two fractions. The first ones cancel along the row, and so do the second ones. You're left with a tenth, times eleven halves."
+    },
+    {
+     "kind": "la",
+     "h": "A machine that goes round",
+     "t": "graph",
+     "side": [
+      "$a_{n+1}=\\dfrac1{1-a_n}$",
+      "$2,\\;-1,\\;\\tfrac12,\\;2,\\dots$",
+      "Period $3$"
+     ],
+     "ring": 3,
+     "r": 130,
+     "size": 32,
+     "labs": [
+      "2",
+      "−1",
+      "1/2"
+     ],
+     "cy": 310,
+     "sat": [
+      1,
+      4,
+      5
+     ],
+     "edges": [
+      {
+       "a": 0,
+       "b": 1,
+       "at": 2,
+       "col": "gold"
+      },
+      {
+       "a": 1,
+       "b": 2,
+       "at": 3,
+       "col": "gold"
+      },
+      {
+       "a": 2,
+       "b": 0,
+       "at": 4,
+       "col": "gold"
+      }
+     ],
+     "say": "Start with two. The machine takes a number, subtracts it from one, and turns the result upside down. From two you get minus one. From minus one, a half. And from a half, two again. It's going round in a circle."
+    },
+    {
+     "k": "q",
+     "q": "$a_1=2$ and $a_{n+1}=\\tfrac1{1-a_n}$. Find $a_{2026}$.",
+     "qn": "So which number comes in place two thousand and twenty-six?",
+     "o": [
+      "$2$",
+      "$-1$",
+      "$\\tfrac12$"
+     ],
+     "c": 0,
+     "a": "$2$",
+     "w": [
+      "$2026=3\\cdot675+1$",
+      "Same as the first one"
+     ],
+     "an": "It's two. Two thousand and twenty-five is a multiple of three. So after that many steps you're back at the start. Whenever a sequence looks wild, write down five or six terms. Very often, it's just going round."
+    },
+    {
+     "kind": "equation",
+     "h": "Shift it, and it doubles",
+     "lines": [
+      "a_1=1,\\quad a_{n+1}=2a_n+3",
+      "a_{n+1}+3=2(a_n+3)",
+      "a_n=4\\cdot2^{n-1}-3"
+     ],
+     "say": "One more machine. Double, and add three. That three is annoying. So ask which number stays where it is. It's minus three. Now measure everything from there. Add three to every term, and suddenly it only doubles. It starts at four, so you can write it down."
+    },
+    {
+     "kind": "list",
+     "h": "A function you can't see",
+     "items": [
+      "$f(x+y)=f(x)+f(y)+2xy$ for all $x,y$",
+      "$f(1)=1$",
+      "Find $f(10)$"
+     ],
+     "say": "Now for something strange. Nobody tells you what the function is. You only get a rule that it follows, for all numbers. It looks as if you can't do anything. But you're allowed to put in whatever you like. That's a lot of power."
+    },
+    {
+     "kind": "equation",
+     "h": "Put in something kind",
+     "lines": [
+      "x=y=0:\\;f(0)=2f(0)\\Rightarrow f(0)=0",
+      "y=1:\\;f(x+1)=f(x)+1+2x",
+      "1,\\;4,\\;9,\\;16,\\dots\\;\\Rightarrow\\;f(10)=100"
+     ],
+     "say": "Start with noughts. You find that the function of nought is nought. Then let y be one. Now you know how to get from each number to the next. One, four, nine, sixteen. They're the squares. So the answer is a hundred. And yes, squaring really does follow the rule. Check it."
+    },
+    {
+     "kind": "equation",
+     "h": "Two equations in disguise",
+     "lines": [
+      "f(x)+2f\\!\\left(\\tfrac1x\\right)=3x",
+      "f\\!\\left(\\tfrac1x\\right)+2f(x)=\\tfrac3x",
+      "3f(x)=\\tfrac6x-3x\\;\\Rightarrow\\;f(x)=\\tfrac2x-x"
+     ],
+     "say": "Here the rule mixes x with one over x. So swap them. You get a second equation, with the same two unknowns. And two equations with two unknowns, well, you've been solving those for years. Double the second, take away the first, and there's your function."
+    },
+    {
+     "k": "q",
+     "q": "$f(x)+3f(-x)=8x$. What should you put in next?",
+     "qn": "The rule is f of x, plus three times f of minus x, equals eight x. What would you put in?",
+     "o": [
+      "$x=0$",
+      "$-x$ in place of $x$",
+      "$x=1$"
+     ],
+     "c": 1,
+     "a": "$-x$ in place of $x$",
+     "w": [
+      "It gives $f(-x)+3f(x)=-8x$",
+      "Then solve the two: $f(x)=-4x$"
+     ],
+     "an": "Minus x, in place of x. That gives you a second equation with the same two unknowns. Solve them, and the function is minus four x. Nought and one only give you single points."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Write the general term, split it into a difference",
+      "Strange sequence? Look for a circle",
+      "Functional equation: $0$, $1$, $y=x$, $y=-x$",
+      "Then **check** what you found"
+     ],
+     "say": "So look for what cancels. Split fractions into differences. Write down a few terms, and look for a circle. In a rule for a function, put in noughts and ones, and swap things. And at the very end, check. What you've found is only what it must be, if it exists at all."
+    }
+   ]
+  },
+  {
+   "lecture": "ps-2-1",
+   "title": "What a number is made of",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "What a number is made of",
+     "sub": "Primes, divisors and Euclid",
+     "items": [
+      {
+       "t": "graph",
+       "size": 18,
+       "cx": 715,
+       "nodes": [
+        {
+         "x": -162,
+         "y": 94,
+         "lab": "1"
+        },
+        {
+         "x": -55,
+         "y": 94,
+         "lab": "2"
+        },
+        {
+         "x": 51,
+         "y": 94,
+         "lab": "4"
+        },
+        {
+         "x": 157,
+         "y": 94,
+         "lab": "8"
+        },
+        {
+         "x": -162,
+         "y": 0,
+         "lab": "3"
+        },
+        {
+         "x": -55,
+         "y": 0,
+         "lab": "6"
+        },
+        {
+         "x": 51,
+         "y": 0,
+         "lab": "12"
+        },
+        {
+         "x": 157,
+         "y": 0,
+         "lab": "24"
+        },
+        {
+         "x": -162,
+         "y": -94,
+         "lab": "9"
+        },
+        {
+         "x": -55,
+         "y": -94,
+         "lab": "18"
+        },
+        {
+         "x": 51,
+         "y": -94,
+         "lab": "36"
+        },
+        {
+         "x": 157,
+         "y": -94,
+         "lab": "72"
+        }
+       ],
+       "edges": [
+        {
+         "a": 0,
+         "b": 1,
+         "col": "gold",
+         "t": 0.5
+        },
+        {
+         "a": 1,
+         "b": 2,
+         "col": "gold",
+         "t": 0.5
+        },
+        {
+         "a": 2,
+         "b": 3,
+         "col": "gold",
+         "t": 0.5
+        },
+        {
+         "a": 4,
+         "b": 5,
+         "col": "gold",
+         "t": 0.5
+        },
+        {
+         "a": 5,
+         "b": 6,
+         "col": "gold",
+         "t": 0.5
+        },
+        {
+         "a": 6,
+         "b": 7,
+         "col": "gold",
+         "t": 0.5
+        },
+        {
+         "a": 8,
+         "b": 9,
+         "col": "gold",
+         "t": 0.5
+        },
+        {
+         "a": 9,
+         "b": 10,
+         "col": "gold",
+         "t": 0.5
+        },
+        {
+         "a": 10,
+         "b": 11,
+         "col": "gold",
+         "t": 0.5
+        },
+        {
+         "a": 0,
+         "b": 4,
+         "col": "blue",
+         "t": 0.5
+        },
+        {
+         "a": 1,
+         "b": 5,
+         "col": "blue",
+         "t": 0.5
+        },
+        {
+         "a": 2,
+         "b": 6,
+         "col": "blue",
+         "t": 0.5
+        },
+        {
+         "a": 3,
+         "b": 7,
+         "col": "blue",
+         "t": 0.5
+        },
+        {
+         "a": 4,
+         "b": 8,
+         "col": "blue",
+         "t": 0.5
+        },
+        {
+         "a": 5,
+         "b": 9,
+         "col": "blue",
+         "t": 0.5
+        },
+        {
+         "a": 6,
+         "b": 10,
+         "col": "blue",
+         "t": 0.5
+        },
+        {
+         "a": 7,
+         "b": 11,
+         "col": "blue",
+         "t": 0.5
+        }
+       ]
+      }
+     ],
+     "say": "Take a number apart into its primes, and it can't hide anything from you. How many divisors it has. Whether it's a square. How many zeros are at the end. It's all written there, in a few small exponents."
+    },
+    {
+     "kind": "equation",
+     "h": "A number is a short list",
+     "lines": [
+      "360=2^3\\cdot3^2\\cdot5",
+      "360\\;\\longleftrightarrow\\;(3,2,1)"
+     ],
+     "say": "Three hundred and sixty is two times two times two, times three times three, times five. There's only one way to do that, apart from the order. So you can think of the number as a little list: three twos, two threes and one five."
+    },
+    {
+     "kind": "la",
+     "h": "All divisors at once",
+     "side": [
+      "$72=2^3\\cdot3^2$",
+      "$(3+1)(2+1)=12$ divisors"
+     ],
+     "sat": [
+      1,
+      4
+     ],
+     "items": [
+      {
+       "t": "graph",
+       "size": 22,
+       "cx": 285,
+       "nodes": [
+        {
+         "x": -190,
+         "y": 110,
+         "lab": "1"
+        },
+        {
+         "x": -65,
+         "y": 110,
+         "lab": "2"
+        },
+        {
+         "x": 60,
+         "y": 110,
+         "lab": "4"
+        },
+        {
+         "x": 185,
+         "y": 110,
+         "lab": "8"
+        },
+        {
+         "x": -190,
+         "y": 0,
+         "lab": "3"
+        },
+        {
+         "x": -65,
+         "y": 0,
+         "lab": "6"
+        },
+        {
+         "x": 60,
+         "y": 0,
+         "lab": "12"
+        },
+        {
+         "x": 185,
+         "y": 0,
+         "lab": "24"
+        },
+        {
+         "x": -190,
+         "y": -110,
+         "lab": "9"
+        },
+        {
+         "x": -65,
+         "y": -110,
+         "lab": "18"
+        },
+        {
+         "x": 60,
+         "y": -110,
+         "lab": "36"
+        },
+        {
+         "x": 185,
+         "y": -110,
+         "lab": "72",
+         "col": "rose"
+        }
+       ],
+       "edges": [
+        {
+         "a": 0,
+         "b": 1,
+         "col": "gold",
+         "at": 2
+        },
+        {
+         "a": 1,
+         "b": 2,
+         "col": "gold",
+         "at": 2
+        },
+        {
+         "a": 2,
+         "b": 3,
+         "col": "gold",
+         "at": 2
+        },
+        {
+         "a": 4,
+         "b": 5,
+         "col": "gold",
+         "at": 2
+        },
+        {
+         "a": 5,
+         "b": 6,
+         "col": "gold",
+         "at": 2
+        },
+        {
+         "a": 6,
+         "b": 7,
+         "col": "gold",
+         "at": 2
+        },
+        {
+         "a": 8,
+         "b": 9,
+         "col": "gold",
+         "at": 2
+        },
+        {
+         "a": 9,
+         "b": 10,
+         "col": "gold",
+         "at": 2
+        },
+        {
+         "a": 10,
+         "b": 11,
+         "col": "gold",
+         "at": 2
+        },
+        {
+         "a": 0,
+         "b": 4,
+         "col": "blue",
+         "at": 2
+        },
+        {
+         "a": 1,
+         "b": 5,
+         "col": "blue",
+         "at": 2
+        },
+        {
+         "a": 2,
+         "b": 6,
+         "col": "blue",
+         "at": 2
+        },
+        {
+         "a": 3,
+         "b": 7,
+         "col": "blue",
+         "at": 2
+        },
+        {
+         "a": 4,
+         "b": 8,
+         "col": "blue",
+         "at": 2
+        },
+        {
+         "a": 5,
+         "b": 9,
+         "col": "blue",
+         "at": 2
+        },
+        {
+         "a": 6,
+         "b": 10,
+         "col": "blue",
+         "at": 2
+        },
+        {
+         "a": 7,
+         "b": 11,
+         "col": "blue",
+         "at": 2
+        }
+       ]
+      }
+     ],
+     "say": "How do you make a divisor of seventy-two? You choose how many twos to take, and how many threes. Go right, and you take one more two. Go up, and you take one more three. Four columns and three rows. So there are twelve divisors, and you'll never miss one again."
+    },
+    {
+     "k": "q",
+     "q": "How many divisors does $200=2^3\\cdot5^2$ have?",
+     "qn": "Two hundred is two cubed times five squared. How many divisors does it have?",
+     "o": [
+      "$6$",
+      "$12$",
+      "$5$"
+     ],
+     "c": 1,
+     "a": "$12$",
+     "w": [
+      "Twos: $0,1,2,3$. Fives: $0,1,2$",
+      "$4\\cdot3=12$"
+     ],
+     "an": "Twelve. You've got four choices for the twos, because taking none of them is a choice as well. And three choices for the fives. Four times three. Forgetting the nought is the mistake that everybody makes once."
+    },
+    {
+     "kind": "list",
+     "h": "Reading the exponents",
+     "items": [
+      "Square: all exponents even",
+      "Cube: all exponents multiples of $3$",
+      "$540=2^2\\cdot3^3\\cdot5$: times $15$ gives a square"
+     ],
+     "say": "Now you can translate questions. Is it a square? Then every exponent is even. A cube? Then they're all multiples of three. And what do you multiply five hundred and forty by, to make it a square? One more three, and one more five. Fifteen."
+    },
+    {
+     "k": "q",
+     "q": "A number has exactly $3$ divisors. What kind of number is it?",
+     "qn": "A number has exactly three divisors. What do you know about it?",
+     "o": [
+      "It is odd",
+      "It is the square of a prime",
+      "It is a multiple of $3$"
+     ],
+     "c": 1,
+     "a": "It is the square of a prime",
+     "w": [
+      "$3=2+1$, so there is one prime with exponent $2$",
+      "For example $4$, $9$, $25$, $49$"
+     ],
+     "an": "It's the square of a prime. Three is a prime itself, so there's only one bracket, two plus one. So one prime, with exponent two. Four, nine, twenty-five. Think about it: divisors come in pairs, except the square root."
+    },
+    {
+     "kind": "la",
+     "h": "Euclid, with squares",
+     "t": "board",
+     "side": [
+      "$17=2\\cdot7+3$",
+      "$7=2\\cdot3+1$",
+      "$\\gcd(17,7)=1$"
+     ],
+     "n": 7,
+     "m": 17,
+     "s": 28,
+     "cx": 280,
+     "sat": [
+      3,
+      4,
+      6
+     ],
+     "tiles": [
+      {
+       "cells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         5
+        ],
+        [
+         0,
+         6
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         1,
+         4
+        ],
+        [
+         1,
+         5
+        ],
+        [
+         1,
+         6
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         2,
+         4
+        ],
+        [
+         2,
+         5
+        ],
+        [
+         2,
+         6
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         3,
+         2
+        ],
+        [
+         3,
+         3
+        ],
+        [
+         3,
+         4
+        ],
+        [
+         3,
+         5
+        ],
+        [
+         3,
+         6
+        ],
+        [
+         4,
+         0
+        ],
+        [
+         4,
+         1
+        ],
+        [
+         4,
+         2
+        ],
+        [
+         4,
+         3
+        ],
+        [
+         4,
+         4
+        ],
+        [
+         4,
+         5
+        ],
+        [
+         4,
+         6
+        ],
+        [
+         5,
+         0
+        ],
+        [
+         5,
+         1
+        ],
+        [
+         5,
+         2
+        ],
+        [
+         5,
+         3
+        ],
+        [
+         5,
+         4
+        ],
+        [
+         5,
+         5
+        ],
+        [
+         5,
+         6
+        ],
+        [
+         6,
+         0
+        ],
+        [
+         6,
+         1
+        ],
+        [
+         6,
+         2
+        ],
+        [
+         6,
+         3
+        ],
+        [
+         6,
+         4
+        ],
+        [
+         6,
+         5
+        ],
+        [
+         6,
+         6
+        ]
+       ],
+       "col": "gold",
+       "at": 2
+      },
+      {
+       "cells": [
+        [
+         0,
+         7
+        ],
+        [
+         0,
+         8
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         0,
+         13
+        ],
+        [
+         1,
+         7
+        ],
+        [
+         1,
+         8
+        ],
+        [
+         1,
+         9
+        ],
+        [
+         1,
+         10
+        ],
+        [
+         1,
+         11
+        ],
+        [
+         1,
+         12
+        ],
+        [
+         1,
+         13
+        ],
+        [
+         2,
+         7
+        ],
+        [
+         2,
+         8
+        ],
+        [
+         2,
+         9
+        ],
+        [
+         2,
+         10
+        ],
+        [
+         2,
+         11
+        ],
+        [
+         2,
+         12
+        ],
+        [
+         2,
+         13
+        ],
+        [
+         3,
+         7
+        ],
+        [
+         3,
+         8
+        ],
+        [
+         3,
+         9
+        ],
+        [
+         3,
+         10
+        ],
+        [
+         3,
+         11
+        ],
+        [
+         3,
+         12
+        ],
+        [
+         3,
+         13
+        ],
+        [
+         4,
+         7
+        ],
+        [
+         4,
+         8
+        ],
+        [
+         4,
+         9
+        ],
+        [
+         4,
+         10
+        ],
+        [
+         4,
+         11
+        ],
+        [
+         4,
+         12
+        ],
+        [
+         4,
+         13
+        ],
+        [
+         5,
+         7
+        ],
+        [
+         5,
+         8
+        ],
+        [
+         5,
+         9
+        ],
+        [
+         5,
+         10
+        ],
+        [
+         5,
+         11
+        ],
+        [
+         5,
+         12
+        ],
+        [
+         5,
+         13
+        ],
+        [
+         6,
+         7
+        ],
+        [
+         6,
+         8
+        ],
+        [
+         6,
+         9
+        ],
+        [
+         6,
+         10
+        ],
+        [
+         6,
+         11
+        ],
+        [
+         6,
+         12
+        ],
+        [
+         6,
+         13
+        ]
+       ],
+       "col": "blue",
+       "at": 3
+      },
+      {
+       "cells": [
+        [
+         0,
+         14
+        ],
+        [
+         0,
+         15
+        ],
+        [
+         0,
+         16
+        ],
+        [
+         1,
+         14
+        ],
+        [
+         1,
+         15
+        ],
+        [
+         1,
+         16
+        ],
+        [
+         2,
+         14
+        ],
+        [
+         2,
+         15
+        ],
+        [
+         2,
+         16
+        ]
+       ],
+       "col": "rose",
+       "at": 4
+      },
+      {
+       "cells": [
+        [
+         3,
+         14
+        ],
+        [
+         3,
+         15
+        ],
+        [
+         3,
+         16
+        ],
+        [
+         4,
+         14
+        ],
+        [
+         4,
+         15
+        ],
+        [
+         4,
+         16
+        ],
+        [
+         5,
+         14
+        ],
+        [
+         5,
+         15
+        ],
+        [
+         5,
+         16
+        ]
+       ],
+       "col": "green",
+       "at": 4.4
+      },
+      {
+       "cells": [
+        [
+         6,
+         14
+        ]
+       ],
+       "col": "violet",
+       "at": 5
+      },
+      {
+       "cells": [
+        [
+         6,
+         15
+        ]
+       ],
+       "col": "lime",
+       "at": 5.2
+      },
+      {
+       "cells": [
+        [
+         6,
+         16
+        ]
+       ],
+       "col": "violet",
+       "at": 5.4
+      }
+     ],
+     "say": "What if the numbers are too big to factorise? Draw a rectangle, seventeen by seven. Cut off the biggest squares you can. Two of them fit. Then the strip that's left, again with the biggest squares. And again. The last square that fits exactly is the greatest common divisor."
+    },
+    {
+     "kind": "equation",
+     "h": "The same with big numbers",
+     "lines": [
+      "1071=2\\cdot462+147",
+      "462=3\\cdot147+21",
+      "147=7\\cdot21+0\\;\\Rightarrow\\;\\gcd=21"
+     ],
+     "say": "With numbers, you only write down remainders. A thousand and seventy-one, divided by four hundred and sixty-two. Then divide again by what's left. After three lines, nothing is left, and the last remainder was twenty-one. Euclid did it like this two thousand three hundred years ago, and your phone still does."
+    },
+    {
+     "kind": "equation",
+     "h": "The very first olympiad problem",
+     "lines": [
+      "\\gcd(21n+4,\\;14n+3)",
+      "=\\gcd(7n+1,\\;14n+3)",
+      "=\\gcd(7n+1,\\;1)=1"
+     ],
+     "say": "It even works with letters. This is from the first International Olympiad, in nineteen fifty-nine. Show that the fraction can never be cancelled. Subtract one from the other. Subtract again, twice. Now you've got one. So they never share a factor, whatever n is."
+    },
+    {
+     "kind": "la",
+     "h": "How many zeros?",
+     "t": "numline",
+     "side": [
+      "Every $5$th number: $20$",
+      "Every $25$th number again: $4$",
+      "$24$ zeros"
+     ],
+     "a": 0,
+     "b": 100,
+     "step": 25,
+     "w": 470,
+     "sat": [
+      4,
+      5,
+      5.6
+     ],
+     "pts": [
+      {
+       "v": 5,
+       "at": 4.03,
+       "col": "gold"
+      },
+      {
+       "v": 10,
+       "at": 4.06,
+       "col": "gold"
+      },
+      {
+       "v": 15,
+       "at": 4.09,
+       "col": "gold"
+      },
+      {
+       "v": 20,
+       "at": 4.12,
+       "col": "gold"
+      },
+      {
+       "v": 25,
+       "at": 4.15,
+       "col": "rose"
+      },
+      {
+       "v": 30,
+       "at": 4.18,
+       "col": "gold"
+      },
+      {
+       "v": 35,
+       "at": 4.21,
+       "col": "gold"
+      },
+      {
+       "v": 40,
+       "at": 4.24,
+       "col": "gold"
+      },
+      {
+       "v": 45,
+       "at": 4.27,
+       "col": "gold"
+      },
+      {
+       "v": 50,
+       "at": 4.3,
+       "col": "rose"
+      },
+      {
+       "v": 55,
+       "at": 4.33,
+       "col": "gold"
+      },
+      {
+       "v": 60,
+       "at": 4.36,
+       "col": "gold"
+      },
+      {
+       "v": 65,
+       "at": 4.39,
+       "col": "gold"
+      },
+      {
+       "v": 70,
+       "at": 4.42,
+       "col": "gold"
+      },
+      {
+       "v": 75,
+       "at": 4.45,
+       "col": "rose"
+      },
+      {
+       "v": 80,
+       "at": 4.48,
+       "col": "gold"
+      },
+      {
+       "v": 85,
+       "at": 4.51,
+       "col": "gold"
+      },
+      {
+       "v": 90,
+       "at": 4.54,
+       "col": "gold"
+      },
+      {
+       "v": 95,
+       "at": 4.57,
+       "col": "gold"
+      },
+      {
+       "v": 100,
+       "at": 4.6,
+       "col": "rose"
+      }
+     ],
+     "hops": [
+      {
+       "from": 0,
+       "to": 25,
+       "col": "rose",
+       "at": 5
+      },
+      {
+       "from": 25,
+       "to": 50,
+       "col": "rose",
+       "at": 5
+      },
+      {
+       "from": 50,
+       "to": 75,
+       "col": "rose",
+       "at": 5
+      },
+      {
+       "from": 75,
+       "to": 100,
+       "col": "rose",
+       "at": 5
+      }
+     ],
+     "say": "A hundred factorial has a hundred and fifty-eight digits. How many zeros are at the end? A zero needs a two and a five. There are plenty of twos, so count the fives. Every fifth number has one. And twenty-five, fifty, seventy-five and a hundred have a second one."
+    },
+    {
+     "k": "q",
+     "q": "How many zeros does $30!$ end in?",
+     "qn": "How many zeros are at the end of thirty factorial?",
+     "o": [
+      "$6$",
+      "$7$",
+      "$3$"
+     ],
+     "c": 1,
+     "a": "$7$",
+     "w": [
+      "$5,10,15,20,25,30$: six",
+      "$25$ has a second five"
+     ],
+     "an": "Seven. Six numbers up to thirty are multiples of five. But twenty-five has two fives in it, so you count it once more. Six and one."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "First: the prime factorisation",
+      "Divisors: exponents plus one, multiplied",
+      "Too big? Euclid: divide, keep the remainder",
+      "Zeros: count the fives"
+     ],
+     "say": "So before you do anything else, write the number as primes. Then translate the question into a question about exponents. And if the numbers are too big for that, don't be stubborn. Divide, keep the remainder, and let Euclid do the work."
+    }
+   ]
+  },
+  {
+   "lecture": "ps-2-2",
+   "title": "Powers go round in circles",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Powers go round in circles",
+     "sub": "Fermat, Euler and enormous numbers",
+     "t": "graph",
+     "ring": 7,
+     "r": 150,
+     "size": 20,
+     "labs": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "cx": 715,
+     "cy": 290,
+     "per": 0.9,
+     "edges": [
+      {
+       "a": 1,
+       "b": 3,
+       "col": "gold"
+      },
+      {
+       "a": 3,
+       "b": 2,
+       "col": "gold"
+      },
+      {
+       "a": 2,
+       "b": 6,
+       "col": "gold"
+      },
+      {
+       "a": 6,
+       "b": 4,
+       "col": "gold"
+      },
+      {
+       "a": 4,
+       "b": 5,
+       "col": "gold"
+      },
+      {
+       "a": 5,
+       "b": 1,
+       "col": "gold"
+      }
+     ],
+     "say": "Seven to the power two thousand and twenty-six. That number has more than a thousand seven hundred digits. And I'll tell you the last one in ten seconds. You will too, in about five minutes."
+    },
+    {
+     "kind": "la",
+     "h": "Follow the last digit",
+     "t": "graph",
+     "side": [
+      "$7,\\;9,\\;3,\\;1,\\;7,\\dots$",
+      "Period $4$"
+     ],
+     "ring": 4,
+     "r": 130,
+     "size": 32,
+     "labs": [
+      "7",
+      "9",
+      "3",
+      "1"
+     ],
+     "sat": [
+      2,
+      5
+     ],
+     "edges": [
+      {
+       "a": 0,
+       "b": 1,
+       "at": 2,
+       "col": "gold"
+      },
+      {
+       "a": 1,
+       "b": 2,
+       "at": 3,
+       "col": "gold"
+      },
+      {
+       "a": 2,
+       "b": 3,
+       "at": 4,
+       "col": "gold"
+      },
+      {
+       "a": 3,
+       "b": 0,
+       "at": 5,
+       "col": "gold"
+      }
+     ],
+     "say": "You only need the last digit to work out the next one. Start with seven. Seven sevens are forty-nine, so nine. Then three. Then one. And one times seven is seven, so you're back where you started. It goes round for ever, in fours."
+    },
+    {
+     "k": "q",
+     "q": "What is the last digit of $7^{2026}$?",
+     "qn": "So what's the last digit of seven to the power two thousand and twenty-six?",
+     "o": [
+      "$7$",
+      "$9$",
+      "$3$"
+     ],
+     "c": 1,
+     "a": "$9$",
+     "w": [
+      "$2026=4\\cdot506+2$",
+      "The second in the circle"
+     ],
+     "an": "Nine. Two thousand and twenty-six leaves two when you divide by four. So go to the second place in the circle. You've just said something true about a number that nobody will ever write by hand."
+    },
+    {
+     "kind": "la",
+     "h": "The same with sevens",
+     "t": "graph",
+     "side": [
+      "Times $3$, modulo $7$",
+      "$3^6\\equiv1$"
+     ],
+     "ring": 7,
+     "r": 165,
+     "size": 23,
+     "labs": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "sat": [
+      1,
+      6
+     ],
+     "edges": [
+      {
+       "a": 1,
+       "b": 3,
+       "at": 2,
+       "col": "gold"
+      },
+      {
+       "a": 3,
+       "b": 2,
+       "at": 3,
+       "col": "gold"
+      },
+      {
+       "a": 2,
+       "b": 6,
+       "at": 4,
+       "col": "gold"
+      },
+      {
+       "a": 6,
+       "b": 4,
+       "at": 5,
+       "col": "gold"
+      },
+      {
+       "a": 4,
+       "b": 5,
+       "at": 6,
+       "col": "gold"
+      },
+      {
+       "a": 5,
+       "b": 1,
+       "at": 7,
+       "col": "gold"
+      }
+     ],
+     "say": "Now remainders when you divide by seven. Start at one, and keep multiplying by three. Three. Then nine, which leaves two. Six. Four. Five. And back to one. You visited everybody except nought, and it took six steps."
+    },
+    {
+     "kind": "equation",
+     "h": "Fermat's little theorem",
+     "lines": [
+      "a^{p-1}\\equiv1\\pmod p",
+      "\\text{for a prime }p\\text{ that does not divide }a"
+     ],
+     "say": "Is that luck? No. Take any prime p, and any number that p doesn't divide. Raise it to the power p minus one, and you're always back at one. Pierre de Fermat wrote that in a letter, in sixteen forty."
+    },
+    {
+     "kind": "la",
+     "h": "Why? Shuffle the remainders",
+     "side": [
+      "Same numbers, other order",
+      "$3^6\\cdot6!\\equiv6!$",
+      "So $3^6\\equiv1\\pmod7$"
+     ],
+     "sat": [
+      2,
+      4,
+      5
+     ],
+     "items": [
+      {
+       "t": "flips",
+       "s": 56,
+       "cx": 285,
+       "cy": 200,
+       "seq": [
+        {
+         "v": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "flips",
+       "s": 56,
+       "cx": 285,
+       "cy": 350,
+       "at": 1,
+       "seq": [
+        {
+         "v": [
+          "3",
+          "6",
+          "2",
+          "5",
+          "1",
+          "4"
+         ],
+         "lab": "times 3, modulo 7"
+        }
+       ]
+      }
+     ],
+     "say": "Take the numbers one to six, and multiply each of them by three. Look at the remainders. They're the same six numbers, in another order. So both rows have the same product. But the lower one has six extra threes in it. So six threes multiplied must count as one."
+    },
+    {
+     "kind": "equation",
+     "h": "Use it",
+     "lines": [
+      "5^{2026}\\text{ divided by }13",
+      "5^{12}\\equiv1,\\quad2026=12\\cdot168+10",
+      "5^{10}=(5^2)^5\\equiv(-1)^5\\equiv12"
+     ],
+     "say": "What does five to the power two thousand and twenty-six leave, when you divide by thirteen? Every twelve fives count as one. So throw them away. Ten fives are left. And five squared is twenty-five, which is minus one. The answer is minus one, so twelve."
+    },
+    {
+     "k": "q",
+     "q": "Find the remainder when $2^{100}$ is divided by $11$.",
+     "qn": "What's the remainder when two to the power a hundred is divided by eleven?",
+     "o": [
+      "$1$",
+      "$2$",
+      "$10$"
+     ],
+     "c": 0,
+     "a": "$1$",
+     "w": [
+      "Fermat: $2^{10}\\equiv1\\pmod{11}$",
+      "$2^{100}=(2^{10})^{10}\\equiv1$"
+     ],
+     "an": "One. Eleven is prime, so two to the tenth counts as one. And a hundred is ten of those tens. One to the power ten is still one."
+    },
+    {
+     "kind": "list",
+     "h": "When it's not a prime",
+     "items": [
+      "$\\varphi(n)$: how many numbers up to $n$ share no factor with $n$",
+      "Euler: $a^{\\varphi(n)}\\equiv1\\pmod n$",
+      "$\\varphi(100)=40$: the last **two** digits repeat after $40$"
+     ],
+     "say": "What if you don't divide by a prime? Then count the numbers that share no factor with yours. Euler showed that this number does the same job. For a hundred it's forty. So for odd numbers that don't end in five, the last two digits come round again after forty steps. Sometimes even sooner."
+    },
+    {
+     "kind": "la",
+     "h": "Soldiers in rows",
+     "t": "numline",
+     "side": [
+      "$x\\equiv2\\pmod3$",
+      "$x\\equiv3\\pmod5$",
+      "$x\\equiv2\\pmod7$",
+      "$x=23$, then $+105$"
+     ],
+     "a": 2,
+     "b": 44,
+     "step": 21,
+     "w": 440,
+     "px": 22,
+     "sat": [
+      1,
+      2,
+      3,
+      6
+     ],
+     "pts": [
+      {
+       "v": 2,
+       "at": 5,
+       "col": "gold"
+      },
+      {
+       "v": 23,
+       "at": 6,
+       "col": "rose"
+      },
+      {
+       "v": 44,
+       "at": 5.6,
+       "col": "gold"
+      }
+     ],
+     "hops": [
+      {
+       "from": 2,
+       "to": 23,
+       "at": 5.2
+      },
+      {
+       "from": 23,
+       "to": 44,
+       "at": 5.5
+      }
+     ],
+     "say": "Here's a puzzle from an old Chinese book. In rows of three, two soldiers are left over. In rows of five, three. In rows of seven, two. How many are there? Threes and sevens both leave two, so jump in steps of twenty-one from two. You land on twenty-three, and that leaves three by five."
+    },
+    {
+     "kind": "equation",
+     "h": "The lock on your messages",
+     "lines": [
+      "n=pq,\\quad ed\\equiv1\\pmod{(p-1)(q-1)}",
+      "x\\;\\to\\;x^e\\;\\to\\;x^{ed}\\equiv x\\pmod n"
+     ],
+     "say": "And what's it good for? Take two huge primes, and tell everybody their product. Anyone can lock a message with one power. To unlock it, you need another power, and to find that, you must know the two primes. Nobody can work them out. For three hundred years this was pure play. Now it guards your money."
+    },
+    {
+     "k": "q",
+     "q": "$a^k$ modulo a prime $p$ that does not divide $a$. What may you do with the exponent $k$?",
+     "qn": "One last check. You're working modulo a prime p. What may you do with the exponent?",
+     "o": [
+      "Reduce it modulo $p$",
+      "Reduce it modulo $p-1$",
+      "You may not touch it"
+     ],
+     "c": 1,
+     "a": "Reduce it modulo $p-1$",
+     "w": [
+      "Base: modulo $p$",
+      "Exponent: modulo the length of the circle"
+     ],
+     "an": "Reduce it modulo p minus one. The base goes modulo p. The exponent goes modulo the length of the circle. Mixing those two up is the most common mistake in this whole topic."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Find the circle: write down a few powers",
+      "Prime: the circle fits into $p-1$",
+      "Not prime: it fits into $\\varphi(n)$",
+      "Then only the remainder of the exponent counts"
+     ],
+     "say": "So when you see a monster of a power, don't be afraid of it. Find out how long the circle is. Divide the exponent by that, and keep the remainder. Then you've got a small power, and you can do that one in your head."
+    }
+   ]
+  },
+  {
+   "lecture": "ps-2-3",
+   "title": "Only whole numbers count",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "Only whole numbers count",
+     "sub": "Factorise, squeeze, or look at remainders",
+     "items": [
+      {
+       "t": "plane",
+       "w": 440,
+       "x": 480,
+       "h": 540,
+       "u": 22,
+       "ox": 560,
+       "oy": 440,
+       "grid": false,
+       "lines": [
+        {
+         "p": [
+          14,
+          0
+         ],
+         "d": [
+          -7,
+          5
+         ],
+         "col": "lime"
+        }
+       ],
+       "vecs": [
+        {
+         "v": [
+          14,
+          0
+         ],
+         "dot": 9
+        },
+        {
+         "v": [
+          7,
+          5
+         ],
+         "dot": 9
+        },
+        {
+         "v": [
+          0,
+          10
+         ],
+         "dot": 9
+        }
+       ]
+      }
+     ],
+     "say": "Here's an equation with two unknowns. Normally it has endless solutions. But now I say that only whole numbers count. Suddenly there might be three. Or one. Or none at all. And you have to prove it."
+    },
+    {
+     "kind": "la",
+     "h": "Pens and notebooks",
+     "t": "plane",
+     "side": [
+      "$5x+7y=100$",
+      "$y$ is a multiple of $5$",
+      "$(20,0),\\,(13,5),\\,(6,10)$"
+     ],
+     "w": 540,
+     "u": 21,
+     "ox": 70,
+     "oy": 420,
+     "grid": false,
+     "sat": [
+      0,
+      3,
+      5
+     ],
+     "lines": [
+      {
+       "p": [
+        20,
+        0
+       ],
+       "d": [
+        -7,
+        5
+       ],
+       "col": "lime"
+      }
+     ],
+     "vecs": [
+      {
+       "v": [
+        20,
+        0
+       ],
+       "dot": 9,
+       "lab": "(20, 0)",
+       "lx": -4,
+       "ly": -40,
+       "at": 4
+      },
+      {
+       "v": [
+        13,
+        5
+       ],
+       "dot": 9,
+       "lab": "(13, 5)",
+       "lx": 30,
+       "ly": -16,
+       "at": 4.4
+      },
+      {
+       "v": [
+        6,
+        10
+       ],
+       "dot": 9,
+       "lab": "(6, 10)",
+       "lx": 30,
+       "ly": -20,
+       "at": 4.8
+      }
+     ],
+     "say": "A pen costs five, a notebook seven, and you spend exactly a hundred. Divide everything by five. The hundred goes, and the pens go. So the notebooks must go too. You can only buy nought, five or ten of them. That's three possibilities, and there they are on the line."
+    },
+    {
+     "k": "q",
+     "q": "Does $6x+9y=100$ have whole-number solutions?",
+     "qn": "What about six x plus nine y equals a hundred? Can whole numbers do that?",
+     "o": [
+      "Yes, infinitely many",
+      "Yes, but only one",
+      "No"
+     ],
+     "c": 2,
+     "a": "No",
+     "w": [
+      "$3$ divides the left side",
+      "$3$ does not divide $100$"
+     ],
+     "an": "No, never. Whatever x and y are, the left side is a multiple of three. A hundred isn't. In general, the greatest common divisor of the two numbers has to divide the right side. Otherwise you can stop right there."
+    },
+    {
+     "kind": "list",
+     "h": "Three weapons",
+     "items": [
+      "**Factorise**: a product has few factors",
+      "**Remainders**: show that it can't work",
+      "**Squeeze**: between two squares there is none"
+     ],
+     "say": "For harder equations there's no recipe. That's even a theorem. But three ideas will carry you a very long way. Turn it into a product. Look at remainders. Or trap one side between two squares. Let's try each of them once."
+    },
+    {
+     "kind": "la",
+     "h": "Weapon one: factorise",
+     "side": [
+      "$(x-y)(x+y)=45$",
+      "$1\\cdot45,\\;3\\cdot15,\\;5\\cdot9$",
+      "$(23,22),\\,(9,6),\\,(7,2)$"
+     ],
+     "sat": [
+      1,
+      2,
+      4
+     ],
+     "items": [
+      {
+       "t": "geo",
+       "cx": 290,
+       "cy": 290,
+       "def": [
+        [
+         "A0",
+         "xy",
+         -220,
+         -120
+        ],
+        [
+         "B0",
+         "xy",
+         210,
+         -120
+        ],
+        [
+         "C0",
+         "xy",
+         210,
+         -110
+        ],
+        [
+         "D0",
+         "xy",
+         -220,
+         -110
+        ],
+        [
+         "A1",
+         "xy",
+         -220,
+         -40
+        ],
+        [
+         "B1",
+         "xy",
+         -77,
+         -40
+        ],
+        [
+         "C1",
+         "xy",
+         -77,
+         -11
+        ],
+        [
+         "D1",
+         "xy",
+         -220,
+         -11
+        ],
+        [
+         "A2",
+         "xy",
+         -220,
+         60
+        ],
+        [
+         "B2",
+         "xy",
+         -134,
+         60
+        ],
+        [
+         "C2",
+         "xy",
+         -134,
+         108
+        ],
+        [
+         "D2",
+         "xy",
+         -220,
+         108
+        ]
+       ],
+       "draw": [
+        {
+         "s": "poly",
+         "p": [
+          "A0",
+          "B0",
+          "C0",
+          "D0"
+         ],
+         "col": "gold",
+         "at": 2
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A1",
+          "B1",
+          "C1",
+          "D1"
+         ],
+         "col": "blue",
+         "at": 2.4
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A2",
+          "B2",
+          "C2",
+          "D2"
+         ],
+         "col": "rose",
+         "at": 2.8
+        }
+       ],
+       "hide": [
+        "A0",
+        "B0",
+        "C0",
+        "D0",
+        "A1",
+        "B1",
+        "C1",
+        "D1",
+        "A2",
+        "B2",
+        "C2",
+        "D2"
+       ]
+      },
+      {
+       "t": "text",
+       "s": "3 · 15",
+       "x": 141.5,
+       "y": 315.5,
+       "px": 18,
+       "at": 2.4
+      },
+      {
+       "t": "text",
+       "s": "5 · 9",
+       "x": 113.0,
+       "y": 206.0,
+       "px": 18,
+       "at": 2.8
+      },
+      {
+       "t": "text",
+       "s": "1 · 45",
+       "x": 285,
+       "y": 436,
+       "px": 18,
+       "at": 2
+      }
+     ],
+     "say": "Find whole numbers where the difference of two squares is forty-five. A difference of squares is a product. And forty-five is one times forty-five, or three times fifteen, or five times nine. Each of them gives one solution. Add the two factors and halve, and that's x."
+    },
+    {
+     "k": "q",
+     "q": "Which number is **not** a difference of two squares of whole numbers?",
+     "qn": "Which of these can't be written as the difference of two squares of whole numbers?",
+     "o": [
+      "$15$",
+      "$16$",
+      "$18$"
+     ],
+     "c": 2,
+     "a": "$18$",
+     "w": [
+      "The two factors are both even or both odd",
+      "$18=1\\cdot18=2\\cdot9=3\\cdot6$: always one of each"
+     ],
+     "an": "Eighteen. The two factors, x minus y and x plus y, are always both even or both odd. But split eighteen however you like, one is even and the other is odd. Fifteen is sixteen minus one, and sixteen is twenty-five minus nine."
+    },
+    {
+     "kind": "la",
+     "h": "Weapon two: remainders",
+     "t": "holes",
+     "side": [
+      "$x^2+y^2+z^2=8007$",
+      "Squares modulo $8$: $0,1,4$",
+      "Needed: $7$. Impossible."
+     ],
+     "boxes": 8,
+     "labs": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "w": 520,
+     "bh": 130,
+     "br": 17,
+     "px": 13,
+     "hot": 9,
+     "lpx": 18,
+     "sat": [
+      0,
+      2,
+      6
+     ],
+     "balls": [
+      {
+       "b": 0,
+       "lab": "0²",
+       "at": 2
+      },
+      {
+       "b": 1,
+       "lab": "1²",
+       "at": 2.2
+      },
+      {
+       "b": 4,
+       "lab": "2²",
+       "at": 2.4
+      },
+      {
+       "b": 1,
+       "lab": "3²",
+       "at": 2.6
+      },
+      {
+       "b": 0,
+       "lab": "4²",
+       "at": 2.8
+      },
+      {
+       "b": 1,
+       "lab": "5²",
+       "at": 3
+      },
+      {
+       "b": 4,
+       "lab": "6²",
+       "at": 3.2
+      },
+      {
+       "b": 1,
+       "lab": "7²",
+       "at": 3.4
+      }
+     ],
+     "say": "Can three squares add up to eight thousand and seven? Divide by eight. A square leaves nought, one or four, and nothing else. Try to make seven out of three of those. Four and one and one is six. Four and four is eight already. It can't be done."
+    },
+    {
+     "kind": "la",
+     "h": "Weapon three: squeeze",
+     "t": "numline",
+     "side": [
+      "$(n+1)^2<n^2+3n+1<(n+2)^2$",
+      "for every $n\\ge1$",
+      "So only $n=0$"
+     ],
+     "a": 34,
+     "b": 50,
+     "step": 4,
+     "w": 460,
+     "sat": [
+      2,
+      3,
+      5
+     ],
+     "pts": [
+      {
+       "v": 36,
+       "lab": "(n+1)²",
+       "at": 2,
+       "col": "blue"
+      },
+      {
+       "v": 41,
+       "lab": "?",
+       "at": 1,
+       "col": "gold"
+      },
+      {
+       "v": 49,
+       "lab": "(n+2)²",
+       "at": 3,
+       "col": "blue"
+      }
+     ],
+     "say": "When is n squared plus three n plus one a square? Put it between its neighbours. It's more than the square of n plus one, once n is positive. And it's always less than the next square. Between two neighbouring squares there's no other square. So only nought is left."
+    },
+    {
+     "k": "q",
+     "q": "$2^n+7=x^2$ for $n\\ge2$. What do you get modulo $4$?",
+     "qn": "Two to the n, plus seven, should be a square. Suppose n is at least two. What do you see when you divide by four?",
+     "o": [
+      "Left $0$, so it can work",
+      "Left $3$, and a square never leaves $3$",
+      "Left $1$, so $x$ is odd"
+     ],
+     "c": 1,
+     "a": "Left $3$, and a square never leaves $3$",
+     "w": [
+      "$4$ divides $2^n$, and $7$ leaves $3$",
+      "Squares leave $0$ or $1$ modulo $4$"
+     ],
+     "an": "The left side leaves three, and no square ever does. So n is nought or one. Nought gives eight, no. One gives nine, and that's three squared. One solution, and a proof that there isn't another."
+    },
+    {
+     "kind": "la",
+     "h": "Put them in order",
+     "side": [
+      "$\\tfrac1a+\\tfrac1b+\\tfrac1c=1$",
+      "$a\\le b\\le c\\;\\Rightarrow\\;a\\le3$",
+      "$(2,3,6),\\,(2,4,4),\\,(3,3,3)$"
+     ],
+     "sat": [
+      0,
+      2,
+      4
+     ],
+     "items": [
+      {
+       "t": "geo",
+       "cx": 290,
+       "cy": 290,
+       "def": [
+        [
+         "A0",
+         "xy",
+         -215,
+         70
+        ],
+        [
+         "B0",
+         "xy",
+         0,
+         70
+        ],
+        [
+         "C0",
+         "xy",
+         0,
+         116
+        ],
+        [
+         "D0",
+         "xy",
+         -215,
+         116
+        ],
+        [
+         "A1",
+         "xy",
+         0,
+         70
+        ],
+        [
+         "B1",
+         "xy",
+         143,
+         70
+        ],
+        [
+         "C1",
+         "xy",
+         143,
+         116
+        ],
+        [
+         "D1",
+         "xy",
+         0,
+         116
+        ],
+        [
+         "A2",
+         "xy",
+         143,
+         70
+        ],
+        [
+         "B2",
+         "xy",
+         215,
+         70
+        ],
+        [
+         "C2",
+         "xy",
+         215,
+         116
+        ],
+        [
+         "D2",
+         "xy",
+         143,
+         116
+        ],
+        [
+         "A3",
+         "xy",
+         -215,
+         -10
+        ],
+        [
+         "B3",
+         "xy",
+         0,
+         -10
+        ],
+        [
+         "C3",
+         "xy",
+         0,
+         36
+        ],
+        [
+         "D3",
+         "xy",
+         -215,
+         36
+        ],
+        [
+         "A4",
+         "xy",
+         0,
+         -10
+        ],
+        [
+         "B4",
+         "xy",
+         107,
+         -10
+        ],
+        [
+         "C4",
+         "xy",
+         107,
+         36
+        ],
+        [
+         "D4",
+         "xy",
+         0,
+         36
+        ],
+        [
+         "A5",
+         "xy",
+         107,
+         -10
+        ],
+        [
+         "B5",
+         "xy",
+         215,
+         -10
+        ],
+        [
+         "C5",
+         "xy",
+         215,
+         36
+        ],
+        [
+         "D5",
+         "xy",
+         107,
+         36
+        ],
+        [
+         "A6",
+         "xy",
+         -215,
+         -90
+        ],
+        [
+         "B6",
+         "xy",
+         -72,
+         -90
+        ],
+        [
+         "C6",
+         "xy",
+         -72,
+         -44
+        ],
+        [
+         "D6",
+         "xy",
+         -215,
+         -44
+        ],
+        [
+         "A7",
+         "xy",
+         -72,
+         -90
+        ],
+        [
+         "B7",
+         "xy",
+         71,
+         -90
+        ],
+        [
+         "C7",
+         "xy",
+         71,
+         -44
+        ],
+        [
+         "D7",
+         "xy",
+         -72,
+         -44
+        ],
+        [
+         "A8",
+         "xy",
+         71,
+         -90
+        ],
+        [
+         "B8",
+         "xy",
+         215,
+         -90
+        ],
+        [
+         "C8",
+         "xy",
+         215,
+         -44
+        ],
+        [
+         "D8",
+         "xy",
+         71,
+         -44
+        ]
+       ],
+       "draw": [
+        {
+         "s": "poly",
+         "p": [
+          "A0",
+          "B0",
+          "C0",
+          "D0"
+         ],
+         "col": "gold",
+         "at": 4
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A1",
+          "B1",
+          "C1",
+          "D1"
+         ],
+         "col": "blue",
+         "at": 4
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A2",
+          "B2",
+          "C2",
+          "D2"
+         ],
+         "col": "rose",
+         "at": 4
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A3",
+          "B3",
+          "C3",
+          "D3"
+         ],
+         "col": "gold",
+         "at": 4.2
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A4",
+          "B4",
+          "C4",
+          "D4"
+         ],
+         "col": "blue",
+         "at": 4.2
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A5",
+          "B5",
+          "C5",
+          "D5"
+         ],
+         "col": "rose",
+         "at": 4.2
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A6",
+          "B6",
+          "C6",
+          "D6"
+         ],
+         "col": "gold",
+         "at": 4.4
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A7",
+          "B7",
+          "C7",
+          "D7"
+         ],
+         "col": "blue",
+         "at": 4.4
+        },
+        {
+         "s": "poly",
+         "p": [
+          "A8",
+          "B8",
+          "C8",
+          "D8"
+         ],
+         "col": "rose",
+         "at": 4.4
+        }
+       ],
+       "hide": [
+        "A0",
+        "B0",
+        "C0",
+        "D0",
+        "A1",
+        "B1",
+        "C1",
+        "D1",
+        "A2",
+        "B2",
+        "C2",
+        "D2",
+        "A3",
+        "B3",
+        "C3",
+        "D3",
+        "A4",
+        "B4",
+        "C4",
+        "D4",
+        "A5",
+        "B5",
+        "C5",
+        "D5",
+        "A6",
+        "B6",
+        "C6",
+        "D6",
+        "A7",
+        "B7",
+        "C7",
+        "D7",
+        "A8",
+        "B8",
+        "C8",
+        "D8"
+       ]
+      },
+      {
+       "t": "text",
+       "s": "1/2",
+       "x": 182.5,
+       "y": 197.0,
+       "px": 20,
+       "at": 4
+      },
+      {
+       "t": "text",
+       "s": "1/3",
+       "x": 361.5,
+       "y": 197.0,
+       "px": 20,
+       "at": 4
+      },
+      {
+       "t": "text",
+       "s": "1/6",
+       "x": 469.0,
+       "y": 197.0,
+       "px": 20,
+       "at": 4
+      },
+      {
+       "t": "text",
+       "s": "1/2",
+       "x": 182.5,
+       "y": 277.0,
+       "px": 20,
+       "at": 4.2
+      },
+      {
+       "t": "text",
+       "s": "1/4",
+       "x": 343.5,
+       "y": 277.0,
+       "px": 20,
+       "at": 4.2
+      },
+      {
+       "t": "text",
+       "s": "1/4",
+       "x": 451.0,
+       "y": 277.0,
+       "px": 20,
+       "at": 4.2
+      },
+      {
+       "t": "text",
+       "s": "1/3",
+       "x": 146.5,
+       "y": 357.0,
+       "px": 20,
+       "at": 4.4
+      },
+      {
+       "t": "text",
+       "s": "1/3",
+       "x": 289.5,
+       "y": 357.0,
+       "px": 20,
+       "at": 4.4
+      },
+      {
+       "t": "text",
+       "s": "1/3",
+       "x": 433.0,
+       "y": 357.0,
+       "px": 20,
+       "at": 4.4
+      }
+     ],
+     "say": "Three fractions with one on top add up to one. Let a be the smallest number, so its fraction is the biggest. It has to be at least a third, so a is two or three. Now b hasn't got much choice either. In the end, there are only three solutions."
+    },
+    {
+     "kind": "la",
+     "h": "The most famous equation",
+     "t": "geo",
+     "side": [
+      "$x=m^2-n^2$",
+      "$y=2mn$",
+      "$z=m^2+n^2$"
+     ],
+     "cx": 285,
+     "cy": 300,
+     "sat": [
+      3,
+      3.3,
+      3.6
+     ],
+     "def": [
+      [
+       "A",
+       "xy",
+       -150,
+       -110
+      ],
+      [
+       "B",
+       "xy",
+       150,
+       -110
+      ],
+      [
+       "C",
+       "xy",
+       150,
+       115
+      ]
+     ],
+     "labs": {
+      "A": "",
+      "B": "",
+      "C": ""
+     },
+     "draw": [
+      {
+       "s": "poly",
+       "p": [
+        "A",
+        "B",
+        "C"
+       ],
+       "col": "blue"
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "B",
+       "lab": "4",
+       "side": -1
+      },
+      {
+       "s": "seg",
+       "a": "B",
+       "b": "C",
+       "lab": "3",
+       "side": -1
+      },
+      {
+       "s": "seg",
+       "a": "A",
+       "b": "C",
+       "lab": "5",
+       "side": 1,
+       "col": "gold"
+      },
+      {
+       "s": "right",
+       "a": "A",
+       "b": "B",
+       "c": "C"
+      }
+     ],
+     "say": "You know this one from every right-angled triangle. Three, four, five. Five, twelve, thirteen. There are infinitely many, and here's how to make them all: take two numbers m and n, and put them in here."
+    },
+    {
+     "kind": "list",
+     "h": "And with cubes?",
+     "items": [
+      "$x^n+y^n=z^n$ for $n>2$?",
+      "Fermat, around $1637$: no solution, \"but the margin is too small\"",
+      "Andrew Wiles, $1994$: proved"
+     ],
+     "say": "Now replace the squares by cubes, or by any higher power. Fermat wrote in the margin of a book that there's no solution, and that he had a wonderful proof, but no room for it. It took the world more than three hundred and fifty years to find one. Nobody really believes that he had it."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "Try small numbers first",
+      "Product? Factorise. List the factors.",
+      "No solution? Find a remainder that says no",
+      "Nearly a square? Squeeze it"
+     ],
+     "say": "So start by trying small numbers. That shows you what's true. Then prove that there's nothing else, with factors, with remainders, or by squeezing. Finding the solutions is the fun part. Showing that you've got all of them is the mathematics."
+    }
+   ]
+  }
+ ]
+}

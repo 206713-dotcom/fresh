@@ -76,12 +76,12 @@ module.exports = [
   // 11 What is proven
   [null,
     'No zeros to the right of sigma equals 1: Euler\'s product rules them out.',
-    'None on the line sigma equals 1 itself: Hadamard and de la Vallay Poossan, 1896. That proves the Prime Number Theorem.',
+    'None on the line sigma equals 1 itself: Hadamard and de la Vallée Poussin, 1896. That proves the Prime Number Theorem.',
     'Hardy, 1914: infinitely many zeros lie on the critical line.',
     'Selberg showed a positive proportion do; Levinson, more than a third; Conrey, more than two-fifths; and since 2020, more than five-twelfths.',
     null,
     'But 41.7 percent is not 100 percent, and ten trillion is not infinity.',
-    'The last step waited until November 2026: a proof by Levent Alpuhgay, working with Claude, checked line by line by computer.'],
+    'The last step waited until November 2026: a proof by Levent Alpöge, working with Claude, checked line by line by computer.'],
   // 12 Zeros that repel
   [null, null, null,
     'Instead, the zeros repel each other. Their gaps follow the gold curve,',
@@ -91,6 +91,6 @@ module.exports = [
   // 13 The door opens
   ['In 1859, Riemann wrote that it is very probable that all the zeros lie on the line.',
     null, null, null,
-    'On the 20th of November 2026, Levent Alpuhgay announced a proof, found working with the AI Claude, and checked by the Lean proof assistant.',
+    'On the 20th of November 2026, Levent Alpöge announced a proof, found working with the AI Claude, and checked by the Lean proof assistant.',
     null]
 ];

@@ -123,8 +123,10 @@
         used[key] = 1;
         var external = item.external === true
           ? ' target="_blank" rel="noopener noreferrer"' : '';
+        var action = typeof item.action === 'string' && item.action
+          ? ' data-explore-action="' + escapeHtml(item.action) + '"' : '';
         html += '<a role="menuitem" class="biz-explore-item" href="' + escapeHtml(pickHref(item, page)) +
-          '" data-explore-item="' + escapeHtml(key) + '" tabindex="-1"' + external + '>' +
+          '" data-explore-item="' + escapeHtml(key) + '" tabindex="-1"' + action + external + '>' +
           '<span class="biz-explore-ic biz-explore-icon" aria-hidden="true">' + iconHtml(item.icon) + '</span>' +
           '<span class="biz-explore-tx biz-explore-text"><b class="biz-explore-name">' +
           escapeHtml(item.name) + '</b><small class="biz-explore-desc">' +
@@ -287,6 +289,17 @@
     return open(rec);
   }
 
+  /* Menu > More > Games opens the Fresh Game overlay (window.FreshClass.open).
+   * If the game script has not loaded yet, fall back to the #games hash route,
+   * which app.js also handles by opening the overlay. */
+  function openGames() {
+    try {
+      if (w.FreshClass && typeof w.FreshClass.open === 'function') { w.FreshClass.open(); return true; }
+    } catch (e) { /* fall through to the hash route */ }
+    try { w.location.hash = '#games'; } catch (e2) { }
+    return false;
+  }
+
   function onKey(ev, rec, fromButton) {
     if (!ev || !rec) return;
     var key = ev.key || ev.code || '';
@@ -364,7 +377,14 @@
       rec.grid.setAttribute('role', 'menu');
       on(rec.grid, 'keydown', function (ev) { onKey(ev, rec, false); });
       on(rec.grid, 'click', function (ev) {
-        if (closest(ev && ev.target, '.biz-explore-item', rec.grid)) close(rec);
+        var link = closest(ev && ev.target, '.biz-explore-item', rec.grid);
+        if (!link) return;
+        var action = link.getAttribute && link.getAttribute('data-explore-action');
+        if (action === 'games') {
+          if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+          openGames();
+        }
+        close(rec);
       });
     }
     on(wrapper, 'mouseenter', function () {
