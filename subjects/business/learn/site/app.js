@@ -199,7 +199,7 @@
     view.innerHTML = `<div class="page" style="${hue(T)}">${crumbs([['#business', 'Business'], ['', 'Section ' + T.n]])}
       ${head('s' + T.n, 'Section ' + T.n, esc(T.title), esc(strap || T.desc))}<div class="sec-prog stage-meta"><span>${nDone(T)} of ${T.lessons.length} lessons done</span><div class="meter"><i style="--v:${Math.round(nDone(T) / T.lessons.length * 100)}%"></i></div></div>
       <div class="cards sec-lessons">${T.lessons.map(L => `<a class="lcard panel" href="#${L.id}">${Rooms.tile(L.id)}<b class="plaque">${L.num}</b><h3>${esc(L.title)}</h3><p>${esc(L.blurb)}</p><ul>${L.raw.concepts.slice(0, 4).map(c => `<li>${esc(c.lead)}</li>`).join('')}</ul><p class="lcard-foot"><span>${L.mins} min</span>${done.has(L.id) ? `<span class="lcard-done">${TICK} Finished</span>` : ''}</p></a>`).join('')}</div>
-      <div class="ps-cta sec-cta">${`<a class="ps-cta-card panel" href="#practice" data-prunit="${T.n}">${Rooms.room('meeting')}<b>Exam practice</b><span>Paper 1 cases on Section ${T.n}</span></a>`}${cta('#tool/checklist/' + T.n, 'Checklist', 'Every syllabus point in this section')}${cta('#tool/compare/' + T.n, 'For and against', 'Advantages and disadvantages side by side')}${cta('#tool/sheets/' + T.n, 'One-page sheets', 'To read, print or save')}</div>
+      <div class="ps-cta sec-cta">${`<a class="ps-cta-card panel" href="#practice" data-prunit="${T.n}">${Rooms.room('meeting')}<b>Exam practice</b><span>Paper 1 cases on Section ${T.n}</span></a>`}${cta('#tool/checklist/' + T.n, 'Checklist', 'Every syllabus point in this section')}${cta('#tool/compare/' + T.n, 'For and against', 'Advantages and disadvantages side by side')}${cta('#tool/sheets/' + T.n, 'Chapter sheets', 'To read, print or save')}</div>
       ${doc ? `<p class="board-more"><a href="https://docs.google.com/document/d/${doc}/edit?tab=t.0" target="_blank" rel="noopener noreferrer">Section ${T.n} consolidation notes (Google Docs) ${ARROW}</a></p>` : ''}
       <nav class="lect-nav" aria-label="Sections">${prev ? `<a href="#${prev.hash}"><small>Previous section</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.hash}"><small>Next section</small><b>${esc(next.title)}</b></a>` : '<span></span>'}</nav></div>`;
   }
@@ -254,13 +254,22 @@
     const T = L.sec, l = L.raw; store.set('biz.last', L.id);
     document.title = `${L.title} · EcBiz Business`;
     const secs = [...l.concepts.map(c => c.lead), L.sheets.length && 'On one page', L.rev.length && 'Key points', L.cmp.length && 'Weigh it up', 'Exam tip', L.syl.length && 'What the syllabus asks'].filter(Boolean);
+    const jumps = [
+      ['lesson-word-drop', 'Word drop'],
+      ['lesson-key-terms', 'Key terms deck'],
+      ['lesson-check-yourself', 'Check yourself'],
+      ['lessonCase', 'Exam practice'],
+      ['lesson-command-words', 'All command words']
+    ];
+    const jumpPlain = jumps.map(([id, label]) => `<a href="#${id}" data-lesson-jump="${id}">${esc(label)}</a>`).join('');
+    const jumpRail = jumps.map(([id, label]) => `<a href="#${id}" data-lesson-jump="${id}"><span>${esc(label)}</span></a>`).join('');
     let n = 0; const H = t => `<h2 id="sec-${++n}" data-secno="${n}"${t === 'On one page' ? ' data-one-page="1"' : ''}><i>${n}</i><span>${esc(t)}</span></h2>`;
     const isDone = done.has(L.id);
     const figs = Models.list(L.id);
     view.innerHTML = `<div class="lecture biz-lecture" style="${hue(T)}"><aside class="rail side" aria-label="Lessons in this section"><div class="rail-box panel"><h4>Section ${T.n}</h4>${T.lessons.map(x => `<a href="#${x.id}" class="${x === L ? 'is-on' : ''}${done.has(x.id) ? ' is-done' : ''}"><b>${x.num}</b><span>${esc(x.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${T.hash}" style="grid-template-columns:1fr">Section ${T.n} overview</a><a href="#business" style="grid-template-columns:1fr">All sections</a></div></aside>
       <article class="sheet has-band"><header class="lect-head">${Rooms.lesson(L.id)}${crumbs([['#business', 'Business'], ['#' + T.hash, `${T.n} ${T.short}`], ['', L.num]])}<div class="lect-tags"><span class="tag">Lesson ${L.num}</span>${L.codes.length ? `<span title="Cambridge syllabus points this lesson covers">Syllabus ${L.codes.map(c => esc(c)).join(', ')}</span>` : ''}<span>${L.mins} min</span></div><h1>${esc(L.title)}</h1></header>
       <div class="first-look"><span class="lbl">First look</span>${esc(l.objective)}</div>
-      <details class="in-lesson"><summary>In this lesson</summary><div>${secs.map((s, i) => `<a href="#${L.id}" data-sec="${i + 1}">${i + 1}. ${esc(s)}</a>`).join('')}</div></details>
+      <details class="in-lesson"><summary>In this lesson</summary><div>${secs.map((s, i) => `<a href="#${L.id}" data-sec="${i + 1}">${i + 1}. ${esc(s)}</a>`).join('')}${jumpPlain}</div></details>
       <div id="lessonFilms"></div>${figs.length ? `<div class="fig" data-fig="${figs[0]}"></div>` : ''}${figs.length > 1 ? `<details class="more-figs" data-lazyfigs="${esc(figs.slice(1).join(' '))}"><summary>${plural(figs.length - 1, 'more live model')}</summary><div></div></details>` : ''}
       <div class="notes">
         ${l.concepts.map(c => `${H(c.lead)}<p>${rich(c.text)}</p>${c.note ? `<div class="call key"><span class="lbl">Remember</span>${esc(c.note)}</div>` : ''}`).join('')}
@@ -271,13 +280,13 @@
         ${L.syl.length ? `${H('What the syllabus asks')}<details class="more-figs"><summary>${plural(L.syl.length, 'syllabus point')} to tick off</summary><div><p>Tick each one when you can explain it without notes.</p><div class="syl">${sylHtml(L)}</div></div></details>` : ''}
       </div>
       ${l.practice ? `<section class="block"><h2>Try it</h2><p class="sub">An exam-style question on this lesson, with the working and a model answer.</p>${practiceHtml(l.practice)}</section>` : ''}
-      ${L.cards.length ? `<section class="block"><h2>Key terms</h2><p class="sub">Say the definition out loud, then flip the card.</p>${deckHtml(L.cards.map(g => [g.term, g.definition]))}</section>` : ''}
-      <details class="more-figs"><summary>Word drop: fill the gaps in the notes</summary><div class="notes" id="word-drop-container"></div></details>
-      <section class="block"><h2>Check yourself</h2><p class="sub">Multiple-choice questions from the Business question bank for this part of the syllabus.</p><div class="quiz" id="lessonQuiz"><p class="def-wait">Loading questions…</p></div><div class="hm-row"><button type="button" class="chip" data-more>More questions</button></div></section>
+      ${L.cards.length ? `<section class="block" id="lesson-key-terms"><h2>Key terms</h2><p class="sub">Say the definition out loud, then flip the card.</p>${deckHtml(L.cards.map(g => [g.term, g.definition]))}</section>` : ''}
+      <details class="more-figs" id="lesson-word-drop"><summary>Word drop: fill the gaps in the notes</summary><div class="notes" id="word-drop-container"></div></details>
+      <section class="block" id="lesson-check-yourself"><h2>Check yourself</h2><p class="sub">Multiple-choice questions from the Business question bank for this part of the syllabus.</p><div class="quiz" id="lessonQuiz"><p class="def-wait">Loading questions…</p></div><div class="hm-row"><button type="button" class="chip" data-more>More questions</button></div></section>
       <section class="block" id="lessonCase"><h2>Exam practice</h2><p class="sub">Practice cases on this lesson in the style of Paper 1. Answer each part, then mark it yourself or have it marked on your device.</p><div id="lessonCaseBody"><p class="def-wait">Loading the cases…</p></div><div class="hm-row"><a class="chip" href="#practice" data-prunit="${T.n}">More Section ${T.n} cases in Practice ${ARROW}</a></div></section>
       <div class="done-row"><p>${isDone ? 'You have finished this lesson.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
       <div data-fn-end></div></article>
-      <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel"><h4>In this lesson</h4>${secs.map((s, i) => `<a href="#${L.id}" data-sec="${i + 1}"><span>${i + 1}. ${esc(s)}</span></a>`).join('')}</div></aside></div>`;
+      <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel"><h4>In this lesson</h4>${secs.map((s, i) => `<a href="#${L.id}" data-sec="${i + 1}"><span>${i + 1}. ${esc(s)}</span></a>`).join('')}${jumpRail}</div></aside></div>`;
     CUR = { L, qs: [], page: 0 }; lessonNav(L); const side = $('.rail.side .rail-box', view), here = $('a.is-on', side); if (here && side.scrollHeight > side.clientHeight) side.scrollTop = here.offsetTop - side.clientHeight / 2;
     deckWire(view, L.cards.map(g => [g.term, g.definition]));
     $$('[data-fig]', view).forEach(el => Models.mount(el.dataset.fig, el));
@@ -296,6 +305,13 @@
     if (window.BizCommandCoach) {
       const stopCC = window.BizCommandCoach.mount(view, { scope: 'lessons' });
       if (typeof stopCC === 'function') cleanups.push(stopCC);
+      const cw = $('.cc-coach-list', view);
+      if (cw) {
+        cw.id = 'lesson-command-words';
+        cw.classList.add('lesson-cw');
+        const doneRow = $('.done-row', view);
+        if (doneRow && doneRow.parentNode) doneRow.parentNode.insertBefore(cw, doneRow);
+      }
     }
   }
   /* the lesson bar, the card at the end and the arrow keys (../../../nav.js) */
@@ -449,7 +465,7 @@
     const L = (window.BizTools && window.BizTools.list) || [], groups = [...new Set(L.map(t => t[3]))];
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Tools']])}${head('tools', '', 'Tools', 'Everything else for revision. What you do is saved on this device.')}
       ${groups.map(g => `<section class="tool-group"><h2>${esc(g)}</h2><div class="toolrow">${L.filter(t => t[3] === g).map(t => `<a class="toolcard panel" href="${t[4] || '#tool/' + t[0]}">${Rooms.room(Rooms.roomOf(t[4] || 'tool/' + t[0]))}<b>${esc(t[1])}</b><span>${esc(t[2])}</span></a>`).join('')}</div></section>`).join('')}
-      <section class="tool-group"><h2>Also here</h2><div class="toolrow"><a class="toolcard panel" href="#terms">${Rooms.room(Rooms.roomOf("terms"))}<b>Glossary</b><span>Every key term, with filters.</span></a><a class="toolcard panel" href="#flashcards">${Rooms.room(Rooms.roomOf("flashcards"))}<b>Flashcards</b><span>Spaced review of every deck.</span></a><a class="toolcard panel" href="#films">${Rooms.room(Rooms.roomOf("films"))}<b>Videos</b><span>Short narrated videos on every topic.</span></a><a class="toolcard panel" href="#quiz">${Rooms.room(Rooms.roomOf("quiz"))}<b>Quick quiz</b><span>Ten multiple-choice questions.</span></a><a class="toolcard panel" href="#diagnostic">${Rooms.room(Rooms.roomOf("diagnostic"))}<b>Diagnostic test</b><span>Twenty questions that find your weakest sections.</span></a><a class="toolcard panel" href="#record">${Rooms.room(Rooms.roomOf("record"))}<b>Your record</b><span>Lessons, questions and cards done.</span></a><a class="toolcard panel" href="#pastpapers">${Rooms.room(Rooms.roomOf("pastpapers"))}<b>Verified past papers</b><span>Real Cambridge questions, mark schemes and links to the original PDFs.</span></a></div></section></div>`;
+      <section class="tool-group"><h2>Also here</h2><div class="toolrow"><a class="toolcard panel" href="#terms">${Rooms.room(Rooms.roomOf("terms"))}<b>Key terms</b><span>Every key term, with filters.</span></a><a class="toolcard panel" href="#flashcards">${Rooms.room(Rooms.roomOf("flashcards"))}<b>Flashcards</b><span>Spaced review of every deck.</span></a><a class="toolcard panel" href="#films">${Rooms.room(Rooms.roomOf("films"))}<b>Videos</b><span>Short narrated videos on every topic.</span></a><a class="toolcard panel" href="#quiz">${Rooms.room(Rooms.roomOf("quiz"))}<b>Quick quiz</b><span>Ten multiple-choice questions.</span></a><a class="toolcard panel" href="#diagnostic">${Rooms.room(Rooms.roomOf("diagnostic"))}<b>Diagnostic test</b><span>Twenty questions that find your weakest sections.</span></a><a class="toolcard panel" href="#record">${Rooms.room(Rooms.roomOf("record"))}<b>Your record</b><span>Lessons, questions and cards done.</span></a><a class="toolcard panel" href="#pastpapers">${Rooms.room(Rooms.roomOf("pastpapers"))}<b>Verified past papers</b><span>Real Cambridge questions, mark schemes and links to the original PDFs.</span></a></div></section></div>`;
   }
   /* Old links looked like "open=checklist&section=3"; new ones are "checklist/3". */
   const toolName = rest => /^open=/.test(rest) ? (new URLSearchParams(rest).get('open') || 'progress') : (rest.indexOf('/') > -1 ? rest.slice(0, rest.indexOf('/')) : rest);
@@ -527,7 +543,7 @@
       const stop = window.BizPastPapers.render($('#pastPapers'));
       if (typeof stop === 'function') cleanups.push(stop);
     } else {
-      $('#pastPapers').innerHTML = `<div class="bt-empty panel"><h2>Past papers are not available yet</h2><p>The verified past-paper reader has not loaded on this page. Reload to try again, or open the <a href="#tool/papers">past-paper archive in Tools</a>.</p><a class="btn small" href="#tools">Back to tools</a></div>`;
+      $('#pastPapers').innerHTML = `<div class="bt-empty panel"><h2>Past papers are not available yet</h2><p>The verified past-paper reader has not loaded on this page. Reload to try again, or open <a href="#tool/papers">Specimen papers</a>.</p><a class="btn small" href="#tools">Back to tools</a></div>`;
     }
   }
 
@@ -689,7 +705,19 @@
   });
 
   /* ---------- clicks ---------- */
+  function jumpToLessonAnchor(id) {
+    const el = document.getElementById(id);
+    if (!el || !view.contains(el)) return;
+    if (el.tagName === 'DETAILS') el.open = true;
+    if (el.parentElement && el.parentElement.tagName === 'DETAILS') el.parentElement.open = true;
+    const barH = bar && getComputedStyle(bar).position === 'sticky' ? bar.getBoundingClientRect().height : 0;
+    const fn = document.querySelector('.fn-bar');
+    const fnH = fn && !fn.hidden && getComputedStyle(fn).display !== 'none' ? fn.getBoundingClientRect().height : 0;
+    const y = el.getBoundingClientRect().top + window.scrollY - barH - fnH - 16;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+  }
   view.addEventListener('click', e => {
+    const ljump = e.target.closest('[data-lesson-jump]'); if (ljump) { e.preventDefault(); jumpToLessonAnchor(ljump.dataset.lessonJump); return; }
     const sec = e.target.closest('[data-sec]'); if (sec) { e.preventDefault(); const h = $('#sec-' + sec.dataset.sec); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     const jump = e.target.closest('[data-jump]'); if (jump) { e.preventDefault(); const t = document.getElementById(jump.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     const pru = e.target.closest('[data-prunit]'); if (pru) { const P = store.get('biz.pr', {}); P.unit = pru.dataset.prunit; P.q = ''; store.set('biz.pr', P); }
@@ -729,15 +757,27 @@
   /* Old bookmark names with no view of their own: each goes to the real route
      that now holds that content. */
   const HASH_ALIAS = { videos: 'films', formulas: 'tool/formulas', mocks: 'tool/mocks', boss: 'tool/boss', 'boss-battle': 'tool/boss' };
+  const LESSON_ANCHORS = ['lesson-word-drop', 'lesson-key-terms', 'lesson-check-yourself', 'lessonCase', 'lesson-command-words'];
   function replaceHash(h) { try { history.replaceState(null, '', '#' + h); } catch (e) { try { location.hash = h; } catch (e2) { } } }
   function route() {
     if (/^#a-level(\/|$)/.test(location.hash)) { FreshNav.page(); return; }   // the A Level pages draw these (../../a-level/embed.js)
     let h = decodeURIComponent(location.hash.slice(1));
     if (HASH_ALIAS[h]) { h = HASH_ALIAS[h]; replaceHash(h); }
+    if (LESSON_ANCHORS.includes(h)) {
+      const lesson = CUR ? CUR.L : (BY[store.get('biz.last')] || LESSONS[0]);
+      if (!CUR && lesson) { updateNav(lesson.id); vLesson(lesson); }
+      jumpToLessonAnchor(h);
+      return;
+    }
     Models.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); closeTerm();
     if (h === 'enter') { replaceHash('start'); }
     updateNav(h); FreshNav.page();
     if (!h || h === 'start' || h === 'enter') { vBoard(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    if (h === 'games') {
+      if (window.FreshClass && typeof window.FreshClass.open === 'function') window.FreshClass.open();
+      replaceHash('business'); updateNav('business'); vBoard(); window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
     const onePageLesson = /^l\d+-\d+\/on-one-page$/.test(h) ? BY[h.slice(0, -12)] : null;
     let handled = true;
     if (h === 'business') vBoard(); else if (h === 'models') vModels(); else if (h === 'films') vFilms(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'diagnostic') { document.title = 'Diagnostic test · EcBiz Business'; const stop = window.BizDiagnostic && window.BizDiagnostic.mount(view); if (typeof stop === 'function') cleanups.push(stop); } else if (h === 'record') vRecord(); else if (h === 'practice') vPractice(1); else if (h === 'practice/p2') vPractice(2); else if (/^practice\/case\/P[12]_[A-Z0-9_]+$/.test(h)) vPractice(+h[15], h.slice(14)); else if (h === 'tools') vTools(); else if (h === 'pastpapers' || h === 'tool/pastpapers') vPastPapers();

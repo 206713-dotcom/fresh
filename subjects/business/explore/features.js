@@ -35,9 +35,11 @@
           { name: 'Paper 2 case studies', hrefs: { workspace: '?open=paper2', learn: '#practice/p2' }, sites: ['workspace', 'learn'] },
           { name: 'Mock exams', hrefs: { workspace: '?open=mocks', learn: '#tool/mocks' }, sites: ['workspace', 'learn'] },
           { name: 'Verified past papers', hrefs: { workspace: '?open=archive', learn: '#pastpapers' }, sites: ['workspace', 'learn'] },
-          { name: 'Mark an answer', hrefs: { workspace: '?open=ai-marker', learn: '#tool/marker' }, sites: ['workspace', 'learn'] },
+          { name: 'Specimen papers', desc: 'Official Cambridge specimen papers, mark schemes and syllabus.', hrefs: { learn: '#tool/papers' }, sites: ['learn'] },
+          { name: 'Local AI marking', hrefs: { workspace: '?open=ai-marker', learn: '#tool/marker' }, sites: ['workspace', 'learn'] },
           { name: 'Quick quiz', hrefs: { workspace: '?open=quiz', learn: '#quiz' }, sites: ['workspace', 'learn'] },
-          { name: 'Multiple-choice drill', hrefs: { workspace: '?open=drill', learn: '#tool/drill' }, sites: ['workspace', 'learn'] },
+          { name: 'MCQ drill', hrefs: { workspace: '?open=drill', learn: '#tool/drill' }, sites: ['workspace', 'learn'] },
+          { name: 'MCQ challenge', desc: 'Daily and weekly 60-second challenges, plus practice rounds.', hrefs: { learn: '#tool/quiz' }, sites: ['learn'] },
           { name: 'Flashcards', hrefs: { workspace: '?open=flashcards', learn: '#flashcards' }, sites: ['workspace', 'learn'] },
           { name: 'Boss battle', hrefs: { workspace: '?open=boss-battle', learn: '#tool/boss' }, sites: ['workspace', 'learn'] }
         ]
@@ -58,9 +60,11 @@
         title: 'More',
         items: [
           { name: 'All tools', hrefs: { learn: '#tools' }, sites: ['learn'] },
-          { name: '3D bakery lab', hrefs: { learn: 'lab/' }, sites: ['learn'] },
+          { name: '3D lab', hrefs: { learn: 'lab/' }, sites: ['learn'] },
+          { name: 'Games', desc: 'Raid, Blitz, Tower, True or False, Memory and Puzzles.', hrefs: { learn: '#games' }, sites: ['learn'], action: 'games' },
           { name: 'Study space', hrefs: { workspace: '?open=study-space', learn: '#tool/focus' }, sites: ['workspace', 'learn'] },
           { name: 'Theme shop', hrefs: { workspace: '?open=themes', learn: '#tool/themes' }, sites: ['workspace', 'learn'] },
+          { name: 'About', hrefs: { learn: '#info/about' }, sites: ['learn'] },
           { name: 'Help', hrefs: { learn: '#help' }, sites: ['learn'] },
           { name: 'Feedback', hrefs: { workspace: 'https://docs.google.com/forms/d/e/1FAIpQLSfujcWsOk5Kp0KFs2NlalKPPfgx6S5J6UTDIt2ykfC8ANiRYw/viewform', learn: 'https://docs.google.com/forms/d/e/1FAIpQLSfujcWsOk5Kp0KFs2NlalKPPfgx6S5J6UTDIt2ykfC8ANiRYw/viewform' }, sites: ['workspace', 'learn'], external: true }
         ]
