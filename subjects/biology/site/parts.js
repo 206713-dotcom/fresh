@@ -1,4 +1,5 @@
-/* Fresh Biology · a lesson one part at a time.
+/* Fresh Biology · a lesson one part at a time. NOT USED since 25 December 2026: a lesson is one page (Linze). Only readPart is
+   imported, by app.js; the rest can go.
    app.js (vSub) builds the lesson's parts: each section of the notes, the summary tables, what earns the marks, the
    exam-style questions, the quick questions and Check yourself. This file shows one of them at a time, with a bar on phones
    ("Part 4 of 13", Back, Next and the list of parts) and the same list beside the lesson on wider screens.

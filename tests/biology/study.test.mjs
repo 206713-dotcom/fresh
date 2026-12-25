@@ -24,3 +24,9 @@ test('a right practice answer clears a mistake, also one saved without an attemp
 import {execFileSync} from 'node:child_process';
 import {readPart,placeText,placeReset} from '../../subjects/biology/site/parts.js';
 test('lesson parts: address, saved place and content',()=>{assert.deepEqual(readPart('lesson-s5-1/4'),{id:'lesson-s5-1',n:4});assert.equal(readPart('lesson-s5-1'),null);const m={'bio.place':{'lesson-s5-1':{at:4,of:13,h:'x',seen:['x'],t:1}}},store={get:(k,d)=>m[k]??d,set:(k,v)=>{m[k]=v}};assert.equal(placeText(store,'lesson-s5-1'),'part 4 of 13');placeReset(store,'lesson-s5-1');assert.equal(placeText(store,'lesson-s5-1'),'');assert.match(execFileSync(process.execPath,[new URL('../../subjects/biology/site/sub/check.mjs',import.meta.url).pathname],{encoding:'utf8'}),/asks and where: ok/)});
+// The bars of a question's chart had the class "bar", like the site's top bar, whose `height: auto` made them all 0 high (fixed 25 December 2026)
+import {readFileSync,readdirSync} from 'node:fs';
+import {graphSvg} from '../../subjects/biology/site/sq.js';
+test('no page style reaches the marks of a question\'s chart',()=>{const dir=new URL('../../subjects/biology/site/',import.meta.url),css=[...readdirSync(dir).filter(f=>f.endsWith('.css')).map(f=>new URL(f,dir)),new URL('../../format.css',dir),new URL('../../nav.css',dir)].map(f=>readFileSync(f,'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g,'');
+const g=type=>graphSvg({type,x:{label:'x',min:0,max:2,step:1,categories:['a','b']},y:{label:'y',min:0,max:4,step:1},series:[{name:'p',points:[[0,1],[1,3]]},{name:'q',points:[[0,2],[1,4]]}]}),svg=g('bar')+g('line'),used=new Set([...svg.matchAll(/class="([^"]+)"/g)].flatMap(m=>m[1].split(' ')));
+assert.ok(used.has('sq-bar'));for(const c of used)if(c!=='sq-svg')assert.doesNotMatch(css,new RegExp('(^|[{},])\\s*\\.'+c+'\\s*[,{]','m'),`.${c} is also a page style`)});

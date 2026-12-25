@@ -7,8 +7,8 @@ import { defaults, valid, KEY, mistakes as logMistakes } from '../src/state.js';
 import { renderLessonVisual } from '../src/curriculum/lesson-visuals.js';
 import { ART_MAP, ART_REPLACES } from './art/map.js?v=1';
 import { keyMark, canCheck, isNote, isLong } from './bmark.js?v=2';   // written answers marked at once by their mark-scheme points
-import { readPart, places, placeText, placeReset, partList, partBar, mountParts, onePerTurn } from './parts.js?v=4';   // a lesson one part at a time
-import { notesSections, sqParts, sqHtml, sqMarks, fillArt, inline, figHtml } from './sq.js?v=3';   // subtopic lessons and exam-style questions (site/sub/)   // the drawn diagrams each lesson has (site/art/; the drawings load when a lesson opens)
+import { readPart } from './parts.js?v=5';   // '#<lesson id>/<n>', the nth heading of a lesson
+import { notesSections, sqParts, sqHtml, sqMarks, fillArt, inline, figHtml } from './sq.js?v=4';   // subtopic lessons and exam-style questions (site/sub/)   // the drawn diagrams each lesson has (site/art/; the drawings load when a lesson opens)
 
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -50,16 +50,13 @@ const topicArt = t => art('t' + String(t.n).padStart(2, '0')).replace('class="qa
 // a lesson's card: a closer look at one place of its topic's picture
 const LOOKS = [[50, 46], [40, 42], [60, 42], [58, 58], [41, 58], [50, 34], [38, 50], [62, 50]];
 const closeUp = (t, i) => { const [x, y] = LOOKS[i % LOOKS.length]; return `<span class="closeup" style="--x:${x}%;--y:${y}%" aria-hidden="true"><img src="${cover(t).art}" alt="" width="400" height="400" loading="lazy"></span>`; };
-/* moving about, the same on every Fresh site (../../nav.js): the bar on phones, the last card of a lesson, the arrow keys. A lesson shown
-   one part at a time goes on to its next part, then to the next lesson; after a topic's last lesson comes the next topic's first. */
-function navTo(l, names, at) {
+/* moving about, the same on every Fresh site (../../nav.js): the bar on phones, the last card of a lesson, the arrow keys. After
+   a topic's last lesson comes the next topic's first. */
+function navTo(l) {
   if (!window.FreshNav) return; const t = TOPIC[l.topicId], ls = lessonsOf(t), all = allLessons(), k = all.indexOf(l), up = { href: '#' + t.id, title: `${t.n} ${t.name}` };
-  const link = x => x && { href: '#' + x.id, code: num(x), title: x.title, pic: topicArt(TOPIC[x.topicId]) }, part = i => ({ href: `#${l.id}/${i + 1}`, title: names[i] });
+  const link = x => x && { href: '#' + x.id, code: num(x), title: x.title, pic: topicArt(TOPIC[x.topicId]) };
   const lists = ls.map(x => ({ ...link(x), done: !!loadState().read[x.id], on: x === l })), prev = link(all[k - 1]), next = link(all[k + 1]);
-  if (!names) { FreshNav.lesson({ head: '.lect-head h1', up, code: num(l), title: l.title, list: lists, prev, next }); return; }
-  const seen = (places(store)[l.id] || {}).seen || [], more = at < names.length - 1;
-  FreshNav.lesson({ head: '.part-bar, .lect-head h1', up, code: `${at + 1}/${names.length}`, title: names[at], list: names.map((h, i) => ({ ...part(i), code: i + 1, done: i !== at && seen.includes(h), on: i === at })), prev: at ? part(at - 1) : prev, next: more ? part(at + 1) : next });
-  const w = $('.fn-next small', view); if (w && more) w.textContent = `Next part, ${at + 2} of ${names.length}`;
+  FreshNav.lesson({ head: '.lect-head h1', up, code: num(l), title: l.title, list: lists, prev, next });
 }
 const num = l => { if (l.code) return l.code; const t = TOPIC[l.topicId], i = lessonsOf(t).indexOf(l); return i < 0 ? t.n + '.' + (lessons.filter(x => x.topicId === t.id).indexOf(l) + 1) : t.n + '.' + (i + 1); };
 const firstSentence = s => { const m = /^(.+?[.!?])(\s|$)/.exec(String(s || '')); return m ? m[1] : String(s || ''); };
@@ -101,7 +98,7 @@ function mergeExtra() {
 /* ---------- one lesson per syllabus subtopic, the way Chemistry and revision sites set the course out ----------
    site/sub/index.json (loaded at start) lists them and the older lessons each one takes in; a topic's notes,
    exam-style questions and flashcards (site/sub/tNN.json) load when they are first needed. */
-const SUB_V = 1, SUBD = {}, subLoads = {}, SQP = new Map();
+const SUB_V = 2, SUBD = {}, subLoads = {}, SQP = new Map();
 let SUBIX0 = null, SUBIX = null;
 const subId = code => 'lesson-s' + String(code).replace('.', '-');
 function mergeSubs(ix) {
@@ -128,7 +125,7 @@ function loadSub(t) {
     return d;
   }).catch(() => { delete subLoads[t]; return null; }));
 }
-let ASKS = null, asksLoad = null;   // the question that ends each part of the notes: subtopic -> heading -> question id, or 'c:' and a flashcard's front
+let ASKS = null, asksLoad = null;   // the question that ends each section of the notes: subtopic -> heading -> question id, or 'c:' and a flashcard's front
 const loadAsks = () => asksLoad || (asksLoad = fetch('site/sub/asks.json?v=1').then(r => r.ok ? r.json() : null).then(d => { ASKS = d; }).catch(() => { asksLoad = null; }));
 const loadSubs = ts => Promise.all((ts || topics.map(t => t.id)).map(loadSub));
 const subCards = () => Object.values(SUBD).flatMap(d => (d.cards || []).map(c => ({ ...c, topicId: d.topic, id: cardKey(d.topic, c) })));
@@ -141,12 +138,12 @@ const artGet = keys => import('./art/index.js?v=2').then(m => m.get(keys));
 const MODEL_NOT = { '3.3': ['sav'], '7.5': ['enzyme'], '12.2': ['heart'], '17.1': ['cross'], '19.3': ['energy'], '21.1': ['enzyme'], '21.3': ['enzyme'] };
 // the words that say which section of the notes a live model belongs with (its name, where not listed)
 const MODEL_WORDS = { enzyme: 'temperature optimum enzyme activity denatured', sav: 'surface area volume ratio cube', cross: 'cross ratio genetic diagram Punnett', heart: 'physical activity exercise rate', cardiac: 'how the heart works ventricles atria contract', breathing: 'ventilation lungs inhalation exhalation diaphragm', transpire: 'measuring transpiration potometer', immunity: 'vaccination active immunity', glucose: 'control blood glucose insulin glucagon', energy: 'energy transfer trophic level inefficient', population: 'sigmoid growth curve phase' };
-/* A lesson opens one part at a time (site/parts.js): each section of the notes with its own diagrams, models and one
-   question (site/sub/asks.json), then the summary tables, what earns the marks, the exam-style questions, the quick
-   questions and Check yourself. "Show the whole lesson on one page" (bio.whole) puts every part on the page instead. */
-let PARTS = null;   // the lesson on screen, when it is shown part by part: { id, show(n), stop() }
+/* A lesson is one page (Linze, 25 December 2026): each section of the notes with its own diagrams, models and one question
+   (site/sub/asks.json), then the summary tables, what earns the marks, every exam-style question, the quick questions and
+   Check yourself. #<lesson id>/<n> goes to its nth heading. */
+const toSec = (n, behavior = 'instant') => { const h = $('#sec-' + n); if (h) h.scrollIntoView({ behavior, block: 'start' }); };
 const pageId = () => { const h = decodeURIComponent(location.hash.slice(1)), p = readPart(h); return p ? p.id : h; };
-// the question that ends a part: one of the lesson's own multiple-choice questions, or a flashcard to say from memory
+// the question that ends a section: one of the lesson's own multiple-choice questions, or a flashcard to say from memory
 function askOf(l, h, qs, cards) {
   const a = ((ASKS || {})[l.code] || {})[h]; if (!a) return null;
   if (a.startsWith('c:')) { const c = cards.find(x => x[0] === a.slice(2)); return c ? { c } : null; }
@@ -167,7 +164,7 @@ function vSub(l, o = {}) {
   const d = SUBD[t.id], x = (d.subtopics || []).find(s => s.code === l.code) || { notes: [], watch: [], marks: [] };
   S = loadState(); S.last = l.id; saveState(S);
   const ls = lessonsOf(t), k = ls.indexOf(l), prev = ls[k - 1] || null, next = ls[k + 1] || null, nextT = topics[topics.indexOf(t) + 1];
-  const olds = l.from.map(id => BY[id]).filter(Boolean), whole = !!store.get('bio.whole', false);
+  const olds = l.from.map(id => BY[id]).filter(Boolean);
   const secs = notesSections(x.notes, extended());
   const objs = SYLLABUS.filter(o => o.id.startsWith(l.code + '.') && tierOk(o));
   const replaced = new Set(olds.flatMap(o => ART_REPLACES[o.id] || []));
@@ -177,7 +174,7 @@ function vSub(l, o = {}) {
   const tables = uniq(olds.flatMap(tablesOf).filter(tb => isHere(l, 'tab', tb.title)), tb => tb.title);
   const first = ls[0] === l && filmOf(t), lfilms = uniq([...subFilmsOfLesson(l), ...filmsOfLesson(l)], f => f.title), mods = modelsFor(l);
   const films = [...lfilms, ...(first ? [first] : [])];
-  const sqs = sqOf(d, l.code), qs = qsOf(l), cards = (d.cards || []).filter(c => c.sub === l.code && eligible(c)).map(c => [c.front, c.back]);
+  const sqs = sqOf(d, l.code), cards = (d.cards || []).filter(c => c.sub === l.code && eligible(c)).map(c => [c.front, c.back]);
   const marks = (x.marks || []).filter(m => extended() || !/\[Extended\]\s*$/.test(m[0]));
   const watch = x.watch || [];
   const done = !!S.read[l.id];
@@ -187,12 +184,13 @@ function vSub(l, o = {}) {
   const figsAt = i => vis.filter((_, j) => at[j] === i).join('') + diags.map((dg, j) => (at[vis.length + j] === i ? diagramHtml(dg, j) : '')).join('');
   const modAt = placeFigs(secs, mods.map(m => MODEL_WORDS[m] || Models.names[m] || m));
   const labs = k === 0 ? BioLab.list.filter(z => z.topic === t.id) : [];
-  const askQs = questions.filter(q => l.from.includes(q.lessonId) && eligible(q)), asks = secs.map(z => (whole ? null : askOf(l, z.h, askQs, cards)));
+  const askQs = questions.filter(q => l.from.includes(q.lessonId) && eligible(q)), asks = secs.map(z => askOf(l, z.h, askQs, cards));
+  const asked = new Set(asks.map(a => a && a.q && a.q.id)), qs = qsOf(l).filter(q => !asked.has(q.id));   // a question asked in the notes is not asked again below
   const filmsHtml = films.length ? `<div class="film-rows"><h3>${films.length > 1 ? 'Films' : 'Film'}</h3>${films.map((f, i) => filmRow(f, `data-film="${i}"`)).join('')}</div>` : '';
   const sylHtml = objs.length ? `<details class="syl-fold"><summary><span>What the syllabus says</span><small>${plural(objs.length, 'point')}</small></summary><div class="syl-box">${objs.map(o => `<div class="syl-obj"><span class="syl-id">${esc(o.id)}</span><span class="syl-tier ${o.tier}">${o.tier === 'core' ? 'Core' : 'Supplement'}</span><p>${esc(o.text)}</p></div>`).join('')}<p class="hm-note">From the Cambridge IGCSE Biology 0610 syllabus for 2026–2028. <a href="#coverage">See every objective</a>.</p></div></details>` : '';
   const steps = [
     ...secs.map((z, i) => ({ h: z.h || 'Notes', cls: 'notes sub-notes', i, html: `${z.tier === 'supplement' ? '<p class="sub-codes">Extended</p>' : ''}${z.html}${figsAt(i)}<div class="bio-art-slot" data-slot="${i}"></div>${mods.filter((_, j) => modAt[j] === i).map(m => `<div class="fig" data-fig="${m}"></div>`).join('')}${askHtml(asks[i])}${i === secs.length - 1 ? labs.map(q => `<a class="lab-link panel" href="#lab/${q.id}"><span class="live-dot">Practical</span><b>${esc(q.title)}</b><span>${esc(q.aim)}</span></a>`).join('') : ''}` })),
-    tables.length && { h: 'Summary tables', cls: 'notes sub-notes', html: tables.length > 1 ? `<p class="sub">Tap a title to open its table.</p>${tables.map((tb, i) => `<details class="tb-fold"${!i || whole ? ' open' : ''}><summary>${esc(tb.title)}</summary>${tableHtml(tb)}</details>`).join('')}` : tables.map(tableHtml).join('') },
+    tables.length && { h: 'Summary tables', cls: 'notes sub-notes', html: tables.length > 1 ? tables.map(tb => `<details class="tb-fold" open><summary>${esc(tb.title)}</summary>${tableHtml(tb)}</details>`).join('') : tables.map(tableHtml).join('') },
     (marks.length || watch.length) && { h: marks.length ? 'What earns the marks' : 'Watch out', cls: 'block', html: `${marks.length ? `<p class="sub">The wording mark schemes reward. The words in bold are the ones that score. <button type="button" class="chip" data-mstest aria-pressed="false">Test yourself</button></p><dl class="ms">${marks.map(m => `<div><dt>${inline(m[0].replace(/\s*\[Extended\]\s*$/, ''))}${/\[Extended\]\s*$/.test(m[0]) ? ' <span class="code-chip ext">Extended</span>' : ''}</dt><dd>${inline(m[1])}</dd></div>`).join('')}</dl>` : ''}${watch.length ? `${marks.length ? '<h3 class="watch-h">Watch out</h3>' : ''}<div class="call warn">${watch.map(w => `<p>${inline(w)}</p>`).join('')}</div>` : ''}` },
     sqs.length && { h: 'Exam-style questions', cls: 'block', html: `<p class="sub">Set out like Paper ${extended() ? '4' : '3'}. Answer each part, then mark it against the mark scheme.</p><div class="quiz sq-list" id="lessonSQ"></div>` },
     qs.length && { h: 'Quick questions', cls: 'block', html: '<div class="quiz" id="lessonQs"></div>' },
@@ -200,36 +198,29 @@ function vSub(l, o = {}) {
       <div class="done-row"><p>${done ? 'You have finished this lesson.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn small${done ? ' ghost' : ''}" data-act="done">${done ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>` },
   ].filter(Boolean);
   const names = steps.map(z => z.h);
-  // where to open: the part in the address, or where the student stopped (by its name, as Core and Extended have different parts)
-  const kept = places(store)[l.id], keptAt = kept && kept.at > 1 ? names.indexOf(kept.h) + 1 || Math.min(kept.at, names.length) : 1, resumed = !whole && !o.part && !o.keep && keptAt > 1;
-  const start = o.part && !o.keep ? Math.min(o.part, names.length) : keptAt;
-  view.innerHTML = `<div class="lecture${whole ? '' : ' in-parts'}" style="${hueOf(t)}"><aside class="rail side" aria-label="Lessons in this topic"><div class="rail-box panel"><h4>Topic ${t.n}</h4>${ls.map(z => `<a href="#${z.id}" class="${z === l ? 'is-on' : ''}${S.read[z.id] ? ' is-done' : ''}"><b>${num(z)}</b><span>${esc(z.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${t.id}" style="grid-template-columns:1fr">Topic ${t.n} overview</a><a href="#biology" style="grid-template-columns:1fr">All topics</a></div></aside>
+  view.innerHTML = `<div class="lecture" style="${hueOf(t)}"><aside class="rail side" aria-label="Lessons in this topic"><div class="rail-box panel"><h4>Topic ${t.n}</h4>${ls.map(z => `<a href="#${z.id}" class="${z === l ? 'is-on' : ''}${S.read[z.id] ? ' is-done' : ''}"><b>${num(z)}</b><span>${esc(z.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${t.id}" style="grid-template-columns:1fr">Topic ${t.n} overview</a><a href="#biology" style="grid-template-columns:1fr">All topics</a></div></aside>
     <article class="sheet">${crumbs([['#biology', 'Biology'], ['#' + t.id, t.n + ' ' + t.name], ['', l.code]])}
     <header class="lect-head has-qa">${topicArt(t)}<div class="lect-tags"><span class="tag">0610 ${esc(l.code)}</span>${l.tier === 'supplement' ? '<span class="code-chip ext">Extended</span>' : ''}<span>${l.minutes} min read</span>${sqs.length ? `<span>${plural(sqs.length, 'exam question')}</span>` : ''}${cards.length ? `<span>${plural(cards.length, 'flashcard')}</span>` : ''}${films.length ? `<span class="film-dot">${plural(films.length, 'film')}</span>` : ''}${mods.length ? '<span class="live-dot">Live</span>' : ''}</div><h1>${esc(l.title)}</h1><div class="first-look"><span class="lbl">First look</span>${inline(x.first || l.body)}</div></header>
-    ${resumed ? `<p class="part-resume">This is where you stopped last time. <a href="#${l.id}/1">Start again from part 1</a></p>` : ''}
-    ${whole ? `<div class="sec-chips" role="group" aria-label="Jump to a section"><button type="button" class="chip" data-whole="0">Show one part at a time</button>${names.map((z, i) => `<button type="button" class="chip" data-sec="${i + 1}">${i + 1}. ${esc(z)}</button>`).join('')}</div>` : partBar(l.id, names)}
-    ${steps.map((z, i) => `<section class="lpart ${z.cls}"${whole || i + 1 === start ? '' : ' hidden'}>${i ? '' : filmsHtml + sylHtml}<h2 id="sec-${i + 1}" data-secno="${i + 1}"><i>${i + 1}</i><span>${esc(z.h)}</span></h2>${z.html}</section>`).join('')}
+    <div class="sec-chips" role="group" aria-label="Jump to a section">${names.map((z, i) => `<button type="button" class="chip" data-sec="${i + 1}">${i + 1}. ${esc(z)}</button>`).join('')}</div>
+    ${steps.map((z, i) => `<section class="lpart ${z.cls}">${i ? '' : filmsHtml + sylHtml}<h2 id="sec-${i + 1}" data-secno="${i + 1}"><i>${i + 1}</i><span>${esc(z.h)}</span></h2>${z.html}</section>`).join('')}
     <div data-fn-end></div></article>
-    <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel"><h4>In this lesson</h4>${whole ? names.map((z, i) => `<a href="#${l.id}/${i + 1}" data-sec="${i + 1}"><span>${i + 1}. ${esc(z)}</span></a>`).join('') : partList(l.id, names)}<button type="button" class="chip" data-whole="${whole ? 0 : 1}">${whole ? 'Show one part at a time' : 'Show the whole lesson'}</button></div></aside></div>`;
+    <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel"><h4>In this lesson</h4>${names.map((z, i) => `<a href="#${l.id}/${i + 1}" data-sec="${i + 1}"><b>${i + 1}</b><span>${esc(z)}</span></a>`).join('')}</div></aside></div>`;
   CUR = { l };
   requestAnimationFrame(() => { const on = $('.rail.side a.is-on', view), box = on && on.closest('.rail'); if (box && box.scrollHeight > box.clientHeight) box.scrollTop = Math.max(0, on.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight / 3); });
   $$('[data-film]', view).forEach(el => openRow(el, box => { const f = films[+el.dataset.film], v = f === first ? BioFilms.VOICED[t.id] : null; cleanups.push(BioFilms.mount(box, f, { ...cover(t), ...(v ? { voice: v, base: `audio/${t.id}/` } : {}) })); }));
   $$('[data-still]', view).forEach(cv => { cv._scene = diags[+cv.dataset.still]; });
-  // what a part needs drawing or wiring is done the first time it is shown
-  const open = (i, el) => {
-    const done1 = PR(), z = steps[i];
+  $$('.lpart', view).forEach((el, i) => {
+    const z = steps[i];
     $$('[data-fig]', el).forEach(m => Models.mount(m.dataset.fig, m));
     $$('[data-still]', el).forEach(cv => cleanups.push(BioFilms.still(cv, cv._scene)));
     const ask = $('.part-ask .quiz', el); if (ask) wirePractice(ask, () => asks[z.i].q);
     const sqHost = $('#lessonSQ', el), qsHost = $('#lessonQs', el);
-    if (sqHost) { sqHost.innerHTML = sqBlock(sqs); fillArt(sqHost, artGet).then(() => enhance(sqHost)).catch(() => { }); wirePractice(sqHost, id => SQP.get(id)); if (!whole) onePerTurn(sqHost, [...sqHost.children], j => sqParts(sqs[j], l.id).every(p => done1[p.id]), true); }
-    if (qsHost) { qsHost.innerHTML = qs.map((q, j) => qHtml(q, j + 1)).join(''); wirePractice(qsHost, id => qs.find(q => q.id === id)); if (!whole) onePerTurn(qsHost, [...qsHost.children], j => done1[qs[j].id]); }
-    deckWire(el, cards);
-  };
-  const p = mountParts($('.lecture', view), { id: l.id, names, store, start, open, whole, turned: at => navTo(l, names, at) });
-  if (whole) navTo(l);
-  if (p) { PARTS = p; cleanups.push(() => { p.stop(); PARTS = null; }); if (o.part ? o.keep : start > 1) { try { history.replaceState(history.state, '', `#${l.id}${start > 1 ? '/' + start : ''}`); } catch (e) { } } }
-  else if (o.part > 1 && !o.keep) requestAnimationFrame(() => { const h = $('#sec-' + o.part); if (h) h.scrollIntoView({ block: 'start', behavior: 'instant' }); });
+    if (sqHost) { sqHost.innerHTML = sqBlock(sqs); fillArt(sqHost, artGet).then(() => enhance(sqHost)).catch(() => { }); wirePractice(sqHost, id => SQP.get(id)); }
+    if (qsHost) { qsHost.innerHTML = qs.map((q, j) => qHtml(q, j + 1)).join(''); wirePractice(qsHost, id => qs.find(q => q.id === id)); }
+    if ($('#bioNotes', el)) deckWire(el, cards);
+  });
+  navTo(l);
+  if (o.part > 1 && !o.keep) requestAnimationFrame(() => toSec(o.part));
   // (the slots are found now: if the student has moved on by the time the drawings arrive, they go nowhere)
   const slots = $$('[data-slot]', view);
   // a part shows one diagram (a drawn one where there is one); the others wait under "2 more diagrams", so the page stays short
@@ -243,7 +234,7 @@ function vSub(l, o = {}) {
   const msb = $('[data-mstest]', view); if (msb) msb.addEventListener('click', () => { const on = msb.getAttribute('aria-pressed') !== 'true'; msb.setAttribute('aria-pressed', String(on)); $('.ms', view).classList.toggle('is-test', on); $$('.ms dd', view).forEach(dd => dd.classList.remove('is-shown')); });
   const ms = $('.ms', view); if (ms) ms.addEventListener('click', e => { const dt = e.target.closest('div'); if (dt && ms.classList.contains('is-test')) $('dd', dt).classList.toggle('is-shown'); });
   let nt = 0; $('#bioNotes').addEventListener('input', e => { clearTimeout(nt); nt = setTimeout(() => { S = loadState(); S.notes[l.id] = e.target.value; saveState(S); }, 400); });
-  if (whole && window.IntersectionObserver) { const links = $$('.rail.toc a'), io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === en.target.dataset.secno)); }), { rootMargin: '-80px 0px -70% 0px' }); $$('.sheet h2[data-secno]').forEach(h => io.observe(h)); cleanups.push(() => io.disconnect()); }
+  if (window.IntersectionObserver) { const links = $$('.rail.toc a'), io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === en.target.dataset.secno)); }), { rootMargin: '-80px 0px -70% 0px' }); $$('.sheet h2[data-secno]').forEach(h => io.observe(h)); cleanups.push(() => io.disconnect()); }
 }
 let filmKill = null;
 function mountFilm(host, t) { const f = filmOf(t); if (!host || !f) { if (host) host.remove(); return; } host.innerHTML = `<details class="film-strip"><summary><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></i><span><b>Watch the topic film</b><small>${esc(f.title)} · ${BioFilms.length(f)}</small></span></summary><div></div></details>`; const v = BioFilms.VOICED[t.id]; openRow(host.firstElementChild, el => cleanups.push(BioFilms.mount(el, f, { ...cover(t), ...(v ? { voice: v, base: `audio/${t.id}/` } : {}) }))); }
@@ -451,8 +442,8 @@ function tryIt() {
 }
 // the row under the course title: carry on, or for a new student the Level Test
 function resumeRow() {
-  const last = BY[S.last], place = last && placeText(store, last.id);
-  if (last) return `<div class="resume panel"><div><span class="kicker">Carry on where you stopped</span><b>${num(last)} · ${esc(last.title)}</b>${place ? `<small>You are at ${place}</small>` : ''}</div><a class="btn small" href="#${last.id}">Open lesson ${ARROW}</a></div>`;
+  const last = BY[S.last];
+  if (last) return `<div class="resume panel"><div><span class="kicker">Carry on where you stopped</span><b>${num(last)} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lesson ${ARROW}</a></div>`;
   return `<div class="resume panel"><div><span class="kicker">New here?</span><b>Find your level in ${topics.length} questions</b></div><a class="btn small" href="#level-test">Take the Level Test ${ARROW}</a></div>`;
 }
 
@@ -509,7 +500,7 @@ function vTopic(t) {
   const nConcepts = ls.reduce((a, l) => a + 1 + secsOf(l).length + moreOf(l).length, 0);
   view.innerHTML = `<div class="page" style="${hueOf(t)}">${crumbs([['#biology', 'Biology'], ['', 'Topic ' + t.n]])}<header class="page-head has-qa">${topicArt(t)}<p class="kicker">0610 · Topic ${t.n}</p><h1>${esc(t.name)}</h1><p>${plural(ls.length, 'lesson')} and ${plural(nConcepts, 'concept')}. Work through them in order.</p></header>
     ${filmOf(t) ? '<div id="topicFilm" class="topic-film"></div>' : ''}
-    <div class="cards">${ls.map(l => { const qn = qsOf(l).length, sc = secsOf(l); return `<a class="lcard panel" href="#${l.id}">${closeUp(t, ls.indexOf(l))}<div class="lcard-top"><b>${num(l)}</b>${S.read[l.id] ? `<span class="tick is-done">${TICK}</span>` : modelsFor(l).length ? '<span class="live-dot">Live</span>' : l.tier === 'supplement' ? '<span class="code-chip ext">Extended</span>' : ''}</div><h3>${esc(l.title)}</h3><p>${esc(firstSentence(l.body))}</p>${sc.length ? `<ul>${sc.slice(0, 4).map(x => `<li>${esc(x[0])}</li>`).join('')}</ul>` : ''}<div class="lcard-foot">${!S.read[l.id] && placeText(store, l.id) ? `<span class="at-part">You are at ${placeText(store, l.id)}</span>` : ''}<span>${(l.minutes || 5) + moreOf(l).length * 2} min read</span><span>${plural(1 + sc.length + moreOf(l).length, 'concept')}</span><span>${plural(qn, 'question')}</span></div></a>`; }).join('')}</div>
+    <div class="cards">${ls.map(l => { const qn = qsOf(l).length, sc = secsOf(l); return `<a class="lcard panel" href="#${l.id}">${closeUp(t, ls.indexOf(l))}<div class="lcard-top"><b>${num(l)}</b>${S.read[l.id] ? `<span class="tick is-done">${TICK}</span>` : modelsFor(l).length ? '<span class="live-dot">Live</span>' : l.tier === 'supplement' ? '<span class="code-chip ext">Extended</span>' : ''}</div><h3>${esc(l.title)}</h3><p>${esc(firstSentence(l.body))}</p>${sc.length ? `<ul>${sc.slice(0, 4).map(x => `<li>${esc(x[0])}</li>`).join('')}</ul>` : ''}<div class="lcard-foot"><span>${(l.minutes || 5) + moreOf(l).length * 2} min read</span><span>${plural(1 + sc.length + moreOf(l).length, 'concept')}</span><span>${plural(qn, 'question')}</span></div></a>`; }).join('')}</div>
     <div class="go-row"><a href="#practice" data-prtopic="${t.id}">${art('paper')}<span><b>Practise Topic ${t.n}</b><small>Exam questions, marked as you go</small></span>${ARROW}</a><a href="#flashcards" data-fctopic="${t.id}">${art('cards')}<span><b>Topic ${t.n} flashcards</b><small>Say it, flip it, rate it</small></span>${ARROW}</a></div>
     <nav class="lect-nav" aria-label="Topics">${prev ? `<a href="#${prev.id}"><small>Topic ${prev.n}</small><b>${esc(prev.name)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Topic ${next.n}</small><b>${esc(next.name)}</b></a>` : '<span></span>'}</nav></div>`;
   mountFilm($('#topicFilm'), t);
@@ -751,13 +742,12 @@ function vNative(name, arg) {
 
 /* ---------- clicks ---------- */
 view.addEventListener('click', e => {
-  const sec = e.target.closest('[data-sec]'); if (sec) { e.preventDefault(); const h = $('#sec-' + sec.dataset.sec); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-  const wh = e.target.closest('[data-whole]'); if (wh) { store.set('bio.whole', wh.dataset.whole === '1'); route({ keep: true }); scrollTo({ top: 0, behavior: 'instant' }); view.focus({ preventScroll: true }); return; }
+  const sec = e.target.closest('[data-sec]'); if (sec) { e.preventDefault(); toSec(sec.dataset.sec, 'smooth'); return; }
   const jump = e.target.closest('[data-jump]'); if (jump) { e.preventDefault(); const t = document.getElementById(jump.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   const prt = e.target.closest('[data-prtopic]'); if (prt) store.set('bio.pr', { topic: prt.dataset.prtopic, type: '' });
   const fct = e.target.closest('[data-fctopic]'); if (fct) store.set('bio.fcstart', fct.dataset.fctopic);
   const tier = e.target.closest('[data-tier]'); if (tier) { setTier(tier.dataset.tier); return; }
-  const act = e.target.closest('[data-act="done"]'); if (act && CUR) { S = loadState(); const id = CUR.l.id; if (S.read[id]) delete S.read[id]; else S.read[id] = Date.now(); saveState(S); const on = !!S.read[id]; if (on) { points(10, 'Revision lesson completed', 'lesson:' + id); placeReset(store, id); } act.textContent = on ? 'Done ✓ (undo)' : 'Mark as done'; act.classList.toggle('ghost', on); act.previousElementSibling.textContent = on ? 'You have finished this lesson.' : 'Read it, tried the questions, understood it?'; $$('.rail.side a').forEach(a => { if (a.getAttribute('href') === '#' + id) a.classList.toggle('is-done', on); }); }
+  const act = e.target.closest('[data-act="done"]'); if (act && CUR) { S = loadState(); const id = CUR.l.id; if (S.read[id]) delete S.read[id]; else S.read[id] = Date.now(); saveState(S); const on = !!S.read[id]; if (on) { points(10, 'Revision lesson completed', 'lesson:' + id); } act.textContent = on ? 'Done ✓ (undo)' : 'Mark as done'; act.classList.toggle('ghost', on); act.previousElementSibling.textContent = on ? 'You have finished this lesson.' : 'Read it, tried the questions, understood it?'; $$('.rail.side a').forEach(a => { if (a.getAttribute('href') === '#' + id) a.classList.toggle('is-done', on); }); }
 });
 
 /* ---------- router ---------- */
@@ -788,9 +778,9 @@ let toastT = 0;
 function toast(msg) { let el = $('#bioToast'); if (!el) { el = document.createElement('div'); el.id = 'bioToast'; el.className = 'bio-toast'; el.setAttribute('role', 'status'); document.body.append(el); } el.textContent = msg; el.classList.add('is-on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('is-on'), 2600); }
 function route(o = {}) {
   let h = decodeURIComponent(location.hash.slice(1));
-  // another part of the lesson on screen: turn to it, and leave the rest of the page (answers, films) as it is
+  // another heading of the lesson on screen: go to it, and leave the rest of the page (answers, films) as it is
   const pt = readPart(h); if (pt) h = pt.id;
-  if (PARTS && PARTS.id === h && !o.keep) { closeSearch(); closeTerm(); closeMenu(); closeZoom(); PARTS.show(pt ? pt.n : 1); return; }
+  if (pt && CUR && CUR.l.id === h && !o.keep) { closeSearch(); closeTerm(); closeMenu(); closeZoom(); toSec(pt.n); return; }
   Models.clear(); BioLab.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); closeTerm(); closeMenu(); closeZoom();
   if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
   if (h.startsWith('tool/')) h = h.slice(5); if (h.startsWith('/')) h = h.slice(1);   // old Biology links such as #/practicals open the native pages
@@ -822,7 +812,7 @@ function menuHtml() {
   const tiles = [['#biology', 'Topics', 'biology'], ['#practice', 'Practice', 'practice'], ['#flashcards', 'Flashcards', 'flashcards'], ['#films', 'Films', 'films'], ['#lab', 'Lab', 'lab'], ['#record', 'Record', 'record']];
   return `<div class="bmenu-scrim" data-mclose></div><div class="bmenu-panel" role="document"><header class="bmenu-head"><h2 id="bmenuTitle">Fresh Biology</h2><button type="button" class="bmenu-x" data-mclose aria-label="Close the menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
     <div class="bmenu-body"><div class="search bmenu-search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="mq" type="search" placeholder="Search lessons and definitions" autocomplete="off" enterkeyhint="search" aria-label="Search lessons and definitions" aria-controls="mres"></div><div class="bmenu-res" id="mres" hidden></div>
-    ${last ? `<a class="bmenu-cont" href="#${last.id}"><span class="kicker">Continue where you stopped${placeText(store, last.id) ? ' · ' + placeText(store, last.id) : ''}</span><b>${num(last)} · ${esc(last.title)}</b>${ARROW}</a>` : `<a class="bmenu-cont" href="#level-test"><span class="kicker">New here?</span><b>Take the Level Test to find where to start</b>${ARROW}</a>`}
+    ${last ? `<a class="bmenu-cont" href="#${last.id}"><span class="kicker">Continue where you stopped</span><b>${num(last)} · ${esc(last.title)}</b>${ARROW}</a>` : `<a class="bmenu-cont" href="#level-test"><span class="kicker">New here?</span><b>Take the Level Test to find where to start</b>${ARROW}</a>`}
     <div class="bmenu-tier"><span>Course</span><span class="seg" role="group" aria-label="Course: Core or Extended"><button type="button" data-tier="core" class="${extended() ? '' : 'is-on'}" aria-pressed="${!extended()}">Core</button><button type="button" data-tier="extended" class="${extended() ? 'is-on' : ''}" aria-pressed="${extended()}">Extended</button></span></div>
     <div class="bmenu-tiles">${tiles.map(([href, n, k]) => `<a href="${href}"${here(k) ? ' class="is-on" aria-current="page"' : ''}>${ico(MENU_ICO[k])}<span>${n}</span></a>`).join('')}</div>
     ${MENU.map(([g, items]) => `<section class="bmenu-group"><h3>${g}</h3><ul>${items.map(([href, n, k]) => `<li><a href="${href}"${here(k) ? ' class="is-on" aria-current="page"' : ''}>${esc(n)}</a></li>`).join('')}</ul></section>`).join('')}
