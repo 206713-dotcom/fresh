@@ -1,0 +1,169 @@
+# Fresh Beyond, Finance, part two.
+
+== fi-4-1
+S: A firm made a profit of a million last year. In March it cannot pay the wages. Another one has lost money for nine years, and people pay 100 thousand million for it. A third one's books are perfect, too perfect, and in the next year it is gone. Three pages tell the story of each company. You can learn to read them in an hour.
+<<<
+## Three pages
+!def Balance sheet | A photo on one day: what it has (**assets**) = what it owes (**debts**) + what belongs to the owners (**equity**). It always balances.
+!def Profit and loss | A film of one year: sales − costs = profit.
+!def Cash flow | What really came in and went out. Profit is an opinion, cash is a fact.
+### Worked example 1: rich and broke
+A joiner sells tables for 120 000, to be paid in 90 days. Wood 50 000 and wages 40 000 must be paid at once. She had 30 000 in the bank. What do the pages say?
+Step 1. Profit: $120-50-40=30$ thousand. A good quarter.
+Step 2. Cash: $30-90=-60$ thousand. She cannot pay.
+Step 3. She needs a loan of 60 000 for 90 days, or customers who pay sooner. The faster she grows, the worse it gets. More small firms die of this than of losses.
+### Worked example 2: a machine that shrinks
+A machine for 100 000 lasts 5 years. How does it get into the profit? What is seen in the cash?
+Step 1. Each year 20 000 of cost: **depreciation**.
+Step 2. Cash: $-100\,000$ in the first year, then nothing.
+Step 3. So in year 1 profit looks better than cash by 80 000, and after that worse by 20 000 each year. Who wants to look good says "it lasts 10 years". In 2002 it came out that WorldCom had written down 3.8 thousand million of plain running costs as "machines". It was the largest bankruptcy up to then.
+## Three questions
+!thm DuPont | $\dfrac{\text{profit}}{\text{equity}}=\dfrac{\text{profit}}{\text{sales}}\cdot\dfrac{\text{sales}}{\text{assets}}\cdot\dfrac{\text{assets}}{\text{equity}}$: margin × speed × leverage.
+### Worked example 3: supermarket and jeweller
+Supermarket: margin 2%, sales 5 times the assets a year, leverage 2.5. Jeweller: 20%, 0.6, 2. What does each earn on the owners' money?
+Step 1. Supermarket: $0.02\cdot5\cdot2.5=25\%$.
+Step 2. Jeweller: $0.2\cdot0.6\cdot2=24$%.
+Step 3. Two ways to live: thin and quick, or thick and slow. A 2% margin is not a sign of a bad firm. But if the third factor makes all of it, look out: that is debt.
+!fig {"t":"draw","h":200,"e":["box 20 40 120 54 blue","text 80 60 ink |margin","text 80 80 blue |2%","text 158 68 ink |×","box 176 40 120 54 t","text 236 60 ink |speed","text 236 80 t |5 a year","text 314 68 ink |×","box 332 40 120 54 gold","text 392 60 ink |leverage","text 392 80 gold |2.5","arrow 236 100 236 134 ink","text 236 156 red |25% on the owners' money"]} | One number taken apart into three. Each tells of something else.
+### Worked example 4: how many must it sell?
+A café has fixed costs of 9000 a month. A coffee is sold at 3.20 and costs 0.70. How many per month until it earns? What if the price goes up by 10%?
+Step 1. Each brings 2.50: $\frac{9000}{2.5}=3600$, 120 a day.
+Step 2. At 3.52: $\frac{9000}{2.82}=3190$.
+Step 3. If it sold 4000 before, the profit was 1000. With the higher price and the same guests 2280: more than twice. A small change of price moves the profit most of all, if the guests stay.
+## What is it worth?
+!thm Discounted cash | A firm is worth what it will bring to its owners, each year discounted: $V=\sum\dfrac{C_t}{(1+r)^t}$. If $C$ grows by $g$ for ever: $V=\dfrac{C_1}{r-g}$.
+### Proof
+A geometric series with the ratio $\frac{1+g}{1+r}<1$: $\frac{C_1}{1+r}\cdot\frac1{1-\frac{1+g}{1+r}}=\frac{C_1}{r-g}$. $\blacksquare$
+### Worked example 5: a loss-maker for 100
+A young firm loses 1 (thousand million) a year for 5 years. Then it earns 10 and grows by 4% for ever. $r=10\%$. What is it worth today?
+Step 1. Losses: $1\cdot\frac{1-1.1^{-5}}{0.1}=3.79$.
+Step 2. In year 5 the rest is worth $\frac{10}{0.06}=166.7$. Today: $\frac{166.7}{1.1^5}=103.5$. Together $99.7$.
+Step 3. So a price of 100 is not mad, **if** the 10 come. With 5 in place of 10 it is 48. With $g=5\%$ in place of 4%: 120. All of the value lies far away and hangs on two guessed numbers. That is why such shares jump.
+### Worked example 6: does it matter whether one borrows?
+**Modigliani and Miller, 1958:** a firm earns 10 a year. With own money only it is worth 100. Now it borrows 50 at 6% and gives them to the owners. Does it get more valuable?
+Step 1. The owners now get $10-3=7$ on 50: 14% in place of 10%.
+Step 2. But a bad year with 5 gives $5-3=2$, 4% in place of 5%: more risk.
+Step 3. The pizza does not get larger by cutting it in another way. In real life one thing does change: interest can be taken off the taxes, so the state pays for part of the debt. Many crises have a root here.
+### Going deeper: the smartest people in the room
+In 2000 Enron was the seventh largest firm in America. A magazine had called it the most innovative one six times in a row. When it closed a contract for 20 years, it wrote down all the profit of 20 years on the first day, by its own guess. Debts were hidden in 3000 small firms with names from Star Wars. The profits rose each year. Cash did not. In March 2001 the reporter Bethany McLean asked a plain question in *Fortune*: how does Enron actually make its money? Nobody could tell her. The boss hung up. In December it was bankrupt. 20 000 people lost their jobs and many their pensions, which were in Enron shares. Students at Cornell had written in 1998, in a term paper, with a test that you can do in an hour: these numbers do not fit together. Sell.
+!exam Check first: assets = debts + equity. And if profit rises for years while cash does not, ask why.
+>>>
+F: \text{assets}=\text{debts}+\text{equity} :: the balance sheet
+F: \frac PE=\frac PS\cdot\frac SA\cdot\frac AE :: margin, speed, leverage
+F: V=\frac{C_1}{r-g} :: value of a payment that grows for ever
+F: n=\frac{\text{fixed costs}}{\text{price}-\text{cost per piece}} :: break-even
+W: "Profit is the money in the bank." It contains what was not paid yet.
+W: "A cheap share is one with a low price." Compare the price with the profit per share.
+W: Using $\frac{C_1}{r-g}$ with $g\ge r$. Nobody grows faster than the world for ever.
+N: [2] Assets 800, debts 500. How large is the equity? = 300 ~ 1.2
+N: [2] Margin 5%, sales twice the assets, leverage 3. What does one earn on the equity, in %? = 30 ~ 0.12
+N: [2] Fixed costs 12 000, price 25, cost per piece 10. How many pieces until it earns? = 800 ~ 3.2
+N: [2] $C_1=6$, $r=9\%$, $g=3\%$. Find the value. = 100 ~ 0.4
+N: [2] A machine for 60 000 is written down over 8 years. How much per year? = 7500 ~ 30.0
+N: [2] Profit 50, depreciation 20, customers owe 35 more than a year ago. How much cash came in? = 35 ~ 0.14
+N: [2] Shares cost 45, the profit per share is 3. Find the price per profit. = 15 ~ 0.06
+N: [2] 20 a year for 3 years, $r=5\%$. What is it worth today? Give your answer to 3 significant figures. = 54.465 ~ 0.06
+N: [2] A firm earns 12 on 100. It borrows 60 at 5% to replace own money. What does it now earn on the own money, in %? = 22.5 ~ 0.09
+C: [1] The balance sheet shows | a year | *one day | the future | only cash | A photo.
+C: [2] A firm that grows quickly often needs loans, because | it makes losses | *it pays for goods before customers pay | banks want it | taxes fall | Cash comes late.
+C: [2] Profits rise, cash falls, year after year. This is | normal | *a warning | good | impossible | Ask where the money is.
+C: [2] A higher $r$ hits most | old firms with steady income | *young ones whose profits lie far away | shops | farms | Discounted more often.
+C: [2] A firm buys another one cheaper than its books say. This may mean | it is a gift | *that the buyer thinks the books are too rosy | a mistake in arithmetic | nothing | Assets are guesses.
+C: [2] More debt gives owners in good years more, and | nothing else | *in bad years less | always more | fewer taxes only | Leverage.
+C: [2] A supermarket with a margin of 2% can earn much on its equity, because | food is dear | *it turns its goods over many times a year | it has no costs | it cheats | Speed.
+X: [2] Fixed costs $F$, price $p$, cost per piece $c$. How many until it earns? (in F,p,c) = F/(p-c)
+X: [2] A firm earns $x$ on assets of 1 and has debts $d$ at the rate $i$. What does it earn on the own money? (in x,d,i) = (x-d*i)/(1-d)
+Q: [4] Explain to a friend how a firm can make a profit and still go bankrupt.
++ profit is counted when it is sold, not when it is paid :: sold|paid|counted|when
++ wages, goods and loans must be paid now :: wages|now|bills|loan
++ if the bank account is empty it cannot pay :: empty|cash|bank
++ bankrupt means that one cannot pay :: cannot pay|unable|bankrupt
+A: A sale counts as profit on the day of delivery, even if the customer pays only after three months. But the wages, the wood and the rent have to be paid today. If the account is empty and no bank lends, the firm cannot pay its bills, and that is what bankrupt means, however good the profit on paper is. So one must plan not only the profit but the days on which money comes and goes.
+Q: [3] Two firms have the same profit. Why can one be worth three times as much?
++ expected growth :: grow
++ risk, other $r$ :: risk|safe|sure
++ how much of the profit comes as cash, debts :: cash|debt
+A: One pays for the future, not for last year. If one is expected to grow, its later profits are larger. If its profits are surer, they are discounted less. And at one the profit may be real cash, while the other has to put it all into new machines or owes a lot to banks.
+
+
+== fi-4-2
+S: Once in a thousand years your house burns down. You could save for it: a thousand years. Or you could join with 999 others. Each pays a thousandth, and nobody has to be afraid any more. This idea is so simple that people forget how clever it is. Ship-owners in a London coffee-house lived on it, and widows of Scottish ministers owe their pension to two clergymen who could calculate and liked claret.
+<<<
+## Together it gets calm
+!thm Pooling | With $n$ independent people, each with the mean loss $\mu$ and spread $\sigma$, the loss per head has the mean $\mu$ and the spread $\dfrac\sigma{\sqrt n}$.
+### Proof
+Variances of independent things add: the sum has $n\sigma^2$, so a spread of $\sqrt n\,\sigma$. Divided by $n$: $\frac\sigma{\sqrt n}$. $\blacksquare$
+### Worked example 1: a thousand houses, a million houses
+A house for 300 000 burns down with 0.1% a year. What is the fair premium? How large is the spread per head for 1000 and for $10^6$ houses?
+Step 1. $0.001\cdot300\,000=300$.
+Step 2. One house: $\sigma=300\,000\sqrt{0.001\cdot0.999}=9480$.
+Step 3. 1000 houses: $300$, as large as the premium: much too shaky. A million: 9.5: 3%. So a small insurer has to insure itself with a larger one.
+!fig {"t":"chart","x":[2,6],"y":[0,1000],"lx":"number of houses","ly":"spread per head","xt":[[2,"100"],[3,"1000"],[4,"10 000"],[5,"100 000"],[6,"10⁶"]],"yt":[[300,"300"],[600,"600"],[900,"900"]],"c":[{"f":"9482/sqrt(10^x)","col":"red","lab":"spread","at":2.4,"dx":36,"dy":-8},{"f":"300","col":"blue","dash":1,"lab":"the premium","at":5,"dx":0,"dy":-12}]} | What is a catastrophe for one is almost a fixed number for a million.
+### Worked example 2: why pay more than is fair?
+The insurance costs 400, though the average loss is 300. Your wealth is 310 000, of which 300 000 is the house. You value money by $\ln$. Is it worth it?
+Step 1. Without: $0.999\ln310\,000+0.001\ln10\,000=\ln310\,000-0.001\ln31=\ln310\,000-0.00343$.
+Step 2. With: $\ln(310\,000-400)=\ln310\,000-0.00129$.
+Step 3. Better with. You would pay up to $310\,000\cdot0.00343=1060$. For a telephone of 300 the same sum gives hardly more than the average loss. Rule: insure what would **ruin** you, and nothing else.
+## When it does not work
+!warn Pooling needs **independent** risks. A flood hits all houses at the river at once. War, plague and earthquakes do not get calmer with numbers.
+### Worked example 3: one storm
+10 000 houses at a coast. Each year, with a chance of 1%, a storm destroys 10% of all. Compare with houses that are lost one by one with 0.1%.
+Step 1. The mean is the same: $0.01\cdot1000=10$ houses a year.
+Step 2. One by one: spread $\sqrt{10}\approx3$. Storm: $1000\sqrt{0.01\cdot0.99}=99.5$.
+Step 3. Thirty times as much. The insurer would have to keep money for 1000 houses for a century. It passes the risk on: to firms in Zürich and Munich that insure storms, quakes and floods all over the world, for these are independent again. Since 1997 also to investors, by bonds that are not paid back if a hurricane comes.
+### Worked example 4: who comes?
+Half of the people are careful (loss 100 a year on average), half are careless (300). The insurer cannot tell and asks 200. What happens?
+Step 1. The careful find it dear. Say they leave.
+Step 2. Left are the careless: it needs 300.
+Step 3. Three ways out: everybody **must** (cars, health in many countries), ask and measure (age, a box in the car), or offer two contracts: a cheap one with a large share to pay yourself, and a dear full one. The careful choose the first, and so everybody tells who he is.
+## How long do you live?
+!def Life table | $q_x$: chance to die at the age $x$ before $x+1$. A **life annuity** pays each year as long as you live.
+### Worked example 5: a pension for life
+A woman of 65 wants 12 000 a year for life. To keep it simple she has 20 more years on average, with a chance of $q=5\%$ of dying in each year. $r=2\%$. What does it cost?
+Step 1. The payment after $t$ years comes with $0.95^t$ and is worth $1.02^{-t}$.
+Step 2. Sum: $\sum_{t\ge1}\left(\frac{0.95}{1.02}\right)^t=\frac{0.95}{1.02-0.95}=13.6$.
+Step 3. $13.57\cdot12\,000=163\,000$. To be sure to have enough **alone**, up to 100, she would need $\frac{1-1.02^{-35}}{0.02}=25.0$ times: 300 000. Those who die early pay for those who grow old. Sharing a long life halves the price.
+### Worked example 6: two ways to pay the old
+**Pay as you go:** the young pay the old at once. **Funded:** each saves for himself. Number of workers grows by $n=0.5\%$, wages by $g=1.5\%$. Markets give $r=4\%$. What does each way yield?
+Step 1. Pay as you go: the next generation pays with more people and higher wages: about $n+g=2\%$.
+Step 2. Funded: 4%. Over 35 years: $\left(\frac{1.04}{1.02}\right)^{35}=1.97$ times as much.
+Step 3. So change at once? Then one generation pays twice: for its parents and for itself. And 4% are not sure: who retired in 2009 knows it. If the number of children falls ($n=-1\%$) the first way yields only 0.5%. Most countries mix both.
+### Going deeper: two ministers and a comet hunter
+In 1693 Edmond Halley, the one with the comet, took lists of births and deaths from the town of Breslau and made the first good life table. He showed that England sold its pensions far too cheaply: at the same price to a child and an old man. The state did not listen for a hundred years. In 1744 two ministers in Edinburgh, Robert Wallace and Alexander Webster, wanted to help the widows of their colleagues. They counted: 930 ministers, 27 die each year, 18 leave a widow. Colin Maclaurin, the mathematician of the series, checked it. They foretold that the fund would have 58 348 pounds in 1765. It had 58 347. It was the first insurance in the world that rested on mathematics. As Scottish Widows its younger sister still exists. Webster, they say, could drink more claret than anyone in Edinburgh, and was never seen to miscalculate.
+!exam Ask three questions: is the loss **independent** of the others'? Would it **ruin** the one insured? Does he know more than the insurer?
+>>>
+F: \sigma_n=\frac\sigma{\sqrt n} :: spread per head with n independent people
+F: \sigma=L\sqrt{p(1-p)} :: spread of a loss L with the chance p
+F: a=\frac{1-q}{r+q} :: price of 1 a year for life, constant q
+W: "Insurance is a bad bet, one loses on average." One pays for calm. That is the thing on sale.
+W: Dividing by $\sqrt n$ when all can be hit at once.
+W: "I have paid for ten years and got nothing back." You had ten years without fear.
+N: [2] A bicycle for 800 is stolen with 4% a year. Find the fair premium. = 32 ~ 0.13
+N: [2] $\sigma=5000$. What is the spread per head with 2500 people? = 100 ~ 0.4
+N: [2] How many times more people are needed for a tenth of the spread? = 100 ~ 0.4
+N: [2] A loss of 1000 with $p=0.2$. Find its spread. = 400 ~ 1.6
+N: [2] 40% cost 50 and 60% cost 200 a year. What must a premium for all be? = 140 ~ 0.56
+N: [2] $q=4\%$, $r=3\%$. What does a pension of 1 per year for life cost? Give your answer to 3 significant figures. = 13.7143 ~ 0.06
+N: [2] $q=2.5\%$ for ever. How many years on average (use $\frac1q$)? = 40 ~ 0.16
+N: [2] $n=0.2\%$, $g=1\%$. What does pay as you go yield, in %? = 1.2 ~ 0.0048
+N: [2] $q=2\%$ per year. What percent of a group are still alive after 20 years? Give your answer to 3 significant figures. = 66.7608 ~ 0.06
+C: [1] Insurance works best against losses that are | large and hit all at once | *large, rare and independent | small and frequent | certain | Pool what is random.
+C: [2] An extra insurance for a toaster is | wise | *mostly a waste, one can bear the loss | a must | free | It does not ruin you.
+C: [2] After the contract somebody drives less carefully. This is | adverse selection | *moral hazard | a flood | pooling | He no longer bears the whole loss.
+C: [2] A share that you pay yourself is there | to annoy | *so that you stay careful and small claims stay away | by law | for the tax | Both know why.
+C: [2] A pension for life insures you against | early death | *a long life | illness | the state | That the money ends before you do.
+C: [2] When people have fewer children, pay as you go | gets better | *yields less | is not touched | is forbidden | $n+g$ falls.
+C: [2] A reinsurer in Zürich insures storms in Florida and quakes in Japan, because | it is far away | *they do not happen together by cause | they are small | it likes travel | Independent again.
+X: [2] $n$ independent houses each worth $L$, lost with the chance $p$. Find the spread per head. (in L,p,n) = L*sqrt(p*(1-p)/n)
+X: [2] A pension of 1 a year for life with $q$ and $r$. What does it cost? (in q,r) = (1-q)/(r+q)
+Q: [4] Explain to a friend why it is sensible to insure a house but not a phone.
++ on average one pays more than one gets :: average|more than|profit
++ losing the house would ruin you :: ruin|house|cannot replace
++ a phone you can pay yourself :: phone|yourself|bear|afford
++ so pay for calm only where it matters :: calm|only|large|risk
+A: On average every insurance costs more than it gives, since the insurer has costs and wants a profit. So it is only worth it where a loss would throw you off your feet. If the house burns down without insurance you are ruined for life. If the phone breaks you are annoyed for a week and buy another. Keep the premiums for small things in a jar, and in the end there is more in it.
+Q: [3] Why can an insurer calm the risk of fire but not that of war?
++ fires are independent :: independent|separate|not together
++ many small ones average out: $\frac\sigma{\sqrt n}$ :: average|sqrt|even out|law of large
++ war hits all at once :: all|once|together
+A: Houses burn independently of each other. Among a million houses the number of fires is nearly the same every year, so one can calculate it. A war hits all houses of a country at the same time. Then more people do not help: the loss per head is as uncertain with a million as with one. So nearly every contract leaves war out.

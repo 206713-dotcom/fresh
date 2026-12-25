@@ -1,0 +1,161 @@
+# Fresh Beyond, Philosophy, part two.
+
+== ph-4-1
+S: You are about to turn this page or not. It feels as if both were open. Yet every atom in your head obeys laws that were there before you were born. If somebody knew all of it, would she know what you will do? And if so: how can anybody be blamed for anything? Here are three answers, each of which costs something. You will have to say which price you pay.
+<<<
+## Three sentences that do not fit
+!def The puzzle | (1) Everything that happens is fixed by what was before and the laws (**determinism**). (2) We sometimes act freely. (3) If all is fixed, nobody acts freely. Each sounds right. Together they cannot all be true.
+### Worked example 1: which answer drops which sentence?
+Three camps: **hard determinism**, **libertarianism**, **compatibilism**. Give each its sentence.
+Step 1. The first keeps 1 and 3, drops 2: freedom is an illusion.
+Step 2. The second keeps 2 and 3, drops 1: at some places in our heads something new begins.
+Step 3. The third keeps 1 and 2, drops 3: fixed and free go together, one only has to say rightly what "free" means. About six in ten philosophers of today are in this camp.
+!fig {"t":"draw","h":230,"e":["box 160 14 160 44 blue","text 240 36 ink |1 all is fixed","box 20 150 170 44 t","text 105 172 ink |2 we are free","box 290 150 170 44 gold","text 375 172 ink |3 fixed: not free","line 200 58 120 150 dim","line 280 58 360 150 dim","line 190 172 290 172 dim","text 82 100 red |compatibilism","text 398 100 red |hard determinism","text 240 212 red |libertarianism"]} | Any two fit together. On each line stands who keeps these two, and gives up the third.
+### The argument for the third sentence
+!thm Consequence argument | (Peter van Inwagen.) P1: I cannot change the past. P2: I cannot change the laws. P3: Past and laws together fix my act. So I cannot change my act.
+### Worked example 2: attack it
+Where can one attack this?
+Step 1. The form: "I cannot change A, A leads to B, so I cannot change B." Is that always valid? It looks so.
+Step 2. The word **cannot**. A compatibilist says: "I could have done otherwise" means "**if** I had wanted to, I would have". That can be true even if my wanting was fixed.
+Step 3. The answer: but could you have **wanted** otherwise? So the quarrel moves on to one small word. This is often so in philosophy, and it is progress: before it was a fog.
+## Would chance help?
+### Worked example 3: the coin in the head
+Quantum physics has real chance in it. Does this save freedom?
+Step 1. Say that in your head an atom decays or not, by pure chance, and so you lie or do not lie.
+Step 2. Then your lie was not fixed. But was it **yours**? You have as little control as over a coin.
+Step 3. Dilemma: fixed → not free, chance → not mine. So whoever drops sentence 1 has to say what lies between fixed and chance. That is the price of the second camp.
+## Freedom as a kind of wanting
+!def Second-order wishes | (Harry Frankfurt.) A smoker wants a cigarette, and wants not to want it. You act freely if you do what you want, **and** want to want it.
+### Worked example 4: could not do otherwise, and guilty all the same
+Frankfurt, 1969. Black has put a device in Jones's head. If Jones is about to decide **not** to steal, it will make him steal. Jones steals by himself, and the device does nothing. Could he have done otherwise? Is he to blame?
+Step 1. He could not: he would have stolen in any case.
+Step 2. We blame him still: the device played no part.
+Step 3. So "could have done otherwise" is not needed for blame. What counts is where the act came **from**. For the first camp this is a heavy blow, unless one finds a hole. (One was found: is there not still a flicker of choice at the very start?)
+### Worked example 5: a predictor who is seldom wrong
+**Newcomb's puzzle.** Two boxes. In the open one 1000. In the closed one a million or nothing. You may take both or only the closed one. A predictor, right in 99% of cases, put in the million only if she foresaw that you would leave the open one. What do you do?
+Step 1. By expectation: only closed: $0.99\cdot10^6=990\,000$. Both: $0.01\cdot10^6+1000=11000$. Take one!
+Step 2. By dominance: the money is already there or not. Whatever is inside, both boxes have 1000 more. Take both!
+Step 3. Two good rules give opposite advice. Robert Nozick wrote in 1969: nearly everyone finds it perfectly clear what to do, only that they divide almost evenly, and each half thinks the other is just silly. What does your choice say about how free you feel?
+### Worked example 6: what do courts need?
+Suppose the first camp is right. May one still punish?
+Step 1. Reasons that look **back**: he deserves it. These fall.
+Step 2. Reasons that look **forward**: to protect others, to deter, to make him better. They stay, as with a car that has bad brakes.
+Step 3. So prisons would look different: no more pain than is useful. In 1924 Clarence Darrow saved two young murderers from death with this argument: who made them so? Some find this humane. Others find it frightening: if a man is only a car with bad brakes, may one repair him without asking?
+### Going deeper: a tumour that liked children
+In 2000 a teacher of forty in Virginia, never in trouble before, suddenly began to collect forbidden pictures and to bother his stepdaughter. The evening before he was to go to prison he came to hospital with a headache. In his brain was a tumour as large as an egg, behind the forehead. It was cut out. The urges went. A year later they came back, and so had the tumour. It was cut out again, and again they went. Hardly anybody wants to blame him. But now think on: a **tumour** excuses because he did not choose it. Did others choose their genes, their childhood, the wiring of their heads? Where is the line? Peter Strawson thought in 1962 that we ask in the wrong way. Being angry, thankful, hurt: these belong to living with people. No theory could make us give them up, and we would not want to live where they were gone.
+!exam Say which of the three sentences a view gives up. Then give the best objection, and what the view can answer.
+>>>
+F: \text{fixed}+\text{free}+\text{(fixed}\Rightarrow\text{not free)} :: three that cannot all be true
+F: \text{one box}: p\cdot10^6,\quad\text{both}: (1-p)\cdot10^6+1000 :: expected money in Newcomb's puzzle
+F: \text{free}=\text{to do what one wants to want} :: Frankfurt
+W: "Determinism means fate." Fate: it happens whatever I do. Determinism: it happens **through** what I do.
+W: "Quantum chance makes us free." Chance is no more mine than force.
+W: Taking "I feel free" for a proof. It is what has to be explained.
+N: [2] How many pairs can be kept out of three sentences? = 3 ~ 0.012
+N: [2] Newcomb with a predictor who is right in 80%. What does one box bring on average, in thousands? = 800 ~ 3.2
+N: [2] And both boxes, in thousands? = 201 ~ 0.8
+N: [2] At which accuracy $p$ are both choices equally good? Give your answer to 3 significant figures. = 0.5005 ~ 0.0006
+N: [2] A machine foretells each of 10 decisions independently with 90%. How likely are all 10 right, in %? Give your answer to 3 significant figures. = 34.8678 ~ 0.06
+N: [2] 1000 people play Newcomb, half take one box. The predictor is right in 99%. How many find a million? = 500 ~ 2.0
+N: [2] A judge punishes with 95% certainty of guilt each time. How many innocent people are among 200 punished on average? = 10 ~ 0.04
+N: [2] With 20 yes-or-no decisions a day, how many different days are possible, in millions? Give your answer to 3 significant figures. = 1.04858 ~ 0.006
+N: [2] A brain scanner says "left" or "right" and is right in 60% of 500 trials. How many more hits than by guessing? = 50 ~ 0.2
+C: [1] A compatibilist says that | nothing is fixed | *something can be fixed and still free | nobody is free | chance makes free | It depends on what "free" means.
+C: [2] Hard determinism gives up | that all is fixed | *that we are free | logic | the laws | Freedom as an illusion.
+C: [2] Frankfurt's Jones shows that | devices are bad | *one can be to blame without having been able to do otherwise | nobody is to blame | stealing is right | What counts is where it came from.
+C: [2] "It would have happened whatever I did" is | determinism | *fatalism | freedom | chance | For the determinist my act is one of the causes.
+C: [2] A drug addict who hates his addiction is unfree for Frankfurt, because | drugs are forbidden | *he does what he does not want to want | he has no wishes | he is ill | The second floor says no.
+C: [2] The dominance argument in Newcomb says | take one box | *take both, the money is already there | toss a coin | do not play | Whatever is in it.
+C: [2] Whoever punishes only to deter needs | guilt in the deep sense | *that punishment has an effect on people | free will | revenge | It looks forward.
+X: [2] Newcomb with the accuracy $p$: how much more does one box bring than both? (in p) = p*10^6-(1-p)*10^6-1000
+X: [2] $n$ independent decisions, each foretold with $p$. How likely are all right? (in p,n) = p^n
+Q: [4] "If all is fixed, I may as well stay in bed." Explain what is wrong with this.
++ mixes determinism and fatalism :: fatal|fate|whatever
++ what is fixed runs through my decisions :: through|decision|cause
++ staying in bed changes what happens :: change|different|result|consequence
++ I do not know what is fixed, so I must think :: know|think|decide|deliberate
+A: The sentence mixes up two things. Fatalism says that something will happen whatever I do. Determinism says only that it happens because of what was before, and my thinking and acting belong to that. If I stay in bed I fail the examination, if I learn I pass. My decision is one of the causes, even if it has causes itself. And since I do not know what is fixed, I cannot avoid weighing things up.
+Q: [3] Why is it not enough for freedom that my act was not caused by anything?
++ without a cause it is chance :: chance|random|luck
++ chance is not in my control :: control|not mine|coin
++ freedom needs that it comes from me, my reasons :: reason|from me|my
+A: An act without any cause would be a matter of chance, like the fall of a coin in my head. I have no control over it, and it would be odd to praise or blame me for it. For an act to be mine it must come from me, from my reasons and what matters to me. So what is wanted is not no cause but the right kind.
+
+
+== ph-4-2
+S: Achilles races a tortoise and gives it a hundred metres. When he gets to where it was, it is ten metres on. When he has done these ten, it is one metre on. And so for ever. So he never catches it. Everybody sees that this is wrong. Hardly anybody can say on the first try **where**. It took two thousand years, and some say that we are not done.
+<<<
+## Zeno's race
+### Worked example 1: add it up
+Achilles runs 10 m/s, the tortoise 1 m/s, 100 m ahead. When does he catch it by plain algebra, when by Zeno's steps?
+Step 1. Algebra: $10t=100+t$, $t=11.1$ s.
+Step 2. Steps: $10+1+0.1+0.01+\dots=\frac{10}{1-0.1}=11.1$ s.
+Step 3. So infinitely many steps need only a **finite** time. "For ever" is true of the list, not of the clock. The mistake in the argument is the hidden sentence "infinitely many things take infinitely long".
+!note Is all well now? Mathematics says **when**. Some still ask **how** one can come to the end of a list that has no last member. That leads to the next lamp.
+### Worked example 2: Thomson's lamp
+A lamp is switched on, after a minute off, after half a minute on, after a quarter off, and so on. After two minutes: is it on or off?
+Step 1. The times add up to 2. So two minutes will come.
+Step 2. For each time **before** the story says how the lamp is. About 2 itself it says nothing.
+Step 3. So there is no contradiction (Benacerraf, 1962): the description is just not complete. A ball whose hops get smaller and smaller does much the same, and at the end it lies still. One learns: "infinitely often" does not yet tell what comes after.
+## Hotels without end
+### Worked example 3: no room free, and still room
+A hotel has the rooms 1, 2, 3, … and all are taken. A guest comes. Then a bus with infinitely many. What does Hilbert's porter do?
+Step 1. One guest: each moves from $n$ to $n+1$. Room 1 is free.
+Step 2. A bus: each moves from $n$ to $2n$. All odd rooms are free.
+Step 3. "Full" and "no room for more" are the same thing for finite hotels only. Some use this as an argument that nothing in the world can be infinite, and that the past must have begun. Others say: odd is not the same as impossible.
+### Worked example 4: how old is the universe allowed to be?
+Al-Ghazali, eleventh century: if the past had no beginning, infinitely many days would have to be **over** by now. One cannot get through infinitely many. So there was a first day. Test the argument.
+Step 1. "Get through" needs a start. From which day did one start?
+Step 2. If the past has no beginning then from **each** single day only finitely many have passed until today. No one ever had to come from infinitely far.
+Step 3. So the argument puts in what it wants to get out: a starting point. That does not show that the past was infinite. It shows only that this proof fails. A good philosopher takes apart even arguments whose end he likes.
+## What is time?
+!def Two pictures | **Presentism**: only the now is real. **Block universe**: past, now and future are all equally there, like places. "Now" is like "here".
+### Worked example 5: whose now?
+Two people pass each other in the street. In a galaxy at 2.5 million light years, what is happening "now"? For one who walks towards it with 1.4 m/s the "now" there is shifted by $\frac{vd}{c^2}$. By how much?
+Step 1. $\frac vc=4.7\cdot10^{-9}$.
+Step 2. Times 2.5 million years: $4.26$ days.
+Step 3. So for the two walkers different days are "now" over there (Penrose's example). If "only the now is real", whose? For many this is the end of presentism. Others say: physics does not measure a now, but that does not mean that there is none.
+### Worked example 6: McTaggart and tomorrow's exam
+In 1908 J. M. E. McTaggart tried to prove that time is unreal. The exam is future, then present, then past. How can one thing have three properties that exclude each other?
+Step 1. "But not at the same time!" It **is** future, **will be** present, **will have been** past.
+Step 2. McTaggart: with "is", "will be" you use time to explain time. A circle.
+Step 3. The answer of the block: say "the exam is on 14 May, and that is after 3 May". This sentence never changes its truth. But does it still contain what makes you afraid on 13 May? A. N. Prior: when it is over one says "thank goodness that's over", and does **not** mean "thank goodness that it ends on 14 May".
+### Going deeper: the king's surprise
+A teacher says on Friday: "Next week there will be a test, on a day on which you do not expect it." A clever pupil thinks: not on Friday, for on Thursday evening I would know. So not on Thursday either, for Friday is out, and on Wednesday evening I would know. And so on back to Monday. So there can be no test. On Wednesday it comes. She is completely surprised, and the teacher kept his word. Since the 1940s more than two hundred papers have been written on where her mistake is. One good answer: the teacher's sentence is like "it is raining but you do not know it". It can be true, but you cannot **know** it once you have been told, without its becoming odd. As soon as she uses it for Friday she can no longer be sure of it, and the chain breaks at the first link. It is a pearl: everybody understands it in a minute, and nobody has the last word.
+!exam For each paradox name the **hidden** sentence. Write the argument as numbered lines and ask of each: who says so?
+>>>
+F: 1+q+q^2+\dots=\frac1{1-q}\quad(|q|<1) :: infinitely many steps, a finite sum
+F: n\mapsto n+1,\quad n\mapsto2n :: how the full hotel makes room
+F: \Delta t=\frac{vd}{c^2} :: how far the "now" shifts for one who moves
+W: "Mathematics has solved all of Zeno." It says when. What it means to finish an endless list is another question.
+W: "Infinite means everything is in it." The even numbers are infinite, and 3 is not among them.
+W: Judging an argument by whether one likes its end.
+N: [2] Achilles 8 m/s, tortoise 2 m/s, 60 m ahead. After how many seconds does he catch it? = 10 ~ 0.04
+N: [2] $3+\frac34+\frac3{16}+\dots$? = 4 ~ 0.016
+N: [2] A ball drops from 1 m and each hop is half as high as the last. How long is its whole way, in m? = 3 ~ 0.012
+N: [2] The lamp: on for 1 minute, off for $\frac12$, on for $\frac14$, and so on for ever. How many seconds is it on in all? = 80 ~ 0.32
+N: [2] In Hilbert's hotel the guest of room 7 moves by $n\to2n$ and then by $n\to n+1$. Where does he sleep? = 15 ~ 0.06
+N: [2] Two buses with infinitely many come at once. The guests move to $3n$. In which room does the guest from 20 sleep? = 60 ~ 0.24
+N: [2] $v=2$ m/s, $d=10^{6}$ light years. By how many days is the now shifted? Give your answer to 3 significant figures. = 2.435 ~ 0.006
+N: [2] A supertask: step $n$ takes $\frac1{2^n}$ s, $n=1,2,3,\dots$ How many seconds in all? = 1 ~ 0.004
+N: [2] A test is announced for one of 5 days. In how many steps does the pupil rule out all days? = 5 ~ 0.02
+C: [1] The hidden false sentence in Zeno's race is | the tortoise is slow | *infinitely many steps take infinitely long | Achilles rests | space is curved | They add up to 11 s.
+C: [2] A full hotel with infinitely many rooms | can take no one | *can take one more and even infinitely many | can take one more only | is impossible to describe | Everybody moves on.
+C: [2] The block universe says that "now" is like | a river | *"here" | a wall | a clock | A place in time.
+C: [2] Thomson's lamp after two minutes is | on | off | both | *not told by the story | The rule covers only the time before.
+C: [2] The argument that an endless past cannot have been "got through" | is a proof | *puts in a starting point that an endless past does not have | is about space | is by Zeno | From each day only finitely many have passed.
+C: [2] "Thank goodness that's over" is meant to show that | exams are bad | *the change from future to past is left out of a list of dates | time is unreal | God exists | Prior's argument.
+C: [2] In the surprise test the reasoning breaks, at the latest, | on Monday | *at the first step, for the pupil cannot be sure of the announcement then | nowhere | at the end | If she is sure, it is false.
+X: [2] Tortoise $d$ metres ahead, speeds $a$ and $b$ with $a>b$. When does he catch it? (in d,a,b) = d/(a-b)
+X: [2] A ball drops from the height 1, each hop is $q$ times as high as the last. How long is its way? (in q) = 1+2*q/(1-q)
+Q: [4] Explain to a friend why Achilles overtakes the tortoise, and where the argument goes wrong.
++ steps get shorter and shorter in time :: shorter|smaller|less time
++ infinitely many can have a finite sum :: finite|sum|add
++ hidden sentence: infinitely many take for ever :: hidden|for ever|assum|infinitely long
++ after 11.1 s he is there :: 11|there|catch|passes
+A: Zeno is right that one can divide the way into infinitely many pieces. But each takes only a tenth of the time of the one before: 10 s, 1 s, 0.1 s and so on. The sum of all is 11.1 s. The argument silently assumes that infinitely many pieces need infinitely much time, and that is false. So the list of the steps never ends, but the time that they take does, and after it Achilles is in front.
+Q: [3] What speaks for and what against the view that only the present is real?
++ for: it feels so, dinosaurs are gone, future open :: feel|gone|open|common
++ against: relativity knows no common now :: relativity|Einstein|common now|whose
++ against: how can sentences about the past be true :: past|true|sentence
+A: For it speaks how we live: dinosaurs do not exist any more, tomorrow does not exist yet, and only now can I act. Against it speaks relativity: people who move have different nows, so one would have to say whose is the real one. And if the past is nothing at all, it is not clear what makes it true that there were dinosaurs.
