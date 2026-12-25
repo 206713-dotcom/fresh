@@ -1,28 +1,15 @@
-// Fresh Showcase · the film: the scenes the page scrolls through after the sky, and the curtain of blocks between them.
-//   await FreshFilm(sky, say)      sky is FreshSky(...), say is what showcase.js gives both: list, front(i), act({ h, p, row }), open(i), busy(), pic(build)
-// SCENES says which scene stands where along the track (in screens; the last one ends at LONG in sky.js). Only the scene on the screen is drawn, and
-// each is a file of its own in scenes/, fetched and built when it is nearly needed. A scene is made by
-//   FreshScenes.<id> = async (kit) => ({ scene, camera, frame(p, t, dt), size?(), tap?() -> number of a build to open, press?(), let?(), turn?(d), enter?() })
-//   p is how far the page is through it, 0 to 1. kit (below) has the pointer, the free part of the screen, and what the scenes share.
+// Fresh Showcase · the pictures at the top of the pages, one scene for each, and the curtain of blocks that shuts and opens between them.
+//   await FreshFilm(say)      say is what showcase.js gives: views (its list of pages), list (the builds), view(k), open(i), cap(i), front(i), now(), pic(build)
+// Only the scene on the screen is drawn, and each is a file of its own in scenes/, fetched and built when its page is opened (or about to be). A scene is
+//   FreshScenes.<id> = async (kit) => ({ scene, camera, frame(p, t, dt), size?(w, h), tap?() -> number of a build to open, press?(), let?(), turn?(d), enter?(), leave?() })
+//   p is how far the page has been scrolled along its scene, 0 to 1. kit (below) has the pointer, the free part of the screen, and what the scenes share.
+//   A scene that stands in the sky of the islands (the front page and Islands) says sky: true, and uses st.scene and st.camera in place of its own.
 window.FreshScenes = window.FreshScenes || {};
-window.FreshFilm = async (sky, say) => {
-  const T = window.THREE, F = window.FreshIsle, st = sky.st, $ = (id) => document.getElementById(id), hero = $('sky'), cv = $('isles'), L = say.list, touch = st.touch;
+window.FreshFilm = async (say) => {
+  const T = window.THREE, F = window.FreshIsle, $ = (id) => document.getElementById(id), hero = $('sky'), track = hero.parentNode, cv = $('isles'), L = say.list, SCENES = say.views, N = SCENES.length;
+  const st = F && F.stage(cv, { horizon: .13, sun: [.93, .4], shade: 5.5, light: [8, 13, 12], look: L[0].sky }); if (!st || !st.R.capabilities.isWebGL2) return null; const touch = st.touch;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); }, breathe = () => new Promise((r) => setTimeout(() => { since = performance.now(); r(); })), rest = async () => { if (performance.now() - since > (shut() ? 30 : 7)) await breathe(); };          // rest: in long work, stops now and then so that the page keeps moving
   let since = 0;
-  const study = L.filter((b) => b.kind === 'Study sites').length, row = (...a) => a.map(([href, text], i) => `<a class="fc-btn${i ? ' is-quiet' : ''}" href="${href}">${text}</a>`).join('');
-  // at: where it starts. ground: its colours, which the curtain takes on before it. light: dark words on a pale ground. full: the picture goes under the bar at the top. how: the way the curtain goes
-  const SCENES = [
-    { id: 'sky', name: 'Islands', at: 0, ground: ['#12352f', '#0b1d1a'], how: 0 },
-    { id: 'dust', name: 'Hologram', at: 1.95, ground: ['#0c2620', '#081512'], how: 1 },
-    { id: 'float', name: 'Zero gravity', at: 3.5, light: true, ground: ['#f6efd8', '#e9e6d2'], how: 2,
-      say: { h: 'More than <em>homework.</em>', p: 'Games, 3D labs and a trip to space. Push them about, or turn the gravity back on.', row: '<button type="button" class="sc-switch" id="gravity" role="switch" aria-checked="true"><i aria-hidden="true"></i>Zero gravity</button>' } },
-    { id: 'spine', name: 'Subjects', at: 4.85, full: true, ground: ['#1d4a3c', '#0f2d26'], how: 3,
-      say: { h: 'Subjects <em>in bloom.</em>', p: `${study} study sites wind round one glass spine. Spin it, and tap any of them to open it.`, row: row(['#all', 'See them all']) } },
-    { id: 'wall', name: 'Endless wall', at: 7.75, full: true, ground: ['#10211d', '#070f0e'], how: 4,
-      say: { h: 'It never <em>ends.</em>', p: `All ${L.length - 1} builds, over and over. Drag the wall any way you like, and tap one to open it.`, row: row(['#all', 'See the list']) } },
-    { id: 'hand', name: 'Your turn', at: 9.25, light: true, ground: ['#e4eeb2', '#cfdc9a'], how: 5,
-      say: { h: 'Now it’s <em>your turn.</em>', p: 'Make a game, a site or something weird with AI, and it gets a place here too.', row: row(['#send', 'Send us your build'], ['../build-with-ai/', 'Show me how']) } },
-  ], LONG = 10.7, N = SCENES.length;
 
   /* what the scenes share */
   const load = (s) => new Promise((ok, no) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = no; document.head.append(e); });
@@ -30,7 +17,7 @@ window.FreshFilm = async (sky, say) => {
   const free = { x: 0, y: 0, w: 1, h: 1, tall: false };                                          // the part of the screen no words or buttons stand on, in pixels
   const NOISE = 'float grain(){return (fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/160.;}';
   const kit = {
-    T, F, st, L, touch, I, free, clamp, ease, breathe, rest, small: Math.min(innerWidth, innerHeight) < 700, pic: say.pic, poster: say.poster, open: say.open, front: say.front, NOISE,
+    T, F, st, L, say, load, touch, I, free, clamp, ease, breathe, rest, small: Math.min(innerWidth, innerHeight) < 700, pic: say.pic, poster: say.poster, open: say.open, front: say.front, along: () => x, NOISE,
     part: F.part, hash: (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); },
     // a camera at distance D, set so that something sx by sy fits the free part of the screen, in its middle (or to one side of it, dx, dy in its own size)
     fit(c, sx, sy, D, dx = 0, dy = 0) { const k = Math.min(free.w / sx, free.h / sy), w = st.w, h = st.h; c.aspect = w / h; c.fov = 2 * Math.atan(h / k / 2 / D) * 180 / Math.PI; c.setViewOffset(w, h, -(free.x + free.w * (.5 + dx) - w / 2), -(free.y + free.h * (.5 + dy) - h / 2), w, h); c.updateProjectionMatrix(); return k; },
@@ -69,61 +56,57 @@ float e=max(abs(f.x),abs(f.y)),z=q*.505,w=fwidth(e)+.0001,al=clamp((z-e)/w+.5,0.
 vec3 k=mix(c1,c2,clamp(1.-u.y+(h-.5)*.5,0.,1.));k*=1.+.09*(hs(id+7.)-.5);if(hs(id+3.)>.955)k=c3;k+=(step(e-.0001,f.y)-step(e-.0001,-f.y))*.055*smoothstep(z-.05,z-.03,e);gl_FragColor=vec4(k,al);}` })); sheet.frustumCulled = false; over.add(sheet); over.visible = false; st.over = over;
 
   /* which scene it is, and the way from one to the next */
-  let on = 0, cut = null, x = 0, moved = 0, p = 0, n = 0, room = '', going = null, wide = hero.clientWidth; const top = () => hero.parentNode.getBoundingClientRect().top + scrollY, made = {}, shut = () => !!cut && cut.v === 1;
-  const where = (v) => { let k = N - 1; while (k && v < SCENES[k].at) k--; return k; }, end = (k) => (k + 1 < N ? SCENES[k + 1].at : LONG), through = (k) => clamp((x - SCENES[k].at) / (end(k) - SCENES[k].at));
+  let on = -1, cut = null, x = 0, moved = 0, p = 0, n = 0, room = '', wide = hero.clientWidth; const made = {}, shut = () => !!cut && cut.v === 1, top = () => track.getBoundingClientRect().top + scrollY, way = () => track.offsetHeight - hero.offsetHeight, through = () => clamp((scrollY - top()) / Math.max(1, way()));
   // builds scene k, once; `made[k]` is there when it can be drawn
-  function build(k) { const s = SCENES[k]; return s.job || (s.job = (async () => { if (!window.FreshScenes[s.id]) await load(`scenes/${s.id}.js?v=${say.v}`); await kit.font(); const m = await window.FreshScenes[s.id](kit); m.size && m.size(); made[k] = m; s.off = false; })().catch((e) => { console.warn('Showcase scene', s.id, e); s.off = true; })); }
-  const ready = (k) => k === 0 || made[k] || (build(k), false);
+  function build(k) { const s = SCENES[k]; return s.job || (s.job = (async () => { if (!window.FreshScenes[s.id]) await load(`scenes/${s.id}.js?v=${say.v}`); await kit.font(); made[k] = await window.FreshScenes[s.id](kit); s.off = false; })().catch((e) => { console.warn('Showcase scene', s.id, e); s.off = true; })); }
   function measure() {                                    // the free part of the screen: beside the words, or under them on an upright one
     const w = st.w, h = st.h, tall = w < 761 || h > w, r = hero.getBoundingClientRect(), words = [...$('say').children].find((e) => !e.hidden), b = words && words.getBoundingClientRect(), foot = $('acts').getBoundingClientRect(), low = foot.height ? foot.top - r.top - 8 : h - 70;
     free.tall = tall; if (tall) { const top = b ? Math.min(b.bottom - r.top + 10, h * .6) : h * .4; Object.assign(free, { x: 0, w, y: top, h: Math.max(120, low - top) }); } else { const left = b ? Math.min(Math.max(b.right - r.left, w * .36) + 8, w * .5) : w * .4; Object.assign(free, { x: left, w: w - left - Math.max(16, w * .02), y: 66, h: low - 66 }); }
   }
-  function words(k) {
-    const s = SCENES[k]; hero.classList.toggle('is-act', k > 0); hero.classList.toggle('is-pale', !!s.light); document.body.classList.toggle('sc-act', k > 0); document.body.classList.toggle('sc-pale', !!s.light); document.body.classList.toggle('sc-full', !!s.full); [...$('acts').children].forEach((b, i) => (i === k ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
-    if (k) { const b = $('acts').children[k], a = $('acts'); a.scrollTo({ left: b.offsetLeft - (a.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); }
-    if (s.say) say.act(s.say); room = '';
+  const paint = (k) => { const g = SCENES[k].ground; CUT.c1.value.set(g[0]); CUT.c2.value.set(g[1]); CUT.how.value = k % 6; CUT.c3.value.set(SCENES[k].light ? '#f6bb83' : '#cfe08a'); };
+  /* to page k. With the top of the page on the screen the curtain shuts first; from further down it is already shut when the page jumps up */
+  function open(k) {
+    if (cut ? cut.to === k : on === k) return; build(k); const seen = on >= 0 && hero.getBoundingClientRect().bottom > 120; paint(k); hero.classList.add('is-cut');
+    if (seen) { if (cut && cut.v <= 1) { cut.to = k; cut.shown = false; cut.wait = 0; } else cut = { v: cut ? 2 - cut.v : 0, to: k, dir: k > on ? 1 : -1 }; }
+    else { cut = { v: 1, to: k, dir: 1, shown: true }; say.view(k); st.fit(); }
   }
   function swap(k) {                                      // while the curtain is shut
-    kit.tag(null); I.held = null; if (on === 0 && k) sky.away(); on = k; p = through(k); const m = made[k]; if (k) { st.view = m; words(k); m.enter && m.enter(cut ? cut.dir : 1); } else { st.view = null; words(0); sky.back(); }
+    kit.tag(null); cv.style.cursor = ''; I.held = null; I.over = false; const old = made[on], m = made[k]; if (old && old.leave) old.leave(); on = k; p = through(); x = p * SCENES[k].long; room = ''; st.view = m.sky ? null : m; m.enter && m.enter(1);
   }
   function tick(t, dt) {
-    n++; const was = x; if (Math.abs(hero.clientWidth - wide) > 40) { wide = hero.clientWidth; if (x > .02 && x < LONG - .02) scrollTo({ top: top() + x / LONG * (hero.parentNode.offsetHeight - hero.offsetHeight), behavior: 'instant' }); }          // a turned tablet stays in its scene
-    x = sky.along(); if (Math.abs(x - was) > .002) moved = t; let want = where(x); while (want && SCENES[want].off) want--;
-    if (!cut && want !== on) { cut = { v: 0, dir: want > on ? 1 : -1, to: want, held: 0 }; const g = SCENES[want].ground; CUT.c1.value.set(g[0]); CUT.c2.value.set(g[1]); CUT.how.value = SCENES[Math.max(want, on)].how; CUT.dir.value = cut.dir; CUT.c3.value.set(SCENES[want].light ? '#f6bb83' : '#cfe08a'); hero.classList.add('is-cut'); }
+    n++; const was = x, s = SCENES[Math.max(0, on)]; if (Math.abs(hero.clientWidth - wide) > 40) { wide = hero.clientWidth; if (p > .01 && p < .99) scrollTo({ top: top() + p * way(), behavior: 'instant' }); }          // a turned tablet stays where it was
+    x = through() * s.long; if (Math.abs(x - was) > .002) moved = t;
     if (cut) {
-      if (cut.v < 1) { cut.v = Math.min(1, cut.v + dt / .55); }
-      else if (cut.v === 1) { if (!ready(want) && performance.now() - (cut.wait = cut.wait || performance.now()) > 8000) SCENES[want].off = true; else if (ready(want) && (cut.held += dt) > .03) { cut.v = 1.0001; if (want !== on) swap(want); } }
-      else { cut.v += Math.min(dt, .034) / .6; if (cut.v > 1.3 && !cut.said) { cut.said = true; hero.classList.remove('is-cut'); } if (cut.v >= 2) cut = null; }
-      over.visible = !!cut; if (cut) { CUT.v.value = cut.v; CUT.a.value = st.w / st.h; CUT.n.value = Math.max(5, Math.round((st.w > st.h ? 9 : 6.5 * st.h / st.w))); }
+      if (cut.v < 1) cut.v = Math.min(1, cut.v + dt / .5);
+      else if (cut.v === 1) {
+        const k = cut.to; if (!cut.shown) { cut.shown = true; say.view(k); }
+        if (!made[k] && !SCENES[k].off) { build(k); if (performance.now() - (cut.wait = cut.wait || performance.now()) > 9000) SCENES[k].off = true; }
+        else if (!made[k]) return say.lost(k);            // it cannot be drawn: the page gets its still picture
+        else if (on !== k) { swap(k); cut.held = 0; } else if ((cut.held += dt || .01) > .07) cut.v = 1.0001;
+      } else { cut.v += Math.min(dt, .034) / .6; if (cut.v > 1.3 && !cut.said) { cut.said = true; hero.classList.remove('is-cut'); } if (cut.v >= 2) cut = null; }
+      over.visible = !!cut; if (cut) { CUT.v.value = cut.v; CUT.dir.value = cut.dir; CUT.a.value = st.w / st.h; CUT.n.value = Math.max(5, Math.round((st.w > st.h ? 9 : 6.5 * st.h / st.w))); }
     }
-    if (on === 0) sky.place(t, dt); else {
-      if (n % 12 === 1 || !room) { measure(); const now = [free.x, free.y, free.w, free.h, st.w, st.h].map(Math.round).join(); if (now !== room) { room = now; made[on].size && made[on].size(); } }
-      const to = through(on); p = dt ? p + (to - p) * (1 - Math.exp(-dt * 7)) : to; made[on].frame(p, t, dt);
-    }
-    I.vx *= Math.exp(-dt * 9); I.vy *= Math.exp(-dt * 9);
-    // the next scene is built while this one stands still
-    if (dt && !cut && !going && n % 20 === 0 && t - moved > .4 && t > say.from + 2) { const k = [on + 1, on - 1].find((i) => i > 0 && i < N && !SCENES[i].job); if (k) { going = build(k).then(async () => { going = null; }); } }
+    const m = made[on]; if (!m) return;
+    if (n % 12 === 1 || !room) { if (!m.sky) measure(); const now = [free.x, free.y, free.w, free.h, st.w, st.h].map(Math.round).join(); if (now !== room) { room = now; m.size && m.size(st.w, st.h); } }
+    const to = through(); p = dt ? p + (to - p) * (1 - Math.exp(-dt * 7)) : to; m.frame(p, t, dt); I.vx *= Math.exp(-dt * 9); I.vy *= Math.exp(-dt * 9);
   }
 
   /* the mouse and fingers. A finger that goes up or down scrolls the page as always; it still moves the dust as it passes */
+  const own = () => made[on] && SCENES[on].id !== 'sky';          // Islands (scenes/sky.js) reads the pointer by itself
   const put = (e, quick) => { const r = cv.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width * 2 - 1, ny = 1 - (e.clientY - r.top) / r.height * 2, now = performance.now(), d = Math.max(8, now - (I.at || 0)) / 1000; if (I.over && d < .2 && !quick) { I.vx = I.vx * .6 + (nx - I.x) / 2 / d * .4; I.vy = I.vy * .6 + (ny - I.y) / 2 / d * .4; } I.at = now; I.x = nx; I.y = ny; I.over = true; const g = $('tag'); if (!g.hidden) g.style.transform = `translate(${Math.min(e.clientX - r.left, r.width - 230)}px,${e.clientY - r.top}px)`; };
-  hero.addEventListener('pointermove', (e) => { if (on && (e.pointerType === 'mouse' || I.held)) put(e); }, { passive: true });
-  hero.addEventListener('pointerleave', () => { if (on && !I.held) { I.over = false; kit.tag(null); } });
-  hero.addEventListener('touchmove', (e) => { if (on && !I.held && e.target === cv) put(e.touches[0]); }, { passive: true }); for (const k of ['touchend', 'touchcancel']) hero.addEventListener(k, () => { if (on) I.over = false; }, { passive: true });
-  cv.addEventListener('pointerdown', (e) => { if (!on || e.button || cut) return; put(e, true); I.held = { x: e.clientX, y: e.clientY, dx: 0, dy: 0, far: false, at: e.timeStamp }; cv.setPointerCapture(e.pointerId); made[on].press && made[on].press(); });
-  cv.addEventListener('pointermove', (e) => { const h = I.held; if (!on || !h) return; h.dx = e.clientX - h.x; h.dy = e.clientY - h.y; if (Math.hypot(h.dx, h.dy) > 8) h.far = true; });
-  const up = (e) => { const h = I.held; if (!on || !h) return; I.held = null; const m = made[on], tap = e.type === 'pointerup' && !h.far && e.timeStamp - h.at < 450; m.let && m.let(h, tap); if (tap && m.tap) { const i = m.tap(); if (i >= 0) say.open(i); } if (e.pointerType !== 'mouse') I.over = false; };
+  hero.addEventListener('pointermove', (e) => { if (own() && (e.pointerType === 'mouse' || I.held)) put(e); }, { passive: true });
+  hero.addEventListener('pointerleave', () => { if (own() && !I.held) { I.over = false; kit.tag(null); } });
+  hero.addEventListener('touchmove', (e) => { if (own() && !I.held && e.target === cv) put(e.touches[0]); }, { passive: true }); for (const k of ['touchend', 'touchcancel']) hero.addEventListener(k, () => { I.over = false; }, { passive: true });
+  cv.addEventListener('pointerdown', (e) => { if (!own() || e.button || (cut && !cut.said)) return; put(e, true); I.held = { x: e.clientX, y: e.clientY, dx: 0, dy: 0, far: false, at: e.timeStamp }; cv.setPointerCapture(e.pointerId); made[on].press && made[on].press(); });
+  cv.addEventListener('pointermove', (e) => { const h = I.held; if (!h) return; h.dx = e.clientX - h.x; h.dy = e.clientY - h.y; if (Math.hypot(h.dx, h.dy) > 8) h.far = true; });
+  const up = (e) => { const h = I.held; if (!h) return; I.held = null; const m = made[on], tap = e.type === 'pointerup' && !h.far && e.timeStamp - h.at < 450; m.let && m.let(h, tap); if (tap && m.tap) { const i = m.tap(); if (i >= 0) say.open(i); } if (e.pointerType !== 'mouse') I.over = false; };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 
-  /* straight to a scene: the page jumps while the curtain is shut */
-  const go = (k) => { const s = SCENES[k], y = (k ? s.at + (end(k) - s.at) * (s.id === 'wall' || s.id === 'hand' ? .5 : .22) : 0) / LONG * (hero.parentNode.offsetHeight - hero.offsetHeight); scrollTo({ top: top() + y, behavior: 'instant' }); };
-  $('acts').innerHTML = SCENES.map((s, i) => `<button type="button" data-k="${i}">${s.name}</button>`).join(''); $('acts').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) go(+b.dataset.k); });
-  document.addEventListener('click', (e) => { const g = e.target.closest('#gravity'); if (g && made[on].pull) g.setAttribute('aria-checked', String(!made[on].pull())); });
-
-  const size = st.size; st.size = (w, h) => { size(w, h); room = ''; };
-  st.frame = tick; say.from = st.time; words(0); x = sky.along(); if (where(x)) { cut = { v: 1, dir: 1, to: where(x), held: 0 }; const g = SCENES[cut.to].ground; CUT.c1.value.set(g[0]); CUT.c2.value.set(g[1]); hero.classList.add('is-cut'); }
-  return { ...sky, scenes: SCENES, act: () => on, scene: go, turn: (d) => { const m = made[on]; if (m && m.turn) m.turn(d); }, build, made, kit,
-    step(dt) { st.pause(); const t = st.time + dt; tick(t, dt); st.time = t; st.draw(); return cut ? cut.v : null; },
-    // for looking at one moment of one scene: await __sky.still('dust', .5, 3) runs it 3 seconds to there
-    async still(id, at, secs = 2, hook) { const k = SCENES.findIndex((s) => s.id === id); st.pause(); if (k) await build(k); const s = SCENES[k]; const top = (s.at + (end(k) - s.at) * at) / LONG * (hero.parentNode.offsetHeight - hero.offsetHeight); scrollTo({ top, behavior: 'instant' }); x = sky.along(); if (on !== k) { cut = null; swap(k); } hero.classList.remove('is-cut'); $('say').classList.remove('is-off'); cut = null; over.visible = false; let t = st.time; for (let i = 0; i < secs * 30; i++) { t += 1 / 30; hook && hook(i / 30, I); tick(t, 1 / 30); } st.time = t; st.draw(); } };
+  document.addEventListener('click', (e) => { const g = e.target.closest('#gravity'), m = made[on]; if (g && m && m.pull) g.setAttribute('aria-checked', String(!m.pull())); });
+  st.size = () => { room = ''; }; st.frame = tick; const act = () => made[on], back = () => { st.frame = st.size = null; st.pause(); };
+  // the first page: the front page starts with its own entrance, the others from behind the curtain
+  const k0 = say.at(); await build(k0); if (!made[k0]) return null; if (say.at() !== k0) say.view(k0); if (k0) { paint(k0); cut = { v: 1, to: k0, dir: 1, shown: true }; } swap(k0); hero.classList.add('is-live');
+  return { st, kit, made, build, open, back, busy: () => !!cut, on: () => on, turn: (d) => { const m = act(); if (m && m.turn) m.turn(d); }, act,
+    // for looking at one moment of one scene, for pictures and tests: await __film.still('dust', .5, 3) runs it 3 seconds to there
+    async still(id, at = 0, secs = 2, hook) { const k = SCENES.findIndex((s) => s.id === id); st.pause(); await build(k); if (on !== k) { cut = null; say.view(k); st.fit(); swap(k); } hero.classList.remove('is-cut'); cut = null; over.visible = false; scrollTo({ top: top() + at * way(), behavior: 'instant' }); let t = st.time; for (let i = 0; i < secs * 30; i++) { t += 1 / 30; hook && hook(i / 30, I); tick(t, 1 / 30); } st.time = t; st.draw(); } };
 };

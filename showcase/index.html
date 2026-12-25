@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Showcase | Fresh</title>
-<meta name="description" content="Games, space worlds, 3D labs and study sites, all built with AI by students at GIS. Pick one and its island opens, see how it was made, and send in your own.">
+<meta name="description" content="Games, space worlds, 3D labs and study sites, all built with AI by students at GIS. Spin the islands, open any of them, see how it was made, and send in your own.">
 <meta name="theme-color" content="#070a1c">
 <link rel="canonical" href="https://gisfresh.me/showcase/">
 <link rel="icon" href="../fresh.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/home/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../gis-points.css?v=9">
 <link rel="stylesheet" href="../community/look.css?v=4">
-<link rel="stylesheet" href="showcase.css?v=4">
+<link rel="stylesheet" href="showcase.css?v=5">
 <script src="../gis-points.js?v=25"></script>
 <script src="../fresh-lite.js?v=1"></script>
 <script>if (window.WebGL2RenderingContext && CSS.supports('height', '100svh') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('sc-film')</script>
@@ -22,19 +22,14 @@
 <section class="fc-hero sc-hero" id="sky" aria-label="The Fresh Showcase">
   <div class="sc-still" id="still" aria-hidden="true"></div>
   <canvas id="isles" aria-hidden="true"></canvas>
+  <h1 class="sc-title" id="title">Look what <em>we made.</em></h1>
   <div class="fc-wrap">
-    <div class="sc-say" id="say">
-      <div id="hello">
-        <h1>Look what <em>we made.</em></h1>
-        <p class="fc-lede"><span id="count">Games</span> worlds, games and study sites, all built with AI by students at GIS. Every one has its own island.</p>
-        <div class="fc-row"><button type="button" class="fc-btn" id="start">Start exploring</button><a class="fc-btn is-quiet" href="#all">See them all</a></div>
-        <p class="sc-hint" aria-hidden="true">or just scroll</p>
-      </div>
+    <div class="sc-say" id="say" hidden>
       <div id="pick" aria-live="polite" hidden>
         <p class="sc-win" id="p-win" hidden></p>
         <h2 id="p-name"></h2>
         <p class="fc-lede" id="p-line"></p>
-        <div class="fc-row"><a class="fc-btn" id="p-open" href="#all">Open it</a><a class="fc-btn is-quiet" id="p-how" href="#all">How we made it</a><span class="sc-swap"><button type="button" id="p-prev" aria-label="The one before">‹</button><button type="button" id="p-next" aria-label="The next one">›</button></span></div>
+        <div class="fc-row"><a class="fc-btn" id="p-open" href="#">Open it</a><a class="fc-btn is-quiet" id="p-how" href="#">How we made it</a><span class="sc-swap"><button type="button" id="p-prev" aria-label="The one before">‹</button><button type="button" id="p-next" aria-label="The next one">›</button></span></div>
       </div>
       <div id="act" hidden>
         <h2 id="act-h"></h2>
@@ -43,24 +38,31 @@
       </div>
     </div>
   </div>
-  <div class="sc-dock" role="group" aria-label="Pick an island">
-    <button type="button" class="sc-arrow" id="prev" aria-label="Island before">‹</button>
-    <ul id="dock"></ul>
-    <button type="button" class="sc-arrow" id="next" aria-label="Next island">›</button>
+  <div class="sc-cap" id="cap" role="group" aria-label="The island in front">
+    <button type="button" class="sc-arrow" id="c-prev" aria-label="Island before">‹</button>
+    <p><b id="c-name"></b><span id="c-line"></span></p>
+    <a class="fc-btn" id="c-open" href="#">Open it</a><button type="button" class="fc-btn is-quiet" id="c-spin">Spin</button>
+    <button type="button" class="sc-arrow" id="c-next" aria-label="Next island">›</button>
   </div>
   <div class="sc-names" id="names"></div>
-  <nav class="sc-acts" id="acts" aria-label="Parts of the Showcase"></nav>
+  <nav class="sc-acts" id="acts" aria-label="Pages of the Showcase"></nav>
   <span class="sc-tag" id="tag" aria-hidden="true" hidden></span>
 </section>
 </div>
-<section class="fc-sec sc-all" id="all" aria-labelledby="all-title">
+<section class="fc-sec sc-dir" id="all" aria-labelledby="all-title">
   <div class="fc-wrap">
-    <h2 id="all-title">All of them</h2>
-    <div class="sc-find"><div class="sc-kinds" id="kinds" role="group" aria-label="Show"></div><input id="find" type="search" placeholder="Find one" aria-label="Find a build" autocomplete="off" enterkeyhint="search"></div>
-    <ul class="sc-wall" id="wall"></ul>
+    <div class="sc-top"><h2 id="all-title">All of it, right here</h2><input id="find" type="search" placeholder="Find one" aria-label="Find a build" autocomplete="off" enterkeyhint="search"></div>
+    <ul class="sc-grid" id="play-links"></ul>
+    <ul class="sc-grid" id="study-links"></ul>
     <p class="sc-none" id="none" role="status" hidden></p>
     <noscript><p>The list needs JavaScript. Everything is also on the <a href="../">Fresh homepage</a>.</p></noscript>
   </div>
+</section>
+<section class="fc-sec sc-all" id="list" aria-label="The builds on this page" hidden>
+  <div class="fc-wrap"><ul class="sc-wall is-few" id="posters"></ul></div>
+</section>
+<section class="fc-sec sc-more" id="more" aria-label="More of the Showcase">
+  <div class="fc-wrap"><ul class="sc-doors" id="doors"></ul></div>
 </section>
 </main>
 <dialog id="about" aria-labelledby="a-name"></dialog>
@@ -81,6 +83,6 @@
 </dialog>
 <script src="../community/bar.js?v=3" data-page="showcase"></script>
 <script src="data.js?v=3"></script>
-<script src="showcase.js?v=4"></script>
+<script src="showcase.js?v=5"></script>
 </body>
 </html>

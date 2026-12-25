@@ -1,5 +1,6 @@
-// Fresh Showcase. One sky with an island for every build (data.js, ../community/isle.js, isles.js): pick one along the bottom and it flies to the front,
-// and the sky and the words become its own. Scrolling goes on through the scenes of film.js. Below them, a wall of posters (posters/, drawn by posters.mjs); #<id> opens a build's own card. #send is the form.
+// Fresh Showcase. The front page is one screen (every build's island round the title) with every link right under it. The big animations each have a page of
+// their own, in VIEWS: an address (#play, #study, ...), a scene (scenes/<id>.js, run by film.js), a few words, and the builds it is about under it.
+// #<id> opens a build's own card, #send is the form. Without WebGL, or with reduced motion or low graphics mode, each page shows a still picture instead (img/p-<id>.webp).
 (() => {
   const B = window.FRESH_BUILDS, $ = (id) => document.getElementById(id), esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfYV1USCUhzJ-70F1oUxAFJ9J42jsDEeH8C8OhPeyzFAtFntg/viewform';   // Fresh's general message form
@@ -7,52 +8,69 @@
   const YOURS = { id: 'yours', isle: 'yours', sky: ['#f0b27c', '#306657', '#091a17', '#ffe6a8'], name: 'This one is yours', line: 'An empty island, waiting. Make a game, a site or something weird with AI, and it goes here.' };
   const L = [...B, YOURS], N = L.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
   const away = (b) => (/^https:/.test(b.href) ? ' target="_blank" rel="noopener"' : '');
-  const night = (b) => `--h:${b.sky[0]};--m:${b.sky[1]};--t:${b.sky[2]}`, clear = () => history.replaceState(null, '', location.pathname + location.search);
+  const night = (b) => `--h:${b.sky[0]};--m:${b.sky[1]};--t:${b.sky[2]}`, clear = () => history.replaceState(null, '', location.pathname + location.search + (VIEWS[view] && VIEWS[view].at ? '#' + VIEWS[view].at : ''));
 
-  /* the first screen: the words for the island in front, and the row to pick from */
-  const hero = $('sky'), dock = $('dock'), say = $('say'); let now = -1, sky = null, swap = 0;
-  $('count').textContent = B.length;
-  dock.innerHTML = L.map((b, i) => `<li><button type="button" data-i="${i}" title="${esc(b.name)}" aria-label="${esc(b.name)}"><img src="posters/s-${b.id}.webp?v=${V}" alt="" width="72" height="72"${i > 14 ? ' loading="lazy"' : ''} decoding="async"></button></li>`).join('');
-  const dots = [...dock.querySelectorAll('button')];
-  function front(i, quiet) {          // the island in front is number i
-    dots.forEach((d, n) => d.toggleAttribute('data-on', n === i)); const b = L[i];
-    const d = dots[i].parentNode, x = d.offsetLeft - (dock.clientWidth - d.offsetWidth) / 2; dock.scrollTo({ left: x, behavior: still || now < 0 ? 'auto' : 'smooth' });
-    if (!sky) $('still').style.cssText = `${night(b)};--p:url("posters/${b.id}.webp?v=${V}")`; now = i; if (quiet) return;
-    dots.forEach((x2, n) => (n === i ? x2.setAttribute('aria-current', 'true') : x2.removeAttribute('aria-current')));
-    const put = () => {
-      only('pick'); $('p-name').textContent = b.name; $('p-name').classList.toggle('is-long', b.name.length > 15); $('p-line').textContent = b.line;
-      $('p-win').hidden = !b.award; $('p-win').innerHTML = b.award ? `${LAUREL}<span>${esc(b.award)}</span>` : '';
-      const o = $('p-open'), h = $('p-how'), mine = b === YOURS; o.href = mine ? '#send' : b.href; o.textContent = mine ? 'Send us your build' : 'Open it'; if (/^https:/.test(b.href || '')) { o.target = '_blank'; o.rel = 'noopener'; } else o.removeAttribute('target');
-      h.href = mine ? '../jam/' : '#' + b.id; h.textContent = mine ? 'Join the next Jam' : 'How we made it'; say.classList.remove('is-off');
-    };
-    clearTimeout(swap); if (still) put(); else { say.classList.add('is-off'); swap = setTimeout(put, 190); }
-  }
+  /* the pages. at: the address. long: how far its scene scrolls, in screens. ground: its colours, which the curtain takes on. light: dark words on a pale ground.
+     full: the picture goes under the bar at the top. list: which builds stand under it. A page with no `say` shows the words of the build in its picture */
+  const study = (b) => b.kind === 'Study sites', play = (b) => !study(b), row = (...a) => a.map(([href, text], i) => (href ? `<a class="fc-btn${i ? ' is-quiet' : ''}" href="${href}">${text}</a>` : `<button type="button" class="fc-btn is-quiet" data-down>${text}</button>`)).join('');
+  const VIEWS = [
+    { id: 'front', at: '', name: 'Front page', long: 0, ground: ['#12352f', '#0b1d1a'] },
+    { id: 'float', at: 'play', name: 'Play', long: 1.1, light: true, ground: ['#f6efd8', '#e9e6d2'], list: play, door: 'Games, space and 3D labs, adrift in zero gravity',
+      say: { h: 'More than <em>homework.</em>', p: 'Games, 3D labs and a trip to space. Push them about, or turn the gravity back on.', row: '<button type="button" class="sc-switch" id="gravity" role="switch" aria-checked="true"><i aria-hidden="true"></i>Zero gravity</button>' } },
+    { id: 'spine', at: 'study', name: 'Study sites', long: 2.6, full: true, ground: ['#1d4a3c', '#0f2d26'], list: study, door: 'Every subject, winding round a spine in flower',
+      say: { h: 'Subjects <em>in bloom.</em>', p: `${B.filter(study).length} study sites wind round one glass spine. Spin it, and tap any of them to open it.`, row: row(['', 'See the list']) } },
+    { id: 'sky', at: 'islands', name: 'Islands', long: 2.1, ground: ['#12352f', '#0b1d1a'], door: 'Each one breaks into blocks and builds the next' },
+    { id: 'dust', at: 'hologram', name: 'Hologram', long: 1.2, ground: ['#0c2620', '#081512'], door: 'Glowing dust you can blow away' },
+    { id: 'wall', at: 'wall', name: 'Endless wall', long: 1.1, full: true, ground: ['#10211d', '#070f0e'], door: 'Drag it any way. It never ends',
+      say: { h: 'It never <em>ends.</em>', p: `All ${B.length} builds, over and over. Drag the wall any way you like, and tap one to open it.`, row: '' } },
+    { id: 'hand', at: 'yours', name: 'Your turn', long: 1, light: true, ground: ['#e4eeb2', '#cfdc9a'], door: 'Made something with AI? Send it in',
+      say: { h: 'Now it’s <em>your turn.</em>', p: 'Make a game, a site or something weird with AI, and it gets a place here too.', row: row(['#send', 'Send us your build'], ['../build-with-ai/', 'Show me how']) } },
+  ];
+  const hero = $('sky'), say = $('say'), home = document.title; let view = -1, now = 0, film = null, swap = 0, frontY = 0, restore = false;
   const LAUREL = '<svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor"><path d="m24 13 3.1 6.6 7.2.9-5.3 5 1.4 7.1L24 29.1l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/><path id="lf" d="M12 38c-4-1-6-3-7-6 4 0 6 2 7 6ZM7 30c-3-2-4-5-4-8 3 1 5 4 4 8ZM5.500 21c-2-3-2-6 0-9 2 3 2 6 0 9ZM8 13c0-4 1-6 4-8 1 3 0 6-4 8Z"/><path transform="matrix(-1 0 0 1 48 0)" d="M12 38c-4-1-6-3-7-6 4 0 6 2 7 6ZM7 30c-3-2-4-5-4-8 3 1 5 4 4 8ZM5.500 21c-2-3-2-6 0-9 2 3 2 6 0 9ZM8 13c0-4 1-6 4-8 1 3 0 6-4 8Z"/></svg>'.replace(' id="lf"', '');
-  const mod = (n) => ((n % N) + N) % N;
-  const pick = (i, step) => { i = mod(i); if (sky && sky.act && sky.act()) sky.turn(step); else if (sky) sky.go(i, step); else front(i); };
-  const only = (id) => { for (const x of say.children) x.hidden = x.id !== id; };
-  const hello = (i = Math.max(0, now), first) => { clearTimeout(swap); if (first || !$('hello').hidden) only('hello'); else { say.classList.add('is-off'); swap = setTimeout(() => { only('hello'); say.classList.remove('is-off'); }, 190); } front(i, true); };       // back at the top
-  const act = (w) => { clearTimeout(swap); $('act-h').innerHTML = w.h; $('act-p').textContent = w.p; $('act-row').innerHTML = w.row; only('act'); };                                    // a scene's own words
-  $('p-prev').onclick = () => pick(now - 1, -1); $('p-next').onclick = () => pick(now + 1, 1);
-  dock.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i); });
-  $('prev').onclick = () => pick(now - 1, -1); $('next').onclick = () => pick(now + 1, 1); $('start').onclick = () => { if (root.classList.contains('sc-film')) scrollTo({ top: hero.parentNode.offsetTop + innerHeight * .55, behavior: 'smooth' }), setTimeout(() => $('p-open').focus({ preventScroll: true }), 900); else { pick(now); $('p-open').focus({ preventScroll: true }); } };
-  addEventListener('keydown', (e) => { if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || hero.getBoundingClientRect().bottom < innerHeight * .5) return; e.preventDefault(); const d = e.key === 'ArrowLeft' ? -1 : 1; pick(now + d, d); });
-  front(0, true);
-  // Freshly, the Game and GIS Points stand above the row while it is on the screen
-  new IntersectionObserver((e) => document.body.classList.toggle('sc-lift', e[0].isIntersecting)).observe(dock);
+  const only = (id) => { say.hidden = !id; for (const x of say.children) x.hidden = x.id !== id; }, mod = (n) => ((n % N) + N) % N;
+  const link = (a, b, text) => { a.href = b === YOURS ? '#send' : b.href; a.textContent = text; if (/^https:/.test(b.href || '')) { a.target = '_blank'; a.rel = 'noopener'; } else a.removeAttribute('target'); };
+  const shot = (v, tall) => `img/p-${v.id}${tall ? '-tall' : ''}.webp?v=${V}`;
 
-  /* the wall */
-  const KINDS = ['All', ...['Games', 'Space', 'Labs and tools', 'Study sites'].filter((k) => B.some((b) => b.kind === k))]; let kind = 'All';
-  $('wall').innerHTML = L.map((b) => `<li class="sc-t${b.big === 2 ? ' is-big' : ''}${b === YOURS ? ' is-yours' : ''}" data-id="${b.id}" style="${night(b)}"><a href="#${b === YOURS ? 'send' : b.id}"><img src="posters/${b.id}.webp?v=${V}" alt="" width="640" height="800" loading="lazy" decoding="async"><span class="sc-w">${b.award ? `<span class="sc-win">${LAUREL}<span>NASA Space Apps: Best Global Connection, Kuala Lumpur</span></span>` : ''}<b>${esc(b.name)}</b><span class="sc-l">${esc(b === YOURS ? 'Made something with AI? Send it in.' : b.line)}</span></span></a></li>`).join('');
-  const tiles = [...$('wall').children], text = (b) => `${b.name} ${b.line} ${b.kind} ${b.by} ${b.words || ''}`.toLowerCase();
-  function show() {
-    const q = $('find').value.trim().toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
-    $('kinds').innerHTML = KINDS.map((k) => `<button type="button" aria-pressed="${k === kind}">${k}</button>`).join('');
-    tiles.forEach((t, i) => { const b = L[i], on = b === YOURS ? !q.length : (kind === 'All' || b.kind === kind) && q.every((w) => text(b).includes(w)); t.hidden = !on; if (on && b !== YOURS) n++; });
-    $('wall').classList.toggle('is-few', n < B.length); $('none').hidden = n > 0; $('none').textContent = n ? '' : 'Nothing with that name yet. Maybe you’ll be the one to build it.';
+  /* goes to page k: what is on it, and the top of it. With the film running, this happens behind its curtain */
+  function show(k) {
+    const v = VIEWS[k], body = document.body; view = k; clearTimeout(swap); body.dataset.view = v.id; hero.parentNode.style.setProperty('--film', v.long); hero.classList.toggle('is-act', k > 0); hero.classList.toggle('is-pale', !!v.light); body.classList.toggle('sc-act', k > 0); body.classList.toggle('sc-pale', !!v.light); body.classList.toggle('sc-full', !!v.full);
+    $('title').hidden = $('cap').hidden = $('all').hidden = k > 0; if (v.say) { $('act-h').innerHTML = v.say.h; $('act-p').textContent = v.say.p; $('act-row').innerHTML = v.say.row; only('act'); } else if (k) { front(now, true); only('pick'); } else only('');
+    [...$('acts').children].forEach((b, i) => (i === k ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'))); const b = $('acts').children[k]; if (k) $('acts').scrollLeft = b.offsetLeft - ($('acts').clientWidth - b.offsetWidth) / 2;
+    if (v.id !== 'sky') $('still').style.cssText = `--p:url("${shot(v)}");--pt:url("${shot(v, true)}");--w:${v.ground[0]};--h:${v.ground[0]};--m:${v.ground[0]};--t:${v.ground[1]}`;
+    $('list').hidden = !v.list; [...$('posters').children].forEach((t, i) => { t.hidden = !v.list || (L[i] === YOURS ? v.id !== 'float' : !v.list(L[i])); }); [...$('doors').children].forEach((d) => { d.hidden = d.dataset.id === v.id || (k ? d.dataset.id === 'jam' : !!d.dataset.big); });
+    document.title = k ? `${v.name} | ${home}` : home; scrollTo({ top: !k && restore ? frontY : 0, behavior: 'instant' }); restore = false;
   }
-  $('kinds').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; kind = b.textContent; show(); [...$('kinds').children].find((x) => x.textContent === kind).focus({ preventScroll: true }); $('all-title').scrollIntoView({ block: 'start' }); });
-  $('find').addEventListener('input', () => { if ($('find').value && kind !== 'All') kind = 'All'; show(); }); show();
+  function go(k, back) { if (k === view && !(film && film.busy())) { if (!back) scrollTo({ top: 0 }); return; } if (view === 0) frontY = scrollY; restore = !!back; if (film) film.open(k); else show(k); }
+
+  /* the words for a build: the panel on the front page, and the big ones on Islands and Hologram */
+  function cap(i, quick) { const b = L[i]; now = i; $('c-name').textContent = b.name; $('c-line').textContent = b.line; link($('c-open'), b, b === YOURS ? 'Send yours' : 'Open it'); $('cap').classList.toggle('is-quick', !!quick); }
+  function front(i, at) {
+    now = i; const b = L[i], put = () => {
+      $('p-name').textContent = b.name; $('p-name').classList.toggle('is-long', b.name.length > 15); $('p-line').textContent = b.line;
+      $('p-win').hidden = !b.award; $('p-win').innerHTML = b.award ? `${LAUREL}<span>${esc(b.award)}</span>` : '';
+      const h = $('p-how'), mine = b === YOURS; link($('p-open'), b, mine ? 'Send us your build' : 'Open it'); h.href = mine ? '../jam/' : '#' + b.id; h.textContent = mine ? 'Join the next Jam' : 'How we made it'; say.classList.remove('is-off');
+    };
+    if (!film && view === 3) $('still').style.cssText = `${night(b)};--w:${b.sky[2]};--p:url("posters/${b.id}.webp?v=${V}")`; clearTimeout(swap); if (still || at) put(); else { say.classList.add('is-off'); swap = setTimeout(put, 190); }
+  }
+  const turn = (d) => { if (film) film.turn(d); else { const list = view === 4 ? [0, 1, 3, 4] : null; if (view) front(list ? list[(list.indexOf(now) + d + 4) % 4] : mod(now + d)); else cap(mod(now + d)); } };
+  $('p-prev').onclick = $('c-prev').onclick = () => turn(-1); $('p-next').onclick = $('c-next').onclick = () => turn(1); $('c-spin').onclick = () => { if (film && film.act().spin) film.act().spin(); else cap(Math.floor(Math.random() * B.length)); };
+  addEventListener('keydown', (e) => { if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || hero.getBoundingClientRect().bottom < innerHeight * .5) return; e.preventDefault(); turn(e.key === 'ArrowLeft' ? -1 : 1); });
+  // Freshly, the Game and GIS Points stand above the panel or the row of pages while it is on the screen
+  const low = new Set(), io = new IntersectionObserver((e) => { for (const x of e) if (x.isIntersecting) low.add(x.target); else low.delete(x.target); document.body.classList.toggle('sc-lift', low.size > 0); }, { rootMargin: '-84px 0px 0px 0px' }); io.observe($('cap')); io.observe($('acts'));
+
+  /* every link, right under the front page: two groups, each opened by the picture of its page */
+  const door = (v, big, href = '#' + v.at) => `<li class="sc-door${big ? ' is-big' : ''}" data-id="${v.id}"><a href="${href}"><img src="${v.img || `img/d-${v.id}.webp?v=${V}`}" alt="" width="720" height="450" loading="lazy" decoding="async"><span><b>${esc(v.name)}</b><small>${esc(v.door)}</small></span></a></li>`;
+  const tile = (b) => `<li class="sc-link${b.award ? ' is-wide' : ''}" data-id="${b.id}" style="${night(b)}"><a href="${esc(b.href)}"${away(b)}><img src="posters/s-${b.id}.webp?v=${V}" alt="" width="240" height="240" loading="lazy" decoding="async"><b>${esc(b.name)}</b>${b.award ? `<span class="sc-win">${LAUREL}<span>Global Nominee, NASA Space Apps</span></span>` : ''}</a></li>`;
+  $('play-links').innerHTML = door(VIEWS[1], true) + B.filter(play).map(tile).join(''); $('study-links').innerHTML = door(VIEWS[2], true) + B.filter(study).map(tile).join('');
+  $('doors').innerHTML = [VIEWS[6], { id: 'build', name: 'Build with AI', door: 'Never coded? Make your first game today', img: '../build-with-ai/img/arcade.webp' }, { id: 'jam', name: 'Fresh Jam', door: 'Build something in a weekend', img: '../jam/img/still.webp' }].map((v) => door(v, false, v.at ? '#' + v.at : v.id === 'jam' ? '../jam/' : '../build-with-ai/')).concat([1, 2].map((k) => door(VIEWS[k]).replace('data-id', 'data-big="1" data-id')), [3, 4, 5].map((k) => door(VIEWS[k]))).join('');
+  $('posters').innerHTML = L.map((b) => `<li class="sc-t${b.big === 2 ? ' is-big' : ''}${b === YOURS ? ' is-yours' : ''}" data-id="${b.id}" style="${night(b)}"><a href="#${b === YOURS ? 'send' : b.id}"><img src="posters/${b.id}.webp?v=${V}" alt="" width="640" height="800" loading="lazy" decoding="async"><span class="sc-w">${b.award ? `<span class="sc-win">${LAUREL}<span>NASA Space Apps: Best Global Connection, Kuala Lumpur</span></span>` : ''}<b>${esc(b.name)}</b><span class="sc-l">${esc(b === YOURS ? 'Made something with AI? Send it in.' : b.line)}</span></span></a></li>`).join('');
+  $('acts').innerHTML = VIEWS.map((v) => `<a href="#${v.at}">${v.name}</a>`).join('');
+  const tiles = [...document.querySelectorAll('.sc-link')], text = (b) => `${b.name} ${b.line} ${b.kind} ${b.by} ${b.words || ''}`.toLowerCase();
+  $('find').addEventListener('input', () => {
+    const q = $('find').value.trim().toLowerCase().split(/\s+/).filter(Boolean); let n = 0; for (const t of tiles) { t.hidden = !q.every((w) => text(B.find((b) => b.id === t.dataset.id)).includes(w)); n += !t.hidden; }
+    document.querySelectorAll('.sc-grid .sc-door').forEach((d) => { d.hidden = q.length > 0; }); $('all').classList.toggle('is-few', q.length > 0); $('none').hidden = n > 0; $('none').textContent = n ? '' : 'Nothing with that name yet. Maybe you’ll be the one to build it.';
+  });
 
   /* one build's own card: #<id> */
   const about = $('about');
@@ -75,7 +93,7 @@
   form.addEventListener('input', () => { try { sessionStorage.setItem(KEY, JSON.stringify(Object.fromEntries(new FormData(form)))); } catch {} });
   const step = (s) => { form.hidden = s; done.hidden = !s; };
   const openSend = () => { step(false); if (about.open) about.close(); if (!box.open) box.showModal(); };
-  box.addEventListener('close', () => { if (location.hash === '#send') history.replaceState(null, '', location.pathname); });
+  box.addEventListener('close', () => { if (location.hash === '#send') history.replaceState(null, '', location.pathname + (VIEWS[view].at ? '#' + VIEWS[view].at : '')); });
   form.addEventListener('submit', async (e) => {
     e.preventDefault(); const v = (k) => form.elements[k].value.trim();
     $('send-text').value = [form.elements.jam.checked ? 'JAM ENTRY' : 'SHOWCASE BUILD', `Name: ${v('title')}`, `Link: ${v('link')}`, `What you do in it: ${v('what')}`, v('ai') && `AI used: ${v('ai')}`, `Show my name as: ${v('by') || 'anonymous'}`].filter(Boolean).join('\n');
@@ -84,21 +102,30 @@
   });
   $('send-back').onclick = () => step(false);
   document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#send"]'); if (a) { e.preventDefault(); openSend(); } });
-  // to the wall at once, not through the whole film on the way
-  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#all"]')) { root.style.scrollBehavior = 'auto'; setTimeout(() => { root.style.scrollBehavior = ''; }, 100); } });
-  function byHash() { const h = location.hash.slice(1), b = B.find((x) => x.id === h); if (h === 'send') openSend(); else if (b) open(b); else if (about.open) about.close(); }
-  addEventListener('hashchange', byHash); byHash();
+  /* the address. A tap on a link to a page goes to its top; the Back button goes back to where the front page was left */
+  const page = (h) => VIEWS.findIndex((v) => v.at === h);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"], .fc-tab[aria-current]'); if (e.target.closest('[data-down]')) return $('list').scrollIntoView(); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const h = a.classList.contains('fc-tab') ? '' : a.getAttribute('href').slice(1), k = page(h); if (k < 0) return; e.preventDefault(); if (location.hash.slice(1) !== h) try { history.pushState(null, '', location.pathname + location.search + (h ? '#' + h : '')); } catch {} go(k);
+  });
+  // a scene is made ready as soon as someone reaches for its door
+  for (const k of ['pointerover', 'pointerdown', 'focusin']) document.addEventListener(k, (e) => { const a = film && e.target.closest && e.target.closest('a[href^="#"]'), i = a ? page(a.getAttribute('href').slice(1)) : -1; if (i > 0) film.build(i); }, { passive: true });
+  function byHash(e) {
+    const h = location.hash.slice(1), b = B.find((x) => x.id === h), k = page(h); if (view < 0) show(Math.max(0, k)); if (h === 'send') return openSend(); if (b) return open(b); if (about.open) about.close();
+    if (h === 'all') { if (view) go(0); else $('all').scrollIntoView(); } else if (k >= 0 && e) go(k, true);
+  }
+  addEventListener('hashchange', byHash); byHash(); cap(0);
 
-  /* the sky itself: sky.js, once the page is up. Without it (no WebGL, or it breaks) the front build's poster stands there and everything else works */
+  /* the pictures: film.js, once the page is up. Without it (no WebGL, or it breaks) every page has its still picture and everything else works */
   const load = (s) => new Promise((ok, no) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = no; document.head.append(e); });
-  const flat = () => { root.classList.remove('sc-film'); hero.classList.remove('is-live', 'is-act', 'is-pale', 'is-cut'); document.body.classList.remove('sc-act', 'sc-pale', 'sc-full'); say.classList.remove('is-fly'); if (sky) sky.st.frame = sky.st.size = null; sky = null; if ($('hello').hidden && $('pick').hidden) hello(); front(Math.max(0, now), !$('hello').hidden); };
+  const flat = () => { root.classList.remove('sc-film'); hero.classList.remove('is-live', 'is-cut'); say.classList.remove('is-fly', 'is-off'); if (film) film.back(); film = null; show(Math.max(0, view)); };
   async function start() {
+    if (!root.classList.contains('sc-film')) return;
     try {
-      await load('../practical/vendor/three.min.js'); await load('../community/isle.js?v=3'); await Promise.all([`isles.js?v=${V}`, 'blocks.js?v=2', 'sky.js?v=2', 'film.js?v=1'].map(load));
-      const give = { v: 1, list: L, now: () => [now, $('hello').hidden], front, hello, act, pic: (b) => `img/${b.id}.webp?v=${V}`, poster: (b) => `posters/${b.id}.webp?v=${V}`, busy: () => document.hidden || !!document.querySelector('dialog[open]'), open: (i) => { if (L[i] === YOURS) openSend(); else location.hash = L[i].id; } };
-      sky = await FreshSky(give); if (sky && sky.film) sky = await FreshFilm(sky, give);
-    } catch (e) { console.warn('Showcase sky:', e); return flat(); }
-    if (!sky) return flat(); window.__sky = sky; $('isles').addEventListener('isle-lost', flat);
+      await load('../practical/vendor/three.min.js'); await load('../community/isle.js?v=3'); await Promise.all([`isles.js?v=${V}`, 'film.js?v=2'].map(load));
+      film = await FreshFilm({ v: 2, views: VIEWS, list: L, at: () => view, now: () => now, view: show, lost: flat, cap, front, pic: (b) => `img/${b.id}.webp?v=${V}`, poster: (b) => `posters/${b.id}.webp?v=${V}`, open: (i) => { if (L[i] === YOURS) openSend(); else location.hash = L[i].id; } });
+    } catch (e) { console.warn('Showcase:', e); film = null; }
+    if (!film) return flat(); window.__film = film; $('isles').addEventListener('isle-lost', flat);
   }
   if (document.readyState === 'complete') start(); else addEventListener('load', start);
 })();
