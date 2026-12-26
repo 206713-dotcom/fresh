@@ -200,7 +200,7 @@ Step 3. And: a published list of who voted is itself a danger in some countries.
 Five servers shuffle the votes in turn, each re-encrypting them. How many must be honest?
 Step 1. One. Whoever does not know **its** shuffle cannot follow a vote through.
 Step 2. Each must prove that the bag holds the same votes, only shuffled: a proof of a shuffle, perhaps 100 kB for 10 000 votes.
-Step 3. In 2019 Swiss researchers found in the state's postal voting system a mistake exactly here: the proof could be forged, and one could have changed votes without being noticed. The system was taken out of service. It had been examined for years.
+Step 3. In 2019 an international team of researchers found in Swiss Post's online voting system a mistake exactly here: the proof could be forged, and one could have changed votes without being noticed. The system was taken out of service. It had been examined for years.
 ### Worked example 6: counting a sample
 3 million votes, the winner 2% ahead. One counts paper ballots at random until sure. How many?
 Step 1. Roughly $\frac{2\ln(1/\alpha)}{m^2}$ with margin $m=0.02$ and $\alpha=5\%$: $\frac{2\cdot3}{0.0004}=15000$.
