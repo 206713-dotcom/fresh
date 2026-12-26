@@ -1,8 +1,9 @@
-// Fresh Showcase · the hologram: a build's island as a cloud of glowing dust over a projector. The mouse or a finger blows it away and it comes back;
-// the arrows (and scrolling) turn it into the next one. Every speck knows its place in both, and the graphics card works out where it is on the way.
+// Fresh Showcase · the hologram: a build's island as a cloud of glowing dust over a projector. The mouse or a finger blows it away and it comes back.
+// Four builds stand like this (DUST in showcase.js); from one to another the same dust moves over. Every speck knows its place in both, and the graphics
+// card works out where it is on the way. Scrolling down blows it away, on the way to How we made it.
 window.FreshScenes.dust = async (kit) => {
   const { T, F, L, I, ease, clamp } = kit, MANY = kit.small ? 26000 : kit.touch ? 42000 : 64000;
-  const LIST = ['since-1958', 'celestial-atlas', 'krillion', 'practical'].map((id) => L.findIndex((b) => b.id === id)).filter((i) => i >= 0), n = LIST.length;
+  const LIST = ['since-1958', 'celestial-atlas', 'krillion', 'practical'].map((id) => L.findIndex((b) => b.id === id)).filter((i) => i >= 0), n = LIST.length, now = () => Math.max(0, LIST.indexOf(kit.step().build));
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, .5, 80), world = new T.Group(); scene.add(world);
   const ground = kit.ground('#071310', '#0f2f27', 'vec2 q=(v-spot)*vec2(a,1.);float l=length(q*vec2(1.,1.25));c+=vec3(.42,.52,.24)*.42*exp(-l*l*7.);c+=vec3(.9,.95,.6)*.1*exp(-abs(q.y+.27)*22.)*exp(-q.x*q.x*5.);c*=1.-.35*smoothstep(.4,1.2,l);'); scene.add(ground);
 
@@ -44,20 +45,21 @@ c=mix(c,vec3(.45,.6,.36)*(.5+s.y),rise);c=mix(vec3(.55,.68,.42)*(.4+.9*s.x),c,f)
   const beam = new T.Mesh(new T.CylinderGeometry(3.5, 2.85, 5.6, 48, 1, true), new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, uniforms: u, vertexShader: 'varying vec2 v;varying float e;void main(){v=uv;vec4 p=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);e=abs(dot(n,normalize(p.xyz)));gl_Position=projectionMatrix*p;}', fragmentShader: 'varying vec2 v;varying float e;uniform float t,form;void main(){float s=.6+.4*sin(v.x*150.+sin(v.x*40.)*3.+t*.6);gl_FragColor=vec4(vec3(.8,.9,.55)*pow(1.-v.y,1.7)*s*.17*smoothstep(0.,.5,e)*form,1.);}' })); beam.position.y = .62;
   world.add(plate, face, beam); scene.add(new T.HemisphereLight('#cfe6c4', '#0c1a16', .75)); const sun = new T.DirectionalLight('#ffd9b0', .6); sun.position.set(5, 6, 7); scene.add(sun);
 
-  let a = 0, b = 0, m = 1, form = 0, step = 0, away = 0, yaw = .3, last = new T.Vector3(), drop = 0, lean = 0, tilt = 0; const at = new T.Vector3(), plane = new T.Plane(), dir = new T.Vector3(), nor = new T.Vector3(), mod = (v) => ((v % n) + n) % n;
+  let a = 0, b = 0, m = 1, form = 0, busy = false, away = 0, yaw = .3, last = new T.Vector3(), drop = 0, lean = 0, tilt = 0; const at = new T.Vector3(), plane = new T.Plane(), dir = new T.Vector3(), nor = new T.Vector3();
   const wear = () => { const A = kept[a], B = kept[b]; geo.setAttribute('position', A.P); geo.setAttribute('ca', A.C); geo.setAttribute('b', B.P); geo.setAttribute('cb', B.C); };
-  for (let i = 0; i < n; i++) { await kit.breathe(); await specks(i); } wear(); geo.boundingSphere = new T.Sphere(new T.Vector3(), 99);
+  // each one's specks are worked out once, when its step is first opened
+  const get = async (i) => { if (kept[i] || busy) return; busy = true; await specks(i); busy = false; };
+  a = b = now(); await get(b); wear(); geo.boundingSphere = new T.Sphere(new T.Vector3(), 99);
   const meet = () => { camera.getWorldDirection(nor); plane.setFromNormalAndCoplanarPoint(nor, dir.set(0, 0, 0)); if (!kit.aim(camera).intersectPlane(plane, at)) return false; at.y += 2.15; return true; };          // where the pointer is in the figure
-  const want = (p) => mod((p > .52 ? 1 : 0) + step);
   return {
     scene, camera,
     size() { kit.fit(camera, 7.9, 7.6, 15, 0, 0); u.px.value = (kit.small ? 1.75 : 2) * kit.st.R.getPixelRatio() * clamp(kit.free.h / 620, .75, 1.5); },
-    enter(d) { form = 0; m = 1; if (d < 0) step = 0; a = b = want(d < 0 ? 1 : 0); wear(); kit.front(LIST[b]); },
-    turn(d) { step += d < 0 ? -1 : 1; },
+    ready() { const i = now(); get(i); return !!kept[i]; },
+    enter() { form = 0; m = 1; a = b = now(); wear(); },
     frame(p, t, dt) {
       u.t.value = t; form = Math.min(1, form + dt / 2.1); u.form.value = form; m = Math.min(1, m + dt / 1.5); u.m.value = m;
-      if (m === 1 && want(p) !== b) { a = b; b = want(p); m = 0; wear(); u.m.value = 0; kit.front(LIST[b]); }
-      const h = I.held, squeeze = h && !h.far && performance.now() - h.at > 260; away += ((squeeze ? 1 : 0) - away) * (1 - Math.exp(-dt * (squeeze ? 5 : away > .5 ? 2.2 : 1.6))); u.away.value = away < .004 ? 0 : away;
+      const i = now(); if (m === 1 && i !== b) { if (kept[i]) { a = b; b = i; m = 0; wear(); u.m.value = 0; } else get(i); }
+      const h = I.held, squeeze = h && !h.far && performance.now() - h.at > 260, gone = ease(.05, .6, p); away += ((squeeze ? 1 : gone) - away) * (1 - Math.exp(-dt * (squeeze || gone > away ? 5 : away > .5 ? 2.2 : 1.6))); u.away.value = away < .004 ? 0 : away;
       yaw += dt * .22; if (h && h.far) yaw += I.vx * dt * 5; u.yaw.value = yaw; plate.rotation.y = yaw * .35;
       lean += ((I.over ? I.x : 0) - lean) * Math.min(1, dt * 2.5); tilt += ((I.over ? I.y : 0) - tilt) * Math.min(1, dt * 2.5);
       camera.position.set(lean * 1.3, 2.2 + tilt * .7 - p * .5, 15); camera.lookAt(0, .1, 0); camera.updateMatrixWorld(); kit.spot(ground, camera, 0, .3, 0);
@@ -66,6 +68,5 @@ c=mix(c,vec3(.45,.6,.36)*(.5+s.y),rise);c=mix(vec3(.55,.68,.42)*(.4+.9*s.x),c,f)
       if (I.over && meet()) { const far = at.distanceTo(last); if (far > .32) { drop = (drop + 1) % TR; tr[drop].set(at.x, at.y, at.z, Math.min(1, .55 + far * .5)); wi[drop].copy(at).sub(last).clampLength(0, 1.3); last.copy(at); } else if (tr[drop].w < .5 && far < .32 && Math.hypot(at.x, at.y - 2) < 3.2) tr[drop].w = Math.max(tr[drop].w, .5); }
     },
     let(h, tap) { if (tap) away = 1; },
-    tap() { if (!meet() || Math.abs(at.x) > 3.4 || at.y < -.6 || at.y > 5.6) return -1; const i = LIST[b]; setTimeout(() => kit.open(i), 520); return -1; },
   };
 };

@@ -1,5 +1,5 @@
 // Fresh Showcase · the hand: a big hand, modelled here in code, that waves, plays with splinters of glass (each with a true number about Fresh, all of them
-// said in data.js) and then points at the button. It leans towards the mouse, and makes a fist while it is pressed.
+// said in data.js) and points at the words now and then. It leans towards the mouse, makes a fist while it is held, and waves again after a tap.
 window.FreshScenes.hand = async (kit) => {
   const { T, F, L, I, clamp, ease, hash } = kit, builds = L.length - 1;
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, .5, 80);
@@ -47,7 +47,7 @@ vec3 k=mix(vec3(.045,.13,.115),vec3(.2,.43,.33),smoothstep(.12,.72,w));k=mix(k,v
   }
 
   /* the splinters. Every number here is one that data.js says */
-  const FACT = [[String(builds), 'builds so far', '#all'], ['NASA', 'Space Apps|Global Nominee', '#since-1958'], ['114', 'simulations|in Geography', '#geography'], ['0', 'picture files|in Krillion', '#krillion'], ['9', 'islands in|Fresh World', '#world'], ['+1', 'with yours', '#send']], K = FACT.length;
+  const FACT = [[String(builds), 'builds so far'], ['NASA', 'Space Apps|Global Nominee'], ['114', 'simulations|in Geography'], ['0', 'picture files|in Krillion'], ['9', 'islands in|Fresh World'], ['+1', 'with yours']], K = FACT.length;
   const pad = document.createElement('canvas'), cw = kit.small ? 320 : 440, ch = cw * .75; pad.width = cw * 3; pad.height = ch * 3; const g = pad.getContext('2d'); g.textAlign = 'center'; FACT.forEach(([a, b], i) => { const x = (i % 3 + .5) * cw, y = Math.floor(i / 3) * ch, s = cw / 440; g.fillStyle = '#fbf5e2'; g.font = `700 ${(a.length > 3 ? 88 : 150) * s}px "Bodoni Moda", Georgia, serif`; g.fillText(a, x, y + (a.length > 3 ? 160 : 170) * s); g.fillStyle = '#e4eeb2'; g.font = `650 ${33 * s}px system-ui, -apple-system, "Segoe UI", sans-serif`; b.split('|').forEach((l, k) => g.fillText(l, x, y + (212 + k * 36) * s)); }); const tex = new T.CanvasTexture(pad); tex.flipY = false; tex.anisotropy = 4; tex.minFilter = T.LinearMipmapLinearFilter;
   const bits = FACT.map((f, i) => { const r = F.seed(i * 97 + 31), m = 6 + i % 2, ring = Array.from({ length: m }, (_, k) => { const a = (k + (r() - .5) * .62) / m * Math.PI * 2 + i, d = .92 + r() * .22; return [Math.cos(a) * 1.28 * d, Math.sin(a) * 1.0 * d]; }), pos = [], nor = [], uv = [], put = (p, nn, face) => { pos.push(...p); nor.push(...nn); uv.push(p[0] / 2.8 + .5, .5 - p[1] / 2.1, face); }, Z = .07, inn = .93;
     ring.forEach((a, k) => { const b = ring[(k + 1) % m], A = [a[0] * inn, a[1] * inn], C = [b[0] * inn, b[1] * inn], nn = V(b[1] - a[1], a[0] - b[0], 0).normalize(), be = [nn.x * .75, nn.y * .75, .66]; for (const [s, w] of [[1, 1], [-1, 0]]) { const o = s > 0 ? [[0, 0, Z], [...A, Z], [...C, Z]] : [[0, 0, -Z], [...C, -Z], [...A, -Z]]; o.forEach((p) => put(p, [0, 0, s], w)); const h = s > 0 ? [[...A, Z], [...a, 0], [...b, 0], [...A, Z], [...b, 0], [...C, Z]] : [[...C, -Z], [...b, 0], [...a, 0], [...C, -Z], [...a, 0], [...A, -Z]]; h.forEach((p) => put(p, [be[0], be[1], be[2] * s], 2)); } });
@@ -57,27 +57,27 @@ uniform sampler2D map;uniform vec2 cell;uniform float hot,seed;varying vec3 vU,v
 if(vU.z>1.5){k=mix(vec3(.55,.75,.6),vec3(.97,1.,.88),clamp(dot(n,normalize(vec3(-.5,.8,.4)))*.6+.4,0.,1.))+s*.6;o=.95;}else{float c=vU.x*3.1+vU.y*1.7+seed,g=smoothstep(.12,.1,abs(fract(c+n.x*1.5)-.5))*.1;k=mix(vec3(.07,.2,.165),vec3(.14,.34,.27),vU.y+hot*.6)+g+f*.5+s*.35;o=.9;
 if(vU.z>.5&&vU.x>0.&&vU.x<1.&&vU.y>0.&&vU.y<1.){vec4 m=texture2D(map,(cell+vU.xy)/3.);k=mix(k,m.rgb,m.a);}}gl_FragColor=vec4(k,o);}` })); scene.add(mesh); return { mesh, i, hot: 0, x: 0, y: 0, z: 0, s: 1 }; });
 
-  let lx = 0, ly = 0, fist = 0, up = 0, hot = null, out = 0; const ray = new T.Raycaster(), pivot = V(0, 1.5, 0), at = V(0, 0, 0), sees = () => { ray.ray.copy(kit.aim(camera)); const h = ray.intersectObjects(bits.map((b) => b.mesh))[0]; return h ? bits.find((b) => b.mesh === h.object) : null; };
+  let lx = 0, ly = 0, fist = 0, up = 0, secs = 0, hot = null, out = 0; const ray = new T.Raycaster(), pivot = V(0, 1.5, 0), at = V(0, 0, 0), sees = () => { ray.ray.copy(kit.aim(camera)); const h = ray.intersectObjects(bits.map((b) => b.mesh))[0]; return h ? bits.find((b) => b.mesh === h.object) : null; };
   const mixTo = (a, b, k) => { for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) a[i][j] += (b[i][j] - a[i][j]) * k; a[4] += (b[4] - a[4]) * k; for (let j = 0; j < 3; j++) a[5][j] += (b[5][j] - a[5][j]) * k; };
   const goal = JSON.parse(JSON.stringify(POSE.open));
   return {
     scene, camera,
     size() { const tall = kit.free.tall; ground.u.rad.value = (tall ? 3.5 : 3.45) * kit.fit(camera, tall ? 7.9 : 8.9, tall ? 8.6 : 8.2, 17) / kit.st.h; },
-    enter(d) { up = 0; out = 0; fist = 0; },
+    enter() { up = secs = out = fist = 0; },
     let(h, tap) { if (!tap && fist > .4) out = 1; },
-    tap() { const b = sees(); if (b) { const a = document.createElement('a'); a.href = FACT[b.i][2]; document.body.append(a); a.click(); a.remove(); } return -1; },
+    tap() { secs = 0; return -1; },
     frame(p, t, dt) {
       up = Math.min(1, up + dt / 1.5); const rise = 1 - Math.pow(1 - up, 3), h = I.held, squeeze = h && !hot ? 1 : 0; fist += (squeeze - fist) * Math.min(1, dt * (squeeze ? 7 : 11)); out *= Math.exp(-dt * 1.6);
       lx += ((I.over ? I.x - .35 : 0) - lx) * Math.min(1, dt * 3.4); ly += ((I.over ? I.y : 0) - ly) * Math.min(1, dt * 3.4); camera.position.set(0, .3, 17); camera.lookAt(0, .1, 0); camera.updateMatrixWorld(); kit.spot(ground, camera, 0, .25, -2);
-      // hello, then the fingers play, then it points at the button: to the left, or up on an upright screen. The splinters go round in one tilted ring,
+      // hello, then the fingers play, and now and then it points at the words: to the left, or up on an upright screen. The splinters go round in one tilted ring,
       // low in front of the wrist and high behind the fingers
-      const wave = (1 - ease(.2, .34, p)) * ease(.35, .9, up), point = ease(.56, .72, p), play = (1 - wave) * (1 - point), tall = kit.free.tall;
+      secs += dt; const wave = (1 - ease(2.8, 3.6, secs)) * ease(.35, .9, up), turnAt = secs % 13, point = ease(6, 6.8, turnAt) * (1 - ease(9.6, 10.4, turnAt)), play = (1 - wave) * (1 - point), tall = kit.free.tall;
       for (let f = 0; f < 4; f++) for (let k = 0; k < 3; k++) { const s = POSE.soft[f][k], w = Math.max(0, Math.sin(t * 2.1 - f * .75)) * [.34, .62, .4][k]; goal[f][k] = POSE.open[f][k] * wave + (s * .55 + w) * play + POSE.point[f][k] * point; goal[f][k] += (POSE.fist[f][k] - goal[f][k]) * fist; } goal[4] = (POSE.open[4] * wave + POSE.soft[4] * play + POSE.point[4] * point) * (1 - fist) + POSE.fist[4] * fist; for (let k = 0; k < 3; k++) goal[5][k] = (POSE.open[5][k] * wave + (POSE.soft[5][k] + Math.sin(t * 1.5) * .1) * play + POSE.point[5][k] * point) * (1 - fist) + POSE.fist[5][k] * fist;
       mixTo(now, goal, dt ? 1 - Math.exp(-dt * 11) : 1); bend(t);
       const turn = tall ? .12 : 1.28, tz = wave * Math.sin(t * 5.2) * .2 + play * Math.sin(t * .6) * .07 + point * (turn + Math.sin(t * 2.6) * .025), poke = point * (Math.sin(t * 2.6) * .5 + .5) * .22;
       hand.rotation.set(-ly * .3 + point * (tall ? -.1 : 0), lx * .5 - .12 + play * Math.sin(t * .5) * .2 + point * (tall ? .5 : -.35), tz); at.copy(pivot).applyEuler(hand.rotation); const s = tall ? 1.3 : 1.24; hand.scale.setScalar(s); hand.position.set(-at.x * s + point * (tall ? .3 : .9) - poke * (tall ? 0 : 1), -at.y * s - .1 - (1 - rise) * 8 + (tall ? poke : 0) - point * (tall ? .5 : .15), 0);
-      const see = I.over && !h ? sees() : null; if (!h) hot = see; kit.tag(null); document.getElementById('isles').style.cursor = hot ? 'pointer' : '';
-      bits.forEach((b) => { const i = b.i, a = i / K * Math.PI * 2 + t * .13 + p * 3.1, r = ((tall ? 2.75 : 3.3) + out * 2.4) * (1 - fist * .42) * (1.9 - .9 * rise), c = Math.cos(a), z = Math.sin(a); b.hot += ((hot === b ? 1 : 0) - b.hot) * Math.min(1, dt * 9);
+      const see = I.over && !h ? sees() : null; if (!h) hot = see; 
+      bits.forEach((b) => { const i = b.i, a = i / K * Math.PI * 2 + t * .13 + p * 2, r = ((tall ? 2.75 : 3.3) + out * 2.4) * (1 - fist * .42) * (1.9 - .9 * rise), c = Math.cos(a), z = Math.sin(a); b.hot += ((hot === b ? 1 : 0) - b.hot) * Math.min(1, dt * 9);
         const y = -z * (tall ? 3.1 : 2.55) + Math.sin(t * .7 + i) * .12; b.mesh.position.set(c * r, y * (1 - fist * .3) * (1 + out * .5) + .15, z * 2.1 - .3 + b.hot * .8); b.mesh.rotation.set(Math.sin(t * .5 + i * 2) * .16 + fist * Math.sin(t * 9 + i) * .08, -c * .38 + Math.sin(t * .43 + i) * .2, Math.sin(t * .37 + i * 1.4) * .13); b.mesh.scale.setScalar((tall ? .9 : .98) * (1 + .1 * b.hot) * ease(0, .8, up * 1.3 - i * .04)); b.mesh.renderOrder = Math.round(b.mesh.position.z * 10) + 40; b.mesh.material.uniforms.hot.value = b.hot; });
     },
   };

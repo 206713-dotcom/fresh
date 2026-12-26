@@ -1,6 +1,6 @@
-// Fresh Showcase · the front page's picture: its title as big letters in the sky, and every build's island in a ring round them. The ring drifts by itself; a
-// drag spins it, a tap brings an island to the front, Spin lets it choose one. The sky and the panel under it follow the island in front. The words are in
-// index.html too, for everyone who does not see this.
+// Fresh Showcase · the front page's picture: its title as big letters in the sky, and every build's island in a ring round them. The ring drifts by itself, a
+// drag spins it, and a tap on an island goes to that build. The sky takes the colours of the island in front. The words are in index.html too, for everyone
+// who does not see this.
 window.FreshScenes.front = async (kit) => {
   const { T, F, L, I, st, clamp, ease, hash } = kit, N = L.length, TAU = Math.PI * 2, STEP = TAU / N, cam = st.camera, root = new T.Group(); root.visible = false; st.scene.add(root);
 
@@ -33,9 +33,8 @@ window.FreshScenes.front = async (kit) => {
   for (let k = 0; k < 9; k++) { make(order[k]); await kit.rest(); }
 
   /* the ring: `at` is which island is in front, in islands (3.5 is half way from the fourth to the fifth) */
-  let at = 0, v = 0, mode = 'drift', trip = null, from = 0, quiet = 0, near = -1, real = null, told = -2, open = 0, born = 0, lx = 0, ly = 0, hot = -1, fast = 0, beat = false, S = {}; const lean = (x, y) => { cam.position.set(x * 1.5, 2.4 + y * .8, 20); cam.lookAt(x * .2, .1, 0); cam.updateMatrixWorld(); };
+  let at = 0, v = 0, mode = 'drift', trip = null, from = 0, quiet = 0, near = -1, real = null, open = 0, born = 0, lx = 0, ly = 0, hot = -1, fast = 0, beat = false, S = {}; const lean = (x, y) => { cam.position.set(x * 1.5, 2.4 + y * .8, 20); cam.lookAt(x * .2, .1, 0); cam.updateMatrixWorld(); };
   const mod = (n) => ((n % N) + N) % N, wrap = (d) => { d = mod(d); return d > N / 2 ? d - N : d; };
-  function go(i, turns = 0, secs) { const d = wrap(i - at), to = at + d + turns * N * (d < 0 ? -1 : 1); trip = { from: at, to: Math.round(to), t: 0, secs: secs || clamp(.55 + Math.abs(to - at) * .07, .6, 1.6) }; mode = 'trip'; quiet = 0; }
   const pick = () => { let b = -1, k = 1e9; const r = kit.aim(cam), p = new T.Vector3(); for (const o of isles) { if (o.born < 0) continue; p.set(o.x, o.y + .25 * o.s, o.z).sub(r.origin); const s = p.dot(r.direction), q = p.lengthSq() - s * s, R = 2.55 * o.s; if (q < R * R && s < k) { k = s; b = o.i; } } return b; };
   const box = new T.Box3(), hitLetter = () => { const r = kit.aim(cam); for (const q of letters) { box.setFromObject(q.m); if (r.intersectsBox(box)) return q; } return null; };
   // the island in front is swapped for the real one, which moves and throws a shadow
@@ -43,36 +42,35 @@ window.FreshScenes.front = async (kit) => {
 
   return {
     sky: true, words: title,
-    // the ring and the letters are fitted between the bar at the top and the panel at the bottom, whatever the screen
+    // the ring and the letters are fitted between the bar at the top and the question at the bottom, whatever the screen
     size(w, h) {
-      const tall = h > w, foot = document.getElementById('cap').offsetTop || h * .8, H = tall ? 9.6 * h / w : Math.max(10.2, 17.6 * h / w), px = h / H, view = H * w / h, lines = tall ? [[0], [1], [2, 3]] : [[0, 1], [2, 3]];
+      const tall = h > w, foot = document.getElementById('choose').getBoundingClientRect().top - document.getElementById('sky').getBoundingClientRect().top || h * .7, H = tall ? 9.6 * h / w : Math.max(10.2, 17.6 * h / w), px = h / H, view = H * w / h, lines = tall && foot - 64 > w * .85 ? [[0], [1], [2, 3]] : [[0, 1], [2, 3]];
       cam.clearViewOffset(); cam.aspect = w / h; cam.fov = 2 * Math.atan(H / 40) * 180 / Math.PI; cam.updateProjectionMatrix(); lean(0, 0);
       const wide = Math.max(...lines.map((l) => l.reduce((a, k) => a + words[k].w, .23 * (l.length - 1)))), em = Math.min(view * (tall ? .85 : .57) / wide, (foot - 64) * (tall ? .6 : .56) / (lines.length * .84) / px);
       // how high something must stand, at depth z, to be seen y pixels down the screen
       const up = (y, z) => { const v = new T.Vector3(0, 1 - y / h * 2, .5).unproject(cam).sub(cam.position); return cam.position.y + v.y * (z - cam.position.z) / v.z; };
-      const rz = 8, front = up(foot - h * .085, rz), back = up(Math.max(h * .185, 108), -rz); S = { view, em, rz, rx: tall ? 5.7 : clamp(view * .47, 8, 12.5), s: tall ? .32 : .34 * clamp((foot - 64) / 400, .66, 1), mid: (front + back) / 2, tilt: (back - front) / 2, lift: up(64 + (foot - 64) * (tall ? .44 : .385), 0) };
+      const rz = 8, front = up(foot - h * (tall ? .105 : .125), rz), back = up(Math.max(h * .185, 108), -rz); S = { view, em, rz, rx: tall ? 5.7 : clamp(view * .47, 8, 12.5), s: tall ? .32 : .34 * clamp((foot - 64) / 400, .66, 1), mid: (front + back) / 2, tilt: (back - front) / 2, lift: up(64 + (foot - 64) * (tall ? .44 : .385), 0) };
       lay(lines); title.position.y = S.lift; title.scale.setScalar(em); st.sky.material.uniforms.sun.value.set(...(tall ? [1.6, .5] : [.93, .4]));
     },
-    enter() { root.visible = true; st.sky.visible = true; const s = st.sun; s.target.position.set(0, 0, 2); s.position.set(8, 13, 14); Object.assign(s.shadow.camera, { left: -10, right: 10, top: 8, bottom: -8 }); s.shadow.camera.updateProjectionMatrix(); told = -2; quiet = 9; st.look(L[mod(Math.round(at))].sky, true); if (open < 1) open = born = 0; },
+    enter() { root.visible = true; st.sky.visible = true; const s = st.sun; s.target.position.set(0, 0, 2); s.position.set(8, 13, 14); Object.assign(s.shadow.camera, { left: -10, right: 10, top: 8, bottom: -8 }); s.shadow.camera.updateProjectionMatrix(); quiet = 9; mode = 'drift'; trip = null; st.look(L[mod(Math.round(at))].sky, true); if (open < 1) open = born = 0; },
     leave() { root.visible = false; live(null); },
-    press() { from = at; v = 0; if (mode !== 'drift') mode = 'hold'; }, turn(d) { go(mod(Math.round(at) + d)); },
-    spin() { let i; do i = Math.floor(Math.random() * N); while (i === mod(Math.round(at)) || L[i].id === 'yours'); go(i, 2, 4.2); trip.whirl = true; return i; },
+    press() { from = at; v = 0; if (mode !== 'drift') mode = 'hold'; }, 
     let(h, tap) { quiet = 0; if (h.far) { v = clamp(-I.vx * S.view / (S.rx * 1.35 * STEP) * .62, -60, 60); mode = 'free'; } else if (mode === 'hold') mode = 'free'; },
-    tap() { const i = pick(); if (i >= 0) { if (i === mod(Math.round(at))) return i; go(i); return -1; } const q = hitLetter(); if (q) { q.v = 5.5; q.wy = 14; } return -1; },
+    tap() { const i = pick(); if (i >= 0) return i; const q = hitLetter(); if (q) { q.v = 5.5; q.wy = 14; } return -1; },
     frame(p, t, dt) {
       if (made < N && dt && (beat = !beat)) make(order[made]);          // every other frame, so that the entrance stays smooth
       /* which island is in front */
       const h = I.held, was = at; quiet += dt; open = Math.min(1, open + dt / 2.2);
       if (h && h.far) { mode = 'hold'; at = from - h.dx / st.w * S.view / (S.rx * 1.35 * STEP) * .62; quiet = 0; }
-      else if (mode === 'trip') { trip.t = Math.min(1, trip.t + dt / trip.secs); at = trip.from + (trip.to - trip.from) * (1 - Math.pow(1 - trip.t, trip.whirl ? 3.6 : 3)); if (trip.t === 1) { mode = 'rest'; at = trip.to; } }
+      else if (mode === 'trip') { trip.t = Math.min(1, trip.t + dt / trip.secs); at = trip.from + (trip.to - trip.from) * (1 - Math.pow(1 - trip.t, 3)); if (trip.t === 1) { mode = 'rest'; at = trip.to; } }
       else if (mode === 'free') { at += v * dt; v *= Math.exp(-dt * 1.7); if (Math.abs(v) < 2.2) { const to = Math.round(at + v * .22); trip = { from: at, to, t: 0, secs: .7 }; mode = 'trip'; } }
-      else if (mode === 'drift') at += dt * .2 * ease(.8, 1, open); else if (mode === 'rest' && quiet > 25 && !I.over) mode = 'drift';
+      else if (mode === 'drift') at += dt * .2 * ease(.8, 1, open); else if (mode === 'rest' && quiet > 7 && !I.over) mode = 'drift';
       const run = dt ? (at - was) / dt : 0; fast += (clamp(run / 26, -1, 1) - fast) * Math.min(1, dt * 6); const wild = Math.abs(fast);
-      const now = mod(Math.round(at)); if (now !== near) { near = now; st.look(L[near].sky); } if (near !== told && open > .3) { told = near; kit.say.cap(near, Math.abs(run) > 4); }
+      const now = mod(Math.round(at)); if (now !== near) { near = now; st.look(L[near].sky); }
       const calm = Math.abs(run) < 1.2 && open === 1 && isles[near].m; if (!calm && real !== null && real !== near) live(null); else if (calm && real !== near) live(near);
       /* the camera leans after the pointer */
       lx += ((I.over ? I.x : 0) - lx) * Math.min(1, dt * 2.2); ly += ((I.over ? I.y : 0) - ly) * Math.min(1, dt * 2.2); lean(lx, ly);
-      const seen = I.over && !h && wild < .1 ? pick() : -1; hot = seen; kit.tag(seen >= 0 && seen !== near ? L[seen].name : null); if (seen === near && !kit.touch) document.getElementById('isles').style.cursor = 'pointer';
+      const seen = I.over && !h && wild < .1 ? pick() : -1; hot = seen; kit.tag(seen >= 0 ? L[seen].name : null);
       /* the islands */
       for (const o of isles) {
         if (!o.far) { o.g.visible = false; continue; } if (o.born < 0) o.born = t; const age = dt ? clamp((t - o.born) / 1.9) : 1, k = 1 - Math.pow(1 - age, 3), d = wrap(o.i - at), a0 = d * STEP, a = a0 + Math.sin(a0) * .36 - (1 - k) * 3.4, f = Math.exp(-d * d * .9), g = k * (1 + wild * .14);

@@ -1,7 +1,7 @@
-// Fresh Showcase · zero gravity: the builds that aren't study sites, as bendy panels adrift round an astronaut. The mouse pushes them, a drag throws one,
-// a tap opens it, and the switch turns the gravity back on: everything drops, the astronaut too.
+// Fresh Showcase · zero gravity: pictures of the builds that aren't study sites, as bendy panels adrift round an astronaut. The mouse pushes them, a drag
+// throws one, a tap opens it. A tap on the astronaut turns the gravity on: everything drops, the astronaut too. Another tap turns it off again.
 window.FreshScenes.float = async (kit) => {
-  const { T, F, L, I, clamp, hash } = kit, list = L.filter((b) => b.kind !== 'Study sites'), N = list.length, W = 2.55, H = 1.8, FLOOR = -3.6;
+  const { T, F, L, I, clamp, hash } = kit, list = L.filter((b) => b.kind && b.kind !== 'Study sites'), N = list.length, W = 2.55, H = 1.8, FLOOR = -3.6;
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, .5, 80);
   const ground = kit.ground('#e3dfc6', '#f8f2de', 'vec2 q=(v-spot)*vec2(a,1.);c+=vec3(.05,.045,.035)*exp(-dot(q,q)*5.);c=mix(c,vec3(.965,.78,.6),.3*exp(-dot(q-vec2(.42,.3),q-vec2(.42,.3))*7.));c=mix(c,vec3(.78,.87,.62),.34*exp(-dot(q-vec2(-.42,-.3),q-vec2(-.42,-.3))*6.));'); scene.add(ground);
 
@@ -26,7 +26,7 @@ window.FreshScenes.float = async (kit) => {
   const POSE = { a0: [[-.5, -1.25], [.1, -.55]], b0: [-.75, -.35], a1: [[-.95, 1.5], [.25, .5]], b1: [-.95, -.3], l0: [[-.75, -.2], [-1.5, -.24]], k0: [1.15, .25], l1: [[.15, .22], [-1.38, .3]], k1: [.75, .1], tilt: [-.12, -.22], nod: [-.08, .32] };
 
   /* the panels: one sheet of pictures, one mesh */
-  const cw = kit.small ? 384 : 512, ch = Math.round(cw * H / W), art = kit.sheet(list, cw, ch, 4, (g, b, w, h, img) => { kit.sky(g, b, w, h); const s = w / 512; if (img) kit.cover(g, img, 0, 0, w, h - 64 * s, b.id === 'yours' || b.shot === false ? 0 : .05); g.fillStyle = b.sky[2]; g.fillRect(0, h - 66 * s, w, 66 * s); g.fillStyle = '#f6efd8'; let f = 38; do g.font = `700 ${f * s}px "Bodoni Moda", Georgia, serif`; while (g.measureText(b.name).width > w - 40 * s && --f > 18); g.textBaseline = 'middle'; g.fillText(b.name, 22 * s, h - 32 * s); });
+  const cw = kit.small ? 384 : 512, ch = Math.round(cw * H / W), art = kit.sheet(list, cw, ch, 4, (g, b, w, h, img) => { kit.sky(g, b, w, h); if (img) kit.cover(g, img, 0, 0, w, h, b.id === 'yours' || b.shot === false ? 0 : .05); });
   const geo = new T.InstancedBufferGeometry(), flat = new T.PlaneGeometry(1, 1, 16, 10), A = (n) => { const a = new T.InstancedBufferAttribute(new Float32Array(N * n), n); a.setUsage(T.DynamicDrawUsage); return a; }; geo.index = flat.index; geo.setAttribute('position', flat.attributes.position); geo.setAttribute('uv', flat.attributes.uv);
   const at = A(4), quat = A(4), bend = A(4); geo.setAttribute('at', at); geo.setAttribute('quat', quat); geo.setAttribute('bend', bend); geo.instanceCount = N;
   const cards = new T.Mesh(geo, new T.ShaderMaterial({ side: T.DoubleSide, alphaToCoverage: true, uniforms: { map: { value: art.tex }, sun: { value: sun.position.clone().normalize() } }, vertexShader: `
@@ -53,14 +53,15 @@ vec3 s=normalize((viewMatrix*vec4(sun,0.)).xyz),e=normalize(-vP);float l=max(0.,
   return {
     scene, camera,
     size() { kit.fit(camera, kit.free.tall ? 8.1 : 9.5, kit.free.tall ? 9 : 8.6, 17); },
-    enter() { reset(3.2); heavy = false; me.y = 6; me.vy = -2; me.g = 0; const s = document.getElementById('gravity'); if (s) s.setAttribute('aria-checked', 'true'); },
-    pull() { heavy = !heavy; if (!heavy) { me.vy = 3.6; me.turn = .9; P.forEach((c, i) => { c.vy = 3 + hash(i + 2) * 3; c.wx += hash(i) * 3 - 1.5; c.wz += hash(i + 4) * 2 - 1; }); } return heavy; },
+    enter() { reset(3.2); heavy = false; me.y = 6; me.vy = -2; me.g = 0; },
+    // on and off
+    pull() { heavy = !heavy; me.spin = heavy ? 2 : 7; if (!heavy) { me.vy = 3.6; me.turn = .9; P.forEach((c, i) => { c.vy = 3 + hash(i + 2) * 3; c.wx += hash(i) * 3 - 1.5; c.wz += hash(i + 4) * 2 - 1; }); } },
     press() { const i = under_(kit.aim(camera)); if (i >= 0) { const c = P[i]; held = { c, d: v.set(c.x, c.y, c.z).sub(camera.position).dot(camera.getWorldDirection(nor)) }; } },
     let() { held = null; },
-    tap() { const ray = kit.aim(camera), i = under_(ray); if (i >= 0) return L.indexOf(list[i]); v.copy(man.position).sub(ray.origin); const s = v.dot(ray.direction); if (v.lengthSq() - s * s < 2.6) { me.spin = 7; if (heavy) me.vy = 5; } return -1; },
+    tap() { const ray = kit.aim(camera), i = under_(ray); if (i >= 0) return L.indexOf(list[i]); v.copy(man.position).sub(ray.origin); const s = v.dot(ray.direction); if (v.lengthSq() - s * s < 2.6) this.pull(); return -1; },
     frame(p, t, dt) {
       dt = Math.min(dt, 1 / 24); camx += ((I.over ? I.x : 0) - camx) * Math.min(1, dt * 2.4); camy += ((I.over ? I.y : 0) - camy) * Math.min(1, dt * 2.4);
-      const yaw = (p - .5) * .5 + camx * .13; camera.position.set(Math.sin(yaw) * 17, .9 + camy * .6 + (heavy ? .7 : 0), Math.cos(yaw) * 17); camera.lookAt(0, -.05, 0); camera.updateMatrixWorld(); kit.spot(ground, camera, 0, 0, 0);
+      const yaw = p * .5 - .12 + camx * .13; camera.position.set(Math.sin(yaw) * 17, .9 + camy * .6 + (heavy ? .7 : 0), Math.cos(yaw) * 17); camera.lookAt(0, -.05, 0); camera.updateMatrixWorld(); kit.spot(ground, camera, 0, 0, 0);
       const ray = kit.aim(camera); hot = I.over && !held && !heavy ? under_(ray) : I.over && !held ? under_(ray) : -1; const rush = Math.hypot(I.vx, I.vy), scroll = dt ? (p - lastp) / dt : 0; lastp = p;
       P.forEach((c, i) => {
         const mine = held && held.c === c, h = home(i, t, p); let ax, ay, az, tx, ty, tz;

@@ -1,21 +1,18 @@
-// Fresh Showcase · the islands: one build's island in front with the next ones behind it, and what the page's scrolling, the mouse and a finger do to them.
-// Everything is one number, `want`: a place along the line of builds. Scrolling, dragging and the arrows only move that number; the picture
-// follows it. Between two whole numbers the front island is in pieces: its blocks (blocks.js) are on their way to being the next one.
+// Fresh Showcase · a build's own island: its blocks (blocks.js) fall out of the sky and build it, with the next islands behind it. The mouse or a tap knocks
+// blocks loose, a drag turns it round, and press and hold takes it apart. So does scrolling down, on the way to How we made it.
 window.FreshScenes.sky = async (kit) => {
   if (!window.FreshBlocks) await kit.load('scenes/blocks.js?v=3');
-  const { F, T, L, st, clamp, ease, say, touch, small } = kit, $ = (id) => document.getElementById(id), hero = $('sky'), cv = $('isles'), N = L.length;
-  const STOPS = [0, 0, .6, 1.2, 1.8], LAST = STOPS.length - 2;          // where each build stands along the page, in screens; index.html's track is a little longer (`long` in showcase.js)
-  const WAYS = [4, 0, 3, 1, 2];                         // how the blocks travel (way() in blocks.js), in turn
+  const { F, T, L, st, clamp, ease, touch, small } = kit, $ = (id) => document.getElementById(id), hero = $('sky'), cv = $('isles'), N = L.length;
+  const WAYS = [4, 0, 3, 1, 2];                         // how the blocks travel (way() in blocks.js) when one island turns into another
   const root = new T.Group(); root.visible = false; st.scene.add(root); const X = FreshBlocks(st, small ? 1450 : touch ? 2100 : 2600), U = X.uni, mod = (n) => ((n % N) + N) % N;
 
   // where each island stands, by its place in the queue (0 is in front): across the free part of the screen and up it (-1 to 1), and how far away
   const WIDE = [[0, .02, -.12, 18.5], [1, .74, .3, 31], [2, -.44, .42, 40], [3, .16, .56, 50], [4, .84, .62, 60], [5, -.3, .68, 72], [6, .46, .72, 86]];
-  // (on an upright screen the front one is fitted between the words and the row, whatever their height: see room)
+  // (on an upright screen the front one is fitted under the words, whatever their height: see room)
   const TALL = [[0, 0, -.2, 21], [1, .66, .0, 50], [2, -.68, .02, 56], [3, .2, .1, 76], [4, -.3, .12, 92], [5, .84, .13, 104]], BACK = TALL.map((k) => k[2]);
-  let tall = false, side = .6, n = 0, clock = st.time, gap = null, goal = null, aim = [0, 0], lean = [0, 0];
-  function room(tan, dt) {
-    if (n % 10 === 1 || !gap || !dt) { const r = hero.getBoundingClientRect(), w = [...$('say').children].find((x) => !x.hidden).getBoundingClientRect(); goal = [(w.bottom - r.top + 8) / r.height, ($('acts').getBoundingClientRect().top - r.top - 6) / r.height]; if (!gap || !dt) gap = goal; }
-    const k = Math.min(1, dt * 5); gap = [gap[0] + (goal[0] - gap[0]) * k, gap[1] + (goal[1] - gap[1]) * k];
+  let tall = false, side = .6, n = 0, clock = st.time, gap = null, aim = [0, 0], lean = [0, 0];
+  function room(tan) {
+    if (n % 10 === 1 || !gap) { const r = hero.getBoundingClientRect(); gap = [($('say').getBoundingClientRect().bottom - r.top + 8) / r.height, 1 - 26 / r.height]; }
     const D = clamp(7.4 / (2 * tan * Math.max(.1, gap[1] - gap[0])), 21, 38); TALL[0][3] = D; TALL[0][2] = 1 - gap[0] - gap[1] + .1 / (tan * D);
     for (let q = 1; q < TALL.length; q++) TALL[q][2] = BACK[q] + Math.min(0, .7 - 2 * gap[0]);
   }
@@ -26,33 +23,11 @@ window.FreshScenes.sky = async (kit) => {
   function cells(o) { if (!o.cells) { const g = o.m.group; o.g.remove(g); o.m.tick(clock + o.i * 3); o.cells = X.cells(g); o.g.add(g); kept.set(o.i, o.cells); } return o.cells; }
   function tidy() { if (made.size < 15) return; const old = [...made.values()].sort((a, b) => a.used - b.used)[0]; if (old.used > n - 60) return; root.remove(old.g); X.free(old); made.delete(old.i); }
 
-  /* the line of builds. `at` is what the picture shows: standing at a (b is null), or v of the way from a to b */
-  let mine = false, shift = 0, pull = 0, at = { a: 0, b: null, v: 0 }, x = 0, moved = 0, chosen = 0, said = '', opened = 0;
-  let settled = null;
-  const along = () => { const now = kit.along(); if (Math.abs(now - x) > .002) { x = now; moved = clock; } return x; };
-  function scrolled() {                                   // -> the same as a place in the line: 0 to LAST
-    let k = 1; while (k < STOPS.length && STOPS[k] <= x) k++; if (k === 1) return 0; if (k === STOPS.length) return LAST;
-    const from = STOPS[k - 1], to = STOPS[k], r = k - 2 + clamp(((x - from) / (to - from) - .14) / .72);
-    // left half way, it goes on to the nearest build by itself, and stays there until the scroll has caught up or turns back
-    if (clock - moved > .45) { if (!settled || settled.x !== x) settled = { x, r: Math.round(r), on: Math.round(r) >= r }; return settled.r; }
-    if (settled && (settled.on ? r < settled.r && x > settled.x - .04 : r > settled.r && x < settled.x + .04)) return settled.r;
-    settled = null; return r;
-  }
-  let want = 0;
+  /* which build is in front: `want`. `at` is what the picture shows: standing at a (b is null), or v of the way from a to b (from the sky, with rain) */
+  let mine = false, at = { a: 0, b: null, v: 0 }, want = 0, opened = 0, yaw = 0, turn = 0, apart = 0;
   function follow(dt) {
-    const r = scrolled(); want = shift + r - pull; const t = clock;
-    if (at.b === null) { const p = at.a, d = want - p; if (Math.abs(d) > .0004) {
-      if (Math.abs(d) <= 1.0004) at = d > 0 ? { a: p, b: p + 1, v: 0, step: true } : { a: p - 1, b: p, v: 1, step: true };
-      else at = { a: p, b: Math.round(want), v: 0 }; } }
-    if (at.b !== null) {
-      if (!at.step && !at.rain && at.v < .12) at.b = Math.round(want);      // still time to change its mind
-      const goal = at.rain ? 1 : at.step ? clamp(want - at.a) : at.b === at.a ? 0 : 1, d = goal - at.v, most = dt * (at.rain ? .5 : t - chosen < 1.8 || !at.step ? .85 : 2.1);
-      at.v = Math.abs(d) < .002 ? goal : at.v + clamp(d * (1 - Math.exp(-dt * 11)), -most, most);
-      if (at.v === goal && goal === 1) at = { a: at.b, b: null, v: 0 }; else if (at.v === goal && goal === 0) at = { a: at.a, b: null, v: 0 };
-    }
-    // the words, the sky and the row follow the nearest build
-    const i = mod(Math.round(want)); if (i !== said) { said = i; st.look(L[i].sky); say.front(i); }
-    const fly = at.b !== null && !at.rain && at.v > .1 && at.v < .84; if (fly !== follow.fly) { follow.fly = fly; $('say').classList.toggle('is-fly', fly); }
+    if (at.b === null) { if (at.a !== want) { at = { a: at.a, b: want, v: 0 }; yaw = turn = 0; } return; }
+    const most = dt * (at.rain ? .5 : .85), d = 1 - at.v; at.v = d < .002 ? 1 : at.v + Math.min(most, d * (1 - Math.exp(-dt * 11))); if (at.v === 1) at = { a: at.b, b: null, v: 0 };
   }
 
   /* knocking blocks loose: under the mouse and a little behind it, in a wave from a tap, or all of them while the island is held */
@@ -70,7 +45,7 @@ window.FreshScenes.sky = async (kit) => {
       if (last.distanceTo(hit) > .55) { last.copy(hit); drop = drop % 4 + 1; tr[drop].set(hit.x, hit.y, hit.z, Math.min(1, tr[0].w)); } }
     tr[0].w += ((found ? .95 : 0) - tr[0].w) * (1 - Math.exp(-dt * (found ? 9 : 6))); for (let k = 1; k < 5; k++) tr[k].w = Math.max(0, tr[k].w - dt * 1.15);
     if (waveT >= 0) { waveT += dt / 1.15; if (waveT > 1) waveT = -1; S.wave.value.w = waveT; }
-    const squeeze = on && held && !held.gone && clock - held.t > .24; hold += ((squeeze ? 1 : 0) - hold) * (1 - Math.exp(-dt * (squeeze ? 2.6 : 9))); if (hold < .01 && !squeeze) hold = 0; S.hold.value = hold;
+    const squeeze = on && held && !held.gone && clock - held.t > .24, to = squeeze ? 1 : on ? apart : 0; hold += (to - hold) * (1 - Math.exp(-dt * (squeeze ? 2.6 : 9))); if (hold < .01 && !to) hold = 0; S.hold.value = hold;
     return on && (tr.some((v) => v.w > .1) || waveT >= 0 || hold > 0);
   }
 
@@ -83,38 +58,23 @@ window.FreshScenes.sky = async (kit) => {
   function put(i, d, open, size, t, dt) {
     const o = isle(i), [D, across] = stand(d), rise = 1 - Math.pow(1 - clamp(open * 1.5 - Math.min(d, 6) * .08), 3), g = o.g; g.visible = true;
     v3.y -= (1 - rise) * D * .42; v3.applyMatrix4(st.camera.matrixWorld);
-    g.position.set(v3.x, v3.y - .6 + Math.sin(t * .7 + i * 1.9) * .1, v3.z); g.scale.setScalar((.55 + .45 * rise) * Math.max(.001, size)); g.rotation.y = .32 - across * .5 + Math.sin(t * .22 + i) * .12; g.updateMatrixWorld();
+    g.position.set(v3.x, v3.y - .6 + Math.sin(t * .7 + i * 1.9) * .1, v3.z); g.scale.setScalar((.55 + .45 * rise) * Math.max(.001, size)); g.rotation.y = .32 - across * .5 + Math.sin(t * .22 + i) * .12 + (d ? 0 : yaw); g.updateMatrixWorld();
     if (d < 1.6 || !dt || (n + i) % 3 === 0) o.m.tick(t + i * 3);       // far islands move at a third of the rate: nobody can tell
     const cast = d < .7; if (cast !== o.cast) { o.cast = cast; g.traverse((m) => { if (m.isMesh && m.material.isMeshLambertMaterial) m.castShadow = cast; }); }
     return o;
   }
   function place(t, dt) {
-    clock = t; n++; if (dt) { lean[0] += (aim[0] * over - lean[0]) * dt * 2; lean[1] += (aim[1] * over - lean[1]) * dt * 2; opened = Math.min(1, opened + dt / 1.6); follow(dt); }
-    const c = st.camera; c.position.set(lean[0] * .7, 3.4 + lean[1] * .3, 18.5); c.lookAt(lean[0] * .15, .4, 0); c.updateMatrixWorld(); tan = Math.tan(c.fov * Math.PI / 360); if (tall) room(tan, dt);
+    clock = t; n++; if (dt) { lean[0] += (aim[0] * over - lean[0]) * dt * 2; lean[1] += (aim[1] * over - lean[1]) * dt * 2; opened = Math.min(1, opened + dt / 1.6); follow(dt); if (held && held.gone) turn = held.v / Math.max(dt, .008); else { yaw += turn * dt; turn *= Math.exp(-dt * 2.4); } if (held) held.v = 0; }
+    const c = st.camera; c.position.set(lean[0] * .7, 3.4 + lean[1] * .3, 18.5); c.lookAt(lean[0] * .15, .4, 0); c.updateMatrixWorld(); tan = Math.tan(c.fov * Math.PI / 360); if (tall) room(tan);
     const { a, b, v } = at, D0 = (tall ? TALL : WIDE).length - 1, seen = new Set(); let built = 0;
     // the ones in front
     const A = !at.rain && (b === null || v < .3) ? put(mod(a), 0, 1, 1, t, dt) : null, B = b !== null ? put(mod(b), 0, 1, 1, t, dt) : null; if (A) seen.add(A.i); if (B) { seen.add(B.i); U.mB.value.copy(B.g.matrixWorld); }
     seen.add(mod(a));
-    // the queue behind them. From one build to the next it moves up by one, and the first of it fades away as its blocks reach the front;
-    // for a jump along the row it sinks out of the way
-    const jump = b !== null && !at.step && !at.rain, from = b === null || at.step || at.rain || v < .5 ? (at.rain ? b : a) : b, part = at.step ? v : 0;
-    const open = jump ? (v < .5 ? 1 - ease(0, .42, v) : ease(.5, 1, v)) : opened;
-    if (open > 0) for (let q = 1; q <= D0 + 1; q++) {
-      const i = mod(from + q), first = q === 1 && part > 0, d = first ? 1 : q - part, size = Math.min(1, (D0 + 1 - d) * 1.6) * (first ? 1 - ease(0, .34, part) : 1); if (d >= D0 + .98 || size <= .01 || (seen.has(i) && !first)) continue;
-      if (!made.has(i) && dt && d > .6) { if (built) continue; built++; }
-      const o = put(i, d, open, size, t, dt); seen.add(i); o.back = first ? n : 0; if (!first) name(q, i, open * (1 - part * 3));
-    }
-    for (const c of chips) if (c.n !== n && c.on) { c.on = false; c.e.classList.remove('is-on'); }
-    blocks(A, B, t, dt); if (dt && b === null && n % 14 === 0 && clock - moved > .5) chore();
+    // the queue behind them. When the island in front changes, it sinks out of the way and comes up again
+    const from = b === null || (!at.rain && v < .5) ? a : b, open = b === null || at.rain ? opened : v < .5 ? 1 - ease(0, .42, v) : ease(.5, 1, v);
+    if (open > 0) for (let q = 1; q <= D0; q++) { const i = mod(from + q); if (seen.has(i)) continue; if (!made.has(i) && dt) { if (built) continue; built++; } put(i, q, open, 1, t, dt); seen.add(i); }
+    blocks(A, B, t, dt);
     made.forEach((o) => { if (!seen.has(o.i) || (b !== null && o.i === mod(a) && !A && o !== B)) o.g.visible = false; }); if (n % 30 === 0) tidy();
-  }
-  // the islands behind have their names under them, and each name is a button that brings its island here
-  const chips = [1, 2, 4].map((q) => { const e = document.createElement('button'); e.type = 'button'; e.className = 'sc-name'; e.onclick = () => go(e.i); $('names').append(e); return { q, e }; });
-  function name(q, i, open) { const c = !tall && st.h > 560 && chips.find((k) => k.q === q); if (!c) return; c.n = n; if (c.i !== i) { c.i = c.e.i = i; c.e.textContent = L[i].name; c.w = c.e.offsetWidth; }
-    const show = open > .9; if (show !== c.on) { c.on = show; c.e.classList.toggle('is-on', show); } if (!show) return; v3.copy(made.get(i).g.position); v3.y -= 3.1; v3.project(st.camera); c.e.style.transform = `translate(${clamp((v3.x + 1) / 2 * st.w - c.w / 2, 12, st.w - c.w - 12).toFixed(1)}px,${((1 - v3.y) / 2 * st.h).toFixed(1)}px)`; }
-  // while nothing happens: get the next islands ready, one small thing at a time, so that no frame has to wait for them
-  function chore() {
-    for (const d of [1, 2, -1, 3, 4, 5, 6]) { const i = mod(at.a + d); if (kept.has(i) && (made.has(i) || made.size > 12)) continue; const o = isle(i); if (!o.cells) cells(o); return; }
   }
   function blocks(A, B, t, dt) {
     const { a, b, v } = at; let on = false; U.t.value = t; U.eye.value.copy(st.camera.position);
@@ -126,42 +86,33 @@ window.FreshScenes.sky = async (kit) => {
       const cb = cells(ob), ca = at.rain ? at.rain === true ? at.rain = X.rain(cb) : at.rain : cells(oa); X.set(ca, cb);
       U.mA.value.copy(at.rain ? U.mB.value : oa.g.matrixWorld);
       if (A) X.loosen(A, 0); const c = L[mod(b)].sky; U.warm.value.set(c[0]); U.warm2.value.set(c[1]).offsetHSL(0, .12, .26);
-      if (v < .34 && ob.back === n) X.tighten(ob); else if (v < .69) ob.g.visible = false; else X.loosen(ob, 1);
+      if (v < .69) ob.g.visible = false; else X.loosen(ob, 1);
       ray.setFromCamera({ x: aim[0], y: aim[1] }, st.camera); const r = ray.ray.direction; U.ray.value.set(r.x, r.y, r.z, over ? 1 : 0);
     }
     X.mesh.visible = on; made.forEach((o) => { if (o.loose && o !== A && o !== B) X.tighten(o); });
   }
 
-  /* the mouse and fingers: move to stir, drag to turn, tap the front island for its card, tap another to bring it here, press and hold to take it apart */
+  /* the mouse and fingers: move to stir, tap for a wave through the blocks, drag to turn it round, press and hold to take it apart */
   const point = (e) => { const r = cv.getBoundingClientRect(); aim = [(e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2]; over = true; };
   hero.addEventListener('pointermove', (e) => { if (mine && (e.pointerType === 'mouse' || held)) point(e); }, { passive: true });
   hero.addEventListener('pointerleave', () => { over = false; });
-  cv.addEventListener('pointerdown', (e) => { if (e.button || !mine) return; point(e); held = { x: e.clientX, y: e.clientY, last: e.clientX, v: 0, t: clock, at: e.timeStamp, gone: false }; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', (e) => { if (!held) return; const w = cv.clientWidth, dx = e.clientX - held.x; held.v = held.v * .6 + (e.clientX - held.last) * .4; held.last = e.clientX; if (Math.hypot(dx, e.clientY - held.y) > 8) held.gone = true; if (!held.gone) return;
-    if (hold < .3) { pull = clamp(dx / Math.min(w * .42, 460), -1, 1); } });
+  cv.addEventListener('pointerdown', (e) => { if (e.button || !mine) return; point(e); held = { x: e.clientX, y: e.clientY, last: e.clientX, v: 0, t: clock, at: e.timeStamp, gone: false }; turn = 0; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', (e) => { if (!held) return; const d = (e.clientX - held.last) / cv.clientWidth * 7; held.last = e.clientX; if (Math.hypot(e.clientX - held.x, e.clientY - held.y) > 8) held.gone = true; if (held.gone && hold < .3) { yaw += d; held.v += d; } });
   const letGo = (e) => {
-    if (!held) return; const h = held; held = null; if (e.pointerType !== 'mouse') over = false;
-    if (h.gone) { const p = e.type === 'pointercancel' ? 0 : pull + clamp(h.v * .03, -.6, .6); pull = 0; if (Math.abs(p) > .3) move(p > 0 ? -1 : 1); return; }
-    if (e.type !== 'pointerup') return; if (e.timeStamp - h.at > 400) { wave(null); return; }
-    ray.setFromCamera({ x: aim[0], y: aim[1] }, st.camera); const w = ray.intersectObjects([...made.values()].filter((o) => o.g.visible).map((o) => o.g), true)[0]; if (!w || at.b !== null) return;
-    const i = w.object.userData.i; if (i !== mod(at.a)) return go(i); wave(made.get(i).g.worldToLocal(w.point.clone())); setTimeout(() => say.open(i), 420);
+    if (!held) return; const h = held; held = null; if (e.pointerType !== 'mouse') over = false; if (h.gone) { turn = clamp(turn, -5, 5); return; } turn = 0; if (e.type !== 'pointerup' || at.b !== null) return; if (e.timeStamp - h.at > 400) { wave(null); return; }
+    ray.setFromCamera({ x: aim[0], y: aim[1] }, st.camera); const o = made.get(mod(at.a)), w = ray.intersectObject(o.g, true)[0]; if (w) wave(o.g.worldToLocal(w.point.clone()));
   };
   cv.addEventListener('pointerup', letGo); cv.addEventListener('pointercancel', letGo); cv.addEventListener('contextmenu', (e) => { if (touch) e.preventDefault(); });
 
-  /* picking: one step along, or straight to a build */
-  function move(d) { chosen = clock; shift += d; }
-  function go(i, step) { const cur = mod(Math.round(want)), d = step || mod(i - cur + Math.floor(N / 2)) - Math.floor(N / 2); if (d) move(d); else wave(null); }
-
-  // the first builds are made ready before anything moves, a piece at a time, so the page stays free
-  shift = say.now(); for (let i = 0; i < 6; i++) { cells(isle(mod(shift + i))); await kit.rest(); } X.warm(made.get(mod(shift))); await kit.breathe();
-  const here = () => { along(); const r = Math.round(scrolled()); at = { a: shift + r, b: null, v: 0 }; want = shift + r; return r; };
-  new IntersectionObserver((e) => { if (e[e.length - 1].isIntersecting && mine && !at.rain) here(); }).observe(hero);
+  // the build on the page, and the ones behind it, are made ready before the curtain opens
+  const now = () => { const b = kit.step().build; return b === undefined ? 0 : b; };
+  want = now(); cells(isle(want)); await kit.rest(); for (let i = 1; i < 6; i++) { isle(mod(want + i)); await kit.rest(); } X.warm(made.get(want)); await kit.breathe();
   return {
-    sky: true, go, turn: (d) => move(d), pose: (o) => { at = o; }, info: () => ({ at: { ...at, rain: !!at.rain }, x, want, said, made: made.size }),
+    sky: true,
     size(w, h) { tall = w < 761 || h > w; const c = st.camera; c.fov = tall ? clamp(2 * Math.atan(3.15 / 21 / (w / h)) * 57.3, 28, 50) : 31; side = tall ? 1 : .6; gap = null; if (tall) c.setViewOffset(w, h, 0, 0, w, h); else c.setViewOffset(w, h, -w * .2, h * .02, w, h); c.updateProjectionMatrix(); },
-    // its turn: the first island falls into place, block by block
-    enter() { mine = root.visible = true; st.sky.material.uniforms.sun.value.set(.93, .4); clock = moved = st.time; opened = 0; pull = 0; held = null; said = ''; follow.fly = null; const s = st.sun; s.position.set(8, 13, 12); s.target.position.set(0, 0, 0); Object.assign(s.shadow.camera, { left: -5.5, right: 5.5, top: 5.5, bottom: -5.5 }); s.shadow.camera.updateProjectionMatrix(); if (here()) opened = 1; else at = { a: shift, b: shift, v: 0, rain: true }; st.look(L[mod(want)].sky, true); },
-    leave() { mine = over = root.visible = X.mesh.visible = false; held = null; cv.style.cursor = ''; $('say').classList.remove('is-fly'); for (const c of chips) { c.on = false; c.e.classList.remove('is-on'); } },
-    frame: (p, t, dt) => place(t, dt),
+    step() { want = now(); st.look(L[want].sky); },
+    enter() { mine = root.visible = true; st.sky.visible = true; st.sky.material.uniforms.sun.value.set(.93, .4); clock = st.time; opened = yaw = turn = hold = 0; held = null; const s = st.sun; s.position.set(8, 13, 12); s.target.position.set(0, 0, 0); Object.assign(s.shadow.camera, { left: -5.5, right: 5.5, top: 5.5, bottom: -5.5 }); s.shadow.camera.updateProjectionMatrix(); want = now(); at = { a: want, b: want, v: 0, rain: true }; st.look(L[want].sky, true); },
+    leave() { mine = over = root.visible = X.mesh.visible = false; held = null; cv.style.cursor = ''; },
+    frame(p, t, dt) { apart = ease(.06, .5, p); place(t, dt); },
   };
 };

@@ -4,68 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Showcase | Fresh</title>
-<meta name="description" content="Games, space worlds, 3D labs and study sites, all built with AI by students at GIS. Spin the islands, open any of them, see how it was made, and send in your own.">
+<meta name="description" content="Games, space worlds, 3D labs and study sites, all built with AI by students at GIS. Choose play, study or make, pick one, and open it. Or send in your own.">
 <meta name="theme-color" content="#070a1c">
 <link rel="canonical" href="https://gisfresh.me/showcase/">
 <link rel="icon" href="../fresh.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/home/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../gis-points.css?v=9">
 <link rel="stylesheet" href="../community/look.css?v=4">
-<link rel="stylesheet" href="showcase.css?v=5">
+<link rel="stylesheet" href="showcase.css?v=6">
 <script src="../gis-points.js?v=25"></script>
 <script src="../fresh-lite.js?v=1"></script>
 <script>if (window.WebGL2RenderingContext && CSS.supports('height', '100svh') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('sc-film')</script>
 </head>
 <body class="fc">
 <main id="main">
-<div class="sc-track">
 <section class="fc-hero sc-hero" id="sky" aria-label="The Fresh Showcase">
   <div class="sc-still" id="still" aria-hidden="true"></div>
   <canvas id="isles" aria-hidden="true"></canvas>
   <h1 class="sc-title" id="title">Look what <em>we made.</em></h1>
-  <div class="fc-wrap">
+  <div class="fc-wrap sc-in">
     <div class="sc-say" id="say" hidden>
-      <div id="pick" aria-live="polite" hidden>
-        <p class="sc-win" id="p-win" hidden></p>
-        <h2 id="p-name"></h2>
-        <p class="fc-lede" id="p-line"></p>
-        <div class="fc-row"><a class="fc-btn" id="p-open" href="#">Open it</a><a class="fc-btn is-quiet" id="p-how" href="#">How we made it</a><span class="sc-swap"><button type="button" id="p-prev" aria-label="The one before">‹</button><button type="button" id="p-next" aria-label="The next one">›</button></span></div>
-      </div>
-      <div id="act" hidden>
-        <h2 id="act-h"></h2>
-        <p class="fc-lede" id="act-p"></p>
-        <div class="fc-row" id="act-row"></div>
-      </div>
+      <p class="sc-win" id="win" hidden></p>
+      <h2 id="ask" tabindex="-1"></h2>
+      <p class="fc-lede" id="line"></p>
+      <a class="fc-btn" id="open" href="#" hidden>Open it</a>
     </div>
+    <nav class="sc-choose" id="choose" aria-label="Choose">
+      <p class="sc-q" id="question">What do you want to do?</p>
+      <ul class="sc-picks" id="picks"></ul>
+      <a class="sc-see" id="see" href="#all"></a>
+    </nav>
   </div>
-  <div class="sc-cap" id="cap" role="group" aria-label="The island in front">
-    <button type="button" class="sc-arrow" id="c-prev" aria-label="Island before">‹</button>
-    <p><b id="c-name"></b><span id="c-line"></span></p>
-    <a class="fc-btn" id="c-open" href="#">Open it</a><button type="button" class="fc-btn is-quiet" id="c-spin">Spin</button>
-    <button type="button" class="sc-arrow" id="c-next" aria-label="Next island">›</button>
-  </div>
-  <div class="sc-names" id="names"></div>
-  <nav class="sc-acts" id="acts" aria-label="Pages of the Showcase"></nav>
   <span class="sc-tag" id="tag" aria-hidden="true" hidden></span>
 </section>
-</div>
-<section class="fc-sec sc-dir" id="all" aria-labelledby="all-title">
+<section class="fc-sec sc-how" id="how" aria-labelledby="how-title" hidden>
   <div class="fc-wrap">
-    <div class="sc-top"><h2 id="all-title">All of it, right here</h2><input id="find" type="search" placeholder="Find one" aria-label="Find a build" autocomplete="off" enterkeyhint="search"></div>
-    <ul class="sc-grid" id="play-links"></ul>
-    <ul class="sc-grid" id="study-links"></ul>
-    <p class="sc-none" id="none" role="status" hidden></p>
-    <noscript><p>The list needs JavaScript. Everything is also on the <a href="../">Fresh homepage</a>.</p></noscript>
+    <div><h2 id="how-title">How we made it</h2><p class="fc-p" id="made"></p><p class="sc-by" id="by"></p></div>
+    <a class="sc-shot" id="shot" tabindex="-1" aria-hidden="true"><img alt="" width="1200" height="750"></a>
   </div>
 </section>
-<section class="fc-sec sc-all" id="list" aria-label="The builds on this page" hidden>
-  <div class="fc-wrap"><ul class="sc-wall is-few" id="posters"></ul></div>
+<section class="fc-sec sc-list" id="every" aria-label="Every build" hidden>
+  <div class="fc-wrap">
+    <input id="find" type="search" placeholder="Type a name or a subject" aria-label="Find a build" autocomplete="off" enterkeyhint="search">
+    <div id="list"></div>
+    <p class="sc-none" id="none" role="status" hidden></p>
+  </div>
 </section>
-<section class="fc-sec sc-more" id="more" aria-label="More of the Showcase">
-  <div class="fc-wrap"><ul class="sc-doors" id="doors"></ul></div>
-</section>
+<noscript><section class="fc-sec"><div class="fc-wrap"><p>This page needs JavaScript. Everything is also on the <a href="../">Fresh homepage</a>.</p></div></section></noscript>
 </main>
-<dialog id="about" aria-labelledby="a-name"></dialog>
 <dialog id="send-box" aria-labelledby="send-title">
   <button type="button" class="fc-x" data-close aria-label="Close">×</button>
   <h2 id="send-title">Send us your build</h2>
@@ -82,7 +68,7 @@
   <div id="send-done" hidden><p id="send-say" role="status"></p><textarea id="send-text" rows="8" readonly aria-label="Your message"></textarea><div class="fc-row"><a class="fc-btn" id="send-go" target="_blank" rel="noopener">Open the form</a><button type="button" class="fc-btn is-quiet" id="send-back">Change something</button></div></div>
 </dialog>
 <script src="../community/bar.js?v=3" data-page="showcase"></script>
-<script src="data.js?v=3"></script>
-<script src="showcase.js?v=5"></script>
+<script src="data.js?v=4"></script>
+<script src="showcase.js?v=6"></script>
 </body>
 </html>
